@@ -1,0 +1,36 @@
+diff --git a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp
+index eb975b3..1ef38ab 100644
+--- a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp
++++ b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp
+@@ -18,12 +18,12 @@ class CEngineStaticMapFileBlockManager { public:
+ };
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
++    void SetVirtualBlockMovableResource(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
+ };
+ static CEngineLandscapeMemoryManager g_landscapeMemory;
+ struct SEngine { CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
+ static SEngine g_engine = { &g_landscapeMemory };
+-static SEngine* g_pEngine_01436ea8 = &g_engine;
++static SEngine* GPLandscapeRenderer = &g_engine;
+ 
+ struct CQuadTreeElement {
+     CObjectCacheGroupCollection* ObjectCacheGroupCollections;
+@@ -49,13 +49,13 @@ struct CQuadTreeElement {
+     }
+     void OnPostRelocation()
+     {
+-        CEngineLandscapeMemoryManager* manager = g_pEngine_01436ea8->m_pLandscapeMemory;
++        CEngineLandscapeMemoryManager* manager = GPLandscapeRenderer->m_pLandscapeMemory;
+         for (long i = 0; i < 4; ++i) {
+             if (Children[i])
+-                manager->RebindBlockOwner(Children[i], this);
++                manager->SetVirtualBlockMovableResource(Children[i], this);
+         }
+         for (CObjectCacheGroupCollection* collection = ObjectCacheGroupCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
++            manager->SetVirtualBlockMovableResource(collection, this);
+     }
+     void UnloadStaticContents(CEngineStaticMapFileBlockManager* manager)
+     {

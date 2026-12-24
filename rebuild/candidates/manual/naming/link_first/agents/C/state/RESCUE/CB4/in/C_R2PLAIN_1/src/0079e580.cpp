@@ -24,6 +24,7 @@ class CThing;
 #define FABLE_RETAIL_STLP_TREE_ERASE
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
 #include "stlport/fable_map.h"
 typedef std::_Rb_tree<CThing*, CThing*, std::_Identity<CThing*>, std::less<CThing*>, std::allocator<CThing*> > CThingTree;   // the tree of set<CThing*>
 

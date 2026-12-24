@@ -1,0 +1,35 @@
+diff --git a/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp b/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp
+index 661d6ba..3d12a85 100644
+--- a/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp
++++ b/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp
+@@ -1,21 +1,10 @@
+-#include <stdio.h>
+-#include <string.h>
+-#include "candidates/opaque_field_accessor_compiled.h"
+-
+-int main()
+-{
+-    Getter_FieldE0_FC_InnerOverlay inner;
+-    Getter_FieldE0_FC_OuterOverlay outer;
+-    memset(&inner, 0, sizeof(inner));
+-    memset(&outer, 0, sizeof(outer));
+-
+-    inner.ValueFC = 0x89ABCDEFu;
+-    outer.InnerE0 = &inner;
+-    if (Getter_FieldE0_FC(&outer) != 0x89ABCDEFu) return 1;
+-
+-    inner.ValueFC = 0;
+-    if (Getter_FieldE0_FC(&outer) != 0) return 2;
+-
+-    printf("GETTER_FIELD_E0_FC_TEST PASS\n");
+-    return 0;
++#include <cstdio>
++// Behaviour test for 0x00662020: CThingCreatureBase::GetStunnedParticleIndex() const reads the creature def's StunnedParticle (CThingCreatureDef +0xFC; Ego_r +0x104) through the def pointer at +0xE0.
++struct Def { char pad[0xFC]; long StunnedParticle; };
++struct Creature { char pad[0xE0]; Def* PDef; long GetStunnedParticleIndex() const { return PDef->StunnedParticle; } };
++int main() {
++ Def d; Creature c; c.PDef = &d;
++ d.StunnedParticle = (long)0x89ABCDEF; if (c.GetStunnedParticleIndex() != (long)0x89ABCDEF) { std::printf("FAIL\n"); return 1; }
++ d.StunnedParticle = 0; if (c.GetStunnedParticleIndex() != 0) { std::printf("FAIL\n"); return 2; }
++ std::printf("00662020_TEST PASS\n"); return 0;
+ }

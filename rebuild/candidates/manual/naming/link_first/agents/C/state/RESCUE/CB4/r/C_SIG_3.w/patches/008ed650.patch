@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/8e/CCreatureActionDie_CCreatureActionDie_008ed650.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionDie_CCreatureActionDie_008ed650.cpp
+@@ -39,7 +39,7 @@
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+     unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
++    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+ };
+ 
+ static inline CCharString AnimationName() { return CCharString("STANDARD_DIE", -1); }
+@@ -51,7 +51,7 @@
+ };
+ 
+ CCreatureAction_Die::CCreatureAction_Die(CThingCreatureBase& owner, bool violent)
+-    : CCreatureActionBase(&owner, -1.0f, 0.0f, GetTableAnimation(&owner, AnimationName()), owner.GetSoundPair(SoundName()), 100, 250)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, *GetTableAnimation(&owner, AnimationName()), owner.GetSoundPair(SoundName()), 100, 250)
+     , Violent(violent)
+ {
+ }
+\ No newline at end of file

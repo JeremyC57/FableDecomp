@@ -41,7 +41,7 @@ C_CHUNKEDFILE_1 e196168c81, C_CHUNKEDFILE_2 f27e735b5f, C_CMAPSIG_1 8ed5c87472, 
 **C_PRIMHOMES_1** (28 rows). Texts done, not built; waits for C_RES_2 and C_IPRIM_3 to land. To do: patch (leave out the EnumerateScene opt-in of engine/CEngineScene.h, it belongs to OTHER), include proof for nine headers, sigchk, README placeholders.
 **Prepared, queued after these, not built on the newest base**: C_CLOTHSIM_1 (14), C_SHAPES_1 (23, needs main's word for two PK_DEBT copies in 0x0096C2E0), C_QUADRICS_2 (20), C_IPRIM_3 (27, before PRIMHOMES), C_BILLBOARD_1 (8, main reads README before the gate). Stages of older builds of SHAPES, IPRIM_3 and BILLBOARD in $KITS are out of date.
 **Waiting for a landing**: C_CLOTHREF_2 (C_CHUNKEDFILE_2), C_VTCURES_2 (PRIMHOMES), C_BANK_1 (0x00415C10 of CALLERNAMES_5), then 00a6a330 00a6a360.
-**Texts begun**: C_CALLERNAMES_5 (82), C_LIBPK_1 (40), then B's drafts (smaller first).
+**Texts begun**: (C_CALLERNAMES_5 given to CB4) C_LIBPK_1 (40), then B's drafts (smaller first).
 
 ## Questions for main
 - Is C_CHUNKEDFILE_2 landed for good, so that C_CLOTHREF_2 can be built?

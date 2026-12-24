@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/8a/CModeSitFloor_CModeSitFloor_008ac3c0.cpp b/rebuild/src/compiled/00/8a/CModeSitFloor_CModeSitFloor_008ac3c0.cpp
+index 1267cb6..69d62ca 100644
+--- a/rebuild/src/compiled/00/8a/CModeSitFloor_CModeSitFloor_008ac3c0.cpp
++++ b/rebuild/src/compiled/00/8a/CModeSitFloor_CModeSitFloor_008ac3c0.cpp
+@@ -15,32 +15,20 @@
+ //   ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z, which the landed binders 0x008A8C60 / 0x009392A0 already bind. Rename inside the
+ //   row-local model only (R522-7): no member, vfptr or layout change; the vftable becomes ??_7CModeSitFloor@NCreatureMode@@6B@ (RTTI's spelling).
+ // the owning creature for the base and the animation-group name for the filter.
+-class CThing;
+-
+-class CCharString { public: void* PStringData; };
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();                                         // vtable 0x01267568
+-    CCharString   Group;                                        // +4
+-    unsigned long GroupCRC;                                     // +8
+-    CAnimFilterOfGroup(const CCharString& name);                // 0x0073E8F0
+-};
+-
+-namespace NCreatureMode { struct CModeSitBase {
+-    virtual void v00();
+-    unsigned char _body[0x28];                                  // +0x04..+0x2b
+-    CModeSitBase(CThing& thing);                                // 0x008D7CA0
+-}; } using NCreatureMode::CModeSitBase;
+-
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_FRAMEUPDATE
++#define FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ANIMUPDATE
++#define FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ONACTIVATE
++#define FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER
++#define FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_CTOR
++#include "engine/NCreatureMode_CModeSitFloor.h"
+ namespace NCreatureMode {
+-struct CModeSitFloor : CModeSitBase {
+-    CAnimFilterOfGroup Filter;                                  // +0x2c
+-    virtual void v00();                                         // own vtable 0x01267BBC
+-    CModeSitFloor(CThing& thing, const CCharString& group);
+-};
+-
+ CModeSitFloor::CModeSitFloor(CThing& thing, const CCharString& group)
+     : CModeSitBase(thing)
+     , Filter(group)
+ {
+-}}
++}
++}

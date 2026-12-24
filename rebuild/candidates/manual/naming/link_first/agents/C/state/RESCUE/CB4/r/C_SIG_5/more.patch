@@ -1,0 +1,94 @@
+diff --git a/rebuild/include/engine/CCreatureAction_PickUpGoods.h b/rebuild/include/engine/CCreatureAction_PickUpGoods.h
+index 9a0b135..565a3c2 100644
+--- a/rebuild/include/engine/CCreatureAction_PickUpGoods.h
++++ b/rebuild/include/engine/CCreatureAction_PickUpGoods.h
+@@ -16,18 +16,32 @@
+ // Needs (defined by the including row, above its first #include): FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_CCREATUREACTIONBASE.
+ #include "engine/CCreatureActionBase.h"
+ class CCreatureActionBase;
++#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_CTOR
++#include "engine/CIntelligentPointer.h"
++#endif
+ #pragma pack(push, 1)
+ class CCreatureAction_PickUpGoods : public CCreatureActionBase {
+ public:
+     virtual void PerformAction();                                         // slot 3 0x00848730 ?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+     virtual unsigned long GetAnimExtraFlags() const;                      // slot 10 0x00916600 ?GetAnimExtraFlags@CCreatureAction_PickUpGoods@@UBEKXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00916710 ?Clone@CCreatureAction_PickUpGoods@@UBEPAVCCreatureActionBase@@XZ
++#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_CTOR
++    // Nested opt-in (rows 0x00916590, 0x00915890): Ego_r.pdb 0x0093A290 / FableWin.pdb 0x02BA5340
++    // ??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z (public, out of line in retail at 0x00916590), and
++    // PThingToPickUp with its PDB type; same size and offset. Needs FABLE_RETAIL_CINTELLIGENTPOINTER.
++    CCreatureAction_PickUpGoods(CThingCreatureBase& creature, CThing& goods, const CCharString& animation);
++private:
++    CIntelligentPointer<CThing> PThingToPickUp;              // +0xa8
++#else
+ public:
+     unsigned char PThingToPickUp[0x8];                       // +0xa8 CIntelligentPointer<CThing>
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PickUpGoods) == 0xb0);
++#ifndef FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_CTOR
+ FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PickUpGoods, PThingToPickUp) == 0xa8);
++#endif
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_PickUpGoods {
+diff --git a/rebuild/include/engine/CLevelLoader.h b/rebuild/include/engine/CLevelLoader.h
+index 5fd4da4..c082af2 100644
+--- a/rebuild/include/engine/CLevelLoader.h
++++ b/rebuild/include/engine/CLevelLoader.h
+@@ -47,6 +47,11 @@ public:
+     private:
+ #ifdef FABLE_RETAIL_LEVEL_LOADER_OBJECT_LOAD_PASS29
+         void Load(CASuspendableProcess& suspendable_process);
++#endif
++#ifdef FABLE_RETAIL_CLEVELLOADER_OBJECT_FRIEND
++        // Nested opt-in (row 0x006C2710): retail's CLevelLoader queue step calls CObject::Load 0x006C2170, which both PDBs have private
++        // (?Load@CObject@CLevelLoader@@AAEXAAVCASuspendableProcess@@@Z). Access only: no layout change.
++        friend class CLevelLoader;
+ #endif
+         std::set<CCharString>    LoadableSections;                      // +0x00
+         CLevelLoader*            PLevelLoader;                          // +0x0c
+diff --git a/rebuild/include/engine/NCreatureMode_CModeSitFloor.h b/rebuild/include/engine/NCreatureMode_CModeSitFloor.h
+index f992338..61a2632 100644
+--- a/rebuild/include/engine/NCreatureMode_CModeSitFloor.h
++++ b/rebuild/include/engine/NCreatureMode_CModeSitFloor.h
+@@ -16,6 +16,9 @@
+ #ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27
+ #include "engine/CAnimFilterOfGroup.h"
+ #endif
++#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_INLINE_CTOR
++#include "engine/CAnimFilterOfGroup.h"
++#endif
+ class CThing;
+ class CCharString;
+ class CCreatureActionBase;
+@@ -60,7 +63,14 @@ public:
+     // Opt-in (row 0x0073B130 CTCCreatureModeManager::RegisterModes): FableWin.pdb ?Alloc@CModeSitFloor@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z.
+     static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& owner);
+ #endif
++#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_INLINE_CTOR
++    // Nested opt-in (row 0x0090F830 CAIStateGroup_MinionListenToStory::SitDown): Ego_r.pdb 0x008EA0E0 / FableWin.pdb 0x02A93D80
++    // ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z, whose body retail expands there (base constructor 0x008D7CA0, then the
++    // filter at +0x2c) and calls out of line (0x008AC3C0) elsewhere. Same layout: Filter with its PDB type.
++    CModeSitFloor(CThing& thing, const CCharString& group) : CModeSitBase(thing), Filter(group) { }
++#else
+     CModeSitFloor(CThing& thing, const CCharString& group);              // 0x008AC3C0
++#endif
+     virtual ~CModeSitFloor();
+     virtual unsigned long GetType() const;                               // MODE_SIT_FLOOR
+ #ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER
+@@ -69,7 +79,11 @@ public:
+     virtual const CAnimFilterBase& GetAnimFilter() const;               // slot 4, 0x00740000
+ #endif // FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER
+ private:
++#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_INLINE_CTOR
++    CAnimFilterOfGroup Filter;                                           // +0x2c
++#else
+     unsigned char Filter[0xc];                                           // +0x2c CAnimFilterOfGroup
++#endif
+ };
+ #ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27
+ // Both PDBs and retail allocation/constructor at 0x00938421 / 0x00740040.

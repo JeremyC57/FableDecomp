@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0053dfe0	C_UITABLES_1	self	self	hand_port	??0CMenuEntry@NUISystem@@QAE@J@Z	0053dfe0	
+0053e4e0	C_UITABLES_1	self	self	hand_port	??1CMenuEntry@NUISystem@@UAE@XZ	0053e4e0	
+0053e8c0	C_UITABLES_1	self	self	hand_port	??_ECMenuEntry@NUISystem@@W3AEPAXI@Z	0053e8c0	
+0053e8d0	C_UITABLES_1	self	self	hand_port	??_ECMenuEntry@NUISystem@@WBI@AEPAXI@Z	0053e8d0	
+0053e8e0	C_UITABLES_1	self	self	hand_port	??_GCMenuEntry@NUISystem@@UAEPAXI@Z	0053e8e0	
+0054ded0	C_UITABLES_1	self	self	hand_port	??1CFrontEndButton@NUISystem@@UAE@XZ	0054ded0	
+0054e1a0	C_UITABLES_1	self	self	hand_port	??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z	0054e1a0	
+0054e1b0	C_UITABLES_1	self	self	hand_port	??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z	0054e1b0	
+0054e1c0	C_UITABLES_1	self	self	hand_port	??_GCFrontEndButton@NUISystem@@UAEPAXI@Z	0054e1c0	
+0054f5c0	C_UITABLES_1	self	self	hand_port	??0CText@NUISystem@@QAE@J@Z	0054f5c0	
+0054f6e0	C_UITABLES_1	self	self	hand_port	??1CText@NUISystem@@UAE@XZ	0054f6e0	
+0054ff70	C_UITABLES_1	self	self	hand_port	?MakeUnavailable@CText@NUISystem@@UAEXXZ	0054ff70	
+0054ff80	C_UITABLES_1	self	self	hand_port	?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ	0054ff80	
+00550010	C_UITABLES_1	self	self	hand_port	??_ECText@NUISystem@@W3AEPAXI@Z	00550010	
+00550020	C_UITABLES_1	self	self	hand_port	??_ECText@NUISystem@@WBI@AEPAXI@Z	00550020	
+0054e0b0	C_UITABLES_1	self	self	hand_port	??0CFrontEndButton@NUISystem@@QAE@J@Z	0054e0b0	
+01249528	C_UITABLES_1	binder	binder	hand_port	??_7CFrontEndButton@NUISystem@@6BCActionParam@1@@	0054e0b0	
+01249530	C_UITABLES_1	binder	binder	hand_port	??_7CFrontEndButton@NUISystem@@6BCObserver@1@@	0054e0b0	
+01249554	C_UITABLES_1	binder	binder	hand_port	??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@	0054e0b0	
+01249c9c	C_UITABLES_1	binder	binder	hand_port	??_7CText@NUISystem@@6BCActionParam@1@@	0054f5c0	
+01249ca4	C_UITABLES_1	binder	binder	hand_port	??_7CText@NUISystem@@6BCObserver@1@@	0054f5c0	
+01249ccc	C_UITABLES_1	binder	binder	hand_port	??_7CText@NUISystem@@6BCUIInterface@1@@	0054f5c0	

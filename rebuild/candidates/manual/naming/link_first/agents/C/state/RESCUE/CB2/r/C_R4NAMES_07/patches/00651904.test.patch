@@ -1,0 +1,41 @@
+diff --git a/rebuild/tests/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904_test.cpp b/rebuild/tests/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904_test.cpp
+index baf1354..0611b24 100644
+--- a/rebuild/tests/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904_test.cpp
++++ b/rebuild/tests/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904_test.cpp
+@@ -1,4 +1,7 @@
+ #include <cstdio>
++#include <vector>
++struct CDrawBase;
++typedef std::vector<CDrawBase*> CDrawList;   // the real second parameter: std::vector<CDrawBase*>&
+ // Behaviour test for 00651904.
+ 
+ class CPlayerGui { public: int id; };
+@@ -8,7 +11,7 @@ struct CRetailEmitterVector { void* m_pFirst; void* m_pLast; void* m_pEnd; unsig
+ class CFadeInFadeOutBase { public: int built; CFadeInFadeOutBase() : built(1) { } };
+ struct CDrawBase {
+     CPlayerGui* PlayerGui; void* DrawList; CRetailHandleVector PrimitiveHandles;
+-    CDrawBase(CPlayerGui* gui, void* list) : PlayerGui(gui), DrawList(list) { }
++    CDrawBase(CPlayerGui& gui, CDrawList& list) : PlayerGui(&gui), DrawList(&list) { }
+     virtual ~CDrawBase() { }
+ };
+ 
+@@ -21,7 +24,7 @@ struct CMessageQueue { int built; CMessageQueue() : built(1) { } };
+ struct CDrawGuildSeal : CDrawBase {
+     bool Enabled, ReadyToLevelUp; unsigned char FlashAlpha; long FlashCycles; CFadeInFadeOutBase FadeInOut; float ReminderTime;
+     void* LevelUpPositions; long LevelUpGraphic, CurrentMessageEndFrame, NextMessageDelayEndFrame; CMessageQueue Messages;
+-    CDrawGuildSeal(CPlayerGui* gui, void* drawList)
++    CDrawGuildSeal(CPlayerGui& gui, CDrawList& drawList)
+         : CDrawBase(gui, drawList), Enabled(false), ReadyToLevelUp(false), FlashAlpha(0), FlashCycles(0), FadeInOut(),
+           ReminderTime(0.0f), LevelUpPositions(0), LevelUpGraphic(PeekGuiDef()->GuildSealLevelUpGraphic), CurrentMessageEndFrame(0),
+           NextMessageDelayEndFrame(0), Messages()
+@@ -30,8 +33,8 @@ struct CDrawGuildSeal : CDrawBase {
+ int main()
+ {
+     g_def.GuildSealLevelUpGraphic = 77;
+-    CPlayerGui gui;
+-    CDrawGuildSeal s(&gui, 0);
++    CPlayerGui gui; CDrawList list;
++    CDrawGuildSeal s(gui, list);
+     int ok = !s.Enabled && !s.ReadyToLevelUp && s.FlashAlpha == 0 && s.FlashCycles == 0 && s.FadeInOut.built && s.ReminderTime == 0.0f
+           && s.LevelUpGraphic == 77 && s.CurrentMessageEndFrame == 0 && s.Messages.built && s.PrimitiveHandles.reserved == 10;
+     if (!ok) { std::printf("00651904_TEST FAIL\n"); return 1; }

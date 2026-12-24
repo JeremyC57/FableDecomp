@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionScorpionCharge_CCreatureActionScorpionCharge_008c4ea0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionScorpionCharge_CCreatureActionScorpionCharge_008c4ea0.cpp
+@@ -34,7 +34,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ 
+@@ -46,7 +46,7 @@
+ };
+ 
+ CCreatureAction_ScorpionCharge::CCreatureAction_ScorpionCharge(CThingCreatureBase& owner, CThing& target, float chargeDistance)
+-    : CCombatActionBase(&owner, &target, 150, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(owner, target, 150, GetSoundPair(owner, "SWORD_SWING"))
+ {
+     {
+         CCharString name("CHARGE_LOOP", -1);

@@ -23,4 +23,5 @@ D={
 '00430022':(C,B+"STLport 4.6 _tree.h; called by the tree constructor 0x0043019F of map<CCharString, long>"),
 '00451add':(C,B+"STLport 4.6 _tree.h; called by the default constructor 0x00453572 of set<EWeaponClass>, which FableWin.pdb names"),
 '00451303':(C,B+"STLport 4.6 _tree.h; called by the tree constructor 0x00451ADD of set<EWeaponClass>"),
+'00451a03':(C,B+"STLport 4.6 _tree.h; called by ~COpinionPersonalityDef 0x00456FD8 at 0x00456FF1 for its member AttitudeEnabled, std::map<EOpinionAttitudeType, bool> at +0x44 (Ego_r.pdb member record), its only typed caller; replaces a generated link-only name"),
 }

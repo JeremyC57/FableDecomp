@@ -1,0 +1,1340 @@
+0041735a	?InitWorld@CMainGameComponent@@IAEXXZ	CWorldInit		init	-	no landed constructor
+00412b00	?	CUserProfileManager		-	note	no landed constructor
+00443e20	?	CSubtitleRenderer		-	-	0049166e=??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+004545ee	??_GCDegradableDef@@UAEPAXI@Z	SpeedModeBase	const SpeedModeBase& other	init	-	no landed constructor
+00455c64	?	CEnvironmentThemeDaySetDef		-	-	no landed constructor
+004629d2	?	CEngineThemeGroupDef		-	-	no landed constructor
+0046aa91	??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAVCDat	CSoundBankEntry		init	-	0046aade=??0CSoundBankEntry@@QAE@XZ
+004942a2	?	CSubtitleRenderer	const CGraphicDataBank&	-	note	0049166e=??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+004c5b90	?	NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry		-	-	no landed constructor
+004d9861	?	CFireheartMinigameDef		-	-	004d6638=??0CFireheartMinigameDef@@QAE@XZ
+004e160c	??1CTCDPhysicalObstruction@@UAE@XZ	CTCDPhysicalObstruction		-	-	004df14b=??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z
+004e4624	?	CThunderBattleDef		-	-	no landed constructor
+005465b0	?	CComponentContainer	long def	init	-	no landed constructor
+005465c0	?	CComponentContainer	long def	init	-	no landed constructor
+0054da50	?	CFrontEndList	long defIndex	init	-	no landed constructor
+0054da60	?	CFrontEndList	long defIndex	init	-	no landed constructor
+00542a30	?Draw@CIconText@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimit	CEnginePrimitive2DText	unsigned __int64 uid, const C2DVector& pos, EEngine2DLayer l	init	-	00655048=??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+0054c340	?	CListArrow	long def	init	-	no landed constructor
+0054c350	?	CListArrow	long def	init	-	no landed constructor
+00547240	?	CScrollingComponent	long def	init	-	no landed constructor
+00547250	?	CScrollingComponent	long def	init	-	no landed constructor
+0054ef00	?	CEnginePrimitive2DText	unsigned __int64 id, const C2DVector& position, EEngine2DLay	init	-	00655048=??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+005502e0	?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveH	C3DAnimationInterpolator	const C3DAnimationBlendState& start_state, const C3DAnimatio	init	-	004c2e20=??0C3DAnimationInterpolator@@QAE@XZ 00550a20=??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+005502e0	?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveH	CEnginePrimitive2DStaticMesh	unsigned __int64 uid, unsigned long mesh_index, const C2DBox	init	-	no landed constructor
+005502e0	?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveH	CEnginePrimitive2DAnimatingMesh	unsigned __int64 uid, unsigned long mesh_index, const C3DAni	init	-	00550a70=??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+00557340	?	CRedefinerList	long def	init	-	no landed constructor
+00557350	?	CRedefinerList	long def	init	-	no landed constructor
+005562d0	?	CScrollableList	long def	init	-	no landed constructor
+005562e0	?	CScrollableList	long def	init	-	no landed constructor
+00628000	?Activate@CTCQuickAccessMenu@@QAEXXZ	NUISystem::CAction		init	-	no landed constructor
+00628000	?Activate@CTCQuickAccessMenu@@QAEXXZ	NUISystem::CDeletion		-	-	no landed constructor
+00627be0	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@N	NUISystem::CAction		init	-	no landed constructor
+00627be0	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@N	NUISystem::CDeletion		-	-	no landed constructor
+0064e978	?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitive	C3DAnimationInterpolator	const C3DAnimationBlendState& a,const C3DAnimationBlendState	init	-	004c2e20=??0C3DAnimationInterpolator@@QAE@XZ 00550a20=??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+0064e978	?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitive	CEnginePrimitive2DAnimatingMesh	unsigned __int64 id,unsigned long mesh,const C3DAnimationBle	init	-	00550a70=??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+0067f3a0	?resize@?$vector@VCDegradableInfo@@V?$allocator@VCDegradable	CDegradableInfo		-	-	no landed constructor
+0067f430	??$GFSerialiseVectorBinaryIn@VCDegradableInfo@@@@YIXAAVCMemo	CDegradableInfo		-	note	no landed constructor
+0067e720	??$GFSerialiseVectorBinaryOut@VCDegradableInfo@@@@YIXAAVCDat	CDegradableInfo		-	note	no landed constructor
+00699b00	?	NCameraModes::CScriptedControl	CGameCameraManager&manager,const CDefPointer<const CCameraMo	init	-	0069dfe0=??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z
+006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABV	COpinionDeed	EOpinionDeedType type,long handle,const C3DVector& position,	init	-	006c54c0=??0COpinionDeed@@QAE@W4EOpinionDeedType@@JABVC3DVector@@PBVCThing@@_N3J@Z
+006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABV	CWitnessesSearchingDeed	long handle,EOpinionDeedType type,CThingAICreature* recipien	init	-	006c5460=??0CWitnessesSearchingDeed@@QAE@ABV0@@Z 006c5410=??0CWitnessesSearchingDeed@@QAE@JW4EOpinionDeedType@@PAVCThingAICreature@@W4EOpinionPostDeedType@@PBVCFaction@@_N@Z
+006c9c30	?	CTCHeroOpinionDeedLog	CThing&	-	note	no landed constructor
+006dfb40	?	CTCTrophy	CThing&	-	note	006ddae0=??0CTCTrophy@@QAE@PAVCThing@@@Z
+006ec4f0	?FillCombatSequenceList@CCombatManager@@ABEXAAVCThingCreatur	CCombatSequenceGeneric	CThingCreatureBase& creature, CThingCreatureBase& target, CD	init	-	no landed constructor
+006e7c90	?	CScriptGameResourceObjectMovie	CGameScriptInterface&, bool	-	note	006e7630=??0CScriptGameResourceObjectMovie@@QAE@PAVCGameScriptInterface@@_N@Z
+006f1770	?	CCombatSequenceGeneric	CThingCreatureBase& creature, CThingCreatureBase& target, CD	init	-	no landed constructor
+00704860	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00702a50	?	CTCQuestCard	CThing& thing	init	-	007026a0=??0CTCQuestCard@@QAE@PAVCThing@@@Z
+00712000	?OnCleanup@CActionBase@CTCScriptedControl@@UAEXXZ	CScriptThing		init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00732690	?	CTCSpotLight	CThing&	-	note	00731d40=??0CTCSpotLight@@QAE@AAVCThing@@@Z
+00749a70	?	CTCNoise	CThing& thing	init	-	no landed constructor
+00747b80	?	NStealth::CDangerStatus	NStealth::EDangerStatus status	init	-	no landed constructor
+00741d60	??_GCModeDragonBase@NCreatureMode@@UAEPAXI@Z	NCreatureMode::CModeDragonBase	CThing& thing, const CCharString& group_name	init	-	no landed constructor
+00743600	?	NCreatureMode::CModeGuildmasterPowerUpShield	CThing& thing	init	-	no landed constructor
+00743fe0	?	CModeIceTrollGroundSmashIcicleAssault	CThing& thing	init	-	no landed constructor
+00740420	?	CModeJackOfBladesFloat	CThing& thing	init	note	no landed constructor
+007710a0	?	CTCDegradableBarrier	CThing& thing	init	-	007710d0=??0CTCDegradableBarrier@@QAE@PAVCThing@@@Z
+00778d20	?	CTCFamilyMember	CThing& thing	init	-	no landed constructor
+00771f30	?	CTCHeroPodium	CThing& parent	init	-	no landed constructor
+00771a90	?	CTCOpinionSource	CThing& thing	init	-	no landed constructor
+00771a70	?	CTCOpinionSource	CThing&	-	note	no landed constructor
+0077c4d0	?OnAppearanceDraw@CTCGraphicAppearanceSprite@NGraphicAppeara	CEnginePrimitiveSprite	const C3DVector& world_pos,unsigned long bank_index,unsigned	init	-	006558ce=??0CEnginePrimitiveSprite@@QAE@ABVC3DVector@@KKGMMMW4EEnginePrimitiveBlendMode@@EEEEMW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z
+0077bec0	?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnPro	CEnginePrimitiveStaticMesh	unsigned __int64 uid,unsigned long mesh_index,const C3DVecto	init	-	0077bd70=??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z
+007808b0	?InitFirePoints@CTCFlammable@@AAEXXZ	NFire::CFirePoint	CThing& parent_thing, const CCharString& helper_name, long h	init	-	00781200=??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z
+00781720	??$__copy@PAVCFirePoint@NFire@@PAV12@H@std@@YIPAVCFirePoint@	NFire::CFirePoint	CThing& parent_thing, const CCharString& helper_name, long h	init	-	00781200=??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z
+007adaa0	?	CTCAIScratchpad	CThing& thing	init	-	no landed constructor
+007aff70	?	CTCBoss	CThing& thing	init	-	007aefd0=??0CTCBoss@@QAE@AAVCThing@@@Z
+007a6760	?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraph	CEnginePrimitiveStaticMesh	unsigned __int64 uid,unsigned long mesh_index,const C3DVecto	init	-	0077bd70=??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z
+007ced40	?	CTCElectrocutedEffect	CThing&	-	note	no landed constructor
+007c8560	?	CTCHitOnCollision	CThing& thing	init	-	007c81b0=??0CTCHitOnCollision@@QAE@PAVCThing@@@Z
+007c8540	?	CTCHitOnCollision	CThing&	-	note	007c81b0=??0CTCHitOnCollision@@QAE@PAVCThing@@@Z
+007cd810	?	CTCMultiStrike	CThing&	-	note	no landed constructor
+007c77d0	?	CTCTurncoatSpell	CThing&	-	note	no landed constructor
+007dfaf0	?	CTCWallMountEffects	CThing& parent	init	-	007df610=??0CTCWallMountEffects@@QAE@AAVCThing@@@Z
+007e7490	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+007e3370	?	CTCCameraCollision	CThing& parent	init	-	no landed constructor
+007e24d0	?	CTCFishingRod	CThing& parent	init	-	007e2450=??0CTCFishingRod@@QAE@AAVCThing@@@Z
+007e0b20	?	CTCHeroSpecialMovement	CThing& thing	init	-	no landed constructor
+007e15c0	?OnAppearanceDraw@CTCGraphicAppearanceMultipleStaticMeshes@N	CEnginePrimitiveStaticMesh	unsigned __int64 id, unsigned long mesh, const C3DVector& po	init	-	0077bd70=??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z
+007e7280	?GetActionName@CActionMoveTo@NTCScriptedControl@@UBE?AVCChar	CScriptThing		init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0080c590	?UpdateExplosiveAdditionalImpulse@CTCDExplosion@@AAEXXZ	CApplyAdditionalExplosiveImpulseIfInsideRing	const C3DVector& centre, float inner, float outer	init	-	no landed constructor
+00835fd0	?	CTCParamsPhysicsBase	const C3DVector&p,const CRightHandedSet&r	init	-	006a06e0=??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+00873930	?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBa	NCameraModes::CLookAtFront	CGameCameraManager& cam_man, const CDefPointer<const CCamera	init	-	no landed constructor
+0087b660	?	CProjectileWeapon	CGameCameraManager& manager, const CDefPointer<const CCamera	init	-	no landed constructor
+0087bf40	?	C2DVector	const C3DVector& v	init	-	no landed constructor
+00881690	?	NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry	const CRadialBlurEntry& other	init	-	00882c90=??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z
+0089f300	?CreateCreatureNearby@CGameScriptInterface@@UBE?AVCScriptThi	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089f300	?CreateCreatureNearby@CGameScriptInterface@@UBE?AVCScriptThi	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00894500	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00894500	?	CScriptThing	const CScriptThing&o	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089fc80	?CreateExplosion@CGameScriptInterface@@UBE?AVCScriptThing@@A	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089fc80	?CreateExplosion@CGameScriptInterface@@UBE?AVCScriptThing@@A	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089faa0	?CreateLight@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089faa0	?CreateLight@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008946e0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008946e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00894820	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00894820	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00894950	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00894950	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089fd20	?CreatePhysicalBarrier@CGameScriptInterface@@UBE?AVCScriptTh	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089fd20	?CreatePhysicalBarrier@CGameScriptInterface@@UBE?AVCScriptTh	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089fda0	?CreateRumble@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089fda0	?CreateRumble@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008976f0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008976f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089aa70	?GetFurthestWithDefName@CGameScriptInterface@@UBE?AVCScriptT	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089aa70	?GetFurthestWithDefName@CGameScriptInterface@@UBE?AVCScriptT	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00891ca0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089ef90	?GetNearestEnabledDiggingSpot@CGameScriptInterface@@UBE?AVCS	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089ef90	?GetNearestEnabledDiggingSpot@CGameScriptInterface@@UBE?AVCS	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089f4a0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+0089f4a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a9100	?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@AB	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a9100	?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@AB	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a3fd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a89d0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a89d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a86c0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a86c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a8af0	?GetAllThingsInLevel@CGameScriptInterface@@UBEJABVCCharStrin	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a8af0	?GetAllThingsInLevel@CGameScriptInterface@@UBEJABVCCharStrin	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a9c40	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a9c40	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a8890	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a8890	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a8570	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a8570	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a55c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a5300	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a4ae0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a80f0	?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScrip	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a80f0	?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScrip	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a3a60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a7e00	?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCS	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a7e00	?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCS	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a76f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a7d60	?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptT	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a7d60	?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptT	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a24c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a2a30	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a2770	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a4390	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a6a20	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a6750	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a4910	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a77f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a2590	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a41b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a6840	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a6570	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a4730	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008a23b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008ac4d0	?	NCreatureMode::CModeScreamerSuperAttack	CThing& thing, const CThing& target	init	note	no landed constructor
+008ac2a0	??$__copy@PAVCScriptThing@@PAV1@H@std@@YIPAVCScriptThing@@PA	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008ad5f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+008beee0	?	C3DVector	const C2DVector& v	init	-	no landed constructor
+008d4740	?	CGameScriptThing	CWorld& world	init	-	008cff60=??0CGameScriptThing@@QAE@PAVCWorld@@@Z
+008e31a0	?	CModeDragonFireBeam	CThing& thing	init	-	no landed constructor
+008e37c0	?	CModeScorpionKingTailPlunge	CThing& thing	init	note	no landed constructor
+0090f830	?	CModeSitListen	const CAIStateGroupBase* group, const CCharString& anim	init	-	no landed constructor
+00951430	?	CCreatureAction_DragonBurninateInto	CThingCreatureBase& creature, std::vector<C3DVector>& moveme	init	-	no landed constructor
+00981410	?AIAction_InteractWith@CAIStateGroupBase@@IAE?AW4EAIActionRe	CNavigationInput	const C3DVector& destination,float proximity,EMovementType m	init	-	no landed constructor
+00993420	??$__insertion_sort@PAU?$pair@JVCRegisteredBank@CASoundManag	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00992e20	??$__make_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00992ae0	??$__unguarded_insertion_sort_aux@PAU?$pair@JVCRegisteredBan	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00992cb0	??$__unguarded_partition@PAU?$pair@JVCRegisteredBank@CASound	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00992750	??$__uninitialized_copy@PAU?$pair@JVCRegisteredBank@CASoundM	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+009927f0	??$__uninitialized_fill_n@PAU?$pair@JVCRegisteredBank@CASoun	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00993860	??$__introsort_loop@PAU?$pair@JVCRegisteredBank@CASoundManag	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+009934c0	??$__partial_sort@PAU?$pair@JVCRegisteredBank@CASoundManager	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00993130	??$sort_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@st	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00993310	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASou	CASoundManager::CRegisteredBank	const CRegisteredBank& other	init	-	009922f0=??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+009ac7c0	?	CRetailBank		init	-	no landed constructor
+009c53a0	?ProcessReads@CFileInstaller@@IAEXXZ	CFileInstaller::CActiveFile	CCountedPointer<const CFileInfo>& fileInfo	init	-	009c4330=??0CActiveFile@CFileInstaller@@QAE@AAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z
+009c2fd0	?	CRenderManager2D	CDisplayManager& displayManager, const CWideString& name, un	init	-	009d9a30=??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+009c3100	?	CRenderManager	CDisplayManager& a0, const CWideString& a1, unsigned long a2	init	note	no landed constructor
+009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCounte	SCountBlock	void* object	init	-	no landed constructor
+009d6060	?	SCountBlock	void* object	init	-	no landed constructor
+009e90c0	?SetPosition@CMemoryFile@@UAEXJ@Z	CBBBFileException	CCharString message, EFileExceptionType type	init	-	0099ae50=??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
+009e16e0	?	CRenderManager2D	CDisplayManager&, const CWideString&, unsigned long	-	note	009d9a30=??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+00a156d0	?	C2DVector	const C2DCoordI& c	init	-	no landed constructor
+00a2b690	?	C3DMeshLODInfo	const C3DMeshInfo*, unsigned long	-	note	00a24430=??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z
+00a26d40	?NotifyEntryAdded@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	CMeshDataBankEntry	unsigned long index, CMeshDataBank* bank	init	-	no landed constructor
+00a26d40	?NotifyEntryAdded@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	CPhysicsMeshInfo	unsigned long, unsigned long index, CMeshDataBank* bank	init	-	no landed constructor
+00a26d40	?NotifyEntryAdded@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	C3DAnimationInfo	unsigned long, unsigned long index, CMeshDataBank* bank	init	-	00a2a4f0=??0C3DAnimationInfo@@QAE@ABV0@@Z
+00a26d40	?NotifyEntryAdded@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	CMeshDataBankEntry	const CMeshDataBankEntry& other	init	-	no landed constructor
+00a26d40	?NotifyEntryAdded@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	C3DAnimationInfo	const C3DAnimationInfo& other	init	-	00a2a4f0=??0C3DAnimationInfo@@QAE@ABV0@@Z
+00a2b630	?	CPhysicsMeshInfo::CMeshData	const CPhysicsMeshInfo* owner	-	-	00a2aa80=??0CMeshData@CPhysicsMeshInfo@@QAE@K@Z
+00a2b030	??$_M_allocate_and_copy@PAVC3DMeshInfo@@@?$vector@VC3DMeshIn	CMeshDataBankEntry	const CMeshDataBankEntry& other	init	-	no landed constructor
+00a39c80	?Clone@CWADFile@@UAEPAV1@XZ	CWADFile	const CWADFile& other	init	-	no landed constructor
+00a555c0	?	C3DAnimation2		-	note	00a4ee10=??0C3DAnimation2@@QAE@XZ
+00a555a0	?	C3DAnimationStats		-	note	00a4eb00=??0C3DAnimationStats@@QAE@XZ
+00a5b370	?	CBBBFileException	CCharString message, EFileExceptionType type	init	-	0099ae50=??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
+00a5b190	?SetLength@CCachedFile@@UAEXJ@Z	CBBBFileException	CCharString message, EFileExceptionType type	init	-	0099ae50=??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
+00a5b020	?	CBBBFileException	CCharString message, EFileExceptionType type	init	-	0099ae50=??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
+00a5afb0	?Write@CCachedFile@@UAEXPBXJPAVCASuspendableProcess@@@Z	CBBBFileException	CCharString message, EFileExceptionType type	init	-	0099ae50=??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
+00a5f800	?	CStreamingFontDataBankEntry	unsigned long, unsigned long, CStreamingFontDataBank*	-	note	00a5f110=??0CStreamingFontDataBankEntry@@QAE@JJJ@Z
+00a5fa30	?	CStreamingFontDataBank		-	note	00a5f290=??0CStreamingFontDataBank@@QAE@XZ
+00a63970	?	CFontDataBankEntry	unsigned long, unsigned long, CFontDataBank*	-	note	00a63440=??0CFontDataBankEntry@@QAE@JJJ@Z
+00a6b5b0	?	CManagedTextureData		init	-	00a69980=??0CManagedTextureData@@QAE@XZ
+00a628d0	?	CShaderBankEntry	unsigned long shaderType, unsigned long, CShaderDataBank*	init	-	00a62120=??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z
+00a7d900	?	CNavQuadTreeNode	const C2DVector&, unsigned char, unsigned char, CAFile&	-	note	00a76580=??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z 00a7a570=??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+00a8d700	?	C3DMesh2		-	note	00a89190=??0C3DMesh2@@QAE@XZ
+00a80340	?	CNavNavigableLeafNode	const C2DVector&, unsigned char, unsigned char, unsigned cha	-	note	00a772d0=??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionList@@_N@Z
+00a84f00	?	CNavSwitchableLeafNode	const C2DVector& centre, unsigned char level, unsigned char 	init	-	no landed constructor
+00a84ee0	?	CNavSwitchableLeafNode	const C2DVector&, unsigned char, unsigned char, unsigned cha	-	note	no landed constructor
+00a9a7c0	?	C3DAnimFileBoneMaskChunk		init	-	no landed constructor
+00a98d20	?	SCountBlock	void* object	init	-	no landed constructor
+00a98dc0	?	SCountBlock	void* object	init	-	no landed constructor
+00a98c80	?	SCountBlock	void* object	init	-	no landed constructor
+00a98be0	?	SCountBlock	void* object	init	-	no landed constructor
+00a987b0	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	N3DPrimitive::CVertexShaderInputAnimated		-	-	no landed constructor
+00a98760	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	N3DPrimitive::CVertexShaderInputStatic		-	-	no landed constructor
+00a90fc0	?	CVertexShaderInput		init	-	00ab3b10=??0CVertexShaderInput@@QAE@XZ
+00a91390	?	CVertexShaderInput		init	-	00ab3b10=??0CVertexShaderInput@@QAE@XZ
+00aa4170	?	C3DAnimationManager		init	-	no landed constructor
+00aa8830	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStrea	CChunkedFileRawDataChunk	const char* chunktype	init	-	no landed constructor
+00ab0b50	?	C3DAnimFileBoneMaskChunk		-	note	no landed constructor
+00ab5fa0	?	CMouseDX	CInputManagerDX&, bool	-	note	00ab5d00=??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z
+00ab9990	?	CStaticFontBank	CFontDataBank*, unsigned long	-	note	no landed constructor
+00afcc30	?PreparePrimitives@CPSCRenderSprite@NParticleEngine@@UAEXMAB	CEnginePrimitiveParticleSprite	unsigned __int64 uid,unsigned long frame, const C3DVector& w	init	note	00afe2a0=??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z
+00afcc30	?PreparePrimitives@CPSCRenderSprite@NParticleEngine@@UAEXMAB	CEnginePrimitiveParticleLine	unsigned __int64 uid,const C3DVector& start, const C3DVector	init	note	00afe220=??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z
+00b03ca0	?PreparePrimitives@CPSCRenderMesh@NParticleEngine@@UAEXMABVC	CEnginePrimitiveParticleLine	unsigned __int64 uid,const C3DVector& start, const C3DVector	init	note	00afe220=??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z
+00b03ca0	?PreparePrimitives@CPSCRenderMesh@NParticleEngine@@UAEXMABVC	CEnginePrimitiveParticleMeshGroup	unsigned long bank_index, const CMatrix3x4& world_mat, EEngi	init	note	no landed constructor
+00b0a060	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	CPSCSplineBase		init	note	no landed constructor
+00b1f200	?	CEnginePrimitiveParticleDecal	long decal_frame, const C3DVector& world_pos, const C2DVecto	init	note	00b1fe80=??0CEnginePrimitiveParticleDecal@@QAE@JABVC3DVector@@ABVC2DVector@@ABVCRGBColour@@ABVCRightHandedSet@@@Z
+00b2f6e0	?	CEngineSurfaceCompositionManager		-	note	00b2cb40=??0CEngineSurfaceCompositionManager@@QAE@XZ
+00b23770	?	CIEngineConstructorReference		-	note	no landed constructor
+00b3ab10	?	CEngineInternalAttachedPrimitiveInfo		-	-	00b3aae0=??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ
+00b36ec0	?	CEnginePrimitiveRendererSharedData		-	-	00b36ce0=??0CEnginePrimitiveRendererSharedData@@QAE@XZ
+00b5bb00	?	CEngineScreenEffectColourFilter	const CEngineInit&	-	note	00b5a1d0=??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z
+00b6e010	?RenderBackgroundPatch@CEngineWaterRenderer@@AAEXPAVCEngineW	C4DVector	const CRGBFloatColour& c	init	-	00987670=??0C4DVector@@QAE@XZ
+00b7f0f0	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@	C4DVector	const CRGBFloatColour& c	init	-	00987670=??0C4DVector@@QAE@XZ
+00b8c7c0	?	CEngineBillboardGenerator		-	-	no landed constructor
+00b8c7a0	?	CEngineBillboardGenerator		-	note	no landed constructor
+00b8c790	?	CEngineBillboardGenerator		-	-	no landed constructor
+00b84190	?	CEngineClothSimulationAnimatedMesh	const C3DMeshInfo* meshInfo, unsigned int index, CEngineInte	init	-	no landed constructor
+00b866a0	?	CEngineSubPrimitiveRenderer		-	note	no landed constructor
+00b9c6d0	?	CEnginePrimitiveManagerRepeatedStaticMeshes	CArray<CEngineScene*>&	-	note	00b99d90=??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z
+00b97a60	?	CEngineSceneGrid	unsigned long	-	note	00b93eb0=??0CEngineSceneGrid@@QAE@K@Z
+00bac970	?	CEnginePrimitiveManagerRepeatedZSprites	CArray<CEngineScene*>&	-	note	00babb50=??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bb6730	?	CEngineClothRenderer		init	-	no landed constructor
+00bba1e0	??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z	CEngineInternalPrimitiveParticleDecalGroup		init	-	no landed constructor
+00bba1e0	??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z	CEngineInternalPrimitiveParticleGroup	EEnginePrimitiveType type, unsigned long flags	init	-	no landed constructor
+00bb6520	?	CEngineParticleSimulationRenderData		init	-	00bb63a0=??0CEngineParticleSimulationRenderData@@QAE@XZ
+00bbbbc0	??1CEnginePrimitiveManagerDecal@@UAE@XZ	CEnginePrimitiveManagerDecal	CArray<CEngineScene*>& scenes	init	-	00bba480=??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bc6930	?	CEngineSubPrimitiveText	CEngineInternalPrimitiveText* parent	init	-	00bc7a50=??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+00bc7a80	?	CEngineSubPrimitiveText	CEngineInternalPrimitiveText* parent	init	-	00bc7a50=??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+00c2bd40	?	CVtable_012b44c0	void* first	init	-	00c2bc80=??0CVtable_012b44c0@@QAE@PAX@Z
+00c2bcf0	?	CVtable_012b44b8	void* first	init	-	00c2bc60=??0CVtable_012b44b8@@QAE@PAX@Z
+00c2a7a0	?SendState@CNavigatorSwitch@@QAEXE@Z	CGridCursorUpdateVisitor	unsigned char flag	init	-	00c2a620=??0CGridCursorUpdateVisitor@@QAE@E@Z
+00c36e00	?Begin@CGridCursor@@QAEXPAUCVector3@@@Z	CVtable_012b51d0	void* first	init	-	00c36d60=??0CVtable_012b51d0@@QAE@PAX@Z
+00c363e0	?PostFinish@CSequenceTrack@@QAEXPAX@Z	CVtable_012b50e4	void* first	init	-	00c362d0=??0CVtable_012b50e4@@QAE@PAX@Z
+00c6e630	??1CSalRender@@UAE@XZ	CSalRender		init	-	00c6e6a0=??0CSalRender@@QAE@XZ
+00c70a30	??_GCVtable_012bedcc@@UAEPAXI@Z	CVtable_012bedccReference		-	-	no landed constructor
+00c71400	??_GCVtable_012bede0@@UAEPAXI@Z	CVtable_012bede0Reference		-	-	no landed constructor
+00ca62d0	?	CBaseRenderer	const CLSID& RenderClass, const WCHAR* pName, IUnknown* pUnk	init	-	012169c0=??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z 012169c8=??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z 012169d3=??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+00cb7f60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cbd4f0	?	CScriptBase		init	-	no landed constructor
+00cbb120	??$__copy@PBU?$pair@_KV?$CCountedPointer@VCActiveEntityScrip	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cdb3c0	??1CCrateTeamManager@@QAE@XZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cd4530	?	CScriptDataBase		-	note	no landed constructor
+00cdd4a0	?	CSpawnedFuncBase	const CCharString& name, unsigned long id	init	note	00cdd450=??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
+00cdd6b0	?	NScript::CIsThingConscious	const CScriptThing& t	init	-	no landed constructor
+00cddba0	?	CGlobal_TeleportToHeroGuildScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cdeed0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cdf260	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00cdf080	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00cde330	?	CPersonalScriptMainScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cdd590	?	CQ_SunnyvaleMasterScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cdb960	??1?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRou	NScript::CQ_HeroSoulsArenaScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cef3b0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ce6c80	?	NScript::CHeroBoastsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ce19a0	?Alloc@CPersonalScript_GlobalThingsScript@NScript@@SIPAVCScr	NScript::CPersonalScript_GlobalThingsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ce19e0	?	CPersonalScript_GlobalThingsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ce11b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cf0560	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cf0680	?	CGameflowAssistanceScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	00877160=??0CGameflowAssistanceScript@@QAE@PAX@Z
+00cf9210	?	CLadyGreyWifeManagerScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00cf8970	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cf8a70	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cf91f0	?	NScript::CLadyGreyWifeManagerScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00cfa340	?	CQ_AmbushTradersScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	note	no landed constructor
+00cfa320	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00cfa320	?	CQ_AmbushTradersScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cf68c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cf8860	?Alloc@CQ_ArenaHoldingScriptScript@NScript@@SIPAVCScriptBase	NScript::CQ_ArenaHoldingScriptScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cf88a0	?	CQ_ArenaHoldingScriptScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cfac40	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00cfac40	?	CQ_ArenaScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00cfab10	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cfac20	?	NScript::CQ_ArenaScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00cfc950	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cfe030	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00cfce90	?	CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00cfce90	?	CEntityScriptBase	CGameScriptInterfaceBase& game, const CScriptThing& me	init	-	no landed constructor
+00cfadd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cff110	?WatchForAliveTablets@CQ_AwakeningTheOracleScript@NScript@@Q	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cf67f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00cfdf50	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d005e0	??1CQ_AwakeningTheOracleScript@NScript@@UAE@XZ	CQ_AwakeningTheOracleScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d04a60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d04ae0	?Main@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@EAEX	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d04ae0	?Main@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@EAEX	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d059e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d060b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d067a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d0c390	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d0a830	?	NScript::CIsThingAlive	const CScriptThing& t	init	-	no landed constructor
+00d0a830	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d0a7b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d0b3e0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d0b3e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d08720	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d08790	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d08b40	?	NScript::CIsThingAlive	const CScriptThing&thing	init	-	no landed constructor
+00d08f00	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d08fb0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d07dd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d072c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d07410	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d02b20	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d01590	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d035c0	?	CQ_BanditCampScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d03270	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d0ed60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d151d0	?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@NScrip	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d11930	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d11930	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d12960	?	CQ_BanditCampBossBattleScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d12c20	?	CQ_BanditCampHoldingScriptScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d12c90	?	CQ_BanditCampHoldingScriptScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d16460	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d17f20	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d169e0	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d18df0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d154a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d16dc0	?	CSpawnedFuncBounty	const CCharString& name, unsigned long id, SpawnedScriptCall	init	-	no landed constructor
+00d1b200	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d167c0	?	CScriptThingRuntime	const CScriptThingStored& other	init	-	no landed constructor
+00d19bd0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d1a740	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d17470	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d17090	?WatchForLeaderKilled@CQ_BountyHuntScript@NScript@@QAEXVCScr	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1f5c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1fa00	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1fa00	?	CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d1fce0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1fd30	?Main@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d1eae0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1eb80	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00d1e1b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1e140	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1dea0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1dff0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d1cbd0	??_GCQ_BountyHuntScript@NScript@@UAEPAXI@Z	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d1cbd0	??_GCQ_BountyHuntScript@NScript@@UAEPAXI@Z	NScript::CQ_BountyHuntScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d17290	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d243e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d242c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d253b0	?Alloc@CQ_BowerstoneTownLifeIntroScript@NScript@@SIPAVCScrip	NScript::CQ_BowerstoneTownLifeIntroScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d23dc0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d253f0	?	CQ_BowerstoneTownLifeIntroScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d22f30	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00d20a40	?WatchForOpenGates@CQ_BreakSiegeScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d23cc0	?	CQ_BreakSiegeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d27290	?	CQ_DragonBossFightScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	note	no landed constructor
+00d26a50	?JackTaunts@CQ_DragonBossFightScript@NScript@@QAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d2fb20	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d2d930	?Main@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScrip	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d2d830	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d2f640	?	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00d2f640	?	CQ_EndGameFocalSitesScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	note	no landed constructor
+00d2a8a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d293f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d29320	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d29020	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d29db0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d29160	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d29620	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d2a180	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d2a7c0	?Alloc@CQ_EndGameScript@NScript@@SIPAVCScriptBase@@PAVCScrip	NScript::CQ_EndGameScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d2a800	?	CQ_EndGameScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d20710	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d245c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d26110	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d29790	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d2d680	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d2ffb0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d34f60	?	CFireHeartPatternDef		-	note	no landed constructor
+00d328c0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d33280	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d33280	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d34440	?	CScriptThing		init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d34440	?	NScript::CQ_EndGameBossBattleScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d36860	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d3a4a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d374a0	?Init@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d38f70	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d3b010	?	CQ_FireHeartScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	note	no landed constructor
+00d3d150	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d3e2e0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00d3e2e0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d38ca0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d4dea0	?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d4a270	?Main@CCombatApprentice@CQ_GuildTrainingScript@NScript@@EAEX	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d43190	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00d43120	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d4c720	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXX	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d41d00	?Main@CSkillTarget@CQ_GuildTrainingScript@NScript@@EAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d4efe0	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d45dd0	?RunTutorials@CQ_GuildTrainingScript@NScript@@QAEXXZ	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00d445d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d51400	?	CQ_GuildTrainingDepartureScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d56750	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d58080	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d58490	?Main@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScrip	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d5a9f0	?Alloc@CQ_GuildTrainingMeleeScript@NScript@@SIPAVCScriptBase	NScript::CQ_GuildTrainingMeleeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d5aa30	?	CQ_GuildTrainingMeleeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d524a0	?Main@CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScrip	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d52e90	?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NSc	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d55d10	?Alloc@CQ_GuildTrainingPreMeleeScript@NScript@@SIPAVCScriptB	NScript::CQ_GuildTrainingPreMeleeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d51520	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d55d50	?	CQ_GuildTrainingPreMeleeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d50600	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d50650	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d50650	?	CQ_GuildTrainingScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d5ae70	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d5dbf0	?Alloc@CQ_GuildTrainingSkillScript@NScript@@SIPAVCScriptBase	NScript::CQ_GuildTrainingSkillScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d5aa80	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d5dc30	?	CQ_GuildTrainingSkillScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d5e0c0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d5dc80	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d5e070	?	CQ_GuildTrainingWillScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d50bc0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d52420	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d58410	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d5add0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d5dfd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d61c00	??_GCQ_GuildTrainingWillScript@NScript@@UAEPAXI@Z	NScript::CQ_GuildTrainingWillScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d62480	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00d647f0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00d664d0	?Alloc@CQ_GuildTrainingWoodsDepartureScript@NScript@@SIPAVCS	NScript::CQ_GuildTrainingWoodsDepartureScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d64080	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d64080	?	CScriptThing	const CScriptThing& s	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d66510	?	CQ_GuildTrainingWoodsDepartureScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d66f50	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d66f50	?	CScriptThing	const CScriptThing& s	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d67780	?	CQ_GuildTrainingWoodsMeleeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d68ee0	?	CQ_GuildTrainingWoodsWillScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d6a220	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d6a360	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d6ae30	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d6a080	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d6a480	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d6a560	?Main@CHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d6a4f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d69ee0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d6ed60	?	CQ_HangingTreeEvilScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d6ccc0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d69450	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d69450	?	CScriptThing		init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d69450	?	CQ_HangingTreeEvilScript	void* data, CGameScriptInterface* game	init	-	no landed constructor
+00d6ed40	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d6ed40	?	CScriptThing		init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d6ed40	?	CQ_HangingTreeEvilScript	void* data, CGameScriptInterface* game	init	-	no landed constructor
+00d64320	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d671f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d68e20	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d6b6a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d73280	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d705d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d706e0	?Main@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d70650	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d71a30	?Init@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d71a70	?OnPredicateFail@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScr	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d782e0	?	CQ_HangingTreeGoodScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	note	no landed constructor
+00d77690	?DoCutscene@CQ_HangingTreeGoodScript@NScript@@QAEXJ@Z	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d732f0	?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d76030	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d782c0	?	NScript::CQ_HangingTreeGoodScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00d7e0c0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d7f110	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d7ecb0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d7eed0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d7ac50	?Alloc@CQ_HeroSoulsScript@NScript@@SIPAVCScriptBase@@PAVCScr	NScript::CQ_HeroSoulsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d7ac90	?	CQ_HeroSoulsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d7b510	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d72af0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d7a9b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d7c3f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d7fbc0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d80ba0	?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PA	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d80ba0	?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PA	NScript::CQ_HeroSoulsArenaScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d80c00	??_GCQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z	NScript::CQ_HeroSoulsArenaScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	note	no landed constructor
+00d82640	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d82640	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d83350	?	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00d83350	?	CQ_HeroSoulsBriarScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	note	no landed constructor
+00d80e10	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d80e10	?	NScript::CQ_HeroSoulsBriarScript	void* data, CGameScriptInterface* game	init	-	00d80c30=??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
+00d85b40	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d85b40	?	CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d83f10	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d835a0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d886b0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d89380	?Main@CNostro@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d891f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d88f90	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d89cf0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d88260	?WatchForNostroHit@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d89d40	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d89d40	?	CQ_HeroSoulsNostroScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d8a8a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8a700	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8bcd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8bcd0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d8a770	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8a560	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8d5a0	?Alloc@CQ_HerosOldHouseScript@NScript@@SIPAVCScriptBase@@PAV	NScript::CQ_HerosOldHouseScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d8d5e0	?	CQ_HerosOldHouseScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d8fd90	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8fef0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8f040	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8f040	?	CScriptThing	const CScriptThing& s	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d82320	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d845b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d87250	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d89690	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d8aa70	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9ecf0	?SetTarget@CMC_MinionGuard@@QAEXABVCScriptThing@@@Z	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d90290	?	CCounter		init	-	00cd4490=??0CCounter@@QAE@XZ
+00d910b0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d90f40	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d973d0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d973d0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d90fa0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d92940	?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d91960	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d91e00	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d92380	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d900e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d95910	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d90050	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d99dc0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d99e10	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00d99e10	?	CQ_HobbeCaveScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00d9c610	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9bdc0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d9d4f0	?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScrip	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9daf0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9e9e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9feb0	?	NScript::CQ_MinionCampScript::CBriarRose	CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&	-	note	no landed constructor
+00d9f6c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9f6c0	?	CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00d9f270	?	CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00d97360	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScr	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9d8f0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScr	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d916c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00d9da40	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da2860	?CheckBriarHit@CQ_MinionCampScript@NScript@@QAEXVCScriptThin	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da0ef0	?Main@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00da0160	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da2f90	?	CQ_MinionCampScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00da2f70	?	NScript::CQ_MinionCampScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00da4c90	?OnInterrupted@CBalverineFightingGuard@CQ_MinionClifftopChas	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da7d30	?Main@CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScrip	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00da4350	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da4350	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da91a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00da4b10	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00da4740	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da4540	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da45c0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00da4590	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00daab70	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00daed30	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dac390	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00daf080	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00daf080	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00daeeb0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dadf80	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00daadd0	?Init@CQ_NewOakValeIntroScript@NScript@@UAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00da29b0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionCampScript@NSc	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da00e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00da8430	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00db0950	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00db09e0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db2b10	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db2b10	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00db1e80	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00db1f00	?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EA	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db5330	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db5330	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00db6c60	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db7e10	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db3f00	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00db3fa0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00dbb310	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db80c0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db86b0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db97a0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00dbcd60	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00db8290	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dbefc0	?	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00dbefc0	?	CQ_NewOakValeIntroScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	note	no landed constructor
+00dbefa0	?	NScript::CQ_NewOakValeIntroScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00dbfea0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dbf1e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dbf9e0	?WatchForWhistling@CQ_OakValeBanditRaidScript@NScript@@QAEXX	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dbf9e0	?WatchForWhistling@CQ_OakValeBanditRaidScript@NScript@@QAEXX	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00db8630	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dc1770	?	NScript::CIsThingConscious	const CScriptThing& t	init	-	no landed constructor
+00dc24e0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dc08c0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00dc4600	?Main@CCeremonialEffect@CQ_OpeningGraveyardSecretPassageScri	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dca6d0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00dc4b70	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dc7490	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00dc4d70	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00dc3ea0	??_GCSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageS	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton	CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataB	init	-	no landed constructor
+00dc5f80	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00dcc000	??_GCQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@	NScript::CQ_OpeningGraveyardSecretPassageScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	00dc2570=??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dcfa10	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcedf0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcedf0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcdf60	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dce230	?Main@CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@EAE	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00dce230	?Main@CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@EAE	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcded0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcf4c0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00dcf000	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcf700	?	CScriptThing		-	note	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcd1c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcd1d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcf6e0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcfa60	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcc770	?Main@CQ_OrchardFarmRaidScript@NScript@@UAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dca660	?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecr	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dc0280	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dc8810	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dcf8a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dd5860	?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@NScri	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dd2340	?	CQ_OrchardFarmRaidEvilScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dd26c0	?	CQ_OrchardFarmRaidGoodScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dd1f40	?	CQ_OrchardFarmRaidScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	note	no landed constructor
+00dd8850	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dd6950	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dd6a60	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00dd4a50	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dd4ad0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00dd4ad0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00dd5a60	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ddacb0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ddad00	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ddad00	?	CQ_PrisonEscapeRescueMotherScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ddb720	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ddd430	?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ddc490	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dddc30	?Alloc@CQ_PrisonRaceScript@NScript@@SIPAVCScriptBase@@PAVCSc	NScript::CQ_PrisonRaceScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ddad60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ddcf50	?MakeRacerComment@CQ_PrisonRaceScript@NScript@@QAE_NABVCScri	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ddad90	?	CQ_PrisonRaceScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dddc70	?	CQ_PrisonRaceScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dddce0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dddce0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dddcd0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dddcd0	?	CQ_PrisonWardenGameScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dde230	?WardenKeyMiniGame@CQ_PrisonWardenGameScript@NScript@@QAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dd9410	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ddc8e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ddeff0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de0290	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de02f0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de02f0	?	CQ_PrisonWardenGameScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dec790	?Alloc@CQ_RansomVictimChiefsHouseScript@NScript@@SIPAVCScrip	NScript::CQ_RansomVictimChiefsHouseScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dec7d0	?	CQ_RansomVictimChiefsHouseScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00de3ce0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00de1e20	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de9690	?Main@CRansomHelper@CQ_RansomVictimScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00de9690	?Main@CRansomHelper@CQ_RansomVictimScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00de1db0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de1cc0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de8370	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00de1c50	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de1b60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de6c20	?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00de6c20	?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00de20c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00deb280	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00deb280	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00de1f70	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dea3f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00de25d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de2610	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00de19f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de4cb0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00debcb0	?	CQ_RansomVictimScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00de81b0	?CheckVictimHit@CQ_RansomVictimScript@NScript@@QAEXVCScriptT	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00debc90	?	NScript::CQ_RansomVictimScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00dee250	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dee2e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	note	no landed constructor
+00dee2e0	?	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00def760	?Main@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEX	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00defb10	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de8300	?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@N	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00de4590	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dec6c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00def330	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df0b70	?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df10d0	?	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00df10d0	?	CQ_SecretPassageScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	note	no landed constructor
+00df10b0	?	NScript::CQ_SecretPassageScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00df1830	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00df1830	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df1830	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00df2310	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df2380	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00df22a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df2a40	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df2ab0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00df4070	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00df40c0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00df40c0	?	CQ_SummoningTheShipScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00df48f0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00df5c00	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df4130	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df4210	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df4210	?	CQ_TentacleKrakenBossFightScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00df5c60	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df5c60	?	CQ_TentacleKrakenBossFightScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00dfa020	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00df6010	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df7980	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00dfb1b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dfe0f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00dfe0f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00dfd600	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dfa450	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dfc920	?WatchForRegionTransitions@CQ_TraderConflictGoodScript@NScri	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dfcc10	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@Q	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dfaeb0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00df3660	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df4b60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00df9b00	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00dfc210	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e03810	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e04970	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e047d0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e02e50	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e03d30	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e07640	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e04b50	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e055b0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e04ae0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e035e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e0af60	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e0a820	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e06440	?WatchForMissionRules@CQ_TraderEscortScript@NScript@@QAEXXZ	CScriptThing		-	note	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e04f10	?WatchForPickpocketing@CQ_TraderEscortScript@NScript@@QAEXVC	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e0afb0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e0afb0	?	NScript::CQ_TraderEscortScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e0d210	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e0daa0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e0dbb0	?LookAfterHealth@CQ_UndeadRisingScript@NScript@@QAEXVCScript	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e0f8a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e0e9f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e0e820	?Init@CQ_WaspBossScript@NScript@@UAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e0ea40	?Main@CQ_WaspBossScript@NScript@@UAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e05280	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e0e6b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1ed50	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?A	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1ed50	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?A	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1ed50	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?A	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1edf0	?GetParentScript@CAttackingBandit@CQR_EscortTraderScript@NSc	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1edf0	?GetParentScript@CAttackingBandit@CQR_EscortTraderScript@NSc	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1edf0	?GetParentScript@CAttackingBandit@CQR_EscortTraderScript@NSc	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1f3e0	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXX	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1ee30	?Main@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXX	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1ee30	?Main@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXX	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1ee30	?Main@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXX	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1ee00	?OnPredicateFail@CAttackingBandit@CQR_EscortTraderScript@NSc	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1ee00	?OnPredicateFail@CAttackingBandit@CQR_EscortTraderScript@NSc	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1ee00	?OnPredicateFail@CAttackingBandit@CQR_EscortTraderScript@NSc	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1ee10	??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1ee10	??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1ee10	??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1e960	?Main@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXX	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1e7a0	?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1e7a0	?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1e7a0	?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1e840	?GetParentScript@CTraderToEscort@CQR_EscortTraderScript@NScr	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1e840	?GetParentScript@CTraderToEscort@CQR_EscortTraderScript@NScr	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1e840	?GetParentScript@CTraderToEscort@CQR_EscortTraderScript@NScr	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1f7e0	?Init@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1e860	??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1e860	??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1e860	??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e10e60	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e10bf0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e11670	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e12580	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e13310	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e137b0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e13bf0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e13bf0	?	CQ_WaspBossScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e17840	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e16e00	?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScrip	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00e16e00	?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScrip	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e17320	?Main@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScrip	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00e17320	?Main@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScrip	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e158f0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00e183b0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e13ee0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e13ee0	?	CQ_WhiteBalverineKnotholeGladeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e18410	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e18410	?	CQ_WhiteBalverineKnotholeGladeScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e19d80	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00e1a770	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e18480	?Init@CQ_WhiteBalverineWWScript@NScript@@UAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1a7d0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1a7d0	?	CQ_WhiteBalverineWWScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e1da40	?	CQ_WizardBattleScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e1c4d0	?WatchForLeaving@CQ_WizardBattleScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1da20	?	NScript::CQ_WizardBattleScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00e1e850	?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScr	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e1e850	?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScr	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e1e850	?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScr	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e12280	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e18330	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e194e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1c070	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e1f730	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e259b0	?	CQR_EscortTrader_ManagerScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e20600	?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e20600	?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e20600	?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e24c30	?Alloc@CQR_EscortTraderScript@NScript@@SIPAVCScriptBase@@PAV	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e24c30	?Alloc@CQR_EscortTraderScript@NScript@@SIPAVCScriptBase@@PAV	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e24c30	?Alloc@CQR_EscortTraderScript@NScript@@SIPAVCScriptBase@@PAV	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e24c80	??1CQR_EscortTraderScript@NScript@@UAE@XZ	NScript::CIsThingAlive	const CScriptThing& thing	init	note	no landed constructor
+00e24c80	??1CQR_EscortTraderScript@NScript@@UAE@XZ	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00e24c80	??1CQR_EscortTraderScript@NScript@@UAE@XZ	CScriptThing		-	note	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e24c60	??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e24c60	??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e24c60	??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e26bd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e26e30	?	NScript::CIsThingAlive	const CScriptThing& t	init	-	no landed constructor
+00e26e30	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e277e0	?Alloc@CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScr	NScript::CQS_GuardianSisterInfo2_SisterInBanditCampScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e27820	?	CQS_GuardianSisterInfo2_SisterInBanditCampScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e25f70	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e26780	?Alloc@CQS_GuardianSisterInfoScript@NScript@@SIPAVCScriptBas	NScript::CQS_GuardianSisterInfoScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e25f40	?	CQS_GuardianSisterInfoScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e267c0	?	CQS_GuardianSisterInfoScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e27e90	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e28ca0	?Alloc@CQS_GuardianTrophyDealerInfoScript@NScript@@SIPAVCScr	NScript::CQS_GuardianTrophyDealerInfoScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e27e60	?	CQS_GuardianTrophyDealerInfoScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e28ce0	?	CQS_GuardianTrophyDealerInfoScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e292c0	?Main@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@EAE	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e299d0	?	CQS_MeetSisterScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e29f50	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2a0f0	?	CScriptThing	const CScriptThing& o	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2bfa0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2ff00	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2ff00	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2bd80	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2c100	?Main@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e2ec30	?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThin	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e25ea0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e26d60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e27dc0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e29220	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2a280	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e2ea10	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e386e0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e32310	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e32310	?	CV_AmbushScamScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e322f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e322f0	?	NScript::CV_AmbushScamScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e33e00	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e33c90	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e33ea0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e37680	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e36750	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e331f0	?WatchForOwnerKilled@CV_ArcheryCompetitionScript@NScript@@QA	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e38f80	?	CSpawnedFuncPhase3	const CCharString& name, unsigned long id, SpawnedScriptCall	init	-	no landed constructor
+00e37e40	?Main@CM_AssassinTrigger@CV_AssassinAttacksScript@NScript@@E	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e37e40	?Main@CM_AssassinTrigger@CV_AssassinAttacksScript@NScript@@E	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e398a0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e398a0	?	CV_AssassinAttacksScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEX	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEX	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e39880	?	CV_AssassinAttacksScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e3af30	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e3eb10	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e3eb10	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e3bb70	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e3bb70	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e3b060	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e39100	?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScrip	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e37450	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e38ce0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e3b850	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e477f0	?	CV_BanditCampPathScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00e477d0	?	NScript::CV_BanditCampPathScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00e4aa00	?Main@CBanditLeader@CV_BanditTollScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e48eb0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e49020	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e4b5b0	?Main@CTollBandit@CV_BanditTollScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e4b5b0	?Main@CTollBandit@CV_BanditTollScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e4e0e0	?SetUpBanditToll@CTollBandit@CV_BanditTollScript@NScript@@AA	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e4f550	?Alloc@CV_BanditTollScript@NScript@@SIPAVCScriptBase@@PAVCSc	NScript::CV_BanditTollScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e4e800	?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e4e800	?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e4f590	?	CV_BanditTollScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e44ea0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e44ea0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e40420	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e40e80	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e40e80	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e46a50	?	CV_BordelloScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00e46a30	?	NScript::CV_BordelloScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00e47720	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e4b2e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e54d60	?	CConversation		-	note	00f336f0=??0CConversation@@QAE@XZ
+00e542b0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e542b0	?	CV_BeardyBaldyScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e53f60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e50910	?WatchForQuestCardConditions@CV_BeardyBaldyScript@NScript@@Q	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e54290	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e54290	?	NScript::CV_BeardyBaldyScript	void* data, CGameScriptInterface* game	init	-	00e4f5b0=??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e5b3b0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e5b3b0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e58d40	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e58d40	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e5d0b0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e5de80	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e5fd40	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e5fd40	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e5e350	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e5ebd0	?	CScriptThing	const CScriptThing& __that	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e5e5a0	?	CScriptThing	const CScriptThing& __that	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e5e5a0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e57aa0	?	CTimer		init	note	00cd4450=??0CTimer@@QAE@XZ
+00e57aa0	?	CV_BookCollectingScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	note	no landed constructor
+00e541b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e547e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e5d030	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e5f110	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e621f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e62780	?	CV_BodyGuardScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	note	no landed constructor
+00e62760	?	NScript::CV_BodyGuardScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	00e5d140=??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e6aac0	?Init@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e6bc50	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e6b900	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e6ad20	?WatchForAcolyteDeath@CV_ChapelOfEvilScript@NScript@@QAEXVCS	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e6a0b0	?WatchForInsideChapel@CV_ChapelOfEvilScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e6a0b0	?WatchForInsideChapel@CV_ChapelOfEvilScript@NScript@@QAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e6b750	?WatchForRegionEntry@CV_ChapelOfEvilScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e6e280	?	NScript::CV_ChapelOfEvilScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e64fb0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e64fb0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e64df0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e63730	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e63890	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e63890	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e68eb0	?	CV_ChickenKickingScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00e68e90	?	NScript::CV_ChickenKickingScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	00e62830=??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e6fc40	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e64130	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e6b350	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e70bc0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e71f10	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e740c0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e74d70	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e72630	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e75590	?Alloc@CV_DemonDoorsScript@NScript@@SIPAVCScriptBase@@PAVCSc	NScript::CV_DemonDoorsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e755d0	?	CV_DemonDoorsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e766a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e799f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e799f0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00e76540	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e78630	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00e776f0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00e7b2e0	?	CV_ExposeMayorScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00e76e90	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e7b2c0	?	NScript::CV_ExposeMayorScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00e7bb30	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e7bd60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e7c8e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e7e0b0	?Alloc@CV_FishermanScript@NScript@@SIPAVCScriptBase@@PAVCScr	NScript::CV_FishermanScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e7c010	?NPCAttitudeProcess@CV_FishermanScript@NScript@@QAEXVCScript	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e7e0f0	?	CV_FishermanScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e7f1f0	?	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	CV_FishingCompetitionScript&, CScriptDataBase*, const CScrip	-	note	no landed constructor
+00e74cd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e775f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e7c7c0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e7ee70	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e81d10	?Initialize@CFishCompOrganiser@@QAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e81f10	?	CV_FishingCompetitionScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e839f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e84b80	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e84b80	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e8b020	?Main@CRingFighter@CV_FisticuffsClubScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e8a2b0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e8a2b0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e836f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e87030	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e83d50	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e83d50	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e8b750	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e8b750	?	CV_FisticuffsClubScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e8b730	?	NScript::CV_FisticuffsClubScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00e8bef0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e8dfa0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e8ef80	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e83cd0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e8d1f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e95e80	?Main@CHHUndead@CV_HauntedHouseScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e906f0	?Alloc@CV_GhostGrannyNecklaceScript@NScript@@SIPAVCScriptBas	NScript::CV_GhostGrannyNecklaceScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e90730	?	CV_GhostGrannyNecklaceScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e909a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e90be0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e92940	?	NScript::CV_GuildMasterScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e95770	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e96dd0	?Alloc@CV_HauntedHouseScript@NScript@@SIPAVCScriptBase@@PAVC	NScript::CV_HauntedHouseScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	00e93d50=??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e93eb0	?Main@CV_HauntedHouseScript@NScript@@UAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e93e60	?OnPersist@CV_HauntedHouseScript@NScript@@UAEXAAVCPersistCon	NScript::CV_HauntedHouseScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	00e93d50=??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e96e10	??_GCV_HauntedHouseScript@NScript@@UAEPAXI@Z	NScript::CV_HauntedHouseScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	00e93d50=??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e98640	?Alloc@CV_HeroDollsScript@NScript@@SIPAVCScriptBase@@PAVCScr	NScript::CV_HeroDollsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e98610	?	CV_HeroDollsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e98680	?	CV_HeroDollsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e9c300	?	NScript::CV_HeroDuelScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e98fb0	?CleanUpHeroDuel@CV_HeroDuelScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e9c340	?	CV_HeroDuelScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e93080	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e93120	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e93cf0	?Alloc@CV_HiddenBootyScript@NScript@@SIPAVCScriptBase@@PAVCS	NScript::CV_HiddenBootyScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e93d30	?	CV_HiddenBootyScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00e9dac0	?Init@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EA	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e9e420	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e9e420	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00e9fb40	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00e9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScrip	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e90b40	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e93b70	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e96090	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e98570	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e9a1f0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00e9e040	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea4de0	?MakeRandomComment@CLostTraderTrader@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea0090	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ea2c60	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea2080	?ControlMainBalverines@CV_KnotholeGladeGatesScript@NScript@@	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea1720	?DoInitialBalverineAttack@CV_KnotholeGladeGatesScript@NScrip	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea2cc0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea2cc0	?	CV_KnotholeGladeGatesScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ea59e0	?Main@CLostTraderBrother@CV_LostTraderScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ea36b0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ea36b0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ea76c0	?	CV_LostTraderScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ea80a0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00eaee80	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eaef30	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eae790	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eac5b0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eacf00	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eabb30	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eae670	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eadbb0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eae700	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eaafe0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eae820	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea8f40	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ea8c20	?MagicRuneProcess@CV_MurderTwistScript@NScript@@QAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ea7610	?SuspendableProcess@?$CSpawnedFunc1@VCV_LostTraderScript@NSc	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea1010	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea5890	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ea8000	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ead970	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb1ec0	?AttackHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NS	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb6200	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScr	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb62b0	??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@U	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00eb9980	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eb8900	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eb7b00	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ebcc10	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb6bd0	?Init@CV_MayorsInvitationScript@NScript@@UAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ebcc70	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ebcc70	?	CV_MayorsInvitationScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eb5500	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb3e40	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb3f40	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eb2070	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb2140	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eb6ab0	?	CV_MurderTwistFinalScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	note	no landed constructor
+00eb0700	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00eb6a90	?	NScript::CV_MurderTwistFinalScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00ebcf70	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ebee30	?Alloc@CV_OracleScript@NScript@@SIPAVCScriptBase@@PAVCScript	NScript::CV_OracleScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ebee70	?	CV_OracleScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ebfd10	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eb6480	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eb9820	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ebed00	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ec0ba0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec11b0	?Alloc@CV_ParanoidWhispersScript@NScript@@SIPAVCScriptBase@@	NScript::CV_ParanoidWhispersScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ec11f0	?	CV_ParanoidWhispersScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ec17c0	?	CV_PicnicAreaAfterWaspBossScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ec29f0	?HighDetailPopulationSim@CV_RandomPopulationSimScript@NScrip	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ec1840	?	CV_RandomPopulationSimScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ec3c00	?	CV_RandomPopulationSimScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ec5360	?Alloc@CV_RockTrollFirstEncounterScript@NScript@@SIPAVCScrip	NScript::CV_RockTrollFirstEncounterScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ec53a0	?	CV_RockTrollFirstEncounterScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ecb0e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec8300	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec9d30	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ecd530	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec5da0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ec5de0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec5c90	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ecd9e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec68a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ecbd50	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ecbdf0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ecbdf0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ecca30	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eccad0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec80c0	?Init@CWitch@CV_SickChildScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ece7f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ecf7f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ecf7f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ec52f0	?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncoun	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ec1110	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ec16e0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ec2970	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ec48d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ecd710	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed0e30	?	NScript::CV_SickChildScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ed17d0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ed17d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed3370	?Main@CSingingStone@CV_SingingStonesScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed39f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ed39f0	?	CV_SingingStonesScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ed39d0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ed39d0	?	CV_SingingStonesScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ed4a40	?Alloc@CV_StatueMasterScript@NScript@@SIPAVCScriptBase@@PAVC	NScript::CV_StatueMasterScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ed4a80	?	CV_StatueMasterScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ed5f50	?Main@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ed7640	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ed7640	?	CV_SwordInTheStoneScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ed4b10	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed5830	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed7620	?	NScript::CV_SwordInTheStoneScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00ed8120	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed8680	?Main@CTB_Bard@CV_TalentlessBardScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	note	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed8680	?Main@CTB_Bard@CV_TalentlessBardScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	note	no landed constructor
+00edad10	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00edad10	?	CV_TalentlessBardScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00ed94d0	?WatchForResetWanderCentre@CV_TalentlessBardScript@NScript@@	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00edacf0	?	NScript::CV_TalentlessBardScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00edc720	?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXX	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00edeb40	?Alloc@CV_TempleOfLightScript@NScript@@SIPAVCScriptBase@@PAV	NScript::CV_TempleOfLightScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00edc980	?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVC	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00edbd80	?WatchForInsideTemple@CV_TempleOfLightScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00edeb80	?	CV_TempleOfLightScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ed9960	?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed29d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed49a0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed5450	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ed8320	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00edcfb0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ee8c30	?	CCS_OakValeRevisitedScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00ee8c10	?	NScript::CCS_OakValeRevisitedScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00eee980	?	CEmptyScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eea7c0	?Main@CExpression_DigScript@NScript@@UAEXXZ	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00ee95c0	?Main@CExpression_FishScript@NScript@@UAEXXZ	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eea020	?Main@CExpression_FollowScript@NScript@@UAEXXZ	CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eeb7b0	?Main@CExpression_PicklockScript@NScript@@UAEXXZ	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eeaef0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eebdf0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eea460	?Main@CExpression_WaitScript@NScript@@UAEXXZ	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UA	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eec890	?Main@CGlobal_OpenChestScript@NScript@@UAEXXZ	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eedc20	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eedc20	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eed8b0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eee6d0	?Alloc@CPersonalScript_alextestScript@NScript@@SIPAVCScriptB	NScript::CPersonalScript_alextestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eee710	?	CPersonalScript_alextestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eefa00	?	CTestNewNav1Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eefb60	?	CTestNewNav2Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eefcc0	?	CTestNewNav3Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eefe20	?	CTestNewNav4Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eeff80	?	CTestNewNav5Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eef540	?Alloc@CTestQuestCard1Script@NScript@@SIPAVCScriptBase@@PAVC	NScript::CTestQuestCard1Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eef580	?	CTestQuestCard1Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eef710	?	CTestQuestCard2Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eef8a0	?	CTestQuestCard3Script	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eeee80	?	CTestTheInventoryScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ee4dd0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ee4dd0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ee57b0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ee57b0	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ee6c50	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ee6c50	?	CV_TourGuideScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ee6850	?MoveToNextWaypoint@CV_TourGuideScript@NScript@@QAEXABVCScri	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ee6c30	?	NScript::CV_TourGuideScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00ee36a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ee2490	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ee0c50	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ee3fc0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ee06b0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ee0a20	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ee40f0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00ee40f0	?	CV_TravellingHeroesScript	CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitV	init	-	no landed constructor
+00ee2a80	?DoConversation@CV_TravellingHeroesScript@NScript@@QAEXJ@Z	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ee40d0	?	NScript::CV_TravellingHeroesScript	CScriptDataBase*, CGameScriptInterfaceBase&	-	note	no landed constructor
+00ee76f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00eed260	?	CalextestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ee1d20	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ee5680	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ee7650	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eedb50	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efe700	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00efe8d0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eff040	?	CBenTestScriptsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efb0f0	?	CDanyalTestScriptsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efbe20	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00efc170	?	CGuildSealTriggerTestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efc4a0	?	CHeroTurningDebuggerScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efb8c0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00efbbb0	?	CHitSwitchTestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efdc40	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00efcc50	?	CCounter		init	-	00cd4490=??0CCounter@@QAE@XZ
+00efcc50	?	NScript::CIsThingConscious	const CScriptThing& t	init	-	no landed constructor
+00efe380	?Alloc@CMarkTestScriptsScript@NScript@@SIPAVCScriptBase@@PAV	NScript::CMarkTestScriptsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efe3c0	?	CMarkTestScriptsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efc8a0	?	CPersonalScript_AardvarkScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efc910	?	CPersonalScript_AardvarkScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ef71e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef3200	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef7be0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef80a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef54a0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef5670	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef12f0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef84d0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00ef5cb0	?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ef4320	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef7600	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef2290	?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXX	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef4b40	?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXX	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00ef3840	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef1e10	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef25e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef49a0	?Init@CVillager@CPersonalScript_EmptyScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ef8d30	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef1690	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00ef9130	?Alloc@CPersonalScript_EmptyScript@NScript@@SIPAVCScriptBase	NScript::CPersonalScript_EmptyScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ef9170	?	CPersonalScript_EmptyScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efb360	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00efb650	?	CProximityPodiumTestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00effd10	?	CShowTargetedThingHealthScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00eff4d0	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00eff7b0	?	CTonyTestScriptsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efaf70	?	Cbandit_level_cutsceneScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00efa400	?	Cguy_scriptScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ef9f20	?	Cjoss_test_scriptsScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00ef8cc0	?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptySc	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00ef5180	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efa320	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efae90	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efb570	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efbad0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efc090	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efdba0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00efef60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00eff6d0	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f017a0	?	CCS_PlayCutsceneScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00f000e0	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00f000e0	?	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00f00c90	?	CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00f00c90	?	CBaseClass		-	-	0099a2d0=??0CBaseClass@@QAE@XZ
+00f00c90	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f01330	?Alloc@COracleMinigameTestScript@NScript@@SIPAVCScriptBase@@	NScript::COracleMinigameTestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00f01370	?	COracleMinigameTestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00f063b0	?Main@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00f09640	?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEX	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f0a960	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f0d630	?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ	NScript::CQ_AmbushTradersScript::TeleportData		-	-	no landed constructor
+00f0d630	?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f0d630	?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ	NScript::CIsThingAlive	const CScriptThing& thing	init	-	no landed constructor
+00f083a0	?Init@CAT_Phase1Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f09420	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f09530	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f0c140	?	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f08590	?WatchForEnemyDeath@CQ_AmbushTradersScript@NScript@@QAEXVCSc	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f08590	?WatchForEnemyDeath@CQ_AmbushTradersScript@NScript@@QAEXVCSc	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f061e0	?WatchForHeroAttackOnBandit@CQ_AmbushTradersScript@NScript@@	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f0a470	?WatchForQuestSuccess@CQ_AmbushTradersScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f0fb70	?	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00f01c50	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00f024a0	?	CQ_CinemaTestScript	CScriptDataBase* data, CGameScriptInterfaceBase& game	init	-	no landed constructor
+00f06370	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f01260	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f01e30	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f09c20	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f14250	?GetMasterData@?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NS	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00f1b220	?	NScript::CIsThingConscious	const CScriptThing& thing	init	-	no landed constructor
+00f1ec70	?AnimateCrowd@CQ_ArenaScript@NScript@@QAEXXZ	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f1cce0	?CrowdChecker@CQ_ArenaScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f1cce0	?CrowdChecker@CQ_ArenaScript@NScript@@QAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00f1eed0	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	CScriptThing		-	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f1eed0	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00f1cc60	?	CScriptThing	const CScriptThing& other	init	-	004abe90=??0CScriptThing@@QAE@ABV0@@Z 006e7b40=??0CScriptThing@@QAE@XZ
+00f25b40	?	CArenaRoundDef		-	note	no landed constructor
+00f25f50	?	CArenaWaveDef	const CArenaWaveDef& other	init	-	00f25c60=??0CArenaWaveDef@@QAE@ABV0@@Z
+00f29dc0	?	CCutsceneDef		-	note	00f29d00=??0CCutsceneDef@@QAE@XZ
+00f29da0	?	CCutsceneDef		-	note	00f29d00=??0CCutsceneDef@@QAE@XZ
+00f26df0	?	CHeroSoulsRoundDef		-	note	no landed constructor
+00f26f40	?	CHeroSoulsWaveDef		-	note	no landed constructor
+00f29c50	?	CRegionScriptDef		-	-	no landed constructor
+00f29530	?	CScriptDef		-	-	00f28f90=??0CScriptDef@@QAE@XZ
+00f2d6e0	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	CScriptDef		-	-	00f28f90=??0CScriptDef@@QAE@XZ
+00f2a250	?	CScriptDef		-	-	00f28f90=??0CScriptDef@@QAE@XZ
+00f21880	?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00f22d80	?Main@CWhisperAlly@CQ_ArenaScript@NScript@@EAEXXZ	CTimer		init	-	00cd4450=??0CTimer@@QAE@XZ
+00f25b00	?	CArenaRoundDef	const CArenaRoundDef& other	init	-	no landed constructor
+00f26db0	?	CHeroSoulsRoundDef	const CHeroSoulsRoundDef& other	init	-	no landed constructor
+00f26f00	?	CHeroSoulsWaveDef	const CHeroSoulsWaveDef& other	init	-	no landed constructor
+00f28bd0	?	CHeroSoulsWaveDef	const CHeroSoulsWaveDef& other	init	-	no landed constructor
+00f281e0	?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCAren	CArenaWaveDef	const CArenaWaveDef& x	init	-	00f25c60=??0CArenaWaveDef@@QAE@ABV0@@Z
+00f34fb0	?	CArenaRoundDef	const CArenaRoundDef& other	init	-	no landed constructor
+00f357b0	?	CHeroSoulsRoundDef	const CHeroSoulsRoundDef& other	init	-	no landed constructor

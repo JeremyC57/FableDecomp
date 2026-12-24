@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp b/rebuild/src/compiled/00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp
+index 420588f..bb25264 100644
+--- a/rebuild/src/compiled/00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp
++++ b/rebuild/src/compiled/00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp
+@@ -13,10 +13,12 @@
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740980, GetType 0x00740970.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CMODEBASE_CTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CAnimFilterOfGroup.h"
+ namespace NCreatureMode {
+@@ -25,6 +27,7 @@ public:
+     CModeForcePushed(CThing& thing);
+     virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740980
+     virtual unsigned long GetType() const;                               // 0x00740970
++    virtual void AnimUpdate(CAnimateThing& animation);                   // slot 2, 0x008D6E80
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x1c
+ };

@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/a3/CVectorMapunsignedlongC3DDummyObject_Insert_00a349b0.cpp
++++ b/rebuild/src/compiled/00/a3/CVectorMapunsignedlongC3DDummyObject_Insert_00a349b0.cpp
+@@ -1,5 +1,5 @@
+ // CVectorMap<unsigned long,C3DDummyObject>::Insert(const pair<unsigned long, C3DDummyObject>& x) -- append a (key, dummy object) entry to the mesh-stats dummy-object map and mark it dirty (unsorted)
+-// Leaf: ?Insert@?$CVectorMap@
++// Leaf: ?Insert@?$CVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QAEXABU?$pair@KVC3DDummyObject@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A349B0, 82 bytes (+ int3 padding), thiscall `ret 4`.
+ // Identity: Ego_r.pdb `?Insert@?$CVectorMap@KVC3DDummyObject@@...`; an unreferenced COMDAT copy (its callers inline it). The catalog's
+ //   "Vector_PushBack_56bytes" is descriptive. Callee: vector::_M_insert_overflow(pos, x, const __false_type&, fill_len,
+@@ -18,6 +18,9 @@
+ };
+ 
+ namespace std {
++template <class _Tp> class allocator;
++}
++namespace std {
+ 
+ struct __false_type { __false_type() { } };
+ 
+@@ -29,13 +32,13 @@
+ 
+ template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+ 
+-template <class T> class vector {
++template <class T, class _Al = allocator<T> > class vector {
+ public:
+     T* _M_start;                                       // +0x00
+     T* _M_finish;                                      // +0x04
+     T* _M_end_of_storage;                              // +0x08
+-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x00A33E80
+-    void push_back(const T& x)
++    protected: void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x00A33E80
++    public: void push_back(const T& x)
+     {
+         if (_M_finish != _M_end_of_storage) {
+             _Construct(_M_finish, x);
+@@ -63,4 +66,4 @@
+     }
+ };
+ 
+-template void CVectorMap<unsigned long, C3DDummyObject, CKeyPairCompareLess<unsigned long, C3DDummyObject> >::Insert(const std::pair<unsigned long, C3DDummyObject>& x);
+\ No newline at end of file
++template void CVectorMap<unsigned long, C3DDummyObject, CKeyPairCompareLess<unsigned long, C3DDummyObject> >::Insert(const std::pair<unsigned long, C3DDummyObject>& x);

@@ -6,6 +6,7 @@
 #define FABLE_RETAIL_STLP_DECAL_HEAP
 #include "stlport/fable_containers.h"
 #include "engine/CVectorMap.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #include "engine/CCountedPointer.h"
 class CRegionConnectionNode;
 typedef std::pair<long, CCountedPointer<CRegionConnectionNode> > SElement;

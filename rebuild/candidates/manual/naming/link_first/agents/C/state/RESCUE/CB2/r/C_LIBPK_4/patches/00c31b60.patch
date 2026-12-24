@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp
+index 8fdaff5..190f2bb 100644
+--- a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp
++++ b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp
+@@ -1,12 +1,11 @@
+-// Leaf: ?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z
+-// Name: ForwardWithConstant_00c31b60 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardWithConstant) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z was a shared catalog label, also
+-//   defined at 0x00C31B70, 0x00C31B80. Callers resolve through the alias table: they keep their spelling (?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAM@Z; ?TransferInt@CArchive@X_00c3b970@@QAE_NAAJ@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): map proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWid is given to 4 addresses (at most one is right) and no binder proves it here: cheaper edit unless evidence turns up. Evidence seen: pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | class token CMainGameComponent on ?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z.
+-//   The class token CMainGameComponent is a pre-existing stand-in, kept because renaming it would move other symbols.
+-extern void __stdcall bil_helper(void* p, int n);
+-class CMainGameComponent { public: void ForwardWithConstant_00c31b60(void* a); };
+-void CMainGameComponent::ForwardWithConstant_00c31b60(void* a){ bil_helper(a, 4); }
+\ No newline at end of file
++// PKSerialiseCParser::TransferLong(long* value) -- libpk's serialise parser: transfer one value of 4 bytes
++// Leaf: ?TransferLong@PKSerialiseCParser@@QAE_NPAJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C31B60, 15 bytes, `ret 4`.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): SSampleHeader::Serialise 0x00C3B850 sends the two loop points through it and SDriverRecord::Serialise 0x00C3B970 the loop count and the frequency divisor, all of type long or int.
++//   The sister of the landed TransferSize 0x00C31B50, which has the same body.
++// Callee: Transfer 0x00C31B30.
++#include "libpk/PKSerialiseCParser.h"
++bool PKSerialiseCParser::TransferLong(long* value)
++{
++    return Transfer(value, 4);
++}

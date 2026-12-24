@@ -7,6 +7,7 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #include "stlport/fable_map.h"
+#pragma optimize("s", on)   // size-optimized def unit, as the deleting destructor 0x0045A117 shows (`pop ecx` after the free)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
 enum EWorldMapNameGraphic;
@@ -22,6 +23,7 @@ class CUILocaleGraphicsDef : public CParentDefClassBase { public:   // vtable 0x
     long               m_4c;                       // +0x4c
     long               m_50;                       // +0x50
     CUILocaleGraphicsDef();
+    virtual ~CUILocaleGraphicsDef();                       // 0x0045A133
 };
 
 CUILocaleGraphicsDef::CUILocaleGraphicsDef()

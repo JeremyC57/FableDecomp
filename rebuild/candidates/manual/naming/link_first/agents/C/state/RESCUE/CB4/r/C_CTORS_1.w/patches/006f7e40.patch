@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/6f/CCreatureActionScreamerDrainOutOf_scalardeletingdestructor_006f7e40.cpp
++++ b/rebuild/src/compiled/00/6f/CCreatureActionScreamerDrainOutOf_scalardeletingdestructor_006f7e40.cpp
+@@ -1,17 +1,5 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCreatureAction_ScreamerDrainOutOf { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor(CCreatureAction_ScreamerDrainOutOf* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_ScreamerDrainOutOf::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012620C4: run ~CCombatActionBase 0x0062E900, then free the object when flag bit 0 is set
++// Leaf: ??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
++// Name: written by the compiler; FableWin.pdb 0x023F17F0 (one PDB).
++// TU: VC7.1 writes it beside the class table, in the unit of 0x008B9150, included below with no code of its own (Option S).
++#include "../src/compiled/00/8b/CCreatureActionScreamerDrainOutOf_CCreatureActionScreamerDrainOutOf_008b9150.cpp"

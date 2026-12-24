@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp b/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp
+index d8ea33e..b58fb34 100644
+--- a/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp
++++ b/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp
+@@ -1,13 +1,12 @@
++// NParticleEngine::CDecal::Delete() -- the virtual that gives the decal back: `delete this`, that is the destructor 0x00AF7C10 and then the class's operator delete 0x00AF8AD0
++// Leaf: ?Delete@CDecal@NParticleEngine@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF7CA0.
++#define FABLE_RETAIL_CDECAL_NO_CONTAINERS
++#include "engine/CDecal.h"
+ 
+-#include "engine/CDecal.h"  // retyped onto the PDB layout; byte parity re-verified
+-void __fastcall CDecal_Dtor(CDecal* decal);
+-void __fastcall CDecal_OpDelete(CDecal* decal);
+-
+-void __fastcall CDecal_Delete(CDecal* decal)
++namespace NParticleEngine {
++void CDecal::Delete()
+ {
+-    if (decal)
+-    {
+-        CDecal_Dtor(decal);
+-        CDecal_OpDelete(decal);
+-    }
+-}
+\ No newline at end of file
++    delete this;
++}
++}

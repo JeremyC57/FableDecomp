@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayCombatAnimation_scalardeletingdestructor_009050a0.cpp b/rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayCombatAnimation_scalardeletingdestructor_009050a0.cpp
+index 48366fa..713cc09 100644
+--- a/rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayCombatAnimation_scalardeletingdestructor_009050a0.cpp
++++ b/rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayCombatAnimation_scalardeletingdestructor_009050a0.cpp
+@@ -1,13 +1,7 @@
+-#pragma optimize("t", on)
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-extern void __fastcall CActionPlayCombatAnimation_Destruct(void* action);
+-void* __fastcall CActionPlayCombatAnimation_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CCharString*)(static_cast<unsigned char*>(action) + 16))->~CCharString();
+-    CActionPlayCombatAnimation_Destruct(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// NTCScriptedControl::CActionPlayCombatAnimation::`scalar deleting destructor'(unsigned int flags)
++// Leaf: ??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009050A0, length 40 bytes, slot 0 of the class table 0x0128D728.
++// Callees: ~CCharString @ 0x0099EAE0 (Animation at +0x10), ~CBaseClassNonCopyable @ 0x0099A300, operator delete @ 0x00BFE9BC. The destructor
++// is compiler generated in Ego_r.pdb and FableWin.pdb. The compiler emits this function with the class table, so the row includes the unit
++// of the constructor 0x00903590.
++#include "../src/compiled/00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp"

@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_AnimUpdate_008d6f20.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_AnimUpdate_008d6f20.cpp
+index 8cfbcbf..0cc0c36 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_AnimUpdate_008d6f20.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_AnimUpdate_008d6f20.cpp
+@@ -68,8 +68,8 @@ class CAnimateThing { public:                     // starts with CCompleteAnimat
+ };
+ 
+ class CThingCreatureBase { public:
+-    CAnimationEntry* GetAnimFromName(const CCharString& name, long flags);                    // 0x00662A00
+-    CAnimationEntry* GetAnimFromName(const CCharString& name, const CAnimFilterBase* filter); // 0x00662B10
++    const CAnimationEntry& GetAnimFromName(const CCharString& name, long flags) const;        // 0x00662A00
++    const CAnimationEntry& GetAnimFromName(const CCharString& name, const CAnimFilterBase& filter, long flags) const; // 0x00662B10
+ };
+ 
+ struct CModeBase {
+@@ -91,14 +91,14 @@ struct CModeRockTrollVulnerable : CModeBase {
+ void CModeRockTrollVulnerable::AnimUpdate(CAnimateThing& anim)
+ {
+     if (anim.m_animsFirst == anim.m_animsLast || anim.Finished) {
+-        CAnimationEntry* entry;
++        const CAnimationEntry* entry;
+         {
+             CCharString name("VULNERABLE_LOOP");
+-            entry = PCreature->GetAnimFromName(name, 0L);
++            entry = &PCreature->GetAnimFromName(name, 0L);
+         }
+         CThing* thing = (CThing*)ParentThing;
+         anim.SetMainAnim(CAnimInit(0x15, 0, entry->BankIndex, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*thing), 0);
+     }
+ }
+ 
+-}
+\ No newline at end of file
++}

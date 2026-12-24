@@ -1,0 +1,300 @@
+== NUISystem::CMenuEntry base ['NUISystem::CClickable']
+  table 0124662c +0 157 slots; base has 150
+   1 0053d4b0 over ?Update@CMenuEntry@NUISystem@@UAEXM@Z[FR]
+  43 0053d190 over ?Initialise@CMenuEntry@NUISystem@@UAEXXZ[FR]
+  48 0053d3b0 over ?ChangeState@CMenuEntry@NUISystem@@UAEXK@Z[FR]
+  59 0053d150 over ?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z[FR]
+  60 0053d170 over ?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z[FR]
+  64 0053d120 over ?RemoveChild@CMenuEntry@NUISystem@@UAEXK@Z[FR]
+  66 0053e180 over ?AddAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+  67 0053e210 over ?AddActionOnSelected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+  68 0053e330 over ?AddActionOnBack@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+  69 0053e450 over ?AddPreAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+  92 0053e0c0 over ?MakeUnavailable@CMenuEntry@NUISystem@@UAEXXZ[FR]
+  93 0053d000 over ?MakeUnavailableDynamically@CMenuEntry@NUISystem@@UAEXXZ[FR]
+  94 0053d060 over ?MakeAvailable@CMenuEntry@NUISystem@@UAEXXZ[FR]
+  95 0053d0c0 over ?MakeAvailableDynamically@CMenuEntry@NUISystem@@UAEXXZ[FR]
+ 109 0053d6c0 over ?OnObserverRemove@CMenuEntry@NUISystem@@MAEXXZ[FR]
+ 132 0053e8a0 over ?IsClickable@CMenuEntry@NUISystem@@UBE_NXZ[F]
+ 143 0053d540 over ?OnHovered@CMenuEntry@NUISystem@@MAEXXZ[FR]
+ 144 0053d970 over ?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ[FR]
+ 146 0053d130 over ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ[FR]
+ 147 0053d600 over ?OnLeftUnclicked@CMenuEntry@NUISystem@@UAEXXZ[FR]
+ 148 0053d660 over ?OnRightClicked@CMenuEntry@NUISystem@@UAEXXZ[FR]
+ 149 0053d140 over ?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ[FR]
+ 150 0053dcd0 NEW ?AddThingActionParam@CMenuEntry@NUISystem@@UAEXJ@Z[FR]
+ 151 0053dd50 NEW ?AddUIActionParam@CMenuEntry@NUISystem@@UAEXPAVCActionParam@2@@Z[FR]
+ 152 0053e2a0 NEW ?AddActionOnUnselected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 153 0053e3c0 NEW ?AddActionOnVisible@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 154 0053e8b0 NEW ?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ[FR]
+ 155 0053d720 NEW ?GoForward@CMenuEntry@NUISystem@@MAEXXZ[FR]
+ 156 0053ddd0 NEW ?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ[FR]
+  table 012465fc +24 1 slots; base has 1
+  table 01246604 +4 8 slots; base has 8
+   1 0053d200 over ?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CFrontEndButton base ['NUISystem::CClickable']
+  table 01249554 +0 151 slots; base has 150
+  43 0054db50 over ?Initialise@CFrontEndButton@NUISystem@@UAEXXZ[FR]
+  66 0054e1e0 over ?AddAction@CFrontEndButton@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 109 0054de70 over ?OnObserverRemove@CFrontEndButton@NUISystem@@MAEXXZ[FR]
+ 143 0054dc30 over ?OnHovered@CFrontEndButton@NUISystem@@MAEXXZ[FR]
+ 144 0054dcc0 over ?OnUnhovered@CFrontEndButton@NUISystem@@MAEXXZ[FR]
+ 146 0054dd50 over ?OnLeftClicked@CFrontEndButton@NUISystem@@MAEXXZ[FR]
+ 147 0054ddb0 over ?OnLeftUnclicked@CFrontEndButton@NUISystem@@MAEXXZ[FR]
+ 148 0054de10 over ?OnRightClicked@CFrontEndButton@NUISystem@@MAEXXZ[FR]
+ 149 0054db40 over ?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ[FR]
+ 150 0054e230 NEW ?AddActionOnDelete@CFrontEndButton@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+  table 01249528 +24 1 slots; base has 1
+  table 01249530 +4 8 slots; base has 8
+   1 0054dbc0 over ?ProcessEvent@CFrontEndButton@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CDraggableInto base ['NUISystem::CHoverable']
+  table 0124b2d4 +0 146 slots; base has 146
+  43 00558d80 over ?Initialise@CDraggableInto@NUISystem@@UAEXXZ[FR]
+  66 00558f40 over ?AddAction@CDraggableInto@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 131 00558de0 over NOPDB ?ExecuteActions@CDraggableInto@@QAEXPAU?$CRetailList@UCCountedActionPointer@@@@@Z
+  table 0124b2a8 +24 1 slots; base has 1
+  table 0124b2b0 +4 8 slots; base has 8
+   1 00558d90 over ?ProcessEvent@CDraggableInto@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CMouseCursor base ['NUISystem::CSprite']
+  table 0124c22c +0 152 slots; base has 149
+   1 0055c580 over ?Update@CMouseCursor@NUISystem@@UAEXM@Z[FR]
+  16 0055c5d0 over ?GetPosition@CMouseCursor@NUISystem@@UBE?AVC2DVector@@XZ[FR]
+  23 0055c600 over NOPDB ?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ
+  43 0055c560 over ?Initialise@CMouseCursor@NUISystem@@UAEXXZ[FR]
+ 149 0055c810 NEW ?TurnToHand@CMouseCursor@NUISystem@@UAEXXZ[FR]
+ 150 0055c860 NEW ?TurnToClosedHand@CMouseCursor@NUISystem@@UAEXXZ[FR]
+ 151 0055c5b0 NEW ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ[FR]
+  table 0124c200 +24 1 slots; base has 1
+  table 0124c208 +4 8 slots; base has 8
+   1 0055c6f0 over ?ProcessEvent@CMouseCursor@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CText base ['NUISystem::CChangingStateComponent']
+  table 01249ccc +0 151 slots; base has 142
+   1 0054eca0 over ?Update@CText@NUISystem@@UAEXM@Z[FR]
+   2 0054ef00 over ?Draw@CText@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z[FR]
+  23 0054ff30 over NOPDB ?GetSize@CText@@QAEXPAUOut@@@Z
+  43 0054ec90 over ?Initialise@CText@NUISystem@@UAEXXZ[FR]
+  88 0054ecb0 over NOPDB ?CanScroll@CText@NUISystem@@QAEM_NABVC2DBoxF@@@Z  CanScroll
+  92 0054ff70 over NOPDB ?vfunc_92@CClass_0054ff70@@UAEXXZ
+  93 0054ff80 over NOPDB ?vfunc_93@CClass_0054ff80@@UAEXXZ
+  94 0054ff90 over ?MakeAvailable@CText@NUISystem@@UAEXXZ[F]
+  95 0054ffa0 over ?MakeAvailableDynamically@CText@NUISystem@@UAEXXZ[FR]
+ 111 0054ff50 over ?GetDynamicSize@CText@NUISystem@@UBE?AVC2DVector@@XZ[FR]
+ 142 0054ff10 NEW ?GetValue@CText@NUISystem@@UAEABVCWideString@@XZ[F]
+ 143 0054fbc0 NEW ?SetValue@CText@NUISystem@@UAEXKABVCWideString@@_N@Z[FR]
+ 144 0054f410 NEW ?SetValue@CText@NUISystem@@UAEXABVCWideString@@_N1@Z[FR]
+ 145 0054f370 NEW ?SetValue@CText@NUISystem@@UAEXABVCCharString@@_N1@Z[FR]
+ 146 0054ff20 NEW ?GetFont@CText@NUISystem@@UAEAAV?$CCountedPointer@VCFontBank@@@@XZ[FR]
+ 147 0054ffb0 NEW ?SetTextWindow@CText@NUISystem@@UAEXAAVC2DBoxF@@@Z[FR]
+ 148 0054ffe0 NEW ?GetTextWindow@CText@NUISystem@@UAEAAVC2DBoxF@@XZ[FR]
+ 149 0054fb10 NEW ?ForceWidth@CText@NUISystem@@UAEXM@Z[FR]
+ 150 0054fff0 NEW ?GetAlignment@CText@NUISystem@@UBE?AW4ETextAlignement@2@XZ[FR]
+  table 01249c9c +24 1 slots; base has 1
+  table 01249ca4 +4 8 slots; base has 8
+== NUISystem::CIconText base ['NUISystem::CChangingStateComponent']
+  table 012470cc +0 152 slots; base has 142
+   1 005419d0 over ?Update@CIconText@NUISystem@@UAEXM@Z[FR]
+   2 00542a30 over ?Draw@CIconText@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z[FR]
+  23 00543a40 over NOPDB ?GetSize@CIconText@@QAEXPAUOut@@@Z
+  43 005419c0 over ?Initialise@CIconText@NUISystem@@UAEXXZ[FR]
+  48 005419e0 over ?ChangeState@CIconText@NUISystem@@UAEXK@Z[FR]
+  88 005419f0 over ?CanScroll@CIconText@NUISystem@@UAEM_NAAVC2DBoxF@@@Z[FR]
+  92 00543a80 over ?MakeUnavailable@CIconText@NUISystem@@UAEXXZ[FR]
+  93 00543a90 over NOPDB ?vfunc_93@CClass_00543a90@@UAEXXZ
+  94 00543aa0 over ?MakeAvailable@CIconText@NUISystem@@UAEXXZ[F]
+  95 00543ab0 over ?MakeAvailableDynamically@CIconText@NUISystem@@UAEXXZ[FR]
+ 111 00543a60 over ?GetDynamicSize@CIconText@NUISystem@@UBE?AVC2DVector@@XZ[F]
+ 142 00543ac0 NEW ?GetValue@CIconText@NUISystem@@UAEABVCWideString@@XZ[FR]
+ 143 00542140 NEW NOPDB ?SetValue@CIconText@NUISystem@@QAEXK@Z
+ 144 00541f20 NEW ?SetValue@CIconText@NUISystem@@UAEXABVCWideString@@@Z[FR]
+ 145 00541e60 NEW ?SetValue@CIconText@NUISystem@@UAEXABVCCharString@@@Z[FR]
+ 146 00543ad0 NEW ?GetFont@CIconText@NUISystem@@UAEAAV?$CCountedPointer@VCFontBank@@@@XZ[FR]
+ 147 00543ae0 NEW ?SetTextWindow@CIconText@NUISystem@@UAEXAAVC2DBoxF@@@Z[FR]
+ 148 00542730 NEW ?ClearIcons@CIconText@NUISystem@@UAEXXZ[FR]
+ 149 00542780 NEW ?AddIcon@CIconText@NUISystem@@UAEXJJW4EIconFlags@2@@Z[FR]
+ 150 005430f0 NEW ?InitIcons@CIconText@NUISystem@@UAEXXZ[FR]
+ 151 00543b10 NEW ?GetAlignment@CIconText@NUISystem@@UBE?AW4ETextAlignement@2@XZ[F]
+  table 012470a0 +24 1 slots; base has 1
+  table 012470a8 +4 8 slots; base has 8
+== NUISystem::CMovie base ['NUISystem::CChangingStateComponent']
+  table 0124881c +0 144 slots; base has 142
+   1 00547e40 over ?Update@CMovie@NUISystem@@UAEXM@Z[FR]
+   2 00547f60 over ?Draw@CMovie@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z[FR]
+  23 00547be0 over ?GetSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ[FR]
+  43 00547bd0 over ?Initialise@CMovie@NUISystem@@UAEXXZ[FR]
+  48 00547c90 over ?ChangeState@CMovie@NUISystem@@UAEXK@Z[FR]
+ 111 005484f0 over ?GetDynamicSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ[F]
+ 142 00548510 NEW ?SetMovie@CMovie@NUISystem@@UAEXAAVCWideString@@@Z[FR]
+ 143 00548520 NEW ?IsPlaying@CMovie@NUISystem@@UAE_NXZ[FR]
+  table 012487ec +24 1 slots; base has 1
+  table 012487f4 +4 8 slots; base has 8
+== NUISystem::CKeyRedefiner base ['NUISystem::CClickable']
+  table 0124adbc +0 151 slots; base has 150
+  43 00558770 over ?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ[FR]
+  48 00557c10 over ?ChangeState@CKeyRedefiner@NUISystem@@UAEXK@Z[FR]
+ 143 00557860 over ?OnHovered@CKeyRedefiner@NUISystem@@MAEXXZ[FR]
+ 144 00557880 over ?OnUnhovered@CKeyRedefiner@NUISystem@@MAEXXZ[FR]
+ 146 00557850 over ?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ[FR]
+ 147 00557af0 over ?OnLeftUnclicked@CKeyRedefiner@NUISystem@@MAEXXZ[FR]
+ 150 005586a0 NEW ?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z[FR]
+  table 0124ad90 +24 1 slots; base has 1
+  table 0124ad98 +4 8 slots; base has 8
+   1 00557eb0 over ?ProcessEvent@CKeyRedefiner@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CDynamicList base ['NUISystem::CChangingStateComponent']
+  table 01246e44 +0 150 slots; base has 142
+   1 00541020 over ?Update@CDynamicList@NUISystem@@UAEXM@Z[FR]
+  43 00540df0 over ?Initialise@CDynamicList@NUISystem@@UAEXXZ[FR]
+  48 00540e20 over ?ChangeState@CDynamicList@NUISystem@@UAEXK@Z[FR]
+  64 00541120 over ?RemoveChild@CDynamicList@NUISystem@@UAEXK@Z[FR]
+ 142 005416b0 NEW ?ResetPositions@CDynamicList@NUISystem@@UAEXXZ[FR]
+ 143 00540e30 NEW ?GetSelectedIndex@CDynamicList@NUISystem@@UAEKXZ[FR]
+ 144 00540f50 NEW ?SetSelectionIndex@CDynamicList@NUISystem@@UAEXK@Z[FR]
+ 145 00540e50 NEW ?ScrollSelectionUp@CDynamicList@NUISystem@@UAEXXZ[FR]
+ 146 00540ec0 NEW ?ScrollSelectionDown@CDynamicList@NUISystem@@UAEXXZ[FR]
+ 147 005414a0 NEW NOPDB ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+ 148 00541230 NEW ?DeleteChild@CDynamicList@NUISystem@@UAEXK@Z[FR]
+ 149 00540e40 NEW ?GetScrollingChildren@CDynamicList@NUISystem@@UAEAAV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@XZ[FR]
+  table 01246e18 +24 1 slots; base has 1
+  table 01246e20 +4 8 slots; base has 8
+   1 00540e10 over ?ProcessEvent@CDynamicList@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CParticleEffect base ['NUISystem::CChangingStateComponent']
+  table 0124735c +0 142 slots; base has 142
+   1 00543ed0 over ?Update@CParticleEffect@NUISystem@@UAEXM@Z[FR]
+   2 00543ee0 over ?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z[FR]
+  43 00543d30 over ?Initialise@CParticleEffect@NUISystem@@UAEXXZ[FR]
+  48 00543df0 over ?ChangeState@CParticleEffect@NUISystem@@UAEXK@Z[FR]
+  table 01247330 +24 1 slots; base has 1
+  table 01247338 +4 8 slots; base has 8
+== NUISystem::CScrollingComponent base ['NUISystem::CChangingStateComponent']
+  table 012482cc +0 142 slots; base has 142
+   1 00546fc0 over ?Update@CScrollingComponent@NUISystem@@UAEXM@Z[FR]
+  34 00547050 over ?UpdatePosition@CScrollingComponent@NUISystem@@UAEXM@Z[FR]
+  43 00547160 over NOPDB ?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ  Initialise
+  48 00547010 over ?ChangeState@CScrollingComponent@NUISystem@@UAEXK@Z[FR]
+  table 012482a0 +24 1 slots; base has 1
+  table 012482a8 +4 8 slots; base has 8
+== NUISystem::CScrollableList base ['NUISystem::CChangingStateComponent']
+  table 0124a72c +0 142 slots; base has 142
+   1 00555220 over ?Update@CScrollableList@NUISystem@@UAEXM@Z[FR]
+  43 00555eb0 over ?Initialise@CScrollableList@NUISystem@@UAEXXZ[FR]
+ 140 00556200 over ?OnActivate@CScrollableList@NUISystem@@UAEXXZ[FR]
+ 141 005562a0 over ?OnDeactivate@CScrollableList@NUISystem@@UAEXXZ[FR]
+  table 0124a700 +24 1 slots; base has 1
+  table 0124a708 +4 8 slots; base has 8
+   1 00555cf0 over ?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CScrollBar base ['NUISystem::CDraggable']
+  table 0124b7e4 +0 160 slots; base has 154
+   1 00559600 over ?Update@CScrollBar@NUISystem@@UAEXM@Z[FR]
+  43 005595f0 over ?Initialise@CScrollBar@NUISystem@@UAEXXZ[FR]
+  76 005598f0 over ?AddActionOnDraggedUp@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+  77 00559980 over ?AddActionOnDraggedDown@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 146 005596d0 over ?OnLeftClicked@CScrollBar@NUISystem@@UAEXXZ[FR]
+ 154 00559650 NEW ?SetDeltaForActionUp@CScrollBar@NUISystem@@UAEXAAVC2DVector@@@Z[FR]
+ 155 00559670 NEW ?SetDeltaForActionDown@CScrollBar@NUISystem@@UAEXAAVC2DVector@@@Z[FR]
+ 156 00559690 NEW ?SetAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z[FR]
+ 157 005596a0 NEW ?SetAmountActionsDown@CScrollBar@NUISystem@@UAEXK@Z[FR]
+ 158 005596b0 NEW ?SetMaxAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z[FR]
+ 159 005596c0 NEW ?SetMaxAmountActionsDown@CScrollBar@NUISystem@@UAEXK@Z[FR]
+  table 0124b7b4 +24 1 slots; base has 1
+  table 0124b7bc +4 8 slots; base has 8
+   1 00559a90 over ?ProcessEvent@CScrollBar@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CDraggable base ['NUISystem::CClickable']
+  table 0124ba94 +0 154 slots; base has 150
+   1 0055a3e0 over ?Update@CDraggable@NUISystem@@UAEXM@Z[FR]
+  31 0055a630 over ?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z[FR]
+  43 0055a3d0 over ?Initialise@CDraggable@NUISystem@@UAEXXZ[FR]
+  74 0055aa80 over ?AddActionOnDropped@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+  75 0055ab10 over ?AddActionOnDroppedNowhere@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 132 0055a370 over ?IsClickable@CDraggable@NUISystem@@UBE_NXZ[F]
+ 143 0055a5b0 over ?OnHovered@CDraggable@NUISystem@@MAEXXZ[FR]
+ 144 0055a740 over ?OnUnhovered@CDraggable@NUISystem@@MAEXXZ[FR]
+ 146 0055a5d0 over ?OnLeftClicked@CDraggable@NUISystem@@UAEXXZ[FR]
+ 147 0055a660 over ?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ[FR]
+ 150 0055a330 NEW ?IsDragged@CDraggable@NUISystem@@UAE_NXZ[FR]
+ 151 0055a340 NEW ?SetPositionBeforeDrag@CDraggable@NUISystem@@UAEXAAVC2DVector@@@Z[FR]
+ 152 0055a360 NEW ?SetSnapBackIfDroppedNowhere@CDraggable@NUISystem@@UAEX_N@Z[FR]
+ 153 0055a7c0 NEW ?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ[FR]
+  table 0124ba68 +24 1 slots; base has 1
+  table 0124ba70 +4 8 slots; base has 8
+   1 0055a510 over ?ProcessEvent@CDraggable@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CZoomingComponent base ['NUISystem::CChangingStateComponent']
+  table 01247dc4 +0 147 slots; base has 142
+   1 00546a50 over ?Update@CZoomingComponent@NUISystem@@UAEXM@Z[FR]
+  43 00546690 over NOPDB ?Initialise@CZoomingComponent@@QAEXXZ
+  48 005469e0 over ?ChangeState@CZoomingComponent@NUISystem@@UAEXK@Z[FR]
+ 142 005466b0 NEW NOPDB ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+ 143 00546b80 NEW ?SetMinZoom@CZoomingComponent@NUISystem@@UAEXAAVC2DVector@@@Z[FR]
+ 144 00546ba0 NEW ?SetMaxZoom@CZoomingComponent@NUISystem@@UAEXAAVC2DVector@@@Z[FR]
+ 145 00546bc0 NEW ?SetZoomCenter@CZoomingComponent@NUISystem@@UAEXAAVC2DVector@@@Z[FR]
+ 146 00546be0 NEW ?GetZoomCenter@CZoomingComponent@NUISystem@@UAE?AVC2DVector@@XZ[FR]
+  table 01247d98 +24 1 slots; base has 1
+  table 01247da0 +4 8 slots; base has 8
+   1 005467f0 over ?ProcessEvent@CZoomingComponent@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CTable base ['NUISystem::CChangingStateComponent']
+  table 0124a224 +0 145 slots; base has 142
+   1 00550c50 over ?Update@CTable@NUISystem@@UAEXM@Z[FR]
+   2 00550dc0 over ?Draw@CTable@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z[FR]
+  43 00550c60 over ?Initialise@CTable@NUISystem@@UAEXXZ[FR]
+ 142 00551ea0 NEW ?ConstructSpritesToDraw@CTable@NUISystem@@MAEXXZ[FR]
+ 143 005518e0 NEW ?ConstructHorizontalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVector@@KK@Z[FR]
+ 144 00551bc0 NEW ?ConstructVerticalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVector@@KK@Z[FR]
+  table 0124a1f4 +24 1 slots; base has 1
+  table 0124a1fc +4 8 slots; base has 8
+== NUISystem::CSpellContainer base ['NUISystem::CChangingStateComponent']
+  table 0124786c +0 149 slots; base has 142
+  43 00545e60 over ?Initialise@CSpellContainer@NUISystem@@UAEXXZ[FR]
+  64 00545610 over ?RemoveChild@CSpellContainer@NUISystem@@UAEXK@Z[FR]
+ 142 00545f00 NEW NOPDB ?AddChildDynamically@CSpellContainer@NUISystem@@  ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAUCCountedComponentPointer@2@K@Z
+ 143 005458a0 NEW ?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z[FR]
+ 144 00545b10 NEW ?UnAssignSpell@CSpellContainer@NUISystem@@UAEXK@Z[FR]
+ 145 00546060 NEW ?SetEmptySlotDef@CSpellContainer@NUISystem@@UAEXK@Z[FR]
+ 146 00545670 NEW ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ[FR]
+ 147 00545df0 NEW ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z[FR]
+ 148 00546070 NEW ?GetBaseSpells@CSpellContainer@NUISystem@@UAEAAV?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@XZ[F]
+  table 01247840 +24 1 slots; base has 1
+  table 01247848 +4 8 slots; base has 8
+== NUISystem::CTextContainer base ['NUISystem::CChangingStateComponent']
+  table 01248064 +0 142 slots; base has 142
+  43 00546d90 over ?Initialise@CTextContainer@NUISystem@@UAEXXZ[FR]
+  59 00546c90 over NOPDB ?AddChild@CTextContainer  ?AddChild@CTextContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@2@@Z
+  table 01248034 +24 1 slots; base has 1
+  table 0124803c +4 8 slots; base has 8
+== NUISystem::CSwappingStateComponent base ['NUISystem::CChangingStateComponent']
+  table 012485ac +0 143 slots; base has 142
+   1 00547380 over ?Update@CSwappingStateComponent@NUISystem@@UAEXM@Z[FR]
+  43 00547360 over NOPDB ?Initialise@CSwappingStateComponent@@QAEXXZ
+ 142 00547970 NEW ?IsRandomSwap@CSwappingStateComponent@NUISystem@@UBE_NXZ[FR]
+  table 0124857c +24 1 slots; base has 1
+  table 01248584 +4 8 slots; base has 8
+== NUISystem::CListArrow base ['NUISystem::CSprite']
+  table 01248f94 +0 151 slots; base has 149
+   1 0054c2a0 over ?Update@CListArrow@NUISystem@@UAEXM@Z[FR]
+  43 0054c250 over NOPDB ?ChangeCameraAngle@@YIXPAUCListArrow@@@Z
+  48 0054c270 over ?ChangeState@CListArrow@NUISystem@@UAEXK@Z[FR]
+ 149 0054c320 NEW ?SetMinToDraw@CListArrow@NUISystem@@UAEXJ@Z[FR]
+ 150 0054c330 NEW ?SetMaxToDraw@CListArrow@NUISystem@@UAEXJ@Z[FR]
+  table 01248f64 +24 1 slots; base has 1
+  table 01248f6c +4 8 slots; base has 8
+== NUISystem::CFrontEndScreen base ['NUISystem::CChangingStateComponent']
+  table 012497e4 +0 143 slots; base has 142
+  43 0054e4b0 over ?Initialise@CFrontEndScreen@NUISystem@@UAEXXZ[FR]
+  71 0054e4f0 over ?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 142 0054e550 NEW ?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ[FR]
+  table 012497b4 +24 1 slots; base has 1
+  table 012497bc +4 8 slots; base has 8
+   1 0054e280 over ?ProcessEvent@CFrontEndScreen@NUISystem@@UAEXW4EEvent@2@@Z[FR]
+== NUISystem::CScrollBarOutside base ['NUISystem::CClickable']
+  table 0124b54c +0 153 slots; base has 150
+  43 005590a0 over ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ[FR]
+ 146 005590c0 over ?OnLeftClicked@CScrollBarOutside@NUISystem@@UAEXXZ[FR]
+ 150 00559400 NEW ?AddActionOnLeftClickedAbove@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 151 00559490 NEW ?AddActionOnLeftClickedUnder@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z[FR]
+ 152 005590b0 NEW ?SetScrollBar@CScrollBarOutside@NUISystem@@UAEXPAVCComponent@2@@Z[FR]
+  table 0124b520 +24 1 slots; base has 1
+  table 0124b528 +4 8 slots; base has 8
+== NUISystem::CComponentContainer base ['NUISystem::CChangingStateComponent']
+  table 01247af4 +0 144 slots; base has 142
+  43 005461d0 over ?Initialise@CComponentContainer@NUISystem@@UAEXXZ[FR]
+ 142 00546140 NEW ?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@VCCharString@@J@Z[FR]
+ 143 00546320 NEW ?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z[FR]
+  table 01247ac4 +24 1 slots; base has 1
+  table 01247acc +4 8 slots; base has 8

@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHVillager_Main_00d37530.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHVillager_Main_00d37530.cpp
+@@ -1,7 +1,6 @@
+ // Leaf: ?Main@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+ // Flags:
+ // NScript::CQ_FireHeartScript::CFH_Villager::Main() -- a Fire Heart prisoner villager: leave at once if the hero already hit his group; otherwise take scripted control and, until the mission succeeds or his group is hit, mark his group when the hero hits him (plain hit, or a special ability other than 14), make his "_COMMENT_NEW" remark when the quest asks for it, and answer a talk with a paused "_ON_TALK" movie; when his group was hit run to the escape marker and fade out there (or vanish when he did not get within 16 units)
+-// Leaf: ?Main@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00D37530, 1783 bytes (+ int3 padding), plain `ret`; entity-script vtable slot 1 (Main).
+ // Callees: CBaseIntelligentPointer ctor 0x0099A380 / dtor 0x0099A430, CBaseClass dtor 0x0099A2E0, scripted-thing handle IsValid
+@@ -53,7 +52,7 @@
+ #include "engine/C3DVector.h"
+ #include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+-    
++
+ #define FABLE_SLOT_FIRST 1
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+@@ -80,17 +79,15 @@
+     bool IsValid() const;                                 // 0x00CD23B9
+     void Release();                                     // 0x00CD2770
+ };
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ struct CMovieStorage { void* Words[4]; };              // raw frame storage of one movie handle (0x10 bytes)
+ inline void* operator new(unsigned int, void* where) { return where; }   // placement form: the handle is destroyed by hand
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+ FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+ {
+-    reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
++#pragma inline_depth(0)   // retail calls ~CCountedPointer 0x006E7AB0 here instead of expanding it
++    movie.PImp.CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
++#pragma inline_depth()
+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+ }
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -243,4 +240,4 @@
+         }
+     }
+     Game->RemoveThing(Me, false, true);
+-}
+\ No newline at end of file
++}

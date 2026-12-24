@@ -1,5 +1,5 @@
 // std::vector<CHeroMarriageInfo>::reserve(unsigned int) -- grow the marriage vector's storage to n records when the capacity is smaller
-// Leaf: ?reserve@?$vector@VCHeroMarriageInfo@@@std@@QAEXI@Z
+// Leaf: ?reserve@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005806DF, 123 bytes, `ret 4` (thiscall: n).
 // Callees: vector::_M_allocate_and_copy(n, first, last) @ 0x0057F8A7, the end-of-storage allocator's
 // allocate(n, 0) @ 0x0057EFF0 (landed CRetailAllocator_24), free @ 0x00BFEA14 (the inline `_M_clear` deallocate).
@@ -41,7 +41,7 @@ struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
     _Value _M_data;
 };
 
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef _Tp* pointer;
     _Tp*                                                _M_start;             // +0x00
@@ -49,7 +49,10 @@ public:
     _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> >       _M_end_of_storage;    // +0x08
     size_t size() const { return size_t(_M_finish - _M_start); }
     size_t capacity() const { return size_t(_M_end_of_storage._M_data - _M_start); }
-    pointer _M_allocate_and_copy(size_t __n, const _Tp* __first, const _Tp* __last);   // 0x0057F8A7
+protected:
+    template <class _ForwardIterator>
+    pointer _M_allocate_and_copy(size_t __n, _ForwardIterator __first, _ForwardIterator __last);   // 0x0057F8A7
+public:
     FABLE_FORCEINLINE void _M_clear() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
     FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e)
     {
@@ -60,8 +63,8 @@ public:
     void reserve(size_t __n);
 };
 
-template <class _Tp>
-void vector<_Tp>::reserve(size_t __n)
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::reserve(size_t __n)
 {
     if (capacity() < __n) {
         const size_t __old_size = size();

@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionFinishWillForceSpell_CCreatureActionFinishWillForceSpell_008bb320.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionFinishWillForceSpell_CCreatureActionFinishWillForceSpell_008bb320.cpp
+@@ -41,11 +41,11 @@
+ };
+ class CCreatureAction_FinishWillForceSpell : public CCombatActionBase { public:   // vtable 0x0127B87C
+     virtual void v00();
+-    CCreatureAction_FinishWillForceSpell(CThingCreatureBase* owner, long level);
++    CCreatureAction_FinishWillForceSpell(CThingCreatureBase& owner, long level);
+ };
+ 
+-CCreatureAction_FinishWillForceSpell::CCreatureAction_FinishWillForceSpell(CThingCreatureBase* owner, long level)
+-    : CCombatActionBase(*owner, 145, owner->GetCombatSoundPair("FORCE_PUSH"))
++CCreatureAction_FinishWillForceSpell::CCreatureAction_FinishWillForceSpell(CThingCreatureBase& owner, long level)
++    : CCombatActionBase(owner, 145, owner.GetCombatSoundPair("FORCE_PUSH"))
+ {
+     switch (level) {
+     case 0:

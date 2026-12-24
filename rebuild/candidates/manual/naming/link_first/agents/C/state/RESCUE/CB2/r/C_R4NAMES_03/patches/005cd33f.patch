@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryStats_OnCreate_005cd33f.cpp b/rebuild/src/compiled/00/5c/CTCInventoryStats_OnCreate_005cd33f.cpp
+index 536b771..01e6be8 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryStats_OnCreate_005cd33f.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryStats_OnCreate_005cd33f.cpp
+@@ -133,15 +133,16 @@ class CPlayerGui { public:
+ };
+ class CTCHeroExperience;
+ class CTCHeroStats;
+-// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Stats@@UAEXXZ, MEMBER)
+-namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
+-struct CTCInventoryBase_Stats {                 // retail 0x130 bytes
++namespace NInventory {
++class CTCInventoryBase { public:                 // retail 0x130 bytes
+     virtual void OnCreate();                    // slot 4
+     CThing* ParentThing;                        // +0x04
+     unsigned char _pad08[0x130 - 0x08];
++protected:
+     void SetPDef(long globalDefIndex);          // 0x005BDB4D
+ };
+-class CTCInventoryStats : public CTCInventoryBase_Stats, public NHeroInformationScreens::CBase {
++}
++class CTCInventoryStats : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+ public:
+     unsigned char      CreaturesKilled[0xc];    // +0x134 map<unsigned long, long>
+     CThing*            pMannequin;              // +0x140
+@@ -164,8 +165,8 @@ void CTCInventoryStats::OnCreate()
+     if (thingDef && --thingDef->m_refCount == 0)
+         thingDef->Destroy();
+     SetPDef(def->StatsScreenInventory);
+-    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
++    CTCInventoryBase::OnCreate();
+     ParentThing->GetInterface(0x68, &pTCHeroExperience);
+     ParentThing->GetInterface(4, &pTCHeroStats);
+     const_cast<CCreatureDef*>(def.Object)->Release();
+-}
+\ No newline at end of file
++}

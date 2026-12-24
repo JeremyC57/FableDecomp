@@ -1,0 +1,504 @@
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_WriteToFile_00a48b50.cpp b/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_WriteToFile_00a48b50.cpp
+index 792ac7ed6b..4a64db4987 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_WriteToFile_00a48b50.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_WriteToFile_00a48b50.cpp
+@@ -13,9 +13,8 @@ class CDataStream:public CBaseClassNonCopyable{public:virtual void SetPosition(u
+ class CDataOutputStream:public CDataStream{public:CCharString NewLine;virtual void Write(const void*,long)=0;void WriteULONG(unsigned long);};
+ // Layout: the callee's original state is unread here; its native 12-byte frequency array plus four floats occupy28 bytes.
+ class CSpeechFrame{unsigned char unread[28];public:void WriteToFile(CDataOutputStream&)const;};
+-#include "engine/CCountedPointer.h"
+ // Layout: only the original pointer fields and proven const dereference API are exposed. No lifetime operation is performed by this row.
+-class CLipSyncPhonemeSample{public:CCharString Symbol;unsigned long ID;CCountedPointer<CSpeechFrame>SampleFrame;void WriteToFile(CDataOutputStream&)const;};
++#include "engine/CLipSyncPhonemeSample.h"
+ void CLipSyncPhonemeSample::WriteToFile(CDataOutputStream&stream)const{stream.WriteULONG(ID);SampleFrame->WriteToFile(stream);}
+ FABLE_STATIC_ASSERT(sizeof(CDataOutputStream)==sizeof(CDataOutputStreamFields));
+ FABLE_STATIC_ASSERT(sizeof(CLipSyncPhonemeSample)==16);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_operator_00a49ce0.cpp b/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_operator_00a49ce0.cpp
+index 8d5ef97364..26aa870905 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_operator_00a49ce0.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncPhonemeSample_operator_00a49ce0.cpp
+@@ -1,60 +1,13 @@
+ // CLipSyncPhonemeSample::operator=(const CLipSyncPhonemeSample& other) -- the name (+0, CCharString::operator= @ 0x0099EFB0) and the dword at +4 copied, then the counted pointer at +8/+0xc assigned: when the count blocks differ the old block is released (references decremented, object destroyed and block freed at zero), the new object and block stored and the new block's references incremented
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A49CE0, length 96 bytes.
+ // Callees: CCharString::operator= @ 0x0099EFB0, operator delete @ 0x00BFE9BC. Shape: the source in edi (its object loaded into edi between the block compare and its branch: both source fields are read into locals before the `if`), the new block in ebx, `ret 4`.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct CPhonemeData_00a49ce0;
+-struct SCountBlock_00a49ce0 {                           // the shared count block of a CCountedPointer
+-    long m_references;                             // +0x00
+-    void (__fastcall* m_pfnDestroy)(CPhonemeData_00a49ce0*);       // +0x04
+-    CPhonemeData_00a49ce0* m_pObject;                              // +0x08
+-};
+-struct CCountedPointer_00a49ce0 {                       // {object, count block}
+-    CPhonemeData_00a49ce0*           m_pObject;                    // +0x00
+-    SCountBlock_00a49ce0* m_pCount;                     // +0x04
+-    FABLE_FORCEINLINE ~CCountedPointer_00a49ce0()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-class CCharString { public:
+-    void* m_pStringData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CLipSyncPhonemeSample { public:
+-    CCharString               m_name;              // +0x00
+-    long                      m_4;                 // +0x04
+-    CCountedPointer_00a49ce0  m_data;              // +0x08
+-    CLipSyncPhonemeSample& operator=(const CLipSyncPhonemeSample& other);
+-};
++#define FABLE_RETAIL_CLIPSYNCPHONEMESAMPLE_ASSIGN
++#include "engine/CLipSyncPhonemeSample.h"
+ 
+ CLipSyncPhonemeSample& CLipSyncPhonemeSample::operator=(const CLipSyncPhonemeSample& other)
+ {
+-    m_name = other.m_name;
+-    m_4 = other.m_4;
+-    SCountBlock_00a49ce0* block = other.m_data.m_pCount;
+-    CPhonemeData_00a49ce0* object = other.m_data.m_pObject;
+-    if (m_data.m_pCount != block) {
+-        if (m_data.m_pCount) {
+-            --m_data.m_pCount->m_references;
+-            if (m_data.m_pCount->m_references == 0) {
+-                m_data.m_pCount->m_pfnDestroy(m_data.m_pCount->m_pObject);
+-                delete m_data.m_pCount;
+-            }
+-        }
+-        m_data.m_pObject = object;
+-        m_data.m_pCount = block;
+-        if (block)
+-            ++block->m_references;
+-    }
++    Symbol = other.Symbol;
++    ID = other.ID;
++    SampleFrame = other.SampleFrame;
+     return *this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a4/STLvectorCLipSyncPhonemeSample_pushback_00a4ae00.cpp b/rebuild/src/compiled/00/a4/STLvectorCLipSyncPhonemeSample_pushback_00a4ae00.cpp
+index eba1de4b7f..b4571080e5 100644
+--- a/rebuild/src/compiled/00/a4/STLvectorCLipSyncPhonemeSample_pushback_00a4ae00.cpp
++++ b/rebuild/src/compiled/00/a4/STLvectorCLipSyncPhonemeSample_pushback_00a4ae00.cpp
+@@ -10,66 +10,8 @@
+ // Shape: STLport 4.x `push_back` verbatim; the placement copy (null test) runs the implicit copy ctor: the string's
+ //   out-of-line copy ctor, the ID word, then the counted pointer's user copy ctor (Data, then the block with `inc [blk]`);
+ //   the overflow arm loads x before the pushes so the empty tag is homed in x's dead argument slot.
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x00A4AC60 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++#include "engine/CLipSyncPhonemeSample.h"
+ 
+-class CCharString {
+-public:
+-    void* m_pData;                                   // +0x00
+-    CCharString(const CCharString& other);           // 0x0099EC30
+-};
+-
+-#include "engine/CCountedPointer.h"
+-
+-class CSpeechFrame;
+-class CLipSyncPhonemeSample {                        // 16 bytes
+-public:
+-    CCharString                   Symbol;            // +0x00
+-    unsigned long                 ID;                // +0x04
+-    CCountedPointer<CSpeechFrame> SampleFrame;       // +0x08
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };          // user constructor: no zero-initialised tag temporary
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp>
+-class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Tp* _M_start;                                   // +0x00
+-    _Tp* _M_finish;                                  // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    protected:
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);   // 0x00A4AC60
+-    public:
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-
+-template void vector<CLipSyncPhonemeSample>::push_back(const CLipSyncPhonemeSample&);
+-}
+\ No newline at end of file
++template void std::vector<CLipSyncPhonemeSample>::push_back(const CLipSyncPhonemeSample&);
+diff --git a/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp b/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp
+index e961de9847..e088781c71 100644
+--- a/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp
++++ b/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp
+@@ -5,17 +5,8 @@
+ // Identity: followed by __uninitialized_copy of the same class (0x00A49BC0).
+ // Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
+ // Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
+-#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+ #include "stlport/fable_containers.h"
+-class CSpeechFrame;
+-class CLipSyncPhonemeSample {                               // Ego_r.pdb, 16 bytes
+-public:
+-    CCharString                   Symbol;                   // +0x00
+-    unsigned long                 ID;                       // +0x04
+-    CCountedPointer<CSpeechFrame> SampleFrame;              // +0x08
+-};
+-typedef CLipSyncPhonemeSample Value;
+-template void __fastcall std::_Construct(Value*, const Value&);
++#include "engine/CLipSyncPhonemeSample.h"
++
++template void __fastcall std::_Construct(CLipSyncPhonemeSample*, const CLipSyncPhonemeSample&);
+diff --git a/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp b/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp
+index 64b00b9750..5f82318f2c 100644
+--- a/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp
++++ b/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp
+@@ -1,4 +1,4 @@
+-// _global::UninitFillN_SPairCharStringLongCountedPointer_00a49c10(SPairCharStringLongCountedPointer* first, unsigned long count, const SPairCharStringLongCountedPointer& value, CRetailAllocator) -- placement-copy `count` {CCharString, long, CCountedPointer} records, return the advanced pointer
++// std::__uninitialized_fill_n(CLipSyncPhonemeSample* first, unsigned int count, const CLipSyncPhonemeSample& value, const __false_type&) -- placement-copy `count` samples, return the advanced pointer
+ // Leaf: ??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A49C10, 66 bytes (+14 int3 pad). Callee: CCharString copy ctor 0x0099EC30.
+ //
+@@ -7,21 +7,12 @@
+ //   [edi+4] -> [esi+4] ; [edi+8] -> [esi+8] ; mov eax,[edi+0xc] ; test eax,eax ; mov [esi+0xc],eax ;
+ //   je S ; inc [eax] ; S: add esi,0x10 ; dec ebx ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ;
+ //   pop esi ; ret 8
+-// Dinkumware `_Uninit_fill_n` (__fastcall: first in ecx, count in edx, value reference and the
+-// by-value empty allocator on the stack). The manifest label is propagated; the bytes copy a
+-// 16-byte record: a CCharString (out-of-line copy constructor), a 4-byte scalar and a
+-// CCountedPointer (Data, Info; Info->RefCount bumped when present). The only caller is the
+-// manifest's Vector_Reallocate_CCharString_CountedPointer (0x00A4AC60).
++// __fastcall: first in ecx, count in edx, the value reference and the empty tag on the stack. The
++// 16-byte record is a CLipSyncPhonemeSample: a CCharString (out-of-line copy constructor), a word and a
++// CCountedPointer (Data, Info; Info->RefCount bumped when present). The only caller is
++// vector<CLipSyncPhonemeSample>::_M_insert_overflow 0x00A4AC60.
+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+-#define FABLE_RETAIL_CCHARSTRING
+ #include "stlport/fable_containers.h"
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-class CSpeechFrame;
+-class CLipSyncPhonemeSample {                          // Ego_r.pdb, 16 bytes
+-public:
+-    CCharString                   Symbol;              // +0x00
+-    unsigned long                 ID;                  // +0x04
+-    CCountedPointer<CSpeechFrame> SampleFrame;         // +0x08
+-};
++#include "engine/CLipSyncPhonemeSample.h"
++
+ template CLipSyncPhonemeSample* __fastcall std::__uninitialized_fill_n(CLipSyncPhonemeSample*, unsigned int, const CLipSyncPhonemeSample&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a4/std_Destroyrange_00a4a2a0.cpp b/rebuild/src/compiled/00/a4/std_Destroyrange_00a4a2a0.cpp
+index 6e348bed03..05ed35b29e 100644
+--- a/rebuild/src/compiled/00/a4/std_Destroyrange_00a4a2a0.cpp
++++ b/rebuild/src/compiled/00/a4/std_Destroyrange_00a4a2a0.cpp
+@@ -1,28 +1,18 @@
+-// std::_Destroy_range(CLipSyncPhonemeSample* first, CLipSyncPhonemeSample* last, const allocator&) -- run the element destructor on [first, last) of a vector of 16-byte {CCharString, word, CCountedPointer} records
++// std::__destroy_aux(CLipSyncPhonemeSample* first, CLipSyncPhonemeSample* last, const __false_type&) -- run the element destructor on [first, last) of a vector of 16-byte {CCharString, word, CCountedPointer} records
+ // Leaf: ??$__destroy_aux@PAVCLipSyncPhonemeSample@@@std@@YIXPAVCLipSyncPhonemeSample@@0ABU__false_type@0@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+-// Retail: Fable.exe @ 0x00A4A2A0, 84 bytes, `ret 4`: __fastcall (first ecx, last edx, the empty allocator by const
++// Retail: Fable.exe @ 0x00A4A2A0, 84 bytes, `ret 4`: __fastcall (first ecx, last edx, the empty tag by const
+ // reference on the stack, never read). Seven call sites 0x00A495C5 .. 0x00A4AD2A in the same module.
+ // Element (from the body): a CCharString at +0 (~CCharString @ 0x0099EAE0), a plain word at +4 and a CCountedPointer
+-// {object +8, count block +0xC} -- 16 bytes. The catalog's `pair<long, CCompositeSurfaceInfo>` is propagated: a long at
+-// +0 would not be destroyed (the body runs ~CCharString on +0), and CCompositeSurfaceInfo's vptr word is absent.
++// {object +8, count block +0xC} -- 16 bytes: CLipSyncPhonemeSample.
+ // Callees: ~CCharString @ 0x0099EAE0, operator delete @ 0x00BFE9BC (the count block).
+ // Shape: the implicit element destructor runs the members in reverse: the inlined CCountedPointer release (count
+ // decrement, re-read, destroy hook [block+4] with the object in ecx, delete the block, both words zeroed) then the
+ // out-of-line ~CCharString. VC7.1 keeps the count-block address as a second induction register (`lea esi,[edi+0Ch]`)
+ // and hoists `mov ecx,edi` above the two zero stores; `mov edi,edi` is the /O2 loop-head alignment pad.
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+ #include "stlport/fable_containers.h"
+-
+-class CSpeechFrame;
+-class CLipSyncPhonemeSample {                          // Ego_r.pdb, 16 bytes
+-public:
+-    CCharString                   Symbol;              // +0x00
+-    unsigned long                 ID;                  // +0x04
+-    CCountedPointer<CSpeechFrame> SampleFrame;         // +0x08
+-};
++#include "engine/CLipSyncPhonemeSample.h"
+ 
+ namespace std {
+ template void __fastcall __destroy_aux(CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, const __false_type&);
+diff --git a/rebuild/src/compiled/00/a4/std_copy_00a49e00.cpp b/rebuild/src/compiled/00/a4/std_copy_00a49e00.cpp
+index a2a7b6bf37..8131d2036c 100644
+--- a/rebuild/src/compiled/00/a4/std_copy_00a49e00.cpp
++++ b/rebuild/src/compiled/00/a4/std_copy_00a49e00.cpp
+@@ -14,44 +14,8 @@
+ //   operator= (nothing at all when the info blocks match; else release the old block -- count re-read after the decrement
+ //   -- copy both words and add a reference). The source's info and data are read into locals before the compare (retail
+ //   keeps them in ebx and a frame slot across the release; reading the members after it re-loads them, DIFFER 138v146).
+-inline void* operator new(unsigned int, void* p) { return p; }
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#include "stlport/fable_containers.h"
++#include "engine/CLipSyncPhonemeSample.h"
+ 
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CCharString {
+-public:
+-    void* m_pData;                                     // +0x00
+-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
+-};
+-
+-class CSpeechFrame;
+-
+-class CLipSyncPhonemeSample {                          // Ego_r.pdb, 16 bytes
+-public:
+-    CCharString                   Symbol;              // +0x00
+-    unsigned long                 ID;                  // +0x04
+-    CCountedPointer<CSpeechFrame> SampleFrame;         // +0x08
+-};
+-
+-namespace std {
+-struct input_iterator_tag { };
+-struct forward_iterator_tag : public input_iterator_tag { };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { };
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                   const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-
+-template CLipSyncPhonemeSample* __copy(CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, CLipSyncPhonemeSample*,
+-                                       const random_access_iterator_tag&, int*);
+-}
+\ No newline at end of file
++template CLipSyncPhonemeSample* __fastcall std::__copy(CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncPhonemeSampleCLipSyncPhonemeSample_00a49bc0.cpp b/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncPhonemeSampleCLipSyncPhonemeSample_00a49bc0.cpp
+index 6f7737d86c..5f0dfb2807 100644
+--- a/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncPhonemeSampleCLipSyncPhonemeSample_00a49bc0.cpp
++++ b/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncPhonemeSampleCLipSyncPhonemeSample_00a49bc0.cpp
+@@ -5,21 +5,6 @@
+ // Identity: caller 00a4ac60 source (stdvector_Minsertoverflow_00a4ac60.cpp) names CLipSyncPhonemeSample; binder ??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z
+ // Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over CLipSyncPhonemeSample.
+ #include "stlport/fable_containers.h"
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);                       // 0x0099EC30 ??0CCharString@@QAE@ABV0@@Z
+-    ~CCharString();                                              // 0x0099EAE0 ??1CCharString@@QAE@XZ
+-    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0 ??4CCharString@@QAEABV0@ABV0@@Z
+-    class CCharStringData* PStringData;                          // +0x00 (Ego_r.pdb, 4 bytes)
+-};
++#include "engine/CLipSyncPhonemeSample.h"
+ 
+-#include "engine/CCountedPointer.h"
+-
+-struct CCountedObject;
+-class CLipSyncPhonemeSample {
+-public:                    // 16 bytes
+-    CCharString Name;                          // +0x0
+-    long Value;                                // +0x4
+-    CCountedPointer<CCountedObject> Object;    // +0x8
+-};
+-template CLipSyncPhonemeSample* std::__uninitialized_copy<CLipSyncPhonemeSample*,CLipSyncPhonemeSample* >(CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, std::__false_type const&);
++template CLipSyncPhonemeSample* std::__uninitialized_copy<CLipSyncPhonemeSample*, CLipSyncPhonemeSample*>(CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a4/stdvector_Minsertoverflow_00a4ac60.cpp b/rebuild/src/compiled/00/a4/stdvector_Minsertoverflow_00a4ac60.cpp
+index 80df24e71e..ec223f2bd7 100644
+--- a/rebuild/src/compiled/00/a4/stdvector_Minsertoverflow_00a4ac60.cpp
++++ b/rebuild/src/compiled/00/a4/stdvector_Minsertoverflow_00a4ac60.cpp
+@@ -10,145 +10,13 @@
+ //   Element: Ego_r.pdb CLipSyncPhonemeSample { CCharString Symbol; unsigned long ID; CCountedPointer<CSpeechFrame> SampleFrame; }.
+ // Label: the catalog's "Vector_Reallocate_CCharString_CountedPointer" is descriptive.
+ // Callees: malloc 0x00BFEA0E, __uninitialized_copy 0x00A49BC0 (twice), CCharString copy ctor 0x0099EC30 (fill_len == 1
+-//   arm), __uninitialized_fill_n 0x00A49C10, __destroy_aux 0x00A4A2A0 (_M_clear's _Destroy), free 0x00BFEA14. The three
+-//   helpers are landed under stand-in names (UninitCopy_PairCharStringLongCountedPointer_00a49bc0,
+-//   UninitFillN_SPairCharStringLongCountedPointer_00a49c10, std::_Destroy_range<SNamedSurfaceEntry>); this source calls
+-//   them by their STLport names over the proven element (Review at landing).
++//   arm), __uninitialized_fill_n 0x00A49C10, __destroy_aux 0x00A4A2A0 (_M_clear's _Destroy), free 0x00BFEA14.
+ // Shape: the landed G007 model 0x0084FAB0 (/Gr, same-TU noinline helper bodies so the tag is homed in the live atend
+ //   slot); this element's out-of-line string copy keeps __new_start in its argument slot ([esp+24h]).
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "stlport/fable_containers.h"
++#include "engine/CLipSyncPhonemeSample.h"
+ 
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CCharString {
+-public:
+-    void* m_pData;                                     // +0x00
+-    CCharString(const CCharString& other);             // 0x0099EC30
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-
+-class CSpeechFrame;
+-class CLipSyncPhonemeSample {                          // Ego_r.pdb, 16 bytes
+-public:
+-    CCharString                   Symbol;              // +0x00
+-    unsigned long                 ID;                  // +0x04
+-    CCountedPointer<CSpeechFrame> SampleFrame;         // +0x08
+-};
+-
+-namespace std {
+-
+-struct __true_type { };
+-struct __false_type { __false_type() { } };
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-// Out-of-line in retail (0x00A49BC0 / 0x00A49C10 / 0x00A4A2A0, their own COMDATs): same-TU noinline bodies.
+-#pragma auto_inline(off)
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
+-                                                       const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-
+-template <class _ForwardIterator>
+-__declspec(noinline) void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-#pragma auto_inline(on)
+-
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-public:                                                         // the bound (public) spelling of 0x00A4AC60
+-    protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);
+-    public:
+-};
+-
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                             size_type __fill_len, bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    // handle insertion
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        // copy remainder
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-
+-typedef CLipSyncPhonemeSample _Elem;
+-template void vector<_Elem>::_M_insert_overflow(_Elem*, const _Elem&, const __false_type&, unsigned int, bool);
+-
+-} // namespace std
+\ No newline at end of file
++template void std::vector<CLipSyncPhonemeSample>::_M_insert_overflow(CLipSyncPhonemeSample*, const CLipSyncPhonemeSample&, const std::__false_type&, unsigned int, bool);

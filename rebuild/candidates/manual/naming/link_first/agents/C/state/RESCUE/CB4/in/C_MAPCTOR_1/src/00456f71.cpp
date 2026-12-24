@@ -12,34 +12,25 @@
 // Leaf: ??0COpinionPersonalityDef@@QAE@XZ
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
-#include "stlport/fable_map.h"
-void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
-#pragma optimize("s", on)
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-
-class COpinionPersonalityTraits {                  // 0x24 bytes
-public:
-    unsigned long _body[9];
-    COpinionPersonalityTraits();                   // 0x0044C26D
-};
-
-#include "engine/EOpinionAttitudeType.h"
-typedef std::map<EOpinionAttitudeType, bool > CAttitudeEnabledMap;
-template <> std::map<EOpinionAttitudeType, bool >::map();   // 0x004534A6
-
-class COpinionPersonalityDef : public CParentDefClassBase {   // vtable 0x01233F8C
-public:
-    virtual void v000();
-    COpinionPersonalityTraits* PersonalityTraits;                // +0x3C (PDB +0x40)
-    bool                       AttitudeEnabledDefaultForNotNone; // +0x40 (PDB +0x44)
-    CAttitudeEnabledMap        AttitudeEnabled;                  // +0x44 (PDB +0x48)
-    float                      ToleranceToBeingHit;              // +0x50 (PDB +0x58)
-    COpinionPersonalityDef();
-};
+#define FABLE_RETAIL_COPINIONPERSONALITYDEF_ATTITUDEMAP
+#define FABLE_RETAIL_COPINIONPERSONALITYDEF_RETAIL_SIZE
+#define FABLE_RETAIL_COPINIONPERSONALITYDEF_COPY_DECLS
+#define FABLE_RETAIL_COPINIONPERSONALITYDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_COPINIONPERSONALITYDEF_DTOR_DECL
+#define FABLE_RETAIL_OPINION_TRAITS_CTOR
+#include "engine/COpinionPersonalityDef.h"
+void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
+// Fidelity: scaffolding, not retail. VC7.1 writes the vector constructor iterator with the setting of the first function that uses it; this one, before the
+// pragma, makes it the 48 bytes of the home 0x004038C0. Never called.
+namespace {
+struct CPersonalityTraitsArray { COpinionPersonalityTraits Traits[2]; CPersonalityTraitsArray(); };
+CPersonalityTraitsArray::CPersonalityTraitsArray()
+{
+}
+}
+#pragma optimize("s", on)
+template <> std::map<EOpinionAttitudeType, bool>::map();   // 0x004534A6
 
 COpinionPersonalityDef::COpinionPersonalityDef()
 {

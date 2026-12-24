@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/5c/stdvectorNInventoryCItem_Mallocateandcopy_005c144a.cpp
++++ b/rebuild/src/compiled/00/5c/stdvectorNInventoryCItem_Mallocateandcopy_005c144a.cpp
+@@ -13,11 +13,12 @@
+ namespace NInventory { class CItem { public: unsigned long Members[5]; }; }
+ namespace std {
+ struct __false_type { __false_type() { } };
+-template <class _Tp> class allocator { public: allocator() { } };
++template <class _Tp> class allocator { public: allocator() { }
++    _Tp* allocate(unsigned int __n, const void* = 0);           // 0x005C0436 for CItem
++    };
+ template <class _Value, class _Tp, class _MaybeReboundAlloc>
+ class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+ public:
+-    _Value allocate(unsigned int __n, const void* = 0);
+     _Value _M_data;
+ };
+ template <class _InputIter, class _ForwardIter>
+@@ -40,4 +41,4 @@
+ };
+ }
+ typedef std::vector<NInventory::CItem> TVec;
+-template TVec::pointer TVec::_M_allocate_and_copy<const NInventory::CItem*>(unsigned int, const NInventory::CItem*, const NInventory::CItem*);
+\ No newline at end of file
++template TVec::pointer TVec::_M_allocate_and_copy<const NInventory::CItem*>(unsigned int, const NInventory::CItem*, const NInventory::CItem*);

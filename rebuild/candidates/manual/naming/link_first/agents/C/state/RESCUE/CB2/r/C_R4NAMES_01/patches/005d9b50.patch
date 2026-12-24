@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
+index 6de13b4..a7b68a5 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCINVENTORYITEM
+ #define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+ #define FABLE_RETAIL_CTCINVENTORYITEM_KINDS
+ #define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
+ #define FABLE_RETAIL_CLOTHING_DEFS
+@@ -24,6 +25,6 @@ class CWideString;
+ bool __fastcall CTCInventoryItem::IsBuyable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsBuyable;
++        return MostRecentInventoryItemDef->IsBuyable;
+     return false;
+ }

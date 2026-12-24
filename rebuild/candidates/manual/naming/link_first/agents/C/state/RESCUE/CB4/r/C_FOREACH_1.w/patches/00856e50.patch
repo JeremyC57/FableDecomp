@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_GetPActiveStrikeEvent_00856e50.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_GetPActiveStrikeEvent_00856e50.cpp
+@@ -13,26 +13,9 @@
+ class CCountedPointerInfo;
+ #include "engine/CCountedPointer.h"
+ 
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class T> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* x) : _M_node(x) { }
+-    _List_iterator(const _List_iterator& x) : _M_node(x._M_node) { }
+-};
+-template <class T> class allocator { };
+-template <class T, class A = allocator<T> > class list {     // STLport: one pointer to the sentinel node
+-public:
+-    typedef _List_iterator<T> iterator;
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    _List_node_base* _M_node;
+-};
+-template <class I, class F> F __fastcall for_each(I first, I last, F f);   // 0x0085A9C0
+-}
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
+ 
+ class CCombatActionBase {
+ public:
+@@ -47,6 +30,7 @@
+ };
+ 
+ namespace {
++namespace {   // the PDBs have it in an anonymous namespace
+ class CGetActiveStrikeEventThatIsFirstToFinish {
+ public:
+     CGetActiveStrikeEventThatIsFirstToFinish(long frame) : Frame(frame), PStrikeEvent(0), FirstFinishFrame(1000000) { }
+@@ -56,9 +40,10 @@
+     long                             FirstFinishFrame;
+ };
+ }
++}
+ 
+ CCombatActionBase::CStrikeEvent* CCombatActionBase::GetPActiveStrikeEvent()
+ {
+     return std::for_each(StrikeEvents.begin(), StrikeEvents.end(),
+                          CGetActiveStrikeEventThatIsFirstToFinish(FramesRunning)).PStrikeEvent;
+-}
+\ No newline at end of file
++}

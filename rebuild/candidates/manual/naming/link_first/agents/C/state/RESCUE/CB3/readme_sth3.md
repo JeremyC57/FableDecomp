@@ -1,7 +1,7 @@
 # C_STHINGDTOR_3: 13 rows with their own model of `CScriptThing` get retail's deleting destructor
 
 Account C kit (builder CB3), from the list of reader R5 for home 0x004AB170 (24 December): the rows where the switch of C_STHINGDTOR_1 and _2 does not reach, because they describe `CScriptThing` in their own text. 13 landed rows. No shared header, no test, no compiler flag and no name changes.
-Built with `respell_batch.py prep / build` (`--model`) at BASESHA, gated at GATEDSHA.
+Built with `respell_batch.py prep / build` (`--model`) at e5d8e6e9fc; at 6a870dba9a none of the files that the build reads had changed, so its objects were taken. Gated at GATEDSHA.
 
 **No row is a plain one-line edit except two.** By what changes:
 
@@ -23,8 +23,12 @@ Built with `respell_batch.py prep / build` (`--model`) at BASESHA, gated at GATE
 
 No class model is new in any row; the ones that were there become smaller.
 
-**Effect, measured on the objects before and after** (every section except debug data; `logs/STHING_COPIES.tsv` has one line per row, made by `logs/hdrcmp.py`):
-EFFECT
+**Effect, measured on the objects before and after** (every section except debug data; `logs/STHING_COPIES.tsv` has one line per row, made by `logs/copyform.py`):
+- `??_GCScriptThing@@UAEPAXI@Z` changes in all 13 objects and is now the 87 bytes of 0x004AB170. In 0x00D34470 0x00DC8890 0x00E83A20 0x00EA76E0 0x00EAE910 0x00EB75F0 it was a 30-byte form that called `~CScriptThing`; those six objects get their own 66-byte copy of the destructor. In the other seven it had 87 bytes too, but the instructions stood in another order: the class table was stored after the first read of the counted pointer, in Fable.exe before it. `~CScriptThing` (66 bytes) changes in the same way.
+- `??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ` (53 bytes) comes with the shared template in the 11 rows that take it; its constructor (16 bytes) takes the place of the one of the row's own struct in 0x00D34470 0x00EA76E0 0x00EAE910 and is new in 0x00DC8890.
+- 0x00DC8890: the constructor of its `CScriptThing` keeps its 26 bytes in size and changes inside: it clears the one member through the template.
+- 0x00E0D6A0: the class table grows from 7 slots to the 79 of Fable.exe.
+- No own function changes a byte. No other landed row includes one of the 13, so no thin row is compiled again.
 
 ## 2. Evidence
 
@@ -35,7 +39,7 @@ EFFECT
 
 ## 3. Counts by list entry
 
-- Full scan of used copies (reader R5, 24 December): home 0x004AB170: **13** of 328 used copies that differ from Fable.exe. With C_STHINGDTOR_1 and _2: COUNTLINE.
+- Full scan of used copies (reader R5, 24 December): home 0x004AB170: **13** of 328 used copies that differ from Fable.exe. With C_STHINGDTOR_1 and _2: 254 of 328.
 
 ## 4. Not checked, and left out
 

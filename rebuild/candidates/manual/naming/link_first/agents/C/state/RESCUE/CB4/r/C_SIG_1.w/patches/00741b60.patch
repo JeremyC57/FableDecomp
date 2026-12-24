@@ -1,0 +1,58 @@
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonHover_CModeDragonHover_00741b60.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonHover_CModeDragonHover_00741b60.cpp
+@@ -14,35 +14,11 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -62,11 +38,11 @@
+     CIntelligentPointer<CThing> PTarget;           // +0x74
+     bool                UseHeadTurning;    // +0x7c
+     virtual void v00();
+-    CModeDragonHover(CThing* thing);
++    CModeDragonHover(CThing& thing);
+ };
+ 
+-CModeDragonHover::CModeDragonHover(CThing* thing)
+-    : CModeStandBase(*thing)
++CModeDragonHover::CModeDragonHover(CThing& thing)
++    : CModeStandBase(thing)
+     , Filter("HOVER")
+     , UseHeadTurning(true)
+ {

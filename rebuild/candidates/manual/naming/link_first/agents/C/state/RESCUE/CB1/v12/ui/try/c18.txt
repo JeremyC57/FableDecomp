@@ -1,0 +1,71 @@
+005415f0 ok
+00544010 ok
+00546b00 ok
+00546d30 ok
+00547600 ok
+00545720 ok
+0054e3d0 ok
+00550d50 ok
+005517e0 ok
+00553fd0 ok
+005551d0 ok
+00558fd0 ok
+00559020 ok
+00559030 ok
+00559040 ok
+00559520 ok
+00559a10 ok
+0055aba0 ok
+005415f0 ('EQUAL', 90) [] ??0CDynamicList@NUISystem@@QAE@J@Z
+00544010 ('EQUAL', 56) [] ??0CParticleEffect@NUISystem@@QAE@J@Z
+00546b00 ('EQUAL', 60) [] ??0CZoomingComponent@NUISystem@@QAE@J@Z
+00546d30 ('EQUAL', 46) [] ??0CTextContainer@NUISystem@@QAE@J@Z
+00547600 ('EQUAL', 66) [] ??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+00545720 ('EQUAL', 136) [] ??0CSpellContainer@NUISystem@@QAE@J@Z
+0054e3d0 ('EQUAL', 59) [] ??0CFrontEndScreen@NUISystem@@QAE@J@Z
+00550d50 ('EQUAL', 100) [] ??1CTable@NUISystem@@UAE@XZ
+005517e0 ('EQUAL', 119) [] ??0CTable@NUISystem@@QAE@J@Z
+00553fd0 ('EQUAL', 8) [] ??_ECTable@NUISystem@@W3AEPAXI@Z
+005551d0 ('EQUAL', 71) [] ??0CScrollableList@NUISystem@@QAE@ABV01@@Z
+00558fd0 ('EQUAL', 74) [] ??1CDraggableInto@NUISystem@@UAE@XZ
+00559020 ('EQUAL', 8) [] ??_ECDraggableInto@NUISystem@@W3AEPAXI@Z
+00559030 ('EQUAL', 8) [] ??_ECDraggableInto@NUISystem@@WBI@AEPAXI@Z
+00559040 ('EQUAL', 95) [] ??_GCDraggableInto@NUISystem@@UAEPAXI@Z
+00559520 ('EQUAL', 115) [] ??1CScrollBarOutside@NUISystem@@UAE@XZ
+00559a10 ('EQUAL', 115) [] ??1CScrollBar@NUISystem@@UAE@XZ
+0055aba0 ('EQUAL', 115) [] ??1CDraggable@NUISystem@@UAE@XZ
+005415f0 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    005415f0.obj ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ retail 01246e44 slots 150 BAD notes 0
+      147 BAD 005414a0 ?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z want ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+00544010 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00546b00 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00546b00.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 BAD notes 0
+      43 BAD 00546690 ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ want ?Initialise@CZoomingComponent@@QAEXXZ
+      142 BAD 005466b0 ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z want ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+00546d30 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00547600 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00547600.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 BAD notes 0
+      43 BAD 00547360 ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CSwappingStateComponent@@QAEXXZ
+00545720 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00545720.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 BAD notes 0
+      142 BAD 00545f00 ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z want ?AddChildDynamically@CSpellContainer@NUISystem@@;?AddChildDynamically@CSpe
+0054e3d0 GATE2 OK | NEWNEQ  | GONE 2 KEPT 0
+00550d50 GATE2 OK | NEWNEQ 00553690 ?_M_erase@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@Z; | GONE 0 KEPT 0
+005517e0 GATE2 OK | NEWNEQ 00553690 ?_M_erase@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@Z; | GONE 0 KEPT 0
+00553fd0 GATE2 OK | NEWNEQ 00553690 ?_M_erase@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@Z; | GONE 1 KEPT 0
+005551d0 GATE2 BAD | NEWNEQ 0041c88f ??_GCActionParam@NUISystem@@UAEPAXI@Z;0052cca0 ??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z;0052d770 ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z;0052e2f0 ??_GCObserver@NUISystem@@UAEPAXI@Z;00533720 ??0CComponent@NUISystem@@QAE@ABV01@@Z;00535900 ??1?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ;0059ab7c ??0?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@IABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@@Z;0059ae54 ??0?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@ABV01@@Z; | GONE 2 KEPT 0
+    005551d0.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+      0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to ju
+    005551d0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 BAD notes 1
+      0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge
+    005551d0.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 3 BAD notes 1
+      0 BAD 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to ju
+      1 BAD 00bfea08 ?Update@CUIInterface@NUISystem@@UAEXM@Z want ;__purecall
+      2 BAD 00bfea08 ?Draw@CUIInterface@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z want ;__purecall
+00558fd0 GATE2 OK | NEWNEQ 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ; | GONE 0 KEPT 0
+00559020 GATE2 OK | NEWNEQ 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ; | GONE 0 KEPT 0
+00559030 GATE2 OK | NEWNEQ 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ; | GONE 0 KEPT 0
+00559040 GATE2 OK | NEWNEQ 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ; | GONE 0 KEPT 0
+00559520 GATE2 OK | NEWNEQ 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ; | GONE 0 KEPT 0
+00559a10 GATE2 OK | NEWNEQ 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ; | GONE 0 KEPT 0
+0055aba0 GATE2 OK | NEWNEQ 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ; | GONE 0 KEPT 0

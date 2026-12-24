@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/52/CThingBuilding_Alloc_0052ac10.cpp b/rebuild/src/compiled/00/52/CThingBuilding_Alloc_0052ac10.cpp
+index 97861e5..4fe769d 100644
+--- a/rebuild/src/compiled/00/52/CThingBuilding_Alloc_0052ac10.cpp
++++ b/rebuild/src/compiled/00/52/CThingBuilding_Alloc_0052ac10.cpp
+@@ -16,38 +16,31 @@
+ //   delete, so no EH cleanup frame); the CThingGameObject ctor is inline (vtable store after the base call, then the
+ //   intelligent pointer's base ctor and vtable); the bitfield clear in the ctor body is scheduled before the derived
+ //   vtable store, ForceOpenCount's init-list zero after it.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS_CTOR
+ #define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHING_OPERATORNEW
+-#include "engine/CThing.h"
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
++#define FABLE_RETAIL_CTHING_DTOR
++#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-class CThingPhysical : public CThing {
+-public:
+-    unsigned char _pad04[0x24];   // own members from +0x98
+-    CThingPhysical(unsigned long type);         // 0x005296B0 (NF377: Ego_r + FableWin ??0CThingPhysical@@QAE@K@Z, the landed self)
+-};
+-
+-class CThingGameObject : public CThingPhysical {           // vtable 0x01244F7C
+-public:
+-    CIntelligentPointer<CThing> PThingStandingOn;             // +0xc0
+-    unsigned char m_gameObjectFlags;            // +0xc8 (bitfield group, not initialised here)
+-    unsigned char _padc9[7];                    // +0xc9 tail padding (the class is 8-aligned through its 64-bit UID)
+-    virtual void v00();
+-    CThingGameObject(long type) : CThingPhysical(type) { }
+-};
+-
+-class CThingBuilding : public CThingGameObject {          // vtable 0x0124509C
+-public:
+-    long ForceOpenCount;                        // +0xd0
+-    bool OverrideAutomaticLocking : 1;          // +0xd4
+-    virtual void v00();
+-    CThingBuilding() : CThingGameObject(3), ForceOpenCount(0) { OverrideAutomaticLocking = false; }
+-    static CClass* __fastcall Alloc();
+-};
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
++#define FABLE_RETAIL_CTHING_OPERATORNEW
++#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CTHINGBUILDING_CTOR
++#define FABLE_RETAIL_CTHINGBUILDING_OVERRIDES
++#include "fable_string.h"
++#include "engine/CThingBuilding.h"
+ 
+ CClass* __fastcall CThingBuilding::Alloc()
+ {

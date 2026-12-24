@@ -1,0 +1,4 @@
+0054e0b0	??0CFrontEndButton@NUISystem@@QAE@J@Z	??0CFrontEndButton@NUISystem@@QAE@J@Z	0054e0b0
+0054e0b0	??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@	??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@	01249554
+0054e0b0	??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@	??_7CFrontEndButton@NUISystem@@6BCObserver@1@@	01249530
+0054e0b0	??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@	??_7CFrontEndButton@NUISystem@@6BCActionParam@1@@	01249528

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_CTCShotDefinitionForcePushBall_004dcab9.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_CTCShotDefinitionForcePushBall_004dcab9.cpp
+@@ -9,11 +9,14 @@
+ // Naming (NF455, r454b): the constructor takes `CThing&`, ??0CTCShotDefinitionForcePushBall@NThingShot@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCShotDefinitionForcePushBall@NThingShot@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
+ class CThing;
+ 
++namespace NThingShot {
+ struct CTCShotDefinitionProjectile {
+     virtual void v00();
+     unsigned char _body[0xa4 - 4];             // +0x04 .. +0xa4: the projectile definition state
+-    CTCShotDefinitionProjectile(CThing* thing);            // 0x004DC991
++    CTCShotDefinitionProjectile(CThing& thing);            // 0x004DC991
+ };
++}
++using NThingShot::CTCShotDefinitionProjectile;
+ 
+ namespace NThingShot {
+ 
+@@ -24,7 +27,7 @@
+ };
+ 
+ CTCShotDefinitionForcePushBall::CTCShotDefinitionForcePushBall(CThing& thing)
+-    : CTCShotDefinitionProjectile(&thing), DistanceToPush(0.0f)
++    : CTCShotDefinitionProjectile(thing), DistanceToPush(0.0f)
+ {
+ }
+ 

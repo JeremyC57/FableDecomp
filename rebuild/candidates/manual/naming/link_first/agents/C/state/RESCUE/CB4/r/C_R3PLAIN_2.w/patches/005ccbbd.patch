@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/5c/CTCInventoryStats_GetHeroSexualityAsString_005ccbbd.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryStats_GetHeroSexualityAsString_005ccbbd.cpp
+@@ -1,7 +1,8 @@
+-// CTCInventoryStats::GetHeroSexualityAsString(long sexuality) -- the localised stats label for the hero's sexuality: TEXT_GUI_STATS_LABEL_SEX_UNKNOWN for 0, else the label for SEX_STRAIGHT (1), SEX_BI (2), SEX_GAY (3) or NONE
++// CTCInventoryStats::GetHeroSexualityAsString(EHeroSexuality sexuality) -- the localised stats label for the hero's sexuality: TEXT_GUI_STATS_LABEL_SEX_UNKNOWN for 0, else the label for SEX_STRAIGHT (1), SEX_BI (2), SEX_GAY (3) or NONE
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+ //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CCBBD, length 212 bytes (CWideString by value: hidden pointer at [ebp+8], `ret 8`).
++// Leaf: ?GetHeroSexualityAsString@CTCInventoryStats@@QAE?AVCWideString@@W4EHeroSexuality@@@Z
+ // Frame-pointer size TU: optimize("s", on). `this` is unused.
+ // Callees: CCharString(const char*, long) @ 0x0099EBF0 and ~CCharString @ 0x0099EAE0, operator+(const CCharString&, const CCharString&)
+ // @ 0x0099F570 (`__fastcall`, the result through the hidden pointer in ecx, the left operand in edx), NGameText::CDataBank::GetTextBySymbol
+@@ -42,11 +43,10 @@
+ };
+ enum EHeroSexuality { SEX_UNKNOWN_VALUE = 0, SEX_STRAIGHT_VALUE = 1, SEX_BI_VALUE = 2, SEX_GAY_VALUE = 3 };
+ 
+-namespace NInventory {
+-struct CTCInventoryStats {
+-    CWideString GetHeroSexualityAsString(long sexuality);
++class CTCInventoryStats { public:
++    CWideString GetHeroSexualityAsString(EHeroSexuality sexuality);
+ };
+-CWideString CTCInventoryStats::GetHeroSexualityAsString(long sexuality)
++CWideString CTCInventoryStats::GetHeroSexualityAsString(EHeroSexuality sexuality)
+ {
+     CDataBank* bank = CMainGameComponent::Get()->TextBank;
+     if (sexuality == SEX_UNKNOWN_VALUE)
+@@ -59,4 +59,3 @@
+         return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("SEX_STRAIGHT"));
+     return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("NONE"));
+ }
+-}
+\ No newline at end of file

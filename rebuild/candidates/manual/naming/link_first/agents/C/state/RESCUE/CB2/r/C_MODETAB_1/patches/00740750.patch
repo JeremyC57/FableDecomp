@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/74/CModeUnderground_CModeUnderground_00740750.cpp b/rebuild/src/compiled/00/74/CModeUnderground_CModeUnderground_00740750.cpp
+index a5e2b4e..89c3bb2 100644
+--- a/rebuild/src/compiled/00/74/CModeUnderground_CModeUnderground_00740750.cpp
++++ b/rebuild/src/compiled/00/74/CModeUnderground_CModeUnderground_00740750.cpp
+@@ -13,10 +13,15 @@
+ //   Virtuals declared as the landed sibling rows spell them: FrameUpdate 0x008D9410, GetAnimFilter 0x007407E0, GetType 0x007407D0, OnDeactivate 0x008D6710.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
+@@ -28,6 +33,7 @@ public:
+     virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x007407E0
+     virtual unsigned long GetType() const;                               // 0x007407D0
+     virtual void OnDeactivate();                                         // 0x008D6710
++    virtual void OnActivate();                                           // slot 5, 0x008D66E0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };

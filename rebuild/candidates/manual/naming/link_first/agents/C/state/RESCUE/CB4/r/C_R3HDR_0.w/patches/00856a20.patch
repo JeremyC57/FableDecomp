@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_InitialiseActionTimes_00856a20.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_InitialiseActionTimes_00856a20.cpp
+@@ -3,7 +3,7 @@
+ // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+ //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00856A20, 154 bytes of code.
+-// Callees: the anim-manager getter @ 0x006F90B0 (__fastcall, no arguments; label "GFGetPreMainMemoryUsed" propagated),
++// Callees: NAnimationEvents::GetGameEventManager @ 0x006F90B0 (__fastcall, no arguments),
+ //          CManager::AnimHasEvent(ulong, const CCharString&) @ 0x006F9720, CManager::GetEventTimeInSeconds @ 0x006F9790,
+ //          CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8), CTCAnimationComplex::GetAnimDuration(long)
+ //          @ 0x006627F0 (reached on the creature, float seconds), __ftol2 @ 0x00BFEA70, virtual GetAnimDelayTime (slot 6,
+@@ -18,7 +18,12 @@
+ // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
+ //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
+ //   0x013BACD0 PERFORM_ACTION (global, const; initializer 0x0121EB00), was g_performActionEventName.
+-class CCharString;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/NAnimationEvents_CManager.h"
+ extern const CCharString PERFORM_ACTION;    // 0x013BACD0 ("PERFORM_ACTION")
+ class CMainGameComponent {
+ protected:
+@@ -27,11 +32,6 @@
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+ 
+-struct CAnimManager_Calls {                     // CManager (anim manager)
+-    bool  AnimHasEvent(unsigned long animID, const CCharString& eventName);            // 0x006F9720
+-    float GetEventTimeInSeconds(unsigned long animID, const CCharString& eventName);   // 0x006F9790
+-};
+-CAnimManager_Calls* __fastcall GetAnimManager();  // 0x006F90B0
+ 
+ class CThingCreatureBase_Calls { public:
+ };
+@@ -83,13 +83,13 @@
+     long framesPerSecond = CMainGameComponent::GetConstantFPS();
+     TotalTime = 0;
+     long animID = PAnimEntry->AnimID;
+-    CAnimManager_Calls* manager = GetAnimManager();
+-    if (manager->AnimHasEvent(animID, PERFORM_ACTION)) {
+-        ActionTime = (long)(manager->GetEventTimeInSeconds(animID, PERFORM_ACTION) * framesPerSecond) + TotalTime;
++    NAnimationEvents::CManager& manager = NAnimationEvents::GetGameEventManager();
++    if (manager.AnimHasEvent(animID, PERFORM_ACTION)) {
++        ActionTime = (long)(manager.GetEventTimeInSeconds(animID, PERFORM_ACTION) * framesPerSecond) + TotalTime;
+         HasPerformAction = true;
+     }
+     TotalTime = (long)(reinterpret_cast<const CThingCreatureBase*>(PCreature.GetPItem())->GetAnimDuration(animID) * framesPerSecond + TotalTime);
+     if (ActionTime >= 0)
+         ActionTime += GetAnimDelayTime();
+     TotalTime += GetAnimDelayTime();
+-}
+\ No newline at end of file
++}

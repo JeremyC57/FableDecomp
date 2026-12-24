@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddCreatureScriptedMode_008a1a10.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddCreatureScriptedMode_008a1a10.cpp
+index 44fa3e2..00de1c0 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddCreatureScriptedMode_008a1a10.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddCreatureScriptedMode_008a1a10.cpp
+@@ -21,7 +21,7 @@
+ //   0x00861E00 ??0CModeStandBase@@QAE@AAVCThing@@@Z. The row's local CScriptThing still returns its CThing_Retail stand-in, so the ctor argument
+ //   is `*(CThing*)thing.GetThing()` until those models move onto engine/CThing.h / CScriptThing.h.
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESCRIPTED_CTOR_NAME
+ #define FABLE_RETAIL_CANIMFILTEROFGROUP_CTOR
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+@@ -122,16 +122,7 @@ FABLE_FORCEINLINE bool IsThingAlive(const CScriptThing& thing)   // the thing ex
+     CThing_Retail* t = thing.GetThing();
+     return t && !t->m_dead;
+ }
+-#include "engine/CTCCreatureModeManager.h"
+-#include "engine/CModeStandBase.h"
+-#include "engine/CAnimFilterOfGroup.h"
+-namespace NCreatureMode {
+-struct CModeScripted : CModeStandBase {           // 0x74 bytes, vtable 0x01267670
+-    CAnimFilterOfGroup m_info;                     // +0x68 (0x0073E8F0 = CAnimFilterOfGroup(const CCharString&))
+-    CModeScripted(CThing& thing, const CCharString& name) : CModeStandBase(thing), m_info(name) {}
+-    virtual unsigned long GetType() const;
+-};
+-}
++#include "engine/NCreatureMode_CModeScripted.h"
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT

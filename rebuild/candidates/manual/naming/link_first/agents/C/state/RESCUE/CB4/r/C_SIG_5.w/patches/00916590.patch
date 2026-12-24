@@ -1,0 +1,75 @@
+--- a/rebuild/src/compiled/00/91/CCreatureActionPickUpGoods_CCreatureActionPickUpGoods_00916590.cpp
++++ b/rebuild/src/compiled/00/91/CCreatureActionPickUpGoods_CCreatureActionPickUpGoods_00916590.cpp
+@@ -10,48 +10,27 @@
+ // Shape: with the 0.0f speed among the arguments every zero stays an immediate (`push 0` x3 and the two CSoundPair
+ //   stores; the same source with 1.0f shares one eax zero, see 0x007EE7E0); the name reference argument is loaded into edx first; after the base call and the vtable store the
+ //   PThingToPickUp member runs its out-of-line base constructor, its vtable store and SetPItem(goods) (inline converting ctor).
+-class CThingCreatureBase;
+-class CThing;
+-class CCharString;
+-class CAnimationEntry;
+-class CBaseObject;
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-CAnimationEntry* __fastcall GetRandomLoadedAnim(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>: vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
+-                        const CSoundPair& sound, long c, long d);                 // 0x00693B30
+-};
+-
+-class CCreatureAction_PickUpGoods : public CCreatureActionBase { public:   // vtable 0x0128FBF4
+-    CIntelligentPointer<CThing> PThingToPickUp;     // +0xa8 (PDB +0xb4)
+-    virtual void v00();
+-    CCreatureAction_PickUpGoods(CThingCreatureBase* owner, CThing* goods, const CCharString& animation);
+-};
+-
+-CCreatureAction_PickUpGoods::CCreatureAction_PickUpGoods(CThingCreatureBase* owner, CThing* goods, const CCharString& animation)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomLoadedAnim(owner, animation), CSoundPair(), 0, 0)
+-    , PThingToPickUp(goods)
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_CTOR
++#include "fable_string.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CSoundPair.h"
++#include "engine/CCreatureAction_PickUpGoods.h"
++
++CCreatureAction_PickUpGoods::CCreatureAction_PickUpGoods(CThingCreatureBase& creature, CThing& goods, const CCharString& animation)
++    : CCreatureActionBase(creature, -1.0f, 0.0f, GetRandomAnimFromName(creature, animation), CSoundPair(), 0, 0)
++    , PThingToPickUp(&goods)
+ {
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	addr:00b15bb0	C_R3HDR_0	the implicit operator= of CArray<C3DVector> (19 bytes, a call of the vector operator= 0x0075B8D0), written by 0x00B20B60, which expands it in place; retail keeps an unreferenced copy at 0x00B15BB0, which is not a landed row; grades EQ there (as CArray<unsigned char> at 0x0052AAB0)

@@ -1,0 +1,10 @@
+008d9740	?OnActivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ
+008d77a0	?FrameUpdate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ
+008d6a10	?OnDeactivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+008d6a30	?OnActivate@CModeDragonHover@NCreatureMode@@UAEXXZ
+008e7a00	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ
+00662020	?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ
+008d6650	?GetParticleEffectIndex@CModeDazed@NCreatureMode@@EBEJXZ
+008d6660	?GetModeDurationSeconds@CModeDazed@NCreatureMode@@EBEMXZ
+008d6670	?GetParticleEffectIndex@CModeStunned@NCreatureMode@@EBEJXZ
+008d6680	?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ

@@ -66,5 +66,5 @@ protected:
     bool SkippedCurrentLine;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionTalkBase) == 0x90);
+FABLE_STATIC_ASSERT_AT(60, sizeof(NTCScriptedControl::CActionTalkBase) == 0x90);
 #endif

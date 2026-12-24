@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/7f/CTCActivationReceptorBase_Activate_007f76e0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCActivationReceptorBase_Activate_007f76e0.cpp
+@@ -1,18 +1,19 @@
+-// Leaf: ?CTCActivationReceptorBase_Activate@@YIXPAVCTCActivationReceptorBase@@@Z
++// Leaf: ?Activate@CTCActivationReceptorBase@@UAEXXZ
+ class CTCActivationReceptorBase { public:
+-    char pad0[0x0c];
++    char pad0[0x8];
+     unsigned char Activated;   // +0x0c
+     char pad1[0x20 - 0x0d];
+     unsigned char f20;   // +0x20
+     char pad2[0x28 - 0x21];
+     void* f28;           // +0x28
+-};
++
++    public: virtual void Activate();};
+ 
+ class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
+ 
+-void __fastcall CTCActivationReceptorBase_Activate(CTCActivationReceptorBase* receptor)
++void CTCActivationReceptorBase::Activate()
+ {
+-    receptor->Activated = 1;
+-    if (receptor->f20)
+-        receptor->f28 = ((void*)CWorld::GetFrame());
+-}
+\ No newline at end of file
++    this->Activated = 1;
++    if (this->f20)
++        this->f28 = ((void*)CWorld::GetFrame());
++}

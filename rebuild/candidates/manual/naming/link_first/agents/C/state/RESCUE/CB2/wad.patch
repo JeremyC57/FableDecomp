@@ -1075,3 +1075,112 @@ index d1a1b67647..4a8c7529a7 100644
 +    printf("%s_00a39dc0\n", ok ? "PASS" : "FAIL");
 +    return ok ? 0 : 1;
 +}
+diff --git a/rebuild/src/compiled/00/99/CFileInformation_CFileInformation_0099a540.cpp b/rebuild/src/compiled/00/99/CFileInformation_CFileInformation_0099a540.cpp
+--- a/rebuild/src/compiled/00/99/CFileInformation_CFileInformation_0099a540.cpp
++++ b/rebuild/src/compiled/00/99/CFileInformation_CFileInformation_0099a540.cpp
+@@ -1,33 +1,12 @@
+ // CFileInformation::CFileInformation() -- default-constructs the three CDateAndTime members (creation, last access, last write)
+-// Leaf: ??0CFileInformation
++// Leaf: ??0CFileInformation@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A540, 28 bytes (+4 int3 padding).
+ // Callee: 0x009E9AB0 CDateAndTime::CDateAndTime() (zeroes its seven fields).
+ //
+-// The manifest label (a CPersistContextReadSection constructor) is propagated and wrong: the body
+-// constructs three 0x1C-byte members at +0x00, +0x1C, +0x38, which is the PDB layout of
+-// CFileInformation (CreationTime, LastAccessTime, LastWriteTime, then bool ReadOnly at +0x54; 88
+-// bytes). It sits right before CDiskFileWin32::GetFileInformation (0x0099A5A0), which returns a
+-// CFileInformation by value. ReadOnly has no initialiser (no store), and `this` stays in esi for the
+-// return.
+-class CDateAndTime { public:
+-    long          Year;
+-    unsigned long Month;
+-    unsigned long Day;
+-    unsigned long Hour;
+-    unsigned long Minute;
+-    unsigned long Second;
+-    unsigned long Millisecond;
+-    CDateAndTime();                        // 0x009E9AB0
+-};
+-
+-class CFileInformation { public:
+-    CDateAndTime CreationTime;             // +0x00
+-    CDateAndTime LastAccessTime;           // +0x1C
+-    CDateAndTime LastWriteTime;            // +0x38
+-    bool         ReadOnly;                 // +0x54
+-    CFileInformation();
+-};
+-
+-CFileInformation::CFileInformation()
+-{
+-}
+\ No newline at end of file
++// The manifest label (a CPersistContextReadSection constructor) is propagated and wrong: the body constructs three 0x1C-byte members at
++// +0x00, +0x1C, +0x38, which is the PDB layout of CFileInformation (CreationTime, LastAccessTime, LastWriteTime, then bool ReadOnly at
++// +0x54; 88 bytes). ReadOnly has no initialiser (no store).
++// The constructor is compiler-made: the type records of Ego_r.pdb and FableWin.pdb mark it so. VC7.1 writes such a function as a pick-any
++// COMDAT into every object that uses it. engine/CFileInformation.h has its empty body written out. Retail's copy stands before CDiskFileWin32::GetFileInformation (0x0099A5A0), its first user in that file, and that
++// row's object holds the 28 bytes. Option S thin row: no code of its own.
++#include "../src/compiled/00/99/CDiskFileWin32_GetFileInformation_0099a5a0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CDiskFileWin32_GetFileInformation_0099a5a0.cpp b/rebuild/src/compiled/00/99/CDiskFileWin32_GetFileInformation_0099a5a0.cpp
+--- a/rebuild/src/compiled/00/99/CDiskFileWin32_GetFileInformation_0099a5a0.cpp
++++ b/rebuild/src/compiled/00/99/CDiskFileWin32_GetFileInformation_0099a5a0.cpp
+@@ -10,7 +10,14 @@
+ // the FILETIMEs and ReadOnly takes the attribute bit (`and dl,1`); on failure each is assigned a default-constructed
+ // temporary (implicit `operator=` = `rep movsd` of 7 dwords) and ReadOnly cleared; the result is copied out as one
+ // 0x16-dword block (implicit copy constructor, no NRVO).
+-struct _FILETIME { unsigned long dwLowDateTime, dwHighDateTime; };
++#define FABLE_RETAIL_CDATEANDTIME_CTOR
++#define FABLE_RETAIL_CDATEANDTIME_INITIALISE_FILETIME
++#define FABLE_RETAIL_WIN32_FILETIME
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
++#define FABLE_RETAIL_CDISKFILEWIN32
++#include "engine/Win32Types.h"
++#include "engine/CFileInformation.h"
++#include "engine/CDiskFileWin32.h"
+ struct BY_HANDLE_FILE_INFORMATION {
+     unsigned long dwFileAttributes;                // +0x00
+     _FILETIME ftCreationTime;                      // +0x04
+@@ -25,29 +32,6 @@
+ };
+ extern "C" __declspec(dllimport) int __stdcall GetFileInformationByHandle(void* file, BY_HANDLE_FILE_INFORMATION* info);
+ 
+-class CDateAndTime { public:
+-    long Year;
+-    unsigned long Month, Day, Hour, Minute, Second, Millisecond;
+-    CDateAndTime();                                // 0x009E9AB0
+-    void Initialise(const _FILETIME& time);        // 0x009E9CB0
+-};
+-class CFileInformation { public:
+-    CDateAndTime CreationTime;                     // +0x00
+-    CDateAndTime LastAccessTime;                   // +0x1c
+-    CDateAndTime LastWriteTime;                    // +0x38
+-    bool ReadOnly;                                 // +0x54
+-};
+-
+-class CDiskFileWin32 { public:                            // vtable 0x0122D06C
+-    long        AccessType;                        // +0x04
+-    long        Position;                          // +0x08
+-    long        Length;                            // +0x0c
+-    void*       WinFileHandle;                     // +0x10
+-    bool        Opened;                            // +0x14
+-    void*       Pathname;                          // +0x18 CWideString
+-    virtual CFileInformation GetFileInformation();
+-};
+-
+ CFileInformation CDiskFileWin32::GetFileInformation()
+ {
+     CFileInformation info;
+diff --git a/rebuild/include/engine/CDateAndTime.h b/rebuild/include/engine/CDateAndTime.h
+--- a/rebuild/include/engine/CDateAndTime.h
++++ b/rebuild/include/engine/CDateAndTime.h
+@@ -48,6 +48,10 @@
+ public: bool IsValid() const; // original PDB declaration; native 0x009E9C60
+ #endif
+ public: CDateAndTime();
++#ifdef FABLE_RETAIL_CDATEANDTIME_INITIALISE_FILETIME
++// Opt-in (C_CWADFILE_1, row 0x0099A5A0): ?Initialise@CDateAndTime@@QAEXABU_FILETIME@@@Z (Ego_r.pdb, FableWin.pdb), out of line. Declaration only.
++void Initialise(const struct _FILETIME& fileTime);   // 0x009E9CB0
++#endif
+ #ifdef FABLE_RETAIL_CDATEANDTIME_EQUALS
+ bool operator==(const CDateAndTime& other) const;   // 0x009E9AD0 (row 0x0071D3B0; declaration only)
+ #endif

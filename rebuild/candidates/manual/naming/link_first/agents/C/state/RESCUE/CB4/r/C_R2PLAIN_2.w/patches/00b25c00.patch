@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/b2/CEngine_RenderColorFilteredQuad_00b25c00.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_RenderColorFilteredQuad_00b25c00.cpp
+@@ -1,5 +1,6 @@
+ // CEngine::RenderColorFilteredQuad(float x, float y, const C4DVector& colour, float width, float height, CTexture* texture) -- draw one colour-filtered screen quad inside a render-state capture block, with the default render states and vertex-shader constant layout 3, restoring the previous layout afterwards
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B25C00, length 124 bytes (+ int3 padding).
++// Leaf: ?RenderColorFilteredQuad@CEngine@@UAEXMMABVC4DVector@@MMPAVCTexture@@@Z
+ // Callees: CEngine::SetDefaultRenderStates() @ 0x00B24850 (on `this`, which is still in ecx), CShaderRenderManager::SetVertexShaderConstantLayout(long)
+ // @ 0x0098B5E0 (on the global object @ 0x013BC470, current layout at +8), CEngineScreenEffectColourFilter::RenderColorFilteredQuad(...) @ 0x00B5AF80
+ // (on the object behind the global @ 0x01436E40, the six arguments forwarded), CRenderStateManager::RestoreCaptureBlock() @ 0x00A05840 (on the
+@@ -52,7 +53,7 @@
+ class CEngineScreenEffectColourFilter { public:
+     void RenderColorFilteredQuad(float x, float y, const C4DVector& colour, float width, float height, CTexture* texture);   // 0x00B5AF80
+ };
+-extern CEngineScreenEffectColourFilter* g_pScreenEffectColourFilter;   // 0x01436E40
++namespace NEngineInternal { extern CEngineScreenEffectColourFilter* GPScreenEffectColourFilter; }   // 0x01436E40
+ 
+ // NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CIEngine (its engine header under the landed
+ // define block below, copied from the landed includer 00/b2/CIEngine_UpdateDebugOverlay_00b23620.cpp). CEngine stays the row's local retail-offset model, now derived
+@@ -73,7 +74,7 @@
+     SetDefaultRenderStates();
+     long layout = CShaderRenderManager::Get().PeekVertexShaderConstantLayout();
+     CShaderRenderManager::Get().SetVertexShaderConstantLayout(3);
+-    g_pScreenEffectColourFilter->RenderColorFilteredQuad(x, y, colour, width, height, texture);
++    NEngineInternal::GPScreenEffectColourFilter->RenderColorFilteredQuad(x, y, colour, width, height, texture);
+     CShaderRenderManager::Get().SetVertexShaderConstantLayout(layout);
+     g_pRenderStateManager->RestoreCaptureBlock();
+-}
+\ No newline at end of file
++}

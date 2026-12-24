@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/ae/STLvectorpairCCharStringunsignedlong_resize_00ae7d10.cpp
++++ b/rebuild/src/compiled/00/ae/STLvectorpairCCharStringunsignedlong_resize_00ae7d10.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<pair<CCharString,unsigned long> >::resize(unsigned int new_size) -- STLport one-argument resize of the particle program's export-name map storage: resize(n, pair()) with the default pair destroyed on both exits
+-// Leaf: ?resize@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXI@Z
++// Leaf: ?resize@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE7D10, 116 bytes (+ int3 padding), `__fastcall` (this -> esi), `ret 4`.
+ // Identity: Ego_r.pdb `?resize@?$vector@U?$pair@VCCharString@@K@std@@...@@QAEXI@Z` (CParticleProgram::ExportParticles is
+ //   a CVectorMap<CCharString, unsigned long>, a vector of pairs); the one caller 0x00AE4419 is CParticleProgram::ReadFromFile
+@@ -25,7 +25,8 @@
+     pair() : first(_T1()), second(_T2()) { }
+ };
+ 
+-template <class _Tp>
++template <class T> class allocator;
++template <class _Tp, class A_ = allocator<_Tp> >
+ class vector {
+ public:
+     _Tp* _M_start;                                      // +0x00
+@@ -48,4 +49,4 @@
+ };
+ 
+ template void vector<pair<CCharString, unsigned long> >::resize(unsigned int);
+-}
+\ No newline at end of file
++}

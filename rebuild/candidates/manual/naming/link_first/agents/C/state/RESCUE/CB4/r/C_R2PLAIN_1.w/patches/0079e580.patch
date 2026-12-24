@@ -1,0 +1,97 @@
+--- a/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_AllowReactionsOnHitFromAttacker_0079e580.cpp
++++ b/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_AllowReactionsOnHitFromAttacker_0079e580.cpp
+@@ -10,7 +10,7 @@
+ //   _Rebalance_for_erase` 0x0042A34E (__cdecl), free 0x00BFEA14.
+ // Layout: Ego_r.pdb CTCPhysicalShieldSpell::AllowReactionAttackers set<CThing*> +0x48 (retail STLport: header pointer, node
+ //   count, empty comparator).
+-// Shape: `if (allow) AllowReactionAttackers.insert(attacker); else { it = find(attacker); if (it != end()) erase(it); }` --
++// Shape: `if (allow) AllowReactionAttackers.insert_unique(attacker); else { it = find(attacker); if (it != end()) erase(it); }` --
+ //   the key is passed by reference from its own argument slot, the insert result lands in an 8-byte frame temporary and is
+ //   dropped, the find result is homed in the dead `allow` slot, and STLport's `erase(iterator)` is inlined (rebalance with
+ //   the header's parent/left/right addresses, `if (p) free(p)`, `--_M_node_count`). The pair and the iterator need their
+@@ -19,61 +19,19 @@
+ 
+ class CThing;
+ 
+-struct _Rb_tree_node_base {
+-    long                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-
+-struct _Rb_global {
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+-                                                            _Rb_tree_node_base*& leftmost,
+-                                                            _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+-};
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
+-
+-template <class T> inline void _Destroy(T*) { }
+-
+-struct CThingSet {                                       // STLport set<CThing*> (12 bytes)
+-    typedef CThing* value_type;
+-    struct _Node : _Rb_tree_node_base {
+-        value_type _M_value_field;                       // +0x10
+-    };
+-    struct iterator {
+-        _Rb_tree_node_base* _M_node;
+-        iterator() { }
+-        iterator(_Rb_tree_node_base* n) : _M_node(n) { }
+-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
+-    };
+-    _Rb_tree_node_base* _M_header;
+-    unsigned long       _M_node_count;
+-    unsigned long       _M_key_compare;
+-
+-    pair<iterator, bool> insert_unique(const value_type& v);   // 0x0079F330
+-    iterator find(const value_type& k);                        // 0x0079F210
+-    iterator end() { return iterator(_M_header); }
+-    pair<iterator, bool> insert(const value_type& v) { return insert_unique(v); }
+-    void erase(iterator position)
+-    {
+-        _Node* y = static_cast<_Node*>(_Rb_global::_Rebalance_for_erase(position._M_node, _M_header->_M_parent,
+-                                                                         _M_header->_M_left, _M_header->_M_right));
+-        _Destroy(&y->_M_value_field);
+-        if (y)
+-            free(y);
+-        --_M_node_count;
+-    }
+-};
++#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
++#define FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL   // the tree's non-template find 0x0079F210, declared only
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#include "stlport/fable_map.h"
++typedef std::_Rb_tree<CThing*, CThing*, std::_Identity<CThing*>, std::less<CThing*>, std::allocator<CThing*> > CThingTree;   // the tree of set<CThing*>
+ 
+ class CTCPhysicalShieldSpell {
+ public:
+     unsigned char _pad00[0x48];
+-    CThingSet     AllowReactionAttackers;                // +0x48
++    CThingTree    AllowReactionAttackers;                // +0x48
+ 
+     void AllowReactionsOnHitFromAttacker(CThing* attacker, bool allow);
+ };
+@@ -81,10 +39,10 @@
+ void CTCPhysicalShieldSpell::AllowReactionsOnHitFromAttacker(CThing* attacker, bool allow)
+ {
+     if (allow)
+-        AllowReactionAttackers.insert(attacker);
++        AllowReactionAttackers.insert_unique(attacker);
+     else {
+-        CThingSet::iterator it = AllowReactionAttackers.find(attacker);
++        CThingTree::iterator it = AllowReactionAttackers.find(attacker);
+         if (it != AllowReactionAttackers.end())
+             AllowReactionAttackers.erase(it);
+     }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp
+index bf3c0b0..37fc1ac 100644
+--- a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp
+@@ -38,11 +38,9 @@ class CTesselationData : public CBaseClass { public:                   // vtable
+         : PatchWorldX(worldX), PatchWorldY(worldY), Width(width), Height(height), EngineMap(map) { }
+ };
+ class CMovableResource;
+-struct CLandscapeTesselatorBase {
+-    bool TesselatePatch(CTesselationData* data, CMovableResource* owner);   // 0x00BE3910 (Ego_r.pdb + FableWin.pdb)
+-};
+-struct CEngineGlobal { unsigned char _pad[0x66c]; CLandscapeTesselatorBase Tesselator; };   // +0x66C
+-extern CEngineGlobal* g_pEngine;                    // 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeRenderer.h"        // Tesselator +0x66c (CLandscapePatchTesselator; TesselatePatch 0x00BE3910)
+ extern bool g_bLandscapeTesselation;                // 0x0139C40C
+ class CEngineWaterBackgroundSubPatch { public:
+     bool TesselatePatch(CTesselationData& data);    // 0x00BFD290
+@@ -100,7 +98,7 @@ void CLandscapeBackgroundPatch::UpdateTesselation()
+     if (WaterOnlyPatch) {
+         tesselated = WaterSubPatch->TesselatePatch(data);
+     } else {
+-        tesselated = g_pEngine->Tesselator.TesselatePatch(&data, (CMovableResource*)this);
++        tesselated = NEngineInternal::GPLandscapeRenderer->Tesselator.TesselatePatch(&data, (CMovableResource*)this);
+         for (long i = 0; i < 4; ++i) {
+             BridgeIndexBuffers[i] = data.BridgeIndexBuffers[i];
+             BridgeVertexBuffers[i] = data.BridgeVertexBuffers[i];

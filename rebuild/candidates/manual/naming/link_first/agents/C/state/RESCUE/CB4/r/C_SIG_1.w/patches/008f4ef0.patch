@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/8f/CCreatureActionDragonRetreat_CCreatureActionDragonRetreat_008f4ef0.cpp
++++ b/rebuild/src/compiled/00/8f/CCreatureActionDragonRetreat_CCreatureActionDragonRetreat_008f4ef0.cpp
+@@ -28,11 +28,11 @@
+ 
+ class CCreatureAction_DragonRetreat : public CCombatActionBase { public:   // vtable 0x0128868C
+     virtual void v00();
+-    CCreatureAction_DragonRetreat(CThingCreatureBase* owner, const CCharString& animName);
++    CCreatureAction_DragonRetreat(CThingCreatureBase& owner, const CCharString& animName);
+ };
+ 
+-CCreatureAction_DragonRetreat::CCreatureAction_DragonRetreat(CThingCreatureBase* owner, const CCharString& animName)
+-    : CCombatActionBase(*owner, 250, CSoundPair())
++CCreatureAction_DragonRetreat::CCreatureAction_DragonRetreat(CThingCreatureBase& owner, const CCharString& animName)
++    : CCombatActionBase(owner, 250, CSoundPair())
+ {
+     SetCombatAnimation(animName);
+ }
+\ No newline at end of file

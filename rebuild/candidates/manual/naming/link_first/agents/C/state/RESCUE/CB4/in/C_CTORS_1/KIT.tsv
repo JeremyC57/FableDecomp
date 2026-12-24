@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006f7e40	NAMES	self	self	hand_port	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z	006f7e40	
+008b9150	NAMES	self	self	hand_port	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z	008b9150	
+008c5b30	NAMES	self	self	hand_port	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z	008c5b30	
+0090a760	NAMES	self	self	hand_port	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z	0090a760	

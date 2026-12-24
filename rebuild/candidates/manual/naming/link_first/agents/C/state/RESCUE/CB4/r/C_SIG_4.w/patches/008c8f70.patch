@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp
+@@ -87,19 +87,19 @@
+     bool Knockdown;                             // +0x114
+     bool NoTarget;                              // +0x115
+     virtual void v00();
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner)
+-        : CCombatActionBase(*owner, 150, CSoundPair())
++    CCreatureAction_BanditKingUnstuck(CThingCreatureBase& owner)
++        : CCombatActionBase(owner, 150, CSoundPair())
+         , NoTarget(true)
+     {
+     }
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner, CThing* target);   // 0x008C95B0
++    CCreatureAction_BanditKingUnstuck(CThingCreatureBase& owner, CThing& target);   // 0x008C95B0
+ };
+ 
+ class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:   // retail sizeof 0x128, vtable 0x01281C54
+     long                TimesToLoop;            // +0x114
+     CIntelligentPointer PStuckEffect;           // +0x118
+     CIntelligentPointer PObstruction;           // +0x120
+-    CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction,
++    CCreatureAction_BanditKingStuck(CThingCreatureBase& owner, CThing& target, long timesToLoop, CThing* obstruction,
+                                     CThing* stuckEffect);   // 0x008C94D0
+     virtual void FinishAction();                // ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
+ };
+@@ -110,16 +110,16 @@
+     if (IS_THING_ALIVE(PTarget)) {
+         if (TimesToLoop <= 0 || FramesRunning < TotalTime) {
+             CThingCreatureBase* creature = PCreature.GetPItem();
+-            GetCreature()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(creature, ((CThing*)PTarget.GetPItem())))));
++            GetCreature()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(*creature, *((CThing*)PTarget.GetPItem())))));
+         } else {
+             CThing* obstruction = ((CThing*)PObstruction.GetPItem());
+             CThing* target = ((CThing*)PTarget.GetPItem());
+             CThingCreatureBase* creature = PCreature.GetPItem();
+-            if (GetCreature()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingStuck(creature, target, TimesToLoop - 1, obstruction, ((CThing*)PStuckEffect.GetPItem()))))))
++            if (GetCreature()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingStuck(*creature, *target, TimesToLoop - 1, obstruction, ((CThing*)PStuckEffect.GetPItem()))))))
+                 return;
+         }
+     } else {
+-        PCreature.GetPItem()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(PCreature.GetPItem()))));
++        PCreature.GetPItem()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(*PCreature.GetPItem()))));
+     }
+     if (IS_THING_ALIVE(PStuckEffect))
+         ((CThing*)PStuckEffect.GetPItem())->Kill(true);

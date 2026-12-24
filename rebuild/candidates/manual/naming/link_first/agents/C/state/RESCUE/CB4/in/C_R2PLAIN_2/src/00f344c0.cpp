@@ -5,6 +5,7 @@
 // Callee: CDefClassBase::CDefClassBase @ 0x0042D9E0 (CSubDefClassBase's constructor is expanded).
 // Shape: the six CDefString constructors (+0x28 FeatName, +0x2c Verb, +0x40 ItemReward, +0x54 GF_FromRegion, +0x58 GF_ToRegion,
 // +0x60 CO_ItemName) store -1 from one register; the plain members between them stay uninitialised.
+// Pick-any: ??0CSubDefClassBase@@QAE@XZ, unreferenced, the expanded constructor as in 0x00F336F0 (its home 0x0044C0C0 has CDefClassBase's body too); PK_DEBT.tsv books it.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE

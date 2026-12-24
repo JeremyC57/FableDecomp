@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
+@@ -93,13 +93,13 @@
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:
+     unsigned char _combat[0x6c];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+     virtual ~CCombatActionBase();                       // 0x0062E900
+ };
+ class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase { public:   // vtable 0x012960C4
+     virtual void v00();
+     CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* target)
+-        : CCombatActionBase(owner, target, 0x96, CSoundPair()) { }
++        : CCombatActionBase(*owner, *target, 0x96, CSoundPair()) { }
+ };
+ class CCreatureAction_RiseUp : public CCombatActionBase { public:
+     long m_riseState;

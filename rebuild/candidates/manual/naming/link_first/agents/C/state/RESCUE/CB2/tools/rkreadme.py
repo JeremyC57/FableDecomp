@@ -52,7 +52,7 @@ vt=[l for l in open(R+'rk3.txt') if l.startswith('VT ') and l.split()[1] in rows
 b=[l for l in vt if 'new: GATE2 OK' in l]; s=[l for l in vt if 'head: GATE2 BAD | new: GATE2 BAD' in l]; z=[l for l in vt if 'head: GATE2 OK | new: GATE2 BAD' in l]
 w('- Class tables (`vtgate2.py`), HEAD against kit: no row gets worse'+('; better in '+', '.join(ax(l.split()[1]) for l in b) if b else '')+('; wrong as at HEAD in '+', '.join(ax(l.split()[1]) for l in s) if s else '')+'.')
 if z: print('WORSE TABLE',z)
-u=[l for l in tsv(R+'used_new.txt') if len(l)>5 and l[0] in rows]; h={(l[0],l[1]) for l in tsv(R+'used_head.txt') if len(l)>5}
+u=[l for l in tsv(R+'used_new.txt') if len(l)>5 and l[0] in rows and l[1]!='NONAME']; h={(l[0],l[1]) for l in tsv(R+'used_head.txt') if len(l)>5}
 new=[l for l in u if (l[0],l[1]) not in h]
 if new: print('NEW USED COPY',new)
 if u: w('- Used copies that differ from their home, the same as at HEAD (open work):'); [w(f"  - {ax(l[0])}: `{l[-1][:150]}` (home {ax(l[1])}, {l[2]} bytes)") for l in u]
@@ -67,4 +67,5 @@ if hm: w('- Called by the right name here, while the row of the home still has a
 if out: w('- Rows outside the kit that still call one of these functions by another name (target: rows): '+'; '.join(f"{ax(t)}: "+(', '.join(ax(a) for a in sorted(v)) if len(v)<9 else str(len(v))+' rows') for t,v in sorted(out.items()))+'.')
 if hand['open'].strip(): w(hand['open'].strip())
 w('\n## 4. Checks\n'); w((hand['checks'].strip() or 'CHECKS?')+'\n'); w('## Landing\n'); w('- Queue subject: '+hand['subject'].strip()); w('- Body: '+hand['body'].strip())
+o=[l.replace('GPosition`','GPosition`+4 (Y)') if l.startswith('| 0x013B8ADC |') else l for l in o]
 os.makedirs(X,exist_ok=True); open(X+'README.md','w').write('\n'.join(o)+'\n'); t='\n'.join(o); print('README',len(t),'open marks',re.findall(r'SOURCE\?|CHECKS\?|/tmp/\S+',t))

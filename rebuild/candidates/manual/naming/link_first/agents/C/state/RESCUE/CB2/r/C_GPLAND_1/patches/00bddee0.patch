@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp
+index 8d918fe..6400518 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp
+@@ -9,31 +9,20 @@
+ // collections are chained through +0xc (Next), as walked by the landed RenderUpdate caller 0x00BDD930.
+ // Shape: the sibling of 0x00BDDDE0 (same walk with a trailing `prev`, the in-place integer re-base under its own
+ // null test, the relink through `prev` or the head) with a direct call instead of the virtual fix-up.
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++#include "engine/CLocalDetailCacheMap.h"
++
+ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBase)
+ {
+     if (p)
+         p = (T*)((long)p + ((long)newBase - (long)oldBase));
+ }
+ 
+-struct CObjectTypeCollection {                              // CLocalDetailCacheMap::CObjectTypeCollection
+-    virtual ~CObjectTypeCollection();                       // slot 0
+-    void*                  m_pType;                         // +0x04
+-    void*                  m_pFirstPrimitive;               // +0x08
+-    CObjectTypeCollection* Next;                            // +0x0c
+-    void OnPostRelocation();                                // 0x00BDD8E0
+-};
+-
+-struct CObjectCacheGroupCollection {                        // CLocalDetailCacheMap::CObjectCacheGroupCollection
+-    virtual ~CObjectCacheGroupCollection();                 // slot 0
+-    CObjectCacheGroupCollection* Next;                      // +0x04
+-    unsigned char                BoundingSphere[0x10];      // +0x08 C3DBoundingSphere
+-    float                        MaxFadeDistance;           // +0x18
+-    unsigned long                PrimitiveTypeMask;         // +0x1c
+-    CObjectTypeCollection*       ObjectTypeCollections;     // +0x20
+-    void RelocateData(long blockType, void* oldBase, void* newBase, long size);
+-};
+-
+-void CObjectCacheGroupCollection::RelocateData(long blockType, void* oldBase, void* newBase, long size)
++void CLocalDetailCacheMap::CObjectCacheGroupCollection::RelocateData(long blockType, void* oldBase, void* newBase, long size)
+ {
+     CObjectTypeCollection* prev = 0;
+     for (CObjectTypeCollection* p = ObjectTypeCollections; p; p = p->Next) {

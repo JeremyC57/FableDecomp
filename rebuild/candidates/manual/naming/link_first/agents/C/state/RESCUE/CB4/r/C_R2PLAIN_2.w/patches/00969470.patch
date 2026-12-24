@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_Update_00969470.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_Update_00969470.cpp
+@@ -70,7 +70,8 @@
+ 
+ long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ class CTCShop { public:
+-    void SetStockState(long state);             // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);             // 0x00773C00
+ };
+ class CTCShopKeeper { public:                          // interface 0x90
+     CTCShop* GetShopTC() const;                       // 0x00798F50   // naming step 3: ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ (PDB access/const)
+@@ -129,7 +130,7 @@
+ {
+     CTCShopKeeper* shopKeeper;
+     if (GetCreature()->GetTC(TCI_SHOP_KEEPER, &shopKeeper) && shopKeeper->GetShopTC())
+-        shopKeeper->GetShopTC()->SetStockState(0);
++        shopKeeper->GetShopTC()->SetStockState(CTCShop::STOCKED_YES);
+     CTCScratch23* scratch;
+     GetCreature()->GetTC(TCI_VILLAGE_MEMBER, &scratch);
+     ((CTCVillageMember*)scratch)->GetPVillage();
+@@ -205,4 +206,4 @@
+             break;
+         }
+     }
+-}
+\ No newline at end of file
++}

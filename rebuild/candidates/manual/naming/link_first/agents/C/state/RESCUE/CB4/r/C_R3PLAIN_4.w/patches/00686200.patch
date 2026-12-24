@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/68/CPersistContextTransferableComponentCOpinionTransientOffset_TransferIn_00686200.cpp
++++ b/rebuild/src/compiled/00/68/CPersistContextTransferableComponentCOpinionTransientOffset_TransferIn_00686200.cpp
+@@ -1,11 +1,11 @@
+ // CPersistContext_TransferableComponent<COpinionTransientOffset>::TransferIn(CPersistContext& context, CStringParser& parser) -- parses the transient opinion offset through a default CPersistTraits<COpinionTransientOffset>
+-// Leaf: ?TransferIn@?$CPersistContext_TransferableComponent
++// Leaf: ?TransferIn@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00686200, 57 bytes (+7 int3 padding), `ret 8`.
+ // Callee: 0x00686240 CPersistTraits<COpinionTransientOffset>::TransferIn(CPersistContext&, CStringParser&,
+-// COpinionTransientOffset*) (thiscall, `ret 0Ch`; its manifest label `CPersistTraits<CAppearanceModifierGraphics>`
++// COpinionTransientOffset&) (thiscall, `ret 0Ch`; its manifest label `CPersistTraits<CAppearanceModifierGraphics>`
+ // is propagated -- it is only referenced from here).
+ // Persist READ hook (vtable 0x0125BAB0 slot 1; slot 0 is TransferOut 0x006859B0) of the component wrapper
+-// { vptr; T* TransferableValue; } (PDB CPersistContext_TransferableComponent<COpinionTransientOffset>, 8 bytes).
++// { vptr; T* Object; } (PDB CPersistContext_TransferableComponent<COpinionTransientOffset>, 8 bytes).
+ // The manifest label `CPersistContext_TransferableComponent<float>::TransferIn` is propagated: the 24-byte
+ // traits frame and the callee name the type. The traits object (PDB: { COpinionTransientOffset DefaultVal; },
+ // 24 bytes) lives in the `sub esp,18h` frame; COpinionTransientOffset's inline default constructor zeroes its
+@@ -37,26 +37,17 @@
+ 
+ template <class T> struct CPersistTraits {
+     T DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, T* value);       // 0x006859F0 for COpinionTransientOffset
+-    void TransferIn(CPersistContext& context, CStringParser& parser, T* value);   // 0x00686240 for COpinionTransientOffset
++    void TransferOut(CPersistContext& context, CCharString& out, const T& value);       // 0x006859F0 for COpinionTransientOffset
++    void TransferIn(CPersistContext& context, CStringParser& parser, T& value);   // 0x00686240 for COpinionTransientOffset
+ };
+ 
+-class CPersistContext_TransferableComponentGenericType { public:
+-    virtual void TransferOut(CPersistContext& context, CCharString& out) = 0;
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {
+-    T* TransferableValue;                              // +0x4
+-    virtual void TransferOut(CPersistContext& context, CCharString& out);
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser);
+-};
++#include "engine/CPersistContext_TransferableComponent.h"   // the class: { vptr; T* Object +0x4 }, TransferOut and TransferIn private virtual
+ 
+ template <class T>
+ void CPersistContext_TransferableComponent<T>::TransferIn(CPersistContext& context, CStringParser& parser)
+ {
+     CPersistTraits<T> traits;
+-    traits.TransferIn(context, parser, TransferableValue);
++    traits.TransferIn(context, parser, *Object);
+ }
+ 
+-template void CPersistContext_TransferableComponent<COpinionTransientOffset>::TransferIn(CPersistContext& context, CStringParser& parser);
+\ No newline at end of file
++template void CPersistContext_TransferableComponent<COpinionTransientOffset>::TransferIn(CPersistContext& context, CStringParser& parser);

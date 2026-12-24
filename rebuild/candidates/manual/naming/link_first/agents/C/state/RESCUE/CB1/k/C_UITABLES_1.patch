@@ -1,0 +1,1173 @@
+diff --git a/rebuild/include/engine/CText.h b/rebuild/include/engine/CText.h
+index 529b24a6b4..47a580840c 100644
+--- a/rebuild/include/engine/CText.h
++++ b/rebuild/include/engine/CText.h
+@@ -1,6 +1,9 @@
+ #ifdef FABLE_RETAIL_CTEXT
+ #ifndef FABLE_ENGINE_CTEXT_H
+ #define FABLE_ENGINE_CTEXT_H
++#if defined(FABLE_RETAIL_CTEXT_OVERRIDES) && !defined(FABLE_RETAIL_CTEXT_FORWARDS)
++#define FABLE_RETAIL_CTEXT_FORWARDS
++#endif
+ // Retail opt-in (chunk 735, rows 0x005729D8 / 0x00573792 CTCInventoryExperience::AddStatToList(PC)): the PDB class
+ // NUISystem::CText (RTTI .?AVCText@NUISystem@@, single base NUISystem::CChangingStateComponent at +0, rtti_bases.tsv), sizeof
+ // 0x18C. Retail vtable 0x01249CCC adds nine slots (142..150) after CChangingStateComponent's 141. The three SetValue
+@@ -32,6 +35,18 @@ public:
+     virtual ~CText();
+     virtual void Update(float);                                      // slot 1
+     virtual void Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*);   // slot 2
++#endif
++#ifdef FABLE_RETAIL_CTEXT_OVERRIDES
++    // Opt-in (kit C_UITABLES_1): the other slots in which the table 0x01249CCC differs from CChangingStateComponent's, as in Fable.exe; Ego_r.pdb /
++    // FableWin.pdb spellings. Declarations only, no layout change. It takes FABLE_RETAIL_CTEXT_FORWARDS (Initialise, slot 43) along.
++    virtual C2DVector GetSize() const;                                  //  23 0x0054FF30
++    virtual float CanScroll(bool, C2DBoxF&);                            //  88 0x0054ECB0
++    virtual void MakeUnavailable();                                     //  92 0x0054FF70
++    virtual void MakeUnavailableDynamically();                          //  93 0x0054FF80
++    virtual void MakeAvailable();                                       //  94 0x0054FF90
++    virtual void MakeAvailableDynamically();                            //  95 0x0054FFA0
++    virtual C2DVector GetDynamicSize() const;                           // 111 0x0054FF50
++    void GetDataFromDef();                                              // not virtual, 0x0054ED90
+ #endif
+     virtual const CWideString& GetValue();                           // slot 142
+     virtual void SetValue(const CCharString&, bool, bool);           // slot 145
+@@ -63,7 +78,7 @@ public:
+ #endif
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NUISystem::CText) == 0x18c);
++FABLE_STATIC_ASSERT_AT(66, sizeof(NUISystem::CText) == 0x18c);
+ #endif
+ #else
+ #ifndef FABLE_ENGINE_CTEXT_H
+@@ -175,20 +190,20 @@ struct CText {
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CText) == 0x18c);
+-FABLE_STATIC_ASSERT(offsetof(CText, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CText, Value_PStringData) == 0x15c);
+-FABLE_STATIC_ASSERT(offsetof(CText, PFont_Data) == 0x160);
+-FABLE_STATIC_ASSERT(offsetof(CText, PFont_Info) == 0x164);
+-FABLE_STATIC_ASSERT(offsetof(CText, Handle) == 0x168);
+-FABLE_STATIC_ASSERT(offsetof(CText, HandleDropShadowBottomRight) == 0x170);
+-FABLE_STATIC_ASSERT(offsetof(CText, Window_TLX) == 0x178);
+-FABLE_STATIC_ASSERT(offsetof(CText, Window_TLY) == 0x17c);
+-FABLE_STATIC_ASSERT(offsetof(CText, Window_BRX) == 0x180);
+-FABLE_STATIC_ASSERT(offsetof(CText, Window_BRY) == 0x184);
+-FABLE_STATIC_ASSERT(offsetof(CText, ScaleText) == 0x188);
+-FABLE_STATIC_ASSERT(offsetof(CText, Unavailable) == 0x189);
+-FABLE_STATIC_ASSERT(offsetof(CText, NoRenderNextFrame) == 0x18a);
++FABLE_STATIC_ASSERT_AT(178, sizeof(CText) == 0x18c);
++FABLE_STATIC_ASSERT_AT(179, offsetof(CText, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(180, offsetof(CText, Value_PStringData) == 0x15c);
++FABLE_STATIC_ASSERT_AT(181, offsetof(CText, PFont_Data) == 0x160);
++FABLE_STATIC_ASSERT_AT(182, offsetof(CText, PFont_Info) == 0x164);
++FABLE_STATIC_ASSERT_AT(183, offsetof(CText, Handle) == 0x168);
++FABLE_STATIC_ASSERT_AT(184, offsetof(CText, HandleDropShadowBottomRight) == 0x170);
++FABLE_STATIC_ASSERT_AT(185, offsetof(CText, Window_TLX) == 0x178);
++FABLE_STATIC_ASSERT_AT(186, offsetof(CText, Window_TLY) == 0x17c);
++FABLE_STATIC_ASSERT_AT(187, offsetof(CText, Window_BRX) == 0x180);
++FABLE_STATIC_ASSERT_AT(188, offsetof(CText, Window_BRY) == 0x184);
++FABLE_STATIC_ASSERT_AT(189, offsetof(CText, ScaleText) == 0x188);
++FABLE_STATIC_ASSERT_AT(190, offsetof(CText, Unavailable) == 0x189);
++FABLE_STATIC_ASSERT_AT(191, offsetof(CText, NoRenderNextFrame) == 0x18a);
+ 
+ #endif // FABLE_ENGINE_CTEXT_H
+ #endif
+diff --git a/rebuild/include/engine/NUISystem_CFrontEndButton.h b/rebuild/include/engine/NUISystem_CFrontEndButton.h
+index e04bd3b721..110e3a5b06 100644
+--- a/rebuild/include/engine/NUISystem_CFrontEndButton.h
++++ b/rebuild/include/engine/NUISystem_CFrontEndButton.h
+@@ -1,11 +1,16 @@
+ #ifndef FABLE_ENGINE_NUISYSTEM_CFRONTENDBUTTON_H
+ #define FABLE_ENGINE_NUISYSTEM_CFRONTENDBUTTON_H
++#ifdef FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
++#ifndef FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
++#define FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
++#endif
++#endif
+ // NUISystem::CFrontEndButton (new, chunk 765): RTTI .?AVCFrontEndButton@NUISystem@@, single direct base NUISystem::CClickable at +0 (ghidra_out/rtti_bases.tsv).
+ // Vtables 0x01249554 (+0, slot 0 the ??_G 0x0054E1C0), 0x01249530 (+4, CObserver) and 0x01249528 (+0x18, CActionParam) (rtti-vtables.tsv).
+ // Name set: Ego_r.pdb / FableWin.pdb ??0CFrontEndButton@NUISystem@@QAE@J@Z, ??0CFrontEndButton@NUISystem@@QAE@ABV01@@Z, ??1CFrontEndButton@NUISystem@@UAE@XZ.
+ // The destructor 0x0054DED0 stores the vptrs, destroys the UIActionParams list and the two CCountedPointer<CAction> vectors,
+ // then ~CClickable; its user body is empty.
+-// Data members are not modelled (no row needs them), hence no sizeof assertion. Overrides are not declared.
++// Data members are not modelled (no row needs them), hence no sizeof assertion. The overrides come with FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES.
+ #include "engine/NUISystem_CClickable.h"
+ #ifdef FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
+ #include "engine/CCountedPointer.h"
+@@ -17,6 +22,22 @@ public:
+     CFrontEndButton(long);
+     CFrontEndButton(const CFrontEndButton&);
+     virtual ~CFrontEndButton();
++#ifdef FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
++    // Opt-in (kit C_UITABLES_1): the slots in which the tables 0x01249554 and 0x01249530 differ from the base class's, as in Fable.exe;
++    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
++    virtual void ProcessEvent(EEvent);                                  //   1 0x0054DBC0 (CObserver's table)
++    virtual void Initialise();                                          //  43 0x0054DB50
++    virtual void AddAction(CCountedPointer<CAction>&);                  //  66 0x0054E1E0
++    virtual void AddActionOnDelete(CCountedPointer<CAction>&);          // 150 0x0054E230, the one new slot
++protected:
++    virtual void OnObserverRemove();                                    // 109 0x0054DE70
++    virtual void OnHovered();                                           // 143 0x0054DC30
++    virtual void OnUnhovered();                                         // 144 0x0054DCC0
++    virtual void OnLeftClicked();                                       // 146 0x0054DD50
++    virtual void OnLeftUnclicked();                                     // 147 0x0054DDB0
++    virtual void OnRightClicked();                                      // 148 0x0054DE10
++public:
++#endif
+     void GetDataFromDef();
+ #ifdef FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
+     // Add-only opt-in (header agent HP31, 2026-11-30, row 0x0054DB40): the CClickable override of slot 149 of the retail vtable
+diff --git a/rebuild/include/engine/NUISystem_CMenuEntry.h b/rebuild/include/engine/NUISystem_CMenuEntry.h
+index d701120cfe..3be2850a1f 100644
+--- a/rebuild/include/engine/NUISystem_CMenuEntry.h
++++ b/rebuild/include/engine/NUISystem_CMenuEntry.h
+@@ -1,5 +1,31 @@
+ #ifndef FABLE_ENGINE_NUISYSTEM_CMENUENTRY_H
+ #define FABLE_ENGINE_NUISYSTEM_CMENUENTRY_H
++#ifdef FABLE_RETAIL_CMENUENTRY_OVERRIDES
++#ifndef FABLE_RETAIL_CMENUENTRY_UPDATE
++#define FABLE_RETAIL_CMENUENTRY_UPDATE
++#endif
++#ifndef FABLE_RETAIL_CMENUENTRY_HP31_DECLS
++#define FABLE_RETAIL_CMENUENTRY_HP31_DECLS
++#endif
++#ifndef FABLE_RETAIL_CMENUENTRY_VSLOTS
++#define FABLE_RETAIL_CMENUENTRY_VSLOTS
++#endif
++#ifndef FABLE_RETAIL_CMENUENTRY_ISCLICKABLE
++#define FABLE_RETAIL_CMENUENTRY_ISCLICKABLE
++#endif
++#ifndef FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
++#define FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
++#endif
++#ifndef FABLE_RETAIL_CMENUENTRY_ACTIONLISTS
++#define FABLE_RETAIL_CMENUENTRY_ACTIONLISTS
++#endif
++#ifndef FABLE_RETAIL_CMENUENTRY_GETACTIONS
++#define FABLE_RETAIL_CMENUENTRY_GETACTIONS
++#endif
++#ifndef FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
++#define FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
++#endif
++#endif
+ // NUISystem::CMenuEntry (new, chunk 765): RTTI .?AVCMenuEntry@NUISystem@@, single direct base NUISystem::CClickable at +0 (ghidra_out/rtti_bases.tsv).
+ // Vtables 0x0124662C (+0, slot 0 the ??_G 0x0053E8E0), 0x01246604 (+4, CObserver) and 0x012465FC (+0x18, CActionParam) (rtti-vtables.tsv).
+ // Name set: Ego_r.pdb / FableWin.pdb ??0CMenuEntry@NUISystem@@QAE@J@Z, ??0CMenuEntry@NUISystem@@QAE@ABV01@@Z, ??1CMenuEntry@NUISystem@@UAE@XZ.
+@@ -8,7 +34,7 @@
+ // in retail (on the 0x194-byte retail CClickable): the constructor 0x0053DFE0 sets +0x198 to 1 and clears +0x19C..+0x1B8, then
+ // calls 0x0053DA30 (GetDataFromDef: the PDB name set has ?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ and every sibling
+ // component constructor ends with its GetDataFromDef; the catalog's "InitializeRumbleActions" is in neither PDB); sizeof 0x1BC.
+-// Overrides are not declared (no row calls them).
++// The overrides come with FABLE_RETAIL_CMENUENTRY_OVERRIDES.
+ #include "engine/NUISystem_CClickable.h"
+ #if defined(FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS) && !defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS)
+ #error "FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS (slots 155 / 156) needs FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154)"
+@@ -22,6 +48,29 @@ public:
+     CMenuEntry(long);
+     CMenuEntry(const CMenuEntry&);
+     virtual ~CMenuEntry();
++#ifdef FABLE_RETAIL_CMENUENTRY_OVERRIDES
++    // Opt-in (kit C_UITABLES_1): the slots in which the table 0x0124662C differs from the base class's, as in Fable.exe;
++    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
++    virtual void Initialise();                                          //  43 0x0053D190
++    virtual void ChangeState(unsigned long);                            //  48 0x0053D3B0
++    virtual void AddChild(CCountedPointer<CComponent>&);                //  59 0x0053D150
++    virtual void AddChildDynamically(CCountedPointer<CComponent>&);     //  60 0x0053D170
++    virtual void AddAction(CCountedPointer<CAction>&);                  //  66 0x0053E180
++    virtual void AddActionOnSelected(CCountedPointer<CAction>&);        //  67 0x0053E210
++    virtual void AddActionOnBack(CCountedPointer<CAction>&);            //  68 0x0053E330
++    virtual void AddPreAction(CCountedPointer<CAction>&);               //  69 0x0053E450
++    virtual void MakeUnavailable();                                     //  92 0x0053E0C0
++    virtual void MakeUnavailableDynamically();                          //  93 0x0053D000
++    virtual void MakeAvailable();                                       //  94 0x0053D060
++    virtual void MakeAvailableDynamically();                            //  95 0x0053D0C0
++    virtual void OnLeftUnclicked();                                     // 147 0x0053D600
++    virtual void OnRightClicked();                                      // 148 0x0053D660
++protected:
++    virtual void OnObserverRemove();                                    // 109 0x0053D6C0
++    virtual void OnHovered();                                           // 143 0x0053D540
++    virtual void OnUnhovered();                                         // 144 0x0053D970
++public:
++#endif
+ #ifdef FABLE_RETAIL_CMENUENTRY_HP31_DECLS
+     // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x0053D130 / 0x0053D140): the CClickable overrides of slots 146 / 149 of the
+     // retail vtable 0x0124662C (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb
+diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp
+index 3cc3a9a108..03a440abe8 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp
+@@ -11,6 +11,7 @@
+ // Now: on engine/NUISystem_CMenuEntry.h (+ NUISystem_CClickable.h): the compiler emits the vtables from the shared hierarchy as
+ //   ??_7CMenuEntry@NUISystem@@6BCUIInterface@1@@ / 6BCObserver@1@@ / 6BCActionParam@1@@, as the destructor row 0x0053E4E0 binds them.
+ // Header: engine/NUISystem_CMenuEntry.h (no opt-ins). Parameter name `definition` from FableWin.pdb (S_BPREL32 of ??0CMenuEntry@NUISystem@@QAE@J@Z).
++#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
+ #include "engine/NUISystem_CMenuEntry.h"
+ namespace NUISystem {
+ CMenuEntry::CMenuEntry(long definition)
+diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053e4e0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053e4e0.cpp
+index 9a10f00578..e10fd39a0a 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053e4e0.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053e4e0.cpp
+@@ -15,8 +15,44 @@
+ //   ActionParamType, UI_ACTION_PARAM_TYPE_COMPONENT = 1 is the not-owned kind; STLport list<T>* members, their destructors inline).
+ // Header: engine/NUISystem_CMenuEntry.h, engine/NUISystem_CManager.h, stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
+ #include "engine/NUISystem_CMenuEntry.h"
+ #include "engine/NUISystem_CManager.h"
++// Scaffolding: the shared texts of clear and of ~_List_base<long>, specialized only to give their copies in this object the size shape they have in
++// Fable.exe (clear 0x0042A141 and 0x0042A168, the destructor 0x0042AB73). The destructor below needs their bodies in sight, and it is itself in the speed state.
++#pragma optimize("s", on)
++namespace std {
++template <> inline void _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::clear()
++{
++    _List_node<NUISystem::CActionParam*>* n = (_List_node<NUISystem::CActionParam*>*)_M_node._M_data->_M_next;
++    while (n != _M_node._M_data) {
++        _List_node<NUISystem::CActionParam*>* t = n;
++        n = (_List_node<NUISystem::CActionParam*>*)n->_M_next;
++        _Destroy(&t->_M_data);
++        _M_node.deallocate(t, 1);
++    }
++    _M_node._M_data->_M_next = _M_node._M_data;
++    _M_node._M_data->_M_prev = _M_node._M_data;
++}
++template <> inline void _List_base<long, allocator<long> >::clear()
++{
++    _List_node<long>* n = (_List_node<long>*)_M_node._M_data->_M_next;
++    while (n != _M_node._M_data) {
++        _List_node<long>* t = n;
++        n = (_List_node<long>*)n->_M_next;
++        _Destroy(&t->_M_data);
++        _M_node.deallocate(t, 1);
++    }
++    _M_node._M_data->_M_next = _M_node._M_data;
++    _M_node._M_data->_M_prev = _M_node._M_data;
++}
++template <> inline _List_base<long, allocator<long> >::~_List_base()
++{
++    clear();
++    _M_node.deallocate(_M_node._M_data, 1);
++}
++}
++#pragma optimize("", on)
+ namespace NUISystem {
+ CMenuEntry::~CMenuEntry()
+ {
+diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp
+index 3d95875fe5..b2858f296f 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp
+@@ -8,13 +8,17 @@
+ //   ??_ECMenuEntry@NUISystem@@UAEPAXI@Z as a weak alias of it (objdump -t: scl 105; no array new in the TU).
+ // Was: the stand-in CMenuEntry::ScalarDeletingDestructor calling CMenuEntry::Dtor (?Dtor@CMenuEntry@@QAEXXZ, local struct model,
+ //   rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp).
+-// TU: the constructor's TU, as the matched thunk 0x0053E8C0 (CMenuEntry(long) 0x0053DFE0, its own row, not graded here); ~CMenuEntry is
++// TU: one that needs the class's tables (MakeOne below), as the matched thunk 0x0053E8C0; ~CMenuEntry is
+ //   declared only, so the ??_G calls it out of line, as retail does. Only the ??_G is this row.
+ // Header: engine/NUISystem_CMenuEntry.h.
++#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/NUISystem_CMenuEntry.h"
+ namespace NUISystem {
+-CMenuEntry::CMenuEntry(long def)
+-    : CClickable(def)
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0053DFE0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CMenuEntry::CMenuEntry(long definition)
++    : CClickable(definition)
+     , IsAvailable(true)
+     , PUIActionParams(0)
+     , PThingActionParams(0)
+@@ -27,4 +31,11 @@ CMenuEntry::CMenuEntry(long def)
+ {
+     GetDataFromDef();
+ }
+-}
+\ No newline at end of file
++
++namespace {
++CMenuEntry* MakeOne(long def)
++{
++    return new CMenuEntry(def);
++}
++}
++}
+diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp
+index f6a114bfdd..fe411f52af 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp
+@@ -6,15 +6,19 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x0053E8E0 is slot 0 of the primary vtable 0x0124662C, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CMenuEntry(long) (0x0053DFE0: CClickable(long) 0x0055B460, the vptrs, IsAvailable and the eight action-list pointers, then GetDataFromDef 0x0053DA30).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
++// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
++//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
+ // Callees: ??_GCMenuEntry@NUISystem@@UAEPAXI@Z 0x0053E8E0 (bound as its ??_E alias).
+ // Header: engine/NUISystem_CMenuEntry.h.
+ // Twin: 0x0053E8D0 is the other adjustor thunk of the same vtable set (same TU).
++#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/NUISystem_CMenuEntry.h"
+ namespace NUISystem {
+-CMenuEntry::CMenuEntry(long def)
+-    : CClickable(def)
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0053DFE0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CMenuEntry::CMenuEntry(long definition)
++    : CClickable(definition)
+     , IsAvailable(true)
+     , PUIActionParams(0)
+     , PThingActionParams(0)
+@@ -27,4 +31,11 @@ CMenuEntry::CMenuEntry(long def)
+ {
+     GetDataFromDef();
+ }
+-}
+\ No newline at end of file
++
++namespace {
++CMenuEntry* MakeOne(long def)
++{
++    return new CMenuEntry(def);
++}
++}
++}
+diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp
+index f956469367..9984b3fa9c 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp
+@@ -6,15 +6,19 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x0053E8E0 is slot 0 of the primary vtable 0x0124662C, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CMenuEntry(long) (0x0053DFE0: CClickable(long) 0x0055B460, the vptrs, IsAvailable and the eight action-list pointers, then GetDataFromDef 0x0053DA30).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
++// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
++//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
+ // Callees: ??_GCMenuEntry@NUISystem@@UAEPAXI@Z 0x0053E8E0 (bound as its ??_E alias).
+ // Header: engine/NUISystem_CMenuEntry.h.
+ // Twin: 0x0053E8C0 is the other adjustor thunk of the same vtable set (same TU).
++#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/NUISystem_CMenuEntry.h"
+ namespace NUISystem {
+-CMenuEntry::CMenuEntry(long def)
+-    : CClickable(def)
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0053DFE0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CMenuEntry::CMenuEntry(long definition)
++    : CClickable(definition)
+     , IsAvailable(true)
+     , PUIActionParams(0)
+     , PThingActionParams(0)
+@@ -27,4 +31,11 @@ CMenuEntry::CMenuEntry(long def)
+ {
+     GetDataFromDef();
+ }
+-}
+\ No newline at end of file
++
++namespace {
++CMenuEntry* MakeOne(long def)
++{
++    return new CMenuEntry(def);
++}
++}
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054ded0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054ded0.cpp
+index 621dd15bf2..d2b48d2d71 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054ded0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054ded0.cpp
+@@ -14,7 +14,11 @@
+ //   `__fastcall` (the landed 0x0054A1C0 row is a /Gr TU; the old row spelled the free functions FABLE_FASTCALL by hand).
+ // Header: engine/NUISystem_CFrontEndButton.h (FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS), stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+ #define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
++#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
+ #include "engine/NUISystem_CFrontEndButton.h"
+ namespace NUISystem {
+ CFrontEndButton::~CFrontEndButton()
+diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp
+index 690e28ec76..720893ad10 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp
+@@ -1,103 +1,26 @@
+-// NUISystem::CFrontEndButton::CFrontEndButton(long owner) -- CClickable(owner), the three vtables of the button, empty Actions / ActionsOnDelete vectors and UIActionParams list, then Initialize()
++// NUISystem::CFrontEndButton::CFrontEndButton(long owner) -- CClickable(owner), the three vtables of the button, empty Actions / ActionsOnDelete vectors and UIActionParams list, then GetDataFromDef()
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0054E0B0, length 111 bytes.
+ // Callees: NUISystem::CClickable::CClickable(long) @ 0x0055B460, malloc @ 0x00BFEA0E (the list's 12-byte sentinel node),
+-// CFrontEndButton::Initialize() @ 0x0054DF50 (manifest label "CDynamicList::Initialize", on `this`).
++// CFrontEndButton::GetDataFromDef() @ 0x0054DF50.
+ // Label correction: the manifest's "CDynamicList::CDynamicList" is a propagated name; the three vtables stored (0x01249554 / 0x01249530 /
+ // 0x01249528) are NUISystem::CFrontEndButton's in rtti-vtables.tsv. Layout: the retail NUISystem chain is 0x30 smaller than the PDB
+ // (CClickable 0x194, as in the landed CNavButton constructor 0x00558B90), so m_fLastInputTime +0x194 (not initialised here), Actions
+ // (STLport vector<CCountedPointer<CAction>>, 12 bytes) +0x198, ActionsOnDelete +0x1a4, UIActionParams (STLport list) +0x1b0.
+ // Shape: base call, the three vtable stores, then the vectors' six zero words from eax (member objects with inline constructors after the
+ // vtables; the end-of-storage word is STLport's _STLP_alloc_proxy), the list's node word zeroed, the sentinel allocated and linked to
+-// itself through a local before it is stored, then the Initialize call; returns `this`.
+-// Leaf: ??0CFrontEndButton
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-
++// itself through a local before it is stored, then the GetDataFromDef call; returns `this`.
++// Leaf: ??0CFrontEndButton@NUISystem@@QAE@J@Z
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
++#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
++#include "engine/NUISystem_CFrontEndButton.h"
+ namespace NUISystem {
+-
+-struct CComponentInterface {                 // primary vtable at +0
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-};
+-
+-struct CObserver_Retail {                    // vtable at +4 (then the 12-byte event set and PreventObservation)
+-    virtual void v0();
+-    virtual void ProcessEvent();             // slot 1
+-    virtual void v2();
+-    virtual void ObserveEvent(long event);   // slot 3
+-    virtual void StopObservingEvent(long event);   // slot 4
+-    virtual void v5();
+-    unsigned char _body[0x10];
+-};
+-
+-struct CEventSinkInterface {                 // vtable at +0x18
+-    virtual void v0();
+-    virtual void v1();
+-    virtual void v2();
+-    virtual void v3();
+-};
+-
+-struct CClickable : CComponentInterface, CObserver_Retail, CEventSinkInterface {   // retail 0x194 bytes
+-    unsigned char _body[0x194 - 0x1c];
+-    CClickable(long owner);           // 0x0055B460
+-};
+-
+-template <class T>
+-struct SRetailAllocProxy {                   // STLport _STLP_alloc_proxy: the end-of-storage pointer
+-    T* m_data;
+-    SRetailAllocProxy(T* data) : m_data(data) {}
+-};
+-
+-template <class T>
+-struct CRetailVector {                       // STLport vector (_Vector_base): 12 bytes
+-    T* m_start;
+-    T* m_finish;
+-    SRetailAllocProxy<T> m_endOfStorage;
+-    CRetailVector() : m_start(0), m_finish(0), m_endOfStorage(0) {}
+-};
+-
+-template <class T>
+-struct CRetailList {                         // STLport list: the sentinel node pointer
+-    struct SNode {
+-        SNode* m_next;
+-        SNode* m_prev;
+-        T      m_data;
+-    };
+-    SNode* m_node;
+-    CRetailList() : m_node(0)
+-    {
+-        SNode* sentinel = (SNode*)malloc(sizeof(SNode));
+-        sentinel->m_next = sentinel;
+-        sentinel->m_prev = sentinel;
+-        m_node = sentinel;
+-    }
+-};
+-
+-class CAction;
+-class CActionParam;
+-
+-struct CCountedPointerAction {               // CCountedPointer<CAction>
+-    CAction* m_pObject;
+-    void*    m_pCount;
+-};
+-
+-class CFrontEndButton : public CClickable { public:             // vtables 0x01249554 / 0x01249530 / 0x01249528
+-    float                                m_fLastInputTime;   // +0x194
+-    CRetailVector<CCountedPointerAction> Actions;            // +0x198
+-    CRetailVector<CCountedPointerAction> ActionsOnDelete;    // +0x1a4
+-    CRetailList<CActionParam*>           UIActionParams;     // +0x1b0
+-    virtual void v000();
+-    virtual void ProcessEvent();
+-    virtual void v3();
+-    CFrontEndButton(long owner);
+-    void GetDataFromDef();                                       // 0x0054DF50
+-};
+-
+ CFrontEndButton::CFrontEndButton(long owner)
+     : CClickable(owner)
+ {
+     GetDataFromDef();
+ }
+-
+-}
+\ No newline at end of file
++}
++// The template members of this object that Fable.exe keeps out of line are size-shaped there (~CCountedPointer<CAction> 0x00429B72, list<CActionParam*> 0x0042A141 and 0x0042AB1C, 0x0042AB01); VC7.1 gives a template member the state at the end of the file.
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp
+index 5135b66b62..6cfad82100 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp
+@@ -8,15 +8,44 @@
+ //   ??_ECFrontEndButton@NUISystem@@UAEPAXI@Z as a weak alias of it (objdump -t: scl 105; no array new in the TU).
+ // Was: the stand-in CFrontEndButton::ScalarDeletingDestructor calling CFrontEndButton::Dtor (?Dtor@CFrontEndButton@@QAEXXZ, local struct
+ //   model, rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp).
+-// TU: the destructor's TU, the text of row 0x0054DED0 (~CFrontEndButton over the FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS members, /Gr as
+-//   that row; it is its own row, not graded here, and stays a call in the ??_G, as in retail). On the header's opaque default branch (the
+-//   0x0054E1B0 thunk TU) the empty destructor is expanded into the ??_G (DIFFER 50v30). Only the ??_G is this row.
++// TU: one that needs the class's tables (MakeOne below), as the matched thunks; ~CFrontEndButton (0x0054DED0) is declared only, so the ??_G calls it
++//   out of line, as retail does. Only the ??_G is this row.
+ // Header: engine/NUISystem_CFrontEndButton.h (FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS), stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+ #define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
++#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/NUISystem_CFrontEndButton.h"
++// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
++// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
++#pragma optimize("s", on)
++namespace std {
++template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
++    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
++{
++    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
++    n->_M_next = n;
++    n->_M_prev = n;
++    _M_node._M_data = n;
++}
++}
++#pragma optimize("", on)
+ namespace NUISystem {
+-CFrontEndButton::~CFrontEndButton()
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0054E0B0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CFrontEndButton::CFrontEndButton(long owner)
++    : CClickable(owner)
+ {
++    GetDataFromDef();
++}
++
++namespace {
++CFrontEndButton* MakeOne(long def)
++{
++    return new CFrontEndButton(def);
++}
+ }
+ }
+diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp
+index 6c3c694dd4..217196f921 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp
+@@ -6,14 +6,46 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x0054E1C0 is slot 0 of the primary vtable 0x01249554, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the destructor's TU: ~CFrontEndButton (0x0054DED0) has an empty user body (vptrs, the UIActionParams list and two action vectors, ~CClickable).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
++// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
++//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
+ // Callees: ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z 0x0054E1C0 (bound as its ??_E alias).
+ // Header: engine/NUISystem_CFrontEndButton.h.
+ // Twin: 0x0054E1B0 is the other adjustor thunk of the same vtable set (same TU).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
++#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/NUISystem_CFrontEndButton.h"
++// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
++// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
++#pragma optimize("s", on)
++namespace std {
++template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
++    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
++{
++    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
++    n->_M_next = n;
++    n->_M_prev = n;
++    _M_node._M_data = n;
++}
++}
++#pragma optimize("", on)
+ namespace NUISystem {
+-CFrontEndButton::~CFrontEndButton()
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0054E0B0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CFrontEndButton::CFrontEndButton(long owner)
++    : CClickable(owner)
+ {
++    GetDataFromDef();
++}
++
++namespace {
++CFrontEndButton* MakeOne(long def)
++{
++    return new CFrontEndButton(def);
++}
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp
+index d2224ad85c..01ce2eddcc 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp
+@@ -6,14 +6,46 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x0054E1C0 is slot 0 of the primary vtable 0x01249554, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the destructor's TU: ~CFrontEndButton (0x0054DED0) has an empty user body (vptrs, the UIActionParams list and two action vectors, ~CClickable).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
++// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
++//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
+ // Callees: ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z 0x0054E1C0 (bound as its ??_E alias).
+ // Header: engine/NUISystem_CFrontEndButton.h.
+ // Twin: 0x0054E1A0 is the other adjustor thunk of the same vtable set (same TU).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
++#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/NUISystem_CFrontEndButton.h"
++// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
++// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
++#pragma optimize("s", on)
++namespace std {
++template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
++    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
++{
++    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
++    n->_M_next = n;
++    n->_M_prev = n;
++    _M_node._M_data = n;
++}
++}
++#pragma optimize("", on)
+ namespace NUISystem {
+-CFrontEndButton::~CFrontEndButton()
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0054E0B0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CFrontEndButton::CFrontEndButton(long owner)
++    : CClickable(owner)
+ {
++    GetDataFromDef();
++}
++
++namespace {
++CFrontEndButton* MakeOne(long def)
++{
++    return new CFrontEndButton(def);
++}
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp b/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
+index cc68c7fdee..c8a6c37f28 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
+@@ -12,50 +12,24 @@
+ // Layout: retail = Ego_r.pdb minus 0x30 (retail CChangingStateComponent is 0x15C bytes): Value +0x15C, PFont +0x160 (Data) / +0x164
+ //         (Info), Handle +0x168, HandleDropShadowBottomRight +0x170, Window (C2DBoxF) +0x178, ScaleText +0x188,
+ //         Unavailable +0x189, NoRenderNextFrame +0x18A (PDB +0x18C/+0x190/+0x198/+0x1A0/+0x1A8/+0x1B8/+0x1B9/+0x1BA).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CUIDEF
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#include "engine/CEnginePrimitiveHandle.h"
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString();                                 // 0x0099AED0
+-};
+-#include "engine/CCountedPointer.h"
+-class CFontBank;
+-class C2DBoxF { public: float TLX, TLY, BRX, BRY; };
+-
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CTEXT_LAYOUT
++#define FABLE_RETAIL_CTEXT_OVERRIDES
++#include "engine/CDefPointer.h"
++#include "engine/NUISystem_CUIDef.h"
++#include "engine/CText.h"
+ namespace NUISystem {
+-struct CComponentInterface {
+-    virtual void v000();
+-};
+-struct CDrawableInterface {
+-    virtual void v000();
+-    unsigned char _pad04[0x10];
+-};
+-struct CDraggableInterface {
+-    virtual void v000();
+-};
+-class CChangingStateComponent : public CComponentInterface, public CDrawableInterface, public CDraggableInterface { public:
+-    unsigned char _pad1c[0x15c - 0x1c];
+-    CChangingStateComponent(long id);                       // 0x0052CC50
+-};
+-class CText : public CChangingStateComponent { public:
+-    CWideString            Value;                  // +0x15c
+-    CCountedPointer<CFontBank> PFont;              // +0x160
+-    CEnginePrimitiveHandle Handle;                 // +0x168
+-    CEnginePrimitiveHandle HandleDropShadowBottomRight;   // +0x170
+-    C2DBoxF                Window;                 // +0x178
+-    bool                   ScaleText;              // +0x188
+-    bool                   Unavailable;            // +0x189
+-    unsigned char          NoRenderNextFrame;      // +0x18a
+-    CText(long id);
+-    virtual void v000();
+-    void GetDataFromDef();                         // 0x0054ED90
+-};
+ CText::CText(long id)
+     : CChangingStateComponent(id), NoRenderNextFrame(0)
+ {
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f6e0.cpp b/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f6e0.cpp
+index 13395b6339..fbd0260856 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f6e0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f6e0.cpp
+@@ -10,158 +10,51 @@
+ //   ~CWideString 0x0099B510, ~CChangingStateComponent 0x0052CCF0, operator delete 0x00BFE9BC.
+ // Layout: retail CText = Ego_r.pdb minus 0x30 (landed ctor 0x0054F5C0 / GetDataFromDef 0x0054ED90): Value +0x15C, PFont +0x160/+0x164,
+ //   Handle +0x168, HandleDropShadowBottomRight +0x170. CSystemManager::PFontManager (CCountedPointer<CFontManager>) at retail +0x84.
+-// Shape: CEnginePrimitiveHandle is the landed CPSCDecalRenderer::~CPSCDecalRenderer 0x00B1FFC0 model (Ego_r.pdb Clear(): IsUnique test,
+-//   NotifyReleased(*this), `Data = 0`; an inline destructor = Clear() + the CIVCountedPointer destructor + ~CBaseClass), which stores the
+-//   handle vtable before loading Data as retail does (2026-10-28 retry; the parked model hoisted the load).
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-class CWideString {
+-public:
+-    void* PStringData;
+-    ~CWideString();                                         // 0x0099B510
+-};
+-class CDefStringTable {
+-public:
+-    CCharString GetString(long index) const;                // 0x009D49B0
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                    // 0x013CA828
+-class CDefString {
+-public:
+-    long Index;
+-    CCharString GetString() const { return GDefStringTable.GetString(Index); }
+-};
+-
+-class CCPPointerInfo {                                      // CCountedPointer count block
+-public:
+-    long  RefCount;                                         // +0x00
+-    void (__fastcall* DeleteData)(void* data);              // +0x04
+-    void* Data;                                             // +0x08
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T*              Data;                                   // +0x00
+-    CCPPointerInfo* Info;                                   // +0x04
+-    FABLE_FORCEINLINE void ReleaseData()
+-    {
+-        if (Info) {
+-            --Info->RefCount;
+-            if (Info->RefCount == 0) {
+-                Info->DeleteData(Info->Data);
+-                delete Info;
+-            }
+-        }
+-    }
+-    FABLE_FORCEINLINE void Reset() { ReleaseData(); Info = 0; Data = 0; }
+-    FABLE_FORCEINLINE ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-};
+-
+-class CFontBank;
+-class CFontManager {
+-public:
+-    void ReleaseFont(const CCharString& name);              // 0x009E2B40
+-};
+-class CSystemManager {
+-public:
+-    unsigned char                  _pad00[0x84];
+-    CCountedPointer<CFontManager>  PFontManager;            // +0x84 (retail)
+-    CFontManager* GetFontManager() { return PFontManager.Data; }
+-};
+-CSystemManager* __fastcall GFGetSystemManager();            // 0x009A4EC0
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CEnginePrimitiveHandle;
+-class CIVCountedPointeeBase {
+-public:
+-    virtual ~CIVCountedPointeeBase();
+-    virtual void Delete() const;                            // slot 1 (+0x04)
+-    mutable long IVRefCount;                                // +0x04
+-    long Release() const { long count = --IVRefCount; if (count == 0) Delete(); return count; }
+-};
+-class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase {
+-    friend class CEnginePrimitiveHandle;
+-protected:
+-    virtual bool WasRendered() const;                       // slot 2
+-    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3 (+0x0C)
+-};
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Object;
+-    T* operator->() const { return Object; }
+-    bool IsUnique() const { return Object != 0 && Object->IVRefCount == 1; }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        T* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int) { Release(); Object = 0; return *this; }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
+-};
+-class CEnginePrimitiveHandle : public CBaseClass {          // vtable 0x0122F598, 8 bytes
+-public:
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data; // +0x04
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.IsUnique())
+-            Data->NotifyReleased(*this);
+-        Data = 0;
+-    }
+-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle() { Clear(); }
+-};
+-
+-template <class T> class CDefPointer;
+-namespace NUISystem {
+-// CUIDef : CParentDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase (rtti_bases, single chain);
+-// retail Font (CDefString) +0x50 as the landed GetDataFromDef 0x0054ED90.
+-class CUIDef : public CIVCountedPointeeBase {
+-public:
+-    unsigned char _pad08[0x50 - 0x08];
+-    CDefString    Font;                                     // +0x50
+-};
++// Shape: CEnginePrimitiveHandle comes from its shared header (Ego_r.pdb Clear(): IsUnique test, NotifyReleased(*this), `Data = 0`; the inline
++//   destructor = Clear() + the CIVCountedPointer destructor + ~CBaseClass), which stores the handle vtable before loading Data as retail does.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CUIDEF
++#define FABLE_RETAIL_CSYSTEMMANAGER
++#define FABLE_RETAIL_CSYSTEMMANAGER_FONTMANAGER   // PFontManager at retail +0x84, as ~CText 0x0054F6E0 reads it
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CTEXT_LAYOUT
++#define FABLE_RETAIL_CTEXT_OVERRIDES
++#include "engine/CDefPointer.h"
++#include "engine/NUISystem_CUIDef.h"
++#include "engine/CText.h"
++#include "engine/CSystemManager.h"
++#include "engine/CFontBank.h"
++// Scaffolding: the shared text of CCountedPointer<T>::Reset, specialized only to give its copy in this object the size shape it has in Fable.exe
++// (0x0041947A), while ReleaseData (0x004057A0) keeps the speed shape. The state at the end of a file holds for all template members alike, so no shared form gives both.
++#pragma optimize("s", on)
++template <> inline void CCountedPointer<CFontBank>::Reset(CFontBank* data)
++{
++    ReleaseData();
++    Data = data;
++    if (data)
++        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+ }
+-template <class T> class CDefPointer {
++#pragma optimize("", on)
++class CFontManager {                     // no shared header: only the PDB method this destructor calls
+ public:
+-    T* Data;
+-    ~CDefPointer() { if (Data) Data->Release(); }
+-    T* operator->() const { return Data; }
++    void ReleaseFont(const CCharString& name);                       // 0x009E2B40
+ };
+ namespace NUISystem {
+-class CUIInterface { public: virtual ~CUIInterface(); };
+-class CObserver { public: virtual ~CObserver(); unsigned char _body[0x14 - 4]; };
+-class CActionParam { public: virtual ~CActionParam(); };
+-class CComponent : public CUIInterface, public CObserver, public CActionParam {
+-public:
+-    virtual ~CComponent();
+-    virtual CDefPointer<const CUIDef> LoadAndReturnDef() const;   // 0x00530EC0, slot 108
+-    unsigned char _body[0x15c - 0x1c];
+-};
+-class CChangingStateComponent : public CComponent {
+-public:
+-    virtual ~CChangingStateComponent();                     // 0x0052CCF0
+-};
+-class CText : public CChangingStateComponent {
+-public:
+-    CWideString                 Value;                      // +0x15c
+-    CCountedPointer<CFontBank>  PFont;                      // +0x160
+-    CEnginePrimitiveHandle      Handle;                     // +0x168
+-    CEnginePrimitiveHandle      HandleDropShadowBottomRight;   // +0x170
+-    virtual ~CText();
+-};
+-
+ CText::~CText()
+ {
+     Handle.Clear();
+     HandleDropShadowBottomRight.Clear();
+-    PFont.Reset();
++    PFont.Reset(0);
+     GFGetSystemManager()->GetFontManager()->ReleaseFont(LoadAndReturnDef()->Font.GetString());
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailableDynamically_0054ff80.cpp b/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailableDynamically_0054ff80.cpp
+index 805d506bef..3659291d83 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailableDynamically_0054ff80.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailableDynamically_0054ff80.cpp
+@@ -1,19 +1,22 @@
+-// CClass_0054ff80::vfunc_93() -- sets the byte flag at +0x189
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054FF80, oracle length 8 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov byte ptr [ecx+0x189],1 ; ret
+-// Virtual setter: writes 1 into the one-byte member at +0x189 and returns. The class comes
+-// from the vtable-slot label of this address; the flag's name is descriptive. One of 9 bodies.
+-struct CClass_0054ff80 {
+-    virtual void v00();
+-    virtual void vfunc_93();
+-    unsigned char _pad[0x185];
+-    bool m_flag;                           // +0x189
+-};
+-
+-void CClass_0054ff80::vfunc_93()
++// NUISystem::CText::MakeUnavailableDynamically() -- sets Unavailable
++// Leaf: ?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0054FF80, 8 bytes: `mov byte ptr [ecx+189h],1 ; ret`.
++// Identity: slot 93 of the NUISystem::CText vtable 0x01249CCC, and in no other table; Ego_r.pdb and FableWin.pdb spells the function as above. +0x189 is CText::Unavailable, which
++//   MakeAvailable 0x0054FF90 clears.
++#define FABLE_RETAIL_CTEXT_OVERRIDES
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CTEXT_LAYOUT
++#include "engine/CText.h"
++namespace NUISystem {
++void CText::MakeUnavailableDynamically()
+ {
+-    m_flag = true;
+-}
+\ No newline at end of file
++    Unavailable = true;
++}
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailable_0054ff70.cpp b/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailable_0054ff70.cpp
+index 2dcefff7a1..fb5763577e 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailable_0054ff70.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_MakeUnavailable_0054ff70.cpp
+@@ -1,19 +1,22 @@
+-// CClass_0054ff70::vfunc_92() -- sets the byte flag at +0x189
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054FF70, oracle length 8 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov byte ptr [ecx+0x189],1 ; ret
+-// Virtual setter: writes 1 into the one-byte member at +0x189 and returns. The class comes
+-// from the vtable-slot label of this address; the flag's name is descriptive. One of 9 bodies.
+-struct CClass_0054ff70 {
+-    virtual void v00();
+-    virtual void vfunc_92();
+-    unsigned char _pad[0x185];
+-    bool m_flag;                           // +0x189
+-};
+-
+-void CClass_0054ff70::vfunc_92()
++// NUISystem::CText::MakeUnavailable() -- sets Unavailable
++// Leaf: ?MakeUnavailable@CText@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0054FF70, 8 bytes: `mov byte ptr [ecx+189h],1 ; ret`.
++// Identity: slot 92 of the NUISystem::CText vtable 0x01249CCC, and in no other table; FableWin.pdb spells the function as above. +0x189 is CText::Unavailable, which
++//   MakeAvailable 0x0054FF90 clears.
++#define FABLE_RETAIL_CTEXT_OVERRIDES
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CTEXT_LAYOUT
++#include "engine/CText.h"
++namespace NUISystem {
++void CText::MakeUnavailable()
+ {
+-    m_flag = true;
+-}
+\ No newline at end of file
++    Unavailable = true;
++}
++}
+diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
+index a3d43e36b5..0dd5dca975 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
+@@ -5,11 +5,9 @@
+ // Retail 0x00550010, 8 bytes: the VC7.1 adjustor thunk in slot 0 of CText's CObserver vtable 0x01249CA4 (+4); it moves
+ // `this` back to the full object and jumps to the deleting destructor ??_G 0x00550030 (Ego_r.pdb names the slot
+ // ??_ECText@NUISystem@@UAEPAXI@Z). VC7.1 emits the thunk in the TU that defines the virtual destructor (precedent:
+-// CScrollingViewport 0x0053FC10 / 0x0053FC20), so this source is the destructor's TU: ~CText (0x0054F6E0, landed: clear both
+-// primitive handles and the font, then release the def's font by name through the system font manager) defined here makes
+-// the compiler emit ??_G and both thunks.
++// CScrollingViewport 0x0053FC10 / 0x0053FC20), and in any other TU that needs the class's tables, as this one does for MakeOne below.
+ // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
+-// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
++// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/NUISystem_CUIDef.h and engine/CDefPointer.h (the constructor's GetDataFromDef).
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -18,28 +16,30 @@
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_C2DBOXF
+ #define FABLE_RETAIL_CUIDEF
+-#define FABLE_RETAIL_CSYSTEMMANAGER
+-#define FABLE_RETAIL_CSYSTEMMANAGER_FONTMANAGER   // PFontManager at retail +0x84, as ~CText 0x0054F6E0 reads it
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CTEXT
+ #define FABLE_RETAIL_CTEXT_LAYOUT
++#define FABLE_RETAIL_CTEXT_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/CDefPointer.h"
+ #include "engine/NUISystem_CUIDef.h"
+ #include "engine/CText.h"
+-#include "engine/CSystemManager.h"
+-#include "engine/CFontBank.h"
+-class CFontManager {                     // no shared header: only the PDB method this destructor calls
+-public:
+-    void ReleaseFont(const CCharString& name);                       // 0x009E2B40
+-};
+ namespace NUISystem {
+-CText::~CText()
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0054F5C0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CText::CText(long id)
++    : CChangingStateComponent(id), NoRenderNextFrame(0)
+ {
+-    Handle.Clear();
+-    HandleDropShadowBottomRight.Clear();
+-    PFont.Reset(0);
+-    GFGetSystemManager()->GetFontManager()->ReleaseFont(LoadAndReturnDef()->Font.GetString());
++    GetDataFromDef();
++    Unavailable = false;
++}
++
++namespace {
++CText* MakeOne(long def)
++{
++    return new CText(def);
++}
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
+index 1c1390ee34..a16e62bdbf 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
+@@ -5,11 +5,9 @@
+ // Retail 0x00550020, 8 bytes: the VC7.1 adjustor thunk in slot 0 of CText's CActionParam vtable 0x01249C9C (+0x18); it moves
+ // `this` back to the full object and jumps to the deleting destructor ??_G 0x00550030 (Ego_r.pdb names the slot
+ // ??_ECText@NUISystem@@UAEPAXI@Z). VC7.1 emits the thunk in the TU that defines the virtual destructor (precedent:
+-// CScrollingViewport 0x0053FC10 / 0x0053FC20), so this source is the destructor's TU: ~CText (0x0054F6E0, landed: clear both
+-// primitive handles and the font, then release the def's font by name through the system font manager) defined here makes
+-// the compiler emit ??_G and both thunks.
++// CScrollingViewport 0x0053FC10 / 0x0053FC20), and in any other TU that needs the class's tables, as this one does for MakeOne below.
+ // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
+-// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
++// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/NUISystem_CUIDef.h and engine/CDefPointer.h (the constructor's GetDataFromDef).
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -18,28 +16,30 @@
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_C2DBOXF
+ #define FABLE_RETAIL_CUIDEF
+-#define FABLE_RETAIL_CSYSTEMMANAGER
+-#define FABLE_RETAIL_CSYSTEMMANAGER_FONTMANAGER   // PFontManager at retail +0x84, as ~CText 0x0054F6E0 reads it
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CTEXT
+ #define FABLE_RETAIL_CTEXT_LAYOUT
++#define FABLE_RETAIL_CTEXT_OVERRIDES
++#include "fable_compiler.h"
+ #include "engine/CDefPointer.h"
+ #include "engine/NUISystem_CUIDef.h"
+ #include "engine/CText.h"
+-#include "engine/CSystemManager.h"
+-#include "engine/CFontBank.h"
+-class CFontManager {                     // no shared header: only the PDB method this destructor calls
+-public:
+-    void ReleaseFont(const CCharString& name);                       // 0x009E2B40
+-};
+ namespace NUISystem {
+-CText::~CText()
++// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
++// (0x0054F5C0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
++FABLE_FORCEINLINE CText::CText(long id)
++    : CChangingStateComponent(id), NoRenderNextFrame(0)
+ {
+-    Handle.Clear();
+-    HandleDropShadowBottomRight.Clear();
+-    PFont.Reset(0);
+-    GFGetSystemManager()->GetFontManager()->ReleaseFont(LoadAndReturnDef()->Font.GetString());
++    GetDataFromDef();
++    Unavailable = false;
++}
++
++namespace {
++CText* MakeOne(long def)
++{
++    return new CText(def);
++}
++}
+ }
+-}
+\ No newline at end of file

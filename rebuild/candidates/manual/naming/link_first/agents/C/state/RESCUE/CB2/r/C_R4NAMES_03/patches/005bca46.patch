@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp
+index 53cfc42..3a78ea4 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp
+@@ -1,5 +1,5 @@
+ // CTCInventoryBase::UpdateNonQuestPersistentRefCountForItems(bool) -- updates the non-quest-persistent reference counts of the items of every category
+-// Leaf: ?UpdateNonQuestPersistentRefCountForItems@CTCInventoryBase_Retail
++// Leaf: ?UpdateNonQuestPersistentRefCountForItems@CTCInventoryBase@NInventory@@IAEX_N@Z
+ #pragma optimize("s", on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BCA46, length 65 bytes.
+ // Callees: CCategory::UpdateNonQuestPersistentRefCountForItems(bool) @ 0x005BC7EE (landed), once per category.
+@@ -10,7 +10,8 @@
+ // Shape: the callee lives in another TU, so the category count is re-evaluated after every call and `this`
+ //        stays in esi (compare CTCInventoryBase::OnKill 0x005BC9C8, whose same-TU callee lets VC hoist it).
+ 
+-struct CCategory {
++namespace NInventory {
++class CCategory { public:
+     unsigned char _body[0x2C];
+     void UpdateNonQuestPersistentRefCountForItems(bool increment);   // 0x005BC7EE
+ };
+@@ -24,14 +25,16 @@ struct CCategoryVector {
+     CCategory& operator[](unsigned long n) { return first[n]; }
+ };
+ 
+-struct CTCInventoryBase_Retail {
++class CTCInventoryBase { public:
+     unsigned char   _pad_0x00[0x20];
+     CCategoryVector Categories;                   // +0x20 (PDB +0x24)
++protected:
+     void UpdateNonQuestPersistentRefCountForItems(bool increment);
+ };
++}
+ 
+-void CTCInventoryBase_Retail::UpdateNonQuestPersistentRefCountForItems(bool increment)
++void NInventory::CTCInventoryBase::UpdateNonQuestPersistentRefCountForItems(bool increment)
+ {
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+         Categories[i].UpdateNonQuestPersistentRefCountForItems(increment);
+-}
+\ No newline at end of file
++}

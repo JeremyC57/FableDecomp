@@ -1,9 +1,0 @@
-address	from	to	rule
-00c0f580	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0
-00c0f780	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0
-00c0f980	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0
-00c0fdf0	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0
-00c0fe40	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0
-00c0fe90	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0
-00c0fee0	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0
-00c0ff30	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0

@@ -63,6 +63,7 @@ class CMeleeCombatAbilityDef : public CParentDefClassBase { public:
     long                    ComboMultiplierUpperBound;      // +0x78
     virtual void v00();
     CMeleeCombatAbilityDef();
+    virtual ~CMeleeCombatAbilityDef();
 };
 
 CMeleeCombatAbilityDef::CMeleeCombatAbilityDef()

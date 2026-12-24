@@ -22,3 +22,4 @@
 00656239=?insert@?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@U?$_Nonconst_traits@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@U32@ABVCChangeText@CStatBar@NPlayerGui@@@Z
 006567ec=?push_back@?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXABVCChangeText@CStatBar@NPlayerGui@@@Z
 00863750=??0CThingBodyReorienter@@QAE@AAVCThing@@@Z
+007bed30=?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z

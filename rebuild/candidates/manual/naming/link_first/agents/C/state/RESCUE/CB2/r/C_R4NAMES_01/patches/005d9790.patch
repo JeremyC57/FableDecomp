@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+index 2881cce..783f7ee 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCINVENTORYITEM
+ #define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+ #define FABLE_RETAIL_CTCINVENTORYITEM_ISCONFISCATABLE
+ #define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
+ #define FABLE_RETAIL_CLOTHING_DEFS
+@@ -23,6 +24,6 @@
+ bool __fastcall CTCInventoryItem::IsConfiscatable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsConfiscatable;
++        return MostRecentInventoryItemDef->IsConfiscatable;
+     return false;
+ }

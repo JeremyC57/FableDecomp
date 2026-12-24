@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/7e/CCreatureActionPlayerInteractionViewQuests_scalardeletingdestructor_007eb540.cpp b/rebuild/src/compiled/00/7e/CCreatureActionPlayerInteractionViewQuests_scalardeletingdestructor_007eb540.cpp
+index f79b624..6af50ea 100644
+--- a/rebuild/src/compiled/00/7e/CCreatureActionPlayerInteractionViewQuests_scalardeletingdestructor_007eb540.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionPlayerInteractionViewQuests_scalardeletingdestructor_007eb540.cpp
+@@ -1,18 +1,10 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-void* __fastcall CCreatureAction_PlayerInteractionViewQuests_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_PlayerInteractionViewQuests::`scalar deleting destructor'(unsigned int flags) -- the destructor (PTarget, then the base
++//   class), then operator delete for flag bit 0
++// Leaf: ??_GCCreatureAction_PlayerInteractionViewQuests@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007EB540; slot 0 of the class table 0x01270E7C.
++// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer() 0x00A01C10, CCreatureActionBase::~CCreatureActionBase() 0x00693EF0,
++//   operator delete(void*) 0x00BFE9BC
++// Name: FableWin.pdb. Both PDBs mark the destructor as compiler generated.
++// Unit: the compiler makes this function with the class table, in the file of the constructor 0x007EB490, which is included below (no code
++//   of its own).
++#include "../src/compiled/00/7e/CCreatureActionPlayerInteractionViewQuests_CCreatureActionPlayerInteractionViewQuests_007eb490.cpp"

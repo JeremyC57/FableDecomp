@@ -1,0 +1,77 @@
+// CTCCarriedActionUseFish::vfunc_32(CThingCreatureBase* user) -- using a carried fish: when it targets a wall mount, a live user declares the holder a criminal (wall-mount theft); otherwise the holder sheathes the fish back into the inventory (kind 100)
+// Leaf: ?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z
+// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+//
+// Retail 0x007EDCD0, 139 bytes (`ret 4`). Vtable 0x0123FD5C (CTCCarriedActionUseFish) slot 32.
+// Callees: CTCCarriedActionUseFish::IsWallMountTargeted(const CThing&) const @ 0x007EDB80 (Ego_r + FableWin: protected const),
+// CCreatureAction_DeclarePlayerACriminal::CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase*,
+// CThingPlayerCreature*) @ 0x00843610, CThingCreatureBase::SetCurrentAction @ 0x006644F0,
+// ~CBaseIntelligentPointer @ 0x00A01C10 (the criminal pointer at action +0xa8),
+// ~CCreatureActionBase @ 0x00693EF0, CCreatureAction_SheatheItemToInventory::
+// CCreatureAction_SheatheItemToInventory(CThingCreatureBase&, CCreatureActionBase*, long) @ 0x0069FFD0
+// and its destructor @ 0x0048C950 (an out-of-line COMDAT copy; manifest label "_Dest_val<..>" is
+// propagated across the identical body).
+// Shape: two 0xb0-byte action temporaries passed straight from their constructors; the live test
+// is the inline IsThingAlive on the raw pointer (null, then dead bit +0x91 & 1); the criminal is
+// the parent thing (this +4) and the sheathe action is given to the parent thing too; the parent is a
+// named local in each arm (edi, overwriting the dead `this`).
+class CCreatureActionBase;
+class CThingPlayerCreature;
+class CThing;
+
+class CThingCreatureBase { public:
+    unsigned char _pad00[0x91];
+    unsigned char m_stateFlags;                     // +0x91 (bit 0 = dead)
+    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+};
+
+inline bool IsThingAlive(const CThingCreatureBase* thing)
+{
+    return thing && !(thing->m_stateFlags & 1);
+}
+
+class CBaseObject;
+class CBaseObjectPointer;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+
+class CCreatureActionBase { public:                        // retail sizeof 0xa8
+    virtual void v00();
+    unsigned char _pad04[0xa8 - 0x04];
+    virtual ~CCreatureActionBase();                         // 0x00693EF0
+};
+class CCreatureAction_UseWallMount : public CCreatureActionBase { public:
+    CIntelligentPointer<CThing> PObjectToUse;   // +0xa8
+    CCreatureAction_UseWallMount(CThingCreatureBase& owner, CThing& objectToUse);   // 0x00843610
+};
+class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:   // retail sizeof 0xb0
+    unsigned char PNextAction[8];                   // +0xa8 CCountedPointer<CCreatureActionBase>
+    CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
+    ~CCreatureAction_SheatheItemToInventory();      // 0x0048C950 (out-of-line copy)
+};
+
+struct CTCCarriedActionUseFish {
+    virtual void v00();
+    CThingCreatureBase* ParentThing;                // +0x04 (CTCBase)
+protected:
+    bool IsWallMountTargeted(const CThing& user) const;   // 0x007EDB80
+public:
+    void vfunc_32(CThingCreatureBase* user);
+};
+
+void CTCCarriedActionUseFish::vfunc_32(CThingCreatureBase* user)
+{
+    if (IsWallMountTargeted((const CThing&)*user))   // the local CThingCreatureBase model does not derive the CThing view
+    {
+        if (IsThingAlive(user))
+        {
+            CThingCreatureBase* holder = ParentThing;
+            user->SetCurrentAction(CCreatureAction_UseWallMount(*user, *(CThing*)holder));
+        }
+    }
+    else
+    {
+        CThingCreatureBase* holder = ParentThing;
+        holder->SetCurrentAction(CCreatureAction_SheatheItemToInventory(*holder, 0, 100));
+    }
+}

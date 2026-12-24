@@ -1,0 +1,178 @@
+00541350 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00541350.obj ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ retail 01246e44 slots 150 BAD notes 0
+      147 BAD 005414a0 ?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z want ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+005414a0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005415f0 GATE2 BAD | NEWNEQ 00541870 ??_GCDynamicList@NUISystem@@UAEPAXI@Z; | GONE 0 KEPT 0
+    005415f0.obj ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ retail 01246e44 slots 150 BAD notes 0
+      147 BAD 005414a0 ?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z want ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+00541850 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 2
+    00541850.obj ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ retail 01246e44 slots 150 BAD notes 0
+      147 BAD 005414a0 ?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z want ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+00541860 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 2
+    00541860.obj ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ retail 01246e44 slots 150 BAD notes 0
+      147 BAD 005414a0 ?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z want ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+00541870 GATE2 BAD | NEWNEQ  | GONE 1 KEPT 0
+    00541870.obj ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ retail 01246e44 slots 150 BAD notes 0
+      147 BAD 005414a0 ?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z want ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+00542140 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00542330 GATE2 BAD | NEWNEQ  | GONE 1 KEPT 0
+    00542330.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+      93 BAD 00543a90 ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+      143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+005424b0 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 2
+    005424b0.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+      93 BAD 00543a90 ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+      143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+00543a90 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00543b30 GATE2 BAD | NEWNEQ  | GONE 1 KEPT 0
+    00543b30.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+      93 BAD 00543a90 ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+      143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+00543b40 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00543b40.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+      93 BAD 00543a90 ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+      143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+00543c70 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00543c70.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+      93 BAD 00543a90 ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+      143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+00543cf0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00544010 GATE2 OK | NEWNEQ 005440b0 ??_GCParticleEffect@NUISystem@@UAEPAXI@Z; | GONE 0 KEPT 0
+00544090 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+005440a0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+005440b0 GATE2 OK | NEWNEQ  | GONE 1 KEPT 0
+00545720 GATE2 BAD | NEWNEQ 00429c53 ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ;00535900 ??1?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ; | GONE 0 KEPT 0
+    00545720.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 BAD notes 0
+      142 BAD 00545f00 ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z want ?AddChildDynamically@CSpellContainer@NUISystem@@;?AddChildDynamically@CSpe
+00545840 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00545840.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 BAD notes 0
+      142 BAD 00545f00 ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z want ?AddChildDynamically@CSpellContainer@NUISystem@@;?AddChildDynamically@CSpe
+00545f00 GATE2 OK | NEWNEQ  | GONE 0 KEPT 2
+00546080 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 1
+    00546080.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 BAD notes 0
+      142 BAD 00545f00 ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z want ?AddChildDynamically@CSpellContainer@NUISystem@@;?AddChildDynamically@CSpe
+00546090 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 1
+    00546090.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 BAD notes 0
+      142 BAD 00545f00 ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z want ?AddChildDynamically@CSpellContainer@NUISystem@@;?AddChildDynamically@CSpe
+005460c0 GATE2 OK | NEWNEQ  | GONE 3 KEPT 0
+005465b0 GATE2 OK | NEWNEQ  | GONE 1 KEPT 0
+005465c0 GATE2 OK | NEWNEQ  | GONE 1 KEPT 0
+005465d0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00546660 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00546660.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 BAD notes 0
+      43 BAD 00546690 ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ want ?Initialise@CZoomingComponent@@QAEXXZ
+      142 BAD 005466b0 ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z want ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+00546690 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005466b0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00546b00 GATE2 BAD | NEWNEQ 00546c20 ??_GCZoomingComponent@NUISystem@@UAEPAXI@Z; | GONE 0 KEPT 0
+    00546b00.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 BAD notes 0
+      43 BAD 00546690 ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ want ?Initialise@CZoomingComponent@@QAEXXZ
+      142 BAD 005466b0 ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z want ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+00546c00 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00546c00.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 BAD notes 0
+      43 BAD 00546690 ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ want ?Initialise@CZoomingComponent@@QAEXXZ
+      142 BAD 005466b0 ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z want ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+00546c10 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00546c10.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 BAD notes 0
+      43 BAD 00546690 ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ want ?Initialise@CZoomingComponent@@QAEXXZ
+      142 BAD 005466b0 ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z want ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+00546c20 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00546c20.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 BAD notes 0
+      43 BAD 00546690 ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ want ?Initialise@CZoomingComponent@@QAEXXZ
+      142 BAD 005466b0 ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z want ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+00546d30 GATE2 OK | NEWNEQ 00546f00 ??_GCTextContainer@NUISystem@@UAEPAXI@Z; | GONE 0 KEPT 0
+00546ee0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00546ef0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00546f00 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00546f40 GATE2 BAD | NEWNEQ  | GONE 2 KEPT 1
+    00546f40.obj ??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@ retail 012482cc slots 142 BAD notes 0
+      43 BAD 00547160 ?Initialise@CScrollingComponent@NUISystem@@UAEXXZ want ?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ;Initialise
+00547160 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00547240 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 1
+    00547240.obj ??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@ retail 012482cc slots 142 BAD notes 0
+      43 BAD 00547160 ?Initialise@CScrollingComponent@NUISystem@@UAEXXZ want ?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ;Initialise
+00547250 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 1
+    00547250.obj ??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@ retail 012482cc slots 142 BAD notes 0
+      43 BAD 00547160 ?Initialise@CScrollingComponent@NUISystem@@UAEXXZ want ?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ;Initialise
+00547260 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00547260.obj ??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@ retail 012482cc slots 142 BAD notes 0
+      43 BAD 00547160 ?Initialise@CScrollingComponent@NUISystem@@UAEXXZ want ?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ;Initialise
+00547360 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005474c0 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    005474c0.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 BAD notes 0
+      43 BAD 00547360 ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CSwappingStateComponent@@QAEXXZ
+00547600 GATE2 BAD | NEWNEQ 00547ab0 ??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z; | GONE 0 KEPT 0
+    00547600.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 BAD notes 0
+      43 BAD 00547360 ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CSwappingStateComponent@@QAEXXZ
+00547980 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 2
+    00547980.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 BAD notes 0
+      43 BAD 00547360 ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CSwappingStateComponent@@QAEXXZ
+00547990 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 2
+    00547990.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 BAD notes 0
+      43 BAD 00547360 ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CSwappingStateComponent@@QAEXXZ
+00547ab0 GATE2 BAD | NEWNEQ  | GONE 1 KEPT 0
+    00547ab0.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 BAD notes 0
+      43 BAD 00547360 ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CSwappingStateComponent@@QAEXXZ
+0054c1d0 GATE2 BAD | NEWNEQ  | GONE 3 KEPT 1
+    0054c1d0.obj ??_7CListArrow@NUISystem@@6BCUIInterface@1@@ retail 01248f94 slots 151 BAD notes 0
+      43 BAD 0054c250 ?Initialise@CListArrow@NUISystem@@UAEXXZ want ?ChangeCameraAngle@@YIXPAUCListArrow@@@Z
+0054c250 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0054c340 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 1
+    0054c340.obj ??_7CListArrow@NUISystem@@6BCUIInterface@1@@ retail 01248f94 slots 151 BAD notes 0
+      43 BAD 0054c250 ?Initialise@CListArrow@NUISystem@@UAEXXZ want ?ChangeCameraAngle@@YIXPAUCListArrow@@@Z
+0054c350 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 1
+    0054c350.obj ??_7CListArrow@NUISystem@@6BCUIInterface@1@@ retail 01248f94 slots 151 BAD notes 0
+      43 BAD 0054c250 ?Initialise@CListArrow@NUISystem@@UAEXXZ want ?ChangeCameraAngle@@YIXPAUCListArrow@@@Z
+0054c360 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    0054c360.obj ??_7CListArrow@NUISystem@@6BCUIInterface@1@@ retail 01248f94 slots 151 BAD notes 0
+      43 BAD 0054c250 ?Initialise@CListArrow@NUISystem@@UAEXXZ want ?ChangeCameraAngle@@YIXPAUCListArrow@@@Z
+0054e3d0 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 2 KEPT 0
+0054e450 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+0054e560 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+0054e570 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00550d50 GATE2 OK | NEWNEQ 00429c53 ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+005517e0 GATE2 OK | NEWNEQ 00429c53 ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+00553fd0 GATE2 OK | NEWNEQ 00429c53 ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+00553fe0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+005540d0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00555180 GATE2 OK | NEWNEQ  | GONE 2 KEPT 0
+005551d0 GATE2 BAD | NEWNEQ 0041c88f ??_GCActionParam@NUISystem@@UAEPAXI@Z;00429c53 ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ;0052cca0 ??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z;0052d770 ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z;0052e2f0 ??_GCObserver@NUISystem@@UAEPAXI@Z;00533720 ??0CComponent@NUISystem@@QAE@ABV01@@Z;00535900 ??1?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ;0059ab7c ??0?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@IABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@@Z;0059ae54 ??0?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@ABV01@@Z; | GONE 2 KEPT 0
+    005551d0.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+      0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to ju
+    005551d0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 BAD notes 1
+      0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge
+    005551d0.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 3 BAD notes 1
+      0 BAD 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to ju
+      1 BAD 00bfea08 ?Update@CUIInterface@NUISystem@@UAEXM@Z want ;__purecall
+      2 BAD 00bfea08 ?Draw@CUIInterface@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z want ;__purecall
+00555390 GATE2 OK | NEWNEQ  | GONE 0 KEPT 10
+005562d0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005562e0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00558540 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00558660 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00558b10 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00558b20 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00558b30 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00558ec0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00558fd0 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+00559020 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+00559030 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+00559040 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+00559360 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00559520 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+005595a0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+005595b0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00559830 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00559a10 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+0055a380 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+0055a390 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+0055a3a0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+0055a9c0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0055aa20 GATE2 OK | NEWNEQ  | GONE 4 KEPT 0
+0055aba0 GATE2 OK | NEWNEQ 00429b72 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ; | GONE 0 KEPT 0
+0055ac50 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+0055ac60 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+0055c510 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+0055c600 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0055c650 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 1
+0055c8d0 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0

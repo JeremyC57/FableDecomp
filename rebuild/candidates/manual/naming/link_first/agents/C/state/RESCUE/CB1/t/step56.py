@@ -22,13 +22,11 @@ for r in open(K+'/RENAMED.tsv').read().split('\n') if os.path.exists(K+'/RENAMED
 debt={(r['address'],r['symbol']):r['emitter'] for r in rd_(K+'/PK_DEBT.tsv')}
 def pk(o,a,l): return [x.split('\t') for x in subprocess.run(['python3','-I','-B',LT+'/pk_all/pk_all.py',o,a,'--leaf='+l,'--tsv','--nohome='+NH,'--reach-vtables','--class-tables'],capture_output=True,text=True,cwd=W).stdout.split('\n') if x and x[0]!='#']
 def cmp_(s,a,b): return subprocess.run(['python3',KT+'/comdat_cmp.py',s,a,b],capture_output=True,cwd=W).returncode==0
+print(subprocess.run([sys.executable,L+'/t/ownhead.py',k,O+'/own_head'],capture_output=True,text=True).stdout.strip())
 def go(a):
     d='%s/lv/%s/%s/%s'%(O,a[:2],a[2:4],a); os.makedirs(d,exist_ok=True); o=d+'/%s.obj'%a; h=O+'/own_head/%s.obj'%a; out=[]
     r=cc(src(a),o,flags(a)); 
     if not os.path.exists(o): return [(a,'COMPILE',str(r)[-300:])]
-    t=W+'/'+os.path.dirname(src(a))+'/_h_%s.cpp'%a; open(t,'w').write(head(src(a)))
-    try: cc(os.path.relpath(t,W),h,flags(a))
-    finally: os.unlink(t)
     l=ss.get(a) or ''; 
     if not l: out.append((a,'NOTE no self line'))
     n=pk(o,a,l or 'none'); H=pk(h,a,hl.get(a) or rn.get(a) or l or 'none') if os.path.exists(h) else []; hs={ren.get(x[-1],x[-1]):x for x in H}; inv={v:k_ for k_,v in ren.items()}

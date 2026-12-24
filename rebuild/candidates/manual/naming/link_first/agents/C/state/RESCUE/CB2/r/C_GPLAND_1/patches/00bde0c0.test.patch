@@ -1,0 +1,41 @@
+diff --git a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp
+index 07877c8..8068049 100644
+--- a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp
++++ b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp
+@@ -7,10 +7,10 @@ static const void* g_lastOwner = 0;
+ static const void* g_lastChild = 0;
+ class CMovableResource { public: virtual ~CMovableResource() {} };
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner) { ++g_rebinds; g_lastBlock = block; g_lastOwner = owner; }
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* owner) { ++g_rebinds; g_lastBlock = block; g_lastOwner = owner; }
+ };
+-struct SEngine_01436ea8 { unsigned char _pad[0x6b0]; CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
+-SEngine_01436ea8* g_pEngine_01436ea8;
++struct CEngineLandscapeRenderer { unsigned char _pad[0x6b0]; CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
++CEngineLandscapeRenderer* GPLandscapeRenderer;
+ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBase)
+ {
+     if (p)
+@@ -25,9 +25,9 @@ struct CObjectCacheGroupCollection : CMovableResource {
+     CObjectTypeCollection* ObjectTypeCollections;
+     void OnPostRelocation()
+     {
+-        CEngineLandscapeMemoryManager* manager = g_pEngine_01436ea8->m_pLandscapeMemory;
++        CEngineLandscapeMemoryManager* manager = GPLandscapeRenderer->m_pLandscapeMemory;
+         for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
++            manager->SetVirtualBlockMovableResource(collection, this);
+     }
+ };
+ struct CQuadTreeElement : CMovableResource {
+@@ -61,8 +61,8 @@ void CQuadTreeElement::RelocateData(long blockType, void* oldBase, void* newBase
+ }
+ int main()
+ {
+-    static SEngine_01436ea8 engine; static CEngineLandscapeMemoryManager mgr;
+-    engine.m_pLandscapeMemory = &mgr; g_pEngine_01436ea8 = &engine;
++    static CEngineLandscapeRenderer engine; static CEngineLandscapeMemoryManager mgr;
++    engine.m_pLandscapeMemory = &mgr; GPLandscapeRenderer = &engine;
+     CQuadTreeElement root, c0, c2, c2moved;
+     root.Children[0] = &c0; root.Children[1] = 0; root.Children[2] = &c2; root.Children[3] = 0;
+     CObjectTypeCollection tA, tB; tA.Next = &tB; tB.Next = 0;

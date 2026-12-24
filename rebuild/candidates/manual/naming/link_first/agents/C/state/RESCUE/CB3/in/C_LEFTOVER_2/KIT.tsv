@@ -1,0 +1,24 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0043e1c0	LEFTOVER2	self	self	hand_port	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	0043e1c0	
+00567240	LEFTOVER2	self	self	hand_port	??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z	00567240	
+00567a40	LEFTOVER2	self	self	hand_port	??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@@Z	00567a40	
+009b3a10	LEFTOVER2	self	self	hand_port	??$copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00@Z	009b3a10	
+009b54e0	LEFTOVER2	self	self	hand_port	??$_M_range_insert@PAU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@00ABUforward_iterator_tag@1@@Z	009b54e0	
+00a6b000	LEFTOVER2	self	self	hand_port	??$fill@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV1@@Z	00a6b000	
+00f37d30	LEFTOVER2	self	self	hand_port	??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z	00f37d30	
+0040f8a0	LEFTOVER2	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	004fde80,005079c0	
+00450a3c	LEFTOVER2	binder	binder	hand_port	??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z	0047616e	
+004a96f0	LEFTOVER2	binder	binder	hand_port	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	0078839a,007898a3	
+004ad520	LEFTOVER2	binder	binder	hand_port	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	0078839a,007898a3,0078f4d0,007949f0,007cc2b0,007cdd10,007f8890,0080ca20,008f5060,008f5220,008f5490	
+004bde90	LEFTOVER2	binder	binder	hand_port	?GetNoHelperPoints@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z	007f8890	
+004be000	LEFTOVER2	binder	binder	hand_port	?GetNoDummyObjects@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z	007f8890	
+004c08c0	LEFTOVER2	binder	binder	hand_port	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	008f5060,008f5220,008f5490	
+0051d350	LEFTOVER2	binder	binder	hand_port	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z	005079c0	
+00567240	LEFTOVER2	binder	binder	hand_port	??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z	00567a40	
+007fd4b0	LEFTOVER2	binder	binder	hand_port	?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z	008f5220,008f5490	
+0080c500	LEFTOVER2	binder	binder	hand_port	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z	008f5220	
+009b2620	LEFTOVER2	binder	binder	hand_port	??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z	009b54e0	
+009b3a10	LEFTOVER2	binder	binder	hand_port	??$copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00@Z	009b54e0	
+009b54e0	LEFTOVER2	binder	binder	hand_port	??$_M_range_insert@PAU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@00ABUforward_iterator_tag@1@@Z	009b7b10	
+00a65f40	LEFTOVER2	binder	binder	hand_port	?InternalAlloc@CMemoryAllocatorFixedSize@@IAEKKPAPAX@Z	00a663d0	
+01238c6c	LEFTOVER2	binder	binder	hand_port	??_7?$CIntelligentPointer@VCThing@@@@6B@	0078f4d0,008f5060,008f5220	

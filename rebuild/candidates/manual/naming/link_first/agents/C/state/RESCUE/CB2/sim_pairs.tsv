@@ -1,0 +1,4 @@
+00b80900	?g_pPhysicsSettings_01436e68@@3PAUSPhysicsSettings_01436e68@@A	?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A	01436e68
+00b81ad0	?g_pPhysicsSettings@@3PAUSPhysicsSettings@@A	?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A	01436e68
+00b84170	??1CEngineClothSimulationStaticMesh@@UAE@XZ	??1CEngineClothSimulationMeshBase@@UAE@XZ	00b81e60
+00b841e0	??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	??1CEngineClothSimulationAnimatedMesh@@UAE@XZ	00b84030

@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/9f/CTexture_GenerateMipmaps_009f9e60.cpp b/rebuild/src/compiled/00/9f/CTexture_GenerateMipmaps_009f9e60.cpp
+index 07e7c4e..bec5bef 100644
+--- a/rebuild/src/compiled/00/9f/CTexture_GenerateMipmaps_009f9e60.cpp
++++ b/rebuild/src/compiled/00/9f/CTexture_GenerateMipmaps_009f9e60.cpp
+@@ -1,17 +1,15 @@
+-// CTexture::GenerateMipmaps @ 009f9e60
+-// Leaf: ?CTexture_GenerateMipmaps@@YIXPAVCTexture@@HKK@Z
+-// thiscall(this, ulong a, ulong b); this in ecx, a=[esp+4], b=[esp+8]; ret 8.
+-// Harness rewrites __fastcall->__fastcall, so add a dummy EDX param to keep
+-// both real args on the stack (matching retail's [esp+4]/[esp+8] reads).
+-// body: D3DXFilterTexture(texture, 0 (palette), b (SrcLevel), a (Filter)); __stdcall, callee pops 16 bytes.
+-
+-#include "engine/CTexture.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef unsigned long ulong;
+-
+-
+-extern "C" long __stdcall D3DXFilterTexture(void* pBaseTexture, const void* pPalette, unsigned int SrcLevel, ulong Filter);   // 0x00BFEFCE d3dx9_25 import thunk
+-
+-void __fastcall CTexture_GenerateMipmaps(CTexture* texture, int /*edx*/, ulong a, ulong b)
++// public: void __thiscall CTexture::GenerateMipmaps(unsigned long, unsigned long)
++// Leaf: ?GenerateMipmaps@CTexture@@QAEXKK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009F9E60.
++// D3DXFilterTexture(texture, no palette, source level, filter); __stdcall, the callee pops 16 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_LEVELS
++#include "engine/CTexture.h"
++
++extern "C" long __stdcall D3DXFilterTexture(void* pBaseTexture, const void* pPalette, unsigned int SrcLevel, unsigned long Filter);   // 0x00BFEFCE d3dx9_25 import thunk
++
++void CTexture::GenerateMipmaps(unsigned long filter, unsigned long level)
+ {
+-    D3DXFilterTexture(texture->PD3DTexture, 0, b, a);
+-}
+\ No newline at end of file
++    D3DXFilterTexture(PD3DTexture, 0, level, filter);
++}

@@ -67,7 +67,7 @@ public:
     }
 };
 
-template <class T> class vector : public _Vector_base<T> {  // used here for a POD element only (__true_type copy)
+template <class T, class A = allocator<T> > class vector : public _Vector_base<T> {  // used here for a POD element only (__true_type copy)
 public:
     unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
     allocator<T> get_allocator() const { return allocator<T>(); }

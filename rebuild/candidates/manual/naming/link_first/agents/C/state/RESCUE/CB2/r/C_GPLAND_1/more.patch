@@ -1,0 +1,95 @@
+diff --git a/rebuild/include/engine/CEngineLandscapeMemoryManager.h b/rebuild/include/engine/CEngineLandscapeMemoryManager.h
+index 1ca1d18..ffc0386 100644
+--- a/rebuild/include/engine/CEngineLandscapeMemoryManager.h
++++ b/rebuild/include/engine/CEngineLandscapeMemoryManager.h
+@@ -90,6 +90,22 @@ public:
+     // Opt-in (rows 0x00BFB210 and 0x00BFBC80): the member template of Ego_r.pdb / FableWin.pdb ??$AllocArrayOfObjects@..@CEngineLandscapeMemoryManager@@
+     // QAEPAV..@@JPAVCMovableResource@@@Z; it constructs the elements. Retail has one instance out of line, 0x00BFBC80. The body stands after the class.
+     template<class T> T* AllocArrayOfObjects(long count, CMovableResource* parent);
++#endif
++#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++    // Opt-in (account C, 2026-12-24, row 0x00BD9AB0 and its callers, the OnPostRelocation functions): Ego_r.pdb 009c2220 / FableWin.pdb
++    // ?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z; retail 0x00BD9AB0 is an empty `ret 8`, the
++    // first function of the object as in Ego_r (then FrameStart, SetAlignedVirtualBlockMovableResource, AllocVirtual). Declaration only.
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* resource);   // 0x00BD9AB0
++#endif
++#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
++    // Opt-in (account C, 2026-12-24, rows 0x00BD9AE0 / 0x00BF9B40): Ego_r.pdb 009c2250 / FableWin.pdb
++    // ?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z; retail 0x00BD9AE0 is an empty `ret 8`. Declaration only.
++    void SetAlignedVirtualBlockMovableResource(void* block, CMovableResource* resource);   // 0x00BD9AE0
++#endif
++#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT
++    // Opt-in (account C, 2026-12-24, row 0x00B3B1A0): Ego_r.pdb 009c22c0 / FableWin.pdb ?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ;
++    // retail 0x00BD9B50 is an empty `ret`. Declaration only.
++    void Defragment();                                                   // 0x00BD9B50
+ #endif
+     void* AllocVirtual(long size, CMovableResource* owner);              // 0x00BD9AF0 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+     void FreeVirtual(void* block);                                       // 0x00BD9B90 ?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z
+diff --git a/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h b/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h
+index 6c252a8..b3a59bc 100644
+--- a/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h
++++ b/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h
+@@ -75,6 +75,11 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_WATER_SUBPATCH_LOAD_PASS29
+     bool Load(class CDataInputStream& stream, unsigned short width, unsigned short height, long world_x, long world_y, float min_z, float max_z);
++#endif
++#ifdef FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_ONPOSTRELOCATION
++    // Opt-in (account C, 2026-12-24, row 0x00BFD3B0): Ego_r.pdb 00a4bad0 / FableWin.pdb 02e063b0
++    // ?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ. Declaration only, no layout change. Use with the CMovableResource base above.
++    void OnPostRelocation();                                 // 0x00BFD3B0
+ #endif
+     CEngineLandscapeMap* Map;                                // +0x04
+     CIndexBuffer*        IndexBuffer;                        // +0x08
+diff --git a/rebuild/include/engine/CLocalDetailCacheMap.h b/rebuild/include/engine/CLocalDetailCacheMap.h
+index 383cc66..f6bec4a 100644
+--- a/rebuild/include/engine/CLocalDetailCacheMap.h
++++ b/rebuild/include/engine/CLocalDetailCacheMap.h
+@@ -120,6 +120,11 @@ public:
+         bool LoadStaticContents(CEngineStaticMapFileBlockManager* block_manager, const CObjectTypeCollectionPalette& palette);
+         void UnloadStaticContents(CEngineStaticMapFileBlockManager* block_manager);
+         void ClearLoadRequest(CEngineStaticMapFileBlockManager* block_manager);
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++        // Opt-in (account C, 2026-12-24, rows 0x00BDD8E0 / 0x00BDDCB0 and their callers): Ego_r.pdb / FableWin.pdb ?OnPostRelocation@CQuadTreeElement@
++        // CLocalDetailCacheMap@@QAEXXZ and the same function of the two collections below. Declarations only, no layout change.
++        void OnPostRelocation();                                           // 0x00BDDCB0
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE_FILEHEADER
+         // Retail opt-in (FIX1 r5, row 0x00BDE290; add-only): Ego_r.pdb CLocalDetailCacheMap::CQuadTreeElement::CFileHeader, the 44-byte
+@@ -276,6 +281,9 @@ public:
+     virtual bool CanRelocateData(long) const;                              // 0x00BDDA10
+     // Ego_r.pdb ?LoadHeader@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z (0x00BDE190).
+     void LoadHeader(CMemoryDataInputStream& stream);
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++    void OnPostRelocation();
++#endif
+     CObjectCacheGroupCollection* Next;
+     C3DBoundingSphere BoundingSphere;
+     float MaxFadeDistance;
+@@ -303,6 +311,9 @@ public:
+     virtual ~CObjectTypeCollection();                                      // 0x00BDDDA0
+     virtual void RelocateData(long, void*, void*, long);                   // 0x00BDDDE0
+     virtual bool CanRelocateData(long) const;                              // 0x00BDD910
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++    void OnPostRelocation();                                               // 0x00BDD8E0
++#endif
+     CLocalDetailObjectCollectionType* Type;
+     CLocalDetailPrimitiveBase* Primitives;
+     CObjectTypeCollection* Next;
+diff --git a/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h b/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
+index 27330a7..e723c3b 100644
+--- a/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
++++ b/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
+@@ -69,6 +69,11 @@ public:
+     // Opt-in (row 0x00BFB210): Ego_r.pdb / FableWin.pdb ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z, the override of slot 8.
+     virtual bool Load(CDataInputStream&);
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_ONPOSTRELOCATION
++    // Opt-in (account C, 2026-12-24, row 0x00BF9B90): Ego_r.pdb / FableWin.pdb ?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ, slot 7 of
++    // the class table 0x012A82D8. Declaration only: an override of the base's function, no new slot.
++    virtual void OnPostRelocation();                                    // 0x00BF9B90
++#endif
+ #ifndef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_COBJECT_DTOR_DECL
+ private:
+ #endif

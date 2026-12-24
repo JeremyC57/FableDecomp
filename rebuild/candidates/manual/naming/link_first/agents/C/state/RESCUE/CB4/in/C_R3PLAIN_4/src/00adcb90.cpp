@@ -1,6 +1,6 @@
 // std::vector<CVertexGroupBlock>::reserve(unsigned int n) -- grow the optimiser's block vector's storage to n blocks: copy the blocks into new storage, destroy and free the old run
 // Flags: /Gr
-// Leaf: ?reserve@?$vector@VCVertexGroupBlock@@@std@@QAEXI@Z
+// Leaf: ?reserve@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADCB90, 0xE2 bytes (+ int3 padding), thiscall, `ret 4`.
 // Identity: 0x18-byte elements (`/ 24` by `imul 2AAAAAABh ; sar edx,2`) copied by __uninitialized_copy<CVertexGroupBlock*,
 // CVertexGroupBlock*> 0x00ADC330 and destroyed by __destroy_aux<CVertexGroupBlock*> 0x00ADC190: Ego_r.pdb
@@ -89,7 +89,7 @@ public:
     }
 };
 
-template <class T> class vector : public _Vector_base<T> {
+template <class T, class A = allocator<T> > class vector : public _Vector_base<T> {
 public:
     typedef T* pointer;
     unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
@@ -129,8 +129,8 @@ public:
     void reserve(unsigned int __n);
 };
 
-template <class T>
-void vector<T>::reserve(unsigned int __n)
+template <class T, class A>
+void vector<T, A>::reserve(unsigned int __n)
 {
     if (capacity() < __n) {
         const unsigned int __old_size = size();

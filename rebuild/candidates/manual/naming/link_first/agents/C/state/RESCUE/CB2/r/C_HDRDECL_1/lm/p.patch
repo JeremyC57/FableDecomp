@@ -1,0 +1,1024 @@
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp
+index 543be52..3be2859 100644
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp
+@@ -1,42 +1,33 @@
+-// CFrontendGameComponent::ChangeSelection @ 0x00494380.
+-// Name fix (agentNF6 2026-11-10): GFGetTime 0x009E1BC0 is ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb: global __fastcall, double, no arguments).
+-
+-extern double g_FrontendInitialRepeatDelay_00494380;
+-extern double g_FrontendHeldRepeatDelay_00494380;
++// CFrontendGameComponent::ChangeSelection(NGameComponentHelpers::ECursorMovement movement) -- may the cursor move now? A new direction moves at once, a held one repeats after 0.4 s, then every 0.25 s
++// Leaf: ?ChangeSelection@CFrontendGameComponent@@AAE_NW4ECursorMovement@NGameComponentHelpers@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00494380.
++// Name: Ego_r.pdb and FableWin.pdb (private). Constants: 0.4 @ 0x012384E0, 0.25 @ 0x012384E8 (doubles). Callee: GFGetTime 0x009E1BC0.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CTOR_DTOR
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CHANGESELECTION
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CTexture.h"
++#include "engine/CGameComponent.h"
++#include "engine/CFrontendGameComponent.h"
+ double __fastcall GFGetTime();   // 0x009E1BC0 ?GFGetTime@@YINXZ
+ 
+-class CFrontendGameComponent_00494380
+-{
+-    unsigned char m_Pad0000[0x1e48];
+-    double m_LastSelectionTime;
+-    bool m_IsRepeatingSelection;
+-    unsigned char m_Pad1e51[3];
+-    long m_LastMovement;
+-
+-public:
+-    bool ChangeSelection(long);
+-};
+-
+-bool CFrontendGameComponent_00494380::ChangeSelection(long movement)
++bool CFrontendGameComponent::ChangeSelection(NGameComponentHelpers::ECursorMovement movement)
+ {
+-    if (m_LastMovement != movement)
+-    {
+-        m_IsRepeatingSelection = false;
+-        m_LastSelectionTime = GFGetTime();
+-        m_LastMovement = movement;
++    if (CurrentMovement != movement) {
++        StartedRepeatingMovement = false;
++        TimeLastMovementHappened = GFGetTime();
++        CurrentMovement = movement;
+         return true;
+     }
+-
+-    double delay = m_IsRepeatingSelection
+-        ? g_FrontendHeldRepeatDelay_00494380
+-        : g_FrontendInitialRepeatDelay_00494380;
+-
+-    if (GFGetTime() - m_LastSelectionTime >= delay)
+-    {
+-        m_IsRepeatingSelection = true;
+-        m_LastSelectionTime = GFGetTime();
++    double delay = StartedRepeatingMovement ? 0.25 : 0.4;
++    if (GFGetTime() - TimeLastMovementHappened >= delay) {
++        StartedRepeatingMovement = true;
++        TimeLastMovementHappened = GFGetTime();
+         return true;
+     }
+-
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp b/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp
+index 5869a58..96afd9b 100644
+--- a/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp
++++ b/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp
+@@ -1,8 +1,15 @@
+-extern int g_buttonCountA;
+-extern int g_buttonCountB;
++// NUISystem::CKeyRedefiner::ResetButtonCounts() -- clears the two counters from which GetSubTypeForAction 0x00557CA0 numbers the buttons
++// Leaf: ?ResetButtonCounts@CKeyRedefiner@NUISystem@@SIXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00557840. Caller: CRedefinerList::ClearList 0x005567B0.
++// Names: Ego_r.pdb and FableWin.pdb. ContextButtonCount 0x013B8ACC, QuickAccessButtonCount 0x013B8AD0.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CKEYREDEFINER_BUTTONCOUNTS
++#include "fable_string.h"
++#include "engine/NUISystem_CKeyRedefiner.h"
+ 
+-void ResetButtonCounts(void)
++void FABLE_FASTCALL NUISystem::CKeyRedefiner::ResetButtonCounts()
+ {
+-    g_buttonCountA = 0;
+-    g_buttonCountB = 0;
+-}
+\ No newline at end of file
++    ContextButtonCount = 0;
++    QuickAccessButtonCount = 0;
++}
+diff --git a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+index b502c5e..31225d3 100644
+--- a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
++++ b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+@@ -1,21 +1,22 @@
+-class CBaseObject;
+-class CBaseObjectPointer;
++// public: virtual __thiscall CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion(void)
++// Leaf: ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A670.
++// Name: FableWin.pdb (one PDB name set). The destructor is the implicit one: retail stores no class table in it.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-struct Sub { char b; };
+-// Leaf: ?DestVal_Music_C@@YIXPAUOwner@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
++#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION_IMPLICIT_DTOR
++#define FABLE_RETAIL_EXPL_RESPONSE_PASS29
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCombatAction_GenericResponseToExplosion.h"
+ 
+-// call target at 0xa01c10: __fastcall method (ecx = this+0x114)
+-// tail-call target at 0x62e900: __fastcall method (ecx = this)
+-struct Owner;
+-
+-void __fastcall DestVal_Music_C(Owner* self)
++namespace {
++void EmitCCombatAction_GenericResponseToExplosionDestructor(CCombatAction_GenericResponseToExplosion* action)   // emits the implicit destructor; not a retail function
+ {
+-    ((CBaseIntelligentPointer*)((Sub*)((char*)self + 0x114)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(self))->CCombatActionBase::~CCombatActionBase();
+-}
+\ No newline at end of file
++    action->CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion();
++}
++}
+diff --git a/rebuild/src/compiled/00/66/CInputTypeMouseButtonEvent_GetEventTypeFromGeneralButtonType_0066f060.cpp b/rebuild/src/compiled/00/66/CInputTypeMouseButtonEvent_GetEventTypeFromGeneralButtonType_0066f060.cpp
+index d7a0cd2..672e3f3 100644
+--- a/rebuild/src/compiled/00/66/CInputTypeMouseButtonEvent_GetEventTypeFromGeneralButtonType_0066f060.cpp
++++ b/rebuild/src/compiled/00/66/CInputTypeMouseButtonEvent_GetEventTypeFromGeneralButtonType_0066f060.cpp
+@@ -1,59 +1,62 @@
+-// Grade: DIFFER(424v280) -- the catalog row holds only the 280 code bytes; the compiled symbol also carries its three inline jump tables (144 bytes). Against the full 0x1A8-byte retail range (code + tables, qx.py, default and raw-COFF extractors) this source is a RELOCATION_MATCH. Re-bound the row to 424 bytes, then land.
++// private: EInputEventType __thiscall CInputTypeMouseButtonEvent::GetEventTypeFromGeneralButtonType(EInputButtonEventType) const
++// Leaf: ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEvent@@ABE?AW4EInputEventType@@W4EInputButtonEventType@@@Z
+ // CInputTypeMouseButtonEvent::GetEventTypeFromGeneralButtonType(EInputButtonEventType type) const -- map (button, pressed/held/released) to the mouse input event type
+-// Leaf: ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEvent_Methods@@QBE?AW4EInputEventType@@W4EInputButtonEventType@@@Z
+-// Retail: Fable.exe @ 0x0066F060, 280 bytes of code (`ret 4`) followed by its three 12-entry jump tables (0x0066F178,
++// Retail: Fable.exe @ 0x0066F060, 280 bytes.
+ // 0x0066F1A8, 0x0066F1D8). Called by IsEventOfThisTypeInQueue (0x0066F6D0, landed). The general type (1..3) picks one
+ // inner switch on Button (+0x04, EMouseButtonControl 1..12; 4..7 and anything else give 0): the left / middle / right
+ // buttons map to 4/7/10 (type 1), 5/8/11 (type 2), 6/9/12 (type 3); buttons 8..12 to 22..26, 27..31, 32..36.
+ // Case order left, middle, right lays the return blocks out as retail (VC emits them in source order).
+ // Layout: engine/CInputTypeMouseButtonEvent.h (Button +0x04).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CONTROL_SCHEME_PASS32
++#define FABLE_RETAIL_ACTION_NAME_PASS33
++#define FABLE_RETAIL_COMBAT_INPUT_PASS26
++#define FABLE_RETAIL_PROCESS_ROLLING_PASS30
++#define FABLE_RETAIL_CINPUTTYPEMOUSEBUTTONEVENT_GETEVENTTYPE
++#include "engine/C2DVector.h"
++#include "engine/CInputEvent.h"
++#include "engine/EInputButtonEventType.h"
+ #include "engine/CInputTypeMouseButtonEvent.h"
+-enum EInputButtonEventType { EINPUTBUTTONEVENTTYPE_FORCE_DWORD = 0x7fffffff };
+-enum EInputEventType { EINPUTEVENTTYPE_NONE = 0, EINPUTEVENTTYPE_FORCE_DWORD = 0x7fffffff };
+-struct CInputTypeMouseButtonEvent_Methods : CInputTypeMouseButtonEvent {
+-    EInputEventType GetEventTypeFromGeneralButtonType(EInputButtonEventType type) const;
+-    long GetButton() const { return *reinterpret_cast<const long*>(Button); }
+-};
+-EInputEventType CInputTypeMouseButtonEvent_Methods::GetEventTypeFromGeneralButtonType(EInputButtonEventType type) const
++
++EInputEventType CInputTypeMouseButtonEvent::GetEventTypeFromGeneralButtonType(EInputButtonEventType type) const
+ {
+     switch (type) {
+-    case 1:
+-        switch (GetButton()) {
+-        case 1: return EInputEventType(4);
+-        case 3: return EInputEventType(7);
+-        case 2: return EInputEventType(10);
+-        case 8: return EInputEventType(22);
+-        case 9: return EInputEventType(23);
+-        case 10: return EInputEventType(24);
+-        case 11: return EInputEventType(25);
+-        case 12: return EInputEventType(26);
++    case INPUT_BUTTON_TYPE_PRESSED:
++        switch (Button) {
++        case MOUSE_BUTTON_LEFT_CONTROL: return EInputEventType(4);
++        case MOUSE_BUTTON_MIDDLE_CONTROL: return EInputEventType(7);
++        case MOUSE_BUTTON_RIGHT_CONTROL: return EInputEventType(10);
++        case MOUSE_BUTTON_4_CONTROL: return EInputEventType(22);
++        case MOUSE_BUTTON_5_CONTROL: return EInputEventType(23);
++        case MOUSE_BUTTON_6_CONTROL: return EInputEventType(24);
++        case MOUSE_BUTTON_7_CONTROL: return EInputEventType(25);
++        case MOUSE_BUTTON_8_CONTROL: return EInputEventType(26);
+         }
+         break;
+-    case 2:
+-        switch (GetButton()) {
+-        case 1: return EInputEventType(5);
+-        case 3: return EInputEventType(8);
+-        case 2: return EInputEventType(11);
+-        case 8: return EInputEventType(27);
+-        case 9: return EInputEventType(28);
+-        case 10: return EInputEventType(29);
+-        case 11: return EInputEventType(30);
+-        case 12: return EInputEventType(31);
++    case INPUT_BUTTON_TYPE_HELD:
++        switch (Button) {
++        case MOUSE_BUTTON_LEFT_CONTROL: return EInputEventType(5);
++        case MOUSE_BUTTON_MIDDLE_CONTROL: return EInputEventType(8);
++        case MOUSE_BUTTON_RIGHT_CONTROL: return EInputEventType(11);
++        case MOUSE_BUTTON_4_CONTROL: return EInputEventType(27);
++        case MOUSE_BUTTON_5_CONTROL: return EInputEventType(28);
++        case MOUSE_BUTTON_6_CONTROL: return EInputEventType(29);
++        case MOUSE_BUTTON_7_CONTROL: return EInputEventType(30);
++        case MOUSE_BUTTON_8_CONTROL: return EInputEventType(31);
+         }
+         break;
+-    case 3:
+-        switch (GetButton()) {
+-        case 1: return EInputEventType(6);
+-        case 3: return EInputEventType(9);
+-        case 2: return EInputEventType(12);
+-        case 8: return EInputEventType(32);
+-        case 9: return EInputEventType(33);
+-        case 10: return EInputEventType(34);
+-        case 11: return EInputEventType(35);
+-        case 12: return EInputEventType(36);
++    case INPUT_BUTTON_TYPE_RELEASED:
++        switch (Button) {
++        case MOUSE_BUTTON_LEFT_CONTROL: return EInputEventType(6);
++        case MOUSE_BUTTON_MIDDLE_CONTROL: return EInputEventType(9);
++        case MOUSE_BUTTON_RIGHT_CONTROL: return EInputEventType(12);
++        case MOUSE_BUTTON_4_CONTROL: return EInputEventType(32);
++        case MOUSE_BUTTON_5_CONTROL: return EInputEventType(33);
++        case MOUSE_BUTTON_6_CONTROL: return EInputEventType(34);
++        case MOUSE_BUTTON_7_CONTROL: return EInputEventType(35);
++        case MOUSE_BUTTON_8_CONTROL: return EInputEventType(36);
+         }
+         break;
+     }
+-    return EINPUTEVENTTYPE_NONE;
++    return EInputEventType(0);
+ }
+-
+diff --git a/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp b/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp
+index 47f83eb..3dc0b03 100644
+--- a/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp
++++ b/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp
+@@ -1,10 +1,11 @@
+-// CTCCarrying::HasCarrySlot(long slot) -- is there an entry for the slot in the CarrySlots map?
++// public: bool __thiscall CTCCarrying::HasCarrySlot(long) const
++// Leaf: ?HasCarrySlot@CTCCarrying@@QBE_NJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A11B0, oracle length 51 bytes.
+ // Callees: CVectorMap<long,CIntelligentPointer<CThing>>::LowerBound(const long&) @ 0x006A2A10 (manifest).
+ // Identity: the manifest label "C3DMeshStats::HasDummyObject" is propagated and rejected. The neighbours
+ // (0x006A1120 CTCCarrying::GetCarriedThing(long), 0x006A1330 CTCCarrying::IsSlotPrimarySlot(long)) and the PDB
+ // layout (struct_layouts_egor.tsv: CTCCarrying +0xC CarrySlots = CVectorMap<long,CIntelligentPointer<CThing>>)
+-// fix the class; the signed `jge` is the long key compare. The leaf is descriptive (the PDB has no function names).
++// fix the class; the signed `jge` is the long key compare.
+ //
+ // Retail bytes:  push esi ; push edi ; mov edi,ecx ; lea eax,[esp+0Ch] ; lea esi,[edi+0Ch] ; push eax ; mov ecx,esi ; call LowerBound ;
+ //                mov esi,[esi+4] ; cmp eax,esi ; je E ; mov ecx,[esp+0Ch] ; cmp ecx,[eax] ; jge K ; E: mov eax,esi ; K: mov ecx,[edi+10h] ;
+@@ -12,38 +13,18 @@
+ // Shape: the map's Find() is inlined -- lower bound, then "not found" when the bound is end() or the key
+ // sorts before the element's key -- and the result is compared with end() (re-read from the map, the
+ // retail vector's `last` pointer at +4) to give the bool.
+-struct CIntelligentPointer { void* m_vtable; void* m_pThing; };
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCCARRYING
++#define FABLE_RETAIL_CTCCARRYING_MEMBERS
++#define FABLE_RETAIL_CTCCARRYING_HASCARRYSLOT
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++#include "engine/CTCCarrying.h"
+ 
+-struct SCarrySlotEntry {                   // pair<long, CIntelligentPointer<CThing>>
+-    long                first;
+-    CIntelligentPointer second;
+-};
+-
+-struct CCarrySlotMap {                     // retail CVectorMap<long,CIntelligentPointer<CThing>>: sorted vector + compare + dirty
+-    SCarrySlotEntry* m_pFirst;
+-    SCarrySlotEntry* m_pLast;
+-    SCarrySlotEntry* m_pEnd;
+-    bool             m_compare;
+-    bool             m_dirty;
+-    SCarrySlotEntry* LowerBound(const long& key);   // 0x006A2A10
+-    SCarrySlotEntry* End() { return m_pLast; }
+-    SCarrySlotEntry* Find(const long& key)
+-    {
+-        SCarrySlotEntry* it = LowerBound(key);
+-        if (it == End() || key < it->first)
+-            it = End();
+-        return it;
+-    }
+-};
+-
+-class CTCCarrying { public:
+-    virtual void v00();
+-    unsigned char _pad_0x04[0x0c - 0x04];  // +0x4 .. +0xC: CTCBase state
+-    CCarrySlotMap CarrySlots;              // +0xC
+-    bool HasCarrySlot(long slot);
+-};
+-
+-bool CTCCarrying::HasCarrySlot(long slot)
++bool CTCCarrying::HasCarrySlot(long slot) const
+ {
+-    return CarrySlots.Find(slot) != CarrySlots.End();
+-}
+\ No newline at end of file
++    return CarrySlots.Find(slot) != CarrySlots.end();
++}
+diff --git a/rebuild/src/compiled/00/74/E2_E2_00749d60.cpp b/rebuild/src/compiled/00/74/E2_E2_00749d60.cpp
+index ee0d7ef..a3fb960 100644
+--- a/rebuild/src/compiled/00/74/E2_E2_00749d60.cpp
++++ b/rebuild/src/compiled/00/74/E2_E2_00749d60.cpp
+@@ -1,3 +1,16 @@
+-struct C00749d60 { int x; void M(); };
+-// Leaf: ?M@C00749d60@@QAEXXZ
+-void C00749d60::M(){ }
+\ No newline at end of file
++// CTCCreatureGenerator::StatRegisterClass() -- registers nothing in the shipped build
++// Leaf: ?StatRegisterClass@CTCCreatureGenerator@@SIXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00749D60.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCCREATUREGENERATOR
++#define FABLE_RETAIL_CTCCREATUREGENERATOR_STATREGISTERCLASS
++#include "engine/CTCCreatureGenerator.h"
++
++void __fastcall CTCCreatureGenerator::StatRegisterClass()
++{
++}
+diff --git a/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp b/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
+index f3046e3..e9a1e10 100644
+--- a/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
++++ b/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
+@@ -1,5 +1,17 @@
+-bool __fastcall fn_operator()
+-// Leaf: ?fn_operator@@YI_NXZ
++// CTCCreatureGenerator::AreAllCreaturesAlive() const -- always false in the shipped build
++// Leaf: ?AreAllCreaturesAlive@CTCCreatureGenerator@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00749DC0.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCCREATUREGENERATOR
++#define FABLE_RETAIL_CTCCREATUREGENERATOR_AREALLCREATURESALIVE
++#include "engine/CTCCreatureGenerator.h"
++
++bool CTCCreatureGenerator::AreAllCreaturesAlive() const
+ {
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_IsAvailableForSprint_007e0700.cpp b/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_IsAvailableForSprint_007e0700.cpp
+index 69eeb42..d6f91bb 100644
+--- a/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_IsAvailableForSprint_007e0700.cpp
++++ b/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_IsAvailableForSprint_007e0700.cpp
+@@ -1,45 +1,30 @@
+-// Leaf: ?IsAvailableForSprint@CTCHeroSpecialMovement_Retail@@QBE_NXZ
+ // CTCHeroSpecialMovement::IsAvailableForSprint() const -- sprinting is allowed while a sprint still has frames left, or when enough frames have recharged for a new one
+-// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
++// Leaf: ?IsAvailableForSprint@CTCHeroSpecialMovement@@QBE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0700, 69 bytes (+11 int3 padding).
+-// Globals: frames-per-second long @ 0x01375550 (15), the sprint-enable byte @ 0x013B86C5, 0.0f @ 0x0122DEDC.
++// Name: Ego_r.pdb and FableWin.pdb.
++// Globals: CMainGameComponent::ConstantFPS @ 0x01375550 (15), NGlobalConsole::EnableHeroSprint @ 0x013B86C5 (Ego_d.pdb), 0.0f @ 0x0122DEDC.
+ //
+ // Shape: the minimum frames (`fild fps ; fmul def+2Ch`) are computed into the one-word float frame BEFORE the global
+ // flag test (a named float local initialised first); `fld ; fcomp ; fnstsw ; test ah,41h ; je` is the ordered `>`
+ // (true path), `jne` its negation; the two exits share `mov al,1` / `xor al,al` tails.
+-// Layout: Sprinting +0x0C, SprintFramesRemaining +0x10, PHeroSpecialMovementDef +0x18 (PDB = retail for this class);
+-// the def's +0x2C float is the sprint recharge time in seconds (named descriptively).
+-
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_ISAVAILABLEFORSPRINT
++#include "fable_string.h"
++#include "engine/CHeroSpecialMovementDef.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CTCHeroSpecialMovement.h"
+ namespace NGlobalConsole { extern bool EnableHeroSprint; }   // 0x013B86C5 (Ego_d)
+ 
+-class CHeroSpecialMovementDef { public:
+-    unsigned char _pad_0x00[0x2C];
+-    float         MinSprintRechargeSeconds;    // +0x2C
+-};
+-
+-struct CTCHeroSpecialMovement_Retail {
+-    void*                    __vftable;        // +0x00
+-    void*                    ParentThing;      // +0x04 CTCBase
+-    unsigned char            _pad_0x08[0x4];   // +0x08 CTCBase flags
+-    bool                     Sprinting;        // +0x0C
+-    bool                     Running;          // +0x0D
+-    float                    SprintFramesRemaining;    // +0x10
+-    long                     RunTimer;         // +0x14
+-    CHeroSpecialMovementDef* PHeroSpecialMovementDef;  // +0x18 CDefPointer::Object
+-
+-    bool IsAvailableForSprint() const;
+-};
+-
+-bool CTCHeroSpecialMovement_Retail::IsAvailableForSprint() const
++bool CTCHeroSpecialMovement::IsAvailableForSprint() const
+ {
+-    float minimumFrames = CMainGameComponent::GetConstantFPS() * PHeroSpecialMovementDef->MinSprintRechargeSeconds;
++    float minimumFrames = CMainGameComponent::GetConstantFPS() * PHeroSpecialMovementDef->MinimumNumberOfSecondsLeftToBeAllowedToSprint;
+     if (!NGlobalConsole::EnableHeroSprint)
+         return false;
+     if (Sprinting && SprintFramesRemaining > 0.0f)
+@@ -47,4 +32,4 @@ bool CTCHeroSpecialMovement_Retail::IsAvailableForSprint() const
+     if (SprintFramesRemaining > minimumFrames)
+         return true;
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp b/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp
+index 81bda44..f3a47b4 100644
+--- a/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp
++++ b/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp
+@@ -1,4 +1,18 @@
+-struct I_007fde60 { char pad[0x38]; unsigned long f; };
+-// Leaf: ?M@C_007fde60@@QAEKXZ
+-struct C_007fde60 { char pad[0xc]; I_007fde60* p; unsigned long M(); };
+-unsigned long C_007fde60::M(){ return this->p->f; }
+\ No newline at end of file
++// CTCAISummon::GetNumberMySummonLimit() const -- how many creatures of its own the summoner may have
++// Leaf: ?GetNumberMySummonLimit@CTCAISummon@@QBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007FDE60.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CSUMMONDEF_VIRTUAL_MODEL
++#define FABLE_RETAIL_CTCAISUMMON_GETNUMBERMYSUMMONLIMIT
++#include "engine/C3DVector.h"
++#include "engine/CTCAISummon.h"
++
++long CTCAISummon::GetNumberMySummonLimit() const
++{
++    return GetSummonDef().MySummonLimit;
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_SetCreatureNotReload_0088fd90.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_SetCreatureNotReload_0088fd90.cpp
+index 63817ee..195568d 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_SetCreatureNotReload_0088fd90.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_SetCreatureNotReload_0088fd90.cpp
+@@ -1,130 +1,25 @@
+-// CGameScriptInterface::SetCreatureNotReload(const CScriptThing& thing) const -- the script thing's thing (slot 11; no validity check), when it exists and is not dead (+0x91 bit 0), is reported killed to the world's thing manager (CWorld slot 3, CThingManager::OnThingKill @ 0x00520C80)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088FD90, length 48 bytes.
+-// Callees: the script thing's virtual slot 11 (+0x2c), CWorld virtual slot 3 (+0xc), CThingManager::OnThingKill @ 0x00520C80. Shape: the thing pushed before the virtual call, `ret 4`.
++// CGameScriptInterface::SetCreatureNotReload(const CScriptThing& thing) const -- the script thing's thing, when it exists and is not dead, is reported killed to the world's thing manager
+ // Leaf: ?SetCreatureNotReload@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-struct CDisplayEngine_Retail;
+-struct CPlayerManager_Retail;
+-class CWorld;
+-struct CThingPhysics_Retail;
+-struct CThing_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+-    virtual void SetAsDrawable(bool drawable);      // slot 28 (+0x70)
+-    unsigned char        _pad04[0xc];              // +0x04 .. +0x10
+-    unsigned char        m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature)
+-    unsigned char        _pad11[0x4f];
+-    CThingPhysics_Retail* m_pPhysics;              // +0x60
+-    unsigned char        _pad64[8];
+-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
+-    unsigned char        m_flags;                  // +0x6c (bit 1 = physical, bit 3 = creature)
+-    unsigned char        _pad6d[0x24];
+-    unsigned char        m_dead : 1;               // +0x91 bit 0
+-    unsigned char        m_91_1 : 7;
+-    unsigned char        m_92_0 : 4;               // +0x92
+-    unsigned char        m_gameStatePersisted : 1; //       bit 4
+-    unsigned char        m_92_5 : 1;
+-    unsigned char        m_limboKeepsScript : 1;   //       bit 6
+-    unsigned char        _pad93[0x29];
+-    unsigned char        m_damageable : 1;         // +0xbc bit 0
+-    unsigned char        m_bc_1 : 1;
+-    unsigned char        m_respondToHit : 1;       //       bit 2
+-    unsigned char        _padbd[0x17];
+-    unsigned char        m_houseLockingOverridden : 1;   // +0xd4 bit 0
+-    unsigned char        _padd5[0xf];
+-    long                 m_shotAccuracyPercentage; // +0xe4
+-    unsigned char        _pade8[0x74];
+-    unsigned char        m_15c_0 : 6;              // +0x15c
+-    unsigned char        m_followsHeroThroughTeleporters : 1;   // bit 6
+-    unsigned char        m_15c_7 : 1;
+-    unsigned char        m_useMovementInActions : 1;            // +0x15d bit 0
+-    unsigned char        m_15d_1 : 7;
+-    unsigned char        _pad15e[0x32];
+-    float                m_aiMaxWalkingSpeed;      // +0x190
+-    unsigned char        _pad194[4];
+-    float                m_aiMaxRunningSpeed;      // +0x198
+-    unsigned char        _pad19c[0x1c];
+-    float                m_playerMaxWalkingSpeed;  // +0x1b8
+-    unsigned char        _pad1bc[4];
+-    float                m_playerMaxRunningSpeed;  // +0x1c0
+-    void SetMaxHealth(float health, bool flag);    // 0x006A5260 (CThingPhysical)
+-    bool IsPickPocketable();                       // 0x00665E90 (CThingCreatureBase)
+-    void SetHiddenOnMiniMap(bool hidden);          // 0x006626A0 (CThingCreatureBase)
+-    void SetHasInformation(long kind, bool a, bool b, bool c);   // 0x00830EB0 (CThingAICreature)
+-    void SetAsGameStatePersisted(bool persisted);  // 0x004C7880 (CThing)
+-    void ResetMaxRunningSpeedToDefault();          // 0x006A9BC0 (CThingPlayerCreature)
+-    void ResetMaxWalkingSpeedToDefault();          // 0x006A9B70 (CThingPlayerCreature; the manifest repeats the running label)
+-    void RemoveMovementBlockingModes();            // 0x0085F600
+-    void SetCutscenePauseBehaviour(long behaviour);   // 0x004C78A0 (CThing)
+-    long GetSex();                                 // 0x00661FF0 (CThingCreatureBase; the label "CPixelShader::CountReferences" is propagated)
+-    void PreloadBasicAnimations();                 // 0x00663610 (CThingCreatureBase)
+-    void SetInLimbo(bool inLimbo);                 // 0x004C8CF0 (CThing)
+-};
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-class CCharString;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    unsigned char m_name[4];                       // +0x18 (a CCharString)
+-};
+-struct CThingManager_Retail {
+-    CThing_Retail* GetThingWithUID(__int64 uid);   // 0x0051ED80 (the label "CStopWatch::GetTicks" is propagated)
+-    void OnThingKill(CThing_Retail* thing);        // 0x00520C80
+-};
+-struct CWorldMap_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009();
+-    virtual bool IsMapLoaded(long map);            // slot 10 (+0x28)
+-    long GetMapNumberFromScriptName(const CCharString& name);   // 0x004FB880
+-    bool IsMapLoadedOnPlayerProximity(long map);   // 0x004FD000
+-    long GetCurrentRegionNumber();                 // 0x004FB150 (the label "CWorld::DrawGetEnvironment" is propagated)
+-    CRegion_Retail* GetRegion(long region);        // 0x004FC180
+-    void SetRegionsAsConnectedInGraph(long a, long b, long c);   // 0x004FC970
+-    long GetRegionNumberFromName(const CCharString& name);      // 0x004FC210
+-    void ApplyScriptBrush(const CCharString& name, long flag);  // 0x004FE510 (the label "CDrawQuestInfo::OracleSymbolPushBack" is propagated)
+-};
+-struct CEnvironmentSpellEffectInterpolator_Retail;
+-struct CEnvironment_Retail {
+-    unsigned char _pad[0x1964];
+-    CEnvironmentSpellEffectInterpolator_Retail* m_pSpellEffects;   // +0x1964
+-    void TransitionThemeToDefault(long priority, long flag, float time);   // 0x006B3880 (labelled "CEnvironmentThemePriorityStackEntry_TransitionToDefault")
+-    CEnvironmentSpellEffectInterpolator_Retail* GetSpellEffects() { return m_pSpellEffects; }
+-};
+-enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE = 0 };
+-struct COpinionReactionManager_Retail {
+-    EOpinionAttitudeType GetOpinionAttitudeToPlayer(CThing_Retail* thing);   // 0x00701840
+-};
+-struct CScriptConversationManager_Retail {
+-    long MakeNewConversation(CThing_Retail* thing, bool a, bool b);   // 0x006E61A0
+-    void AddPersonToConversation(long conversation, CThing_Retail* thing);   // 0x006E5800
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CThingManager_Retail* GetThingManager();   // slot 3 (+0x0c)
+-        virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+-    virtual CWorldMap_Retail* GetWorldMapForEdit();  // slot 12 (+0x30)
+-    virtual CWorldMap_Retail* GetWorldMap();         // slot 13 (+0x34)
+-    unsigned char                        _pad04[0x10];
+-    CWorldMap_Retail*                    PWorldMap_ptr;          // +0x14 (engine/CWorld.h)
+-    CEnvironment_Retail*                 PEnvironment_ptr;       // +0x18
+-    unsigned char                        _pad1c[0x58];
+-    COpinionReactionManager_Retail*      POpinionReactionManager_Data;   // +0x74
+-    unsigned char                        _pad78[4];
+-    CScriptConversationManager_Retail*   PScriptConversationManager_ptr; // +0x7c
+-    CEnvironment_Retail* GetEnvironment() { return PEnvironment_ptr; }
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088FD90, length 48 bytes.
++// Name: Ego_r.pdb and FableWin.pdb.
++// Callees: CScriptThing::GetPThing (slot 11, no validity check), CWorld::GetThingManager (slot 3), CThingManager::OnThingKill @ 0x00520C80.
++// Shape: the thing is pushed before the virtual call, `ret 4`.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHINGMANAGER_ONTHINGKILL
++#include "engine/CCountedPointer.h"
+ #include "engine/CGameScriptInterface.h"
++#include "engine/CScriptThing.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CThingManager.h"
+ 
+ void CGameScriptInterface::SetCreatureNotReload(const CScriptThing& thing) const
+ {
+-    CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+-    if (t && !t->m_dead)
+-        World->GetThingManager()->OnThingKill(t);
+-}
+\ No newline at end of file
++    CThing* t = thing.GetPThing();
++    if (t && !t->IsDead())
++        World->GetThingManager().OnThingKill(*t);
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp
+index e15d882..0452e44 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp
+@@ -1,60 +1,36 @@
++// CGameScriptInterface::IsHeroNaked() const -- the hero is alive and wears no clothing
+ // Leaf: ?IsHeroNaked@CGameScriptInterface@@UBE_NXZ
+-// CGameScriptInterface::IsHeroNaked  @ 0x0089b330  (VC7.1 /O2 /Oy)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0089B330.
++// Name: Ego_r.pdb and FableWin.pdb. The component behind interface type 0x5E is CTCHeroAttachableAppearanceModifiers.
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef unsigned char u8;
+-typedef unsigned int u32;
+-
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> TCEntry;
+-
+-struct HeroTarget {
+-    char  pad00[0x28];
+-    u32   field28;    // +0x28
+-    char  pad2C[0x18];
+-    char  mapStore[4];// +0x44 (vector-map object)
+-    TCEntry* mapEnd;  // +0x48
+-    char  pad4C[0x45];
+-    u8    flags91;    // +0x91
+-};
+-class CThingPlayerCreature : public HeroTarget { };
+-
+-
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+-    const TCEntry* LowerBound(const ETCInterfaceType& key) const;   // __fastcall: this in ecx, key pushed
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > TCMap;
+-
+-// engine callees (addresses reloc-masked)
+-class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };   // 0x00487DC0
+-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+-//   GetMainPlayerNumber 0x00449700).
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ISNAKED
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CPlayerManager.h"
+- /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
+-extern "C" bool        __fastcall TCShop_GetName(void* self);
++#include "engine/CPlayer.h"
++#include "engine/CThing.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CTCHeroAttachableAppearanceModifiers.h"
+ 
+ bool CGameScriptInterface::IsHeroNaked() const
+ {
+-    const CGameScriptInterface* self = this;
+-    HeroTarget* target = (&((CPlayerManager*)self->PlayerManager)->GetMainPlayer())->GetPControlledCreature();
+-
+-    if (target != 0 &&
+-        (target->flags91 & 0x1) == 0 &&
+-        (target->field28 & 0x40000000) != 0)
+-    {
+-        char* base = (char*)target + 0x44;
+-        ETCInterfaceType key = (ETCInterfaceType)(0x5E);
+-        const TCEntry* e = ((TCMap*)base)->LowerBound(key);
+-        TCEntry* end = *(TCEntry**)(base + 4);
+-        if (e == end || e->first > 0x5E)
+-            e = end;
+-        return TCShop_GetName(((void*)e->second));
++    CThingPlayerCreature* hero = PlayerManager->GetMainPlayer().GetPControlledCreature();
++    if (hero && !hero->IsDead()) {
++        CTCHeroAttachableAppearanceModifiers* modifiers;
++        if (hero->GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &modifiers))
++            return modifiers->IsNaked();
+     }
+     return false;
+ }
+-// Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_IsHeroNaked -> CGameScriptInterface::IsHeroNaked, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.
+diff --git a/rebuild/src/compiled/00/8a/unattributed_CPhysicsMeshInfoDerived008abaa0_008abaa0.cpp b/rebuild/src/compiled/00/8a/unattributed_CPhysicsMeshInfoDerived008abaa0_008abaa0.cpp
+index 4e57099..184d33d 100644
+--- a/rebuild/src/compiled/00/8a/unattributed_CPhysicsMeshInfoDerived008abaa0_008abaa0.cpp
++++ b/rebuild/src/compiled/00/8a/unattributed_CPhysicsMeshInfoDerived008abaa0_008abaa0.cpp
+@@ -1,48 +1,17 @@
+-// CPhysicsMeshInfo_Derived_008abaa0::~CPhysicsMeshInfo_Derived_008abaa0() -- releases the CCountedPointer member at +0xa8 (count block destroy + delete at zero, fields nulled), then CPhysicsMeshInfo::~CPhysicsMeshInfo by tail call
+-// Leaf: ??1CPhysicsMeshInfo_Derived_008abaa0@
++// public: virtual __thiscall CCreatureAction_SitDown::~CCreatureAction_SitDown(void)
++// Leaf: ??1CCreatureAction_SitDown@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008ABAA0, oracle length 75 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0xac] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+0xac] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0xac] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi+0xa8],0 ; mov dword ptr [esi+0xac],0 ; mov ecx,esi ; pop esi ; jmp CPhysicsMeshInfo::~CPhysicsMeshInfo
+-// Implicit/empty destructor: the CCountedPointer member at +0xa8 is released inline (decrement
+-// the block's count, at zero call its destroy function with the object in ecx and delete the
+-// block through the flag-tested operator delete @ 0x00BFE9BC, then null both fields), and
+-// the base class destructor @ 0x00693EF0 runs by tail call. The manifest label is propagated.
+-// One of 12 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
++// Name: FableWin.pdb (one PDB name set). The destructor is the implicit one: retail stores no class table in it.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_SITDOWN
++#define FABLE_RETAIL_CCREATUREACTION_SITDOWN_IMPLICIT_DTOR
++#include "engine/CCreatureAction_SitDown.h"
+ 
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-class CPhysicsMeshInfo { public:
+-    unsigned char _body[0xa8];
+-    ~CPhysicsMeshInfo();                             // 0x00693EF0
+-};
+-
+-struct CPhysicsMeshInfo_Derived_008abaa0 : CPhysicsMeshInfo {
+-    CCountedPointer m_pointer;             // +0xa8
+-    ~CPhysicsMeshInfo_Derived_008abaa0();
+-};
+-
+-CPhysicsMeshInfo_Derived_008abaa0::~CPhysicsMeshInfo_Derived_008abaa0()
++namespace {
++void EmitCCreatureAction_SitDownDestructor(CCreatureAction_SitDown* action)   // emits the implicit destructor; not a retail function
+ {
+-}
+\ No newline at end of file
++    action->CCreatureAction_SitDown::~CCreatureAction_SitDown();
++}
++}
+diff --git a/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp b/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp
+index 93bb7d1..e94ed25 100644
+--- a/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp
++++ b/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp
+@@ -1,7 +1,14 @@
+-#include "rebuild_abi.h"
+-struct C {
+- virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
+- char Running; char pad[0xc-5]; int CurrentActionIndex;
+- void Stop();
+-};
+-void C::Stop(){ this->Running=0; this->CurrentActionIndex=0; this->s18(); }
+\ No newline at end of file
++// CCombatSequenceBase::Stop() -- the sequence no longer runs and starts again at its first action; the class hears OnStop (slot 18)
++// Leaf: ?Stop@CCombatSequenceBase@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008B0640.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_STOP
++#include "engine/CCombatSequenceBase.h"
++
++void CCombatSequenceBase::Stop()
++{
++    Running = false;
++    CurrentActionIndex = 0;
++    OnStop();
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp
+index e26e665..221e646 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp
+@@ -1,4 +1,19 @@
+-bool __fastcall CAIStateGroup_HoverWanderAroundThing_IsCombatStateGroup()
++// CAIStateGroup_HoverWanderAroundThing::IsCombatStateGroup() const -- no combat state group
++// Leaf: ?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090292B.
++// Name: FableWin.pdb (one PDB name set).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
++#define FABLE_RETAIL_CAISTATEGROUP_HOVERWANDERAROUNDTHING
++#define FABLE_RETAIL_CAISTATEGROUP_HOVERWANDERAROUNDTHING_ISCOMBATSTATEGROUP
++#include "fable_string.h"
++class CThingCreatureBase;
++#include "engine/CAIStateGroup_HoverWanderAroundThing.h"
++
++bool CAIStateGroup_HoverWanderAroundThing::IsCombatStateGroup() const
+ {
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp
+index 981f6c2..46a0833 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp
+@@ -1,43 +1,34 @@
++// CAIStateGroup_BanditGossip::OnReplace() -- the gossip ends as for any minion; a bandit that had put its weapon away draws it again
+ // Leaf: ?OnReplace@CAIStateGroup_BanditGossip@@MAEXXZ
+-// ?OnReplace@CAIStateGroup_BanditGossip@@MAEXXZ  @ 0x0090e590
+-// void __fastcall CAIStateGroup_BanditGossip::OnReplace(this)
+-//
+-//   push esi
+-//   mov  esi, ecx                 ; esi = this
+-//   call 0x90ca60                 ; base OnReplace(this)      (ecx = this)
+-//   mov  al, [esi+0x24]
+-//   test al, al
+-//   je   .ret
+-//   mov  eax, [esi+4]             ; owner = this->owner
+-//   mov  ecx, [eax+0x18]          ; ecx = *(owner+0x18)
+-//   pop  esi
+-//   jmp  0x664a50                 ; tail call, ecx = *(owner+0x18)
+-// .ret:
+-//   pop esi
+-//   ret
+-
+-// external targets (become masked relocations in the .obj compare)
+-class CThingCreatureBase {
+-public:
+-    void UnsheatheDefaultWeapon();   // 0x00664A50
+-};
+-extern "C" void __fastcall BaseGroupOnReplace(void* stateGroup);     // 0x90ca60
+-
+-struct CAIStateGroup_BanditGossip {
+-        void** owner;         // +0x04  (owner; owner[0x18/4] loaded into ecx)
+-    char   pad08[0x24 - 0x08];
+-    char   flag;          // +0x24
+-    protected:
+-    virtual void OnReplace();
+-    public:
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090E590.
++// Name: Ego_r.pdb and FableWin.pdb.
++// Callees: CAIStateGroup_MinionGossip::OnReplace 0x0090CA60, CThingCreatureBase::UnsheatheDefaultWeapon 0x00664A50 (tail jump).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_UNSHEATHEDEFAULTWEAPON
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_GOSSIP
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_BanditGossip.h"
+ 
+ void CAIStateGroup_BanditGossip::OnReplace()
+ {
+-    BaseGroupOnReplace(this);
+-    if (this->flag) {
+-        // owner+0x18 dereferenced -> ecx target for tail call
+-        void* target = this->owner[0x18 / sizeof(void*)];
+-        ((CThingCreatureBase*)(target))->UnsheatheDefaultWeapon();
+-    }
+-}
+\ No newline at end of file
++    CAIStateGroup_MinionGossip::OnReplace();
++    if (WasCarryingWeapon)
++        GetCreature().UnsheatheDefaultWeapon();
++}
+diff --git a/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp b/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp
+index 4aff24e..eb7d7d5 100644
+--- a/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp
++++ b/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp
+@@ -14,7 +14,7 @@
+ //   0x00AA41C0 (4; manifest "C3DAnimationUtil"), C3DMeshStripifier() 0x00A8DF70 (0x1C; manifest
+ //   "CAIStateGroup_HoverHornetQueen"), C3DAnimationManager() 0x00AA0F60 (0x4C), CCountedPointer<T>::Reset 0x00A29F50 /
+ //   0x00A29FC0 / 0x00A29800 (manifest "CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset", per-type twins),
+-//   vector<unsigned long>::_M_insert_overflow 0x00464ACE, CObservable::AddExclusiveObserver 0x00A9D730,
++//   vector<unsigned long>::_M_insert_overflow 0x00464ACE, C3DAnimationManager::Initialise 0x00A9D730,
+ //   CBankFileAsync::SetNonCached(bool) 0x009D5230.
+ // Layout (retail, 0x468 bytes): CBankFileAsync is 0x164 (PDB 0x174) and the PDB's 0x64 bytes before MeshLoader are absent, so the
+ //   members start at +0x164 (PDB MeshLoader +0x1D8); 12-byte STLport CArrays and a 12-byte map shift the tail further
+@@ -82,7 +82,7 @@ class C3DMeshStripifier { public:
+ };
+ class C3DAnimationManager { public:
+     C3DAnimationManager();                          // 0x00AA0F60
+-    void AddExclusiveObserver(CMeshDataBank* observer);   // 0x00A9D730 (CObservable base)
++    void Initialise(CMeshDataBank* mesh_bank);      // 0x00A9D730
+     unsigned char _pad[0x4c];
+ };
+ class CMovableResourceMemoryPool;
+@@ -210,7 +210,7 @@ CMeshDataBank::CMeshDataBank()
+     MaxBonesPerVertex = 3;
+     DP3BumpEnable = false;
+     AnimationManager.Reset(new C3DAnimationManager);
+-    AnimationManager->AddExclusiveObserver(this);
++    AnimationManager->Initialise(this);
+     AnimationResourceBank.SetUnloadDelay(0);
+     PhysicsMeshResourceBank.SetUnloadDelay(0);
+     MeshStatsResourceBank.SetUnloadDelay(0);
+diff --git a/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp b/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp
+index 93fcaca..a032ef0 100644
+--- a/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp
++++ b/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp
+@@ -1,3 +1,11 @@
+-struct C00a9d730 { char pad[0x4]; unsigned long f; void M(unsigned long v); };
+-// Leaf: ?M@C00a9d730@@QAEXK@Z
+-void C00a9d730::M(unsigned long v){ this->f = v; }
+\ No newline at end of file
++// C3DAnimationManager::Initialise(CMeshDataBank* mesh_bank) -- keeps the mesh bank
++// Leaf: ?Initialise@C3DAnimationManager@@QAEXPAVCMeshDataBank@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A9D730.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_C3DANIMATIONMANAGER_INITIALISE
++#include "engine/C3DAnimationManager.h"
++
++void C3DAnimationManager::Initialise(CMeshDataBank* mesh_bank)
++{
++    MeshBank = mesh_bank;
++}
+diff --git a/rebuild/tests/00/55/global_ResetButtonCounts_00557840_test.cpp b/rebuild/tests/00/55/global_ResetButtonCounts_00557840_test.cpp
+index 4fb5f90..9c06c66 100644
+--- a/rebuild/tests/00/55/global_ResetButtonCounts_00557840_test.cpp
++++ b/rebuild/tests/00/55/global_ResetButtonCounts_00557840_test.cpp
+@@ -1,23 +1,27 @@
+ #include <stdio.h>
++// Links the built function. The counters are private statics of the class; the initialiser of a static member may name them, so it hands out their addresses.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CKEYREDEFINER_BUTTONCOUNTS
++#include "fable_string.h"
++#include "engine/NUISystem_CKeyRedefiner.h"
+ 
+-int g_buttonCountA;
+-int g_buttonCountB;
+-
+-void ResetButtonCounts(void)
+-{
+-    g_buttonCountA = 0;
+-    g_buttonCountB = 0;
+-}
++static long* g_context;
++static long* g_quick;
++long NUISystem::CKeyRedefiner::ContextButtonCount = (g_context = &ContextButtonCount, 111);
++long NUISystem::CKeyRedefiner::QuickAccessButtonCount = (g_quick = &QuickAccessButtonCount, 222);
+ 
+ int main(void)
+ {
+-    g_buttonCountA = 111;
+-    g_buttonCountB = 222;
+-    ResetButtonCounts();
+-    if (g_buttonCountA == 0 && g_buttonCountB == 0) {
++    if (*g_context != 111 || *g_quick != 222) {
++        printf("FAIL start a=%ld b=%ld\n", *g_context, *g_quick);
++        return 1;
++    }
++    NUISystem::CKeyRedefiner::ResetButtonCounts();
++    if (*g_context == 0 && *g_quick == 0) {
+         printf("OK_0x00557840\n");
+         return 0;
+     }
+-    printf("FAIL a=%d b=%d\n", g_buttonCountA, g_buttonCountB);
++    printf("FAIL a=%ld b=%ld\n", *g_context, *g_quick);
+     return 1;
+-}
+\ No newline at end of file
++}

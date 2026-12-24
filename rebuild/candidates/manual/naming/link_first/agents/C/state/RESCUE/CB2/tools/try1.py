@@ -1,6 +1,6 @@
 """try1.py KIT ROW... : r/KIT/e/ROW.cpp compiled in the HEAD tree wt_cb2_g; own function against r/KIT/cmp/ROW.head.obj; symbols new/gone/changed; header policy"""
 import sys,os,subprocess
-S='/tmp/claude-0/s/912842151751/scratchpad'; G=S+'/wt_cb2_g'; K=sys.argv[1]; rows=sys.argv[2:]; R=f'{S}/lanes/CB2/r/{K}'
+S='/tmp/claude-0/s/912842151751/scratchpad'; G=S+'/'+os.environ.get('TT','wt_cb2_g'); K=sys.argv[1]; rows=sys.argv[2:]; R=f'{S}/lanes/CB2/r/{K}'
 os.environ.update(W=G,HT=G); sys.argv=[sys.argv[0],R+'/cmp']; sys.path.insert(0,S+'/lanes/CB2/tools'); sys.dont_write_bytecode=True
 import cmpcopies as C
 sys.path[:0]=[G+'/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit',G+'/tools/decomp_pipeline']; import hdr_gate as H
@@ -10,7 +10,7 @@ for a in rows:
     src='rebuild/src/compiled/'+C.ent[a]['Source']; e=f'{R}/e/{a}.cpp'; ob=f'{R}/e/{a}.obj'; h=C.cc(a,'head')
     if os.path.exists(ob): os.remove(ob)
     r=subprocess.run(['python3','-I',C.CC,e,ob]+C.fl(a)+os.environ.get('XF','').split(),capture_output=True,text=True,cwd=G,env=env,timeout=200)
-    if not os.path.exists(ob): print(a,'COMPILE',(r.stdout+r.stderr)[-900:]); continue
+    if not os.path.exists(ob): print(a,'COMPILE',(' | '.join(x[-190:] for x in (r.stdout+r.stderr).split('\n') if 'error' in x)[:900]) or (r.stdout+r.stderr)[-900:]); continue
     X,Q=C.sect(h),C.sect(ob); old=P_.get(a+'#self'); o=[v for k,v in X.items() if k[1].startswith('.text') and lead(k)==C.N(old)][0]
     m=lambda v:(v[0],v[3],[q[0] for q in v[4]]); s,y=C.DC.read(ob); raw={C.N(q['name']):q['name'] for q in y if isinstance(q,dict)}
     c=[raw.get(lead(k),lead(k)) for k,v in Q.items() if k[1].startswith('.text') and m(v)==m(o)]

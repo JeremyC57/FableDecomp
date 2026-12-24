@@ -1,0 +1,75 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeHitByEpicSpell_OnActivate_008d6a80.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeHitByEpicSpell_OnActivate_008d6a80.cpp
+index 9d4405e..b961aa7 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeHitByEpicSpell_OnActivate_008d6a80.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeHitByEpicSpell_OnActivate_008d6a80.cpp
+@@ -1,30 +1,42 @@
+-// CModeHitByEpicSpell::OnActivate  @ 008d6a80
+-// push esi; mov esi,ecx; call 0x8621a0(this)
+-// ecx=[esi+4]; if ([ecx+0x10]==1) { (obj)->m(1, this); }
++// NCreatureMode::CModeHitByEpicSpell::OnActivate() -- base activation, then suspend the parent creature's AI
++// Leaf: ?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008D6A80 (virtual, `ret`): CModeStandBase::OnActivate 0x008621A0 (qualified), then, when the parent thing's CClass type
++//   (+0x10) is 1, CThingAICreature::SuspendAI 0x00833A10 (true, this). Slot 5 of the class table 0x01268498; the pair of the landed OnDeactivate 0x008D6AA0.
++// Name: Ego_r.pdb 00817e00 + FableWin.pdb 0286b0a0
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/NCreatureMode_CModeHitByEpicSpell.h"
+ 
+-class CThingAICreature
+-{ public:
+-    char pad[0x10];
+-    char flag;      // +0x10
+-public:
+-    void SuspendAI(bool, void*);   // 0x00833A10
+-};
+-
+-struct CModeHitByEpicSpell
+-{
+-    int   vslot;    // +0x00 (padding to reach +4)
+-    CThingAICreature*  sub;      // +0x04
+-    void  OnActivate();
+-};
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x008621A0 ?OnActivate@CModeStandBase@@UAEXXZ (was ?BaseActivate@CModeHitByEpicSpell@@QAEXXZ)
+-class CModeStandBase { public: virtual void OnActivate(); };
++namespace NCreatureMode {
+ void CModeHitByEpicSpell::OnActivate()
+ {
+-    reinterpret_cast<CModeStandBase*>(this)->CModeStandBase::OnActivate();
+-    CThingAICreature* s = this->sub;
+-    if (s->flag == 1)
+-        s->SuspendAI(1, this);
+-}
+\ No newline at end of file
++    CModeStandBase::OnActivate();
++    if (ParentThing.GetType() == 1)
++        ((CThingAICreature&)ParentThing).SuspendAI(true, this);
++}
++}

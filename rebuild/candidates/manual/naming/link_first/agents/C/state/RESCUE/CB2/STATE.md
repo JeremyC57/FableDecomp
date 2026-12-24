@@ -289,3 +289,4 @@ C_TABLES_A: step 6b clash -> unit of 00a84ee0/00a84f00 becomes 00a79a30 (needs c
 [04:55] 00a79a30 claimed; C_TABLES_A 31 rows, README must describe the 6b clash + cure of used ~CNavSwitchableLeafNode copy; sha after build
 PAUSED 04:50, see RESUME.md
 RESUMED 10:31: job C_R3PLAIN_1, _3, then R4_NAMES_01 03 07 08 02 (BUILDER_BRIEF_2.md); own nine kits rest, STOP stays
+19:55 24.12: C_CALLERNAMES_5 (82 rows, B's hand-over) GIVEN AWAY to CB4 by main's order; not ours any more.

@@ -1,0 +1,1028 @@
+diff --git a/rebuild/src/compiled/00/54/CVideoSys_scalardeletingdestructor_00547b70.cpp b/rebuild/src/compiled/00/54/CVideoSys_scalardeletingdestructor_00547b70.cpp
+index d9d7bfb26c..a3c3792178 100644
+--- a/rebuild/src/compiled/00/54/CVideoSys_scalardeletingdestructor_00547b70.cpp
++++ b/rebuild/src/compiled/00/54/CVideoSys_scalardeletingdestructor_00547b70.cpp
+@@ -1,13 +1,13 @@
+-struct CVideoSys {
++struct CVideoSys { public: ~CVideoSys();
+     void* vftable;
+ };
+ 
+-void __fastcall CVideoSys_dtor(CVideoSys* sys);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CVideoSys_scalar_deleting_destructor(CVideoSys* sys, int edx_unused, unsigned int flags)
+ {
+-    CVideoSys_dtor(sys);
++    sys->CVideoSys::~CVideoSys();
+     if (flags & 1)
+         operator delete(sys);
+     return sys;
+diff --git a/rebuild/src/compiled/00/68/CInputProcessInventoryExperienceScreen_ProcessInput_0068b2e0.cpp b/rebuild/src/compiled/00/68/CInputProcessInventoryExperienceScreen_ProcessInput_0068b2e0.cpp
+index 89d1103da0..e230788698 100644
+--- a/rebuild/src/compiled/00/68/CInputProcessInventoryExperienceScreen_ProcessInput_0068b2e0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessInventoryExperienceScreen_ProcessInput_0068b2e0.cpp
+@@ -32,7 +32,7 @@ class CInputEvent {
+ public:
+     unsigned char  _pad00[0x0c];
+     CMousePosition Position;                       // +0x0C
+-    float GetWheelDelta() const;                   // 0x00A03BB0
++    float GetMouseWheelMovement() const;                   // 0x00A03BB0
+ };
+ class CProcessedInput {
+ public:
+@@ -200,7 +200,7 @@ void CInputProcessInventoryExperienceScreen::ProcessInput(const CInputEvent& eve
+         NUISystem::CManager::GetInstance()->SetMousePosition(position);
+         NUISystem::CManager::GetInstance()->SendEvent(0x19);
+     } else if (IsEventGameAction(GAME_ACTION_SCROLL_MENU, event))
+-        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetWheelDelta() * 0.008333334f));
++        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetMouseWheelMovement() * 0.008333334f));
+     else
+         return;
+     processed.SetAsPerformedEvent();
+diff --git a/rebuild/src/compiled/00/68/CInputProcessInventoryTradeScreen_ProcessInput_0068b7c0.cpp b/rebuild/src/compiled/00/68/CInputProcessInventoryTradeScreen_ProcessInput_0068b7c0.cpp
+index 914c818d1f..b4737ae804 100644
+--- a/rebuild/src/compiled/00/68/CInputProcessInventoryTradeScreen_ProcessInput_0068b7c0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessInventoryTradeScreen_ProcessInput_0068b7c0.cpp
+@@ -50,7 +50,7 @@ class CInputEvent {
+ public:
+     unsigned char  _pad00[0x0c];
+     CMousePosition Position;                       // +0x0C
+-    float GetWheelDelta() const;                   // 0x00A03BB0
++    float GetMouseWheelMovement() const;                   // 0x00A03BB0
+ };
+ class CProcessedInput {
+ public:
+@@ -215,7 +215,7 @@ void CInputProcessInventoryTradeScreen::ProcessInput(const CInputEvent& event, C
+         NUISystem::CManager::GetInstance()->SetMousePosition(position);
+         NUISystem::CManager::GetInstance()->SendEvent(0x19);
+     } else if (IsEventGameAction(GAME_ACTION_SCROLL_MENU, event))
+-        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetWheelDelta() * 0.008333334f));
++        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetMouseWheelMovement() * 0.008333334f));
+     else
+         return;
+     processed.SetAsPerformedEvent();
+diff --git a/rebuild/src/compiled/00/69/CInputProcessQuestCompletionUI_ProcessInput_00691130.cpp b/rebuild/src/compiled/00/69/CInputProcessQuestCompletionUI_ProcessInput_00691130.cpp
+index 1ffeafc3be..8675560ba7 100644
+--- a/rebuild/src/compiled/00/69/CInputProcessQuestCompletionUI_ProcessInput_00691130.cpp
++++ b/rebuild/src/compiled/00/69/CInputProcessQuestCompletionUI_ProcessInput_00691130.cpp
+@@ -26,7 +26,7 @@ class CInputEvent {
+ public:
+     unsigned char  _pad00[0x0c];
+     CMousePosition Position;                       // +0x0C
+-    float GetWheelDelta() const;                   // 0x00A03BB0
++    float GetMouseWheelMovement() const;                   // 0x00A03BB0
+ };
+ class CProcessedInput {
+ public:
+@@ -167,7 +167,7 @@ void CInputProcessQuestCompletionUI::ProcessInput(const CInputEvent& event, CPro
+         return;
+     }
+     if (IsEventGameAction(GAME_ACTION_SCROLL_MENU, event)) {
+-        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetWheelDelta() * 0.008333334f));
++        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetMouseWheelMovement() * 0.008333334f));
+         processed.SetAsPerformedEvent();
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+index fa5be7236c..479e30e497 100644
+--- a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
++++ b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+@@ -32,14 +32,14 @@ inline float CThing::GetPhysicsRadius()
+         radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+     return radius;
+ }
+-struct CCylinder {
++namespace NBBBMaths { struct CCylinder {
+     float     Radius;                              // +0x00
+     C3DVector AxisBottom;                          // +0x04
+     C3DVector AxisTop;                             // +0x10
+     CCylinder(float radius, const C3DVector& bottom, const C3DVector& top) : Radius(radius), AxisBottom(bottom), AxisTop(top) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A59FD0
++    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, class C3DVector & point, class C3DVector & normal) const;   // 0x00A59FD0
+     bool GetFirstIntersectionWithTriangle(const void* triangle, C3DVector* point, C3DVector* normal) const;                           // 0x00A593F0
+-};
++}; } using NBBBMaths::CCylinder;
+ class CDefString { public: long TablePos; };
+ struct CPhysicalPrimitiveCylinder {
+     virtual void v00();
+@@ -65,5 +65,5 @@ bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(CThing* thin
+     C3DVector top;
+     reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+     CCylinder cylinder(GetRadius(thing), bottom, top);
+-    return cylinder.GetFirstIntersectionWithFiniteLine(start, end, point, normal);
++    return cylinder.GetFirstIntersectionWithFiniteLine(start, end, *point, *normal);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentLookupTexture_CEnvironmentLookupTexture_00885f50.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentLookupTexture_CEnvironmentLookupTexture_00885f50.cpp
+index 03c4d262c0..ad51672053 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentLookupTexture_CEnvironmentLookupTexture_00885f50.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentLookupTexture_CEnvironmentLookupTexture_00885f50.cpp
+@@ -71,7 +71,7 @@ public:
+     virtual ~CSurface() { Uninitialise(); }
+     void Uninitialise();                            // 0x009F2E20
+     bool LoadFromBitmapFileToPreallocatedSurface(const CWideString& filename, unsigned long flags);   // 0x009F2DD0
+-    void CopyToMemory(void* destination, long pitch);   // 0x009F3520
++    void CopyToMemoryAutoUnswizzle(void* destination, long pitch);   // 0x009F3520
+ public:
+     bool InitialiseAsImage(const C2DExtentsI&, const CPixelFormat&, bool);   // 0x009F3230
+ };
+@@ -103,7 +103,7 @@ CEnvironmentLookupTexture::CEnvironmentLookupTexture(CWideString filename)
+         surface.LoadFromBitmapFileToPreallocatedSurface(filename, 1);
+         Pitch = extents.X * 4;
+         Data = (unsigned char*)operator new[](Pitch * extents.Y);
+-        surface.CopyToMemory(Data, Pitch);
++        surface.CopyToMemoryAutoUnswizzle(Data, Pitch);
+     }
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9c/CFileInstaller_PostFileReadCompletion_009c4120.cpp b/rebuild/src/compiled/00/9c/CFileInstaller_PostFileReadCompletion_009c4120.cpp
+index b4c96cfb87..c3145158ba 100644
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_PostFileReadCompletion_009c4120.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_PostFileReadCompletion_009c4120.cpp
+@@ -82,15 +82,9 @@ public:
+ 
+ }
+ 
+-struct SCriticalSection { unsigned char _body[0x18]; };            // RTL_CRITICAL_SECTION
+-
+-class CCriticalSectionLock {                        // 8 bytes on the stack
+-public:
+-    SCriticalSection* CriticalSection;
+-    bool Locked;
+-    CCriticalSectionLock(SCriticalSection* section, bool tryOnly);  // 0x00A62920
+-    ~CCriticalSectionLock();                        // 0x00A629A0
+-};
++#define FABLE_RETAIL_CCRITICALSECTIONLOCK
++#include "engine/Win32Types.h"                      // _RTL_CRITICAL_SECTION
++#include "engine/CCriticalSectionLock.h"            // 0x00A62920, 0x00A629A0
+ 
+ struct SOverlapped { unsigned long Internal, InternalHigh, Offset, OffsetHigh; void* hEvent; };
+ 
+@@ -148,7 +142,7 @@ protected:
+ public:
+ 
+     void* __vftable;                                // +0x00
+-    SCriticalSection CriticalSection;               // +0x04
++    _RTL_CRITICAL_SECTION CriticalSection;               // +0x04
+     unsigned char BufferChunks[0x0C];               // +0x1C CArray<CBufferChunk>
+     unsigned char* PReadBuffer;                     // +0x28
+     unsigned char* PWriteBuffer;                    // +0x2C
+@@ -181,7 +175,7 @@ public:
+ 
+ void CFileInstaller::PostFileReadCompletion(CActiveRead* read)
+ {
+-    CCriticalSectionLock lock(&CriticalSection, false);
++    CCriticalSectionLock lock(CriticalSection, false);
+     long transferSize = read->TransferSize;
+     read->PActiveFile->NoBytesRead += transferSize;
+     --read->PFileInstaller->NoActiveReads;
+diff --git a/rebuild/src/compiled/00/9d/CLoadingMemoryFailureHandler_RegisterBank_009d6420.cpp b/rebuild/src/compiled/00/9d/CLoadingMemoryFailureHandler_RegisterBank_009d6420.cpp
+index 42e3bd5e70..f788d67879 100644
+--- a/rebuild/src/compiled/00/9d/CLoadingMemoryFailureHandler_RegisterBank_009d6420.cpp
++++ b/rebuild/src/compiled/00/9d/CLoadingMemoryFailureHandler_RegisterBank_009d6420.cpp
+@@ -9,7 +9,7 @@
+ //   vector<CBankFileAsync*>::_M_insert_overflow(pos, x, __true_type, 1, true) @ 0x009D7FC0.
+ // Layout: the landed siblings' retail model (HandleFailedAllocation 0x009D5F10, dtor 0x009D5EE0): Banks (CArray, the
+ //   12-byte STLport vector) +0x04, CriticalSection +0x10 (Ego_r.pdb +0x14: its CArray is 16 bytes). The lock is the
+-//   8-byte local of those siblings (the generated engine/CCriticalSectionLock.h is a bare POD without the ctor/dtor).
++//   8-byte local of those siblings (engine/CCriticalSectionLock.h).
+ // Shape (fix): the real STLport `_M_insert_overflow` body is in the TU, noinline (see below). The lock is built first in the `sub esp,8` frame, then STLport's inline push_back: placement copy under the
+ //   null test, else _M_insert_overflow with `x` = the by-value parameter's own slot, which also hosts the __true_type
+ //   tag temporary; the lock is destroyed on both arms.
+@@ -18,13 +18,9 @@ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+ 
+-struct SCriticalSection { unsigned char _body[0x18]; };   // RTL_CRITICAL_SECTION
+-struct CCriticalSectionLock {                      // 8 bytes on the stack
+-    SCriticalSection* m_pSection;
+-    bool              m_locked;
+-    CCriticalSectionLock(SCriticalSection* section, bool tryOnly);   // 0x00A62920
+-    ~CCriticalSectionLock();                       // 0x00A629A0
+-};
++#define FABLE_RETAIL_CCRITICALSECTIONLOCK
++#include "engine/Win32Types.h"                      // _RTL_CRITICAL_SECTION
++#include "engine/CCriticalSectionLock.h"            // 0x00A62920, 0x00A629A0
+ class CBankFileAsync;
+ 
+ namespace std {
+@@ -121,7 +117,7 @@ public:
+ class CLoadingMemoryFailureHandler : public CFailedAllocationHandler {   // vtable 0x0129B8C4
+ public:
+     CArray<CBankFileAsync*> Banks;                 // +0x04
+-    SCriticalSection        CriticalSection;       // +0x10
++    _RTL_CRITICAL_SECTION        CriticalSection;       // +0x10
+     virtual bool HandleFailedAllocation(unsigned long size);
+     void RegisterBank(CBankFileAsync* bank);
+     void UnregisterBank(CBankFileAsync* bank);     // 0x009D5A30
+@@ -129,6 +125,6 @@ public:
+ 
+ void CLoadingMemoryFailureHandler::RegisterBank(CBankFileAsync* bank)
+ {
+-    CCriticalSectionLock lock(&CriticalSection, false);
++    CCriticalSectionLock lock(CriticalSection, false);
+     Banks.push_back(bank);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9f/CConsole_scalardeletingdestructor_009f0040.cpp b/rebuild/src/compiled/00/9f/CConsole_scalardeletingdestructor_009f0040.cpp
+index d8b465afff..693e2cce92 100644
+--- a/rebuild/src/compiled/00/9f/CConsole_scalardeletingdestructor_009f0040.cpp
++++ b/rebuild/src/compiled/00/9f/CConsole_scalardeletingdestructor_009f0040.cpp
+@@ -1,14 +1,2 @@
+-class CConsole { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CConsole_dtor(CConsole* console);
+-void operator delete(void*);
+-
+-void* __fastcall CConsole_scalar_deleting_destructor(CConsole* console, int edx_unused, unsigned int flags)
+-{
+-    CConsole_dtor(console);
+-    if (flags & 1)
+-        operator delete(console);
+-    return console;
+-}
+\ No newline at end of file
++// Leaf: ??_GCConsole@@UAEPAXI@Z
++#include "../src/compiled/00/9e/CConsole_CConsole_009ecf30.cpp"
+diff --git a/rebuild/src/compiled/00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0.cpp b/rebuild/src/compiled/00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0.cpp
+index 63de89a248..316d634247 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0.cpp
+@@ -1,14 +1,2 @@
+-class CGraphicBankManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CGraphicBankManager_dtor(CGraphicBankManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CGraphicBankManager_scalar_deleting_destructor(CGraphicBankManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CGraphicBankManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// Leaf: ??_GCGraphicBankManager@@UAEPAXI@Z
++#include "../src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f86c0.cpp"
+diff --git a/rebuild/src/compiled/00/9f/CGraphicDataBank_GetTextureType_009fd2b0.cpp b/rebuild/src/compiled/00/9f/CGraphicDataBank_GetTextureType_009fd2b0.cpp
+index 5a8e638346..9ffe3d1a92 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicDataBank_GetTextureType_009fd2b0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicDataBank_GetTextureType_009fd2b0.cpp
+@@ -10,6 +10,8 @@
+ //   `!IsCompressed()` gives the `neg ; sbb ; inc` bool. Each branch assigns the default result FIRST in the source:
+ //   with the case-1 result first VC7.1 swaps their registers (ecx/edx) everywhere, although it still emits the
+ //   case-1 constant first. The ETextureType values are the retail constants (names not in the PDB dump).
++#define FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3970
++#define FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3940
+ #include "engine/CPixelFormat.h"
+ 
+ struct CPixelFormatMethods : CPixelFormat {
+@@ -42,9 +44,9 @@ public:
+ CGraphicDataBank::ETextureType CGraphicDataBank::GetTextureType(const CGraphicHeader& header, bool param) const
+ {
+     long transparency = header.TransparencyType;
+-    bool uncompressed = !header.PixelFormat.IsCompressed();
++    bool uncompressed = !reinterpret_cast<const CPixelFormat*>(&(header.PixelFormat))->CPixelFormat::IsCompressed();
+     long type1, type2, type3, type4, type0;
+-    if (header.PixelFormat.IsSigned()) {
++    if (reinterpret_cast<const CPixelFormat*>(&(header.PixelFormat))->CPixelFormat::IsSigned()) {
+         type0 = 10; type1 = 10; type2 = 10; type4 = 10; type3 = 10;
+     } else if (param) {
+         if (uncompressed) {
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
+index 874c9c3489..08378f193b 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
+@@ -4,6 +4,7 @@
+ // Retail009fe380181bytes. Actual flattened CResource/CResourceList/CGraphicFrame headers; absent CFrameData/CManagedTexture headers modeled from PDB.
+ // Bank native ResourceBank+164, CurrentFrame+194; donor bank base shrinks by STL layout differences.
+ // Callees CResource ctor009fbec0,CBase ctor0099a2d0,GraphicFrameData::Sizeof009fcbf0,ManagedTexture::Sizeof00a69e60,SetResourceSize009fbf20,ResourceBank::AddResource009fc380.
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FBF20
+ #include "engine/CResource.h"
+ #include "engine/CResourceList.h"
+ #include "engine/CGraphicFrame.h"
+@@ -21,7 +22,7 @@ class CManagedTexture : public CBaseNative { public:
+  unsigned long Sizeof() const; //00a69e60
+ };
+ struct CResourceNative : CResource {CResourceNative();void SetResourceSize(unsigned long);}; //009fbec0,009fbf20
+-class CResourceBank { public:void* Vtable;CResourceList ResourceList;void AddResource_009fc380(CResource*);}; //009fc380
++class CResourceBank { public:void* Vtable;CResourceList ResourceList;void AddResource(class CResource & );}; //009fc380
+ class CGraphicDataBank { public:unsigned char Base[0x164];CResourceBank Resources;};
+ struct CGraphicHeader {unsigned char Data[0x1c];};
+ class CGraphicInfo { public:CGraphicHeader Header;long TextureType;CGraphicDataBank* Bank;long Index;void* Frames;};
+@@ -42,6 +43,6 @@ CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame* frame):Frame(
+  FileData[0]=0;FileData[1]=0;GraphicInfoFrame=frame;
+  CurrentMipmapLevel=-1;TouchedMipmapLevel=127;
+  TouchedFrame=frame->GraphicInfo->Bank->Resources.ResourceList.CurrentFrame-1;
+- SetResourceSize(Sizeof());
+- frame->GraphicInfo->Bank->Resources.AddResource_009fc380(this);
++ reinterpret_cast<CResource*>(this)->CResource::SetResourceSize(Sizeof());
++ frame->GraphicInfo->Bank->Resources.AddResource(*this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfo_UnloadFrame_009fe8e0.cpp b/rebuild/src/compiled/00/9f/CGraphicInfo_UnloadFrame_009fe8e0.cpp
+index fa268b5670..cc98b77d8b 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfo_UnloadFrame_009fe8e0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfo_UnloadFrame_009fe8e0.cpp
+@@ -1,5 +1,6 @@
+ // CGraphicInfo::UnloadFrame(ulong) -- PDB00B58F10
+ // Leaf: UnloadFrame
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FBF70
+ #include "fable_compiler.h"
+ #include "engine/CIVCountedPointeeBase.h"
+ #include "engine/CResource.h"
+@@ -31,7 +32,7 @@ void CGraphicInfo::UnloadFrame(unsigned long index){
+  unsigned long count=Header.FrameCount;
+  if(count>1){
+  unsigned long age=~0UL;
+- for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long unused=f.Data.P->GetUnusedFrames();age=MinAge(unused,age);}}
++ for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long unused=reinterpret_cast<const CResource*>((f.Data.P))->CResource::GetUnusedFrames();age=MinAge(unused,age);}}
+  if(age>=Bank->UnloadFrameDelay)for(unsigned long i=0;i<count;++i)Frames[i].Data.Reset();
+- }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long age=f.Data.P->GetUnusedFrames();if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
++ }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long age=reinterpret_cast<const CResource*>((f.Data.P))->CResource::GetUnusedFrames();if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a0/CASoundBank_InitSymbols_00a01950.cpp b/rebuild/src/compiled/00/a0/CASoundBank_InitSymbols_00a01950.cpp
+index fbb00e966e..a0321e8d22 100644
+--- a/rebuild/src/compiled/00/a0/CASoundBank_InitSymbols_00a01950.cpp
++++ b/rebuild/src/compiled/00/a0/CASoundBank_InitSymbols_00a01950.cpp
+@@ -19,7 +19,9 @@
+ #define FABLE_RETAIL_CCHARSTRING             // the retail CCharString(const char*, long = -1) conversion (fable_string.h)
+ #define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
+ #include "engine/CAFile.h"   // CAFile::SplitPath(const CWideString&, ...) 0x00997620 (Ego_r.pdb); CWideString / CCharString / operator+ from fable_string.h
+-void __fastcall DisplayProgress(const CCharString& text, bool flag, float fraction, bool flag2);   // 0x009E9F40
++namespace NProgressDisplay {
++void __fastcall DisplayProgress(const CCharString& text, float fraction, bool flag, bool flag2);   // 0x009E9F40
++}
+ void* __cdecl operator new(unsigned int size);           // 0x00BFEA1A
+ 
+ class CCRCSymbolMap { public:                                   // 0x24 bytes
+@@ -52,7 +54,7 @@ void CASoundBank::InitSymbols(const CWideString& path)
+     CWideString name;
+     CAFile::SplitPath(path, &drive, &directory, &name, 0);
+     CWideString symbolPath = drive + directory + name + L".bin";
+-    DisplayProgress("Sound Bank: Init Symbols", false, -1.0f, false);
++    NProgressDisplay::DisplayProgress("Sound Bank: Init Symbols", -1.0f, false, false);
+     PSymbolMap.Reset(new CCRCSymbolMap);
+     if (g_bLoadBinarySoundSymbols) {
+         PSymbolMap.Data->LoadBinary(symbolPath);
+diff --git a/rebuild/src/compiled/00/a0/CGraphicDataBank_scalardeletingdestructor_00a01800.cpp b/rebuild/src/compiled/00/a0/CGraphicDataBank_scalardeletingdestructor_00a01800.cpp
+index 5c56a2ba08..07fcbf3d4b 100644
+--- a/rebuild/src/compiled/00/a0/CGraphicDataBank_scalardeletingdestructor_00a01800.cpp
++++ b/rebuild/src/compiled/00/a0/CGraphicDataBank_scalardeletingdestructor_00a01800.cpp
+@@ -1,14 +1,2 @@
+-class CGraphicDataBank { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CGraphicDataBank_dtor(CGraphicDataBank* bank);
+-void operator delete(void*);
+-
+-void* __fastcall CGraphicDataBank_scalar_deleting_destructor(CGraphicDataBank* bank, int edx_unused, unsigned int flags)
+-{
+-    CGraphicDataBank_dtor(bank);
+-    if (flags & 1)
+-        operator delete(bank);
+-    return bank;
+-}
+\ No newline at end of file
++// Leaf: ??_GCGraphicDataBank@@UAEPAXI@Z
++#include "../src/compiled/00/9f/CGraphicDataBank_CGraphicDataBank_009febc0.cpp"
+diff --git a/rebuild/src/compiled/00/a0/CMeshBankManager_scalardeletingdestructor_00a0a8a0.cpp b/rebuild/src/compiled/00/a0/CMeshBankManager_scalardeletingdestructor_00a0a8a0.cpp
+index 20c65de6b7..75c7e95469 100644
+--- a/rebuild/src/compiled/00/a0/CMeshBankManager_scalardeletingdestructor_00a0a8a0.cpp
++++ b/rebuild/src/compiled/00/a0/CMeshBankManager_scalardeletingdestructor_00a0a8a0.cpp
+@@ -1,8 +1,3 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CMeshBankManager { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CMeshBankManager::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCMeshBankManager@@UAEPAXI@Z
++#include "../src/compiled/00/a0/CMeshBankManager_CMeshBankManager_00a0a150.cpp"
+diff --git a/rebuild/src/compiled/00/a1/CPhysicsMeshObject_GetRigidBodyBoundingPoints_00a12840.cpp b/rebuild/src/compiled/00/a1/CPhysicsMeshObject_GetRigidBodyBoundingPoints_00a12840.cpp
+index 5447e810a8..817ada3dfe 100644
+--- a/rebuild/src/compiled/00/a1/CPhysicsMeshObject_GetRigidBodyBoundingPoints_00a12840.cpp
++++ b/rebuild/src/compiled/00/a1/CPhysicsMeshObject_GetRigidBodyBoundingPoints_00a12840.cpp
+@@ -45,11 +45,11 @@ template <class T> class CIVCountedPointer { public:
+     T* operator->() const { return m_pObject; }
+ };
+ 
+-struct CScaleElements {
++struct CRescaleBy {
+     float m_scale;
+-    CScaleElements(float scale) : m_scale(scale) { }
++    CRescaleBy(float scale) : m_scale(scale) { }
+ };
+-CScaleElements __fastcall ForEach_ScaleElements(C3DVector* first, C3DVector* last, CScaleElements f);   // 0x00A13440
++class C3DVector; namespace std { template <class _A0, class _A1> _A1 __fastcall for_each(_A0, _A0, _A1); }   // 0x00A13440
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+@@ -67,5 +67,5 @@ void CPhysicsMeshObject::GetRigidBodyBoundingPoints(std::vector<C3DVector>& poin
+         CIVCountedPointer<CPhysicsMesh> mesh(Mesh);
+         mesh->GetRigidBodyBoundingPoints(points);
+     }
+-    ForEach_ScaleElements(points.begin(), points.end(), CScaleElements(Scale));
++    std::for_each<class C3DVector *, struct CRescaleBy >(points.begin(), points.end(), CRescaleBy(Scale));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a1/CSteeringAgent_CSteeringAgent_00a1c950.cpp b/rebuild/src/compiled/00/a1/CSteeringAgent_CSteeringAgent_00a1c950.cpp
+index c557a7fedd..daeef2bf74 100644
+--- a/rebuild/src/compiled/00/a1/CSteeringAgent_CSteeringAgent_00a1c950.cpp
++++ b/rebuild/src/compiled/00/a1/CSteeringAgent_CSteeringAgent_00a1c950.cpp
+@@ -11,6 +11,8 @@
+ //   node is re-read after each virtual call. The implicit member destructors then run in reverse order (+0x14, +0x10,
+ //   +0x0c): STLport `_List_base::~_List_base` = inline clear() (free each node, reset the sentinel) + the allocator's
+ //   null-tested deallocate of the sentinel.
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
++#include "engine/CNavigatorExternalInterface.h"
+ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+ 
+ class CNavigatorExternalInterface;
+@@ -65,7 +67,7 @@ public:
+ 
+ CSteeringAgent::~CSteeringAgent()
+ {
+-    RemoveAgentFromLists(this);
++    ::CNavigatorExternalInterface::RemoveAgentFromLists(reinterpret_cast<CSteeringAgent const*>(this));
+     NavigatorInterface = 0;
+     for (SListNode<CSB*>* b = SteeringBehaviours.begin(); b != SteeringBehaviours.end(); b = b->_M_next) {
+         delete b->_M_data;
+diff --git a/rebuild/src/compiled/00/a1/global_WordWrapTokenizeA_00a10800.cpp b/rebuild/src/compiled/00/a1/global_WordWrapTokenizeA_00a10800.cpp
+index f753c14608..154bde8cf3 100644
+--- a/rebuild/src/compiled/00/a1/global_WordWrapTokenizeA_00a10800.cpp
++++ b/rebuild/src/compiled/00/a1/global_WordWrapTokenizeA_00a10800.cpp
+@@ -28,7 +28,7 @@ void __cdecl operator delete(void* block);
+ 
+ extern unsigned int g_uCP;            // 0x01397098
+ 
+-bool __fastcall WordWrap_CanBreakAt(const wchar_t* p, const wchar_t* start);   // 0x00A102B0
++bool __fastcall WordWrap_CanBreakLineAt(unsigned short const *, unsigned short const *);   // 0x00A102B0
+ 
+ int __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
+ {
+@@ -50,7 +50,7 @@ int __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
+         if (wideLength > 0) {
+             int remaining = wideLength;
+             do {
+-                if (WordWrap_CanBreakAt(p, 0) || *p == 0) {
++                if (WordWrap_CanBreakLineAt(p, 0) || *p == 0) {
+                     if (tokens != 0) {
+                         int tokenLength = (int)(p - start);
+                         int size = WideCharToMultiByte(g_uCP, 0, start, tokenLength, 0, 0, 0, 0);
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMeshStats_00a25530.cpp b/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMeshStats_00a25530.cpp
+index 669441e7fd..444baaa73e 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMeshStats_00a25530.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMeshStats_00a25530.cpp
+@@ -51,7 +51,9 @@
+ #include "engine/CResourceList.h"
+ #include "engine/C3DMeshInfo.h"
+ #include "fable_string.h"
+-void __fastcall DisplayProgress(const CCharString&,bool,float,bool);
++namespace NProgressDisplay {
++void __fastcall DisplayProgress(const CCharString& text, float fraction, bool flag, bool flag2);   // 0x009E9F40
++}
+ CCountedPointer<const C3DMeshStats> C3DMeshInfo::GetMeshStats() const
+ {
+     bool load = true;
+@@ -81,7 +83,7 @@ CCountedPointer<const C3DMeshStats> C3DMeshInfo::GetMeshStats() const
+     C3DMeshLODInfo* info = MeshData->MeshStats.Get();
+     if (!info)
+         info = MeshData->LODMeshes[GetBestCurrentDetailLevel()].Get();
+-    DisplayProgress("Asset Wait: Mesh Stats", false, -1.0f, false);
++    NProgressDisplay::DisplayProgress("Asset Wait: Mesh Stats", -1.0f, false, false);
+     info->FileData.Data->WaitUntilFinished();
+     info->RemoveFromResourceList();
+     ++info->IVRefCount;
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMesh_00a25e70.cpp b/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMesh_00a25e70.cpp
+index 57eead3b9a..e2180999a0 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMesh_00a25e70.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMesh_00a25e70.cpp
+@@ -57,7 +57,9 @@
+ #include "engine/C3DMeshLODInfo.h"
+ #include "engine/C3DMeshInfo.h"
+ 
+-void FABLE_FASTCALL DisplayProgress(const CCharString&, bool, float, bool);
++namespace NProgressDisplay {
++void __fastcall DisplayProgress(const CCharString& text, float fraction, bool flag, bool flag2);   // 0x009E9F40
++}
+ 
+ inline C3DMeshLODInfo* C3DMeshInfo::GetLODInfo(unsigned long lod) const
+ {
+@@ -85,7 +87,7 @@ bool C3DMeshInfo::GetMesh(CCountedPointer<const C3DMesh2>& out, unsigned long lo
+         info = GetLODInfo(lod);
+         if (flags & 0x10) {
+             if (flags & 3) {
+-                DisplayProgress("Asset Wait: Mesh 1", false, -1.0f, false);
++                NProgressDisplay::DisplayProgress("Asset Wait: Mesh 1", -1.0f, false, false);
+                 if (info->FileData->WaitUntilFinished()) {
+                     info->RemoveFromResourceList();
+                     info->BuildMesh(true, false);
+@@ -123,7 +125,7 @@ bool C3DMeshInfo::GetMesh(CCountedPointer<const C3DMesh2>& out, unsigned long lo
+         }
+     }
+     if ((flags & 5) == 1) {
+-        DisplayProgress("Asset Wait: Mesh 2", false, -1.0f, false);
++        NProgressDisplay::DisplayProgress("Asset Wait: Mesh 2", -1.0f, false, false);
+         info->FileData->WaitUntilFinished();
+         info->RemoveFromResourceList();
+         info->BuildMesh(true, ((flags >> 6) & 1) != 0);
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsBegin_00a2e960.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsBegin_00a2e960.cpp
+index b6fb9baafc..5813ab8c24 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsBegin_00a2e960.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsBegin_00a2e960.cpp
+@@ -36,7 +36,7 @@ public:
+     std::pair<K, V>*     Elements;                         // +0x04
+     unsigned long        Size;                             // +0x08
+     bool                 Dirty;                            // +0x0C
+-    std::pair<K, V>* LowerBound(const K& key) const;
++    const std::pair<K, V>* LowerBound(const K& key) const;
+     std::pair<K, V>* UpperBound(const K& key) const;
+ };
+ 
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsEnd_00a2e970.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsEnd_00a2e970.cpp
+index 23137afbcb..74dbbbde95 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsEnd_00a2e970.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsEnd_00a2e970.cpp
+@@ -37,7 +37,7 @@ public:
+     unsigned long        Size;                             // +0x08
+     bool                 Dirty;                            // +0x0C
+     std::pair<K, V>* LowerBound(const K& key) const;
+-    std::pair<K, V>* UpperBound(const K& key) const;
++    const std::pair<K, V>* UpperBound(const K& key) const;
+ };
+ 
+ class CCharString { public: void* PStringData; };
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsBegin_00a2e900.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsBegin_00a2e900.cpp
+index ac86fc354f..21e3cea4a9 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsBegin_00a2e900.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsBegin_00a2e900.cpp
+@@ -36,7 +36,7 @@ public:
+     std::pair<K, V>*     Elements;                         // +0x04
+     unsigned long        Size;                             // +0x08
+     bool                 Dirty;                            // +0x0C
+-    std::pair<K, V>* LowerBound(const K& key) const;
++    const std::pair<K, V>* LowerBound(const K& key) const;
+     std::pair<K, V>* UpperBound(const K& key) const;
+ };
+ 
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsEnd_00a2e910.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsEnd_00a2e910.cpp
+index 4b97bfd9be..03b6ad6f2b 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsEnd_00a2e910.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_FindHelperPointsEnd_00a2e910.cpp
+@@ -37,7 +37,7 @@ public:
+     unsigned long        Size;                             // +0x08
+     bool                 Dirty;                            // +0x0C
+     std::pair<K, V>* LowerBound(const K& key) const;
+-    std::pair<K, V>* UpperBound(const K& key) const;
++    const std::pair<K, V>* UpperBound(const K& key) const;
+ };
+ 
+ class CCharString { public: void* PStringData; };
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_LoadBinary_00a2f2d0.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_LoadBinary_00a2f2d0.cpp
+index 4b030eb627..4dd5b1e0e0 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_LoadBinary_00a2f2d0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_LoadBinary_00a2f2d0.cpp
+@@ -82,7 +82,7 @@ template <class T> struct CPreAllocVectorMap {
+     unsigned char _pad[3];
+ };
+ struct CMeshVolumeEntry { unsigned long Key; C3DMeshVolume Value; };
+-struct CMeshVolumeMap {
++struct CMeshVolumeVector {
+     CMeshVolumeEntry* _M_start;            // +0
+     CMeshVolumeEntry* _M_finish;           // +4
+     CMeshVolumeEntry* _M_end_of_storage;   // +8
+@@ -91,7 +91,7 @@ struct CMeshVolumeMap {
+     unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+     CMeshVolumeEntry* begin() { return _M_start; }
+     CMeshVolumeEntry& operator[](unsigned long n) { return *(begin() + n); }
+-    void resize(unsigned long n);          // 0x00A35580
++    void resize(unsigned int n);          // 0x00A35580
+ };
+ struct CGeneratorArray {
+     C3DGeneratorObject* _M_start;
+@@ -110,7 +110,7 @@ class C3DMeshStats { public:
+     C3DBoundingBox BoundingBox;                            // +0x20
+     CPreAllocVectorMap<C3DHelperPoint> HelperPoints;       // +0x38
+     CPreAllocVectorMap<C3DDummyObject> DummyObjects;       // +0x48
+-    CMeshVolumeMap MeshVolumes;                            // +0x58
++    CMeshVolumeVector MeshVolumes;                            // +0x58
+     CGeneratorArray MeshGenerators;                        // +0x68
+     char* PackedNames;                                     // +0x74
+     unsigned short PackedNamesSize;                        // +0x78
+@@ -151,14 +151,14 @@ bool C3DMeshStats::LoadBinary(CMemoryDataInputStream& in)
+     in.Read(DummyObjects.Data, DummyObjects.Count * sizeof(C3DDummyObject));
+     HelperPoints.Sorted = false;
+     in.Read(PackedNames, PackedNamesSize);
+-    MeshVolumes.resize(numVolumes);
++    MeshVolumes.resize((unsigned int)(numVolumes));
+     for (unsigned long i = 0; i < MeshVolumes.size(); ++i) {
+         MeshVolumes[i].Key = in.ReadULong();
+         if (!MeshVolumes[i].Value.LoadBinary(in, MemoryPool))
+             return false;
+     }
+     MeshVolumes.Sorted = false;
+-    MeshGenerators.resize(numGenerators);
++    MeshGenerators.resize((unsigned int)(numGenerators));
+     for (unsigned long j = 0; j < MeshGenerators.size(); ++j)
+         MeshGenerators._M_start[j].LoadBinary((&in));
+     return true;
+diff --git a/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_GetMesh_00a262b0.cpp b/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_GetMesh_00a262b0.cpp
+index fef8894a67..d63f6d576c 100644
+--- a/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_GetMesh_00a262b0.cpp
++++ b/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_GetMesh_00a262b0.cpp
+@@ -23,7 +23,9 @@ class CCharString { public:
+     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+     ~CCharString();                                    // 0x0099EAE0
+ };
+-void __fastcall DisplayProgress(const CCharString& text, bool flag, float fraction, bool flag2);   // 0x009E9F40
++namespace NProgressDisplay {
++void __fastcall DisplayProgress(const CCharString& text, float fraction, bool flag, bool flag2);   // 0x009E9F40
++}
+ 
+ class CResourceList;
+ class CResource { public:
+@@ -98,7 +100,7 @@ CIVCountedPointer<const CPhysicsMesh> CPhysicsMeshInfo::GetMesh() const
+         if (MeshData == 0 || MeshData->FileData.Data == 0)
+             BeginLoading();
+         if (!MeshData->FileData->IsFinished()) {
+-            DisplayProgress("Asset Wait: Physics Mesh", false, -1.0f, false);
++            NProgressDisplay::DisplayProgress("Asset Wait: Physics Mesh", -1.0f, false, false);
+             MeshData->FileData->WaitUntilFinished();
+         }
+         MeshData->BuildMesh();
+diff --git a/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp b/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
+index 5ac19a12d0..9b15885b8c 100644
+--- a/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
+@@ -20,7 +20,7 @@ class C3DAnimationStats { public:
+     float GetEventTime(long event) const;                // 0x00A4EAE0
+ };
+ class C3DAnimationInfo { public:
+-    CCountedPointer<const C3DAnimationStats> GetAnimationStats();   // 0x00A269C0
++    CCountedPointer<const C3DAnimationStats> GetAnimationStats() const;   // 0x00A269C0
+ };
+ class CMeshDataBank { public:
+     C3DAnimationInfo const* PeekAnimation(unsigned long a0) const;   // 0x00A242C0 (Ego_r.pdb ?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z)
+diff --git a/rebuild/src/compiled/00/a3/CVideoSys_IsFinished_00a3b330.cpp b/rebuild/src/compiled/00/a3/CVideoSys_IsFinished_00a3b330.cpp
+index 52169fc2b6..0803501722 100644
+--- a/rebuild/src/compiled/00/a3/CVideoSys_IsFinished_00a3b330.cpp
++++ b/rebuild/src/compiled/00/a3/CVideoSys_IsFinished_00a3b330.cpp
+@@ -38,7 +38,7 @@ struct CVideoSys {                            // engine/CVideoSys.h layout (no v
+     IMediaControl*  MControl;                 // +0x04
+     unsigned char   _pad08[0x20];             // +0x08..+0x27
+     long            State;                    // +0x28 (0 = nothing loaded, 1 playing, 2 paused, 3 stopped)
+-    void WaitForState(long state);            // 0x00A3B0F0
++    void WaitForState(enum _FilterState state);            // 0x00A3B0F0
+     float GetProgress();                      // 0x00A3B2A0
+     unsigned char Stop();                     // 0x00A3B1F0 (defined here so it is inlined)
+     bool IsFinished();
+@@ -49,7 +49,7 @@ unsigned char CVideoSys::Stop()
+     if (State == 0)
+         return 0;
+     MControl->Stop();
+-    WaitForState(0);
++    WaitForState((enum _FilterState)(0));
+     State = 3;
+     return 1;
+ }
+diff --git a/rebuild/src/compiled/00/a4/C3DMeshLODInfo_Sizeof_00a42af0.cpp b/rebuild/src/compiled/00/a4/C3DMeshLODInfo_Sizeof_00a42af0.cpp
+index 2ca0abb1b6..ad4dfcc468 100644
+--- a/rebuild/src/compiled/00/a4/C3DMeshLODInfo_Sizeof_00a42af0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DMeshLODInfo_Sizeof_00a42af0.cpp
+@@ -4,6 +4,14 @@
+ // The manifest's callee labels (CLipSyncSampleData::Sizeof, CVertexBufferWin32::DoSizeof) are propagated: the
+ // pointees are the LOD's C3DMesh2 (+0x1c) and CBankFileAsyncData (+0x24).
+ //
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_CLIPSYNCFRAMEDATA_NOINLINE
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#include "fable_string.h"
++#include "engine/CLipSyncSampleData.h"
+ #include "engine/C3DMeshLODInfo.h"   // PDB layout agrees with retail (Mesh +0x1c, FileData +0x24, MeshInfo +0x2c, LOD +0x30)
+ 
+ class CCPPointerInfo { public:                                  // PDB: RefCount +0, DeleteFunc +4, Data +8
+@@ -22,7 +30,7 @@ struct C3DMeshLODInfo_Methods : C3DMeshLODInfo {
+ };
+ unsigned long C3DMeshLODInfo_Methods::Sizeof() const
+ {
+-    unsigned long meshSize = Mesh_Data ? Mesh_Data->Sizeof_00a43960() + 8 : 8;
++    unsigned long meshSize = Mesh_Data ? reinterpret_cast<const CLipSyncSampleData*>(Mesh_Data)->CLipSyncSampleData::Sizeof() + 8 : 8;
+     unsigned long fileSize = FileData_Data ? FileData_Data->Sizeof() + 8 : 8;
+     return sizeof(C3DMeshLODInfo) + meshSize + fileSize;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a4/C3DSkeletalMorph_scalardeletingdestructor_00a47020.cpp b/rebuild/src/compiled/00/a4/C3DSkeletalMorph_scalardeletingdestructor_00a47020.cpp
+index 2e4adf7635..6a94750a96 100644
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorph_scalardeletingdestructor_00a47020.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorph_scalardeletingdestructor_00a47020.cpp
+@@ -1,14 +1,2 @@
+-class C3DSkeletalMorph { public:
+-    void* vftable;
+-};
+-
+-void __fastcall C3DSkeletalMorph_dtor(C3DSkeletalMorph* morph);
+-void operator delete(void*);
+-
+-void* __fastcall C3DSkeletalMorph_scalar_deleting_destructor(C3DSkeletalMorph* morph, int edx_unused, unsigned int flags)
+-{
+-    C3DSkeletalMorph_dtor(morph);
+-    if (flags & 1)
+-        operator delete(morph);
+-    return morph;
+-}
+\ No newline at end of file
++// Leaf: ??_GC3DSkeletalMorph@@UAEPAXI@Z
++#include "../src/compiled/00/a4/C3DSkeletalMorph_C3DSkeletalMorph_00a44eb0.cpp"
+diff --git a/rebuild/src/compiled/00/a4/CSteeringAgent_scalardeletingdestructor_00a470e0.cpp b/rebuild/src/compiled/00/a4/CSteeringAgent_scalardeletingdestructor_00a470e0.cpp
+index fcddbdc515..96d4d80544 100644
+--- a/rebuild/src/compiled/00/a4/CSteeringAgent_scalardeletingdestructor_00a470e0.cpp
++++ b/rebuild/src/compiled/00/a4/CSteeringAgent_scalardeletingdestructor_00a470e0.cpp
+@@ -1,13 +1,13 @@
+-class CSteeringAgent { public:
++class CSteeringAgent { public: ~CSteeringAgent(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CSteeringAgent_dtor(CSteeringAgent* agent);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CSteeringAgent_scalar_deleting_destructor(CSteeringAgent* agent, int edx_unused, unsigned int flags)
+ {
+-    CSteeringAgent_dtor(agent);
++    agent->CSteeringAgent::~CSteeringAgent();
+     if (flags & 1)
+         operator delete(agent);
+     return agent;
+diff --git a/rebuild/src/compiled/00/a6/CPhysicsMesh_HasContainmentVolume_00a6cbc0.cpp b/rebuild/src/compiled/00/a6/CPhysicsMesh_HasContainmentVolume_00a6cbc0.cpp
+index 04801c6c6c..9123e41d49 100644
+--- a/rebuild/src/compiled/00/a6/CPhysicsMesh_HasContainmentVolume_00a6cbc0.cpp
++++ b/rebuild/src/compiled/00/a6/CPhysicsMesh_HasContainmentVolume_00a6cbc0.cpp
+@@ -44,8 +44,7 @@ public:
+ };
+ 
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+ };
+@@ -59,6 +58,7 @@ public:
+ template <class K, class V, class C> class CVectorMap {   // retail 16 bytes: STLport vector + Compare + Dirty
+ public:
+     typedef std::pair<K, V> value_type;
++    typedef value_type* iterator;
+     typedef const value_type* const_iterator;
+     value_type* _M_start;                               // +0x00
+     value_type* _M_finish;                              // +0x04
+@@ -66,10 +66,10 @@ public:
+     C           Compare;                                // +0x0C
+     bool        Dirty;                                  // +0x0D
+     const_iterator end() const { return _M_finish; }
+-    const_iterator LowerBound(const K& key) const;      // 0x00A6FC40
++    iterator LowerBound(const K& key);      // 0x00A6FC40
+     const_iterator Find(const K& key) const
+     {
+-        const_iterator it = LowerBound(key);
++        const_iterator it = const_cast<CVectorMap*>(this)->LowerBound(key);
+         const_iterator last = end();
+         if (it == last || Compare(key, *it))
+             return last;
+diff --git a/rebuild/src/compiled/00/a6/CPhysicsMesh_IsInContainmentVolume_00a6ca20.cpp b/rebuild/src/compiled/00/a6/CPhysicsMesh_IsInContainmentVolume_00a6ca20.cpp
+index 17a55d78ca..97f97116f9 100644
+--- a/rebuild/src/compiled/00/a6/CPhysicsMesh_IsInContainmentVolume_00a6ca20.cpp
++++ b/rebuild/src/compiled/00/a6/CPhysicsMesh_IsInContainmentVolume_00a6ca20.cpp
+@@ -35,8 +35,7 @@ public:
+ };
+ 
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+ };
+@@ -50,14 +49,15 @@ public:
+ template <class K, class V, class C> class CVectorMap {   // retail 16 bytes: STLport vector + Compare + Dirty
+ public:
+     typedef std::pair<K, V> value_type;
++    typedef std::pair<K, V>* iterator;
+     typedef const value_type* const_iterator;
+     value_type* _M_start;                               // +0x00
+     value_type* _M_finish;                              // +0x04
+     value_type* _M_end_of_storage;                      // +0x08
+     C           Compare;                                // +0x0C
+     bool        Dirty;                                  // +0x0D
+-    const_iterator LowerBound(const K& key) const;      // 0x00A6FC40
+-    const_iterator UpperBound(const K& key) const;      // 0x00A6FCB0
++    iterator LowerBound(const K& key);      // 0x00A6FC40
++    iterator UpperBound(const K& key);      // 0x00A6FCB0
+ };
+ 
+ typedef CVectorMap<CCharString, C3DMeshVolume, CKeyPairCompareLess<CCharString, C3DMeshVolume> > TVolumeMap;
+@@ -71,8 +71,8 @@ public:
+ 
+ bool CPhysicsMesh::IsInContainmentVolume(const CCharString& name, const C3DVector& position, float radius) const
+ {
+-    TVolumeMap::const_iterator last = ContainmentVolumes.UpperBound(name);
+-    for (TVolumeMap::const_iterator it = ContainmentVolumes.LowerBound(name); it != last; ++it)
++    TVolumeMap::const_iterator last = ((TVolumeMap&)ContainmentVolumes).UpperBound(name);
++    for (TVolumeMap::const_iterator it = ((TVolumeMap&)ContainmentVolumes).LowerBound(name); it != last; ++it)
+         if (it->second.IsContainingPartOfSphere(position, radius))
+             return true;
+     return false;
+diff --git a/rebuild/src/compiled/00/a6/CPhysicsMesh_PeekRoughProportionOfSphereContained_00a6ca80.cpp b/rebuild/src/compiled/00/a6/CPhysicsMesh_PeekRoughProportionOfSphereContained_00a6ca80.cpp
+index 4c4f52375f..a62e6cff59 100644
+--- a/rebuild/src/compiled/00/a6/CPhysicsMesh_PeekRoughProportionOfSphereContained_00a6ca80.cpp
++++ b/rebuild/src/compiled/00/a6/CPhysicsMesh_PeekRoughProportionOfSphereContained_00a6ca80.cpp
+@@ -34,8 +34,7 @@ public:
+ };
+ 
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+ };
+@@ -49,14 +48,15 @@ public:
+ template <class K, class V, class C> class CVectorMap {   // retail 16 bytes: STLport vector + Compare + Dirty
+ public:
+     typedef std::pair<K, V> value_type;
++    typedef std::pair<K, V>* iterator;
+     typedef const value_type* const_iterator;
+     value_type* _M_start;                               // +0x00
+     value_type* _M_finish;                              // +0x04
+     value_type* _M_end_of_storage;                      // +0x08
+     C           Compare;                                // +0x0C
+     bool        Dirty;                                  // +0x0D
+-    const_iterator LowerBound(const K& key) const;      // 0x00A6FC40
+-    const_iterator UpperBound(const K& key) const;      // 0x00A6FCB0
++    iterator LowerBound(const K& key);      // 0x00A6FC40
++    iterator UpperBound(const K& key);      // 0x00A6FCB0
+ };
+ 
+ typedef CVectorMap<CCharString, C3DMeshVolume, CKeyPairCompareLess<CCharString, C3DMeshVolume> > TVolumeMap;
+@@ -71,8 +71,8 @@ public:
+ float CPhysicsMesh::PeekRoughProportionOfSphereContained(const CCharString& name, const C3DVector& position, float radius) const
+ {
+     float total = 0.0f;
+-    TVolumeMap::const_iterator last = ContainmentVolumes.UpperBound(name);
+-    for (TVolumeMap::const_iterator it = ContainmentVolumes.LowerBound(name); it != last; ++it)
++    TVolumeMap::const_iterator last = ((TVolumeMap&)ContainmentVolumes).UpperBound(name);
++    for (TVolumeMap::const_iterator it = ((TVolumeMap&)ContainmentVolumes).LowerBound(name); it != last; ++it)
+         total += it->second.PeekRoughProportionOfSphereContained(position, radius);
+     if (total < 0.0f)
+         return 0.0f;
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp
+index e949084dfe..8aebd90529 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp
+@@ -30,7 +30,7 @@ class CPlane { public:
+     CPlane();                                                      // 0x0063EC80 (empty, out of line)
+ };
+ 
+-CPlane* __fastcall CopyPlanes(const CPlane* first, const CPlane* last, CPlane* dest);   // 0x00A759E0
++namespace std { template <class _A0, class _A1> _A1 __fastcall copy(_A0, _A0, _A1); }   // 0x00A759E0
+ 
+ 
+ static FABLE_FORCEINLINE bool IsValidSize(__int64 size) { return size >= 0 && size <= 0x7fffffff; }
+@@ -59,6 +59,6 @@ bool CContainmentVolume::Initialise(class CPlane const * planes, unsigned long c
+     }
+     else
+         ContainmentPlanes = (::CPlane*)new CPlane[count];
+-    CopyPlanes(planes, planes + count, (CPlane*)ContainmentPlanes);
++    std::copy<class CPlane const *, class CPlane * >(planes, planes + count, (CPlane*)ContainmentPlanes);
+     return true;
+ }
+diff --git a/rebuild/src/compiled/00/a7/CVectorMapNamedRecord16_Add_00a72b90.cpp b/rebuild/src/compiled/00/a7/CVectorMapNamedRecord16_Add_00a72b90.cpp
+index 34588b92ca..80de732bea 100644
+--- a/rebuild/src/compiled/00/a7/CVectorMapNamedRecord16_Add_00a72b90.cpp
++++ b/rebuild/src/compiled/00/a7/CVectorMapNamedRecord16_Add_00a72b90.cpp
+@@ -19,21 +19,21 @@ struct SRecord16 {                           // 16-byte value with a memberwise
+     long m_word0, m_word4, m_word8, m_wordC;
+     SRecord16(const SRecord16& other) : m_word0(other.m_word0), m_word4(other.m_word4), m_word8(other.m_word8), m_wordC(other.m_wordC) { }
+ };
+-struct SNamedRecord16Pair {
++struct SSkeletalMorphEntry {
+     CCharString first;
+     SRecord16 second;
+-    SNamedRecord16Pair(const CCharString& key, const SRecord16& value) : first(key), second(value) { }
++    SSkeletalMorphEntry(const CCharString& key, const SRecord16& value) : first(key), second(value) { }
+ };
+ 
+-struct SNamedRecord16PairVector {
+-    SNamedRecord16Pair* m_pFirst;
+-    SNamedRecord16Pair* m_pLast;
+-    SNamedRecord16Pair* m_pEnd;
+-    void PushBack(const SNamedRecord16Pair& pair);   // 0x00A72690
++struct CSkeletalMorphEntryVector {
++    SSkeletalMorphEntry* m_pFirst;
++    SSkeletalMorphEntry* m_pLast;
++    SSkeletalMorphEntry* m_pEnd;
++    void push_back(const SSkeletalMorphEntry& pair);   // 0x00A72690
+ };
+ 
+ struct CVectorMap_NamedRecord16 {
+-    SNamedRecord16PairVector m_vector;               // +0x00
++    CSkeletalMorphEntryVector m_vector;               // +0x00
+     unsigned char Compare;                   // +0x0c (empty CKeyPairCompareLess)
+     bool          Dirty;                     // +0x0d
+     void Add(const CCharString& key, const SRecord16& value);
+@@ -42,8 +42,8 @@ struct CVectorMap_NamedRecord16 {
+ void CVectorMap_NamedRecord16::Add(const CCharString& key, const SRecord16& value)
+ {
+     {
+-        SNamedRecord16Pair pair(key, value);
+-        m_vector.PushBack(pair);
++        SSkeletalMorphEntry pair(key, value);
++        m_vector.push_back(pair);
+     }
+     Dirty = true;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a8/CNavQuadTree_scalardeletingdestructor_00a85e20.cpp b/rebuild/src/compiled/00/a8/CNavQuadTree_scalardeletingdestructor_00a85e20.cpp
+index 5a4112a442..1d9afb262c 100644
+--- a/rebuild/src/compiled/00/a8/CNavQuadTree_scalardeletingdestructor_00a85e20.cpp
++++ b/rebuild/src/compiled/00/a8/CNavQuadTree_scalardeletingdestructor_00a85e20.cpp
+@@ -1,13 +1,13 @@
+ class CNavQuadTree { public:
+-    void* vftable;
++    virtual ~CNavQuadTree();
+ };
+ 
+-void __fastcall CNavQuadTree_dtor(CNavQuadTree* tree);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CNavQuadTree_scalar_deleting_destructor(CNavQuadTree* tree, int edx_unused, unsigned int flags)
+ {
+-    CNavQuadTree_dtor(tree);
++    tree->CNavQuadTree::~CNavQuadTree();
+     if (flags & 1)
+         operator delete(tree);
+     return tree;
+diff --git a/rebuild/src/compiled/00/ab/CJoystickDX_Update_00ab78d0.cpp b/rebuild/src/compiled/00/ab/CJoystickDX_Update_00ab78d0.cpp
+index f9beb55883..7c12aeb172 100644
+--- a/rebuild/src/compiled/00/ab/CJoystickDX_Update_00ab78d0.cpp
++++ b/rebuild/src/compiled/00/ab/CJoystickDX_Update_00ab78d0.cpp
+@@ -1,9 +1,12 @@
+ // Leaf: ?Update@CJoystickDX@@UAEXXZ
++#define FABLE_RETAIL_CJOYSTICK
++#define FABLE_RETAIL_CJOYSTICK_VIRTUALS
++#include "engine/CJoystick.h"
+ struct CJoystickDX; extern void __fastcall h1(CJoystickDX* joystickDX); extern void __fastcall h2(CJoystickDX* joystickDX);
+ struct CJoystickDX {
+     virtual void Update();
+ };
+ void CJoystickDX::Update()
+ {
+-    CJoystickDX* joystickDX = this; h1(joystickDX); h2(joystickDX); }
++    CJoystickDX* joystickDX = this; reinterpret_cast<CJoystick*>((joystickDX))->CJoystick::Update(); h2(joystickDX); }
+ // Flatten route (flatten_pilot v4, NF324): CJoystickDX_Update -> CJoystickDX::Update, the RTTI-placed PDB member; class model: the row's local class model.
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_PreloadPrimitive_00b9bcc0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_PreloadPrimitive_00b9bcc0.cpp
+index ea140906f1..4de3f09d74 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_PreloadPrimitive_00b9bcc0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_PreloadPrimitive_00b9bcc0.cpp
+@@ -205,11 +205,11 @@ struct CRefInfo {
+     void* Object;                                  // +8
+ };
+ class C3DMesh2;
+-struct CCountedMeshPointer {                       // CCountedPointer<const C3DMesh2>
++template <class> class CCountedPointer; template <> class CCountedPointer<class C3DMesh2 const> { public:                       // CCountedPointer<const C3DMesh2>
+     C3DMesh2* Object;
+     CRefInfo* Info;
+-    CCountedMeshPointer() : Object(0), Info(0) { }
+-    ~CCountedMeshPointer()
++    CCountedPointer() : Object(0), Info(0) { }
++    ~CCountedPointer()
+     {
+         if (Info) {
+             --Info->RefCount;
+@@ -219,7 +219,7 @@ struct CCountedMeshPointer {                       // CCountedPointer<const C3DM
+             }
+         }
+     }
+-};
++}; typedef CCountedPointer<class C3DMesh2 const> CCountedMeshPointer;
+ struct CMeshMaterial {                             // 0x30 bytes
+     unsigned char _pad00[0x10];
+     unsigned long TextureIndex;                    // +0x10

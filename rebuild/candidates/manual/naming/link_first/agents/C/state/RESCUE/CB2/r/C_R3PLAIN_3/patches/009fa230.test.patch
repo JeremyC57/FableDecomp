@@ -1,0 +1,94 @@
+diff --git a/rebuild/tests/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230_test.cpp b/rebuild/tests/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230_test.cpp
+index db748ed..17da510 100644
+--- a/rebuild/tests/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230_test.cpp
++++ b/rebuild/tests/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230_test.cpp
+@@ -5,34 +5,67 @@
+ static int g_ReleaseCalls = 0;
+ static int g_CalcCalls = 0;
+ 
+-static fable_u32 __stdcall ReleaseTexture(
+-    FableLifecycleTexture*)
++static unsigned long __stdcall ReleaseTexture(
++    IDirect3DTexture9*)
+ {
+     ++g_ReleaseCalls;
+     return 0;
+ }
+ 
+-void CTexturePreallocatedView::CalcByteLength()
++void CTexture::CalcByteLength()
+ {
+     ++g_CalcCalls;
+ }
+ 
++struct TestTextureVTable
++{
++    void* queryInterface00;
++    void* addRef04;
++    unsigned long (__stdcall *release08)(IDirect3DTexture9*);
++};
++
++struct TestTexture
++{
++    TestTextureVTable* vtable;
++};
++
++namespace
++{
++    fable_u32 Flags(const CTexture& texture)
++    {
++        return texture.AllocationSource << 28 | texture.ByteLength;
++    }
++
++    void SetFlags(CTexture& texture, fable_u32 flags)
++    {
++        texture.ByteLength = flags & 0x0FFFFFFF;
++        texture.AllocationSource = flags >> 28;
++    }
++}
++
++void CTexture::Uninitialise()
++{
++}
++
+ int main()
+ {
+-    FableLifecycleTextureVTable vtable =
++    TestTextureVTable vtable =
+         {0, 0, &ReleaseTexture};
+-    FableLifecycleTexture oldTexture = {&vtable};
+-    FableLifecycleTexture newTexture = {&vtable};
+-    CTexturePreallocatedView owner =
+-        {&oldTexture, 0xF1234567};
++    TestTexture oldObject = {&vtable};
++    TestTexture newObject = {&vtable};
++    IDirect3DTexture9* oldTexture = reinterpret_cast<IDirect3DTexture9*>(&oldObject);
++    IDirect3DTexture9* newTexture = reinterpret_cast<IDirect3DTexture9*>(&newObject);
++    CTexture owner;
++    owner.PD3DTexture = oldTexture;
++    SetFlags(owner, 0xF1234567);
+ 
+-    if (!owner.InitialiseFromPreallocatedTexture(&newTexture))
++    if (!owner.InitialiseFromPreallocatedTexture(newTexture))
+     {
+         return 1;
+     }
+     if (
+-        owner.texture00 != &newTexture ||
+-        owner.flags04 != 0x11234567 ||
++        owner.PD3DTexture != newTexture ||
++        Flags(owner) != 0x11234567 ||
+         g_ReleaseCalls != 1 ||
+         g_CalcCalls != 1)
+     {
+@@ -44,8 +77,8 @@ int main()
+         return 1;
+     }
+     if (
+-        owner.texture00 != 0 ||
+-        owner.flags04 != 0x01234567 ||
++        owner.PD3DTexture != 0 ||
++        Flags(owner) != 0x01234567 ||
+         g_ReleaseCalls != 2 ||
+         g_CalcCalls != 2)
+     {

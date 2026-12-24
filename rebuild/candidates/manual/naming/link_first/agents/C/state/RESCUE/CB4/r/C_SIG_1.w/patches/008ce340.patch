@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionCastBattleCharge_CCreatureActionCastBattleCharge_008ce340.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionCastBattleCharge_CCreatureActionCastBattleCharge_008ce340.cpp
+@@ -36,12 +36,12 @@
+     bool          IsZTargetting;            // +0x12c (PDB +0x144)
+     unsigned char _pad12d[3];               // +0x12d
+     virtual void v00();
+-    CCreatureAction_CastBattleCharge(CThingCreatureBase* owner, const C3DVector& dir, float distance, long level);
++    CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, const C3DVector& dir, float distance, long level);
+ };
+ #pragma pack(pop)
+ 
+-CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase* owner, const C3DVector& dir, float distance, long level)
+-    : CCombatActionBase(*owner, 150, CSoundPair())
++CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, const C3DVector& dir, float distance, long level)
++    : CCombatActionBase(owner, 150, CSoundPair())
+     , Override(true)
+     , Dir(dir)
+     , Distance(distance)

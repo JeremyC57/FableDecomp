@@ -1,0 +1,80 @@
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
+index 7290dce..486dad5 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
+@@ -2,7 +2,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDE0C0, length 155 bytes (160 with int3 padding).
+ // Leaf: ?RelocateData@CQuadTreeElement
+ // Callees: CQuadTreeElement::OnPostRelocation() @ 0x00BDDCB0 (landed, on the moved child), the landscape memory
+-// manager's RebindBlockOwner(void* block, CMovableResource* owner) @ 0x00BD9AB0 through the engine global
++// manager's SetVirtualBlockMovableResource(void* block, CMovableResource* resource) @ 0x00BD9AB0 through the engine global
+ // 0x01436EA8 (+0x6b0), as in the landed OnPostRelocation bodies.
+ // Name: vtable 0x012A7DF0 slot 1; FableWin.pdb ?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+ // (void; long, void*, void*, long: `ret 0x10`, the first and last arguments unused).
+@@ -15,14 +15,16 @@
+ // collections passing the group as owner). The in-place integer re-base helper is the one of 0x00BDDDE0/0x00BDDEE0.
+ // CMovableResource (engine/CMovableResource.h: the vptr word only; its virtuals are slot 0 the destructor, slot 1
+ // RelocateData, slot 2 CanRelocateData) is the base of the element and of the group collections.
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++#include "engine/CLocalDetailCacheMap.h"
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+-#include "engine/CMovableResource.h"
+-
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0
+-};
+-// Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+-//   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ 
+ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBase)
+@@ -31,35 +33,14 @@ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBa
+         p = (T*)((long)p + ((long)newBase - (long)oldBase));
+ }
+ 
+-struct CObjectTypeCollection {                    // CLocalDetailCacheMap::CObjectTypeCollection (retail view)
+-    void*                  __vftable;             // +0x00
+-    void*                  m_pType;               // +0x04
+-    void*                  m_pFirstPrimitive;     // +0x08
+-    CObjectTypeCollection* Next;                  // +0x0c
+-};
+-
+-struct CObjectCacheGroupCollection : CMovableResource {   // CLocalDetailCacheMap::CObjectCacheGroupCollection
+-    CObjectCacheGroupCollection* Next;                  // +0x04
+-    unsigned char                BoundingSphere[0x10];  // +0x08 C3DBoundingSphere
+-    float                        MaxFadeDistance;       // +0x18
+-    unsigned long                PrimitiveTypeMask;     // +0x1c
+-    CObjectTypeCollection*       ObjectTypeCollections; // +0x20
+-    void OnPostRelocation()
+-    {
+-        CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+-        for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
+-    }
+-};
+-
+-struct CQuadTreeElement : CMovableResource {      // CLocalDetailCacheMap::CQuadTreeElement (76 bytes)
+-    CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+-    CQuadTreeElement*            Children[4];                   // +0x08
+-    void OnPostRelocation();                                    // 0x00BDDCB0
+-    void RelocateData(long blockType, void* oldBase, void* newBase, long size);
+-};
++inline void CLocalDetailCacheMap::CObjectCacheGroupCollection::OnPostRelocation()   // Ego_r.pdb + FableWin.pdb; expanded here
++{
++    CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
++    for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
++        manager->SetVirtualBlockMovableResource(collection, this);
++}
+ 
+-void CQuadTreeElement::RelocateData(long blockType, void* oldBase, void* newBase, long size)
++void CLocalDetailCacheMap::CQuadTreeElement::RelocateData(long blockType, void* oldBase, void* newBase, long size)
+ {
+     for (long i = 0; i < 4; ++i) {
+         if (oldBase == Children[i]) {

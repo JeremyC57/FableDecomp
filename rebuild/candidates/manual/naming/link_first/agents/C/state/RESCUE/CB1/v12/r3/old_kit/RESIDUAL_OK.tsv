@@ -1,0 +1,3 @@
+symbol	reason
+?Destroy@Pair@@QAEXXZ	respell_batch: the text census greps `Pair::Destroy`, which also matches 8 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A3F470
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	by hand: the text hit is another instance of the same template; the compiled object of 0x00693030 does not hold this spelling

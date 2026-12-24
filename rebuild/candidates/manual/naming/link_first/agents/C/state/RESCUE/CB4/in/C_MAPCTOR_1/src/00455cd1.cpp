@@ -38,6 +38,7 @@ class CMaterialDef : public CParentDefClassBase { public:
     CRetailVector<long> BerserkedSwordHitParticleEffect;     // +0x80
     CBlendedEffectsMap  BlendedSwordHitEffects;              // +0x8c   sizeof == 0x98
     CMaterialDef();
+    virtual ~CMaterialDef();   // 0x00455D44
 };
 FABLE_STATIC_ASSERT(sizeof(CMaterialDef) == 0x98);
 CMaterialDef::CMaterialDef()

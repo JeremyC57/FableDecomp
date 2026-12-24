@@ -1,0 +1,4 @@
+address	field	old	new
+0047197a	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+00471865	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+00471832	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20

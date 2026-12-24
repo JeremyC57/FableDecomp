@@ -1,0 +1,154 @@
+src/compiled/00/d8/NScriptCQHobbeCaveScript_Main_00d8dd10.cpp:39:FABLE_HC_ENTITY(CHobbeTorrent)               // Alloc 0x00D8F3F0
+src/compiled/00/d8/NScriptCQHobbeCaveScript_Main_00d8dd10.cpp:68:    AddEntityScriptBinding(new CEntityScriptBinding<CQ_HobbeCaveScript>("HobbeTorrent", this, &CHobbeTorrent::Alloc, 1));
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:1:// NScript::CQ_HobbeCaveScript::CHobbeTorrent::Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me) -- entity-script factory
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:2:// Leaf: ?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:5:// Identity: Ego_r.pdb ?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScrip
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:8:// Callees: scalar operator new 0x00BFEA1A (0x20 = sizeof(CHobbeTorrent), then 0x0C for the count block),
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:11:// Data: vtables CEntityScriptBase 0x012C3224 (stored before the Me copy) and CHobbeTorrent 0x012D5960.
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:12:// Layout: Ego_r.pdb CQ_HobbeCaveScript::CHobbeTorrent (32 bytes = the retail new size): ParentClass +0x14, PMasterData +0x18, NumberToGenerate +0x1C.
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:41:    class CHobbeTorrent : public CEntityScriptBase {
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:46:        CHobbeTorrent(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:62:CCountedPointer<CEntityScriptBase> __fastcall CQ_HobbeCaveScript::CHobbeTorrent::Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScript
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp:64:    return CCountedPointer<CEntityScriptBase>(new CHobbeTorrent(parent, data, me));
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:1:// NScript::CQ_HobbeCaveScript::CHobbeTorrent::`scalar deleting destructor'(unsigned int flags) -- the implicit ~CHobbeTorrent (no me
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:2:// Leaf: ??_GCHobbeTorrent@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:6://   (?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScr
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:10://   of the landed row 0x00D8F3F0 (rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp), its user-de
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:35:    class CHobbeTorrent : public CEntityScriptBase {
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:40:        CHobbeTorrent(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:56:CCountedPointer<CEntityScriptBase> __fastcall CQ_HobbeCaveScript::CHobbeTorrent::Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* 
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_scalardeletingdestructor_00d8f4d0.cpp:58:    return CCountedPointer<CEntityScriptBase>(new CHobbeTorrent(parent, data, me));
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0.cpp:1:// NScript::CQ_HobbeCaveScript::CHobbeTorrent::Init() -- Parse the entity data string into its initial count.
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0.cpp:2:// Leaf: ?Init@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXXZ
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0.cpp:22:namespace NScript{class CQ_HobbeCaveScript{public:class CHobbeTorrent:public CEntityScriptBase{public:CQ_HobbeCaveScript* ParentClass;CQ_SunnyvaleMaster
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0.cpp:24:typedef char EntityBaseSize[sizeof(CEntityScriptBase)==20?1:-1];typedef char TargetOffset[offsetof(NScript::CQ_HobbeCaveScript::CHobbeTorrent,NumberToGe
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:1:// NScript::CQ_HobbeCaveScript::CHobbeTorrent::GetParentScript() const -- the entity's parent level script (ParentClass, +0x14)
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:2:// Leaf: ?GetParentScript@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:4:// Identity (naming wave 35, family ent): reg 00d8dedf "HobbeTorrent" in 00d8dd10; Alloc 00d8f3f0; vtable 012d5960 slot 3; PDB ?GetParentScrip
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:5://   ?GetParentScript@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ in FableWin.pdb (rebuild/candidates/manual/naming/2026-1
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:7:// Class: the class model of the landed Alloc row 0x00D8F3F0 (rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:32:    class CHobbeTorrent : public CEntityScriptBase {
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:37:        CHobbeTorrent(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:53:CCountedPointer<CEntityScriptBase> __fastcall CQ_HobbeCaveScript::CHobbeTorrent::Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, con
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:55:    return CCountedPointer<CEntityScriptBase>(new CHobbeTorrent(parent, data, me));
+src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_GetParentScript_00d8f490.cpp:59:CScriptBase* NScript::CQ_HobbeCaveScript::CHobbeTorrent::GetParentScript() const
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:1:// NScript::CQ_HobbeCaveScript::CHobbeTorrent::OnPersist(CPersistContext& context) -- saves/loads NumberToGenerate by name (default 0L)
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:2:// Leaf: ?OnPersist@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXAAVCPersistContext@@@Z
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:4:// Identity (naming wave 35, family op): reg 00d8dedf "HobbeTorrent" in 00d8dd10; Alloc 00d8f3f0; vtable 012d5960 slot 4; PDB ?OnPersist@CHobbeTorre
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:5://   ?OnPersist@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:7:// Class: the class model of the landed Alloc row 0x00D8F3F0 (rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0.cpp); 
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:33:    class CHobbeTorrent : public CEntityScriptBase {
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:38:        CHobbeTorrent(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:49:    virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXAAVCPersistContext@@@Z (slo
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:55:CCountedPointer<CEntityScriptBase> __fastcall CQ_HobbeCaveScript::CHobbeTorrent::Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CSc
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:57:    return CCountedPointer<CEntityScriptBase>(new CHobbeTorrent(parent, data, me));
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp:61:void NScript::CQ_HobbeCaveScript::CHobbeTorrent::OnPersist(CPersistContext& context)
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380.cpp:1:// NScript::CQ_HobbeCaveScript::CHobbeTorrent::Main() -- hobbe torrent: once the nymph is angry or the brat is released, keeps spawning random hobbes ("H
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380.cpp:2:// Leaf: ?Main@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXXZ
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380.cpp:8:// Identity: Ego_r.pdb / FableWin.pdb ?Main@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXXZ (private virtual); retail vtable 0x012D5960
+src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380.cpp:45:void NScript::CQ_HobbeCaveScript::CHobbeTorrent::Main()
+src/compiled/00/c1/global_Process00c172f0_00c172f0.cpp:1:// Process_00c172f0(CProcessor_00c09110* processor, void* name, void* context, CRequest_00c09110* request) -- libpk bank-file load: open the (wide) name through the processo
+src/compiled/00/c1/global_Process00c172f0_00c172f0.cpp:2:// Leaf: ?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z
+src/compiled/00/c1/global_Process00c172f0_00c172f0.cpp:8://   0x00C09110, which declares and binds this row as `bool __fastcall Process_00c172f0(CProcessor_00c09110*, void*,
+src/compiled/00/c1/global_Process00c172f0_00c172f0.cpp:26://   (the processor; kept as the caller-bound CProcessor_00c09110 view), libpk/CStreamSoundBank.h CLoadLog, libpk/CBankProcessor.h struct CBankData. Was local stand-ins.
+src/compiled/00/c1/global_Process00c172f0_00c172f0.cpp:46:struct CProcessor_00c09110 {              // the landed caller 0x00C09110 binds this spelling (libpk/PKCFileManager.h is the class)
+src/compiled/00/c1/global_Process00c172f0_00c172f0.cpp:50:bool __fastcall Process_00c172f0(CProcessor_00c09110* processor, void* name, void* context, CRequest_00c09110* request)
+src/compiled/00/c1/CVtable012b32a0_CVtable012b32a0_00c1d8b0.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??1CVtable_012b32a0@@UAE@XZ.
+src/compiled/00/c1/NUISystemCDisplayElement00c1d880_CDisplayElement00c1d880_00c1d880.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??0CDisplayElement_00c1d880@@QAE@JJJ@Z.
+src/compiled/00/c1/global_OpenBankFile_00c17640.cpp:8:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z.
+src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp:8:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCScriptHost@@@Z.
+src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp:8:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z.
+src/compiled/00/c1/unattributed_CUIComponent00c1e180_00c1e180.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??1CUIComponent_00c1e180@@QAE@XZ.
+src/compiled/00/c1/unattributed_CUIComponent00c1e110ctor_00c1e110.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??0CUIComponent_00c1e110@@QAE@PAUCUIOwner_00c1e110@@PAX111@Z.
+src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp:8:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z.
+src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp:8:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z.
+src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp:8:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z.
+src/compiled/00/c0/CSystem_LoadBank_00c08d40.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?LoadBank@CSystem@@UAEPAVCUnprovenPKObject_00c099f0@@PBGABUCBankParams_00c08d40@@@Z.
+src/compiled/00/c0/unattributed_ProcessAll00c08a00_00c08a00.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ProcessAll@CEventQueue_00c08a00@@QAEXXZ.
+src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ClearEvents@CScriptHost@@QAEXXZ.
+src/compiled/00/c0/CHobbeTorrent_Init_00c0ea70.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Init@CHobbeTorrent@@QAEJPAX@Z.
+src/compiled/00/c0/CMemoryArena_GetAlignment_00c0e6e0.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetAlignment@CMemoryArena@@QBEKXZ.
+src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?QueueEvent@CScriptHost@@QAEXJJJ@Z.
+src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z.
+src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z.
+src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?TryActivate@CScriptHost_00c0e600@@QAE_NPAX@Z.
+src/compiled/00/c0/CVtable012b2240_Visit_00c0efe0.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Visit@CVtable_012b2240@@UAEXPAPAX@Z.
+src/compiled/00/c0/unattributed_Process00c09110_00c09110.cpp:8:bool FABLE_FASTCALL Process_00c172f0(CProcessor_00c09110*, void*, void*, CRequest_00c09110*);
+src/compiled/00/c0/unattributed_Create00c0e7e0_00c0e7e0.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Create@CFactory_00c0e7e0@@QAEPAUCObject_00c0e7e0@@PAX000@Z.
+src/compiled/00/c0/unattributed_GetAt00c0eb70_00c0eb70.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetAt@CCollection_00c0eb70@@QAEPAXK@Z.
+src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Post@CScriptHost@@UAEXXZ.
+src/compiled/00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z.
+src/compiled/00/c0/CVtable012b25a8_Lock_00c0e5e0.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Lock@CVtable_012b25a8@@QAEXXZ.
+src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?CreateSample@CScriptHost@@QAEPAUCSample@@PBUCAudioFormat@@K@Z.
+src/compiled/00/c0/CVtable012b25a8_Unlock_00c0e5c0.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Unlock@CVtable_012b25a8@@QAEXXZ.
+src/compiled/00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0ece0dtor_00c0ece0.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ.
+src/compiled/00/c0/PKCAutoDeleteCUnprovenPKObject00c099f0_GetChecked_00c09920.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099
+src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetQueuedEvent@CScriptHost@@UAEJJPAJ0@Z.
+src/compiled/00/c0/PKCAutoDeleteCUnprovenPKObject00c099f0_Release_00c099f0.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ
+src/compiled/00/c0/CVtable012b2238_ScalarDeletingDestructor_00c0f010.cpp:5:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??_GCVtable_012b2238@@UAEPAXI@Z.
+src/compiled/00/c0/unattributed_Query00c0e980_00c0e980.cpp:6:// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Query@CHTE_Executioner_00c0e980@@QAEJXZ.
+src/compiled/00/c0/CScriptHost_DeleteAllScripts_00c0eaf0.cpp:4://   host vtable 0x012B25A8, the landed CScriptHost_00c0e600 of TryActivate 0x00C0E600).
+src/compiled/01/21/global_Unwind01210a12_01210a12.cpp:8:// Leaf: ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+src/compiled/01/21/global_Unwind0121106d_0121106d.cpp:1:// EH unwind funclet @ 0x0121106D of CHobbeTorrent::CHobbeTorrent_Init_00c0ea70 (parent @ 0x00C0EA70): VC7.1 emits the
+src/compiled/01/21/global_Unwind0121106d_0121106d.cpp:8:#include "../src/compiled/00/c0/CHobbeTorrent_Init_00c0ea70.cpp"
+src/compiled/01/21/global_Unwind01210c40_01210c40.cpp:1:// EH unwind funclet @ 0x01210C40 of PKCAutoDelete<CUnprovenPKObject_00c099f0>::GetChecked (parent @ 0x00C09920): VC7.1 emits the
+src/compiled/01/21/global_Unwind01210c60_01210c60.cpp:1:// EH unwind funclet @ 0x01210C60 of PKCAutoDelete<CUnprovenPKObject_00c099f0>::Release (parent @ 0x00C099F0): VC7.1 emits the
+src/compiled/01/21/global_Unwind01211046_01211046.cpp:10:#include "../src/compiled/00/c0/CScriptHost_CreateGroup_00c0e8e0.cpp"
+src/compiled/01/21/global_Unwind01210ff2_01210ff2.cpp:8:#include "../src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp"
+src/compiled/01/21/global_Unwind01211031_01211031.cpp:8:#include "../src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp"
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:1:// behaviour test for 0x00D8F3F0 NScript::CQ_HobbeCaveScript::CHobbeTorrent::Alloc: one new entity handed to a fresh counted pointer (count 1, the CEntity
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:70:    class CHobbeTorrent : public CEntityScriptBase {
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:75:        CHobbeTorrent(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:80:        virtual ~CHobbeTorrent() { ++gDestroyed; }
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:84:CCountedPointer<CEntityScriptBase> __fastcall CQ_HobbeCaveScript::CHobbeTorrent::Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptTh
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:86:    return CCountedPointer<CEntityScriptBase>(new CHobbeTorrent(parent, data, me));
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:90:typedef NScript::CQ_HobbeCaveScript::CHobbeTorrent TEntity;
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Alloc_00d8f3f0_test.cpp:102:    CCountedPointer<CEntityScriptBase> p = TScript::CHobbeTorrent::Alloc(*parent, &data, me);
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0_test.cpp:4:// NScript::CQ_HobbeCaveScript::CHobbeTorrent::Init() -- Parse the entity data string into its initial count.
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0_test.cpp:5:// Leaf: ?Init@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXXZ
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0_test.cpp:43:namespace NScript{class CQ_HobbeCaveScript{public:class CHobbeTorrent:public CEntityScriptBase{public:CQ_HobbeCaveScript* ParentClass;CQ_SunnyvaleMasterDa
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0_test.cpp:45:typedef char EntityBaseSize[sizeof(CEntityScriptBase)==20?1:-1];typedef char TargetOffset[offsetof(NScript::CQ_HobbeCaveScript::CHobbeTorrent,NumberToGene
+tests/00/d8/NScriptCQHobbeCaveScriptCHobbeTorrent_Init_00d8f4a0_test.cpp:49:int main(){typedef NScript::CQ_HobbeCaveScript::CHobbeTorrent Owner;Owner owner;owner.Game=0;owner.Me.PImp.Data=0;owner.Me.PImp.Info=0;owner.ParentClass=0
+tests/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380_test.cpp:1:// Behaviour test for NScript::CQ_HobbeCaveScript::CHobbeTorrent::Main (0x00D92380).  The function body below is the row's source
+tests/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380_test.cpp:151:class CHobbeTorrent : public CEntityScriptBase {
+tests/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380_test.cpp:161:void NScript::CHobbeTorrent::Main()
+tests/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380_test.cpp:282:        NScript::CHobbeTorrent t;
+tests/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_Main_00d92380_test.cpp:355:        NScript::CHobbeTorrent t;
+tests/00/c1/CVtable012b32a0_CVtable012b32a0_00c1d8b0_test.cpp:1:// Behaviour test for CVtable_012b32a0::~CVtable_012b32a0 (0x00C1D8B0): an empty derived destructor runs, then the base destructor; while the base
+tests/00/c1/CVtable012b32a0_CVtable012b32a0_00c1d8b0_test.cpp:9:struct CVtable_012b32a0 : Base {
+tests/00/c1/CVtable012b32a0_CVtable012b32a0_00c1d8b0_test.cpp:10:    virtual ~CVtable_012b32a0() { g_order[g_n++] = 1; }
+tests/00/c1/CVtable012b32a0_CVtable012b32a0_00c1d8b0_test.cpp:15:    Base* p = new CVtable_012b32a0;
+tests/00/c0/CVtable012b25a8_Lock_00c0e5e0_test.cpp:1:// Behaviour test for 0x00c0e5e0 CVtable_012b25a8::Lock() (libpk bank object): slot 6 on the +0x60 container, then on the +0x50 one.
+tests/00/c0/CVtable012b25a8_Lock_00c0e5e0_test.cpp:18:class CVtable_012b25a8 {
+tests/00/c0/CVtable012b25a8_Lock_00c0e5e0_test.cpp:20:    CVtable_012b25a8() : m_50('5'), m_60('6') { }
+tests/00/c0/CVtable012b25a8_Lock_00c0e5e0_test.cpp:29:    CVtable_012b25a8 bank;
+tests/00/c0/CMemoryArena_GetAlignment_00c0e6e0_test.cpp:9:class CMemoryArena {
+tests/00/c0/CMemoryArena_GetAlignment_00c0e6e0_test.cpp:15:unsigned long CMemoryArena::GetAlignment() const
+tests/00/c0/CMemoryArena_GetAlignment_00c0e6e0_test.cpp:23:    IAllocator al; CMemoryArena m; m.Allocator = 0; int ok = 1;
+tests/00/c0/CVtable012b25a8_Unlock_00c0e5c0_test.cpp:1:// Behaviour test for 0x00c0e5c0 CVtable_012b25a8::Unlock() (libpk bank object): slot 5 on the +0x50 container, then on the +0x60 one.
+tests/00/c0/CVtable012b25a8_Unlock_00c0e5c0_test.cpp:18:class CVtable_012b25a8 {
+tests/00/c0/CVtable012b25a8_Unlock_00c0e5c0_test.cpp:20:    CVtable_012b25a8() : m_50('5'), m_60('6') { }
+tests/00/c0/CVtable012b25a8_Unlock_00c0e5c0_test.cpp:29:    CVtable_012b25a8 bank;
+tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp:100:inline bool FABLE_FASTCALL Process_00c172f0(CProcessor_00c09110* loader, void* name, void* capacity, CRequest_00c09110* request)
+tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp:120:        owner.Loader=reinterpret_cast<CProcessor_00c09110*>(&owner);
+include/engine/CQ_HobbeCaveScript.h:71:    class CHobbeTorrent;                                                 // Alloc 0x00D8F3F0
+include/engine/CQ_HobbeCaveScript.h:168:// Retail opt-in (chunk 2046): the entity script CHobbeTorrent (Ego_r.pdb CHobbeTorrent, 32 bytes: ParentClass +0x14 (pointer),
+include/engine/CQ_HobbeCaveScript.h:170://   0x00D92380, slot 4 OnPersist 0x00D91930). Method spellings: Ego_r.pdb / FableWin.pdb ?<Name>@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@.
+include/engine/CQ_HobbeCaveScript.h:171:class CQ_HobbeCaveScript::CHobbeTorrent : public CEntityScriptBase {
+include/engine/CQ_HobbeCaveScript.h:173:    CHobbeTorrent(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+include/libpk/CSoundSystemOwner.h:57:struct CProcessor_00c09110 {
+include/libpk/CSoundSystemOwner.h:59:    virtual ~CProcessor_00c09110();
+include/libpk/CSoundSystemOwner.h:78:struct CSBAgents : CProcessor_00c09110 {
+include/libpk/CSoundSystemOwner.h:82:struct CSBDefaultAgents : CProcessor_00c09110 {
+include/libpk/CSoundSystemOwner.h:124:    CProcessor_00c09110* Loader;
+include/libpk/CScriptHost.h:69:// Existing descriptive CScriptHost spelling is retained consistently. Native
+include/libpk/CScriptHost.h:89:class CScriptHost {
+include/libpk/CScriptHost.h:91: CScriptHost(void* owner);
+include/libpk/CScriptHost.h:98: virtual ~CScriptHost();
+include/libpk/CScriptHost.h:169: // ?CreateSample@CScriptHost@@QAEPAUCSample@@PBUCAudioFormat@@K@Z (0x00C0E700: `new` of a 0x24-byte sample from the format and the data
+include/libpk/CScriptHost.h:178:void __fastcall ReadDeferredBank(void*,void*,CLoadLog*,CScriptHost*,const SBankRequest*);
+include/libpk/CScriptHost.h:183:FABLE_STATIC_ASSERT_AT(58, sizeof(CScriptHost)==0xa4);
+include/libpk/CScriptHost.h:186:FABLE_STATIC_ASSERT_AT(61, offsetof(CScriptHost,Deferred)==0x48);
+include/libpk/CScriptHost.h:187:FABLE_STATIC_ASSERT_AT(62, offsetof(CScriptHost,HighestPriority)==0x4c);
+include/libpk/CStreamSoundBank.h:66:// What the bank's load chain (0x00C17640 and the functions below it) works with: the log, the request and one line of a .lut bank's lookup table. From libpk/CScriptHost.h, which
+include/libpk/CStreamSoundBank.h:112:// manager's functions have for it (CSoundEventManager::PlayEvent 0x00C12E50 receives it as LHA::CBank&); it was CScriptHost, CUnprovenPKObject_00c099f0, CVtable_012b25a8 and

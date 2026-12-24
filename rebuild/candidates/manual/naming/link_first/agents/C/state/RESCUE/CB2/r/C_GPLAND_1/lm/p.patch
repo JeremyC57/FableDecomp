@@ -1,0 +1,1395 @@
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0.cpp
+index 30b88b7..97dc8e5 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0.cpp
+@@ -1,20 +1,16 @@
+-// CEngineResourceManager::DefragmentBuffers() -- defragment the three handle-based pools at +0x8f0, +0x8f8 and +0x900 (each when present), then the engine global's buffer owner at +0x6b0 (when the global exists)
++// CEngineResourceManager::DefragmentBuffers() -- defragment the three handle-based pools at +0x8f0, +0x8f8 and +0x900 (each when present), then the landscape renderer's memory manager at +0x6b0 (when the global exists)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3B1A0, length 70 bytes.
+-// Callees: CHandleBasedMemoryPool::Defragment @ 0x00A02730 three times, the buffer owner's defragment @ 0x00BD9B50 (a tail jump; an empty `ret` in retail; the
++// Callees: CHandleBasedMemoryPool::Defragment @ 0x00A02730 three times, CEngineLandscapeMemoryManager::Defragment @ 0x00BD9B50 (a tail jump; an empty `ret` in retail; the
+ // manifest label "$E2" is propagated). Shape: `pop esi` is scheduled before the third pool's `je`; the global is tested through eax.
+ class CHandleBasedMemoryPool { public:
+     void Defragment();                             // 0x00A02730
+ };
+ 
+-struct CEngineGlobal_01436ea8 {
+-    unsigned char _pad[0x6b0];
+-    void*         m_pBuffers;                      // +0x6b0
+-};
+-extern CEngineGlobal_01436ea8* g_pEngine_01436ea8;   // 0x01436EA8
+-
+-struct CBufferOwner_00bd9b50 {
+-    void Defragment();                             // 0x00BD9B50 (an empty `ret` in retail)
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ 
+ class CEngineResourceManager { public:
+     unsigned char           _pad[0x8f0];
+@@ -34,6 +30,6 @@ void CEngineResourceManager::DefragmentBuffers()
+         m_pPoolB->Defragment();
+     if (m_pPoolC)
+         m_pPoolC->Defragment();
+-    if (g_pEngine_01436ea8)
+-        ((CBufferOwner_00bd9b50*)g_pEngine_01436ea8->m_pBuffers)->Defragment();
++    if (NEngineInternal::GPLandscapeRenderer)
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->Defragment();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0.cpp
+index 40c02a0..7bcaf6e 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0.cpp
+@@ -6,15 +6,11 @@ class CHandleBasedMemoryPool { public:
+     void Defragment();                             // 0x00A02730
+ };
+ 
+-struct CEngineGlobal_01436ea8 {
+-    unsigned char _pad[0x6b0];
+-    void*         m_pBuffers;                      // +0x6b0
+-};
+-extern CEngineGlobal_01436ea8* g_pEngine_01436ea8;   // 0x01436EA8
+-
+-struct CBufferOwner_00bd9b50 {
+-    void Defragment();                             // 0x00BD9B50 (an empty `ret` in retail)
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ 
+ class CGraphicDataBank { public:
+     void ChangeScene();                            // 0x009FD0C0
+@@ -40,7 +36,7 @@ void CEngineResourceManager::ChangeScene()
+         m_pPoolB->Defragment();
+     if (m_pPoolC)
+         m_pPoolC->Defragment();
+-    if (g_pEngine_01436ea8)
+-        ((CBufferOwner_00bd9b50*)g_pEngine_01436ea8->m_pBuffers)->Defragment();
++    if (NEngineInternal::GPLandscapeRenderer)
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->Defragment();
+     m_pDataBank->ChangeScene();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b4/CEngineWorldMap_SetStaticMapFileForUse_00b428e0.cpp b/rebuild/src/compiled/00/b4/CEngineWorldMap_SetStaticMapFileForUse_00b428e0.cpp
+index 83195d1..d5f8aae 100644
+--- a/rebuild/src/compiled/00/b4/CEngineWorldMap_SetStaticMapFileForUse_00b428e0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineWorldMap_SetStaticMapFileForUse_00b428e0.cpp
+@@ -14,8 +14,8 @@
+ #include "fable_string.h"
+ #include "engine/NProgressDisplay.h"   // NProgressDisplay::DisplayProgress 0x009E9F40 (Ego_r 0x00B3BFE0 + FableWin 0x02FB35A0; was the site-local ReportStaticMapProgress stand-in, acctB_b12b13)
+ struct CEngineLandscapeMemoryManager {void EnablePoolAllocation(bool);}; //00bda070 ?EnablePoolAllocation@CEngineLandscapeMemoryManager@@QAEX_N@Z (Ego_r + FableWin; NF384, was the made-up CStaticMapPool)
+-struct CStaticMapEngineState {unsigned char UnrelatedState[0x6b0];CEngineLandscapeMemoryManager* Pool;};
+-extern CStaticMapEngineState* gStaticMapEngineState; //01436ea8
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeRenderer.h" // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ class CEngineMap { public: enum STATIC_MAP_OPEN_STATE { }; };   // the PDB's nested enum (enumerators not in the name sets)
+ class CEngineWorldMap { public:
+  unsigned char UnrelatedMapState[0x30];CWideString StaticMapBankName;
+@@ -30,7 +30,7 @@ void CEngineWorldMap::SetStaticMapFileForUse(const CWideString& file){
+  {CCharString m("SetStaticMapFileForUse: CloseStaticMapFile",-1);NProgressDisplay::DisplayProgress(m,-1.0f,false,false);}
+  CloseStaticMapFile();
+  {CCharString m("SetStaticMapFileForUse: EnablePoolAllocation",-1);NProgressDisplay::DisplayProgress(m,-1.0f,false,false);}
+- gStaticMapEngineState->Pool->EnablePoolAllocation(true);
++ NEngineInternal::GPLandscapeRenderer->MemoryManager->EnablePoolAllocation(true);
+  StaticMapBankName=file; // the copy operator= 0x0099B7D0
+  {CCharString m("SetStaticMapFileForUse: OpenStaticMaps",-1);NProgressDisplay::DisplayProgress(m,-1.0f,false,false);}
+  OpenStaticMaps((CEngineMap::STATIC_MAP_OPEN_STATE)1);
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_SetMovableResourceHandler_00bd9ab0.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_SetMovableResourceHandler_00bd9ab0.cpp
+index a674cde..7298630 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_SetMovableResourceHandler_00bd9ab0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_SetMovableResourceHandler_00bd9ab0.cpp
+@@ -1,2 +1,13 @@
+-struct C00bd9ab0 { int x; void M(int p0, int p1); };
+-void C00bd9ab0::M(int p0, int p1){ }
+\ No newline at end of file
++// CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(void* block, CMovableResource* resource) -- does nothing in retail (`ret 8`).
++// Leaf: ?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9AB0.
++// Identity: Ego_r.pdb + FableWin.pdb. The object's first functions stand in the same order in Ego_r (SetVirtualBlockMovableResource 0x009C2220, FrameStart,
++//   SetAlignedVirtualBlockMovableResource 0x009C2250, AllocVirtual) and in retail (0x00BD9AB0 .. 0x00BD9AE0, 0x00BD9AF0); every caller passes a block of
++//   landscape memory and the resource that owns it, after a relocation.
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
++
++void CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(void* block, CMovableResource* resource)
++{
++}
+diff --git a/rebuild/src/compiled/00/bd/E2_E2_00bd9ae0.cpp b/rebuild/src/compiled/00/bd/E2_E2_00bd9ae0.cpp
+index b440a73..27df196 100644
+--- a/rebuild/src/compiled/00/bd/E2_E2_00bd9ae0.cpp
++++ b/rebuild/src/compiled/00/bd/E2_E2_00bd9ae0.cpp
+@@ -1,3 +1,13 @@
+-struct C00bd9ae0 { int x; void M(int p0, int p1); };
+-// Leaf: ?M@C00bd9ae0@@QAEXHH@Z
+-void C00bd9ae0::M(int p0, int p1){ }
+\ No newline at end of file
++// CEngineLandscapeMemoryManager::SetAlignedVirtualBlockMovableResource(void* block, CMovableResource* resource) -- does nothing in retail (`ret 8`).
++// Leaf: ?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9AE0.
++// Identity: Ego_r.pdb + FableWin.pdb. The object's first functions stand in the same order in Ego_r (SetVirtualBlockMovableResource 0x009C2220, FrameStart,
++//   SetAlignedVirtualBlockMovableResource 0x009C2250, AllocVirtual) and in retail (0x00BD9AB0 .. 0x00BD9AE0, 0x00BD9AF0); every caller passes a block of
++//   landscape memory and the resource that owns it, after a relocation.
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
++
++void CEngineLandscapeMemoryManager::SetAlignedVirtualBlockMovableResource(void* block, CMovableResource* resource)
++{
++}
+diff --git a/rebuild/src/compiled/00/bd/CVertexBufferChainOwner00bdd8e0_DestroyProceduralTextureVertexBuffers_00bdd8e0.cpp b/rebuild/src/compiled/00/bd/CVertexBufferChainOwner00bdd8e0_DestroyProceduralTextureVertexBuffers_00bdd8e0.cpp
+index cadc60b..e04f368 100644
+--- a/rebuild/src/compiled/00/bd/CVertexBufferChainOwner00bdd8e0_DestroyProceduralTextureVertexBuffers_00bdd8e0.cpp
++++ b/rebuild/src/compiled/00/bd/CVertexBufferChainOwner00bdd8e0_DestroyProceduralTextureVertexBuffers_00bdd8e0.cpp
+@@ -1,33 +1,33 @@
+-// CVertexBufferChainOwner_00bdd8e0::DestroyProceduralTextureVertexBuffers() -- hands every node of the singly linked chain at +8 (next at +4) to the engine's landscape memory manager together with `this`
+-// Leaf: DestroyProceduralTextureVertexBuffers
++// CLocalDetailCacheMap::CObjectTypeCollection::OnPostRelocation() -- after this collection moved in landscape memory, register it again as the owner of every
++//   primitive in its chain.
++// Leaf: ?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDD8E0, length 43 bytes (48 with padding).
+-// Callees: the memory manager's dispose member @ 0x00BD9AB0 (`this`-call (ecx), two arguments: node, owner; an empty `ret 8` in retail). Globals: the engine
+-// @ 0x01436EA8 with its landscape memory manager at +0x6b0 (see CEngineResourceManager::ChangeScene @ 0x00B3B4A0, landed). Shape: the manager is read into
+-// ebx before the chain's null test (a named local), the loop is bottom-tested with the successor loaded after the call. The chunk label
+-// (CEngineLandscapePatch::DestroyProceduralTextureVertexBuffers) is propagated: the patch's +8 is a polymorphic layer mesh (0x00BF3790), not a node chain.
+-struct SVertexBufferNode_00bdd8e0 {
+-    unsigned char              _pad[4];
+-    SVertexBufferNode_00bdd8e0* m_pNext;           // +0x04
+-};
+-
+-struct CVertexBufferChainOwner_00bdd8e0;
+-
+-class CEngineLandscapeMemoryManager { public:
+-    void DisposeVertexBuffer(SVertexBufferNode_00bdd8e0* node, CVertexBufferChainOwner_00bdd8e0* owner);   // 0x00BD9AB0
+-};
+-
++// Identity: Ego_r.pdb + FableWin.pdb. (1) CObjectCacheGroupCollection::RelocateData 0x00BDDEE0 calls it on the collection it moved; (2) the chain at +8 with the
++//   next pointer at +4 is Primitives and CLocalDetailPrimitiveBase::Next. The old label DestroyProceduralTextureVertexBuffers was a propagated one.
++// Callee: CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(block, resource) @ 0x00BD9AB0 (an empty `ret 8` in retail).
++// Shape: the manager is read into ebx before the chain's null test (a named local), the loop is bottom-tested with the successor loaded after the call.
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++#include "engine/CLocalDetailCacheMap.h"
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
++#include "engine/CLocalDetailPrimitiveMeshZSpriteBatch.h"   // CLocalDetailPrimitiveBase: Next +0x04
+ 
+-struct CVertexBufferChainOwner_00bdd8e0 {
+-    unsigned char              _pad[8];
+-    SVertexBufferNode_00bdd8e0* m_pHead;           // +0x08
+-    void DestroyProceduralTextureVertexBuffers();
+-};
+-
+-void CVertexBufferChainOwner_00bdd8e0::DestroyProceduralTextureVertexBuffers()
++void CLocalDetailCacheMap::CObjectTypeCollection::OnPostRelocation()
+ {
+     CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+-    for (SVertexBufferNode_00bdd8e0* node = m_pHead; node; node = node->m_pNext)
+-        manager->DisposeVertexBuffer(node, this);
+-}
+\ No newline at end of file
++    for (CLocalDetailPrimitiveBase* primitive = Primitives; primitive; primitive = primitive->Next)
++        manager->SetVirtualBlockMovableResource(primitive, this);
++}
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50.cpp
+index 136f3a2..2c057f7 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50.cpp
+@@ -19,10 +19,6 @@ class CEngineStaticMapFileBlockManager { public:
+     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+ };
+ 
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CQuadTreeElement* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail)
+-};
+-
+ // Name-fix pass (2026-11-12, NF29): the unused stand-in engine global (SEngine_01436ea8 / g_pEngine_01436ea8, 0x01436EA8 = g_pLandscapeRenderer)
+ //   declaration was removed; this function does not read it.
+ 
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0.cpp
+index 3a960c2..c205c2a 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0.cpp
+@@ -1,60 +1,29 @@
+ // CLocalDetailCacheMap::CQuadTreeElement::OnPostRelocation() -- after this element moved, re-register it as the owner of its four child elements and of every object-cache group collection in its chain with the engine's landscape memory manager
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDCB0, length 85 bytes.
+-// Callees: CEngineLandscapeMemoryManager member @ 0x00BD9AB0 ((block, owner), an empty `ret 8` in retail) through
++// Callees: CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(block, resource) @ 0x00BD9AB0 (an empty `ret 8` in retail) through
+ // the engine global @ 0x01436EA8 -> +0x6b0 (as in the landed CLocalDetailPrimitiveMeshZSpriteBatch::OnPostRelocation).
+ // Identity: FableWin.pdb names ?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ.
+ // Shape: the manager is read once into ebx (a named local); the four children are a counted loop (ebp = 4, esi
+ // walks &Children[i]) with a null test; the collection chain is a for loop over Next (aligned loop heads).
+-class CLocalDetailCacheMap;
+-struct CQuadTreeElement;
+-
+-struct CObjectCacheGroupCollection {               // polymorphic; the chain is singly linked through +4
+-    virtual ~CObjectCacheGroupCollection();        // slot 0: the deleting destructor
+-    CObjectCacheGroupCollection* Next;             // +0x04
+-};
+-
+-class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+-};
+-
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CQuadTreeElement* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail)
+-};
+-
+-// Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+-//   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++#include "engine/CLocalDetailCacheMap.h"
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ 
+-struct CQuadTreeElement {                          // CLocalDetailCacheMap::CQuadTreeElement, PDB layout (76 bytes)
+-    virtual ~CQuadTreeElement();                   // slot 0: the deleting destructor
+-    CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+-    CQuadTreeElement*  Children[4];                // +0x08
+-    unsigned char      BoundingSphere[0x10];       // +0x18 C3DBoundingSphere
+-    CLocalDetailCacheMap* Map;                     // +0x28
+-    float              MaxFadeDistance;            // +0x2c
+-    unsigned long      PrimitiveTypeMask;          // +0x30
+-    long               FileBlockPos;               // +0x34
+-    long               FileBlockSize;              // +0x38
+-    long               OffsetIntoFileBlock;        // +0x3c
+-    unsigned short     MapX;                       // +0x40
+-    unsigned short     MapY;                       // +0x42
+-    unsigned short     Width;                      // +0x44
+-    unsigned short     Height;                     // +0x46
+-    bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
+-    bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+-    bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+-    bool               Loading : 1;                // +0x48 bit 3
+-    void OnPostRelocation();
+-};
+-
+-void CQuadTreeElement::OnPostRelocation()
++void CLocalDetailCacheMap::CQuadTreeElement::OnPostRelocation()
+ {
+     CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+     for (long i = 0; i < 4; ++i) {
+         if (Children[i])
+-            manager->RebindBlockOwner(Children[i], this);
++            manager->SetVirtualBlockMovableResource(Children[i], this);
+     }
+     for (CObjectCacheGroupCollection* collection = ObjectCacheGroupCollections; collection; collection = collection->Next)
+-        manager->RebindBlockOwner(collection, this);
+-}
+\ No newline at end of file
++        manager->SetVirtualBlockMovableResource(collection, this);
++}
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp
+index 8d918fe..6400518 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_RelocateData_00bddee0.cpp
+@@ -9,31 +9,20 @@
+ // collections are chained through +0xc (Next), as walked by the landed RenderUpdate caller 0x00BDD930.
+ // Shape: the sibling of 0x00BDDDE0 (same walk with a trailing `prev`, the in-place integer re-base under its own
+ // null test, the relink through `prev` or the head) with a direct call instead of the virtual fix-up.
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++#include "engine/CLocalDetailCacheMap.h"
++
+ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBase)
+ {
+     if (p)
+         p = (T*)((long)p + ((long)newBase - (long)oldBase));
+ }
+ 
+-struct CObjectTypeCollection {                              // CLocalDetailCacheMap::CObjectTypeCollection
+-    virtual ~CObjectTypeCollection();                       // slot 0
+-    void*                  m_pType;                         // +0x04
+-    void*                  m_pFirstPrimitive;               // +0x08
+-    CObjectTypeCollection* Next;                            // +0x0c
+-    void OnPostRelocation();                                // 0x00BDD8E0
+-};
+-
+-struct CObjectCacheGroupCollection {                        // CLocalDetailCacheMap::CObjectCacheGroupCollection
+-    virtual ~CObjectCacheGroupCollection();                 // slot 0
+-    CObjectCacheGroupCollection* Next;                      // +0x04
+-    unsigned char                BoundingSphere[0x10];      // +0x08 C3DBoundingSphere
+-    float                        MaxFadeDistance;           // +0x18
+-    unsigned long                PrimitiveTypeMask;         // +0x1c
+-    CObjectTypeCollection*       ObjectTypeCollections;     // +0x20
+-    void RelocateData(long blockType, void* oldBase, void* newBase, long size);
+-};
+-
+-void CObjectCacheGroupCollection::RelocateData(long blockType, void* oldBase, void* newBase, long size)
++void CLocalDetailCacheMap::CObjectCacheGroupCollection::RelocateData(long blockType, void* oldBase, void* newBase, long size)
+ {
+     CObjectTypeCollection* prev = 0;
+     for (CObjectTypeCollection* p = ObjectTypeCollections; p; p = p->Next) {
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020.cpp
+index bf0fb84..9478090 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020.cpp
+@@ -20,10 +20,6 @@ class CEngineStaticMapFileBlockManager { public:
+     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+ };
+ 
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CQuadTreeElement* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail)
+-};
+-
+ // Name-fix pass (2026-11-12, NF29): the unused stand-in engine global (SEngine_01436ea8 / g_pEngine_01436ea8, 0x01436EA8 = g_pLandscapeRenderer)
+ //   declaration was removed; this function does not read it.
+ 
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
+index 7290dce..486dad5 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
+@@ -2,7 +2,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDE0C0, length 155 bytes (160 with int3 padding).
+ // Leaf: ?RelocateData@CQuadTreeElement
+ // Callees: CQuadTreeElement::OnPostRelocation() @ 0x00BDDCB0 (landed, on the moved child), the landscape memory
+-// manager's RebindBlockOwner(void* block, CMovableResource* owner) @ 0x00BD9AB0 through the engine global
++// manager's SetVirtualBlockMovableResource(void* block, CMovableResource* resource) @ 0x00BD9AB0 through the engine global
+ // 0x01436EA8 (+0x6b0), as in the landed OnPostRelocation bodies.
+ // Name: vtable 0x012A7DF0 slot 1; FableWin.pdb ?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+ // (void; long, void*, void*, long: `ret 0x10`, the first and last arguments unused).
+@@ -15,14 +15,16 @@
+ // collections passing the group as owner). The in-place integer re-base helper is the one of 0x00BDDDE0/0x00BDDEE0.
+ // CMovableResource (engine/CMovableResource.h: the vptr word only; its virtuals are slot 0 the destructor, slot 1
+ // RelocateData, slot 2 CanRelocateData) is the base of the element and of the group collections.
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
++#include "engine/CLocalDetailCacheMap.h"
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+-#include "engine/CMovableResource.h"
+-
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0
+-};
+-// Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+-//   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ 
+ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBase)
+@@ -31,35 +33,14 @@ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBa
+         p = (T*)((long)p + ((long)newBase - (long)oldBase));
+ }
+ 
+-struct CObjectTypeCollection {                    // CLocalDetailCacheMap::CObjectTypeCollection (retail view)
+-    void*                  __vftable;             // +0x00
+-    void*                  m_pType;               // +0x04
+-    void*                  m_pFirstPrimitive;     // +0x08
+-    CObjectTypeCollection* Next;                  // +0x0c
+-};
+-
+-struct CObjectCacheGroupCollection : CMovableResource {   // CLocalDetailCacheMap::CObjectCacheGroupCollection
+-    CObjectCacheGroupCollection* Next;                  // +0x04
+-    unsigned char                BoundingSphere[0x10];  // +0x08 C3DBoundingSphere
+-    float                        MaxFadeDistance;       // +0x18
+-    unsigned long                PrimitiveTypeMask;     // +0x1c
+-    CObjectTypeCollection*       ObjectTypeCollections; // +0x20
+-    void OnPostRelocation()
+-    {
+-        CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+-        for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
+-    }
+-};
+-
+-struct CQuadTreeElement : CMovableResource {      // CLocalDetailCacheMap::CQuadTreeElement (76 bytes)
+-    CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+-    CQuadTreeElement*            Children[4];                   // +0x08
+-    void OnPostRelocation();                                    // 0x00BDDCB0
+-    void RelocateData(long blockType, void* oldBase, void* newBase, long size);
+-};
++inline void CLocalDetailCacheMap::CObjectCacheGroupCollection::OnPostRelocation()   // Ego_r.pdb + FableWin.pdb; expanded here
++{
++    CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
++    for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
++        manager->SetVirtualBlockMovableResource(collection, this);
++}
+ 
+-void CQuadTreeElement::RelocateData(long blockType, void* oldBase, void* newBase, long size)
++void CLocalDetailCacheMap::CQuadTreeElement::RelocateData(long blockType, void* oldBase, void* newBase, long size)
+ {
+     for (long i = 0; i < 4; ++i) {
+         if (oldBase == Children[i]) {
+diff --git a/rebuild/src/compiled/00/be/CLandscapeTesselatorBase_BuildBridgeVertexAndIndexBuffers_00be3660.cpp b/rebuild/src/compiled/00/be/CLandscapeTesselatorBase_BuildBridgeVertexAndIndexBuffers_00be3660.cpp
+index cbc3b71..650a751 100644
+--- a/rebuild/src/compiled/00/be/CLandscapeTesselatorBase_BuildBridgeVertexAndIndexBuffers_00be3660.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeTesselatorBase_BuildBridgeVertexAndIndexBuffers_00be3660.cpp
+@@ -32,19 +32,14 @@ enum LANDSCAPE_EDGE_STRIP_SIDE;                     // MS forward enum (int-size
+ #include "engine/EPrimitiveType.h"
+ #include "engine/CVertexBufferWin32.h"
+ #include "engine/CIndexBuffer.h"
+-class CEngineLandscapeMemoryManager { public:
+-    CIndexBuffer* AllocateIndexBuffer(CMovableResource* owner, long size, unsigned long usage, EIndexBufferFormat format, EPrimitiveType type);   // 0x00BDA360
+-    CVertexBufferWin32* AllocateVertexBuffer(CMovableResource* owner, EVertexType type, long count, long size, unsigned long usage);   // 0x00BDA3D0
+-};
+ class CEngineResourceManager { public:
+     unsigned long GetIndexBufferUsage();           // 0x00B3B060
+     unsigned long GetVertexBufferUsage();          // 0x00B3B030
+ };
+-class CEngine { public:
+-    unsigned char                  _pad[0x6b0];
+-    CEngineLandscapeMemoryManager* LandscapeMemoryManager;   // +0x6b0
+-};
+-extern CEngine*                g_pEngine_01436ea8;          // 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } // 0x01436E98
+ class CTesselationData { public:
+     unsigned char       _pad[0x2c];
+@@ -75,7 +70,7 @@ bool CLandscapeTesselatorBase::BuildBridgeVertexAndIndexBuffers(LANDSCAPE_EDGE_S
+ {
+     if (BridgeIndexBuffer.size() != 0) {
+         long size = BridgeIndexBuffer.size() * sizeof(unsigned short);
+-        CEngineLandscapeMemoryManager* memory = g_pEngine_01436ea8->LandscapeMemoryManager;
++        CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+         CIndexBuffer* indexBuffer = memory->AllocateIndexBuffer(owner, size, NEngineInternal::GPResourceManager->GetIndexBufferUsage(),
+                                                                 IB_FORMAT_16, PT_TRIANGLE_LIST);
+         if (!indexBuffer)
+@@ -87,7 +82,7 @@ bool CLandscapeTesselatorBase::BuildBridgeVertexAndIndexBuffers(LANDSCAPE_EDGE_S
+         Data->BridgePolyCounts[bridge] = (long)BridgeIndexBuffer.size() / 3;
+     }
+     if (GetVertexCount()) {
+-        CEngineLandscapeMemoryManager* memory = g_pEngine_01436ea8->LandscapeMemoryManager;
++        CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+         CVertexBufferWin32* vertexBuffer = memory->AllocateVertexBuffer(owner, VERTEX_NULL, GetVertexCount(), GetVertexSize(),
+                                                                          NEngineInternal::GPResourceManager->GetVertexBufferUsage());
+         if (!vertexBuffer)
+diff --git a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_OnPostRelocation_00be5d80.cpp b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_OnPostRelocation_00be5d80.cpp
+index 85f7827..f942785 100644
+--- a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_OnPostRelocation_00be5d80.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_OnPostRelocation_00be5d80.cpp
+@@ -1,15 +1,12 @@
+ // CLandscapeBackgroundPatch::OnPostRelocation() -- after the patch moved in landscape memory, re-register it as the handler of every resource block it owns and refresh its z-sorter registration
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE5D80, length 206 bytes (`ret`, virtual slot 7).
+-// Callees: CEngineLandscapeMemoryManager::SetMovableResourceHandler(block, handler) @ 0x00BD9AB0 (renderer 0x01436EA8 -> +0x6B0),
++// Callees: CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(block, resource) @ 0x00BD9AB0 (renderer 0x01436EA8 -> +0x6B0),
+ // CPatchTesselationEdgeStrip::SetMovableResourceHandler(CMovableResource*) @ 0x00BFC510,
+ // CEngineLandscapeRenderer::OnRegistedZSortingPatchRelocation(long, CLandscapeBackgroundPatch*) @ 0x00B67780.
+ // Layout: engine/CLandscapeBackgroundPatch.h offsets (they agree with retail), modelled locally with the same member names because the
+ // generated header's `void* __vftable` cannot carry the CMovableResource virtuals (same choice as the landed dtor 0x00BE6090).
+ // Shape: the memory manager is read once into a local (ebp); the four-iteration loop over the bridge buffers and edge strips runs on a
+ // down-counter in the `push ecx` frame word with the buffer/strip pointers stepped in edi/ebx; the renderer is re-read for the last call.
+-class CMovableResource { public:
+-    virtual ~CMovableResource();
+-};
+ class CTexture;
+ class CIndexBuffer;
+ class CVertexBufferWin32;
+@@ -17,9 +14,10 @@ class CSubPatchTreeLODLockElement;
+ class CEngineWaterBackgroundSubPatch;
+ class CLandscapeBackgroundTreeNode;
+ class CLandscapeBackgroundPatch;
+-class CEngineLandscapeMemoryManager { public:
+-    void SetMovableResourceHandler(void* block, CMovableResource* handler);   // 0x00BD9AB0
+-};
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ class CEngineLandscapeRenderer { public:
+     unsigned char                  _pad[0x6b0];
+     CEngineLandscapeMemoryManager* MemoryManager;            // +0x6b0
+@@ -66,20 +64,20 @@ void CLandscapeBackgroundPatch::OnPostRelocation()
+ {
+     CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+     if (WaterSubPatch)
+-        memory->SetMovableResourceHandler(WaterSubPatch, this);
++        memory->SetVirtualBlockMovableResource(WaterSubPatch, this);
+     for (long i = 0; i < 4; ++i) {
+         if (BridgeIndexBuffers[i])
+-            memory->SetMovableResourceHandler(BridgeIndexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeIndexBuffers[i], this);
+         if (BridgeVertexBuffers[i])
+-            memory->SetMovableResourceHandler(BridgeVertexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeVertexBuffers[i], this);
+         EdgeStrips[i].SetMovableResourceHandler(this);
+     }
+     if (Texture)
+-        memory->SetMovableResourceHandler(Texture, this);
++        memory->SetVirtualBlockMovableResource(Texture, this);
+     if (IndexBuffer && !SharedIndexBuffer)
+-        memory->SetMovableResourceHandler(IndexBuffer, this);
++        memory->SetVirtualBlockMovableResource(IndexBuffer, this);
+     if (VertexBuffer)
+-        memory->SetMovableResourceHandler(VertexBuffer, this);
++        memory->SetVirtualBlockMovableResource(VertexBuffer, this);
+     if (ZSorterHandle >= 0)
+         NEngineInternal::GPLandscapeRenderer->OnRegistedZSortingPatchRelocation(ZSorterHandle, this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp
+index bf3c0b0..37fc1ac 100644
+--- a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_UpdateTesselation_00be61b0.cpp
+@@ -38,11 +38,9 @@ class CTesselationData : public CBaseClass { public:                   // vtable
+         : PatchWorldX(worldX), PatchWorldY(worldY), Width(width), Height(height), EngineMap(map) { }
+ };
+ class CMovableResource;
+-struct CLandscapeTesselatorBase {
+-    bool TesselatePatch(CTesselationData* data, CMovableResource* owner);   // 0x00BE3910 (Ego_r.pdb + FableWin.pdb)
+-};
+-struct CEngineGlobal { unsigned char _pad[0x66c]; CLandscapeTesselatorBase Tesselator; };   // +0x66C
+-extern CEngineGlobal* g_pEngine;                    // 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeRenderer.h"        // Tesselator +0x66c (CLandscapePatchTesselator; TesselatePatch 0x00BE3910)
+ extern bool g_bLandscapeTesselation;                // 0x0139C40C
+ class CEngineWaterBackgroundSubPatch { public:
+     bool TesselatePatch(CTesselationData& data);    // 0x00BFD290
+@@ -100,7 +98,7 @@ void CLandscapeBackgroundPatch::UpdateTesselation()
+     if (WaterOnlyPatch) {
+         tesselated = WaterSubPatch->TesselatePatch(data);
+     } else {
+-        tesselated = g_pEngine->Tesselator.TesselatePatch(&data, (CMovableResource*)this);
++        tesselated = NEngineInternal::GPLandscapeRenderer->Tesselator.TesselatePatch(&data, (CMovableResource*)this);
+         for (long i = 0; i < 4; ++i) {
+             BridgeIndexBuffers[i] = data.BridgeIndexBuffers[i];
+             BridgeVertexBuffers[i] = data.BridgeVertexBuffers[i];
+diff --git a/rebuild/src/compiled/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp b/rebuild/src/compiled/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp
+index 061671a..c3bed69 100644
+--- a/rebuild/src/compiled/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp
++++ b/rebuild/src/compiled/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp
+@@ -1,33 +1,20 @@
+-// CBankFileAsyncData::ChangeLoadingPriority @ 0x00beaa30
+-// void __fastcall(CBankFileAsyncData*, EThreadedFilePriority)
++// CWaterPatchMesh::OnPostRelocation() -- after the mesh moved in landscape memory, register it again as the owner of its vertex buffer.
++// Leaf: ?OnPostRelocation@CWaterPatchMesh@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEAA30.
++// Identity: Ego_r.pdb + FableWin.pdb ?OnPostRelocation@CWaterPatchMesh@@QAEXXZ. (1) 0x00BF3980 calls it on its water patch mesh; (2) the member read
++//   at +0x10 is CWaterPatchMesh::VertexBuffer (engine/CWaterPatchMesh.h); (3) Ego_r lists it directly before CanRelocateData, which is
++//   retail 0x00BEAA50. The old name CBankFileAsyncData::ChangeLoadingPriority was a propagated label.
++// Callee: CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(block, resource) 0x00BD9AB0.
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#define FABLE_RETAIL_CWATERPATCHMESH
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
++#include "engine/CWaterPatchMesh.h"
+ 
+-typedef int EThreadedFilePriority;
+-
+-class CBankFileAsyncData;
+-
+-struct AsyncMgr {
+-    // callee at 0x00bd9ab0 : __fastcall(AsyncMgr*, void* item, CBankFileAsyncData* owner)
+-    void Reprioritise(void* item, CBankFileAsyncData* owner);
+-};
+-
+-struct AsyncRoot {
+-    char pad[0x6b0];
+-    AsyncMgr* mgr;   // +0x6b0
+-};
+-
+-extern AsyncRoot* g_asyncRoot;   // 0x1436ea8
+-
+-class CBankFileAsyncData { public:
+-    char pad[0x10];
+-    void* item;      // +0x10
+-    void ChangeLoadingPriority();
+-};
+-
+-void CBankFileAsyncData::ChangeLoadingPriority()
++void CWaterPatchMesh::OnPostRelocation()
+ {
+-    void* it = this->item;
+-    if (it)
+-    {
+-        g_asyncRoot->mgr->Reprioritise(it, this);
+-    }
+-}
+\ No newline at end of file
++    if (VertexBuffer)
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(VertexBuffer, this);
++}
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_OnPostRelocation_00bf6b70.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_OnPostRelocation_00bf6b70.cpp
+index 63598ac..9d3e0d8 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_OnPostRelocation_00bf6b70.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_OnPostRelocation_00bf6b70.cpp
+@@ -6,43 +6,28 @@
+ // Retail CLandscapeBackgroundTreeNode is 0xE8 bytes: every member from LODLoadInfo on sits 8 bytes below the
+ // Ego_r.pdb offsets (two containers ahead of it are 4 bytes smaller in the shipped build), so a retail-offset
+ // model is declared here instead of engine/CLandscapeBackgroundTreeNode.h.
+-class CMovableResource { public:                          // landscape-memory resources: re-parented after a relocation
+-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+-    virtual bool IsPatch();                        // slot 4 (+0x10), meaningful on a tree node's sub node
+-    virtual void v14(); virtual void v18(); virtual void v1c();
+-    virtual void OnPostParentRelocation(CMovableResource* parent);   // slot 8 (+0x20)
+-};
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0
+-};
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+ //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+-struct SLandscapeMapHeader {
+-    unsigned char  _pad00[0x60];
+-    unsigned short OriginX;                        // +0x60
+-    unsigned short OriginY;                        // +0x62
+-};
+-enum LANDSCAPE_EDGE_STRIP_SIDE { EDGE_RIGHT = 0, EDGE_LEFT = 1, EDGE_BOTTOM = 2, EDGE_TOP = 3 };
+-class CEngineLandscapeMap { public:
+-    unsigned char        _pad00[0x14];
+-    SLandscapeMapHeader* Header;                   // +0x14
+-    void InvalidateEdge(long x, long y, long length, LANDSCAPE_EDGE_STRIP_SIDE side);   // 0x00BDCBB0
+-};
+-struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable
+-    CMovableResource* m_pOwner;                    // +0x00
+-    void*         m_pManager;                      // +0x04
+-    long          m_filePos;                       // +0x08
+-    unsigned char m_lod;                           // +0x0c the LOD band of a sub-patch load
+-    bool          m_isPatchLoad;                   // +0x0d
+-    bool          m_requested;                     // +0x0e
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8
++#include "engine/CLandscapeBackgroundSubNodeBase.h" // slot 8 OnPostParentRelocation
++class CEngineLandscapeMap;
++struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable; member names of Ego_r.pdb
++    CLandscapeBackgroundSubNodeBase* LoadingTree;  // +0x00 (the PDB has the derived CLandscapeBackgroundSubNodeSplitBranch*)
++    void*         FileBlockManager;                // +0x04
++    long          FileBlockPos;                    // +0x08
++    unsigned char LOD;                             // +0x0c
++    bool          IsPatchLoadTask;                 // +0x0d
++    bool          BlockLoading;                    // +0x0e
+     unsigned char _pad0f;
+ };
+-struct CLandscapeBackgroundSubNodeBase : CMovableResource {   // the node's sub node: a leaf patch or a split branch
+-};
+-class CLandscapeBackgroundPatch;
+-class CLandscapeBackgroundSubNodeSplitBranch;
+ class CLandscapeBackgroundTreeNode : public CMovableResource { public:
+     unsigned char                    _pad04[0x88];
+     long                             FileBlockPos;            // +0x8c
+@@ -68,43 +53,22 @@ class CLandscapeBackgroundTreeNode : public CMovableResource { public:
+     bool                             VisibleLastFrameHasBeenUpdated; // +0xe5
+     bool                             HasSubPatchLoadInfo;     // +0xe6
+     unsigned char                    _pad0e7;
+-    CLandscapeBackgroundPatch* GetPatch()                     // 0x00BF6130 (inline here)
+-    {
+-        if (SubNode && SubNode->IsPatch())
+-            return (CLandscapeBackgroundPatch*)SubNode;
+-        return 0;
+-    }
+-    CLandscapeBackgroundSubNodeSplitBranch* GetSplitBranch()  // 0x00BF6160 (inline here)
+-    {
+-        if (SubNode && !SubNode->IsPatch())
+-            return (CLandscapeBackgroundSubNodeSplitBranch*)SubNode;
+-        return 0;
+-    }
+     void OnPostRelocation();
+ };
+-class CLandscapeBackgroundPatch : public CLandscapeBackgroundSubNodeBase { public:
+-    unsigned char _pad04[0x114];
+-    unsigned char LODBand;                         // +0x118
+-};
+-class CLandscapeBackgroundSubNodeSplitBranch : public CLandscapeBackgroundSubNodeBase { public:
+-    CLandscapeBackgroundTreeNode LeftBranch;       // +0x04
+-    CLandscapeBackgroundTreeNode RightBranch;      // +0xec
+-};
+-
+ void CLandscapeBackgroundTreeNode::OnPostRelocation()
+ {
+     if (SubNode)
+     {
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(SubNode, this);
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(SubNode, this);
+         SubNode->OnPostParentRelocation(this);
+     }
+     if (AsyncLoadTask)
+     {
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(AsyncLoadTask, this);
+-        if (AsyncLoadTask->m_pOwner)
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(AsyncLoadTask, this);
++        if (AsyncLoadTask->LoadingTree)
+         {
+-            NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(AsyncLoadTask->m_pOwner, this);
+-            AsyncLoadTask->m_pOwner->OnPostParentRelocation(this);
++            NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(AsyncLoadTask->LoadingTree, this);
++            AsyncLoadTask->LoadingTree->OnPostParentRelocation(this);
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40.cpp
+index d33739d..04fed3c 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40.cpp
+@@ -1,35 +1,30 @@
+ // CLocalDetailPrimitiveRepeatedMesh::OnPostRelocation() -- after this mesh moved, re-register it as the owner of its five landscape-memory blocks through the engine's landscape memory manager (0x01436EA8 -> +0x6b0): +0x50 and +0x48 with 0x00BD9AB0, +0x54, +0x44 and +0x4c with 0x00BD9AE0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF9B40, length 78 bytes.
+-// Leaf: OnPostRelocation
++// Leaf: ?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ
+ // Callees: 0x00BD9AB0 and 0x00BD9AE0 (manager members, `ret 8`; both empty in retail). The chunk label (vfunc_7) is the vtable slot (0x012A82AC slot 7); the body mirrors CLocalDetailPrimitiveMeshZSpriteBatch::OnPostRelocation @ 0x00BF9B90. Shape: the manager in edi, `this` in esi, `ret`.
+-class CMovableResource;
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);    // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
+-    void RebindBufferOwner(void* block, CMovableResource* owner);   // 0x00BD9AE0 (the second empty `ret 8` member, landed as E2::M(int, int))
+-    void AppendFreeEdgeNode(void* block);          // 0x00BDA090
+-    void FreeBlock(void* block);                   // 0x00BDA0D0
+-};
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+-class CMovableResource { public:
+-    virtual void v00();
+-};
+-struct CLocalDetailPrimitiveRepeatedMesh : CMovableResource {   // vtable 0x012A82AC
+-    unsigned char _pad04[0x40];
+-    void*         m_pBuffer44;                     // +0x44: landscape-memory blocks (cleared by the constructor @ 0x00BFAA80)
+-    void*         m_pBlock48;                      // +0x48
+-    void*         m_pBuffer4c;                     // +0x4c
+-    void*         m_pBlock50;                      // +0x50
+-    void*         m_pBuffer54;                     // +0x54
+-    virtual void OnPostRelocation();
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
++#define FABLE_RETAIL_PASS22_REPEATED_MESH_CLIP_SIMD
++#define FABLE_RETAIL_REPEATED_MESH_LOAD_PASS30
++#include "engine/CLocalDetailPrimitiveRepeatedMesh.h"
+ 
+ void CLocalDetailPrimitiveRepeatedMesh::OnPostRelocation()
+ {
+     CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+-    manager->RebindBlockOwner(m_pBlock50, this);
+-    manager->RebindBufferOwner(m_pBuffer54, this);
+-    manager->RebindBufferOwner(m_pBuffer44, this);
+-    manager->RebindBlockOwner(m_pBlock48, this);
+-    manager->RebindBufferOwner(m_pBuffer4c, this);
++    manager->SetVirtualBlockMovableResource(WindDelayArray, this);
++    manager->SetAlignedVirtualBlockMovableResource(LandscapeNormalArray, this);
++    manager->SetAlignedVirtualBlockMovableResource(SubSections, this);
++    manager->SetVirtualBlockMovableResource(ObjectMatricies, this);
++    manager->SetAlignedVirtualBlockMovableResource(ObjectOffsets, this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90.cpp
+index 4fc3a4a..af52da1 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90.cpp
+@@ -1,56 +1,27 @@
+ // CLocalDetailPrimitiveMeshZSpriteBatch::OnPostRelocation() -- after this batch moved, re-register it as the owner of its two landscape-memory blocks (+0x3c then +0x38) through the engine's landscape memory manager (0x01436EA8 -> +0x6b0, 0x00BD9AB0 with (block, this))
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF9B90, length 48 bytes.
+-// Leaf: OnPostRelocation
++// Leaf: ?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ
+ // Callees: 0x00BD9AB0 (manager member, `ret 8`). The chunk label (vfunc_7) is the slot; the body mirrors CLandscapeLayerMesh::OnPostRelocation @ 0x00BFDD70. Shape: the manager in edi, `this` in esi, `ret`.
+-class CMovableResource;
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
+-    void AppendFreeEdgeNode(void* block);          // 0x00BDA090
+-    void FreeBlock(void* block);                   // 0x00BDA0D0
+-    void FreeVirtual(void* block);                 // 0x00BD9B90
+-};
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+ //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+-struct CBase {
+-    virtual void v00();
+-    CBase();                                       // 0x0099A2D0
+-};
+-struct CBatchRecord_0122f598 : CBase {             // vtable 0x0122F598
+-    virtual void v00();
+-    long m_4;
+-    CBatchRecord_0122f598() : CBase(), m_4(0) { }
+-};
+-struct __declspec(novtable) CMovableResource {    // the base's vtable store is folded into the derived one
+-    virtual void v00();
+-    CMovableResource() { }
+-};
+-struct __declspec(novtable) CLocalDetailPrimitiveMeshBase_00bfac70 : CMovableResource {   // the intermediate base: its inline constructor runs before the derived vtable store
+-    long                  m_4;                     // +0x04
+-    unsigned char         _pad08[0x18];
+-    long                  m_20;                    // +0x20
+-    long                  m_24;                    // +0x24
+-    long                  m_28;                    // +0x28
+-    long                  m_2c;                    // +0x2c
+-    void*                 m_pOwner;                // +0x30
+-    void*                 m_pType;                 // +0x34
+-    CLocalDetailPrimitiveMeshBase_00bfac70(void* owner, void* type) : CMovableResource(), m_4(0), m_20(0), m_24(0), m_28(0), m_2c(0), m_pOwner(owner), m_pType(type) { }
+-};
+-struct CLocalDetailPrimitiveMeshZSpriteBatch : CLocalDetailPrimitiveMeshBase_00bfac70 {   // vtable 0x012A82D8
+-    virtual void v00();
+-    void*                 m_pVertexBlock;          // +0x38: a landscape-memory block
+-    void*                 m_pIndexBlock;           // +0x3c: a landscape-memory block
+-    long                  m_40;
+-    bool                  m_44;                    // +0x44
+-    CBatchRecord_0122f598 m_record;                // +0x48
+-    CLocalDetailPrimitiveMeshZSpriteBatch(void* owner, void* type);
+-    virtual void OnPostRelocation();
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
++#define FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_ONPOSTRELOCATION
++#include "engine/CLocalDetailPrimitiveMeshZSpriteBatch.h"
+ 
+ void CLocalDetailPrimitiveMeshZSpriteBatch::OnPostRelocation()
+ {
+     CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+-    manager->RebindBlockOwner(m_pIndexBlock, this);
+-    manager->RebindBlockOwner(m_pVertexBlock, this);
++    manager->SetVirtualBlockMovableResource(ZSpriteEntries, this);
++    manager->SetVirtualBlockMovableResource(Objects, this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_SetMovableResourceHandler_00bfc510.cpp b/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_SetMovableResourceHandler_00bfc510.cpp
+index 96dc966..6de3880 100644
+--- a/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_SetMovableResourceHandler_00bfc510.cpp
++++ b/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_SetMovableResourceHandler_00bfc510.cpp
+@@ -6,9 +6,9 @@
+ // Shape: the handler kept in edi, one `if (Data) manager->SetHandler(Data, handler)` per array (Verts, FanBaseVerts,
+ // WaterVerts, WaterFanBaseVerts), the vertex array's inline member; `ret 4`.
+ class CMovableResource;
+-class CEngineLandscapeMemoryManager { public:
+-    void SetMovableResourceHandler(void* block, CMovableResource* handler);   // 0x00BD9AB0
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+ //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+@@ -21,7 +21,7 @@ class CEdgeStipVertexArray { public:
+     void SetMovableResourceHandler(CMovableResource* handler)
+     {
+         if (Data)
+-            NEngineInternal::GPLandscapeRenderer->MemoryManager->SetMovableResourceHandler(Data, handler);
++            NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(Data, handler);
+     }
+ };
+ 
+diff --git a/rebuild/src/compiled/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0.cpp b/rebuild/src/compiled/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0.cpp
+index b12c6d6..9df9be7 100644
+--- a/rebuild/src/compiled/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0.cpp
+@@ -1,34 +1,33 @@
+ // CEngineWaterBackgroundSubPatch::OnPostRelocation() -- after this sub-patch moved, re-register it as the owner of every landscape-memory buffer it holds: the four bridge index/vertex buffer pairs, then the main index and vertex buffers
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BFD3B0, length 106 bytes (+ int3 padding).
+-// Callees: the landscape memory manager's RebindBlockOwner(block, owner) @ 0x00BD9AB0 (engine global @ 0x01436EA8 -> +0x6b0),
++// Callees: CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(block, resource) @ 0x00BD9AB0 (engine global @ 0x01436EA8 -> +0x6b0),
+ // as in the landed CLandscapeLayerMesh::OnPostRelocation @ 0x00BFDD70.
+ // Layout: engine/CEngineWaterBackgroundSubPatch.h -- IndexBuffer +0x08, VertexBuffer +0x0c, BridgeIndexBuffers[4] +0x10,
+-// BridgeVertexBuffers[4] +0x20 (the method is attached through a derived shell: the header is a plain layout struct).
++// BridgeVertexBuffers[4] +0x20.
+ // Shape: the manager is read once into a local (ebx); the bridge loop is rotated into a `dec ebp ; jne` count with one
+ // pointer walking the vertex array (`[edi-10h]` reaches the index array); each buffer is null-tested before its call.
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_WATER_OCCLUSION_ORIGINAL_CHAIN_PASS22   // the CMovableResource base
++#define FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_ONPOSTRELOCATION
+ #include "engine/CEngineWaterBackgroundSubPatch.h"
+ 
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, void* owner);   // 0x00BD9AB0
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ 
+-struct CEngineWaterBackgroundSubPatch_OnPostRelocation : CEngineWaterBackgroundSubPatch {
+-    void OnPostRelocation();
+-};
+-
+-void CEngineWaterBackgroundSubPatch_OnPostRelocation::OnPostRelocation()
++void CEngineWaterBackgroundSubPatch::OnPostRelocation()
+ {
+     CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+     for (long i = 0; i < 4; ++i) {
+         if (BridgeIndexBuffers[i])
+-            memory->RebindBlockOwner(BridgeIndexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeIndexBuffers[i], this);
+         if (BridgeVertexBuffers[i])
+-            memory->RebindBlockOwner(BridgeVertexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeVertexBuffers[i], this);
+     }
+     if (IndexBuffer)
+-        memory->RebindBlockOwner(IndexBuffer, this);
++        memory->SetVirtualBlockMovableResource(IndexBuffer, this);
+     if (VertexBuffer)
+-        memory->RebindBlockOwner(VertexBuffer, this);
++        memory->SetVirtualBlockMovableResource(VertexBuffer, this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70.cpp b/rebuild/src/compiled/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70.cpp
+index 6d400fb..7259200 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70.cpp
+@@ -10,12 +10,9 @@
+ #include "engine/CMovableResource.h"
+ class CIndexBuffer;
+ class CVertexBufferWin32;
+-class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
+-    void DeleteIndexBuffer(CIndexBuffer* buffer);          // 0x00BDA090
+-    void DeleteVertexBuffer(CVertexBufferWin32* buffer);   // 0x00BDA0D0
+-    void FreeVirtual(void* block);                 // 0x00BD9B90
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+ //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+@@ -60,7 +57,7 @@ public:
+ void CLandscapeLayerMesh::OnPostRelocation()
+ {
+     if (IndexBuffer && !UsesSharedIndexBuffer)
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(IndexBuffer, this);
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(IndexBuffer, this);
+     if (ForegroundVertexBuffer)
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(ForegroundVertexBuffer, this);
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(ForegroundVertexBuffer, this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0_test.cpp b/rebuild/tests/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0_test.cpp
+index dcd9cfb..5bc0cd5 100644
+--- a/rebuild/tests/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0_test.cpp
++++ b/rebuild/tests/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0_test.cpp
+@@ -1,14 +1,14 @@
+ #include <cstdio>
+ static int g_defrag = 0, g_owner = 0;
+ class CHandleBasedMemoryPool { public: void Defragment() { ++g_defrag; } };
+-struct CEngineGlobal_01436ea8 { unsigned char _pad[0x6b0]; void* m_pBuffers; }; static CEngineGlobal_01436ea8 g_eng; static CEngineGlobal_01436ea8* g_pEngine_01436ea8 = &g_eng;
++struct CEngineLandscapeRenderer { unsigned char _pad[0x6b0]; void* m_pBuffers; }; static CEngineLandscapeRenderer g_eng; static CEngineLandscapeRenderer* GPLandscapeRenderer = &g_eng;
+ struct CBufferOwner_00bd9b50 { void Defragment() { ++g_owner; } }; static CBufferOwner_00bd9b50 g_bo;
+ class CEngineResourceManager { public: unsigned char _pad[0x8f0]; CHandleBasedMemoryPool* m_pPoolA; unsigned char _pad8f4[4]; CHandleBasedMemoryPool* m_pPoolB; unsigned char _pad8fc[4]; CHandleBasedMemoryPool* m_pPoolC;
+-    void DefragmentBuffers() { if (m_pPoolA) m_pPoolA->Defragment(); if (m_pPoolB) m_pPoolB->Defragment(); if (m_pPoolC) m_pPoolC->Defragment(); if (g_pEngine_01436ea8) ((CBufferOwner_00bd9b50*)g_pEngine_01436ea8->m_pBuffers)->Defragment(); } };
++    void DefragmentBuffers() { if (m_pPoolA) m_pPoolA->Defragment(); if (m_pPoolB) m_pPoolB->Defragment(); if (m_pPoolC) m_pPoolC->Defragment(); if (GPLandscapeRenderer) ((CBufferOwner_00bd9b50*)GPLandscapeRenderer->m_pBuffers)->Defragment(); } };
+ int main() {
+     CEngineResourceManager* m = (CEngineResourceManager*)new char[sizeof(CEngineResourceManager)]; CHandleBasedMemoryPool p; m->m_pPoolA = &p; m->m_pPoolB = 0; m->m_pPoolC = &p; g_eng.m_pBuffers = &g_bo;
+     m->DefragmentBuffers(); if (g_defrag != 2 || g_owner != 1) { std::printf("00b3b1a0_TEST FAIL\n"); return 1; }
+-    g_pEngine_01436ea8 = 0; m->DefragmentBuffers(); if (g_defrag != 4 || g_owner != 1) { std::printf("00b3b1a0_TEST FAIL\n"); return 1; }
++    GPLandscapeRenderer = 0; m->DefragmentBuffers(); if (g_defrag != 4 || g_owner != 1) { std::printf("00b3b1a0_TEST FAIL\n"); return 1; }
+     delete[] (char*)m;
+     std::printf("00b3b1a0_TEST PASS\n"); return 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0_test.cpp b/rebuild/tests/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0_test.cpp
+index 87f3525..29c601b 100644
+--- a/rebuild/tests/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0_test.cpp
++++ b/rebuild/tests/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0_test.cpp
+@@ -1,12 +1,12 @@
+ #include <cstdio>
+ static int g_defrag = 0, g_owner = 0;
+ class CHandleBasedMemoryPool { public: void Defragment() { ++g_defrag; } };
+-struct CEngineGlobal_01436ea8 { unsigned char _pad[0x6b0]; void* m_pBuffers; }; static CEngineGlobal_01436ea8 g_eng; static CEngineGlobal_01436ea8* g_pEngine_01436ea8 = &g_eng;
++struct CEngineLandscapeRenderer { unsigned char _pad[0x6b0]; void* m_pBuffers; }; static CEngineLandscapeRenderer g_eng; static CEngineLandscapeRenderer* GPLandscapeRenderer = &g_eng;
+ struct CBufferOwner_00bd9b50 { void Defragment() { ++g_owner; } }; static CBufferOwner_00bd9b50 g_bo;
+ static int g_scene = 0;
+ class CGraphicDataBank { public: void ChangeScene() { ++g_scene; } };
+ class CEngineResourceManager { public: unsigned char _pad[0x8f0]; CHandleBasedMemoryPool* m_pPoolA; unsigned char _pad8f4[4]; CHandleBasedMemoryPool* m_pPoolB; unsigned char _pad8fc[4]; CHandleBasedMemoryPool* m_pPoolC; unsigned char _pad904[0x50]; CGraphicDataBank* m_pDataBank;
+-    void ChangeScene() { if (m_pPoolA) m_pPoolA->Defragment(); if (m_pPoolB) m_pPoolB->Defragment(); if (m_pPoolC) m_pPoolC->Defragment(); if (g_pEngine_01436ea8) ((CBufferOwner_00bd9b50*)g_pEngine_01436ea8->m_pBuffers)->Defragment(); m_pDataBank->ChangeScene(); } };
++    void ChangeScene() { if (m_pPoolA) m_pPoolA->Defragment(); if (m_pPoolB) m_pPoolB->Defragment(); if (m_pPoolC) m_pPoolC->Defragment(); if (GPLandscapeRenderer) ((CBufferOwner_00bd9b50*)GPLandscapeRenderer->m_pBuffers)->Defragment(); m_pDataBank->ChangeScene(); } };
+ int main() {
+     CEngineResourceManager* m = (CEngineResourceManager*)new char[sizeof(CEngineResourceManager)]; CHandleBasedMemoryPool p; CGraphicDataBank bank; m->m_pPoolA = 0; m->m_pPoolB = &p; m->m_pPoolC = 0; m->m_pDataBank = &bank; g_eng.m_pBuffers = &g_bo;
+     m->ChangeScene(); if (g_defrag != 1 || g_owner != 1 || g_scene != 1) { std::printf("00b3b4a0_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50_test.cpp b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50_test.cpp
+index d41caec..e7abd71 100644
+--- a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50_test.cpp
++++ b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50_test.cpp
+@@ -18,12 +18,12 @@ class CEngineStaticMapFileBlockManager { public:
+ };
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
++    void SetVirtualBlockMovableResource(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
+ };
+ static CEngineLandscapeMemoryManager g_landscapeMemory;
+ struct SEngine { CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
+ static SEngine g_engine = { &g_landscapeMemory };
+-static SEngine* g_pEngine_01436ea8 = &g_engine;
++static SEngine* GPLandscapeRenderer = &g_engine;
+ 
+ struct CQuadTreeElement {
+     CObjectCacheGroupCollection* ObjectCacheGroupCollections;
+@@ -49,13 +49,13 @@ struct CQuadTreeElement {
+     }
+     void OnPostRelocation()
+     {
+-        CEngineLandscapeMemoryManager* manager = g_pEngine_01436ea8->m_pLandscapeMemory;
++        CEngineLandscapeMemoryManager* manager = GPLandscapeRenderer->m_pLandscapeMemory;
+         for (long i = 0; i < 4; ++i) {
+             if (Children[i])
+-                manager->RebindBlockOwner(Children[i], this);
++                manager->SetVirtualBlockMovableResource(Children[i], this);
+         }
+         for (CObjectCacheGroupCollection* collection = ObjectCacheGroupCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
++            manager->SetVirtualBlockMovableResource(collection, this);
+     }
+     void UnloadStaticContents(CEngineStaticMapFileBlockManager* manager)
+     {
+diff --git a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp
+index eb975b3..1ef38ab 100644
+--- a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp
++++ b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_OnPostRelocation_00bddcb0_test.cpp
+@@ -18,12 +18,12 @@ class CEngineStaticMapFileBlockManager { public:
+ };
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
++    void SetVirtualBlockMovableResource(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
+ };
+ static CEngineLandscapeMemoryManager g_landscapeMemory;
+ struct SEngine { CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
+ static SEngine g_engine = { &g_landscapeMemory };
+-static SEngine* g_pEngine_01436ea8 = &g_engine;
++static SEngine* GPLandscapeRenderer = &g_engine;
+ 
+ struct CQuadTreeElement {
+     CObjectCacheGroupCollection* ObjectCacheGroupCollections;
+@@ -49,13 +49,13 @@ struct CQuadTreeElement {
+     }
+     void OnPostRelocation()
+     {
+-        CEngineLandscapeMemoryManager* manager = g_pEngine_01436ea8->m_pLandscapeMemory;
++        CEngineLandscapeMemoryManager* manager = GPLandscapeRenderer->m_pLandscapeMemory;
+         for (long i = 0; i < 4; ++i) {
+             if (Children[i])
+-                manager->RebindBlockOwner(Children[i], this);
++                manager->SetVirtualBlockMovableResource(Children[i], this);
+         }
+         for (CObjectCacheGroupCollection* collection = ObjectCacheGroupCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
++            manager->SetVirtualBlockMovableResource(collection, this);
+     }
+     void UnloadStaticContents(CEngineStaticMapFileBlockManager* manager)
+     {
+diff --git a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020_test.cpp b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020_test.cpp
+index 70215af..774f347 100644
+--- a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020_test.cpp
++++ b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_UnloadStaticContents_00bde020_test.cpp
+@@ -18,12 +18,12 @@ class CEngineStaticMapFileBlockManager { public:
+ };
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
++    void SetVirtualBlockMovableResource(void* block, void* owner) { (void)owner; if (g_rebinds < 16) g_rebindBlocks[g_rebinds] = block; ++g_rebinds; }
+ };
+ static CEngineLandscapeMemoryManager g_landscapeMemory;
+ struct SEngine { CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
+ static SEngine g_engine = { &g_landscapeMemory };
+-static SEngine* g_pEngine_01436ea8 = &g_engine;
++static SEngine* GPLandscapeRenderer = &g_engine;
+ 
+ struct CQuadTreeElement {
+     CObjectCacheGroupCollection* ObjectCacheGroupCollections;
+@@ -49,13 +49,13 @@ struct CQuadTreeElement {
+     }
+     void OnPostRelocation()
+     {
+-        CEngineLandscapeMemoryManager* manager = g_pEngine_01436ea8->m_pLandscapeMemory;
++        CEngineLandscapeMemoryManager* manager = GPLandscapeRenderer->m_pLandscapeMemory;
+         for (long i = 0; i < 4; ++i) {
+             if (Children[i])
+-                manager->RebindBlockOwner(Children[i], this);
++                manager->SetVirtualBlockMovableResource(Children[i], this);
+         }
+         for (CObjectCacheGroupCollection* collection = ObjectCacheGroupCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
++            manager->SetVirtualBlockMovableResource(collection, this);
+     }
+     void UnloadStaticContents(CEngineStaticMapFileBlockManager* manager)
+     {
+diff --git a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp
+index 07877c8..8068049 100644
+--- a/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp
++++ b/rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp
+@@ -7,10 +7,10 @@ static const void* g_lastOwner = 0;
+ static const void* g_lastChild = 0;
+ class CMovableResource { public: virtual ~CMovableResource() {} };
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner) { ++g_rebinds; g_lastBlock = block; g_lastOwner = owner; }
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* owner) { ++g_rebinds; g_lastBlock = block; g_lastOwner = owner; }
+ };
+-struct SEngine_01436ea8 { unsigned char _pad[0x6b0]; CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
+-SEngine_01436ea8* g_pEngine_01436ea8;
++struct CEngineLandscapeRenderer { unsigned char _pad[0x6b0]; CEngineLandscapeMemoryManager* m_pLandscapeMemory; };
++CEngineLandscapeRenderer* GPLandscapeRenderer;
+ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBase)
+ {
+     if (p)
+@@ -25,9 +25,9 @@ struct CObjectCacheGroupCollection : CMovableResource {
+     CObjectTypeCollection* ObjectTypeCollections;
+     void OnPostRelocation()
+     {
+-        CEngineLandscapeMemoryManager* manager = g_pEngine_01436ea8->m_pLandscapeMemory;
++        CEngineLandscapeMemoryManager* manager = GPLandscapeRenderer->m_pLandscapeMemory;
+         for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
++            manager->SetVirtualBlockMovableResource(collection, this);
+     }
+ };
+ struct CQuadTreeElement : CMovableResource {
+@@ -61,8 +61,8 @@ void CQuadTreeElement::RelocateData(long blockType, void* oldBase, void* newBase
+ }
+ int main()
+ {
+-    static SEngine_01436ea8 engine; static CEngineLandscapeMemoryManager mgr;
+-    engine.m_pLandscapeMemory = &mgr; g_pEngine_01436ea8 = &engine;
++    static CEngineLandscapeRenderer engine; static CEngineLandscapeMemoryManager mgr;
++    engine.m_pLandscapeMemory = &mgr; GPLandscapeRenderer = &engine;
+     CQuadTreeElement root, c0, c2, c2moved;
+     root.Children[0] = &c0; root.Children[1] = 0; root.Children[2] = &c2; root.Children[3] = 0;
+     CObjectTypeCollection tA, tB; tA.Next = &tB; tB.Next = 0;
+diff --git a/rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp b/rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp
+index b7dd92f..42d6e19 100644
+--- a/rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp
++++ b/rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp
+@@ -1,68 +1,64 @@
+ #include <cstdio>
+ 
+-typedef int EThreadedFilePriority;
++// CWaterPatchMesh::OnPostRelocation() 0x00BEAA30: a mesh with a vertex buffer registers itself as that block's resource; without one it does nothing.
+ 
+-class CBankFileAsyncData;
++struct CMovableResource { void* vfptr; };
+ 
+-struct AsyncMgr {
+-    void Reprioritise(void* item, CBankFileAsyncData* owner);
++struct CEngineLandscapeMemoryManager {
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* resource);
+ };
+ 
+-struct AsyncRoot {
+-    char pad[0x6b0];
+-    AsyncMgr* mgr;
++struct CEngineLandscapeRenderer {
++    char _pad[0x6b0];
++    CEngineLandscapeMemoryManager* MemoryManager;
+ };
+ 
+-AsyncRoot* g_asyncRoot;
++CEngineLandscapeRenderer* GPLandscapeRenderer;
+ 
+-class CBankFileAsyncData { public:
+-    char pad[0x10];
+-    void* item;
+-    void ChangeLoadingPriority();
++struct CWaterPatchMesh : CMovableResource {
++    char _pad04[0xc];
++    void* VertexBuffer;
++    void OnPostRelocation();
+ };
+ 
+ // captured call
+-static void* g_seenItem;
+-static CBankFileAsyncData* g_seenOwner;
++static void* g_seenBlock;
++static CMovableResource* g_seenResource;
+ static int g_calls;
+ 
+-void AsyncMgr::Reprioritise(void* item, CBankFileAsyncData* owner)
++void CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(void* block, CMovableResource* resource)
+ {
+-    g_seenItem = item;
+-    g_seenOwner = owner;
++    g_seenBlock = block;
++    g_seenResource = resource;
+     ++g_calls;
+ }
+ 
+-void CBankFileAsyncData::ChangeLoadingPriority()
++void CWaterPatchMesh::OnPostRelocation()
+ {
+-    void* it = this->item;
+-    if (it)
+-    {
+-        g_asyncRoot->mgr->Reprioritise(it, this);
+-    }
++    if (VertexBuffer)
++        GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(VertexBuffer, this);
+ }
+ 
+ int main()
+ {
+-    AsyncMgr mgr;
+-    static char rootBuf[sizeof(AsyncRoot)];
+-    AsyncRoot* root = (AsyncRoot*)rootBuf;
+-    root->mgr = &mgr;
+-    g_asyncRoot = root;
++    CEngineLandscapeMemoryManager manager;
++    static CEngineLandscapeRenderer renderer;
++    renderer.MemoryManager = &manager;
++    GPLandscapeRenderer = &renderer;
+ 
+-    // Case 1: item != null -> forwards (item, this)
+-    CBankFileAsyncData a;
++    // Case 1: a vertex buffer -> one call with (block, this)
++    CWaterPatchMesh a;
+     int dummy = 0x1234;
+-    a.item = &dummy;
+-    g_calls = 0; g_seenItem = 0; g_seenOwner = 0;
+-    a.ChangeLoadingPriority();
+-    bool ok1 = (g_calls == 1) && (g_seenItem == &dummy) && (g_seenOwner == &a);
++    a.VertexBuffer = &dummy;
++    g_calls = 0; g_seenBlock = 0; g_seenResource = 0;
++    a.OnPostRelocation();
++    bool ok1 = (g_calls == 1) && (g_seenBlock == &dummy) && (g_seenResource == &a);
+ 
+-    // Case 2: item == null -> no call
+-    CBankFileAsyncData b;
+-    b.item = 0;
++    // Case 2: no vertex buffer -> no call
++    CWaterPatchMesh b;
++    b.VertexBuffer = 0;
+     g_calls = 0;
+-    b.ChangeLoadingPriority();
++    b.OnPostRelocation();
+     bool ok2 = (g_calls == 0);
+ 
+     if (ok1 && ok2)
+@@ -70,4 +66,4 @@ int main()
+     else
+         printf("FAIL c1=%d c2=%d\n", ok1, ok2);
+     return (ok1 && ok2) ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40_test.cpp b/rebuild/tests/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40_test.cpp
+index d2076f9..fb40d97 100644
+--- a/rebuild/tests/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40_test.cpp
++++ b/rebuild/tests/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40_test.cpp
+@@ -4,10 +4,10 @@
+ static char g_seq[128] = "";
+ static void note(const char* s) { std::strcat(g_seq, s); }
+ class CMovableResource { public: virtual void v00() { } }; static void* g_blocks[5]; static long g_n = 0; static CMovableResource* g_owner = 0;
+-class CEngineLandscapeMemoryManager { public: void RebindBlockOwner(void* b, CMovableResource* o) { note("B"); g_blocks[g_n++] = b; g_owner = o; } void RebindBufferOwner(void* b, CMovableResource* o) { note("b"); g_blocks[g_n++] = b; g_owner = o; } };
++class CEngineLandscapeMemoryManager { public: void SetVirtualBlockMovableResource(void* b, CMovableResource* o) { note("B"); g_blocks[g_n++] = b; g_owner = o; } void RebindBufferOwner(void* b, CMovableResource* o) { note("b"); g_blocks[g_n++] = b; g_owner = o; } };
+ struct SEngine { unsigned char _pad[0x6b0]; CEngineLandscapeMemoryManager* m_pLandscapeMemory; }; static CEngineLandscapeMemoryManager g_mem; static SEngine g_engine; static SEngine* g_pEngine = &g_engine;
+ struct CMesh : CMovableResource { unsigned char _pad04[0x40]; void* m_pBuffer44; void* m_pBlock48; void* m_pBuffer4c; void* m_pBlock50; void* m_pBuffer54;
+-    void OnPostRelocation() { CEngineLandscapeMemoryManager* manager = g_pEngine->m_pLandscapeMemory; manager->RebindBlockOwner(m_pBlock50, this); manager->RebindBufferOwner(m_pBuffer54, this); manager->RebindBufferOwner(m_pBuffer44, this); manager->RebindBlockOwner(m_pBlock48, this); manager->RebindBufferOwner(m_pBuffer4c, this); } };
++    void OnPostRelocation() { CEngineLandscapeMemoryManager* manager = g_pEngine->m_pLandscapeMemory; manager->SetVirtualBlockMovableResource(m_pBlock50, this); manager->RebindBufferOwner(m_pBuffer54, this); manager->RebindBufferOwner(m_pBuffer44, this); manager->SetVirtualBlockMovableResource(m_pBlock48, this); manager->RebindBufferOwner(m_pBuffer4c, this); } };
+ 
+ int main()
+ {
+diff --git a/rebuild/tests/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90_test.cpp b/rebuild/tests/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90_test.cpp
+index ad98366..09c1468 100644
+--- a/rebuild/tests/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90_test.cpp
++++ b/rebuild/tests/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_OnPostRelocation_00bf9b90_test.cpp
+@@ -2,15 +2,15 @@
+ #include <cstdlib>
+ #include <cstring>
+ static char g_seq[64] = "";
+-static void* g_block = 0; static void* g_owner = 0; class CMovableResource; struct CLandscapeMemory { void RebindBlockOwner(void* b, CMovableResource* o) { std::strcat(g_seq, "R"); g_block = b; g_owner = o; } void AppendFreeEdgeNode(void* b) { std::strcat(g_seq, "E"); g_block = b; } void FreeBlock(void* b) { std::strcat(g_seq, "F"); g_block = b; } };
++static void* g_block = 0; static void* g_owner = 0; class CMovableResource; struct CLandscapeMemory { void SetVirtualBlockMovableResource(void* b, CMovableResource* o) { std::strcat(g_seq, "R"); g_block = b; g_owner = o; } void AppendFreeEdgeNode(void* b) { std::strcat(g_seq, "E"); g_block = b; } void FreeBlock(void* b) { std::strcat(g_seq, "F"); g_block = b; } };
+ struct SEngine { unsigned char _pad[0x6b0]; CLandscapeMemory* m_pMem; }; static CLandscapeMemory g_mem; static SEngine g_engine; static SEngine* g_pEngine = &g_engine;
+ class CMovableResource { public: virtual void v00() { } ~CMovableResource() { } };
+ struct COwned { virtual ~COwned() { std::strcat(g_seq, "D"); } };
+ struct CLayerMesh : CMovableResource { unsigned char _pad04[0x30]; void* m_pVertexBlock; void* m_pIndexBlock; COwned* m_pOwned; unsigned char _pad40[8]; bool m_shared;
+     CLayerMesh() : m_pVertexBlock(0), m_pIndexBlock(0), m_pOwned(0), m_shared(false) { }
+-    void OnPostRelocation() { if (m_pVertexBlock && !m_shared) g_pEngine->m_pMem->RebindBlockOwner(m_pVertexBlock, this); if (m_pIndexBlock) g_pEngine->m_pMem->RebindBlockOwner(m_pIndexBlock, this); }
++    void OnPostRelocation() { if (m_pVertexBlock && !m_shared) g_pEngine->m_pMem->SetVirtualBlockMovableResource(m_pVertexBlock, this); if (m_pIndexBlock) g_pEngine->m_pMem->SetVirtualBlockMovableResource(m_pIndexBlock, this); }
+     ~CLayerMesh() { if (m_pVertexBlock && !m_shared) g_pEngine->m_pMem->AppendFreeEdgeNode(m_pVertexBlock); if (m_pIndexBlock) { g_pEngine->m_pMem->FreeBlock(m_pIndexBlock); m_pIndexBlock = 0; } if (m_pOwned) delete m_pOwned; } };
+-struct CBatch : CMovableResource { unsigned char _pad[0x34]; void* m_pVertexBlock; void* m_pIndexBlock; void OnPostRelocation() { CLandscapeMemory* m = g_pEngine->m_pMem; m->RebindBlockOwner(m_pIndexBlock, this); m->RebindBlockOwner(m_pVertexBlock, this); } };
++struct CBatch : CMovableResource { unsigned char _pad[0x34]; void* m_pVertexBlock; void* m_pIndexBlock; void OnPostRelocation() { CLandscapeMemory* m = g_pEngine->m_pMem; m->SetVirtualBlockMovableResource(m_pIndexBlock, this); m->SetVirtualBlockMovableResource(m_pVertexBlock, this); } };
+ 
+ int main() {
+     g_engine.m_pMem = &g_mem; CBatch b; int v, i; b.m_pVertexBlock = &v; b.m_pIndexBlock = &i; b.OnPostRelocation(); if (std::strcmp(g_seq, "RR") || g_block != &v || g_owner != &b) { std::printf("00bf9b90_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0_test.cpp b/rebuild/tests/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0_test.cpp
+index f779169..2f56c06 100644
+--- a/rebuild/tests/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0_test.cpp
++++ b/rebuild/tests/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0_test.cpp
+@@ -2,7 +2,7 @@
+ #include <cstdio>
+ 
+ static void* g_blocks[16]; static void* g_owners[16]; static int g_n = 0;
+-struct CMemory { void RebindBlockOwner(void* b, void* o) { g_blocks[g_n] = b; g_owners[g_n] = o; ++g_n; } };
++struct CMemory { void SetVirtualBlockMovableResource(void* b, void* o) { g_blocks[g_n] = b; g_owners[g_n] = o; ++g_n; } };
+ struct SEngine { CMemory* m_pLandscapeMemory; };
+ static SEngine g_engine; static SEngine* g_pEngine = &g_engine;
+ 
+@@ -12,11 +12,11 @@ class CEngineWaterBackgroundSubPatch { public:
+     {
+         CMemory* memory = g_pEngine->m_pLandscapeMemory;
+         for (long i = 0; i < 4; ++i) {
+-            if (BridgeIndexBuffers[i]) memory->RebindBlockOwner(BridgeIndexBuffers[i], this);
+-            if (BridgeVertexBuffers[i]) memory->RebindBlockOwner(BridgeVertexBuffers[i], this);
++            if (BridgeIndexBuffers[i]) memory->SetVirtualBlockMovableResource(BridgeIndexBuffers[i], this);
++            if (BridgeVertexBuffers[i]) memory->SetVirtualBlockMovableResource(BridgeVertexBuffers[i], this);
+         }
+-        if (IndexBuffer) memory->RebindBlockOwner(IndexBuffer, this);
+-        if (VertexBuffer) memory->RebindBlockOwner(VertexBuffer, this);
++        if (IndexBuffer) memory->SetVirtualBlockMovableResource(IndexBuffer, this);
++        if (VertexBuffer) memory->SetVirtualBlockMovableResource(VertexBuffer, this);
+     }
+ };
+ 
+diff --git a/rebuild/tests/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70_test.cpp b/rebuild/tests/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70_test.cpp
+index 1ae5dde..83e8049 100644
+--- a/rebuild/tests/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70_test.cpp
++++ b/rebuild/tests/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70_test.cpp
+@@ -2,13 +2,13 @@
+ #include <cstdlib>
+ #include <cstring>
+ static char g_seq[64] = "";
+-static void* g_block = 0; static void* g_owner = 0; class CMovableResource; struct CLandscapeMemory { void RebindBlockOwner(void* b, CMovableResource* o) { std::strcat(g_seq, "R"); g_block = b; g_owner = o; } void AppendFreeEdgeNode(void* b) { std::strcat(g_seq, "E"); g_block = b; } void FreeBlock(void* b) { std::strcat(g_seq, "F"); g_block = b; } };
++static void* g_block = 0; static void* g_owner = 0; class CMovableResource; struct CLandscapeMemory { void SetVirtualBlockMovableResource(void* b, CMovableResource* o) { std::strcat(g_seq, "R"); g_block = b; g_owner = o; } void AppendFreeEdgeNode(void* b) { std::strcat(g_seq, "E"); g_block = b; } void FreeBlock(void* b) { std::strcat(g_seq, "F"); g_block = b; } };
+ struct SEngine { unsigned char _pad[0x6b0]; CLandscapeMemory* m_pMem; }; static CLandscapeMemory g_mem; static SEngine g_engine; static SEngine* g_pEngine = &g_engine;
+ class CMovableResource { public: virtual void v00() { } ~CMovableResource() { } };
+ struct COwned { virtual ~COwned() { std::strcat(g_seq, "D"); } };
+ struct CLayerMesh : CMovableResource { unsigned char _pad04[0x30]; void* m_pVertexBlock; void* m_pIndexBlock; COwned* m_pOwned; unsigned char _pad40[8]; bool m_shared;
+     CLayerMesh() : m_pVertexBlock(0), m_pIndexBlock(0), m_pOwned(0), m_shared(false) { }
+-    void OnPostRelocation() { if (m_pVertexBlock && !m_shared) g_pEngine->m_pMem->RebindBlockOwner(m_pVertexBlock, this); if (m_pIndexBlock) g_pEngine->m_pMem->RebindBlockOwner(m_pIndexBlock, this); }
++    void OnPostRelocation() { if (m_pVertexBlock && !m_shared) g_pEngine->m_pMem->SetVirtualBlockMovableResource(m_pVertexBlock, this); if (m_pIndexBlock) g_pEngine->m_pMem->SetVirtualBlockMovableResource(m_pIndexBlock, this); }
+     ~CLayerMesh() { if (m_pVertexBlock && !m_shared) g_pEngine->m_pMem->AppendFreeEdgeNode(m_pVertexBlock); if (m_pIndexBlock) { g_pEngine->m_pMem->FreeBlock(m_pIndexBlock); m_pIndexBlock = 0; } if (m_pOwned) delete m_pOwned; } };
+ 
+ int main() {

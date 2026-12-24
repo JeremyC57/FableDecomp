@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/72/CTCPhysicsNavigator_SetPosition_00726750.cpp
++++ b/rebuild/src/compiled/00/72/CTCPhysicsNavigator_SetPosition_00726750.cpp
+@@ -1,7 +1,12 @@
++// Leaf: ?CTCPhysicsNavigator_SetPosition@@YIXPAXHPBUVec3@@@Z
++
+ struct Vec3 { float x, y, z; };
+-extern int __fastcall CTCPhysicsNavigator_Notify(void* navigator, int edxpass, const Vec3* v);
++class C3DVector;
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#include "engine/CTCPhysicsBase.h"
+ void __fastcall CTCPhysicsNavigator_SetPosition(void* navigator, int edxpass, const Vec3* v)
+ {
+-    CTCPhysicsNavigator_Notify(navigator, edxpass, v);
++    ((CTCPhysicsBase*)navigator)->CTCPhysicsBase::SetPosition(*(const C3DVector*)v);
+     *(Vec3*)((char*)navigator + 0x89) = *v;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,11 @@
+x
+008d9740	?OnActivate@CModeJackOfBladesFloat@@QAEXXZ	?OnActivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ	008d9740
+008d77a0	?FrameUpdate@CModeJackOfBladesScream@@QAEXXZ	?FrameUpdate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ	008d77a0
+008d6a10	?OnDeactivate@CModeDragonRearUp@@QAEXXZ	?OnDeactivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008d6a10
+008d6a30	@FableDestValV_008d6a30@4	?OnActivate@CModeDragonHover@NCreatureMode@@UAEXXZ	008d6a30
+008e7a00	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAEXXZ	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ	008e7a00
+00662020	?Getter_FieldE0_FC@@YIIPBUGetter_FieldE0_FC_OuterOverlay@@@Z	?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ	00662020
+008d6650	?GetOutOfActionRecoveryFrames@CModeDazed@NCreatureMode@@UAEJXZ	?GetParticleEffectIndex@CModeDazed@NCreatureMode@@EBEJXZ	008d6650
+008d6660	?GetOutOfActionTimeSeconds@CModeDazed@NCreatureMode@@UAEMXZ	?GetModeDurationSeconds@CModeDazed@NCreatureMode@@EBEMXZ	008d6660
+008d6670	?GetOutOfActionRecoveryFrames@CModeStunned@NCreatureMode@@UAEJXZ	?GetParticleEffectIndex@CModeStunned@NCreatureMode@@EBEJXZ	008d6670
+008d6680	?GetOutOfActionTimeSeconds@CModeStunned@NCreatureMode@@UAEMXZ	?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ	008d6680

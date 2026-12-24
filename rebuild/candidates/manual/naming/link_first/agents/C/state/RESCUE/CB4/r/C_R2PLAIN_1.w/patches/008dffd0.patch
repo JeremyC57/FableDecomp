@@ -1,0 +1,77 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeGuildmasterPowerUpHeal_FrameUpdate_008dffd0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeGuildmasterPowerUpHeal_FrameUpdate_008dffd0.cpp
+@@ -1,5 +1,5 @@
+ // NCreatureMode::CModeGuildmasterPowerUpHeal::FrameUpdate() -- base update; when the heal timer runs out or the boss has no living helper creatures left, set the "heal followers release" combat action
+-// Leaf: ?FrameUpdate@CModeGuildmasterPowerUpHeal
++// Leaf: ?FrameUpdate@CModeGuildmasterPowerUpHeal@NCreatureMode@@UAEXXZ
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008DFFD0, 140 bytes (+ int3 padding), `ret`; vtable 0x012685BC slot 3.
+ // Callees: CModeBase::FrameUpdate @ 0x0073AC50 (qualified), CVectorMap::LowerBound @ 0x0040F020 (inlined out-parameter
+@@ -16,27 +16,13 @@
+ class CCreatureActionBase;
+ class CTCBase;
+ 
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
++#include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#include "engine/CThing.h"
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-class CThingCreatureBase { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];        // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;            // +0x44
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
++class CThingCreatureBase : public CThing { public:
+     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+ };
+ 
+@@ -56,13 +42,10 @@
+     CCombatAction_Guildmaster_HealFollowersRelease(CThingCreatureBase& owner);   // 0x008E4860 (Ego_r + FableWin AAV)
+ };
+ 
+-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
+-    virtual void v00();
+-    CThingCreatureBase* ParentThing;       // +0x04
+-    unsigned char       _body[0x14];
+-    void FrameUpdate();                    // 0x0073AC50
+-};
+-struct CModeStandBase : CModeBase {        // retail sizeof 0x68
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/CTCCreatureModeManager.h"
++struct CModeStandBase : CTCCreatureModeManager::CModeBase {        // retail sizeof 0x68
+     unsigned char _stand[0x4c];
+ };
+ 
+@@ -76,12 +59,12 @@
+ 
+ void NCreatureMode::CModeGuildmasterPowerUpHeal::FrameUpdate()
+ {
+-    CModeBase::FrameUpdate();
++    CTCCreatureModeManager::CModeBase::FrameUpdate();
+     long remaining = --Timer;
+     CTCBoss* boss;
+-    ParentThing->GetInterface(&boss, 0xad);
++    ParentThing.GetTC(TCI_BOSS, &boss);
+     if (remaining <= 0 || boss->CountLivingHelpers() == 0) {
+-        CThingCreatureBase* creature = ParentThing;
++        CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(&ParentThing);
+         creature->SetCurrentAction(CCombatAction_Guildmaster_HealFollowersRelease(*creature));
+     }
+-}
+\ No newline at end of file
++}

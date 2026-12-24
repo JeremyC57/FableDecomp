@@ -4,6 +4,7 @@
 // Callees: the def base constructor @ 0x0044C0C0 , the map constructors @ 0x004DFAC5 (QuakeIntensities +0x28, std::map<EQuakeStrength, float>) and 0x004DFAE3 (QuakeDurations +0x34, std::map<EQuakeLength, float>). Vtable 0x0124273C = CRumbleDef (rtti-vtables.tsv; the chunk label "CFireheartMinigameDef" is propagated). Shape: the size-optimised module, the first member address formed before the vtable store; `this` is returned.
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
 #include "stlport/fable_map.h"
 #pragma optimize("s", on)
 enum EQuakeStrength;

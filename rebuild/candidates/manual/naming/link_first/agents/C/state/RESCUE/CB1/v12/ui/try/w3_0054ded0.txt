@@ -1,0 +1,4 @@
+EQ	00429b72	pickany	5	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+EQ	0054e1a0	pickany	8	8	n	n	??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z
+EQ	0054e1b0	pickany	8	8	n	n	??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z
+EQ	0054e1c0	pickany	30	30	n	n	??_GCFrontEndButton@NUISystem@@UAEPAXI@Z

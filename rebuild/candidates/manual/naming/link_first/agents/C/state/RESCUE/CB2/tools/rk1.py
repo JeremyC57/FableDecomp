@@ -46,7 +46,7 @@ for a in rows:
         t=struct.unpack('<i',r)[0]; t=int(a,16)+p[0]+4+t if p[1]==0x14 else t&0xffffffff
         l='\t'.join((a,HR.get(p[2],p[2]),R.get(q[2],q[2]),'%08x'%t))
         if l in seen: continue
-        seen.add(l); (prs if p[1]==0x14 or q[2][:4]!='??_7' else dat).write(l+'\n')
+        seen.add(l); prs.write(l+'\n')   # class tables too: without the line respell cannot prove a row whose table takes another name (C_MODETAB_1, C_LODINFO_1, 2026-12-24)
     for k in Q:
         if k not in H and k[1]!='.debug$S' and lead(k)!=nn: print('    NEW',k[1],lead(k),Q[k][0],'sel',Q[k][2])
     for k in H:

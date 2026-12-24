@@ -61,3 +61,4 @@ void CMemoryFile::OpenFromFile(CAFile& file, long length, CASuspendableProcess* 
     reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(DataBuffer).resize((length + blockSize - 1) / blockSize * blockSize);
     file.Read(DataBuffer.m_start, length, process);
 }
+#pragma optimize("s", on)   // the copy of resize(unsigned int) is compiled at the end of the unit; its home 0x004861DF is compiled for size

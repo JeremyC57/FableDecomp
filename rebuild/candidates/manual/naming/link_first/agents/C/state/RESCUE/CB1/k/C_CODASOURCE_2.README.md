@@ -35,7 +35,7 @@ The local classes of these 20 rows are gone.
 
 **Two rows get the shared class and keep their function name.** 0x00C43390 `CAudioObject::CanAcquireVoice` and 0x00C43910 `CAudioObject::CanPlay` become members of `CCodaSource`.
 
-**0x00C35D10, `CCodaBufferQueue::GetPlayBuffer`, becomes pick-any.** The name stays. It is an inline function of the SDK's class. Fable.exe has it out of line, called at 0x00C5B40A only, and inline in 0x00C43910 (from 0x00C43927), 0x00C43DE0 (0x00C43DE7) and 0x00C44090 (0x00C440A2): the number of slots tested, then the entry at the play index. The objects of 0x00C43910 and 0x00C43DE0 get a copy of it with this kit, and a strong home would clash with them. In the SDK's CODAApi.lib it stands in five objects (CodaSource, ApiSource, SalBaseVoice, SalSwBaseVoice, SalOpenALVoice), each time as a 19-byte pick-any COMDAT. The home 0x00C35D10 goes from strong to pick-any (HOME_CHANGE.tsv; on A's MAY list). HOMEQ
+**0x00C35D10, `CCodaBufferQueue::GetPlayBuffer`, becomes pick-any.** The name stays. It is an inline function of the SDK's class. Fable.exe has it out of line, called at 0x00C5B40A only, and inline in 0x00C43910 (from 0x00C43927), 0x00C43DE0 (0x00C43DE7) and 0x00C44090 (0x00C440A2): the number of slots tested, then the entry at the play index. The objects of 0x00C43910 and 0x00C43DE0 get a copy of it with this kit, and a strong home would clash with them. In the SDK's CODAApi.lib it stands in five objects (CodaSource, ApiSource, SalBaseVoice, SalSwBaseVoice, SalOpenALVoice), each time as a 19-byte pick-any COMDAT. The home 0x00C35D10 goes from strong to pick-any (HOME_CHANGE.tsv; on A's MAY list). Four landed objects outside the kit also define it, 0x00C35E30, 0x00C44090, 0x00C44100 and 0x00C59BC0; each copy is pick-any and identical to the home.
 
 **Two rows only lose an old name.** 0x00C276B0 declared `CODA_SetSourceVolume` and never called it; the declaration is gone. In 0x00C35CC0 one comment line changes.
 
@@ -74,23 +74,26 @@ All switches are off by default and only add.
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All 32 are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **0x00C42FB0** holds the landed body of its callee 0x00C42C90 a second time, as before: Fable.exe keeps `this` in ecx across that call, and VC7.1 does so only when it has seen the callee. GRADE
-- **Copies.** usedcopies.py finds no used copy in the objects that differs from its home.
-- **Copies outside the kit (step 6b).** OUTSIDE
-- **Selection change (step 7d).** SELX
+- **0x00C42FB0** holds the landed body of its callee 0x00C42C90 a second time, as before: Fable.exe keeps `this` in ecx across that call, and VC7.1 does so only when it has seen the callee. Step 6b lists the second copy as HEAD debt, unchanged. The `// Retail-asm:` and `// Helper:` lines of 0x00C42F50 stand as at HEAD.
+- **Copies.** usedcopies.py finds no used copy in the objects that differs from its home and no name without a home (NONAME: none). One unused copy differs, `ceil(float)` (home 0x0057A2D0) in the object of 0x00C271F0 and its unwind row 0x012133C0. Nothing refers to it, and it is the same as before the kit.
+- **Copies outside the kit (step 6b).** None that differs: 0 clashes, 0 outside copies listed. The other HEAD debt entry is `ceil` in 0x00C271F0.
+- **Selection change (step 7d).** 32 homes measured, one changed: 0x00C35D10, named above.
 - **Tests.** The tests of 0x00C43390, 0x00C43910 and 0x00C35D10, the 16 tests of the other members, the four of the C functions and those of 0x00C27620, 0x00C276B0, 0x00C279E0 and 0x00C27A20 are new and run the row's own source; the old ones ran models of their own or only printed their line. The tests of 0x00C49420, 0x00C49650 and 0x00C49820 ran the row's source before and take the new names. Those of 0x00C271F0 and 0x00C35CC0 stay as they are, models of their own. All pass (logs/kit_tests.log).
-- **Rows that include the headers or a changed source (--headers).** INCL
-- **Local models.** LOCALS
+- **Rows that include the headers or a changed source (--headers).** 358 landed rows include one of the changed headers. For 315 the text after the preprocessor is the same as before. The other 43 get a changed text; each was compiled and proved the same or stands in the kit. 14 of them are the unwind rows of 0x00C271F0 (0x012133C0), 0x00C49650 (0x01215B9A, 0x01215BA2, 0x01215BAD, 0x01215BB8, 0x01215BC3, 0x01215BCB) and 0x00C49820 (0x01215BDD, 0x01215BE5, 0x01215BF0, 0x01215BFB, 0x01215C06, 0x01215C0E, 0x01215C19), which include the source of their parent; their own functions are the same and their tests pass. The thin row 0x012133E4 includes 0x00C276B0 and changes with it.
+- **One name, two rows.** 0x00C271F0 gets its own line in self_symbols.tsv; its unwind row 0x012133C0 has carried the same name from before (SELF_MULTI_OK.tsv, PLAN5 section 0.4).
+- **Local models.** None new in the 32 rows (local_models.py).
 
-**Names closed.** EXPECTED_MOVES.tsv: MOVES. No name of A's wait list.
+**Names closed.** EXPECTED_MOVES.tsv: 17 moves, all to `agree_descriptive`: 12 from `split_unknown`, 4 from `standin`, 1 from `agree_unverified`. No name of A's wait list.
 
-**LEFT.tsv.** LEFTX
+**LEFT.tsv.** Empty.
 
 **Open work.** The other functions of the C API that the game calls keep their present names until a later kit (SDK_1), for example 0x00C35B10, 0x00C35CA0, 0x00C35CC0, 0x00C35D50 and 0x00C35F20. 0x00C271F0 keeps its local classes; they go with the sound event kits.
 
 **Not checked.** The game was not run.
 
+**Gate.** The full gate passed on FullDecomp-C 5571740ef8; stage sha db5c68bc2f7f2019ac1ad04115dbd88cbaaee8bc.
+
 ## Landing
 
 - Queue subject: land: the setters and the play control of the GameCODA sources get their SDK names
-- Body: 15 members of CCodaSource, CSalPlatform::IncPlayingVoices and four functions of the C API stand on the shared classes under the names of the GameCODA SDK 2.10 (one source, descriptive lines that say what fits and what does not). Seven callers follow, two rows lose an old name. Every own function still equals Fable.exe. Three add-only opt-ins in shared headers.
+- Body: 15 members of CCodaSource, CSalPlatform::IncPlayingVoices and four functions of the C API stand on the shared classes under the names of the GameCODA SDK 2.10 (one source, descriptive lines that say what fits and what does not). Seven callers follow, two rows lose an old name. Every own function still equals Fable.exe. Four add-only opt-ins in three shared headers.

@@ -1,0 +1,54 @@
+diff --git b/rebuild/include/engine/CBlendedParticleEffectSet.h b/rebuild/include/engine/CBlendedParticleEffectSet.h
+new file mode 100644
+index 0000000..b1dfeed
+--- /dev/null
++++ b/rebuild/include/engine/CBlendedParticleEffectSet.h
+@@ -0,0 +1,14 @@
++#ifndef FABLE_ENGINE_CBLENDEDPARTICLEEFFECTSET_H
++#define FABLE_ENGINE_CBLENDEDPARTICLEEFFECTSET_H
++#include "rebuild_abi.h"
++// CBlendedParticleEffectSet: the value of CMaterialDef::BlendedSwordHitEffects (engine/CMaterialDef.h declares the class only).
++// Members, order and spelling from Ego_r.pdb (struct_layouts_egor.tsv, 16 bytes); retail has the same size (map node 0x24 = 0x14 + 16).
++class CBlendedParticleEffectSet {
++public:
++    long Particle1Index;                                                 // +0x00
++    float Particle1Value;                                                // +0x04
++    long Particle2Index;                                                 // +0x08
++    float Particle2Value;                                                // +0x0c
++};
++FABLE_STATIC_ASSERT(sizeof(CBlendedParticleEffectSet) == 16);
++#endif
+diff --git a/rebuild/include/engine/COpinionPersonalityDef.h b/rebuild/include/engine/COpinionPersonalityDef.h
+index 9033afd..d3bdf64 100644
+--- a/rebuild/include/engine/COpinionPersonalityDef.h
++++ b/rebuild/include/engine/COpinionPersonalityDef.h
+@@ -88,6 +88,12 @@ public:
+     virtual void Transfer(CPersistContext&);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_COPINIONPERSONALITYDEF_DTOR_DECL
++    // Opt-in (rows 0x00456F71, 0x00456FD8): the written destructor ??1COpinionPersonalityDef@@UAE@XZ (Ego_r.pdb 0x0045F3D9, FableWin.pdb 0x0193E299), 0x00456FD8.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~COpinionPersonalityDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(33, offsetof(COpinionPersonalityDef, PersonalityTraits) == 0x3c);
+ #ifdef FABLE_RETAIL_COPINIONPERSONALITYDEF_RETAIL_SIZE
+diff --git a/rebuild/include/engine/CPlayerGuiDef.h b/rebuild/include/engine/CPlayerGuiDef.h
+index 9ba9b63..e878ece 100644
+--- a/rebuild/include/engine/CPlayerGuiDef.h
++++ b/rebuild/include/engine/CPlayerGuiDef.h
+@@ -498,6 +498,12 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+ public:
+     CPlayerGuiDef();
+ #endif
++#ifdef FABLE_RETAIL_CPLAYERGUIDEF_DTOR_DECL
++    // Opt-in (row 0x00459BB6): the destructor ??1CPlayerGuiDef@@UAE@XZ 0x00459E46 (Ego_r.pdb 0x004757A2, FableWin.pdb 0x01926704) stays a call in the
++    // deleting destructor, slot 0 of 0x012352DC, as in Fable.exe. Declaration only; slot 0 is the base's.
++public:
++    virtual ~CPlayerGuiDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(489, sizeof(CPlayerGuiDef) == 0xab4);
+ FABLE_STATIC_ASSERT_AT(490, offsetof(CPlayerGuiDef, InventoryNoMovementSound) == 0x03c);
