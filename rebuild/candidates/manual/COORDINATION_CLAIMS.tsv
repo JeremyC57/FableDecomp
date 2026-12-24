@@ -5318,3 +5318,4 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/C3DMeshLODInfo.h	naming	claimed	C_LODINFO_1 (CB2): declaration of the constructor, add-only switch
 2026-12-24	C	005f05e5,0052ac10,engine/CTCInventoryAbilities.h,engine/CThingBuilding.h	naming	claimed	C_HDRDECL_4 (CB2); 005f05e5 taken from ED1, no edit found (A 10:38 UTC)
 2026-12-24	C	00b97cb0	naming	claimed	C_FILLN_1 (CB1): the vector of CEngineSceneGrid pointers (0x00B982B0) instead of a placeholder class
+2026-12-24	C	engine/CCreatureAction_PlayerInteractionViewQuests.h	naming	claimed	C_HDRDECL_4 (CB2): constructor declaration, PTarget with its real type; add-only switch
