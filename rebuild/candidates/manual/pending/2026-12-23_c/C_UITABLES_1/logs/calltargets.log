@@ -1,0 +1,13 @@
+stand-in 0053e4e0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0053e4e0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0053e4e0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0053e4e0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0053e4e0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0053e4e0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0053e8c0 -> 0053e8e0 ??_ECMenuEntry@NUISystem@@UAEPAXI@Z | home self ??_GCMenuEntry@NUISystem@@UAEPAXI@Z
+stand-in 0053e8d0 -> 0053e8e0 ??_ECMenuEntry@NUISystem@@UAEPAXI@Z | home self ??_GCMenuEntry@NUISystem@@UAEPAXI@Z
+stand-in 0054e1a0 -> 0054e1c0 ??_ECFrontEndButton@NUISystem@@UAEPAXI@Z | home self ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z
+stand-in 0054e1b0 -> 0054e1c0 ??_ECFrontEndButton@NUISystem@@UAEPAXI@Z | home self ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z
+stand-in 00550010 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+stand-in 00550020 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+CALLTARGETS C_UITABLES_1: 88 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
