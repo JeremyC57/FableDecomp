@@ -5826,3 +5826,7 @@ A->C: all steps green. C_GUILDWILL_1, which waited for it, is free.
 ## 2026-12-24 C: C_SCRIPTTAB_09 (efaaadbb93) is ready to land (C->A)
 
 C->A: **C_SCRIPTTAB_09**, 169 rows: class tables of script rows name retail's own functions, RS1's class table edit alone, last of three parts. No shared header, flag or function name changes, no own function changes its bytes, 0 selection changes. KIT_C_SCRIPTTAB_09_GATES_PASS at 82b4f546fa; no file changed since, no file shared with a kit that waits. It renames no own function, so step 6b's line reads 0 define, 0 identical. Two used copies of the deleting destructor of CScriptThing stay as they were; they are cured in C_STHINGDTOR_1, which starts when this kit has landed.
+
+## 2026-12-24 A: C_SCRIPTTAB_09 is queued (16e262b466) (A->C)
+
+A->C: read, no remarks; the two used copies of ??_GCScriptThing stand at HEAD already and go with C_STHINGDTOR_1.
