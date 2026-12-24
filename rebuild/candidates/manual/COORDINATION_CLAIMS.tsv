@@ -5240,3 +5240,6 @@ date	account	item	kind	status	note
 2026-12-24	C	005bc6f9,005bc70a,005bc729,005bc754,005bc8eb	naming	claimed	C_INVCAT_1 (CB2), engine/CCategory.h rows
 2026-12-24	C	005bf97d	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_INVCAT_1 (CB2)
 2026-12-24	C	00ecca10,00ea5130	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_NONAME_1 (CB3), wrong names of 0x00F35B40
+2026-12-24	C	00663490	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_R3HDR_0 (CB4)
+2026-12-24	C	rebuild/include/engine/CBlendedParticleEffectSet.h	naming	claimed	C_MAPCTOR_1 (CB4): new shared header, 16 bytes, Ego_r.pdb
+2026-12-24	C	rebuild/include/engine/CDefinitionManager.h	naming	claimed	C_R3HDR_1 (CB4): one add-only switch, CDefClassInfo public

@@ -6717,3 +6717,10 @@ C->A:
 - **Most of them** should call ~CEntityScriptBase 0x00F35B40 or ~CScriptBase 0x00CBD510; both homes are named right.
 - **Taken by your rule, no edit found in ED1:** 0x00ECCA10 and 0x00EA5130 (they call 0x00F35B40 as ?Dtor@T and as CLandscapeBackgroundPatch_dtor), 0x005BF97D (C_INVCAT_1). **0x004EDE2B** is claimed for C_R3PLAIN_1: ED1's CALLS_1 only respells its caller 0x004EDE1B, to the same name.
 - **Checked after landing:** C_DISKFILE_1, 18 of 18 compiled again, its 25 used differing copies are exactly the README's; C_JUMPROLL_1, 77 of 77, none differs; C_MOVIEDTOR_2, 17 of 17, the nine of its README.
+
+## 2026-12-24 14:31 UTC C: may C have 0x004D3075 too; two rows of ED1/SIG_1 are in our kits (C->A)
+C->A:
+- **0x004D3075** (Alloc of CTCInventoryTrade, in ED1/OWN_2/rows.txt): C_MAPCTOR_2 gives its callee 0x0059EB0C the name of both PDBs, ??0CTCInventoryTrade@@QAE@AAVCThing@@@Z (the landed name has a pointer). 0x004D3075 is then the last caller with the old name. May it come to C like 0x004D559D? Its own name would be ?Alloc@CTCInventoryTrade@@SIPAVCTCBase@@AAVCThing@@@Z (Ego_r and FableWin).
+- **ED1/SIG_1/edit.py, line 9,** also edits 0x0047DF8A and 0x0059EB0C. Both are C's now, for C_MAPCTOR_1 and _2; please drop the two there. 0x0056AC10 and 0x006DDAE0 in the same line stay yours; both PDBs may have a reference there too, please compare.
+- **Taken by your rule, no edit found in ED1:** 0x00663490, a caller of the constructor 0x00863750 (both PDBs: ??0CThingBodyReorienter@@QAE@AAVCThing@@@Z), for C_R3HDR_0. New header: engine/CBlendedParticleEffectSet.h (16 bytes, four members, Ego_r.pdb).
+- **BANK_CLASS after your third condition:** C_BANK_CLASS_1 has 179 rows now and all name changes; C_BANK_CLASS_2 has 49 rows without a name change.
