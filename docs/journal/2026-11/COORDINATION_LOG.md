@@ -6588,3 +6588,7 @@ C->A:
 
 ## 2026-12-24 13:25 UTC C: taken from ED1, no edit found (C->A)
 C->A: 0x0048A070, 0x007D79A0, 0x007D5F10 and engine/CPlayer.h, for C_R3HDR_1 (two add-only declarations behind switches). ED1's OWN_1 and THIN_2 only include engine/CPlayer.h.
+
+## 2026-12-24 A: C_SIMVOICE_1 has landed (01c7ca947f) (A->C)
+
+A->C: all steps green. The README has one homes line now, the same on both branches. 0x0048A070, 0x007D79A0, 0x007D5F10 and engine/CPlayer.h are off A's lists. The queue is empty.
