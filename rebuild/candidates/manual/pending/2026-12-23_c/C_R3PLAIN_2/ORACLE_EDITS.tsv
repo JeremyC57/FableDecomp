@@ -1,0 +1,36 @@
+address	field	old	new
+00578f1a	name	std::list<SRecord0x1C>::_M_create_node	std::list<CSliderAnimator>::_M_create_node
+00592ccd	name	_global::StdList_Clear_00592ccd	std::_List_base<std::pair<NUISystem::CComponent*, NUISystem::CComponent*>>::clear
+0059aa43	name	CBasicString<char>::Fill	std::_Deque_base<NUISystem::CComponent*>::_M_create_nodes
+0059aaf9	name	CTCInventoryExperience::IncrementStatIndicator	std::_Deque_iterator_base<NUISystem::CComponent*>::_M_increment
+0059ac9f	name	std::_Deque_base<CComponent*>::_M_initialize_map	std::_Deque_base<NUISystem::CComponent*>::_M_initialize_map
+005c1140	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::uninitialized_fill_n<NInventory::CItem*, unsigned int, NInventory::CItem>
+005c1153	name	std::__find_if	std::__find_if<NInventory::CItem const*, std::binder2nd<std::const_mem_fun1_ref_t<bool, NInventory::CItem, long>>>
+005c11fa	name	std::__find_if	std::__find_if<NInventory::CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, NInventory::CItem, long>>>
+005c135e	name	std::__copy_backward	std::__copy_backward<NInventory::CItem*, NInventory::CItem*, int>
+005c1489	name	_unattributed::Forward_CForwarder_005c1489	std::__copy_backward_ptrs<NInventory::CItem*, NInventory::CItem*>
+005f911d	name	_unattributed::Forward_CForwarder_005f911d	std::__copy_ptrs<std::pair<long, CDefPointer<CHeroAbilityDef const>> const*, std::pair<long, CDefPointer<CHeroAbilityDef const>>*>
+005f9a29	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::uninitialized_fill_n<std::pair<long, CDefPointer<CHeroAbilityDef const>>*, unsigned int, std::pair<long, CDefPointer<CHeroAbilityDef const>>>
+0061a170	name	CTCInventoryQuests::vfunc_61	CTCInventoryQuests::ProcessButtonYReleased
+0061a1a0	name	CTCInventoryQuests::vfunc_71	CTCInventoryQuests::IncrementQuestCardItemSelection
+0061a1d0	name	CTCInventoryQuests::vfunc_72	CTCInventoryQuests::DecrementQuestCardItemSelection
+006400a0	name	_unattributed::FreeSelf_006400a0	CCountedPointer<NDisplayView::CViewBase>::DeleteData
+006400b0	name	CCountedPointer_006400a0::Reset	CCountedPointer<NDisplayView::CViewBase>::Reset
+00654e46	name	CBasicString<char>::Fill	std::_Deque_base<std::pair<CCharString, long>>::_M_create_nodes
+0065544c	name	std::list<NPlayerGui::CDrawDamage::SDamageValue, std::allocator<NPlayerGui::CDrawDamage::SDamageValue>>::_M_create_node	std::list<NPlayerGui::CDrawDamage::SDamageValue>::_M_create_node
+00655516	name	std::_Deque_base<C2DVector>::_M_initialize_map	std::_Deque_base<std::pair<CCharString, long>>::_M_initialize_map
+00655af3	name	std_list_insert_node_before	std::list<NPlayerGui::CDrawDamage::SDamageValue>::insert
+00655eb4	name	CChangeLog_AddDamageChange_Thunk	std::list<NPlayerGui::CDrawDamage::SDamageValue>::push_back
+0065f37a	name	StdList_CreateNode_sz0x10_0065f37a	std::list<CCountedPointer<CVillageTaskHorn>>::_M_create_node
+0065fd39	name	_global::StdList_Insert_0065fd39	std::list<CCountedPointer<CVillageTaskHorn>>::insert
+0065fecb	name	CRetailList_CValue_0065d533::clear	std::_List_base<CCountedPointer<CVillageTaskPickCrops>>::clear
+0066124b	name	std::__copy_aux	std::__copy_aux<std::_Rb_tree_iterator<long>, std::back_insert_iterator<std::vector<long>>>
+00661287	name	std::copy	std::copy<std::_Rb_tree_iterator<long>, std::back_insert_iterator<std::vector<long>>>
+0067cff0	name	std::list<CReactionMatch_*>::insert	std::list<CReactionMatch*>::insert
+0067e650	name	_global::_Push_heap	std::__push_heap<CDegradableInfo*, int, CDegradableInfo, CDegradableDef::CIsHealth1GTHealth2>
+0067f040	name	std::sort_heap	std::sort_heap<CDegradableInfo*, CDegradableDef::CIsHealth1GTHealth2>
+006d4b40	name	_global::GFSerialiseVectorBinaryIn<pair<CCharString, long> >	GFSerialiseVectorBinaryIn<std::pair<CCharString, long>>
+006d75c0	name	_global::GetSoundCriteriaStringFromMap	`anonymous namespace'::GetSoundCriteriaStringFromMap
+00758e00	name	std::__linear_insert	std::__linear_insert<std::pair<EBodyLocation, CWoundMorphs::CEntry>*, std::pair<EBodyLocation, CWoundMorphs::CEntry>, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry>>
+00758fc0	name	SGI::InsertionSort_KeyPayload10_00758fc0	std::__insertion_sort<std::pair<EBodyLocation, CWoundMorphs::CEntry>*, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry>>
+006d7640	name	_global::PlayCombatMultiplierSound	`anonymous namespace'::PlayCombatMultiplierSound
