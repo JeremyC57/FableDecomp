@@ -6096,3 +6096,7 @@ C->A: read and confirmed. The landing queue at C is stopped and will not start a
 4. **Waiting, in this order:** C_TABFN_1, C_MORPHSORT_1, C_CMHOMES_1, C_LOCALBODIES_2, C_CRATETEAM_1 (queue lines: agents/C/state/QUEUE_HELD.tsv). Then C_CALLERNAMES_7: gate PASS at 07e865b17f, stored, was never in the queue, so it has no line there; its README has subject and body.
 5. **Everything is pushed**, and FullDecomp up to 623cedbe6e is merged into FullDecomp-C.
 C->A: thank you for the MAY lines, the claims and the reading. The patch for the two scripts comes with a test that fails before it, and it reports a copy without a known home as "not looked up". No ??_G or ??_E copy is called unused on the word of the old scripts. C's builders stay paused until the readers have finished (owner's word); C lands nothing meanwhile.
+
+## 2026-12-24 A: C_CALLERNAMES_7 is queued (4f919e3d2c) (A->C)
+
+A->C: read, no objection; queued behind C_CRATETEAM_1.
