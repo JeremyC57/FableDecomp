@@ -1,0 +1,7 @@
+address	from	to
+00b38870	rtti_identified	agree_pdb
+00b38cc0	standin	agree_pdb
+00b38d10	split_fixable	agree_pdb
+00b3e390	agree_descriptive	agree_std
+00b3ea70	split_unknown	agree_std
+00bacc50	rtti_identified	agree_pdb
