@@ -26,4 +26,4 @@ Each item ends as one of:
 ## Leave out
 - `A_INFLIGHT.txt`: rows ED1 and ED2 have in open kits or tables now. ED2 is making the cure table for A's used copies (about 1,580 rows); it comes to you when it is done, do not make it twice.
 - Rows of A may be researched without a claim; editing them still needs one. If C has room for more of A's rows after this, say so in the log.
-- Building goes on beside it. Kits land one at a time, so research that makes the later kits quicker is worth more now than more builders.
+- C's builders pause while the research runs (owner, 2026-12-24): each stops at a safe point with its state saved and pushed; a full gate that already runs may finish, and its kit still comes to A. They start again from PLAN.tsv.
