@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+00619470	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>	Resize	vfunc_1	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>
+00619620	_global	GFSerialiseVectorBinaryIn<CHeroLogBook::CHeroLogBookEntry::ECategory>	GFSerialiseVectorBinaryIn<long>	_global
+00619890	CPersistContext	TransferVector<CHeroLogBook::CHeroLogBookEntry::ECategory>	TransferVector<ECategory>	CPersistContext
+00778b30	CTCFamilyMember	AddRelative	Add	CPointerListOwner_00778b30
+00c73ea0	CTestToneAudioStream	~CTestToneAudioStream	SetMemberConst_00c73ea0	_global
+0056cb60	std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>	pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>	SPairLongCSecond_004b73a0	_unattributed
+00c88890	CNullAudioStream	~CNullAudioStream	SetMemberConst_00c88890	_global

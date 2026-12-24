@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00af2360   WARN STANDIN_LEAF ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::`scalar_deleting_destructor'; names another function)
+00af2360   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00e00660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00af2360 RELOCATION_MATCH NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+  00e00660 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00b4b720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00b4b720 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??_GCEnginePrimitiveRenderer2D@@UAEPAXI@Z
+addr       parity           behav  name
+00bbd480   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z (catalog CEngineSubPrimitiveParticleGroup::`scalar_deleting_destructor'; names another function)
+00bbd480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00bbd480 RELOCATION_MATCH CEngineSubPrimitiveParticleGroup::??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z

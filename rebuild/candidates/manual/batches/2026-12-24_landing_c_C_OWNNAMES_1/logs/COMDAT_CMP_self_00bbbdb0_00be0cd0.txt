@@ -1,0 +1,8 @@
+selection	2	2	same
+size	34	34	same
+value	0	0	same
+bytes	d46dacabb607df0dab83379f6ac603da45c581ba	d46dacabb607df0dab83379f6ac603da45c581ba	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+18	type 6	??_7CEngineSubPrimitiveParticleGroup@@6B@
+IDENTICAL

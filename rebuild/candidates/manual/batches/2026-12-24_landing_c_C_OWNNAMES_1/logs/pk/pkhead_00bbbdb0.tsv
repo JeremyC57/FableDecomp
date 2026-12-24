@@ -1,0 +1,5 @@
+# leaf ??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z  source_a=yes  
+EQ	EQ	00b98a50	b,c	pickany	34	34	n	n	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+NEQ	NEQ	00b9c110	c	pickany	30	28	n	n	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z
+NEQ	NEQ	00bbd480	b,c	pickany	30	28	n	y	??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z

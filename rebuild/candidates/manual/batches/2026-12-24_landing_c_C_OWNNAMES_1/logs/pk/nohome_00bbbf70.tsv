@@ -1,0 +1,8 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??1CEngineSubPrimitiveBase@@UAE@XZ
+?GetEnable3DDisplacement@CEngineScreenEffectDisplacementRenderer@@QBE_NXZ
+?SetAlpha@CEngineSubPrimitiveBase@@QAEXE@Z
+?SetRenderFlags@CEngineSubPrimitiveBase@@QAEXK@Z
+?sqrt@@YAMM@Z
+_sqrtf

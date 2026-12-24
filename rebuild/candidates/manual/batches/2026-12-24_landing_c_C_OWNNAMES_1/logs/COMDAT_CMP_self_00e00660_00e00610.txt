@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	5b49acd83de607ca64b59e6c58088863615c9f1f	5b49acd83de607ca64b59e6c58088863615c9f1f	same
+relocs	3	3	same
+  reloc	+7	type 20	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+  reloc	+e	type 20	??1CScriptBase@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

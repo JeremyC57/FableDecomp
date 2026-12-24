@@ -9,15 +9,9 @@
 // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A56B0
 // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
 // bodies of this shape.
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                           // 0x0099A2F0
-};
-
-class CParticleSimulationRenderData : public CBaseClassNonCopyable { public:
-    CParticleSimulationRenderData();
-};
+#define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_VIRTUAL_MODEL
+#define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_CTOR
+#include "engine/CParticleSimulationRenderData.h"
 
 CParticleSimulationRenderData::CParticleSimulationRenderData()
     : CBaseClassNonCopyable()

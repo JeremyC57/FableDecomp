@@ -5,28 +5,22 @@
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
 // Shape (family L116 = landed family K056, 0x00BB1780): CEngineSubPrimitiveBase's inline constructor (Ego_r.pdb Parent +0x0C,
 //   NextSubPrimitive +0x10 cleared); the base's own vptr store is dead and dropped, leaving only 0x012A5BB0.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass {
-protected:
-    CBaseClassNonCopyable();                             // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();
-};
-class CEngineInternalPrimitiveBase { };
-class CEnginePrimitiveManager;
-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
-public:
-    CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
-    unsigned long RenderFlags;                           // +0x04
-    unsigned char Alpha;                                 // +0x08
-    CEngineInternalPrimitiveBase* Parent;                // +0x0C
-    CEngineSubPrimitiveBase* NextSubPrimitive;           // +0x10
-    CEnginePrimitiveManager* Manager;                    // +0x14
-};
+// The base class comes from the shared header, with its generated destructor: retail's slot 0 of the class table 0x012A5BB0, 0x00BBD480, calls ~CBaseClassNonCopyable 0x0099A300
+// itself and frees through CEngineSubPrimitiveBase::operator delete 0x00BEB550.
+#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+#include "engine/CEngineSubPrimitiveBase.h"
+// Inline, as in retail: 0x00BBBF70 and 0x00BE0CD0 have this constructor expanded at their first `new` and call it at their second.
 class CEngineSubPrimitiveParticleGroup : public CEngineSubPrimitiveBase {
 public:
-    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent);
+    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent) : CEngineSubPrimitiveBase(parent) { }
 };
-CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent)
-    : CEngineSubPrimitiveBase(parent)
+
+// Fidelity: scaffolding, not retail. The call in it may not be expanded, so this unit emits the constructor. Never called.
+namespace {
+#pragma inline_depth(0)
+CEngineSubPrimitiveParticleGroup* MakeParticleGroup(CEngineInternalPrimitiveBase* parent)
 {
+    return new CEngineSubPrimitiveParticleGroup(parent);
+}
+#pragma inline_depth()
 }

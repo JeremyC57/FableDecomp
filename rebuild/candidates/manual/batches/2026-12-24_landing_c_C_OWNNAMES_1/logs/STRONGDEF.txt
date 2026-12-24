@@ -1,0 +1,14 @@
+SAME	0x00AF2330 new self (pickany) v 0x00AF2620 (pickany): ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00AF2330 new self (pickany) v 0x00AF2AF0 (pickany): ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00AF2360 new self (pickany) v 0x00AF2620 (pickany): ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF2360 new self (pickany) v 0x00AF2AF0 (pickany): ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B4B6C0 new self (pickany) v 0x00B4AC10 (pickany): ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B4B6C0 new self (pickany) v 0x00B4B720 (pickany): ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BB1DF0 new self (pickany) v 0x00BB6520 (pickany): ??_GCParticleSimulationRenderData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BBD480 new self (pickany) v 0x00BBBF70 (pickany): ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BBD480 new self (pickany) v 0x00BE0CD0 (pickany): ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E00660 new self (pickany) v 0x00E00610 (pickany): ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BBBDB0 selection 1 -> 2 (pickany) v 0x00BBBF70 (pickany): ??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00BBBDB0 selection 1 -> 2 (pickany) v 0x00BE0CD0 (pickany): ??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z [comdat_cmp IDENTICAL]
+HEAD	00b4ac10 (strong) v 0x00B4ABB0 (strong): ?AddPrimitiveManager@CEnginePrimitiveRenderer2D@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z
+HEAD	00b4b720 (strong) v 0x00B4ABB0 (strong): ?AddPrimitiveManager@CEnginePrimitiveRenderer2D@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z

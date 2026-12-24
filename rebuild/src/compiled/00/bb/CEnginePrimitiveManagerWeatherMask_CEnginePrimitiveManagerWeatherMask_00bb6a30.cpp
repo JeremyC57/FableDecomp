@@ -11,17 +11,10 @@
 // Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
 //   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 
-template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
-class CEngineScene;
-class CEnginePrimitiveManager { public:
-    virtual void v00();
-    CEnginePrimitiveManager(CArray<CEngineScene*>& argument);            // 0x00BACDB0
-};
-
-class CEnginePrimitiveManagerWeatherMask : public CEnginePrimitiveManager { public:
-    virtual void v00();
-    CEnginePrimitiveManagerWeatherMask(CArray<CEngineScene*>& argument);
-};
+#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERWEATHERMASK_IMPLICIT_DTOR
+#include "engine/CEnginePrimitiveManagerWeatherMask.h"
 
 CEnginePrimitiveManagerWeatherMask::CEnginePrimitiveManagerWeatherMask(CArray<CEngineScene*>& argument)
     : CEnginePrimitiveManager(argument)

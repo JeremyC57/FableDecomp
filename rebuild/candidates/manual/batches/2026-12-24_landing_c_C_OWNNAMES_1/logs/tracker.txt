@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00af2330	agree_descriptive	->	agree_pdb	1	??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
+MOVE	00af2360	agree_unverified	->	agree_pdb	1	??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+MOVE	00af8620	split_fixable	->	agree_pdb	1	??3CRandomAcceleration@NParticleEngine@@SIXPAX@Z
+MOVE	00b0f3a0	agree_unverified	->	agree_pdb	1	??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z
+MOVE	00b4b6c0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z
+MOVE	00bb1df0	rtti_identified	->	agree_pdb	1	??_GCParticleSimulationRenderData@@UAEPAXI@Z
+MOVE	00bb6cc0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z
+MOVE	00bbbdb0	split_fixable	->	agree_pdb	1	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+MOVE	00bbd480	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z
+MOVE	00cbd510	split_fixable	->	agree_pdb	1	??1CScriptBase@@UAE@XZ
+MOVE	00df0b70	split_fixable	->	agree_pdb	1	?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ
+MOVE	00e00660	standin	->	agree_pdb	1	??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+MOVE	0129f3e4	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

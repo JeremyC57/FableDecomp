@@ -1,0 +1,8 @@
+??1CEnginePrimitiveManager@@UAE@XZ
+??1CEnginePrimitiveManagerParticleGroup@@UAE@XZ
+??1CEnginePrimitiveRenderUtil@@UAE@XZ
+??$_Destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@00@Z
+??1?$CArray@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@@QAE@XZ
+??1?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@QAE@XZ
+?_M_clear@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@IAEXXZ

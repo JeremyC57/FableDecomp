@@ -1,0 +1,3 @@
+no object / self not found 00662820 ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z
+stand-in 00693030 -> 00696830 ?Reset@CAnimationEntryPointer@@QAEXPAVCAnimationEntry@@@Z | home self ?Reset@CCountedPointer_00696560@@QAEXPAX@Z
+CALLTARGETS C_CALLTARGETS_2: 132 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 1 rows not read, 0 reviewed, 0 funclet rows left out

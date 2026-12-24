@@ -1,5 +1,5 @@
-// CParticleUpdateParamCallback::CParticleUpdateParamCallback() -- base CBase() then this class's vtable
-// Leaf: ??0CParticleUpdateParamCallback@
+// NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::CParticleUpdateParamCallback() -- base CBaseClassNonCopyable(), then this class's vtable
+// Leaf: ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF2330, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -9,17 +9,14 @@
 // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x0129F3E4
 // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
 // bodies of this shape.
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                           // 0x0099A2F0
-};
+// Name: FableWin.pdb; the type descriptor of the class table 0x0129F3E4 is .?AV?$CParticleUpdateParamCallback@KK@NParticleEngine@@.
+#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
+#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_CTOR
+#include "engine/CPSCBase.h"
 
-struct CParticleUpdateParamCallback : CBaseClassNonCopyable {
-    CParticleUpdateParamCallback();
-};
-
-CParticleUpdateParamCallback::CParticleUpdateParamCallback()
-    : CBaseClassNonCopyable()
+namespace NParticleEngine {
+template <class K, class V> CParticleUpdateParamCallback<K, V>::CParticleUpdateParamCallback() : CBaseClassNonCopyable()
 {
+}
+template CParticleUpdateParamCallback<unsigned long, unsigned long>::CParticleUpdateParamCallback();
 }

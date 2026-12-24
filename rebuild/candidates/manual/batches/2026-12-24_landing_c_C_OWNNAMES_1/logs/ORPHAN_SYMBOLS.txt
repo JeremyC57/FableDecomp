@@ -1,0 +1,14 @@
+??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	00bbbdb0
+??0CParticleUpdateParamCallback@@QAE@XZ	00af2330
+??_7CParticleUpdateParamCallback@@6B@	0129f3e4
+?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510
+?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z	008ac970
+?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z	00bb6cc0
+?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ	00beb550
+?FreeSelf@CRandomAcceleration@@QAEXXZ	00af8620
+?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ	00df0b70
+?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z	00b4b6c0
+?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z	00bbd480
+?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z	00bb1df0
+?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z	00af2360
+?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z	00b0f3a0

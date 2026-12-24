@@ -1,0 +1,19 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13817 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 441 landed candidate objects
+orphan check: preprocessor cache 312 hits, 148 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 441 hits (19 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CParticleUpdateParamCallback@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CParticleUpdateParamCallback@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CRandomAcceleration@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

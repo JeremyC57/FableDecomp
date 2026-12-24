@@ -29,7 +29,9 @@ FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveManager2DParticleGroup) == 0x28);
 class CEnginePrimitiveManagerParticleGroup : public CEnginePrimitiveManager {
 public:
     CEnginePrimitiveManagerParticleGroup(CArray<CEngineScene*>& scenes); // 0x00BBBF40
-    virtual ~CEnginePrimitiveManagerParticleGroup();
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_IMPLICIT_DTOR   // opt-in (row 0x00B4AC10): retail's slot 0, 0x00B4B6C0, calls ~CBaseClassNonCopyable 0x0099A300 itself: no
+    virtual ~CEnginePrimitiveManagerParticleGroup();                        // class between them has a written destructor (with FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS)
+#endif
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
@@ -39,7 +41,9 @@ private:
 class CEnginePrimitiveManager2DParticleGroup : public CEnginePrimitiveManagerParticleGroup {
 public:
     CEnginePrimitiveManager2DParticleGroup(CArray<CEngineScene*>& scenes) : CEnginePrimitiveManagerParticleGroup(scenes) { }
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_IMPLICIT_DTOR
     virtual ~CEnginePrimitiveManager2DParticleGroup();
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_GETSUPPORTEDTYPES_DECL
     // Per-TU opt-in (row 0x00BE1A80): Ego_r.pdb / FableWin.pdb, vtable 0x012A22D0 slot 2; overrides the base's virtual (no new slot). Declaration only.
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // 0x00BE1A80
@@ -52,6 +56,13 @@ public:
 public:
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);   // 0x00B4B6B0
 public:
+#endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_VIRTUALS
+    // Opt-in (C_OWNNAMES_1, rows 0x00B4AC10 and 0x00B4B6C0; off by default): the other three overrides of the class table 0x012A22D0 (Ego_r.pdb and FableWin.pdb).
+    // Declarations only, no new slot. Use it with the _GETSUPPORTEDTYPES_DECL and _RENDERPRIMITIVE_DECL switches above: then every slot of the table has retail's function.
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);                     //  1 0x00BE1A00
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub, ERenderPassType pass);                          //  5 0x00BE0EB0
+    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase& prim, CEngineSubPrimitiveChain& chain, ESubPrimitiveType type);   // 10 0x00BE0CD0
 #endif
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CEnginePrimitiveManager2DParticleGroup) == 0x28);

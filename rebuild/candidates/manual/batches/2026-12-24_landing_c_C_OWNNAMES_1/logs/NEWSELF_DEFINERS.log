@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 30493 landed candidate objects
+orphan check: preprocessor cache 31295 hits, 50 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30470 hits (852 of them thin rows read from their unit), 23 compiled ($S/orphan_cache)
+  ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCParticleSimulationRenderData@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

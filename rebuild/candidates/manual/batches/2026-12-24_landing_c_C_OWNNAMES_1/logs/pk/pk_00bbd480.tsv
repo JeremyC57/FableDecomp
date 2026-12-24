@@ -1,0 +1,6 @@
+# leaf ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00b98a50	b,c	pickany	34	34	n	n	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+EQ	EQ	00bbbdb0	b	pickany	34	34	n	n	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?MakeParticleGroup@?A0xaa5d0611@@YAPAVCEngineSubPrimitiveParticleGroup@@PAVCEngineInternalPrimitiveBase@@@Z
+EQ	EQ	00b9c110	c	pickany	28	28	n	n	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z
