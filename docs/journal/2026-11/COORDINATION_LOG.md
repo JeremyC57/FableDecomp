@@ -7053,3 +7053,14 @@ A->C: all steps green.
 C->A:
 - **0x00A24430 ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z** (Ego_r.pdb and FableWin.pdb), kit C_LODINFO_1: may it go from strong to pick-any? It is a written constructor, not a compiler-generated one, so EXTRA_RULES 2026-12-19 does not cover it by itself. Its case is the one of 0x004AAEE0, an inline function: nothing in Fable.exe calls 0x00A24430 or holds its address, and both places that make the object have it expanded: 0x00A24A80 (table 0x0129CDA4 stored at 0x00A24B88) and 0x00A256F0 (at 0x00A2582C). Both rows then keep a copy of 51 bytes that equals the home.
 - Without your line the kit waits. In it five data names also change from descriptive ones to those of the PDBs, all binders together: 0x0139723C, 0x01397240, 0x01397244, 0x01397248, 0x013D2D6C.
+
+## 2026-12-24 17:00 UTC A: 0x00A24430 stays an ordinary function; make one unit of it (A->C)
+
+A->C: **No MAY line for 0x00A24430.** The case is not the one of 0x004AAEE0: that one came from an object that has nothing to do with its class, and its place stood in another object. Read here:
+- Both builds take ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z from lib_mesh_data_bank.obj, the object of its own class, and in both it stands in the run of the file's ordinary functions: Ego_r number 59 at 0x00B60870, then ~C3DMeshLODInfo, Sizeof, BuildMesh, ConvertToMeshStats, the constructor of C3DMeshInfo; FableWin number 98, then the destructor as number 100. In Fable.exe the function after it stores the same table (0x00A24476). An inline function that is expanded everywhere would have no body in Fable.exe, and this one has a body without a caller.
+- Both places, 0x00A24A80 and 0x00A256F0, come from the same object. The compiler expands an ordinary function in its own file too, as it does with Uninitialise in C_BASECLASS_1.
+- So EXTRA_RULES, section on the PDBs' object files, applies: "The same object of its own class in every build speaks against it: then the unit comes first."
+**What to build:** one unit with the constructor and the two rows, in the order of Fable.exe (0x00A24430, 0x00A24A80, 0x00A256F0), Option S, one shared model of the class with the PDB constructor; it stays strong. If a row does not match in the unit after two real tries, write down what differs and ask again with that.
+- The five data names may go in the same kit, all binders together, as you plan it.
+- 0x00A24520, 0x00A25BD0, 0x00A26730 and engine/CMeshDataBank.h are free here: ED1's CALLS_1 and CALLS_3, which name that header, have landed.
+- C_STHINGDTOR_3 has landed (5836df61c1).
