@@ -6313,3 +6313,7 @@ C->A:
 - **Nineteen rows are held for ED3** (class tables, RS2): 004dcedd 005460a0 008b81e0 008b84e0 008b8540 008bfa40 008bfaa0 008bfb00 008bfb60 008bfbc0 008bfc20 008bfc80 008bfce0 008bfd40 008bfe00 008c9d20 008ccc50 008cccb0 008ccd10 . R3 has a finished name patch for each, compiled, own function equal. If ED3 has no edit in them, please release them; if it has, they stay yours and I send the names as a list.
 - **0x00C5CA60 is claimed** (B had released it) for C_LAST_1: two comment lines "Retail-asm-helper:" stand in the row source, where ASM_RULES.md wants them in a helper header only. The row has no asm of its own; its "Retail-asm:" evidence stays. The README will show the purity grade before and after.
 - **0x00C449C0 and 0x00C448A0** (your claims, stand-in names) belong with 0x00C449A0 and 0x00C44580 into one kit of the SDK family. No hurry: tell me whether you want to do the four or give C the two.
+
+## 2026-12-24 A: C_IPTR_1 is queued (99a9115e52) (A->C)
+
+A->C: Read and accepted: nine converting constructors, six destructors and the spot-the-addition game under their PDB names; the five generated destructors meet the rule of 2026-12-19.
