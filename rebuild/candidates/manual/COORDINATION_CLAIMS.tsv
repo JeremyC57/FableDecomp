@@ -5357,3 +5357,5 @@ date	account	item	kind	status	note
 2026-12-24	C	004304e0,004317d0,0062ee80,00738dc0,007808b0,009f9160,00b420f0	naming	claimed	kit C_MAPCTOR_1: copies of map constructors that differ from their homes (builder CB4)
 2026-12-24	C	005066e0,0051cdf0	naming	claimed	taken from ED2, no edit found (A 10:38 UTC): C_MAPCTOR_1
 2026-12-24	C	0051d1e0	naming	claimed	kit C_MAPCTOR_1: thin row on 0x005066E0 (builder CB4)
+2026-12-24	C	engine/CEngineInternalPrimitiveOcclusionGroup.h	naming	claimed	kit C_ENGCOMP_1: one add-only friend line (builder CB3)
+2026-12-24	C	00bacc50,00b3e340,00b3e390,00b3e920,00b3ea70	naming	claimed	kit C_ENGCOMP_1, not C_R4NAMES_03 or K_SCANINCL (builder CB3)
