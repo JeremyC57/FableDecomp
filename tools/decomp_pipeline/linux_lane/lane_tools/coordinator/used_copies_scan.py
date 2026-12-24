@@ -22,7 +22,7 @@ only={l.split()[0].lower() for l in open(os.environ['ROWS']) if l.strip()} if os
 if only: pairs=[p for p in pairs if p[1] in only]
 byobj=collections.defaultdict(list)
 for h,c,f,b,u in pairs: byobj[c].append((h,f,b))
-cache={}
+cache={}; BAD=(struct.error,ValueError,IndexError)
 def find(code,masked):
     k=(bytes(0 if i in masked else x for i,x in enumerate(code)),frozenset(masked))
     if k in cache: return cache[k]
@@ -65,8 +65,10 @@ for c,L in sorted(byobj.items()):
         for f,(h,b) in want.items(): cnt['no object']+=1; out.write(f'{h}\t{c}\t{f}\t{b}\tno object\t\n')
         continue
     got={}
-    for nm,code,rel in R.functions(p,''):
-        if nm in want: got[nm]=(code,rel)
+    try: got={nm:(code,rel) for nm,code,rel in R.functions(p,'') if nm in want}
+    except BAD:                                                   # an empty or cut object (a failed compile): each pair of the row keeps its line
+        for f,(h,b) in want.items(): cnt['object not readable']+=1; out.write(f'{h}\t{c}\t{f}\t{b}\tobject not readable\t\n')
+        continue
     for f,(h,b) in want.items():
         if f not in got: r='not in object of this morning';pl=''
         else:
@@ -85,7 +87,7 @@ for o in sorted(os.listdir(os.environ['OBJ'])):
     if o[-4:]!='.obj' or only and c not in only: continue
     path=os.environ['OBJ']+'/'+o; tab=None; code_of={}
     try: syms,secs,raw,relocs=P.coff(path)
-    except (struct.error,ValueError,IndexError): cnt2['object not readable']+=1; print('object not readable (a failed compile?):',o); continue
+    except BAD: cnt2['object not readable']+=1; out.write(f'-\t{c}\t-\t-\tobject not readable\t\n'); print('object not readable (a failed compile?):',o); continue
     copies=[]
     for f,(s,a,e,k) in P.functions(syms,secs).items():
         if P.kind_of(secs,s,k)!='pickany' or (c,f) in listed: continue

@@ -76,7 +76,7 @@ class T(unittest.TestCase):
         p = subprocess.run([sys.executable] + list(a), cwd=self.root, env=self.env, capture_output=True, text=True); self.assertEqual(p.returncode, 0, p.stderr[-800:]); return p.stdout
     def lines(self):
         self.log = self.run_(os.path.join(HERE, 'used_copies_scan.py')); self.run_(os.path.join(HERE, 'used_copies_refs.py'))
-        return {r['function'][4]: r for r in csv.DictReader(open(self.env['OUT'] + '.refs'), delimiter='\t', quoting=csv.QUOTE_NONE)}
+        return {r['function'][4:5]: r for r in csv.DictReader(open(self.env['OUT'] + '.refs'), delimiter='\t', quoting=csv.QUOTE_NONE)}
     def test_the_class_table_uses_the_copy(self):
         a = self.lines().get('A'); self.assertIsNotNone(a, 'the ??_G copy of A is not in the result'); self.assertEqual((a['home'], a['references_in_object']), ('00401200', '1')); self.assertEqual(a['result'], 'not in retail')
     def test_a_home_without_a_table_line_is_found_through_the_class_table(self):
@@ -85,8 +85,13 @@ class T(unittest.TestCase):
         c = self.lines().get('C'); self.assertIsNotNone(c, 'the ??_G copy of C is passed over'); self.assertEqual((c['home'], c['result'], c['references_in_object']), ('-', 'not looked up', '1'))
     def test_an_equal_copy_gives_no_line_and_an_unused_one_is_counted(self):
         L = self.lines(); self.assertNotIn('D', L); self.assertNotIn('U', L); self.assertIn("('class table', 'equals the home now'): 1", self.log); self.assertIn("'not looked up, unused': 1", self.log)
-    def test_a_broken_object_does_not_stop_the_run(self):
-        open(os.path.join(self.root, 'obj', '00401600.obj'), 'w').close(); self.assertIn('B', self.lines()); self.assertIn('not readable (a failed compile?): 00401600.obj', self.log)
+    def test_a_broken_object_does_not_stop_the_run(self):   # 00401600 is empty, 00401700 is cut; 00401600 also stands in the list (first part)
+        open(os.path.join(self.root, 'rebuild/oracles/link_order_first.tsv'), 'a').write('00401200\t00401600\t??_GA@@UAEPAXI@Z\tdiffers\tTrue\n')
+        open(os.path.join(self.root, 'obj', '00401600.obj'), 'w').close(); d = open(os.path.join(self.root, 'obj', '00401500.obj'), 'rb').read()
+        open(os.path.join(self.root, 'obj', '00401700.obj'), 'wb').write(d[:len(d) // 2]); self.assertIn('B', self.lines())
+        L = [l.split('\t') for l in open(self.env['OUT'] + '.refs').read().splitlines()]; got = {(l[1], l[0], l[2], l[6]) for l in L if l[4] == 'object not readable'}
+        self.assertEqual(got, {('00401600', '00401200', '??_GA@@UAEPAXI@Z', '?'), ('00401600', '-', '-', '?'), ('00401700', '-', '-', '?')})
+        self.assertIn('not readable (a failed compile?): 00401600.obj', self.log)
     def test_pk_all(self):
         P = os.path.join(LANE, 'pk_all', 'pk_all.py'); o = os.path.join(self.root, 'obj', '00401500.obj')
         def v(*x): return {p[-1][4]: (p[0], p[2], p[3]) for p in (l.split('\t') for l in self.run_(P, o, '00401500', '--funclet', '--tsv', *x).splitlines() if l[0] != '#') if p[-1][:4] == '??_G'}

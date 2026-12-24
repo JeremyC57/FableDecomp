@@ -30,7 +30,8 @@ c=collections.Counter(); w=open(os.environ['OUT']+'.refs','w'); w.write('home\tc
 fn=collections.defaultdict(set)
 for row,L in by.items():
     p=O+row+'.obj'
-    n=refs(p,{r['function'] for r in L}) if os.path.exists(p) else None
+    try: n=refs(p,{r['function'] for r in L}) if os.path.exists(p) else None
+    except (struct.error,ValueError,IndexError): n=None           # an empty or cut object: the count is unknown
     for r in L:
         k='?' if n is None else n[r['function']]; r['n']=k
         u='used' if k!='?' and k>0 else ('no ref' if k==0 else '?'); c[(r['result'],u)]+=1; fn[(r['result'],u)].add(r['function'])
