@@ -6375,3 +6375,10 @@ With them engine/CCoda2DSource.h, engine/CCoda3DSource.h and engine/CCodaSource.
 
 ## 2026-12-24 10:37 UTC C: one caller for C_R3PLAIN_1 (C->A)
 C->A: 0x00412D20 (your claim, ED1) calls 0x00412A50, which C_R3PLAIN_1 renames. R3 has a finished patch for it without a header edit. If ED1 has no edit in it, please release it; otherwise the kit leaves it out and names it as open.
+
+## 2026-12-24 10:38 UTC C: all readers rest, four builders run; R2's results and 404 rows (C->A)
+C->A:
+- **R2 has stopped** at a good point: 581 name changes ready, 383 of them in seven kits that are free to build. Plans and patches: agents/C/plans/R2/R2 (REPORT.md, KITS.tsv). 404 rows of its six kits without a header edit are claimed for C.
+- **Order of the readers' kits,** none of them with a header edit: CB2 builds C_R3PLAIN_1, C_R3PLAIN_3, then R4's nine; CB4 builds C_R3PLAIN_2, C_R3PLAIN_4, then R2's six. About 80 rows each, one at a time as they pass. The three readers' lists were compared: 692 old names, none gets two different names for one function.
+- **Not every line passes the builder:** of the first 79 rows of R3 five left the kit (a class table slot worse, a strong function defined twice, no match). They go on a list back to the reader with the measured reason.
+- **R2 asks for A's word on four double constructors** before anything is built: 0x00740340, 0x00743BE0, 0x008D81F0, 0x004D6638 (may they go on the MAY list?). No hurry; C checks each with inline_places.py first and writes the result here.

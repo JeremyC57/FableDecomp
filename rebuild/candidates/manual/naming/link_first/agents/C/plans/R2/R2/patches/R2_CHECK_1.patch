@@ -1,0 +1,1032 @@
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
+@@ -1,5 +1,39 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_J(unsigned long variant);
+-struct ListNodeOwner_00451957 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451957* ListNode_Init_J(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451957* ListNodeOwner_00451957::ListNode_Init_J(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_J(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++
++
++#pragma optimize("s", on)
++enum EOpinionReactionType;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator { };
++template <class _Tp> struct less { };
++template <class _Tp> struct _Select1st;
++template <class _Tp> struct _Identity;
++struct _Rb_tree_node_base {
++    bool                _M_color;
++    unsigned char       _pad[3];
++    _Rb_tree_node_base* _M_parent;
++    _Rb_tree_node_base* _M_left;
++    _Rb_tree_node_base* _M_right;
++};
++template <class _Tp, class _Alloc> struct _Rb_tree_base {
++    _Rb_tree_node_base* _M_header;
++    _Rb_tree_base(const _Alloc& __a);                    // 0x00451135
++};
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> class _Rb_tree : protected _Rb_tree_base<_Value, _Alloc> {
++protected:
++    unsigned int _M_node_count;
++    _Compare     _M_key_compare;
++public:
++    _Rb_tree(const _Compare& __comp, const _Alloc& __a);
++};
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
++_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Rb_tree(const _Compare&, const _Alloc& __a)
++    : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0)
++{
++    this->_M_header->_M_color = false;
++    this->_M_header->_M_parent = 0;
++    this->_M_header->_M_left = this->_M_header;
++    this->_M_header->_M_right = this->_M_header;
++}
++template _Rb_tree<EOpinionReactionType, pair<const EOpinionReactionType, bool>, _Select1st<pair<const EOpinionReactionType, bool> >, less<EOpinionReactionType>, allocator<pair<const EOpinionReactionType, bool> > >::_Rb_tree(const less<EOpinionReactionType>&, const allocator<pair<const EOpinionReactionType, bool> >&);
++}
+--- a/rebuild/src/compiled/00/47/CEnvironmentThemeDefVector_operator_00472eda.cpp
++++ b/rebuild/src/compiled/00/47/CEnvironmentThemeDefVector_operator_00472eda.cpp
+@@ -60,7 +60,13 @@
+     std::__destroy_aux(__first, __last, __tag);
+ }
+ 
+-struct CEnvironmentThemeDefVector {
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc> class vector;
++}
++namespace std {
++template <> class vector<CEnvironmentThemeDef, allocator<CEnvironmentThemeDef> > {
++    public:
+     typedef CEnvironmentThemeDef* pointer;
+     typedef const CEnvironmentThemeDef* const_pointer;
+     pointer _M_start;
+@@ -69,10 +75,16 @@
+ 
+     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+     unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
+-    pointer _M_allocate_and_copy(unsigned int __n, const_pointer __first, const_pointer __last);   // 0x004734B7
+-    void _M_clear();                                                                              // 0x00473023
+-    CEnvironmentThemeDefVector& operator=(const CEnvironmentThemeDefVector& __x);
++    protected:
++    template <class _ForwardIter> pointer _M_allocate_and_copy(unsigned int __n, _ForwardIter __first, _ForwardIter __last);
++public:   // 0x004734B7
++    protected:
++    void _M_clear();
++public:                                                                              // 0x00473023
++    vector<CEnvironmentThemeDef, allocator<CEnvironmentThemeDef> >& operator=(const vector<CEnvironmentThemeDef, allocator<CEnvironmentThemeDef> >& __x);
+ };
++}
++typedef std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef> > CEnvironmentThemeDefVector;
+ 
+ CEnvironmentThemeDefVector& CEnvironmentThemeDefVector::operator=(const CEnvironmentThemeDefVector& __x)
+ {
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp
+@@ -10,42 +10,21 @@
+ // CYesNo/COk siblings; the zero stores (+0x16C, +0x170, +0x174 dwords, +0x178/+0x179 bytes) precede the three
+ // vtable stores (init-list members of the most-derived class). The 16 bytes at +0x15C..+0x16C are left alone by
+ // the constructor (plain data the list fills later).
++// Unit (2026-12-24): the class comes from the shared header; the object also emits the deleting destructor and its two adjustors, whose rows include this file.
++#define FABLE_RETAIL_CCHANGINGSTATECOMPONENT
++#define FABLE_RETAIL_REDEFINER_KEY_LIST_PASS33     // Update and OnActivate
++#define FABLE_RETAIL_CSCROLLABLELIST_PROCESSEVENT
++#define FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES     // Initialise and OnDeactivate
+ 
++#include "engine/NUISystem_CScrollableList.h"
+ namespace NUISystem {
+-
+-struct CComponentRoot_Retail {                 // primary base: vptr only
+-    virtual void v00();
+-};
+-
+-struct CComponentBase2_Retail {                // base at +0x04, 0x14 bytes
+-    virtual void v00();
+-    unsigned char _body[0x10];
+-};
+-
+-struct CComponentBase3_Retail {                // base at +0x18
+-    virtual void v00();
+-};
+-
+-class CChangingStateComponent : public CComponentRoot_Retail, public CComponentBase2_Retail, public CComponentBase3_Retail { public:
+-    unsigned char _body[0x15c - 0x1c];         // +0x1c..+0x15c
+-    CChangingStateComponent(long state);       // 0x0052CC50
+-};
+-
+-class CScrollableList : public CChangingStateComponent { public:   // vtables 0x0124A72C / 0x0124A708 / 0x0124A700
+-    unsigned char m_layout[0x10];              // +0x15C (not initialised here)
+-    long          m_firstVisible;              // +0x16C
+-    long          m_selected;                  // +0x170
+-    long          m_count;                     // +0x174
+-    bool          m_scrollUp;                  // +0x178
+-    bool          m_scrollDown;                // +0x179
+-    virtual void v00();
+-    CScrollableList(long state);
+-};
+-
+-CScrollableList::CScrollableList(long state)
+-    : CChangingStateComponent(state), m_firstVisible(0), m_selected(0), m_count(0),
+-      m_scrollUp(false), m_scrollDown(false)
++CScrollableList::CScrollableList(long def)
++    : CChangingStateComponent(def)
++    , ScrollTimer(0.0f)
++    , PUpArrow(0)
++    , PDownArrow(0)
++    , UpArrowActive(false)
++    , DownArrowActive(false)
+ {
+ }
+-
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562d0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562d0.cpp
+@@ -6,20 +6,7 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x005562F0 is slot 0 of the primary vtable 0x0124A72C, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CScrollableList(long) (0x00555180: CChangingStateComponent(long) 0x0052CC50, ScrollTimer, both arrow pointers and both arrow flags cleared, the vptrs).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+ // Callees: ??_GCScrollableList@NUISystem@@UAEPAXI@Z 0x005562F0 (bound as its ??_E alias).
+-// Header: engine/NUISystem_CScrollableList.h.
+ // Twin: 0x005562E0 is the other adjustor thunk of the same vtable set (same TU).
+-#include "engine/NUISystem_CScrollableList.h"
+-namespace NUISystem {
+-CScrollableList::CScrollableList(long def)
+-    : CChangingStateComponent(def)
+-    , ScrollTimer(0.0f)
+-    , PUpArrow(0)
+-    , PDownArrow(0)
+-    , UpArrowActive(false)
+-    , DownArrowActive(false)
+-{
+-}
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00555180 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp"
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562e0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562e0.cpp
+@@ -6,20 +6,7 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x005562F0 is slot 0 of the primary vtable 0x0124A72C, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CScrollableList(long) (0x00555180: CChangingStateComponent(long) 0x0052CC50, ScrollTimer, both arrow pointers and both arrow flags cleared, the vptrs).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+ // Callees: ??_GCScrollableList@NUISystem@@UAEPAXI@Z 0x005562F0 (bound as its ??_E alias).
+-// Header: engine/NUISystem_CScrollableList.h.
+ // Twin: 0x005562D0 is the other adjustor thunk of the same vtable set (same TU).
+-#include "engine/NUISystem_CScrollableList.h"
+-namespace NUISystem {
+-CScrollableList::CScrollableList(long def)
+-    : CChangingStateComponent(def)
+-    , ScrollTimer(0.0f)
+-    , PUpArrow(0)
+-    , PDownArrow(0)
+-    , UpArrowActive(false)
+-    , DownArrowActive(false)
+-{
+-}
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00555180 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp"
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_scalardeletingdestructor_005562f0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_scalardeletingdestructor_005562f0.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CScrollableList { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CScrollableList::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCScrollableList@NUISystem@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00555180 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp"
+--- a/rebuild/src/compiled/00/55/NUISystemCRedefinerList_CRedefinerList_00556350.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCRedefinerList_CRedefinerList_00556350.cpp
+@@ -1,51 +1,24 @@
+ // NUISystem::CRedefinerList::CRedefinerList(long) -- the control-redefinition list: CScrollableList(parent), not active, no fade pending, no undefined controls, no warning / accept components
++// Leaf: ??0CRedefinerList@NUISystem@@QAE@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00556350, length 77 bytes.
+ // Callees: NUISystem::CScrollableList::CScrollableList(long) @ 0x00555180 (out of line; it stores the
+ // CScrollableList vtables 0x0124A72C / 0x0124A708 / 0x0124A700; the manifest's "CTCHeroPodium::CTCHeroPodium" is
+ // propagated). Called by 0x0041D3B2.
+ // Label correction: the manifest calls this "CTCWeapon::CTCWeapon"; the vtables it stores at +0, +4 and +0x18,
+ // 0x0124A994 / 0x0124A970 / 0x0124A968, are NUISystem::CRedefinerList's (rtti-vtables.tsv).
+-// Layout: Ego_r.pdb CRedefinerList (448 bytes, members from +0x1ac) sits 0x30 above retail; the retail members follow
+-// the CScrollableList base at +0x17c in the PDB order: IsActivated +0x17c, RefreshAfterFade +0x17d, FadeOutTime +0x180,
+ // HaveUndefinedControls +0x184, PUndefinedWarning +0x188, PAcceptButton +0x18c. The base has three vptrs (+0, +4,
+ // +0x18): a primary polymorphic base plus two secondary ones (wave 24o rule).
+ // Shape: one zero register feeds every initialiser in declaration order, the 0.0f FadeOutTime included (VC7.1 shares
+ // the integer zero register for a float zero here); the three derived vtable stores are scheduled after the members.
++// Unit (2026-12-24): the class comes from the shared header; the object also emits the deleting destructor and its two adjustors, whose rows include this file.
++#define FABLE_RETAIL_CCHANGINGSTATECOMPONENT
++#define FABLE_RETAIL_REDEFINER_KEY_LIST_PASS33     // Update and OnActivate
++#define FABLE_RETAIL_CSCROLLABLELIST_PROCESSEVENT
++#define FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES     // Initialise and OnDeactivate
++#define FABLE_RETAIL_CREDEFINERLIST_OVERRIDES
++
++#include "engine/NUISystem_CRedefinerList.h"
+ namespace NUISystem {
+-
+-class CComponent;
+-
+-struct CUIPrimaryBase {                                     // vptr +0x00
+-    virtual void p00();
+-};
+-
+-struct CUISecondaryBaseA {                                  // vptr +0x04, 0x14 bytes
+-    virtual void a00();
+-    unsigned char _body[0x10];
+-};
+-
+-struct CUISecondaryBaseB {                                  // vptr +0x18
+-    virtual void b00();
+-};
+-
+-class CScrollableList : public CUIPrimaryBase, public CUISecondaryBaseA, public CUISecondaryBaseB { public:   // 0x17c bytes in retail
+-    unsigned char _body[0x17c - 0x1c];
+-    CScrollableList(long def);                              // 0x00555180
+-};
+-
+-class CRedefinerList : public CScrollableList { public:
+-    bool          IsActivated;                              // +0x17c
+-    bool          RefreshAfterFade;                         // +0x17d
+-    float         FadeOutTime;                              // +0x180
+-    bool          HaveUndefinedControls;                    // +0x184
+-    CComponent*   PUndefinedWarning;                        // +0x188
+-    CComponent*   PAcceptButton;                            // +0x18c
+-    virtual void p00();                                     // vtable 0x0124A994
+-    virtual void a00();                                     // vtable 0x0124A970
+-    virtual void b00();                                     // vtable 0x0124A968
+-    CRedefinerList(long def);
+-};
+-
+ CRedefinerList::CRedefinerList(long def)
+     : CScrollableList(def)
+     , IsActivated(false)
+@@ -56,5 +29,4 @@
+     , PAcceptButton(0)
+ {
+ }
+-
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/55/NUISystemCRedefinerList_vectordeletingdestructor_00557340.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCRedefinerList_vectordeletingdestructor_00557340.cpp
+@@ -6,21 +6,7 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x00557360 is slot 0 of the primary vtable 0x0124A994, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CRedefinerList(long) (0x00556350: CScrollableList(long) 0x00555180, the vptrs, the activation / fade / warning state cleared).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+ // Callees: ??_GCRedefinerList@NUISystem@@UAEPAXI@Z 0x00557360 (bound as its ??_E alias).
+-// Header: engine/NUISystem_CRedefinerList.h.
+ // Twin: 0x00557350 is the other adjustor thunk of the same vtable set (same TU).
+-#include "engine/NUISystem_CRedefinerList.h"
+-namespace NUISystem {
+-CRedefinerList::CRedefinerList(long def)
+-    : CScrollableList(def)
+-    , IsActivated(false)
+-    , RefreshAfterFade(false)
+-    , FadeOutTime(0.0f)
+-    , HaveUndefinedControls(false)
+-    , PUndefinedWarning(0)
+-    , PAcceptButton(0)
+-{
+-}
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00556350 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCRedefinerList_CRedefinerList_00556350.cpp"
+--- a/rebuild/src/compiled/00/55/NUISystemCRedefinerList_vectordeletingdestructor_00557350.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCRedefinerList_vectordeletingdestructor_00557350.cpp
+@@ -6,21 +6,7 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x00557360 is slot 0 of the primary vtable 0x0124A994, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CRedefinerList(long) (0x00556350: CScrollableList(long) 0x00555180, the vptrs, the activation / fade / warning state cleared).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+ // Callees: ??_GCRedefinerList@NUISystem@@UAEPAXI@Z 0x00557360 (bound as its ??_E alias).
+-// Header: engine/NUISystem_CRedefinerList.h.
+ // Twin: 0x00557340 is the other adjustor thunk of the same vtable set (same TU).
+-#include "engine/NUISystem_CRedefinerList.h"
+-namespace NUISystem {
+-CRedefinerList::CRedefinerList(long def)
+-    : CScrollableList(def)
+-    , IsActivated(false)
+-    , RefreshAfterFade(false)
+-    , FadeOutTime(0.0f)
+-    , HaveUndefinedControls(false)
+-    , PUndefinedWarning(0)
+-    , PAcceptButton(0)
+-{
+-}
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00556350 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCRedefinerList_CRedefinerList_00556350.cpp"
+--- a/rebuild/src/compiled/00/69/NCameraModesCScriptedControl_CScriptedControl_0069dfe0.cpp
++++ b/rebuild/src/compiled/00/69/NCameraModesCScriptedControl_CScriptedControl_0069dfe0.cpp
+@@ -1,61 +1,12 @@
+ // NCameraModes::CScriptedControl::CScriptedControl(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def, CCountedPointer<CScriptModuleBase>& module) -- scripted camera mode: base camera mode, take a reference on the script module, mesh-height-on-init 1.0, an unlocked initial camera
+ // Leaf: ??0CScriptedControl
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069DFE0, length 83 bytes, `ret 0Ch`. FableWin.pdb
+ // ??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z.
+ // Vtable 0x0125C58C = NCameraModes::CScriptedControl (rtti-vtables.tsv); callers 0x00699B4E, 0x00699FA1, 0x0069A2DD, 0x0069E407.
+ // The catalog's CActionParamCCountedPointer<NUISystem::CComponent> label is propagated.
+ // Callees: NCameraModes::CBase::CBase(CGameCameraManager&, const CDefPointer<const CCameraModeDef>&) @ 0x0084E420.
+-// Layout: Ego_r.pdb CScriptedControl PScriptModule +0xc8 / ObservedThingMeshHeightOnInit +0xd0 / InitCamera +0xd4 sit 0x24 lower in
+ // retail (+0xa4 / +0xac / +0xb0; the retail CBase is 0xa4 bytes); CCamera HeightLocked / ViewVecZLocked +0x24 / +0x25.
+ // Shape: the counted pointer's inline copy constructor (Data, Info, then `if (Info) ++Info->RefCount` against the shared
+ // zero register), the float initialiser, then the camera member's inline constructor clearing its two lock flags.
+-class CGameCameraManager;
+-class CCameraModeDef;
+-template<class T> class CDefPointer { public: T* Object; };
+-
+-#include "engine/CCountedPointer.h"
+-
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Forward, Up; CRightHandedSet() { } };
+-class CCamera { public:                                             // 0x38 bytes
+-    C3DVector       WorldPosition;                           // +0x00
+-    CRightHandedSet RHSet;                                   // +0x0c
+-    bool            HeightLocked;                            // +0x24
+-    bool            ViewVecZLocked;                          // +0x25
+-    unsigned long   FOVFlags;                                // +0x28
+-    float           HorizontalFOV;                           // +0x2c
+-    float           VerticalFOV;                             // +0x30
+-    float           Zoom;                                    // +0x34
+-    CCamera() : HeightLocked(false), ViewVecZLocked(false) { }
+-};
+-
+-namespace NCameraModes {
+-
+-class CScriptModuleBase;
+-
+-class CBase { public:                                               // retail sizeof 0xa4
+-    virtual void v00();
+-    unsigned char _body[0xa4 - 4];
+-    CBase(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
+-};
+-
+-struct CScriptedControl : CBase {                            // vtable 0x0125C58C
+-    CCountedPointer<CScriptModuleBase> PScriptModule;        // +0xa4 (PDB +0xc8)
+-    float                              ObservedThingMeshHeightOnInit;   // +0xac (PDB +0xd0)
+-    CCamera                            InitCamera;           // +0xb0 (PDB +0xd4)
+-    virtual void v00();
+-    CScriptedControl(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def,
+-                     CCountedPointer<CScriptModuleBase>& module);
+-};
+-
+-CScriptedControl::CScriptedControl(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def,
+-                                   CCountedPointer<CScriptModuleBase>& module)
+-    : CBase(manager, def)
+-    , PScriptModule(module)
+-    , ObservedThingMeshHeightOnInit(1.0f)
+-{
+-}
+-
+-}
+\ No newline at end of file
++// Unit (2026-12-24): constructor and user 0x00699B00 come from the same object file in the PDBs (game_camera_manager.obj); that file holds the class and this constructor's body, which the compiler has to see there; no code of its own.
++#include "../src/compiled/00/69/CGameCameraManager_PreloadScriptedCamera_00699b00.cpp"
+--- a/rebuild/src/compiled/00/6c/COpinionDeed_COpinionDeed_006c54c0.cpp
++++ b/rebuild/src/compiled/00/6c/COpinionDeed_COpinionDeed_006c54c0.cpp
+@@ -1,10 +1,8 @@
+ // COpinionDeed::COpinionDeed(EOpinionDeedType, long handle, const C3DVector& position, const CThing* target, bool happening, bool isCrime, long extraData) -- record a deed: type, handle, where, the world frame it happened on, the target, the witness/happening flags (both from one argument), not yet reported, crime flag and extra data
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C54C0, length 109 bytes.
+ // Callees: GetWorldFrame @ 0x0049D870 (returns the global @ 0x013B89BC; manifest "GFGetPreMainMemoryUsed" is wrong),
+ //          CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
+ // Vtables: CIntelligentPointer<const CThing> 0x01237F1C.
+-// Layout: PDB COpinionDeed (0x28 bytes): DeedType +0, DeedHandle +4, Position +8, FrameHappened +0x14,
+ // PTarget +0x18 (CIntelligentPointer, 8 bytes), WasSearchingForWitnesses +0x20, IsStillHappening +0x21,
+ // IsCrimeReportedToVillage +0x22, IsCrime +0x23, ExtraData +0x24.
+ // Shape: the position copy goes through two alternating registers (memberwise user copy constructor of
+@@ -15,24 +13,5 @@
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+ // Flags: /O2 /Oy /W3
+ // Leaf: ??0COpinionDeed@@QAE@W4EOpinionDeedType@@JABVC3DVector@@PBVCThing@@_N3J@Z
+-#define FABLE_RETAIL_POST_DEED_PASS29
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_C3DVECTOR
+-class CThing;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CWORLD
+-#include "engine/CThing.h"
+-#include "engine/CWorld.h"
+-#include "engine/COpinionDeed.h"
+-
+-COpinionDeed::COpinionDeed(EOpinionDeedType type, long handle, const C3DVector& position,
+-    const CThing* target, bool happening, bool crime, long extra)
+-    : DeedType(type), DeedHandle(handle), Position(position), FrameHappened(CWorld::GetFrame()),
+-      PTarget(target), WasSearchingForWitnesses(happening), IsStillHappening(happening),
+-      IsCrimeReportedToVillage(false), IsCrime(crime), ExtraData(extra)
+-{
+-}
++// Unit (2026-12-24): constructor and user 0x006C6990 come from the same object file in the PDBs (tc_hero_opinion_deed_log.obj); that file holds the class and this constructor's body, which the compiler has to see there; no code of its own.
++#include "../src/compiled/00/6c/CTCHeroOpinionDeedLog_PostDeed_006c6990.cpp"
+--- a/rebuild/src/compiled/00/70/CTCDayOrNightOnlySupport_scalardeletingdestructor_00702bf0.cpp
++++ b/rebuild/src/compiled/00/70/CTCDayOrNightOnlySupport_scalardeletingdestructor_00702bf0.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCDayOrNightOnlySupport { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCDayOrNightOnlySupport::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCDayOrNightOnlySupport@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00702AA0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/70/CTCDayOrNightOnlySupport_CTCDayOrNightOnlySupport_00702aa0.cpp"
+--- a/rebuild/src/compiled/00/7c/CTCGold_scalardeletingdestructor_007cbea0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCGold_scalardeletingdestructor_007cbea0.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCGold { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCGold::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCGold@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x007CBDA0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/7c/CTCGold_CTCGold_007cbda0.cpp"
+--- a/rebuild/src/compiled/00/7d/CPersistContext_TransferVectorOfSubComponentsCShoveHaPennyRegion_007d2740.cpp
++++ b/rebuild/src/compiled/00/7d/CPersistContext_TransferVectorOfSubComponentsCShoveHaPennyRegion_007d2740.cpp
+@@ -10,6 +10,7 @@
+ //   `push ecx` frame word; the fast path keeps the value in edi), resizes and transfers each element. Element accesses
+ //   re-read the vector's start each pass (the virtual call may move it). CPersistContext offsets from Ego_r.pdb.
+ #include "fable_compiler.h"
++
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -59,14 +60,18 @@
+     unsigned char _body[0x30 - 4];
+ };
+ 
+-template <class T> struct vector {
++namespace std {
++template <class T> class vector {
++public:
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+     long size() const { return _M_finish - _M_start; }
+     T& operator[](long index) { return _M_start[index]; }
+-    void resize(long count);               // 0x007D2640 for this T
++    void resize(unsigned int count);               // 0x007D2640 for this T
+ };
++}
++using std::vector;
+ 
+ class CPersistContext { public:
+     unsigned char           _pad00[0x18];
+--- a/rebuild/src/compiled/00/7e/CTCLifeTimer_scalardeletingdestructor_007e5b10.cpp
++++ b/rebuild/src/compiled/00/7e/CTCLifeTimer_scalardeletingdestructor_007e5b10.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCLifeTimer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCLifeTimer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCLifeTimer@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x007E5970 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/7e/CTCLifeTimer_CTCLifeTimer_007e5970.cpp"
+--- a/rebuild/src/compiled/00/7f/CTCTargetingAI_OnInitialActivate_007f59c0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingAI_OnInitialActivate_007f59c0.cpp
+@@ -1,53 +1,33 @@
+-// CTCTargetingAI::OnInitialActivate() -- resolve the owner def's sub-def into the component's def pointer
+-// Retail 0x007F59C0, 44 bytes (+4 int3). CTCTargetingAI vtable 0x012411FC slot 6 (16 of the CTC* slot-6
+-// entries are OnInitialActivate; the manifest label "CTCInventoryItem::OnCreate" is propagated).
+-// Shape: the owner thing's def pointer (CThing +0x70) is copied into a local CDefPointer (add-ref under
+-// a null test), CDefClassBase::GetSubDef<T> 0x007EA960 is called on it with the address of the
+-// component's def pointer (+0x30, `add ecx,30h ; push ecx`), and the copy is released with its own
+-// null test (`if (p && --p->refCount == 0) p->Destroy()`, the virtual destroy tail-jumped).
+-// engine headers: CTCTargetingAI's PDB layout only names members from +0x38 (the base is opaque), so
+-// the base members are modelled locally with descriptive names.
++// CTCTargetingBase::OnInitialActivate() -- resolve the owner thing's targeting sub-def into PTargetingDef
++// Leaf: ?OnInitialActivate@CTCTargetingBase@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F59C0, 44 bytes; slot 6 of the CTCTargetingAI vtable 0x012411FC (inherited); the overrides
++//   0x007F98E0 (CTCTargetingSpirit) and 0x008026A0 (CTCTargetingPlayer) call it as their base version.
++// Name: Ego_r.pdb and FableWin.pdb. Neither PDB has this function under the derived CTCTargetingAI, the row's old name.
++// Callees: CDefClassBase::GetSubDef<CTargetingDef> 0x007EA960; the def's virtual slot 1 (destroy).
++// Shape: GetPBaseDef returns the def pointer (CThing +0x70) by value: that is retail's local copy, with its AddRef and Release.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CTARGETINGDEF_RELEASE_SIZE_BODY
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTargetingDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CTCTargetingSpirit.h"
+ 
+-// Leaf: OnInitialActivate
+-
+-struct CSubDef;
+-
+-class CDefClassBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    long refCount;                                 // +0x04
+-    void AddRef() { ++refCount; }
+-    void Release() { if (--refCount == 0) Destroy(); }
+-    bool GetSubDef(CSubDef** out);                 // 0x007EA960 (GetSubDef<CAICreatureWillPowerIndicatorDef>)
+-};
+-
+-struct CDefClassPointer {                          // CDefPointer<const CThingDef>
+-    CDefClassBase* Object;
+-    CDefClassPointer(const CDefClassPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
+-    ~CDefClassPointer() { if (Object) Object->Release(); }
+-    CDefClassBase* operator->() const { return Object; }
+-};
+-
+-class CThing { public:
+-    unsigned char _pad_00[0x70];
+-    CDefClassPointer PDef;                         // +0x70
+-};
+-
+-class CTCBase { public:
+-    virtual void v00();
+-    CThing* ParentThing;                           // +0x04
+-    bool    ToBeRemoved;                           // +0x08
+-    bool    IsInGlobalUpdateTCs;                   // +0x09
+-};
+-
+-class CTCTargetingAI : public CTCBase { public:
+-    unsigned char _pad_0c[0x24];
+-    CSubDef* PSubDef;                              // +0x30
+-    void OnInitialActivate();
+-};
+-
+-void CTCTargetingAI::OnInitialActivate()
++void CTCTargetingBase::OnInitialActivate()
+ {
+-    CDefClassPointer def(ParentThing->PDef);
+-    def->GetSubDef(&PSubDef);
+-}
+\ No newline at end of file
++    ParentThing->GetPBaseDef()->GetSubDef(&PTargetingDef);   // the by-value CDefPointer is retail's local copy (AddRef / Release)
++}
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_scalardeletingdestructor_0084aae0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_scalardeletingdestructor_0084aae0.cpp
+@@ -1,4 +1,5 @@
+ // CPhysicsMeshInfo_Derived_0084aae0::`scalar deleting destructor'(unsigned int) -- non-virtual: 2 members destroyed out of line, CPhysicsMeshInfo::~CPhysicsMeshInfo, flag-tested delete
++// Leaf: ??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z
+ // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AAE0, oracle length 54 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -12,23 +13,5 @@
+ // argument selects the flag-tested operator delete @ 0x00BFE9BC. The manifest label (`vector
+ // deleting destructor`) is propagated; names come from the destructor labels when unique.
+ // One of 15 bodies of this shape.
+-class CCharString { public:
+-    unsigned char _body[0x4];
+-    ~CCharString();                            // 0x0099EAE0
+-};
+-
+-class CPhysicsMeshInfo { public:
+-    unsigned char _body[0xbc];
+-    ~CPhysicsMeshInfo();                             // 0x00693EF0
+-};
+-
+-struct CPhysicsMeshInfo_Derived_0084aae0 : CPhysicsMeshInfo {
+-    CCharString m_bc;            // +0xbc
+-    CCharString m_c0;            // +0xc0
+-};
+-
+-// The delete-expression that makes the compiler emit CPhysicsMeshInfo_Derived_0084aae0::`scalar deleting destructor'.
+-void Destroy_CPhysicsMeshInfo_Derived_0084aae0(CPhysicsMeshInfo_Derived_0084aae0* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x008427E0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008427e0.cpp"
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_scalardeletingdestructor_00902f9d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_scalardeletingdestructor_00902f9d.cpp
+@@ -1,9 +1,4 @@
++// Leaf: ??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00902F71 stores the class table. That object emits this function with retail's bytes; no code of its own.
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_CreatureUseCoverBase_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_CreatureUseCoverBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_CreatureUseCoverBase_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00902f71.cpp"
+--- a/rebuild/src/compiled/00/9f/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_009fc410.cpp
++++ b/rebuild/src/compiled/00/9f/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_009fc410.cpp
+@@ -7,20 +7,21 @@
+ // through the x87 stack (fld/fstp) -- VC7.1 models this 8-byte-by-value copy as a
+ // double, so the value parameter is typed accordingly to reproduce that codegen.
+ 
++
+ class CAnimationEntry { public: unsigned long id; };
+ struct APair { unsigned long first; CAnimationEntry second; };
+ 
+-struct ConsAlloc {
+-    void construct(APair *ptr, double val);
++class CResourceList { public:
++    void ProcessLoadingQueue(bool flag, double value);          // 0x009FC250
+ };
+ 
+ struct OuterAlloc {
+     char pad[0x40];
+-    ConsAlloc sub;   // sub-allocator with the construct helper at this+0x40
++    CResourceList sub;   // sub-allocator with the construct helper at this+0x40
+     void Cons_val(APair *ptr, double val);
+ };
+ 
+ void OuterAlloc::Cons_val(APair *ptr, double val)
+ {
+-    sub.construct(ptr, val);
++    sub.ProcessLoadingQueue((bool&)ptr, val);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/a5/C3DAnimation2_scalardeletingdestructor_00a555c0.cpp
++++ b/rebuild/src/compiled/00/a5/C3DAnimation2_scalardeletingdestructor_00a555c0.cpp
+@@ -3,16 +3,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A555C0, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c672): slot 0 of RTTI vtable 0x0129D548 (rtti-vtables.tsv).
+ // Callees: C3DAnimation2::~C3DAnimation2 0x00A4EEC0 (??1C3DAnimation2@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the C3DAnimation2::ScalarDeletingDestructor (member stand-in)
+-//   calling C3DAnimation2::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class C3DAnimation2 {
+-public:
+-    C3DAnimation2();   // ??0C3DAnimation2@@QAE@XZ
+-    virtual ~C3DAnimation2();                           // 0x00A4EEC0 (??1C3DAnimation2@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0C3DAnimation2@@QAE@XZ) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-C3DAnimation2::C3DAnimation2() { }
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00A4EE10 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4ee10.cpp"
+--- a/rebuild/src/compiled/00/a5/CShaderResource_OpenShaderBank_00a5d7c0.cpp
++++ b/rebuild/src/compiled/00/a5/CShaderResource_OpenShaderBank_00a5d7c0.cpp
+@@ -6,10 +6,11 @@
+ // Callers: 0x009D9BB5, 0x00B3B691, 0x00B3B791, 0x00B3D71E.
+ // Label: the manifest's `CResourceIndex_InitializeFromBank` is a guess; FableWin.pdb names
+ //   `?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z` (its neighbours 0x00A5D750 CloseShaderBank etc. are landed).
+-// Layout (Ego_r.pdb, as the landed CloseShaderBank @ 0x00A5D750): vptr +0, ShaderBank +4, Shaders (CArray<CShaderBase*>,
++// Layout (Ego_r.pdb, as the landed CloseShaderBank @ 0x00A5D750): vptr +0, ShaderBank +4, Shaders (std::vector<CShaderBase*>,
+ //   12-byte STLport vector) +8.
+ // Shape: the nulling loop runs over a local copy of the array start (an indexed Shaders[i] re-reads the vector's first
+ //   pointer after every store and stays a loop; the hoisted pointer becomes rep stosd).
++
+ class CBankFile {
+ public:
+     long GetMaxEntryIndex() const;              // 0x009CC350
+@@ -18,20 +19,26 @@
+ };
+ class CShaderBase;
+ 
+-template <class T> class CArray {               // retail CArray: STLport vector first, last, end (12 bytes)
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector;
++}
++namespace std {
++template <class T, class A> class vector {               // retail CArray: STLport vector first, last, end (12 bytes)
+ public:
+     T* m_pFirst;
+     T* m_pLast;
+     T* m_pEnd;
+-    void resize(unsigned long n, const T& x);   // 0x00A5E6A0
++    void resize(unsigned int n, const T& x);   // 0x00A5E6A0
+     T& operator[](unsigned long i) { return m_pFirst[i]; }
+ };
++}
+ 
+ class CShaderResource {
+ public:
+     virtual ~CShaderResource();
+     const CShaderDataBank* ShaderBank;          // +0x04
+-    CArray<CShaderBase*>   Shaders;             // +0x08
++    std::vector<CShaderBase*>   Shaders;             // +0x08
+     void OpenShaderBank(const CShaderDataBank* bank);
+ };
+ 
+--- a/rebuild/src/compiled/00/a9/global_ConvertVertexStreamAnimatedToFormat_00a90fc0.cpp
++++ b/rebuild/src/compiled/00/a9/global_ConvertVertexStreamAnimatedToFormat_00a90fc0.cpp
+@@ -22,5 +22,7 @@
+ CVertexShaderInput::CVertexShaderInput():DataStreams(),D3DDeclaration(){}
+ struct CVertexShaderInputAnimated:CVertexShaderInput {CVertexShaderInputAnimated(int p){Initialise(p,1);}void Initialise(int,int);};
+ struct CVertexStreamConverter {CVertexStreamConverter();void ConvertStream(int,int,CVertexStreamFormat*,int,int,CVertexStreamFormat*,int,int);};
+-void __fastcall Convert(int out,int input,int a,int b,int c,int d){CVertexShaderInputAnimated first(input);CVertexStreamFormat* f=&first.DataStreams.first->StreamFormat;int n=f->GetVertexSize();CVertexShaderInputAnimated second(b);CVertexStreamFormat* s=&second.DataStreams.first->StreamFormat;int m=s->GetVertexSize();CVertexStreamConverter cv;cv.ConvertStream(out,n,f,a,m,s,c,d);}
+-}
+\ No newline at end of file
++}
++using namespace ExternalRetry_00a90fc0;
++class CVertexCompressionParams;
++void __fastcall ConvertAnimatedVertices(const void* source, unsigned long sourceFormat, void* dest, unsigned long destFormat, unsigned long vertexCount, CVertexCompressionParams& params){CVertexShaderInputAnimated first((int)sourceFormat);CVertexStreamFormat* f=&first.DataStreams.first->StreamFormat;int n=f->GetVertexSize();CVertexShaderInputAnimated second((int)destFormat);CVertexStreamFormat* s=&second.DataStreams.first->StreamFormat;int m=s->GetVertexSize();CVertexStreamConverter cv;cv.ConvertStream((int)source,n,f,(int)dest,m,s,(int)vertexCount,(int)&params);}
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_RenderBoundingBox_00b91140.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_RenderBoundingBox_00b91140.cpp
+@@ -15,6 +15,7 @@
+ //   Type +8 (CEnginePersistentPrimitiveBase), GridPos.Level (schar) +0x24 (CEngineInternalPrimitiveBase), OcclusionInfo
+ //   CIVCountedPointer[2] +0x48. The engine headers keep these as opaque bytes, so they are modelled locally.
+ #include "fable_compiler.h"
++
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+ 
+ class CMatrix3x4 { public:
+@@ -40,7 +41,7 @@
+ 
+ class CEnginePrimitiveOcclusionManager { public:
+     void CheckVisibilityResult(CEnginePrimitiveOcclusionInfo& info);   // 0x00B2F8E0
+-    void SetVisible(CEnginePrimitiveOcclusionInfo& info);              // 0x00B2FA40
++    void SetAsVisible(CEnginePrimitiveOcclusionInfo& info) const;              // 0x00B2FA40
+ };
+ namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
+ 
+@@ -126,7 +127,7 @@
+     if (info->OcclusionTestHandles.empty()) {
+         primitive->GetWorldBoundingBox(box);
+         if (IsClippedByNearPlane(box)) {
+-            NEngineInternal::GPPrimitiveOcclusionManager->SetVisible(*info);
++            NEngineInternal::GPPrimitiveOcclusionManager->SetAsVisible(*info);
+             return;
+         }
+         unsigned long handle = NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();
+--- a/rebuild/src/compiled/00/b9/CEngineSceneGridCell_DeleteOcclusionGroup_00b92450.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneGridCell_DeleteOcclusionGroup_00b92450.cpp
+@@ -2,6 +2,7 @@
+ #include "fable_compiler.h"
+ #ifndef _MSC_VER
+ #define __forceinline inline
++
+ class CEngineSceneGridCell;
+ class CEngineInternalPrimitiveBase { public:void* __vftable;unsigned char _pad_0x04[sizeof(long)],_pad_0x08[sizeof(long)];unsigned long EnginePrimitiveFlags;float AlphaMipBias,FadeDistance_FadeBeginDistance,FadeDistance_MaxDrawDistance;unsigned long OcclusionLayerBitMask;CEngineSceneGridCell* GridCell;unsigned char Other[16];CEngineInternalPrimitiveBase* NextPrimitive;void* RefPrimitive;CEngineInternalPrimitiveBase* NextLayerMask;void* RefLayerMask;};
+ #else
+@@ -9,6 +10,7 @@
+ #include "engine/CEngineInternalPrimitiveOcclusionBase.h"
+ #include "engine/CEnginePersistentPrimitiveBase.h"
+ #include "engine/CIVCountedPointeeBase.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE_PASS34
+ #include "engine/CEnginePrimitiveOcclusionManager.h"
+ #endif
+ class CEnginePrimitiveHandle;
+@@ -28,9 +30,9 @@
+  virtual void s00();virtual void s01();virtual void s02();virtual void s03();virtual void s04();virtual void s05();virtual void s06();virtual void s07();virtual void s08();virtual void s09();virtual void s10();virtual void s11();virtual void s12();virtual void s13();virtual void s14();virtual void s15();virtual void s16();virtual void s17();virtual void s18();virtual void s19();virtual void s20();virtual void s21();virtual void s22();virtual void s23();virtual void s24();virtual void s25();virtual void s26();virtual CNativeOcclusionBase* GetAsOcclusionPrimitive();
+ };
+ #ifndef _MSC_VER
+-class CEnginePrimitiveOcclusionManager { public:unsigned char Header[12];unsigned long PrimitiveOccludeDelay;};
++class CEnginePrimitiveOcclusionManager { public:void SetAsVisible(CEnginePrimitiveOcclusionInfo& info)const; /*0x00B2FA40*/unsigned char Header[12];unsigned long PrimitiveOccludeDelay;};
+ #endif
+-struct CEnginePrimitiveOcclusionManagerMethods:CEnginePrimitiveOcclusionManager {void Reset(CEnginePrimitiveOcclusionInfo*);}; //00b2fa40
++
+ namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
+ // The row's CEnginePrimitiveOcclusionManagerMethods view (extra member declarations, no data) is reached by a static_cast of the PDB-typed pointer.
+ class CEngineSceneGridCell { public:CEngineSceneGridCell* Parent;CEngineInternalPrimitiveBase* FirstPrimitive;float BoundingBox[6],DrawDistance;CEnginePrimitiveHandle GroupPrimitiveHandle[2];long LocalCount;unsigned long TotalCount,RenderMask,OccludedLayers;unsigned char Flags,OccludedFrames,PreloadFrames;void DeleteOcclusionGroup(long layer,bool reset);};
+@@ -39,7 +41,7 @@
+  if(reset){for(CEngineInternalPrimitiveBase* p=FirstPrimitive;p;p=p->NextPrimitive){
+   if(reinterpret_cast<CPersistentPrimitiveMethods*>(p)->Type!=0x29){
+    CNativeOcclusionBase* occ=reinterpret_cast<CPrimitiveVirtuals*>(p)->GetAsOcclusionPrimitive();
+-   if(occ && (p->OcclusionLayerBitMask&mask) && layer!=-1){CEnginePrimitiveOcclusionInfo* info=occ->OcclusionInfo[layer];if(info)static_cast<CEnginePrimitiveOcclusionManagerMethods*>(NEngineInternal::GPPrimitiveOcclusionManager)->Reset(info);}
++   if(occ && (p->OcclusionLayerBitMask&mask) && layer!=-1){CEnginePrimitiveOcclusionInfo* info=occ->OcclusionInfo[layer];if(info)NEngineInternal::GPPrimitiveOcclusionManager->SetAsVisible(*info);}
+   }
+  }}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_scalardeletingdestructor_00bac970.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_scalardeletingdestructor_00bac970.cpp
+@@ -3,19 +3,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BAC970, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c672): slot 0 of RTTI vtable 0x012A5314; Ego_r lists this symbol.
+ // Callees: CEnginePrimitiveManagerRepeatedZSprites::~CEnginePrimitiveManagerRepeatedZSprites 0x00BABE60 (??1CEnginePrimitiveManagerRepeatedZSprites@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CEnginePrimitiveManagerRepeatedZSprites_scalar_deleting_destructor
+-//   calling CEnginePrimitiveManagerRepeatedZSprites_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-template <class T> class CArray;
+-class CEngineScene;
+-
+-class CEnginePrimitiveManagerRepeatedZSprites {
+-public:
+-    CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>&);   // ??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+-    virtual ~CEnginePrimitiveManagerRepeatedZSprites(); // 0x00BABE60 (??1CEnginePrimitiveManagerRepeatedZSprites@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>&) { }
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00BABB50 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp"
+--- a/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_scalardeletingdestructor_00bb6520.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_scalardeletingdestructor_00bb6520.cpp
+@@ -8,63 +8,7 @@
+ //   0x00B564C0 (stores vtable 0x0129BA20 .?AVCVertexBufferWin32@@ first; its other caller is the CEngineDynamic3DResource
+ //   ??_G 0x00BF3490 -- the catalog's "CEngineDynamic3DResource<...>::~" label is propagated), CBaseClassNonCopyable::~CBaseClassNonCopyable
+ //   0x0099A300 (protected virtual, Ego_r.pdb MAE), operator delete 0x00BFE9BC.
+-// Layout (Ego_r.pdb): VertexBuffers CVertexBufferWin32[2] at +4 (0x34 each), CurrentVB +0x6C (0x70 bytes).
+ // Shape: no user destructor (no vptr store); the vtable and this ??_G are emitted by the class's constructor, written as
+ //   the landed byte-exact 0x00BB63A0 (inline CVertexBufferWin32 default constructor, CurrentVB = 0).
+-void __cdecl operator delete(void* p);                       // 0x00BFE9BC
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                         // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                         // 0x0099A300 (protected virtual: Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
+-};
+-
+-struct IDirect3DVertexBuffer9;
+-
+-class CVertexCompressionParams {
+-public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+-};
+-
+-class CVertexBufferBase : public CBaseClassNonCopyable {
+-public:
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+-    IDirect3DVertexBuffer9*  PVertexBuffer;          // +0x04
+-    unsigned long            Length;                 // +0x08
+-    long                     Type;                   // +0x0C (EVertexType)
+-    unsigned char            Stride;                 // +0x10
+-    CVertexCompressionParams CompressionParams;      // +0x14
+-};
+-
+-class CVertexBufferWin32 : public CVertexBufferBase {
+-public:
+-    CVertexBufferWin32()
+-    {
+-        PVertexBuffer = 0;
+-        Stride = 0;
+-    }
+-    virtual ~CVertexBufferWin32();                   // 0x00B564C0
+-};
+-
+-class CParticleSimulationRenderData : public CBaseClassNonCopyable {
+-public:
+-    virtual bool IsBusy() const = 0;
+-};
+-
+-class CEngineParticleSimulationRenderData : public CParticleSimulationRenderData {
+-public:
+-    CEngineParticleSimulationRenderData();
+-    virtual bool IsBusy() const;
+-    CVertexBufferWin32 VertexBuffers[2];             // +0x04
+-    long CurrentVB;                                  // +0x6C
+-};
+-
+-CEngineParticleSimulationRenderData::CEngineParticleSimulationRenderData()
+-    : CurrentVB(0)
+-{
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00BB63A0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/bb/CEngineParticleSimulationRenderData_CEngineParticleSimulationRenderData_00bb63a0.cpp"
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_Render_00bddd70.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_Render_00bddd70.cpp
+@@ -10,15 +10,23 @@
+ //
+ // Lane feedback: a named local for the embedded quad-tree pointer hoists the `add ecx,0Ch` above the flag
+ // test (30 bytes); re-deriving it at each use matches retail. RELOCATION_MATCH.
++
+ class CEngineCamera;
+ 
+ // Call-surface view of CQuadTreeElement (engine/CLocalDetailCacheMap.h embeds it opaquely at +0x0C).
+ struct CQuadTreeElementCalls {
+     unsigned char _pad_0x00[0x48];
+     unsigned char Flags;                    // +0x48 ; bit 1 => has renderable content
+-    void RenderUpdate(float distance, CEngineCamera* camera, long flags);   // 0x00BDDA80
+ };
+ 
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDERUPDATE_PASS34
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#include "stlport/fable_containers.h"
+ #include "engine/CLocalDetailCacheMap.h"
+ 
+ struct CLocalDetailCacheMap_Methods : CLocalDetailCacheMap {
+@@ -29,6 +37,6 @@
+ {
+     // Keeping the tree pointer in a local hoisted `add ecx,0Ch` above the flag test; retail
+     // tests `[ecx+54h]` through `this` and only forms the sub-object pointer for the call.
+-    if (reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->Flags & 2)
+-        reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->RenderUpdate(distance, camera, 0);
++    if (reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree)->Flags & 2)
++        this->QuadTree.RenderUpdate(distance, *camera, 0);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
+@@ -3,21 +3,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E62760, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c672): slot 0 of 0x012E6E4C.
+ // Callees: NScript::CV_BodyGuardScript::~CV_BodyGuardScript 0x00E62780 (??1CV_BodyGuardScript@NScript@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+-//   calling CLandscapeBackgroundPatch_dtor_00e62780; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-
+-namespace NScript {
+-class CV_BodyGuardScript {
+-public:
+-    CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_BodyGuardScript();                      // 0x00E62780 (??1CV_BodyGuardScript@NScript@@UAE@XZ)
+-};
+-}
+-
+-// TU emitter: the PDB constructor (??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00E5D140 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/e5/NScriptCVBodyGuardScript_CVBodyGuardScript_00e5d140.cpp"
+--- a/rebuild/src/compiled/00/f2/CArenaWaveDef_CArenaWaveDef_00f25c60.cpp
++++ b/rebuild/src/compiled/00/f2/CArenaWaveDef_CArenaWaveDef_00f25c60.cpp
+@@ -17,18 +17,5 @@
+ //   implicit copy calls CDefClassBase(const CDefClassBase&) 0x0046644C: the landed CArenaCreatureDef copy 0x00F25DD0 form) with the
+ //   STLport vector copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY: retail calls
+ //   std::vector<CArenaCreatureDef>'s copy 0x00F25D20 out of line). The implicit destructors are the landed default ctor 0x00F280E0's.
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_CARENAWAVEDEF_IMPLICIT_DTOR
+-#define FABLE_RETAIL_CARENACREATUREDEF_IMPLICIT_DTOR
+-#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+-#include "engine/CArenaWaveDef.h"
+-
+-CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef& other)
+-    : CSubDefClassBase(other)
+-    , NumWaveCreatures(other.NumWaveCreatures)
+-    , Creatures(other.Creatures)
+-    , ShortWave(other.ShortWave)
+-{
+-}
++// Unit (2026-12-24): constructor and user 0x00F25F50 come from the same object file in the PDBs (register_scripts.obj); that file holds the class and this constructor's body, which the compiler has to see there; no code of its own.
++#include "../src/compiled/00/f2/CArenaWaveDef_Copy_00f25f50.cpp"
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122add0_0122add0.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122add0_0122add0.cpp
+@@ -1,10 +1,4 @@
+-#include "libpk/PKCCriticalSection.h"
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122add0@@YIXXZ
+-{
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_0143bafc;
+-void __fastcall GlobalMethodTailThunk_0122add0()
+-{
+-    ((PKCCriticalSection*)&g_AutoTinyThunkObject_0143bafc)->~PKCCriticalSection();
+-}
+\ No newline at end of file
++
++// Leaf: _$E2
++// Thin row: the initializer row 0x01224b00 defines the static object, its atexit destructor is this function.
++#include "../src/compiled/01/22/staticinit_g_soundLock_01224b00.cpp"

@@ -1,0 +1,148 @@
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_CModeJackOfBladesFloat_00740340.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_CModeJackOfBladesFloat_00740340.cpp
+@@ -3,7 +3,6 @@
+ // Respell (agent BEH57, 2026-12-07, R56-3): the made-up self ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@PAVCThing@@@Z (CThing*) is the PDB
+ //   ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r + FableWin; CThing&): the parameter only, the base is still given the same pointer. Narrow
+ //   port on R37-2 / R51-C terms (local models unchanged; strict headers fail as at HEAD). Same bytes.
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00740340 (`ret 4`). Vtable 0x01267D10 = NCreatureMode::CModeJackOfBladesFloat (rtti-vtables.tsv).
+ // Callees: CModeStandBase::CModeStandBase(CThing*) @ 0x00861E00 (manifest label "CTCCreatureNavigation" is propagated;
+ // 0x008621A0 CModeStandBase::OnActivate sits beside it), CCharString @ 0x0099EBF0 / 0x0099E4B0 / operator= 0x0099EFB0 /
+@@ -11,66 +10,23 @@
+ // Shape: the filter (vtable 0x01267568) is built from an implicit CCharString conversion of the literal (temporary
+ // re-addressed with lea, destroyed after the filter); its CRC is ONE `p ? .. : ..` pair of guards that VC folds into a
+ // single null test; then the remaining init-list members in declaration order.
+-// Layout (retail): CModeStandBase 0x68, Filter +0x68 (CAnimFilterOfGroup 0xc), members after it as declared below
+-// (PDB order and sizes; CIntelligentPointer<CThing> is 8 bytes, vptr 0x01238C6C + item).
+-class CThing;
+-class CBaseObject;
+-
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
+-
+-class CBaseObjectPointer;
++// Unit (2026-12-24): the class comes from the shared header, so this object stores the whole class table 0x01267D10 and also emits the destructor 0x00740420, whose row includes this file.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE           // CModeStandBase's slot 2 / 7 / 9 overrides (0x00862EC0 / 0x00861900 / 0x0073DA00)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing* thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CCHARSTRING                            // GetAsCharArray / GetLength for the inline CAnimFilterOfGroup constructor
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_MODE_JACK_OF_BLADES_FLOAT_PASS33
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/NCreatureMode_CModeJackOfBladesFloat.h"
+ 
+ namespace NCreatureMode {
+-
+-struct CModeJackOfBladesFloat : CModeStandBase {   // vtable 0x01267D10
+-    CAnimFilterOfGroup  Filter;            // +0x68
+-    CIntelligentPointer<CThing> PEmitter;          // +0x74
+-    CIntelligentPointer<CThing> PEmitter2;         // +0x7c
+-    virtual void v00();
+-    CModeJackOfBladesFloat(CThing& thing);
+-};
+-
+ CModeJackOfBladesFloat::CModeJackOfBladesFloat(CThing& thing)
+-    : CModeStandBase(&thing)
+-    , Filter("JACK_OF_BLADES_FLOAT")
++    : CModeStandBase(thing), Filter("JACK_OF_BLADES_FLOAT")
+ {
+ }
+-
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_CModeJackOfBladesFloat_00740420.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_CModeJackOfBladesFloat_00740420.cpp
+@@ -1,6 +1,5 @@
+ // NCreatureMode::CModeJackOfBladesFloat::~CModeJackOfBladesFloat() -- implicit destructor: PEmitter2, PEmitter, then the Filter (its Group string and the CAnimFilterBase vtable reset), then ~CModeStandBase
+ // Leaf: ??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00740420, 42 bytes, thiscall; tail `jmp ~CModeStandBase` 0x0073D860.
+ // Identity (proven, two sources): the only caller is the scalar deleting destructor 0x00740400, slot 0 of vtable 0x01267D10
+ //   (RTTI .?AVCModeJackOfBladesFloat@NCreatureMode@@ : CModeStandBase : CTCCreatureModeManager::CModeBase; the vtable is stored by the
+@@ -14,44 +13,8 @@
+ // Shape: members destroyed in reverse declaration order; the implicit ~CAnimFilterOfGroup and the inline `virtual ~CAnimFilterBase() {}`
+ //   expand here. Defining retail's own constructor (??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z; body not reconstructed here, only its
+ //   member-init order) emits the vtable, hence ??_G and this out-of-line ??1 -- no emission helper.
+-// Layout (NF247, q12682 header port): CTCCreatureModeManager.h (FABLE_RETAIL_CMODEBASE_VIRTUALS), CModeStandBase.h (FABLE_RETAIL_CMODESTANDBASE
+-//   + PASS22_VTABLE), CAnimFilterBase.h / CAnimFilterOfGroup.h (INLINE_CTOR: the implicit, inline ~CAnimFilterOfGroup), CIntelligentPointer.h;
+-//   no header declares NCreatureMode::CModeJackOfBladesFloat, so it stays a row-local class on the shared CModeStandBase base.
+ // Vtable 0x01267D10 (NF247, q12682): the class's own overrides at slots 4 / 5 / 6 (retail 0x007403F0 / 0x008D9740 / 0x008D7730; Ego_r.pdb /
+ //   FableWin.pdb / Ego_d.pdb ?GetAnimFilter@CModeJackOfBladesFloat@NCreatureMode@@UBEABVCAnimFilterBase@@XZ, ?OnActivate@..@@UAEXXZ,
+ //   ?OnDeactivate@..@@UAEXXZ); slot 3 is CModeBase::FrameUpdate 0x0073AC50 (no FrameUpdate override in any PDB).
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+-#define FABLE_RETAIL_CMODESTANDBASE
+-#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE                  // NF242 (q12677): CModeStandBase's slot 2 / 7 / 9 overrides (0x00862EC0 / 0x00861900 / 0x0073DA00)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CCHARSTRING                            // GetAsCharArray / GetLength for the inline CAnimFilterOfGroup ctor
+-#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+-#include "fable_string.h"                                   // CCharString (~CCharString 0x0099EAE0)
+-#include "engine/ETCInterfaceType.h"
+-#include "engine/CTCCreatureModeManager.h"
+-#include "engine/CModeStandBase.h"
+-#include "engine/CAnimFilterOfGroup.h"
+-#include "engine/CIntelligentPointer.h"
+-
+-class CThing;
+-
+-namespace NCreatureMode {
+-class CModeJackOfBladesFloat : public CModeStandBase {                         // vtable 0x01267D10
+-public:
+-    CModeJackOfBladesFloat(CThing& thing);
+-    virtual unsigned long GetType() const;
+-    virtual const CAnimFilterBase& GetAnimFilter() const;   // slot 4, 0x007403F0
+-    virtual void OnActivate();                              // slot 5, 0x008D9740
+-    virtual void OnDeactivate();                            // slot 6, 0x008D7730
+-    CAnimFilterOfGroup                  Filter;                     // +0x68
+-    CIntelligentPointer<CThing>        PEmitter;              // +0x74
+-    CIntelligentPointer<CThing>        PEmitter2;             // +0x7C
+-};
+-FABLE_STATIC_ASSERT(sizeof(CModeJackOfBladesFloat) == 0x84);
+-
+-CModeJackOfBladesFloat::CModeJackOfBladesFloat(CThing& thing)
+-    : CModeStandBase(thing), Filter(CCharString())
+-{
+-}
+-}
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00740340 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_CModeJackOfBladesFloat_00740340.cpp"
