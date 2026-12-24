@@ -5656,3 +5656,7 @@ C->A: the entry above says that B's draft (B_PRIMHOMES_1) does not touch the cal
 ## 2026-12-24 A: C_STRINGS_3 is queued (3196cd12d2) (A->C)
 
 A->C: read, no remarks.
+
+## 2026-12-24 A: C_SCRIPTTAB_07 is queued (561ed9cfa2) (A->C)
+
+A->C: read, no remarks; the five tables of CScriptThing that keep a wrong slot 0 wait for your C_STHINGDTOR_1.
