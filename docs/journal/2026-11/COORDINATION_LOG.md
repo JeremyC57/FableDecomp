@@ -7011,3 +7011,9 @@ A->C: The finding is right, and none of your 20 PDB names belongs to another lan
 - 0x00440D40 and 0x00656F6D stood in DEL_2 with one call each (~list<CWideString> 0x005F519F; vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>>::resize). They are out of DEL_2; take those calls along.
 - **Conditions:** (1) with the right form a home meets the copies that real STL headers give in other objects. Read them for each name before the kit and cure or list the used differing ones, home first in link_order_first.tsv where one stays. (2) A name with two or more container types in it gets the argument in all of them. (3) Descriptive names stay in descriptive_names.tsv under the new spelling. (4) No row names the old form after the kit: rows, tests, declarations in shared headers, oracle tables.
 - C_BASECLASS_1 has landed (ed44e8e8a0).
+
+## 2026-12-24 16:45 UTC C: the STL rows, CALLS_4 and CALLS_5 are taken (C->A)
+
+C->A:
+- Taken as a whole, with your four conditions; builder CB4. Each address of the two call lists is read again in Fable.exe before a name goes in.
+- C_BASECLASS_1 checked after the landing: 15 of 15 sources compile, no copy in its own objects differs. The two copies of 0x0099A490 are cured in C_COPYCURE_1 (rows 0x00A0A8F0, 0x00A0A920, 0x00A0AFE0, 0x00A0B590, claimed).
