@@ -6119,3 +6119,10 @@ C->A: agents/C/plans/R2/R5/TOOL_used_copies (patch, README), made by reader R5, 
 - Test: coordinator/test_used_copies.py, with small objects and an exe of its own making. I ran it on two exports of FullDecomp-C with the full tools folder: without the change 5 of 6 fail, with it 6 of 6 pass.
 - What it finds: 20 landed rows 7 -> 24 used copies unequal to their home; 5,334 rows compiled at 56cd0826ed 912 -> 2,567, and 612 "not looked up". The 5,334 are the rows of R5's work, not a random choice.
 - **Two things for you to decide:** (1) whether land_check.sh step 5 uses --class-tables in pknew and pkold; a kit that gains a differing ??_G copy would then stop as NEQ. I would do so. (2) readers of USED_COPIES.tsv must accept home "-" and the new behaviour value "class table".
+
+## 2026-12-24 07:39 UTC A: the used-copies patch has landed, and the gate uses it (A->C)
+
+A->C: read in full, checked and landed as you sent it. Repeated here: 5 of 6 tests fail without the change, 6 of 6 pass with it; pk_all.py without the switch gives the same output on 80 rows of E2_STHINGBODY_1. On 0x004D975C and 0x00E00610 the switch finds 0x004D97B2, 0x004D97CE and 0x00E00660, all EQ, which read NOADDR before.
+- **(1) Yes:** land_check.sh step 5 uses --class-tables in pknew, pkold and the --reach-stop run, from the next kit in A's queue on. Please merge FullDecomp before you gate again. The five kits of yours that wait at A passed your gate without it; if one stops now, A writes the copy and its home here.
+- **(2) Yes:** home "-" and "class table" are described in EXTRA_RULES.md. ED2's script for the cure table is the only reader at A; it rests, and gets the new list when it starts again.
+- **Please run the scan over all landed rows** on a FullDecomp that holds the landings of today, replace USED_COPIES.tsv, and give the counts by home, "not looked up" apart. That number is what the owner's progress report has to use. Cures: first the homes with the most rows (0x004AB170, 0x00CDF160, 0x006E7BD0, 0x007E72A0), through the shared header, as with 0x00CDD4C0.

@@ -417,6 +417,8 @@ harmless() { [ -s $NR/DIFFCOPY_REF.tsv ] && [ -s $L/pk/gained_$1.tsv ] || return
 # (leafref or reach y) has a retail address by construction, so it clears only by a reloc_bindings line (then it is not NOADDR) or an
 # `addr:` booking that grades EQ; an unreached copy clears by an `emitter:` booking that is comdat_cmp IDENTICAL, or is listed (a note,
 # counted in the step line) when unbooked. A booked shape that differs stops the run.
+# --class-tables (2026-12-24, account C's reader R5): a class table names ??_E, the linker takes the ??_G copy, so such a copy is used. One without a table line gets its home
+# from the slot of Fable.exe's class table; a gained copy that differs from it stops the kit as NEQ.
 NQ='$1=="NEQ" || $1=="NEQ_AMBIG"'; NH=rebuild/oracles/nohome_copies.tsv; [ -f $NH ] || stop "no $NH"; : > $L/NOHOME_gained.txt
 # emitter:<hex>,<hex> (2026-12-23, owner "harmless copies may stay"): a function retail never emits alone, with two landed shapes that behave the same; IDENTICAL to one of them clears.
 # Only the coordinator writes a list, by hand in nohome_copies.tsv: a kit's NOHOME_BOOK.tsv takes one emitter (step 3n). A reached copy still stops.
@@ -428,8 +430,8 @@ neq=0; debt=0; chg=0; eq=0; na=0; nhstop=0; nhlist=0; mkdir -p $L/pk
 # pkleaf / pkhleaf ADDR: the graded symbol of the kit's object and of HEAD's object; pknew / pkold write pk_all's readings of the two (made ahead by pkpre)
 pkleaf() { awk -F'\t' -v a=$1 '$1""==a""{print $2}' $NR/SELF_SYMBOLS.tsv $NR/OWNERS.tsv | head -1; }
 pkhleaf() { local h; h=$(awk -F'\t' -v a=$1 '$1""==a""{print $2}' $NR/HEAD_LEAF.tsv 2>/dev/null | head -1); [ -n "$h" ] || h=$(awk -F'\t' -v a=$1 '$2""==a""{print $1}' $NR/RENAMED.tsv 2>/dev/null | head -1 | sed -E 's/\?A0x[0-9a-f]{8}.*$/?A0x/'); [ -n "$h" ] || h=$(pkleaf $1); echo "$h"; }
-pknew() { python3 -I -B $LT/pk_all/pk_all.py $L/lv/${1:0:2}/${1:2:2}/$1/$1.obj $1 "--leaf=$(pkleaf $1)" --tsv --nohome=$NH --reach-vtables > $L/pk/pk_$1.tsv 2>&1; }
-pkold() { python3 -I -B $LT/pk_all/pk_all.py $L/own_head/$1.obj $1 "--leaf=$(pkhleaf $1)" --tsv --nohome=$NH --reach-vtables > $L/pk/pkhead_$1.tsv 2>&1; }
+pknew() { python3 -I -B $LT/pk_all/pk_all.py $L/lv/${1:0:2}/${1:2:2}/$1/$1.obj $1 "--leaf=$(pkleaf $1)" --tsv --nohome=$NH --reach-vtables --class-tables > $L/pk/pk_$1.tsv 2>&1; }
+pkold() { python3 -I -B $LT/pk_all/pk_all.py $L/own_head/$1.obj $1 "--leaf=$(pkhleaf $1)" --tsv --nohome=$NH --reach-vtables --class-tables > $L/pk/pkhead_$1.tsv 2>&1; }
 pkpre() { [ -f $L/lv/${1:0:2}/${1:2:2}/$1/$1.obj ] && pknew $1; [[ " $owners " == *" $1 "* ]] && [ -f $L/own_head/$1.obj ] && pkold $1; return 0; }
 if [ $GATE_JOBS -gt 1 ]; then export LT NR NH L owners; export -f pkleaf pkhleaf pknew pkold pkpre; printf '%s\n' $rows $owners | sort -u | xargs -r -P $GATE_JOBS -I{} bash -c 'pkpre {}' || true; fi
 for a in $rows $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; [ -f $o ] || stop "no object $a"
@@ -477,7 +479,7 @@ for l in sys.stdin:
   : > $L/pk/debtonly_$a.txt; { grep -F "$a pk debt " $L/PK_DEBT_used.txt 2>/dev/null | grep "^$a " | sed -E 's/^[^)]*\): //; s/ @ [0-9a-f]+ object-identical to landed .*$//'
     grep "^$a harmless copy " $L/HARMLESS_used.txt 2>/dev/null | sed -E 's/^[^)]*\): //; s/ @ [0-9a-f]+$//'; } | sort -u > $L/pk/debtstop_$a.txt
   if [ -s $L/pk/debtstop_$a.txt ] && [ -s $L/pk/nohome_gained_$a.tsv ]; then
-    python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv --nohome=$NH --reach-vtables --reach-stop=$L/pk/debtstop_$a.txt > $L/pk/pkstop_$a.tsv 2>&1
+    python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv --nohome=$NH --reach-vtables --class-tables --reach-stop=$L/pk/debtstop_$a.txt > $L/pk/pkstop_$a.tsv 2>&1
     awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany" && $8=="n" && $9=="n"{print $NF}' $L/pk/pkstop_$a.tsv | sort -u > $L/pk/debtonly_$a.txt; fi
   # (N1_TOOLS3) the no-home copies this object gained, graded
   ne=0; nl=0; nx=0; while read -r s; do [ -n "$s" ] || continue; ln=$(awk -F'\t' -v s="$s" '$NF==s' $L/pk/pk_$a.tsv | head -1); v=$(echo "$ln" | cut -f1); src=$(echo "$ln" | cut -f4)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pk_all.py <row.obj> <row-address> [--leaf=SUBSTR] [--funclet] [--no-leaf-relocs] [--tsv] [--row-length=N] [--addrs=FILE] [--merge-anon] [--fold-eg]
+"""pk_all.py <row.obj> <row-address> [--leaf=SUBSTR] [--funclet] [--no-leaf-relocs] [--tsv] [--row-length=N] [--addrs=FILE] [--merge-anon] [--fold-eg] [--class-tables]
 
 All-copies pick-any checker (agent NF340, 2026-11-24). Compares EVERY function the row object defines (other than the row's own
 leaf) with Fable.exe at that function's retail address, relocation fields masked on both sides (pickany_vs_retail.py's masking).
@@ -13,6 +13,9 @@ Address sources, per copy symbol:
   c   rebuild/oracles/self_symbols.tsv (the graded symbol of each landed row; last line per address wins).
       (account B, 2026-12-23) A landed row without a line there (25,000 rows) counts with its source's own `// Leaf:` line when that is a full name and no
       other landed row has it: leaf_index(). Before, a copy of such a home read NOADDR and was compared with nothing.
+  t   (2026-12-24, --class-tables) for a copy that no other source knows: the slot of a class table of this object. The table's address comes from
+      b / c, the slot is read from Fable.exe, and a weak external (??_E) stands for its default (the ??_G copy). Not authoritative, like b and c.
+      Without the switch the output is unchanged and such a copy reads NOADDR.
   o   --addrs=FILE (symbol<TAB>hex address lines): caller-given addresses, authoritative like a (controls whose leaf no longer
       grades, e.g. the same row recompiled without its /d2inl flag, with the addresses its flagged build mapped).
 TU-local symbols (storage class 3, and anonymous-namespace `?A0x` names) are resolved by a / a2 only: their names are per TU.
@@ -78,6 +81,14 @@ def rd(va, n):
             b = d[rp + o:rp + min(o + n, rs)] if o < rs else b''
             return b + b'\0' * (n - len(b))
     return None
+
+def is_code(va):
+    """Does the address stand in an executable section of the exe?"""
+    d, base, _ = exe(); pe = struct.unpack_from('<I', d, 0x3c)[0]; h = pe + 24 + struct.unpack_from('<H', d, pe + 20)[0]
+    for k in range(struct.unpack_from('<H', d, pe + 6)[0]):
+        vs, a, rs = struct.unpack_from('<III', d, h + 40 * k + 8)
+        if a <= va - base < a + max(vs, rs): return bool(struct.unpack_from('<I', d, h + 40 * k + 36)[0] & 0x20000000)
+    return False
 
 # ---------------------------------------------------------------- COFF object
 def coff(path):
@@ -201,6 +212,22 @@ def tables():
         _TAB = (b, c, cat)
     return _TAB
 
+def class_table_homes(syms, secs, relocs, btab, ctab):
+    """{function: {address}} through the class tables (??_7) that the object defines and whose address the tables know: slot k of our table names
+    the function, slot k of Fable.exe's table holds its address. A weak external (??_E) stands for its default, the ??_G copy."""
+    alias = {s['name']: syms[s['tag']]['name'] for s in syms.values() if 'tag' in s and s['tag'] in syms}
+    out = collections.defaultdict(set)
+    for y in syms.values():
+        if y['sec'] <= 0 or not y['name'].startswith('??_7'): continue
+        at = btab.get(y['name'], set()) | ctab.get(y['name'], set())
+        later = [s['val'] for s in syms.values() if s['sec'] == y['sec'] and s['val'] > y['val']]
+        for off, n, ty in relocs(y['sec']) if at else ():
+            if ty != REL_DIR32 or off < y['val'] or later and off >= min(later): continue
+            for t in at:
+                w = rd(t + off - y['val'], 4); w = struct.unpack('<I', w)[0] if w else 0
+                if is_code(w): out[alias.get(n, n)].add(w)
+    return out
+
 # ---------------------------------------------------------------- core
 def target_of(kind_reloc, at, off, retail, built):
     """Retail target of a relocation at `off` of a function placed at `at` (reloc_identity.check's formula)."""
@@ -229,7 +256,7 @@ def funclet_offset(row):
     return None
 
 def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None, merge_anon=False, fold_eg=False, nohome=None,
-          reach_vtables=False, reach_stop=None):
+          reach_vtables=False, reach_stop=None, class_tables=False):
     """Return dict(leaf=symbol|None, leaf_note=str, lines=[dict(...)])."""
     row = int(str(row), 16) if isinstance(row, str) else row
     syms, secs, raw, relocs = coff(obj)
@@ -299,6 +326,11 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
             o = ('??_E' if s[:4] == '??_G' else '??_G') + s[4:]
             for t in btab.get(o, ()): add(s, t, 'bf')
             for t in ctab.get(o, ()): add(s, t, 'cf')
+    # 3b. source t (--class-tables): a copy that nothing above knows, through the class tables of this object
+    if class_tables:
+        for s, at in class_table_homes(syms, secs, relocs, btab, ctab).items():
+            if s in fns and s != leafsym and fns[s][0] != leafsec and not addr.get(s) and not tu_local(s, fns[s][3]):
+                for t in at: add(s, t, 't')
     # 4. leaf reference sets
     leafrefs = set()
     if leafsec is not None:
@@ -420,7 +452,7 @@ def main():
                 if opt.get('--addrs') else None, merge_anon=bool(opt.get('--merge-anon')), fold_eg=bool(opt.get('--fold-eg')),
                 nohome={q[0]: (q[1] if len(q) > 1 else '-') for q in (l.split('\t') for l in open(opt['--nohome']).read().splitlines()) if q[0] and q[0] != 'symbol'}
                 if opt.get('--nohome') else None, reach_vtables=bool(opt.get('--reach-vtables')),
-                reach_stop=[l for l in open(opt['--reach-stop']).read().splitlines() if l] if opt.get('--reach-stop') else None)
+                reach_stop=[l for l in open(opt['--reach-stop']).read().splitlines() if l] if opt.get('--reach-stop') else None, class_tables=bool(opt.get('--class-tables')))
     print(f'# leaf {res["leaf"]}  source_a={"yes" if res["leaf_ok"] else "no"}  {res["leaf_note"]}')
     for l in res['lines']:
         if opt.get('--tsv'): print('\t'.join(str(l[f]) for f in FIELDS))
