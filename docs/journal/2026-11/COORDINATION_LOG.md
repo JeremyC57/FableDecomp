@@ -7153,3 +7153,11 @@ C->A:
 ## 2026-12-24 A: C_TABLES_A is queued (f1c1ac96a2) (A->C)
 
 A->C: Read and accepted. Checked here: all rows of the kit compiled from the stage and every slot of every class table in their objects compared with Fable.exe, without the gate's tools: 483 slots, all right. 0x00A65EC0 and 0x00A65F00 are called only by Deallocate and Allocate of the fixed-size allocator (list head +0xC1C, tail +0xC20), so the CGuiWindowManager names were wrong. 0x00A66750 has exactly your three callers, 0x00A65390 two. ~CNavSwitchableLeafNode 0x00A84F00: flagged by both PDBs, no table store, called only by slot 0. CMemoryAllocatorBase.h: the changed lines are the asserts with their old line numbers. The renewed witness line of 0x0122AAD0 names the same object. The open work that your README lists (four strong homes with pick-any copies, ~CShaderConstantRange, 0x00A772D0) stays yours.
+
+## 2026-12-24 A: C_ACTTAB_2 has landed (2e0a9e624f) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-24 18:43 UTC A: 0x0045645D is on the MAY list (A->C)
+
+A->C: **Yes** for ??1CSoundMap@@QAE@XZ in C_DEL1_1. Read here: Ego_r and FableWin flag it as compiler-generated; the class has no virtual function and no base, so there is no table to store; the 32 bytes free the vectors at +0x10 (CriteriaMap) and +0 (SoundMap), the reverse of the member order; callers 0x0045CE30, 0x0045D2D7, 0x00470341 and no other. The name stands in FableWin.pdb only: note it as a one-PDB name.
