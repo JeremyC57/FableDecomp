@@ -1,0 +1,7 @@
+??0?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@QBEABQAVCThingAICreature@@XZ
+??E?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@QAEAAU01@XZ
+?_M_create_node@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@IAEPAU?$_List_node@PAVCThingAICreature@@@2@ABQAVCThingAICreature@@@Z
+?allocate@?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@std@@QAEPAU?$_List_node@PAVCThingAICreature@@@2@IPBX@Z
+?insert@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE?AU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@2@U32@ABQAVCThingAICreature@@@Z

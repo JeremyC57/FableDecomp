@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 31768 landed candidate objects
+orphan check: preprocessor cache 32576 hits, 25 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31745 hits (833 of them thin rows read from their unit), 23 compiled ($S/orphan_cache)
+  ??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$_M_insert_dispatch@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@1@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@1@1ABU__false_type@1@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??$insert@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1@Z: 11 landed objects define or reference it, 11 not cleared

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+005794c3   WARN STANDIN_LEAF ??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z (catalog std::list<CClass*>::_Insert; names another function)
+005794c3   RELOCATION_MATCH PASS   _Insert
+
+WINS: 1
+  005794c3 RELOCATION_MATCH std::list<CClass*>::??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z

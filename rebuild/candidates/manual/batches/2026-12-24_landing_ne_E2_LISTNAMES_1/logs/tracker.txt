@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00513b60	split_unknown	->	agree_std	1	??$_M_insert_dispatch@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@1@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@1@1ABU__false_type@1@@Z
+MOVE	00579786	split_unknown	->	agree_std	1	??$insert@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

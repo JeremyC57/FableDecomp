@@ -1,0 +1,8 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13895 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 5 landed candidate objects
+orphan check: preprocessor cache 5 hits, 0 preprocessed, 5 hits repeated in full, 0 differ
+orphan check: symbol cache 5 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$_Insert@V?$CListIterator@PAVCClass@@@@@?$CList@PAVCClass@@@@QAEXV?$CListIterator@PAVCClass@@@@00Uinput_iterator_tag@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertRange@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1ABUSTag_00579786@@@Z: 0 landed objects define or reference it, 0 not cleared

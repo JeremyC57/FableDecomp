@@ -1,0 +1,3 @@
+??$_Insert@V?$CListIterator@PAVCClass@@@@@?$CList@PAVCClass@@@@QAEXV?$CListIterator@PAVCClass@@@@00Uinput_iterator_tag@std@@@Z	005794c3
+?Insert@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1@Z	00579786
+?InsertRange@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1ABUSTag_00579786@@@Z	005794c3

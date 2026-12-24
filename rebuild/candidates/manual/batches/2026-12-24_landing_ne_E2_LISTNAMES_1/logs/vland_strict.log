@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00513b60   RELOCATION_MATCH PASS   _M_insert_dispatch<_List_iterator<long,_Const_traits<long> > >
+
+WINS: 1
+  00513b60 RELOCATION_MATCH std::list<long,std::allocator<long> >::??$_M_insert_dispatch@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@1@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@1@1ABU__false_type@1@@Z
+addr       parity           behav  name
+00579786   WARN STANDIN_LEAF ??$insert@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1@Z (catalog CRetailList_00579786::Insert; names another function)
+00579786   RELOCATION_MATCH PASS   Insert
+
+WINS: 1
+  00579786 RELOCATION_MATCH CRetailList_00579786::??$insert@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1@Z

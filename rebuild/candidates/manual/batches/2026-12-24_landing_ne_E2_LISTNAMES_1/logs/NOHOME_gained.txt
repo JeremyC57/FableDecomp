@@ -1,0 +1,12 @@
+00513b60	??0?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00513b60	??0?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	listed: unbooked, unreached
+00513b60	??D?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@QBEABQAVCThingAICreature@@XZ	listed: unbooked, unreached
+00513b60	??E?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@QAEAAU01@XZ	listed: unbooked, unreached
+00513b60	?_M_create_node@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@IAEPAU?$_List_node@PAVCThingAICreature@@@2@ABQAVCThingAICreature@@@Z	listed: unbooked, unreached
+00513b60	?allocate@?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@std@@QAEPAU?$_List_node@PAVCThingAICreature@@@2@IPBX@Z	listed: unbooked, unreached
+00513b60	?insert@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE?AU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@2@U32@ABQAVCThingAICreature@@@Z	listed: unbooked, unreached
+005794c3	??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+005794c3	??D?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QBEABJXZ	listed: unbooked, unreached
+005794c3	??E?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ	listed: unbooked, unreached
+00579786	??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00579786	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached

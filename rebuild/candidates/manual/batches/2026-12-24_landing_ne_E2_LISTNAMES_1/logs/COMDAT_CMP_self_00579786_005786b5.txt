@@ -1,0 +1,7 @@
+selection	2	2	same
+size	30	30	same
+value	0	0	same
+bytes	244fb710f8f28942f0f0be832a4a9586dfde8476	244fb710f8f28942f0f0be832a4a9586dfde8476	same
+relocs	1	1	same
+  reloc	+16	type 20	??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z
+IDENTICAL

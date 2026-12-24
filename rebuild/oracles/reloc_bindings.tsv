@@ -963,7 +963,6 @@ _puts	00bfeaf2	00565360
 ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ	005721fa	00576c0b
 ?Helper@CForwarder_00579044@@QAEPAXPAXABUSScalarTag@@J@Z	00578c50	00579044
 ?Helper@CForwarder_005790e7@@QAEPAXPAXABUSScalarTag@@J@Z	00578cf7	005790e7
-?InsertRange@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1ABUSTag_00579786@@@Z	005794c3	00579786
 ?helper@@YGPAUEWeaponClass@@PAUVec@@PAUTemp@@@Z	00579ef5	00579f8a
 ?GetMoralityPercentage@CTCHeroStats@@QBEMXZ	0057a690	0057a6b8
 ?erase@CHousePositionVector@@QAEPAUCHousePosition@@PAU2@@Z	0057fd32	0057adf7
@@ -47293,3 +47292,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7d30	009e7d30
 ?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ	00aa49d0	00aa49d0
 ?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z	00ab7b00	00ab7b00
+??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z	005794c3	005794c3
