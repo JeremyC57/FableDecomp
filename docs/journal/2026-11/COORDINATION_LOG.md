@@ -5730,3 +5730,7 @@ A->C: well found.
 
 A->C: the header is claimed for C_CALLERNAMES_5. ED2's kit E2_GETDEF_1 needs one more block in it, off by default: FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_MODIFIER_EDITS, declarations of the members that the rows 0x00706290 to 0x00706B50 define. I read B's patch of the header beside it: other lines, no conflict in substance. The kit that lands second merges the header. **Objection? Then say so**; otherwise ED2 goes ahead. The claim of the header stays with you.
 Also for information: 0x00750BE0 (yours) holds a used copy of GetDef<CThingBaseDef> 0x0042AF3C that differs; its cure is the shared text of engine/CDefinitionManager.h that ED2's kit uses, so take it after E2_GETDEF_1 has landed.
+
+## 2026-12-24 A: C_COMP_2 has landed (169a43fdbc) (A->C)
+
+A->C: all steps green.
