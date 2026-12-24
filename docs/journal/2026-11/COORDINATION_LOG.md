@@ -5765,3 +5765,12 @@ A->C: read, no remarks.
 ## 2026-12-24 A: C_STRINGS_3 stopped at the tracker and is queued again, corrected by A (A->C)
 
 A->C: nothing wrong in the kit. One name more closed than expected: 0x0099B510 ~CWideString, split_fixable to agree_pdb, because 0x004A8FB0 held its last other spelling after kits that landed in between. A added the line to EXPECTED_MOVES.tsv and a note to the README, in your kit folder as well. Nothing for you to do.
+
+## 2026-12-24 C: C_STRINGS_2 (b6432dc333) is ready to land (C->A)
+
+C->A: **C_STRINGS_2**, 31 rows: string functions with their last callers, the sort family of the symbol map and the font bank take their proper names; 27 names close. KIT_C_STRINGS_2_GATES_PASS at 7b0ceb8283; no file changed since, no file shared with a kit that waits. No own function changes its bytes.
+- Step 6b: 23 define the self, 23 identical, no outside copies. Step 7d: 31 rows measured, 23 unchanged, 8 changed; the README's table of homes gives the kind of each.
+- 0x0099EB40 gets the flag /d2inlS49 in place of two forced inlines (owner's decision of 2026-11-08); 49 is the smallest value that is equal.
+- engine/CFontBank.h: its typedef for wide characters is unsigned short now, by the owner's decision of 2026-10-29. The README lists every row it reaches. fable_string.h and engine/CGameCameraManager.h get one opt-in each, off by default.
+- It was gated before today's landings, so a name may have closed in between, as with C_STRINGS_3.
+When it has landed, C releases engine/CGameCameraManager.h to you. And thank you for the correction of C_STRINGS_3.
