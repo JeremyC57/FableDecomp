@@ -1,0 +1,87 @@
+action	symbol	target	witness	note
+delete	??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCActionInputControl@@@std@@@Z	00412c70	0043318d	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0043318d)
+delete	??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCActionInputControl@@@std@@@Z	0040fca0	0043318d	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0043318d)
+delete	??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@@std@@@Z	0043318d	004330f0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004330f0,0043318d)
+delete	??$__copy_backward_ptrs@VCQuickAccessItemButtonGuiDef@@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z	00476497	00476212	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00476212)
+delete	??0?$_Vector_base@W4EOpinionAttitudeType@@U?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@IABU?$allocator@W4EOpinionAttitudeType@@@1@@Z	00471fd9	00471f97	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00471f97)
+delete	??0?$pair@VCCharString@@UCRegisteredTCInfo@std@@@std@@QAE@ABU01@@Z	004d788d	004e823b	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004e823b)
+delete	??0CTCCameraCollision@N_007e3020@@QAE@PAVCThing@@@Z	007e3020	004d6209	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004d6209)
+delete	??0CTCGraphicAppearanceStaticMeshFadeOutOnProximity@@QAE@PAVCThing@@@Z	0077be40	004d4458	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004d4458)
+delete	??4CAttitudeVector@@QAEAAV0@ABV0@@Z	00471e44	00471e17	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00471e17)
+rewitness	??4CLongVector@@QAEAAU0@ABU0@@Z	00454886	0045c2e8	respell_batch C_R3PLAIN_1: the witness is respelt; 3 binders remain
+delete	??A?$map@PAVCComponent@NUISystem@@J@std@@QAEAAJABQAVCComponent@NUISystem@@@Z	0042d1b7	0042d41e	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0042d41e)
+delete	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@2@@Z	00533b50	00546c90	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00546c90)
+delete	?Copy@CBaseDef@@QAEXPBVCDefClassBase@@@Z	00431f10	004e3fd0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004e3fd0)
+delete	?Copy@CSubMember@@QAEXPBVCDefClassBase@@@Z	00432ee9	004e3fd0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004e3fd0)
+delete	?CopyBase@CThingBaseDef@@QAEXPBVCDefClassBase@@@Z	00463950	00464498	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00464498,004644c0,00464513)
+delete	?Erase@CRetailTree_004ae7b0@@QAEXPAUSNode_004ae7b0@@@Z	004ae490	004ae7b0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004ae7b0)
+delete	?Fetch@ObjA@@QAEPAHPAUSVec2@@@Z	00995030	004568bc	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004568bc)
+rewitness	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z	004ab8b0	007173d0	respell_batch C_R3PLAIN_1: the witness is respelt; 4 binders remain
+delete	?GCursorPosition@CMouseCursor@NUISystem@@2VC2DVector@@A	013b8ad8	0055c580	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0055c580)
+delete	?GetSubTypeForAction@CKeyRedefiner@NUISystem@@QBEJABVCActionInputControl@@@Z	00557ca0	005586a0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (005586a0)
+delete	?GetTextBySymbol@@YI?AVCWideString@@ABVCCharString@@@Z	0041cfb2	0041db84	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0041db84)
+delete	?LM_Handle2@@YI?AUVec12@@PAX@Z	009950f0	00456903	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00456903)
+delete	?Marker@@YGXPBD@Z	00404500	004568bc	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004568bc)
+delete	?Prof_Enter@@YGXPBD@Z	00404500	00456903	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00456903)
+delete	?PutA@CPersistContext@@QAEXPAX@Z	004568bc	00456883	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00456883)
+delete	?PutB@CPersistContext@@QAEXPAX@Z	00456903	00456883	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00456883)
+delete	?RemoveObserverRecursive@CComponent@@QAEXXZ	005303f0	005303f0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (005303f0)
+delete	?Transfer@CPersistContext@@QAEXAAVC2DVector@@@Z	004568bc	0046ee6a	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0046ee6a,004f9a90)
+delete	?Transfer@CPersistContext@@QAEXAAVC3DVector@@@Z	00456903	004dd924	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004dd924)
+delete	?TransferBinaryIn@?$CPersistTraits@K@@QBEXAAUCMemoryDataInputStreamReader@@PAK@Z	0040fef0	00412d20	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00412d20)
+delete	?_M_fill_insert@?$vector@VCTexture@@@std@@QAEXPAVCTexture@@IABV3@@Z	0049b5a0	0049b7f0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0049b7f0)
+delete	?_M_fill_insert@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEXPAW4ENavigatorType@@IW43@@Z	00411f10	00412a50	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00412a50)
+delete	?__introsort_loop@std@@YIXPAU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@00HUCKeyPairCompareLess@1@@Z	004e823b	004e823b	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004e823b)
+delete	?__median@std@@YIABU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@ABU21@00UCKeyPairCompareLess@1@@Z	004dfc42	004e823b	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004e823b)
+delete	?__unguarded_partition@std@@YIPAU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@PAU21@0U21@UCKeyPairCompareLess@1@@Z	004dfcea	004e823b	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004e823b)
+delete	?erase@?$vector@VCTexture@@@std@@QAEPAVCTexture@@PAV3@0@Z	0049b3b0	0049b7f0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0049b7f0)
+delete	?g_nextSubType37@@3JA	013b8ad0	00557ca0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00557ca0)
+delete	?g_nextSubType38@@3JA	013b8acc	00557ca0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00557ca0)
+rewitness	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	013b8b04	0056e974	respell_batch C_R3PLAIN_1: the witness is respelt; 1 binders remain
+delete	?partial_sort@std@@YIXPAU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@00UCKeyPairCompareLess@1@@Z	004e77b6	004e823b	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (004e823b)
+delete	?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z	00486024	0053fcd0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (0053fcd0)
+delete	?resize@?$CRetailVector@K@@QAEXIABK@Z	00412a50	00412d20	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00412d20)
+delete	?resize@?$CRetailVector@VCActionInputControl@@@@QAEXIABVCActionInputControl@@@Z	004129f0	00412c70	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00412c70)
+delete	?resize@?$vector@VCActionInputControl@@@std@@QAEXIABVCActionInputControl@@@Z	004129f0	00412aa0	respell_batch C_R3PLAIN_1: every binder of this spelling is respelt (00412aa0,00412c10)
+add	?_M_fill_insert@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXPAW4ETutorialCategory@@IABW43@@Z	00411f10	00412a50	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00412a50
+add	?resize@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXI@Z	00412aa0	00412aa0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00412aa0
+add	?resize@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXIABVCActionInputControl@@@Z	004129f0	00412aa0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00412aa0
+add	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@QAEXJ@Z	00412c10	00412c10	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00412c10
+add	?GetTextBySymbol@@YG?AVCWideString@@ABVCCharString@@@Z	0041cfb2	0041db84	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0041db84
+add	??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z	0043318d	004330f0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004330f0
+add	?Transfer@CGuildMasterDef@@UAEXAAVCPersistContext@@@Z	004530bb	004530bb	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004530bb
+add	??4CVillagePeopleDef@@QAEAAV0@ABV0@@Z	0045473f	0045473f	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0045473f
+add	??4CCameraManagerDef@@QAEAAV0@ABV0@@Z	0045d505	0045d505	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0045d505
+add	?Copy@CThingHolySiteDef@@UAEXPBVCDefClassBase@@@Z	00464498	00464498	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00464498
+add	?Copy@CThingMarkerDef@@UAEXPBVCDefClassBase@@@Z	004644c0	004644c0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004644c0
+add	?Copy@CThingVillageDef@@UAEXPBVCDefClassBase@@@Z	00464513	00464513	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00464513
+add	??0?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@IABV?$allocator@W4EOpinionAttitudeType@@@1@@Z	00471fd9	00471f97	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00471f97
+add	??$__copy_backward_ptrs@PAVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z	00476497	00476212	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00476212
+add	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@XZ	0048a3d0	0048a3d0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0048a3d0
+add	?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z	0049b5a0	0049b7f0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0049b7f0
+add	??_G?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEPAXI@Z	004ae7b0	004ae7b0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004ae7b0
+add	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@Z	004ae490	004ae7b0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004ae7b0
+add	??$__unguarded_insertion_sort_aux@PAVCMeshInfo@NGraphicAppearance@@V12@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@00VCSortPrimaryMeshesFirst@@@Z	004c2b90	004c2b90	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004c2b90
+add	??0CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@QAE@AAVCThing@@@Z	0077be40	004d4458	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004d4458
+add	??0CTCCameraCollision@@QAE@AAVCThing@@@Z	007e3020	004d6209	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004d6209
+add	?Transfer@CCarryableDef@@UAEXAAVCPersistContext@@@Z	004dd924	004dd924	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004dd924
+add	??$__median@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIABU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@ABU10@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z	004dfc42	004dfc42	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004dfc42
+add	?Copy@CSoundAtmospheresDef@@UAEXPBVCDefClassBase@@@Z	004e3fd0	004e3fd0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004e3fd0
+add	??$__unguarded_partition@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@0U10@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z	004dfcea	004e823b	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004e823b
+add	?Transfer@CTavernGameCardBaseDef@@UAEXAAVCPersistContext@@@Z	004f9a90	004f9a90	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004f9a90
+add	?GetAllMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	004ff150	004ff150	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 004ff150
+add	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@XZ	00525f10	00525f10	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00525f10
+add	?GetSize@CIconText@NUISystem@@UBE?AVC2DVector@@XZ	00543a40	00543a40	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00543a40
+add	?AddChild@CTextContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00546c90	00546c90	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00546c90
+add	?CanScroll@CText@NUISystem@@UAEM_NAAVC2DBoxF@@@Z	0054ecb0	0054ecb0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0054ecb0
+add	?GetSize@CText@NUISystem@@UBE?AVC2DVector@@XZ	0054ff30	0054ff30	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0054ff30
+add	?GetSubTypeForAction@CKeyRedefiner@NUISystem@@ABE?AW4EGameActionSubType@12@ABVCActionInputControl@@@Z	00557ca0	00557ca0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00557ca0
+add	?ContextButtonCount@CKeyRedefiner@NUISystem@@0JA	013b8acc	00557ca0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00557ca0
+add	?QuickAccessButtonCount@CKeyRedefiner@NUISystem@@0JA	013b8ad0	00557ca0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00557ca0
+add	?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z	005586a0	005586a0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 005586a0
+add	?ExecuteActions@CDraggableInto@NUISystem@@MAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z	00558de0	00558de0	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 00558de0
+add	?Update@CMouseCursor@NUISystem@@UAEXM@Z	0055c580	0055c580	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0055c580
+add	?GPosition@CMouseCursor@NUISystem@@1VC2DVector@@A	013b8ad8	0055c580	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0055c580
+add	?Copy@CTCHeroStats@@UAEXABVCTCBase@@@Z	0057c9c4	0057c9c4	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 0057c9c4
+add	?WaitForCameraMessage@CGameScriptInterface@@UBEXABVCCharString@@@Z	006e7820	006e7820	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 006e7820
+add	?CheckForCameraMessage@CGameScriptInterface@@UBE_NABVCCharString@@@Z	006e7920	006e7920	respell_batch C_R3PLAIN_1: the PDB spelling, bound by 006e7920
