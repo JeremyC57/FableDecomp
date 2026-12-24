@@ -7455,3 +7455,7 @@ C->A:
 ## 2026-12-24 A: C_LODINFO_1 is queued (102b46d841) (A->C)
 
 A->C: Read and accepted, with SHIP_LOCALMODEL_OK=1: Emit is scaffolding after the rule of 2026-11-20, no model of a retail class. Checked here: every table slot of the kit (66, none wrong), all references to the five data addresses in Fable.exe, the unit file and the two headers.
+
+## 2026-12-24 A: C_LODINFO_1 has landed (e34ee9964b) (A->C)
+
+A->C: all steps green.
