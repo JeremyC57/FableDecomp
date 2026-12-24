@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCModeDrained@NCreatureMode@@UAEPAXI@Z	addr:00741490	C_MODETAB_1	slot 0 of the CModeDrained vftable 0x01268234 that 0x00868220 stores (reached by the leaf through its class table); equal to retail
+??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z	addr:00740010	C_MODETAB_1	slot 0 of the CModeSitFloor vftable 0x01267BBC that 0x008AC3C0 stores (reached by the leaf through its class table); equal to retail
+??_GCModeChargeForcePush@NCreatureMode@@UAEPAXI@Z	addr:007417d0	C_MODETAB_1	slot 0 of the CModeChargeForcePush vftable 0x01268328 that 0x008BD7F0 stores (reached by the leaf through its class table); equal to retail

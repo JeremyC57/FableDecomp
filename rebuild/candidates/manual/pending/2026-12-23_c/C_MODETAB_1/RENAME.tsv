@@ -1,0 +1,10 @@
+old	new	address	note
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@@QAE_NXZ	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@NCreatureMode@@UBE_NXZ	0073fbd0	the self (respell_batch)
+?IsAllowingPlayerSpecialMovementMoves@CModeDrained@@QAE_NXZ	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@NCreatureMode@@UBE_NXZ	00741480	the self (respell_batch)
+??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	00868220	the call / reference to 0x0129AAF4 (respell_batch)
+??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	00868220	the call / reference to 0x01238C6C (respell_batch)
+??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z	008bd7f0	the call / reference to 0x00861E00 (respell_batch)
+??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	008bd7f0	the call / reference to 0x0129AAF4 (respell_batch)
+?OnActivate@CModeJackOfBladesDeath@@UAEXXZ	?OnActivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	008d6860	the self (respell_batch)
+?vfunc_6@CClass_008d6890@@QAEXXZ	?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	008d6890	the self (respell_batch)
+?OnActivate@CModeHitByEpicSpell@@QAEXXZ	?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	008d6a80	the self (respell_batch)

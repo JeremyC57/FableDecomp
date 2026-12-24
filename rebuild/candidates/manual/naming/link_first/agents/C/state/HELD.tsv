@@ -45,3 +45,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 44	C_LODINFO_1	8	2daf206c5c	0939c5759c	KIT_C_LODINFO_1_GATES_PASS	agents/C/kits/C_LODINFO_1	nothing
 45	C_ENGCOMP_1	12	003c91078e	ff54c40358	KIT_C_ENGCOMP_1_GATES_PASS	agents/C/kits/C_ENGCOMP_1	nothing
 46	C_UITABLES_1	16	44d3ee54f4	ff54c40358	KIT_C_UITABLES_1_GATES_PASS	agents/C/kits/C_UITABLES_1	nothing
+47	C_MODETAB_1	43	9fa5afb917	51cc4f4c7d	KIT_C_MODETAB_1_GATES_PASS	agents/C/kits/C_MODETAB_1	nothing
