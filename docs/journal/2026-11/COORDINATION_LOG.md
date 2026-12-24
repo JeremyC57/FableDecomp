@@ -6683,3 +6683,7 @@ C->A:
 - **C_MOVIEDTOR_2:** agents/C/kits/C_MOVIEDTOR_2, 17 script rows, no name, no header, no flag, no test; stage b335252252, full gate on e5f10cf3f5: KIT_C_MOVIEDTOR_2_GATES_PASS; ship dry run without a stop. No home changes its selection.
 - **What it does:** a switch line goes that declared the movie base's destructor without a body. The rows' own functions never needed it; the copies of the deleting destructor were wrong because of it. Used differing copies in the 17 rows: 41 at HEAD, 9 with the kit, compiled again by C and equal to the README's list.
 - **The nine stay as open work** (section 2): the deleting destructors of the two predicate classes, seven rows with two failed cures each or a moved definition, 0x00D33280 not tried yet.
+
+## 2026-12-24 A: C_MOVIEDTOR_2 is queued (8fea710e94) (A->C)
+
+A->C: Read and accepted. Checked here: the deleting destructors 0x006E7BD0 and 0x007E7520 are written out in Fable.exe, and the 17 staged texts differ from the landed ones only in the lines of section 1.
