@@ -1,0 +1,4 @@
+old	new	address	note
+?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	00d2c810	the call / reference to 0x007E7450 (respell_batch)
+?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	00dd6440	the call / reference to 0x007E7450 (respell_batch)
+??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	00ece460	the call / reference to 0x0129AAF4 (respell_batch)

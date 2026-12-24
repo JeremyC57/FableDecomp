@@ -1,0 +1,6 @@
+address	leaf
+004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+00d2c810	?Main@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+00dd6440	?Main@CPrisonEscapeGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+00ece460	?PlayCutscene@CV_SickChildScript@NScript@@QAEXVCCharString@@0@Z
+00ef5200	?CheckForHeroActions@CPersonalScript_EmptyScript@NScript@@QAEXXZ

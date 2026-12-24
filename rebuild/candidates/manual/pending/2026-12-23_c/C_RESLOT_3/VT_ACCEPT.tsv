@@ -1,0 +1,2 @@
+address	verdict
+00dd6440	record for ??_7CScriptGameResourceObjectScriptedThingBase@@6B@: each of its 30 slots has the home's name, only the unit's own ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z copy differs from its home, IDENTICAL to the copy in HEAD's object (EXTRA_RULES, GEN_GDEL_2 0x00B3ACD0). No other table of the row is BAD; logs/vt_00dd6440.expected
