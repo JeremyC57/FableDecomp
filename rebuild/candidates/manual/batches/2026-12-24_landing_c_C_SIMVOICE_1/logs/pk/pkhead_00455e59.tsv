@@ -1,0 +1,14 @@
+# leaf ??1CSimVoice@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@std@@QAEXPAU?$pair@W4EReactionSpeechType@@J@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@W4EReactionSpeechType@@J@std@@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@W4EReactionSpeechType@@J@std@@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@W4EReactionSpeechType@@J@std@@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@U?$pair@W4EReactionSpeechType@@J@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCSimVoice@?A0xbd33fef6@@YAXPAVCSimVoice@@@Z

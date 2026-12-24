@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00415e67	rtti_identified	->	agree_pdb	1	??_GCNetworkServer@@UAEPAXI@Z
+MOVE	00419352	split_fixable	->	agree_pdb	1	??1CNetworkClient@@UAE@XZ
+MOVE	00419365	rtti_identified	->	agree_pdb	1	??_GCNetworkClient@@UAEPAXI@Z
+MOVE	00419764	split_fixable	->	agree_pdb	1	??1CFrameRateSmoother@@UAE@XZ
+MOVE	0041977d	rtti_identified	->	agree_pdb	1	??_GCFrameRateSmoother@@UAEPAXI@Z
+MOVE	00455e59	split_fixable	->	agree_pdb	1	??1CSimVoice@@UAE@XZ
+MOVE	00455e90	rtti_identified	->	agree_pdb	1	??_GCSimVoice@@UAEPAXI@Z
+MOVE	0045c523	rtti_identified	->	agree_pdb	1	??_GCSimVoicesDef@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

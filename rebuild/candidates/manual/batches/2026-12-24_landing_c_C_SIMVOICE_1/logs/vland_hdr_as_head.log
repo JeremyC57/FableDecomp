@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00415e67   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00419747   RELOCATION_MATCH PASS   CFrameRateSmoother
+00455e72   RELOCATION_MATCH PASS   CSimVoicesDef
+
+WINS: 3
+  00415e67 RELOCATION_MATCH CNetworkServer::??_GCNetworkServer@@UAEPAXI@Z
+  00419747 RELOCATION_MATCH CFrameRateSmoother::??0CFrameRateSmoother@@QAE@XZ
+  00455e72 RELOCATION_MATCH CSimVoicesDef::??0CSimVoicesDef@@QAE@XZ
+addr       parity           behav  name
+00419323   RELOCATION_MATCH PASS   CNetworkClient
+0041977d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00455e90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00419323 RELOCATION_MATCH CNetworkClient::??0CNetworkClient@@QAE@XZ
+  0041977d RELOCATION_MATCH CFrameRateSmoother::??_GCFrameRateSmoother@@UAEPAXI@Z
+  00455e90 RELOCATION_MATCH CSimVoice::??_GCSimVoice@@UAEPAXI@Z
+addr       parity           behav  name
+00419365   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00455e39   RELOCATION_MATCH PASS   CSimVoice
+0045c523   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00419365 RELOCATION_MATCH CNetworkClient::??_GCNetworkClient@@UAEPAXI@Z
+  00455e39 RELOCATION_MATCH CSimVoice::??0CSimVoice@@QAE@XZ
+  0045c523 RELOCATION_MATCH CSimVoicesDef::??_GCSimVoicesDef@@UAEPAXI@Z

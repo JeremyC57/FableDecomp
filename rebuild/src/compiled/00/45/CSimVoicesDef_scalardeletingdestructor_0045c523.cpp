@@ -1,15 +1,5 @@
-#pragma optimize("s", on)
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-extern void __fastcall DestructMember_00455e59(void* member);
-void* __fastcall CSimVoicesDef_CompositeScalarDeletingDestructor(void* def, int, unsigned int flags)
-{
-    DestructMember_00455e59(static_cast<unsigned char*>(def) + 60);
-    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CSimVoicesDef::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCSimVoicesDef@@UAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00455E72, whose file writes the class table and with it this function; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045C523, slot 0 of the class table 0x012337BC; the callees are named by the unit.
+#include "../src/compiled/00/45/CSimVoicesDef_CSimVoicesDef_00455e72.cpp"

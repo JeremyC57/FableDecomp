@@ -1,0 +1,6 @@
+??0CSimVoicesDef@@QAE@XZ
+??_GCFrameRateSmoother@@UAEPAXI@Z
+??_GCNetworkClient@@UAEPAXI@Z
+??_GCNetworkServer@@UAEPAXI@Z
+??_GCSimVoice@@UAEPAXI@Z
+??_GCSimVoicesDef@@UAEPAXI@Z

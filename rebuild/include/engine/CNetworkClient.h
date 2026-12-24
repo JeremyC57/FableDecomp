@@ -18,6 +18,9 @@ struct CNetworkPlayer;
 #ifdef FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
 #include "engine/CNetworkServer.h"
 #endif
+#ifdef FABLE_RETAIL_CNETWORKCLIENT_EVENTPACKAGE_MEMBER
+#include "engine/CGameEventPackage.h"
+#endif
 class CNetworkClient : public CInitBaseClass {
 public:
 #ifdef FABLE_RETAIL_CNETWORKCLIENT_CTOR
@@ -62,7 +65,12 @@ private:
     unsigned char Server[8]; // CNetworkServer
 #endif
     unsigned char ReceiveBuffer[8192];
+#ifdef FABLE_RETAIL_CNETWORKCLIENT_EVENTPACKAGE_MEMBER
+    // Opt-in (row 0x00419323, the constructor): the member with its Ego_r.pdb type.
+    CGameEventPackage LocalEventPackage;                     // +0x2010
+#else
     unsigned char LocalEventPackage[0x648]; // CGameEventPackage
+#endif
     double LastUpdateTime;
     bool FirstTime,Host,LocalGame;
     const CNetworkPlayer* LocalPlayer;

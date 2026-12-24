@@ -1,0 +1,15 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13808 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 1348 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @CSimVoice_dtor@4
+orphan check: preprocessor cache 1460 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1348 hits (114 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CSimVoice_scalar_deleting_destructor@@YIPAXPAVCSimVoice@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSimVoicesDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00455e59@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CFrameRateSmoother@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CNetworkClient@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CFrameRateSmoother@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  @CSimVoice_dtor@4: 0 landed objects define or reference it, 0 not cleared

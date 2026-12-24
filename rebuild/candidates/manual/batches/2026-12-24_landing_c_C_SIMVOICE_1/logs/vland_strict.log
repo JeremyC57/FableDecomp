@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00455e59   RELOCATION_MATCH PASS   ~CSimVoice
+00680910   RELOCATION_MATCH PASS   EntryExists
+
+WINS: 2
+  00455e59 RELOCATION_MATCH CSimVoice::??1CSimVoice@@UAE@XZ
+  00680910 RELOCATION_MATCH CSimVoice::?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z
+addr       parity           behav  name
+0045c50d   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  0045c50d RELOCATION_MATCH CSimVoicesDef::?Alloc@CSimVoicesDef@@SIPAVCDefClassBase@@XZ
+addr       parity           behav  name
+0045c523   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0045c523 RELOCATION_MATCH CSimVoicesDef::??_GCSimVoicesDef@@UAEPAXI@Z

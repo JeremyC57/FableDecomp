@@ -9,16 +9,10 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
 class CPersistContext;
-#include "engine/CInitBaseClass.h"
-#include "engine/CVectorMap.h"
-enum EReactionSpeechType { };                                   // enumerators not needed here (no engine header)
-class CSimVoice : public CInitBaseClass {                       // RTTI .?AVCSimVoice@@ : CInitBaseClass; vtable 0x012337AC; no engine header
-public:
-    CSimVoice();                                                // 0x00455E39 (??0CSimVoice@@QAE@XZ, bound by landed callers)
-    virtual ~CSimVoice();                                       // 0x00455E59
-    CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long> > Voices;   // +0x08 (Ego_r.pdb CSimVoice::Voices)
-};
-FABLE_STATIC_ASSERT(sizeof(CSimVoice) == 0x18);
+#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+#define FABLE_RETAIL_CSIMVOICE_CTOR
+#include "engine/CSimVoice.h"
+#pragma optimize("s",on)
 
 class CSimVoicesDef : public CParentDefClassBase {
 public:
