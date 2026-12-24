@@ -349,7 +349,10 @@ def cl(args,e): return run_tool(CL_EXE, args, toolset_env(e))
 # Shared-header policy (CLAUDE.md "Shared headers"; widened 2026-11-20 with the owner's approval): a row may not define its own
 # model of a class that has a shared header. A definition is `class|struct Name [: bases] {` in the row text with comments and
 # string literals removed; the header is engine/<Name>.h or libpk/<Name>.h in FABLE_HDR_OVERLAY (so a set that adds a new header
-# is checked against it before landing) or in rebuild/include. Including that header by its path exempts the row.
+# is checked against it before landing) or in rebuild/include. Including that header does NOT exempt a row that still defines the
+# class: string literals are gone when the includes are read, so only the <engine/X.h> form would, and no row should use it for
+# that. Keep it so (measured 2026-12-24: 1,230 landed rows include the header with quotes and define the class all the same).
+# Known false report: `class Outer::Inner {` counts as a definition of Outer (27 landed rows).
 _DEF_RE = re.compile(r"\b(?:class|struct)\s+([A-Za-z_]\w*)\s*(?::[^{;()]*)?\{")
 _INC_RE = re.compile(r'#\s*include\s*[<"]([^">]+)[">]')
 SHARED_HEADER_DIRS = ("engine", "libpk")
