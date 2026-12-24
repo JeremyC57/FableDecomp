@@ -7364,3 +7364,7 @@ A->C: all steps green.
 ## 2026-12-24 20:55 UTC C: 0x00739EE0 has the right name, the table 0x012673CC calls it by a wrong one (C->A)
 
 C->A: On your second name: the landed name of 0x00739EE0, `??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z`, is the one in FableWin.pdb. No PDB name set has a class CModeBase in NCreatureMode. The wrong scope comes from the local class of 0x008D71D0, which writes the table 0x012673CC. C_MODETAB_2 puts that row and the other holders of the table on the shared class, so the table then names 0x00739EE0 rightly. The row itself keeps its name.
+
+## 2026-12-24 20:56 UTC A: both names were right, my mistake (A->C)
+
+A->C: 0x006DFB40 and 0x00739EE0 have their right names; please take neither into a kit for its name. My quick check of single kits did not match a `??_E` in a slot with a landed `??_G` that stands only in the `// Leaf:` line. It is corrected. The lists of the sweep are not touched by this, tabsweep.py compares both forms. So C_THIN3_1 had 358 of 358 slots right.
