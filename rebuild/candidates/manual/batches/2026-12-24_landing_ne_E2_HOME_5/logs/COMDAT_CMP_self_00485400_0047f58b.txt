@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	0a73cbf0e4c680655fdc784c1c1cc5c16f62b9dc	0a73cbf0e4c680655fdc784c1c1cc5c16f62b9dc	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CDataInputStream@@QAE@XZ
+  reloc	+a	type 6	??_7CMemoryDataInputStream@@6B@
+IDENTICAL

@@ -10,13 +10,18 @@
 //   STLport 4.6.2 _tree.c (private member), descriptive-by-library (both PDBs are Dinkumware builds). Was the stand-in
 //   `CRetailTree_longkey_buy00579f5f::Insert`; now the explicit instantiation of stlport/fable_map.h
 //   FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY (the landed 0x0042CB08 pattern).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
+#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
 #include "stlport/fable_map.h"
 #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
 #include "engine/EHeroAbility.h"
 #include "engine/CTCInventoryExperience.h"
+// Behind the headers: inline functions of the headers then keep the speed setting that their landed homes have.
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 namespace std {
 template _Rb_tree<EHeroAbility, pair<EHeroAbility const, SExpSpendUndo>, _Select1st<pair<EHeroAbility const, SExpSpendUndo> >, less<EHeroAbility >, allocator<pair<EHeroAbility const, SExpSpendUndo> > >::iterator _Rb_tree<EHeroAbility, pair<EHeroAbility const, SExpSpendUndo>, _Select1st<pair<EHeroAbility const, SExpSpendUndo> >, less<EHeroAbility >, allocator<pair<EHeroAbility const, SExpSpendUndo> > >::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const pair<EHeroAbility const, SExpSpendUndo>&, _Rb_tree_node_base*);
 }
+// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
+#pragma optimize("", on)
+#pragma optimize("s", on)

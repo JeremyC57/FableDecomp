@@ -18,7 +18,6 @@
 // 0x01A662C6) is visible too (new opt-in ..._BOX_CTOR_BODY, MATCH v 0x0041BEB0 alone), with the position ctor (..._CRIME_CTOR, v 0x00493AC2):
 // with the box body visible c2 CSEs both arm-A offset addresses (lea eax 5FC / lea ecx 600) in retail's TLX-first order.
 #include "fable_compiler.h"
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CRGBCOLOUR
@@ -78,7 +77,11 @@
 #include "engine/C2DBoxF.h"
 #include "engine/CRGBColour.h"
 #include "engine/CEnginePrimitiveHandle.h"
+// The position constructor of the sprite is a size function in retail (0x00493AC2), the box constructor a speed function (0x0041BEB0).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_BOX_OWNER_SPEED_PASS26
 #include "engine/CEnginePrimitive2DSprite.h"
+#pragma optimize("", on)
 #include "engine/CEnginePrimitivePrepareInfo.h"
 #include "engine/CIEngine.h"
 #include "engine/CFontBank.h"
@@ -95,6 +98,8 @@
 #include "engine/CWorld.h"
 #include "engine/CPlayerManager.h"
 #include "engine/CPlayer.h"
+// Behind the headers: inline functions of the headers then keep the speed setting that their landed homes have.
+#pragma optimize("s", on)
 
 // Free functions with no shared header (declare in the row; exact PDB spellings):
 float __fastcall GFVXToAX(float x);                                      // 0x009E1E10 ?GFVXToAX@@YIMM@Z (Ego_r + FableWin)

@@ -1,0 +1,5 @@
+0047f58b.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 1
+  0 BAD 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0047f58b.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 OK notes 0
+  0 OK 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD

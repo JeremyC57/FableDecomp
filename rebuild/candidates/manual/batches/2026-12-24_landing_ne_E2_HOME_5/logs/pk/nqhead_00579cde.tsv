@@ -1,0 +1,8 @@
+00429fe3	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+0042a168	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+0042ab33	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+0042ab58	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+0042ab73	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+00579786	??$insert@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1@Z
+00579a1c	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+00579c35	??0SExpSpendUndo@@QAE@ABU0@@Z

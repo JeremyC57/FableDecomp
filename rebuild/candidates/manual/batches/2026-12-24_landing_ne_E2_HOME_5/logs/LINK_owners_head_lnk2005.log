@@ -1,0 +1,7 @@
+00485400.obj : error LNK2005: "public: __thiscall CMemoryDataInputStream::CMemoryDataInputStream(void)" (??0CMemoryDataInputStream@@QAE@XZ) already defined in 0047f58b.obj
+0048e78e.obj : error LNK2005: "public: void __thiscall CFadeInFadeOutBase::Update(float)" (?Update@CFadeInFadeOutBase@@QAEXM@Z) already defined in 00434870.obj
+00579cde.obj : error LNK2005: "public: __thiscall SExpSpendUndo::SExpSpendUndo(struct SExpSpendUndo const &)" (??0SExpSpendUndo@@QAE@ABU0@@Z) already defined in 00579c35.obj
+00579e1b.obj : error LNK2005: "public: __thiscall SExpSpendUndo::SExpSpendUndo(struct SExpSpendUndo const &)" (??0SExpSpendUndo@@QAE@ABU0@@Z) already defined in 00579c35.obj
+00579e4e.obj : error LNK2005: "public: __thiscall SExpSpendUndo::SExpSpendUndo(struct SExpSpendUndo const &)" (??0SExpSpendUndo@@QAE@ABU0@@Z) already defined in 00579c35.obj
+00579fd8.obj : error LNK2005: "public: __thiscall SExpSpendUndo::SExpSpendUndo(struct SExpSpendUndo const &)" (??0SExpSpendUndo@@QAE@ABU0@@Z) already defined in 00579c35.obj
+0057a060.obj : error LNK2005: "public: __thiscall SExpSpendUndo::SExpSpendUndo(struct SExpSpendUndo const &)" (??0SExpSpendUndo@@QAE@ABU0@@Z) already defined in 00579c35.obj

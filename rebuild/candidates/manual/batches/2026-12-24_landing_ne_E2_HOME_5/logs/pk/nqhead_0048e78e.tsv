@@ -1,0 +1,5 @@
+0041be70	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+0041beb0	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z
+00434840	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+00434870	?Update@CFadeInFadeOutBase@@QAEXM@Z
+004348d0	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ

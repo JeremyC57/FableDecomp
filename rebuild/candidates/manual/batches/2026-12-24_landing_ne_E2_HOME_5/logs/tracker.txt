@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00579a1c	split_fixable	->	agree_pdb	1	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+MOVE	00993b20	split_fixable	->	agree_pdb	1	??0CDataInputStream@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

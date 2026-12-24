@@ -5,8 +5,12 @@
 // NF64 (round 7, q10685): an explicit instantiation of the stlport/fable_containers.h pair constructor (STLport 4.6 _pair.h); the landed
 //   caller binds this spelling (see the entry). Was the generated stand-in `SPairLongCSecond_00579c35::SPairLongCSecond_00579c35`. Descriptive-by-library (retail is STLport 4.6; both
 //   PDBs are Dinkumware builds).
+#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
 #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
 #include "stlport/fable_containers.h"
 #include "engine/EHeroAbility.h"
 #include "engine/CTCInventoryExperience.h"
 template std::pair<EHeroAbility const, SExpSpendUndo>::pair(const std::pair<EHeroAbility, SExpSpendUndo>&);
+// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
+#pragma optimize("", on)
+#pragma optimize("s", on)

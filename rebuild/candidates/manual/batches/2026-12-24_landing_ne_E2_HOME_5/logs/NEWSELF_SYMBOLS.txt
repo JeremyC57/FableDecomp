@@ -1,0 +1,3 @@
+??0CMemoryDataInputStream@@QAE@XZ
+??0SExpSpendUndo@@QAE@ABU0@@Z
+?Update@CFadeInFadeOutBase@@QAEXM@Z

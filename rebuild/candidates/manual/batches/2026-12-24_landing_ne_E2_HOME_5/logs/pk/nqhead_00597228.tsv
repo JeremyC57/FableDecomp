@@ -1,0 +1,17 @@
+004046b0	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+0040e1e0	??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ
+004107c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z
+004107e0	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z
+00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00411060	??$Transfer@VCWideString@@@CPersistContext@@QAEXPBDAAVCWideString@@@Z
+004110b0	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+004133a0	??_GCCharString@@QAEPAXI@Z
+00433040	?_M_clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXXZ
+00433530	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z
+00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0044bff0	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+00485400	??0CMemoryDataInputStream@@QAE@XZ
+00485420	??_GCMemoryDataInputStream@@UAEPAXI@Z
+00485b18	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z
+00485b44	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@@Z

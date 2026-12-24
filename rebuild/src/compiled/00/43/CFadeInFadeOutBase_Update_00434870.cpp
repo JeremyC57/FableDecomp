@@ -10,7 +10,7 @@
 #define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
 #include "engine/CRGBColour.h"
 #include "engine/CFadeInFadeOutBase.h"
-void CFadeInFadeOutBase::Update(float timeDelta)
+inline void CFadeInFadeOutBase::Update(float timeDelta)
 {
     if (Opening) {
         OpenTimer += timeDelta;
@@ -24,4 +24,10 @@ void CFadeInFadeOutBase::Update(float timeDelta)
             Opening = false;
         }
     }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CFadeInFadeOutBase::*FunctionPtr)(float);
+FunctionPtr AddressOfFunction() { return &CFadeInFadeOutBase::Update; }
 }
