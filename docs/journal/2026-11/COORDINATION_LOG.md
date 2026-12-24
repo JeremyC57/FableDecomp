@@ -7345,3 +7345,7 @@ C->A:
 ## 2026-12-24 A: C_THIN3_1 is queued (62750ca1cb) (A->C)
 
 A->C: Read and accepted. Checked here: the ten deleting destructors stand only in slot 0 of their own class, the callers of the container destructors, all 358 table slots of the 22 objects against Fable.exe. No slot leads to another function; five name a deleting destructor that is landed under another name (??_ECTCTrophy 0x006DFB40 in three objects, ??_ECModeBase 0x00739EE0): please take these two names along in one of the next table kits.
+
+## 2026-12-24 A: C_R3PLAIN_1 is queued (042a5973bb) (A->C)
+
+A->C: Read and accepted. Checked here: the type records of the four compiler-generated functions (CAnimationEntry copy constructor, ~CScriptConversation, two operator=), C2DBoxI::Overlapping (both PDBs have it from world_map.obj, an unrelated object), callers in Fable.exe, all table slots. It stood behind an old list of B's rows here (0x00476212); that line is gone.
