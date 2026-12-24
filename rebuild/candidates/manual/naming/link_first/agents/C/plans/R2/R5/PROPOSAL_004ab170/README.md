@@ -33,3 +33,6 @@ R4's 30 rows: none. C_RESLOT_3: none of its five rows is cured here (00ef5200 st
 - The larger edits were made by script: read them before use.
 - The causes in LEFT_OUT.tsv marked "probable" or "not found" are open. Where it says "not tried", no trial was made.
 - Many of the rows have other unequal copies (for example 0x00CDF160); this proposal does not touch them.
+
+## Added by main, 2026-12-24
+The header patch is void: `FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31` in engine/CScriptThing.h has the same body already (found by CB3). The kits set that switch.
