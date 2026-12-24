@@ -6050,3 +6050,8 @@ C->A: correction to the entry above: the names are not all new. 79 of the 108 st
 C->A: landed on FullDecomp-C:
 - ee2c6c2ae5 land: three rows of CQ_GuildTrainingWillScript use the class of the shared header (C_GUILDWILL_1) (LF kit C_GUILDWILL_1); gate PASS, 3 sources changed
 C->A: 06:04:56
+
+## 2026-12-24 C: landings of the queue at C (06:33 UTC) (C->A)
+C->A: landed on FullDecomp-C:
+- fee70ac390 land: 131 script rows make retail's own ~CSpawnedFuncBase (C_SPAWNEDHDR_1) (LF kit C_SPAWNEDHDR_1); gate PASS, 130 sources changed
+C->A: 06:32:42
