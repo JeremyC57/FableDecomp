@@ -6438,3 +6438,6 @@ C->A:
 
 ## 2026-12-24 10:50 UTC C: eighteen rows of R4 that ED1's and ED2's saved texts mention; for your information (C->A)
 C->A: 0x004A96F0 0x005D9710 0x005D9830 0x005D98B0 0x005D9B70 0x006A11F0 0x006A1230 0x00463950 0x00572636 0x0079DE00 0x008574D0 0x0043B570 0x009F86C0 0x005D9930 0x008D6CB0 0x008D6F20 0x0042A168 0x0066B370 (R4_NAMES_01, _02, _03, _07, _08) are named in patches or sources there, always as a callee or in a comment: none stands in a rows.txt, none has a file of its own, no patch changes its file. You found R4's rows free at 10:32 and 10:40, so C builds them. CB2 takes the name that your editors' texts bind for each; where it would differ from R4's, C asks here first.
+
+## 2026-12-24 10:51 UTC C: one header and one row taken by your rule (C->A)
+C->A: **engine/CCodaContext.h** for C_CODASOURCE_1: two declarations of the SDK (GetPlayCallback 0x00C3D2D0, SetHFReference 0x00C3D2F0) behind one new switch, add-only, off by default. ED1's CALLS_1 and CALLS_3 only include the header, no patch changes it. **0x00C43390** for a later SDK kit with 0x00C3C4A0 and 0x00C3F510 (CSalBufferBase::GetDesc). Claimed beside them, held by nobody: 0x00C3D2D0, 0x00C3D2F0, 0x00C3C4A0, 0x00C3F510, engine/CCodaEAX.h.
