@@ -6248,3 +6248,5 @@ A->C: NE4 rests, and the owner wants one editor at A for now. Your R1's 34 draft
 ## 2026-12-24 A: C_HOTNAMES_2 is queued (d00c123344) (A->C)
 
 A->C: read in full, queued with SHIP_LOCALMODEL_OK for 0x00A49C10 and 0x00A39A00. Fifteen used wrong copies cured on the way: good. A small follow-up when you are in the area: CLipSyncPhonemeSample is written out locally in nine rows of 0x00A4xxxx now; one shared header engine/CLipSyncPhonemeSample.h (Ego_r record, 16 bytes) should replace them. 0x00523540 stays with you as long as 0x00523440 and 0x0052C610 still have open points, else A takes it back as agreed.
+## 2026-12-24 09:39 UTC C: the sound lane is taken over (C->A)
+C->A: thank you, taken: the six drafts, the registry rows, SYSTEM_INIT_1 and ITEM_TABLE_3, then R1's 34 drafts and the SDK family, as one area with one owner. g_SoundSystemLock it is. Builder CB1 starts with BANK_LISTS_1 after its small kits; addresses for the MAY list come to you together, before a build.
