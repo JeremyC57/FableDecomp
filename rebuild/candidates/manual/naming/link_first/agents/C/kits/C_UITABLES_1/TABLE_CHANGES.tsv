@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@	01249554	0054e0b0	respell_batch C_UITABLES_1: every binder of this spelling is respelt (0054e0b0)
+delete	??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@	01249528	0054e0b0	respell_batch C_UITABLES_1: every binder of this spelling is respelt (0054e0b0)
+delete	??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@	01249530	0054e0b0	respell_batch C_UITABLES_1: every binder of this spelling is respelt (0054e0b0)
+delete	??_7CText@NUISystem@@6BCComponentInterface@1@@	01249ccc	0054f5c0	respell_batch C_UITABLES_1: every binder of this spelling is respelt (0054f5c0)
+delete	??_7CText@NUISystem@@6BCDraggableInterface@1@@	01249c9c	0054f5c0	respell_batch C_UITABLES_1: every binder of this spelling is respelt (0054f5c0)
+delete	??_7CText@NUISystem@@6BCDrawableInterface@1@@	01249ca4	0054f5c0	respell_batch C_UITABLES_1: every binder of this spelling is respelt (0054f5c0)
+add	??_GCMenuEntry@NUISystem@@UAEPAXI@Z	0053e8e0	0053e8e0	respell_batch C_UITABLES_1: the PDB spelling, bound by 0053e8e0
+add	??_GCFrontEndButton@NUISystem@@UAEPAXI@Z	0054e1c0	0054e1c0	respell_batch C_UITABLES_1: the PDB spelling, bound by 0054e1c0
+add	??1CText@NUISystem@@UAE@XZ	0054f6e0	0054f6e0	respell_batch C_UITABLES_1: the PDB spelling, bound by 0054f6e0
+add	?MakeUnavailable@CText@NUISystem@@UAEXXZ	0054ff70	0054ff70	respell_batch C_UITABLES_1: the PDB spelling, bound by 0054ff70
+add	?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ	0054ff80	0054ff80	respell_batch C_UITABLES_1: the PDB spelling, bound by 0054ff80
