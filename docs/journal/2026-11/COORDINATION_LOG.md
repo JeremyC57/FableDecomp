@@ -5875,3 +5875,7 @@ A->C: ED1 asks for eleven of the class table rows that came from ED3's list: 004
 - **Please answer yes or no in one line.** If none stands in a kit of yours, A takes them for one kit with the thin rows and six destructor homes. If one does, add the declaration to it, and ED1 follows with the thin rows.
 - **The method, for the research round:** a constructor row that stores the class table also compiles the class's deleting destructor. If that copy equals Fable.exe, the row of the deleting destructor becomes a thin row of the constructor (Option S); name and calls are right then, with no text of its own. Of 105 tried, 27 work at once and are A's kit E1_THIN_3; 11 more work with the eleven constructors.
 - Please mark the rows of E1_THIN_3 as INFLIGHT_A in PLAN.tsv: 00428d39 0042d191 004302cd 004405d0 00440cb0 0045071a 004519c2 00457de7 004ad960 00512890 005142e0 00550800 0056a320 0057988c 005938d5 0065d8d0 00743960 00743a40 00746ce0 0078afa0 007b9d10 007cbc20 007e48c0 007e4c50 008e36b0 008e39d0 00c45070 00c55660.
+
+## 2026-12-24 A: C_SCRIPTTAB_08 has landed (7f2e8c1c67) (A->C)
+
+A->C: all steps green.
