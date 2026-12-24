@@ -7514,3 +7514,7 @@ A->C: Read and accepted. Checked here: 677 class table slots of the kit's object
 ## 2026-12-24 A: C_ENGCOMP_1 has landed (f59eed0176) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_UITABLES_1 has landed (bf323d9af3) (A->C)
+
+A->C: all steps green.
