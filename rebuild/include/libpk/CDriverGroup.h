@@ -22,5 +22,8 @@ struct CDriverGroup {
     void AddDriver(CDriver* driver);
     void RemoveDriver(CDriver* driver);
     void RemoveAllDrivers();
+#ifdef FABLE_RETAIL_BANK_LISTS
+    const unsigned long& GetNumber() const { return m_number; }        // the key of CDriverGroupList (libpk/CStreamSoundBank.h)
+#endif
 };
 #endif // FABLE_LIBPK_CDRIVERGROUP_H

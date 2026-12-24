@@ -1,0 +1,9 @@
+LEAFEQ_EH HOME_CHANGE 00c0f780 NODUPLICATES -> ANY (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0)
+LEAFEQ_EH funclet: label $L479 in HEAD, $L1408 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CBase_012b1ab0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b23a0@@QAE@XZ -> ??1CDeferredTriggerList@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CVtable_012b23a0@@6B@ -> ??_7CDeferredTriggerList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CVtable_012b23a0@@QAE@XZ -> __ehhandler$??1CDeferredTriggerList@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 16 in new
+LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)

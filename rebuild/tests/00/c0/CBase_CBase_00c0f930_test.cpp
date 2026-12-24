@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C0F930 (PKCTRItemAdapter<CQueuedEvent>, the adapter of PKCTRList<CQueuedEvent>::ForEach): one destructor run, no free
+// Behaviour test for 0x00C0F930 (PKCTRItemAdapter<CDeferredTrigger>, the adapter of PKCTRList<CDeferredTrigger>::ForEach): one destructor run, no free
 #include <cstdio>
 #include <cstdlib>
 #include <new>

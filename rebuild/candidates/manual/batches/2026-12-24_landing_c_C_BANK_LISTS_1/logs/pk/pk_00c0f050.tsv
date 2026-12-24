@@ -1,0 +1,21 @@
+# leaf ??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetKey@CDeferredTrigger@@QBEABKXZ
+EQ	EQ	00c0ef90	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@UCDeferredTrigger@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCDeferredTrigger@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0f380	b,c	pickany	30	30	n	n	??_G?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z
+EQ	EQ	00c0f780	a2,b,c	pickany	73	73	n	n	??1CDeferredTriggerList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1407
+EQ	EQ	012111e8	a2	static	10	-	n	n	__ehhandler$??1CDeferredTriggerList@@UAE@XZ
+EQ	EQ	00c0fba0	b,c	pickany	30	30	n	n	??_GCDeferredTriggerList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0fd90	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+EQ	EQ	00c0fee0	b,c	pickany	79	79	n	n	??0CDeferredTriggerList@@QAE@J@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1453
+EQ	EQ	012112c8	a2	static	10	-	n	n	__ehhandler$??0CDeferredTriggerList@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCDeferredTriggerList@?A0x06c32f46@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1480
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1506
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCDeferredTriggerList@?A0x06c32f46@@YAXXZ

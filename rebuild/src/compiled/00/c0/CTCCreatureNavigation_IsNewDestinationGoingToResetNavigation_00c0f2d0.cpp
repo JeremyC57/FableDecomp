@@ -1,24 +1,15 @@
-// Leaf: ?Find_00c0f2d0@T@@QAE_NPAX@Z
-// Name: Find_00c0f2d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (Find) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Find; later evidence replaces it.
-//   The body is an instance of PKCTRList<T>::Find (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 00c0f260 agree_descriptive PKCTRList<struct CDriver>.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Forward to a virtual (vtable slot 7) on the sub-object at this+4, passing `this`
-// through as the first argument. __fastcall this=ecx, arg=stack (ret 4).
-struct T;
-struct Sub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual bool Check(T* owner, void* arg);   // slot 7 -> call [edx+0x1c]
-};
-struct T {
-    void* pad0;
-    Sub* sub;
-    bool Find_00c0f2d0(void* arg);
-};
-bool T::Find_00c0f2d0(void* arg) {
-    return this->sub->Check(this, arg);
+// PKCTRList<CDeferredTrigger>::Find -- hands the call to the container (+4)
+// Leaf: ?Find@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@PBU2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F2D0, 21 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 7 of the table 0x012B22C8, and of the two lists over it, 0x012B24D0 and 0x012B23A0. Class: libpk/PKCTRList.h; the item is what the bank's member 0x00C0E9E0 adds to the list.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?Find_00c0f2d0@T@@QAE_NPAX@Z.
+#include "libpk/PKCTRList.h"
+
+struct CDeferredTrigger;
+
+template<class T> T* PKCTRList<T>::Find(const T* item)
+{
+    return static_cast<T*>(m_pImpl->Find(this, item));
 }
+
+template CDeferredTrigger* PKCTRList<CDeferredTrigger>::Find(const CDeferredTrigger* item);

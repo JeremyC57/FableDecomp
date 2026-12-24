@@ -1,18 +1,19 @@
-// Leaf: ?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
-// Retail 0x00C0FC00. List slot 16 at 012b2560 reserves the combined count and moves items through GetFirst, Remove and Add. CBufferedSample constructor 00c1e110 inserts this into host +0x38 at slot 9. Host constructor 00c0edf0 sets table 012b2560 there. Comparator 00c0fc90 reads the same key at +0x28.
-#include "libpk/PKCTRList.h"
-struct CBufferedSample;
+// PKCTRKeyedList<CBufferedSample, unsigned long, &CBufferedSample::GetPosition>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0FC00, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B2560 (CBufferedSampleList) and 0x012B2440, the keyed list below it. Class: libpk/PKCTRKeyedList.h; item, key and list: libpk/CStreamSoundBank.h.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z.
+#define FABLE_RETAIL_BANK_LISTS
+#include "libpk/CStreamSoundBank.h"
 
-class CBufferedSampleList : public PKCTRList<CBufferedSample> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CBufferedSample>* source);
-};
-
-void CBufferedSampleList::TransferAllFrom(PKCTRList<CBufferedSample>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CBufferedSample* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CBufferedSample, unsigned long, &CBufferedSample::GetPosition>::TransferAllFrom(PKCTRList<CBufferedSample>* source);

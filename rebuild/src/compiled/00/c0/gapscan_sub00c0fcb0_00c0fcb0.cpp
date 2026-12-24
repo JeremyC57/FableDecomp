@@ -1,10 +1,15 @@
-// Leaf: ?PKCTRList_IsLess_00c0fcb0@@YGHPAUT@@0@Z
-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 1 of the libpk list tables 0x012B2440 and 0x012B2560.
-// Free __stdcall unsigned comparison of the member at +0x28: a < b.
-#pragma pack(push,1)
-struct T {
-    char pad_0[0x28];
-    unsigned int field;
-};
-#pragma pack(pop)
-int __stdcall PKCTRList_IsLess_00c0fcb0(T* a, T* b) { return a->field < b->field; }
+// PKCTRKeyedList<CBufferedSample, unsigned long, &CBufferedSample::GetPosition>::IsLess -- whether the first buffered sample's position is below the second's (unsigned)
+// Leaf: ?IsLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0FCB0, 21 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B2560 (CBufferedSampleList) and 0x012B2440, the keyed list below it. Class: libpk/PKCTRKeyedList.h; item, key and list: libpk/CStreamSoundBank.h.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?PKCTRList_IsLess_00c0fcb0@@YGHPAUT@@0@Z.
+#define FABLE_RETAIL_BANK_LISTS
+#include "libpk/CStreamSoundBank.h"
+
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+{
+    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const T*>(b)->*Getter)();
+}
+
+template int PKCTRKeyedList<CBufferedSample, unsigned long, &CBufferedSample::GetPosition>::IsLess(const void* a, const void* b) const;

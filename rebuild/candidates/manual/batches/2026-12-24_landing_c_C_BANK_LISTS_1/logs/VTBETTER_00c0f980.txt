@@ -1,0 +1,7 @@
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23f0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f980 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4

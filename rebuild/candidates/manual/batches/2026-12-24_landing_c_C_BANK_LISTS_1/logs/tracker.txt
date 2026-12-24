@@ -1,0 +1,71 @@
+moves 68 expected 68
+
+MOVE	00c0ef90	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCDeferredTrigger@@@@UAE@XZ
+MOVE	00c0f040	split_unknown	->	agree_descriptive	1	??1?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+MOVE	00c0f050	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+MOVE	00c0f060	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+MOVE	00c0f2b0	generated_linkonly	->	agree_descriptive	1	?MorphToArray@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+MOVE	00c0f2c0	generated_linkonly	->	agree_descriptive	1	?MorphToTree@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+MOVE	00c0f2d0	generated_linkonly	->	agree_descriptive	1	?Find@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@PBU2@@Z
+MOVE	00c0f310	generated_linkonly	->	agree_descriptive	1	?Add@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAUCDeferredTrigger@@@Z
+MOVE	00c0f330	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@XZ
+MOVE	00c0f340	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@XZ
+MOVE	00c0f350	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@J@Z
+MOVE	00c0f360	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@UCDeferredTrigger@@@@UAEXJ@Z
+MOVE	00c0f370	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@UCDeferredTrigger@@@@UAEJXZ
+MOVE	00c0f380	standin	->	agree_descriptive	1	??_G?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z
+MOVE	00c0f4d0	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAE@XZ
+MOVE	00c0f580	split_unknown	->	agree_descriptive	1	??1CDriverList@@UAE@XZ
+MOVE	00c0f640	generated_linkonly	->	agree_descriptive	1	?FindByKey@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAUCDriver@@ABQAUCSample@@@Z
+MOVE	00c0f660	generated_linkonly	->	agree_descriptive	1	?IsEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+MOVE	00c0f6a0	generated_linkonly	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+MOVE	00c0f6c0	generated_linkonly	->	agree_descriptive	1	?IsKeyLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+MOVE	00c0f780	split_unknown	->	agree_descriptive	1	??1CDeferredTriggerList@@UAE@XZ
+MOVE	00c0f840	generated_linkonly	->	agree_descriptive	1	?FindByKey@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAUCDeferredTrigger@@ABK@Z
+MOVE	00c0f860	generated_linkonly	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0f880	generated_linkonly	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0f8a0	generated_linkonly	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0f8c0	generated_linkonly	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0f980	split_unknown	->	agree_descriptive	1	??1CDriverGroupList@@UAE@XZ
+MOVE	00c0fa40	generated_linkonly	->	agree_descriptive	1	?FindByKey@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCDriverGroup@@ABK@Z
+MOVE	00c0fa60	generated_linkonly	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0fa80	generated_linkonly	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0faa0	generated_linkonly	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0fac0	generated_linkonly	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0fb80	standin	->	agree_descriptive	1	??_GCDriverList@@UAEPAXI@Z
+MOVE	00c0fba0	standin	->	agree_descriptive	1	??_GCDeferredTriggerList@@UAEPAXI@Z
+MOVE	00c0fbc0	generated_linkonly	->	agree_descriptive	1	??_GCDriverGroupList@@UAEPAXI@Z
+MOVE	00c0fc70	generated_linkonly	->	agree_descriptive	1	?FindByKey@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAUCBufferedSample@@ABK@Z
+MOVE	00c0fc90	generated_linkonly	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0fcb0	generated_linkonly	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0fcd0	generated_linkonly	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0fcf0	generated_linkonly	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+MOVE	00c0fd10	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c0fd50	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+MOVE	00c0fd90	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c0fdd0	standin	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c0fdf0	standin	->	agree_descriptive	1	??0CBufferedSampleList@@QAE@J@Z
+MOVE	00c0fe40	split_unknown	->	agree_descriptive	1	??1CBufferedSampleList@@UAE@XZ
+MOVE	00c0fe90	standin	->	agree_descriptive	1	??0CDriverList@@QAE@J@Z
+MOVE	00c0fee0	standin	->	agree_descriptive	1	??0CDeferredTriggerList@@QAE@J@Z
+MOVE	00c0ff30	standin	->	agree_descriptive	1	??0CDriverGroupList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c0ff80	standin	->	agree_descriptive	1	??_GCBufferedSampleList@@UAEPAXI@Z
+MOVE	012111a0	standin	->	agree_std	1	??1CDriverList@@UAE@XZ
+MOVE	012111e0	standin	->	agree_std	1	??1CDeferredTriggerList@@UAE@XZ
+MOVE	01211220	standin	->	agree_std	1	??1CDriverGroupList@@UAE@XZ
+MOVE	01211260	standin	->	agree_std	1	??0CBufferedSampleList@@QAE@J@Z
+MOVE	01211280	standin	->	agree_std	1	??1CBufferedSampleList@@UAE@XZ
+MOVE	012112a0	standin	->	agree_std	1	??0CDriverList@@QAE@J@Z
+MOVE	012112c0	standin	->	agree_std	1	??0CDeferredTriggerList@@QAE@J@Z
+MOVE	012112e0	standin	->	agree_std	1	??0CDriverGroupList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	012b22c8	-	->	agree_unverified	1	
+MOVE	012b2308	-	->	agree_unverified	1	
+MOVE	012b2350	split_unknown	->	agree_descriptive	1	
+MOVE	012b23a0	split_unknown	->	agree_descriptive	1	
+MOVE	012b23f0	split_unknown	->	agree_descriptive	1	
+MOVE	012b2440	-	->	agree_unverified	1	
+MOVE	012b2488	-	->	agree_unverified	1	
+MOVE	012b24d0	-	->	agree_unverified	1	
+MOVE	012b2518	-	->	agree_unverified	1	
+MOVE	012b2560	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

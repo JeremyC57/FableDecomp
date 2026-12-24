@@ -1,0 +1,10 @@
+00c0f960.obj ??_7?$PKCTRItemAdapter@UCDeferredTrigger@@@@6B@ retail 012b23e8 slots 2 OK notes 0
+  BINDING_BY_KIT 012b23e8: HEAD binds no such name; HEAD's names of this address: ??_7?$PKCTRItemAdapter@UCQueuedEvent@@@@6B@
+  BOUND 012b23e8 from the landed bindings; stored by the instruction at 00c0f8fc
+  1 OK 00c0f960 ??_E?$PKCTRItemAdapter@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b23f0 starts here, stored by the instruction at 00c0ed3b
+00c0f960.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK

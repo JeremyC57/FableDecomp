@@ -1,28 +1,15 @@
-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
-// Leaf: ?ForwardToMemberVirtual_00c0fa40@T@@QAEXH@Z
-// Name: ForwardToMemberVirtual_00c0fa40 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// `this` and the stack argument. __fastcall this=ecx (ret 4).
-#pragma pack(push,1)
-struct T;
-struct Sub {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void Do(T* p, int a);
-};
-struct T {
-    char pad_0[0x4];
-    Sub* sub;
-    void ForwardToMemberVirtual_00c0fa40(int a);
-};
-#pragma pack(pop)
-void T::ForwardToMemberVirtual_00c0fa40(int a) { this->sub->Do(this, a); }
+// PKCTRKeyedList<CDriverGroup, unsigned long, &CDriverGroup::GetNumber>::FindByKey -- asks the container (+4, its slot 8) for the first driver group with this number
+// Leaf: ?FindByKey@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCDriverGroup@@ABK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0FA40, 21 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B23F0 (CDriverGroupList) and 0x012B2518, the keyed list below it. Class: libpk/PKCTRKeyedList.h; item, key and list: libpk/CStreamSoundBank.h.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?ForwardToMemberVirtual_00c0fa40@T@@QAEXH@Z.
+#define FABLE_RETAIL_BANK_LISTS
+#include "libpk/CStreamSoundBank.h"
+
+template <class T, class V, const V& (T::*Getter)() const>
+T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
+{
+    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
+}
+
+template CDriverGroup* PKCTRKeyedList<CDriverGroup, unsigned long, &CDriverGroup::GetNumber>::FindByKey(const unsigned long& key);

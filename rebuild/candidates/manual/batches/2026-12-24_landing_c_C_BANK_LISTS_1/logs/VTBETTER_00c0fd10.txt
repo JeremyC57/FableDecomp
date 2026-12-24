@@ -1,0 +1,5 @@
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+VTBETTER 00c0fd10 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1

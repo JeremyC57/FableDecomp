@@ -1,0 +1,21 @@
+# leaf ??1CBufferedSampleList@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@CBufferedSample@@QBEABKXZ
+EQ	EQ	00c0f030	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c0f4d0	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAE@XZ
+EQ	EQ	00c0f070	c	pickany	18	18	n	n	??0?$PKCTRList@UCBufferedSample@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0f160	b,c	pickany	30	30	n	n	??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1408
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CBufferedSampleList@@UAE@XZ
+EQ	EQ	00c0ff80	b,c	pickany	30	30	n	y	??_GCBufferedSampleList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0fd10	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z
+EQ	EQ	00c0fdf0	b,c	pickany	79	79	n	n	??0CBufferedSampleList@@QAE@J@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1454
+EQ	EQ	01211268	a2	static	10	-	n	n	__ehhandler$??0CBufferedSampleList@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCBufferedSampleList@?A0x075ad53f@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1481
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1507
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCBufferedSampleList@?A0x075ad53f@@YAXXZ

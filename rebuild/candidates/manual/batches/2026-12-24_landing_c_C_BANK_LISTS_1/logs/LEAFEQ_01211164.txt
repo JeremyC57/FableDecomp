@@ -1,0 +1,18 @@
+LEAFEQ_EH funclet: label $L1369 in HEAD, $L2433 in new, at section 1 (.text$x) +0x5f
+LEAFEQ_EH map line used: ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z -> ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z
+LEAFEQ_EH map line used: ??0CNode_00c0edf0@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??1CContainerA_00c0edf0@@QAE@XZ -> ??1CBufferedSampleList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerB_00c0edf0@@QAE@XZ -> ??1CDriverList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerC_00c0edf0@@QAE@XZ -> ??1CDeferredTriggerList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerD_00c0edf0@@QAE@XZ -> ??1CDriverGroupList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootA_00c0edf0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootB_00c0edf0@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootC_00c0edf0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootD_00c0edf0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c0edf0@@6B@ -> ??_7CBufferedSampleList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c0edf0@@6B@ -> ??_7CDriverList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerC_00c0edf0@@6B@ -> ??_7CDeferredTriggerList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerD_00c0edf0@@6B@ -> ??_7CDriverGroupList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z -> __ehhandler$??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 14 in HEAD, 53 in new
+LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)

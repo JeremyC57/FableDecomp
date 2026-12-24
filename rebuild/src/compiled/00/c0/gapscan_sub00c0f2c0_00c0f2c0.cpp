@@ -1,25 +1,15 @@
-// Leaf: ?MorphToTree_00c0f2c0@T@@QAEXXZ
-// Name: MorphToTree_00c0f2c0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (MorphToTree) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::MorphToTree; later evidence replaces it.
-//   The body is an instance of PKCTRList<T>::MorphToTree (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 00c0f250 agree_descriptive PKCTRList<struct CDriver>.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Forward to vtable slot 3 of the sub-object pointer at this+0x4, passing
-// `this` as the argument. __fastcall this=ecx.
-#pragma pack(push,1)
-struct T;
-struct Sub {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void Do(T* p);
-};
-struct T {
-    char pad_0[0x4];
-    Sub* sub;
-    void MorphToTree_00c0f2c0();
-};
-#pragma pack(pop)
-void T::MorphToTree_00c0f2c0() { this->sub->Do(this); }
+// PKCTRList<CDeferredTrigger>::MorphToTree -- hands the call to the container (+4)
+// Leaf: ?MorphToTree@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F2C0, 12 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 6 of the table 0x012B22C8, and of the two lists over it, 0x012B24D0 and 0x012B23A0. Class: libpk/PKCTRList.h; the item is what the bank's member 0x00C0E9E0 adds to the list.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?MorphToTree_00c0f2c0@T@@QAEXXZ.
+#include "libpk/PKCTRList.h"
+
+struct CDeferredTrigger;
+
+template<class T> void PKCTRList<T>::MorphToTree()
+{
+    m_pImpl->MorphToTree(this);
+}
+
+template void PKCTRList<CDeferredTrigger>::MorphToTree();

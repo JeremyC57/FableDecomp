@@ -100,6 +100,9 @@ struct CDriver : LHA::CDriver {
     CDriver(CSample*, const CSoundPlayParameters&);
     ~CDriver();
 #endif
+#ifdef FABLE_RETAIL_BANK_LISTS
+    CSample* const& GetSample() const { return m_pSample; }            // the key of CDriverList (libpk/CStreamSoundBank.h)
+#endif
     CSample* m_pSample;
     CSoundPlayParameters Params;
 };

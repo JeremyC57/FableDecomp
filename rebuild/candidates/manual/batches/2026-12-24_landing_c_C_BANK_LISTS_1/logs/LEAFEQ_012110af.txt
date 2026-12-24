@@ -1,0 +1,21 @@
+LEAFEQ_EH funclet: label $L1412 in HEAD, $L2229 in new, at section 1 (.text$x) +0x1e
+LEAFEQ_EH map line used: ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ -> ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+LEAFEQ_EH map line used: ??1CContainerA_00c0ece0@@QAE@XZ -> ??1CBufferedSampleList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerB_00c0ece0@@QAE@XZ -> ??1CDriverList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerC_00c0ece0@@QAE@XZ -> ??1CDeferredTriggerList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerD_00c0ece0@@QAE@XZ -> ??1CDriverGroupList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootA_00c0ece0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootB_00c0ece0@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootC_00c0ece0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRootD_00c0ece0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@
+LEAFEQ_EH map line used: ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ -> __ehhandler$??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 14 in HEAD, 24 in new
+LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)

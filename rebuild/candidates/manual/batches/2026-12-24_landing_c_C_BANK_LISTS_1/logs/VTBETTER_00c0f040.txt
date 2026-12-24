@@ -1,0 +1,6 @@
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f040 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 3, gone 0, stopping 2

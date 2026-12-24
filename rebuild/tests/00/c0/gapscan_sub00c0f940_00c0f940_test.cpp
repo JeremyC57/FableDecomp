@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C0F940 (PKCTRItemAdapter<CQueuedEvent>, the adapter of PKCTRList<CQueuedEvent>::ForEach): the visitor gets the item, not the entry
+// Behaviour test for 0x00C0F940 (PKCTRItemAdapter<CDeferredTrigger>, the adapter of PKCTRList<CDeferredTrigger>::ForEach): the visitor gets the item, not the entry
 #include <cstdio>
 #include <cstdlib>
 #include <new>

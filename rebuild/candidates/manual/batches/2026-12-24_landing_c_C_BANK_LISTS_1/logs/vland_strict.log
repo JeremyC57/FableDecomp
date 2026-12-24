@@ -1,0 +1,199 @@
+addr       parity           behav  name
+00c0ece0   WARN RELOC_NAME: ?Stop1@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0eb40 labelled 'CScriptHost::DeleteAllWatchers'
+00c0ece0   WARN RELOC_NAME: ?Stop2@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0eaf0 labelled 'CScriptHost::DeleteAllScripts'
+00c0ece0   WARN RELOC_NAME: ?Stop3@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0ec60 labelled 'CScriptHost::ClearAll'
+00c0ece0   WARN RELOC_NAME: ?Stop4@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0ea10 labelled 'CScriptHost::ClearEvents'
+00c0ece0   WARN STANDIN_LEAF ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ (catalog CVtable_012b221c::~CVtable_012b221c; address-only name)
+00c0ece0   RELOCATION_MATCH PASS   ~CVtable_012b221c
+00c0f040   RELOCATION_MATCH PASS   ~PKCTRMultiKeyedList
+00c0f2b0   MATCH            PASS   MorphToArray
+00c0f310   MATCH            PASS   Add
+00c0f350   MATCH            PASS   GetItemByIndex
+00c0f380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0f5d0   MATCH            PASS   TransferAllFrom
+00c0f680   MATCH            PASS   IsLess
+00c0f780   RELOCATION_MATCH PASS   ~CDeferredTriggerList
+00c0f860   MATCH            PASS   IsEqual
+00c0f8c0   MATCH            PASS   IsKeyLess
+00c0f940   MATCH            PASS   Visit
+00c0f9d0   MATCH            PASS   TransferAllFrom
+00c0fa80   MATCH            PASS   IsLess
+00c0fbc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0fc90   MATCH            PASS   IsEqual
+00c0fcf0   MATCH            PASS   IsKeyLess
+00c0fd90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0fe90   RELOCATION_MATCH PASS   CDriverList
+01211091   RELOCATION_MATCH PASS   Unwind@01211091
+012110af   RELOCATION_MATCH PASS   Unwind@012110af
+012110d0   RELOCATION_MATCH PASS   Unwind@012110d0
+012110eb   RELOCATION_MATCH PASS   Unwind@012110eb
+0121110d   RELOCATION_MATCH PASS   Unwind@0121110d
+0121112b   RELOCATION_MATCH PASS   Unwind@0121112b
+01211149   RELOCATION_MATCH PASS   Unwind@01211149
+01211164   RELOCATION_MATCH PASS   Unwind@01211164
+01211200   RELOCATION_MATCH PASS   Unwind@01211200
+01211280   RELOCATION_MATCH PASS   Unwind@01211280
+012112e0   RELOCATION_MATCH PASS   Unwind@012112e0
+00c0fdd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 31
+  00c0ece0 RELOCATION_MATCH CVtable_012b221c::??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+  00c0f040 RELOCATION_MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::??1?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+  00c0f2b0 MATCH PKCTRList<CDeferredTrigger>::?MorphToArray@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+  00c0f310 MATCH PKCTRList<CDeferredTrigger>::?Add@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAUCDeferredTrigger@@@Z
+  00c0f350 MATCH PKCTRList<CDeferredTrigger>::?GetItemByIndex@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@J@Z
+  00c0f380 RELOCATION_MATCH PKCTRList<CDeferredTrigger>::??_G?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z
+  00c0f5d0 MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::?TransferAllFrom@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+  00c0f680 MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::?IsLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c0f780 RELOCATION_MATCH CDeferredTriggerList::??1CDeferredTriggerList@@UAE@XZ
+  00c0f860 MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::?IsEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0f8c0 MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::?IsKeyLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0f940 MATCH PKCTRItemAdapter<CDeferredTrigger>::?Visit@?$PKCTRItemAdapter@UCDeferredTrigger@@@@UAEXPAX@Z
+  00c0f9d0 MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::?TransferAllFrom@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z
+  00c0fa80 MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::?IsLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fbc0 RELOCATION_MATCH CDriverGroupList::??_GCDriverGroupList@@UAEPAXI@Z
+  00c0fc90 MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::?IsEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fcf0 MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::?IsKeyLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fd90 RELOCATION_MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::??_G?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+  00c0fe90 RELOCATION_MATCH CDriverList::??0CDriverList@@QAE@J@Z
+  01211091 RELOCATION_MATCH _global::Unwind@01211091
+  012110af RELOCATION_MATCH _global::Unwind@012110af
+  012110d0 RELOCATION_MATCH _global::Unwind@012110d0
+  012110eb RELOCATION_MATCH _global::Unwind@012110eb
+  0121110d RELOCATION_MATCH _global::Unwind@0121110d
+  0121112b RELOCATION_MATCH _global::Unwind@0121112b
+  01211149 RELOCATION_MATCH _global::Unwind@01211149
+  01211164 RELOCATION_MATCH _global::Unwind@01211164
+  01211200 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAX@Z
+  01211280 RELOCATION_MATCH _global::Unwind@01211280
+  012112e0 RELOCATION_MATCH _global::Unwind@012112e0
+  00c0fdd0 RELOCATION_MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::??_G?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+addr       parity           behav  name
+00c0edf0   WARN STANDIN_LEAF ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z (catalog _global::CCombatAbilityStrafeDef_Clone; address-only name)
+00c0edf0   RELOCATION_MATCH PASS   CCombatAbilityStrafeDef_Clone
+00c0f050   RELOCATION_MATCH PASS   ~PKCTRKeyedList
+00c0f2c0   MATCH            PASS   MorphToTree
+00c0f330   MATCH            PASS   GetFirst
+00c0f360   MATCH            PASS   Reserve
+00c0f4d0   RELOCATION_MATCH PASS   ~PKCTRKeyedList
+00c0f640   MATCH            PASS   FindByKey
+00c0f6a0   MATCH            PASS   IsKeyEqual
+00c0f7d0   MATCH            PASS   TransferAllFrom
+00c0f880   MATCH            PASS   IsLess
+00c0f8e0   RELOCATION_MATCH PASS   ForEach
+00c0f960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0fa40   MATCH            PASS   FindByKey
+00c0faa0   MATCH            PASS   IsKeyEqual
+00c0fc00   MATCH            PASS   TransferAllFrom
+00c0fcb0   MATCH            PASS   IsLess
+00c0fd10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0fdf0   RELOCATION_MATCH PASS   CBufferedSampleList
+00c0fee0   RELOCATION_MATCH PASS   CDeferredTriggerList
+01211099   RELOCATION_MATCH PASS   Unwind@01211099
+012110ba   RELOCATION_MATCH PASS   Unwind@012110ba
+012110db   RELOCATION_MATCH PASS   Unwind@012110db
+012110f3   RELOCATION_MATCH PASS   Unwind@012110f3
+01211118   RELOCATION_MATCH PASS   Unwind@01211118
+01211136   RELOCATION_MATCH PASS   Unwind@01211136
+01211151   RELOCATION_MATCH PASS   Unwind@01211151
+012111a0   RELOCATION_MATCH PASS   Unwind@012111a0
+01211220   RELOCATION_MATCH PASS   Unwind@01211220
+012112a0   RELOCATION_MATCH PASS   Unwind@012112a0
+00c0fb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0ff80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 31
+  00c0edf0 RELOCATION_MATCH CCombatAbilityStrafeDef::??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z
+  00c0f050 RELOCATION_MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+  00c0f2c0 MATCH PKCTRList<CDeferredTrigger>::?MorphToTree@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+  00c0f330 MATCH PKCTRList<CDeferredTrigger>::?GetFirst@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@XZ
+  00c0f360 MATCH PKCTRList<CDeferredTrigger>::?Reserve@?$PKCTRList@UCDeferredTrigger@@@@UAEXJ@Z
+  00c0f4d0 RELOCATION_MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::??1?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAE@XZ
+  00c0f640 MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::?FindByKey@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAUCDriver@@ABQAUCSample@@@Z
+  00c0f6a0 MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::?IsKeyEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c0f7d0 MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::?TransferAllFrom@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCDeferredTrigger@@@@@Z
+  00c0f880 MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::?IsLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0f8e0 RELOCATION_MATCH PKCTRList<CDeferredTrigger>::?ForEach@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAX@Z
+  00c0f960 RELOCATION_MATCH PKCTRItemAdapter<CDeferredTrigger>::??_G?$PKCTRItemAdapter@UCDeferredTrigger@@@@UAEPAXI@Z
+  00c0fa40 MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::?FindByKey@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCDriverGroup@@ABK@Z
+  00c0faa0 MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::?IsKeyEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fc00 MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::?TransferAllFrom@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+  00c0fcb0 MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::?IsLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fd10 RELOCATION_MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::??_G?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z
+  00c0fdf0 RELOCATION_MATCH CBufferedSampleList::??0CBufferedSampleList@@QAE@J@Z
+  00c0fee0 RELOCATION_MATCH CDeferredTriggerList::??0CDeferredTriggerList@@QAE@J@Z
+  01211099 RELOCATION_MATCH _global::Unwind@01211099
+  012110ba RELOCATION_MATCH _global::Unwind@012110ba
+  012110db RELOCATION_MATCH _global::Unwind@012110db
+  012110f3 RELOCATION_MATCH _global::Unwind@012110f3
+  01211118 RELOCATION_MATCH _global::Unwind@01211118
+  01211136 RELOCATION_MATCH _global::Unwind@01211136
+  01211151 RELOCATION_MATCH _global::Unwind@01211151
+  012111a0 RELOCATION_MATCH _global::Unwind@012111a0
+  01211220 RELOCATION_MATCH _global::Unwind@01211220
+  012112a0 RELOCATION_MATCH _global::Unwind@012112a0
+  00c0fb80 RELOCATION_MATCH CDriverList::??_GCDriverList@@UAEPAXI@Z
+  00c0ff80 RELOCATION_MATCH CBufferedSampleList::??_GCBufferedSampleList@@UAEPAXI@Z
+addr       parity           behav  name
+00c0ef90   RELOCATION_MATCH PASS   ~PKCTRList
+00c0f060   RELOCATION_MATCH PASS   ~PKCTRKeyedList
+00c0f2f0   MATCH            PASS   Remove
+00c0f340   MATCH            PASS   GetLast
+00c0f370   MATCH            PASS   GetCount
+00c0f580   RELOCATION_MATCH PASS   ~CDriverList
+00c0f660   MATCH            PASS   IsEqual
+00c0f6c0   MATCH            PASS   IsKeyLess
+00c0f840   MATCH            PASS   FindByKey
+00c0f8a0   MATCH            PASS   IsKeyEqual
+00c0f930   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c0f980   RELOCATION_MATCH PASS   ~CDriverGroupList
+00c0fa60   MATCH            PASS   IsEqual
+00c0fac0   MATCH            PASS   IsKeyLess
+00c0fc70   MATCH            PASS   FindByKey
+00c0fcd0   MATCH            PASS   IsKeyEqual
+00c0fd50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0fe40   RELOCATION_MATCH PASS   ~CBufferedSampleList
+00c0ff30   RELOCATION_MATCH PASS   CDriverGroupList
+012110a4   RELOCATION_MATCH PASS   Unwind@012110a4
+012110c5   RELOCATION_MATCH PASS   Unwind@012110c5
+012110e3   RELOCATION_MATCH PASS   Unwind@012110e3
+01211105   RELOCATION_MATCH PASS   Unwind@01211105
+01211123   RELOCATION_MATCH PASS   Unwind@01211123
+0121113e   RELOCATION_MATCH PASS   Unwind@0121113e
+0121115c   RELOCATION_MATCH PASS   Unwind@0121115c
+012111e0   RELOCATION_MATCH PASS   Unwind@012111e0
+01211260   RELOCATION_MATCH PASS   Unwind@01211260
+012112c0   RELOCATION_MATCH PASS   Unwind@012112c0
+00c0fba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 30
+  00c0ef90 RELOCATION_MATCH PKCTRList<CDeferredTrigger>::??1?$PKCTRList@UCDeferredTrigger@@@@UAE@XZ
+  00c0f060 RELOCATION_MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::??1?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+  00c0f2f0 MATCH PKCTRList<CDeferredTrigger>::?Remove@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAUCDeferredTrigger@@@Z
+  00c0f340 MATCH PKCTRList<CDeferredTrigger>::?GetLast@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@XZ
+  00c0f370 MATCH PKCTRList<CDeferredTrigger>::?GetCount@?$PKCTRList@UCDeferredTrigger@@@@UAEJXZ
+  00c0f580 RELOCATION_MATCH CDriverList::??1CDriverList@@UAE@XZ
+  00c0f660 MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::?IsEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c0f6c0 MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::?IsKeyLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c0f840 MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::?FindByKey@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAUCDeferredTrigger@@ABK@Z
+  00c0f8a0 MATCH PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>::?IsKeyEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0f930 RELOCATION_MATCH PKCTRItemAdapter<CDeferredTrigger>::??1?$PKCTRItemAdapter@UCDeferredTrigger@@@@UAE@XZ
+  00c0f980 RELOCATION_MATCH CDriverGroupList::??1CDriverGroupList@@UAE@XZ
+  00c0fa60 MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::?IsEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fac0 MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::?IsKeyLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fc70 MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::?FindByKey@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAUCBufferedSample@@ABK@Z
+  00c0fcd0 MATCH PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>::?IsKeyEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+  00c0fd50 RELOCATION_MATCH PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>::??_G?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+  00c0fe40 RELOCATION_MATCH CBufferedSampleList::??1CBufferedSampleList@@UAE@XZ
+  00c0ff30 RELOCATION_MATCH CDriverGroupList::??0CDriverGroupList@@QAE@PAUPKCTRAllocator@@@Z
+  012110a4 RELOCATION_MATCH _global::Unwind@012110a4
+  012110c5 RELOCATION_MATCH _global::Unwind@012110c5
+  012110e3 RELOCATION_MATCH _global::Unwind@012110e3
+  01211105 RELOCATION_MATCH _global::Unwind@01211105
+  01211123 RELOCATION_MATCH _global::Unwind@01211123
+  0121113e RELOCATION_MATCH _global::Unwind@0121113e
+  0121115c RELOCATION_MATCH _global::Unwind@0121115c
+  012111e0 RELOCATION_MATCH _global::Unwind@012111e0
+  01211260 RELOCATION_MATCH _global::Unwind@01211260
+  012112c0 RELOCATION_MATCH _global::Unwind@012112c0
+  00c0fba0 RELOCATION_MATCH CDeferredTriggerList::??_GCDeferredTriggerList@@UAEPAXI@Z
