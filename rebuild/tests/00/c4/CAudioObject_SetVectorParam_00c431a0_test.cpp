@@ -1,32 +1,18 @@
-// Behaviour test for 0x00C431A0 CAudioObject set-or-clear record setter (flag 0x20)
-#include <cstdio>
-struct P { float x, y, z;
-    bool operator==(const P& o) const { return x == o.x && y == o.y && z == o.z; } };
-struct CAudioObject {
-    unsigned int m_dirtyFlags; P* m_pRecord; P m_recordStorage;
-    void Set(const P* value)
-    {
-        if (!value) { if (m_pRecord) { m_pRecord = 0; m_dirtyFlags |= 0x20; } return; }
-        if (!m_pRecord) { m_pRecord = &m_recordStorage; m_recordStorage = *value; m_dirtyFlags |= 0x20; return; }
-        if (!(*m_pRecord == *value)) { *m_pRecord = *value; m_dirtyFlags |= 0x20; }
-    }
-};
-static int Fail() { std::printf("00c431a0_TEST FAIL\n"); return 1; }
+// CCodaSource::SetPitchLFO on the row's own source: the record is copied, compared and removed.
+#include <stdio.h>
+#include "../src/compiled/00/c4/CAudioObject_SetVectorParam_00c431a0.cpp"
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
 int main()
 {
-    CAudioObject o; o.m_dirtyFlags = 0; o.m_pRecord = 0;
-    o.Set(0);
-    if (o.m_dirtyFlags != 0) return Fail();                          // clearing nothing marks nothing
-    P v; v.x = 1; v.y = 2; v.z = 3;
-    o.Set(&v);
-    if (o.m_pRecord != &o.m_recordStorage || o.m_dirtyFlags != 0x20 || !(o.m_recordStorage == v)) return Fail();
-    o.m_dirtyFlags = 0; o.Set(&v);
-    if (o.m_dirtyFlags != 0) return Fail();                          // same value: no change
-    v.y = -2;
-    o.Set(&v);
-    if (o.m_dirtyFlags != 0x20 || !(o.m_recordStorage == v)) return Fail();
-    o.m_dirtyFlags = 0; o.Set(0);
-    if (o.m_pRecord != 0 || o.m_dirtyFlags != 0x20) return Fail();
-    std::printf("00c431a0_TEST PASS\n");
-    return 0;
+    static double memory[80]; CCodaSource* source = (CCodaSource*)memory; unsigned int& update = At<unsigned int>(memory, 0x14);
+    _CPITCHLFO in; for (int i = 0; i < 3; ++i) At<float>(&in, 4 * i) = i + 1.0f;
+    source->SetPitchLFO(0); int ok = update == 0;                                  // nothing to remove
+    source->SetPitchLFO(&in); ok &= update == 0x20 && At<char*>(memory, 0x34) == (char*)memory + 0xb4 && At<float>(memory, 0xb4 + 4 * 2) == 3.0f;
+    update = 0; source->SetPitchLFO(&in); ok &= update == 0;                       // the same record
+    At<float>(&in, 4 * 2) = 9.0f; source->SetPitchLFO(&in); ok &= update == 0x20 && At<float>(memory, 0xb4 + 4 * 2) == 9.0f;
+    update = 0; source->SetPitchLFO(0); ok &= update == 0x20 && At<char*>(memory, 0x34) == 0;
+    if (!ok) { printf("00c431a0_TEST FAIL\n"); return 1; }
+    printf("00c431a0_TEST PASS\n"); return 0;
 }

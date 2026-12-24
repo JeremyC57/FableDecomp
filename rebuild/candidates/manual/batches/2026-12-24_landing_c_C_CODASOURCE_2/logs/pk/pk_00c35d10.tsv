@@ -1,0 +1,4 @@
+# leaf ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@CCodaBufferQueue@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsCreated@CCodaBufferQueue@@QBE_NXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?EmitGetPlayBuffer@?A0x8dd7e4e5@@YAP8CCodaBufferQueue@@BEPAVCSalBuffer@@XZXZ

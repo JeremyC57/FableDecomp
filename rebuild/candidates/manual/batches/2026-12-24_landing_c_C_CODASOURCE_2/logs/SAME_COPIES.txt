@@ -1,0 +1,6 @@
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C35E30 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C43910 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C43DE0 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C44090 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C44100 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C59BC0 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]

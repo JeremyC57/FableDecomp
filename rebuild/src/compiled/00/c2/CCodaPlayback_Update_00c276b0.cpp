@@ -1,5 +1,5 @@
 // CCodaPlayback::Update() -- under the audio module lock: note that the source has started once CODA reports a play position, and for a looping source count a pass each time the position runs past the loop point again (stopping the source after the last pass)
-// Leaf: ?Update@CCodaPlayback@@
+// Leaf: ?Update@CCodaPlayback@@QAEXXZ
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C276B0, 164 bytes (`ret`). Descriptive names (no PDB or RTTI covers the libpk
@@ -13,37 +13,16 @@
 //   without the return VC7.1 drops the frame and duplicates the lock-destructor exit three times. The count test is
 //   `!= 0` first (`je` to the stop arm, then `jle` past the count-down); `== 0` first puts the stop arm on the
 //   fall-through and pushes the known-zero eax instead of `push 0`.
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_CCODAPLAYBACK_UPDATE
+#include "libpk/CCodaPlayback.h"
 #include "libpk/PKCProtectionInstance.h"
 
 extern PKCCriticalSection g_soundLock;             // 0x0143BAFC the audio library's module lock
-
-struct CODASource;                              // opaque CODA source object
 extern "C" {                                    // the CODA C API (__stdcall; nothrow under /EHsc)
-void __stdcall CODA_SetSourceVolume(CODASource* source, float volume);              // 0x00C35AF0
-unsigned long __stdcall CODA_GetSourcePosition(CODASource* source);                 // 0x00C35CC0
-long __stdcall CODA_SourcePlay(CODASource* source, long looping);                      // 0x00C35DD0
+unsigned long __stdcall CODA_GetSourcePosition(CHANDLE source);                 // 0x00C35CC0
+long __stdcall CODA_SourcePlay(CHANDLE source, long looping);                      // 0x00C35DD0
 }
-
-struct CPanel {
-    unsigned char _pad000[0x7c0];
-    float         m_masterVolume;               // +0x7C0
-};
-
-struct CCodaPlayback {                          // vtable 0x012B4034 (landed rows 0x00C275E0 / 0x00C27670 / 0x00C27760 name it CCodaPlayback_<addr>)
-    virtual void SetSourceProperty20(float value);                        // slot 0 (0x00C275E0, landed)
-    virtual void SetVolume(CPanel* panel, float volume);                   // slot 1 (0x00C27620)
-    unsigned char _pad04[8];
-    CODASource*   m_pSource;                    // +0x0C
-    long          m_loopsLeft;                  // +0x10 -1 forever, 0 last pass
-    unsigned long m_loopPoint;                  // +0x14 play position that ends one pass
-    long          m_bArmed;                     // +0x18 position went back below the loop point
-    unsigned char _pad1c[4];
-    unsigned long m_length;                     // +0x20 source length (landed 0x00C27760)
-    bool          m_bLooping;                   // +0x24
-    bool          m_b3D;                        // +0x25
-    bool          m_bStarted;                   // +0x26
-    void Update();
-};
 
 void CCodaPlayback::Update()
 {

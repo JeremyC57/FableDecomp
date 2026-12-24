@@ -1,0 +1,5 @@
+# leaf ?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsMixing@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetPlayMode@CCodaSource@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetPlayStatus@CCodaSource@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ

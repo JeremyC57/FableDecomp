@@ -1,30 +1,26 @@
-// Behaviour test for ForwardIfStateMask217 (0x00C35C30): the two values reach the handler only when a 0x217 state bit is set.
+// Behaviour of CODA_SourceStop (0x00C35C30): the row's own source stops a source only when a bit of 0x217 is set in its status, and passes the whole 64-bit time.
 #include <cstdio>
-
-static int g_calls = 0;
-static long g_first = 0, g_second = 0;
-
-struct CStateObject {
-    unsigned long m_state;
-    void Handle(long first, long second) { ++g_calls; g_first = first; g_second = second; }
-};
-
-void ForwardIfStateMask217(CStateObject* object, long first, long second)
-{
-    if (object->m_state & 0x217)
-        object->Handle(first, second);
-}
-
+#include <cstdlib>
+#define private public
+#define protected public
+#include "../src/compiled/00/c3/unattributed_ForwardIfStateMask217_00c35c30.cpp"
+#undef private
+#undef protected
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
+static void* g_self = 0; static __int64 g_time = 0; static int g_calls = 0;
+void CCodaSource::Stop(CREFTIME time) { g_self = this; g_time = time; ++g_calls; }
 int main()
 {
-    CStateObject o; o.m_state = 0x1E8;                      // no bit of 0x217
-    ForwardIfStateMask217(&o, 1, 2);
-    if (g_calls != 0) { std::printf("00c35c30_TEST FAIL\n"); return 1; }
-    o.m_state = 0x200;
-    ForwardIfStateMask217(&o, 3, 4);
-    o.m_state = 0x1;
-    ForwardIfStateMask217(&o, 5, 6);
-    if (g_calls != 2 || g_first != 5 || g_second != 6) { std::printf("00c35c30_TEST FAIL\n"); return 1; }
-    std::printf("00c35c30_TEST PASS\n");
-    return 0;
+    static double memory[80]; unsigned int& status = At<unsigned int>(memory, 0x10); const __int64 time = ((__int64)3 << 32) + 5; int ok = 1;
+    for (int bit = 0; bit < 32; ++bit) {
+        status = 1u << bit; g_calls = 0; g_self = 0; g_time = 0;
+        CODA_SourceStop(memory, time + bit);
+        int playing = (0x217 >> bit) & 1; if (bit > 9) playing = 0;
+        ok = ok && g_calls == playing && (!playing || (g_self == memory && g_time == time + bit));
+    }
+    status = 0; g_calls = 0; CODA_SourceStop(memory, time); ok = ok && g_calls == 0;
+    std::printf(ok ? "00c35c30_TEST PASS\n" : "00c35c30_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -6,6 +6,7 @@
 // Callees: PKCStaticQueue 0x00C49E00, PKCMailbox 0x00C49B30 and Send 0x00C49B90, CLockedRingBuffer 0x00C49C90, CCodaFrame 0x00C491E0, OnFrameDone 0x00C497E0,
 //   the CODA calls 0x00C35EC0 / 0x00C35AF0 / 0x00C359E0 / 0x00C35DD0 (extern "C": the lock carries no EH state).
 #define FABLE_RETAIL_CODA_API
+#define FABLE_RETAIL_CODA_SOURCE_API
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_ONFRAMEDONE
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_CONSTRUCTOR
@@ -21,7 +22,6 @@ void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
 extern PKCCriticalSection g_soundLock;             // 0x0143BAFC
 typedef void (__stdcall* FrameDoneCallback)(void* handle, void* buffer, CCodaFrameStreamer* streamer);
-extern "C" void __stdcall CODA_SetSourceVolume(void* source, float volume);   // 0x00C35AF0
 extern "C" int __stdcall AudioObject_Play(void* source, unsigned long frames, FrameDoneCallback callback, CCodaFrameStreamer* context);   // 0x00C359E0
 extern "C" long __stdcall CODA_SourcePlay(void* source, long looping);         // 0x00C35DD0
 
@@ -59,7 +59,7 @@ CCodaFrameStreamer::CCodaFrameStreamer(unsigned long channels, long rate, unsign
     }
     PKCProtectionInstance lock(&g_soundLock);
     m_pSource = CODA_2DSourceCreate(0x10003);
-    CODA_SetSourceVolume(m_pSource, volume);
+    CODA_SourceSetGain(m_pSource, volume);
     AudioObject_Play(m_pSource, m_frames, OnFrameDone, this);
     CODA_SourcePlay(m_pSource, 1);
 }

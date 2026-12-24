@@ -14,6 +14,13 @@ extern "C" void FABLE_STDCALL CODA_3DSourceSetMaxDistance(CHANDLE source, float 
 extern "C" void FABLE_STDCALL CODA_3DSourceSetConeAngles(CHANDLE source, unsigned int inner, unsigned int outer);   // 0x00C34180
 #endif
 extern "C" void FABLE_STDCALL CODA_Commit();
+#ifdef FABLE_RETAIL_CODA_SOURCE_API
+// Retail opt-in (rows 0x00C35AF0, 0x00C35B30, 0x00C35C30, 0x00C35C50 and their callers; default off): functions of the same C API that work on a source.
+extern "C" void FABLE_STDCALL CODA_SourceSetGain(CHANDLE hSource, float fGain);                                  // 0x00C35AF0
+extern "C" void FABLE_STDCALL CODA_SourceSetLevelEnvelope(CHANDLE hSource, const _CLEVELENVELOPE* pcEnvelope);   // 0x00C35B30
+extern "C" void FABLE_STDCALL CODA_SourceStop(CHANDLE hSource, __int64 rtStop);                                  // 0x00C35C30
+extern "C" void FABLE_STDCALL CODA_SourceReleaseEnvelopes(CHANDLE hSource, __int64 rtRelease);                   // 0x00C35C50
+#endif
 #ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
 extern "C" int FABLE_STDCALL CODA_SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
 #endif

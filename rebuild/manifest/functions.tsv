@@ -45871,11 +45871,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c35990	AudioObject_SetSource	_global	unknown	undefined	0		0	yes	accepted									
 00c359e0	AudioObject_Play	_global	unknown	undefined	0		0	yes	review-low									
 00c35a10	CODA_SourceQueueBuffer	_global	unknown	undefined	0		0	yes	accepted									
-00c35af0	CODA_SetSourceVolume	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c35af0.cpp
+00c35af0	CODA_SourceSetGain	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c35af0.cpp
 00c35b10	New_c35b10	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c35b10.cpp
-00c35b30	operator_new	CEngineSubPrimitiveBase	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c35b30.cpp
-00c35c30	ForwardIfStateMask217	_unattributed	__thiscall	void	1	CTCSpecialAbilities *	1	yes	accepted									
-00c35c50	DispatchNavigationUpdate_00c35c50	_global	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted									
+00c35b30	CODA_SourceSetLevelEnvelope	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c35b30.cpp
+00c35c30	CODA_SourceStop	_global	__thiscall	void	1	CTCSpecialAbilities *	1	yes	accepted									
+00c35c50	CODA_SourceReleaseEnvelopes	_global	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted									
 00c35ca0	CODA_IsSourcePlaying	_global	__thiscall	bool	1	CEngine *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CEngine_Is3DSceneRenderingEnabled_00c35ca0.cpp
 00c35cc0	CODA_GetSourcePosition	_global	__thiscall	CCharString *	1	CAIBrain *	1	yes	accepted									
 00c35d10	GetPlayBuffer	CCodaBufferQueue	__thiscall	ulong	1	CResource *	1	yes	accepted									
@@ -46347,7 +46347,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3ea60	GetCurrentSelectedEntryData	CGuiControlListBox	__thiscall	ulong	1	CGuiControlListBox *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CGuiControlListBox_GetCurrentSelectedEntryData_00c3ea60.cpp
 00c3ea80	ReturnZero_ret0_00c3ea80	_global	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_AddChildPrimitive_00c3ea80.cpp
 00c3ea90	ReturnConst_4294967288_00c3ea90	_global	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\AddChildPrimitive_AddChildPrimitive_00c3ea90.cpp
-00c3eaa0	Count	CThingStateCounter_00c3eaa0	__thiscall	bool	1	CIsThingConscious *	1	yes	accepted									
+00c3eaa0	IncPlayingVoices	CSalPlatform	__thiscall	bool	1	CIsThingConscious *	1	yes	accepted									
 00c3eb00	Uncount	CThingStateCounter_00c3eb00	__thiscall	bool	1	CIsThingConscious *	1	yes	accepted									
 00c3eb60	SetEAXProperty	CCodaSystem	__thiscall	EScriptAIPriority	1	CScriptThing *	1	yes	accepted									
 00c3eb80	GetEAXProperty	CCodaSystem	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece, chunk 901)					
@@ -46494,39 +46494,39 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c42c90	MillibelsToAmplitude_00c42c90	_global	unknown	undefined	0		0			discovered	gapscan							
 00c42d60	CIcicleData	CIcicleData	__thiscall	undefined	1	CIcicleData *	0	yes	accepted									
 00c42dd0	Create	CCodaSource	unknown	undefined	0		0	yes	accepted									
-00c42f50	SetGain	CAudioObject	unknown	undefined	0		0	yes	accepted									
-00c42fb0	SetMillibels	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
+00c42f50	SetGain	CCodaSource	unknown	undefined	0		0	yes	accepted									
+00c42fb0	SetLevel	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
 00c42fe0	Enable2DSceneRendering	CEngine	__thiscall	void	2	CEngine *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CEngine_Enable2DSceneRendering_00c42fe0.cpp
-00c43000	SetFilterParams	CAudioObject	unknown	undefined	0		0	yes	accepted									
-00c430e0	SetEightFloatParams	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
-00c431a0	SetVectorParam	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
-00c43230	SetFourFloatParams	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
+00c43000	SetLevelEnvelope	CCodaSource	unknown	undefined	0		0	yes	accepted									
+00c430e0	SetMultiFuncEnvelope	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
+00c431a0	SetPitchLFO	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
+00c43230	SetMultiFuncLFO	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
 00c432f0	QueueCallback	CCodaSource	__thiscall	void	1	CGuiWindow *	1	yes	accepted									
-00c43330	SetStateCallback	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
-00c43350	SetUnprovenPairE4	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
-00c43370	StopVoice	CAudioObject	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c43370.cpp
-00c43390	CanAcquireVoice	CAudioObject	unknown	undefined	0		0	yes	accepted									
+00c43330	SetPlayCallback	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
+00c43350	SetBufferCallback	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
+00c43370	ReleaseEnvelopes	CCodaSource	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c43370.cpp
+00c43390	CanAcquireVoice	CCodaSource	unknown	undefined	0		0	yes	accepted									
 00c43420	SetLoopPoints	CMusicManager	unknown	undefined	0		0	yes	accepted									
 00c434a0	SetVolumeParams	CMusicManager	unknown	undefined	0		0	yes	accepted									
 00c43530	CanUseHardwareVoice	CAudioObject	unknown	undefined	0		0	yes	accepted									
-00c43570	SetState	CAudioObject	unknown	undefined	0		0	yes	accepted									
+00c43570	SetPlayMode	CCodaSource	unknown	undefined	0		0	yes	accepted									
 00c436c0	Reset	CAudioObject	unknown	undefined	0		0	yes	accepted									
 00c43780	SetLoopPoints	CAudioObject	unknown	undefined	0		0	yes	accepted									
 00c437a0	SetVolumeParams	CAudioObject	unknown	undefined	0		0	yes	accepted									
 00c437c0	FlushQueue	CAudioObject	__thiscall	void	1	CDisplayManager *	1	yes	accepted									
 00c43810	ReleaseQueue	CAudioObject	__thiscall	void	1	CExclusiveAssert *	1	yes	accepted									
-00c43890	Devirtualize	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
+00c43890	SetPreMixCallback	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
 00c438f0	SetBankUpdateStatus	CBankFile	__thiscall	void	2	CBankFile *,CCharString *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBankFile_SetBankUpdateStatus_00c438f0.cpp
-00c43910	CanPlay	CAudioObject	unknown	undefined	0		0	yes	accepted									
-00c43980	Stop	CAudioObject	unknown	undefined	0		0	yes	accepted									
-00c43a10	Update	CAudioObject	unknown	undefined	0		0	yes	accepted									
+00c43910	CanPlay	CCodaSource	unknown	undefined	0		0	yes	accepted									
+00c43980	Stop	CCodaSource	unknown	undefined	0		0	yes	accepted									
+00c43a10	Process	CCodaSource	unknown	undefined	0		0	yes	accepted									
 00c43b30	AllocateVoice	CCodaSource	__thiscall	long	0		0	yes	accepted									
 00c43d30	CanUseBuffer	CAudioObject	unknown	undefined	0		0	yes	accepted									
-00c43de0	AcquireVoice	CAudioObject	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c4\0x00C43DE0_global_DrawAutoPickups_SelectAndDrawPrimitive.cpp				
+00c43de0	AllocateVoice	CCodaSource	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c4\0x00C43DE0_global_DrawAutoPickups_SelectAndDrawPrimitive.cpp				
 00c43e20	SetBuffer	CAudioObject	unknown	undefined	0		0	yes	accepted									
 00c43ec0	OnQuestItemUsed	CExclusiveAssert::CExclusiveAssert	unknown	undefined	0		0	yes	accepted									
 00c43f80	PlaySource	CAudioObject	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c4\0x00C43F80_global_Weapon_ProcessAnimFrameIfReady.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_WeaponProcessAnimFrameIfReady_00c43f80.cpp
-00c43fd0	OnVisibilityChange	CDrawAutoPickups	unknown	undefined	0		0	yes	accepted									
+00c43fd0	Play	CCodaSource	unknown	undefined	0		0	yes	accepted									
 00c44090	EAXSet	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
 00c44100	EAXGet	CCodaSource	unknown	undefined	0		0			discovered	gapscan							
 00c44170	Destructor_Extended	CExclusiveAssert::CExclusiveAssert	unknown	undefined	0		0	yes	accepted									

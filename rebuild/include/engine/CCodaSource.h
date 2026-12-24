@@ -170,6 +170,41 @@ protected:
 protected:
  int AllocateVoice(const CSalBuffer* pBuffer, unsigned int ffSystem, const struct _CVOICECAPS& HWCaps, const struct _CVOICECAPS& SWCaps, CSalVoice** ppVoice);
 #endif
+#ifdef FABLE_RETAIL_CCODASOURCE_CANPLAY
+ // Retail opt-in (rows 0x00C43390 and 0x00C43910): two members of the native fork that the SDK does not have; descriptive names. CanPlay asks whether
+ // the source has a voice or could get one for its buffer, CanAcquireVoice makes the tests of AllocateVoice 0x00C43B30 without taking a voice.
+public:
+ bool CanAcquireVoice(const CSalBuffer* pBuffer, unsigned int ffSystem, const struct _CVOICECAPS& HWCaps, const struct _CVOICECAPS& SWCaps);
+ bool CanPlay();
+#endif
+#ifdef FABLE_RETAIL_CCODASOURCE_PLAYBACK
+ // Retail opt-in (rows 0x00C42F50 to 0x00C43DE0): the setters and the play control of the source, GameCODA SDK 2.10 CodaSource.obj with the access letters of
+ // its symbols. The native fork keeps the error as a number, so AllocateVoice() returns int (SDK: CSalVoice*), as its two other forms and Play do.
+public:
+ unsigned int GetPlayMode() const { return m_ffStatus & 0x7f; }
+ unsigned int GetPlayStatus() const { return m_ffStatus & 0xffff; }
+#ifndef FABLE_RETAIL_CCODACONTEXT_PROCESS
+ void Process(CREFTIME);
+ bool IsPlaying() const { return (m_ffStatus & 0x217) != 0; }
+#endif
+#if !defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) || defined(FABLE_RETAIL_CCODACONTEXT_PROCESS)
+ const CODASOURCE& GetParams() const { return m_Params; }
+#endif
+ void SetGain(float fGain);
+ void SetLevel(int iLevel);
+ void SetLevelEnvelope(const _CLEVELENVELOPE* pLevelEnv);
+ void SetMultiFuncEnvelope(const _CMULTIFUNCENVELOPE* pMultiFuncEnv);
+ void SetPitchLFO(const _CPITCHLFO* pPitchLFO);
+ void SetMultiFuncLFO(const _CMULTIFUNCLFO* pMultiFuncLFO);
+ void SetPlayCallback(void (FABLE_STDCALL *pfnCallback)(void*, unsigned int, unsigned int), unsigned int nData);
+ void SetBufferCallback(void (FABLE_STDCALL *pfnCallback)(void*, void*, const _CBUFFERDESC*, void**), unsigned int cbMaxBufferSize);
+ void SetPreMixCallback(void (FABLE_STDCALL *pfnCallback)(void*, const _CBUFFERDESC*, int));
+ void Stop(CREFTIME rtStop);
+ void ReleaseEnvelopes(CREFTIME rtRelease);
+private:
+ void SetPlayMode(unsigned int ffPlayMode);
+ int AllocateVoice();
+#endif
 protected:
  unsigned int m_ffCaps;
  unsigned int m_ffStatus;

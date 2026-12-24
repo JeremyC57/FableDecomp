@@ -1,20 +1,16 @@
-// Behaviour test for CAudioObject::SetMillibels (0x00C42FB0): a changed level is stored, its amplitude cached
-// (stand-in converter) and dirty bit 2 raised; an unchanged level touches nothing.
-#include <cstdio>
-static int g_calls = 0;
-static float Convert(long mb) { g_calls++; return mb <= -10000 ? 0.0f : 1.0f + mb * 0.001f; }
-struct CAudioObject {
-    unsigned char pad[0x14]; unsigned long DirtyFlags; float Amplitude; long Millibels;
-    void SetMillibels(long millibels) {
-        if (Millibels != millibels) { Millibels = millibels; Amplitude = Convert(millibels); DirtyFlags |= 2; }
-    }
-};
+// CCodaSource::SetLevel on the row's own source: level and gain go together, an equal level changes nothing.
+#include <stdio.h>
+#include "../src/compiled/00/c4/CAudioObject_SetMillibels_00c42fb0.cpp"
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
 int main()
 {
-    CAudioObject o; o.DirtyFlags = 1; o.Amplitude = 7.0f; o.Millibels = 0;
-    o.SetMillibels(0);
-    if (g_calls != 0 || o.DirtyFlags != 1 || o.Amplitude != 7.0f) { std::printf("00c42fb0_TEST FAIL\n"); return 1; }
-    o.SetMillibels(-10000);
-    if (g_calls != 1 || o.DirtyFlags != 3 || o.Amplitude != 0.0f || o.Millibels != -10000) { std::printf("00c42fb0_TEST FAIL\n"); return 1; }
-    std::printf("00c42fb0_TEST PASS\n"); return 0;
+    static double memory[80]; CCodaSource* source = (CCodaSource*)memory; unsigned int& update = At<unsigned int>(memory, 0x14);
+    source->SetLevel(0); int ok = update == 0;
+    source->SetLevel(-2000); float gain = At<float>(memory, 0x18); ok &= update == 2 && At<int>(memory, 0x1c) == -2000 && gain > 0.0999f && gain < 0.1001f;
+    source->SetLevel(-10000); ok &= At<float>(memory, 0x18) == 0.0f;
+    source->SetLevel(0); ok &= At<float>(memory, 0x18) == 1.0f;
+    if (!ok) { printf("00c42fb0_TEST FAIL\n"); return 1; }
+    printf("00c42fb0_TEST PASS\n"); return 0;
 }

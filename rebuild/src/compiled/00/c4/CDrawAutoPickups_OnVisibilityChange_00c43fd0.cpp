@@ -1,80 +1,49 @@
-// CDrawAutoPickups::OnVisibilityChange(bool visible) -- advance the component's 7-bit state for a visibility change (idle 0 -> 1 once its primitive is selected, 8 -> 16), raise the change callback, then flip the Visible bit (marking the component dirty unless idle) and raise the callback again; returns the primitive selection's error, else 0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C43FD0, length 192 bytes (ret 4; called directly from 0x00C35E08).
-// Callees: CDrawAutoPickups::SelectAndDrawPrimitive 0x00C43DE0 (long, non-zero = failure; manifest label
-// "DrawAutoPickups_SelectAndDrawPrimitive"), the owner's `__stdcall` change callback at +0xDC (this, the low 16 flag bits,
-// the user data at +0xE0).
-// Layout (local model, no PDB layout for the class): flags dword +0x10 (State bits 0..6, Visible bit 8), dirty bits +0x14,
-// the selected primitive +0x50.
-// Shape: SetState compares the state through a `const unsigned long&` (keeps the 7-bit value in a 32-bit compare,
-//        `and ecx,7Fh ; cmp ecx,1`; a plain value compare is narrowed to `cl`); a two-case switch on the cached state (`test ; je case 0 ; cmp 8 ; jne`); the 7-bit State bitfield is set
-// through an inline SetState that skips an unchanged state and raises the callback: in case 8 its "unchanged" test
-// reuses the cached state (the redundant `cmp edi,10h`), after SelectAndDrawPrimitive it re-reads the flags; the stores
-// fold to `and 0FFFFFF81h / or 1` and `and 0FFFFFF90h / or 10h`. The Visible flip tests the cached state for the dirty bit.
-struct CDrawAutoPickups;
-typedef void (__stdcall *TChangeCallback)(CDrawAutoPickups* component, unsigned long flags, void* userData);
+// CCodaSource::Play(bool bLooping) -- start or resume the source and take over the loop flag; returns the error or 0
+// Leaf: ?Play@CCodaSource@@QAEH_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43FD0, 181 bytes, thiscall `ret 4`. Only caller: CODA_SourcePlay 0x00C35DD0.
+// Name: GameCODA SDK 2.10, CODAApi.lib CodaSource.obj ?Play@CCodaSource@@QAEX_N@Z (one source, descriptive_names line); the native fork returns the error of AllocateVoice.
+// Callee: AllocateVoice 0x00C43DE0.
+// Shape: the old play mode is bound to a const reference in both cases: retail compares it as a full register, and in case 8 it keeps the test against 10h.
+#define FABLE_RETAIL_CCODASOURCE_PLAYBACK
+#include "engine/CCodaSource.h"
 
-union UComponentFlags {
-    unsigned long Raw;
-    struct {
-        unsigned long State   : 7;              // bits 0..6
-        unsigned long Unused7 : 1;
-        unsigned long Visible : 1;              // bit 8
-    } Bits;
-};
-
-struct CDrawAutoPickups {
-    void*           __vftable;
-    unsigned char   _pad04[0x10 - 4];
-    UComponentFlags Flags;                      // +0x10
-    unsigned long   DirtyFlags;                 // +0x14
-    unsigned char   _pad18[0x50 - 0x18];
-    void*           SelectedPrimitive;          // +0x50
-    unsigned char   _pad54[0xdc - 0x54];
-    TChangeCallback ChangeCallback;             // +0xdc
-    void*           CallbackData;               // +0xe0
-    long SelectAndDrawPrimitive();              // 0x00C43DE0
-    long OnVisibilityChange(bool visible);
-    unsigned long GetState() const { return Flags.Raw & 0x7f; }
-    void RaiseChange()
-    {
-        TChangeCallback callback = ChangeCallback;
-        if (callback)
-            callback(this, Flags.Raw & 0xffff, CallbackData);
-    }
-    void SetState(unsigned long newState)
-    {
-        const unsigned long& state = GetState();
-        if (state != newState) {
-            Flags.Bits.State = newState;
-            RaiseChange();
-        }
-    }
-};
-
-long CDrawAutoPickups::OnVisibilityChange(bool visible)
+int CCodaSource::Play(bool bLooping)
 {
-    unsigned long state = GetState();
-    switch (state) {
-    case 0:
-        if (SelectedPrimitive == 0) {
-            long error = SelectAndDrawPrimitive();
+    unsigned int ffPlayMode = GetPlayMode();
+    switch (ffPlayMode) {
+    case 0: {
+        if (m_pVoice == 0) {
+            int error = AllocateVoice();
             if (error)
                 return error;
         }
-        SetState(1);
-        break;
-    case 8:
-        SetState(16);
+        const unsigned int& ffOld = GetPlayMode();
+        if (ffOld != 1) {
+            m_ffStatus = (m_ffStatus & ~0x7fu) | 1;
+            if (m_pfnPlayCallback)
+                m_pfnPlayCallback(this, GetPlayStatus(), m_PlayCallbackData);
+        }
         break;
     }
-    if (visible != (bool)Flags.Bits.Visible) {
-        if (visible)
-            Flags.Raw |= 0x100;
+    case 8: {
+        const unsigned int& ffOld = GetPlayMode();
+        if (ffOld != 0x10) {
+            m_ffStatus = (m_ffStatus & ~0x7fu) | 0x10;
+            if (m_pfnPlayCallback)
+                m_pfnPlayCallback(this, GetPlayStatus(), m_PlayCallbackData);
+        }
+        break;
+    }
+    }
+    if (bLooping != (bool)(m_ffStatus & 0x100)) {
+        if (bLooping)
+            m_ffStatus |= 0x100;
         else
-            Flags.Raw &= ~0x100UL;
-        if (state != 0)
-            DirtyFlags |= 1;
-        RaiseChange();
+            m_ffStatus &= ~0x100u;
+        if (ffPlayMode != 0)
+            m_Params.ffUpdate |= 1;
+        if (m_pfnPlayCallback)
+            m_pfnPlayCallback(this, GetPlayStatus(), m_PlayCallbackData);
     }
     return 0;
 }

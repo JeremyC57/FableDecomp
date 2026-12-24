@@ -1,0 +1,28 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13773 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 78 landed candidate objects
+orphan check: 4 names no text rule can read, candidates from the symbol cache only: _CODA_SetSourceEnvelope@8 _CODA_SetSourceVolume@8 _New_c35af0@8 _StopSource_00c49650@12
+orphan check: preprocessor cache 46 hits, 40 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 78 hits (8 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Count@CThingStateCounter_00c3eaa0@@QAEXPAUCThing_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Count@CVoiceManager@@QAEXPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DispatchNavigationUpdate_00c35c50@@YGXPAUCNavigation_00c35c50@@PAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardIfStateMask217@@YGXPAUCStateObject@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Handle@CStateObject@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_00c43000@C@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyTarget@@YGXPAUCMailboxTarget@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnVisibilityChange@CDrawAutoPickups@@QAEJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessQueue_00c35c50@@YGXPAXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CVoiceManager@@QAEXPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SelectAndDrawPrimitive@CDrawAutoPickups@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetGain@CAudioObject@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetState@CAudioObject@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAudioObject@@QAEX_J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateBusy@CNavigation_00c35c50@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateIdle@CNavigation_00c35c50@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SetSourceEnvelope@8: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SetSourceVolume@8: 0 landed objects define or reference it, 0 not cleared
+  _New_c35af0@8: 0 landed objects define or reference it, 0 not cleared
+  _StopSource_00c49650@12: 0 landed objects define or reference it, 0 not cleared

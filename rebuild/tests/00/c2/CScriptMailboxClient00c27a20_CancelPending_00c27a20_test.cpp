@@ -1,29 +1,27 @@
+// Behaviour of CCodaPlayback::Finish (0x00C27A20): the row's own source stops the source at time 0 under the sound lock and clears the looping flag.
 #include <cstdio>
-// Behaviour test for CScriptMailboxClient_00c27a20::CancelPending (0x00C27A20): same logic over a copy of the model.
-static int g_depth = 0, g_maxDepthAtNotify = -1, g_notifies = 0;
-static long g_a = -1, g_b = -1;
-struct CGlobalLockTarget { int id; };
-static CGlobalLockTarget g_lock_0143bafc;
-struct CScopedLock {
-    CGlobalLockTarget* m_pTarget; long m_state;
-    CScopedLock(CGlobalLockTarget* target) : m_pTarget(target), m_state(0) { ++g_depth; }
-    ~CScopedLock() { --g_depth; }
-};
-struct CMailboxTarget { unsigned long flags; };
-static void NotifyTarget(CMailboxTarget* target, long a, long b)
-{
-    if (target->flags & 0x217) { ++g_notifies; g_a = a; g_b = b; g_maxDepthAtNotify = g_depth; }
-}
-struct CScriptMailboxClient_00c27a20 {
-    CMailboxTarget* m_pTarget; bool m_pending;
-    void CancelPending() { CScopedLock lock(&g_lock_0143bafc); NotifyTarget(m_pTarget, 0, 0); m_pending = false; }
-};
+#include <cstdlib>
+#define private public
+#define protected public
+#include "../src/compiled/00/c2/CScriptMailboxClient00c27a20_CancelPending_00c27a20.cpp"
+#undef private
+#undef protected
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+PKCCriticalSection::PKCCriticalSection() { }
+PKCCriticalSection::~PKCCriticalSection() { }
+static int g_held = 0, g_locks = 0, g_lockedCalls = 0; static PKCCriticalSection* g_section = 0;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) : m_pSection(section), m_tick(0) { ++g_held; ++g_locks; g_section = section; }
+PKCProtectionInstance::~PKCProtectionInstance() { --g_held; }
+PKCCriticalSection g_soundLock;
+static void* g_source = 0; static __int64 g_time = 1; static int g_calls = 0;
+extern "C" void __stdcall CODA_SourceStop(CHANDLE source, __int64 time) { ++g_calls; g_source = source; g_time = time; g_lockedCalls += g_held; }
 int main()
 {
-    CMailboxTarget t; t.flags = 0x200;
-    CScriptMailboxClient_00c27a20 c; c.m_pTarget = &t; c.m_pending = true;
-    c.CancelPending();
-    if (c.m_pending || g_notifies != 1 || g_a != 0 || g_b != 0 || g_maxDepthAtNotify != 1 || g_depth != 0) { std::printf("00c27a20_TEST FAIL\n"); return 1; }
-    std::printf("00c27a20_TEST PASS\n");
-    return 0;
+    CCodaPlayback* playback = (CCodaPlayback*)std::calloc(1, sizeof(CCodaPlayback)); int source;
+    playback->m_pSource = &source; playback->m_loopsLeft = 9; playback->m_bLooping = true;
+    playback->CCodaPlayback::Finish();
+    int ok = g_calls == 1 && g_source == &source && g_time == 0 && playback->m_loopsLeft == 9 && !playback->m_bLooping && g_lockedCalls == 1 && g_locks == 1 && g_held == 0
+        && g_section == &g_soundLock;
+    std::printf(ok ? "00c27a20_TEST PASS\n" : "00c27a20_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

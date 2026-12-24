@@ -6,7 +6,7 @@
 //   CAIBrain::GetCurrentStateGroupDebugText, propagated); descriptive (no PDB covers the libpk / GameCODA code). Its three
 //   callers are the landed CCodaPlayback rows (0x00C276DD in Update 0x00C276B0, 0x00C277CE in LogStatus 0x00C27760,
 //   0x00C278D9), which declare it `unsigned long __stdcall CODA_GetSourcePosition(CODASource* source)` and pass the same
-//   +0x0C source pointer they hand CODA_SetSourceVolume 0x00C35AF0 (FINDINGS chunk 435, agent435 NOTES); like that
+//   +0x0C source pointer they hand CODA_SourceSetGain 0x00C35AF0 (FINDINGS chunk 435, agent435 NOTES); like that
 //   sibling it is part of the `extern "C"` CODA API (the callers' /EHsc lock scopes carry no EH state for it). The
 //   source is typed CAudioObject as in the sibling wrapper.
 // The argument is read from [esp+4] with ecx untouched and the frame is cleaned with `ret 4`, so this is a __stdcall

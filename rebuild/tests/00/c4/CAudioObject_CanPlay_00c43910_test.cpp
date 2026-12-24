@@ -1,56 +1,21 @@
-// Behaviour test for 00c43910: CAudioObject::CanPlay -- true with a voice, else ask CanAcquireVoice for the current or queued buffer
-#include <cstdio>
-
-struct CSoundBuffer { int id; };
-struct SVoiceCaps { unsigned int m_id, m_available, m_objectCaps, m_formatCaps, m_words[2]; };
-static SVoiceCaps g_voiceCaps[4];
-static unsigned int g_audioFlags = 0x18;
-static CSoundBuffer* g_seenBuffer;
-static unsigned int g_seenFlags;
-static const SVoiceCaps* g_seenHardware;
-static const SVoiceCaps* g_seenSoftware;
-
-struct CircularQueue {
-    CSoundBuffer** m_items; unsigned int m_capacity, m_tail;
-    CSoundBuffer* Peek() const { if (m_capacity == 0) return 0; return m_items[m_tail]; }
-};
-struct CAudioObject {
-    bool m_3d;
-    void* m_pVoice;
-    CircularQueue m_queue;
-    CSoundBuffer* m_pCurrentBuffer;
-    bool Is3D() const { return m_3d; }
-    bool CanAcquireVoice(CSoundBuffer* buffer, unsigned int flags, const SVoiceCaps* hardware, const SVoiceCaps* software)
-    {
-        g_seenBuffer = buffer; g_seenFlags = flags; g_seenHardware = hardware; g_seenSoftware = software;
-        return buffer != 0;
-    }
-    bool CanPlay()
-    {
-        if (m_pVoice)
-            return true;
-        CSoundBuffer* buffer = m_pCurrentBuffer;
-        if (!buffer)
-            buffer = m_queue.m_capacity != 0 ? m_queue.Peek() : 0;
-        return CanAcquireVoice(buffer, g_audioFlags, Is3D() ? &g_voiceCaps[1] : &g_voiceCaps[0],
-                               Is3D() ? &g_voiceCaps[3] : &g_voiceCaps[2]);
-    }
-};
-
+// CCodaSource::CanPlay on the row's own source: true with a voice, else the question goes on for the buffer or the queue's buffer with the 2D or 3D records.
+#include <stdio.h>
+#include "../src/compiled/00/c4/CAudioObject_CanPlay_00c43910.cpp"
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+_CCAPS g_SalCaps;
+static const CSalBuffer* g_buffer; static const _CVOICECAPS *g_hardware, *g_software; static unsigned int g_system; static int g_asked; static bool g_3D;
+bool CCodaSource::CanAcquireVoice(const CSalBuffer* buffer, unsigned int system, const _CVOICECAPS& hardware, const _CVOICECAPS& software)
+{ ++g_asked; g_buffer = buffer; g_system = system; g_hardware = &hardware; g_software = &software; return buffer != 0; }
+struct Slots { virtual int Slot0() { return 0; } virtual int Slot1() { return g_3D; } };        // slot 1: Is3D
 int main()
 {
-    CSoundBuffer a = { 1 }, b = { 2 };
-    CSoundBuffer* items[2] = { &a, &b };
-    CAudioObject o; o.m_3d = false; o.m_pVoice = 0; o.m_queue.m_items = items; o.m_queue.m_capacity = 0; o.m_queue.m_tail = 1; o.m_pCurrentBuffer = 0;
-    int ok = 1;
-    ok &= o.CanPlay() == false && g_seenBuffer == 0 && g_seenHardware == &g_voiceCaps[0] && g_seenSoftware == &g_voiceCaps[2] && g_seenFlags == 0x18;
-    o.m_queue.m_capacity = 2; o.m_3d = true;
-    ok &= o.CanPlay() == true && g_seenBuffer == &b && g_seenHardware == &g_voiceCaps[1] && g_seenSoftware == &g_voiceCaps[3];
-    o.m_pCurrentBuffer = &a;
-    ok &= o.CanPlay() == true && g_seenBuffer == &a;
-    g_seenBuffer = 0; o.m_pVoice = &o;
-    ok &= o.CanPlay() == true && g_seenBuffer == 0;
-    if (!ok) { std::printf("00c43910_TEST FAIL\n"); return 1; }
-    std::printf("00c43910_TEST PASS\n");
-    return 0;
+    static double memory[80]; static Slots slots; CCodaSource* source = (CCodaSource*)memory; static int a, b; void* queue[2]; queue[0] = &a; queue[1] = &b;
+    At<void*>(memory, 0) = At<void*>(&slots, 0); g_SalCaps.ffSystem = 0x18;
+    int ok = !source->CanPlay() && g_buffer == 0 && g_hardware == &g_SalCaps.HW2DVoice && g_software == &g_SalCaps.SW2DVoice && g_system == 0x18;
+    At<void**>(memory, 0x54) = queue; At<unsigned int>(memory, 0x5c) = 2; At<unsigned int>(memory, 0x64) = 1; g_3D = true;      // the queue: entries, count, play index
+    ok &= source->CanPlay() && (void*)g_buffer == &b && g_hardware == &g_SalCaps.HW3DVoice && g_software == &g_SalCaps.SW3DVoice;
+    At<void*>(memory, 0x78) = &a; ok &= source->CanPlay() && (void*)g_buffer == &a && g_asked == 3;
+    At<void*>(memory, 0x50) = &a; ok &= source->CanPlay() && g_asked == 3;
+    if (!ok) { printf("00c43910_TEST FAIL\n"); return 1; }
+    printf("00c43910_TEST PASS\n"); return 0;
 }

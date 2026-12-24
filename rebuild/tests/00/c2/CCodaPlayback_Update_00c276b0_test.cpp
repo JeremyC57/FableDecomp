@@ -1,81 +1,41 @@
-// behaviour test for 0x00C276B0 CCodaPlayback::Update: started flag, loop-pass counting, stop after the last pass
+// Behaviour of CCodaPlayback::Update (0x00C276B0) on the row's own source: the started flag, the count of the passes, and the last pass that plays without looping.
 #include <cstdio>
-
-static int g_locks = 0, g_unlocks = 0, g_depth = 0, g_lockedCalls = 0;
-struct CScopedLock {
-    void* m_pSection; unsigned long m_tick;
-    CScopedLock(void* section) : m_pSection(section), m_tick(0) { ++g_locks; ++g_depth; }
-    ~CScopedLock() { ++g_unlocks; --g_depth; }
-};
-unsigned char g_soundLock[0x18];
-
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector SwapYZ() const { C3DVector v(X, Z, Y); return v; }
-};
-
-struct CODASource { float volume; C3DVector position; unsigned long playPosition; int stops; };
-void CODA_SetSourceVolume(CODASource* s, float v) { if (g_depth) ++g_lockedCalls; s->volume = v; }
-void CODA_SetSourcePosition(CODASource* s, const C3DVector* p) { if (g_depth) ++g_lockedCalls; s->position = *p; }
-unsigned long CODA_GetSourcePosition(CODASource* s) { if (g_depth) ++g_lockedCalls; return s->playPosition; }
-long CODA_StopSource(CODASource* s, bool) { if (g_depth) ++g_lockedCalls; ++s->stops; return 1; }
-
-struct CPanel { float m_masterVolume; };
-
-struct CCodaPlayback {
-    CODASource*   m_pSource;
-    int           m_loopsLeft;
-    unsigned int  m_loopPoint;
-    int           m_bArmed;
-    bool          m_bLooping, m_b3D, m_bStarted;
-    void Update();
-};
-
-void CCodaPlayback::Update()
-{
-    CScopedLock lock(g_soundLock);
-    unsigned long position = CODA_GetSourcePosition(m_pSource);
-    if (position)
-        m_bStarted = true;
-    if (!m_bLooping)
-        return;
-    if (m_bArmed) {
-        if (position > m_loopPoint) {
-            if (m_loopsLeft != 0) {
-                if (m_loopsLeft > 0)
-                    --m_loopsLeft;
-            } else
-                CODA_StopSource(m_pSource, false);
-            m_bArmed = 0;
-        }
-    } else if (position < m_loopPoint)
-        m_bArmed = 1;
-}
-
+#include <cstdlib>
+#define private public
+#define protected public
+#include "../src/compiled/00/c2/CCodaPlayback_Update_00c276b0.cpp"
+#undef private
+#undef protected
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+PKCCriticalSection::PKCCriticalSection() { }
+PKCCriticalSection::~PKCCriticalSection() { }
+static int g_held = 0, g_locks = 0, g_lockedCalls = 0; static PKCCriticalSection* g_section = 0;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) : m_pSection(section), m_tick(0) { ++g_held; ++g_locks; g_section = section; }
+PKCProtectionInstance::~PKCProtectionInstance() { --g_held; }
+PKCCriticalSection g_soundLock;
+static void* g_source = 0; static unsigned long g_position = 0; static int g_plays = 0; static long g_looping = 9;
+extern "C" unsigned long __stdcall CODA_GetSourcePosition(CHANDLE source) { g_source = source; g_lockedCalls += g_held; return g_position; }
+extern "C" long __stdcall CODA_SourcePlay(CHANDLE source, long looping) { g_source = source; g_lockedCalls += g_held; g_looping = looping; ++g_plays; return 0; }
 int main()
 {
-    CODASource s; s.playPosition = 0; s.stops = 0;
-    CCodaPlayback p; p.m_pSource = &s; p.m_loopsLeft = 1; p.m_loopPoint = 100; p.m_bArmed = 0;
-    p.m_bLooping = true; p.m_bStarted = false;
-    p.Update();                                    // position 0: not started, arms (0 < 100)
-    bool ok = !p.m_bStarted && p.m_bArmed == 1;
-    s.playPosition = 50; p.Update();               // still below the loop point
-    ok = ok && p.m_bStarted && p.m_bArmed == 1 && p.m_loopsLeft == 1;
-    s.playPosition = 150; p.Update();              // first pass done: count down, disarm
-    ok = ok && p.m_bArmed == 0 && p.m_loopsLeft == 0 && s.stops == 0;
-    s.playPosition = 160; p.Update();              // disarmed and above: nothing
-    ok = ok && p.m_bArmed == 0 && s.stops == 0;
-    s.playPosition = 10; p.Update();               // wrapped: re-arm
-    ok = ok && p.m_bArmed == 1;
-    s.playPosition = 120; p.Update();              // last pass done: stop
-    ok = ok && s.stops == 1 && p.m_bArmed == 0 && p.m_loopsLeft == 0;
-    p.m_loopsLeft = -1; p.m_bArmed = 1; s.playPosition = 130; p.Update();   // forever: no count, no stop
-    ok = ok && p.m_loopsLeft == -1 && p.m_bArmed == 0 && s.stops == 1;
-    p.m_bLooping = false; p.m_bArmed = 0; s.playPosition = 5; p.Update();   // not looping: never arms
-    ok = ok && p.m_bArmed == 0 && g_locks == 8 && g_unlocks == 8;
-    if (!ok) { std::printf("00c276b0_TEST FAIL\n"); return 1; }
-    std::printf("00c276b0_TEST PASS\n");
-    return 0;
+    CCodaPlayback* p = (CCodaPlayback*)std::calloc(1, sizeof(CCodaPlayback)); int source;
+    p->m_pSource = &source; p->m_loopsLeft = 1; p->m_loopPoint = 100; p->m_bLooping = true;
+    p->Update();                                       // position 0: not started, arms (0 < 100)
+    int ok = !p->m_bStarted && p->m_bArmed == 1 && g_source == &source;
+    g_position = 50; p->Update();                      // still below the loop point
+    ok = ok && p->m_bStarted && p->m_bArmed == 1 && p->m_loopsLeft == 1;
+    g_position = 150; p->Update();                     // first pass done: count down, disarm
+    ok = ok && p->m_bArmed == 0 && p->m_loopsLeft == 0 && g_plays == 0;
+    g_position = 160; p->Update();                     // disarmed and above: nothing
+    ok = ok && p->m_bArmed == 0 && g_plays == 0;
+    g_position = 10; p->Update();                      // wrapped: arms again
+    ok = ok && p->m_bArmed == 1;
+    g_position = 120; p->Update();                     // last pass done: play on without looping
+    ok = ok && g_plays == 1 && g_looping == 0 && p->m_bArmed == 0 && p->m_loopsLeft == 0;
+    p->m_loopsLeft = -1; p->m_bArmed = 1; g_position = 130; p->Update();   // forever: no count, no call
+    ok = ok && p->m_loopsLeft == -1 && p->m_bArmed == 0 && g_plays == 1;
+    p->m_bLooping = false; p->m_bArmed = 0; g_position = 5; p->Update();   // not looping: never arms
+    ok = ok && p->m_bArmed == 0 && g_locks == 8 && g_held == 0 && g_lockedCalls == 9 && g_section == &g_soundLock;
+    std::printf(ok ? "00c276b0_TEST PASS\n" : "00c276b0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

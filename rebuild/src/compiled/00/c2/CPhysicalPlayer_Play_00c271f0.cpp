@@ -13,20 +13,13 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "engine/C3DVector.h"
 #define FABLE_RETAIL_CODA_API
+#define FABLE_RETAIL_CODA_SOURCE_API
 #include "engine/CodaPositionApi.h"
 
 extern PKCCriticalSection g_soundLock;             // 0x0143BAFC the audio library's module lock
 
 struct CODASource;                              // opaque CODA source object
 struct CODASample;                              // opaque CODA sample object
-struct SCodaEnvelope {                          // 24-byte fade description handed to CODA (frame +0x30)
-    float m_startVolume;
-    float m_fadeInTime;
-    float m_holdA;
-    float m_holdB;
-    float m_endVolume;
-    float m_fadeOutTime;
-};
 struct SCodaSampleDesc {                        // 28-byte sample description (frame +0x48)
     long m_type;                                // 1 PCM, 8 ADPCM
     long m_channels;
@@ -38,11 +31,9 @@ struct SCodaSampleDesc {                        // 28-byte sample description (f
 };
 typedef float (__stdcall* CODARangeCallback)(long, long, long, long);
 extern "C" {                                    // the CODA C API (__stdcall; nothrow under /EHsc)
-void __stdcall CODA_SetSourceEnvelope(CODASource* source, const SCodaEnvelope* envelope);   // 0x00C35B30
 CODASample* __stdcall CODA_BufferCreate(const SCodaSampleDesc* desc);                // 0x00C36080 (landed self row _CODA_BufferCreate@4)
 void __stdcall CODA_SetSourceRangeCallback(CODASource* source, CODARangeCallback callback, long user);   // 0x00C33F20
 void __stdcall CODA_SetSourcePropertyFCUnlessAccepted(CODASource* source, float value);  // 0x00C35F20
-void __stdcall CODA_SetSourceVolume(CODASource* source, float volume);              // 0x00C35AF0
 void __stdcall CODA_SetSourcePitch(CODASource* source, float pitch);                // 0x00C35B10
 void __stdcall CODA_SourceSetPlayCursor(CODASource* source, unsigned long cursor);  // 0x00C35E30
 long __stdcall CODA_SourcePlay(CODASource* source, long looping);                   // 0x00C35DD0
@@ -135,17 +126,17 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
     unsigned long aligned = offset - offset % buffer->m_format.GetBlockAlign();
     if (offset != aligned)
         offset = aligned;
-    SCodaEnvelope envelope;
+    _CLEVELENVELOPE envelope;                   // the fade description (frame +0x30)
     if (offset)
-        envelope.m_fadeInTime = manager->m_fadeInTime * 0.001f;
+        envelope.fAttack = manager->m_fadeInTime * 0.001f;
     else
-        envelope.m_fadeInTime = 0.0f;
-    envelope.m_fadeOutTime = manager->m_fadeOutTime * 0.001f;
-    envelope.m_holdB = 0.0f;
-    envelope.m_startVolume = 0.0f;
-    envelope.m_holdA = 0.0f;
-    envelope.m_endVolume = 1.0f;
-    CODA_SetSourceEnvelope(m_pSource, &envelope);
+        envelope.fAttack = 0.0f;
+    envelope.fRelease = manager->m_fadeOutTime * 0.001f;
+    envelope.fDecay = 0.0f;
+    envelope.fDelay = 0.0f;
+    envelope.fHold = 0.0f;
+    envelope.fSustain = 1.0f;
+    CODA_SourceSetLevelEnvelope(m_pSource, &envelope);
     SCodaSampleDesc sample;
     switch (buffer->m_format.m_formatTag) {
     case 0: sample.m_type = 1; break;
@@ -195,7 +186,7 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
             CODA_SetSourcePropertyFCUnlessAccepted(m_pSource, desc->m_distance);
         }
         UpdateManagerTime(manager);
-        CODA_SetSourceVolume(m_pSource, 0.0f);
+        CODA_SourceSetGain(m_pSource, 0.0f);
         CODA_SetSourcePitch(m_pSource, pitch);
         CODA_SourceSetBuffer(m_pSource, m_pSample);
         CODA_SourceSetPlayCursor(m_pSource, offset);
@@ -203,6 +194,6 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
         CODA_SourcePlay(m_pSource, IsLooping());
         if (!m_b3D)
             gain *= manager->m_masterVolume;
-        CODA_SetSourceVolume(m_pSource, gain);
+        CODA_SourceSetGain(m_pSource, gain);
     }
 }

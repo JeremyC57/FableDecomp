@@ -5,12 +5,13 @@
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
 #include "libpk/CCodaFrameStreamer.h"
 #include "libpk/PKCProtectionInstance.h"
+#define FABLE_RETAIL_CODA_SOURCE_API
+#include "engine/CodaPositionApi.h"
 
 extern PKCCriticalSection g_soundLock;                                         // 0x0143BAFC
-extern "C" void __stdcall CODA_SetSourceVolume(void* source, float volume);   // 0x00C35AF0
 
 void CCodaFrameStreamer::SetSourceVolume(float volume)
 {
     PKCProtectionInstance lock(&g_soundLock);
-    CODA_SetSourceVolume(m_pSource, volume);
+    CODA_SourceSetGain(m_pSource, volume);
 }

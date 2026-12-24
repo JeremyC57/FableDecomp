@@ -1,0 +1,3 @@
+# leaf ?SetGain@CAudioObject@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+EQ	EQ	00c40f50	c	pickany	64	64	n	n	?AmplitudeToMillibels@@YAJM@Z

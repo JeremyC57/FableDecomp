@@ -32,7 +32,7 @@ PKCCriticalSection g_soundLock;
 static int g_lockedCalls = 0;
 static long g_playing = 0; static int g_stops = 0, g_releases = 0, g_destroys = 0; static void* g_source = 0;
 extern "C" long __stdcall CODA_IsSourcePlaying(void* source) { g_source = source; g_lockedCalls += g_held; return g_playing; }
-extern "C" void __stdcall StopSource_00c49650(void* source, long a, long b) { if (source == g_source && a == 0 && b == 0) ++g_stops; g_lockedCalls += g_held; }
+extern "C" void __stdcall CODA_SourceStop(CHANDLE source, __int64 time) { if (source == g_source && time == 0) ++g_stops; g_lockedCalls += g_held; }
 extern "C" void __stdcall ReleaseSource_00c49650(void* source) { if (source == g_source) ++g_releases; g_lockedCalls += g_held; }
 extern "C" void __stdcall CODA_SourceRelease(CHANDLE source) { if (source == g_source) ++g_destroys; g_lockedCalls += g_held; }
 static CCodaFrame* g_frames[4]; static int g_received = 0, g_framesGone = 0, g_ringGone = 0, g_queueGone = 0;

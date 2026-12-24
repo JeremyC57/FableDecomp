@@ -1,0 +1,15 @@
+012133c0.obj : error LNK2005: "public: void __thiscall CPhysicalPlayer::Play(struct CSoundEventManager *,struct SPlayDesc *,struct CSoundEvent *,struct SEventLevel *,float,float)" (?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z) already defined in 00c271f0.obj
+01215b9a.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215ba2.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bad.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bb8.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bc3.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bcb.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bdd.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer::CCodaFrameStreamer(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215be5.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer::CCodaFrameStreamer(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215bf0.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer::CCodaFrameStreamer(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215bfb.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer::CCodaFrameStreamer(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215c06.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer::CCodaFrameStreamer(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215c0e.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer::CCodaFrameStreamer(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215c19.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer::CCodaFrameStreamer(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer@@QAE@KJKKM@Z) already defined in 00c49820.obj
+012133e4.obj : error LNK2005: "public: void __thiscall CCodaPlayback::Update(void)" (?Update@CCodaPlayback@@QAEXXZ) already defined in 00c276b0.obj

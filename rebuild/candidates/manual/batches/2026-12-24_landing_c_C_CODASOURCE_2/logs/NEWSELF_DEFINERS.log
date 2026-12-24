@@ -1,0 +1,30 @@
+orphan check: 25 symbols to census (--symbols)
+orphan check: 24506 landed candidate objects
+orphan check: 5 names no text rule can read, candidates from the symbol cache only: _CODA_GetSourcePosition@4 _CODA_SourceReleaseEnvelopes@12 _CODA_SourceSetGain@8 _CODA_SourceSetLevelEnvelope@8 _CODA_SourceStop@12
+orphan check: preprocessor cache 25196 hits, 226 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24488 hits (916 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ?AllocateVoice@CCodaSource@@AAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CanAcquireVoice@CCodaSource@@QAE_NPBVCSalBuffer@@IABU_CVOICECAPS@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanPlay@CCodaSource@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Play@CCodaSource@@QAEH_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Process@CCodaSource@@QAEX_J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReleaseEnvelopes@CCodaSource@@QAEX_J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetBufferCallback@CCodaSource@@QAEXP6GXPAX0PBU_CBUFFERDESC@@PAPAX@ZI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGain@CCodaSource@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLevel@CCodaSource@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPlayCallback@CCodaSource@@QAEXP6GXPAXII@ZI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPlayMode@CCodaSource@@AAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Stop@CCodaSource@@QAEX_J@Z: 0 landed objects define or reference it, 0 not cleared
+  _CODA_GetSourcePosition@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SourceReleaseEnvelopes@12: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SourceSetGain@8: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SourceSetLevelEnvelope@8: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SourceStop@12: 0 landed objects define or reference it, 0 not cleared

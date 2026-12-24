@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/c3/CThingStateCounter00c3eaa0_Count_00c3eaa0_test.cpp: new local class Voice (no shared header)
+NOTE	rebuild/tests/00/c4/CAudioObject_StopVoice_00c43370_test.cpp: new local class Voice (no shared header)
+NOTE	rebuild/tests/00/c4/CAudioObject_CanPlay_00c43910_test.cpp: new local class Slots (no shared header)
+NOTE	rebuild/tests/00/c4/CAudioObject_Stop_00c43980_test.cpp: new local class Voice (no shared header)
+NOTE	rebuild/tests/00/c4/CAudioObject_AcquireVoice_00c43de0_test.cpp: new local class Slots (no shared header)

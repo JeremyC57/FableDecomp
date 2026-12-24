@@ -6,6 +6,7 @@
 // Class: CCodaFrameStreamer of libpk/CCodaFrameStreamer.h, table 0x012B8138; its trace strings name .\CCodaFrameStreamer.cpp. Member names are descriptive.
 // The mailbox's own destructor is expanded in place, as retail does.
 #define FABLE_RETAIL_CODA_API
+#define FABLE_RETAIL_CODA_SOURCE_API
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_ONFRAMEDONE
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_DESTRUCTOR
@@ -20,7 +21,6 @@
 void __cdecl operator delete(void* block);
 extern PKCCriticalSection g_soundLock;                                      // 0x0143BAFC
 extern "C" long __stdcall CODA_IsSourcePlaying(void* source);               // 0x00C35CA0 (non-throwing)
-extern "C" void __stdcall StopSource_00c49650(void* source, long a, long b);   // 0x00C35C30
 extern "C" void __stdcall ReleaseSource_00c49650(void* source);             // 0x00C35D50
 
 CCodaFrameStreamer::~CCodaFrameStreamer()
@@ -28,7 +28,7 @@ CCodaFrameStreamer::~CCodaFrameStreamer()
     {
         PKCProtectionInstance lock(&g_soundLock);
         if (CODA_IsSourcePlaying(m_pSource))
-            StopSource_00c49650(m_pSource, 0, 0);
+            CODA_SourceStop(m_pSource, 0);
         ReleaseSource_00c49650(m_pSource);
         CODA_SourceRelease(m_pSource);
         m_pSource = 0;

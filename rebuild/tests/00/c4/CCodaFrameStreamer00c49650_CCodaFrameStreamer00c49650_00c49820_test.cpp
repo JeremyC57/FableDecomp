@@ -34,7 +34,7 @@ template<class T> PKCMailbox<T>::PKCMailbox(PKCQueue<T>* queue, long capacity) :
 static int g_order = 0;                                 // the CODA calls in order
 static CCodaFrameStreamer* g_context = 0; static FrameDoneCallback g_callback = 0; static unsigned long g_played = 0; static float g_volume = 0.0f;
 extern "C" CHANDLE __stdcall CODA_2DSourceCreate(unsigned int flags) { g_lockedCalls += g_held; g_order = g_order * 10 + (flags == 0x10003 ? 1 : 9); return &g_order; }
-extern "C" void __stdcall CODA_SetSourceVolume(void* source, float volume) { g_lockedCalls += g_held; g_order = g_order * 10 + (source == &g_order ? 2 : 9); g_volume = volume; }
+extern "C" void __stdcall CODA_SourceSetGain(CHANDLE source, float volume) { g_lockedCalls += g_held; g_order = g_order * 10 + (source == &g_order ? 2 : 9); g_volume = volume; }
 extern "C" int __stdcall AudioObject_Play(void* source, unsigned long frames, FrameDoneCallback callback, CCodaFrameStreamer* context) { g_lockedCalls += g_held; g_order = g_order * 10 + (source == &g_order ? 3 : 9); g_played = frames; g_callback = callback; g_context = context; return 0; }
 extern "C" long __stdcall CODA_SourcePlay(void* source, long looping) { g_lockedCalls += g_held; g_order = g_order * 10 + (source == &g_order && looping == 1 ? 4 : 9); return 0; }
 static int g_madeFrames = 0; static CCodaFrame* g_sent[8]; static int g_sends = 0; static void* g_box = 0;

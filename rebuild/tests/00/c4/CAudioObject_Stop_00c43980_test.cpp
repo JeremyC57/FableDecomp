@@ -1,64 +1,37 @@
-// Behaviour test for 00c43980: CAudioObject::Stop -- stop the voice; ready -> idle, stopped stays, else uncount and state 8
-#include <cstdio>
-
-static int g_uncounted = 0, g_setStates = 0, g_callbacks = 0;
-static unsigned int g_lastFlags = 0;
-struct CVoice {
-    bool m_result; unsigned int m_a, m_b;
-    bool Stop(unsigned int a, unsigned int b) { m_a = a; m_b = b; return m_result; }
+// CCodaSource::Stop on the row's own source: the voice is asked first, then the state changes.
+#include <stdio.h>
+#include "../src/compiled/00/c4/CAudioObject_Stop_00c43980.cpp"
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
+CCodaContext CODA; static int g_dec, g_inc, g_release;
+void CSalPlatform::DecPlayingVoices(const CSalVoice*) { ++g_dec; }
+void CSalContext::ReleaseVoice(CSalVoice*) { ++g_release; }
+static int g_calls; static unsigned int g_mode;
+static void __stdcall Heard(void*, unsigned int mode, unsigned int data) { if (data == 77) { ++g_calls; g_mode = mode; } }
+void CCodaSource::SetPlayCallback(void (__stdcall *pfn)(void*, unsigned int, unsigned int), unsigned int nData) { m_pfnPlayCallback = pfn; m_PlayCallbackData = nData; }
+static int g_slot; static __int64 g_time; static unsigned int g_result;
+struct Voice {
+    virtual void s00() { } virtual void s01() { } virtual void s02() { } virtual void s03() { } virtual void s04() { } virtual void s05() { } virtual void s06() { }
+    virtual unsigned int s07(void*) { g_slot = 7; return g_result; }
+    virtual unsigned int s08(void*, __int64 t) { g_slot = 8; g_time = t; return g_result; }
+    virtual unsigned int s09(void*, __int64 t) { g_slot = 9; g_time = t; return g_result; }
+    virtual unsigned int s10(__int64 t) { g_slot = 10; g_time = t; return g_result; }
+    virtual bool s11(__int64 t) { g_slot = 11; g_time = t; return g_result != 0; }
+    virtual void s12(__int64 t) { g_slot = 12; g_time = t; }
 };
-struct CVoiceManager { void Uncount(CVoice*) { ++g_uncounted; } };
-static CVoiceManager g_manager;
-static CVoiceManager* g_pVoiceManager = &g_manager;
-struct CAudioObject;
-static void Callback(CAudioObject*, unsigned int flags, void*) { ++g_callbacks; g_lastFlags = flags; }
-
-struct CAudioObject {
-    unsigned int m_flags;
-    CVoice* m_pVoice;
-    void (*m_stateCallback)(CAudioObject*, unsigned int, void*);
-    void* m_stateCallbackData;
-    unsigned int GetState() const { return m_flags & 0x7f; }
-    bool IsVirtual() const { return (m_flags >> 9) & 1; }
-    void RaiseStateChange() { if (m_stateCallback) m_stateCallback(this, m_flags & 0xffff, m_stateCallbackData); }
-    void SetState(unsigned int state) { ++g_setStates; m_flags = (m_flags & ~0x7fU) | state; }
-    void Stop(unsigned int param1, unsigned int param2)
-    {
-        if (!m_pVoice->Stop(param1, param2))
-            return;
-        unsigned int state = GetState();
-        if (state == 1) {
-            SetState(0);
-            return;
-        }
-        if (state == 8)
-            return;
-        if (!IsVirtual() && state != 0 && state != 0x10)
-            g_pVoiceManager->Uncount(m_pVoice);
-        m_flags = (m_flags & ~0x7fU) | 8;
-        RaiseStateChange();
-    }
-};
-
+static int g_set = -1;
+void CCodaSource::SetPlayMode(unsigned int mode) { g_set = mode; }
 int main()
 {
-    CVoice v = { false, 0, 0 };
-    CAudioObject o; o.m_flags = 0x10002; o.m_pVoice = &v; o.m_stateCallback = Callback; o.m_stateCallbackData = 0;
-    int ok = 1;
-    o.Stop(5, 6);                           // voice refuses: nothing
-    ok &= v.m_a == 5 && v.m_b == 6 && (o.m_flags & 0x7f) == 2 && g_callbacks == 0;
-    v.m_result = true;
-    o.Stop(1, 2);                           // playing -> stopped, uncounted
-    ok &= g_uncounted == 1 && (o.m_flags & 0x7f) == 8 && g_callbacks == 1 && g_lastFlags == 0x0008;
-    o.Stop(1, 2);                           // already stopped
-    ok &= g_uncounted == 1 && g_callbacks == 1;
-    o.m_flags = 1;
-    o.Stop(0, 0);                           // ready -> SetState(0)
-    ok &= g_setStates == 1 && (o.m_flags & 0x7f) == 0 && g_callbacks == 1;
-    o.m_flags = 0x10;
-    o.Stop(0, 0);                           // state 0x10: no uncount, becomes 8
-    ok &= g_uncounted == 1 && (o.m_flags & 0x7f) == 8 && g_callbacks == 2;
-    if (!ok) { std::printf("00c43980_TEST FAIL\n"); return 1; }
-    std::printf("00c43980_TEST PASS\n");
-    return 0;
+    static double memory[80]; CCodaSource* source = (CCodaSource*)memory; unsigned int& update = At<unsigned int>(memory, 0x14);
+    source->SetPlayCallback(Heard, 77);
+    static Voice voice; At<void*>(memory, 0x50) = &voice; unsigned int& status = At<unsigned int>(memory, 0x10);
+    At<void*>(&CODA, 4) = memory; status = 2; source->Stop(9); int ok = g_slot == 11 && g_time == 9 && status == 2 && g_calls == 0;
+    g_result = 1; source->Stop(9); ok &= status == 8 && g_dec == 1 && g_calls == 1 && g_mode == 8;
+    source->Stop(9); ok &= status == 8 && g_calls == 1;
+    status = 0x202; source->Stop(9); ok &= status == 0x208 && g_dec == 1 && g_calls == 2 && g_set == -1;
+    status = 1; source->Stop(9); ok &= status == 1 && g_set == 0 && g_calls == 2;
+    if (!ok) { printf("00c43980_TEST FAIL\n"); return 1; }
+    printf("00c43980_TEST PASS\n"); return 0;
 }

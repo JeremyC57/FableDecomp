@@ -1,0 +1,4 @@
+# leaf ?OnVisibilityChange@CDrawAutoPickups@@QAEJ_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetState@CDrawAutoPickups@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?RaiseChange@CDrawAutoPickups@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?SetState@CDrawAutoPickups@@QAEXK@Z

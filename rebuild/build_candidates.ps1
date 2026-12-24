@@ -42282,7 +42282,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43370'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_StopVoice_00c43370.cpp'
         TestSource = '00/c4/CAudioObject_StopVoice_00c43370_test.cpp'
         PassPattern = '00c43370_TEST PASS'
@@ -204519,7 +204519,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3eaa0'
-        Module = 'CThingStateCounter_00c3eaa0'
+        Module = 'CSalPlatform'
         Source = '00/c3/CThingStateCounter00c3eaa0_Count_00c3eaa0.cpp'
         TestSource = '00/c3/CThingStateCounter00c3eaa0_Count_00c3eaa0_test.cpp'
         PassPattern = '00c3eaa0_TEST PASS'
@@ -217349,7 +217349,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c35c30'
-        Module = '_unattributed'
+        Module = '_global'
         Source = '00/c3/unattributed_ForwardIfStateMask217_00c35c30.cpp'
         TestSource = '00/c3/unattributed_ForwardIfStateMask217_00c35c30_test.cpp'
         PassPattern = '00c35c30_TEST PASS'
@@ -266699,7 +266699,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43fd0'
-        Module = 'CDrawAutoPickups'
+        Module = 'CCodaSource'
         Source = '00/c4/CDrawAutoPickups_OnVisibilityChange_00c43fd0.cpp'
         TestSource = '00/c4/CDrawAutoPickups_OnVisibilityChange_00c43fd0_test.cpp'
         PassPattern = '00c43fd0_TEST PASS'
@@ -307284,14 +307284,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43000'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetFilterParams_00c43000.cpp'
         TestSource = '00/c4/CAudioObject_SetFilterParams_00c43000_test.cpp'
         PassPattern = '00c43000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c43390'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp'
         TestSource = '00/c4/CAudioObject_CanAcquireVoice_00c43390_test.cpp'
         PassPattern = '00c43390_TEST PASS'
@@ -307305,7 +307305,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43570'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetState_00c43570.cpp'
         TestSource = '00/c4/CAudioObject_SetState_00c43570_test.cpp'
         PassPattern = '00c43570_TEST PASS'
@@ -307333,14 +307333,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43910'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_CanPlay_00c43910.cpp'
         TestSource = '00/c4/CAudioObject_CanPlay_00c43910_test.cpp'
         PassPattern = '00c43910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c43980'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_Stop_00c43980.cpp'
         TestSource = '00/c4/CAudioObject_Stop_00c43980_test.cpp'
         PassPattern = '00c43980_TEST PASS'
@@ -307354,7 +307354,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43de0'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_AcquireVoice_00c43de0.cpp'
         TestSource = '00/c4/CAudioObject_AcquireVoice_00c43de0_test.cpp'
         PassPattern = '00c43de0_TEST PASS'
@@ -310139,7 +310139,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c42f50'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetGain_00c42f50.cpp'
         TestSource = '00/c4/CAudioObject_SetGain_00c42f50_test.cpp'
         PassPattern = '00c42f50_TEST PASS'
@@ -349965,7 +349965,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43890'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_Devirtualize_00c43890.cpp'
         TestSource = '00/c4/CAudioObject_Devirtualize_00c43890_test.cpp'
         PassPattern = '00c43890_TEST PASS'
@@ -352432,21 +352432,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c430e0'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetEightFloatParams_00c430e0.cpp'
         TestSource = '00/c4/CAudioObject_SetEightFloatParams_00c430e0_test.cpp'
         PassPattern = '00c430e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c431a0'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetVectorParam_00c431a0.cpp'
         TestSource = '00/c4/CAudioObject_SetVectorParam_00c431a0_test.cpp'
         PassPattern = '00c431a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c43230'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetFourFloatParams_00c43230.cpp'
         TestSource = '00/c4/CAudioObject_SetFourFloatParams_00c43230_test.cpp'
         PassPattern = '00c43230_TEST PASS'
@@ -358856,14 +358856,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43330'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetStateCallback_00c43330.cpp'
         TestSource = '00/c4/CAudioObject_SetStateCallback_00c43330_test.cpp'
         PassPattern = '00c43330_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c43350'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetUnprovenPairE4_00c43350.cpp'
         TestSource = '00/c4/CAudioObject_SetUnprovenPairE4_00c43350_test.cpp'
         PassPattern = '00c43350_TEST PASS'
@@ -365421,7 +365421,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43a10'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_Update_00c43a10.cpp'
         TestSource = '00/c4/CAudioObject_Update_00c43a10_test.cpp'
         PassPattern = '00c43a10_TEST PASS'
@@ -369127,7 +369127,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c42fb0'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_SetMillibels_00c42fb0.cpp'
         TestSource = '00/c4/CAudioObject_SetMillibels_00c42fb0_test.cpp'
         PassPattern = '00c42fb0_TEST PASS'

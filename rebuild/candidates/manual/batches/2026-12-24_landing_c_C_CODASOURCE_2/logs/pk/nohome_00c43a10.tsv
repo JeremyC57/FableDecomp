@@ -1,0 +1,7 @@
+?GetPlayMode@CCodaSource@@QBEIXZ
+?GetPlayStatus@CCodaSource@@QBEIXZ
+?GetSize@CCodaBufferQueue@@QBEIXZ
+?GetUpdate@CCodaContext@@QBEIXZ
+?IsCreated@CCodaBufferQueue@@QBE_NXZ
+?IsEmpty@CCodaBufferQueue@@QBE_NXZ
+?IsMixing@CCodaSource@@QBE_NXZ

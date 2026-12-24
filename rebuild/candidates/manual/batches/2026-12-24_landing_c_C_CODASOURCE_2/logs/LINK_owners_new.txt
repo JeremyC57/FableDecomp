@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+012133e4.obj : error LNK2005: "public: void __thiscall CCodaPlayback::Update(void)" (?Update@CCodaPlayback@@QAEXXZ) already defined in 00c276b0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_CODASOURCE_2\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

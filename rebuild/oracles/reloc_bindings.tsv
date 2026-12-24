@@ -3771,8 +3771,6 @@ __imp__CreateThread@24	0143fe68	00c1ac40
 ?Register@CChainNode_00c27070@@QAEXXZ	00c2a270	00c27070
 ?GetFaderOutput@CSoundEventManager@@QBEMXZ	00c11700	00c271e0
 _CodaSource_SetPropertyFCUnlessAccepted@8	00c35f20	00c27670
-?ProcessQueue_00c35c50@@YGXPAXJJ@Z	00c35c50	00c279e0
-?NotifyTarget@@YGXPAUCMailboxTarget@@JJ@Z	00c35c30	00c27a20
 ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z	00c282e0	00c286f0
 ?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	00c28580	00c286f0
 ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27f50	00c286f0
@@ -3909,9 +3907,6 @@ __imp__rand	01440124	00c2d100
 ??_7CWADFile_00c347b0@@6B@	012b4f9c	00c347b0
 ?Close@CWADFile_00c347b0@@QAEXXZ	00c426e0	00c347b0
 ?Open@CWADFile_00c347b0@@QAE_NPAX0@Z	00c42850	00c347b0
-?Handle@CStateObject@@QAEXJJ@Z	00c43980	00c35c30
-?UpdateBusy@CNavigation_00c35c50@@QAEXPAX0@Z	00c43370	00c35c50
-?UpdateIdle@CNavigation_00c35c50@@QAEXPAX0@Z	00c43980	00c35c50
 ?SetTarget@CMarkedBufferOwner_00c43810@@QAE_NPAUCTarget_00c43e20@@@Z	00c43e20	00c35d50
 __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?MethodA@Sub@@QAEXPAUFieldA@@@Z	00c457e0	00c361f0
@@ -5234,7 +5229,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??0CFilenames@C3DMeshMaterial@@QAE@XZ	00abef60	00abf840
 ?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z	0070d030	0070d390
 ??_7CPlayer@@6B@	01231cc4	0044bc10
-?SelectAndDrawPrimitive@CDrawAutoPickups@@QAEJXZ	00c43de0	00c43fd0
 ??$sort@U?$pair@KUC3DVector@NParticleEngine@@@NParticleEngine@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@YIXPAU?$pair@KUC3DVector@NParticleEngine@@@0@0U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@0@@Z	0076c000	00af59a0
 ??$sort@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@0@@Z	0076c1a0	00af59a0
 ??4?$vector@U?$pair@KUC3DVector@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEAAU01@ABU01@@Z	006e2000	00af59a0
@@ -7045,7 +7039,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?erase@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE?AV?$_Ptrit@PAUPKCRequest@@@2@V32@@Z	00c26bc0	00c26b20
 ?erase@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE?AV?$_Ptrit@PAUPKCStreamRequest@@@2@V32@@Z	00c27020	00c26f80
 _CODA_3DSourceSetPosition@8	00c33fd0	00c27550
-_CODA_SetSourceVolume@8	00c35af0	00c27620
 ??_7CCodaPlayback@@6B@	012b4034	00c27af0
 ?PoolAlloc@@YIPAXK@Z	00c16670	00c28240
 ??0CNode_00c372c0@@QAE@J@Z	00c194f0	00c372c0
@@ -7086,12 +7079,7 @@ __imp__strncmp	01440138	00c2ecd0
 ?SetY@CFloatPair@@QAEXM@Z	00c1bd70	00c34530
 ??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z	00c36270	00c362f0
 ??0CMaxValueVisitor@@QAE@XZ	00c36da0	00c37000
-?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	00c3c4a0	00c43390
-?Count@CVoiceManager@@QAEXPAVCVoice@@@Z	00c3eaa0	00c43570
-?Release@CVoiceManager@@QAEXPAVCVoice@@@Z	00c4d070	00c43570
-?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	00c3eb00	00c43570
-?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z	00c43390	00c43910
-?SetState@CAudioObject@@QAEXK@Z	00c43570	00c43980
+?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	00c3c4a0	00c44460
 ?Release@CSoundBank@@QAEXPAUCSoundResource@@@Z	00c2a600	00c44b80
 ?GetTime@CClock@@QBEKXZ	00c2d0f0	00c44bd0
 ?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z	00c61ca0	00c44bd0
@@ -25215,7 +25203,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?GetLoopStart@CAudioFormat@@QBEKXZ	00c2d900	00c271f0
 ?HasLoop@CAudioFormat@@QAEJXZ	00c2d8e0	00c271f0
 ?UpdateManagerTime@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z	00c271e0	00c271f0
-_CODA_SetSourceEnvelope@8	00c35b30	00c271f0
 _CODA_SetSourcePitch@8	00c35b10	00c271f0
 _CODA_SetSourcePropertyFCUnlessAccepted@8	00c35f20	00c271f0
 _CODA_SetSourceRangeCallback@12	00c33f20	00c271f0
@@ -25269,7 +25256,6 @@ _helper_00c3cd00	00c3cd00	00c36080
 ??4SDecoderMessage@@QAEAAU0@ABU0@@Z	00c49100	00c49010
 ??1CHandleTable_00c49650@@QAE@XZ	00c1c820	00c49650
 _ReleaseSource_00c49650@4	00c35d50	00c49650
-_StopSource_00c49650@12	00c35c30	00c49650
 ??0?$PKCStaticQueue@PAVCCodaFrame@@@@QAE@J@Z	00c49e00	00c49820
 ??0CCodaFrame@@QAE@KK@Z	00c491e0	00c49820
 _AudioObject_Play@16	00c359e0	00c49820
@@ -39245,7 +39231,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?HasPerformedAction@CCombatActionBase@@QBE_NXZ	006925a0	008e0780
 ?Helper592f92_00cd2b86@@YGHH@Z	00cd2b86	00cd3187
 ?Helper_00c42fe0@C@@QAEXPAX@Z	00c42fe0	00c35b10
-?Helper_00c43000@C@@QAEXPAX@Z	00c43000	00c35b30
 ?Helper_00cd2d61@map_T_00cd365e@std@@QAEXPAD0@Z	00cd2d61	00cd365e
 ?InnerActivate_005e3cd0@@YIXPAUCInner@@PAXE@Z	005e3cd0	005e3d70
 ?InnerActivate_006bf6a0@@YIXPAUCInner@@PAXE@Z	006bf6a0	006bf720
@@ -39351,7 +39336,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c413e0	00c34140
 ?SetCurrentAction@CThingAICreature@@QAE_NPAVCCreatureActionBase@@@Z	006644f0	007ed0a0
 ?SetEyesLooking@CTCLook@@AAEXABVC3DVector@@@Z	00752930	007530d0
-?SetGain@CAudioObject@@QAEXM@Z	00c42f50	00c35af0
 ?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	00752b00	007530d0
 ?SetHeroPos@CTCFireheartMinigame@@QAEXJJ_N@Z	007e7760	007e79c0
 ?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z	00a01b90	00883180
@@ -47363,3 +47347,26 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?Copy@CTCHeroStats@@UAEXABVCTCBase@@@Z	0057c9c4	0057c9c4
 ?WaitForCameraMessage@CGameScriptInterface@@UBEXABVCCharString@@@Z	006e7820	006e7820
 ?CheckForCameraMessage@CGameScriptInterface@@UBE_NABVCCharString@@@Z	006e7920	006e7920
+_CODA_SourceSetLevelEnvelope@8	00c35b30	00c271f0
+_CODA_SourceSetGain@8	00c35af0	00c271f0
+?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z	00c27620	00c27620
+?ResetPlayback@CCodaPlayback@@UAEXXZ	00c279e0	00c279e0
+_CODA_SourceReleaseEnvelopes@12	00c35c50	00c279e0
+?Finish@CCodaPlayback@@UAEXXZ	00c27a20	00c27a20
+_CODA_SourceStop@12	00c35c30	00c27a20
+?SetGain@CCodaSource@@QAEXM@Z	00c42f50	00c35af0
+?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z	00c43000	00c35b30
+?Stop@CCodaSource@@QAEX_J@Z	00c43980	00c35c30
+?ReleaseEnvelopes@CCodaSource@@QAEX_J@Z	00c43370	00c35c50
+?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	00c3eaa0	00c3eaa0
+?SetLevel@CCodaSource@@QAEXH@Z	00c42fb0	00c42fb0
+?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z	00c430e0	00c430e0
+?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z	00c431a0	00c431a0
+?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z	00c43230	00c43230
+?SetPlayCallback@CCodaSource@@QAEXP6GXPAXII@ZI@Z	00c43330	00c43330
+?SetBufferCallback@CCodaSource@@QAEXP6GXPAX0PBU_CBUFFERDESC@@PAPAX@ZI@Z	00c43350	00c43350
+?CanAcquireVoice@CCodaSource@@QAE_NPBVCSalBuffer@@IABU_CVOICECAPS@@1@Z	00c43390	00c43390
+?SetPlayMode@CCodaSource@@AAEXI@Z	00c43570	00c43570
+?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z	00c43890	00c43890
+?CanPlay@CCodaSource@@QAE_NXZ	00c43910	00c43910
+?AllocateVoice@CCodaSource@@AAEHXZ	00c43de0	00c43de0

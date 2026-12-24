@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00c271f0   WARN SHARED_HEADER_AVAILABLE CAudioFormat (libpk/CAudioFormat.h)
+00c271f0   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c271f0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c271f0   WARN RELOC_NAME: _CODA_3DSourceCreate@4 -> 00c33dc0 labelled '_global::AudioSystem_SetModeFlags'
+00c271f0   WARN RELOC_NAME: _CODA_2DSourceCreate@4 -> 00c35ec0 labelled '_global::AudioSystem_SetOutputFlags'
+00c271f0   WARN RELOC_NAME: ?HasLoop@CAudioFormat@@QAEJXZ -> 00c2d8e0 labelled 'CTCTavernGame::IsBetting'
+00c271f0   WARN RELOC_NAME: ?GetLoopStart@CAudioFormat@@QBEKXZ -> 00c2d900 labelled '_global::GetMember_dword0x4_00c2d900'
+00c271f0   WARN RELOC_NAME: ?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z -> 00c21e90 labelled 'NScript::CIsThingAlive::operator()'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourceRangeCallback@12 -> 00c33f20 labelled '_global::SetRangeOnAcceptingObject'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourcePropertyFCUnlessAccepted@8 -> 00c35f20 labelled '_global::Enable2DSceneRenderingOnRejectingObject'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourcePitch@8 -> 00c35b10 labelled '_global::New_c35b10'
+00c271f0   WARN RELOC_NAME: _CODA_SourceSetBuffer@8 -> 00c35990 labelled '_global::AudioObject_SetSource'
+00c271f0   RELOCATION_MATCH PASS   Play
+012133c0   RELOCATION_MATCH PASS   Unwind@012133c0
+
+WINS: 2
+  00c271f0 RELOCATION_MATCH CPhysicalPlayer::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+  012133c0 RELOCATION_MATCH _global::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+addr       parity           behav  name
+00c27620   RELOCATION_MATCH PASS   SetVolume
+012133e4   RELOCATION_MATCH PASS   Unwind@012133e4
+
+WINS: 2
+  00c27620 RELOCATION_MATCH CCodaPlayback::?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z
+  012133e4 RELOCATION_MATCH _global::Unwind@012133e4
+addr       parity           behav  name
+00c276b0   RELOCATION_MATCH PASS   Update
+
+WINS: 1
+  00c276b0 RELOCATION_MATCH CCodaPlayback::?Update@CCodaPlayback@@QAEXXZ

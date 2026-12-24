@@ -1,0 +1,20 @@
+moves 17 expected 17
+
+MOVE	00c35af0	agree_unverified	->	agree_descriptive	1	_CODA_SourceSetGain@8
+MOVE	00c35b30	split_unknown	->	agree_descriptive	1	_CODA_SourceSetLevelEnvelope@8
+MOVE	00c35c30	split_unknown	->	agree_descriptive	1	_CODA_SourceStop@12
+MOVE	00c35c50	split_unknown	->	agree_descriptive	1	_CODA_SourceReleaseEnvelopes@12
+MOVE	00c3eaa0	split_unknown	->	agree_descriptive	1	?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+MOVE	00c3eb00	split_unknown	->	agree_descriptive	1	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+MOVE	00c43000	split_unknown	->	agree_descriptive	1	?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z
+MOVE	00c430e0	standin	->	agree_descriptive	1	?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z
+MOVE	00c431a0	standin	->	agree_descriptive	1	?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z
+MOVE	00c43230	standin	->	agree_descriptive	1	?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z
+MOVE	00c43350	standin	->	agree_descriptive	1	?SetBufferCallback@CCodaSource@@QAEXP6GXPAX0PBU_CBUFFERDESC@@PAPAX@ZI@Z
+MOVE	00c43370	split_unknown	->	agree_descriptive	1	?ReleaseEnvelopes@CCodaSource@@QAEX_J@Z
+MOVE	00c43980	split_unknown	->	agree_descriptive	1	?Stop@CCodaSource@@QAEX_J@Z
+MOVE	00c43a10	split_unknown	->	agree_descriptive	1	?Process@CCodaSource@@QAEX_J@Z
+MOVE	00c43de0	split_unknown	->	agree_descriptive	1	?AllocateVoice@CCodaSource@@AAEHXZ
+MOVE	00c43fd0	split_unknown	->	agree_descriptive	1	?Play@CCodaSource@@QAEH_N@Z
+MOVE	00c4d070	split_unknown	->	agree_descriptive	1	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

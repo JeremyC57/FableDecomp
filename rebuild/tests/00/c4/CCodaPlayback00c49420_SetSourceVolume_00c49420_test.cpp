@@ -13,7 +13,7 @@ PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) : m_pS
 PKCProtectionInstance::~PKCProtectionInstance() { --g_held; }
 PKCCriticalSection g_soundLock;
 static void* g_source = 0; static float g_volume = 0.0f; static int g_calls = 0, g_lockedCalls = 0;
-extern "C" void __stdcall CODA_SetSourceVolume(void* source, float volume) { ++g_calls; g_source = source; g_volume = volume; g_lockedCalls += g_held; }
+extern "C" void __stdcall CODA_SourceSetGain(CHANDLE source, float volume) { ++g_calls; g_source = source; g_volume = volume; g_lockedCalls += g_held; }
 int main()
 {
     int ok = 1;

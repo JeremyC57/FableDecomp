@@ -126,6 +126,10 @@ public:
 #ifdef FABLE_RETAIL_CSALCONTEXT_VOICES
  // Retail opt-in (CX1_CODAVOICE_1): SDK 2.10 ?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z (SalPlatform.obj; 0x00C3EB00).
  void DecPlayingVoices(const CSalVoice* pVoice);
+#ifdef FABLE_RETAIL_CSALPLATFORM_INCPLAYINGVOICES
+ // Retail opt-in (rows 0x00C3EAA0 and 0x00C43570): SDK 2.10 ?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z (CodaSource.obj calls it).
+ void IncPlayingVoices(const CSalVoice* pVoice);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CSALPLATFORM_GETOUTPUTCONFIG
  // Retail opt-in (rows 0x00C3EA60, 0x00C3EA80; default off): SDK 2.10 ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ and

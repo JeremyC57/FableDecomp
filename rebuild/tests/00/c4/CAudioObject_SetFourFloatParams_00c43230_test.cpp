@@ -1,32 +1,18 @@
-// Behaviour test for 0x00C43230 CAudioObject set-or-clear record setter (flag 0x40)
-#include <cstdio>
-struct P { float a, b, c, d; int e;
-    bool operator==(const P& o) const { return a == o.a && b == o.b && c == o.c && d == o.d && e == o.e; } };
-struct CAudioObject {
-    unsigned int m_dirtyFlags; P* m_pRecord; P m_recordStorage;
-    void Set(const P* value)
-    {
-        if (!value) { if (m_pRecord) { m_pRecord = 0; m_dirtyFlags |= 0x40; } return; }
-        if (!m_pRecord) { m_pRecord = &m_recordStorage; m_recordStorage = *value; m_dirtyFlags |= 0x40; return; }
-        if (!(*m_pRecord == *value)) { *m_pRecord = *value; m_dirtyFlags |= 0x40; }
-    }
-};
-static int Fail() { std::printf("00c43230_TEST FAIL\n"); return 1; }
+// CCodaSource::SetMultiFuncLFO on the row's own source: the record is copied, compared and removed.
+#include <stdio.h>
+#include "../src/compiled/00/c4/CAudioObject_SetFourFloatParams_00c43230.cpp"
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
 int main()
 {
-    CAudioObject o; o.m_dirtyFlags = 0; o.m_pRecord = 0;
-    o.Set(0);
-    if (o.m_dirtyFlags != 0) return Fail();                          // clearing nothing marks nothing
-    P v; v.a = 1; v.b = 2; v.c = 3; v.d = 4; v.e = 5;
-    o.Set(&v);
-    if (o.m_pRecord != &o.m_recordStorage || o.m_dirtyFlags != 0x40 || !(o.m_recordStorage == v)) return Fail();
-    o.m_dirtyFlags = 0; o.Set(&v);
-    if (o.m_dirtyFlags != 0) return Fail();                          // same value: no change
-    v.e = 6;
-    o.Set(&v);
-    if (o.m_dirtyFlags != 0x40 || !(o.m_recordStorage == v)) return Fail();
-    o.m_dirtyFlags = 0; o.Set(0);
-    if (o.m_pRecord != 0 || o.m_dirtyFlags != 0x40) return Fail();
-    std::printf("00c43230_TEST PASS\n");
-    return 0;
+    static double memory[80]; CCodaSource* source = (CCodaSource*)memory; unsigned int& update = At<unsigned int>(memory, 0x14);
+    _CMULTIFUNCLFO in; for (int i = 0; i < 5; ++i) At<float>(&in, 4 * i) = i + 1.0f;
+    source->SetMultiFuncLFO(0); int ok = update == 0;                                  // nothing to remove
+    source->SetMultiFuncLFO(&in); ok &= update == 0x40 && At<char*>(memory, 0x38) == (char*)memory + 0xc0 && At<float>(memory, 0xc0 + 4 * 4) == 5.0f;
+    update = 0; source->SetMultiFuncLFO(&in); ok &= update == 0;                       // the same record
+    At<float>(&in, 4 * 3) = 9.0f; source->SetMultiFuncLFO(&in); ok &= update == 0x40 && At<float>(memory, 0xc0 + 4 * 3) == 9.0f;
+    update = 0; source->SetMultiFuncLFO(0); ok &= update == 0x40 && At<char*>(memory, 0x38) == 0;
+    if (!ok) { printf("00c43230_TEST FAIL\n"); return 1; }
+    printf("00c43230_TEST PASS\n"); return 0;
 }

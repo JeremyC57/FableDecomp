@@ -1,38 +1,22 @@
-// Behaviour test for 00c43de0: CAudioObject::AcquireVoice -- create a voice for the current or queued buffer through the virtual
-#include <cstdio>
-
-struct CSoundBuffer { int id; };
-struct CVoice { int id; };
-static CVoice g_voice = { 9 };
-struct CircularQueue {
-    CSoundBuffer** m_items; unsigned int m_capacity, m_tail;
-    CSoundBuffer* Peek() const { if (m_capacity == 0) return 0; return m_items[m_tail]; }
+// CCodaSource::AllocateVoice on the row's own source: slot 8 gets the buffer, or the buffer that the queue plays, and the place of the voice.
+#include <stdio.h>
+#define private public                 // the function is private
+#include "../src/compiled/00/c4/CAudioObject_AcquireVoice_00c43de0.cpp"
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
+static void* g_buffer; static void** g_voice;
+struct Slots {
+    virtual void s00() { } virtual void s01() { } virtual void s02() { } virtual void s03() { } virtual void s04() { } virtual void s05() { } virtual void s06() { } virtual void s07() { }
+    virtual int s08(void* buffer, void** voice) { g_buffer = buffer; g_voice = voice; return -5; }
 };
-struct CAudioObject {
-    CVoice* m_pVoice; CircularQueue m_queue; CSoundBuffer* m_pCurrentBuffer; CSoundBuffer* m_seen;
-    virtual int CreateVoice(CSoundBuffer* buffer, CVoice** ppVoice) { m_seen = buffer; if (!buffer) return -3; *ppVoice = &g_voice; return 0; }
-    virtual ~CAudioObject() { }
-    int AcquireVoice()
-    {
-        CSoundBuffer* buffer = m_pCurrentBuffer;
-        if (!buffer)
-            buffer = m_queue.m_capacity != 0 ? m_queue.Peek() : 0;
-        return CreateVoice(buffer, &m_pVoice);
-    }
-};
-
 int main()
 {
-    CSoundBuffer a = { 1 }, b = { 2 };
-    CSoundBuffer* items[2] = { &a, &b };
-    CAudioObject o; o.m_pVoice = 0; o.m_queue.m_items = items; o.m_queue.m_capacity = 0; o.m_queue.m_tail = 1; o.m_pCurrentBuffer = 0; o.m_seen = &a;
-    int ok = 1;
-    ok &= o.AcquireVoice() == -3 && o.m_seen == 0 && o.m_pVoice == 0;
-    o.m_queue.m_capacity = 2;
-    ok &= o.AcquireVoice() == 0 && o.m_seen == &b && o.m_pVoice == &g_voice;
-    o.m_pCurrentBuffer = &a;
-    ok &= o.AcquireVoice() == 0 && o.m_seen == &a;
-    if (!ok) { std::printf("00c43de0_TEST FAIL\n"); return 1; }
-    std::printf("00c43de0_TEST PASS\n");
-    return 0;
+    static double memory[80]; CCodaSource* source = (CCodaSource*)memory; unsigned int& update = At<unsigned int>(memory, 0x14);
+    static Slots slots; static int a, b; void* queue[2]; queue[0] = &a; queue[1] = &b; At<void*>(memory, 0) = At<void*>(&slots, 0);
+    int ok = source->AllocateVoice() == -5 && g_buffer == 0 && g_voice == &At<void*>(memory, 0x50);
+    At<void**>(memory, 0x54) = queue; At<unsigned int>(memory, 0x5c) = 2; At<unsigned int>(memory, 0x64) = 1; source->AllocateVoice(); ok &= g_buffer == &b;
+    At<void*>(memory, 0x78) = &a; source->AllocateVoice(); ok &= g_buffer == &a;
+    if (!ok) { printf("00c43de0_TEST FAIL\n"); return 1; }
+    printf("00c43de0_TEST PASS\n"); return 0;
 }

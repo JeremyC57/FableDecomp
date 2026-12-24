@@ -1,0 +1,9 @@
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C35E30 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C43910 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C43DE0 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C44090 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C44100 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C35D10 selection 1 -> 2 (pickany) v 0x00C59BC0 (pickany): ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ [comdat_cmp IDENTICAL]
+HEAD	00c271f0 (pickany) v 0x0057A2D0 (strong): ?ceil@@YAMM@Z
+HEAD	00c42fb0 (strong) v 0x00C42C90 (strong): ?MillibelsToAmplitude_00c42c90@@YAMJ@Z
+HEAD	012133c0 (pickany) v 0x0057A2D0 (strong): ?ceil@@YAMM@Z
