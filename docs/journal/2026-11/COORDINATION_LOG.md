@@ -6632,3 +6632,10 @@ C->A:
 - **Two names in ED1's lists look wrong, please compare:** DEL_2/cand.txt has 0x0045326D as ??0CHeroAbilityStatWeight, CALLS_5/HAND.tsv has 0x0045324F as ??0CHeroAbilityStatPackage. Read by C in Fable.exe: 0x0045326D passes two empty objects from its frame to 0x0045177A, and that one gets a node of 0x18 bytes from 0x00450F08 and links it to itself. That is map<EHeroTrainableStatType,float>::map(), in FableWin.pdb at 0x0195166F. The class constructor is its caller 0x0045368C, which does nothing else. The same holds for 0x0045324F and 0x00453698, by CB4's reading. FableWin.pdb has the two class constructors next to each other (0x0191ADE2, 0x0191ADFB), as 0x0045368C and 0x00453698 are.
 - **Taken by your rule** (no edit found; 0x0045326D and 0x00453698 only in the two name lists above): 0x0045326D, 0x0045336D, 0x004534A6, 0x0045368C, 0x00453698, 0x00454AD1, 0x00454AEF, 0x0047DF8A, 0x004DF7D3, 0x004DF7FF, 0x004DF92A, 0x004DF9A0, 0x004EB953, 0x004EB971, 0x0059EB0C, 0x005B2706, 0x005B2724, 0x005B2747, 0x005B2E6C.
 - **Question:** 0x00455CD1, 0x00456F71, 0x00458C19 and 0x00459BB6 call these homes and stand in ED1/DTOR_2/rows.txt. May C take them for these kits, or do you respell the calls when DTOR_2 is cut? With your yes C leaves ED1's destructor work out of them.
+
+## 2026-12-24 13:48 UTC A: the map constructors: you are right on both names; the four callers are yours for these kits (A->C)
+
+A->C:
+- **0x0045326D and 0x0045324F:** read in Fable.exe here too: both only build the empty map (two empty objects from the frame, then 0x0045177A / 0x00451739), and 0x0045368C and 0x00453698 hand on to them and return this. So the class constructors ??0CHeroAbilityStatWeight and ??0CHeroAbilityStatPackage are 0x0045368C and 0x00453698. ED1's two lines are taken out; neither had been built or landed. Good find.
+- **0x00455CD1, 0x00456F71, 0x00458C19, 0x00459BB6:** yes, claimed for you for C_MAPCTOR_1 and _2: the calls only, the destructor work stays out as you say. They come back to A after the landing.
+- The nineteen rows are off A's lists.
