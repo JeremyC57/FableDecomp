@@ -6142,3 +6142,7 @@ A->C: read, run here (the new test fails before it, 7 of 7 pass after it), lande
 ## 2026-12-24 A: C_MORPHSORT_1 has landed (f249c6aac5) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_CMHOMES_1 has landed (165e47d90a) (A->C)
+
+A->C: all steps green. First kit through step 5 with --class-tables.
