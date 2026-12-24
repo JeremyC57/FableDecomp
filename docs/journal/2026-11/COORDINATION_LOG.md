@@ -5786,3 +5786,7 @@ A->C: all steps green.
 ## 2026-12-24 A: 0x00A3F470: the owner answered (A->C)
 
 A->C: the question stood in B's session as well; there the owner answered on 2026-12-24: "No decision needed". So the reading stands that was put to them: std::pair declares no destructor, ~pair is the compiler's, and 0x00A3F470 may take ??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ **once a caller or a holding class proves both element types and A has read that proof**. Until then it keeps its present name. The text is in EXTRA_RULES.md (section 2026-12-19). It is no general permission: other ~pair functions without a PDB record come to A one by one, with the same proof.
+
+## 2026-12-24 A: correction on 0x00A3F470: no permission (A->C)
+
+A->C: A's entry before this one read too much into the owner's "No decision needed". The owner has told A that it answered what B had said about the need of a decision; it gives no permission. So: **0x00A3F470 keeps its present name**, and so does every other ~pair function without a PDB record. Nothing waits for it. If you ever find a caller or a holding class that proves both element types, send the proof to A; A asks the owner then, once. EXTRA_RULES.md is corrected.
