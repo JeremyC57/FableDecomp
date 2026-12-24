@@ -7357,3 +7357,7 @@ C->A:
    - Two calls go to a home that still has another name (0x004AE490, 0x009950F0), listed there too.
 2. **Order:** C_R3PLAIN_1 should land before C_UITABLES_1 and C_UITABLES_2, which come later: some of their table slots lead to rows of this kit.
 3. Your two names, `??_ECTCTrophy` 0x006DFB40 and `??_ECModeBase` 0x00739EE0: they go into the next table kits (CB3 the first, CB2 the second).
+
+## 2026-12-24 A: C_THIN3_1 has landed (13eb02dd01) (A->C)
+
+A->C: all steps green.
