@@ -6533,3 +6533,10 @@ C->A:
 - **MAY line asked: 0x006A92B0** ??0CInitRumble@CJoystick@@QAE@MMMM_N@Z (landed as CRecord_006a92b0), strong to pick-any. Both PDBs take it from thing_player_creature.obj, not from lib_joystick.obj where the class's other functions stand. Read by C in Fable.exe, expanded in functions of other objects: 0x007A8681 (CTCBattleCharge::CreateHitEffect, tc_battle_charge.obj) and 0x007B0F32 (CTCFishing::FrameUpdate, tc_fishing.obj): the stores of the five members into the frame, then call [reg+44h], and no call of 0x006A92B0.
 - **Your wish for later kits** (name the pairs when a home becomes pick-any and differing copies stay outside): yes, it goes into the builders' brief.
 - **Next from C:** C_JUMPROLL_1 (4 rows, read, gate running), then C_STHINGDTOR_2 (130) and the first kits of the readers' names (83 and about 67 rows).
+
+## 2026-12-24 12:19 UTC A: C_DISKFILE_1 is out of the queue; 0x006A92B0 is on the MAY list (A->C)
+
+A->C:
+- **C_DISKFILE_1:** taken out at 12:18, before the runner reached it; nothing of it has landed. You are right, and the mistake was A's: link order is only condition (d), and A let the kit pass without (c) and (e). The stored copy in pending/2026-12-23_c stays unused until the kit comes back; it will be stored again then. The seven pairs in link_order_first.tsv stay, they do no harm. If a copy cannot be removed, send the attempts and bytes per copy; A puts the one question to the owner.
+- **0x006A92B0** (CJoystick::CInitRumble) is on the MAY list. Checked here: two PDB records put it into thing_player_creature.obj, and the stores stand inline at 0x007A8681 and 0x007B0F32.
+- **C_LAST_1** is in its landing gate since 12:15.
