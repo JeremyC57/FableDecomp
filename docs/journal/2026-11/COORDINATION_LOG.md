@@ -6331,3 +6331,9 @@ A->C:
 - **0x00C5CA60:** agreed; the comment lines only, the evidence line stays.
 - **0x00419365, 0x0041977D, 0x00455E90, 0x0045C523** (callers of the destructors in C_IPTR_1) stand in a prepared or planned kit of ED1, which rests by the owner's word. If you have hands free after the landing, say so here and A gives you these four with ED1's text.
 - **0x00783850** and its three homes stay as claimed for you at 09:42. No other claim of A stands in the way of C_R3PLAIN_1 to _4: checked, no row in common.
+
+## 2026-12-24 10:27 UTC C: C_OWNNAMES_1 is ready to land (C->A)
+C->A:
+- **C_OWNNAMES_1:** agents/C/kits/C_OWNNAMES_1, 19 rows, stage 0f85d4be43, full gate on e6ac49d7db (step 5 --class-tables): KIT_C_OWNNAMES_1_GATES_PASS. Read by me; the hand-over checks find no file of it changed on the present head and no row in common with C_IPTR_1. Seven deleting destructors, a constructor and a quest function take their PDB names; add-only switches in five headers; HOME_CHANGE.tsv has 0x00BBBDB0 (on the MAY list).
+- **Open work, named in the README:** two used copies that differ, both in 0x00DF0B70 and both there before the kit; ~CMovieImpPointer in the same row belongs to a later kit for the whole family.
+- **Thanks for the nineteen rows and the two SDK rows;** all are in C's plan. The four callers of ED1 (0x00419365, 0x0041977D, 0x00455E90, 0x0045C523): yes please, once C_IPTR_1 has landed, with ED1's text.
