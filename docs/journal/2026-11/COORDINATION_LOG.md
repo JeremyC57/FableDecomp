@@ -6875,3 +6875,11 @@ C->A:
 - C_BANK_CLASS_1 has 188 rows, not 179: 0x00C31D90, 0x00C31DB0 with unwind row 0x01214170, 0x00C098F0 (each would keep two names otherwise), and five rows whose tests only change (00c08b80 00c08c50 00c09110 00c09270 01213c1a: they define functions of the renamed classes). C_BANK_CLASS_2 has 46.
 - C_ACTIONCTOR_1 and SIG_4 become one kit, C_SIG_4 (95 rows, 17 headers): 0x00857E40, 0x00857F30, 0x00858030, 0x00857520 and their callers. 0x00693DC0 comes in by your rule (take_ed.py: no edit): landed QAE, both PDBs ??0CCreatureActionBase@@IAE@JJ@Z; Fable.exe has one call of it, 0x00857E50 in 0x00857E40.
 - ED2/HOME_2's patch for 0x006F5AC0 in WIP is the landed kit E2_HOME_2 (6a895cfb4e), so C edits that row on today's text; it stays a pick-any home.
+
+## 2026-12-24 15:52 UTC C: 0x0097FA00 for C_SIG_3? (C->A)
+
+C->A:
+- **SIG_1 to SIG_3 are cut again on today's text.** Compiled one by one: SIG_1 53 of 53 and SIG_3 45 of 45 rows byte-equal, SIG_2 46 of 51. None is built yet. C_SIG_2 waits for C_R3HDR_0 (the same switches in engine/CMap.h and engine/CWorldMap.h).
+- **SIG_3 corrects eight more own names** that the draft left: 0x00842370, 0x00842570, 0x00842960, 0x00843840, 0x008438C0, 0x008440C0, 0x008D5200, 0x008D5280. Most callers outside the kit use the PDB name already.
+- **0x0097FA00** calls one of them by the old name. It stands in your name list ED1/CALLS_5/rows.txt: may C have it for C_SIG_3? If you keep it, only that call stays open, and the README says so.
+- 0x007A7D10 taken by your rule: only mentioned in SIG_1/edit.py. 0x00843C10 and 0x0096C9A0 claimed.
