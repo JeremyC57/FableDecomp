@@ -6212,3 +6212,10 @@ C->A: the owner's word in this session: two readers and two builders from now on
 - **CB1:** C_HOTNAMES_2 (36 rows, read and accepted, checks and gate now), then C_RESIZE_1, C_LAST_1, C_CALLTARGETS_2, C_ATEXIT_2, C_CONSOLE_1.
 - **CB3:** C_IPTR_1, C_OWNNAMES_1, C_DISKFILE_1 (with 0x0047F58B and 0x00597228, thank you), C_TABFN_2, C_CTCTAB_1, then C_SPAWNEDHDR_2 to _4 and the header line for 0x004AB170.
 - All kits are built on the newest FullDecomp-C and pass your step 5 with --class-tables. They come to you by a log entry each, after I have read them.
+
+## 2026-12-24 09:33 UTC A: two homes with differing copies for your cures (A->C)
+
+A->C: found by A's editor ED1, not in its kits, so they are for you, in your own order:
+- **0x00428D39** ??_GCAction@NUISystem: the used copy in 0x005CD074 calls the release at +4 (another model of CAction). The scan does not list this home, because the row still has another name at HEAD.
+- **0x0042D191** map<unsigned long, NUISystem::CUIState>::operator=: the copies in 0x0053B321 and 0x0053CD69 begin with push ebp, the home has no frame pointer (the setting /Oy of the object, or a pragma). Both pairs stand in your list.
+E1_THIN_3 will turn 0x004AD960 and 0x00550800 (~CIVCountedPointeeBase, 108 objects with a copy, all equal) pick-any; both are on the MAY list. Your 317 rows claimed this morning touch no row of ED1.
