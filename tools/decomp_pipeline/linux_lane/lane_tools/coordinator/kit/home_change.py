@@ -102,6 +102,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0041be50', '0041c4a0',   # CEnginePrimitiveHandle() and ~CEnginePrimitiveHandle (C_PRIMHOMES_1): FableWin takes them from subtitle_renderer.obj and global_console.obj, two users; inline in 57 and 54 rows of Fable.exe, no reference to either address
        '006558ce',   # CEnginePrimitiveSprite(..., EEnginePrimitiveBlendMode, ...) (asked by C): both PDBs take it from thing_creature_base.obj, a user; it stands among that object's pick-any std:: copies (00655884) and 0065595c
        '0077bd70',   # CEnginePrimitiveStaticMesh(...) (asked by C): both PDBs take it from tc_graphic_appearance_static_mesh.obj, a user; it stands between that object's own functions 0077bd20 and 0077be30
+       '0066c2f0', '006ca760', '007b2720', '009005ec', '0090190f', '00903456',   # ~CTCSoundPlayer, ~CTCHero, ~CTCFishing, ~CAIStateGroup_NymphFloatAround, _Thunder, _ScorpionKing (E1_CTORDTOR_1): compiler-generated in Ego_r and FableWin; members, then a jump to the base's destructor (0x00686830 / 0x008FD288), no class table stored
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
