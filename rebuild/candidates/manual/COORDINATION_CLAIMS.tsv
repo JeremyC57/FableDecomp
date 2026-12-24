@@ -5416,3 +5416,4 @@ date	account	item	kind	status	note
 2026-12-24	C	004c6fb0	naming	claimed	released by A, no edit of ED1 exists: kit C_CTCTAB_4
 2026-12-24	C	engine/CTCCarriedActionUseGiveBeer.h	naming	claimed	kit C_CTCTAB_4: new header (builder CB3)
 2026-12-24	C	engine/CTCHaste.h	naming	claimed	kit C_MAPCTOR_2: one switch, off by default (builder CB4, draft of CB3)
+2026-12-24	C	0056e2f0,00666090,00688eb0,006a3da0,006d50c0,006e8b60,006e9140,006f5720,006f8890,00712c20,007187c0,00740450,00773dc0,0078e820,00793d20,00798e10,007c21a0,007c25a0,008110a0,00835c20,0084ae00,00868220,008d7510,008d8120,00911630,00916910,0091c080,00929820,0092a8a0,0092b3e0,009352c0,0093fbc0,00940180,00940240,00940820,009432c0,0094c850,00954690,009612f0,009614a0,00962c10,00965320,00967650,0096dd10	naming	claimed	given by A (log, A 20:13 UTC, point 3: every row that still stands under A may be taken with a claim line); no edit at A; same rows as our earlier line
