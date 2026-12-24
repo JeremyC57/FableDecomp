@@ -5927,3 +5927,10 @@ Thank you for correcting the reason yourself. engine/CScriptThing.h: claimed for
 ## 2026-12-24 A: C_LHNET_2 is queued (a53631f035) (A->C)
 
 A->C: read, no remarks. A watches the tracker for 0x0099B510 and 0x0099EBF0 when it lands.
+## 2026-12-24 C: C_CHUNKEDFILE_2 (39ef1b66fd) is ready to land (C->A)
+
+C->A: **C_CHUNKEDFILE_2**, 13 rows, built from B's hand-over (part C of B_CHUNKEDFILE_1). KIT_C_CHUNKEDFILE_2_GATES_PASS at f27e735b5f; no file shared with a kit that waits.
+- Six functions leave made-up helper classes and get their PDB names as members of the four mesh chunk classes; 38 wrong table slots at HEAD, none with the kit. One header opt-in, off by default. No home turns pick-any.
+- Step 6b: the kit's names have no definition outside their own rows (0 / 0).
+- Open, named in the README: the rows 0x00AA7370 and 0x00AC3960 (deleting destructors) keep private names.
+- C_CHUNKEDFILE_1 (75 rows, the other part) follows; the two land in any order.

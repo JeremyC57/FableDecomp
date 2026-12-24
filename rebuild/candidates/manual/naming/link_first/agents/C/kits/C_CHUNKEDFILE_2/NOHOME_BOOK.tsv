@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z	addr:00aa7370	B_CHUNKEDFILE_1	slot 0 of the class table 0x0129E3C0, reached by the leaf that stores it (0x00AA5B30); the row 0x00AA7370 is landed under a private name and takes this one in a later kit
+??_GC3DMeshFilePartitionChunk@@UAEPAXI@Z	addr:00ac3960	B_CHUNKEDFILE_1	slot 0 of the class table 0x0129EF4C, reached by the leaf that stores it (0x00AC29C0); the row 0x00AC3960 is landed under a private name and takes this one in a later kit
