@@ -1,0 +1,44 @@
+addr       parity           behav  name
+0099a2f0   RELOCATION_MATCH PASS   CBaseClassNonCopyable
+0099a360   RELOCATION_MATCH PASS   Uninitialise
+0099a410   RELOCATION_MATCH PASS   ~CInitBaseClass
+0099a330   MATCH            PASS   IsValid
+0099a3c0   RELOCATION_MATCH PASS   ClearIntelligentPointers
+0099a490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  0099a2f0 RELOCATION_MATCH CBaseClassNonCopyable::??0CBaseClassNonCopyable@@IAE@XZ
+  0099a360 RELOCATION_MATCH CInitBaseClass::?Uninitialise@CInitBaseClass@@IAEXXZ
+  0099a410 RELOCATION_MATCH CInitBaseClass::??1CInitBaseClass@@UAE@XZ
+  0099a330 MATCH CInitBaseClass::?IsValid@CInitBaseClass@@QBE_NXZ
+  0099a3c0 RELOCATION_MATCH CBaseObject::?ClearIntelligentPointers@CBaseObject@@QAEXXZ
+  0099a490 RELOCATION_MATCH CInitBaseClass::??_GCInitBaseClass@@UAEPAXI@Z
+addr       parity           behav  name
+0099a340   MATCH            PASS   Validate
+0099a3b0   MATCH            PASS   operator=
+0099a2d0   RELOCATION_MATCH PASS   CBaseClass
+0099a380   RELOCATION_MATCH PASS   CBaseObject
+0099a430   RELOCATION_MATCH PASS   ~CBaseObject
+0099a4d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  0099a340 MATCH CInitBaseClass::?Validate@CInitBaseClass@@UBEXXZ
+  0099a3b0 MATCH CBaseObject::??4CBaseObject@@IAEAAV0@ABV0@@Z
+  0099a2d0 RELOCATION_MATCH CBaseClass::??0CBaseClass@@QAE@XZ
+  0099a380 RELOCATION_MATCH CBaseObject::??0CBaseObject@@IAE@XZ
+  0099a430 RELOCATION_MATCH CBaseObject::??1CBaseObject@@MAE@XZ
+  0099a4d0 RELOCATION_MATCH CBaseObject::??_GCBaseObject@@MAEPAXI@Z
+addr       parity           behav  name
+0099a350   MATCH            PASS   Initialise
+0099a400   MATCH            PASS   Validate
+0099a310   RELOCATION_MATCH PASS   CInitBaseClass
+0099a390   RELOCATION_MATCH PASS   CBaseObject
+0099a470   WARN STANDIN_LEAF ??_GCBaseClassNonCopyable@@MAEPAXI@Z (catalog CBaseClass::ScalarDeletingDestructor; names another function)
+0099a470   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 5
+  0099a350 MATCH CInitBaseClass::?Initialise@CInitBaseClass@@IAE_NXZ
+  0099a400 MATCH CBaseObject::?Validate@CBaseObject@@UBEXXZ
+  0099a310 RELOCATION_MATCH CInitBaseClass::??0CInitBaseClass@@QAE@XZ
+  0099a390 RELOCATION_MATCH CBaseObject::??0CBaseObject@@IAE@ABV0@@Z
+  0099a470 RELOCATION_MATCH CBaseClass::??_GCBaseClassNonCopyable@@MAEPAXI@Z

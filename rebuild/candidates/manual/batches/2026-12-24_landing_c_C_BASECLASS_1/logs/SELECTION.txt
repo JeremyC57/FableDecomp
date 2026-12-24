@@ -1,0 +1,2 @@
+SELECTION_CHANGE 0099a360 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?Uninitialise@CInitBaseClass@@IAEXXZ
+SELECTION_CHANGE summary: 15 rows measured, 14 unchanged, 1 changed, 0 not measured

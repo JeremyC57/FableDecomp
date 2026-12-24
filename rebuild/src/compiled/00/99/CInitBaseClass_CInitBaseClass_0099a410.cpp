@@ -1,13 +1,5 @@
+// CInitBaseClass::~CInitBaseClass() -- Uninitialise, expanded, then the base
 // Leaf: ??1CInitBaseClass@@UAE@XZ
-// Flags: /O2 /Oy /W3
-// lib_base_class.obj. The scoped teardown calls Uninitialise before the CBaseClass destructor.
-#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
-#define FABLE_RETAIL_CINITBASECLASS_UNINITIALISE
-#define FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
-#define FABLE_RETAIL_CINITBASECLASS_INLINE_UNINITIALISE_PASS32
-#include "engine/CInitBaseClass.h"
-
-CInitBaseClass::~CInitBaseClass()
-{
-    Uninitialise();
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A410.
+// The code stands in the file of 0x0099A2F0.
+#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"

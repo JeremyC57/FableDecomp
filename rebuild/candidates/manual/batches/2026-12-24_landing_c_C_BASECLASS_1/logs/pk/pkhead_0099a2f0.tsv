@@ -1,0 +1,5 @@
+# leaf ??0CBaseClassNonCopyable@@IAE@XZ  source_a=yes  
+EQ	EQ	0099a2e0	a2,b,c	pickany	7	7	n	y	??1CBaseClass@@UAE@XZ
+EQ	EQ	004371f0	c	pickany	30	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	0099a2d0	b,c	strong	9	9	n	n	??0CBaseClass@@QAE@XZ
+EQ	EQ	0099a470	b,c	pickany	31	31	n	y	??_GCBaseClassNonCopyable@@MAEPAXI@Z

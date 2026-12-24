@@ -1,20 +1,5 @@
-// CInitBaseClass::Initialise() -- mark the object valid and report success
+// CInitBaseClass::Initialise() -- marks the object valid
 // Leaf: ?Initialise@CInitBaseClass@@IAE_NXZ
-// Retail: Fable.exe @ 0x0099A350, 6 bytes, thiscall plain `ret`, bool in al.
-// Identity (proven): Ego_r.pdb CInitBaseClass = { vptr, bool Valid +4 } with ?Initialise@CInitBaseClass@@IAE_NXZ (protected),
-// ?Uninitialise@CInitBaseClass@@IAEXXZ, ?IsValid@CInitBaseClass@@QBE_NXZ; retail has the run back to back: IsValid
-// 0x0099A330 (`mov al,[ecx+4]`), Validate 0x0099A340 (`ret`), this body (Valid = true), Uninitialise 0x0099A360 (clears
-// Valid). Its nine callers (e.g. 0x00413120, 0x0048A210) call it first thing in derived Initialise bodies and test al.
-// reloc_bindings already has ?Initialise@CInitBaseClass@@QAE_NXZ (public; the PDB says protected, IAE).
-// Label correction: catalog "CXMVPlaybackInfo" (module CXMVPlaybackInfo).
-// Callees: none.
-// Layout: engine/CInitBaseClass.h (vptr, Valid +4) with the declaration opt-in FABLE_RETAIL_CINITBASECLASS_INITIALISE (was a local model).
-// Shape: `mov al,1 ; mov [ecx+4],al` -- the stored constant is reused as the result.
-#define FABLE_RETAIL_CINITBASECLASS_INITIALISE
-#include "engine/CInitBaseClass.h"
-
-bool CInitBaseClass::Initialise()
-{
-    Valid = true;
-    return true;
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A350.
+// The code stands in the file of 0x0099A2F0.
+#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"

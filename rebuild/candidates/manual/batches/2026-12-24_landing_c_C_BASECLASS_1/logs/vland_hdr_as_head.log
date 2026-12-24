@@ -1,0 +1,25 @@
+addr       parity           behav  name
+0099a310   RELOCATION_MATCH PASS   CInitBaseClass
+0099a390   RELOCATION_MATCH PASS   CBaseObject
+0099a490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  0099a310 RELOCATION_MATCH CInitBaseClass::??0CInitBaseClass@@QAE@XZ
+  0099a390 RELOCATION_MATCH CBaseObject::??0CBaseObject@@IAE@ABV0@@Z
+  0099a490 RELOCATION_MATCH CInitBaseClass::??_GCInitBaseClass@@UAEPAXI@Z
+addr       parity           behav  name
+0099a330   MATCH            PASS   IsValid
+0099a3c0   RELOCATION_MATCH PASS   ClearIntelligentPointers
+0099a4d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  0099a330 MATCH CInitBaseClass::?IsValid@CInitBaseClass@@QBE_NXZ
+  0099a3c0 RELOCATION_MATCH CBaseObject::?ClearIntelligentPointers@CBaseObject@@QAEXXZ
+  0099a4d0 RELOCATION_MATCH CBaseObject::??_GCBaseObject@@MAEPAXI@Z
+addr       parity           behav  name
+0099a380   RELOCATION_MATCH PASS   CBaseObject
+0099a430   RELOCATION_MATCH PASS   ~CBaseObject
+
+WINS: 2
+  0099a380 RELOCATION_MATCH CBaseObject::??0CBaseObject@@IAE@XZ
+  0099a430 RELOCATION_MATCH CBaseObject::??1CBaseObject@@MAE@XZ

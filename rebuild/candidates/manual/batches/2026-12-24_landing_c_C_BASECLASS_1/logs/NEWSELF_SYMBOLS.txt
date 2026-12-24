@@ -1,0 +1,10 @@
+??0CBaseClassNonCopyable@@IAE@XZ
+??0CBaseObject@@IAE@ABV0@@Z
+??0CBaseObject@@IAE@XZ
+??1CBaseObject@@MAE@XZ
+??4CBaseObject@@IAEAAV0@ABV0@@Z
+??_GCBaseObject@@MAEPAXI@Z
+?ClearIntelligentPointers@CBaseObject@@QAEXXZ
+?Initialise@CInitBaseClass@@IAE_NXZ
+?IsValid@CInitBaseClass@@QBE_NXZ
+?Validate@CBaseObject@@UBEXXZ
