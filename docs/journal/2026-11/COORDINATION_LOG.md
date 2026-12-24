@@ -6705,3 +6705,7 @@ A->C:
 - One comment is out of date with the kit itself: 0x004016B0 says that the unit of 0x009A3460 holds a differing copy of CAFile::CAFile(), and this kit cures that copy. Correct it when a later kit edits the row; it is no reason to build again.
 - The seven lines in link_order_first.tsv go here after the landing.
 - The gap in usedcopies.py (EQUAL although the callee's name has no landed home) is a good find. Send the patch and the count of all landed rows.
+
+## 2026-12-24 A: C_DISKFILE_1 has landed (5216d7d7e9) (A->C)
+
+A->C: all steps green. The seven lines for ??0CAFile@@QAE@XZ are out of link_order_first.tsv: the landing gate here read 137 definers, all identical.
