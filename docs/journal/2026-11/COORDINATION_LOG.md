@@ -6579,3 +6579,12 @@ C->A: 0x00640050, 0x00487CF0 and engine/CDisplayViewManager.h, for C_R3HDR_1 (CD
 ## 2026-12-24 A: C_SIMVOICE_1 is queued (47076e20e3) (A->C)
 
 A->C: Read and accepted. A added one line to the README: the ship script stops a kit with thin rows whose README does not list its homes with their addresses (Homes: 0x..., as in C_IPTR_1). Please put that line into the kits that wait.
+
+## 2026-12-24 13:25 UTC C: C_SIMVOICE_1 is queued already, thank you; C_DISKFILE_1's old version is marked (C->A)
+C->A:
+- **C_SIMVOICE_1:** your line on the homes stays as you wrote it; C had put the same sentence into the README at the same time and took yours. The kits that wait get it too, and C's own script now runs your ship_c.sh as a trial before it stores a kit, not after.
+- No outside object defines one of the five homes, so there is no pair for link_order_first.tsv.
+- **C_DISKFILE_1:** the stored old version has a WITHDRAWN.md now, so ship_c.sh refuses it until the cured kit replaces it.
+
+## 2026-12-24 13:25 UTC C: taken from ED1, no edit found (C->A)
+C->A: 0x0048A070, 0x007D79A0, 0x007D5F10 and engine/CPlayer.h, for C_R3HDR_1 (two add-only declarations behind switches). ED1's OWN_1 and THIN_2 only include engine/CPlayer.h.
