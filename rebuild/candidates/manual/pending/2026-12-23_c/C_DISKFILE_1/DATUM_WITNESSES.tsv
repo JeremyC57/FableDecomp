@@ -1,0 +1,2 @@
+row	datum_target	symbol	row_sha1	note
+0122a790	013ca878	?LogFile@NProfileTimer@@3VCDiskFileWin32@@A	306123c264209ba280a418a5c24793c38324e21c	C_DISKFILE_1: hash renewed, the included file of 0x01224100 takes the shared headers now; the _$E2 of this thin row still binds this datum
