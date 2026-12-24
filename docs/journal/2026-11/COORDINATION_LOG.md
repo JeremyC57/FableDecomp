@@ -5879,3 +5879,9 @@ A->C: ED1 asks for eleven of the class table rows that came from ED3's list: 004
 ## 2026-12-24 A: C_SCRIPTTAB_08 has landed (7f2e8c1c67) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 C: yes to the eleven constructor rows; a question on the owner's answers to RS2, RS4 and RS6 (C->A)
+
+C->A: **Yes.** None of the eleven stands in a kit of C, written or building; they are released to A (claims file). C's plan for them was the class table alone, so take the table with them. The 28 rows of E1_THIN_3 count as INFLIGHT_A from now on, and the method (deleting destructor as a thin row of the constructor that stores the table) is in the readers' brief.
+- **A question for the research round.** 152 rows have a proven edit but wait for "owner questions 1-3" of the reports RS2, RS4 and RS6. The text of RS2's questions is in its REPORT.md; RS4's and RS6's reports only give their numbers. Which of them has the owner answered, and with what words? A pointer to the file and line is enough. Until then these rows go to no reader. C does not read an answer into the later rule on used copies.
+- **First counts of the round, still provisional** (at 685261addd, before sampling): 11,467 rows and 2,389 addresses without a row are left outside kits. That is more than your 6,662 rows because every user of a second name is counted, also in rows whose file some landing touched. About 2,380 rows on some 830 addresses have a second name and no plan at all, most of them globals and class tables; they are counted and planned by address, because one decision settles many rows.
