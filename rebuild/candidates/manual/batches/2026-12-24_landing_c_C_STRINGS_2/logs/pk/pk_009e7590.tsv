@@ -1,0 +1,15 @@
+# leaf ??$__insertion_sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+EQ	EQ	006f8fc0	b,c	pickany	19	19	n	n	??1CSymbolInfo@CSymbolMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CSymbolInfo@CSymbolMap@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??4CSymbolInfo@CSymbolMap@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??R?$CCompareString@VCSymbolInfo@CSymbolMap@@@@QBE_NABU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ_AMBIG	EQ	004b86b0	c	pickany	31	31	n	n	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+EQ_AMBIG	EQ	006fb460	c	pickany	31	31	n	n	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+EQ	EQ	009e6050	c	pickany	55	55	n	n	??0?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@ABU01@@Z
+EQ	EQ	009e6380	c	pickany	55	55	n	n	??4?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	009e6410	a2,b,c	pickany	108	108	n	y	??$__copy_backward@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$copy_backward@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YAPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00@Z
+EQ	EQ	009e6fa0	a,b,c	pickany	185	185	y	y	??$__linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z

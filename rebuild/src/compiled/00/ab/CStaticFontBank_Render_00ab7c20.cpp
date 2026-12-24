@@ -1,7 +1,6 @@
 // 00ab7c20 CStaticFontBank::Render
 // Inferred: parenthesized texture-coordinate products reproduce the vertex-copy schedule.
 // Leaf: ?Render@CStaticFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z
-// Flags: default
 #define FABLE_RETAIL_CSTATICFONTBANK_RENDER_PASS28
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_CSYSTEMMANAGER

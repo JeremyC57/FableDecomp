@@ -1,34 +1,37 @@
-class CPlayerGuiDef;
-// Literal (NF418, 2026-11-25): was extern int data (its address pushed) `g_funcInfo` (table ?g_funcInfo@@3HA -> 0x0123173C); now spelled at the use site:
-//   "PLAYER_GUI_PC", retail's pooled literal at 0x0123173C (/GF-merged ??_C@, NF418 CLASSIFICATION.tsv).
-//   The (int*) cast keeps the InitGuard stand-in's signature (it is CCharString::CCharString(const char*, long) 0x0099EBF0, table-bound);
-//   it goes with the port (NF418 T3).
-
-struct InitGuard
-{
-    void *slot;
-    InitGuard(int *p, int n);
-    ~InitGuard();
-};
-
-struct Builder
-{
-    Builder *Build();
-};
-
-extern CPlayerGuiDef *g_playerGuiDef;
-extern Builder *__stdcall AcquireBuilder(InitGuard *out, CPlayerGuiDef **slot);
-
-// Leaf: PeekGuiDef
-class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+// CPlayerGui::PeekGuiDef() -- the player GUI definition; loaded by name on first use
+// Leaf: ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+// Name: Ego_r.pdb and FableWin.pdb, public static.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
+// Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
+//   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/CGameDefinitionManager.h"
 
 const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
 {
-    if (g_playerGuiDef == 0)
-    {
-        InitGuard g((int*)"PLAYER_GUI_PC", -1);
-        Builder *b = AcquireBuilder(&g, &g_playerGuiDef);
-        b->Build();
-    }
-    return *g_playerGuiDef;
+    if (PGuiDef.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
+    return *PGuiDef;
 }

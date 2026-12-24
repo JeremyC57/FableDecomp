@@ -1,0 +1,14 @@
+# leaf ?Render@CStaticFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	_floorf
+EQ	EQ	00689370	b	pickany	19	19	n	n	?floor@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?FindGlyph@CStaticFontBank@@IBEPAVCGlyph@@G@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetD3DCOLOR@CRGBColour@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0D3DXVECTOR4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0D3DXVECTOR4@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0FONT2DVERTEX@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?InitFont2DVertex@@YI?AUFONT2DVERTEX@@ABUD3DXVECTOR4@@KMM@Z

@@ -1,5 +1,5 @@
 // CStreamingFontBank::GetStringExtents(const wchar_t*, bool) -- measure a wide string's width/height in pixels (stop at the first newline when single-line)
-// Leaf: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z
+// Leaf: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z
 // Retail 0x009A14E0, 384 bytes (virtual, const, hidden C2DExtentsF result: `ret 0Ch`). Callees: CStreamingFontBank::GlyphLookup
 // 0x009A1140 (__fastcall, ushort char), __ftol2 0x00BFEA70. Globals: the glyph adjustment table pointer 0x013BDA40.
 // Pools: 2^32 0x0122DCB4 (unsigned-to-float fix-up), 0.01f 0x01230A5C, 0.0f 0x0122DEDC, 0.5f 0x0122F59C.
@@ -12,10 +12,10 @@
 // stores sit between the fild and the fix-up; the loop walks the parameter itself (`while (*str) { c = *str++; ...}`,
 // giving retail's `xor eax,eax ; mov ax,[esi]`); `Advance * (Scale * 0.01f)` keeps the scale product first; both exits
 // build the result through the two-float ctor so the early return keeps its own tail.
-// The lane has no native wchar_t: the string is `const unsigned short*` (retail mangles `PB_W`).
-// Port (NF40, round 4): the PDB member (Ego_r.pdb / FableWin.pdb ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z,
+// The lane has no native wchar_t: the string is `const unsigned short*` (the PDBs mangle native wchar_t there).
+// Port (NF40, round 4): the PDB member (Ego_r.pdb / FableWin.pdb, PB_W there: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z here,
 //   vtable 0x0129AB54 slot 1) defined on engine/CStreamingFontBank.h (FABLE_RETAIL_CSTREAMINGFONTBANK + _GLYPHLOOKUP over
-//   engine/CFontBank.h: the +0x04 line height is CFontBank::FontHeight; PASS22_STREAMING_FONT_CTOR for the PB_W parameter) with engine/C2DExtentsF.h, CStreamingGlyph.h,
+//   engine/CFontBank.h: the +0x04 line height is CFontBank::FontHeight; PASS22_STREAMING_FONT_CTOR for the FableFontWideChar parameter) with engine/C2DExtentsF.h, CStreamingGlyph.h,
 //   CStreamingGlyphData.h, CStreamingGlyphAdjustment.h. CStreamingGlyphLookup has no shared header (same local model as the
 //   landed Render 0x009A25D0). The 0x013BDA40 adjustment table is the anonymous-namespace glyphTextureCacheGlyphAdjustment (Ego_d.pdb
 //   PUB32), as the landed 0x009A3640 / 0x009A25D0 bind it (NF192 q4204).

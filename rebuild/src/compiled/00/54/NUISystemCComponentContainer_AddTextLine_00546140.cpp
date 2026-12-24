@@ -1,38 +1,27 @@
-// NUISystem::CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags) -- resolve the named font through the front end's font bank (none for an empty name) and add the text line through the virtual AddText
+// NUISystem::CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags) -- find the index of the named font in the front end's font data bank (0 for an empty name) and add the text line through the overload that takes the index
+// Leaf: ?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@VCCharString@@J@Z
+// Name: Ego_r.pdb and FableWin.pdb. The strings and the colour are the shared global classes.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00546140, 133 bytes (144 with padding). Vtable 0x01247AF4 slot 142.
-// Callees: NUISystem::CFrontEndManager::GetInstance 0x0041E5F2, the font bank's GetFont(const CCharString&)
-//          0x009CCDC0 (a map lookup returning the stored pointer or null; manifest label
-//          CQuestManager::OnQuestStartScreenDisplayed is propagated), operator delete 0x00BFE9BC, this
-//          component's slot 143 (+0x23c, AddText), CCharString::~CCharString 0x0099EAE0 (the by-value
+// Callees: NUISystem::CFrontEndManager::GetInstance 0x0041E5F2, the font data bank's CBankFile::FindIndexBySymbol
+//          0x009CCDC0 (a map lookup that returns the index of the entry, or 0), operator delete 0x00BFE9BC, this
+//          component's slot 143 (+0x23c, the AddTextLine overload that takes the font's index), CCharString::~CCharString 0x0099EAE0 (the by-value
 //          parameter, destroyed by the callee).
 //
 // Shape: the manager is fetched first; a non-empty name (data block non-null with a non-zero length)
-// copies the manager's counted font-bank pointer (+0x10 object, +0x14 count block) into a local that
+// copies the manager's counted font data bank pointer (+0x10 object, +0x14 count block) into a local that
 // lives in registers (add-ref `inc [esi]`, release `dec [esi] ; jne`), passes the name by reference
-// (its own argument slot) and keeps the result in edi. The colour is passed by value: CRGBColour's
+// (its own argument slot) and keeps the index in edi. The colour is passed by value: CRGBColour's
 // copy constructor goes through its inline four-channel Set (D3DCOLOR byte order, as the landed
 // CScriptScreenText copy 0x0043F490), so it is built in the reserved argument slot.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBANKFILE_FINDINDEX
+#include "fable_string.h"
+#include "engine/CRGBColour.h"
+#include "engine/CBankFile.h"
+class CWideString;
+
 namespace NUISystem {
 
-struct SStringData {
-    long m_refCount;                        // +0
-    long m_length;                          // +4
-};
-
-class CCharString {
-public:
-    SStringData* m_pData;
-    ~CCharString();                         // 0x0099EAE0
-};
-
-struct CWideString;
-struct CFont;
-
-struct CRGBColour {                         // D3DCOLOR byte order
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
 
 struct SCountBlock {
     long m_references;                      // +0
@@ -40,12 +29,8 @@ struct SCountBlock {
     void* m_pObject;                        // +8
 };
 
-struct CFontBank {
-    CFont* GetFont(const CCharString& name);   // 0x009CCDC0
-};
-
 struct CCountedFontBank {
-    CFontBank* m_pObject;                   // +0
+    CBankFile* m_pObject;                   // +0
     SCountBlock* m_pCount;                  // +4
     CCountedFontBank(const CCountedFontBank& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
     {
@@ -59,7 +44,7 @@ struct CCountedFontBank {
             operator delete(m_pCount);
         }
     }
-    CFontBank* operator->() const { return m_pObject; }
+    CBankFile* operator->() const { return m_pObject; }
 };
 
 class CManager { public:
@@ -211,19 +196,20 @@ class CComponentContainer { public:
     virtual void v139();
     virtual void v140();
     virtual void v141();
+    // Both PDBs name the two overloads. The compiler gives overloads their slots in the reverse of the order of declaration.
+    virtual void AddTextLine(const CWideString& text, CRGBColour colour, unsigned long font, long flags);     // slot 143 (+0x23c)
     virtual void AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags);   // slot 142
-    virtual void AddText(const CWideString& text, CRGBColour colour, CFont* font, long flags);   // slot 143 (+0x23c)
 };
 
 void CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags)
 {
     CManager* frontEnd = CManager::GetInstance();
-    CFont* font = 0;
-    if (fontName.m_pData != 0 && fontName.m_pData->m_length != 0) {
+    unsigned long font = 0;
+    if (!fontName.IsEmpty()) {
         CCountedFontBank bank = frontEnd->m_pFontBank;
-        font = bank->GetFont(fontName);
+        font = bank->FindIndexBySymbol(fontName);
     }
-    AddText(text, colour, font, flags);
+    AddTextLine(text, colour, font, flags);
 }
 
 }

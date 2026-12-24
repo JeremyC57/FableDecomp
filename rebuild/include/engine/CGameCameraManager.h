@@ -44,6 +44,10 @@ class CWorld; class CThing; class CThingGameObject; class CThingCreatureBase; cl
 class CCameraModeDef; class CCameraManagerSetDef; class CCameraManagerDef;
 class CGameCameraManager : public CAIGameCameraBase {
 public:
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL
+    // Opt-in (row 0x00699090): Ego_r.pdb / FableWin.pdb ?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ (public). Declaration only.
+    void SetAutomaticCameraControl();                                    // 0x00699090
+#endif
 #ifdef FABLE_RETAIL_EARTHQUAKE_PASS33
     void SetEarthquakeAt(const C3DVector&, float strength, float length, bool global);
 #endif

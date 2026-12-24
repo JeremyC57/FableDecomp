@@ -1,0 +1,47 @@
+orphan check: 41 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13895 live self addresses added)
+orphan check: 41 symbols lose their last address
+orphan check: 34519 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @CCharString_Detach@4 @Inner_call_edx@8
+orphan check: preprocessor cache 16652 hits, 18698 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34504 hits (831 of them thin rows read from their unit), 15 compiled ($S/orphan_cache)
+  ??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasicStringChar@@QAE@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasicString_009a07a0@@QAE@KD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasicString_009a07f0@@QAE@PBDK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasicString_char@@QAE@KD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0InitGuard@@QAE@PAHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0ScopedGuard@@QAE@PBDH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SymbolString@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCharString@NUISystem@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1InitGuard@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1ScopedGuard@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddTextLine@CComponentContainer@NUISystem@@UAEXABUCWideString@2@UCRGBColour@2@VCCharString@2@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignFromData@CBasicString_char@@QAEXPBDK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Build@Builder@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindCharPos@CWideString@@QBEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFont@CFontBank@NUISystem@@QAEPAUCFont@2@ABVCCharString@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CBasicStringChar@@QAEXJK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_009e7590@@YIXPAUSElement16@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_009e7d30@@YIXPAUSElement16@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert@@YIXPAUSymbolRecord@@0U1@UNonscalarTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveBackward@@YIPAUSymbolRecord@@PAU1@00AAUNonscalarTag@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetString@CBasicStringChar@@QAIXPAXIH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetString@CBasicString_009a07a0@@QAEXKD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetString@CBasicString_char@@QAEXKD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Truncate@CBasicStringChar@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsert@@YIXPAUSymbolRecord@@U1@UNonscalarTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_009e6d10@@YIXPAUSElement16@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@@YIXPAUSSymbolRecord@@0UCCompareString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAUSSymbolRecord@@0U1@UCCompareString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@00USSymbolEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@U21@USSymbolEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?baseDtor@BaseInput@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ctor_99ebf0@CCharString@@QAEPAV1@PBDH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?destroy@MemberAt8@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_CInputProcessManager_vtbl@@3HB: 0 landed objects define or reference it, 0 not cleared
+  ?g_playerGuiDef@@3PAVCPlayerGuiDef@@A: 0 landed objects define or reference it, 0 not cleared
+  ?get@Sub100@@QAEPAUInner@@PAUScopedGuard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @CCharString_Detach@4: 0 landed objects define or reference it, 0 not cleared
+  @Inner_call_edx@8: 0 landed objects define or reference it, 0 not cleared

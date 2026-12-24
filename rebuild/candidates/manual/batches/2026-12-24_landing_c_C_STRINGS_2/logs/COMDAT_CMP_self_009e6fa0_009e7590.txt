@@ -1,0 +1,18 @@
+selection	2	2	same
+size	185	185	same
+value	0	0	same
+bytes	66bc3e8d230cdcfac7af4524bf5e1c785df8d4d7	66bc3e8d230cdcfac7af4524bf5e1c785df8d4d7	same
+relocs	12	12	same
+  reloc	+c	type 20	?FastCompare@CCharString@@QBE_NABV1@@Z
+  reloc	+24	type 20	??$__copy_backward@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+30	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+3f	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+4c	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+6b	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+7a	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+87	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+95	type 20	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  reloc	+9e	type 20	??1CCharString@@QAE@XZ
+  reloc	+a7	type 20	??1CCharString@@QAE@XZ
+  reloc	+b0	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

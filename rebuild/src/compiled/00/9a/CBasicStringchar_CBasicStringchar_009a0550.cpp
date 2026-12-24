@@ -1,22 +1,8 @@
-// CBasicString<char>::CBasicString(unsigned long count, char fill) -- empty header, fast-extend on, then SetString(count, fill)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A0550, length 59 bytes (+ int3 padding).
-// Callees: CBasicString<char>::SetString(unsigned long, char) @ 0x009A0390.
-// Layout (Ego_r.pdb CBasicString<char>, 13 bytes): PData +0, StringLength +4, DataLength:31 at +8
-// (the top bit of that dword is a second, untouched bitfield: retail keeps it with
-// `and eax,80000000h`), UseFastExtend:1 at +0xc (retail `or dl,1`). The two bitfield writes are
-// read/modify/write of their storage units; PData and StringLength take immediate zero stores.
-struct CBasicString_char {
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength    : 31;           // +0x08 bits 0..30
-    unsigned long m_reserved    : 1;            // +0x08 bit 31 (not initialised here)
-    unsigned char UseFastExtend : 1;            // +0x0c bit 0
-    void SetString(unsigned long count, char fill);   // 0x009A0390
-    CBasicString_char(unsigned long count, char fill);
-};
-
-CBasicString_char::CBasicString_char(unsigned long count, char fill)
-    : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
-{
-    SetString(count, fill);
-}
+// CBasicString<char>::CBasicString(unsigned long length, char fill) -- empty header, fast-extend on, then SetString(length, fill)
+// Leaf: ??0?$CBasicString@D@@QAE@KD@Z
+// Name: FableWin.pdb 0x02F64EF0. Retail: Fable.exe @ 0x009A0550, 59 bytes. Callee: SetString(unsigned long, char) @ 0x009A0390.
+// The body is the inline constructor of the shared header; this row is its out-of-line copy.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_FILL
+#include "fable_string.h"
+template CBasicString<char>::CBasicString(unsigned long, char);

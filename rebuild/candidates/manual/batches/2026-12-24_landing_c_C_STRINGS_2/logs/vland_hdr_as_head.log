@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00438570   RELOCATION_MATCH PASS   PeekGuiDef
+006ac910   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006ac910   RELOCATION_MATCH PASS   Create
+009a14e0   WARN SHARED_HEADER_AVAILABLE CStreamingGlyphLookup (engine/CStreamingGlyphLookup.h)
+009a14e0   RELOCATION_MATCH PASS   GetStringExtents
+
+WINS: 3
+  00438570 RELOCATION_MATCH _global::?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+  006ac910 RELOCATION_MATCH CThingPlayerCreature::?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+  009a14e0 RELOCATION_MATCH CStreamingFontBank::?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z
+addr       parity           behav  name
+00546140   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00546140   RELOCATION_MATCH PASS   AddTextLine
+009a0b00   RELOCATION_MATCH PASS   ~CFontBank
+009e6d10   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+
+WINS: 3
+  00546140 RELOCATION_MATCH NUISystem::CComponentContainer::?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@VCCharString@@J@Z
+  009a0b00 RELOCATION_MATCH CFontBank::??1CFontBank@@UAE@XZ
+  009e6d10 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+addr       parity           behav  name
+00699090   RELOCATION_MATCH PASS   SetAutomaticCameraControl
+009a1090   RELOCATION_MATCH PASS   ~CStreamingFontBank
+009e7d30   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e7d30   RELOCATION_MATCH PASS   CSymbolInfo>>
+
+WINS: 3
+  00699090 RELOCATION_MATCH CGameCameraManager::?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ
+  009a1090 RELOCATION_MATCH CStreamingFontBank::??1CStreamingFontBank@@UAE@XZ
+  009e7d30 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z

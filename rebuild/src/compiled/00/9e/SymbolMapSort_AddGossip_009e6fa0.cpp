@@ -1,17 +1,21 @@
-// SymbolMapSort::LinearInsert -- insert a by-value three-string symbol record into its sorted prefix
-// Leaf: ?LinearInsert@@YIXPAUSymbolRecord@@0U1@UNonscalarTag@@@Z
-// Retail009E6FA0 length185. Propagated AddGossip label is wrong: fastcall(first,last,value,tag), ret20.
-// Native string copy0099EC30,assign0099EFB0,dtor0099EAE0; comparator CCharString::FastCompare 009E6530; move_backward009E6410; unguarded_insert009E66F0.
+// std::__linear_insert(first, last, value, comp) over the CSymbolMap entries -- put a by-value entry into the sorted prefix [first, last)
+// Leaf: ??$__linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6FA0, 185 bytes.
+// Callees: CCharString::FastCompare 0x009E6530, __copy_backward 0x009E6410, CCharString::operator= 0x0099EFB0, CCharString(const CCharString&)
+//   0x0099EC30, __unguarded_linear_insert 0x009E66F0, ~CCharString 0x0099EAE0.
+// Element: std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes (Ego_r.pdb CSymbolInfo: GroupName, EntryName, Val); comparator
+//   CCompareString<CSymbolMap::CSymbolInfo>, empty, by value. The engine is built with STLport 4.6, the PDB builds with Dinkumware, so no PDB lists
+//   this function; the name is the STLport one on the types above, as in the landed sibling 0x009E66F0. /Gr algorithm unit: __fastcall.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
 #define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
 #include "fable_string.h"
-// Actual string header omits the native copy constructor. Field-free API view retains its genuine storage.
-struct SymbolString:CCharString{SymbolString(const SymbolString&);};
-struct SymbolInfo{SymbolString GroupName;SymbolString EntryName;long Val;};
-struct SymbolRecord{SymbolString Name;SymbolInfo Info;};
-struct NonscalarTag{NonscalarTag(){}};
-SymbolRecord* __fastcall MoveBackward(SymbolRecord*,SymbolRecord*,SymbolRecord*,NonscalarTag&,int); //009E6410
-void __fastcall UnguardedInsert(SymbolRecord*,SymbolRecord,NonscalarTag); //009E66F0
-void __fastcall LinearInsert(SymbolRecord* first,SymbolRecord* last,SymbolRecord value,NonscalarTag tag){
- if(value.Name.FastCompare(first->Name)){MoveBackward(first,last,last+1,tag,0);*first=value;}
- else UnguardedInsert(last,value,tag);
-}
+#include "engine/CSymbolMap.h"
+
+typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> Entry;
+typedef CCompareString<CSymbolMap::CSymbolInfo> Compare;
+template void FABLE_FASTCALL std::__linear_insert<Entry*,Entry,Compare>(Entry*,Entry*,Entry,Compare);

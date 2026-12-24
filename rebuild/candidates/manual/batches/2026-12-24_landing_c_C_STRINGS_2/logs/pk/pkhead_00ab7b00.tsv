@@ -1,0 +1,4 @@
+# leaf ?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsF@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DExtentsF@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?FindGlyph@CStaticFontBank@@IBEPAVCGlyph@@G@Z

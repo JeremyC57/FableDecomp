@@ -242,6 +242,16 @@ public:
         SetString(text, length);
     }
 #endif
+#ifdef FABLE_RETAIL_CBASICSTRING_FILL
+    // Opt-in (rows 0x009A0390, 0x009A0550, 0x009A07A0, 0x0099EB40): FableWin.pdb ?SetString@?$CBasicString@D@@IAEXKD@Z (0x02F652A0, protected)
+    // and ??0?$CBasicString@D@@QAE@KD@Z (0x02F64EF0): a string of `length` characters, each `fill`. Retail has both out of line (0x009A0390,
+    // 0x009A0550) and expands the constructor in CCharStringData(long, char) (0x009A07A0) and in MakeOwnCopyOfDataOrEmptyString (0x0099EB40).
+protected:
+    void SetString(unsigned long length, T fill);
+public:
+    CBasicString(unsigned long length, T fill)
+        : PData(0), StringLength(0), DataLength(0), UseFastExtend(true) { SetString(length, fill); }
+#endif
     const T* PeekData() const { return PData; }
     unsigned long GetLength() const { return StringLength; }
 #ifdef FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
@@ -400,6 +410,9 @@ class CCharStringData
     CBasicString<char> Data;
 #ifdef FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
     void Reserve(long length) { Data.Reserve(length); }
+#endif
+#ifdef FABLE_RETAIL_CBASICSTRING_FILL
+    CCharStringData(long length, char fill) : Data(length, fill), NoRefs(1) { }
 #endif
 #if defined(FABLE_RETAIL_SHOP_STRING_DATA_CTORS26) && !defined(FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29)
     CCharStringData(const char* text) : Data(text), NoRefs(1) {}

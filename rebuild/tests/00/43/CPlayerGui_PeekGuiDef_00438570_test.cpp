@@ -1,28 +1,33 @@
-// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef: on first use builds the def from the name "PLAYER_GUI_PC" (retail 0x0123173C), length -1
-// (InitGuard = the CCharString(const char*, long) stand-in), then returns the cached def without rebuilding.
-// NF418 (2026-11-25): linked behaviour test: the row function is declared here, not defined, so the test links the row object and the
-// callees below are defined under the row's spellings; it asserts the literal text the row passes (a mutated literal fails).
+// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef: on first use loads the definition "PLAYER_GUI_PC" (retail 0x0123173C, length -1)
+// through the game's definition manager into CPlayerGui::PGuiDef, then returns the cached definition without loading again.
+// The row function is declared here, not defined: the test links the row object, and defines its callees under their real names.
 #include <cstdio>
 #include <cstring>
 class CPlayerGuiDef { public: int v; };
-struct InitGuard { void *slot; InitGuard(int *p, int n); ~InitGuard(); };
-struct Builder { Builder *Build(); };
-class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
-CPlayerGuiDef *g_playerGuiDef = 0;
-static CPlayerGuiDef g_def; static Builder g_builder;
-static const char* g_s = 0; static int g_n = 0, g_ctor = 0, g_dtor = 0, g_acq = 0, g_build = 0; static InitGuard* g_guard = 0;
-InitGuard::InitGuard(int *p, int n) { g_s = (const char*)p; g_n = n; ++g_ctor; g_guard = this; slot = 0; }
-InitGuard::~InitGuard() { ++g_dtor; }
-Builder *__stdcall AcquireBuilder(InitGuard *out, CPlayerGuiDef **slot) { ++g_acq; if (out != g_guard || slot != &g_playerGuiDef) g_acq += 100; *slot = &g_def; return &g_builder; }
-Builder *Builder::Build() { ++g_build; return this; }
+class CCharString { public: const char* Text; CCharString(const char* text, long length); ~CCharString(); };
+template <class T> class CDefPointer { public: T* PDef; };
+class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
+class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };
+class CPlayerGui { public: static CDefPointer<const CPlayerGuiDef> PGuiDef; static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
+static CPlayerGuiDef g_def; static CGameDefinitionManager g_manager;
+static const char* g_s = 0; static long g_n = 0; static int g_ctor = 0, g_dtor = 0, g_get = 0, g_load = 0; static const CCharString* g_name = 0;
+CCharString::CCharString(const char* text, long length) { Text = text; g_s = text; g_n = length; ++g_ctor; g_name = this; }
+CCharString::~CCharString() { ++g_dtor; }
+CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { ++g_get; return g_manager; }
+template <> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString& name, CDefPointer<const CPlayerGuiDef>* out) const
+{
+    ++g_load; if (&name != g_name || out != &CPlayerGui::PGuiDef || g_dtor != 0) g_load += 100;
+    out->PDef = &g_def; return true;
+}
 int main()
 {
     const CPlayerGuiDef& d = CPlayerGui::PeekGuiDef();
-    if (&d != &g_def || g_ctor != 1 || g_dtor != 1 || g_acq != 1 || g_build != 1 || g_n != -1 || g_s == 0 || std::strcmp(g_s, "PLAYER_GUI_PC") != 0) {
-        std::printf("FAIL first ctor=%d acq=%d s=%s\n", g_ctor, g_acq, g_s ? g_s : "(null)"); return 1;
+    if (&d != &g_def || g_ctor != 1 || g_dtor != 1 || g_get != 1 || g_load != 1 || g_n != -1 || g_s == 0 || std::strcmp(g_s, "PLAYER_GUI_PC") != 0) {
+        std::printf("FAIL first ctor=%d get=%d load=%d s=%s\n", g_ctor, g_get, g_load, g_s ? g_s : "(null)"); return 1;
     }
     const CPlayerGuiDef& d2 = CPlayerGui::PeekGuiDef();
-    if (&d2 != &g_def || g_ctor != 1 || g_acq != 1) { std::printf("FAIL cached\n"); return 1; }
+    if (&d2 != &g_def || g_ctor != 1 || g_load != 1) { std::printf("FAIL cached\n"); return 1; }
     std::printf("_global_00438570_TEST PASS\n");
     return 0;
 }

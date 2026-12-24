@@ -14,7 +14,7 @@
 namespace NFactory006ac910 {
 struct Physics {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void Set(const ::CTCParamsPhysicsBase&)=0;};
 } // (hoisted to global scope: naming wave 22, the PDB CCharString)
-class CCharString { public:void* data;CCharString(const char*,int=-1);~CCharString();};
+class CCharString { public:void* data;CCharString(const char*,long=-1);~CCharString();};
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004C9CA0 ?DoActivationSequence@CThing@@QAE_NXZ (was ?DoActivationSequence@CThingPlayerCreature@NFactory006ac910@@QAE_NXZ)

@@ -1,0 +1,10 @@
+NOTE	rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp: gains SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+NOTE	rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp: gains SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+NOTE	rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp: gains SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+NOTE	rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp: new local class CCharString (no shared header)
+NOTE	rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header
+NOTE	rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp: new local class CBase (no shared header)
+NOTE	rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp: new local class CDerivedModel (no shared header)
+NOTE	rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp: new local class CFontBankModel (no shared header)
+NOTE	rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp: new local class CName (no shared header)
+NOTE	rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp: new local class Text (no shared header)

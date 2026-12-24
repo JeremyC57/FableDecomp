@@ -170718,7 +170718,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e7e40'
-        Module = '_global'
+        Module = 'std'
         Source = '00/9e/global_SortSElement16009e7e40_009e7e40.cpp'
         TestSource = '00/9e/global_SortSElement16009e7e40_009e7e40_test.cpp'
         PassPattern = '009e7e40_TEST PASS'
@@ -193130,7 +193130,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a0550'
-        Module = 'CBasicString_char'
+        Module = 'CBasicString<char>'
         Source = '00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp'
         TestSource = '00/9a/CBasicStringchar_CBasicStringchar_009a0550_test.cpp'
         PassPattern = '009a0550_TEST PASS'
@@ -193144,7 +193144,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a07f0'
-        Module = 'CBasicString_009a07f0'
+        Module = 'CCharStringData'
         Source = '00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp'
         TestSource = '00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0_test.cpp'
         PassPattern = '009a07f0_TEST PASS'
@@ -199978,7 +199978,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a07a0'
-        Module = 'CBasicString_009a07a0'
+        Module = 'CCharStringData'
         Source = '00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp'
         TestSource = '00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0_test.cpp'
         PassPattern = '009a07a0_TEST PASS'
@@ -236840,6 +236840,7 @@ $catalog = @(
         Module = 'CCharString'
         Source = '00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp'
         TestSource = '00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS49'
         PassPattern = '0099eb40_TEST PASS'
     }
     [pscustomobject]@{
@@ -239494,7 +239495,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e6fa0'
-        Module = 'SymbolMapSort'
+        Module = 'std'
         Source = '00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp'
         TestSource = '00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp'
         PassPattern = '009e6fa0_TEST PASS'

@@ -1,0 +1,12 @@
+??0D3DXVECTOR4@@QAE@MMMM@Z
+??0D3DXVECTOR4@@QAE@XZ
+??0FONT2DVERTEX@@QAE@XZ
+??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ
+?FindGlyph@CStaticFontBank@@IBEPAVCGlyph@@G@Z
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetD3DCOLOR@CRGBColour@@QBEKXZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ
+?InitFont2DVertex@@YI?AUFONT2DVERTEX@@ABUD3DXVECTOR4@@KMM@Z
+?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z
+_floorf

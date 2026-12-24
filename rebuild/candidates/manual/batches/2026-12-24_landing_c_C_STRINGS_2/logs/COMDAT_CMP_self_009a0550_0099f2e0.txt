@@ -1,0 +1,7 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	0c05dddb2001bd2473498a6862df460494cbc80c	0c05dddb2001bd2473498a6862df460494cbc80c	same
+relocs	1	1	same
+  reloc	+31	type 20	?SetString@?$CBasicString@D@@IAEXKD@Z
+IDENTICAL

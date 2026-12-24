@@ -1,5 +1,5 @@
-// std::__introsort_loop(pair<CCharString,CSymbolMap::CSymbolInfo>* first, pair<CCharString,CSymbolMap::CSymbolInfo>* last, pair<CCharString,CSymbolMap::CSymbolInfo>*, long depth_limit, CCompareString<CSymbolMap::CSymbolInfo> comp) -- STLport introsort over the symbol-map entries: median-of-three pivot, partition, recurse on the right part, loop on the left, partial_sort when the depth runs out
-// Leaf: ??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+// std::__introsort_loop(pair<CCharString,CSymbolMap::CSymbolInfo>* first, pair<CCharString,CSymbolMap::CSymbolInfo>* last, pair<CCharString,CSymbolMap::CSymbolInfo>*, int depth_limit, CCompareString<CSymbolMap::CSymbolInfo> comp) -- STLport introsort over the symbol-map entries: median-of-three pivot, partition, recurse on the right part, loop on the left, partial_sort when the depth runs out
+// Leaf: ??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009E7D30, 270 bytes, /Gr `__fastcall` (first ecx, last edx), `ret 0Ch` (value-type
 //   pointer, depth limit, comparator).
 // Identity: the one caller is the landed sort 0x009E7E40 (`__lg(n) * 2` depth); the element and comparator are the ones
@@ -98,6 +98,6 @@ void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __
     }
 }
 
-template void __fastcall __introsort_loop(SSymbolEntry*, SSymbolEntry*, SSymbolEntry*, long,
+template void __fastcall __introsort_loop(SSymbolEntry*, SSymbolEntry*, SSymbolEntry*, int,
                                           CCompareString<CSymbolMap::CSymbolInfo>);
 }

@@ -1,0 +1,10 @@
+# leaf ?GetAsLowerCase@CCharString@@QBE?AV1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??1CBasicStringChar@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CCharStringData@@QAE@PBD@Z
+NEQ	NEQ	00403a00	b,c	pickany	13	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	009a0430	c	pickany	44	44	n	n	??1CCharStringData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??_GCCharStringData@@QAEPAXI@Z
+EQ	EQ	0099e9b0	a,a2,b,c	pickany	87	87	y	y	?UnassignString@CCharString@@IAEXXZ
+EQ	EQ	0099ec30	b,c	pickany	61	61	n	n	??0CCharString@@QAE@ABV0@@Z
+NEQ	NEQ	0099eae0	b,c	pickany	79	12	n	n	??1CCharString@@QAE@XZ
+EQ	EQ	0099eaf0	b,c	pickany	78	78	n	n	?MakeOwnCopyOfData@CCharString@@IAEXXZ

@@ -1,53 +1,42 @@
-// CGameCameraManager::SetAutomaticCameraControl @ 00699090  __fastcall void(this)
-// Literals (NF418, 2026-11-25): were extern data kStrA / kStrB (table ?kStrA@@3QBDB -> 0x0125C304, ?kStrB@@3QBDB -> 0x0125C360); now
-//   spelled at the use sites: "CAMERA_LIST_PUSH_ERROR" / "SET_AUTO_CONTROL", retail's pooled literals (/GF-merged ??_C@).
+// CGameCameraManager::SetAutomaticCameraControl() -- hand the camera back to the game: play the matching sound, push the current manual mode if the player had the camera, and clear both flags
+// Leaf: ?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ
+// Name: Ego_r.pdb and FableWin.pdb, public.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00699090.
+// Callees: CCharString(const char*, long) 0x0099EBF0, CBaseIntelligentPointer::GetPItem 0x00A01B50 (the observed thing),
+//   `anonymous namespace'::PlayCameraSoundThroughObservedThing 0x00698A30 (/Gr: thing in ecx, definition in edx), ~CCharString 0x0099EAE0,
+//   PushCurrentManualMode 0x006988B0.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_UPDATETRANSITIONS
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingGameObject.h"
+#include "engine/CWorld.h"
+#include "engine/CCameraManagerDef.h"
+#include "engine/CGameCameraManager.h"
 
-struct ScopedGuard {
-    void* p;                 // 4-byte object
-    ScopedGuard(const char* s, int n);
-    ~ScopedGuard();
-};
-
-struct Inner {
-    char x;
-};
-
-struct Sub100 {
-    Inner* get(ScopedGuard* g);   // __fastcall, g on stack, returns Inner*
-};
-
-
-class CGameCameraManager { public:
-    char pad[0x100];
-    Sub100 sub100;           // 0x100
-    char pad1[0x2c - sizeof(Sub100)];
-    char flag12c;            // 0x12c
-    char flag12d;            // 0x12d
-    char pad2[6];
-    int  h134;               // 0x134
-    void PushCurrentManualMode();   // 0x006988B0 ?PushCurrentManualMode@CGameCameraManager@@QAEXXZ (Ego_r / FableWin; the donor SetAutomaticCameraControl calls it)
-    void SetAutomaticCameraControl();
-};
-
-extern "C" void __fastcall Inner_call_edx(Inner* self, int edx);
+namespace { void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound); }   // 0x00698A30
 
 void CGameCameraManager::SetAutomaticCameraControl()
 {
-    if (this->flag12c == 0) {
-        this->flag12c = 0;
-        ScopedGuard g("CAMERA_LIST_PUSH_ERROR", -1);
-        int h = this->h134;
-        Inner* p = this->sub100.get(&g);
-        Inner_call_edx(p, h);
-        return;
+    if (!UsingCameraManually) {
+        UsingCameraManually = false;
+        PlayCameraSoundThroughObservedThing(PObservedThing.Get(), *PDef, "CAMERA_LIST_PUSH_ERROR");
+    } else {
+        PlayCameraSoundThroughObservedThing(PObservedThing.Get(), *PDef, "SET_AUTO_CONTROL");
+        PushCurrentManualMode();
+        BlockModeChange = false;
+        UsingCameraManually = false;
     }
-    {
-        ScopedGuard g("SET_AUTO_CONTROL", -1);
-        int h = this->h134;
-        Inner* p = this->sub100.get(&g);
-        Inner_call_edx(p, h);
-    }
-    this->PushCurrentManualMode();
-    this->flag12d = 0;
-    this->flag12c = 0;
 }

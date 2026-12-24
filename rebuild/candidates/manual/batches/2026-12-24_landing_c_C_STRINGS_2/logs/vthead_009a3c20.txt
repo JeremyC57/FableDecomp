@@ -1,0 +1,6 @@
+009a3c20.obj ??_7CFontBank@@6B@ retail 0129ab38 slots 6 BAD notes 1
+  0 BAD 009a0b30 ??_ECFontBank@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+009a3c20.obj ??_7CStreamingFontBank@@6B@ retail 0129ab54 slots 6 BAD notes 0
+  0 OK 009a4e40 ??_ECStreamingFontBank@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 009a14e0 ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z want ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z
+GATE2 BAD

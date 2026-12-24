@@ -1,23 +1,22 @@
 #include <cstdio>
 
 struct WVec { long begin; long end; };
-class CWideString { public: WVec* vec; };
+class CWideString { public: WVec* vec; unsigned long Sizeof() const; };
 
-unsigned long __fastcall CWideString_Sizeof(CWideString* self);
 
 int main()
 {
     CWideString a; a.vec = 0;
-    unsigned long r0 = CWideString_Sizeof(&a);
+    unsigned long r0 = a.Sizeof();
 
     // end-begin = 10 => count=5 => 5*2+4 = 14
     WVec v; v.begin = 100; v.end = 110;
     CWideString b; b.vec = &v;
-    unsigned long r1 = CWideString_Sizeof(&b);
+    unsigned long r1 = b.Sizeof();
 
     WVec v2; v2.begin = 200; v2.end = 200;
     CWideString c; c.vec = &v2;
-    unsigned long r2 = CWideString_Sizeof(&c);
+    unsigned long r2 = c.Sizeof();
 
     if (r0 == 4 && r1 == 14 && r2 == 4)
         printf("0099b2a0_TEST PASS\n");

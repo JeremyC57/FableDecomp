@@ -1,0 +1,19 @@
+# leaf ?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetFrameCounter@CDisplayManager@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetLoadFontGlyphsAsynchronously@CFontManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLoadFontGlyphsAsynchronously@CFontManager@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetCacheMemoryOffset@?A0xb1ddd0c4@@YIPAEAAUStreamingFontCacheBufferData@1@G@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetCacheEntryCoordX@?A0xb1ddd0c4@@YIKAAUStreamingFontCacheBufferData@1@G@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetCacheEntryCoordY@?A0xb1ddd0c4@@YIKAAUStreamingFontCacheBufferData@1@G@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCFontManager@@@@QBEPAVCFontManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+EQ	EQ	009a42b0	a2,b,c	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ
+EQ	EQ	009a1020	a	pickany	105	105	y	y	?InsertNewStreamingFontCacheEntry@?A0xb1ddd0c4@@YIGAAUStreamingFontCacheBufferData@1@@Z
+EQ	EQ	009a0f90	a	pickany	143	143	y	y	?UpdateUseStreamingFontCacheEntry@?A0xb1ddd0c4@@YIXAAUStreamingFontCacheBufferData@1@G@Z
+EQ	EQ	009a4490	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z

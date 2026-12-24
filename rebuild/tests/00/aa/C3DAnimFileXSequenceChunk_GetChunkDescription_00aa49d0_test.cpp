@@ -1,44 +1,27 @@
-#include "rebuild_abi.h"
-#include <cstdio>
+// Behaviour test for 0x00AA49D0 C3DAnimFileXSequenceChunk::GetChunkDescription: links the row object and asserts the string the row hands to
+// CCharString::CCharString(const char*, long): "Compressed Animation Sequence", length -1, one call, into the hidden return slot.
+#include <stdio.h>
+#include <string.h>
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_C3DANIMFILEXSEQUENCECHUNK
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C3DAnimFileXSequenceChunk.h"
 
-// NF410: the row spells retail's literal now, so compare the text it passes, not a retail address.
-static bool RetailTextEquals(const void* p, const char* want)
+static const char* g_text = 0;
+static long g_len = 0;
+static int g_calls = 0;
+static const void* g_slot = 0;
+static char g_storage[256];
+CCharString::CCharString(const char* s, long n) { g_text = s; g_len = n; ++g_calls; g_slot = this; }
+CCharString::~CCharString() {}
+int main(void)
 {
-    const char* s = (const char*)p;
-    if (s == 0) return false;
-    while (*want != 0) { if (*s != *want) return false; ++s; ++want; }
-    return *s == 0;
-}
-
-class CCharString { public:
-    int dummy;
-    const char* seen_lit;
-    int seen_len;
-    CCharString* ctor_99ebf0(const char* lit, int len);
-};
-
-CCharString* CCharString::ctor_99ebf0(const char* lit, int len)
-{
-    seen_lit = lit;
-    seen_len = len;
-    dummy = 0x1234;
-    return this;
-}
-
-extern "C" CCharString* FABLE_FASTCALL
-C3DAnimFileXSequenceChunk_GetChunkDescription(void* thisptr, void* edx, CCharString* result);
-
-int main()
-{
-    CCharString r;
-    r.dummy = 0;
-    r.seen_lit = 0;
-    r.seen_len = 0;
-    CCharString* got = C3DAnimFileXSequenceChunk_GetChunkDescription((void*)0xDEAD, (void*)0, &r);
-    if (got != &r) { std::printf("BAD_IDENTITY\n"); return 1; }
-    if (r.seen_len != -1) { std::printf("BAD_LEN\n"); return 1; }
-    if (!RetailTextEquals(r.seen_lit, "Compressed Animation Sequence")) { std::printf("BAD_TEXT\n"); return 1; }
-    if (r.dummy != 0x1234) { std::printf("BAD_CTOR\n"); return 1; }
-    std::printf("GETCHUNKDESC_00aa49d0_OK\n");
+    CCharString r = ((C3DAnimFileXSequenceChunk*)g_storage)->C3DAnimFileXSequenceChunk::GetChunkDescription();
+    if (g_calls != 1 || g_len != -1 || g_text == 0 || strcmp(g_text, "Compressed Animation Sequence") != 0 || g_slot != &r) {
+        printf("FAIL_00aa49d0 calls=%d len=%ld text=%s\n", g_calls, g_len, g_text ? g_text : "(null)");
+        return 1;
+    }
+    printf("GETCHUNKDESC_00aa49d0_OK\n");
     return 0;
 }

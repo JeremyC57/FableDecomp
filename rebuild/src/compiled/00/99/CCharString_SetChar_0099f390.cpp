@@ -1,20 +1,19 @@
-// CCharString::SetChar @ 0x0099f390  __fastcall void(long index, char ch)
-// Leaf: ?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z
+// CCharString::SetChar @ 0x0099f390  void(long index, char ch)
+// Leaf: ?SetChar@CCharString@@QAEXJD@Z
 struct CharStringData { char* buffer; };  // *data == buffer base pointer
 
 class CCharString { public:
     CharStringData* data;  // [this+0] : 0 means empty
+    void SetChar(long index, char ch);
+protected:
+    void MakeOwnCopyOfData();  // 0x0099EAF0
 };
 
-// 0x99eaf0 : CopyOnWrite / detach helper (thiscall, no args)
-extern "C" void __fastcall CCharString_Detach(CCharString* self);
-
-// self in ecx, dummy in edx (unused), index+ch on stack -> matches thiscall stack layout, ret 8
-void __fastcall CCharString_SetChar(CCharString* self, int /*edx*/, long index, char ch)
+void CCharString::SetChar(long index, char ch)
 {
-    if (self->data != 0) {
-        CCharString_Detach(self);
-        char* base = *(char**)self->data;   // ecx = *(*this)
+    if (data != 0) {
+        MakeOwnCopyOfData();
+        char* base = data->buffer;           // ecx = *(*this)
         base[index] = ch;                    // [eax+ecx] = dl
     }
 }

@@ -1,0 +1,4 @@
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?GetFrameCounter@CDisplayManager@@QBEJXZ
+?IsGlyphDirty@?A0x42c64bcc@@YI_N_NKK@Z

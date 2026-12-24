@@ -1,0 +1,5 @@
+# leaf ?GlyphLookup@CStreamingFontBank@@IBEPAUCStreamingGlyphLookup@@G@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetFrameCounter@CDisplayManager@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?IsGlyphDirty@?A0x42c64bcc@@YI_N_NKK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ

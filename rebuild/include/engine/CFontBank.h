@@ -12,7 +12,7 @@
 // Retail opt-in (chunk 718, row 0x00487570 CPlayer::DrawFreeCamDebug): the polymorphic retail class. Vtable 0x0129AB38
 // (rtti-vtables.tsv): slot 0 the deleting dtor 0x009A0B30, slot 4 Preload 0x009A0B20, slots 1 / 2 / 3 / 5 pure (filled by
 // CStreamingFontBank 0x0129AB54 / CStaticFontBank 0x0129EAD4 in the FableWin.pdb order GetStringExtents, GetFontMaxHeight,
-// PrepareToRender, Preload, Render: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z, ?GetFontMaxHeight@..@@UBEMXZ,
+// PrepareToRender, Preload, Render: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z (PB_W in the PDB: native wchar_t), ?GetFontMaxHeight@..@@UBEMXZ,
 // ?PrepareToRender@..@@UBEX_N@Z, ?Preload@CFontBank@@UBE_NABVCWideString@@_N@Z, ?Render@..@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z).
 // The FableWin.pdb inline helpers GetVFontMaxHeight / GetVStringExtents (Ego_r.pdb keeps GetVStringExtents out of line at 0x0044FA80;
 // DrawFreeCamDebug expands both): the actual-to-virtual conversions GFAXToVX 0x009E1DA0 / GFAYToVY 0x009E1DD0 (Ego_r / FableWin
@@ -22,7 +22,7 @@
 class C3DVector; class CRGBColour; class CTexture; class CFontManager;
 #ifdef FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
 #ifdef _MSC_VER
-typedef __wchar_t FableFontWideChar; // Original PB_W public ABI, UTF16 storage.
+typedef unsigned short FableFontWideChar; // UTF16 storage; the PDBs mangle it as native wchar_t (_W), this lane builds it as unsigned short (G).
 #else
 #ifdef FABLE_RETAIL_STREAMING_FONT_HOST_WIDE_PASS31
 // CWideString stores its font text in wchar_t elements on this host.
@@ -48,7 +48,12 @@ public:
     // Original 009A4140: real base then Name; no own fields initialized.
     CFontBank():CBaseClassNonCopyable(),Name() {}
 #endif
+#ifdef FABLE_RETAIL_CFONTBANK_DTOR_INLINE
+    // Opt-in (row 0x009A0B00): the empty body in the class; FableWin.pdb ??1CFontBank@@UAE@XZ. The compiler emits it (0x009A0B00) where a unit calls it.
+    virtual ~CFontBank() { }                                             // slot 0 (??_G 0x009A0B30)
+#else
     virtual ~CFontBank();                                                // slot 0 (??_G 0x009A0B30)
+#endif
 #ifdef FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
     virtual C2DExtentsF GetStringExtents(const FableFontWideChar* text, bool) const = 0;
 #else

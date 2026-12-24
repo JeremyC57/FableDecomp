@@ -33665,13 +33665,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009a0430	~CCharStringData	CCharStringData	__thiscall	void	1	LHHttpDocumentParts *	1	yes	accepted									
 009a0460	Append	CBasicString<char>	unknown	undefined	0		0	yes	accepted									
 009a04e0	Append	CBasicString<char>	__thiscall	void	3	CBasicString<char> *,char const *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\global_CBasicStringCharAppendData_009a04e0.cpp
-009a0550	CBasicString_char	CBasicString_char	__thiscall	undefined	3	CBasicString<char> *,ulong,char	0	yes	accepted									
+009a0550	CBasicString<char>	CBasicString<char>	__thiscall	undefined	3	CBasicString<char> *,ulong,char	0	yes	accepted									
 009a0590	CBasicString	CBasicString<char>	__thiscall	undefined	2	CBasicString<char> *,char const *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CCharString_InitFromCStr_009a0590.cpp
 009a05e0	CBasicString	CBasicString<char>	__thiscall	undefined	3	CBasicString<char> *,char const *,ulong	0	yes	accepted									
 009a0630	`scalar deleting destructor'	SBuffer_009a0630	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
 009a06b0	Insert	CBasicString<char>	__thiscall	void	3	CBasicString<char> *,ulong,char *	1	yes	accepted									
-009a07a0	CBasicString_009a07a0	CBasicString_009a07a0	__thiscall	undefined	1	CEngineInternalPrimitiveChanger *	0	yes	accepted									
-009a07f0	CBasicString_009a07f0	CBasicString_009a07f0	__thiscall	undefined	3	CBasicString<char> *,char *,ulong	0	yes	accepted									
+009a07a0	CCharStringData	CCharStringData	__thiscall	undefined	1	CEngineInternalPrimitiveChanger *	0	yes	accepted									
+009a07f0	CCharStringData	CCharStringData	__thiscall	undefined	3	CBasicString<char> *,char *,ulong	0	yes	accepted									
 009a0880	SetAsSubString	CCharString	__thiscall	void	3	CCharString *,char *,long	1	yes	accepted									
 009a08b0	GFFloatToCharString	_global	unknown	undefined	0		0	yes	accepted									
 009a0ae0	`scalar deleting destructor'	CMemoryAllocator	__thiscall	void *	2	CEngineSubPrimitiveGameMesh *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CEngineSubPrimitiveGameMesh_vectordeletingdestructor_009a0ae0.cpp
@@ -34992,7 +34992,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e6c80	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 009e6d10	__unguarded_insertion_sort_aux	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 009e6db0	__adjust_heap	std	__fastcall	void	5	pair<CCharString,CSymbolMap::CSymbolInfo> *,int,int,pair<class_CCharString,class_CSymbolMap::CSymbolInfo> *,CCompareString<CSymbolMap::CSymbolInfo>	1	yes	accepted									
-009e6fa0	AddGossip	CGameScriptInterface	__thiscall	void	3	CGameScriptInterface *,CCharString,CCharString	1	yes	accepted									
+009e6fa0	__linear_insert<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, CCompareString<CSymbolMap::CSymbolInfo>>	std	__thiscall	void	3	CGameScriptInterface *,CCharString,CCharString	1	yes	accepted									
 009e7060	__pop_heap	std	__fastcall	void	4	pair<CCharString,CSymbolMap::CSymbolInfo> *,pair<CCharString,CSymbolMap::CSymbolInfo> *,CCompareString<CSymbolMap::CSymbolInfo>,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
 009e7100	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 009e7250	_M_clear	std::vector<CSymbolMap::CSymbolInfo, std::allocator<CSymbolMap::CSymbolInfo>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
@@ -35011,7 +35011,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e7bd0	`scalar_deleting_destructor'	CSymbolMap	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CThingSwitch_vectordeletingdestructor_009e7bd0.cpp
 009e7c00	Add	CVectorMap<CCharString,CSymbolInfo,CCompareString>	__thiscall	void	3	CGameScriptInterface *,CCharString *,CCharString *	1	yes	accepted									
 009e7c70	DeallocateUnusedMemory	CArray<std::pair<CCharString, CSymbolMap::CSymbolInfo>>	__thiscall	void	1	CArray<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *	1	yes	accepted									
-009e7d30	__introsort_loop<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, long, CCompareString<CSymbolMap::CSymbolInfo>>	std	unknown	undefined	0		0	yes	accepted									
+009e7d30	__introsort_loop<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, int, CCompareString<CSymbolMap::CSymbolInfo>>	std	unknown	undefined	0		0	yes	accepted									
 009e7e40	sort<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, CCompareString<CSymbolMap::CSymbolInfo>>	std	unknown	undefined	0		0	yes	accepted									
 009e7ec0	Sort	CVectorMap<T_16_009e7ec0>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CGuiVarTransferBool_TransferToGui_009e7ec0.cpp
 009e7ee0	CVectorMap_SortIfDirty_009e7ee0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CTCVillage_OnInitialActivate_009e7ee0.cpp

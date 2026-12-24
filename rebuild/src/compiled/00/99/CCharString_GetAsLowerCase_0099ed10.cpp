@@ -24,13 +24,13 @@ void __cdecl operator delete[](void* block);           // 0x00BFEB1C
 extern long g_CCharStringInstanceCount;                // 0x013BD800
 
 #pragma pack(push, 1)
-struct CBasicStringChar {                              // CBasicString<char>, 13 bytes
+template <class> class CBasicString; template <> class CBasicString<char> { public:                              // CBasicString<char>, 13 bytes
     char*         PData;                               // +0x00
     unsigned long StringLength;                        // +0x04
     unsigned long DataLength : 31;                     // +0x08
     bool          UseFastExtend : 1;                   // +0x0b..0x0c
-    CBasicStringChar(const char* text);                // 0x009A0590
-    ~CBasicStringChar()
+    CBasicString(const char* text);                // 0x009A0590
+    ~CBasicString()
     {
         if (PData) {
             delete[] PData;
@@ -39,7 +39,7 @@ struct CBasicStringChar {                              // CBasicString<char>, 13
         StringLength = 0;
         DataLength = 0;
     }
-};
+}; typedef CBasicString<char> CBasicStringChar;
 class CCharStringData { public:                               // 17 bytes
     CBasicStringChar Data;                             // +0x00
     long             NoRefs;                           // +0x0d

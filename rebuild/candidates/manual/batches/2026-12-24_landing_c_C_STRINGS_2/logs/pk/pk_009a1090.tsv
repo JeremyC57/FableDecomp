@@ -1,0 +1,6 @@
+# leaf ??1CStreamingFontBank@@UAE@XZ  source_a=yes  
+EQ	EQ	009a0b00	b,c	pickany	25	25	n	n	??1CFontBank@@UAE@XZ
+EQ	EQ	009a0b30	c	pickany	46	46	n	y	??_GCFontBank@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+EQ	EQ	0041bb00	c	pickany	30	30	n	n	??_GCTexture@@QAEPAXI@Z
+EQ	EQ	009a4e40	c	pickany	30	30	n	y	??_GCStreamingFontBank@@UAEPAXI@Z

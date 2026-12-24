@@ -1,0 +1,5 @@
+??_GCCharStringData@@QAEPAXI@Z
+?DeallocateData@?$CBasicString@D@@IAEXXZ
+?DecRef@CCharStringData@@QAEXXZ
+?GetRefs@CCharStringData@@QBEJXZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ

@@ -19,35 +19,17 @@
 //   a single 0x8000-byte loop and keeps fontIndex in a register (probe 1); the pointer form reloads fontIndex after the
 //   ushort stores (they may alias) as retail does. `entry->Glyph = 0` precedes `entry->FontIndex = 0` (retail store order).
 //   `delete PTexture; PTexture = 0;` (the zero store sits after the null-tested delete).
-// Layout: engine/CStreamingFontBank.h, CFontBank.h and CTexture.h are flattened Ego_r layouts (no vtable chain, no member
-//   functions), so the three classes are local models with the headers' member names and offsets (NOTES.md "Header debt").
+// Layout: the shared engine/CStreamingFontBank.h, CFontBank.h and CTexture.h. The empty ~CFontBank stands in the class
+//   (FABLE_RETAIL_CFONTBANK_DTOR_INLINE); this unit also emits it as 0x009A0B00, whose row includes this file.
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CFONTBANK
+#define FABLE_RETAIL_CFONTBANK_BASE
+#define FABLE_RETAIL_CFONTBANK_DTOR_INLINE
+#define FABLE_RETAIL_CSTREAMINGFONTBANK
+#include "engine/CStreamingFontBank.h"
+#include "engine/CTexture.h"
 void __cdecl operator delete(void* block);       // 0x00BFE9BC
 void __cdecl operator delete[](void* block);     // 0x00BFEB1C
-#include "engine/CBaseClassNonCopyable.h"
-class CCharStringData;
-class CCharString { public:
-    ~CCharString();                                                      // 0x0099EAE0
-    CCharStringData* PStringData;
-};
-struct IDirect3DTexture9;
-class CTexture { public:
-    ~CTexture() { Uninitialise(); }
-    void Uninitialise();                                                 // 0x009F9F70
-    IDirect3DTexture9* PD3DTexture;                                      // +0x00
-    unsigned long      ByteLength : 28;                                  // +0x04
-    unsigned long      AllocationSource : 4;
-};
-class CFontManager;
-class CFontBank : public CBaseClassNonCopyable {                         // vtable 0x0129AB38
-public:
-    virtual ~CFontBank() { }
-    unsigned long FontHeight;                                            // +0x04
-    CCharString   Name;                                                  // +0x08
-    CFontManager* PManager;                                              // +0x0c
-};
-class CStreamingFontDataBank;
-struct GlyphBank;
-class CStreamingFontBank;
 struct SStreamingGlyphCacheEntry_013bda70 {                                       // 16 bytes (descriptive)
     unsigned short FontIndex : 4;
     unsigned short Flags : 12;
@@ -57,21 +39,6 @@ struct SStreamingGlyphCacheEntry_013bda70 {                                     
 namespace { extern CStreamingFontBank* streamingFontBankList[8]; }   // 0x013BDA50 (FAM13) Anniversary publics ?streamingFontBankList@?A0x..@@3PAPAVCStreamingFontBank@@A
                                                                       // (the only CStreamingFontBank* array global, anonymous namespace of the font-bank TU)
 extern SStreamingGlyphCacheEntry_013bda70 g_StreamingGlyphCache_013bda70[256][8];          // 0x013BDA70
-class CStreamingFontBank : public CFontBank {                            // vtable 0x0129AB54
-public:
-    virtual ~CStreamingFontBank();
-    CStreamingFontDataBank* data_bank;                                   // +0x10
-    GlyphBank*              glyphBankCache;                              // +0x14
-    unsigned long           glyphBankCacheIndex;                         // +0x18
-    unsigned long           MaxHeight;                                   // +0x1c
-    long                    Weight;                                      // +0x20
-    bool                    Italics;                                     // +0x24
-    void*                   GlyphBankMemory;                             // +0x28
-    void*                   GlyphBanks[1024];                            // +0x2c
-    unsigned long           GlyphFlags[2048];                            // +0x102c
-    unsigned long           fontIndex;                                   // +0x302c
-    CTexture*               PTexture;                                    // +0x3030
-};
 CStreamingFontBank::~CStreamingFontBank()
 {
     if (streamingFontBankList[fontIndex] == this)

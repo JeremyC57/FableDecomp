@@ -1,6 +1,6 @@
 // CStaticFontBank::GetStringExtents(const FableFontWideChar* string, bool first_line_only) -- measure the widest pen position and the line height
 // Fidelity: associate the glyph offset with the current pen position before adding its advance at 0x00AB7BB2.
-// Leaf: ?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z
+// Leaf: ?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AB7B00, 287 bytes, thiscall virtual (slot 1), `ret 0Ch`, C2DExtentsF by hidden pointer.
 // The parameter and local names are from Ego_d. Glyph metrics are signed.
 #define FABLE_RETAIL_CFONTBANK

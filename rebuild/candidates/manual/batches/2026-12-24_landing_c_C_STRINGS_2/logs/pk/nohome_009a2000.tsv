@@ -1,0 +1,14 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?Get@?$CCountedPointer@VCFontManager@@@@QBEPAVCFontManager@@XZ
+?GetCacheEntryCoordX@?A0xfabf0922@@YIKAAUStreamingFontCacheBufferData@1@G@Z
+?GetCacheEntryCoordY@?A0xfabf0922@@YIKAAUStreamingFontCacheBufferData@1@G@Z
+?GetCacheMemoryOffset@?A0xfabf0922@@YIPAEAAUStreamingFontCacheBufferData@1@G@Z
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ
+?GetFrameCounter@CDisplayManager@@QBEJXZ
+?GetLoadFontGlyphsAsynchronously@CFontManager@@QBE_NXZ
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+?SetLoadFontGlyphsAsynchronously@CFontManager@@QAEX_N@Z
