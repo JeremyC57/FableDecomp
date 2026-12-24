@@ -1,0 +1,41 @@
+00428d39 0041e6d3 OK 28 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /GS ??_GCAction@NUISystem@@QAEPAXI@Z
+00428d39 00429f43 OK 28 ??_GCAction@NUISystem@@QAEPAXI@Z
+0042d191 0041e6d3 OK 18 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /GS ??4?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$C
+0042d191 0053b321 differs +0 of 21 ??4?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$C
+0042d191 0053cc38 OK 18 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??4?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$C
+004302cd 004304e0 differs +3 of 66 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Selec
+004302cd 004317d0 differs +3 of 66 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Selec
+004302cd 0045433f OK 23 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Selec
+004405d0 0043a570 OK 25 ??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptSc
+00440cb0 0043a570 OK 25 ??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenTe
+00440d40 005f519f differs +0 of 5 ??1?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+0045071a 00450f50 OK 45 ?_M_erase@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNa
+004519c2 00453465 OK 23 ??1?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@s
+0045326d 006765a0 differs +0 of 54 ??0CHeroAbilityStatWeight@@QAE@XZ
+004ad960 004a6e30 OK 66 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??1CBulletTimeManager@@QAE@XZ
+004ad960 004a9260 OK 66 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??1CBulletTimeManager@@QAE@XZ
+004ad960 004ae080 OK 66 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??1CBulletTimeManager@@QAE@XZ
+004ae6c0 004a6e30 NAMES ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJ wants 004ae490 has - FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??1?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@
+004ae6c0 004a9260 NAMES ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJ wants 004ae490 has - FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??1?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@
+004ae710 004a6e30 NAMES ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJ wants 004ae490 has - FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??1?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$
+004ae710 004a9260 NAMES ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJ wants 004ae490 has - FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??1?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$
+00512890 004fb310 OK 25 ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocat
+005142e0 004fb310 OK 25 ??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$
+00550800 004664ff OK 7 ??1CIVCountedPointeeBase@@UAE@XZ
+00568d40 0055e040 NAMES ??$__copy@PBU?$pair@MVCWideString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCWideString@@@0@PBU10@ wants 00565a90 has -; ??$_Destroy@PAU?$pair@MVCWideString@@@std@@@std@@YIXPAU?$pair@MVCWideString@@@0@0@Z wants 005684a0 has -; ??$__copy@PBU?$pair@MVCWideString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCWideString@@@0@PBU10@ wants 00565a90 has - FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??4?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideS
+00568d40 0055e180 NAMES ??$__copy@PBU?$pair@MVCWideString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCWideString@@@0@PBU10@ wants 00565a90 has -; ??$_Destroy@PAU?$pair@MVCWideString@@@std@@@std@@YIXPAU?$pair@MVCWideString@@@0@0@Z wants 005684a0 has -; ??$__copy@PBU?$pair@MVCWideString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCWideString@@@0@PBU10@ wants 00565a90 has - FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??4?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideS
+00568d40 0055e2c0 NAMES ??$__copy@PBU?$pair@MVCWideString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCWideString@@@0@PBU10@ wants 00565a90 has -; ??$_Destroy@PAU?$pair@MVCWideString@@@std@@@std@@YIXPAU?$pair@MVCWideString@@@0@0@Z wants 005684a0 has -; ??$__copy@PBU?$pair@MVCWideString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCWideString@@@0@PBU10@ wants 00565a90 has - FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??4?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideS
+0056a320 0056a580 OK 66 ??1?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$
+0057988c 00579b0a OK 23 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Selec
+005938d5 00591b7f OK 28 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /Gr ??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEP
+005938d5 00594697 OK 28 ??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEP
+00656f6d 00657037 NAMES ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$al wants 006568f2 has - ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEng
+0065d8d0 00659800 differs +0 of 28 ??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@ABV0@@Z
+0065d8d0 00660587 OK 25 ??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@ABV0@@Z
+007a3b60 007a4140 differs +0 of 89 ??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVC
+007cbc20 007ca8e0 OK 25 ??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std
+00c45070 00c44d80 OK 7 ??1CAmbientVolumeVisitor@@UAE@XZ
+00c55660 00c3f620 OK 30 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /EHsc ??_GCSalSw3DVoice@@UAEPAXI@Z
+00c55660 00c55130 OK 30 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /EHsc ??_GCSalSw3DVoice@@UAEPAXI@Z
+00c55660 00c555e0 OK 30 FLAGS row /O2 /Oy /W3 parent /O2 /Oy /W3 /EHsc ??_GCSalSw3DVoice@@UAEPAXI@Z
+ok 15

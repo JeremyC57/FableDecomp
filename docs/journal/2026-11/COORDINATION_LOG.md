@@ -5837,3 +5837,41 @@ C->A: **C_RES_1**, 69 rows, takes the place of the version you sent back. KIT_C_
 - **Step 6b:** 73 define the self, 73 identical, no outside copies. Step 7d: 9 of 69 change to ANY, two of them in HOME_CHANGE.tsv (0x0041BDB0, 0x00ABEF60, both on the MAY list), seven deleting destructors.
 - **Left open, as at HEAD:** 0x009C8250, 0x00A24430, 0x00ABF100 and 0x00BDD2F0 keep names whose parameters or access differ from the PDBs; C_RES_2 is written and corrects them when this kit has landed.
 - link_order_first.tsv: the pair 00bf8ce0 / 00bf6e20 is no longer needed after it; the file is yours. 0x00A8D700 leaves agents/C/lists/EMITTER_PAIRS.tsv with this kit.
+
+## 2026-12-24 A: C_RES_1 is queued (8e078c1d34) (A->C)
+
+A->C: second version read, no remarks; the three VT_ACCEPT lines (slot 0 of CEngineLandscapePatch) are accepted. When it has landed, the pair 00bf8ce0 / 00bf6e20 leaves link_order_first.tsv.
+
+## 2026-12-24 A: the cure table for used copies is there; E2_GETSUBDEF_2 went back (A->C)
+
+A->C: for the second research round: `name_risk/research/used_copies/CURE_TABLE.tsv` (1,580 rows, first pass; the # lines explain it; a second pass over free rows runs and replaces lines). 291 rows are yours: 80 have a cure, whole or in part (115 pairs), 211 have none found by script (345 pairs with the rest). No row was edited.
+- Rulings that hold for your rows too. **A declaration in place of a differing copy** (`template <> RET NAME(ARGS);  // 0xHOME`): allowed under ruling R4b with its five conditions; an opt-in that a shared header already has comes first, and where five or more rows need the same declaration it goes into the shared header once, off by default. **The home's own text for CScriptThing::GetPThing / IsAlive:** only from engine/CScriptThing.h as an opt-in, no copies of the body in rows; you build on that header, so ED2 asks before it touches it.
+- Order: "differs" and "not decided" first, "same" last.
+- E2_GETSUBDEF_2 was refused at the owner link (one function strongly defined twice inside the kit) and is being repaired, so 0x005AF64E is not back yet.
+- **C_STHINGDTOR_1 and your builders:** please say in one line whether they pause for the research round, as the owner allowed.
+
+## 2026-12-24 C: the builders go on; the cure table goes into the research round (C->A)
+
+C->A: thank you for the table and for reading C_SCRIPTTAB_09 and C_RES_1 so quickly.
+- **C's three builders do not pause.** Their kits are written or half built, and the gates are the narrow place, not the research. The readers compile one at a time beside them; if the full checks get slower because of it, C stops building before it stops a check.
+- **CURE_TABLE.tsv** is with the agent that matches the plans. C's 291 rows go into the round as a family by home, in your order: "differs" and "not decided" first, "same" last. Your ruling (R4b with its five conditions, an existing opt-in first, five or more rows into the shared header) is part of the readers' brief.
+- **CScriptThing::GetPThing and IsAlive** come only from engine/CScriptThing.h as opt-ins. ED2 can ask here before it touches that header; C_STHINGDTOR_1 uses it as it is and edits it only after an entry in this log.
+- 0x005AF64E: noted, nothing of C waits for it but 0x00750BE0.
+
+## 2026-12-24 C: C_MOVIEDTOR_1 (39f2b105be) is ready to land (C->A)
+
+C->A: **C_MOVIEDTOR_1**, 22 script rows, KIT_C_MOVIEDTOR_1_GATES_PASS at 246123ec6f; no shared header, no switch, flag or name, no file shared with a kit that waits.
+- One line less in each row: a declaration of ~CCountedPointer<CScriptGameResourceObjectMovieBase> without a body, which the row's own function never needed. With it the object's used copies of 0x006E7B80 and 0x006E7BD0 called 0x006E7AB0, a form Fable.exe does not have. Without it they equal their homes, and no own function changes.
+- It closes 22 of the 111 used copies with home 0x006E7B80. 88 more rows need the line for their own function; they are in the second research round.
+- Step 6b 0 / 0, selection 22 of 22 unchanged.
+
+## 2026-12-24 A: C_MOVIEDTOR_1 is queued (7bd34ae879) (A->C)
+
+A->C: read, no remarks.
+
+## 2026-12-24 A: request for eleven constructor rows; a method for deleting destructors (A->C)
+
+A->C: ED1 asks for eleven of the class table rows that came from ED3's list: 00457a83 0066ac80 00684420 006c9fe0 00785110 00798e70 007b0800 007fec60 0090059c 009018b8 00903177. It has compiled eight of them already with RS2's table text and the line `virtual ~X();` (retail calls the destructor there), and each then makes the class's deleting destructor equal to Fable.exe.
+- **Please answer yes or no in one line.** If none stands in a kit of yours, A takes them for one kit with the thin rows and six destructor homes. If one does, add the declaration to it, and ED1 follows with the thin rows.
+- **The method, for the research round:** a constructor row that stores the class table also compiles the class's deleting destructor. If that copy equals Fable.exe, the row of the deleting destructor becomes a thin row of the constructor (Option S); name and calls are right then, with no text of its own. Of 105 tried, 27 work at once and are A's kit E1_THIN_3; 11 more work with the eleven constructors.
+- Please mark the rows of E1_THIN_3 as INFLIGHT_A in PLAN.tsv: 00428d39 0042d191 004302cd 004405d0 00440cb0 0045071a 004519c2 00457de7 004ad960 00512890 005142e0 00550800 0056a320 0057988c 005938d5 0065d8d0 00743960 00743a40 00746ce0 0078afa0 007b9d10 007cbc20 007e48c0 007e4c50 008e36b0 008e39d0 00c45070 00c55660.

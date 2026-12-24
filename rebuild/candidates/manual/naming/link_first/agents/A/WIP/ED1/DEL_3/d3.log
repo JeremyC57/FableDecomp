@@ -1,0 +1,87 @@
+??0CSpecialAbilitiesTurncoatSpellDef not emitted
+??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z 00457ac8 30 bytes differs from +e
+    [('0x4', '??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ', '00457ae4'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCAnimatingObject@@QAE@AAVCThing@@@Z 004de839 47 bytes EQUAL
+    [('0xa', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x1b', '??_7CTCAnimatingObject@@6B@', '012417e4'), ('0x24', '??0CRetailList_CAnimInit@@QAE@ABUCRetailAllocator@', '004db674')]
+??_GCTCAnimatingObject@@UAEPAXI@Z 004e0c3b 31 bytes differs from +0
+    [('0x7', '??1CTCBase@@UAE@XZ', '004db68f'), ('0x13', '??3@YAXPAX@Z', '01563096')]
+??0CTCEntityEvents@@QAE@AAVCThing@@@Z 004e3cd7 39 bytes EQUAL
+    [('0xa', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x17', '??_7CTCEntityEvents@@6B@', '01242fdc'), ('0x1c', '??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetail', '004db60e')]
+??_GCTCEntityEvents@@UAEPAXI@Z 004e4913 31 bytes differs from +0
+    [('0x7', '??1CTCBase@@UAE@XZ', '004e1bbb'), ('0x13', '??3@YAXPAX@Z', '01566d6e')]
+??0CTCSoundPlayer@@QAE@AAVCThing@@@Z 0066ac80 81 bytes EQUAL
+    [('0xa', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x15', '??_7CTCSoundPlayer@@6B@', '0125b1c4'), ('0x1a', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x24', '??_7?$CIntelligentPointer@VCThingSoundEmitter@@@@6', '0125b1b8'), ('0x29', '?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObj', '00a01b90'), ('0x31', '??0CCharString@@QAE@XZ', '0099e4b0'), ('0x39', '??0CCharString@@QAE@XZ', '0099e4b0')]
+??_GCTCSoundPlayer@@UAEPAXI@Z 0066c2d0 30 bytes EQUAL
+    [('0x4', '??1CTCSoundPlayer@@UAE@XZ', '0066c2f0'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCCreatureOpinionOfHero@@QAE@AAVCThing@@@Z 00684420 493 bytes EQUAL
+    [('0xc', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x14', '??_7CTCCreatureOpinionOfHero@@6B@', '0125bc3c'), ('0x41', '_malloc', '00bfea0e'), ('0x76', '_malloc', '00bfea0e'), ('0xa8', '_malloc', '00bfea0e'), ('0xd7', '_malloc', '00bfea0e'), ('0x102', '_malloc', '00bfea0e'), ('0x125', '_malloc', '00bfea0e'), ('0x14a', '_malloc', '00bfea0e'), ('0x187', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x190', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c'), ('0x195', '?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObj', '00a01b90'), ('0x1a7', '??$GetSubDef@VCOpinionOfHeroDef@@@CDefClassBase@@Q', '00685c00'), ('0x1b7', '?SetPersonalityOverride@CTCCreatureOpinionOfHero@@', '00681e60'), ('0x1c5', '?SetOpinionReactionMask@CTCCreatureOpinionOfHero@@', '00681cd0'), ('0x1d3', '?SetOpinionDeedMask@CTCCreatureOpinionOfHero@@QAEX', '006821e0')]
+??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z 006866d0 30 bytes EQUAL
+    [('0x4', '??1CTCCreatureOpinionOfHero@@UAE@XZ', '006866f0'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCHero@@QAE@AAVCThing@@@Z 006c9fe0 93 bytes EQUAL
+    [('0xb', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x13', '??_7CTCHero@@6B@', '0125eb54'), ('0x35', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x3b', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c'), ('0x4b', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x51', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c')]
+??_GCTCHero@@UAEPAXI@Z 006ca740 30 bytes EQUAL
+    [('0x4', '??1CTCHero@@UAE@XZ', '006ca760'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCTextureDecal@@QAE@AAVCThing@@@Z 0070a520 69 bytes EQUAL
+    [('0xa', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x10', '??_7CTCTextureDecal@@6B@', '01264fac'), ('0x1c', '_malloc', '00bfea0e')]
+??_GCTCTextureDecal@@UAEPAXI@Z 0070b320 30 bytes differs from +3
+    [('0x4', '??1CTCBase@@UAE@XZ', 'b658c376'), ('0x11', '??3@YAXPAX@Z', 'cefcb334')]
+??0CTCHeroGuide@@QAE@AAVCThing@@@Z 00780070 50 bytes EQUAL
+    [('0x9', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0xf', '??_7CTCHeroGuide@@6B@', '0126b0f4'), ('0x1d', '_malloc', '00bfea0e')]
+??_GCTCHeroGuide@@UAEPAXI@Z 00780310 30 bytes differs from +3
+    [('0x4', '??1CTCBase@@UAE@XZ', 'e6600f66'), ('0x11', '??3@YAXPAX@Z', '24bcfa24')]
+??0CTCVolumeContainmentTracker@@QAE@AAVCThing@@@Z 00785110 64 bytes EQUAL
+    [('0xa', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x15', '??_7CTCVolumeContainmentTracker@@6B@', '0126b66c'), ('0x1a', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x20', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c')]
+??_GCTCVolumeContainmentTracker@@UAEPAXI@Z 00785d60 30 bytes EQUAL
+    [('0x4', '??1CTCVolumeContainmentTracker@@UAE@XZ', '00785d80'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCShopKeeper@@QAE@AAVCThing@@@Z 00798e70 213 bytes EQUAL
+    [('0xf', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x1a', '??_7CTCShopKeeper@@6B@', '0126c154'), ('0x1f', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x25', '??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6', '0123e7d8'), ('0x2f', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x35', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c'), ('0x47', '_malloc', '00bfea0e'), ('0x5f', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x6a', '??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6', '0123e7d8'), ('0x7a', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x84', '??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6', '0123e7d8'), ('0x89', '?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje', '00a01b50'), ('0x91', '?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObj', '00a01b90'), ('0xa3', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0xc5', '?EmptyCustomerList@CTCShopKeeper@@QAEXXZ', '00798e10')]
+??_GCTCShopKeeper@@UAEPAXI@Z 0079a4b0 30 bytes EQUAL
+    [('0x4', '??1CTCShopKeeper@@UAE@XZ', '0079a4d0'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCFishing@@QAE@AAVCThing@@@Z 007b0800 127 bytes EQUAL
+    [('0xb', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x16', '??_7CTCFishing@@6B@', '0126d5cc'), ('0x1b', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x21', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c'), ('0x2a', '??_C@_00CNPNBAHC@?$AA@', '0122d70e'), ('0x56', '??0CCharString@@QAE@PBDJ@Z', '0099ebf0'), ('0x73', '??$GetSubDef@VCFishingDef@@@CDefClassBase@@QBE_NPA', '007b2540')]
+??_GCTCFishing@@UAEPAXI@Z 007b2700 30 bytes EQUAL
+    [('0x4', '??1CTCFishing@@UAE@XZ', '007b2720'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCOverheadDisplay@@QAE@AAVCThing@@@Z 007b7bc0 98 bytes EQUAL
+    [('0xa', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x10', '??_7CTCOverheadDisplay@@6B@', '0126da94'), ('0x1c', '_malloc', '00bfea0e'), ('0x2e', '_malloc', '00bfea0e'), ('0x40', '_malloc', '00bfea0e')]
+??_GCTCOverheadDisplay@@UAEPAXI@Z 007b8090 30 bytes EQUAL
+    [('0x4', '??1CTCOverheadDisplay@@UAE@XZ', '007b80b0'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z 007ddf90 156 bytes EQUAL
+    [('0xd', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x1e', '??_7CTCCreatureFlyInCircles@@6B@', '0126fb04'), ('0x23', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x29', '??_7CIntelligentPointerThing@@6B@', '01238c6c'), ('0x33', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x39', '??_7CIntelligentPointerConstCreature@@6B@', '0125aaec'), ('0x8e', '?resize@CVector3D@@QAEXIABVC3DVector@@@Z', '0075c040')]
+??_GCTCCreatureFlyInCircles@@UAEPAXI@Z 007de420 30 bytes EQUAL
+    [('0x4', '??1CTCCreatureFlyInCircles@@UAE@XZ', '007de440'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCSmashableBase@@IAE@AAVCThing@@@Z 007eebe0 32 bytes EQUAL
+    [('0x9', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0xf', '??_7CTCSmashableBase@@6B@', '0127185c')]
+??_GCTCSmashableBase@@UAEPAXI@Z 007eef60 30 bytes EQUAL
+    [('0x4', '??1CTCSmashableBase@@UAE@XZ', '004db004'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCUserActionPointBase@@QAE@AAVCThing@@@Z 007fec60 69 bytes EQUAL
+    [('0xa', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0x12', '??_7CTCUserActionPointBase@@6B@', '0127216c'), ('0x34', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x3a', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c')]
+??_GCTCUserActionPointBase@@UAEPAXI@Z 007fefa0 30 bytes EQUAL
+    [('0x4', '??1CTCUserActionPointBase@@UAE@XZ', '004ddf6f'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CTCDegradableBase@@IAE@AAVCThing@@@Z 008ec850 32 bytes EQUAL
+    [('0x9', '??0CTCBase@@QAE@AAVCThing@@@Z', '00686800'), ('0xf', '??_7CTCDegradableBase@@6B@', '01287f2c')]
+??_GCTCDegradableBase@@UAEPAXI@Z 008ece80 30 bytes EQUAL
+    [('0x4', '??1CTCDegradableBase@@UAE@XZ', '007710a0'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CAIStateGroup_NymphFloatAround@@QAE@XZ 0090059c 52 bytes EQUAL
+    [('0x5', '??0CAIStateGroupBase@@QAE@XZ', '008fd255'), ('0x10', '??_7CAIStateGroup_NymphFloatAround@@6B@', '0128c134'), ('0x15', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x1b', '??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6', '0123e7d8'), ('0x25', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x2b', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c')]
+??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z 009005d0 30 bytes differs from +e
+    [('0x4', '??1CAIStateGroup_NymphFloatAround@@UAE@XZ', '009005ec'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CAIStateGroup_Thunder@@QAE@XZ 009018b8 52 bytes EQUAL
+    [('0x5', '??0CAIStateGroupBase@@QAE@XZ', '008fd255'), ('0x10', '??_7CAIStateGroup_Thunder@@6B@', '0128ce2c'), ('0x15', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x1b', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c'), ('0x25', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x2b', '??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6', '0123e7d8')]
+??_GCAIStateGroup_Thunder@@UAEPAXI@Z 009018f3 30 bytes differs from +e
+    [('0x4', '??1CAIStateGroup_Thunder@@UAE@XZ', '0090190f'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??0CAIStateGroup_ScorpionKing@@QAE@XZ 00903177 63 bytes EQUAL
+    [('0x5', '??0CAIStateGroupBase@@QAE@XZ', '008fd255'), ('0x10', '??_7CAIStateGroup_ScorpionKing@@6B@', '0128d5b0'), ('0x15', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x1b', '??_7?$CIntelligentPointer@VCThing@@@@6B@', '01238c6c'), ('0x30', '??0CBaseIntelligentPointer@@QAE@XZ', '00a01b10'), ('0x36', '??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6', '0123e7d8')]
+??_GCAIStateGroup_ScorpionKing@@UAEPAXI@Z 0090343a 30 bytes differs from +e
+    [('0x4', '??1CAIStateGroup_ScorpionKing@@UAE@XZ', '00903456'), ('0x11', '??3@YAXPAX@Z', '00bfe9bc')]
+??1CTCSoundPlayer@@UAE@XZ 0066c2f0 35 bytes EQUAL
+    [('0x7', '??1CCharString@@QAE@XZ', '0099eae0'), ('0xf', '??1CCharString@@QAE@XZ', '0099eae0'), ('0x17', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0x1f', '??1CTCBase@@UAE@XZ', '00686830')]
+??1CTCHero@@UAE@XZ 006ca760 51 bytes EQUAL
+    [('0x7', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0xf', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0x2f', '??1CTCBase@@UAE@XZ', '00686830')]
+??1CTCFishing@@UAE@XZ 007b2720 51 bytes EQUAL
+    [('0x1f', '??1CCharString@@QAE@XZ', '0099eae0'), ('0x27', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0x2f', '??1CTCBase@@UAE@XZ', '00686830')]
+??1CAIStateGroup_NymphFloatAround@@UAE@XZ 009005ec 35 bytes differs from +13
+    [('0x7', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0xf', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0x17', '??1CCharString@@QAE@XZ', '008fd288'), ('0x1f', '??1CBaseClass@@UAE@XZ', '00bfea1a')]
+??1CAIStateGroup_Thunder@@UAE@XZ 0090190f 35 bytes differs from +13
+    [('0x7', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0xf', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0x17', '??1CCharString@@QAE@XZ', '008fd288'), ('0x1f', '??1CBaseClass@@UAE@XZ', '00bfea1a')]
+??1CAIStateGroup_ScorpionKing@@UAE@XZ 00903456 43 bytes differs from +1b
+    [('0x7', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0xf', '??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$a', '004406d0'), ('0x17', '??1CBaseIntelligentPointer@@UAE@XZ', '00a01c10'), ('0x1f', '??1CCharString@@QAE@XZ', '008fd288'), ('0x27', '??1CBaseClass@@UAE@XZ', '85906436')]

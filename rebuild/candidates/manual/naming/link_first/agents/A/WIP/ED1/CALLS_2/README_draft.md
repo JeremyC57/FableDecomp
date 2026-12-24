@@ -20,6 +20,8 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 
 **One partial move.** 0x0065D8F6 has its PDB name now; its caller 0x0065F3FE (a list node function on the open list HS) still uses an invented name, so the tracker counts the address as split until that row follows.
 
+**One copy cured.** 0x0065196C called its own copy of `LowerBound` (home 0x004365B0), compiled with the file's size flags. It takes the shared header's switch for the owner's flags; the copy equals Fable.exe now.
+
 **Nine class tables stay short.** 0x00855C40, 0x008BC0C0, 0x008BD040, 0x008CE3F0, 0x008E4AD0, 0x0094E5F0, 0x009534D0, 0x00956760 and 0x0096C6E0 are constructors whose local class has only its destructor. Here only the call of the deleting destructor changes, to ~CCombatActionBase 0x0062E900, as in Fable.exe. Their tables give the verdict they gave before.
 
 | | |

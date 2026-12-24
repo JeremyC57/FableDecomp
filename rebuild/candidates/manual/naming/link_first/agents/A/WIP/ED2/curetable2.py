@@ -118,14 +118,15 @@ def row(a):
     open(D+'/text/%s.cpp'%a,'w',errors='surrogateescape').write(cur); r=best; F=r['F']
     return [a,' '.join(use),('cure' if not r['bad'] else 'cure in part')+(' (stopped after 200 s)' if cut else '')+(' (first pass: %d means not tried)'%len(skip) if skip and r['bad'] else ''),str(len(r['cur'])),str(len(r['bad'])),str(len(r['better'])),str(r['same']),'0',str(len(r['nohome'])),' '.join(x[0]+('*' if x[1] in F and F[x[1]][0]==C.home(x[0]).get(x[1],(0,))[0] else '') for x in r['bad']),'; '.join('%s by %s'%(x[0],by.get(x[:2],'?')) for x in r['cur']),' '.join(r['nohome'])[:1500]]
 if __name__=='__main__':
-    out=D+'/CURE2.tsv'; H='row\tsetting\tresult\tpairs_cured\tpairs_not_cured\tother_landed_better\tother_landed_equal\tother_landed_worse\tunlanded_copies_changed\thomes_not_cured\tpairs_cured_by\tunlanded_names'
+    out=D+'/'+os.environ.get('OUT','CURE2.tsv'); H='row\tsetting\tresult\tpairs_cured\tpairs_not_cured\tother_landed_better\tother_landed_equal\tother_landed_worse\tunlanded_copies_changed\thomes_not_cured\tpairs_cured_by\tunlanded_names'
     if A_:
         for a in A_: print('\t'.join(row(a))[:700])
         sys.exit()
+    ONLY=set(open(os.environ['ONLY']).read().split()) if os.environ.get('ONLY') else set()      # OUT=file ONLY=file: a pass over the listed rows
     if not os.path.exists(out): open(out,'w').write(H+'\n')
     have={l.split('\t')[0] for l in open(out)}; FREE={q.split()[0] for q in open(D+'/holder.txt') if q.split()[1:2]==['free']}; al=sorted(C.P,key=lambda a:(a not in FREE,min(C.O_.index(x[2]) for x in C.P[a]),a)); t0=time.time(); n=0
     for a in al:
-        if a in have: continue
+        if a in have or ONLY and a not in ONLY: continue
         try: r=row(a)
         except Exception as e: r=[a,'','ERROR '+repr(e)[:150]]
         open(out,'a').write('\t'.join(r)+'\n'); n+=1; json.dump([{'|'.join(k):v for k,v in HIT.items()},{'|'.join(k):v for k,v in MISS.items()}],open(SF,'w'))

@@ -1,0 +1,13 @@
+old_symbol	target
+?ChangeCameraAngle@CEngine@@QAEXXZ	004afdb0
+??0?$CCountedPointer@VCUnprovenPointee_0065d8f6@@@@QAE@ABV0@@Z	0065d8f6
+?op@S@@QAEHPAUE@@@Z	006af1a0
+?HasScriptThing@CGameScriptThingManager@@QAE_NABUCScriptThingRecord_00704790@@@Z	00704790
+?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAUCLongList@@J@Z	00706800
+?ChangeDecal@CTCTextureDecal@@QAEXJABUSDecalData@@@Z	0070a3e0
+?GetMeshAnims@CAnimateThing@@QAEXAAV?$CIVCountedPointer@VC3DAnimation@@@@0@Z	0070e6a0
+?CTCCreatureGenerator_IsDepleted@@YI_NPAVCTCCreatureGenerator@@@Z	00749e20
+?CTCHeroCentre__OnHeroCloseDoor@@YIXPAVCTCHeroCentre@@@Z	0077d3e0
+?NotifyOwnerProperty150@CFlashPropertySender150@@QAEXXZ	007a5420
+?IsActionPointFree@@YI_NPAUS@@@Z	007f6150
+?DecrementScriptCounter@CGameScriptThing@@QAEXXZ	008b0600

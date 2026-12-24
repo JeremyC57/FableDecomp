@@ -1,6 +1,6 @@
 """mkcure.py KIT ROW... : inputs of a cure kit from CURE2.tsv: the changed texts of $L/cure/text on HEAD's rows (three-way when the row moved), edits.patch, KIT.tsv, MODEL.tsv in $L/kit_KIT"""
 import os,sys,re,glob,subprocess
-K=sys.argv[1]; R=sys.argv[2:]; W=os.environ['W']; L=os.environ['L']; os.chdir(W); O=L+'/kit_%s'%K; os.makedirs(O+'/extra',exist_ok=True); BASE='80f6f70eef'
+K=sys.argv[1]; R=sys.argv[2:]; W=os.environ['W']; L=os.environ['L']; os.chdir(W); O=L+'/kit_%s'%K; os.makedirs(O+'/extra',exist_ok=True); BASE=os.environ.get('BASE','80f6f70eef')
 sh=lambda *a,**k:subprocess.run(a,capture_output=True,text=True,errors='surrogateescape',**k)
 Q={q[0]:q for q in (l.rstrip('\n').split('\t') for l in open(L+'/cure/CURE2.tsv'))}; P=L+'/gsd/cu_'+K; subprocess.run(['rm','-rf',P]); ss={}
 for l in open('rebuild/oracles/self_symbols.tsv',errors='replace'):
@@ -25,6 +25,14 @@ for a in R:
             hs=next((v for k,v in homes.items() if k.endswith(':'+x.split()[1])),[]); x+='   // copy = the home '+', '.join(hs) if hs else ''; seen=False
         else: seen=False
         out.append(x)
+    pr=[v for x,v in homes.items() if x.startswith('pragma:')]      # a new end state gets its comment
+    if pr:
+        j=len(out)
+        while j and (not out[j-1].strip() or out[j-1].startswith('#pragma optimize')): j-=1
+        if any(x.startswith('#pragma') for x in out[j:]):
+            st='size' if '"s", on' in '\n'.join(out[j:]) else 'speed' if '"t", on' in '\n'.join(out[j:]) else 'the default'
+            out.insert(j,'// The template copies of this object take the state at the end of the file: %s, as at %s.'%(st,', '.join(pr[0])))
+        else: print(a,'PRAGMA not at the end: comment by hand')
     t='\n'.join(out)
     if h!=b:
         d=P+'_m'; os.makedirs(d,exist_ok=True); [open(d+'/'+n,'w',errors='surrogateescape').write(v) for n,v in (('t',t),('b',b),('h',h))]
