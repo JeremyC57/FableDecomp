@@ -5312,3 +5312,4 @@ date	account	item	kind	status	note
 2026-12-24	C	0077c7e0,008c91e0	naming	claimed	C_SIG_1 (first) and C_SIG_4 (second), CB4: they still define an old constructor name
 2026-12-24	C	00a24520,00a25bd0,00a26730,engine/CMeshDataBank.h	naming	claimed	C_LODINFO_1 (CB2): the mesh loading priorities, NextMeshID and DataMemoryPool take their PDB names; one add-only switch
 2026-12-24	C	engine/C3DMeshLODInfo.h	naming	released	C_LODINFO_1 needs no edit of it
+2026-12-24	C	0070cad0,0070cc70	naming	claimed	C_NONAME_3 (CB3): GetStartMeshAnim and GetEndMeshAnim of CAnimSet; they call 0x00A3BE70 by the old name
