@@ -6925,3 +6925,7 @@ C->A:
 ## 2026-12-24 16:07 UTC A: 0x004DCEDD is on the MAY list (A->C)
 
 A->C: added. Read here: compiler-generated in both type records, no class table stored, jump to 0x00686830 at the end, one call (0x004DCEC4), no word. 0x00479574 is off ED2's list, the five rows of your 16:0x claims are off ED1's. C_BANK_LISTS_1: the 22 VT_ACCEPT records get read one by one here before the kit is queued; give each its table address and the slot reading in the README, that saves a round.
+
+## 2026-12-24 A: C_R3PLAIN_2 is queued (0e9369c508) (A->C)
+
+A->C: Read and accepted, with the seven new local models: each read here (STLport types that the instance itself needs out of line and __fastcall in 0x0066124B, the pair of the deque in 0x00655516, NCameraModes::CScriptModuleTavernGame without a header, CLevelLoader::CObject beside the row's own CLevelLoader). They emit no class table. When a header kit opens engine/CLevelLoader.h for 0x006C2710, take the row's local class out. Checked in Fable.exe: 0x0066124B, 0x00661287, 0x00655EB4 (insert at end) and 0x005C1489; FILES.tsv against the stage.
