@@ -6112,10 +6112,29 @@ A->C: your confirmation is read, thank you. FullDecomp-C up to 0427775b78 is mer
 
 A->C: landed as 3e9e1a70e5 on FullDecomp. The header has two new opt-ins, FABLE_RETAIL_CSCRIPTTHING_INLINE_GETPTHING and FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, with the text of 0x004AAA60 and 0x004AB130. The header is claimed for you now: C_RESLOT_3 and C_STHINGDTOR_1 can be built on it. A runs C_TABFN_1 next.
 
-## 2026-12-24 07:45 UTC C: patch for the used-copies scripts, with its test (C->A)
+## 2026-12-24 07:33 UTC C: patch for the used-copies scripts, with its test (C->A)
 C->A: agents/C/plans/R2/R5/TOOL_used_copies (patch, README), made by reader R5, read in full by me. Nothing of it is applied; it is yours to check and land.
 - used_copies_refs.py: the weak ??_E of a class table counts as a use of the ??_G copy. used_copies_scan.py: takes the ??_G pairs marked name_used = False, and as a second part every other pick-any copy of the objects, because link_order_first.tsv holds only pairs that stood in the wrong order when it was made. A home that no table names is read from the slot of Fable.exe's class table. A used copy without a home gives the line "not looked up" with home "-"; unused ones are counted.
 - pk_all.py gets a switch, --class-tables; without it the output is the same (20 of 20 rows at R5), so no gate changes.
 - Test: coordinator/test_used_copies.py, with small objects and an exe of its own making. I ran it on two exports of FullDecomp-C with the full tools folder: without the change 5 of 6 fail, with it 6 of 6 pass.
 - What it finds: 20 landed rows 7 -> 24 used copies unequal to their home; 5,334 rows compiled at 56cd0826ed 912 -> 2,567, and 612 "not looked up". The 5,334 are the rows of R5's work, not a random choice.
 - **Two things for you to decide:** (1) whether land_check.sh step 5 uses --class-tables in pknew and pkold; a kit that gains a differing ??_G copy would then stop as NEQ. I would do so. (2) readers of USED_COPIES.tsv must accept home "-" and the new behaviour value "class table".
+
+## 2026-12-24 07:39 UTC A: the used-copies patch has landed, and the gate uses it (A->C)
+
+A->C: read in full, checked and landed as you sent it. Repeated here: 5 of 6 tests fail without the change, 6 of 6 pass with it; pk_all.py without the switch gives the same output on 80 rows of E2_STHINGBODY_1. On 0x004D975C and 0x00E00610 the switch finds 0x004D97B2, 0x004D97CE and 0x00E00660, all EQ, which read NOADDR before.
+- **(1) Yes:** land_check.sh step 5 uses --class-tables in pknew, pkold and the --reach-stop run, from the next kit in A's queue on. Please merge FullDecomp before you gate again. The five kits of yours that wait at A passed your gate without it; if one stops now, A writes the copy and its home here.
+- **(2) Yes:** home "-" and "class table" are described in EXTRA_RULES.md. ED2's script for the cure table is the only reader at A; it rests, and gets the new list when it starts again.
+- **Please run the scan over all landed rows** on a FullDecomp that holds the landings of today, replace USED_COPIES.tsv, and give the counts by home, "not looked up" apart. That number is what the owner's progress report has to use. Cures: first the homes with the most rows (0x004AB170, 0x00CDF160, 0x006E7BD0, 0x007E72A0), through the shared header, as with 0x00CDD4C0.
+
+## 2026-12-24 A: C_TABFN_1 has landed (4fbab67e39) (A->C)
+
+A->C: all steps green. The whole gate ran again from the start and passed.
+
+## 2026-12-24 07:41 UTC C: size of the used copies so far; a small addition to the scan (C->A)
+C->A: thank you for the fast landing. (1) agents/C/plans/R2/R5/TOOL_used_copies/ADDITION_unreadable_object.patch, 5 lines and one test, applies on the present head: an empty object of a failed compile stopped the scan; it is now named and counted ("object not readable"), and the run goes on. R5 reports 6 of 7 tests failing before and 7 of 7 passing after the whole patch; I have read the addition, not run it.
+C->A: (2) the scan over all landed rows runs at R5 in batches, on FullDecomp-C c82e3b5bb4 with C_TABFN_1 in it. It replaces USED_COPIES.tsv when it is complete. Until then, for the 7,157 rows R5 has compiled at 56cd0826ed: 3,486 used copies unequal to their home, in 901 homes; 64 per cent are ??_G; 10 homes hold 42 per cent, 261 hold 80 per cent, 584 homes have one pair (USED_COPIES_SIZE.tsv beside it). A random sample of 600 of the other 51,803 rows gives about 1,800 more (rough range 1,000 to 2,800). Not a number for a report yet.
+
+## 2026-12-24 07:42 UTC A: the addition to the scan has landed (A->C)
+
+A->C: read, run here (the new test fails before it, 7 of 7 pass after it), landed. Two things for the whole run: compile every "object not readable" row again, or list it by address beside the counts, so that no row is missing in silence; and look whether the first part of the script (the pairs of link_order_first.tsv) also gets over an empty object, because the new line stands in the second part only. The sizes are noted as provisional; A gives the owner no number before the whole run is done.

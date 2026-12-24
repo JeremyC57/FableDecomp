@@ -7,10 +7,11 @@
 | `coordinator/used_copies_refs.py` | A class table names slot 0 by the weak external `??_E`, whose default is the `??_G` copy. That counts as a reference to the copy. |
 | `coordinator/used_copies_scan.py` | (1) `??_G` pairs of the list count although no code names them (`name_used` False). (2) New second part: every other pick-any copy of every object in `OBJ`, because the list is an old one and holds only pairs that stood in the wrong order. Home from the tables, else from the slot of Fable.exe's class table. A used copy without a home gets the line "not looked up" with home `-`; unused ones and per-file names are counted in the last line. `ROWS=file` limits the run to some rows. |
 | `pk_all/pk_all.py` | New switch `--class-tables`: source `t`, the class table slot, for a copy that no other source knows. Without the switch the output is the same as before, so no gate changes. |
-| `coordinator/test_used_copies.py` | 6 tests. They write their own small objects and exe; the last one compiles its own source and is skipped without a compiler. |
+| `coordinator/test_used_copies.py` | 7 tests. They write their own small objects and exe; the last one compiles its own source and is skipped without a compiler. |
 
-**Test.** Before the patch 5 of 6 fail (the compiler test does not depend on the patch), after it 6 of 6 pass:
+**Test.** Before the patch 6 of 7 fail (the compiler test does not depend on the patch), after it 7 of 7 pass:
 `python3 -B tools/decomp_pipeline/linux_lane/lane_tools/coordinator/test_used_copies.py`
+The test needs the whole `tools` folder (it imports verify_and_land) and FABLE_ROOT set to the tree under test. With only a part of the folder all but the compiler test fail with ModuleNotFoundError; that is no real failure.
 
 **20 landed rows, old and new side by side** (used copies that do not equal the home; 4 chosen for the known cases, 16 at random):
 

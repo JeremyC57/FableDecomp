@@ -1,0 +1,24 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/test_used_copies.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/test_used_copies.py
+@@ -85,6 +85,8 @@
+         c = self.lines().get('C'); self.assertIsNotNone(c, 'the ??_G copy of C is passed over'); self.assertEqual((c['home'], c['result'], c['references_in_object']), ('-', 'not looked up', '1'))
+     def test_an_equal_copy_gives_no_line_and_an_unused_one_is_counted(self):
+         L = self.lines(); self.assertNotIn('D', L); self.assertNotIn('U', L); self.assertIn("('class table', 'equals the home now'): 1", self.log); self.assertIn("'not looked up, unused': 1", self.log)
++    def test_a_broken_object_does_not_stop_the_run(self):
++        open(os.path.join(self.root, 'obj', '00401600.obj'), 'w').close(); self.assertIn('B', self.lines()); self.assertIn('not readable (a failed compile?): 00401600.obj', self.log)
+     def test_pk_all(self):
+         P = os.path.join(LANE, 'pk_all', 'pk_all.py'); o = os.path.join(self.root, 'obj', '00401500.obj')
+         def v(*x): return {p[-1][4]: (p[0], p[2], p[3]) for p in (l.split('\t') for l in self.run_(P, o, '00401500', '--funclet', '--tsv', *x).splitlines() if l[0] != '#') if p[-1][:4] == '??_G'}
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/used_copies_scan.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/used_copies_scan.py
+@@ -83,7 +83,9 @@
+ for o in sorted(os.listdir(os.environ['OBJ'])):
+     c=o[:-4]
+     if o[-4:]!='.obj' or only and c not in only: continue
+-    path=os.environ['OBJ']+'/'+o; syms,secs,raw,relocs=P.coff(path); tab=None; code_of={}
++    path=os.environ['OBJ']+'/'+o; tab=None; code_of={}
++    try: syms,secs,raw,relocs=P.coff(path)
++    except (struct.error,ValueError,IndexError): cnt2['object not readable']+=1; print('object not readable (a failed compile?):',o); continue
+     copies=[]
+     for f,(s,a,e,k) in P.functions(syms,secs).items():
+         if P.kind_of(secs,s,k)!='pickany' or (c,f) in listed: continue
