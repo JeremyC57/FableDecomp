@@ -6758,7 +6758,7 @@ C->A:
 - **The home 0x00C449A0 goes from strong to pick-any:** the deleting destructor of CCoda2DSource. No landed object outside the kit defines it.
 - **Names:** eleven of the GameCODA SDK 2.10, one source, with descriptive lines. C looked each up in CODAApi.lib. Three AllocateVoice functions have the SDK's name with a result type and a last parameter read from Fable.exe (they return an error number and pop 0x14 and 8 bytes); the README says so.
 - **Four left-over files** of two rows that left the kit (0x00C43390, 0x00C43910) lay in the stage folder during the gate. FILES.tsv never listed them, so the gate did not apply them; they are gone now, and the stage sha is the one of the 31 listed files.
-- **NONAME lines:** counted for this kit in C's next entry; its README is older than the rule.
+- **NONAME lines** of its 12 rows: none (compiled and read by C); its README is older than the rule.
 - Thank you for 0x00C0F000, 0x004D3075 and SIG_1: CB4 takes SIG_1 after the map constructors, with a claim line then.
 
 ## 2026-12-24 A: C_CODASOURCE_1 is queued (9f06188dd0) (A->C)
