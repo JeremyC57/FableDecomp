@@ -20212,7 +20212,7 @@ address	symbol	status	leaf_given
 00ad8fe0	?CalcCurrentBestTheoreticalResultNewBlock@CVertexGroupBlockOptimiser@@AAEKXZ	RELOCATION_MATCH	?CalcCurrentBestTheoreticalResultNewBlock@CVertexGroupBlockOptimiser@@AAEKXZ
 00ad90c0	?Clear@CVertexGroupBlock@@QAEXXZ	RELOCATION_MATCH	?Clear@CVertexGroupBlock@@QAEXXZ
 00ad9120	?CountRemainingCurrentBlockSegments@CVertexGroupBlockOptimiser@@ABEKXZ	RELOCATION_MATCH	?CountRemainingCurrentBlockSegments@CVertexGroupBlockOptimiser@@ABEKXZ
-00ad92e0	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z	RELOCATION_MATCH	?InsertBlock@CVertexGroupBlockOptimiser@@
+00ad92e0	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z	RELOCATION_MATCH	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
 00ad9380	?PaintCurrentBlockSegment@CVertexGroupBlockOptimiser@@AAEXK@Z	RELOCATION_MATCH	?PaintCurrentBlockSegment@CVertexGroupBlockOptimiser@@
 00ad9470	?RemoveLast@CVertexGroupBlock@@QAEXK@Z	RELOCATION_MATCH	RemoveLast
 00ad9b20	?CalcCurrentBlockSegments@CVertexGroupBlockOptimiser@@AAEXXZ	RELOCATION_MATCH	?CalcCurrentBlockSegments@CVertexGroupBlockOptimiser@@AAEXXZ
@@ -20968,7 +20968,7 @@ address	symbol	status	leaf_given
 00b51ea0	?StartRaining@CEngineWeatherRenderer@@QAEXM@Z	RELOCATION_MATCH	StartRaining
 00b51f00	?StartSnowing@CEngineWeatherRenderer@@QAEXM@Z	RELOCATION_MATCH	StartSnowing
 00b52120	?ClipLockedBoxToCamera@CEngineWeatherRenderer@@QAEJPAVC3DVector@@MJ@Z	RELOCATION_MATCH	ClipLockedBoxToCamera
-00b52250	??0CEngineWeatherRenderer@@QAE@XZ	RELOCATION_MATCH	??0CEngineWeatherRenderer
+00b52250	??0CEngineWeatherRenderer@@QAE@XZ	RELOCATION_MATCH	??0CEngineWeatherRenderer@@QAE@XZ
 00b52b30	?WorldFrameUpdate@CEngineWeatherRenderer@@UAEX_N@Z	RELOCATION_MATCH	?WorldFrameUpdate@CEngineWeatherRenderer@@UAEX_N@Z
 00b54100	?RenderRainBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	RenderRainBox
 00b54210	?RenderSnowBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	RenderSnowBox
@@ -21013,7 +21013,7 @@ address	symbol	status	leaf_given
 00b662f0	?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	RELOCATION_MATCH	?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
 00b66dc0	?GetConsoleEnableFunctionName@CEngineSkyRenderer@@UAE?AVCCharString@@XZ	RELOCATION_MATCH	GetConsoleEnableFunctionName
 00b66de0	?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ
-00b66e70	?ScalarDeletingDestructor@CEngineSkyRenderer@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00b66e70	??_GCEngineSkyRenderer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineSkyRenderer@@UAEPAXI@Z
 00b67070	??_GCLandscapeGPUUpdateQueue@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b67140	?CreateMap@CEngineLandscapeRenderer@@QAEXPAVCEngineMap@@J@Z	RELOCATION_MATCH	CreateMap
 00b67180	?DeleteMap@CEngineLandscapeRenderer@@QAEXPAVCEngineMap@@@Z	MATCH	DeleteMap
@@ -21152,7 +21152,7 @@ address	symbol	status	leaf_given
 00b869a0	?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	RELOCATION_MATCH	FinishDisplacementRendering
 00b86a10	?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	RELOCATION_MATCH	?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
 00b86a30	?ReleaseDynamicTextures_00b86a30@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	RELOCATION_MATCH	ReleaseDynamicTextures_00b86a30
-00b86c00	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z	RELOCATION_MATCH	??0CEngineScreenEffectDisplacementRenderer
+00b86c00	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z	RELOCATION_MATCH	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
 00b870a0	??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ	RELOCATION_MATCH	??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ
 00b871b0	?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	RELOCATION_MATCH	?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ
 00b87680	?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer_Begin@@QAE_NXZ	RELOCATION_MATCH	BeginDisplacementRendering
@@ -21176,7 +21176,7 @@ address	symbol	status	leaf_given
 00b8d0b0	?GetResult@CEngineOcclusionManager@@QAEKK_N@Z	MATCH	?GetResult@CEngineOcclusionManager@@QAEKK_N@Z
 00b8d3c0	?GetPrevFrameFlareTestResultFromRetrivalID@CEngineOcclusionManager@@QAEMK@Z	RELOCATION_MATCH	GetPrevFrameFlareTestResultFromRetrivalID
 00b8d6c0	?AllocateOccluderHandleWithRetrivalID@CEngineOcclusionManager@@QAEKK@Z	RELOCATION_MATCH	AllocateOccluderHandleWithRetrivalID
-00b8d780	??0CEngineOcclusionManager@@QAE@XZ	RELOCATION_MATCH	??0CEngineOcclusionManager
+00b8d780	??0CEngineOcclusionManager@@QAE@XZ	RELOCATION_MATCH	??0CEngineOcclusionManager@@QAE@XZ
 00b8da80	??1CEngineOcclusionManager@@UAE@XZ	RELOCATION_MATCH	??1CEngineOcclusionManager@@UAE@XZ
 00b8dbe0	?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z	RELOCATION_MATCH	?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
 00b8e880	??$fill@PAUCOccluderFlareEntry@CEngineOcclusionManager@@U12@@std@@YIXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0ABU12@@Z	MATCH	??$fill@PAUCOccluderFlareEntry@CEngineOcclusionManager@@U12@@std@@YIXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0ABU12@@Z
@@ -21470,7 +21470,7 @@ address	symbol	status	leaf_given
 00bbddb0	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteTrailGroup@@UAE_NJ@Z	MATCH	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteTrailGroup@@UAE_NJ@Z
 00bbddc0	?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	MATCH	?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
 00bbea70	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	RELOCATION_MATCH	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
-00bbeaf0	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
+00bbeaf0	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
 00bbf180	??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
 00bbf1a0	??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
 00bbf1c0	??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
@@ -33966,3 +33966,9 @@ address	symbol	status	leaf_given
 0122a690	_$E2	RELOCATION_MATCH	_$E2
 0122a870	_$E2	RELOCATION_MATCH	_$E2
 0122aa60	_$E2	RELOCATION_MATCH	_$E2
+00b2d1b0	??1CEngineSurfaceCompositionManager@@UAE@XZ	RELOCATION_MATCH	??1CEngineSurfaceCompositionManager@@UAE@XZ
+00b2f5d0	??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z	RELOCATION_MATCH	??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z
+00b33b50	??0CEnginePrimitiveRenderer@@QAE@XZ	RELOCATION_MATCH	??0CEnginePrimitiveRenderer@@QAE@XZ
+00b564e0	??1CIndexBuffer@@UAE@XZ	RELOCATION_MATCH	??1CIndexBuffer@@UAE@XZ
+00b621a0	??1CEngineSkyRenderer@@UAE@XZ	RELOCATION_MATCH	??1CEngineSkyRenderer@@UAE@XZ
+00bbe090	?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	RELOCATION_MATCH	?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z

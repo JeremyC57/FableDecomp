@@ -1,0 +1,6 @@
+stand-in 00b2d1b0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b2f5d0 -> 00b2f6e0 ??_ECEngineSurfaceCompositionManager@@UAEPAXI@Z | home self ??_GCEngineSurfaceCompositionManager@@UAEPAXI@Z
+stand-in 00b33b50 -> 00b99d90 ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEn | home self ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArr
+stand-in 00b621a0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00bbe090 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+CALLTARGETS C_COMP_2: 755 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

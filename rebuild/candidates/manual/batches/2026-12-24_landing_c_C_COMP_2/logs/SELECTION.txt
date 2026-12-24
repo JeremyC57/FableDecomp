@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00b564e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CIndexBuffer@@UAE@XZ
+SELECTION_CHANGE 00b66e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSkyRenderer@@UAEPAXI@Z
+SELECTION_CHANGE summary: 18 rows measured, 16 unchanged, 2 changed, 0 not measured

@@ -1,5 +1,5 @@
 // CVertexGroupBlockOptimiser::AddBlocks(unsigned long start) -- one step of the vertex-group block packing search: stop when over the iteration budget, greedy, or unable to beat the best list; record the current list as optimal when no block remains; otherwise seed an empty block with the best starting block, or try every remaining block that fits (sorted by cost when greedy) and recurse, or open a new block and recurse
-// Grade: RELOCATION_MATCH -- InsertBlock 0x00AD92E0 real body visible in the TU (#pragma auto_inline(off), called out of line as in retail); the unsigned `space < 0` exit is a folded-away device for retail's list::size() inline budget: retail inlines only the top OptimalBlockList.size() (0x00AD9F42-0x00AD9F57) and calls list<CVertexGroupBlock>::size 0x00ADB570 out of line three times in the empty-candidate path (0x00ADA15A Blocks.size(), 0x00ADA163 and 0x00ADA172 OptimalBlockList.size()); without the exit VC7.1 inlines the first two of those (828v806). Original construct unknown
+// Grade: RELOCATION_MATCH -- InsertBlock 0x00AD92E0 is an ordinary function of this unit (its row includes this one); the unsigned `space < 0` exit is a folded-away device for retail's list::size() inline budget: retail inlines only the top OptimalBlockList.size() (0x00AD9F42-0x00AD9F57) and calls list<CVertexGroupBlock>::size 0x00ADB570 out of line three times in the empty-candidate path (0x00ADA15A Blocks.size(), 0x00ADA163 and 0x00ADA172 OptimalBlockList.size()); without the exit VC7.1 inlines two of those (870v806). Original construct unknown
 // Leaf: ?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD9F10, 0x326 bytes, __fastcall, `ret 4`. Ego_r.pdb / FableWin.pdb ?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z (private).
@@ -11,10 +11,14 @@
 //   the new-group counter is its own local (VC7.1 homes it in the dead `start` slot [esp+54h]) and InsertBlock's out-count a per-branch local.
 //   InsertBlock's real body (landed 0x00AD92E0) sits in the TU out of line: with it visible VC7.1 knows `added` does not escape,
 //   so RemoveBlock's count load is scheduled above the RemainingBlocks byte store with retail's registers.
-//   find / reserve / push_back bodies are visible but out of line (VC7.1 then hoists &CurrentBlock->GroupToIndexMap and walks the group pointer).
+//   find is STLport's plain inline member: VC7.1 calls it out of line in AddBlocks and expands it in InsertBlock, as retail does in both.
+//   reserve / push_back bodies are visible but out of line.
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // only declared here: list::push_back 0x00ADCE10
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_C                              // with the next two: STLport's own reserve, through _M_allocate_and_copy, as retail's 0x00ADB960
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
 #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
@@ -25,7 +29,7 @@
 //   clear 0x00451046 and ~_Rb_tree 0x004518E1 (each owner row sets optimize("s", on)). The leaf and every other COMDAT are unchanged.
 #define FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER
 #define FABLE_RETAIL_CARRAY
-#define FABLE_RETAIL_STLP_TREE_CONSTFIND_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
 #define FABLE_RETAIL_CVERTEXGROUPBLOCK_REMOVELAST
 #define FABLE_RETAIL_CVERTEXGROUPBLOCK_ADDGROUP
@@ -68,7 +72,7 @@ private:
     unsigned long                Iterations;                  // +0x54
     bool CanInsertMoreBlocks() const;                         // 0x00AD8DD0
     unsigned long CalcCurrentBestTheoreticalResultNewBlock(); // 0x00AD8FE0
-    void InsertBlock(unsigned long index, unsigned long& added);   // 0x00AD92E0, PDB ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z (landed row spells `unsigned long*`: NAME_FIXES.tsv)
+    void InsertBlock(unsigned long index, unsigned long& added);   // 0x00AD92E0, PDB ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z 
     unsigned long FindBestStartingBlock();                    // 0x00AD94F0
     unsigned long CalcCurrentBestTheoreticalResultNewBlock2();// 0x00AD9D10
     void RemoveBlock(unsigned long index, unsigned long count);
@@ -89,7 +93,6 @@ private:
 };
 
 
-#pragma auto_inline(off)
 void CVertexGroupBlockOptimiser::InsertBlock(unsigned long index, unsigned long& added)
 {
     RemainingBlocks[index] = false;
@@ -103,7 +106,6 @@ void CVertexGroupBlockOptimiser::InsertBlock(unsigned long index, unsigned long&
         }
     }
 }
-#pragma auto_inline(on)
 
 void CVertexGroupBlockOptimiser::RemoveBlock(unsigned long index, unsigned long count)
 {

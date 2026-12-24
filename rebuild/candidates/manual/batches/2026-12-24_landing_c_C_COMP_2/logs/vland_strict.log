@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbe090   RELOCATION_MATCH PASS   RenderSingleSpriteTrail
+00bbf180   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleSpriteTrailGroup::`scalar_deleting_destructor'; names another function)
+00bbf180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+  00bbe090 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00bbf180 RELOCATION_MATCH CEngineInternalPrimitiveParticleSpriteTrailGroup::??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
+addr       parity           behav  name
+00b86c00   RELOCATION_MATCH PASS   CEngineScreenEffectDisplacementRenderer
+00bbea30   RELOCATION_MATCH PASS   GetSupportedTypes
+00b89050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00b86c00 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
+  00bbea30 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+  00b89050 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::??_GCEngineScreenEffectDisplacementRenderer@@UAEPAXI@Z
+addr       parity           behav  name
+00bbddc0   MATCH            PASS   RenderSubPrimitive
+00bbea70   RELOCATION_MATCH PASS   CreateInternalPrimitive
+
+WINS: 2
+  00bbddc0 MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00bbea70 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z

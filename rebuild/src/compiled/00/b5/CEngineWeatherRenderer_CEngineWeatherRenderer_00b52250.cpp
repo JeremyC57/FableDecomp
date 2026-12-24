@@ -15,6 +15,7 @@
 // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
 // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
 #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CVERTEXSHADER
@@ -24,35 +25,11 @@
 #include "engine/CEngineResourceManager.h"
 #include "engine/CShaderResource.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-};
-struct IDirect3DVertexBuffer9;
-class CVertexCompressionParams { public:
-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
-    CVertexCompressionParams()
-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
-};
-struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
-    IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
-    unsigned long            Length;               // +0x08
-    long                     Type;                 // +0x0c
-    unsigned char            Stride;               // +0x10
-    CVertexCompressionParams CompressionParams;    // +0x14
-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
-};
-class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
-    virtual void VSlot1();
-    CVertexBufferWin32()
-    {
-        PVertexBuffer = 0;
-        Stride = 0;
-    }
-};
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
+#include "engine/CVertexBufferWin32.h"            // CVertexBufferBase, CVertexCompressionParams; vtable 0x0129BA20
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CIndexBuffer { public:                              // 0x14 bytes
     void* _vtable;
     unsigned char _body[0x10];
@@ -101,6 +78,11 @@ class CEngineWeatherRenderer : public CEngineComponent { public: // vtable 0x012
     unsigned char      _debug[0x1328 - 0x12fc];    // +0x12fc debug switches and colours
     CEngineWeatherRenderer();
     virtual ~CEngineWeatherRenderer();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual void WorldFrameUpdate(bool);
+    virtual unsigned long PeekSceneFilterFlags() const;
     private: void BuildBuffers(); public:                           // 0x00B51570
 };
 

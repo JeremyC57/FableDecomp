@@ -1,0 +1,86 @@
+addr       parity           behav  name
+00ad92e0   RELOCATION_MATCH PASS   InsertBlock
+00b2f5d0   WARN RELOC_NAME: ??_ECEngineSurfaceCompositionManager@@UAEPAXI@Z -> 00b2f6e0 labelled 'CEngineSurfaceCompositionManager::`scalar deleting destructor''
+00b2f5d0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b564e0   RELOCATION_MATCH PASS   ~CIndexBuffer
+00b8d780   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00b8d780   WARN SHARED_HEADER_AVAILABLE CEngineOcclusionManager (engine/CEngineOcclusionManager.h)
+00b8d780   RELOCATION_MATCH PASS   CEngineOcclusionManager
+00b56690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbf1c0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerParticleSpriteTrailGroup
+
+WINS: 6
+  00ad92e0 RELOCATION_MATCH CVertexGroupBlockOptimiser::?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
+  00b2f5d0 RELOCATION_MATCH CEngineSurfaceCompositionManager::??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z
+  00b564e0 RELOCATION_MATCH CIndexBuffer::??1CIndexBuffer@@UAE@XZ
+  00b8d780 RELOCATION_MATCH CEngineOcclusionManager::??0CEngineOcclusionManager@@QAE@XZ
+  00b56690 RELOCATION_MATCH CEngineWeatherRenderer::??_GCEngineWeatherRenderer@@UAEPAXI@Z
+  00bbf1c0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+addr       parity           behav  name
+00ad9f10   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlockOptimiser (engine/CVertexGroupBlockOptimiser.h)
+00ad9f10   RELOCATION_MATCH PASS   AddBlocks
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEngineScene (engine/CEngineScene.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeaponTrails (engine/CEnginePrimitiveManagerWeaponTrails.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerLines (engine/CEnginePrimitiveManagerLines.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerText (engine/CEnginePrimitiveManagerText.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveGroupManager (engine/CEnginePrimitiveGroupManager.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveChangerManager (engine/CEnginePrimitiveChangerManager.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerDecal (engine/CEnginePrimitiveManagerDecal.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeatherMask (engine/CEnginePrimitiveManagerWeatherMask.h)
+00b33b50   RELOCATION_MATCH PASS   CEnginePrimitiveRenderer
+00b621a0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00b621a0   WARN SHARED_HEADER_AVAILABLE CEngineSkyRenderer (engine/CEngineSkyRenderer.h)
+00b621a0   RELOCATION_MATCH PASS   ~CEngineSkyRenderer
+00bbeaf0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerParticleSpriteTrailGroup (engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h)
+00bbeaf0   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleSpriteTrailGroup
+00b8f930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00ad9f10 RELOCATION_MATCH CVertexGroupBlockOptimiser::?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
+  00b33b50 RELOCATION_MATCH CEnginePrimitiveRenderer::??0CEnginePrimitiveRenderer@@QAE@XZ
+  00b621a0 RELOCATION_MATCH CEngineSkyRenderer::??1CEngineSkyRenderer@@UAE@XZ
+  00bbeaf0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
+  00b8f930 RELOCATION_MATCH CEngineOcclusionManager::??_GCEngineOcclusionManager@@UAEPAXI@Z
+addr       parity           behav  name
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CCompositeSurfaceCache (engine/CCompositeSurfaceCache.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CTextureManager (engine/CTextureManager.h)
+00b2d1b0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2d1b0   RELOCATION_MATCH PASS   ~CEngineSurfaceCompositionManager
+00b52250   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00b52250   WARN SHARED_HEADER_AVAILABLE CEngineWeatherSettings (engine/CEngineWeatherSettings.h)
+00b52250   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00b52250   WARN SHARED_HEADER_AVAILABLE CWeatherMask (engine/CWeatherMask.h)
+00b52250   WARN SHARED_HEADER_AVAILABLE CEngineWeatherRenderer (engine/CEngineWeatherRenderer.h)
+00b52250   RELOCATION_MATCH PASS   CEngineWeatherRenderer
+00b66e70   WARN STANDIN_LEAF ??_GCEngineSkyRenderer@@UAEPAXI@Z (catalog CEngineSkyRenderer::`scalar_deleting_destructor'; names another function)
+00b66e70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbf1a0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z (catalog CEnginePrimitiveManagerParticleSpriteTrailGroup::`scalar_deleting_destructor'; names another function)
+00bbf1a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  00b2d1b0 RELOCATION_MATCH CEngineSurfaceCompositionManager::??1CEngineSurfaceCompositionManager@@UAE@XZ
+  00b52250 RELOCATION_MATCH CEngineWeatherRenderer::??0CEngineWeatherRenderer@@QAE@XZ
+  00b66e70 RELOCATION_MATCH CEngineSkyRenderer::??_GCEngineSkyRenderer@@UAEPAXI@Z
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+  00bbf1a0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z

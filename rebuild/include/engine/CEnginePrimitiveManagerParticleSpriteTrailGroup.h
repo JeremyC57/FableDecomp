@@ -35,7 +35,7 @@ public:
 private:
 #endif
 public:
-    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& sprite_trails);   // 0x00BBEAF0
+    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& sprite_trails);   // 0x00BBEAF0
 #if !defined(FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP) || !defined(FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS)   // implicit in retail: 0x00BBF1C0 stores no vftable of this class
     virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroup();
 #endif

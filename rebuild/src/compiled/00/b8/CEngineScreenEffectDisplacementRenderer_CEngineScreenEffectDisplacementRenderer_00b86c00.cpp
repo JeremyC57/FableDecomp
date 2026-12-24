@@ -25,6 +25,8 @@
 //   class models are gone. InitialiseTextures now binds the private ?InitialiseTextures@CEngineScreenEffectDisplacementRenderer@@AAE_NXZ
 //   (q10423; was QAE).
 #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+#define FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER   // the class's own virtual functions (vftable 0x012A3A94)
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CVERTEXSHADER
@@ -34,6 +36,7 @@
 #define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_FINISHSTENCIL
 #define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_OLDRENDERTARGET
 #define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY         // ~CSurface inline, as the deleting destructors 0x0041C9C0 and 0x009FBD00 have it
 #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_CTOR
 #include "fable_string.h"
 #include "engine/CVertexShader.h"

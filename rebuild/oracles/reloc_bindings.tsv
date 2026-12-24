@@ -23506,7 +23506,6 @@ _qsort	00bfedca	009d9c80
 ??0CEnginePrimitiveManagerParticleLineGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bc4d90	00b33b50
 ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bc34d0	00b33b50
 ??0CEnginePrimitiveManagerParticleSpriteGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bc14e0	00b33b50
-??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0	00b33b50
 ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00b99d90	00b33b50
 ??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00babb50	00b33b50
 ??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bca770	00b33b50
@@ -39574,7 +39573,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEXXZ	00bebc50	00ba8210
 ?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
-?Dtor@CEngineSkyRenderer@@QAEXXZ	00b621a0	00b66e70
 ?Dtor@CEngineStateBlocks@@QAEXXZ	00b59730	00b28cf0
 ?Dtor@CEngineVSConstantLayoutLights@@QAEXXZ	0098d710	00bdb5a0
 ?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310
@@ -47330,3 +47328,7 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	00a45d20	00a45d20
 ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	00a46420	00a46420
 ??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z	006e1ad0	006e1ad0
+??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0	00b33b50
+??1CIndexBuffer@@UAE@XZ	00b564e0	00b564e0
+??1CEngineSkyRenderer@@UAE@XZ	00b621a0	00b621a0
+??_GCEngineSkyRenderer@@UAEPAXI@Z	00b66e70	00b66e70

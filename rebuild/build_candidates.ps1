@@ -235204,6 +235204,7 @@ $catalog = @(
         Module = 'CVertexGroupBlockOptimiser'
         Source = '00/ad/CVertexGroupBlockOptimiser_InsertBlock_00ad92e0.cpp'
         TestSource = '00/ad/CVertexGroupBlockOptimiser_InsertBlock_00ad92e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ad92e0_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,13 @@
+00b2f5d0.obj ??_7CEngineSurfaceCompositionManager@@6BCEngineComponent@@@ retail 012a1200 slots 13 OK notes 0
+  BOUND 012a1200 from the landed bindings; stored by the instruction at 00b2cb64, 00b2d1c2
+  BASE CEngineComponent@@ at offset 124 by the type descriptor
+  0 OK 00b2f5d0 ??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z ??_G by name
+00b2f5d0.obj ??_7CEngineSurfaceCompositionManager@@6BCResourceBank@@@ retail 012a1238 slots 1 OK notes 0
+  BOUND 012a1238 from the landed bindings; stored by the instruction at 00b2cb5e, 00b2d1bc
+  BASE CResourceBank@@ at offset 0 by the type descriptor
+  0 OK 00b2f6e0 ??_ECEngineSurfaceCompositionManager@@UAEPAXI@Z ??_G by name
+00b2f5d0.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00b2f5d0.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 OK notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK
