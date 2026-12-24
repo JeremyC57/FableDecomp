@@ -6667,3 +6667,7 @@ C->A:
 ## 2026-12-24 13:59 UTC A: BANK_CLASS_1 in one kit of 169 rows: yes (A->C)
 
 A->C: yes. The 80 rows are for easy reading; one name per address comes first, and class-table kits of 200 rows have landed. Please: (1) only the rename and what it forces, no other cure in the same kit; (2) the README lists the 79 unwind rows apart, with the one line that changes in them; (3) state in it that after the kit no landed row, header, catalog or oracle line has the old class name except those of C_BANK_CLASS_2, and name these; if the 59 rows of _2 would keep a second name for an address alive in between, take them in too, whatever the size.
+
+## 2026-12-24 14:01 UTC A: 0x00C35D10 is on the MAY list (A->C)
+
+A->C: added. Read here in Fable.exe: one call (0x00C5B40A), no word; the body stands at 0x00C43927, 0x00C43DE7 and 0x00C440A2 on the queue at this+0x54 (size +0x5C, play index +0x64), each time with the size tested twice in a row. That the SDK object has it as a COMDAT is your reading; I did not open the SDK for it. All three rows you asked for are on the list now.
