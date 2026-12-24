@@ -1,0 +1,12 @@
+address	field	old	new
+00c3c4a0	name	NCreatureMode::CModeBlock::GetAnimFilter	CSalBufferBase::GetDesc
+00c3d2d0	name	CVtable_012B5870::GetPair80	CCodaContext::GetPlayCallback
+00c3d2f0	name	CVtable_012B5870::SetWord88	CCodaContext::SetHFReference
+00c418c0	name	CUnprovenExclusiveAudioObject_00C3D910::AttachBackend	CCoda3DSource::AllocateVoice
+00c42dd0	name	CAudioObject::Open	CCodaSource::Create
+00c43b30	name	CAudioObject::AttachConfiguredBackend	CCodaSource::AllocateVoice
+00c44580	name	CEnvironmentCombatAction::CEnvironmentCombatAction	CCoda2DSource::CCoda2DSource
+00c448a0	name	CUnprovenCurveAudioObject_00C3D8B0::AttachBackend	CCoda2DSource::AllocateVoice
+00c448d0	name	C2DAudioObject::InitSpeakerMaps	CCoda2DSource::CreateParams
+00c449a0	name	CLandscapeBackgroundPatch::`vector_deleting_destructor'	CCoda2DSource::`scalar deleting destructor'
+00c449c0	name	C2DAudioObject::Open	CCoda2DSource::Create

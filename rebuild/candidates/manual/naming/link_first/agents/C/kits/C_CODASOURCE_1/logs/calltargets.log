@@ -1,0 +1,2 @@
+stand-in 00c449c0 -> 00c3d090 ?SetError@CCodaContext@@QAEXH@Z | home self ?SetError@CAudioSystem@@QAEXJ@Z
+CALLTARGETS C_CODASOURCE_1: 53 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 1 funclet rows left out

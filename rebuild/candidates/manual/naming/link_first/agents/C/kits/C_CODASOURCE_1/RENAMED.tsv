@@ -1,0 +1,13 @@
+old_symbol	target
+?M@C_00c3c4a0@@QAEPAXXZ	00c3c4a0
+?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z	00c3d2d0
+?SetWord88@CVtable_012B5870@@QAEXJ@Z	00c3d2f0
+?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	00c418c0
+?Open@CAudioObject@@UAE_NK@Z	00c42dd0
+?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z	00c43b30
+??0CAIStateGroup_Derived_00c44580@@QAE@XZ	00c44580
+?AttachBackend@CUnprovenCurveAudioObject_00C3D8B0@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	00c448a0
+?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ	00c448d0
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00c449a0
+?Open@C2DAudioObject@@UAE_NK@Z	00c449c0
+?Open@CAudioObject@@UAE_NK@Z	01215310

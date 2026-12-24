@@ -1,0 +1,12 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c3c4a0	CSalBufferBase	GetDesc	GetAnimFilter	NCreatureMode::CModeBlock
+00c3d2d0	CCodaContext	GetPlayCallback	GetPair80	CVtable_012B5870
+00c3d2f0	CCodaContext	SetHFReference	SetWord88	CVtable_012B5870
+00c418c0	CCoda3DSource	AllocateVoice	AttachBackend	CUnprovenExclusiveAudioObject_00C3D910
+00c42dd0	CCodaSource	Create	Open	CAudioObject
+00c43b30	CCodaSource	AllocateVoice	AttachConfiguredBackend	CAudioObject
+00c44580	CCoda2DSource	CCoda2DSource	CEnvironmentCombatAction	CEnvironmentCombatAction
+00c448a0	CCoda2DSource	AllocateVoice	AttachBackend	CUnprovenCurveAudioObject_00C3D8B0
+00c448d0	CCoda2DSource	CreateParams	InitSpeakerMaps	C2DAudioObject
+00c449a0	CCoda2DSource	`scalar deleting destructor'	`vector_deleting_destructor'	CLandscapeBackgroundPatch
+00c449c0	CCoda2DSource	Create	Open	C2DAudioObject
