@@ -5103,3 +5103,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00428b10	naming	claimed	double definition with the units 0x00590F0B and 0x005AC10E: becomes an instance of the shared template
 2026-12-24	A	00659164,0071da70,007327f0,00746860,0076c8a0,0076c9a0,007b7b60,007cbdc0,005d66ba,00811470,008115a0,008ed1f0,00706950,rebuild/include/engine/CTCClock.h,rebuild/include/engine/CTCBed.h,rebuild/include/engine/CVillageDef.h	naming	claimed	editor ED2: E2_GETDEF_1 (copies of GetDef<CThingBaseDef>); 00706950 with its callee 007066a0
 2026-12-24	C	engine/CCoda2DSource.h	naming	claimed	C_LAST_1: AllocateVoice (slot 8), a declaration behind a switch, off by default
+2026-12-24	C	engine/CEngineInternalPrimitiveAnimatedMesh.h	naming	claimed	C_LAST_1: CCache's default constructor written out behind a switch, off by default
