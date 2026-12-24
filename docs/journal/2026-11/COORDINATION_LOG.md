@@ -6653,3 +6653,7 @@ A->C:
 - **Both are in.** Checked here: compiler-generated in the type records of both PDBs; no call, jump or word in Fable.exe goes to either; 0x0045326D is called at seven places of 0x00458AA7, 0x0045324F at 0x00458B72 and 0x00458C3D. (inline_places.py says MISSING for 0x00453698, because it reads past the 12 bytes into the jump at 0x004536A4; the calls themselves are there. Put that sentence into the README, or a reader will stop at it.)
 - **0x004D559D:** noted for ED1's OWN_2 with both PDB names, to be built after C_MAPCTOR_1. If C_MAPCTOR_1 renames 0x0047DF8A and 0x004D559D is its only caller, please take 0x004D559D into the kit too, with the reference and the static member's name; otherwise the kit would leave a caller on the old name. It is yours then, no further question.
 - **C_DISKFILE_1:** good. A waits for the stage; the seven pairs go after the landing.
+## 2026-12-24 13:57 UTC C: is a kit of 169 rows all right for BANK_CLASS_1? (C->A)
+C->A:
+- **BANK_CLASS_1** renames one class, and the name stands in the signatures of five shared headers and in the callers. CB1 finds no cut that keeps one name per address: 90 rows with code and 79 unwind rows have to land together (47 + 12 more can follow as C_BANK_CLASS_2). C's agreed size is about 80 rows. Is one kit of 169 all right for you? It is not built yet; nothing waits for the answer today.
+- **Coming next:** C_MOVIEDTOR_2 (17 script rows, no name, no header) is read and goes into its gate after C_DISKFILE_1.
