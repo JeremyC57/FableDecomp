@@ -1,0 +1,5 @@
+?_M_allocate_block@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+?_M_construct_null@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@D@std@@QAEPADI@Z
+?max_size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ

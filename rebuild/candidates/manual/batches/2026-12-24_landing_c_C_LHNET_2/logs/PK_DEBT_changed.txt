@@ -1,0 +1,7 @@
+005693b0 no-home debt copy changed: ?move@?$char_traits@D@std@@SAPADPADPBDI@Z
+007748e0 no-home debt copy changed: ?move@?$char_traits@D@std@@SAPADPADPBDI@Z
+0083f5c0 no-home debt copy changed: ?_M_allocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXI@Z
+0083f600 no-home debt copy changed: ?_M_allocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXI@Z
+0083f9b0 no-home debt copy changed: ??4?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+0083f9b0 no-home debt copy changed: ?_M_allocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXI@Z
+008f86f0 no-home debt copy changed: ?_M_allocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXI@Z

@@ -1,0 +1,9 @@
+# leaf ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?assign@?$__char_traits_base@DH@std@@SAXAADABD@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?move@?$__char_traits_base@DH@std@@SAPADPADPBDI@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PAD0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@D@std@@YAXPAD0@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	?erase@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADPAD0@Z

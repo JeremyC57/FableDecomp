@@ -87,6 +87,12 @@ public:
     FILE* _DEBUGFP;
     bool IsReadable(long);
     bool Receive(std::vector<char>&);
+#ifdef FABLE_RETAIL_LSOCKET_OPEN
+    // Opt-in (row 0x0083F9B0 LHHttp2::Open): Ego_r.pdb + FableWin.pdb ??0LSocket@LHNetworkLib@@QAE@XZ (0x008F8A80) and
+    // ?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z (0x008F9820). Declarations only, no layout change.
+    LSocket();
+    bool Open(LAddress& remote, LAddress& local, LSOCKET_PROTOCOL protocol);
+#endif
 #ifdef FABLE_RETAIL_LSOCKET_DTOR
     // NF123 opt-in (row 0x0083FF80 LHHttp2::Reset, q4193): Ego_r.pdb 0x009234C0 + FableWin.pdb 0x02B373A0 ??1LSocket@LHNetworkLib@@QAE@XZ
     // (public, out of line: 0x0083FF80 `delete Host` calls 0x008F9780 then operator delete). Declaration only, no layout change.

@@ -1,21 +1,18 @@
-// Byte-exact reconstruction of LHHttp2::IsDataAvailable @ 0x0083ea50
-// Leaf: ?LHHttp2_IsDataAvailable@@YIHPAULHHttp2@@@Z
+// Byte-exact reconstruction of LHNetworkLib::LHHttp2::IsDataAvailable() @ 0x0083ea50
+// Leaf: ?IsDataAvailable@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+// Identity: Ego_r.pdb and FableWin.pdb name the member; its caller 0x0083EFE0 binds it. LSocket::IsReadable 0x008F8210 is the callee.
+#define FABLE_RETAIL_LHHTTP2
+#define FABLE_RETAIL_LHHTTP2_RECEIVEDOCUMENT
+#include "engine/LHHttp2.h"
+#include "engine/LSocket.h"
 
-#include "engine/LHHttp2.h"  // retyped onto the PDB layout; byte parity re-verified
-typedef int LH_RETURN;
+namespace LHNetworkLib {
 
-// callee @ 0x8f8210 : __fastcall method on the sub-object (this in ecx),
-// takes one stack arg, returns char/bool in al. Modeled as __fastcall free fn.
-struct LSocket {
-    char query(int flag); // __fastcall -> this in ecx, flag on stack
-};
-
-
-// __fastcall modeled as __fastcall free fn (self in ecx)
-LH_RETURN __fastcall LHHttp2_IsDataAvailable(LHHttp2* http2)
+LH_RETURN LHHttp2::IsDataAvailable()
 {
-    LSocket* c = *(LSocket**)http2; // mov ecx,[ecx]
-    if (c != 0)
-        return c->query(0) ? 0 : 3;
-    return 2;
+    if (Host)
+        return Host->IsReadable(0) ? LH_OK : LH_FAIL;
+    return LH_ERROR;
+}
+
 }

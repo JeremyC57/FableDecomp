@@ -11,6 +11,7 @@
 //   slot: zero the three words, then the out-of-line range initialise reading hsURI._M_start / _M_finish (the two member loads
 //   after the zero stores; `this` live in edi); the empty iterator tag is homed in the dead hidden-pointer slot (`lea eax,[esp+0Ch]`).
 //   On the shared engine/LHHttpHeaderStatus.h retail struct (NF116 opt-in FABLE_RETAIL_LHHTTPHEADERSTATUS_LOCATION).
+#define FABLE_RETAIL_STLP_STRING_THROW_INLINE   // the copy of 0x00567D00 equals retail's
 #define FABLE_RETAIL_LHHTTP2
 #define FABLE_RETAIL_LHHTTPHEADERSTATUS_LOCATION
 #include "engine/LHHttpHeaderStatus.h"

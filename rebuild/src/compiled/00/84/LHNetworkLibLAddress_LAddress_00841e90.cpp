@@ -19,52 +19,13 @@
 // The end-of-storage pointer is STLport's _STLP_alloc_proxy member (its own inline constructor),
 // which is why the `push 8` of the allocation is scheduled between the second and third null
 // store; the four scalars are assigned in the body in the order ServerPort, ServerIP, TransportProtocol, TransportFlags.
-#include <string.h>
-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+#define FABLE_RETAIL_LSOCKET_LADDRESS
+#include <new>
+#include "engine/LSocket.h"
+#include "stlport/fable_string_bodies.h"
+extern template std::string& std::string::assign(const char*, const char*);   // 0x005693B0, emitted by its own unit
 
-struct SRetailAllocProxy {                      // STLport _STLP_alloc_proxy<char*, char, allocator>: the end-of-storage pointer
-    char* m_data;
-    SRetailAllocProxy(char* data) : m_data(data) { }
-};
-
-struct CRetailStringBase {                      // STLport _String_base: start / finish nulled, the proxy member nulled, then the block allocated
-    char* m_start;
-    char* m_finish;
-    SRetailAllocProxy m_endOfStorage;
-    CRetailStringBase(size_t n) : m_start(0), m_finish(0), m_endOfStorage(0)
-    {
-        m_start = static_cast<char*>(malloc(n));
-        m_finish = m_start;
-        m_endOfStorage.m_data = m_start + n;
-    }
-};
-
-struct CRetailString : CRetailStringBase {      // STLport basic_string<char>: 8-byte initial block, terminated
-    CRetailString() : CRetailStringBase(8)
-    {
-        *m_finish = 0;
-    }
-    CRetailString& Assign(const char* first, const char* last);   // 0x005693B0
-    CRetailString& operator=(const char* text) { return Assign(text, text + strlen(text)); }
-};
-
-namespace LHNetworkLib {
-struct LAddress {
-    CRetailString  ServerName;                  // +0x00
-    unsigned long  ServerIP;                    // +0x0c
-    unsigned short ServerPort;                  // +0x10
-    long           TransportProtocol;           // +0x14 LSOCKET_PROTOCOL
-    long           TransportFlags;              // +0x18 LSOCKET_FLAGS
-    LAddress();
-};
-
-LAddress::LAddress()
-    : ServerName()
-{
-    ServerName = "";
-    ServerPort = 0;
-    ServerIP = 0;
-    TransportProtocol = 0;
-    TransportFlags = 0;
-}
+// Fidelity: scaffolding, not retail. The constructor is inline in engine/LSocket.h; this helper makes the compiler emit it.
+namespace {
+void EmitConstructor(void* where) { new (where) LHNetworkLib::LAddress; }
 }

@@ -1,0 +1,10 @@
+# leaf ??$append@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__ucopy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?capacity@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?_M_construct_null@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_deallocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@D@std@@QAEPADI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$distance@PBD@std@@YAHABQBD0@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z

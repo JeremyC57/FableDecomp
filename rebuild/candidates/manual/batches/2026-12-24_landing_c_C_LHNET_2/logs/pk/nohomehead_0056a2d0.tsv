@@ -1,0 +1,8 @@
+??$_Copy_Construct@Vbasic_string@std@@V12@@std@@YAXPAVbasic_string@0@ABV10@@Z
+??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+??0?$allocator@D@std@@QAE@ABV01@@Z
+??0_String_base@std@@QAE@ABV?$allocator@D@1@@Z
+??0__false_type@std@@QAE@XZ
+??0basic_string@std@@QAE@ABV01@@Z
+?_M_range_initialize@basic_string@std@@QAEXPBD0@Z
+?get_allocator@basic_string@std@@QBE?AV?$allocator@D@2@XZ

@@ -1,0 +1,34 @@
+orphan check: 28 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13873 live self addresses added)
+orphan check: 28 symbols lose their last address
+orphan check: 34612 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: ??9@YA_NABULHString@@PBD@Z
+orphan check: preprocessor cache 36192 hits, 100 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34546 hits (1680 of them thin rows read from their unit), 66 compiled ($S/orphan_cache)
+  ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVbasic_string@std@@PAV12@@std@@YIPAVbasic_string@0@PAV10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBVbasic_string@std@@PAV12@@std@@YIPAVbasic_string@0@PBV10@0PAV10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVbasic_string@std@@IV12@@std@@YIPAVbasic_string@0@PAV10@IABV10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0LSocketServer@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1LHStringVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??9@YA_NABULHString@@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@CRetailString@@QAEAAU1@PBD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@SI_NABUsockaddr_in@@AAULAddress@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSocket@LSocket@LHNetworkLib@@SIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsReadable@LSocket@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListOfSocketContainers@LSocketServer@@2V?$list@PAVLSocketServer@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?Open@LSocket@LHNetworkLib@@QAE_NABULAddress@2@0_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReplaceDoubleApostrophes@@YI?AULHString@@ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@ABULHString@@ABVCCharString@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXPAVbasic_string@2@ABV32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_range_initialize@basic_string@std@@QAEXPBD0ABUforward_iterator_tag@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_throw_length_error@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_throw_length_error@_String_base@std@@QBEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?assign@basic_string@std@@QAEAAV12@PBD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@QAEXABVbasic_string@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CGoodsPlaceVector@CTCShop@@QAEXABUGoodsPlace@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CMemberList@@QAEXABUCClanMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?query@LSocket@@QAEDH@Z: 0 landed objects define or reference it, 0 not cleared

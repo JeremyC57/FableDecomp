@@ -66,21 +66,23 @@ class CTCThingOwner { public:                           // interface 0x21
     unsigned char _pad0a[2];
     CObjectNode* ObjectList;                            // +0x0c (header node)
 };
-struct GoodsPlaceVector {                               // STLport vector<CTCShop::GoodsPlace>
+namespace std {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {   // three words; push_back is the test's own
     void* _M_start; void* _M_finish; void* _M_end_of_storage;
+public:
+    void push_back(const T& value);
 };
+}
 class CTCShop { public:
     struct GoodsPlace {                                 // 36 bytes (Ego_r.pdb)
         C3DVector       pos;                            // +0x00
         CRightHandedSet rhset;                          // +0x0c
     };
-    struct CGoodsPlaceVector : GoodsPlaceVector {
-        void push_back(const GoodsPlace& place);        // 0x00778210
-    };
     virtual void v00();
     CThing*           ParentThing;                      // +0x04 (CTCBase)
     unsigned char     _pad08[0x28 - 0x08];
-    CGoodsPlaceVector GoodsPlaces;                      // +0x28
+    std::vector<GoodsPlace> GoodsPlaces;                      // +0x28
     void AddSaleItemPlacesFromThing(const CThing* thing);
 };
 
@@ -110,7 +112,8 @@ bool NGraphicAppearance::CTCGraphicAppearance::GetDummyObject(const CCharString&
     return true;
 }
 static CTCShop::GoodsPlace g_places[16]; static int g_placeCount = 0;
-void CTCShop::CGoodsPlaceVector::push_back(const GoodsPlace& place) { if (g_placeCount < 16) g_places[g_placeCount] = place; g_placeCount++; }
+template<> void std::vector<CTCShop::GoodsPlace>::push_back(const CTCShop::GoodsPlace& place) {   // 0x00778210
+    if (g_placeCount < 16) g_places[g_placeCount] = place; g_placeCount++; }
 void CTCThingOwner::v00() { }
 void CTCShop::v00() { }
 

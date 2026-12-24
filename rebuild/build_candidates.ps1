@@ -62376,7 +62376,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0083ea50'
-        Module = 'LHHttp2'
+        Module = 'LHNetworkLib::LHHttp2'
         Source = '00/83/LHHttp2_IsDataAvailable_0083ea50.cpp'
         TestSource = '00/83/LHHttp2_IsDataAvailable_0083ea50_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -271882,6 +271882,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0.cpp'
         TestSource = '00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00561dc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -280191,7 +280192,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f8210'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_IsReadable_008f8210.cpp'
         TestSource = '00/8f/LSocket_IsReadable_008f8210_test.cpp'
         PassPattern = '008f8210_TEST PASS'
@@ -290625,7 +290626,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00567fc0'
-        Module = 'std::list<CClanMember>'
+        Module = 'std::list<CTCHeroOnlineScoreboard::CClanMember>'
         Source = '00/56/stdlistCClanMember_pushback_00567fc0.cpp'
         TestSource = '00/56/stdlistCClanMember_pushback_00567fc0_test.cpp'
         PassPattern = '00567fc0_TEST PASS'
@@ -290667,14 +290668,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00569e30'
-        Module = 'std::vector<basic_string>'
+        Module = 'std::vector<std::basic_string<char> >'
         Source = '00/56/stdvectorbasicstring_Minsertoverflow_00569e30.cpp'
         TestSource = '00/56/stdvectorbasicstring_Minsertoverflow_00569e30_test.cpp'
         PassPattern = '00569e30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0056a2d0'
-        Module = 'std::vector<basic_string>'
+        Module = 'std::vector<std::basic_string<char> >'
         Source = '00/56/stdvectorbasicstring_pushback_0056a2d0.cpp'
         TestSource = '00/56/stdvectorbasicstring_pushback_0056a2d0_test.cpp'
         PassPattern = '0056a2d0_TEST PASS'
@@ -297844,6 +297845,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LHNetworkLibLSocket_ResolveHost_008f86a0.cpp'
         TestSource = '00/8f/LHNetworkLibLSocket_ResolveHost_008f86a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '008f86a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -297851,6 +297853,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LHNetworkLibLSocket_ResolveHost_008f86f0.cpp'
         TestSource = '00/8f/LHNetworkLibLSocket_ResolveHost_008f86f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '008f86f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -297873,6 +297876,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LHNetworkLibLSocket_ConvertSockaddr2LAddress_008f8bb0.cpp'
         TestSource = '00/8f/LHNetworkLibLSocket_ConvertSockaddr2LAddress_008f8bb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '008f8bb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -298235,7 +298239,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0090aec0'
-        Module = 'LSocketServer'
+        Module = 'LHNetworkLib::LSocketServer'
         Source = '00/90/LSocketServer_LSocketServer_0090aec0.cpp'
         TestSource = '00/90/LSocketServer_LSocketServer_0090aec0_test.cpp'
         PassPattern = '0090aec0_TEST PASS'
@@ -387960,6 +387964,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LHNetworkLibLSocket_Receive_008f99a0.cpp'
         TestSource = '00/8f/LHNetworkLibLSocket_Receive_008f99a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '008f99a0_TEST PASS'
     }
     [pscustomobject]@{

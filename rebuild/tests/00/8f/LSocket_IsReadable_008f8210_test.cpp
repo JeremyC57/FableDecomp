@@ -1,72 +1,29 @@
+// Behaviour test for 0x008F8210, on the row's own source: LSocket::IsReadable: the time-out handed to select, and true only for one ready socket that is in the set.
+#define __stdcall __cdecl                               // select and __WSAFDIsSet come from this file
+#include "../src/compiled/00/8f/LSocket_IsReadable_008f8210.cpp"
+#undef __stdcall
 #include <stdio.h>
-struct timeval_t { long tv_sec; long tv_usec; };
-struct fdset_t { unsigned int fd_count; unsigned int fd_array[64]; };
-static int g_selResult = 0;
-static long g_lastUsec = 0;
-static int g_lastWhich = 0;
-static int sel(int nfds, fdset_t* r, fdset_t* w, fdset_t* e, const timeval_t* t)
+
+static int g_result, g_isset; static long g_usec; static unsigned int g_fd, g_count;
+extern "C" int __cdecl TestSelect(int, fd_set* r, fd_set* w, fd_set* e, const timeval* t)
 {
-    (void)nfds; (void)e;
-    g_lastUsec = t->tv_usec;
-    g_lastWhich = r ? 1 : (w ? 2 : 0);
-    if (g_selResult <= 0) { if (r) r->fd_count = 0; if (w) w->fd_count = 0; }
-    return g_selResult;
+    g_fd = r->fd_array[0]; g_count = r->fd_count; g_usec = t ? t->tv_usec : -1; if (w || e || (t && t->tv_sec)) g_count = 99; return g_result;
 }
-static int isset(unsigned int fd, fdset_t* set)
-{
-    unsigned int i = 0;
-    for (i = 0; i < set->fd_count; ++i)
-        if (set->fd_array[i] == fd) return 1;
-    return 0;
-}
-#define FD_ZERO_T(set) ((set)->fd_count = 0)
-#define FD_SET_T(fd, set) do { if ((set)->fd_count < 64) (set)->fd_array[(set)->fd_count++] = (fd); } while (0)
-static int g_nullTimeout = 0;
-class LSocket {
-public:
-    unsigned int Socket;
-    bool SelectRead(timeval_t* timeout)
-    {
-        fdset_t readSet;
-        FD_ZERO_T(&readSet);
-        FD_SET_T(Socket, &readSet);
-        timeval_t dummy;
-        dummy.tv_sec = 0; dummy.tv_usec = -7;
-        if (timeout == 0) ++g_nullTimeout;
-        int result = sel(0, &readSet, 0, 0, timeout ? timeout : &dummy);
-        if (result == -1)
-            return false;
-        if (result == 1 && isset(Socket, &readSet))
-            return true;
-        return false;
-    }
-    bool IsReadable(long timeoutMs);
-};
-bool LSocket::IsReadable(long timeoutMs)
-{
-    timeval_t timeout;
-    timeout.tv_sec = 0;
-    if (timeoutMs == 0)
-        timeout.tv_usec = 50;
-    else
-        timeout.tv_usec = timeoutMs * 1000;
-    if (timeoutMs == -1)
-        return SelectRead(0);
-    return SelectRead(&timeout);
-}
+extern "C" int (__cdecl* _imp__select)(int, fd_set*, fd_set*, fd_set*, const timeval*) = TestSelect;
+extern "C" int __cdecl __WSAFDIsSet(unsigned int fd, fd_set* set) { return g_isset && set->fd_array[0] == fd; }
+
 int main()
 {
-    int ok = 1;
-    LSocket s;
-    s.Socket = 9;
-    g_selResult = 1;
-    if (s.IsReadable(0) != true || g_lastUsec != 50 || g_lastWhich != 1) ok = 0;
-    if (s.IsReadable(2) != true || g_lastUsec != 2000) ok = 0;
-    if (s.IsReadable(-1) != true || g_nullTimeout != 1 || g_lastUsec != -7) ok = 0;
-    g_selResult = -1;
-    if (s.IsReadable(5) != false) ok = 0;
-    g_selResult = 0;
-    if (s.IsReadable(5) != false) ok = 0;
-    printf(ok ? "008f8210_TEST PASS\n" : "008f8210_TEST FAIL\n");
-    return ok ? 0 : 1;
+    int fails = 0;
+    using namespace LHNetworkLib;
+    static char raw[sizeof(LSocket)]; LSocket* s = (LSocket*)raw; *(unsigned int*)(raw + 0x38) = 77;
+    g_result = 1; g_isset = 1;
+    if (!s->IsReadable(0) || g_usec != 50 || g_fd != 77 || g_count != 1) fails |= 1;
+    if (!s->IsReadable(20) || g_usec != 20000) fails |= 2;
+    if (!s->IsReadable(-1) || g_usec != -1) fails |= 4;     // no time limit
+    g_isset = 0; if (s->IsReadable(0)) fails |= 8;
+    g_isset = 1; g_result = 0; if (s->IsReadable(0)) fails |= 16;
+    g_result = -1; if (s->IsReadable(-1)) fails |= 32;
+    printf(fails ? "008f8210_TEST FAIL %d\n" : "008f8210_TEST PASS\n", fails);
+    return fails;
 }

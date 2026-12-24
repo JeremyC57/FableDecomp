@@ -1,0 +1,7 @@
+00564d50	?copy@?$char_traits@D@std@@SAPADPADPBDI@Z
+00567d60	??$append@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+005693b0	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+008f86a0	?ResolveHost@LSocket@LHNetworkLib@@SIKABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+008f87a0	?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z
+008f8bb0	?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z
+008f9320	?Receive@LSocket@LHNetworkLib@@QAE_NAAV?$vector@DV?$allocator@D@std@@@std@@AAULAddress@2@ABU52@@Z

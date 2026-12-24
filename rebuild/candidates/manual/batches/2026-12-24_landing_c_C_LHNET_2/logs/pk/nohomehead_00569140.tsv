@@ -1,0 +1,8 @@
+??$_Destroy@D@std@@YAXPAD0@Z
+??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PAD0@Z
+??0forward_iterator_tag@std@@QAE@XZ
+??0input_iterator_tag@std@@QAE@XZ
+?assign@?$__char_traits_base@DH@std@@SAXAADABD@Z
+?end@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ
+?erase@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADPAD0@Z
+?move@?$__char_traits_base@DH@std@@SAPADPADPBDI@Z

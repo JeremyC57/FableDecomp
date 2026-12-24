@@ -1,0 +1,8 @@
+selection	2	2	same
+size	80	80	same
+value	0	0	same
+bytes	5cdb6ceb97b1b28ea4bf58d0b8a67a487d7c3ede	5cdb6ceb97b1b28ea4bf58d0b8a67a487d7c3ede	same
+relocs	2	2	same
+  reloc	+2a	type 20	??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+  reloc	+48	type 20	?_M_insert_overflow@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@ABV32@ABU__false_type@2@I_N@Z
+IDENTICAL

@@ -1,0 +1,16 @@
+# leaf ??0LSocketServer@@QAE@XZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SRetailAllocProxy@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0CRetailStringBase@@QAE@I@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CRetailString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??4CRetailString@@QAEAAU0@PBD@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??0LAddress@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SListAllocProxy@PAVLSocket@@@@QAE@PAU_List_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SListAllocProxy@PAUDatagrammPacket@@@@QAE@PAU_List_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$list@PAVLSocketServer@@@@QAEPAU?$_List_node@PAVLSocketServer@@@@ABQAVLSocketServer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVLSocketServer@@@@QAE@PAU_List_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$list@PAVLSocket@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$list@PAUDatagrammPacket@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVLSocketServer@@@@QAE?AU?$_List_iterator@PAVLSocketServer@@@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?insert@?$list@PAVLSocketServer@@@@QAE?AU?$_List_iterator@PAVLSocketServer@@@@U2@ABQAVLSocketServer@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$list@PAVLSocketServer@@@@QAEXABQAVLSocketServer@@@Z

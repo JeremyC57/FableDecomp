@@ -1,0 +1,14 @@
+??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+??0?$_STLP_alloc_proxy@PAVbasic_string@std@@V12@V?$allocator@Vbasic_string@std@@@2@@std@@QAE@ABV?$allocator@Vbasic_string@std@@@1@PAVbasic_string@1@@Z
+??0?$_Vector_base@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@QAE@ABV?$allocator@Vbasic_string@std@@@1@@Z
+??0?$allocator@D@std@@QAE@ABV01@@Z
+??0?$allocator@D@std@@QAE@XZ
+??0?$allocator@Vbasic_string@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@Vbasic_string@std@@@std@@QAE@XZ
+??0?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@QAE@ABV?$allocator@Vbasic_string@std@@@1@@Z
+??0LHHttpHeaders@LHNetworkLib@@QAE@XZ
+??0_String_base@std@@QAE@ABV?$allocator@D@1@@Z
+??4basic_string@std@@QAEAAV01@PBD@Z
+?_M_construct_null@basic_string@std@@QAEXPAD@Z
+?_M_terminate_string@basic_string@std@@QAEXXZ
+?allocate@?$allocator@D@std@@QAEPADIPBX@Z

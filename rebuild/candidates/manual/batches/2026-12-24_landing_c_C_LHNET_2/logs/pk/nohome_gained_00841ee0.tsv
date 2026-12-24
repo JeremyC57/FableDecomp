@@ -1,0 +1,10 @@
+??$?8DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
+??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPBD0@Z
+??1LAddress@LHNetworkLib@@QAE@XZ
+?_M_allocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXI@Z
+?begin@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ
+?compare@?$char_traits@D@std@@SAHPBD0I@Z
+?copy@?$char_traits@D@std@@SIPADPADPBDI@Z
+?data@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+?erase@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADPAD0@Z
+?move@?$char_traits@D@std@@SAPADPADPBDI@Z

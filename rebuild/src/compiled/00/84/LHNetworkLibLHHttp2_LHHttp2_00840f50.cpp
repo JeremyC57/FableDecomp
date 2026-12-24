@@ -11,84 +11,15 @@
 //   terminates); vectors as STLport _Vector_base with the proxy end member; the body in the order the stores sit between
 //   the assign calls (Host before the PreparedRequest assign, Port before the Hostname assign, ProxyPort after the ProxyHost
 //   assign); one zero register (ebx), the CurrentDocumentPart memset as `rep stosd`.
+#define FABLE_RETAIL_LHHTTP2
+#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+#include "engine/LHHttp2.h"
+#include "stlport/fable_string_bodies.h"
+extern template std::string& std::string::assign(const char*, const char*);   // 0x005693B0, emitted by its own unit
 #include <string.h>
 #pragma intrinsic(memset)
-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
-
-template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T m_data;
-    SRetailAllocProxy(T data) : m_data(data) { }
-};
-
-struct CRetailStringBase {                      // STLport _String_base
-    char* m_start;
-    char* m_finish;
-    SRetailAllocProxy<char*> m_endOfStorage;
-    CRetailStringBase(size_t n) : m_start(0), m_finish(0), m_endOfStorage(0)
-    {
-        m_start = static_cast<char*>(malloc(n));
-        m_finish = m_start;
-        m_endOfStorage.m_data = m_start + n;
-    }
-};
-
-struct CRetailString : CRetailStringBase {      // STLport basic_string<char>, 12 bytes in retail
-    CRetailString() : CRetailStringBase(8)
-    {
-        *m_finish = 0;
-    }
-    CRetailString& Assign(const char* first, const char* last);   // 0x005693B0
-    CRetailString& operator=(const char* text) { return Assign(text, text + strlen(text)); }
-};
-
-template <class T> struct CRetailVector {       // STLport vector<T>: _Vector_base, 12 bytes in retail
-    T* _M_start;
-    T* _M_finish;
-    SRetailAllocProxy<T*> _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-
-struct LSocket;
 
 namespace LHNetworkLib {
-
-class LHHttpHeaders { public:
-    CRetailVector<CRetailString> HdrDocumentHeader;   // +0x00
-    CRetailString                HeaderString;        // +0x0c
-};
-
-struct LHHttpDocumentParts;
-
-class LHHttp2 { public:                                   // retail offsets (Ego_r.pdb names)
-    LSocket*            Host;                      // +0x000
-    CRetailString       Hostname;                  // +0x004
-    unsigned short      Port;                      // +0x010
-    CRetailString       PreparedRequest;           // +0x014
-    unsigned long       RequestBytesSent;          // +0x020
-    unsigned long       RequestLength;             // +0x024
-    LHHttpHeaders       MyHeaders;                 // +0x028
-    LHHttpHeaders       ReceivedHeaders;           // +0x040
-    unsigned long       TimeOutValue;              // +0x058
-    unsigned long       ActionStartTime;           // +0x05c
-    bool                ActionStarted;             // +0x060
-    unsigned short      CurrentAction;             // +0x062
-    unsigned long       CurrDownSize;              // +0x064
-    unsigned long       Forwardings;               // +0x068
-    unsigned long       CurrForwarding;            // +0x06c
-    char                CurrentHeaderPart[2048];   // +0x070
-    unsigned long       CurrentHeaderPos;          // +0x870
-    CRetailString       ProxyHost;                 // +0x874
-    unsigned long       ProxyPort;                 // +0x880
-    CRetailVector<LHHttpDocumentParts*> DocumentParts;   // +0x884
-    unsigned long       DocumentEncoding;          // +0x890
-    unsigned long       DocumentEstimatedLength;   // +0x894
-    unsigned long       DocumentLength;            // +0x898
-    char                CurrentDocumentPart[2048]; // +0x89c
-    unsigned long       CurrentDocumentPos;        // +0x109c
-    bool                InChunkMode;               // +0x10a0
-    LHHttpDocumentParts* CurrentDocumentChunk;     // +0x10a4
-    LHHttp2();
-};
 
 LHHttp2::LHHttp2()
 {

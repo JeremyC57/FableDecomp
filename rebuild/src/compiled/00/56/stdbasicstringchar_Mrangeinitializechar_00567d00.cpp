@@ -1,5 +1,5 @@
 // std::basic_string<char>::_M_range_initialize<char*>(char* f, char* l, const forward_iterator_tag&) -- STLport: allocate (l-f)+1 bytes, copy the range and NUL-terminate it
-// Leaf: ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD0ABUforward_iterator_tag@1@@Z
+// Leaf: ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00567D00, length 90 bytes (the int3 VC7.1 emits after the final noreturn
 // call included), thiscall `ret 0Ch` (the empty forward-iterator tag is the 3rd argument).
 // Callees: malloc @ 0x00BFEA0E (allocator::allocate), memmove @ 0x00BFEAE6 (__copy_trivial),
@@ -22,68 +22,11 @@
 // Shape: STLport 4.x verbatim: _M_allocate_block(n + 1) (`n <= max_size() + 1 && n > 0`, else the length error; VC7.1
 // keeps the never-true `cmp esi,-1 ; ja`), finish = uninitialized_copy(f, l, start) through __copy_trivial, then
 // _M_construct_null(finish).
-namespace std {
+// Source: an explicit instance of the shared stlport/fable_string.h body (link-first, C_LHNET_2); the row-local string model is gone.
+#include <string.h>
+#pragma intrinsic(memcpy, strlen)
+extern "C" void* __cdecl malloc(unsigned int);                 // 0x00BFEA0E
+#include "stlport/fable_string.h"
+#include "stlport/fable_string_bodies.h"
 
-typedef unsigned int size_t;
-
-extern "C" void* __cdecl malloc(size_t size);                              // 0x00BFEA0E
-extern "C" void* __cdecl memmove(void* dst, const void* src, size_t n);    // 0x00BFEAE6
-
-struct forward_iterator_tag { };
-
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result :
-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
-        ((const char*)__last - (const char*)__first);
-}
-
-template<class _CharT> class char_traits { };
-
-template<class _Tp> class allocator {
-public:
-    _Tp* allocate(size_t __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-};
-
-template<class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string {
-public:
-    typedef _CharT* pointer;
-    typedef size_t  size_type;
-
-    pointer _M_start;            // +0x00
-    pointer _M_finish;           // +0x04
-    pointer _M_end_of_storage;   // +0x08
-
-    size_type max_size() const { return size_type(-1) / sizeof(_CharT) - 1; }
-    __declspec(noreturn) void _M_throw_length_error() const;   // 0x00565A30
-
-    void _M_allocate_block(size_type __n)
-    {
-        if (__n <= max_size() + 1 && __n > 0) {
-            _Alloc a;
-            _M_start = a.allocate(__n);
-            _M_finish = _M_start;
-            _M_end_of_storage = _M_start + __n;
-        } else
-            _M_throw_length_error();
-    }
-    void _M_construct_null(pointer __p) { *__p = 0; }
-
-    template <class _ForwardIter>
-    void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&);
-};
-
-template<class _CharT, class _Traits, class _Alloc> template <class _ForwardIter>
-void basic_string<_CharT, _Traits, _Alloc>::_M_range_initialize(_ForwardIter __f, _ForwardIter __l,
-                                                                 const forward_iterator_tag&)
-{
-    int __n = __l - __f;
-    _M_allocate_block(__n + 1);
-    _M_finish = (pointer)__copy_trivial(__f, __l, _M_start);
-    _M_construct_null(_M_finish);
-}
-
-template void basic_string<char>::_M_range_initialize<char*>(char*, char*, const forward_iterator_tag&);
-
-}
+template void std::basic_string<char>::_M_range_initialize<char*>(char*, char*, const std::forward_iterator_tag&);

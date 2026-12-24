@@ -1,7 +1,7 @@
 // 00560d00 CTCHeroOnlineScoreboard::LogOnToRegistrationServer
 // Leaf: ?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
 // Flags: /Gr
-// B_LHSTRING_1 (2026-12-22): the file also holds ReplaceDoubleApostrophes (0x0055ECB0), UploadPlayerScores (0x00561450), DownloadListOfMyClans (0x005615C0), DownloadMyClansLogos (0x00561980), DownloadLogosForThisClansMembers (0x005621B0),
+// B_LHSTRING_1 (2026-12-22): the file also holds ReplaceDoubleApostrophes (0x0055ECB0), UploadPlayerScores (0x00561450), DownloadListOfMyClans (0x005615C0), DownloadMyClansLogos (0x00561980), DownloadMemberListForSelectedClan (0x00561DC0, C_LHNET_2), DownloadLogosForThisClansMembers (0x005621B0),
 // DownloadScoreboardForSelectedClan (0x00563480), ResetAndOpenHTTPAndPrepareRequest (0x0055F710) and Close (0x00562E70), functions of the same object in Ego_r.pdb and FableWin.pdb; their rows include it.
 // FableWin and Ego_r name the private member. FableWin's original local scopes put the transaction result after both response branches.
 #define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
@@ -461,6 +461,39 @@ CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadMyClan
                 CDiskFileWin32 file(path, FILE_ACCESS_CREATE, 2);
                 file.Write(lines[i].c_str(), size, 0);
                 i++;
+            }
+        }
+        PHttp.reset();
+    }
+    return result;
+}
+
+// 0x00561DC0
+extern template void std::list<CTCHeroOnlineScoreboard::CClanMember>::push_back(const CTCHeroOnlineScoreboard::CClanMember&);   // 0x00567FC0, called out of line
+CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadMemberListForSelectedClan()
+{
+    if (TaskState == 100 || TaskState == 101) {
+        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_MEMBER_LIST\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + SelectedClan.ToCharString() + "\r\n";
+        if (ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
+            return ENS_FAILURE;
+    }
+    ENetworkSuccess result = UpdateTransaction();
+    if (result == ENS_SUCCESS) {
+        std::vector<std::string> lines;
+        int count = GetDecryptedDocument(lines, GetCDKey());
+        if (count > 0) {
+            if (lines[0] != "SID:OK")
+                return ENS_FAILURE;
+            for (int i = 1; i < count; ) {
+                std::string name = ReplaceDoubleApostrophes(lines[i++]);
+                long id = GFCharStringToInt(lines[i++].c_str());
+                std::string description = ReplaceDoubleApostrophes(lines[i++]);
+                CClanMember member;
+                member.Name = CCharString(name.c_str()).ToWideString();
+                member.MemberID = id;
+                if (description != "NO_DESCRIPTION")
+                    member.Description = CCharString(description.c_str()).ToWideString();
+                ClanMembers.push_back(member);
             }
         }
         PHttp.reset();

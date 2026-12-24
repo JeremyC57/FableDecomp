@@ -1,0 +1,6 @@
+??0?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CClanMember@CTCHeroOnlineScoreboard@@QAE@ABV01@@Z
+?_M_create_node@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@IAEPAU?$_List_node@VCClanMember@CTCHeroOnlineScoreboard@@@2@ABVCClanMember@CTCHeroOnlineScoreboard@@@Z
+?allocate@?$allocator@U?$_List_node@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEPAU?$_List_node@VCClanMember@CTCHeroOnlineScoreboard@@@2@IPBX@Z
+?end@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+?insert@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@U32@ABVCClanMember@CTCHeroOnlineScoreboard@@@Z

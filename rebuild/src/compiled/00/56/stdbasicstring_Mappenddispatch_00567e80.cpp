@@ -11,6 +11,8 @@
 // Shape: a sibling tail jump -- the arguments stay in place, the empty iterator-category temporary is homed
 // in the dead `last` slot and its address overwrites the dead tag slot (`lea eax,[esp+8] ; mov [esp+0Ch],eax ; jmp`). The append
 //   body is in the TU (stlport/fable_string_bodies.h, out of line); with the declaration alone VC7.1 makes a call, not the jump.
+#define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+#define FABLE_RETAIL_STLP_STRING_APPEND_RETAIL   // the copies of append, assign and _M_assign_dispatch equal retail's
 #include "stlport/fable_string_bodies.h"
 
 template std::basic_string<char>& std::basic_string<char>::_M_append_dispatch<char*>(char*, char*, const std::__false_type&);

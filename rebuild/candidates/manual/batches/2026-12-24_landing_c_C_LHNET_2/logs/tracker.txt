@@ -1,0 +1,22 @@
+moves 19 expected 19
+
+MOVE	0055ecb0	split_unknown	->	agree_std	1	?ReplaceDoubleApostrophes@?A0x11c2bc81@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+MOVE	0055f710	split_unknown	->	agree_std	1	?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z
+MOVE	00560bb0	split_unknown	->	agree_std	1	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
+MOVE	00565a30	split_unknown	->	agree_std	1	?_M_throw_length_error@?$_String_base@DV?$allocator@D@std@@@std@@QBEXXZ
+MOVE	00566ea0	split_unknown	->	agree_std	1	??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
+MOVE	005672d0	split_unknown	->	agree_std	1	??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+MOVE	00567d00	split_unknown	->	agree_std	1	??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+MOVE	00567fc0	split_unknown	->	agree_pdb	1	?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z
+MOVE	00568e70	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV12@@std@@YIPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@00ABU__false_type@0@@Z
+MOVE	005693b0	split_unknown	->	agree_std	1	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+MOVE	00569940	split_unknown	->	agree_std	1	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
+MOVE	00569a40	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ
+MOVE	00569e30	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@ABV32@ABU__false_type@2@I_N@Z
+MOVE	00778210	split_fixable	->	agree_pdb	1	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z
+MOVE	0083ea50	split_fixable	->	agree_pdb	1	?IsDataAvailable@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+MOVE	008f8210	split_fixable	->	agree_pdb	1	?IsReadable@LSocket@LHNetworkLib@@QAE_NJ@Z
+MOVE	008f87a0	split_fixable	->	agree_pdb	1	?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z
+MOVE	008f9820	split_fixable	->	agree_pdb	1	?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z
+MOVE	0090aec0	agree_descriptive	->	agree_pdb	1	??0LSocketServer@LHNetworkLib@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

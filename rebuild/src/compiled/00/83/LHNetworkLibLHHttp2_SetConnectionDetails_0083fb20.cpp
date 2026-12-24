@@ -19,6 +19,8 @@
 #define FABLE_RETAIL_LHHTTP2_SCOREBOARD
 #define FABLE_RETAIL_LHHTTP2_OPEN
 #define FABLE_RETAIL_LHHTTP2_HELPERGETDOCUMENT
+#define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+#define FABLE_RETAIL_STLP_STRING_APPEND_RETAIL   // the copies of append 0x00567400 and _M_assign_dispatch 0x00569140 equal retail's
 #include "engine/LHHttp2.h"
 #include "stlport/fable_string_bodies.h"
 

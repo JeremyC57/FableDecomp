@@ -1,0 +1,8 @@
+selection	2	2	same
+size	151	151	same
+value	0	0	same
+bytes	4940f41ec20c7587e5787660a0b79bfc491f64a6	4940f41ec20c7587e5787660a0b79bfc491f64a6	same
+relocs	2	2	same
+  reloc	+49	type 20	_memmove
+  reloc	+8a	type 20	??$append@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+IDENTICAL

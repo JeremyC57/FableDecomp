@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0_test.cpp: new local class vector (no shared header)

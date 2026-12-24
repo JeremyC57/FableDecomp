@@ -1,0 +1,14 @@
+??0?$SListAllocProxy@PAUDatagrammPacket@@@@QAE@PAU_List_node_base@@@Z
+??0?$SListAllocProxy@PAVLSocket@@@@QAE@PAU_List_node_base@@@Z
+??0?$_List_iterator@PAVLSocketServer@@@@QAE@PAU_List_node_base@@@Z
+??0?$list@PAUDatagrammPacket@@@@QAE@XZ
+??0?$list@PAVLSocket@@@@QAE@XZ
+??0CRetailString@@QAE@XZ
+??0CRetailStringBase@@QAE@I@Z
+??0LAddress@@QAE@XZ
+??0SRetailAllocProxy@@QAE@PAD@Z
+??4CRetailString@@QAEAAU0@PBD@Z
+?_M_create_node@?$list@PAVLSocketServer@@@@QAEPAU?$_List_node@PAVLSocketServer@@@@ABQAVLSocketServer@@@Z
+?end@?$list@PAVLSocketServer@@@@QAE?AU?$_List_iterator@PAVLSocketServer@@@@XZ
+?insert@?$list@PAVLSocketServer@@@@QAE?AU?$_List_iterator@PAVLSocketServer@@@@U2@ABQAVLSocketServer@@@Z
+?push_back@?$list@PAVLSocketServer@@@@QAEXABQAVLSocketServer@@@Z

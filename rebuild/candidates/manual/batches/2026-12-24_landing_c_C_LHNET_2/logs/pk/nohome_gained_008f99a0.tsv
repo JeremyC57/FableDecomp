@@ -1,0 +1,4 @@
+?begin@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ
+?copy@?$char_traits@D@std@@SIPADPADPBDI@Z
+?erase@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADPAD0@Z
+?move@?$char_traits@D@std@@SAPADPADPBDI@Z

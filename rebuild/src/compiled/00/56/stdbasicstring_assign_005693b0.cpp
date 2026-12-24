@@ -17,92 +17,13 @@
 //   /Oi `rep movsd ; rep movsb` intrinsic, the zero tests stay); erase moves the terminator with
 //   `(finish - last) + 1` (not folded); append dispatches to the forward-iterator overload, whose tag
 //   temporary takes the dead `l` argument slot.
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
-extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
-#pragma intrinsic(memcpy)
+// Source: an explicit instance of the shared stlport/fable_string.h body (link-first, C_LHNET_2); the row-local string model is gone.
+#include <string.h>
+#pragma intrinsic(memcpy, strlen)
+extern "C" void* __cdecl malloc(unsigned int);                 // 0x00BFEA0E
+#define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+#define FABLE_RETAIL_STLP_STRING_APPEND_RETAIL
+#include "stlport/fable_string.h"
+#include "stlport/fable_string_bodies.h"
 
-namespace std {
-
-struct input_iterator_tag { };
-struct forward_iterator_tag : public input_iterator_tag { };
-
-template <class _CharT> class char_traits;
-template <> class char_traits<char> {
-public:
-    static char* move(char* __s1, const char* __s2, unsigned int __n)
-    {
-        return (__n == 0 ? __s1 : (char*)memmove(__s1, __s2, __n * sizeof(char)));
-    }
-    static char* copy(char* __s1, const char* __s2, unsigned int __n)
-    {
-        return (__n == 0 ? __s1 : (char*)memcpy(__s1, __s2, __n * sizeof(char)));
-    }
-};
-
-template <class _Tp> class allocator { };
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-
-template <class _Tp, class _Alloc> class _String_base {
-public:
-    _Tp* _M_start;                                          // +0x00
-    _Tp* _M_finish;                                         // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
-};
-
-template <class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string : public _String_base<_CharT, _Alloc> {
-public:
-    typedef basic_string<_CharT, _Traits, _Alloc> _Self;
-    typedef unsigned int size_type;
-    typedef _CharT* iterator;
-
-    size_type size() const { return this->_M_finish - this->_M_start; }
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-
-    iterator erase(iterator __first, iterator __last)
-    {
-        if (__first != __last) {
-            // The move includes the terminating _CharT().
-            _Traits::move(__first, __last, (this->_M_finish - __last) + 1);
-            _CharT* __new_finish = this->_M_finish - (__last - __first);
-            this->_M_finish = __new_finish;
-        }
-        return __first;
-    }
-
-private:
-    template <class _ForwardIter>
-    _Self& append(_ForwardIter __first, _ForwardIter __last, const forward_iterator_tag&);   // <const char*> 0x00567D60
-public:
-    template <class _InputIter> _Self& append(_InputIter __first, _InputIter __last)
-    {
-        return append(__first, __last, forward_iterator_tag());
-    }
-
-    _Self& assign(const _CharT* __f, const _CharT* __l);
-};
-
-template <class _CharT, class _Traits, class _Alloc>
-basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT* __f, const _CharT* __l)
-{
-    int __n = __l - __f;
-    if ((size_type)__n <= size()) {
-        _Traits::copy(this->_M_start, __f, __n);
-        erase(begin() + __n, end());
-    }
-    else {
-        _Traits::copy(this->_M_start, __f, size());
-        append(__f + size(), __l);
-    }
-    return *this;
-}
-
-template basic_string<char>& basic_string<char>::assign(const char*, const char*);
-
-}
+template std::basic_string<char>& std::basic_string<char>::assign(const char*, const char*);

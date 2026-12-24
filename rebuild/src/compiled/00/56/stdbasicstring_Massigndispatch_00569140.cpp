@@ -11,79 +11,13 @@
 //   return *this;` -- erase is inline (`traits::move(first, last, (_M_finish - last) + 1)` with its zero-length test,
 //   then `_M_finish -= last - first`; the char _Destroy is empty) and append's forward_iterator_tag temporary is homed in
 //   the dead `f` argument slot (`lea edx,[esp+0Ch]`).
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+// Source: an explicit instance of the shared stlport/fable_string.h body (link-first, C_LHNET_2); the row-local string model is gone.
+#include <string.h>
+#pragma intrinsic(memcpy, strlen)
+extern "C" void* __cdecl malloc(unsigned int);                 // 0x00BFEA0E
+#define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+#define FABLE_RETAIL_STLP_STRING_APPEND_RETAIL
+#include "stlport/fable_string.h"
+#include "stlport/fable_string_bodies.h"
 
-namespace std {
-struct __false_type { __false_type() { } };
-struct input_iterator_tag { input_iterator_tag() { } };
-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
-
-template <class _CharT> class allocator { };
-
-template <class _CharT, class _IntT> class __char_traits_base {
-public:
-    typedef _CharT char_type;
-    static void assign(char_type& __c1, const char_type& __c2) { __c1 = __c2; }
-    static char_type* move(char_type* __s1, const char_type* __s2, unsigned int __n)
-    {
-        return (__n == 0 ? __s1 : (char_type*)memmove(__s1, __s2, __n * sizeof(char_type)));
-    }
-};
-template <class _CharT> class char_traits;
-template <> class char_traits<char> : public __char_traits_base<char, int> { };
-
-template <class _Tp> inline void _Destroy(_Tp*, _Tp*) { }
-
-template <class _Tp, class _Alloc> class _String_base {
-public:
-    _Tp* _M_start;                                   // +0x00
-    _Tp* _M_finish;                                  // +0x04
-    _Tp* _M_end_of_storage;                          // +0x08 (_STLP_alloc_proxy over the empty allocator)
-};
-
-template <class _CharT, class _Traits, class _Alloc> class basic_string : public _String_base<_CharT, _Alloc> {
-public:
-    typedef _CharT* pointer;
-    typedef _CharT* iterator;
-    typedef basic_string<_CharT, _Traits, _Alloc> _Self;
-    iterator end() { return this->_M_finish; }
-    iterator erase(iterator __first, iterator __last)
-    {
-        if (__first != __last) {
-            // The move includes the terminating _CharT().
-            _Traits::move(__first, __last, (this->_M_finish - __last) + 1);
-            pointer __new_finish = this->_M_finish - (__last - __first);
-            _Destroy(__new_finish + 1, this->_M_finish + 1);
-            this->_M_finish = __new_finish;
-        }
-        return __first;
-    }
-private:
-    template <class _ForwardIter>
-    _Self& append(_ForwardIter __first, _ForwardIter __last, const forward_iterator_tag&);   // <char*> 0x00567400
-public:
-    template <class _InputIter> _Self& append(_InputIter __first, _InputIter __last)
-    {
-        return append(__first, __last, forward_iterator_tag());
-    }
-private:
-    template <class _InputIter> _Self& _M_assign_dispatch(_InputIter __f, _InputIter __l, const __false_type&)
-    {
-        pointer __cur = this->_M_start;
-        while (__f != __l && __cur != this->_M_finish) {
-            _Traits::assign(*__cur, *__f);
-            ++__f;
-            ++__cur;
-        }
-        if (__f == __l)
-            erase(__cur, end());
-        else
-            append(__f, __l);
-        return *this;
-    }
-public:
-};
-}
-
-typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > TString;
-template TString& TString::_M_assign_dispatch<char*>(char*, char*, const std::__false_type&);
+template std::basic_string<char>& std::basic_string<char>::_M_assign_dispatch<char*>(char*, char*, const std::__false_type&);

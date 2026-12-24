@@ -1,0 +1,5 @@
+??0?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CClanMember@CTCHeroOnlineScoreboard@@QAE@ABV01@@Z
+?_M_create_node@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAEPAU?$_List_node@VCClanMember@CTCHeroOnlineScoreboard@@@2@ABVCClanMember@CTCHeroOnlineScoreboard@@@Z
+?end@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@@2@XZ
+?insert@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@@2@U32@ABVCClanMember@CTCHeroOnlineScoreboard@@@Z

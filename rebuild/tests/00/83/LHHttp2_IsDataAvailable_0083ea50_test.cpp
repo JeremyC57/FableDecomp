@@ -1,36 +1,23 @@
-#include <cstdio>
+// Behaviour test for 0x0083EA50, on the row's own source: LHHttp2::IsDataAvailable: no socket is an error, else the socket is asked with time-out 0.
+#include "../src/compiled/00/83/LHHttp2_IsDataAvailable_0083ea50.cpp"
+#include <stdio.h>
 
-typedef int LH_RETURN;
+// the members are private: they are read at their retail offsets
+#define HostOf(raw) (*(LHNetworkLib::LSocket**)((raw) + 0x000))
 
-static char g_query_ret = 0;
-static char query_stub(int) { return g_query_ret; }
-
-struct LHHttp2 { void* conn; };
-
-static LH_RETURN IsDataAvailable_model(LHHttp2* http2)
-{
-    void* c = *(void**)http2;
-    if (c != 0)
-        return query_stub(0) ? 0 : 3;
-    return 2;
-}
+static bool g_readable; static int g_calls; static long g_timeout = -5;
+bool LHNetworkLib::LSocket::IsReadable(long timeoutMs) { ++g_calls; g_timeout = timeoutMs; return g_readable; }
 
 int main()
 {
-    LHHttp2 a; a.conn = 0;
-    LHHttp2 b; b.conn = (void*)0x1234;
-
-    // null conn -> 2
-    if (IsDataAvailable_model(&a) != 2) { printf("FAIL null\n"); return 1; }
-
-    // non-null conn, query returns nonzero -> 0
-    g_query_ret = 1;
-    if (IsDataAvailable_model(&b) != 0) { printf("FAIL nonzero\n"); return 1; }
-
-    // non-null conn, query returns zero -> 3
-    g_query_ret = 0;
-    if (IsDataAvailable_model(&b) != 3) { printf("FAIL zero\n"); return 1; }
-
-    printf("PARITY_OK\n");
-    return 0;
+    int fails = 0;
+    using namespace LHNetworkLib;
+    static char raw[sizeof(LHHttp2)], socket[sizeof(LSocket)]; LHHttp2* h = (LHHttp2*)raw;
+    if (h->IsDataAvailable() != LH_ERROR || g_calls != 0) fails |= 1;
+    HostOf(raw) = (LSocket*)socket; g_readable = true;
+    if (h->IsDataAvailable() != LH_OK || g_calls != 1 || g_timeout != 0) fails |= 2;
+    g_readable = false;
+    if (h->IsDataAvailable() != LH_FAIL || g_calls != 2) fails |= 4;
+    printf(fails ? "0083ea50_TEST FAIL %d\n" : "PARITY_OK\n", fails);
+    return fails;
 }

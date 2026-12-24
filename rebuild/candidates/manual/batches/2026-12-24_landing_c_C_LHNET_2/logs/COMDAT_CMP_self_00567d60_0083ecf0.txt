@@ -1,0 +1,12 @@
+selection	2	2	same
+size	281	281	same
+value	0	0	same
+bytes	7845b415471688d0b5da43a478263eb11820d05d	7845b415471688d0b5da43a478263eb11820d05d	same
+relocs	6	6	same
+  reloc	+71	type 20	_malloc
+  reloc	+91	type 20	_memmove
+  reloc	+a2	type 20	_memmove
+  reloc	+b8	type 20	_free
+  reloc	+e9	type 20	_memmove
+  reloc	+114	type 20	?_M_throw_length_error@?$_String_base@DV?$allocator@D@std@@@std@@QBEXXZ
+IDENTICAL

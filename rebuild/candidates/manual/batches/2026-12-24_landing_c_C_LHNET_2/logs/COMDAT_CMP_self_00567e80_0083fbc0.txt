@@ -1,0 +1,7 @@
+selection	2	2	same
+size	13	13	same
+value	0	0	same
+bytes	fc622ad8b06c21ee0899563c14b76826563bb251	fc622ad8b06c21ee0899563c14b76826563bb251	same
+relocs	1	1	same
+  reloc	+9	type 20	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+IDENTICAL

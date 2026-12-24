@@ -1995,8 +1995,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083ba20
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083be20
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083d6f0
-?query@LSocket@@QAEDH@Z	008f8210	0083ea50
-?Assign@CRetailString@@QAEAAU1@PBD0@Z	005693b0	00841e90
 ??_7CCreatureAction_AlertAllNearbyToThing@@6B@	012736a4	00842370
 ??_7CCreatureAction_PlayAnimation@@6B@	01273a0c	008424f0
 ??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@	01273b2c	00842740
@@ -5026,8 +5024,6 @@ __imp__UpdateWindow@4	01440384	009a64b0
 ?clear@CObjectiveList@@QAEXXZ	004b8c50	004b1590
 ?GetNoHelperPoints@C3DMeshObject@@QBEJABVCCharString@@@Z	00a36140	004bde90
 ?GetNoDummyObjects@C3DMeshObject@@QBEJABVCCharString@@@Z	00a36480	004be000
-??1LHStringVector@@QAE@XZ	00569940	00561dc0
-?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z	005672d0	00561dc0
 ??_7CTCHeroExperience@@6B@	0125f6c4	006d7170
 ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ	006d7e70	006d8580
 ?RemoveAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	00706370	007066a0
@@ -5640,8 +5636,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ?Glyphs@CSystemFont@@2PAPBUSGlyph@@A	013d28f0	00a6c170
 ?Initialised@CSystemFont@@2_NA	013d2cf0	00a6c170
 ?SetRotationAngle@CTCGraphicAppearanceSprite@NGraphicAppearance@@QAEXM@Z	0077c490	007032f0
-?ReplaceDoubleApostrophes@@YI?AULHString@@ABU1@@Z	0055ecb0	00561dc0
-?push_back@CMemberList@@QAEXABUCClanMember@@@Z	00567fc0	00561dc0
 ?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	006e0be0	0071c7c0
 ?Copy@CTCBase@@UAEXABV1@@Z	006868d0	005fdad0
 ?GetMaxDrunkenness@CTCHeroStats@@QBEMXZ	0057a89d	0057cb7e
@@ -6269,17 +6263,11 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ??2CThing@@KIPAXI_N@Z	004c7380	00527320
 ?TransferBinaryIn@?$CPersistTraits@UCQuestActivityRecord@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCQuestActivityRecord@@@Z	004b85d0	00569b30
 ?resize@?$vector@UCQuestActivityRecord@@@std@@QAEXIABUCQuestActivityRecord@@@Z	005697c0	00569b30
-?assign@basic_string@std@@QAEAAV12@PBD0@Z	005693b0	00569c50
-??$__uninitialized_copy@PAVbasic_string@std@@PAV12@@std@@YIPAVbasic_string@0@PAV10@00ABU__false_type@0@@Z	00568e70	00569e30
-??$__uninitialized_fill_n@PAVbasic_string@std@@IV12@@std@@YIPAVbasic_string@0@PAV10@IABV10@ABU__false_type@0@@Z	00568f10	00569e30
-?_M_clear@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXXZ	00569a40	00569e30
-?_M_insert_overflow@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXPAVbasic_string@2@ABV32@ABU__false_type@2@I_N@Z	00569e30	0056a2d0
 _ceil	00bfeb9c	0057a2d0
 ??$__uninitialized_copy@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z	0057f24e	0058044a
 ??$__uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@ABU__false_type@0@@Z	0057f2d1	0058044a
 ??0CHeroMarriageInfo@@QAE@ABV0@@Z	0057a3a2	0058044a
 ?allocate@?$_STLP_alloc_proxy@PAVCHeroMarriageInfo@@V1@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEPAVCHeroMarriageInfo@@IPBX@Z	0057eff0	0058044a
-?_M_throw_length_error@_String_base@std@@QBEXXZ	00565a30	00568e70
 ??0?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@QAE@ABVCCharString@@ABUMirroredCriminalStatus@CTCHeroStats@@@Z	0057ed6c	005812df
 ??0MirroredCriminalStatus@CTCHeroStats@@QAE@XZ	0057a5dd	005812df
 ??RCContextSensitivePriorityCompare@@QBE_NABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@0@Z	005928a8	00592ffb
@@ -6706,7 +6694,6 @@ __imp__ntohs@4	01440538	008f8bb0
 ?GetPWeaponUsed@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ	00810fd0	008d45a0
 ?g_lastLungeFrame@@3JA	013bb660	00905550
 ?remove@?$list@PAVLSocket@@@@QAEXABQAVLSocket@@@Z	0090b8e0	0090ac50
-?ListOfSocketContainers@LSocketServer@@2V?$list@PAVLSocketServer@@@@A	013bb664	0090aec0
 ??$_Construct@VCBezierCurve@@V1@@std@@YIXPAVCBezierCurve@@ABV1@@Z	00913590	00913e70
 ?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	00913d60	00913e70
 ?_M_allocate_and_copy@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV3@0@Z	00920f90	00920ff0
@@ -8708,7 +8695,6 @@ _fclose	00bfea20	00402130
 ??0LAddress@LHNetworkLib@@QAE@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	00841ee0	0083f9b0
 ??0LSocket@LHNetworkLib@@QAE@XZ	008f8a80	0083f9b0
 ??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z	00841f60	0083f9b0
-?Open@LSocket@LHNetworkLib@@QAE_NABULAddress@2@0_N@Z	008f9820	0083f9b0
 ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@std@@@0@ABUrandom_access_iterator_tag@0@@Z	00841640	00841900
 ?g_ProcessFramesRunningForOnHit@@3_NA	013b86cd	00856040
 ??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z	0073d180	00861e60
@@ -10011,8 +9997,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GCursorPosition@CMouseCursor@NUISystem@@2VC2DVector@@A	013b8ad8	0055c580
 ?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z	0041649c	0055d770
 ?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055f480	00561450
-?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	00560bb0	00561dc0
-?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@ABULHString@@ABVCCharString@@_N@Z	0055f710	00561dc0
 ?GetCachedClanLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055e850	00561980
 ?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055ea80	005621b0
 ?FindInListRangeTagged@@YI?AUSListIterator@@U1@0ABQAVCWideString@@ABUSInputIteratorTag@@@Z	00567240	00567a40
@@ -11359,7 +11343,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Clear@CGameEventPackage@@QAEXXZ	009f16c0	004aeaa0
 ?Clear@CGameEventPackageSet@@QAEXXZ	009f1720	004aeaa0
 ??_7?$CPersistContext_TransferableComponent@F@@6B@	01239a74	004cc3f0
-??9@YA_NABULHString@@PBD@Z	00566ea0	00561dc0
 ??_7?$CPersistContext_TransferableComponent@VCRGBColour@@@@6B@	0125a188	006420f0
 ?GetMoralityMax@CTCHeroStats@@QBEJXZ	0057a67e	007009d0
 ??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	007158f0
@@ -15623,7 +15606,6 @@ __imp__GetVersion@0	0143fecc	00c73660
 ?GainToMillibels@@YAMM@Z	00c62fb0	00c677c0
 ?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	007748e0	007748e0
 ?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	00777f80	0083ebd0
-?push_back@CGoodsPlaceVector@CTCShop@@QAEXABUGoodsPlace@2@@Z	00778210	007748e0
 ??4?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAV01@ABV01@@Z	00ad3e30	00ac97d0
 ??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z	00ad6420	00ac97d0
 ?g_EaxReverbPresets@@3QBUSEaxReverbPreset@@B	0139ca40	00c68a50
@@ -38143,7 +38125,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??$Transfer@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	0067bfb0	00679740
 ??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z	0067b820	00679740
 ??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	0045c8d3	0045c8c3
-??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@1@@Z	005672d0	00568440
 ??$__copy@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a80da0	00a79290
 ??$__copy@PAU?$pair@VC2DVector@@E@std@@PAU12@H@std@@YIPAU?$pair@VC2DVector@@E@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	008001f0	008008b0
 ??$__copy@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@H@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z	00578c50	005798a3
@@ -39898,9 +39879,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_M_insert_overflow@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@ABV34@ABU__false_type@2@I_N@Z	0051c1f0	0051c850
 ?_M_pop_front_aux@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXXZ	00493c25	00493cf5
 ?_M_push_back_aux_v@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXABVCSetTextInfo@CSubtitleRenderer@@@Z	00494106	004941c0
-?_M_range_initialize@basic_string@std@@QAEXPBD0ABUforward_iterator_tag@2@@Z	00567d00	00569e30
 ?_M_reserve_map_at_back@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXI@Z	00493fa8	00494106
-?_M_throw_length_error@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEXXZ	00565a30	00567d00
 ?_M_throw_length_error@CWideBasicString@@QBEXXZ	0099c550	0099b9a0
 ?_Rb_tree_004301c9@map_T_0043024e@std@@QAEXPAD0@Z	004301c9	0043024e
 ?_Rb_tree_0045170f@map_T_00454ad1@std@@QAEXPAD0@Z	0045170f	00454ad1
@@ -47297,3 +47276,8 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXPAVCHeightMapCell@@IABV3@@Z	008f6c90	008f6e30
 ?MostRecentDefIndexCached@CTCInventoryItem@@0JA	013b8bc8	005d9320
 ?GetSellersBanter@CTCStockItem@@QAEKXZ	007f4f40	007f4f40
+?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z	00567fc0	00561dc0
+??$_M_append_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z	00567e80	00567e80
+??$__uninitialized_fill_n@PAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@IV12@@std@@YIPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@IABV10@ABU__false_type@0@@Z	00568f10	00568f10
+?push_back@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	0056a2d0	0056a2d0
+??0LSocketServer@LHNetworkLib@@QAE@XZ	0090aec0	0090aec0

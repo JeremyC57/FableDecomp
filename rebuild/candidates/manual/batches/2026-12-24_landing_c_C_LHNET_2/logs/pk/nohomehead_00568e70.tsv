@@ -1,0 +1,14 @@
+??$_Construct@Vbasic_string@std@@V12@@std@@YAXPAVbasic_string@0@ABV10@@Z
+??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+??0?$allocator@D@std@@QAE@ABV01@@Z
+??0_String_base@std@@QAE@ABV?$allocator@D@1@@Z
+??0basic_string@std@@QAE@ABV01@@Z
+?_M_allocate_block@_String_base@std@@QAEXI@Z
+?_M_construct_null@basic_string@std@@QAEXPAD@Z
+?_M_range_initialize@basic_string@std@@QAEXPBD0@Z
+?_M_terminate_string@basic_string@std@@QAEXXZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@D@std@@QAEPADIPBX@Z
+?get_allocator@basic_string@std@@QBE?AV?$allocator@D@2@XZ
+?max_size@_String_base@std@@QBEIXZ
+?uninitialized_copy@std@@YAPADPBD0PAD@Z

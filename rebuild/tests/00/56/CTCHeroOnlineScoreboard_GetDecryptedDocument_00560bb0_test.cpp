@@ -76,6 +76,7 @@ extern "C" void __fastcall StubStringDtor(void*) { }
 #pragma comment(linker, "/alternatename:?Sprintf@CWideString@@QAAXPBGZZ=_StubNotReached")
 #pragma comment(linker, "/alternatename:?ToWideString@CCharString@@QBE?AVCWideString@@XZ=_StubNotReached")
 #pragma comment(linker, "/alternatename:?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z=_StubNotReached")
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>

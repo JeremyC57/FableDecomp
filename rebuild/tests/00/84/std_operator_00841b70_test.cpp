@@ -1,37 +1,15 @@
-// Behaviour test for the STLport string operator+ (00841b70): the result holds both operands in order, terminated,
-// with capacity reserved for the sum (operands untouched; empty operands handled).
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-struct Str {
-    char* p; unsigned int len, cap;
-    Str() : p(0), len(0), cap(0) { }
-    explicit Str(const char* s) : p(0), len(0), cap(0) { Reserve((unsigned int)std::strlen(s)); Append(s, s + std::strlen(s)); }
-    Str(const Str& o) : p(0), len(0), cap(0) { Reserve(o.len); Append(o.p, o.p + o.len); }
-    ~Str() { std::free(p); }
-    void Reserve(unsigned int n) { p = (char*)std::malloc(n + 1); cap = n; len = 0; p[0] = 0; }
-    void Append(const char* f, const char* l)
-    {
-        unsigned int n = (unsigned int)(l - f);
-        if (len + n > cap) { char* q = (char*)std::malloc(len + n + 1); std::memcpy(q, p, len); std::free(p); p = q; cap = len + n; }
-        std::memcpy(p + len, f, n); len += n; p[len] = 0;
-    }
-    unsigned int Size() const { return len; }
-private:
-    Str& operator=(const Str&);
-};
-static Str Concat(const Str& s, const char* t)
-{
-    unsigned int n = (unsigned int)std::strlen(t); Str r; r.Reserve(s.Size() + n); r.Append(s.p, s.p + s.Size()); r.Append(t, t + n); return r;
-}
+// Behaviour test for 0x00841B70, on the row's own source: operator+(string, const char*) gives a new string of both texts.
+#include "../src/compiled/00/84/std_operator_00841b70.cpp"
+#include <stdio.h>
+
+// the members are private: they are read at their retail offsets
+
 int main()
 {
-    Str s("host"); const char* t = ":8080";
-    Str r = Concat(s, t);
-    bool ok = std::strcmp(r.p, "host:8080") == 0 && r.Size() == 9 && r.cap == 9 && std::strcmp(s.p, "host") == 0;
-    Str e("");
-    Str r2 = Concat(e, "");
-    ok = ok && r2.Size() == 0 && r2.p[0] == 0;
-    std::printf(ok ? "00841b70_TEST PASS\n" : "00841b70_TEST FAIL\n");
-    return ok ? 0 : 1;
+    int fails = 0;
+    std::string a("Host: "), none("");
+    if (!(a + "www.example.net" == "Host: www.example.net") || !(a + "" == "Host: ") || !(none + "x" == "x")) fails |= 1;
+    if (!(a == "Host: ")) fails |= 2;
+    printf(fails ? "00841b70_TEST FAIL %d\n" : "00841b70_TEST PASS\n", fails);
+    return fails;
 }

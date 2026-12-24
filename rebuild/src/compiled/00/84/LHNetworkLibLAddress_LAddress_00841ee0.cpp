@@ -14,19 +14,44 @@
 //   (8-byte block, terminator), ClearData() inline (ServerName = "" through the out-of-line assign 0x005693B0, the scalars zeroed),
 //   then the inline operator=(const string&) to the private _M_assign_dispatch<char*> 0x00569140, whose STLport body is in the TU
 //   (stlport/fable_string_bodies.h, out of line, never touches its tag), and the port.
-
-#define FABLE_RETAIL_LSOCKET_LADDRESS
+// C_LHNET_2 (2026-12-23): LHHttp2::Open 0x0083F9B0 stands in this file too, its row includes it: both PDBs have the two functions in LHHttp.obj, and Open has retail's bytes only when
+//   the compiler sees this constructor's body. At HEAD Open held a strong second definition of the constructor on local models.
+#define FABLE_RETAIL_LHHTTP2
+#define FABLE_RETAIL_LHHTTP2_OPEN
 #define FABLE_RETAIL_LSOCKET_LADDRESS_NAMEPORT_CTOR
+#define FABLE_RETAIL_LSOCKET_OPEN
+#define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+#define FABLE_RETAIL_STLP_STRING_APPEND_RETAIL   // the copies of append, assign and _M_assign_dispatch equal retail's
+#define FABLE_RETAIL_LSOCKET_LADDRESS
+#include "engine/LHHttp2.h"
 #include "engine/LSocket.h"
 #include "stlport/fable_string_bodies.h"
 
 namespace LHNetworkLib {
 
+// 0x00841EE0
 LAddress::LAddress(const std::string& serverName, unsigned short serverPort)
 {
     ClearData();
     ServerName = serverName;
     ServerPort = serverPort;
+}
+
+// 0x0083F9B0
+LH_RETURN LHHttp2::Open()
+{
+    if (Hostname == "")
+        return LH_FALSE;
+    Host = new LSocket;
+    LAddress remote;
+    if (ProxyHost != "")
+        remote = LAddress(ProxyHost, (unsigned short)ProxyPort);
+    else
+        remote = LAddress(Hostname, Port);
+    LAddress local(std::string("ANY"), 0);
+    if (Host->Open(remote, local, LSP_TCP))
+        return LH_OK;
+    return LH_FAIL;
 }
 
 }

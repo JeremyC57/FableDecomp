@@ -11,55 +11,12 @@
 //   instance 0x00567D00 is the copy constructor's).
 // Shape: the iterator-tag temporary is homed in the argument slot of `s` (already in edx) and passed by
 //   address; `s + strlen(s)` sits in the same argument list as the tag, so its `add` follows the tag push.
+// Source: an explicit instance of the shared stlport/fable_string.h body (link-first, C_LHNET_2); the row-local string model is gone.
 #include <string.h>
-#pragma intrinsic(strlen)
+#pragma intrinsic(memcpy, strlen)
+extern "C" void* __cdecl malloc(unsigned int);                 // 0x00BFEA0E
+#define FABLE_RETAIL_STLP_STRING_CSTR_CTOR_TAGGED
+#include "stlport/fable_string.h"
+#include "stlport/fable_string_bodies.h"
 
-namespace std {
-
-struct input_iterator_tag { };
-struct forward_iterator_tag : public input_iterator_tag { };
-
-template <class _CharT> class char_traits {
-public:
-    static unsigned int length(const char* __s) { return strlen(__s); }
-};
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    allocator(const allocator&) { }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-
-template <class _Tp, class _Alloc> class _String_base {
-public:
-    typedef _Alloc allocator_type;
-    _Tp* _M_start;                                       // +0x00
-    _Tp* _M_finish;                                      // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
-    _String_base(const allocator_type& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
-};
-
-template <class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string : protected _String_base<_CharT, _Alloc> {
-public:
-    typedef _Traits traits_type;
-    typedef typename _String_base<_CharT, _Alloc>::allocator_type allocator_type;
-    basic_string(const _CharT* __s, const allocator_type& __a = allocator_type())
-        : _String_base<_CharT, _Alloc>(__a)
-    {
-        _M_range_initialize(__s, __s + traits_type::length(__s), forward_iterator_tag());
-    }
-    template <class _ForwardIter>
-    void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&);   // <const char*> 0x005672D0
-};
-
-template basic_string<char>::basic_string(const char*, const allocator<char>&);
-
-}
+template std::basic_string<char>::basic_string(const char*, const std::allocator<char>&);

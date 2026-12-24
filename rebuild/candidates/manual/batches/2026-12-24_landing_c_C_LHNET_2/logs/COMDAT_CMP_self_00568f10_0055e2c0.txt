@@ -1,0 +1,9 @@
+selection	2	2	same
+size	143	143	same
+value	0	0	same
+bytes	db2a23fadc9dca4a5f5f75d959798d942d77b59c	db2a23fadc9dca4a5f5f75d959798d942d77b59c	same
+relocs	3	3	same
+  reloc	+3c	type 20	_malloc
+  reloc	+5a	type 20	_memmove
+  reloc	+8a	type 20	?_M_throw_length_error@?$_String_base@DV?$allocator@D@std@@@std@@QBEXXZ
+IDENTICAL

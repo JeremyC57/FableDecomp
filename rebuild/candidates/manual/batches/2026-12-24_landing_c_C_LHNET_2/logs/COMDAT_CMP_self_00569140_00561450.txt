@@ -1,0 +1,8 @@
+selection	2	2	same
+size	104	104	same
+value	0	0	same
+bytes	5d1e54294bf4d76138d087391a5e6c3b3b2396bd	5d1e54294bf4d76138d087391a5e6c3b3b2396bd	same
+relocs	2	2	same
+  reloc	+3a	type 20	_memmove
+  reloc	+5d	type 20	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+IDENTICAL

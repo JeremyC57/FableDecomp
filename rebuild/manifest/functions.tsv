@@ -10255,7 +10255,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00567f40	list	std::list<T_0x14_00567f40>	unknown	undefined	0		0	yes	accepted									
 00567f80	StdList_Dtor_00567f80	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CActiveFile_OnReadFinished_00567f80.cpp
 00567fa0	list	std::list<T_0xc_00567fa0>	unknown	undefined	0		0	yes	accepted									
-00567fc0	push_back	std::list<CClanMember>	unknown	undefined	0		0	yes	accepted									
+00567fc0	push_back	std::list<CTCHeroOnlineScoreboard::CClanMember>	unknown	undefined	0		0	yes	accepted									
 00568010	~list	std::list<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CActiveFile_OnReadFinished_00568010.cpp
 005680b0	clear	std::_Rb_tree	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CTCCarryable_OnKill_005680b0.cpp
 00568150	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
@@ -10299,14 +10299,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00569d30	~LHHttpHeaderStatus	LHNetworkLib::LHHttpHeaderStatus	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 00569d90	resize	std::vector<CTCHeroOnlineScoreboard::CActivity, std::allocator<CTCHeroOnlineScoreboard::CActivity>>	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00569df0	RbTree_Clear_00569df0	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CTCCarryable_OnKill_00569df0.cpp
-00569e30	_M_insert_overflow	std::vector<basic_string>	unknown	undefined	0		0	yes	accepted									
+00569e30	_M_insert_overflow	std::vector<std::basic_string<char> >	unknown	undefined	0		0	yes	accepted									
 00569f20	TransferVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
 00569fe0	TransferVector<float>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
 0056a0a0	_M_insert	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	unknown	undefined	0		0	yes	accepted									
 0056a170	InsertUnique_CRetailTree_0056a170	_unattributed	unknown	undefined	0		0	yes	accepted									
 0056a230	resize	CRetailVectorSThreeStringEntry	__thiscall	void	1	CAIStateGroup_JackOfBladesBase *	1	yes	accepted									
 0056a290	RbTree_Clear_0056a290	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CTCCarryable_OnKill_0056a290.cpp
-0056a2d0	push_back	std::vector<basic_string>	unknown	undefined	0		0	yes	accepted									
+0056a2d0	push_back	std::vector<std::basic_string<char> >	unknown	undefined	0		0	yes	accepted									
 0056a320	~CRetailTree_erase00569a80	CRetailTree_erase00569a80	unknown	undefined	0		0	yes	accepted									
 0056a370	insert_unique	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	unknown	undefined	0		0	yes	accepted									
 0056a580	map	std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	unknown	undefined	0		0	yes	review-medium									
@@ -29863,7 +29863,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008f8030	MSeconds	LHNetworkLib::LTimer	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted									
 008f80d0	SetSpeedUpFactor	LHNetworkLib::LTimer	unknown	undefined	0		0	yes	accepted									
 008f8160	HasIndex_008f8160	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-008f8210	IsReadable	LSocket	__thiscall	bool	2	LSocket *,long	1	yes	accepted									
+008f8210	IsReadable	LHNetworkLib::LSocket	__thiscall	bool	2	LSocket *,long	1	yes	accepted									
 008f82e0	IsWriteable	LSocket	__thiscall	bool	2	LSocket *,long	1	yes	accepted									
 008f8370	CheckReadSize	LHNetworkLib::LSocket	__thiscall	ulong	1	LSocket *	1	yes	accepted									
 008f8440	TryToSendDataFromQueue	LSocket	__thiscall	bool	1	LSocket *	1	yes	accepted									
@@ -31039,7 +31039,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0090aa10	CloseSocket	LHNetworkLib::LSocketServer	__thiscall	void	2	LSocketServer *,LSocket *	1	yes	accepted									
 0090aa40	~LSocketServer	LHNetworkLib::LSocketServer	unknown	undefined	0		0	yes	accepted									
 0090ac50	GetAcceptedConnectionsOnSocket	LSocketServer	unknown	undefined	0		0	yes	accepted									
-0090aec0	LSocketServer	LSocketServer	unknown	undefined	0		0	yes	review-low									
+0090aec0	LSocketServer	LHNetworkLib::LSocketServer	unknown	undefined	0		0	yes	review-low									
 0090af80	GetUDPPacket	LHNetworkLib::LSocketServer	unknown	undefined	0		0			discovered	gapscan							
 0090b080	RequestListener	LHNetworkLib::LSocketServer	__thiscall	bool	2	LSocketServer *,LAddress *	1	yes	accepted									
 0090b160	Think	LHNetworkLib::LSocketServer	unknown	undefined	0		0	yes	accepted									

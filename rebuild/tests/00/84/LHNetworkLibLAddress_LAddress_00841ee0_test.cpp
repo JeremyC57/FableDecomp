@@ -1,34 +1,19 @@
-// Behaviour test for LAddress::LAddress(const string&, unsigned short) (0x00841EE0): the default state (empty name, IP /
-// protocol / flags zero) then the given name and port; constructing from the name of another address copies it.
-#include <cstdio>
-#include <string>
-struct LAddress {
-    std::string ServerName;
-    unsigned long ServerIP;
-    unsigned short ServerPort;
-    unsigned long TransportProtocol;
-    unsigned long TransportFlags;
-    LAddress(const std::string& serverName, unsigned short serverPort)
-    {
-        ServerName = "";
-        ServerPort = 0;
-        ServerIP = 0;
-        TransportProtocol = 0;
-        TransportFlags = 0;
-        if (&serverName != &ServerName)
-            ServerName = serverName;
-        ServerPort = serverPort;
-    }
-};
+// Behaviour test for 0x00841EE0, on the row's own source: LAddress(name, port): the name and port given, address, protocol and flags zero.
+#include "../src/compiled/00/84/LHNetworkLibLAddress_LAddress_00841ee0.cpp"
+#include <stdio.h>
+
+// What LHHttp2::Open in the same file refers to.
+LHNetworkLib::LSocket::LSocket() { }
+bool LHNetworkLib::LSocket::Open(LAddress&, LAddress&, LSOCKET_PROTOCOL) { return false; }
+
 int main()
 {
-    LAddress a(std::string("fable.example.net"), 8080);
-    LAddress b(a.ServerName, 25);
-    if (a.ServerName != "fable.example.net" || a.ServerPort != 8080 || a.ServerIP != 0 || a.TransportProtocol != 0
-        || a.TransportFlags != 0 || b.ServerName != "fable.example.net" || b.ServerPort != 25 || b.ServerIP != 0) {
-        std::printf("00841ee0_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("00841ee0_TEST PASS\n");
-    return 0;
+    int fails = 0;
+    using namespace LHNetworkLib;
+    static char raw[sizeof(LAddress)]; memset(raw, 0x5a, sizeof raw); std::string name("www.example.net");
+    LAddress* a = new (raw) LAddress(name, 8080);
+    if (!(a->ServerName == "www.example.net") || a->ServerName.c_str() == name.c_str() || a->ServerPort != 8080) fails |= 1;
+    if (a->ServerIP || a->TransportProtocol || a->TransportFlags) fails |= 2;
+    printf(fails ? "00841ee0_TEST FAIL %d\n" : "00841ee0_TEST PASS\n", fails);
+    return fails;
 }

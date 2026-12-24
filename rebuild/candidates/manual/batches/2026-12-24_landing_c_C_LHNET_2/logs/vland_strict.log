@@ -1,0 +1,120 @@
+addr       parity           behav  name
+00560d00   WARN RELOC_NAME: ??$?HDV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z -> 00569690 labelled 'std::operator+<char, std::char_traits<char>, std::allocator<char>>'
+00560d00   RELOCATION_MATCH PASS   LogOnToRegistrationServer
+00567d00   RELOCATION_MATCH PASS   _M_range_initialize<char *>
+00568440   RELOCATION_MATCH PASS   basic_string
+00569140   RELOCATION_MATCH PASS   _M_assign_dispatch<char*>
+00569e30   RELOCATION_MATCH PASS   _M_insert_overflow
+005ac10e   RELOCATION_MATCH PASS   ConstructActualBuyInventoryPC
+0083f870   RELOCATION_MATCH PASS   SetProxySettings
+00841c50   RELOCATION_MATCH PASS   allocator<char> >
+008f9320   RELOCATION_MATCH PASS   Receive
+0055e040   MATCH            PASS   EncipherMorsel
+0055ecb0   RELOCATION_MATCH PASS   ReplaceDoubleApostrophes
+0055f710   WARN RELOC_NAME: ?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z -> 0083fb20 labelled 'LHNetworkLib::LHHttp2::Open'
+0055f710   RELOCATION_MATCH PASS   ResetAndOpenHTTPAndPrepareRequest
+00560bb0   RELOCATION_MATCH PASS   GetDecryptedDocument
+00561980   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+00561980   RELOCATION_MATCH PASS   DownloadMyClansLogos
+00562e70   RELOCATION_MATCH PASS   Close
+0083f9b0   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+0083f9b0   RELOCATION_MATCH PASS   Open
+008f87a0   RELOCATION_MATCH PASS   CreateSocket
+
+WINS: 17
+  00560d00 RELOCATION_MATCH CTCHeroOnlineScoreboard::?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
+  00567d00 RELOCATION_MATCH std::basic_string<char>::??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+  00568440 RELOCATION_MATCH std::basic_string<char>::??0?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z
+  00569140 RELOCATION_MATCH std::basic_string<char>::??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+  00569e30 RELOCATION_MATCH std::vector<std::basic_string<char> >::?_M_insert_overflow@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@ABV32@ABU__false_type@2@I_N@Z
+  005ac10e RELOCATION_MATCH CTCInventoryTrade::?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ
+  0083f870 RELOCATION_MATCH LHNetworkLib::LHHttp2::?SetProxySettings@LHHttp2@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+  00841c50 RELOCATION_MATCH std::??$?HDV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z
+  008f9320 RELOCATION_MATCH LHNetworkLib::LSocket::?Receive@LSocket@LHNetworkLib@@QAE_NAAV?$vector@DV?$allocator@D@std@@@std@@AAULAddress@2@ABU52@@Z
+  0055e040 MATCH _global::?EncipherMorsel@?A0x082b92a4@@YIXPAK00@Z
+  0055ecb0 RELOCATION_MATCH _global::?ReplaceDoubleApostrophes@?A0x11c2bc81@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+  0055f710 RELOCATION_MATCH CTCHeroOnlineScoreboard::?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z
+  00560bb0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
+  00561980 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadMyClansLogos@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00562e70 RELOCATION_MATCH CTCHeroOnlineScoreboard::?Close@CTCHeroOnlineScoreboard@@QAEXXZ
+  0083f9b0 RELOCATION_MATCH LHNetworkLib::LHHttp2::?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+  008f87a0 RELOCATION_MATCH LHNetworkLib::LSocket::?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z
+addr       parity           behav  name
+005672d0   RELOCATION_MATCH PASS   _M_range_initialize<const char*>
+00567d60   RELOCATION_MATCH PASS   append<const char*>
+00568e70   RELOCATION_MATCH PASS   __uninitialized_copy
+005693b0   RELOCATION_MATCH PASS   assign
+0056a2d0   RELOCATION_MATCH PASS   push_back
+0083f5c0   RELOCATION_MATCH PASS   GetLocationHost
+0083fb20   RELOCATION_MATCH PASS   Open
+00841e90   RELOCATION_MATCH PASS   LAddress
+008f99a0   RELOCATION_MATCH PASS   Receive
+0055e180   MATCH            PASS   DecipherMorsel
+0055f090   RELOCATION_MATCH PASS   StdEncryptString
+0055fb80   RELOCATION_MATCH PASS   UpdateTransaction
+00561450   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+00561450   RELOCATION_MATCH PASS   UploadPlayerScores
+00561dc0   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+00561dc0   RELOCATION_MATCH PASS   DownloadMemberListForSelectedClan
+00563480   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+00563480   WARN RELOC_NAME: ??_F?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAEXXZ -> 00567ea0 labelled 'StdVector_Construct'
+00563480   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00563480   RELOCATION_MATCH PASS   DownloadScoreboardForSelectedClan
+008f86a0   RELOCATION_MATCH PASS   ResolveHost
+008f8bb0   RELOCATION_MATCH PASS   ConvertSockaddr2LAddress
+
+WINS: 17
+  005672d0 RELOCATION_MATCH std::basic_string<char>::??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+  00567d60 RELOCATION_MATCH std::basic_string<char>::??$append@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+  00568e70 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV12@@std@@YIPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@00ABU__false_type@0@@Z
+  005693b0 RELOCATION_MATCH std::basic_string::?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+  0056a2d0 RELOCATION_MATCH std::vector<std::basic_string<char> >::?push_back@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
+  0083f5c0 RELOCATION_MATCH LHNetworkLib::LHHttpHeaderStatus::?GetLocationHost@LHHttpHeaderStatus@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+  0083fb20 RELOCATION_MATCH LHNetworkLib::LHHttp2::?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+  00841e90 RELOCATION_MATCH LHNetworkLib::LAddress::??0LAddress@LHNetworkLib@@QAE@XZ
+  008f99a0 RELOCATION_MATCH LHNetworkLib::LSocket::?Receive@LSocket@LHNetworkLib@@QAE_NAAV?$vector@DV?$allocator@D@std@@@std@@@Z
+  0055e180 MATCH _global::?DecipherMorsel@?A0x6704c5dd@@YIXPAK00@Z
+  0055f090 RELOCATION_MATCH _global::?StdEncryptString@?A0xb3bd509a@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z
+  0055fb80 RELOCATION_MATCH CTCHeroOnlineScoreboard::?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00561450 RELOCATION_MATCH CTCHeroOnlineScoreboard::?UploadPlayerScores@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00561dc0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadMemberListForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00563480 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadScoreboardForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  008f86a0 RELOCATION_MATCH LHNetworkLib::LSocket::?ResolveHost@LSocket@LHNetworkLib@@SIKABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+  008f8bb0 RELOCATION_MATCH LHNetworkLib::LSocket::?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z
+addr       parity           behav  name
+00567400   RELOCATION_MATCH PASS   append<char*>
+00567e80   RELOCATION_MATCH PASS   _M_append_dispatch<char*>
+00568f10   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00569690   RELOCATION_MATCH PASS   allocator<char>>
+00590f0b   RELOCATION_MATCH PASS   GetItemsListUIComponentPC
+0083f600   RELOCATION_MATCH PASS   GetLocationURI
+00841b70   RELOCATION_MATCH PASS   allocator<char> >
+00841ee0   RELOCATION_MATCH PASS   LAddress
+0090aec0   RELOCATION_MATCH PASS   LSocketServer
+0055e2c0   RELOCATION_MATCH PASS   CryptoMatic
+0055f140   RELOCATION_MATCH PASS   StdDecryptString
+00560920   RELOCATION_MATCH PASS   Explode
+005615c0   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+005615c0   RELOCATION_MATCH PASS   DownloadListOfMyClans
+005621b0   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+005621b0   RELOCATION_MATCH PASS   DownloadLogosForThisClansMembers
+00569c30   RELOCATION_MATCH PASS   ~LHHttpHeaders
+008f86f0   RELOCATION_MATCH PASS   ResolveHost
+
+WINS: 16
+  00567400 RELOCATION_MATCH std::basic_string<char>::??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+  00567e80 RELOCATION_MATCH std::basic_string<char>::??$_M_append_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+  00568f10 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@IV12@@std@@YIPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@IABV10@ABU__false_type@0@@Z
+  00569690 RELOCATION_MATCH std::??$?HDV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z
+  00590f0b RELOCATION_MATCH CTCInventory::?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  0083f600 RELOCATION_MATCH LHNetworkLib::LHHttpHeaderStatus::?GetLocationURI@LHHttpHeaderStatus@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+  00841b70 RELOCATION_MATCH std::??$?HDV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z
+  00841ee0 RELOCATION_MATCH LHNetworkLib::LAddress::??0LAddress@LHNetworkLib@@QAE@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+  0090aec0 RELOCATION_MATCH LHNetworkLib::LSocketServer::??0LSocketServer@LHNetworkLib@@QAE@XZ
+  0055e2c0 RELOCATION_MATCH _global::?CryptoMatic@?A0x0941c72e@@YIHPBDPADH0D@Z
+  0055f140 RELOCATION_MATCH _global::?StdDecryptString@?A0xd48d9dc6@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z
+  00560920 RELOCATION_MATCH _global::?Explode@?A0x1efd8ca8@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z
+  005615c0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  005621b0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadLogosForThisClansMembers@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00569c30 RELOCATION_MATCH LHNetworkLib::LHHttpHeaders::??1LHHttpHeaders@LHNetworkLib@@QAE@XZ
+  008f86f0 RELOCATION_MATCH LHNetworkLib::LSocket::?ResolveHost@LSocket@LHNetworkLib@@SI_NAAULAddress@2@AAK@Z

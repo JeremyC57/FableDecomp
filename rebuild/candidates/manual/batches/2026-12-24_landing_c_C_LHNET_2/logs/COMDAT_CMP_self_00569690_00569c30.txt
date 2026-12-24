@@ -1,0 +1,14 @@
+selection	2	2	same
+size	202	202	same
+value	0	0	same
+bytes	aac440ac3252d050165d061da5555916010b35c6	aac440ac3252d050165d061da5555916010b35c6	same
+relocs	8	8	same
+  reloc	+3d	type 20	_malloc
+  reloc	+65	type 20	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+  reloc	+7b	type 20	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+  reloc	+9d	type 20	??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+  reloc	+a7	type 20	_free
+  reloc	+b9	type 6	??_C@_0N@GOPDCEEB@basic_string?$AA@
+  reloc	+be	type 20	_puts
+  reloc	+c6	type 20	_abort
+IDENTICAL

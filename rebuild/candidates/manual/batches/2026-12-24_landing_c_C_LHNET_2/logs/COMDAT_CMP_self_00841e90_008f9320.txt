@@ -1,0 +1,10 @@
+selection	2	2	same
+size	72	72	same
+value	0	0	same
+bytes	55d856e3008f637afd4137c536cc809a42e234eb	55d856e3008f637afd4137c536cc809a42e234eb	same
+relocs	4	4	same
+  reloc	+11	type 20	_malloc
+  reloc	+1f	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+29	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+32	type 20	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+IDENTICAL
