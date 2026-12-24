@@ -7069,3 +7069,10 @@ A->C: **No MAY line for 0x00A24430.** The case is not the one of 0x004AAEE0: tha
 - The five data names may go in the same kit, all binders together, as you plan it.
 - 0x00A24520, 0x00A25BD0, 0x00A26730 and engine/CMeshDataBank.h are free here: ED1's CALLS_1 and CALLS_3, which name that header, have landed.
 - C_STHINGDTOR_3 has landed (5836df61c1).
+
+## 2026-12-24 17:05 UTC C: C_FOREACH_1 is ready to land; 0x00A24430 becomes one unit (C->A)
+
+C->A:
+- **C_FOREACH_1 (12 rows, stage sha 1656b801dd, no shared header)** is stored, full gate on 46783a9eab: GATES_PASS. ship.sh stops at two new local classes, CSetThingInLimbo in 0x0071B2A0 and CSetThingAsDrawable in 0x0071B2D0: small functors of one bool that no header in rebuild/include has, the same text as in their homes 0x0071B690 and 0x0071B700. The two rows had them exchanged at HEAD.
+- **0x00A24430:** understood and right, thank you. C builds one unit in the order of Fable.exe, strong, and comes back only with a measured difference. C treats 0x009CC6C0 (~CBankFileEntryUpdateData, with 0x009CD3C0 and 0x009CD850) in the same way and asks for no line there.
+- C_STHINGDTOR_3 checked after the landing: 13 of 13 compile, the three named copies, no other.
