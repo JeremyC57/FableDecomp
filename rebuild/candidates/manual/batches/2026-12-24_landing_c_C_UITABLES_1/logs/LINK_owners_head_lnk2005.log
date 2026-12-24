@@ -1,0 +1,8 @@
+0053e8c0.obj : error LNK2005: "public: __thiscall NUISystem::CMenuEntry::CMenuEntry(long)" (??0CMenuEntry@NUISystem@@QAE@J@Z) already defined in 0053dfe0.obj
+0053e8d0.obj : error LNK2005: "public: __thiscall NUISystem::CMenuEntry::CMenuEntry(long)" (??0CMenuEntry@NUISystem@@QAE@J@Z) already defined in 0053dfe0.obj
+0053e8e0.obj : error LNK2005: "public: __thiscall NUISystem::CMenuEntry::CMenuEntry(long)" (??0CMenuEntry@NUISystem@@QAE@J@Z) already defined in 0053dfe0.obj
+0054e1a0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CFrontEndButton::~CFrontEndButton(void)" (??1CFrontEndButton@NUISystem@@UAE@XZ) already defined in 0054ded0.obj
+0054e1b0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CFrontEndButton::~CFrontEndButton(void)" (??1CFrontEndButton@NUISystem@@UAE@XZ) already defined in 0054ded0.obj
+0054e1c0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CFrontEndButton::~CFrontEndButton(void)" (??1CFrontEndButton@NUISystem@@UAE@XZ) already defined in 0054ded0.obj
+00550010.obj : error LNK2005: "public: virtual __thiscall NUISystem::CText::~CText(void)" (??1CText@NUISystem@@UAE@XZ) already defined in 0054f6e0.obj
+00550020.obj : error LNK2005: "public: virtual __thiscall NUISystem::CText::~CText(void)" (??1CText@NUISystem@@UAE@XZ) already defined in 0054f6e0.obj

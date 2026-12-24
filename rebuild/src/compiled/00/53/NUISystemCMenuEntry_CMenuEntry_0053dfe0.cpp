@@ -11,6 +11,7 @@
 // Now: on engine/NUISystem_CMenuEntry.h (+ NUISystem_CClickable.h): the compiler emits the vtables from the shared hierarchy as
 //   ??_7CMenuEntry@NUISystem@@6BCUIInterface@1@@ / 6BCObserver@1@@ / 6BCActionParam@1@@, as the destructor row 0x0053E4E0 binds them.
 // Header: engine/NUISystem_CMenuEntry.h (no opt-ins). Parameter name `definition` from FableWin.pdb (S_BPREL32 of ??0CMenuEntry@NUISystem@@QAE@J@Z).
+#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
 #include "engine/NUISystem_CMenuEntry.h"
 namespace NUISystem {
 CMenuEntry::CMenuEntry(long definition)

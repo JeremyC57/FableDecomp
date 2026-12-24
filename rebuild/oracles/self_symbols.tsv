@@ -4734,7 +4734,7 @@ address	symbol	status	leaf_given
 0054dc30	?OnHovered@CFrontEndButton@NUISystem@@MAEXXZ	MATCH	OnHovered
 0054dcc0	?OnUnhovered@CFrontEndButton@NUISystem@@MAEXXZ	MATCH	OnUnhovered
 0054de70	?OnObserverRemove@CFrontEndButton@NUISystem@@MAEXXZ	MATCH	OnObserverRemove
-0054e0b0	??0CFrontEndButton@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CFrontEndButton
+0054e0b0	??0CFrontEndButton@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CFrontEndButton@NUISystem@@QAE@J@Z
 0054e280	?ProcessEvent@CFrontEndScreen@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	ProcessEvent
 0054e4f0	?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
 0054e550	?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ	MATCH	?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ
@@ -4751,8 +4751,8 @@ address	symbol	status	leaf_given
 0054f8e0	?FitInWindow@CText@NUISystem@@IAEJAAVCWideString@@ABVC2DBoxF@@@Z	RELOCATION_MATCH	?FitInWindow@CText@NUISystem@@IAEJAAVCWideString@@ABVC2DBoxF@@@Z
 0054fb10	?ForceWidth@CText@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?ForceWidth@CText@NUISystem@@UAEXM@Z
 0054ff30	?GetSize@CText@NUISystem@@UBE?AVC2DVector@@XZ	MATCH	?GetSize@CText@NUISystem@@UBE?AVC2DVector@@XZ
-0054ff70	?vfunc_92@CClass_0054ff70@@UAEXXZ	MATCH	MakeUnavailable
-0054ff80	?vfunc_93@CClass_0054ff80@@UAEXXZ	MATCH	MakeUnavailableDynamically
+0054ff70	?MakeUnavailable@CText@NUISystem@@UAEXXZ	MATCH	?MakeUnavailable@CText@NUISystem@@UAEXXZ
+0054ff80	?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ	MATCH	?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ
 0054fff0	?GetAlignment@CText@NUISystem@@UBE?AW4ETextAlignement@2@XZ	MATCH	?GetAlignment@CText
 00550030	?ScalarDeletingDestructor@CText@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00550060	?Initialise@CMesh@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CMesh@NUISystem@@UAEXXZ
@@ -34253,3 +34253,13 @@ address	symbol	status	leaf_given
 00a24520	?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z	RELOCATION_MATCH	?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z
 00a25bd0	?BeginLoading@CPhysicsMeshInfo@@QBEXXZ	RELOCATION_MATCH	?BeginLoading@CPhysicsMeshInfo@@QBEXXZ
 00b3e340	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z
+0053dfe0	??0CMenuEntry@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CMenuEntry@NUISystem@@QAE@J@Z
+0053e4e0	??1CMenuEntry@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CMenuEntry@NUISystem@@UAE@XZ
+0053e8c0	??_ECMenuEntry@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECMenuEntry@NUISystem@@W3AEPAXI@Z
+0053e8d0	??_ECMenuEntry@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECMenuEntry@NUISystem@@WBI@AEPAXI@Z
+0053e8e0	??_GCMenuEntry@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMenuEntry@NUISystem@@UAEPAXI@Z
+0054ded0	??1CFrontEndButton@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CFrontEndButton@NUISystem@@UAE@XZ
+0054e1a0	??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z
+0054e1b0	??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z
+0054e1c0	??_GCFrontEndButton@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFrontEndButton@NUISystem@@UAEPAXI@Z
+0054f6e0	??1CText@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CText@NUISystem@@UAE@XZ

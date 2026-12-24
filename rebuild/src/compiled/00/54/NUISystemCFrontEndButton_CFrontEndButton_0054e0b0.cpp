@@ -1,103 +1,40 @@
-// NUISystem::CFrontEndButton::CFrontEndButton(long owner) -- CClickable(owner), the three vtables of the button, empty Actions / ActionsOnDelete vectors and UIActionParams list, then Initialize()
+// NUISystem::CFrontEndButton::CFrontEndButton(long owner) -- CClickable(owner), the three vtables of the button, empty Actions / ActionsOnDelete vectors and UIActionParams list, then GetDataFromDef()
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0054E0B0, length 111 bytes.
 // Callees: NUISystem::CClickable::CClickable(long) @ 0x0055B460, malloc @ 0x00BFEA0E (the list's 12-byte sentinel node),
-// CFrontEndButton::Initialize() @ 0x0054DF50 (manifest label "CDynamicList::Initialize", on `this`).
+// CFrontEndButton::GetDataFromDef() @ 0x0054DF50.
 // Label correction: the manifest's "CDynamicList::CDynamicList" is a propagated name; the three vtables stored (0x01249554 / 0x01249530 /
 // 0x01249528) are NUISystem::CFrontEndButton's in rtti-vtables.tsv. Layout: the retail NUISystem chain is 0x30 smaller than the PDB
 // (CClickable 0x194, as in the landed CNavButton constructor 0x00558B90), so m_fLastInputTime +0x194 (not initialised here), Actions
 // (STLport vector<CCountedPointer<CAction>>, 12 bytes) +0x198, ActionsOnDelete +0x1a4, UIActionParams (STLport list) +0x1b0.
 // Shape: base call, the three vtable stores, then the vectors' six zero words from eax (member objects with inline constructors after the
 // vtables; the end-of-storage word is STLport's _STLP_alloc_proxy), the list's node word zeroed, the sentinel allocated and linked to
-// itself through a local before it is stored, then the Initialize call; returns `this`.
-// Leaf: ??0CFrontEndButton
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-
+// itself through a local before it is stored, then the GetDataFromDef call; returns `this`.
+// Leaf: ??0CFrontEndButton@NUISystem@@QAE@J@Z
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
+#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
+#include "engine/NUISystem_CFrontEndButton.h"
+// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
+// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
+#pragma optimize("s", on)
+namespace std {
+template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
+    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
+{
+    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
+    n->_M_next = n;
+    n->_M_prev = n;
+    _M_node._M_data = n;
+}
+}
+#pragma optimize("", on)
 namespace NUISystem {
-
-struct CComponentInterface {                 // primary vtable at +0
-    virtual void v000();
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-};
-
-struct CObserver_Retail {                    // vtable at +4 (then the 12-byte event set and PreventObservation)
-    virtual void v0();
-    virtual void ProcessEvent();             // slot 1
-    virtual void v2();
-    virtual void ObserveEvent(long event);   // slot 3
-    virtual void StopObservingEvent(long event);   // slot 4
-    virtual void v5();
-    unsigned char _body[0x10];
-};
-
-struct CEventSinkInterface {                 // vtable at +0x18
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-
-struct CClickable : CComponentInterface, CObserver_Retail, CEventSinkInterface {   // retail 0x194 bytes
-    unsigned char _body[0x194 - 0x1c];
-    CClickable(long owner);           // 0x0055B460
-};
-
-template <class T>
-struct SRetailAllocProxy {                   // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T* m_data;
-    SRetailAllocProxy(T* data) : m_data(data) {}
-};
-
-template <class T>
-struct CRetailVector {                       // STLport vector (_Vector_base): 12 bytes
-    T* m_start;
-    T* m_finish;
-    SRetailAllocProxy<T> m_endOfStorage;
-    CRetailVector() : m_start(0), m_finish(0), m_endOfStorage(0) {}
-};
-
-template <class T>
-struct CRetailList {                         // STLport list: the sentinel node pointer
-    struct SNode {
-        SNode* m_next;
-        SNode* m_prev;
-        T      m_data;
-    };
-    SNode* m_node;
-    CRetailList() : m_node(0)
-    {
-        SNode* sentinel = (SNode*)malloc(sizeof(SNode));
-        sentinel->m_next = sentinel;
-        sentinel->m_prev = sentinel;
-        m_node = sentinel;
-    }
-};
-
-class CAction;
-class CActionParam;
-
-struct CCountedPointerAction {               // CCountedPointer<CAction>
-    CAction* m_pObject;
-    void*    m_pCount;
-};
-
-class CFrontEndButton : public CClickable { public:             // vtables 0x01249554 / 0x01249530 / 0x01249528
-    float                                m_fLastInputTime;   // +0x194
-    CRetailVector<CCountedPointerAction> Actions;            // +0x198
-    CRetailVector<CCountedPointerAction> ActionsOnDelete;    // +0x1a4
-    CRetailList<CActionParam*>           UIActionParams;     // +0x1b0
-    virtual void v000();
-    virtual void ProcessEvent();
-    virtual void v3();
-    CFrontEndButton(long owner);
-    void GetDataFromDef();                                       // 0x0054DF50
-};
-
 CFrontEndButton::CFrontEndButton(long owner)
     : CClickable(owner)
 {
     GetDataFromDef();
 }
-
 }

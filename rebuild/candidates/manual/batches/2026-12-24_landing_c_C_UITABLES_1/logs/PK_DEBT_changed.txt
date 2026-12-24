@@ -1,0 +1,4 @@
+0053e4e0 no-home debt copy changed: ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+0053e4e0 no-home debt copy changed: ??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z
+0054f6e0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+0054f6e0 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ

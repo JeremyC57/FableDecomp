@@ -1,0 +1,9 @@
+??$_Destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@V1@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCAction@NUISystem@@@@V1@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@QAE@XZ
+??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+??1?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@QAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@I@Z

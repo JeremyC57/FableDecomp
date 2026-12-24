@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 20765 landed candidate objects
+orphan check: preprocessor cache 21385 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 20765 hits (620 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CMenuEntry@NUISystem@@QAE@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CFrontEndButton@NUISystem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMenuEntry@NUISystem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CText@NUISystem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECMenuEntry@NUISystem@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECMenuEntry@NUISystem@@WBI@AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMenuEntry@NUISystem@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MakeUnavailable@CText@NUISystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

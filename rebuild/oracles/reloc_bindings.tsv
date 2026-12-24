@@ -840,17 +840,11 @@ __stricmp	00bfeba8	004fb880
 ??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	012487f4	00548350
 ?GetDataFromDef@CMovie@NUISystem@@QAEXXZ	00547c10	005482d0
 ?sub@@YIXPAUCListArrow@@@Z	0041a8d0	0054c250
-??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@	01249554	0054e0b0
-??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@	01249528	0054e0b0
-??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@	01249530	0054e0b0
 ??_7CEnginePrimitiveHandle@NUISystem@@6B@	0122f598	0054ea00
 ??_7CViewport@NUISystem@@6BCComponentRoot@1@@	01249a5c	0054ea00
 ??_7CViewport@NUISystem@@6BIComponentA@1@@	01249a38	0054ea00
 ??_7CViewport@NUISystem@@6BIComponentB@1@@	01249a30	0054ea00
 ?GetDataFromDef@CText@NUISystem@@QAEXXZ	0054ed90	0054f580
-??_7CText@NUISystem@@6BCComponentInterface@1@@	01249ccc	0054f5c0
-??_7CText@NUISystem@@6BCDraggableInterface@1@@	01249c9c	0054f5c0
-??_7CText@NUISystem@@6BCDrawableInterface@1@@	01249ca4	0054f5c0
 ??_7CBatchRecord_0122f598@@6B@	0122f598	00550190
 ??_7CMesh@NUISystem@@6BIViewportPrimary_00550190@@@	01249f9c	00550190
 ??_7CMesh@NUISystem@@6BIViewportSecondaryA_00550190@@@	01249f74	00550190
@@ -47370,3 +47364,8 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z	00b3e340	00b3e340
 ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	00b3e390	00b3e390
 ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bacc50	00bacc50
+??_GCMenuEntry@NUISystem@@UAEPAXI@Z	0053e8e0	0053e8e0
+??_GCFrontEndButton@NUISystem@@UAEPAXI@Z	0054e1c0	0054e1c0
+??1CText@NUISystem@@UAE@XZ	0054f6e0	0054f6e0
+?MakeUnavailable@CText@NUISystem@@UAEXXZ	0054ff70	0054ff70
+?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ	0054ff80	0054ff80

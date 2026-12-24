@@ -1,0 +1,8 @@
+??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@	01249554
+??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@	01249528
+??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@	01249530
+??_7CText@NUISystem@@6BCComponentInterface@1@@	01249ccc
+??_7CText@NUISystem@@6BCDraggableInterface@1@@	01249c9c
+??_7CText@NUISystem@@6BCDrawableInterface@1@@	01249ca4
+?vfunc_92@CClass_0054ff70@@UAEXXZ	0054ff70
+?vfunc_93@CClass_0054ff80@@UAEXXZ	0054ff80

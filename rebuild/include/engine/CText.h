@@ -1,6 +1,9 @@
 #ifdef FABLE_RETAIL_CTEXT
 #ifndef FABLE_ENGINE_CTEXT_H
 #define FABLE_ENGINE_CTEXT_H
+#if defined(FABLE_RETAIL_CTEXT_OVERRIDES) && !defined(FABLE_RETAIL_CTEXT_FORWARDS)
+#define FABLE_RETAIL_CTEXT_FORWARDS
+#endif
 // Retail opt-in (chunk 735, rows 0x005729D8 / 0x00573792 CTCInventoryExperience::AddStatToList(PC)): the PDB class
 // NUISystem::CText (RTTI .?AVCText@NUISystem@@, single base NUISystem::CChangingStateComponent at +0, rtti_bases.tsv), sizeof
 // 0x18C. Retail vtable 0x01249CCC adds nine slots (142..150) after CChangingStateComponent's 141. The three SetValue
@@ -33,6 +36,18 @@ public:
     virtual void Update(float);                                      // slot 1
     virtual void Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*);   // slot 2
 #endif
+#ifdef FABLE_RETAIL_CTEXT_OVERRIDES
+    // Opt-in (kit C_UITABLES_1): the other slots in which the table 0x01249CCC differs from CChangingStateComponent's, as in Fable.exe; Ego_r.pdb /
+    // FableWin.pdb spellings. Declarations only, no layout change. It takes FABLE_RETAIL_CTEXT_FORWARDS (Initialise, slot 43) along.
+    virtual C2DVector GetSize() const;                                  //  23 0x0054FF30
+    virtual float CanScroll(bool, C2DBoxF&);                            //  88 0x0054ECB0
+    virtual void MakeUnavailable();                                     //  92 0x0054FF70
+    virtual void MakeUnavailableDynamically();                          //  93 0x0054FF80
+    virtual void MakeAvailable();                                       //  94 0x0054FF90
+    virtual void MakeAvailableDynamically();                            //  95 0x0054FFA0
+    virtual C2DVector GetDynamicSize() const;                           // 111 0x0054FF50
+    void GetDataFromDef();                                              // not virtual, 0x0054ED90
+#endif
     virtual const CWideString& GetValue();                           // slot 142
     virtual void SetValue(const CCharString&, bool, bool);           // slot 145
     virtual void SetValue(const CWideString&, bool, bool);           // slot 144
@@ -63,7 +78,7 @@ public:
 #endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CText) == 0x18c);
+FABLE_STATIC_ASSERT_AT(66, sizeof(NUISystem::CText) == 0x18c);
 #endif
 #else
 #ifndef FABLE_ENGINE_CTEXT_H
@@ -175,20 +190,20 @@ struct CText {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CText) == 0x18c);
-FABLE_STATIC_ASSERT(offsetof(CText, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CText, Value_PStringData) == 0x15c);
-FABLE_STATIC_ASSERT(offsetof(CText, PFont_Data) == 0x160);
-FABLE_STATIC_ASSERT(offsetof(CText, PFont_Info) == 0x164);
-FABLE_STATIC_ASSERT(offsetof(CText, Handle) == 0x168);
-FABLE_STATIC_ASSERT(offsetof(CText, HandleDropShadowBottomRight) == 0x170);
-FABLE_STATIC_ASSERT(offsetof(CText, Window_TLX) == 0x178);
-FABLE_STATIC_ASSERT(offsetof(CText, Window_TLY) == 0x17c);
-FABLE_STATIC_ASSERT(offsetof(CText, Window_BRX) == 0x180);
-FABLE_STATIC_ASSERT(offsetof(CText, Window_BRY) == 0x184);
-FABLE_STATIC_ASSERT(offsetof(CText, ScaleText) == 0x188);
-FABLE_STATIC_ASSERT(offsetof(CText, Unavailable) == 0x189);
-FABLE_STATIC_ASSERT(offsetof(CText, NoRenderNextFrame) == 0x18a);
+FABLE_STATIC_ASSERT_AT(178, sizeof(CText) == 0x18c);
+FABLE_STATIC_ASSERT_AT(179, offsetof(CText, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(180, offsetof(CText, Value_PStringData) == 0x15c);
+FABLE_STATIC_ASSERT_AT(181, offsetof(CText, PFont_Data) == 0x160);
+FABLE_STATIC_ASSERT_AT(182, offsetof(CText, PFont_Info) == 0x164);
+FABLE_STATIC_ASSERT_AT(183, offsetof(CText, Handle) == 0x168);
+FABLE_STATIC_ASSERT_AT(184, offsetof(CText, HandleDropShadowBottomRight) == 0x170);
+FABLE_STATIC_ASSERT_AT(185, offsetof(CText, Window_TLX) == 0x178);
+FABLE_STATIC_ASSERT_AT(186, offsetof(CText, Window_TLY) == 0x17c);
+FABLE_STATIC_ASSERT_AT(187, offsetof(CText, Window_BRX) == 0x180);
+FABLE_STATIC_ASSERT_AT(188, offsetof(CText, Window_BRY) == 0x184);
+FABLE_STATIC_ASSERT_AT(189, offsetof(CText, ScaleText) == 0x188);
+FABLE_STATIC_ASSERT_AT(190, offsetof(CText, Unavailable) == 0x189);
+FABLE_STATIC_ASSERT_AT(191, offsetof(CText, NoRenderNextFrame) == 0x18a);
 
 #endif // FABLE_ENGINE_CTEXT_H
 #endif

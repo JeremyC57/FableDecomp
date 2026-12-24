@@ -1,5 +1,31 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CMENUENTRY_H
 #define FABLE_ENGINE_NUISYSTEM_CMENUENTRY_H
+#ifdef FABLE_RETAIL_CMENUENTRY_OVERRIDES
+#ifndef FABLE_RETAIL_CMENUENTRY_UPDATE
+#define FABLE_RETAIL_CMENUENTRY_UPDATE
+#endif
+#ifndef FABLE_RETAIL_CMENUENTRY_HP31_DECLS
+#define FABLE_RETAIL_CMENUENTRY_HP31_DECLS
+#endif
+#ifndef FABLE_RETAIL_CMENUENTRY_VSLOTS
+#define FABLE_RETAIL_CMENUENTRY_VSLOTS
+#endif
+#ifndef FABLE_RETAIL_CMENUENTRY_ISCLICKABLE
+#define FABLE_RETAIL_CMENUENTRY_ISCLICKABLE
+#endif
+#ifndef FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
+#define FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
+#endif
+#ifndef FABLE_RETAIL_CMENUENTRY_ACTIONLISTS
+#define FABLE_RETAIL_CMENUENTRY_ACTIONLISTS
+#endif
+#ifndef FABLE_RETAIL_CMENUENTRY_GETACTIONS
+#define FABLE_RETAIL_CMENUENTRY_GETACTIONS
+#endif
+#ifndef FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
+#define FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
+#endif
+#endif
 // NUISystem::CMenuEntry (new, chunk 765): RTTI .?AVCMenuEntry@NUISystem@@, single direct base NUISystem::CClickable at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x0124662C (+0, slot 0 the ??_G 0x0053E8E0), 0x01246604 (+4, CObserver) and 0x012465FC (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CMenuEntry@NUISystem@@QAE@J@Z, ??0CMenuEntry@NUISystem@@QAE@ABV01@@Z, ??1CMenuEntry@NUISystem@@UAE@XZ.
@@ -8,7 +34,7 @@
 // in retail (on the 0x194-byte retail CClickable): the constructor 0x0053DFE0 sets +0x198 to 1 and clears +0x19C..+0x1B8, then
 // calls 0x0053DA30 (GetDataFromDef: the PDB name set has ?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ and every sibling
 // component constructor ends with its GetDataFromDef; the catalog's "InitializeRumbleActions" is in neither PDB); sizeof 0x1BC.
-// Overrides are not declared (no row calls them).
+// The overrides come with FABLE_RETAIL_CMENUENTRY_OVERRIDES.
 #include "engine/NUISystem_CClickable.h"
 #if defined(FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS) && !defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS)
 #error "FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS (slots 155 / 156) needs FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154)"
@@ -22,6 +48,29 @@ public:
     CMenuEntry(long);
     CMenuEntry(const CMenuEntry&);
     virtual ~CMenuEntry();
+#ifdef FABLE_RETAIL_CMENUENTRY_OVERRIDES
+    // Opt-in (kit C_UITABLES_1): the slots in which the table 0x0124662C differs from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Initialise();                                          //  43 0x0053D190
+    virtual void ChangeState(unsigned long);                            //  48 0x0053D3B0
+    virtual void AddChild(CCountedPointer<CComponent>&);                //  59 0x0053D150
+    virtual void AddChildDynamically(CCountedPointer<CComponent>&);     //  60 0x0053D170
+    virtual void AddAction(CCountedPointer<CAction>&);                  //  66 0x0053E180
+    virtual void AddActionOnSelected(CCountedPointer<CAction>&);        //  67 0x0053E210
+    virtual void AddActionOnBack(CCountedPointer<CAction>&);            //  68 0x0053E330
+    virtual void AddPreAction(CCountedPointer<CAction>&);               //  69 0x0053E450
+    virtual void MakeUnavailable();                                     //  92 0x0053E0C0
+    virtual void MakeUnavailableDynamically();                          //  93 0x0053D000
+    virtual void MakeAvailable();                                       //  94 0x0053D060
+    virtual void MakeAvailableDynamically();                            //  95 0x0053D0C0
+    virtual void OnLeftUnclicked();                                     // 147 0x0053D600
+    virtual void OnRightClicked();                                      // 148 0x0053D660
+protected:
+    virtual void OnObserverRemove();                                    // 109 0x0053D6C0
+    virtual void OnHovered();                                           // 143 0x0053D540
+    virtual void OnUnhovered();                                         // 144 0x0053D970
+public:
+#endif
 #ifdef FABLE_RETAIL_CMENUENTRY_HP31_DECLS
     // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x0053D130 / 0x0053D140): the CClickable overrides of slots 146 / 149 of the
     // retail vtable 0x0124662C (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb

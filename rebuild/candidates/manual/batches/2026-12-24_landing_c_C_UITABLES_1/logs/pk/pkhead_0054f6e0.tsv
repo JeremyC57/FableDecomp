@@ -1,0 +1,20 @@
+# leaf ??1CText@NUISystem@@UAE@XZ  source_a=yes  
+EQ	EQ	00415d70	b,c	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsUnique@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NEQ	NEQ	004057a0	b	pickany	40	53	n	n	?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@H@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Reset@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+EQ	EQ	0041c4a0	c	pickany	93	93	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+EQ	EQ	00550010	b,c	pickany	8	8	n	y	??_ECText@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00550020	b,c	pickany	8	8	n	y	??_ECText@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	00550030	t	pickany	30	30	n	y	??_GCText@NUISystem@@UAEPAXI@Z

@@ -8,23 +8,7 @@
 //   ??_ECMenuEntry@NUISystem@@UAEPAXI@Z as a weak alias of it (objdump -t: scl 105; no array new in the TU).
 // Was: the stand-in CMenuEntry::ScalarDeletingDestructor calling CMenuEntry::Dtor (?Dtor@CMenuEntry@@QAEXXZ, local struct model,
 //   rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp).
-// TU: the constructor's TU, as the matched thunk 0x0053E8C0 (CMenuEntry(long) 0x0053DFE0, its own row, not graded here); ~CMenuEntry is
-//   declared only, so the ??_G calls it out of line, as retail does. Only the ??_G is this row.
 // Header: engine/NUISystem_CMenuEntry.h.
-#include "engine/NUISystem_CMenuEntry.h"
-namespace NUISystem {
-CMenuEntry::CMenuEntry(long def)
-    : CClickable(def)
-    , IsAvailable(true)
-    , PUIActionParams(0)
-    , PThingActionParams(0)
-    , PActions(0)
-    , PActionsOnSelected(0)
-    , PActionsOnBack(0)
-    , PPreActions(0)
-    , PActionsOnUnselected(0)
-    , PActionsOnVisible(0)
-{
-    GetDataFromDef();
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0053DFE0 ??0CMenuEntry@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp"

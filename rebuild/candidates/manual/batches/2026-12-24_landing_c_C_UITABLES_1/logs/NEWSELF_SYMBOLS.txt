@@ -1,0 +1,12 @@
+??0CMenuEntry@NUISystem@@QAE@J@Z
+??1CFrontEndButton@NUISystem@@UAE@XZ
+??1CMenuEntry@NUISystem@@UAE@XZ
+??1CText@NUISystem@@UAE@XZ
+??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z
+??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z
+??_ECMenuEntry@NUISystem@@W3AEPAXI@Z
+??_ECMenuEntry@NUISystem@@WBI@AEPAXI@Z
+??_GCFrontEndButton@NUISystem@@UAEPAXI@Z
+??_GCMenuEntry@NUISystem@@UAEPAXI@Z
+?MakeUnavailable@CText@NUISystem@@UAEXXZ
+?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ

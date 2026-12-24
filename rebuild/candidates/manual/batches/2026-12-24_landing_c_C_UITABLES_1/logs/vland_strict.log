@@ -1,0 +1,37 @@
+addr       parity           behav  name
+0053dfe0   RELOCATION_MATCH PASS   CMenuEntry
+0053e8d0   WARN RELOC_NAME: ??_ECMenuEntry@NUISystem@@UAEPAXI@Z -> 0053e8e0 labelled 'NUISystem::CMenuEntry::`scalar deleting destructor''
+0053e8d0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054e0b0   RELOCATION_MATCH PASS   CFrontEndButton
+0054e1c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  0053dfe0 RELOCATION_MATCH NUISystem::CMenuEntry::??0CMenuEntry@NUISystem@@QAE@J@Z
+  0053e8d0 RELOCATION_MATCH NUISystem::CMenuEntry::??_ECMenuEntry@NUISystem@@WBI@AEPAXI@Z
+  0054e0b0 RELOCATION_MATCH NUISystem::CFrontEndButton::??0CFrontEndButton@NUISystem@@QAE@J@Z
+  0054e1c0 RELOCATION_MATCH NUISystem::CFrontEndButton::??_GCFrontEndButton@NUISystem@@UAEPAXI@Z
+addr       parity           behav  name
+0053e4e0   RELOCATION_MATCH PASS   ~CMenuEntry
+0053e8e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0054e1a0   WARN RELOC_NAME: ??_ECFrontEndButton@NUISystem@@UAEPAXI@Z -> 0054e1c0 labelled 'NUISystem::CFrontEndButton::`scalar deleting destructor''
+0054e1a0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054ff70   MATCH            PASS   MakeUnavailable
+
+WINS: 4
+  0053e4e0 RELOCATION_MATCH NUISystem::CMenuEntry::??1CMenuEntry@NUISystem@@UAE@XZ
+  0053e8e0 RELOCATION_MATCH NUISystem::CMenuEntry::??_GCMenuEntry@NUISystem@@UAEPAXI@Z
+  0054e1a0 RELOCATION_MATCH NUISystem::CFrontEndButton::??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z
+  0054ff70 MATCH NUISystem::CText::?MakeUnavailable@CText@NUISystem@@UAEXXZ
+addr       parity           behav  name
+0053e8c0   WARN RELOC_NAME: ??_ECMenuEntry@NUISystem@@UAEPAXI@Z -> 0053e8e0 labelled 'NUISystem::CMenuEntry::`scalar deleting destructor''
+0053e8c0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054ded0   RELOCATION_MATCH PASS   ~CFrontEndButton
+0054e1b0   WARN RELOC_NAME: ??_ECFrontEndButton@NUISystem@@UAEPAXI@Z -> 0054e1c0 labelled 'NUISystem::CFrontEndButton::`scalar deleting destructor''
+0054e1b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054ff80   MATCH            PASS   MakeUnavailableDynamically
+
+WINS: 4
+  0053e8c0 RELOCATION_MATCH NUISystem::CMenuEntry::??_ECMenuEntry@NUISystem@@W3AEPAXI@Z
+  0054ded0 RELOCATION_MATCH NUISystem::CFrontEndButton::??1CFrontEndButton@NUISystem@@UAE@XZ
+  0054e1b0 RELOCATION_MATCH NUISystem::CFrontEndButton::??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z
+  0054ff80 MATCH NUISystem::CText::?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ

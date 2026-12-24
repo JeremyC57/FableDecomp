@@ -8,15 +8,7 @@
 //   ??_ECFrontEndButton@NUISystem@@UAEPAXI@Z as a weak alias of it (objdump -t: scl 105; no array new in the TU).
 // Was: the stand-in CFrontEndButton::ScalarDeletingDestructor calling CFrontEndButton::Dtor (?Dtor@CFrontEndButton@@QAEXXZ, local struct
 //   model, rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp).
-// TU: the destructor's TU, the text of row 0x0054DED0 (~CFrontEndButton over the FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS members, /Gr as
-//   that row; it is its own row, not graded here, and stays a call in the ??_G, as in retail). On the header's opaque default branch (the
-//   0x0054E1B0 thunk TU) the empty destructor is expanded into the ??_G (DIFFER 50v30). Only the ??_G is this row.
 // Header: engine/NUISystem_CFrontEndButton.h (FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS), stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
-#include "engine/NUISystem_CFrontEndButton.h"
-namespace NUISystem {
-CFrontEndButton::~CFrontEndButton()
-{
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0054E0B0 ??0CFrontEndButton@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp"

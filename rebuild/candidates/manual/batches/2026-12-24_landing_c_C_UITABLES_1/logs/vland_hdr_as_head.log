@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0054f5c0   WARN RELOC_NAME: ?GetDataFromDef@CText@NUISystem@@QAEXXZ -> 0054ed90 labelled 'NUISystem::CDefString::GetString'
+0054f5c0   RELOCATION_MATCH PASS   CText
+00550020   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550020   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+
+WINS: 2
+  0054f5c0 RELOCATION_MATCH NUISystem::CText::??0CText@NUISystem@@QAE@J@Z
+  00550020 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@WBI@AEPAXI@Z
+addr       parity           behav  name
+0054f6e0   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+0054f6e0   RELOCATION_MATCH PASS   ~CText
+
+WINS: 1
+  0054f6e0 RELOCATION_MATCH NUISystem::CText::??1CText@NUISystem@@UAE@XZ
+addr       parity           behav  name
+00550010   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550010   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+
+WINS: 1
+  00550010 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@W3AEPAXI@Z

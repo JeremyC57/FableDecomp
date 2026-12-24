@@ -15,8 +15,44 @@
 //   ActionParamType, UI_ACTION_PARAM_TYPE_COMPONENT = 1 is the not-owned kind; STLport list<T>* members, their destructors inline).
 // Header: engine/NUISystem_CMenuEntry.h, engine/NUISystem_CManager.h, stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
 #include "engine/NUISystem_CMenuEntry.h"
 #include "engine/NUISystem_CManager.h"
+// Scaffolding: the shared texts of clear and of ~_List_base<long>, specialized only to give their copies in this object the size shape they have in
+// Fable.exe (clear 0x0042A141 and 0x0042A168, the destructor 0x0042AB73). The destructor below needs their bodies in sight, and it is itself in the speed state.
+#pragma optimize("s", on)
+namespace std {
+template <> inline void _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::clear()
+{
+    _List_node<NUISystem::CActionParam*>* n = (_List_node<NUISystem::CActionParam*>*)_M_node._M_data->_M_next;
+    while (n != _M_node._M_data) {
+        _List_node<NUISystem::CActionParam*>* t = n;
+        n = (_List_node<NUISystem::CActionParam*>*)n->_M_next;
+        _Destroy(&t->_M_data);
+        _M_node.deallocate(t, 1);
+    }
+    _M_node._M_data->_M_next = _M_node._M_data;
+    _M_node._M_data->_M_prev = _M_node._M_data;
+}
+template <> inline void _List_base<long, allocator<long> >::clear()
+{
+    _List_node<long>* n = (_List_node<long>*)_M_node._M_data->_M_next;
+    while (n != _M_node._M_data) {
+        _List_node<long>* t = n;
+        n = (_List_node<long>*)n->_M_next;
+        _Destroy(&t->_M_data);
+        _M_node.deallocate(t, 1);
+    }
+    _M_node._M_data->_M_next = _M_node._M_data;
+    _M_node._M_data->_M_prev = _M_node._M_data;
+}
+template <> inline _List_base<long, allocator<long> >::~_List_base()
+{
+    clear();
+    _M_node.deallocate(_M_node._M_data, 1);
+}
+}
+#pragma optimize("", on)
 namespace NUISystem {
 CMenuEntry::~CMenuEntry()
 {

@@ -1,0 +1,13 @@
+# leaf ??1CFrontEndButton@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@QAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$__destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@V1@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCAction@NUISystem@@@@V1@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+EQ	EQ	0054e1a0	b,c	pickany	8	8	n	y	??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0054e1b0	b,c	pickany	8	8	n	y	??_ECFrontEndButton@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	0054e1c0	b,c	pickany	30	30	n	y	??_GCFrontEndButton@NUISystem@@UAEPAXI@Z

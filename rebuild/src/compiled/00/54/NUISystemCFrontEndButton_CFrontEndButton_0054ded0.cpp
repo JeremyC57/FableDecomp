@@ -14,7 +14,11 @@
 //   `__fastcall` (the landed 0x0054A1C0 row is a /Gr TU; the old row spelled the free functions FABLE_FASTCALL by hand).
 // Header: engine/NUISystem_CFrontEndButton.h (FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS), stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
+#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
 #include "engine/NUISystem_CFrontEndButton.h"
 namespace NUISystem {
 CFrontEndButton::~CFrontEndButton()

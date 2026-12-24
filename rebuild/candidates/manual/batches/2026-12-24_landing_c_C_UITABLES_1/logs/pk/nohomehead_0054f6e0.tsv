@@ -1,0 +1,11 @@
+??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@H@Z
+??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ
+?IsUnique@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CCountedPointer@VCFontBank@@@@QAEXXZ

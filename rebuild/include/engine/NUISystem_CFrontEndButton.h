@@ -1,11 +1,16 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CFRONTENDBUTTON_H
 #define FABLE_ENGINE_NUISYSTEM_CFRONTENDBUTTON_H
+#ifdef FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
+#ifndef FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
+#define FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
+#endif
+#endif
 // NUISystem::CFrontEndButton (new, chunk 765): RTTI .?AVCFrontEndButton@NUISystem@@, single direct base NUISystem::CClickable at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x01249554 (+0, slot 0 the ??_G 0x0054E1C0), 0x01249530 (+4, CObserver) and 0x01249528 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CFrontEndButton@NUISystem@@QAE@J@Z, ??0CFrontEndButton@NUISystem@@QAE@ABV01@@Z, ??1CFrontEndButton@NUISystem@@UAE@XZ.
 // The destructor 0x0054DED0 stores the vptrs, destroys the UIActionParams list and the two CCountedPointer<CAction> vectors,
 // then ~CClickable; its user body is empty.
-// Data members are not modelled (no row needs them), hence no sizeof assertion. Overrides are not declared.
+// Data members are not modelled (no row needs them), hence no sizeof assertion. The overrides come with FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES.
 #include "engine/NUISystem_CClickable.h"
 #ifdef FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
 #include "engine/CCountedPointer.h"
@@ -17,6 +22,22 @@ public:
     CFrontEndButton(long);
     CFrontEndButton(const CFrontEndButton&);
     virtual ~CFrontEndButton();
+#ifdef FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
+    // Opt-in (kit C_UITABLES_1): the slots in which the tables 0x01249554 and 0x01249530 differ from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void ProcessEvent(EEvent);                                  //   1 0x0054DBC0 (CObserver's table)
+    virtual void Initialise();                                          //  43 0x0054DB50
+    virtual void AddAction(CCountedPointer<CAction>&);                  //  66 0x0054E1E0
+    virtual void AddActionOnDelete(CCountedPointer<CAction>&);          // 150 0x0054E230, the one new slot
+protected:
+    virtual void OnObserverRemove();                                    // 109 0x0054DE70
+    virtual void OnHovered();                                           // 143 0x0054DC30
+    virtual void OnUnhovered();                                         // 144 0x0054DCC0
+    virtual void OnLeftClicked();                                       // 146 0x0054DD50
+    virtual void OnLeftUnclicked();                                     // 147 0x0054DDB0
+    virtual void OnRightClicked();                                      // 148 0x0054DE10
+public:
+#endif
     void GetDataFromDef();
 #ifdef FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
     // Add-only opt-in (header agent HP31, 2026-11-30, row 0x0054DB40): the CClickable override of slot 149 of the retail vtable
