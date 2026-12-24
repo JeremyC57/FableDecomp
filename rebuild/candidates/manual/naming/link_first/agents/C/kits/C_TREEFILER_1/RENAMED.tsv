@@ -1,0 +1,8 @@
+old_symbol	target
+?CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerSpriteTrails@@HI@Z	00bcbe80
+??1CEnginePrimitiveManagerTrailsBase_00bcbea0@@UAE@XZ	00bcbea0
+?CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeaponTrails@@HI@Z	00bcd7a0
+??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ	00bcd7c0
+?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z	00bf29e0
+?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z	00bf3140
+?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z	00bf3160

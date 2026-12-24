@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	??1CResourceOwner_00bf3160@@QAE@XZ	00bf3160	00bcbea0	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bcbea0,00bcd7c0)
+delete	??_7CEngineDynamic3DResourceManager@@6B@	012a69dc	00bcbea0	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bcbea0,00bcd7c0)
+delete	?CActiveFile_sub_bf29e0@@YGXPAX@Z	00bf29e0	00bf3140	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bf3140)
+delete	?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z	00bcbea0	00bcbe80	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bcbe80)
+delete	?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z	00bcd7c0	00bcd7a0	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bcd7a0)
+delete	?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z	00bf29e0	00bf29e0	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bf29e0)
+delete	?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z	00bf3140	00bf3140	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bf3140)
+delete	?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z	00bf3160	00bf3160	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bf3160)
+delete	?ReleaseBuffer@@YGXPAX@Z	00bf29e0	00bf3160	respell_batch C_TREEFILER_1: every binder of this spelling is respelt (00bf3160)
+add	??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z	00bcbe80	00bcbe80	respell_batch C_TREEFILER_1: the PDB spelling, bound by 00bcbe80
+add	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ	00bcbea0	00bcbe80	respell_batch C_TREEFILER_1: the PDB spelling, bound by 00bcbe80
+add	??1CEngineTreeFilerBase@@QAE@XZ	00bf3160	00bcbea0	respell_batch C_TREEFILER_1: the PDB spelling, bound by 00bcbea0
+add	??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z	00bcd7a0	00bcd7a0	respell_batch C_TREEFILER_1: the PDB spelling, bound by 00bcd7a0
+add	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ	00bcd7c0	00bcd7a0	respell_batch C_TREEFILER_1: the PDB spelling, bound by 00bcd7a0
+add	?Uninitialise@CEngineTreeFilerBase@@QAEXXZ	00bf3140	00bf3140	respell_batch C_TREEFILER_1: the PDB spelling, bound by 00bf3140

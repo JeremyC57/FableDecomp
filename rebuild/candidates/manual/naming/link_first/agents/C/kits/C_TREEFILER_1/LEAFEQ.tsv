@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00bca770	??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bcbe80	?CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerSpriteTrails@@HI@Z	??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z	?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+00bcbea0	??1CEnginePrimitiveManagerTrailsBase_00bcbea0@@UAE@XZ	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ	??_7CEngineDynamic3DResourceManager@@6B@	??_7?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@6B@
+00bcbea0	??1CEnginePrimitiveManagerTrailsBase_00bcbea0@@UAE@XZ	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ	??1CResourceOwner_00bf3160@@QAE@XZ	??1CEngineTreeFilerBase@@QAE@XZ
+00bcc5f0	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bcd7a0	?CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeaponTrails@@HI@Z	??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z	?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+00bcd7c0	??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ	??_7CEngineDynamic3DResourceManager@@6B@	??_7?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@6B@
+00bcd7c0	??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ	??1CResourceOwner_00bf3160@@QAE@XZ	??1CEngineTreeFilerBase@@QAE@XZ

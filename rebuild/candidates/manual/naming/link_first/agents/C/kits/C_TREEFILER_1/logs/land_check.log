@@ -1,0 +1,141 @@
+[gate_slot] slot 2 19:08:50 nice -n 10 bash $S/wt_cb3_t/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_TREEFILER_1/land_check.sh $S/lanes/CB3/run_C_TREEFILER_1
+[step 0] 19:09:01 +5s
+[step 0b] 19:09:40 +44s
+[step 0e] 19:10:49 +113s
+header snapshot: 9 staged sources / tests (0 new); HDR_AS_HEAD 11 rows
+[step 1] 19:10:51 +115s
+include_gate: 9 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 44 file(s)
+placeholder_gate: 13 staged files, 0 new placeholder identifiers
+[step 1e] 19:11:02 +126s
+header policy: 9 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 19:11:03 +127s
+catalog edits 4
+oracle edits 2
+rows: 0; owners: 20
+[step 2] 19:11:04 +128s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 19:11:08 +132s
+strict headers: 20 rows, 11 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 20 owners, 0 the regrade refuses
+[step 3] 19:11:11 +135s
+table lines 15 to apply; 0 adds already in the table
+{'delete': 9, 'add': 6} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 0 replaced (in-place rows) 7
+descriptive lines added/replaced 2 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 19:11:14 +138s
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13801 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 1625 landed candidate objects
+orphan check: preprocessor cache 2261 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1625 hits (636 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CEnginePrimitiveManagerTrailsBase_00bcbea0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CResourceOwner_00bf3160@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEngineDynamic3DResourceManager@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_sub_bf29e0@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerSpriteTrails@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeaponTrails@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBuffer@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 19:11:30 +154s
+# residual binders: 0
+[step 4] 19:11:46 +170s
+regrade 22 / 22 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 19:14:07 +311s
+CALLTARGETS C_TREEFILER_1: 636 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 19:14:09 +313s
+ROWDATA C_TREEFILER_1: 20 rows read, 75 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 19:14:09 +313s
+header includers to check 30 via 4 headers
+header equivalence: 30 includers, 14 differ (kit rows only: yes)
+[step 4w] 19:14:23 +327s
+datum witnesses: none
+[step 4p] 19:14:23 +327s
+einit proc anchors: none; einit thunks: none
+[step 5] 19:14:24 +328s
+00b33b50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00b360d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00b38d10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bbe090 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bca6b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bca770 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00bca8b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bca910 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bca950 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcb800 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00bcbe80 no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcbea0 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 2)
+00bcc320 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcc5f0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcc7c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcd7a0 no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcd7c0 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 2)
+00bf29e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf3140 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf3160 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 206 NOADDR 500 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 4; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 48 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 19:16:51 +475s
+vtgate2: 11 objects with a vftable, 11 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 19:17:21 +505s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 20 row objects, 196 self hits compiled, 0 clashes, 13 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 132 candidate objects read (1 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 19:19:23 +627s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 19:19:23 +627s
+rename equality 00b33b50: OBJEQ_RENAME PASS (0 map lines, 262 sections, 349 symbols)
+rename equality 00b360d0: OBJEQ_RENAME PASS (0 map lines, 2 sections, 1 symbols)
+rename equality 00b38d10: OBJEQ_RENAME PASS (0 map lines, 262 sections, 349 symbols)
+rename equality 00bbe090: OBJEQ_RENAME PASS (0 map lines, 57 sections, 97 symbols)
+rename equality 00bca6b0: OBJEQ_RENAME PASS (0 map lines, 23 sections, 35 symbols)
+rename equality 00bca8b0: OBJEQ_RENAME PASS (0 map lines, 11 sections, 45 symbols)
+rename equality 00bca910: OBJEQ_RENAME PASS (0 map lines, 7 sections, 7 symbols)
+rename equality 00bca950: OBJEQ_RENAME PASS (0 map lines, 100 sections, 135 symbols)
+rename equality 00bcb800: OBJEQ_RENAME PASS (0 map lines, 23 sections, 41 symbols)
+rename equality 00bcc320: OBJEQ_RENAME PASS (0 map lines, 11 sections, 45 symbols)
+rename equality 00bcc7c0: OBJEQ_RENAME PASS (0 map lines, 7 sections, 7 symbols)
+rename equality 00bf29e0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00bf3140: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+rename equality 00bf3160: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+[step 7d] 19:20:05 +669s
+SELECTION_CHANGE 00bcbe80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+SELECTION_CHANGE 00bcbea0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+SELECTION_CHANGE 00bcd7a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+SELECTION_CHANGE 00bcd7c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+SELECTION_CHANGE summary: 20 rows measured, 16 unchanged, 4 changed, 0 not measured
+HOME_CHANGE 00bcbea0 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README))
+HOME_CHANGE 00bcd7c0 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README))
+leaf equality 00bca770: LEAFEQ PASS (271 bytes, 18 relocations, map 1 lines)
+leaf equality 00bcbe80: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00bcbea0: LEAFEQ PASS (58 bytes, 5 relocations, map 3 lines)
+leaf equality 00bcc5f0: LEAFEQ PASS (271 bytes, 18 relocations, map 1 lines)
+leaf equality 00bcd7a0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00bcd7c0: LEAFEQ PASS (58 bytes, 5 relocations, map 3 lines)
+[step 7b] 19:20:14 +678s
+owner link: 20 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=4; LNK2005 symbols or definers gained 0
+[step 8] 19:20:16 +680s
+moves 7 expected 7
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 19:20:43 +707s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 19:20:43 +707s
+[step end] 19:20:43 +707s
+steps (s): 0=39 0b=69 0e=2 1=11 1e=1 1b=1 2=4 2b=3 3=3 3d=16 3b=16 4=141 4c=2 4d=0 4b=14 4w=0 4p=1 5=147 6=30 6b=122 7=0 7c=42 7d=9 7b=2 8=27 9=0 10=0 total=707
+KIT_C_TREEFILER_1_GATES_PASS
