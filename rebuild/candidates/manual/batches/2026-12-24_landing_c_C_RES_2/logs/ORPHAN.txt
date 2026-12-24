@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13794 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 9896 landed candidate objects
+orphan check: preprocessor cache 9418 hits, 777 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 9882 hits (299 of them thin rows read from their unit), 14 compiled ($S/orphan_cache)
+  ??$AllocArrayOfObjects@UCObject@@@CEngineLandscapeMemoryManager@@QAEPAUCObject@@JPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineTexturePalette@@QAE@PAVCGraphicDataBank@@_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTextEntry@NGameText@@QAE@AAU?$CountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CMovableResourcePool@@QAEPAXIPAVCMovableResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAsyncEntry@CDataBank@NGameText@@QAE?AU?$CountedPointer@VCBankFileAsyncEntry@@@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PAVCBankFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?gDataBankReadPriority@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineLandscape@@3PAUSEngineLandscape@@A: 0 landed objects define or reference it, 0 not cleared

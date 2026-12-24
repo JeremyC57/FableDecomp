@@ -1,0 +1,4 @@
+# leaf ??_GC3DMeshLODInfo@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DMesh2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	00a24430	b,c	strong	51	51	n	n	??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z

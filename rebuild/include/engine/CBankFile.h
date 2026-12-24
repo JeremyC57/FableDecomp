@@ -388,6 +388,11 @@ public:
     // ?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z, out of line in retail at 0x009CCDC0 (manifest label propagated).
     unsigned long FindIndexBySymbol(const class CCharString& symbol) const;   // 0x009CCDC0
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_FINDINDEXBYFILENAME
+    // Opt-in (rows 0x00ABF100, 0x00ABF840): Ego_r.pdb 0x00B1A670 / FableWin.pdb 0x02F97B30 ?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z,
+    // out of line in retail at 0x009CCDF0. Declaration only.
+    unsigned long FindIndexByFilename(const class CCharString& filename, long type) const;   // 0x009CCDF0
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_ALIGN
     // NF72 opt-in (row 0x009D5260 CBankFileAsyncEntry::CBankFileAsyncEntry): Ego_r.pdb 0x00B198E0 ?Align@CBankFile@@QBEKK@Z (retail 0x009CBB90,
     // the landed CBankFile::Align), out of line. Declaration only.

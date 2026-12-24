@@ -1,5 +1,5 @@
 // CLandscapeBackgroundTreeNode::ProcessBackgroundLoading(double, bool, CEngineStaticMapFileBlockManager*, bool, bool) -- background-load this node: past the deadline report still-loading; work out the wanted LOD band and mark the node visible; drop a pending load task that no longer suits the band; with no sub-node yet, start a patch or tree load task (unless its block is not yet resident), then once the block is resident build the patch (loaded with the node's Z range) or split branch from it; a loaded patch is done, a split branch is loaded recursively (LS_LOADED 1 / LS_LOADING 2 / LS_FAILED 3)
-// Leaf: ProcessBackgroundLoading
+// Leaf: ?ProcessBackgroundLoading@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@00@Z
 // NF131 (2026-11-20, q6182): the row-local CMemoryDataInputStream ctor declaration respelled in place to the PDB (const void*, unsigned long):
 //   ??0CMemoryDataInputStream@@QAE@PBXK@Z (Ego_r.pdb 0x00AFCA20 + FableWin.pdb 0x030849C0), the spelling the other landed callers of 0x00994930 bind.
 //   Also GetBlockData 0x00BE04C0 respelled to the PDB ?GetBlockData@CEngineStaticMapFileBlockManager@@QBEPBEJ@Z (const, const unsigned char*), was QAEPBDJ.
@@ -7,8 +7,8 @@
 // Callees: GFGetFastSubFrameTimer 0x009E1C70; the LOD band calculation 0x00BF7DF0; StartTreeLoadTask 0x00BF6530 and
 //   StartPatchLoadTask 0x00BF65B0 (FableWin.pdb names); the sub-node's slot 4 (+0x10, is-patch test); the file-block manager
 //   0x00BE0420 (prioritise), 0x00BE0480 (is loaded), 0x00BE04C0 (block data); CMemoryDataInputStream(data, size) 0x00994930 /
-//   dtor 0x00993B10; patch operator new 0x00BE5BB0 / ctor 0x00BE5FA0 / LoadCompressed 0x00BE8920; the engine resource pool
-//   (g_pEngine 0x01436EA8 +0x6B0) Alloc 0x00BD9AF0 (the split branch's operator new, expanded inline here); split-branch ctor
+//   dtor 0x00993B10; patch operator new 0x00BE5BB0 / ctor 0x00BE5FA0 / LoadCompressed 0x00BE8920; the landscape renderer's
+//   MemoryManager (NEngineInternal::GPLandscapeRenderer 0x01436EA8, +0x6B0): CEngineLandscapeMemoryManager::AllocVirtual 0x00BD9AF0 (the split branch's operator new, expanded inline here); split-branch ctor
 //   0x00BF8C80 / Load 0x00BF7B90 / ProcessBackgroundLoading 0x00BF8430; load-task scalar deleting destructor 0x00BF8C10.
 // Layout: as ProcessLoadTask 0x00BF84C0 (Ego_r.pdb CLandscapeBackgroundTreeNode shifted -8 from LODLoadInfo on; FileBlockPos
 //   +0x8c, FirstNonSplitBand +0xe1).
@@ -40,13 +40,11 @@ class CEngineStaticMapFileBlockManager { public:
     bool IsBlockLoaded(long pos) const;             // 0x00BE0480
     const unsigned char* GetBlockData(long pos) const;   // 0x00BE04C0 Ego_r.pdb 0x00A41E20 + FableWin.pdb 0x02DF74B0 (NF131)
 };
-class CMovableResource;
-struct CMovableResourcePool {
-    void* Alloc(size_t size, CMovableResource* owner);   // 0x00BD9AF0
-    void Free(void* p);                             // 0x00BD9B90
-};
-struct CEngineGlobal { unsigned char _pad[0x6b0]; CMovableResourcePool* Pool; };   // +0x6B0
-extern CEngineGlobal* g_pEngine;                    // 0x01436EA8
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+#include "engine/CEngineLandscapeMemoryManager.h"
+#include "engine/CEngineLandscapeRenderer.h"
 class CEngineLandscapeMap;
 class CLandscapeBackgroundTreeNode;
 struct CLandscapeBackgroundSubNodeBase {
@@ -183,7 +181,7 @@ LS_LOADING_STATUS CLandscapeBackgroundTreeNode::ProcessBackgroundLoading(double 
             return LS_LOADED;
         } else {
             CMemoryDataInputStream stream(manager->GetBlockData(AsyncLoadTask->FileBlockPos) + OffsetIntoFileBlock, FileBlockSize - OffsetIntoFileBlock);
-            CLandscapeBackgroundSubNodeSplitBranch* branch = new (g_pEngine->Pool->Alloc(0x1d4, (CMovableResource*)this)) CLandscapeBackgroundSubNodeSplitBranch(Map, this, CreationFlags);
+            CLandscapeBackgroundSubNodeSplitBranch* branch = new (NEngineInternal::GPLandscapeRenderer->MemoryManager->AllocVirtual(0x1d4, (CMovableResource*)this)) CLandscapeBackgroundSubNodeSplitBranch(Map, this, CreationFlags);
             if (!branch) {
                 if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
                 AsyncLoadTask = 0;

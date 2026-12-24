@@ -1,0 +1,11 @@
+00a24a80.obj ??_7C3DMeshLODInfo@@6B@ retail 0129cda4 slots 2 BAD notes 0
+  0 BAD 00a2b690 ?v00@C3DMeshLODInfo@@UAEXXZ want ??_GC3DMeshLODInfo@@UAEPAXI@Z
+  1 BAD 0042d930 ?DeleteThis@CResource@@UAEXXZ want ?Delete@CIVCountedPointeeBase@@UBEXXZ
+  RETAIL_LONGER next dword 00a254f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 2 emitted (our table is short)
+00a24a80.obj ??_7CMeshData@@6B@ retail 0129cdd0 slots 2 BAD notes 0
+  BOUND 0129cdd0 from the landed bindings; stored by the instruction at 00a24aa6, 00a25793, 00a2aabb
+  BAD the type descriptor in front of 0129cdd0 names CMeshData@C3DMeshInfo@@
+  0 BAD 00a2b6d0 ?v00@CMeshData@@UAEXXZ want ??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z
+  1 BAD 0042d930 ?DeleteThis@CCountedBase@@UAEXXZ want ?Delete@CIVCountedPointeeBase@@UBEXXZ
+GATE2 BAD

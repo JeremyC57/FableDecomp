@@ -1,0 +1,5 @@
+# leaf ??_GCTextEntry@NGameText@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCTextTag@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@ABV0@@Z
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	106	-	n	n	??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z

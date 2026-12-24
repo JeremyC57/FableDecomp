@@ -1,0 +1,17 @@
+??$AllocArrayOfObjects@UCObject@@@CEngineLandscapeMemoryManager@@QAEPAUCObject@@JPAX@Z	00bfbc80
+??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	00bfbc80
+??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z	00a24430
+??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	00bdd2f0
+??0CEngineTexturePalette@@QAE@PAVCGraphicDataBank@@_NK@Z	00bf90a0
+??0CTextEntry@NGameText@@QAE@AAU?$CountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250
+??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z	009c8250
+?Alloc@CMovableResourcePool@@QAEPAXIPAVCMovableResource@@@Z	00bd9af0
+?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJJ@Z	00bd9af0
+?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAX@Z	00bd9af0
+?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z	009d6100
+?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	009ccdf0
+?GetAsyncEntry@CDataBank@NGameText@@QAE?AU?$CountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0
+?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PAVCBankFile@@@Z	00abf840
+?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	00abf100
+?gDataBankReadPriority@@3JA	01396314
+?g_pEngineLandscape@@3PAUSEngineLandscape@@A	01436ea8

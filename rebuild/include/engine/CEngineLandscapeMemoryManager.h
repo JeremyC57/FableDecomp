@@ -86,6 +86,11 @@ public:
 #ifdef FABLE_RETAIL_LANDSCAPE_LOAD_SCENE_PASS33
     void FreeDisposalList();
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCARRAYOFOBJECTS
+    // Opt-in (rows 0x00BFB210 and 0x00BFBC80): the member template of Ego_r.pdb / FableWin.pdb ??$AllocArrayOfObjects@..@CEngineLandscapeMemoryManager@@
+    // QAEPAV..@@JPAVCMovableResource@@@Z; it constructs the elements. Retail has one instance out of line, 0x00BFBC80. The body stands after the class.
+    template<class T> T* AllocArrayOfObjects(long count, CMovableResource* parent);
+#endif
     void* AllocVirtual(long size, CMovableResource* owner);              // 0x00BD9AF0 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
     void FreeVirtual(void* block);                                       // 0x00BD9B90 ?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z
     CIndexBuffer* AllocateIndexBuffer(CMovableResource* owner, long count, unsigned long usage, EIndexBufferFormat format, EPrimitiveType type);   // 0x00BDA360
@@ -125,6 +130,23 @@ inline T* CEngineLandscapeMemoryManager::AllocAlignedArrayOfObjectsNoConstuctors
     }
     T* arr = static_cast<T*>(AllocVirtualAligned(count * sizeof(T), alignment, parent));
     return arr;
+}
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCARRAYOFOBJECTS
+#include <new>
+template<class T>
+T* CEngineLandscapeMemoryManager::AllocArrayOfObjects(long count, CMovableResource* parent)
+{
+    long long overflow_check = static_cast<long long>(count) * sizeof(T);
+    if (overflow_check >= 0 && overflow_check <= 0x7fffffff) {
+        T* arr = static_cast<T*>(AllocVirtual(count * sizeof(T), parent));
+        if (arr) {
+            for (long i = 0; i < count; ++i)
+                new (&arr[i]) T;
+        }
+        return arr;
+    }
+    return 0;
 }
 #endif
 FABLE_STATIC_ASSERT_AT(42, sizeof(CEngineLandscapeMemoryManager) == 0x44);

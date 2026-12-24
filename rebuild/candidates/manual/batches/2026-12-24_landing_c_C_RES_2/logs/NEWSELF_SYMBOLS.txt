@@ -1,0 +1,9 @@
+??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z
+??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
+??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z
+??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z
+??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z
+?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z
+?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z
+?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z

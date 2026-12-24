@@ -1,0 +1,6 @@
+includer	009cb330	rebuild/src/compiled/00/9c/NGameTextCTextEntry_scalardeletingdestructor_009cb330.cpp	../src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp	rebuild/src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp	carried
+includer	00a2b690	rebuild/src/compiled/00/a2/C3DMeshLODInfo_scalardeletingdestructor_00a2b690.cpp	../src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp	rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp	carried
+includer	00abef60	rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_CFilenames_00abef60.cpp	../src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp	rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp	carried
+includer	00abf0c0	rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_scalardeletingdestructor_00abf0c0.cpp	../src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp	rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp	carried
+includer	00bdd640	rebuild/src/compiled/00/bd/CEngineLandscapeMap_scalardeletingdestructor_00bdd640.cpp	../src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp	rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp	carried
+include_gate: 15 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 41 file(s)

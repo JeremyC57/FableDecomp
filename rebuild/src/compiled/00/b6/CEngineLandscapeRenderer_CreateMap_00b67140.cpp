@@ -1,3 +1,4 @@
+// Leaf: ?CreateMap@CEngineLandscapeRenderer@@QAEXPAVCEngineMap@@J@Z
 // CEngineLandscapeRenderer::CreateMap(CEngineMap* map, long index) -- gives the engine map a new 0x60-byte CEngineLandscapeMap built over (map, index), stored in the map's first word; null there when the allocation fails
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B67140, length 50 bytes (64 with padding).
 // Callees: operator new @ 0x00BFEA1A (non-throwing: the null result skips the constructor and stores 0), CEngineLandscapeMap::CEngineLandscapeMap(CEngineMap*, long)
@@ -8,7 +9,7 @@ class CEngineMap;
 
 class CEngineLandscapeMap { public:                       // 0x60 bytes
     unsigned char _body[0x60];
-    CEngineLandscapeMap(CEngineMap* map, long index);   // 0x00BDD2F0
+    CEngineLandscapeMap(const CEngineMap* map, long index);   // 0x00BDD2F0
 };
 
 class CEngineMap { public:

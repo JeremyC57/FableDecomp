@@ -1,7 +1,7 @@
-// CEngineLandscapeMap::CEngineLandscapeMap(CEngineMap* map, long creationFlags) -- landscape map over an engine map: the texture palette over the engine's graphic bank, the patch grid size from the map's dimensions in 16-unit patches, everything else cleared (the map-file entry is explicitly released empty)
-// Leaf: ??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z
+// CEngineLandscapeMap::CEngineLandscapeMap(const CEngineMap* map, long creationFlags) -- landscape map over an engine map: the texture palette over the engine's graphic bank, the patch grid size from the map's dimensions in 16-unit patches, everything else cleared (the map-file entry is explicitly released empty)
+// Leaf: ??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDD2F0, length 169 bytes (ret 8). Vtable 0x012A7D6C (RTTI CEngineLandscapeMap).
-// Callees: CEngineTexturePalette::CEngineTexturePalette(CGraphicDataBank*, bool, unsigned long) 0x00BF90A0 (landed), the
+// Callees: CEngineTexturePalette::CEngineTexturePalette(const CGraphicDataBank*, bool, unsigned long) 0x00BF90A0 (landed), the
 // count block's destroy function (through its +4 pointer) and operator delete 0x00BFE9BC for the inline counted-pointer release.
 // Globals: the engine 0x01436E98 (graphic bank +0x954), the render settings 0x01436E20 (+0x78).
 // Layout (retail = PDB; the palette is the 0x18-byte retail CEngineTexturePalette): PatchTree +4, Patches +8,
@@ -73,7 +73,7 @@ struct CMapFileHeader {
 class CEngineTexturePalette {                   // retail 0x18 bytes
 public:
     unsigned char _body[0x18];
-    CEngineTexturePalette(CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex);   // 0x00BF90A0
+    CEngineTexturePalette(const CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex);   // 0x00BF90A0
 };
 
 #define FABLE_RETAIL_CMOVABLERESOURCE
@@ -100,14 +100,14 @@ public:
     bool                              MemoryFreeingLocked; // +0x5c
     bool                              IsDynamic;           // +0x5d
     bool                              PatchTreeBaseLoading;// +0x5e
-    CEngineLandscapeMap(CEngineMap* map, long creationFlags);
+    CEngineLandscapeMap(const CEngineMap* map, long creationFlags);
 };
 
-CEngineLandscapeMap::CEngineLandscapeMap(CEngineMap* map, long creationFlags)
+CEngineLandscapeMap::CEngineLandscapeMap(const CEngineMap* map, long creationFlags)
     : TexturePalette(NEngineInternal::GPResourceManager->GraphicBanks[0], false, g_pRenderSettings_01436e20->TexturePaletteDefault),
       CreationFlags(creationFlags)
 {
-    Map = map;
+    Map = const_cast<CEngineMap*>(map);
     CVector2i size(map->Width, map->Height);
     PatchGridWidth = map->Width >> 4;
     PatchGridHeight = MapUnitsToPatches(size.Y);

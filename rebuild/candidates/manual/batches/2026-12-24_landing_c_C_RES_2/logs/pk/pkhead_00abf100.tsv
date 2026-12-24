@@ -1,0 +1,11 @@
+# leaf ?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?ReadInline@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadBool@CMemoryDataInputStream@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULong@CMemoryDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ	EQ	00abef60	b,c	pickany	52	52	n	n	??0CFilenames@C3DMeshMaterial@@QAE@XZ
+EQ	EQ	00abefa0	c	pickany	43	43	n	n	??1CFilenames@C3DMeshMaterial@@UAE@XZ
+EQ	EQ	00abf0c0	b,c	pickany	63	63	n	y	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z

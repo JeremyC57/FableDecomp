@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00abef60   RELOCATION_MATCH PASS   CFilenames
+00bdd640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00abef60 RELOCATION_MATCH C3DMeshMaterial::CFilenames::??0CFilenames@C3DMeshMaterial@@QAE@XZ
+  00bdd640 RELOCATION_MATCH CEngineLandscapeMap::??_GCEngineLandscapeMap@@UAEPAXI@Z
+addr       parity           behav  name
+00abf0c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00abf0c0 RELOCATION_MATCH C3DMeshMaterial::CFilenames::??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z
+addr       parity           behav  name
+009cb330   WARN STANDIN_LEAF ??_GCTextEntry@NGameText@@UAEPAXI@Z (catalog NGameText::CTextEntry::`scalar_deleting_destructor'; names another function)
+009cb330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  009cb330 RELOCATION_MATCH NGameText::CTextEntry::??_GCTextEntry@NGameText@@UAEPAXI@Z

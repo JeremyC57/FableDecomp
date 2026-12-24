@@ -1,5 +1,5 @@
-// Leaf: ??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z
-// C3DMeshLODInfo::C3DMeshLODInfo(C3DMeshInfo* meshInfo, unsigned char lod) -- CResource base, this class's vtable, two empty counted pointers, owner and LOD index stored, UsedMeshStats false
+// C3DMeshLODInfo::C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned long lod) -- CResource base, this class's vtable, two empty counted pointers, owner and LOD index stored, UsedMeshStats false
+// Leaf: ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A24430, length 64 bytes.
 // Callees: 0x009FBEC0 CResource::CResource()
 // Local model (the engine header is a flat PDB layout and cannot express the base constructor call); the
@@ -45,10 +45,11 @@ private:
     C3DMeshInfo*                        MeshInfo;        // +0x2c
     unsigned char                       LOD;             // +0x30
     bool                                UsedMeshStats;   // +0x31   sizeof == 0x34
-    C3DMeshLODInfo(C3DMeshInfo* meshInfo, unsigned char lod);
+private:
+    C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned long lod);   // private in both PDBs (AAE)
 };
 FABLE_STATIC_ASSERT(sizeof(C3DMeshLODInfo) == 0x34);
-C3DMeshLODInfo::C3DMeshLODInfo(C3DMeshInfo* meshInfo, unsigned char lod)
-    : MeshInfo(meshInfo), LOD(lod), UsedMeshStats(false)
+C3DMeshLODInfo::C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned long lod)
+    : MeshInfo(const_cast<C3DMeshInfo*>(meshInfo)), LOD(static_cast<unsigned char>(lod)), UsedMeshStats(false)
 {
 }

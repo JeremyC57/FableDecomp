@@ -1,0 +1,10 @@
+# leaf ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	119	-	n	n	??$Read@VC3DBoundingBox@@@CDataInputStream@@QAEXAAVC3DBoundingBox@@@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	??$Read@VC3DBoundingSphere@@@CDataInputStream@@QAEXAAVC3DBoundingSphere@@@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??$Read@VCMatrix3x4@@@CDataInputStream@@QAEXAAVCMatrix3x4@@@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??$Read@M@CDataInputStream@@QAEXAAM@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	??$Read@USObjectBlock@@@CDataInputStream@@QAEXAAUSObjectBlock@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$AllocArray@UCObjectEntry@@@CEngineLandscapeMemoryManager@@QAEPAUCObjectEntry@@JPAX@Z

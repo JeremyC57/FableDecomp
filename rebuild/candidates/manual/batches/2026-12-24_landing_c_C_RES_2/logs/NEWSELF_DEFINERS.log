@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 9893 landed candidate objects
+orphan check: preprocessor cache 10192 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 9893 hits (299 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z: 21 landed objects define or reference it, 21 not cleared
+  ?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z: 1 landed objects define or reference it, 1 not cleared

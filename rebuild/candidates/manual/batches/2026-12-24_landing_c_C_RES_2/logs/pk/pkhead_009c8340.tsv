@@ -1,0 +1,8 @@
+# leaf ?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Touch@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$OwnedIVPointer@VCTextEntry@NGameText@@@@QBEPAVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Reset@?$OwnedIVPointer@VCTextEntry@NGameText@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Adopt@?$OwnedIVPointer@VCTextEntry@NGameText@@@@QAEXPAVCTextEntry@NGameText@@@Z

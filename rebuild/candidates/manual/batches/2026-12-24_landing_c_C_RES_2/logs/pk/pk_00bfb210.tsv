@@ -1,0 +1,10 @@
+# leaf ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@M@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CObjectEntry@NEnginePrimitiveManagerRepeatedZSprites@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$AllocArrayOfObjects@UCObjectEntry@NEnginePrimitiveManagerRepeatedZSprites@@@CEngineLandscapeMemoryManager@@QAEPAUCObjectEntry@NEnginePrimitiveManagerRepeatedZSprites@@JPAVCMovableResource@@@Z

@@ -1,0 +1,8 @@
+??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+??C?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBEPAVCTextEntry@NGameText@@XZ
+??D?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBEAAVCTextEntry@NGameText@@XZ
+?GetCurrentFrame@CResourceList@@QBEKXZ
+?IsNull@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXPAVCTextEntry@NGameText@@@Z

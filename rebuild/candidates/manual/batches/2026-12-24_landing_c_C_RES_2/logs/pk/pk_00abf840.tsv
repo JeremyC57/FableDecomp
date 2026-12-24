@@ -1,0 +1,8 @@
+# leaf ?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetDiffuse@CCountedFilenames@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetBump@CCountedFilenames@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetReflection@CCountedFilenames@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetIllumination@CCountedFilenames@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetName@C3DMeshFileEngineMaterialChunk@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??4?$CIVCountedPointer@UCCountedFilenames@@@@QAEXPAUCCountedFilenames@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@UCCountedFilenames@@@@QBEPAUCCountedFilenames@@XZ

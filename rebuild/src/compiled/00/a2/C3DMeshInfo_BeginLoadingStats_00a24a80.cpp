@@ -12,7 +12,7 @@
 // Loop/order: both LOD walks test an inline IsLODPresent(i) predicate (the landed GetMeshStats 0x00A25530 idiom keeps them
 //   unrotated); `offset = 0` is declared before the size call (retail zeroes edi first); the counted-pointer copy reads
 //   Info before Object.
-// Leaf: BeginLoadingStats
+// Leaf: ?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z
 #include "fable_compiler.h"
 void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
 struct SCountBlock {
@@ -126,7 +126,7 @@ class C3DMeshLODInfo : public CResource { public:                // vtable 0x012
     unsigned char                       LOD;             // +0x30
     bool                                UsedMeshStats;   // +0x31
     virtual void v00();
-    C3DMeshLODInfo(C3DMeshInfo* meshInfo, unsigned char lod) : MeshInfo(meshInfo), LOD(lod), UsedMeshStats(false) {}
+    C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned char lod) : MeshInfo(const_cast<C3DMeshInfo*>(meshInfo)), LOD(lod), UsedMeshStats(false) {}   // as in the sister 0x00A256F0
 };
 struct __declspec(novtable) CCountedBase {
     virtual void v00();

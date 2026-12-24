@@ -12,6 +12,13 @@ class CLocalDetailCacheMap;
 class CEngineCamera;
 class CDataInputStream;
 namespace NEnginePrimitiveManagerRepeatedZSprites { struct CObjectEntry; }
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_LOAD
+// Ego_r.pdb / FableWin.pdb type record: 16 bytes, one entry per object.
+struct NEnginePrimitiveManagerRepeatedZSprites::CObjectEntry {
+    C3DVector WorldPos;
+    float WorldSphereRadius;
+};
+#endif
 enum LOCAL_DETAIL_PRIMITIVE_TYPE;
 class CLocalDetailObjectCollectionType : public CBaseClassNonCopyable {
 public:
@@ -58,6 +65,10 @@ protected:
 class CLocalDetailPrimitiveMeshZSpriteBatch : public CLocalDetailPrimitiveBase {
 public:
     virtual void RenderUpdate(const CEngineCamera&,bool,unsigned long,const CLocalDetailObjectCollectionType*,float);
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_LOAD
+    // Opt-in (row 0x00BFB210): Ego_r.pdb / FableWin.pdb ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z, the override of slot 8.
+    virtual bool Load(CDataInputStream&);
+#endif
 #ifndef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_COBJECT_DTOR_DECL
 private:
 #endif
@@ -82,7 +93,7 @@ private:
     bool HasMeshPrimitiveHandles;
     CEnginePrimitiveHandle ZSpriteHandle;
 };
-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveBase)==0x38);
-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveMeshZSpriteBatch)==0x50);
+FABLE_STATIC_ASSERT_AT(85, sizeof(CLocalDetailPrimitiveBase)==0x38);
+FABLE_STATIC_ASSERT_AT(86, sizeof(CLocalDetailPrimitiveMeshZSpriteBatch)==0x50);
 #endif
 #endif

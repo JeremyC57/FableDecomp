@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	009c8250	split_unknown	->	agree_pdb	1	??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z
+MOVE	009ccdf0	agree_unverified	->	agree_pdb	1	?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z
+MOVE	009d6100	split_fixable	->	agree_pdb	1	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z
+MOVE	00a24430	agree_unverified	->	agree_pdb	1	??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
+MOVE	00abf100	split_fixable	->	agree_pdb	1	?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z
+MOVE	00abf840	agree_unverified	->	agree_pdb	1	?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z
+MOVE	00bd9af0	split_fixable	->	agree_pdb	1	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+MOVE	00bdd2f0	agree_unverified	->	agree_pdb	1	??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z
+MOVE	00bf90a0	agree_unverified	->	agree_pdb	1	??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z
+MOVE	00bfbc80	split_unknown	->	agree_pdb	1	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z
+MOVE	01396314	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -5363,9 +5363,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?g_pEngine@@3PAUCEngineGlobal@@A	01436ea8	00be61b0
 ??0CTimer@@QAE@XZ	00cd4450	00d8fa30
 ?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ	00996390	004fb4f0
-??$AllocArrayOfObjects@UCObject@@@CEngineLandscapeMemoryManager@@QAEPAUCObject@@JPAX@Z	00bfbc80	00bfb210
-?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAX@Z	00bd9af0	00bfb210
-?g_pEngineLandscape@@3PAUSEngineLandscape@@A	01436ea8	00bfb210
 ?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00deb000
 ??0CParentDefClassBase@@QAE@XZ	00430370	004550ac
 ??_7CInventoryDef@@6B@	01233404	004550ac
@@ -10674,7 +10671,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetViewport@CDisplayManagerSetRenderTargetView@@QAEXABVC2DBoxI@@@Z	009bef80	009bf160
 ?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z	009bef80	009bf220
 ??0CCompressorZlib@@QAE@ABV0@@Z	009c7060	009c72b0
-??0CTextEntry@NGameText@@QAE@AAU?$CountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250	009c8340
 ?_Destroy@@YIXPAVCDataBankTextEntry@NGameText@@0ABU_Allocator_tag@@@Z	009cabc0	009c8660
 ?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	0099a5a0	009cbc50
 ?AddSymbolDirty@CSymbolMap@@QAEXABVCCharString@@0J@Z	009e54e0	009cc530
@@ -10823,7 +10819,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ	00abb300	00abc1b0
 ?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z	00abb390	00abc1b0
 ?Insert@?$CArray@VC3DVertexBlend2@@@@QAEXPAVC3DVertexBlend2@@ABV2@ABUSInsertTag@@JJ@Z	00abeb40	00abcc20
-?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	009ccdf0	00abf840
 ?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ	009945e0	00ac0010
 ?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ	00ac0ce0	00ac1020
 ?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z	00ac0d70	00ac1020
@@ -10911,7 +10906,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CreateMap@CEngineLocalDetailGenerator@@QAEXPAVCEngineMap@@@Z	00b59800	00b42d10
 ??0CLocalDetailObjectCollectionType@@QAE@ABV0@@Z	00be26c0	00b59c70
 ?IsEquivalent@CLocalDetailObjectCollectionType@@QBE_NABV1@@Z	00be2680	00b59c70
-??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	00bdd2f0	00b67140
 ?LoadSea@CWaterSeaGenerator_00b6d420@@QAEXPAVCMemoryDataInputStream@@PAUCVertexBufferWin32_00b6d420@@PAJPAUCIndexBuffer_00b6d420@@2@Z	00be91e0	00b6d420
 ?Load@CWaterSeaStaticMapInfoBlock@@QAE_NAAVCMemoryDataInputStream@@J@Z	00b6d6e0	00b6daf0
 ?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAEXXZ	00b836e0	00b81cf0
@@ -25663,7 +25657,6 @@ _wcscpy	00bfed76	00999850
 ??_7CEnginePrimitiveManagerWeaponTrails@@6B@	012a6aec	00bcc5f0
 ??0CEnginePrimitiveGroupManager@N_00bacf70@@QAE@PAUCEngineSceneArray@@@Z	00bacf70	00bce070
 ??_7CEnginePrimitiveManagerFlareSprites@@6B@	012a6c18	00bce070
-??0CEngineTexturePalette@@QAE@PAVCGraphicDataBank@@_NK@Z	00bf90a0	00bdd2f0
 ?PeekRepeatedMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	00a24290	00be27b0
 ?Calc@CCRC@@SIKKPBXK@Z	004014a0	004023f0
 ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z	009c9070	004023f0
@@ -29918,7 +29911,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@@Z	00be5fa0	00bf8030
 ??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	00bf8c80	00bf8030
 ??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z	00be5bb0	00bf8030
-?Alloc@CMovableResourcePool@@QAEPAXIPAVCMovableResource@@@Z	00bd9af0	00bf8030
 ?SetBlockToHighPriority@CEngineStaticMapFileBlockManager@@QAEXJ@Z	00be0420	00bf8030
 ?ProcessBackgroundLoading@CLandscapeBackgroundSubNodeSplitBranch@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@00@Z	00bf8430	00bf8030
 ?ScalarDeletingDestructor@CLandscapeBackgroundLoadTask@@QAEPAXI@Z	00bf8c10	00bf8030
@@ -38772,7 +38764,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?AttackStuff@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbe3c0	00dbde40
 ?BaseReadDone_007a3910@@YIXPAUCActiveFile@@@Z	007a3910	007a3c80
 ?BeginFlush@CBaseInputPin@@UAGJXZ	00ca8e10	00ca5030
-?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z	009d6100	009c8340
 ?BossBlockingPrisonPassage@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0200	00deff60
 ?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z	00a9d270	00ac6290
 ?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z	00a9a900	00aa7440
@@ -39308,7 +39299,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetAnglesFromBodyToPos@CTCLook@@ABEXABVC3DVector@@_NAAM2@Z	00751c70	007530d0
 ?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	006924b0	008424f0
 ?GetAnimationStats@C3DAnimationInfo@@QAE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	00a269c0	00a36df0
-?GetAsyncEntry@CDataBank@NGameText@@QAE?AU?$CountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0	009c8340
 ?GetCategoryIdentifier@CTCInventoryItem@@QBEJXZ	005d91f0	005bf654
 ?GetChecked@PKCAutoFile@@QAEPAXXZ	00c31db0	00c174a0
 ?GetComposedSurface@CEngineSurfaceCompositionManager@@QAE_NAAVCGraphicFrame@@AAVCCompositeSurfaceInfo@@K_N@Z	00b2b9b0	00bebed0
@@ -39703,7 +39693,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?erase_00515c20@CArrayPair@@QAEXPAUPair@@0@Z	00515c20	00656fab
 ?erase_00656202@CArrayPair@@QAEXPAUPair@@0@Z	00656202	00656f6d
 ?find_0079f210@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	0079f210	0079dd80
-?gDataBankReadPriority@@3JA	01396314	009c8340
 ?gWaterRenderer@@3PAUCWaterRendererNative@@A	01436e54	00bfd290
 ?g_ArcCosTable@@3PAMA	013cb530	00b03ca0
 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460
@@ -45010,7 +44999,6 @@ _CODA_EnvironmentRelease@4	00c33990	00c1c230
 ??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ	00b1ffc0	00b1ffc0
 ?resize@CEnginePrimitiveHandleList@@QAEXK@Z	00bbdcb0	00bbdcb0
 ??0CObject@CLocalDetailLayer@@QAE@XZ	00bfbbc0	00bfbbc0
-??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	00bfbc80	00bfbc80
 ?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005bc99c	005bc99c
 ?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z	00778610	00778610
 ?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	00a07900	00a07900
@@ -46858,7 +46846,6 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z	005794c3	005794c3
 ??1CGraphicFrameData@@QAE@XZ	0041bdb0	0041bdb0
 ?UnloadResource@CTextEntry@NGameText@@UAE_NXZ	009c7e00	009c7e00
-??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z	009c8250	009c8250
 ??_GCTextEntry@NGameText@@UAEPAXI@Z	009cb330	009cb330
 ??1CTextEntry@NGameText@@UAE@XZ	009cb350	009cb330
 ?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ	009fd7f0	009fd7f0
@@ -46867,7 +46854,6 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??0CManagedTextureOwner@@QAE@XZ	009ffb50	009ffb50
 ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z	00a010a0	00a010a0
 ?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ	00a23fc0	00a23fc0
-??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z	00a24430	00a24430
 ?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ	00a25470	00a25470
 ??1CAnimationData@C3DAnimationInfo@@UAE@XZ	00a26860	00a26860
 ??_GC3DMeshLODInfo@@UAEPAXI@Z	00a2b690	00a2b690
@@ -46880,7 +46866,6 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCContainmentVolume@@UAEPAXI@Z	00a758e0	00a758e0
 ??_GC3DMesh2@@UAEPAXI@Z	00a8d700	00a8d700
 ??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z	00abf0c0	00abf0c0
-?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	00abf100	00abf100
 ??1CParticleSimulation@@UAE@XZ	00ae0630	00ae0630
 ??1CParticleProgram@@UAE@XZ	00ae3670	00ae3670
 ??_GCParticleSimulation@@UAEPAXI@Z	00ae6070	00ae6070
@@ -47369,3 +47354,11 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?erase@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAEIAB_K@Z	00813640	00813100
 ?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	00813860	00813860
 ?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	008138a0	008138a0
+??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250	009c8250
+?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z	009ccdf0	009ccdf0
+??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z	00a24430	00a24430
+?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z	00abf840	00abf840
+??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z	00bdd2f0	00b67140
+??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z	00bf90a0	00bdd2f0
+?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z	00bfb210	00bfb210
+??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z	00bfbc80	00bfb210

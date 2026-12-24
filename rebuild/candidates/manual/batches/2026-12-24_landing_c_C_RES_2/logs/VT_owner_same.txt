@@ -1,0 +1,1 @@
+00a24a80 (owner) same verdict as its HEAD object

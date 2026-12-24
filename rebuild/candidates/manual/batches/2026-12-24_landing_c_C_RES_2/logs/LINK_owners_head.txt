@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+00a24a80.obj : error LNK2005: "public: __thiscall C3DMeshLODInfo::C3DMeshLODInfo(class C3DMeshInfo *,unsigned char)" (??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z) already defined in 00a24430.obj
+00abf0c0.obj : error LNK2005: "public: void __thiscall C3DMeshMaterial::LoadBinary(class CMemoryDataInputStream *,class CBankFile *)" (?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z) already defined in 00abef60.obj
+00abf100.obj : error LNK2005: "public: void __thiscall C3DMeshMaterial::LoadBinary(class CMemoryDataInputStream *,class CBankFile *)" (?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z) already defined in 00abef60.obj
+009cb330.obj : error LNK2005: "public: __thiscall NGameText::CTextEntry::CTextEntry(class CCountedPointer<class CBankFileAsyncData> const &,struct CDataBankTextEntry *)" (??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z) already defined in 009c8250.obj
+00bdd640.obj : error LNK2005: "public: __thiscall CEngineLandscapeMap::CEngineLandscapeMap(class CEngineMap *,long)" (??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z) already defined in 00bdd2f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_RES_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

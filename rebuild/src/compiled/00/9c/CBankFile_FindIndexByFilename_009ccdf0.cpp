@@ -1,5 +1,5 @@
 // CBankFile::FindIndexByFilename(const CCharString&, long) -- find a normalized basename, optionally restricting its entry type.
-// Leaf: ?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z
+// Leaf: ?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z
 // Plan phase 5 (2026-11-05), CArray wave: the local CArray stand-in replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>). Also: the local CArray's pointer members First/Last are the header CArray's (public STLport vector<T>) begin() / end() (STLport vector start +0 / finish +4).
 // Retail: 0x009CCDF0, 242 bytes. Leaf: FindIndexByFilename
 // CBankFile.h donor arrays/maps are 16 bytes versus retail12. RuntimeData+20,
@@ -42,9 +42,9 @@ class CBankFile { public:
     std::multimap<CCharString,unsigned long> FilenameIndices;
     private: CCharString ConvertPathToFilename(const CCharString&) const; public: //009CBE10
     unsigned long GetDataType(unsigned long i) const { if(PackedDataType.Size) return PackedDataType[i-1];return RuntimeData.begin()[i].DataType; }
-    unsigned long FindIndexByFilename(const CCharString&,long);
+    unsigned long FindIndexByFilename(const CCharString&,long) const;
 };
-unsigned long CBankFile::FindIndexByFilename(const CCharString& path,long type)
+unsigned long CBankFile::FindIndexByFilename(const CCharString& path,long type) const
 {
     CCharString name=reinterpret_cast<const CCharStringLowerView&>(static_cast<const CCharString&>(ConvertPathToFilename(path))).ToLower();
     typedef std::multimap<CCharString,unsigned long>::const_iterator CIndexIterator;

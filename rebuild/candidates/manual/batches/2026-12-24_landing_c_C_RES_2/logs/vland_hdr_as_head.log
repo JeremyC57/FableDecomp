@@ -1,0 +1,91 @@
+addr       parity           behav  name
+009c8250   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+009c8250   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+009c8250   RELOCATION_MATCH PASS   CTextEntry
+00a24430   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a24430   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a24430   WARN SHARED_HEADER_AVAILABLE C3DMeshLODInfo (engine/C3DMeshLODInfo.h)
+00a24430   RELOCATION_MATCH PASS   C3DMeshLODInfo
+00abf100   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00abf100   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00abf100   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00abf100   WARN SHARED_HEADER_AVAILABLE C3DMeshMaterial (engine/C3DMeshMaterial.h)
+00abf100   RELOCATION_MATCH PASS   LoadBinary
+00bd9af0   RELOCATION_MATCH PASS   AllocVirtual
+00bf90a0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00bf90a0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00bf90a0   RELOCATION_MATCH PASS   CEngineTexturePalette
+009cb330   WARN STANDIN_LEAF ??_GCTextEntry@NGameText@@UAEPAXI@Z (catalog NGameText::CTextEntry::`scalar_deleting_destructor'; names another function)
+009cb330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdd640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  009c8250 RELOCATION_MATCH NGameText::CTextEntry::??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z
+  00a24430 RELOCATION_MATCH C3DMeshLODInfo::??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
+  00abf100 RELOCATION_MATCH C3DMeshMaterial::?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z
+  00bd9af0 RELOCATION_MATCH CEngineLandscapeMemoryManager::?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+  00bf90a0 RELOCATION_MATCH CEngineTexturePalette::??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z
+  009cb330 RELOCATION_MATCH NGameText::CTextEntry::??_GCTextEntry@NGameText@@UAEPAXI@Z
+  00bdd640 RELOCATION_MATCH CEngineLandscapeMap::??_GCEngineLandscapeMap@@UAEPAXI@Z
+addr       parity           behav  name
+009c8340   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+009c8340   RELOCATION_MATCH PASS   BeginLoading
+00a24a80   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE C3DMeshLODInfo (engine/C3DMeshLODInfo.h)
+00a24a80   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00a24a80   WARN RELOC_NAME: ?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z -> 009d58d0 labelled 'CBankFileAsync::GetAsyncEntry'
+00a24a80   RELOCATION_MATCH PASS   BeginLoadingStats
+00abf840   WARN SHARED_HEADER_AVAILABLE C3DMeshFileEngineMaterialChunk (engine/C3DMeshFileEngineMaterialChunk.h)
+00abf840   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00abf840   WARN SHARED_HEADER_AVAILABLE C3DMeshMaterial (engine/C3DMeshMaterial.h)
+00abf840   RELOCATION_MATCH PASS   InitialiseFromFileData
+00bdd2f0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00bdd2f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00bdd2f0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdd2f0   RELOCATION_MATCH PASS   CEngineLandscapeMap
+00bfb210   RELOCATION_MATCH PASS   Load
+00abef60   RELOCATION_MATCH PASS   CFilenames
+
+WINS: 6
+  009c8340 RELOCATION_MATCH NGameText::CDataBankTextEntry::?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z
+  00a24a80 RELOCATION_MATCH C3DMeshInfo::?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z
+  00abf840 RELOCATION_MATCH C3DMeshMaterial::?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z
+  00bdd2f0 RELOCATION_MATCH CEngineLandscapeMap::??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z
+  00bfb210 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z
+  00abef60 RELOCATION_MATCH C3DMeshMaterial::CFilenames::??0CFilenames@C3DMeshMaterial@@QAE@XZ
+addr       parity           behav  name
+009ccdf0   WARN SHARED_HEADER_AVAILABLE CPackedUIntArray (engine/CPackedUIntArray.h)
+009ccdf0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009ccdf0   WARN RELOC_NAME: ?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ -> 0099ed10 labelled 'CCharString::GetAsLowerCase'
+009ccdf0   RELOCATION_MATCH PASS   FindIndexByFilename
+00a2b690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b67140   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00b67140   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b67140   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00b67140   RELOCATION_MATCH PASS   CreateMap
+00bf8030   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bf8030   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeBase (engine/CLandscapeBackgroundSubNodeBase.h)
+00bf8030   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeSplitBranch (engine/CLandscapeBackgroundSubNodeSplitBranch.h)
+00bf8030   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00bf8030   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bf8030   WARN RELOC_NAME: ??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z -> 00be5bb0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00bf8030   RELOCATION_MATCH PASS   ProcessBackgroundLoading
+00bfbc80   RELOCATION_MATCH PASS   AllocArrayOfObjects
+00abf0c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  009ccdf0 RELOCATION_MATCH CBankFile::?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z
+  00a2b690 RELOCATION_MATCH C3DMeshLODInfo::??_GC3DMeshLODInfo@@UAEPAXI@Z
+  00b67140 RELOCATION_MATCH CEngineLandscapeRenderer::?CreateMap@CEngineLandscapeRenderer@@QAEXPAVCEngineMap@@J@Z
+  00bf8030 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?ProcessBackgroundLoading@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@00@Z
+  00bfbc80 RELOCATION_MATCH CEngineLandscapeMemoryManager::??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z
+  00abf0c0 RELOCATION_MATCH C3DMeshMaterial::CFilenames::??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z

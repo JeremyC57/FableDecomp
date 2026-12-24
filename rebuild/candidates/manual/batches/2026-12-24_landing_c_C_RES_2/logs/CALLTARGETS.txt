@@ -1,0 +1,11 @@
+stand-in 009c8250 -> 009c7d90 ?Sizeof@CTextEntry@NGameText@@QBEKXZ | home self ?Sizeof@CTextEntry@NGameText@@UBEKXZ
+stand-in 009c8340 -> 009fc380 ?AddResource@CResourceBank@@QAEXAAVCResource@@@Z | home self ?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z
+stand-in 009ccdf0 -> 0099ed10 ?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ | home self ?GetAsLowerCase@CCharString@@QBE?AV1@XZ
+stand-in 00a24a80 -> 009d58d0 ?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEnt | home self ?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsync
+stand-in 00bf8030 -> 00bf8c10 ?ScalarDeletingDestructor@CLandscapeBackgroundLoadTask@@QAEPAXI@Z | home self ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z
+stand-in 00bf8030 -> 00bf8c10 ?ScalarDeletingDestructor@CLandscapeBackgroundLoadTask@@QAEPAXI@Z | home self ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z
+stand-in 00bf8030 -> 00bf8c10 ?ScalarDeletingDestructor@CLandscapeBackgroundLoadTask@@QAEPAXI@Z | home self ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z
+stand-in 00bf8030 -> 00bf8c10 ?ScalarDeletingDestructor@CLandscapeBackgroundLoadTask@@QAEPAXI@Z | home self ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z
+stand-in 00bf8030 -> 00bf8c10 ?ScalarDeletingDestructor@CLandscapeBackgroundLoadTask@@QAEPAXI@Z | home self ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z
+stand-in 00bf90a0 -> 00bf94d0 ?_M_insert_overflow@?$CRetailVector@UCPaletteEntry@CEngineTexturePalet | home self ?_M_insert_overflow@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$
+CALLTARGETS C_RES_2: 192 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
