@@ -239,7 +239,6 @@ A	short	0125589c	??_7CTCQuestCompletionUI@@6B@	28	1	2	2		005e4030,005e41e0
 A	short	01255f9c	??_7CScriptModuleGoToLookInDirection@NCameraModes@@6B@	9	1	2	2		005ed190,005ed3e0
 A	short	012585a0	??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	4	1	2	2		0061a420,0061a500
 A	short	012585b4	??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	88	1	2	2		0061a420,0061a500
-A	short	0125871c	??_7CUIStateDef@NUISystem@@6B@	26	25	2	2		006250b0,00625160
 A	short	01258b74	??_7CTCQuickAccessMenu@@6B@	28	1	2	2		006259e0,00625a20
 A	short	012592d4	??_7CCreatureAction_PlayerInteractionGreet@@6B@	70	1	2	2		0062dad0,0062ef60
 A	short	01259404	??_7CCreatureAction_PlayerInteractionInsult@@6B@	70	1	2	2		0062dbc0,0062efe0
@@ -709,7 +708,7 @@ A	short	01257164	??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6
 A	short	01257178	??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@	4	1	1	1		006197d0
 A	short	01257a9c	??_7CTCInventoryMap@@6BCTCInventoryBase@@@	86	1	1	1		00606d20
 A	short	01257a9c	??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@	86	1	1	1		00606f80
-A	short	0125871c	??_7CUIStateDef@@6B@	26	1	1	1		00630350
+A	short	0125871c	??_7CUIStateDef@@6B@	25	1	1	1		00630350
 A	short	0125a064	??_7CMoveOnCylinder@NCameraModes@@6B@	24	1	1	1		00636e90
 A	long	0125a26c	??_7CIntelligentPointerEmitter@@6B@	1	2	1	1		006dff30
 A	slots+length	0125a2b4	??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@	4	3	1	1		00656795

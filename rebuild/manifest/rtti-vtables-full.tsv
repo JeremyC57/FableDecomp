@@ -21796,7 +21796,6 @@ NUISystem::CUIStateDef	0125871c	21	009b0200	0	.?AVCUIStateDef@NUISystem@@	118
 NUISystem::CUIStateDef	0125871c	22	009aed70	0	.?AVCUIStateDef@NUISystem@@	118
 NUISystem::CUIStateDef	0125871c	23	0042da90	0	.?AVCUIStateDef@NUISystem@@	270
 NUISystem::CUIStateDef	0125871c	24	004303e0	0	.?AVCUIStateDef@NUISystem@@	118
-NUISystem::CUIStateDef	0125871c	25	00720050	0	.?AVCUIStateDef@NUISystem@@	1
 CTCQuickAccessMenu	01258b74	0	00628610	0	.?AVCTCQuickAccessMenu@@	1
 CTCQuickAccessMenu	01258b74	1	00686960	0	.?AVCTCQuickAccessMenu@@	254
 CTCQuickAccessMenu	01258b74	2	006867f0	0	.?AVCTCQuickAccessMenu@@	320

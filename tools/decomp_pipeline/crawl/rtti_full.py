@@ -20,7 +20,7 @@ for name, sva, vsz, rp, rs in secs:
             vt = base + o + 4; k = o + 4; idx = 0
             while k + 4 <= len(blob):
                 fn, = struct.unpack_from("<I", blob, k)
-                if not (tlo <= fn < thi) or R.is_text(fn, starts): break   # a string behind the table is no slot
+                if not (tlo <= fn < thi) or R.ends_table(fn, struct.unpack_from("<I", blob, min(k + 4, n))[0], starts): break   # a string behind the table is no slot
                 rows.append((R.demangle_class(cols[v]), vt, idx, fn, coloff, cols[v])); idx += 1; k += 4
             o = k; continue
         o += 4

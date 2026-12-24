@@ -266,7 +266,6 @@ short	all	0123e28c	??_7CTCObstacle@@6B@	28	28	1,2	-	004d63fb,004d95eb
 short	all	0125be0c	??_7CTCBase@@6B@	28	28	1,2	B	004e160c,00686800,00686830,0070bb80
 short	all	0126b24c	??_7CTCBoastingPosition@@6B@	28	28	1,2	-	00781da0,00781df0
 short	all	012706a4	??_7CTCLifeTimer@@6B@	28	28	2	-	007e5970
-short	all	0125871c	??_7CUIStateDef@@6B@	26	26	1	-	00630350
 short	all	012664a4	??_7CTCSimpleAppearanceMorph@@6B@	30	30	5	-	00727580
 short	all	012a3f4c	??_7CEngineInternalRepeatedStaticMeshNative@@6B@	29	29	4	-	00b9ab30
 short	all	012a524c	??_7CEngineInternalRepeatedZSpriteNative@@6B@	29	29	4	-	00baba70
@@ -338,6 +337,7 @@ short	all	0124376c	??_7CAnimatingObjectDef@@6B@	25	25	1	-	004ea1f0
 short	all	0124390c	??_7CHeroExperienceDef@@6B@	25	25	1	-	004eb9e8
 short	all	01243974	??_7CObjectAugmentationsDef@@6B@	25	25	1	-	004ebba3
 short	all	012439dc	??_7CCardPositionsDef@N004ebdf1@@6B@	25	25	1	-	004ebdf1
+short	all	0125871c	??_7CUIStateDef@@6B@	25	25	1	-	00630350
 short	all	0125b2dc	??_7CThingCreatureDef@@6B@	25	25	1	A	00670f70
 short	all	0125b43c	??_7CCreatureDef@@6B@	25	25	1	-	006765a0,006768f0
 short	all	0127754c	??_7CZTargetNew@NCameraModes@@6B@	25	25	1	-	00873200
@@ -928,7 +928,6 @@ short	all	01249554	??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@	151	151	150
 short	all	012497e4	??_7CFrontEndScreen@NUISystem@@6BCUIInterface@1@@	143	143	1,142	B	0054e3d0,0054e450,0054e560,0054e570
 short	all	0124f2f4	??_7?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@6B@	2	2	1	-	00580371
 short	all	01253f18	??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	2	2	1	-	005cc1e8
-short	all	0125871c	??_7CUIStateDef@NUISystem@@6B@	26	26	25	-	006250b0,00625160
 short	all	0125a2b4	??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@	4	4	3	A	00656795
 short	all	0125a4e4	??_7CStatBase@NPlayerGui@@6B@	2	2	1	A	0064cc11,0065431d
 short	all	0125a600	??_7CDrawProjectileTargetingCentre@NPlayerGui@@6B@	2	2	1	-	0064e1be

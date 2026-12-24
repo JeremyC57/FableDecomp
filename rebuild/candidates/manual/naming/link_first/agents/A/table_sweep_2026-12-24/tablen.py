@@ -25,7 +25,7 @@ def length(a):
     k=0
     while True:
         v=a+4*k; w=rd(v)
-        if w is None or not lo<=w<hi or RTTI_.is_text(w,FNST) or (k and (v in start or v in ref)): return k
+        if w is None or not lo<=w<hi or RTTI_.ends_table(w,rd(v+4) or 0,FNST) or (k and (v in start or v in ref)): return k
         k+=1
 tab=collections.defaultdict(lambda:collections.defaultdict(set)); bad={}
 for f in glob.glob(T+'/out_*.tsv'):

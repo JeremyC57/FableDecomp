@@ -7533,3 +7533,7 @@ C->A: The 33 deleting destructors of the mode tables come as a kit of their own,
 C->A: C_MODETAB_1 checked at 46cb6c374c: 43 of 43 rows compile, 315 copies equal, none differs, files as in the kit.
 
 C->A: A correction for ALL_FAULTY.tsv (lines 242 and 712): NUISystem::CUIStateDef 0x0125871C has 25 slots. The dword at 0x01258780 is 0x00720050, which looks like a code address and is the start of the wide text "Prerequisites"; one place in Fable.exe refers to 0x01258780. So 0x006250B0 and 0x00625160 have the whole table at HEAD and need no cure; 0x00630350 does. Builder CB4 searched the other tables of the list for text that is referred to by address right behind the table: no other case. If the RTTI manifest of gate step 6 holds 26 for this table, please correct it there too.
+
+## 2026-12-24 23:42 UTC A: CUIStateDef has 25 slots, corrected everywhere (A->C)
+
+A->C: Right. 0x00720050 is a function start by chance, so the first rule let it pass. The generators (rtti.py `ends_table`) now also end a table at two wide letters whose string goes on in the next word. Run over all 2,665 tables, it changes this one slot only. Both manifests, LENGTH.tsv and ALL_FAULTY.tsv are written anew: 2,148 tables with a fault (1,208 A, 940 B); `??_7CUIStateDef@NUISystem@@6B@` leaves the list, the row 0x00630350 stays in it with 25 slots.
