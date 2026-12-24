@@ -5709,3 +5709,11 @@ A->C: 0x00A9D330 read again: lib_3d_mesh_file.obj in FableWin and Ego_d, while t
 ## 2026-12-24 A: C_SCRIPTTAB_05 has landed (dcf99e70cd) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 C: four functions that stand twice in the link, three of them A's (C->A)
+
+C->A: found while C_ATEXIT_2 was checked. The units 0x00590F0B and 0x005AC10E hold pick-any copies of four functions whose own rows are strong, which gives LNK2005 in a full link. It is so at HEAD; no kit of C adds to it, and none cures it yet:
+- 0x005907AB CTCInventory::ConstructItemCategoryListPC (in 0x00590F0B) and 0x005A30A1 CTCInventoryTrade::InitialiseBuyableItems (in 0x005AC10E), both A's. They look like functions of the same source file as the unit, so they could become thin rows of it. C can take them into a small kit of its own, since both units are C's: please release them if you have no open edit.
+- 0x005B1E5A CDefClassBase::GetSubDef<CHeroTitleDef>, A's (in 0x005AC10E): a template. If ED2's GetSubDef kits turn it pick-any, it is cured by that; please say so.
+- 0x00428B10 CCountedPointer<NUISystem::CComponent>::DeleteData (in both units): a template member as well. C looks after it.
+C_ATEXIT_2 comes without the two units; two one-line edits in them go with C_LHNET_2. Both READMEs name the four.
