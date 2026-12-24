@@ -1,0 +1,208 @@
+--- a/rebuild/src/compiled/00/8a/CRetailVectorpoly0xc_CRetailVectorpoly0xc_008aca50.cpp
++++ b/rebuild/src/compiled/00/8a/CRetailVectorpoly0xc_CRetailVectorpoly0xc_008aca50.cpp
+@@ -1,4 +1,5 @@
+ // CRetailVector_poly0xc::~CRetailVector_poly0xc() -- destroys the polymorphic 0xc-byte elements through vtable slot 0, frees the buffer
++// Leaf: ?_M_clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008ACA50, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -9,26 +10,13 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0xc - 4];
+-};
+-
+-struct CRetailVector_poly0xc {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0xc();
+-};
+-
+-CRetailVector_poly0xc::~CRetailVector_poly0xc()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00440A70 of the same function)
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CScriptThing.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "stlport/fable_containers.h"
++template void std::vector<CScriptThing, std::allocator<CScriptThing> >::_M_clear();
+--- a/rebuild/src/compiled/00/cd/CRegion_SetMiniMapRegionExitTextOffsetX_00cd2410.cpp
++++ b/rebuild/src/compiled/00/cd/CRegion_SetMiniMapRegionExitTextOffsetX_00cd2410.cpp
+@@ -1,15 +1,10 @@
+-#pragma optimize("s",on)
+-// Leaf: SetMiniMapRegionExitTextOffsetX
+-class CRegion;
+-
+-extern "C" void* __cdecl helper_4292c0(void* arg);
+-
+-class CRegion { public:
+-    void* f0;
+-};
+-
+-CRegion* __fastcall SetMiniMapRegionExitTextOffsetX(CRegion* self)
+-{
+-    self->f0 = helper_4292c0(self->f0);
+-    return self;
+-}
+\ No newline at end of file
++// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00429CEA of the same function)
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++/*?CCharString*/
++template std::_Rb_tree_iterator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Nonconst_traits<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > > & std::_Rb_tree_iterator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Nonconst_traits<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >::operator++();
+--- a/rebuild/src/compiled/00/cd/CIndexBuffer_CIndexBuffer_00cd2d28.cpp
++++ b/rebuild/src/compiled/00/cd/CIndexBuffer_CIndexBuffer_00cd2d28.cpp
+@@ -1,15 +1,12 @@
+ // Zero the first 3 dword members and return `this`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    int f0;
+-    int f1;
+-    int f2;
+-    T* Init(int a0);
+-};
+-#pragma pack(pop)
+-T* T::Init(int a0) {
+-    this->f0 = 0;
+-    this->f1 = 0;
+-    this->f2 = 0;
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??0?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@ABV?$allocator@UCScreenFilterSThingByPass@@@1@@Z
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00414DE0 of the same function)
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CScreenFilterSThingByPass.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template std::vector<CScreenFilterSThingByPass, std::allocator<CScreenFilterSThingByPass> >::vector(std::allocator<CScreenFilterSThingByPass> const&);
+--- a/rebuild/src/compiled/00/6d/CThingAICreature_UpdateAITurning_006d5b50.cpp
++++ b/rebuild/src/compiled/00/6d/CThingAICreature_UpdateAITurning_006d5b50.cpp
+@@ -3,97 +3,5 @@
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +4.
+ // Callees: GetPItem 0xA01B50, 0x661E80 (byte-identical to the landed CText::GetAlignment; here a CThingAICreature flag query), NGraphicAppearance::CTCGraphicAppearance::GetStaticFocalPos 0x4C10E0 / GetFocalPos 0x4C1060(1.0f) (by-value C3DVector; Ego_r.pdb + FableWin.pdb tc_graphic_appearance.obj names),
+-//   CThing::GetPos 0x4C73D0, LowerBound 0x40F020, CTCLook::LookAtPos 0x753E90.
+-#include "fable_compiler.h"
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() {}
+-    C3DVector(const C3DVector& o) { Z = o.Z; Y = o.Y; X = o.X; }
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+-    C3DVector operator+(const C3DVector& o) const { return C3DVector(X + o.X, Y + o.Y, Z + o.Z); }
+-};
+-FABLE_FORCEINLINE float GetLengthSquared(C3DVector v) { return v.Z * v.Z + v.Y * v.Y + v.X * v.X; }
+-class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NGraphicAppearance {
+-struct CTCGraphicAppearance {
+-    C3DVector GetStaticFocalPos() const;                    // 0x004C10E0
+-    C3DVector GetFocalPos(float t) const;                   // 0x004C1060
+-};
+-}
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];                         // +0x20
+-    CInterfaceMap m_tcs;                                    // +0x44
+-    unsigned char _pad54[0x10];
+-    NGraphicAppearance::CTCGraphicAppearance* PGraphicAppearance; // +0x64
+-    unsigned char _pad68[0x91 - 0x68];
+-    unsigned char Dead : 1;                                 // +0x91
+-    const C3DVector& GetPos() const;                   // 0x004C73D0
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        CInterfaceMap* map = &m_tcs;
+-        CInterfaceMap::value_type* it = map->LowerBound(type);
+-        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
+-    }
+-};
+-class CTCLook { public:
+-    void LookAtPos(const C3DVector& position, long speed);  // 0x00753E90
+-};
+-struct CAITurnState {
+-    unsigned long Flags;                                    // +0x00
+-    bool IsFacingPosition() const { return (unsigned char)(Flags >> 1) & 1; }
+-    bool IsFacingThing() const { return (unsigned char)(Flags >> 2) & 1; }
+-    bool IsFacingMovement() const { return (unsigned char)(Flags >> 4) & 1; }
+-    CThing* GetThing() const { return (CThing*)Thing.GetPItem(); }
+-    bool IsThingValid() const { CThing* thing = GetThing(); return thing && !thing->Dead; }
+-    long Speed;                                             // +0x04
+-    unsigned char _pad08[0x34 - 0x08];
+-    C3DVector Position;                                     // +0x34
+-    CBaseIntelligentPointer Thing;                          // +0x40
+-};
+-class CThingCreatureBase : public CThing { public:
+-    bool IsInMelee() const;                                 // 0x00661E80 (Ego_r.pdb)
+-};
+-class CThingAICreature : public CThingCreatureBase { public:
+-    unsigned char _pad94[0x1a0 - 0x94];
+-    CAITurnState* PTurnState;                               // +0x1a0
+-    protected:
+-    void UpdateAITurning(const C3DVector& movement);
+-    public:
+-};
+-
+-void CThingAICreature::UpdateAITurning(const C3DVector& movement)
+-{
+-    C3DVector target;
+-    if (PTurnState->IsFacingPosition()) {
+-        target = PTurnState->Position;
+-    } else if (PTurnState->IsFacingThing() && PTurnState->IsThingValid()) {
+-        if (PTurnState->GetThing()->PGraphicAppearance) {
+-            if (IsInMelee()) {
+-                NGraphicAppearance::CTCGraphicAppearance* app = PTurnState->GetThing()->PGraphicAppearance;
+-                target = app->GetStaticFocalPos();
+-            } else {
+-                NGraphicAppearance::CTCGraphicAppearance* app = PTurnState->GetThing()->PGraphicAppearance;
+-                target = app->GetFocalPos(1.0f);
+-            }
+-        } else {
+-            target = PTurnState->GetThing()->GetPos();
+-        }
+-    } else if (PTurnState->IsFacingMovement() && GetLengthSquared(movement) > 0.0001f) {
+-        target = GetPos() + movement;
+-    } else {
+-        return;
+-    }
+-    CTCLook* look;
+-    if (HasTC(0x43))
+-        look = (CTCLook*)GetTC(0x43);
+-    look->LookAtPos(target, PTurnState->Speed);
+-}
+\ No newline at end of file
++// One unit with 0x006D5D30 (the caller matches only when the compiler sees this body): thin row on its text.
++#include "../src/compiled/00/6d/CThingAICreature_UpdateAI_006d5d30.cpp"

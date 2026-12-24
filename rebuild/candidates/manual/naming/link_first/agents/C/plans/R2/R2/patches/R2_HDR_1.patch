@@ -1,0 +1,1088 @@
+--- a/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
++++ b/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
+@@ -74,7 +74,7 @@
+     static CNavigatorBase* __fastcall Create(CNavigatorManager* manager, CNavigatorExternalInterface* external);   // 0x00A1CBF0
+ };
+ class CNavigatorFlyer { public:
+-    static CNavigatorBase* __fastcall Create(CNavigatorManager* manager, CNavigatorExternalInterface* external);   // 0x00A18F70
++    static CNavigatorFlyer* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& external);   // 0x00A18F70
+ };
+ class CTCBase {
+ public:
+@@ -109,7 +109,7 @@
+         case NAVIGATOR_TYPE_FLYER: {
+             CThingCreatureBase* creature = (CThingCreatureBase*)ParentThing;
+             CNavigatorManager* manager = GetThingManager().NavigatorManager;
+-            PossibleNavigators.push_back(CNavigatorFlyer::Create(manager, &CGroundNavigatorExternalInterface(*creature)));
++            PossibleNavigators.push_back((CNavigatorBase*)CNavigatorFlyer::Create(*manager, CGroundNavigatorExternalInterface(*creature)));
+             break;
+         }
+         }
+--- a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cdd50.cpp
++++ b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cdd50.cpp
+@@ -49,7 +49,9 @@
+         return false;
+     }
+ };
+-struct CNavigatorObstacles;
++class CSteeringAgent;
++namespace std { template <class T> class allocator; template <class T, class A> class vector; template <class T, class A> class list; }
++typedef std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> > CNavigatorObstacles;   // the navigation's agent vector
+ struct CTCCreatureNavigation_Retail {              // component kind 7
+     unsigned char _pad[0x40];
+     unsigned char m_obstacles[4];                  // +0x40 the obstacle record
+@@ -68,7 +70,8 @@
+     bool operator==(const _List_iterator& o) const { return _M_node == o._M_node; }
+     bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
+ };
+-struct CObstaclesList {                            // STLport list<CNavigatorObstacles*>: the sentinel node pointer
++namespace std {
++template <> class list<vector<const CSteeringAgent*, allocator<const CSteeringAgent*> >*, allocator<vector<const CSteeringAgent*, allocator<const CSteeringAgent*> >*> > { public:   // the sentinel node pointer
+     _List_node* _M_node;
+     _List_iterator begin() { return _List_iterator(_M_node->_M_next); }
+     _List_iterator end() { return _List_iterator(_M_node); }
+@@ -82,7 +85,7 @@
+         return _List_iterator(after);
+     }
+ };
+-extern CObstaclesList g_registeredObstacles;       // 0x013D2834 (the obstacle records of every live ground navigator)
++}
+ FABLE_FORCEINLINE _List_iterator Find(_List_iterator first, _List_iterator last, CNavigatorObstacles* const& value)   // std::find over the list
+ {
+     while (first != last && *first != value)
+@@ -92,6 +95,8 @@
+ class CNavigatorExternalInterface { public:               // vtable 0x01241D74
+     virtual void v00();
+     virtual ~CNavigatorExternalInterface() {}
++protected:
++    static std::list<std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> >*, std::allocator<std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> >*> > AgentLists;   // 0x013D2834 (the agent vectors of every live ground navigator)
+ };
+ class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { public:   // vtable 0x0125EC9C
+     CThingCreatureBase* Creature;                  // +0x04
+@@ -112,14 +117,14 @@
+ {
+     CNavigatorObstacles* obstacles = GetPNavigatorObstacles();
+     if (obstacles) {
+-        _List_iterator it = Find(g_registeredObstacles.begin(), g_registeredObstacles.end(), obstacles);
++        _List_iterator it = Find(AgentLists.begin(), AgentLists.end(), obstacles);
+         _List_iterator next = it;
+         ++next;
+         for (;;) {
+-            _List_iterator found = Find(next, g_registeredObstacles.end(), obstacles);
+-            if (found == g_registeredObstacles.end())
++            _List_iterator found = Find(next, AgentLists.end(), obstacles);
++            if (found == AgentLists.end())
+                 break;
+-            g_registeredObstacles.erase(found);
++            AgentLists.erase(found);
+         }
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006ce670.cpp
++++ b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006ce670.cpp
+@@ -62,13 +62,17 @@
+     _List_node*          _M_prev;
+     CSteeringAgentVector* _M_data;
+ };
+-struct CAgentLists_Retail {                        // STLport list<vector<const CSteeringAgent*>*>: the sentinel node pointer
++namespace std {
++template <class T, class A> class list;
++template <> class list<vector<const CSteeringAgent*, allocator<const CSteeringAgent*> >*, allocator<vector<const CSteeringAgent*, allocator<const CSteeringAgent*> >*> > { public:   // the sentinel node pointer
+     _List_node* _M_node;
+ };
++}
+ class CNavigatorExternalInterface { public:               // vtable 0x01241D74
+     virtual void v00();
+     virtual ~CNavigatorExternalInterface() {}
+-    static CAgentLists_Retail AgentLists;          // 0x013D2834 (the agent vectors of every live ground navigator)
++protected:
++    static std::list<std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> >*, std::allocator<std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> >*> > AgentLists;   // 0x013D2834 (the agent vectors of every live ground navigator)
+ };
+ class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { public:   // vtable 0x0125EC9C
+     CThingCreatureBase* Creature;                  // +0x04
+--- a/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp
++++ b/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp
+@@ -121,7 +121,9 @@
+ class CNavigatorExternalInterface {
+ public:
+     virtual ~CNavigatorExternalInterface();
++protected:
+     static std::list<std::vector<const CSteeringAgent*>*> AgentLists;     // 0x013D2834
++public:
+     static void __fastcall RemoveAgentFromLists(const CSteeringAgent* agent);
+     static void __fastcall RemoveAgentListFromLists(std::vector<const CSteeringAgent*>* agentList);
+ };
+--- a/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp
++++ b/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp
+@@ -1,50 +1,42 @@
+ #include "rebuild_abi.h"
+-// Leaf: ?dtor_00a47ef0@@YIXPAUTreeList@@@Z
+-// Name: dtor_00a47ef0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::~_List_base; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z was a shared catalog label, also
+-//   defined at 0x00436900, 0x0044B970, 0x0048CA00, 0x0048CA60, 0x004C3550, 0x004CC220 and 34 more. Callers resolve through the alias table: they keep their spelling (?Invoke_00a47ef0@AutoTinyThunkTarget@@QAEXXZ), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
++// Leaf: ??1?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ
++// Name: destructor of the STLport list of CNavigatorExternalInterface::AgentLists: its only caller is the exit function 0x0122AAA0 of that object
++//   (0x013D2834, initializer 0x01224320); both PDBs give the object's type.
++// The walk deletes every node from head->next to the head, closes the head on itself and frees the head node.
+ class TreeNode
+ { public:
+     TreeNode* next;   // +0x0
+     TreeNode* prev;   // +0x4
+ };
+ 
+-struct TreeList
+-{
++class CSteeringAgent;
++namespace std {
++template <class T> class allocator;
++template <class T, class A> class vector;
++template <class T, class A> class list;
++template <> class list<vector<const CSteeringAgent*, allocator<const CSteeringAgent*> >*, allocator<vector<const CSteeringAgent*, allocator<const CSteeringAgent*> >*> > { public:
+     TreeNode* head;   // +0x0
++    ~list();
+ };
++}
+ 
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ 
+-void FABLE_FASTCALL dtor_00a47ef0(TreeList* thisptr)
++std::list<std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> >*, std::allocator<std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> >*> >::~list()
+ {
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
++    TreeNode* head = this->head;   // mov eax,[edi]
+     TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
++    while (cur != this->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+     {
+         TreeNode* n = cur;            // mov eax,esi
+         cur = cur->next;              // mov esi,[esi]
+         free(n);    // push eax / call
+     }
+ 
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
++    this->head->next = this->head;   // mov eax,[edi] / mov [eax],eax
++    this->head->prev = this->head;   // mov eax,[edi] / mov [eax+4],eax
+ 
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
++    TreeNode* h = this->head;      // mov edi,[edi]
+     if (h != 0)                       // test edi,edi / je
+     {
+         free(h);    // push edi / call
+--- a/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
+@@ -10,21 +10,10 @@
+ // Name: Ego_r.pdb 0x0101AED0 `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'` (and the atexit destructor
+ // 0x0101E7F0); the list's users 0x006CE670 / 0x00A47D80 push and erase CTCCreatureNavigation::Agents pointers.
+ // Leaf: _$E1
+-extern "C" void* __cdecl malloc(unsigned int size);
+-class CSteeringAgent;
+-namespace std { template <class T> class allocator; template <class T, class A> class vector; }
+-typedef std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> > CSteeringAgentVector;
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
++#include "engine/CNavigatorExternalInterface.h"
+ 
+-struct CAgentLists_Retail {                        // STLport list<vector<const CSteeringAgent*>*>: the sentinel node pointer
+-    struct node { node* next; node* prev; CSteeringAgentVector* value; };
+-    node* head;
+-    CAgentLists_Retail() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
+-    ~CAgentLists_Retail();
+-};
++// 0x00A47EF0 is the destructor of the list, declared here, not made a second time.
++namespace std { template <> list<vector<const CSteeringAgent*>*, allocator<vector<const CSteeringAgent*>*> >::~list(); }
+ 
+-class CNavigatorExternalInterface {
+-public:
+-    static CAgentLists_Retail AgentLists;          // 0x013D2834
+-};
+-
+-CAgentLists_Retail CNavigatorExternalInterface::AgentLists;
++std::list<std::vector<const CSteeringAgent*>*> CNavigatorExternalInterface::AgentLists;     // 0x013D2834
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
+@@ -1,10 +1,4 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122aaa0@@YIXXZ
+-{
+-    void Invoke_00a47ef0();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013d2834;
+-void __fastcall GlobalMethodTailThunk_0122aaa0()
+-{
+-    g_AutoTinyThunkObject_013d2834.Invoke_00a47ef0();
+-}
+\ No newline at end of file
++// Leaf: _$E2
++// Unit (2026-12-24): the class's own unit, whose constructor 0x01224320 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#pragma optimize("t", on)
++#include "../src/compiled/01/22/staticinit_glist013d2834_01224320.cpp"
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearStaticParticleSims_00b81450.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearStaticParticleSims_00b81450.cpp
+@@ -50,7 +50,9 @@
+ 
+ class CEngineClothSimulationMeshBase {
+ public:
++protected:
+     static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
++public:
+     static void __fastcall ClearStaticParticleSims();
+ };
+ 
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp
+@@ -11,7 +11,7 @@
+ // esi for the push_back argument); STLport push_back inlined: `finish != end_of_storage` -> placement copy (null-checked `new (finish)`,
+ // the counted-pointer copy constructor bumps the count under a null test of the copied block) and `++finish` re-read from the global;
+ // else _M_insert_overflow with the empty __false_type tag homed in the frame word's high byte (`lea edx,[esp+17h]`), n = 1, atEnd = true.
+-inline void* operator new(unsigned int, void* where) { return where; }
++#include <new>
+ 
+ #include "engine/CCountedPointer.h"
+ 
+@@ -26,35 +26,21 @@
+     CCountedPointer<CParticleSimulationRenderData> RenderData;   // +0x04
+ };
+ 
+-struct __false_type { __false_type() {} };
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_DEALLOCATEMEMORY_DECL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "engine/CArray.h"
++// its home is 0x00B83970; declared only, so that this unit emits no copy of its own
++template <> void std::vector<CCountedPointer<CParticleSimulation>, std::allocator<CCountedPointer<CParticleSimulation> > >::_M_insert_overflow(CCountedPointer<CParticleSimulation>*, const CCountedPointer<CParticleSimulation>&, const std::__false_type&, unsigned int, bool);
+ 
+-template <class T>
+-struct CRetailVector {                       // STLport vector: start, finish, end of storage
+-    T* m_start;
+-    T* m_finish;
+-    T* m_endOfStorage;
+-    T* begin() const { return m_start; }
+-    unsigned long size() const { return m_finish - m_start; }
+-    T& operator[](unsigned long n) { return *(begin() + n); }
+-    void InsertOverflow(T* position, const T& x, const __false_type& tag, unsigned long count, bool atEnd);   // 0x00B83970
+-    void clear();                            // 0x00B83D30
+-    void push_back(const T& x)
+-    {
+-        if (m_finish != m_endOfStorage) {
+-            new (m_finish) T(x);
+-            ++m_finish;
+-        } else {
+-            InsertOverflow(m_finish, x, __false_type(), 1, true);
+-        }
+-    }
+-};
+-
+-extern CRetailVector<CCountedPointer<CParticleSimulation> > g_PendingReleaseParticleSims;   // 0x014378B8
+-
+-struct CEngineClothSimulationMeshBase {
++class CEngineClothSimulationMeshBase {
++protected:
++    static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
++public:
+     void*         __vftable;                 // +0x00
+     unsigned char _pad04[0x08];
+-    CRetailVector<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0c
++    CArray<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0c
+     void ClearParticleSims();
+ };
+ 
+@@ -63,7 +49,7 @@
+     for (unsigned long i = 0; i < ParticleSims.size(); ++i) {
+         CCountedPointer<CParticleSimulation>& sim = ParticleSims[i];
+         if (sim.Data && sim->RenderData.Data && sim->RenderData->IsBusy())
+-            g_PendingReleaseParticleSims.push_back(sim);
++            StaticParticleSims.push_back(sim);
+     }
+-    ParticleSims.clear();
++    ParticleSims.DeallocateMemory();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/01/22/global_E2_0122ad80.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_0122ad80.cpp
+@@ -56,7 +56,7 @@
+ #include "engine/CCountedPointer.h"
+ template <class T> class CArray : public std::vector<T> { };   // retail CArray<T>: the 12-byte STLport vector
+ class CEngineClothSimulationMeshBase {
+-public:
++protected:
+     static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
+ };
+ CArray<CCountedPointer<CParticleSimulation> > CEngineClothSimulationMeshBase::StaticParticleSims;
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3aae0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3aae0.cpp
+@@ -7,23 +7,16 @@
+ // Shape: the member CEnginePrimitiveHandle (vptr + a primitive pointer zeroed by its inline
+ // constructor) sits at +0x4; the member's address is formed into edi before this class's vtable
+ // store, the handle's base call, vtable and null store follow in init order.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
++// Unit (2026-12-24): the class comes from the shared header; the object also emits the destructor 0x00B3AB10, whose row includes this file.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FORCEINLINE_RELEASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#include "engine/CEnginePrimitiveHandle.h"
+-
+-class CEngineInternalAttachedPrimitiveInfo : public CBaseClass { public:                // own vtable 0x012A1AB8, one slot
+-    CEnginePrimitiveHandle Handle;              // +0x04
+-    CEngineInternalAttachedPrimitiveInfo();
+-    virtual ~CEngineInternalAttachedPrimitiveInfo();   // 0x00B3AB10
+-};
+-
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
++#include "engine/CEngineInternalAttachedPrimitiveInfo.h"
+ CEngineInternalAttachedPrimitiveInfo::CEngineInternalAttachedPrimitiveInfo()
+-    : CBaseClass(), Handle()
+ {
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3ab10.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3ab10.cpp
+@@ -9,9 +9,6 @@
+ // Callees: CBaseClass::~CBaseClass @ 0x0099A2E0 (the handle's root, then this class's root as the tail jump); virtual calls on the
+ //   primitive: slot 3 (+0x0C, NotifyReleased, with the handle) when the handle holds its last reference, slot 1 (+0x04, Delete)
+ //   on its last release. Vtable stored: 0x0122F598 (.?AVCEnginePrimitiveHandle@@).
+-// Layout (Ego_r.pdb, 12 bytes): CBaseClass vptr +0x00, PrimitiveHandle (CEnginePrimitiveHandle: vptr + CIVCountedPointer
+-//   <CEnginePersistentPrimitiveBase> Data) +0x04. CEnginePersistentPrimitiveBase : CIVCountedPointeeBase (IVRefCount +0x04;
+-//   engine/CIVCountedPointeeBase.h retail opt-in).
+ // Shape: no vtable store of the class itself = a compiler-generated destructor (VC7.1 drops the dead vptr reset; a user
+ //   `~T() {}` adds the store). The handle's virtual destructor is the FableWin-named inline Clear() (null-safe GetRefCount()
+ //   == 1 test, NotifyReleased(*this), Data.Reset(0) = Release + the second unconditional zero store) followed by the
+@@ -19,60 +16,5 @@
+ //   The implicit ??1 is emitted the way retail's TU emits it: the PDB default constructor defined here emits the vtable,
+ //   its ??_G and the out-of-line implicit destructor (chunk 664 lesson); retail's own constructor is inline at its use site.
+ //   Slot 3's name (NotifyReleased) is the landed spelling, not PDB-attested (descriptive; see NOTES.md).
+-#include "fable_compiler.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0)
+-
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CIVCountedPointeeBase.h"              // retail opt-in: vptr, slot 1 Delete() const, IVRefCount +0x04
+-class CEnginePrimitiveHandle;
+-class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase {
+-    friend class CEnginePrimitiveHandle;
+-protected:
+-    virtual void CUnprovenSlot2_012a3d60() = 0;             // slot 2: _purecall in the vtable 0x012A3D60 (no PDB name found)
+-    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3 (+0x0C)
+-    virtual bool WasRendered() const;                       // slot 4
+-};
+-template <class T> class CIVCountedPointer { public:
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-    unsigned long GetRefCount() const { return Object ? Object->IVRefCount : 0; }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        CIVCountedPointeeBase* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE void Reset(T* object)
+-    {
+-        Release();
+-        Object = object;
+-        if (object)
+-            ++object->IVRefCount;
+-    }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
+-};
+-class CEnginePrimitiveHandle : public CBaseClass { public:  // vtable 0x0122F598, 8 bytes
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data; // +0x04
+-    CEnginePrimitiveHandle() { }
+-    unsigned long GetReferenceCount() const { return Data.GetRefCount(); }
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (GetReferenceCount() == 1)
+-            Data->NotifyReleased(*this);
+-        Data.Reset(0);
+-    }
+-    FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandle() { Clear(); }
+-};
+-
+-class CEngineInternalAttachedPrimitiveInfo : public CBaseClass { public:   // vtable 0x012A1AB8, 12 bytes
+-    CEngineInternalAttachedPrimitiveInfo();
+-    CEnginePrimitiveHandle PrimitiveHandle;                 // +0x04
+-};
+-
+-CEngineInternalAttachedPrimitiveInfo::CEngineInternalAttachedPrimitiveInfo()
+-{
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00B3AAE0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3aae0.cpp"
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSubPrimitive_00bad2e0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSubPrimitive_00bad2e0.cpp
+@@ -11,6 +11,9 @@
+ //   +0x28cc (0), +0x2944 (0) through the landed Diffuse-only `SetState(state, value, core)` (core last).
+ // Sprite: CEngineInternalPrimitiveSprite (landed 0x00BAD670 model) keeps ZBuffer as bit 6 of the +0x84 bitfield byte.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CRENDERSTATEMANAGER
++#define FABLE_RETAIL_CRENDERSTATEMANAGER_UVMODE_FRIENDS
++#include "engine/CRenderStateManager.h"
+ // NF52 (round 7): the made-up global g_ShaderRenderManager (0x013BC470, a CShaderLayoutState stand-in) and the made-up CShaderLayoutSaver are
+ //   the private static ?SingletonInstance@CShaderRenderManager@@0V1@A and Ego_r/FableWin CScopedVertexShaderConstantLayout (shared
+ //   engine/CScopedVertexShaderConstantLayout.h: Get().PeekVertexShaderConstantLayout() / SetVertexShaderConstantLayout 0x0098B5E0, as the
+@@ -84,7 +87,6 @@
+         g_pRenderManagerCore->ChangeState(*this, value);
+ }
+ 
+-extern unsigned long g_renderStateDefault_01396dd0;    // 0x01396DD0
+ 
+ static FABLE_FORCEINLINE void SetState(CTrackedRenderState& state, unsigned long value, CRenderManagerCoreView* core)
+ {
+@@ -192,8 +194,8 @@
+         static_cast<CEnginePrimitiveManagerParticleSpriteGroup*>(g_pPrimitiveManagers->Managers[27]);
+     CRenderStateCaptureBlock capture;
+     CScopedVertexShaderConstantLayout layout(5);
+-    SetState(g_pRenderManagerCore->m_state2ee4, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
+-    SetState(g_pRenderManagerCore->m_state2f84, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
++    SetState(g_pRenderManagerCore->m_state2ee4, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
++    SetState(g_pRenderManagerCore->m_state2f84, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
+     SetStateV(static_cast<CEngineInternalPrimitiveSprite*>(subPrimitive.Parent)->ZBuffer,
+               g_pRenderManagerCore->m_state2868, g_pRenderManagerCore);
+     SetStateConst(g_pRenderManagerCore->m_state2854, 0, g_pRenderManagerCore);
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderSubPrimitive_00bcb800.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderSubPrimitive_00bcb800.cpp
+@@ -12,6 +12,9 @@
+ //   counted CGraphicFrame and its frame-data release as the landed CGraphicFrame::operator= 0x0041C0E0; the D3D9 device's
+ //   SetTexture (slot 65) through the core's stage-0 texture cache (+0x3D00, device +0x3CF0, active texture count +0x3CB8).
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CRENDERSTATEMANAGER
++#define FABLE_RETAIL_CRENDERSTATEMANAGER_UVMODE_FRIENDS
++#include "engine/CRenderStateManager.h"
+ // NF52 (round 7): the made-up global g_ShaderRenderManager (0x013BC470, a CShaderEnableState stand-in) and the made-up CShaderEnableSaver are
+ //   the private static ?SingletonInstance@CShaderRenderManager@@0V1@A and Ego_r/FableWin CScopedShadersEnable (shared
+ //   engine/CScopedShadersEnable.h, FABLE_RETAIL_CSCOPEDSHADERSENABLE_FORCEINLINE: Get().SetVertexShadersEnable / SetPixelShadersEnable
+@@ -105,7 +108,6 @@
+ }
+ 
+ extern unsigned long g_renderStateDefault_01396fb8;    // 0x01396FB8
+-extern unsigned long g_renderStateDefault_01396dd0;    // 0x01396DD0
+ 
+ static FABLE_FORCEINLINE void SetState(unsigned long value, CTrackedRenderState& state, CRenderManagerCoreView* core)
+ {
+@@ -252,8 +254,8 @@
+         core->SetTexture(0, texture ? texture->m_pD3DTexture : 0);
+         if (core->m_activeTextureCount < 1)
+             core->m_activeTextureCount = 1;
+-        SetStateConst(g_pRenderManagerCore->m_state2ee4, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
+-        SetStateConst(g_pRenderManagerCore->m_state2f84, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
++        SetStateConst(g_pRenderManagerCore->m_state2ee4, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
++        SetStateConst(g_pRenderManagerCore->m_state2f84, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
+         NEngineInternal::GPShaderRenderManager->ResetWorldTransform();
+         SetStateConst(g_pRenderManagerCore->m_state2944, 0, g_pRenderManagerCore);
+         RenderSpriteTrail(*trail, true);
+--- a/rebuild/src/compiled/00/9a/NBankFileManagerCRetailBank_CRetailBank_009ac4d0.cpp
++++ b/rebuild/src/compiled/00/9a/NBankFileManagerCRetailBank_CRetailBank_009ac4d0.cpp
+@@ -1,88 +1,19 @@
+ // NBankFileManager::CRetailBank::CRetailBank() -- an unopened retail bank: no disk or threaded file, DMA off, an empty contained-bank map and an empty file path
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009AC4D0, 84 bytes, plain `ret`.
+ // Leaf: ??0CRetailBank
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Callees: the root base constructor @ 0x0099A2F0 (stores the CBaseClassNonCopyable vtable 0x0129A7C4; declared ??0CBase@@QAE@XZ as
+ //          the landed rows do), malloc @ 0x00BFEA0E (the 0x28-byte map header node), CCharString::CCharString() @ 0x0099E4B0.
+ //          Vtable 0x0129B010 (NBankFileManager::CRetailBank; its deleting dtor 0x009AC7A0 is landed).
+-// Layout: Ego_r.pdb CRetailBank: DiskFile (CCountedPointer<CDiskFileWin32>) +0x04, ThreadedFile (CCountedPointer<CThreadedFile>) +0x0c,
+-//         UseDMA +0x14, ContainedBanks (map<CCharString, CContainedBank>) +0x18, FilePath +0x24 -- the retail map is the 12-byte
+-//         STLport tree {header, node count, empty compare}, so FilePath follows at +0x24 (rebuild/include/fable_retail_banks.h).
+ // Shape: the counted pointers' inline default ctors (Data, Info = 0) and the flag through one zero register (ebx); the STLport
+ //        _Rb_tree_base ctor (header zeroed by the alloc proxy, then allocate(1): a 0x28-byte node, 0x10 links + the 24-byte
+ //        pair) runs before the derived _Rb_tree's node count (a flat ctor stores the count before the malloc), then
+ //        _M_empty_initialize (red colour byte, null root, leftmost = rightmost = header,
+ //        each through a re-read of the header pointer).
+-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+-class CBaseClassNonCopyable {                        // root base
+-protected:
+-    virtual ~CBaseClassNonCopyable();                // ??1CBaseClassNonCopyable@@MAE@XZ (protected virtual)
+-    CBaseClassNonCopyable();                         // 0x0099A2F0 ??0CBaseClassNonCopyable@@IAE@XZ (protected)
+-};
+-class CCharString {
+-public:
+-    void* m_pStringData;
+-    CCharString();                                   // 0x0099E4B0
+-};
+-#include "engine/CCountedPointer.h"
+-class CDiskFileWin32;
+-class CThreadedFile;
++// Unit (2026-12-24): the class comes from the shared header; this object also emits the destructor 0x009AC7C0, whose row includes this file.
++#include "engine/NBankFileManager_CRetailBank.h"
+ namespace NBankFileManager {
+-class CContainedBank { public:
+-    unsigned long DataVersion;                       // +0x00
+-    unsigned long EntryCount;                        // +0x04
+-    unsigned long InfoOffset;                        // +0x08
+-    unsigned long InfoSize;                          // +0x0c
+-    unsigned long Alignment;                         // +0x10
+-};
+-}
+-namespace std {
+-template <class K, class V> struct pair { K first; V second; };
+-template <class T> struct less { };
+-template <class V> struct _Rb_tree_node {
+-    bool              _M_color;                      // +0x00 (red = false)
+-    _Rb_tree_node*    _M_parent;                     // +0x04
+-    _Rb_tree_node*    _M_left;                       // +0x08
+-    _Rb_tree_node*    _M_right;                      // +0x0c
+-    V                 _M_value_field;                // +0x10
+-};
+-template <class V> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<V> _Node;
+-    _Node* _M_header;                                // +0x00 (alloc proxy data)
+-    static _Node* allocate(unsigned int n) { return (_Node*)malloc(n * sizeof(_Node)); }
+-    _Rb_tree_base() : _M_header(0) { _M_header = allocate(1); }
+-};
+-template <class K, class V, class C> struct _Rb_tree : _Rb_tree_base<V> {
+-    unsigned int _M_node_count;                      // +0x04
+-    C            _M_key_compare;                     // +0x08
+-    _Rb_tree() : _M_node_count(0) { _M_empty_initialize(); }
+-    private:
+-    void _M_empty_initialize()
+-    {
+-        this->_M_header->_M_color = false;
+-        this->_M_header->_M_parent = 0;
+-        this->_M_header->_M_left = this->_M_header;
+-        this->_M_header->_M_right = this->_M_header;
+-    }
+-    public:
+-};
+-template <class K, class T, class C = less<K> > struct map {
+-    _Rb_tree<K, pair<K, T>, C> _M_t;
+-};
+-}
+-namespace NBankFileManager {
+-class CRetailBank : public CBaseClassNonCopyable {                   // vtable 0x0129B010
+-public:
+-    CCountedPointer<CDiskFileWin32>                       DiskFile;        // +0x04
+-    CCountedPointer<CThreadedFile>                        ThreadedFile;    // +0x0c
+-    bool                                                  UseDMA;          // +0x14
+-    std::map<CCharString, NBankFileManager::CContainedBank> ContainedBanks;  // +0x18
+-    CCharString                                           FilePath;        // +0x24
+-    CRetailBank();
+-    virtual ~CRetailBank();
+-};
+ CRetailBank::CRetailBank()
+     : UseDMA(false)
+ {
+ }
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/9a/NBankFileManagerCRetailBank_CRetailBank_009ac7c0.cpp
++++ b/rebuild/src/compiled/00/9a/NBankFileManagerCRetailBank_CRetailBank_009ac7c0.cpp
+@@ -8,137 +8,11 @@
+ //   NBankFileManager::CContainedBank>, ...>::_M_erase @ 0x009AA780 (its erase frees 0x28-byte nodes destroying a CCharString
+ //   at value +0: the 0x18-byte pair of this map; landed under CUnproven placeholders -> NAME_FIXES.tsv), free @ 0x00BFEA14 (the
+ //   tree header node), operator delete @ 0x00BFE9BC (each count block), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300.
+-// Layout (Ego_r.pdb CRetailBank re-laid at STLport sizes, as the landed ctor 0x009AC4D0): CBaseClassNonCopyable vptr +0x00,
+-//   DiskFile CCountedPointer<CDiskFileWin32> +0x04, ThreadedFile CCountedPointer<CThreadedFile> +0x0C, UseDMA +0x14,
+-//   ContainedBanks map<CCharString, CContainedBank> +0x18 (12 bytes), FilePath CCharString +0x24.
+ // Shape: no vtable store = a compiler-generated destructor; members in reverse order. The real STLport 4.6 tree text
+ //   (`~_Rb_tree() { clear(); }`, `~_Rb_tree_base()` deallocating the header) gives the shared-zero (`xor ebx,ebx`) clear and the
+ //   null-tested free; the two counted pointers are engine/CCountedPointer.h. The implicit ??1 is emitted the way retail's TU emits
+ //   it: the real out-of-line constructor (retail 0x009AC4D0, PDB ??0CRetailBank@NBankFileManager@@QAE@XZ) is defined here
+ //   (its map construction is not modelled; only the destructor is graded). rebuild/include/fable_retail_banks.h is a flat,
+ //   non-polymorphic layout: local model (header debt).
+-extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14 (allocator::deallocate)
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                                // +0x00
+-    _Base_ptr   _M_parent;                               // +0x04
+-    _Base_ptr   _M_left;                                 // +0x08
+-    _Base_ptr   _M_right;                                // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                               // +0x10
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;   // +0x00
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-protected:
+-    typedef _Rb_tree_node<_Value> _Node;
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-protected:
+-    size_type _M_node_count;                             // +0x04
+-    _Compare  _M_key_compare;                            // +0x08
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-private:
+-    void _M_erase(_Link_type __x);                       // out of line: 0x009AA780 for this map
+-public:
+-    ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;                                      // +0x00 (12 bytes)
+-};
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+-class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;                                      // +0x00 (12 bytes)
+-};
+-} // namespace std
+-
+-#include "engine/CBaseClassNonCopyable.h"           // ~CBaseClassNonCopyable 0x0099A300 (protected virtual)
+-#include "engine/CCountedPointer.h"                    // retail model (8 bytes: Data, Info)
+-
+-class CCharStringData;
+-class CCharString {
+-public:
+-    CCharString();                                      // 0x0099E4B0
+-    ~CCharString();                                     // 0x0099EAE0
+-    CCharStringData* PStringData;
+-};
+-class CDiskFileWin32;
+-class CThreadedFile;
+-
+-namespace NBankFileManager {
+-class CContainedBank {
+-public:
+-    unsigned long DataVersion;                          // +0x00
+-    unsigned long EntryCount;                           // +0x04
+-    unsigned long InfoOffset;                           // +0x08
+-    unsigned long InfoSize;                             // +0x0C
+-    unsigned long Alignment;                            // +0x10
+-};
+-class CRetailBank : public CBaseClassNonCopyable {      // vtable 0x0129B010
+-public:
+-    CRetailBank();
+-    CCountedPointer<CDiskFileWin32>                 DiskFile;           // +0x04
+-    CCountedPointer<CThreadedFile>                  ThreadedFile;       // +0x0C
+-    bool                                            UseDMA;             // +0x14
+-    std::map<CCharString, CContainedBank>           ContainedBanks;     // +0x18
+-    CCharString                                     FilePath;           // +0x24
+-};
+-
+-CRetailBank::CRetailBank()
+-    : UseDMA(false)
+-{
+-}
+-} // namespace NBankFileManager
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x009AC4D0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/9a/NBankFileManagerCRetailBank_CRetailBank_009ac4d0.cpp"
+--- a/rebuild/src/compiled/00/aa/CChunkedFileLoader_CChunkedFileLoader_00aa7510.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileLoader_CChunkedFileLoader_00aa7510.cpp
+@@ -2,13 +2,9 @@
+ // the five-byte SupportedFileType zeroed then the four type bytes copied in, ReadUnknownChunkTypes = 0.
+ // Not CBase-derived (no base constructor call). PDB layout: ReadUnknownChunkTypes +4, SupportedFileType[5] +8.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA7510, length 40 bytes. No callees (intrinsic memset/memcpy).
++#define FABLE_RETAIL_CCHUNKEDFILELOADER_INLINE_DTOR
++#include "engine/CChunkedFileLoader.h"
+ #include <string.h>
+-class CChunkedFileLoader { public:
+-    virtual void VSlot0();
+-    long ReadUnknownChunkTypes;                 // +0x04
+-    char SupportedFileType[5];                  // +0x08
+-    CChunkedFileLoader(const char* type);
+-};
+ 
+ CChunkedFileLoader::CChunkedFileLoader(const char* type)
+ {
+--- a/rebuild/src/compiled/00/4e/unattributed_operator_004e001a.cpp
++++ b/rebuild/src/compiled/00/4e/unattributed_operator_004e001a.cpp
+@@ -1,32 +1,17 @@
++
+ #pragma optimize("s",on)
+-// CBase_00431f10_Derived_004e001a::operator=(const CBase_00431f10_Derived_004e001a&) -- CBase_00431f10::operator= @ 0x00431F10, then 4 members copied in declaration order
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E001A, oracle length 45 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,[esp+0Ch] ; push edi ; mov esi,ecx ; call CBase_00431f10::operator= ; mov eax,[edi+0x28] ; mov [esi+0x28],eax ; mov eax,[edi+0x2c] ; mov [esi+0x2c],eax ; mov eax,[edi+0x30] ; mov [esi+0x30],eax ; mov al,[edi+0x34] ; mov [esi+0x34],al ; pop edi ; mov eax,esi ; pop esi ; ret 4
+-// Copy-assignment of a class derived from CBase_00431f10 (whose own operator= @ 0x00431F10 is out of
+-// line): the base assignment runs first, then this class's 4 trailing members are copied in
+-// declaration order and `this` is returned. Member types are not recoverable beyond their sizes
+-// (`long` / `unsigned char`). The manifest label (`CThingBuildingDef::operator=`) is propagated;
+-// the class is named by its base. One of 14 bodies of this shape.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_ASSIGN_DECL
++#include "engine/CCreatureNavigationDef.h"
+ 
+-struct CBase_00431f10_Derived_004e001a : CDefClassBase {
+-    long m_28;                          // +0x28
+-    long m_2c;                          // +0x2c
+-    long m_30;                          // +0x30
+-    unsigned char m_34;                 // +0x34
+-    CBase_00431f10_Derived_004e001a& operator=(const CBase_00431f10_Derived_004e001a& other);
+-};
+-
+-CBase_00431f10_Derived_004e001a& CBase_00431f10_Derived_004e001a::operator=(const CBase_00431f10_Derived_004e001a& other)
++CCreatureNavigationDef& CCreatureNavigationDef::operator=(const CCreatureNavigationDef& other)
+ {
+     CDefClassBase::operator=(other);
+-    m_28 = other.m_28;
+-    m_2c = other.m_2c;
+-    m_30 = other.m_30;
+-    m_34 = other.m_34;
++    MinPathCost = other.MinPathCost;
++    MaxPathCost = other.MaxPathCost;
++    Radius = other.Radius;
++    AvoidDynamicObstacles = other.AvoidDynamicObstacles;
+     return *this;
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/81/CMap_HeightAreaChanged_0081e810.cpp
++++ b/rebuild/src/compiled/00/81/CMap_HeightAreaChanged_0081e810.cpp
+@@ -1,27 +1,21 @@
+ // CMap::HeightAreaChanged(C2DBoxI*) -- notify clipped height area and retain original region up to20.
+ // Native0x0081e810 length247. Actual quarantined donor included; retail arrays are16bytes earlier.
+ // CHeightMap::AreaChanged 0x008f5fa0; conversion helper _ftol2 0x00bfea70.
+-#include "engine/_quarantine/CMap.h"
+-class C2DBoxI { public: long MinX,MinY,MaxX,MaxY;
+- void Set(float x,float y,float xx,float yy) {MinX=(long)x;MinY=(long)y;MaxX=(long)xx;MaxY=(long)yy;}
+-};
+-class CHeightMap { public: void AreaChanged(const C2DBoxI&); }; // 0x008f5fa0
+-struct RetailMap {
+- unsigned char MapState[0x1a7c]; CHeightMap* HeightMap_ptr;
+- C2DBoxI ChangedHeightAreas[20],ChangedGameAreas[20];
+- long NoChangedHeightAreas,NoChangedGameAreas;float SeaLevel;
+- long WorldSizeX,WorldSizeY,HeightMapSizeX,HeightMapSizeY;
+- void HeightAreaChanged(C2DBoxI*);
+-};
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CHEIGHTMAP_AREACHANGED
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_HEIGHTAREACHANGED
++#include "engine/CMap.h"
++#include "engine/CHeightMap.h"
+ inline long MaxLong(long a,long b) { return a<b?b:a; }
+-void RetailMap::HeightAreaChanged(C2DBoxI* area) {
++void CMap::HeightAreaChanged(const C2DBoxI* area) {
+  C2DBoxI full;
+- if(!area){full.MinX=0;full.MinY=0;full.MaxX=WorldSizeX;full.MaxY=WorldSizeY;area=&full;}
++ if(!area){full.TLX=0;full.TLY=0;full.BRX=WorldSizeX;full.BRY=WorldSizeY;area=&full;}
+  C2DBoxI clipped;
+- clipped.MinX=(long)(float)MaxLong(area->MinX,0);
+- clipped.MinY=(long)(float)MaxLong(area->MinY,0);
+- clipped.MaxX=(long)(float)(HeightMapSizeX<area->MaxX?HeightMapSizeX:area->MaxX);
+- clipped.MaxY=(long)(float)(HeightMapSizeY<area->MaxY?HeightMapSizeY:area->MaxY);
+- HeightMap_ptr->AreaChanged(clipped);
++ clipped.TLX=(long)(float)MaxLong(area->TLX,0);
++ clipped.TLY=(long)(float)MaxLong(area->TLY,0);
++ clipped.BRX=(long)(float)(HeightMapSizeX<area->BRX?HeightMapSizeX:area->BRX);
++ clipped.BRY=(long)(float)(HeightMapSizeY<area->BRY?HeightMapSizeY:area->BRY);
++ (*HeightMap).AreaChanged(clipped);
+  if(NoChangedHeightAreas<20) ChangedHeightAreas[NoChangedHeightAreas++]=*area;
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/43/CStartupDefinitionManager_InitAndCompile_0043368b.cpp
++++ b/rebuild/src/compiled/00/43/CStartupDefinitionManager_InitAndCompile_0043368b.cpp
+@@ -1,9 +1,13 @@
+ // Empty virtual hook (CGameComponent::Init and friends): __fastcall this=ecx, no args,
+-// Leaf: ?InitAndCompile@CStartupDefinitionManager_Methods@@QAEXXZ
++// Leaf: ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ
+ // no cleanup -> a bare `ret`.
+-#include "engine/CStartupDefinitionManager.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CStartupDefinitionManager_Methods : CStartupDefinitionManager {
+-    void InitAndCompile();
+-};
+-void CStartupDefinitionManager_Methods::InitAndCompile() {}
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ); evidence: RTTI vtable slot + PDB name set.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#include "fable_string.h"
++#define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER
++#define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_INITANDCOMPILE
++#include "engine/CStartupDefinitionManager.h"
++
++void CStartupDefinitionManager::InitAndCompile() { }
+--- a/rebuild/src/compiled/00/49/unattributed_operator_004936ec.cpp
++++ b/rebuild/src/compiled/00/49/unattributed_operator_004936ec.cpp
+@@ -1,34 +1,21 @@
++
+ #pragma optimize("s",on)
+-// CWideString_Derived_004936ec::operator=(const CWideString_Derived_004936ec&) -- CWideString::operator= @ 0x0099B7D0, then 4 members copied in declaration order
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004936EC, oracle length 45 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,[esp+0Ch] ; push edi ; mov esi,ecx ; call CWideString::operator= ; mov eax,[edi+0x4] ; mov [esi+0x4],eax ; mov eax,[edi+0x8] ; mov [esi+0x8],eax ; mov eax,[edi+0xc] ; mov [esi+0xc],eax ; mov al,[edi+0x10] ; mov [esi+0x10],al ; pop edi ; mov eax,esi ; pop esi ; ret 4
+-// Copy-assignment of a class derived from CWideString (whose own operator= @ 0x0099B7D0 is out of
+-// line): the base assignment runs first, then this class's 4 trailing members are copied in
+-// declaration order and `this` is returned. Member types are not recoverable beyond their sizes
+-// (`long` / `unsigned char`). The manifest label (`CThingBuildingDef::operator=`) is propagated;
+-// the class is named by its base. One of 14 bodies of this shape.
+-class CWideString { public:
+-    unsigned char _body[0x4];
+-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
++#define FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_ASSIGN_DECL
++#include "engine/CSubtitleRenderer.h"
+ 
+-struct CWideString_Derived_004936ec : CWideString {
+-    long m_04;                          // +0x4
+-    long m_08;                          // +0x8
+-    long m_0c;                          // +0xc
+-    unsigned char m_10;                 // +0x10
+-    CWideString_Derived_004936ec& operator=(const CWideString_Derived_004936ec& other);
+-};
+-
+-CWideString_Derived_004936ec& CWideString_Derived_004936ec::operator=(const CWideString_Derived_004936ec& other)
++CSubtitleRenderer::CEmbeddedHighlight& CSubtitleRenderer::CEmbeddedHighlight::operator=(const CEmbeddedHighlight& other)
+ {
+-    CWideString::operator=(other);
+-    m_04 = other.m_04;
+-    m_08 = other.m_08;
+-    m_0c = other.m_0c;
+-    m_10 = other.m_10;
++    Text = other.Text;
++    CharIndex = other.CharIndex;
++    Offset.X = other.Offset.X;
++    Offset.Y = other.Offset.Y;
++    Split = other.Split;
+     return *this;
+-}
+\ No newline at end of file
++}
+--- a/rebuild/include/engine/CNavigatorExternalInterface.h
++++ b/rebuild/include/engine/CNavigatorExternalInterface.h
+@@ -50,7 +50,9 @@
+  // static __fastcall maintenance functions (Ego_r.pdb: `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'`
+  // 0x013D2834; ?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z,
+  // ?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@Z).
+- static std::list<std::vector<const CSteeringAgent*>*> AgentLists;
++protected:
++ static std::list<std::vector<const CSteeringAgent*>*> AgentLists;      // ?AgentLists@CNavigatorExternalInterface@@1.. (Ego_r.pdb, FableWin.pdb)
++public:
+  static void FABLE_FASTCALL RemoveAgentFromLists(const CSteeringAgent* agent);
+  static void FABLE_FASTCALL RemoveAgentListFromLists(std::vector<const CSteeringAgent*>* agentList);
+ #endif
+--- a/rebuild/include/engine/CArray.h
++++ b/rebuild/include/engine/CArray.h
+@@ -214,6 +214,10 @@
+     // (the reserved element count written as STLport's capacity(), which fable_containers.h defines only under FABLE_RETAIL_STLP_VECTOR_C)
+     unsigned long Sizeof() const { return sizeof(*this) + size_t(this->_M_end_of_storage._M_data - this->_M_start) * sizeof(T); }
+ #endif
++#ifdef FABLE_RETAIL_CARRAY_DEALLOCATEMEMORY_DECL
++    // Opt-in (row 0x00B81D60): Ego_r.pdb / FableWin.pdb ?DeallocateMemory@?$CArray@..@@QAEXXZ, a declaration only (e.g. 0x00B83D30).
++    void DeallocateMemory();
++#endif
+ #ifdef FABLE_RETAIL_CARRAY_DEALLOCATEUNUSEDMEMORY
+     // Chunk 767 (row 0x009E5350 CSymbolMap::DeallocateUnusedMemory): Ego_r.pdb ?DeallocateUnusedMemory@?$CArray@..@@QAEXXZ (CMapInfo,
+     // pair<K,CAnimationEntry>, unsigned short, unsigned char ... instances), out of line in retail (the pair<CCharString,
+diff --git a/rebuild/include/engine/CEngineInternalAttachedPrimitiveInfo.h b/rebuild/include/engine/CEngineInternalAttachedPrimitiveInfo.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CEngineInternalAttachedPrimitiveInfo.h
+@@ -0,0 +1,12 @@
++#ifndef FABLE_ENGINE_CENGINEINTERNALATTACHEDPRIMITIVEINFO_H
++#define FABLE_ENGINE_CENGINEINTERNALATTACHEDPRIMITIVEINFO_H
++// CEngineInternalAttachedPrimitiveInfo (new 2026-12-24, unit 0x00B3AAE0): one attached primitive of an internal primitive.
++// RTTI .?AVCEngineInternalAttachedPrimitiveInfo@@ : CBaseClass. Member name: Ego_r.pdb. The destructor 0x00B3AB10 is made by the compiler.
++#include "engine/CBaseClass.h"
++#include "engine/CEnginePrimitiveHandle.h"
++class CEngineInternalAttachedPrimitiveInfo : public CBaseClass {
++public:
++    CEngineInternalAttachedPrimitiveInfo();                 // 0x00B3AAE0
++    CEnginePrimitiveHandle PrimitiveHandle;                 // +0x04
++};
++#endif
+--- a/rebuild/include/engine/CRenderStateManager.h
++++ b/rebuild/include/engine/CRenderStateManager.h
+@@ -834,6 +834,12 @@
+     void SetTextureColourSign(long,TEXTURE_COLOUR_SIGN);
+     void SetBlendColour(unsigned long);
+ 
++#ifdef FABLE_RETAIL_CRENDERSTATEMANAGER_UVMODE_FRIENDS
++    // Opt-in (rows 0x00BAD2E0 / 0x00BCB800): the two sprite passes set the state through their own block model and read the private
++    // table 0x01396DC8 in place. No layout change.
++    friend class CEnginePrimitiveManagerSprites;
++    friend class CEnginePrimitiveManagerSpriteTrails;
++#endif
+ private:
+     // The engine-enum -> D3D value tables the enum setters index (.data), private statics (?<Name>@CRenderStateManager@@0PAKA).
+     static unsigned long D3DTextureUVModeTable[4];                       // 0x01396DC8 {1..4} = D3DTADDRESS_WRAP, MIRROR, CLAMP, BORDER
+diff --git a/rebuild/include/engine/NBankFileManager_CRetailBank.h b/rebuild/include/engine/NBankFileManager_CRetailBank.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/NBankFileManager_CRetailBank.h
+@@ -0,0 +1,31 @@
++#ifndef FABLE_ENGINE_NBANKFILEMANAGER_CRETAILBANK_H
++#define FABLE_ENGINE_NBANKFILEMANAGER_CRETAILBANK_H
++// NBankFileManager::CRetailBank (new 2026-12-24, rows 0x009AC4D0 and 0x009AC7C0): one opened retail .big file with the banks it holds.
++// RTTI .?AVCRetailBank@NBankFileManager@@ : CBaseClassNonCopyable; members in the order of Ego_r.pdb, offsets as the two rows read and store them.
++// The destructor 0x009AC7C0 stores no class table: it is made by the compiler and not declared here.
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CBaseClassNonCopyable.h"
++#include "engine/CCountedPointer.h"
++class CDiskFileWin32;
++class CThreadedFile;
++namespace NBankFileManager {
++class CContainedBank {
++public:
++    unsigned long DataVersion;                              // +0x00
++    unsigned long EntryCount;                               // +0x04
++    unsigned long InfoOffset;                               // +0x08
++    unsigned long InfoSize;                                 // +0x0C
++    unsigned long Alignment;                                // +0x10
++};
++class CRetailBank : public CBaseClassNonCopyable {
++public:
++    CRetailBank();                                          // 0x009AC4D0
++    CCountedPointer<CDiskFileWin32>       DiskFile;
++    CCountedPointer<CThreadedFile>        ThreadedFile;
++    bool                                  UseDMA;
++    std::map<CCharString, CContainedBank> ContainedBanks;
++    CCharString                           FilePath;
++};
++}
++#endif
+--- a/rebuild/include/engine/CChunkedFileLoader.h
++++ b/rebuild/include/engine/CChunkedFileLoader.h
+@@ -17,7 +17,12 @@
+ class CChunkedFileLoader {
+ public:
+     CChunkedFileLoader(const char*);
++#ifdef FABLE_RETAIL_CCHUNKEDFILELOADER_INLINE_DTOR
++    // Opt-in (row 0x00AA7510): the inline destructor; the deleting destructor 0x00AA8D10 holds the class table store and no call.
++    virtual ~CChunkedFileLoader() { }
++#else
+     virtual ~CChunkedFileLoader();
++#endif
+ #ifdef FABLE_RETAIL_CCHUNKEDFILELOADER_LOADCHUNKEDFILE
+     // Per-TU opt-in (NF422, the loaders 0x00A99420 / 0x00A9B640): Ego_r.pdb / FableWin.pdb
+     // ?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z (protected), retail 0x00AA79C0 (reloc_bindings).
+--- a/rebuild/include/engine/CCreatureNavigationDef.h
++++ b/rebuild/include/engine/CCreatureNavigationDef.h
+@@ -33,6 +33,10 @@
+     float         Radius;                                    // +0x30
+     bool          AvoidDynamicObstacles;                     // +0x34
+     unsigned char _pad_0x35[0x3];                            // +0x35
++#ifdef FABLE_RETAIL_CCREATURENAVIGATIONDEF_ASSIGN_DECL
++    // Opt-in (2026-12-24, row 0x004E001A): the copy assignment is compiler-generated in the PDB builds; declared so that the row can give the landed body its own name. No layout change.
++    CCreatureNavigationDef& operator=(const CCreatureNavigationDef&);   // 0x004E001A
++#endif
+ #ifdef FABLE_RETAIL_CCREATURENAVIGATIONDEF_RTTI_DECLS
+     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
+     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual
+--- a/rebuild/include/engine/CHeightMap.h
++++ b/rebuild/include/engine/CHeightMap.h
+@@ -50,6 +50,13 @@
+     friend class CMap;
+     void SetSizeZAt(const C2DCoordI& pos, float size);          // 0x00825440
+ #endif
++#ifdef FABLE_RETAIL_CHEIGHTMAP_AREACHANGED
++    // Opt-in (2026-12-24, row 0x0081E810 CMap::HeightAreaChanged): Ego_r.pdb / FableWin.pdb ?AreaChanged@CHeightMap@@..; public here because the landed
++    // row 0x008F5FA0 has the public letters (both PDBs say private). Declaration only.
++public:
++    void AreaChanged(const C2DBoxI& area);                      // 0x008F5FA0
++private:
++#endif
+ #ifdef FABLE_RETAIL_CHEIGHTMAP_GETCELL
+     // Chunk Q28 (row 0x008F70F0, whose TU holds the real body of CMap::ZeroAllUnusedThemePaletteEntries 0x008F6FC0): FableWin.pdb
+     // ?GetCell@CHeightMap@@QAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z (public; no out-of-line copy in Ego_r.pdb or Fable.exe: 0x008F6FC0
+--- a/rebuild/include/engine/CStartupDefinitionManager.h
++++ b/rebuild/include/engine/CStartupDefinitionManager.h
+@@ -18,6 +18,10 @@
+     // mov ecx,0x013B8760 ; call 0x00433D3A ; ret`: the pointer handed to the counted pointer PClass); Shutdown calls it with 0
+     // (0x0042EBD4 `xor ecx,ecx ; ... call 0x004336B0`). The landed 0x0042F5A9 binds the same spelling. Declaration only.
+     static void __fastcall Set(CStartupDefinitionManager* manager);      // 0x004336B0
++#endif
++#ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_INITANDCOMPILE
++    // Opt-in (2026-12-24, row 0x0043368B): ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ, both PDBs, a slot of its class table. Declaration only.
++    virtual void InitAndCompile();                                       // 0x0043368B
+ #endif
+ #ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_ISALLOCATED
+     // Nested opt-in (wf12 row 0x004085F0 CUserProfileManager::ResetAssignedInputs): FableWin.pdb
+--- a/rebuild/include/engine/CSubtitleRenderer.h
++++ b/rebuild/include/engine/CSubtitleRenderer.h
+@@ -109,6 +109,10 @@
+         long        CharIndex;                               // +0x04
+         C2DVector   Offset;                                  // +0x08
+         bool        Split;                                   // +0x10
++#ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_ASSIGN_DECL
++        // Opt-in (2026-12-24, row 0x004936EC): the copy assignment is compiler-generated in the PDB builds; declared so that the row can give the landed body its own name. No layout change.
++        CEmbeddedHighlight& operator=(const CEmbeddedHighlight&);   // 0x004936EC
++#endif
+     };
+ #ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_NATURAL_PACK
+ #pragma pack(pop)

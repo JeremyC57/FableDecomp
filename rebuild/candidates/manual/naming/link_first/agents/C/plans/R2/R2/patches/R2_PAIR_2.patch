@@ -1,0 +1,104 @@
+--- a/rebuild/src/compiled/00/4d/CFireheartMinigameDef_CFireheartMinigameDef_004d6638.cpp
++++ b/rebuild/src/compiled/00/4d/CFireheartMinigameDef_CFireheartMinigameDef_004d6638.cpp
+@@ -1,26 +1,13 @@
+ // CFireheartMinigameDef::CFireheartMinigameDef() -- the CShoveHaPennyRegionDef-style base constructor, this class's vtable, then the two CCharString members at +0x28 and +0x2c default-constructed
++// Leaf: ??0CFireheartMinigameDef@@QAE@XZ
+ // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CFireheartMinigameDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CShoveHaPennyRegionDef_Base.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D6638, length 34 bytes.
+ // Callees: the def base constructor @ 0x0044C0C0 (labelled CShoveHaPennyRegionDef::CShoveHaPennyRegionDef, propagated), CCharString::CCharString @ 0x0099E4B0 twice (+0x28, +0x2c). Vtable 0x0123E584 = CFireheartMinigameDef (rtti-vtables.tsv). Shape: the size-optimised module, the first member address formed before the vtable store; `this` is returned.
++// Unit (2026-12-24): the class comes from the shared header; the object also emits the destructor 0x004D9861, whose row includes this file.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_UNIT
++#include "engine/CFireheartMinigameDef.h"
+ #pragma optimize("s", on)
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                                 // 0x0099E4B0
+-};
+-class CSubDefClassBase { public:               // the def base whose constructor is 0x0044C0C0 (the manifest label names a sibling class)
+-    virtual void v00();
+-    unsigned char _pad[0x24];                      // +0x04 .. +0x28
+-    CSubDefClassBase();                 // 0x0044C0C0
+-};
+-
+-class CFireheartMinigameDef : public CSubDefClassBase { public:
+-    CCharString            m_name;                        // +0x28
+-    CCharString            m_text;                        // +0x2c
+-    virtual void v00();
+-    CFireheartMinigameDef();
+-};
+-
+ CFireheartMinigameDef::CFireheartMinigameDef()
+-    : CSubDefClassBase()
+ {
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/4d/CFireheartMinigameDef_CFireheartMinigameDef_004d9861.cpp
++++ b/rebuild/src/compiled/00/4d/CFireheartMinigameDef_CFireheartMinigameDef_004d9861.cpp
+@@ -6,9 +6,6 @@
+ //   CSubDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase). The same vtable is stored by the
+ //   constructor 0x004D6638 (CSubDefClassBase() 0x0044C0C0, then CCharString() at +0x28 / +0x2C) and GetSizeofClass 0x004D665A
+ //   returns 0x3C. Ego_r + FableWin ??1CFireheartMinigameDef@@UAE@XZ (Ego_r donor 0x004F2F19 right after ??0 0x004F2EF7); Ego_r
+-//   layout (no containers): CDefClassBase 0x25 packed, CCharString MoonFX +0x28, SunFX +0x2C, QuitText +0x30, YesText +0x34,
+-//   NoText +0x38 (0x3C bytes). reloc_bindings already binds ?CFireheartMinigameDef_Destruct@@YIXPAX@Z to this address (from the
+-//   caller 0x004D9845): a stand-in spelling.
+ // Shape: compiler-generated destructor (no CFireheartMinigameDef vtable store); the inline base destructors' vtable stores are
+ //   dead behind the last one, ~CDefPointeeBase's 0x01230BA0, which retail keeps (engine/CDefClassBase.h: 0x0042DAB0 does the
+ //   same). The out-of-line constructor is retail's own (0x004D6638): it emits the vtable, hence ??_G and this ??1. Under
+@@ -16,24 +13,5 @@
+ // Repair (chunk 705): the landed source modelled an invented `__declspec(novtable) CDefPointeeBase_Derived_004d9861 :
+ //   CDefPointeeBase` whose user-declared ~... named no retail symbol (DIFFER 36v33: the leaf matched nothing and the verifier
+ //   graded the largest function of the TU). This is the real class on the shared def-chain headers.
+-#pragma optimize("s", on)
+-#include "fable_string.h"                               // CCharString() 0x0099E4B0, ~CCharString 0x0099EAE0
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CSubDefClassBase.h"                    // : CDefClassBase : CDefPointeeBase (vtable 0x01230BA0) : CResource (~CResource 0x009FC550)
+-
+-class CFireheartMinigameDef : public CSubDefClassBase {        // vtable 0x0123E584; slot 0 0x004D9845
+-public:
+-    CCharString   MoonFX;                                       // +0x28
+-    CCharString   SunFX;                                        // +0x2c
+-    unsigned long QuitText;                                     // +0x30
+-    unsigned long YesText;                                      // +0x34
+-    unsigned long NoText;                                       // +0x38
+-    CFireheartMinigameDef();                                    // 0x004D6638
+-    virtual void Transfer(CPersistContext&);                    // slot 18
+-    virtual void Copy(const CDefClassBase*);                    // slot 19
+-    virtual unsigned long GetSizeofClass();                     // slot 20 0x004D665A
+-};
+-
+-CFireheartMinigameDef::CFireheartMinigameDef()
+-{
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x004D6638 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/4d/CFireheartMinigameDef_CFireheartMinigameDef_004d6638.cpp"
+--- a/rebuild/include/engine/CFireheartMinigameDef.h
++++ b/rebuild/include/engine/CFireheartMinigameDef.h
+@@ -10,7 +10,24 @@
+ 
+ class CCharStringData;
+ 
+-#ifdef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_VIRTUAL_MODEL
++#ifdef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_UNIT
++// Opt-in (2026-12-24, constructor unit 0x004D6638): the class as Ego_r.pdb has it, with real CCharString members; the destructor 0x004D9861 is made by the compiler.
++#include "fable_string.h"
++#include "engine/CSubDefClassBase.h"
++class CFireheartMinigameDef : public CSubDefClassBase {
++public:
++    CFireheartMinigameDef();                                               // 0x004D6638
++    virtual void Transfer(CPersistContext&);                              // slot 18 0x004DF6F4
++    virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E19DD
++    virtual unsigned long GetSizeofClass();                               // slot 20 0x004D665A
++    CCharString   MoonFX;                                                 // +0x28
++    CCharString   SunFX;                                                  // +0x2c
++    unsigned long QuitText;                                               // +0x30
++    unsigned long YesText;                                                // +0x34
++    unsigned long NoText;                                                 // +0x38
++};
++FABLE_STATIC_ASSERT(sizeof(CFireheartMinigameDef) == 0x3c);
++#elif defined(FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_VIRTUAL_MODEL)
+ // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
+ // 0x0123E584 (RTTI .?AVCFireheartMinigameDef@@ : CSubDefClassBase), 25 slots; the declared slots are this class's overrides (RTTI-port labels name CFireheartMinigameDef); every other slot stays the base's.
+ // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
