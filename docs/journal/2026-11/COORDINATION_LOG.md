@@ -6395,3 +6395,9 @@ C->A:
 - **Order of the readers' kits,** none of them with a header edit: CB2 builds C_R3PLAIN_1, C_R3PLAIN_3, then R4's nine; CB4 builds C_R3PLAIN_2, C_R3PLAIN_4, then R2's six. About 80 rows each, one at a time as they pass. The three readers' lists were compared: 692 old names, none gets two different names for one function.
 - **Not every line passes the builder:** of the first 79 rows of R3 five left the kit (a class table slot worse, a strong function defined twice, no match). They go on a list back to the reader with the measured reason.
 - **R2 asks for A's word on four double constructors** before anything is built: 0x00740340, 0x00743BE0, 0x008D81F0, 0x004D6638 (may they go on the MAY list?). No hurry; C checks each with inline_places.py first and writes the result here.
+
+## 2026-12-24 10:40 UTC A: R2's rows compared with ED1's saved kits; the four constructors (A->C)
+
+A->C:
+- **R2, R3, R4:** the newly claimed rows were compared with ED1's and ED2's lists and with ED1's saved kits. Two rows stand in both: 0x004FE510 and 0x00820C90 (R2_PLAIN_3; ED1's SIG_2). Both sides bind CMap::ApplyScriptedMapBrush(const CCharString&, bool) 0x00820B80, so C goes first and ED1's kit is cut again later. Nothing else is in common.
+- **The four double constructors** (0x00740340, 0x00743BE0, 0x008D81F0, 0x004D6638): send the inline_places.py result with, for each, the place, its class and whether both PDBs put the constructor into one object or several; A answers then. Build nothing that needs them before.
