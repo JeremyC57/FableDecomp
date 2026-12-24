@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp
-index d965b1a..ec81548 100644
+index d965b1a9cc..ec81548a7b 100644
 --- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp
 +++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp
 @@ -4,7 +4,7 @@
@@ -25,7 +25,7 @@ index d965b1a..ec81548 100644
  // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
  //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy
 diff --git a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp
-index fcb3f4e..d410341 100644
+index fcb3f4e0ed..d41034134a 100644
 --- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp
 +++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp
 @@ -23,11 +23,10 @@
@@ -51,7 +51,7 @@ index fcb3f4e..d410341 100644
  #include "engine/CGameScriptInterfaceBase.h"
  #include "engine/CWideScreenMagicPauseEntities.h"
 diff --git a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp
-index c081b28..36b2882 100644
+index c081b281f0..36b28829e5 100644
 --- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp
 +++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp
 @@ -14,8 +14,8 @@
@@ -87,7 +87,7 @@ index c081b28..36b2882 100644
  #include "engine/CGameScriptInterfaceBase.h"
  #include "engine/CWideScreenMagicPauseEntities.h"
 diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp
-index 3a698c7..179d5f8 100644
+index 3a698c7fb1..179d5f8045 100644
 --- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp
 +++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp
 @@ -21,7 +21,6 @@
@@ -99,10 +99,17 @@ index 3a698c7..179d5f8 100644
  #include "stlport/fable_containers.h"
  #include "fable_string.h"
 diff --git a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp
-index 1df2c54..23dee90 100644
+index 1df2c54ce6..9c67ebd633 100644
 --- a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp
 +++ b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp
-@@ -13,7 +13,6 @@
+@@ -1,6 +1,5 @@
+ // NScript::CQ_GuildTrainingScript::CPreMeleeMaze::Main() -- Handle the guild warning, marker approach and paused movie responses.
+ // Leaf: ?Main@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@EAEXXZ
+-// Flags: default
+ // Grade: RELOCATION_MATCH
+ // Inline-budget: Only the hit-movie declaration uses scoped inline_depth(0). PROBES.md records ordinary code and threshold trials.
+ // Inferred: The outer frame loop tests termination with an in-body break. The four movie timeout checks use one return after scope unwinding.
+@@ -13,7 +12,6 @@
  #define FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_PREMELEEMAZE
  #define FABLE_RETAIL_PHASE1_ARCHER_PASS26
  #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
@@ -111,7 +118,7 @@ index 1df2c54..23dee90 100644
  #include "engine/CQ_GuildTrainingScript.h"
  #include "engine/CQ_SunnyvaleMasterData.h"
 diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp
-index 78cfd87..224c5f1 100644
+index 78cfd87843..224c5f1891 100644
 --- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp
 +++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp
 @@ -21,7 +21,6 @@
@@ -123,7 +130,7 @@ index 78cfd87..224c5f1 100644
  #include "engine/C3DVector.h"
  #include "engine/CQ_NewOakValeIntroScript.h"
 diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp
-index 8bd5149..ea1a890 100644
+index 8bd51497c4..ea1a890476 100644
 --- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp
 +++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp
 @@ -30,7 +30,6 @@
@@ -135,7 +142,7 @@ index 8bd5149..ea1a890 100644
  #include "engine/CCountedPointer.h"
  #include "engine/TRetVoid.h"
 diff --git a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp
-index 47f41db..46d7bb5 100644
+index 47f41db952..46d7bb56a8 100644
 --- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp
 +++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp
 @@ -23,7 +23,6 @@
@@ -147,7 +154,7 @@ index 47f41db..46d7bb5 100644
  #include "fable_string.h"
  #include "engine/C3DVector.h"
 diff --git a/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp b/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp
-index 5bbd8db..a66c5bd 100644
+index 5bbd8db4ef..a66c5bd132 100644
 --- a/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp
 +++ b/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp
 @@ -6,8 +6,6 @@
@@ -160,7 +167,7 @@ index 5bbd8db..a66c5bd 100644
  #include "engine/CCountedPointer.h"   // header contract: CCountedPointer<T> before CScriptThing (our CV_BordelloScript.h)
  #include "engine/CV_BordelloScript.h"
 diff --git a/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp b/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp
-index 01c99e8..88ca46c 100644
+index 01c99e80fb..88ca46c9e3 100644
 --- a/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp
 +++ b/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp
 @@ -16,7 +16,6 @@
@@ -172,7 +179,7 @@ index 01c99e8..88ca46c 100644
  #include "engine/CIsThingAlive.h"
  #include "engine/CGameScriptInterfaceBase.h"
 diff --git a/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp b/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp
-index 4bc4d77..fdc1e74 100644
+index 4bc4d77b65..fdc1e74c43 100644
 --- a/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp
 +++ b/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp
 @@ -26,10 +26,10 @@
@@ -188,7 +195,7 @@ index 4bc4d77..fdc1e74 100644
  //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy
  //   (NEQ to retail 0x00CD3D2E: retail's is size-compiled, 118 bytes); the leaf is unchanged and calls the external symbol, which the
 diff --git a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp
-index 931e303..520a84c 100644
+index 931e303e29..520a84c257 100644
 --- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp
 +++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp
 @@ -3,7 +3,7 @@
@@ -209,7 +216,7 @@ index 931e303..520a84c 100644
  #include "engine/CV_SickChildScript.h"
  #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 diff --git a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp
-index 0fbe2f4..c64ff9a 100644
+index 0fbe2f4432..c64ff9a832 100644
 --- a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp
 +++ b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp
 @@ -4,8 +4,6 @@
@@ -222,7 +229,7 @@ index 0fbe2f4..c64ff9a 100644
  #include "engine/CMarkTestScriptsScript.h"
  #include "engine/CGameScriptInterfaceBase.h"
 diff --git a/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp b/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp
-index 70c84b1..8f304cb 100644
+index 70c84b1f42..8f304cb622 100644
 --- a/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp
 +++ b/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp
 @@ -7,8 +7,6 @@
@@ -235,7 +242,7 @@ index 70c84b1..8f304cb 100644
  #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
  #include "engine/CScriptGameResourceObjectMovieBase.h"
 diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp
-index 8ea80bf..1e316f5 100644
+index 8ea80bf90b..1e316f5428 100644
 --- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp
 +++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp
 @@ -22,7 +22,6 @@
@@ -247,7 +254,7 @@ index 8ea80bf..1e316f5 100644
  #include "engine/CQ_ArenaScript.h"
  #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 diff --git a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp
-index 66f0751..2f934b8 100644
+index 66f0751aba..2f934b85ab 100644
 --- a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp
 +++ b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp
 @@ -28,8 +28,8 @@
@@ -261,7 +268,7 @@ index 66f0751..2f934b8 100644
  #include "engine/EScriptingStateGroups.h"
  #include "engine/ETextGroupSelectionMethod.h"
 diff --git a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp
-index 21a30e6..3e15107 100644
+index 21a30e68ee..3e1510792f 100644
 --- a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp
 +++ b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp
 @@ -37,8 +37,8 @@

@@ -1,0 +1,2 @@
+00857e40=??0CCombatActionBase@@IAE@J@Z
+00858030=??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z

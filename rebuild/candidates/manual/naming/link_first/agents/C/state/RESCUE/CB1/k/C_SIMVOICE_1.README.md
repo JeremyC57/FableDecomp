@@ -32,19 +32,21 @@ Account C link-first kit, 9 rows and three add-only opt-ins in shared headers. I
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All 9 are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
 - **Class tables.** vtgate2.py compares every slot with Fable.exe: the five tables are complete and right (2, 2, 2, 2 and 25 slots).
 - **Copies.** usedcopies.py finds no copy in the nine objects that differs from its home, the deleting destructors that only a class table uses included. An unused 5-byte `~CNetworkServer` in 0x00419323 has no home in Fable.exe; nothing refers to it.
-- **Copies outside the kit (step 6b).** OUTSIDE
+- **Copies outside the kit (step 6b).** None listed.
 - **Selection change (step 7d).** The five deleting destructors go from strong to pick-any.
-- **Tests.** Four tests are new: 0x00415E67, 0x00419365, 0x0041977D and 0x00455E90 delete an object through the class table and check the order (destructor, then free). The first three only printed a line before, the fourth ran a model of its own. The other five are unchanged. All 9 pass (logs/kit_tests.log).
-- **Including rows.** INCL
-- **Local models.** LOCALS
+- **Tests.** Four tests are new: 0x00415E67, 0x00419365, 0x0041977D and 0x00455E90 delete an object through the class table and check the order (destructor, then free). The first three only printed a line before, the fourth ran a model of its own. The other five are unchanged. All 9 pass, and so do the three of the including rows (logs/kit_tests.log, 12 rows).
+- **Including rows (--headers).** 2621 rows and tests include one of the changed headers or units, directly or through other headers. For 10 the text after the preprocessor differs, because CSimVoice.h and the two others have more lines: rows and tests of this kit, and 0x00455E59, 0x0045C50D and 0x00680910. The kit does not edit these three; their objects are the same as at HEAD and their tests pass, so rows.txt has 12 rows.
+- **Local models.** None is new (local_models.py).
 
-**Names closed.** EXPECTED_MOVES.tsv: MOVES. No name of A's wait list.
+**Names closed.** EXPECTED_MOVES.tsv: 8 moves to agree_pdb: the five deleting destructors and the destructors 0x00419352, 0x00419764 and 0x00455E59, whose last stand-in callers go with this kit. No name of A's wait list.
 
-**LEFT.tsv.** LEFTX
+**LEFT.tsv.** Empty.
 
 **Still open.** 0x00415E50 `CNetworkServer::CNetworkServer` stands on local classes; its name and bytes are right.
 
 **Not checked.** The game was not run.
+
+**Gate.** The full gate passed on FullDecomp-C ee6a18fe6c; stage sha 0eba8147aa21bc92e14349ad4257bdf46ccc93c7.
 
 ## Landing
 

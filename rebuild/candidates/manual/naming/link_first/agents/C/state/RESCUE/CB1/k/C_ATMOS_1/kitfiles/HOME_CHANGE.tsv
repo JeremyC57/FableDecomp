@@ -1,0 +1,2 @@
+address	from	to	rule
+00c2cfe0	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CSoundAtmos.h; Fable.exe has it inline in 0x00C2CBD0

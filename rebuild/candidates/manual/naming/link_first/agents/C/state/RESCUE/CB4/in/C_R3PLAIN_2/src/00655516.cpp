@@ -1,12 +1,11 @@
-// std::_Deque_base<C2DVector>::_M_initialize_map(unsigned int) -- size and allocate the block map for n elements, create the blocks and point start/finish at them
+// std::_Deque_base<pair<CCharString, long> >::_M_initialize_map(unsigned int) -- size and allocate the block map for n elements, create the blocks and point start/finish at them
 // Leaf: ?_M_initialize_map@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00655516, 150 bytes, `ret 4` (thiscall: num_elements).
 // Callees: malloc @ 0x00BFEA0E (the map allocator's allocate, inline), _Deque_base::_M_create_nodes(nstart, nfinish)
 // @ 0x00654E46 (out of line, landed: one 128-byte block per map slot, `push 80h`).
 // Label: the catalog "CEngineInterpolationInfo_Initialize" is propagated: the body is STLport 4.x
 // `_Deque_base::_M_initialize_map` for an 8-byte element (`shr ebx,4`: 16 elements per 128-byte block; `n & 0xf` for
-// the finish cursor). The landed _M_create_nodes 0x00654E46 names the element C2DVector (Ego_r.pdb's 8-byte deque
-// element candidate); kept here so the pair stays consistent.
+// the finish cursor). The element is pair<CCharString, long>: the only caller is the constructor 0x00655C55 of that deque.
 // Shape: num_nodes = n / 16 + 1, map_size = max(8, num_nodes + 2) through the const-reference `(max)` (8 in [ebp-8],
 // num_nodes + 2 in [ebp-4], `lea` select on `ja`), map = allocate(map_size), nstart = map + (map_size - num_nodes) / 2,
 // nfinish = nstart + num_nodes, _M_create_nodes, start/finish `_M_set_node`, start.cur = start.first, finish.cur =
@@ -19,10 +18,10 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #include <stddef.h>
+#include <stdlib.h>                              // malloc 0x00BFEA0E
 
-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
-
-class CCharString { public: void* PStringData; };
+#include "rebuild_abi.h"
+#include "fable_string.h"
 
 namespace std {
 template <class T1, class T2> struct pair { T1 first; T2 second; };

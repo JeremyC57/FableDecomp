@@ -31,6 +31,12 @@ for f in F+NEWF:
             if skip and re.match(r'//   ',l): continue
             skip=False; out.append(l)
         t=e.join(out)
+    elif o:   # own name unchanged: the Leaf line is HEAD's (R3's word replacement damaged some)
+        x,y=re.findall(r'(?m)^// Leaf:[^\r\n]*',o),re.findall(r'(?m)^// Leaf:[^\r\n]*',t)
+        if len(x)==len(y)==1 and x!=y: t=t.replace(y[0],x[0]); print('Leaf line of HEAD kept',a)
+    if '; the class is the one of the shared header.' in t:   # R4's generated line: only true where the text includes the class's header
+        lf=re.search(r'// Leaf: (\S+)',t); cl=[x for x in re.findall(r'\w+',lf.group(1).split('@@')[0]) if len(x)>2] if lf else []
+        if not any('engine/%s.h'%x in t for x in cl): t=t.replace('; the class is the one of the shared header.','.')
     for h in H:
         if h[0]!=a: continue
         if h[1] not in t: print('HAND not found',h[:2]); continue

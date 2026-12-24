@@ -1,0 +1,68 @@
+"""outclash.py KIT [MAXOBJ] : gate step 6b ahead of the build, on rk1's objects (r/KIT/cmp/ROW.new.obj, ren.txt): landed objects outside the kit that define a new own name -> compiled into sdcache/KIT_<base> (pre6 takes them),
+prints CLASH lines: strong home beside any copy, or a used copy with other bytes. Tree: wt_cb2_g (HEAD), read only. More than MAXOBJ (default 60) definers of one name: only that many are compiled, says so."""
+import sys,os,re,struct,subprocess,collections
+from concurrent.futures import ThreadPoolExecutor
+S='/tmp/claude-0/s/912842151751/scratchpad'; L=S+'/lanes/CB2'; K=sys.argv[1]; MX=int(sys.argv[2]) if len(sys.argv)>2 else 60; R=f'{L}/r/{K}'; G=S+'/wt_cb2_g'; os.chdir(G)
+LTr='tools/decomp_pipeline/linux_lane/lane_tools'; KD=LTr+'/coordinator/kit'
+E=dict(os.environ,FABLE_ROOT=G,W=G,ORPHAN_JOBS='2',PYTHONDONTWRITEBYTECODE='1')
+ren=dict(l.rstrip('\n').split('=',1) for l in open(R+'/ren.txt') if '=' in l); rows=open(R+'/all.txt').read().split()
+base=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout[:10]; C=f'{L}/sdcache/{K}_{base}'; os.makedirs(C,exist_ok=True); od=R+'/oc'; os.makedirs(od,exist_ok=True)
+NA=lambda s: re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s)
+open(od+'/sym.txt','w').write(''.join(s+'\n' for s in sorted(set(ren.values()))))
+r=subprocess.run([sys.executable,KD+'/orphan_check.py','--symbols',od+'/sym.txt',R,od,'-','-']+sorted(rows),capture_output=True,text=True,env=E); open(od+'/log.txt','w').write(r.stdout+r.stderr)
+if r.returncode: print('census failed',od+'/log.txt'); sys.exit(1)
+D=collections.defaultdict(set)
+for l in open(od+'/ORPHANS.tsv').read().split('\n')[1:]:
+    q=l.split('\t')
+    if len(q)>3 and q[2]=='defines': D[q[0]].add(q[1].lower())
+ps=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); ent={}
+for b in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}",ps,re.S):
+    kv=dict(re.findall(r"(\w+) = '([^']*)'",b))
+    if 'Address' in kv: ent[kv['Address'].lower()]=kv
+def comp(x):
+    o=f'{C}/{x}.obj'; kv=ent.get(x)
+    if kv and not os.path.exists(o):
+        fl=[f for f in kv.get('CompilerFlags','').split() if f not in ('/O2','/Oy','/W3')]
+        subprocess.run(['nice','-n','10','python3','-I',LTr+'/c32x/fx/cc.py','rebuild/src/compiled/'+kv['Source'],o]+fl,capture_output=True,env=E)
+    return o if os.path.exists(o) else None
+def coff(p):
+    d=open(p,'rb').read(); _,nsec,_,symp,nsym,opt,_=struct.unpack_from('<HHIIIHH',d,0); strt=symp+nsym*18; nm={}; own={}; sel={}; i=0
+    ch=[struct.unpack_from('<8sIIIIIIHHI',d,20+opt+k*40) for k in range(nsec)]
+    while i<nsym:
+        o=symp+i*18; r=d[o:o+8]; v,sec,typ,cls,na=struct.unpack_from('<IhHBB',d,o+8)
+        if r[:4]==b'\0\0\0\0': off=struct.unpack_from('<I',r,4)[0]; n=d[strt+off:d.index(b'\0',strt+off)].decode('latin1')
+        else: n=r.rstrip(b'\0').decode('latin1')
+        nm[i]=n
+        if cls==3 and na and sec>0 and v==0 and n.startswith('.'): sel[sec]=d[o+18+14]
+        if cls==2 and sec>0: own[n]=sec
+        i+=1+na
+    kind={n:('pickany' if ch[s-1][9]&0x1000 and sel.get(s,2)!=1 else 'strong') for n,s in own.items()}
+    def used(w):
+        for k in range(nsec):
+            if k+1==own.get(w) or not ch[k][9]&0x20: continue
+            for j in range(ch[k][7]):
+                if nm.get(struct.unpack_from('<IIH',d,ch[k][5]+10*j)[1])==w: return next((n for n,s in own.items() if s==k+1),'?')
+        return None
+    return kind,used
+todo={}
+for a,n in ren.items():
+    xs=sorted(D.get(NA(n),()));
+    if len(xs)>MX: print(f'NOTE {a} {len(xs)} definers, {MX} read: {n[:90]}')
+    todo[a]=xs[:MX]
+with ThreadPoolExecutor(2) as ex: list(ex.map(comp,sorted({x for v in todo.values() for x in v})))
+bad=0; seen=0
+for a,xs in sorted(todo.items()):
+    n=ren[a]; h=f'{R}/cmp/{a}.new.obj'
+    if not xs or not os.path.exists(h): continue
+    hk=coff(h)[0].get(n)
+    for x in xs:
+        o=comp(x)
+        if not o: print('NOOBJ',x); continue
+        k,used=coff(o); seen+=1
+        if n not in k: continue
+        if hk=='strong' or k[n]=='strong': bad+=1; print(f'CLASH {a} {hk} v {x} {k[n]} {n[:110]}'); continue
+        c=subprocess.run([sys.executable,KD+'/comdat_cmp.py',n,h,o],capture_output=True,text=True).stdout
+        if 'DIFFERENT' in c.split('\n')[-2:][0] or c.rstrip().endswith('DIFFERENT'):
+            u=used(n)
+            print(f"{'CLASH' if u else 'unused'} {a} v {x} other bytes, {'used in '+u[:80] if u else 'not used'}: {n[:110]}"); bad+=bool(u)
+print(f'OUTCLASH {K} base {base} names {len(set(ren.values()))} objects read {seen} clashes {bad}')

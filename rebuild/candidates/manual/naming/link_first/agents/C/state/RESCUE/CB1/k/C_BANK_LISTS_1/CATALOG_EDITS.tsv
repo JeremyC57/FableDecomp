@@ -1,0 +1,77 @@
+address	field	old	new
+00c0ef90	Module	_global	PKCTRList<CDeferredTrigger>
+00c0f040	Module	_global	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0f050	Module	_global	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0f060	Module	_global	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0f2b0	Module	_gapscan	PKCTRList<CDeferredTrigger>
+00c0f2c0	Module	_gapscan	PKCTRList<CDeferredTrigger>
+00c0f2d0	Module	CTCCreatureNavigation	PKCTRList<CDeferredTrigger>
+00c0f2f0	Module	CVtable_012b22c8	PKCTRList<CDeferredTrigger>
+00c0f310	Module	CVtable_012b22c8	PKCTRList<CDeferredTrigger>
+00c0f330	Module	PKCTRList<CUnprovenListItem_012b22c8>	PKCTRList<CDeferredTrigger>
+00c0f340	Module	PKCTRList<CUnprovenListItem_012b22c8>	PKCTRList<CDeferredTrigger>
+00c0f350	Module	PKCTRList<CUnprovenListItem_012b22c8>	PKCTRList<CDeferredTrigger>
+00c0f360	Module	PKCTRList<CUnprovenListItem_012b22c8>	PKCTRList<CDeferredTrigger>
+00c0f370	Module	PKCTRList<CUnprovenListItem_012b22c8>	PKCTRList<CDeferredTrigger>
+00c0f380	Module	CVtable_012b22c8	PKCTRList<CDeferredTrigger>
+00c0f4d0	Module	_global	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0f580	Module	CVtable_012b2350	CDriverList
+00c0f5d0	Module	_unattributed	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0f640	Module	CVtable_012b2350	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0f660	Module	_gapscan	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0f680	Module	_unattributed	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0f6a0	Module	_gapscan	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0f6c0	Module	_gapscan	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0f780	Module	CVtable_012b23a0	CDeferredTriggerList
+00c0f7d0	Module	_unattributed	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0f840	Module	CVtable_012b23a0	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0f860	Module	_gapscan	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0f880	Module	_gapscan	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0f8a0	Module	_gapscan	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0f8c0	Module	_gapscan	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0f8e0	Module	_unattributed	PKCTRList<CDeferredTrigger>
+00c0f930	Module	_global	PKCTRItemAdapter<CDeferredTrigger>
+00c0f940	Module	_gapscan	PKCTRItemAdapter<CDeferredTrigger>
+00c0f960	Module	CVtable_012b23a0	PKCTRItemAdapter<CDeferredTrigger>
+00c0f980	Module	CVtable_012b23f0	CDriverGroupList
+00c0f9d0	Module	_unattributed	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0fa40	Module	CVtable_012b23f0	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0fa60	Module	_gapscan	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0fa80	Module	_gapscan	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0faa0	Module	_gapscan	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0fac0	Module	_gapscan	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0fb80	Module	CVtable_012b2350	CDriverList
+00c0fba0	Module	CVtable_012b23a0	CDeferredTriggerList
+00c0fbc0	Module	CVtable_012b23f0	CDriverGroupList
+00c0fc00	Module	_unattributed	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0fc70	Module	CVtable_012b2440	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0fc90	Module	_gapscan	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0fcb0	Module	_gapscan	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0fcd0	Module	_gapscan	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0fcf0	Module	_gapscan	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0fd10	Module	CVtable_012b2440	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>
+00c0fd50	Module	CVtable_012b2488	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>
+00c0fd90	Module	CVtable_012b24d0	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>
+00c0fdd0	Module	CVtable_012b2518	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>
+00c0fdf0	Module	CVtable_012b2560	CBufferedSampleList
+00c0fe40	Module	CVtable_012b2560	CBufferedSampleList
+00c0fe90	Module	CVtable_012b2350	CDriverList
+00c0fee0	Module	CVtable_012b23a0	CDeferredTriggerList
+00c0ff30	Module	CVtable_012b23f0	CDriverGroupList
+00c0ff80	Module	CVtable_012b2560	CBufferedSampleList
+00c0f040	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0f050	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0f060	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0f4d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fb80	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fba0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fbc0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fd10	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fd50	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fd90	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fdd0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0ff80	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0fb80	PassPattern	CLandscapeBackgroundPatch_00c0fb80_TEST PASS	00c0fb80_TEST PASS
+00c0fba0	PassPattern	CLandscapeBackgroundPatch_00c0fba0_TEST PASS	00c0fba0_TEST PASS
+00c0fdd0	PassPattern	CLandscapeBackgroundPatch_00c0fdd0_TEST PASS	00c0fdd0_TEST PASS
+00c0ff80	PassPattern	CLandscapeBackgroundPatch_00c0ff80_TEST PASS	00c0ff80_TEST PASS

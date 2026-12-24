@@ -1,0 +1,2 @@
+address	from	to	rule
+00c0f000	NODUPLICATES	ANY	inline destructor of the shared header, expanded in 0x00C0EA70 (its dead table store dropped) and kept for the unwind code 0x01211070; MAY list, A 2026-12-24 14:34 UTC

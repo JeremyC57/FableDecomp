@@ -1,5 +1,5 @@
 diff --git a/rebuild/include/engine/CFireHeartPatternDef.h b/rebuild/include/engine/CFireHeartPatternDef.h
-index c2220ad74..c2ddf06ae 100644
+index c2220ad747..fefd3ea979 100644
 --- a/rebuild/include/engine/CFireHeartPatternDef.h
 +++ b/rebuild/include/engine/CFireHeartPatternDef.h
 @@ -9,7 +9,9 @@
@@ -8,12 +8,12 @@ index c2220ad74..c2ddf06ae 100644
      CFireHeartPatternDef();
 +#ifndef FABLE_RETAIL_CFIREHEARTPATTERNDEF_IMPLICIT_COPY
      CFireHeartPatternDef(const CFireHeartPatternDef&);
-+#endif  // Opt-in (kit B_FILLN_1, row 0x00D34EC0 std::_Construct): the implicit copy constructor, which that row expands.
++#endif  // Opt-in (kit C_FILLN_1, row 0x00D34EC0 std::_Construct): the implicit copy constructor, which that row expands.
      CFireHeartPatternDef& operator=(const CFireHeartPatternDef&);
      virtual ~CFireHeartPatternDef();
      virtual void Copy(const CDefClassBase*);
 diff --git a/rebuild/include/engine/CQ_AmbushTradersScript.h b/rebuild/include/engine/CQ_AmbushTradersScript.h
-index 9f8dc7be6..94d7aab8e 100644
+index 9f8dc7be6c..120740258a 100644
 --- a/rebuild/include/engine/CQ_AmbushTradersScript.h
 +++ b/rebuild/include/engine/CQ_AmbushTradersScript.h
 @@ -29,7 +29,9 @@ public:
@@ -22,12 +22,12 @@ index 9f8dc7be6..94d7aab8e 100644
  #endif
 +#ifndef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR
          ~TeleportData();                                                 // 0x00CDBC50
-+#endif  // Opt-in (B_FILLN_1, row 0x00CDC000 std::__destroy_aux): the implicit destructor, which that range destroy expands.
++#endif  // Opt-in (C_FILLN_1, row 0x00CDC000 std::__destroy_aux): the implicit destructor, which that range destroy expands.
          CCharString defName;                                             // +0x00
          unsigned long appearanceSeed;                                    // +0x04
          float health;                                                    // +0x08
 diff --git a/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h b/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h
-index 5eddb010f..0b7adf6f5 100644
+index 5eddb010f5..3b046297b9 100644
 --- a/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h
 +++ b/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h
 @@ -43,6 +43,10 @@ public:
@@ -35,14 +35,14 @@ index 5eddb010f..0b7adf6f5 100644
      CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase&);
  #endif
 +#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_COPY
-+    // (same kind; kit B_FILLN_1) The size-optimised vector helpers 0x00CD25E8 and 0x00CD2613 call the copy ctor COMDAT 0x00905330.
++    // (same kind; kit C_FILLN_1) The size-optimised vector helpers 0x00CD25E8 and 0x00CD2613 call the copy ctor COMDAT 0x00905330.
 +    CScriptGameResourceObjectScriptedThingBase(const CScriptGameResourceObjectScriptedThingBase&);
 +#endif
  #ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
      // (same kind) The TU of 0x00DC1770 calls the ctor COMDAT 0x007E72A0 (??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ).
      CScriptGameResourceObjectScriptedThingBase();
 diff --git a/rebuild/src/compiled/00/40/CBankFileAsyncData_FreeBuffer_0040f470.cpp b/rebuild/src/compiled/00/40/CBankFileAsyncData_FreeBuffer_0040f470.cpp
-index 29476ba22..34571f11d 100644
+index 29476ba22b..34571f11d7 100644
 --- a/rebuild/src/compiled/00/40/CBankFileAsyncData_FreeBuffer_0040f470.cpp
 +++ b/rebuild/src/compiled/00/40/CBankFileAsyncData_FreeBuffer_0040f470.cpp
 @@ -1,20 +1,8 @@
@@ -76,7 +76,7 @@ index 29476ba22..34571f11d 100644
 +#include "stlport/fable_deque.h"
 +template std::_Deque_base<ETutorialCategory, std::allocator<ETutorialCategory> >::~_Deque_base();
 diff --git a/rebuild/src/compiled/00/40/Global_Vector_FreeElements_0040e130.cpp b/rebuild/src/compiled/00/40/Global_Vector_FreeElements_0040e130.cpp
-index c99b2c300..c29d5594f 100644
+index c99b2c300d..c29d5594fa 100644
 --- a/rebuild/src/compiled/00/40/Global_Vector_FreeElements_0040e130.cpp
 +++ b/rebuild/src/compiled/00/40/Global_Vector_FreeElements_0040e130.cpp
 @@ -1,10 +1,8 @@
@@ -99,7 +99,7 @@ index c99b2c300..c29d5594f 100644
 +#include "stlport/fable_deque.h"
 +template void std::_Deque_base<ETutorialCategory, std::allocator<ETutorialCategory> >::_M_destroy_nodes(ETutorialCategory**, ETutorialCategory**);
 diff --git a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046420b.cpp b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046420b.cpp
-index f618ebfac..8e9e3c4e4 100644
+index f618ebfac8..8e9e3c4e4e 100644
 --- a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046420b.cpp
 +++ b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046420b.cpp
 @@ -1,14 +1,11 @@
@@ -130,7 +130,7 @@ index f618ebfac..8e9e3c4e4 100644
 +#include "engine/EWeaponClass.h"
 +template EWeaponClass* std::uninitialized_fill_n<EWeaponClass*,unsigned int,EWeaponClass >(EWeaponClass*, unsigned int, const EWeaponClass&);
 diff --git a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00465a57.cpp b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00465a57.cpp
-index f618ebfac..a0837e71d 100644
+index f618ebfac8..a0837e71d3 100644
 --- a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00465a57.cpp
 +++ b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00465a57.cpp
 @@ -1,14 +1,14 @@
@@ -164,7 +164,7 @@ index f618ebfac..a0837e71d 100644
 +#include "engine/CDefString.h"
 +template CDefString* std::uninitialized_fill_n<CDefString*,unsigned int,CDefString >(CDefString*, unsigned int, const CDefString&);
 diff --git a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00466f54.cpp b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00466f54.cpp
-index 50f51dfb9..f1c5882a3 100644
+index 50f51dfb98..f1c5882a39 100644
 --- a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00466f54.cpp
 +++ b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00466f54.cpp
 @@ -1,20 +1,12 @@
@@ -202,7 +202,7 @@ index 50f51dfb9..f1c5882a3 100644
 +#include "engine/CBrainUpdateZone.h"
 +template CBrainUpdateZone* std::uninitialized_fill_n<CBrainUpdateZone*,unsigned int,CBrainUpdateZone >(CBrainUpdateZone*, unsigned int, const CBrainUpdateZone&);
 diff --git a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00467445.cpp b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00467445.cpp
-index 56e546b8c..a49050883 100644
+index 56e546b8c1..a490508833 100644
 --- a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00467445.cpp
 +++ b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_00467445.cpp
 @@ -1,20 +1,15 @@
@@ -243,7 +243,7 @@ index 56e546b8c..a49050883 100644
 +#include "engine/CBrainBehaviour.h"
 +template CBrainBehaviour* std::uninitialized_fill_n<CBrainBehaviour*,unsigned int,CBrainBehaviour >(CBrainBehaviour*, unsigned int, const CBrainBehaviour&);
 diff --git a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9.cpp b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9.cpp
-index bf9437683..db0ae9b51 100644
+index bf9437683d..db0ae9b519 100644
 --- a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9.cpp
 +++ b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9.cpp
 @@ -1,14 +1,11 @@
@@ -274,7 +274,7 @@ index bf9437683..db0ae9b51 100644
 +enum ECreatureGeneratorGenerateType { };                 // enumerators not needed (as 0x00469851, 0x0046988F)
 +template ECreatureGeneratorGenerateType* std::uninitialized_fill_n<ECreatureGeneratorGenerateType*,unsigned int,ECreatureGeneratorGenerateType >(ECreatureGeneratorGenerateType*, unsigned int, const ECreatureGeneratorGenerateType&);
 diff --git a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046ccfc.cpp b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046ccfc.cpp
-index f618ebfac..88f2d2fee 100644
+index f618ebfac8..88f2d2fee4 100644
 --- a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046ccfc.cpp
 +++ b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046ccfc.cpp
 @@ -1,14 +1,11 @@
@@ -305,7 +305,7 @@ index f618ebfac..88f2d2fee 100644
 +#include "engine/EActionRegisteredType.h"
 +template EActionRegisteredType* std::uninitialized_fill_n<EActionRegisteredType*,unsigned int,EActionRegisteredType >(EActionRegisteredType*, unsigned int, const EActionRegisteredType&);
 diff --git a/rebuild/src/compiled/00/46/global_fillC3DClothQuadC3DClothQuad_0046b81d.cpp b/rebuild/src/compiled/00/46/global_fillC3DClothQuadC3DClothQuad_0046b81d.cpp
-index 66fee3e33..65868fb4a 100644
+index 66fee3e334..65868fb4a8 100644
 --- a/rebuild/src/compiled/00/46/global_fillC3DClothQuadC3DClothQuad_0046b81d.cpp
 +++ b/rebuild/src/compiled/00/46/global_fillC3DClothQuadC3DClothQuad_0046b81d.cpp
 @@ -1,19 +1,17 @@
@@ -346,7 +346,7 @@ index 66fee3e33..65868fb4a 100644
 +#include "engine/CSoundDef.h"
 +template CMusicEntry* std::uninitialized_fill_n<CMusicEntry*,unsigned int,CMusicEntry >(CMusicEntry*, unsigned int, const CMusicEntry&);
 diff --git a/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_00479875.cpp b/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_00479875.cpp
-index e776fa456..46174644d 100644
+index e776fa456e..46174644d0 100644
 --- a/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_00479875.cpp
 +++ b/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_00479875.cpp
 @@ -1,53 +1,17 @@
@@ -422,7 +422,7 @@ index e776fa456..46174644d 100644
 +#include "engine/COpinionDeedReactionDef.h"
 +template COpinionDeedReactionDef* std::uninitialized_fill_n<COpinionDeedReactionDef*,unsigned int,COpinionDeedReactionDef >(COpinionDeedReactionDef*, unsigned int, const COpinionDeedReactionDef&);
 diff --git a/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047a6e7.cpp b/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047a6e7.cpp
-index bd16eaa1a..22a399fe7 100644
+index bd16eaa1aa..22a399fe73 100644
 --- a/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047a6e7.cpp
 +++ b/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047a6e7.cpp
 @@ -1,53 +1,19 @@
@@ -500,7 +500,7 @@ index bd16eaa1a..22a399fe7 100644
 +#include "engine/CAbilityTrackDef.h"
 +template CAbilityTrackDef* std::uninitialized_fill_n<CAbilityTrackDef*,unsigned int,CAbilityTrackDef >(CAbilityTrackDef*, unsigned int, const CAbilityTrackDef&);
 diff --git a/rebuild/src/compiled/00/49/CCamera_CCamera_0049d380.cpp b/rebuild/src/compiled/00/49/CCamera_CCamera_0049d380.cpp
-index f221501fa..8a1c1f5b1 100644
+index f221501fa9..8a1c1f5b1e 100644
 --- a/rebuild/src/compiled/00/49/CCamera_CCamera_0049d380.cpp
 +++ b/rebuild/src/compiled/00/49/CCamera_CCamera_0049d380.cpp
 @@ -1,39 +1,11 @@
@@ -556,7 +556,7 @@ index f221501fa..8a1c1f5b1 100644
 +// scaffolding, not retail: this instantiation only makes the compiler emit the constructor
 +template void std::_Construct<CCamera, CCamera>(CCamera*, const CCamera&);
 diff --git a/rebuild/src/compiled/00/4e/global_Fillnunsignedlongunsignedintunsignedlong_004e887d.cpp b/rebuild/src/compiled/00/4e/global_Fillnunsignedlongunsignedintunsignedlong_004e887d.cpp
-index f618ebfac..39d7f32c2 100644
+index f618ebfac8..39d7f32c2b 100644
 --- a/rebuild/src/compiled/00/4e/global_Fillnunsignedlongunsignedintunsignedlong_004e887d.cpp
 +++ b/rebuild/src/compiled/00/4e/global_Fillnunsignedlongunsignedintunsignedlong_004e887d.cpp
 @@ -1,14 +1,11 @@
@@ -587,7 +587,7 @@ index f618ebfac..39d7f32c2 100644
 +enum EVillageTaskType { };                               // enumerators not needed
 +template EVillageTaskType* std::uninitialized_fill_n<EVillageTaskType*,unsigned int,EVillageTaskType >(EVillageTaskType*, unsigned int, const EVillageTaskType&);
 diff --git a/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004ea0e3.cpp b/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004ea0e3.cpp
-index 66fee3e33..0fcae671a 100644
+index 66fee3e334..0fcae671ae 100644
 --- a/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004ea0e3.cpp
 +++ b/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004ea0e3.cpp
 @@ -1,19 +1,15 @@
@@ -626,7 +626,7 @@ index 66fee3e33..0fcae671a 100644
 +#include "engine/CParticleAttacherDef.h"
 +template NParticleAttachment::CParticleAttachmentInfo* std::uninitialized_fill_n<NParticleAttachment::CParticleAttachmentInfo*,unsigned int,NParticleAttachment::CParticleAttachmentInfo >(NParticleAttachment::CParticleAttachmentInfo*, unsigned int, const NParticleAttachment::CParticleAttachmentInfo&);
 diff --git a/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004eb5bb.cpp b/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004eb5bb.cpp
-index 66fee3e33..ca2f9bd37 100644
+index 66fee3e334..ca2f9bd376 100644
 --- a/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004eb5bb.cpp
 +++ b/rebuild/src/compiled/00/4e/global_fillC3DClothQuadC3DClothQuad_004eb5bb.cpp
 @@ -1,19 +1,12 @@
@@ -662,7 +662,7 @@ index 66fee3e33..ca2f9bd37 100644
 +#include "engine/CExplosionRing.h"
 +template CExplosionRing* std::uninitialized_fill_n<CExplosionRing*,unsigned int,CExplosionRing >(CExplosionRing*, unsigned int, const CExplosionRing&);
 diff --git a/rebuild/src/compiled/00/51/std_uninitializedfilln_00513a00.cpp b/rebuild/src/compiled/00/51/std_uninitializedfilln_00513a00.cpp
-index f3d57d03e..c3ddf5d98 100644
+index f3d57d03ef..c3ddf5d983 100644
 --- a/rebuild/src/compiled/00/51/std_uninitializedfilln_00513a00.cpp
 +++ b/rebuild/src/compiled/00/51/std_uninitializedfilln_00513a00.cpp
 @@ -1,27 +1,16 @@
@@ -711,7 +711,7 @@ index f3d57d03e..c3ddf5d98 100644
 +typedef CElementName::Type TElem;
 +template TElem* std::__uninitialized_fill_n<TElem*,unsigned int,TElem>(TElem*, unsigned int, const TElem&, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/59/stdVectorbase_Vectorbase_0059ab7c.cpp b/rebuild/src/compiled/00/59/stdVectorbase_Vectorbase_0059ab7c.cpp
-index c26e1d465..0b5b23dec 100644
+index c26e1d465e..0b5b23dec8 100644
 --- a/rebuild/src/compiled/00/59/stdVectorbase_Vectorbase_0059ab7c.cpp
 +++ b/rebuild/src/compiled/00/59/stdVectorbase_Vectorbase_0059ab7c.cpp
 @@ -1,8 +1,8 @@
@@ -746,79 +746,8 @@ index c26e1d465..0b5b23dec 100644
  template class _Vector_base<_Elem, allocator<_Elem> >;
  }
 \ No newline at end of file
-diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_AddClothingToThing_005b43a2.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_AddClothingToThing_005b43a2.cpp
-index c183b042d..228020680 100644
---- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_AddClothingToThing_005b43a2.cpp
-+++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_AddClothingToThing_005b43a2.cpp
-@@ -18,15 +18,16 @@
- // STLport 4.6 list<long> (stlport/fable_containers.h): _List_base constructor 0x0042AB58 / destructor 0x0042AB73 out of line
- // (FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE), erase(iterator) out of line at 0x00429B02 (explicit specialisation, declared only).
- template<> std::list<long>::iterator std::list<long>::erase(std::list<long>::iterator position);   // 0x00429B02
--struct CLongVector {                                           // STLport vector<long> (12 bytes)
--    long* _M_start;
--    long* _M_finish;
--    long* _M_end_of_storage;
-+enum EClothingSuitPart;                                         // Ego_r.pdb
-+namespace std { template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& value); }   // <EClothingSuitPart*> 0x005BA7F9
-+struct CLongVector {                                           // STLport vector<EClothingSuitPart> (12 bytes)
-+    EClothingSuitPart* _M_start;
-+    EClothingSuitPart* _M_finish;
-+    EClothingSuitPart* _M_end_of_storage;
-     CLongVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-     ~CLongVector() { if (_M_start) free(_M_start); }
-     void push_back_005bba94(const long& value);                         // 0x005BBA94
- };
--long* __fastcall FindLong(long* first, long* last, const long& value);   // 0x005BA7F9 (std::find)
- 
- struct SNode { long _M_color; SNode* _M_parent; SNode* _M_left; SNode* _M_right; long first; long second; };
- SNode* __cdecl Successor(SNode* node);                         // 0x004292C0
-@@ -206,7 +207,7 @@ void CTCInventoryClothing::AddClothingToThing(long item, CThing* thing)
-             }
-             for (SNode* part = suitDef->Parts.begin(); part != suitDef->Parts.end(); part = Successor(part)) {
-                 if (GetNumberOfItemsOfTypeInInventory(part->second) > 0) {
--                    if (FindLong(keptParts._M_start, keptParts._M_finish, part->first) == keptParts._M_finish)
-+                    if (std::find(keptParts._M_start, keptParts._M_finish, (const EClothingSuitPart&)part->first) == keptParts._M_finish)
-                         modifiers->AddAppearanceModifierWithReplace(part->second);
-                 }
-             }
-diff --git a/rebuild/src/compiled/00/5b/vectorEWeaponClass_UmoveEWeaponClass_005ba7f9.cpp b/rebuild/src/compiled/00/5b/vectorEWeaponClass_UmoveEWeaponClass_005ba7f9.cpp
-index bf234ae6f..a8c902e04 100644
---- a/rebuild/src/compiled/00/5b/vectorEWeaponClass_UmoveEWeaponClass_005ba7f9.cpp
-+++ b/rebuild/src/compiled/00/5b/vectorEWeaponClass_UmoveEWeaponClass_005ba7f9.cpp
-@@ -1,12 +1,20 @@
--#pragma optimize("s",on)
--struct EWeaponClass;
-+// std::find<EClothingSuitPart*, EClothingSuitPart>(first, last, const value&) -- STLport 4.6 _algobase.h find: forward to __find (0x005BA30D).
-+// Leaf: ??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x005BA7F9, 19 bytes, __fastcall COMDAT, `ret 4`. Caller CTCInventoryClothing::AddClothingToThing 0x005B43A2.
-+#pragma optimize("s", on)
-+#define FABLE_RETAIL_STLP_FIND
-+#include "stlport/fable_containers.h"
-+#include "stlport/fable_algorithm.h"
-+enum EClothingSuitPart { };                      // Ego_r.pdb (enumerators not needed)
- 
--struct AllocT {
--    EWeaponClass* construct_005ba30d(EWeaponClass* p, char* local);
--};
--
--EWeaponClass* __fastcall _Umove_EWeaponClass(AllocT* self, int edx_unused, EWeaponClass* p)
-+namespace std {
-+template <class _RandomAccessIter, class _Tp>
-+_RandomAccessIter FABLE_FASTCALL __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,
-+                                        const random_access_iterator_tag&);   // 0x005BA30D (out of line)
-+template <class _InputIter, class _Tp>
-+_InputIter FABLE_FASTCALL find(_InputIter __first, _InputIter __last, const _Tp& __val)
- {
--    char local;
--    return self->construct_005ba30d(p, &local);
--}
-\ No newline at end of file
-+    return __find(__first, __last, __val, random_access_iterator_tag());
-+}
-+}
-+template EClothingSuitPart* FABLE_FASTCALL std::find<EClothingSuitPart*, EClothingSuitPart>(EClothingSuitPart*, EClothingSuitPart*, const EClothingSuitPart&);
 diff --git a/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656fab.cpp b/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656fab.cpp
-index 83fc3b55c..8913ea6b0 100644
+index 83fc3b55c8..8913ea6b0b 100644
 --- a/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656fab.cpp
 +++ b/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656fab.cpp
 @@ -1,61 +1,11 @@
@@ -896,7 +825,7 @@ index 83fc3b55c..8913ea6b0 100644
 +#include "engine/C2DCoordI.h"
 +template void std::vector<C2DCoordI>::resize(size_type, const C2DCoordI&);
 diff --git a/rebuild/src/compiled/00/65/stdvectorC2DCoordI_Mfillinsert_00656a40.cpp b/rebuild/src/compiled/00/65/stdvectorC2DCoordI_Mfillinsert_00656a40.cpp
-index c8a8454a7..ceafff09f 100644
+index c8a8454a70..ceafff09f4 100644
 --- a/rebuild/src/compiled/00/65/stdvectorC2DCoordI_Mfillinsert_00656a40.cpp
 +++ b/rebuild/src/compiled/00/65/stdvectorC2DCoordI_Mfillinsert_00656a40.cpp
 @@ -1,5 +1,6 @@
@@ -1048,7 +977,7 @@ index c8a8454a7..ceafff09f 100644
 +#pragma optimize("s", on)
 +template void std::vector<C2DCoordI>::_M_fill_insert(C2DCoordI*, unsigned int, const C2DCoordI&);
 diff --git a/rebuild/src/compiled/00/8b/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_008b2580.cpp b/rebuild/src/compiled/00/8b/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_008b2580.cpp
-index 05e18f7bb..0bdc76a65 100644
+index 05e18f7bb6..0bdc76a654 100644
 --- a/rebuild/src/compiled/00/8b/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_008b2580.cpp
 +++ b/rebuild/src/compiled/00/8b/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_008b2580.cpp
 @@ -1,11 +1,10 @@
@@ -1075,7 +1004,7 @@ index 05e18f7bb..0bdc76a65 100644
 +#include "engine/CCombatAction.h"
 +template CCombatAction* __fastcall std::__uninitialized_copy(const CCombatAction*, const CCombatAction*, CCombatAction*, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/8b/global_MoveCountedPointer008b2140_008b2140.cpp b/rebuild/src/compiled/00/8b/global_MoveCountedPointer008b2140_008b2140.cpp
-index dc7242442..515cf3d3b 100644
+index dc72424425..515cf3d3b4 100644
 --- a/rebuild/src/compiled/00/8b/global_MoveCountedPointer008b2140_008b2140.cpp
 +++ b/rebuild/src/compiled/00/8b/global_MoveCountedPointer008b2140_008b2140.cpp
 @@ -1,51 +1,13 @@
@@ -1142,7 +1071,7 @@ index dc7242442..515cf3d3b 100644
 +#include "engine/CCombatAction.h"
 +template CCombatAction* __fastcall std::__copy(const CCombatAction*, const CCombatAction*, CCombatAction*, const std::random_access_iterator_tag&, int*);
 diff --git a/rebuild/src/compiled/00/8b/stdvectorCCombatAction_operator_008b3180.cpp b/rebuild/src/compiled/00/8b/stdvectorCCombatAction_operator_008b3180.cpp
-index 3bfa5fbc4..3001d8ab6 100644
+index 3bfa5fbc42..3001d8ab64 100644
 --- a/rebuild/src/compiled/00/8b/stdvectorCCombatAction_operator_008b3180.cpp
 +++ b/rebuild/src/compiled/00/8b/stdvectorCCombatAction_operator_008b3180.cpp
 @@ -2,38 +2,11 @@
@@ -1194,7 +1123,7 @@ index 3bfa5fbc4..3001d8ab6 100644
 +#include "engine/CCombatAction.h"
 +template std::vector<CCombatAction>& std::vector<CCombatAction>::operator=(const std::vector<CCombatAction>&);
 diff --git a/rebuild/src/compiled/00/b2/std_uninitializedfilln_00b28f60.cpp b/rebuild/src/compiled/00/b2/std_uninitializedfilln_00b28f60.cpp
-index 05b5f43e7..7585987b0 100644
+index 05b5f43e7b..7585987b00 100644
 --- a/rebuild/src/compiled/00/b2/std_uninitializedfilln_00b28f60.cpp
 +++ b/rebuild/src/compiled/00/b2/std_uninitializedfilln_00b28f60.cpp
 @@ -1,24 +1,10 @@
@@ -1234,7 +1163,7 @@ index 05b5f43e7..7585987b0 100644
 +#include "stlport/fable_containers.h"
 +template CCamera* std::__uninitialized_fill_n<CCamera*,unsigned int,CCamera>(CCamera*, unsigned int, const CCamera&, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/b8/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b82cc0.cpp b/rebuild/src/compiled/00/b8/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b82cc0.cpp
-index 05e18f7bb..7d0132af1 100644
+index 05e18f7bb6..7d0132af16 100644
 --- a/rebuild/src/compiled/00/b8/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b82cc0.cpp
 +++ b/rebuild/src/compiled/00/b8/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b82cc0.cpp
 @@ -1,11 +1,10 @@
@@ -1261,7 +1190,7 @@ index 05e18f7bb..7d0132af1 100644
 +#include "engine/CParticleSimulation.h"
 +template CCountedPointer<CParticleSimulation>* std::__uninitialized_copy<CCountedPointer<CParticleSimulation>*,CCountedPointer<CParticleSimulation>* >(CCountedPointer<CParticleSimulation>*, CCountedPointer<CParticleSimulation>*, CCountedPointer<CParticleSimulation>*, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp b/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
-index 05e18f7bb..ca9a5bf8e 100644
+index 05e18f7bb6..ca9a5bf8e5 100644
 --- a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
 +++ b/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
 @@ -1,11 +1,10 @@
@@ -1288,7 +1217,7 @@ index 05e18f7bb..ca9a5bf8e 100644
 +class CUnprovenPointee_00b97cb0;                     // descriptive: the pointee type is not known
 +template CCountedPointer<CUnprovenPointee_00b97cb0>* std::__uninitialized_copy<CCountedPointer<CUnprovenPointee_00b97cb0>*,CCountedPointer<CUnprovenPointee_00b97cb0>* >(CCountedPointer<CUnprovenPointee_00b97cb0>*, CCountedPointer<CUnprovenPointee_00b97cb0>*, CCountedPointer<CUnprovenPointee_00b97cb0>*, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/c2/stdvectorCUnprovenFillWord00C29580_Ufill_00c29580.cpp b/rebuild/src/compiled/00/c2/stdvectorCUnprovenFillWord00C29580_Ufill_00c29580.cpp
-index a9e1c7eb1..7c38537a6 100644
+index a9e1c7eb10..7c38537a6d 100644
 --- a/rebuild/src/compiled/00/c2/stdvectorCUnprovenFillWord00C29580_Ufill_00c29580.cpp
 +++ b/rebuild/src/compiled/00/c2/stdvectorCUnprovenFillWord00C29580_Ufill_00c29580.cpp
 @@ -1,7 +1,14 @@
@@ -1314,166 +1243,8 @@ index a9e1c7eb1..7c38537a6 100644
 +
 +template PKCHandleBasedMemoryPool::CHeader** std::vector<PKCHandleBasedMemoryPool::CHeader*>::_Ufill(
 +    PKCHandleBasedMemoryPool::CHeader**, unsigned int, PKCHandleBasedMemoryPool::CHeader* const&);
-diff --git a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
-index 47c55c459..9021d66ae 100644
---- a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
-+++ b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
-@@ -16,6 +16,15 @@
- #include <string.h>
- #include <stdlib.h>
- #include <math.h>
-+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
-+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
-+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
-+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_COPY
-+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
-+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
-+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
-+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
-+#define FABLE_RETAIL_CCHARSTRING_CONCAT_CHAR_PASS30
- #define FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE
- #define FABLE_RETAIL_ASSERT_DEAD_ARM
- #define FABLE_RETAIL_CCHARSTRING
-@@ -23,7 +32,6 @@
- #define FABLE_RETAIL_CCHARSTRING_STARTSWITH_ASSERT
- #define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
- #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
--#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE
- #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
- #define FABLE_RETAIL_CCHARSTRING_WHITESPACE
- #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
-@@ -101,8 +109,107 @@ typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsc
- //   declares it, as the landed 0x00D67890 does.
- template<> std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector();   // 0x00CD319B
- template<> std::vector<CScreenFilterSThingByPass>::~vector();                    // 0x00CD3C8B, for the same reason
-+template<> void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_clear();   // 0x00CD325F, called out of line as well
-+template<> void std::vector<CScreenFilterSThingByPass>::_M_clear();                    // 0x00CD3D0B
- 
- extern template long& std::map<CCharString, long>::operator[](const CCharString&);   // 0x00519230, called out of line
-+// Fidelity: declarations, not retail text. Retail calls these functions of the shared headers out of line; this file is compiled for size and would
-+//   emit copies of its own that differ from retail's. The declarations keep the calls and drop the copies.
-+extern template void std::vector<CCharString>::resize(unsigned int);                      // 0x0049B760
-+extern template std::vector<CScriptThing>::~vector();                                     // 0x008AC970
-+extern template void std::vector<CScriptThing>::push_back(const CScriptThing&);           // 0x008ADF90
-+extern template void std::vector<CScriptThing>::clear();                                  // 0x008AD5C0
-+extern template void std::vector<C3DVector>::push_back(const C3DVector&);                 // 0x0066E630
-+extern template void std::vector<CScreenFilterSThingByPass>::push_back(const CScreenFilterSThingByPass&);
-+extern template void std::vector<CScriptGameResourceObjectScriptedThingBase>::resize(unsigned int);
-+extern template bool std::bitset<274>::test(unsigned int) const;                          // 0x00410DE0
-+extern template std::map<CCharString, bool>::map();                                       // 0x007ADD10
-+extern template std::map<CCharString, bool>::~map();                                      // 0x007ADB50
-+extern template bool& std::map<CCharString, bool>::operator[](const CCharString&);        // 0x008ADF10
-+extern template CScriptGameResourceObjectScriptedThingBase& CCutsceneActorMap::operator[](const CCharString&);   // 0x00CD3D2E
-+extern template std::map<CCharString, bool>::iterator std::map<CCharString, bool>::find(const CCharString&);      // 0x007ADB30
-+extern template std::map<CCharString, long>::iterator std::map<CCharString, long>::find(const CCharString&);      // 0x00515700
-+extern template std::map<CCharString, CCharString>::iterator std::map<CCharString, CCharString>::find(const CCharString&);   // 0x009EF360
-+extern template CCutsceneActorMap::iterator CCutsceneActorMap::find(const CCharString&);  // 0x00CD2B86's caller
-+extern template std::set<CCharString>::iterator std::set<CCharString>::find(const CCharString&) const;   // 0x004BAA30
-+extern template void CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::ReleaseData();   // 0x007E70E0
-+extern template void CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::ShareData(CScriptGameResourceObjectScriptedThingBase*, CCPPointerInfo*);   // 0x008AA8E0
-+extern template CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::operator=(const CCountedPointer<CScriptGameResourceObjectScriptedThingBase>&);   // 0x008AB1E0
-+extern template void std::_Rb_tree<CCharString, std::pair<const CCharString, bool>, std::_Select1st<std::pair<const CCharString, bool> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, bool> > >::clear();   // 0x007ACE20
-+extern template std::_Rb_tree<CCharString, std::pair<const CCharString, bool>, std::_Select1st<std::pair<const CCharString, bool> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, bool> > >::~_Rb_tree();   // 0x007ADB50
-+extern template CScriptThing* std::vector<CScriptThing>::erase(CScriptThing*, CScriptThing*);   // 0x008AC9D0
-+extern template CScriptThing* __fastcall std::__copy(CScriptThing*, CScriptThing*, CScriptThing*, const std::random_access_iterator_tag&, int*);   // 0x008AC2A0
-+#pragma optimize("", on)
-+template<> inline void std::vector<float>::_M_insert_overflow(float* position, const float& x, const __true_type&, size_type n, bool atEnd)   // 0x004408A0
-+{
-+    const size_type oldSize = size(); const size_type len = oldSize + (max)(oldSize, n);
-+    float* newStart = _M_end_of_storage.allocate(len);
-+    float* newFinish = (float*)__copy_trivial(_M_start, position, newStart);
-+    newFinish = fill_n(newFinish, n, x);
-+    if (!atEnd) newFinish = (float*)__copy_trivial(position, _M_finish, newFinish);
-+    _M_clear(); _M_set(newStart, newFinish, newStart + len);
-+}
-+#pragma optimize("s", on)
-+#pragma optimize("", on)
-+template<> inline void std::vector<float>::push_back(const float& x)                                     // 0x00568850
-+{
-+    if (_M_finish != _M_end_of_storage._M_data) { _Construct(_M_finish, x); ++_M_finish; }
-+    else _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-+}
-+#pragma optimize("s", on)
-+#pragma optimize("", on)
-+static FABLE_FORCEINLINE CCharString* CopyUp(CCharString* first, CCharString* last, CCharString* result)   // __uninitialized_copy, expanded in 0x00433530
-+{ for (; first != last; ++first, ++result) std::_Construct(result, *first); return result; }
-+static FABLE_FORCEINLINE void DestroyUp(CCharString* first, CCharString* last) { for (; first != last; ++first) first->~CCharString(); }
-+template<> inline void std::vector<CCharString>::_M_insert_overflow(CCharString* position, const CCharString& x, const __false_type&, size_type n, bool atEnd)   // 0x00433530
-+{
-+    const size_type oldSize = size(); const size_type len = oldSize + (max)(oldSize, n);
-+    CCharString* newStart = _M_end_of_storage.allocate(len);
-+    CCharString* newFinish = newStart;
-+    newFinish = CopyUp(_M_start, position, newStart);
-+    if (n == 1) { _Construct(newFinish, x); ++newFinish; }
-+    else newFinish = __uninitialized_fill_n(newFinish, n, x, __false_type());
-+    if (!atEnd) newFinish = CopyUp(position, _M_finish, newFinish);
-+    DestroyUp(_M_start, _M_finish);
-+    _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
-+    _M_set(newStart, newFinish, newStart + len);
-+}
-+#pragma optimize("s", on)
-+#pragma optimize("", on)
-+template<> inline void std::vector<CCharString>::push_back(const CCharString& x)                         // 0x0044BFF0
-+{
-+    if (_M_finish != _M_end_of_storage._M_data) { _Construct(_M_finish, x); ++_M_finish; }
-+    else _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-+}
-+#pragma optimize("s", on)
-+#pragma optimize("", on)
-+template<> inline std::vector<CCharString>::~vector() { _Destroy(_M_start, _M_finish); }                 // 0x00414EA0
-+#pragma optimize("s", on)
-+#pragma optimize("", on)
-+template<> inline std::pair<ETCInterfaceType, CTCBase*>* CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound(const ETCInterfaceType& key)   // 0x0040F020
-+{
-+    iterator first = this->begin();
-+    long count = this->end() - first;
-+    while (count > 0) {
-+        long half = count / 2;
-+        iterator middle = first + half;
-+        if (middle->first < key) { first = middle + 1; count -= half + 1; }
-+        else count = half;
-+    }
-+    return first;
-+}
-+#pragma optimize("s", on)
-+#pragma optimize("", on)
-+static FABLE_FORCEINLINE long CompareText(const char* a, const char* b)                                   // CBasicString<char>::Compare, expanded in 0x004115A0
-+{
-+    for (; *a || *b; ++a, ++b) {
-+        if (*a < *b) return -1;
-+        else if (*a > *b) return 1;
-+    }
-+    return 0;
-+}
-+template<> inline __declspec(noinline) bool CBasicString<char>::operator==(const char* text) const { return CompareText(PData, text) == 0; }   // 0x004115A0
-+#pragma optimize("s", on)
- CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0
- extern CGameScriptInterfaceBase* pDSTGame;                                        // 0x0143E8F8
- extern long g_CutsceneSoundFrame;                                                 // 0x013B83C8 (descriptive)
-@@ -141,20 +248,7 @@ static inline bool IsScriptingActor(const CScriptGameResourceObjectScriptedThing
- }
- // A cutscene actor name as a script thing: "HERO" is the hero, a valid actor in the cast map gives its thing, anything else
- // is looked up by script name (landed 0x00CBF9DE).
--CScriptThing __fastcall CSFindThing(const CCharString& name, CCutsceneActorMap& actors)   // 0x00CBF9DE
--{
--    CScriptThing thing;
--    if (name == "HERO") {
--        thing = pDSTGame->GetHero();
--    } else {
--        CCutsceneActorMap::iterator it = actors.find(name);
--        if (it != actors.end() && (*it).second.IsValid() && IsScriptingActor(&(*it).second))
--            thing = (*it).second.GetScriptThing();
--        else
--            thing = pDSTGame->GetThingWithScriptName(name);
--    }
--    return thing;
--}
-+CScriptThing __fastcall CSFindThing(const CCharString& name, CCutsceneActorMap& actors);   // 0x00CBF9DE
- CScriptThing __fastcall GetBestThingFromMarkerList(const std::vector<CScriptThing>&, const CScriptThing&, const CScriptThing&, bool);   // 0x00CBF13C (Ego_r.pdb + FableWin.pdb ?GetBestThingFromMarkerList@@YI?AVCScriptThing@@...)
- void __fastcall InitializeMusicTypes();                                           // 0x00CBEB1A
- void __fastcall PlayCutsceneSound(std::map<int, CCharString>&, int);               // 0x00CBF7FE
 diff --git a/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd325f.cpp b/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd325f.cpp
-index f9153a77c..dcf57485d 100644
+index f9153a77cc..dcf57485d0 100644
 --- a/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd325f.cpp
 +++ b/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd325f.cpp
 @@ -1,16 +1,11 @@
@@ -1505,7 +1276,7 @@ index f9153a77c..dcf57485d 100644
 \ No newline at end of file
 +template void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_clear();
 diff --git a/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd3d0b.cpp b/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd3d0b.cpp
-index 963ca16a6..a600f5521 100644
+index 963ca16a69..a600f55213 100644
 --- a/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd3d0b.cpp
 +++ b/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd3d0b.cpp
 @@ -1,16 +1,13 @@
@@ -1539,7 +1310,7 @@ index 963ca16a6..a600f5521 100644
 \ No newline at end of file
 +template void std::vector<CScreenFilterSThingByPass>::_M_clear();
 diff --git a/rebuild/src/compiled/00/cd/CScreenFilterSThingByPass_CScreenFilterSThingByPass_00cd2ae2.cpp b/rebuild/src/compiled/00/cd/CScreenFilterSThingByPass_CScreenFilterSThingByPass_00cd2ae2.cpp
-index 403ba4605..e906d8241 100644
+index 403ba4605d..e906d82412 100644
 --- a/rebuild/src/compiled/00/cd/CScreenFilterSThingByPass_CScreenFilterSThingByPass_00cd2ae2.cpp
 +++ b/rebuild/src/compiled/00/cd/CScreenFilterSThingByPass_CScreenFilterSThingByPass_00cd2ae2.cpp
 @@ -1,6 +1,5 @@
@@ -1576,7 +1347,7 @@ index 403ba4605..e906d8241 100644
 +//   clashes with the copies of 0x00CD2E65, 0x00CD2E90 and 0x00CD3DCD (LNK2005). Included below with no code of its own.
 +#include "../src/compiled/00/cd/global_UninitCopyCElement1600cd2ae200cd2e65_00cd2e65.cpp"
 diff --git a/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd2afd.cpp b/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd2afd.cpp
-index 59dc0e46b..44e4d47ed 100644
+index 59dc0e46b7..44e4d47ed3 100644
 --- a/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd2afd.cpp
 +++ b/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd2afd.cpp
 @@ -1,22 +1,12 @@
@@ -1616,7 +1387,7 @@ index 59dc0e46b..44e4d47ed 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +template void __fastcall std::fill(CScriptGameResourceObjectScriptedThingBase*, CScriptGameResourceObjectScriptedThingBase*, const CScriptGameResourceObjectScriptedThingBase&);
 diff --git a/rebuild/src/compiled/00/cd/NScriptCQAmbushTradersScriptTeleportData_TeleportData_00cdbc50.cpp b/rebuild/src/compiled/00/cd/NScriptCQAmbushTradersScriptTeleportData_TeleportData_00cdbc50.cpp
-index bb319e605..bff00979e 100644
+index bb319e605b..bff00979e9 100644
 --- a/rebuild/src/compiled/00/cd/NScriptCQAmbushTradersScriptTeleportData_TeleportData_00cdbc50.cpp
 +++ b/rebuild/src/compiled/00/cd/NScriptCQAmbushTradersScriptTeleportData_TeleportData_00cdbc50.cpp
 @@ -11,23 +11,6 @@
@@ -1648,7 +1419,7 @@ index bb319e605..bff00979e 100644
 +//   std::__destroy_aux<TeleportData*> 0x00CDC000, which expands the destructor and whose object emits it out of line.
 +#include "../src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp"
 diff --git a/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp b/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp
-index 5a06e1617..98aa0681f 100644
+index 5a06e1617b..98aa0681f6 100644
 --- a/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp
 +++ b/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp
 @@ -1,51 +1,13 @@
@@ -1716,7 +1487,7 @@ index 5a06e1617..98aa0681f 100644
 +#include "engine/CQ_AmbushTradersScript.h"
 +template void __fastcall std::__destroy_aux(NScript::CQ_AmbushTradersScript::TeleportData*, NScript::CQ_AmbushTradersScript::TeleportData*, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/cd/global_UninitCopyCElement160090533000cd25e8_00cd25e8.cpp b/rebuild/src/compiled/00/cd/global_UninitCopyCElement160090533000cd25e8_00cd25e8.cpp
-index 01b8624ea..42ffc7239 100644
+index 01b8624ea7..42ffc7239c 100644
 --- a/rebuild/src/compiled/00/cd/global_UninitCopyCElement160090533000cd25e8_00cd25e8.cpp
 +++ b/rebuild/src/compiled/00/cd/global_UninitCopyCElement160090533000cd25e8_00cd25e8.cpp
 @@ -1,28 +1,12 @@
@@ -1761,7 +1532,7 @@ index 01b8624ea..42ffc7239 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +template CScriptGameResourceObjectScriptedThingBase* __fastcall std::__uninitialized_copy(CScriptGameResourceObjectScriptedThingBase*, CScriptGameResourceObjectScriptedThingBase*, CScriptGameResourceObjectScriptedThingBase*, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/cd/global_UninitCopyCElement1600cd2ae200cd2e65_00cd2e65.cpp b/rebuild/src/compiled/00/cd/global_UninitCopyCElement1600cd2ae200cd2e65_00cd2e65.cpp
-index 739396c36..6aaadfa29 100644
+index 739396c367..6aaadfa298 100644
 --- a/rebuild/src/compiled/00/cd/global_UninitCopyCElement1600cd2ae200cd2e65_00cd2e65.cpp
 +++ b/rebuild/src/compiled/00/cd/global_UninitCopyCElement1600cd2ae200cd2e65_00cd2e65.cpp
 @@ -1,28 +1,12 @@
@@ -1806,7 +1577,7 @@ index 739396c36..6aaadfa29 100644
 +#include "engine/CScreenFilterSThingByPass.h"
 +template CScreenFilterSThingByPass* __fastcall std::__uninitialized_copy(CScreenFilterSThingByPass*, CScreenFilterSThingByPass*, CScreenFilterSThingByPass*, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/cd/global_UninitFillNCElement160090533000cd2613_00cd2613.cpp b/rebuild/src/compiled/00/cd/global_UninitFillNCElement160090533000cd2613_00cd2613.cpp
-index d1873b1cd..8f3ca9fbd 100644
+index d1873b1cd7..8f3ca9fbda 100644
 --- a/rebuild/src/compiled/00/cd/global_UninitFillNCElement160090533000cd2613_00cd2613.cpp
 +++ b/rebuild/src/compiled/00/cd/global_UninitFillNCElement160090533000cd2613_00cd2613.cpp
 @@ -1,26 +1,12 @@
@@ -1849,7 +1620,7 @@ index d1873b1cd..8f3ca9fbd 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +template CScriptGameResourceObjectScriptedThingBase* __fastcall std::__uninitialized_fill_n(CScriptGameResourceObjectScriptedThingBase*, unsigned int, const CScriptGameResourceObjectScriptedThingBase&, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/cd/global_UninitFillNCElement1600cd2ae200cd2e90_00cd2e90.cpp b/rebuild/src/compiled/00/cd/global_UninitFillNCElement1600cd2ae200cd2e90_00cd2e90.cpp
-index 8d59f5f31..01ab0b947 100644
+index 8d59f5f311..01ab0b9476 100644
 --- a/rebuild/src/compiled/00/cd/global_UninitFillNCElement1600cd2ae200cd2e90_00cd2e90.cpp
 +++ b/rebuild/src/compiled/00/cd/global_UninitFillNCElement1600cd2ae200cd2e90_00cd2e90.cpp
 @@ -1,26 +1,12 @@
@@ -1892,7 +1663,7 @@ index 8d59f5f31..01ab0b947 100644
 +#include "engine/CScreenFilterSThingByPass.h"
 +template CScreenFilterSThingByPass* __fastcall std::__uninitialized_fill_n(CScreenFilterSThingByPass*, unsigned int, const CScreenFilterSThingByPass&, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPass_Minsertoverflow_00cd3dcd.cpp b/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPass_Minsertoverflow_00cd3dcd.cpp
-index 379882dbb..953babd48 100644
+index 379882dbb8..953babd48d 100644
 --- a/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPass_Minsertoverflow_00cd3dcd.cpp
 +++ b/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPass_Minsertoverflow_00cd3dcd.cpp
 @@ -7,66 +7,16 @@
@@ -1976,7 +1747,7 @@ index 379882dbb..953babd48 100644
 +#include "engine/CScreenFilterSThingByPass.h"
 +template void std::vector<CScreenFilterSThingByPass>::_M_insert_overflow(CScreenFilterSThingByPass*, const CScreenFilterSThingByPass&, const std::__false_type&, unsigned int, bool);
 diff --git a/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBase_Minsertoverflow_00cd36df.cpp b/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBase_Minsertoverflow_00cd36df.cpp
-index 7d0c8a375..8e07b2f91 100644
+index 7d0c8a3754..8e07b2f917 100644
 --- a/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBase_Minsertoverflow_00cd36df.cpp
 +++ b/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBase_Minsertoverflow_00cd36df.cpp
 @@ -7,67 +7,16 @@
@@ -2061,7 +1832,7 @@ index 7d0c8a375..8e07b2f91 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +template void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_insert_overflow(CScriptGameResourceObjectScriptedThingBase*, const CScriptGameResourceObjectScriptedThingBase&, const std::__false_type&, unsigned int, bool);
 diff --git a/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBasestdallocatorCScriptGameResour_pushback_00cd3a79.cpp b/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBasestdallocatorCScriptGameResour_pushback_00cd3a79.cpp
-index fab54d555..6f6bfaa0d 100644
+index fab54d555a..6f6bfaa0df 100644
 --- a/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBasestdallocatorCScriptGameResour_pushback_00cd3a79.cpp
 +++ b/rebuild/src/compiled/00/cd/stdvectorCScriptGameResourceObjectScriptedThingBasestdallocatorCScriptGameResour_pushback_00cd3a79.cpp
 @@ -1,40 +1,18 @@
@@ -2124,7 +1895,7 @@ index fab54d555..6f6bfaa0d 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +template void std::vector<CScriptGameResourceObjectScriptedThingBase>::push_back(const CScriptGameResourceObjectScriptedThingBase&);
 diff --git a/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp b/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp
-index f6f448e69..66fd4a496 100644
+index f6f448e69c..66fd4a4962 100644
 --- a/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp
 +++ b/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp
 @@ -9,78 +9,15 @@
@@ -2220,7 +1991,7 @@ index f6f448e69..66fd4a496 100644
 +#include "engine/CQ_AmbushTradersScript.h"
 +template std::vector<NScript::CQ_AmbushTradersScript::TeleportData>::~vector();
 diff --git a/rebuild/src/compiled/00/cd/vectorCScreenFilterSThingByPass_pushback_00cd3e7b.cpp b/rebuild/src/compiled/00/cd/vectorCScreenFilterSThingByPass_pushback_00cd3e7b.cpp
-index 6b306d723..f38dfc5da 100644
+index 6b306d7239..f38dfc5da0 100644
 --- a/rebuild/src/compiled/00/cd/vectorCScreenFilterSThingByPass_pushback_00cd3e7b.cpp
 +++ b/rebuild/src/compiled/00/cd/vectorCScreenFilterSThingByPass_pushback_00cd3e7b.cpp
 @@ -1,5 +1,4 @@
@@ -2273,7 +2044,7 @@ index 6b306d723..f38dfc5da 100644
 +#include "engine/CScreenFilterSThingByPass.h"
 +template void std::vector<CScreenFilterSThingByPass>::push_back(const CScreenFilterSThingByPass&);
 diff --git a/rebuild/src/compiled/00/cd/vectorCScriptGameResourceObjectScriptedThingBase_Mfillinsert_00cd378d.cpp b/rebuild/src/compiled/00/cd/vectorCScriptGameResourceObjectScriptedThingBase_Mfillinsert_00cd378d.cpp
-index c030d62fb..90c1a7437 100644
+index c030d62fb6..90c1a74376 100644
 --- a/rebuild/src/compiled/00/cd/vectorCScriptGameResourceObjectScriptedThingBase_Mfillinsert_00cd378d.cpp
 +++ b/rebuild/src/compiled/00/cd/vectorCScriptGameResourceObjectScriptedThingBase_Mfillinsert_00cd378d.cpp
 @@ -1,108 +1,19 @@
@@ -2404,7 +2175,7 @@ index c030d62fb..90c1a7437 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +template void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_fill_insert(CScriptGameResourceObjectScriptedThingBase*, unsigned int, const CScriptGameResourceObjectScriptedThingBase&);
 diff --git a/rebuild/src/compiled/00/cd/vectorEWeaponClass_UmoveEWeaponClass_00cd26d7.cpp b/rebuild/src/compiled/00/cd/vectorEWeaponClass_UmoveEWeaponClass_00cd26d7.cpp
-index a842e1c33..86bd30b00 100644
+index a842e1c330..86bd30b00f 100644
 --- a/rebuild/src/compiled/00/cd/vectorEWeaponClass_UmoveEWeaponClass_00cd26d7.cpp
 +++ b/rebuild/src/compiled/00/cd/vectorEWeaponClass_UmoveEWeaponClass_00cd26d7.cpp
 @@ -1,12 +1,14 @@
@@ -2436,7 +2207,7 @@ index a842e1c33..86bd30b00 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +template CScriptGameResourceObjectScriptedThingBase* __fastcall std::uninitialized_fill_n(CScriptGameResourceObjectScriptedThingBase*, unsigned int, const CScriptGameResourceObjectScriptedThingBase&);
 diff --git a/rebuild/src/compiled/00/d3/global_ConstructDefWithByteVector00d34ec0_00d34ec0.cpp b/rebuild/src/compiled/00/d3/global_ConstructDefWithByteVector00d34ec0_00d34ec0.cpp
-index 1330c2006..4fd52c234 100644
+index 1330c20069..4fd52c2348 100644
 --- a/rebuild/src/compiled/00/d3/global_ConstructDefWithByteVector00d34ec0_00d34ec0.cpp
 +++ b/rebuild/src/compiled/00/d3/global_ConstructDefWithByteVector00d34ec0_00d34ec0.cpp
 @@ -1,35 +1,13 @@
@@ -2489,7 +2260,7 @@ index 1330c2006..4fd52c234 100644
 +#include "engine/CFireHeartPatternDef.h"
 +template void __fastcall std::_Construct(CFireHeartPatternDef*, const CFireHeartPatternDef&);
 diff --git a/rebuild/src/compiled/00/d3/stdvectorCFireHeartPatternDef_Mallocateandcopy_00d35020.cpp b/rebuild/src/compiled/00/d3/stdvectorCFireHeartPatternDef_Mallocateandcopy_00d35020.cpp
-index 29c5b9fa6..bbfc92f26 100644
+index 29c5b9fa61..bbfc92f261 100644
 --- a/rebuild/src/compiled/00/d3/stdvectorCFireHeartPatternDef_Mallocateandcopy_00d35020.cpp
 +++ b/rebuild/src/compiled/00/d3/stdvectorCFireHeartPatternDef_Mallocateandcopy_00d35020.cpp
 @@ -6,42 +6,17 @@
@@ -2551,31 +2322,20 @@ index 29c5b9fa6..bbfc92f26 100644
 +#include "engine/CFireHeartPatternDef.h"
 +template CFireHeartPatternDef* std::vector<CFireHeartPatternDef>::_M_allocate_and_copy<const CFireHeartPatternDef*>(unsigned int, const CFireHeartPatternDef*, const CFireHeartPatternDef*);
 diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp
-index a754f572e..0827a5185 100644
+index b69443fcd0..27a88e6b22 100644
 --- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp
 +++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp
-@@ -14,6 +14,7 @@
- #define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYMEMBER
- #define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_PHASETWO
- #define FABLE_RETAIL_STLP_VECTOR_SWAP_OUTOFLINE
-+#define FABLE_RETAIL_AMBUSH_TRADERS_SPY_INLINES_PASS30
- #include "stlport/fable_containers.h"
- #include "fable_string.h"
- #include "engine/CCountedPointer.h"
-@@ -34,9 +35,9 @@ template<class T> __declspec(noinline) long __fastcall CBasicString<T>::Compare(
+@@ -35,6 +35,8 @@ template<class T> __declspec(noinline) long __fastcall CBasicString<T>::Compare(
      }
      return 0;
  }
 +// ~vector<TeleportData> is declared only: its body is 0x00CDD0D0, and a copy from this unit differs.
 +extern template std::vector<NScript::CQ_AmbushTradersScript::TeleportData>::~vector();
  inline CScriptThing::CScriptThing() { }
--inline CScriptThing::~CScriptThing() { }
--inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+ inline CScriptThing::~CScriptThing() { }
  inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return NullCoord; return PImp->GetPos(); }
- 
- void NScript::CQ_AmbushTradersScript::PhaseTwo()
 diff --git a/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp b/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp
-index e78640d3a..d1c02ad53 100644
+index e78640d3a2..d1c02ad53a 100644
 --- a/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp
 +++ b/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp
 @@ -9,78 +9,15 @@
@@ -2671,7 +2431,7 @@ index e78640d3a..d1c02ad53 100644
 +#include "engine/CQ_AmbushTradersScript.h"
 +template void std::vector<NScript::CQ_AmbushTradersScript::TeleportData>::_M_clear();
 diff --git a/rebuild/src/compiled/00/f3/CGPUScratchBufferTextureManagerCResourceEntry_CResourceEntry_00f37970.cpp b/rebuild/src/compiled/00/f3/CGPUScratchBufferTextureManagerCResourceEntry_CResourceEntry_00f37970.cpp
-index 23cd7cf6d..dcd821cd2 100644
+index 23cd7cf6d9..dcd821cd2c 100644
 --- a/rebuild/src/compiled/00/f3/CGPUScratchBufferTextureManagerCResourceEntry_CResourceEntry_00f37970.cpp
 +++ b/rebuild/src/compiled/00/f3/CGPUScratchBufferTextureManagerCResourceEntry_CResourceEntry_00f37970.cpp
 @@ -1,5 +1,5 @@
@@ -2728,7 +2488,7 @@ index 23cd7cf6d..dcd821cd2 100644
 +//   retail). The former standalone model spelled it out as an ordinary (strong) definition, which clashes with that copy (LNK2005).
 +#include "../src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp"
 diff --git a/rebuild/src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp b/rebuild/src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp
-index 17ba4d2d3..61269cbfc 100644
+index 17ba4d2d36..61269cbfc7 100644
 --- a/rebuild/src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp
 +++ b/rebuild/src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp
 @@ -1,29 +1,21 @@
@@ -2783,7 +2543,7 @@ index 17ba4d2d3..61269cbfc 100644
 -}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp b/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp
-index d720afe1a..a5034983e 100644
+index d720afe1a3..a5034983eb 100644
 --- a/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp
 +++ b/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp
 @@ -55,6 +55,23 @@ public:
@@ -2820,7 +2580,7 @@ index d720afe1a..a5034983e 100644
  {
      for (_Distance __n = __last - __first; __n > 0; --__n)
 diff --git a/rebuild/tests/00/40/Global_Vector_FreeElements_0040e130_test.cpp b/rebuild/tests/00/40/Global_Vector_FreeElements_0040e130_test.cpp
-index c8d600380..051b704fa 100644
+index c8d6003806..051b704faf 100644
 --- a/rebuild/tests/00/40/Global_Vector_FreeElements_0040e130_test.cpp
 +++ b/rebuild/tests/00/40/Global_Vector_FreeElements_0040e130_test.cpp
 @@ -1,19 +1,27 @@
@@ -2859,7 +2619,7 @@ index c8d600380..051b704fa 100644
      return 0;
  }
 diff --git a/rebuild/tests/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9_test.cpp b/rebuild/tests/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9_test.cpp
-index 53cd76032..0b88645c5 100644
+index 53cd760326..0b88645c50 100644
 --- a/rebuild/tests/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9_test.cpp
 +++ b/rebuild/tests/00/46/global_Fillnunsignedlongunsignedintunsignedlong_004699c9_test.cpp
 @@ -1,6 +1,16 @@
@@ -2881,7 +2641,7 @@ index 53cd76032..0b88645c5 100644
  int main()
  {
 diff --git a/rebuild/tests/00/65/CArraystdpairlong_pushback_00656fab_test.cpp b/rebuild/tests/00/65/CArraystdpairlong_pushback_00656fab_test.cpp
-index 33896ca92..de2d625d8 100644
+index 33896ca92d..de2d625d86 100644
 --- a/rebuild/tests/00/65/CArraystdpairlong_pushback_00656fab_test.cpp
 +++ b/rebuild/tests/00/65/CArraystdpairlong_pushback_00656fab_test.cpp
 @@ -1,22 +1,16 @@

@@ -94,45 +94,35 @@ index bb96ff4d33..cb4b6c35a8 100644
              if (CTCEnemy::AreThingsAllies(*(originator), *(PBrain->PCreature)))
                  return event;
 diff --git a/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp b/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp
-index 29dc6e6156..68726b826b 100644
+index 29dc6e6156..a8e40b211d 100644
 --- a/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp
 +++ b/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp
-@@ -1,16 +1,19 @@
+@@ -1,16 +1,14 @@
 -// std::pair _Dest_val: release the second member, then tail-call the first
--// Leaf: ?Destroy@Pair@@QAEXXZ
++// std::pair _Dest_val: destroy the second string, then the first one (a tail call)
+ // Leaf: ?Destroy@Pair@@QAEXXZ
 -// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
 -#pragma pack(push,1)
 -struct Part { void Release(); };
--struct Pair {
++// (this+0x0 and this+0x4). __fastcall this=ecx. Callee: CCharString::~CCharString 0x0099EAE0, twice. The qualified calls emit no ??_GCCharString.
++// Name: Pair::Destroy is a stand-in. No PDB has the class of this pair, so the row keeps it (EXTRA_RULES.md, "~pair without a PDB record").
++#include "fable_string.h"
+ struct Pair {
 -    Part first;
 -    char pad[0x3];
 -    Part second;
--    void Destroy();
--};
++    CCharString first;
++    CCharString second;
+     void Destroy();
+ };
 -#pragma pack(pop)
--void Pair::Destroy() {
+ void Pair::Destroy() {
 -    this->second.Release();
 -    this->first.Release();
 -}
 \ No newline at end of file
-+// std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*>::~pair() -- the compiler-generated destructor: destroys the two strings, the second first
-+// Leaf: ??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F470; nothing in Fable.exe refers to it.
-+// Name: the element of CSoundManagerLH's atmos channel map, as in the landed 0x00A3FBC0 (__uninitialized_copy) and 0x00A3FDC0 (swap).
-+//   No PDB has this instance.
-+// Callee: CCharString::~CCharString 0x0099EAE0, for +0x04 and then +0x00.
-+// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00CB6000.
-+#define FABLE_RETAIL_CCHARSTRING
-+#include "stlport/fable_containers.h"
-+#include "fable_string.h"
-+class CSoundAtmosChannelLH;
-+namespace {
-+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called in the game.
-+typedef std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*> TDestroyed;
-+void EmitDestructor_00a3f470(TDestroyed* p)
-+{
-+    p->TDestroyed::~TDestroyed();
-+}
++    this->second.CCharString::~CCharString();
++    this->first.CCharString::~CCharString();
 +}
 diff --git a/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_AddToIndexTable_00a787d0.cpp b/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_AddToIndexTable_00a787d0.cpp
 index 47bd39b356..885b56d389 100644
@@ -981,28 +971,6 @@ index 3accdfec34..269adc55e7 100644
 +// Callers: CSalSw2DVoice::Create 0x00C5C1B0 and CalcParams 0x00C5CA60 (twice), both of this file.
 +// TU: the unit of 0x00C5CA60 (thin row): a file static has no home outside its file.
 +#include "../src/compiled/00/c5/CSalSw2DVoice_CalcParams_00c5ca60.cpp"
-diff --git a/rebuild/tests/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470_test.cpp b/rebuild/tests/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470_test.cpp
-index 0bcc84c4e7..4b881d0a97 100644
---- a/rebuild/tests/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470_test.cpp
-+++ b/rebuild/tests/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470_test.cpp
-@@ -1,2 +1,15 @@
-+// The destructor of the row, run on a pair in raw memory: the two strings are destroyed once each, the second first; the pointer is left alone.
- #include <stdio.h>
--int main(void){ printf("PASS_00a3f470\n"); return 0; }
-\ No newline at end of file
-+#include "../src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp"
-+static void* g_seen[4];
-+static int g_count;
-+CCharString::~CCharString() { if (g_count < 4) g_seen[g_count] = this; ++g_count; }
-+int main(void)
-+{
-+    long raw[4] = { 1, 2, 3, 4 };
-+    EmitDestructor_00a3f470(reinterpret_cast<TDestroyed*>(raw));
-+    if (g_count != 2 || g_seen[0] != raw + 1 || g_seen[1] != raw) { printf("FAIL_00a3f470 order\n"); return 1; }
-+    if (raw[2] != 3 || raw[3] != 4) { printf("FAIL_00a3f470 pointer\n"); return 1; }
-+    printf("PASS_00a3f470\n");
-+    return 0;
-+}
 diff --git a/rebuild/tests/00/c4/CUnprovenKeyedList00c46c40_IsEqual_00c46c40_test.cpp b/rebuild/tests/00/c4/CUnprovenKeyedList00c46c40_IsEqual_00c46c40_test.cpp
 index d5d97c6e1b..64bbdde723 100644
 --- a/rebuild/tests/00/c4/CUnprovenKeyedList00c46c40_IsEqual_00c46c40_test.cpp

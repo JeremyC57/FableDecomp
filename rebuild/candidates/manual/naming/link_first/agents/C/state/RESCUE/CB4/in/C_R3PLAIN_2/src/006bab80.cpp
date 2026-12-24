@@ -29,7 +29,8 @@ class set<CCharString> {
 public:                             // STLport set<CCharString>: header node, node count, comparator (12 bytes)
     void*         m_pHeader;
     unsigned long m_count;
-    unsigned long m_compare;set(std::set<CCharString> const&);        // 0x00514400
+    unsigned long m_compare;
+    set(const std::set<CCharString>&);        // 0x00514400
     ~set();
 };
 }

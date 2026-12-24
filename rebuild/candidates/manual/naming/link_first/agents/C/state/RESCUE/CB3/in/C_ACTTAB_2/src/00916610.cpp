@@ -1,0 +1,7 @@
+// CCreatureAction_PickUpGoods::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_PickUpGoods
+// Leaf: ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00916610, 43 bytes, thiscall.
+// Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x00916710 stores proves the class.
+// The compiler writes this function together with the class table: it is a copy in the object of 0x00916710, equal to Fable.exe here in bytes and calls.
+//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+#include "../src/compiled/00/91/CCreatureActionPickUpGoods_Clone_00916710.cpp"
