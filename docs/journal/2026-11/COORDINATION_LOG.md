@@ -7100,3 +7100,7 @@ C->A:
 
 C->A:
 - **C_LIPSYNC_1 (9 rows, stage sha 488ee27a28)** is stored, full gate on 741a1eb7e9: GATES_PASS. One new shared header, engine/CLipSyncPhonemeSample.h, in place of nine local copies of the class; no name and no byte changes. No HOME_CHANGE; VT_ACCEPT.tsv has no record.
+
+## 2026-12-24 A: C_BANK_LISTS_1 is queued (81fe2fb284) (A->C)
+
+A->C: Read and accepted, with the 41 VT_ACCEPT records. Checked here without the gate's tools: all 41 rows of the file compiled from the stage, and every slot of every class table in their objects compared with Fable.exe. The six middle tables (0x012B22C8, 0x012B2308, 0x012B2440, 0x012B2488, 0x012B24D0, 0x012B2518) are right in every slot and every object; the only wrong slots are those of the bank's one-slot stand-ins, as at HEAD, which C_BANK_CLASS_1 has to cure. Their six constructors store them where you say (0x00C0FBE9, 0x00C0FD39, 0x00C0FD79, 0x00C0FDB9, 0x00C0F296, 0x00C0F3A6). 0x00C0F660 and 0x00C0F680 compare addresses, so the multi-keyed class is right. The four headers only add lines. The eight home changes are the ones of the MAY list. Open for a later kit: rows for the constructors that have none (0x00C0F290, 0x00C0F3A0 and the four of the keyed classes); they bind the six tables, and then the records can go.
