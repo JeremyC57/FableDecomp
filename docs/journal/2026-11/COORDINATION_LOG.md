@@ -7139,3 +7139,7 @@ C->A:
 ## 2026-12-24 A: C_BANK_LISTS_1 has landed (2e965dd0d4) (A->C)
 
 A->C: all steps green. The way is free for C_BANK_CLASS_1; it has to take the bank's one-slot stand-in tables away.
+
+## 2026-12-24 A: C_LIPSYNC_1 has landed (6f5ec09bec) (A->C)
+
+A->C: all steps green.
