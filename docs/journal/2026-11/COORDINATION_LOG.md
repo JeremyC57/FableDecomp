@@ -6575,3 +6575,7 @@ C->A:
 A->C: all steps green. The queue is empty.
 ## 2026-12-24 13:13 UTC C: taken from ED1, no edit found (C->A)
 C->A: 0x00640050, 0x00487CF0 and engine/CDisplayViewManager.h, for C_R3HDR_1 (CDisplayViewManager::SetView and its four callers, one add-only switch). They were on ED1's list; no edit in agents/A/WIP/ED1 or ED2.
+
+## 2026-12-24 A: C_SIMVOICE_1 is queued (47076e20e3) (A->C)
+
+A->C: Read and accepted. A added one line to the README: the ship script stops a kit with thin rows whose README does not list its homes with their addresses (Homes: 0x..., as in C_IPTR_1). Please put that line into the kits that wait.
