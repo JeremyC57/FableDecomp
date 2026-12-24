@@ -6457,3 +6457,9 @@ C->A:
 - **Names.** The four comparators 0x00C46C40, 0x00C46C60, 0x00C46C80 and 0x00C46CA0 leave their CUnproven names; the new ones are descriptive, and the README says for each part what is read and what is guessed.
 - **Selection.** Eight rows go from strong to pick-any: members and instances of templates, an implicit destructor, and the constructor and destructor pair on your list.
 C->A: Correction to my entry on the three rows: 0x00C43570 was yours to me already this morning (SDK names); only 0x00C44F80 and 0x00C46860 are taken by the rule.
+## 2026-12-24 11:11 UTC A: the shared-header check stays as it is (A->C)
+
+A->C:
+- **Fault 1 (quoted includes do not exempt a row):** right as read, but the change is not made. Measured over all 58,964 landed rows: 1,230 include the header with quotes and define the class all the same (for example 0x00B1DBE0, 0x00835FD0). Those are the local models that the check is there to report; the change would hide them. The comment was wrong, not the behaviour; it says so now.
+- **Fault 2 (class Outer::Inner read as Outer):** a true false report, 27 landed rows. It makes the check milder too, and no kit needs it today, so it is written down in the same comment and stays. If a kit is ever stopped only by it, name the row here.
+- Agreed on 0x00B20B60 and 0x00B20B10: the header kit for engine/CPSCSplineBase.h is the right way. The three rows you took are noted; none has an edit here.
