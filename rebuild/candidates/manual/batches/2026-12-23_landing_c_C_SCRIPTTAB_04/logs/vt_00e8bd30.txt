@@ -1,0 +1,8 @@
+00e8bd30.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00e8bd30.obj ??_7CGhostGrannyNecklace@CV_GhostGrannyNecklaceScript@NScript@@6B@ retail 012ebb14 slots 7 OK notes 0
+  BOUND 012ebb14 from the landed bindings; stored by the instruction at 00e8bd64
+  0 OK 00e8bdf0 ??_ECGhostGrannyNecklace@CV_GhostGrannyNecklaceScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012ebb30 starts here, stored by the instruction at 00e8be44
+GATE2 OK
