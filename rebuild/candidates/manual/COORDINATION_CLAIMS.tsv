@@ -5100,3 +5100,4 @@ date	account	item	kind	status	note
 2026-12-24	C	009ccdf0,00abf840,00bf90a0	naming	claimed	C_RES_2: signatures that both PDBs contradict, with their callers
 2026-12-24	C	engine/CBankFile.h	naming	claimed	C_RES_2: FindIndexByFilename const, one declaration behind a switch, off by default
 2026-12-24	C	005907ab,005a30a1,00428b10	naming	claimed	given by A: stand twice in the link (units 00590f0b, 005ac10e); thin rows of the units, or pick-any
+2026-12-24	C	00428b10	naming	claimed	double definition with the units 0x00590F0B and 0x005AC10E: becomes an instance of the shared template
