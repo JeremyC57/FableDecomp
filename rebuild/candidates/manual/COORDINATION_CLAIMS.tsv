@@ -5099,3 +5099,4 @@ date	account	item	kind	status	note
 2026-12-24	A	005b43a2,005ba7f9	naming	claimed	editor ED2: GetDef kit, with B's edits of both rows from B_FILLN_1 (released by C)
 2026-12-24	C	009ccdf0,00abf840,00bf90a0	naming	claimed	C_RES_2: signatures that both PDBs contradict, with their callers
 2026-12-24	C	engine/CBankFile.h	naming	claimed	C_RES_2: FindIndexByFilename const, one declaration behind a switch, off by default
+2026-12-24	C	00428b10	naming	claimed	double definition with the units 0x00590F0B and 0x005AC10E: becomes an instance of the shared template
