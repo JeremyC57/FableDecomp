@@ -1,0 +1,554 @@
+# C_ACTTAB_2: every changed line against 3d70b657ed: 28 source files, 765 lines. X is the class the row declares.
+# lines	files	pattern
+43	26	- };
+29	17	- (empty line)
+25	22	- public:
+23	23	- {
+23	23	- }
+22	22	- virtual ~X(); // ...
+11	11	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+11	11	- #include "engine/CIntelligentPointer.h"
+11	11	- class CBaseObject;
+11	11	- class CBaseObjectPointer;
+9	9	+ (empty line)
+3	3	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+3	3	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+3	3	+ #include "engine/CIntelligentPointer.h"
+3	3	- private:
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_USEOBJECT_IMPLICIT_DTOR
+1	1	+ #include "../src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693ef0.cpp"
+1	1	+ #include "../src/compiled/00/69/CCreatureActionUseObject_CCreatureActionUseObject_0069f230.cpp"
+1	1	+ #include "../src/compiled/00/7e/CCreatureActionGiveMoneyToThing_CCreatureActionGiveMoneyToThing_007ed700.cpp"
+1	1	+ #include "../src/compiled/00/84/CCreatureActionPickUpThingAtTable_CCreatureActionPickUpThingAtTable_0084c9a0.cpp"
+1	1	+ #include "../src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_0084c3e0.cpp"
+1	1	+ #include "../src/compiled/00/84/CCreatureActionShopkeeperGetOut_CCreatureActionShopkeeperGetOut_0084c170.cpp"
+1	1	+ #include "../src/compiled/00/85/CCreatureActionBlockBase_CCreatureActionBlockBase_00855ee0.cpp"
+1	1	+ #include "../src/compiled/00/85/CCreatureActionHero180RunningTurn_CCreatureActionHero180RunningTurn_0085bce0.cpp"
+1	1	+ #include "../src/compiled/00/85/CCreatureActionSpiritHitResponse_CCreatureActionSpiritHitResponse_008551c0.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionAmbush_CCreatureActionAmbush_008c0300.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_Clone_008c9930.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionBanditKingStuck_CCreatureActionBanditKingStuck_008c9860.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionBattleChargeImpact_CCreatureActionBattleChargeImpact_008cf0f0.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionBattleChargeMiss_CCreatureActionBattleChargeMiss_008cf190.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008cef50.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionCastBattleCharge_CCreatureActionCastBattleCharge_008cf020.cpp"
+1	1	+ #include "../src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_Clone_008cc5a0.cpp"
+1	1	+ #include "../src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d63f0.cpp"
+1	1	+ #include "../src/compiled/00/8e/CCreatureActionScorpionTailPlunge_CCreatureActionScorpionTailPlunge_008e4f90.cpp"
+1	1	+ #include "../src/compiled/00/8e/CCreatureActionScorpionTailWithdraw_CCreatureActionScorpionTailWithdraw_008e4f20.cpp"
+1	1	+ #include "../src/compiled/00/8f/CCreatureActionDragonSwoop_CCreatureActionDragonSwoop_008f57f0.cpp"
+1	1	+ #include "../src/compiled/00/91/CCreatureActionPickUpGoods_Clone_00916710.cpp"
+1	1	+ #include "../src/compiled/00/95/CCreatureActionDragonRearUpFull_Clone_00953a80.cpp"
+1	1	+ class CCharString;
+1	1	+ class CTCWeaponTrail;
+1	1	+ protected:
+1	1	+ public:
+1	1	+ virtual CCharString GetStrikeEventHelperName() const;
+1	1	+ virtual CTCWeaponTrail * GetWeaponTrailUsedInStrikeAction(long &) const;
+1	1	+ virtual X * Clone() const =0;
+1	1	+ virtual bool AllowsCombinationAnims() const;
+1	1	+ virtual bool CanAnimationTransitionOut() const;
+1	1	+ virtual bool IsAbleToBeAttacked() const;
+1	1	+ virtual bool IsActionReadyForInterruption() const;
+1	1	+ virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+1	1	+ virtual bool IsActionWithStrikeEventHelperName() const;
+1	1	+ virtual bool IsAffectedByHaste() const;
+1	1	+ virtual bool IsAffectedByHeroStats() const;
+1	1	+ virtual bool IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const;
+1	1	+ virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;
+1	1	+ virtual bool IsAlwaysUseAnimationMovement() const;
+1	1	+ virtual bool IsBlockCounter() const;
+1	1	+ virtual bool IsBlockable() const;
+1	1	+ virtual bool IsClearingMovementVector() const;
+1	1	+ virtual bool IsDecapitatingAttack() const;
+1	1	+ virtual bool IsKnockdownStrike() const;
+1	1	+ virtual bool IsMeleeFlourish() const;
+1	1	+ virtual bool IsMovementUsingPhysics() const;
+1	1	+ virtual bool IsOverrideableByActionOfSamePriority() const;
+1	1	+ virtual bool IsPartOfComboChain() const;
+1	1	+ virtual bool IsPhysicsPushableByHero() const;
+1	1	+ virtual bool IsPlayHitResponse() const;
+1	1	+ virtual bool IsPlayingAnimation() const;
+1	1	+ virtual bool IsPreventingLookTurning() const;
+1	1	+ virtual bool IsPreventingNormalMovement() const;
+1	1	+ virtual bool IsPreventingQuickAccessItemUsage() const;
+1	1	+ virtual bool IsQueuable() const;
+1	1	+ virtual bool IsStrikeAction() const;
+1	1	+ virtual bool IsStrikeEvent(long) const;
+1	1	+ virtual bool IsStrikeEventActive() const;
+1	1	+ virtual bool IsStrikeEventFinishedBeingActive() const;
+1	1	+ virtual bool IsToCauseRecoil() const;
+1	1	+ virtual bool IsToEvadeAllHits() const;
+1	1	+ virtual bool IsToHaveEmptyHands() const;
+1	1	+ virtual bool IsToReplaceItemIfRemoved() const;
+1	1	+ virtual bool IsUsingAnimationMovement() const;
+1	1	+ virtual bool IsUsingForcedMovement() const;
+1	1	+ virtual bool IsVitalStrike() const;
+1	1	+ virtual bool OverrideFaceWithDefault() const;
+1	1	+ virtual bool PreventSneaking() const;
+1	1	+ virtual bool WaitForMeshToLoad() const;
+1	1	+ virtual float GetActionSpeedParameter() const;
+1	1	+ virtual float GetActionStartRunningTimeSeconds() const;
+1	1	+ virtual float GetFrameUpdateTime() const;
+1	1	+ virtual float GetTotalTimeSeconds() const;
+1	1	+ virtual long GetAnimDelayTime() const;
+1	1	+ virtual long GetAnimationIndex() const;
+1	1	+ virtual long GetAnimationTransitionInTime() const;
+1	1	+ virtual long GetAnimationTransitionOutTime() const;
+1	1	+ virtual unsigned long GetAnimExtraFlags() const;
+1	1	+ virtual void EditUpdate(float);
+1	1	+ virtual void FinishAction();
+1	1	+ virtual void FrameUpdate();
+1	1	+ virtual void Initialise();
+1	1	+ virtual void InitialiseActionMovement();
+1	1	+ virtual void OnAnimationLoaded();
+1	1	+ virtual void OnBlowBlocked(bool);
+1	1	+ virtual void OnFollowUpActionFailedToAdd();
+1	1	+ virtual void OnFrameUpdate(float);
+1	1	+ virtual void PerformAction() =0;
+1	1	+ virtual void SetHitDirection(C3DVector);
+1	1	+ virtual void SetHitPosition(C3DVector);
+1	1	+ virtual void SetHitter(const CThing &);
+1	1	+ virtual void UpdateActionMoveToPos();
+1	1	+ virtual void UpdateActionRunningTime();
+1	1	+ virtual ~X(); // ...
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- class CCreatureActionBase;
+1	1	- virtual void v00();
+
+# lines that fit no pattern, in full: 434
+0062ed20	- class CCreatureActionBase { public:
+0062ed20	-     void* vftable;
+0062ed20	+ // CCreatureActionBase::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureActionBase
+0062ed20	+ // Leaf: ??_GCCreatureActionBase@@UAEPAXI@Z
+0062ed20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0062ED20, 30 bytes, thiscall.
+0062ed20	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x00693EF0 stores proves the class.
+0062ed20	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x00693EF0, equal to Fable.exe here in bytes and calls.
+0062ed20	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+0062ed20	- void operator delete(void*);
+0062ed20	- void* __fastcall CCreatureActionBase_scalar_deleting_destructor(CCreatureActionBase* action, int edx_unused, unsigned int flags)
+0062ed20	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+0062ed20	-     if (flags & 1)
+0062ed20	-         operator delete(action);
+0062ed20	-     return action;
+00693c70	+     // The whole virtual list in the order of the class table; names, order and access from the PDBs.
+006a0880	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+006a0880	- #pragma optimize("t", on)
+006a0880	- class CCreatureActionBase {
+006a0880	- void* __fastcall CCreatureAction_UseObject_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+006a0880	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+006a0880	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+006a0880	-     if (flags & 1)
+006a0880	-         operator delete(action);
+006a0880	-     return action;
+006a0880	+ // CCreatureAction_UseObject::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_UseObject
+006a0880	+ // Leaf: ??_GCCreatureAction_UseObject@@UAEPAXI@Z
+006a0880	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006A0880, 43 bytes, thiscall.
+006a0880	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x0069F230 stores proves the class.
+006a0880	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x0069F230, equal to Fable.exe here in bytes and calls.
+006a0880	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+007ed4e0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007ed4e0	- #pragma optimize("t", on)
+007ed4e0	- class CCreatureActionBase {
+007ed4e0	- void* __fastcall CCreatureAction_GiveMoneyToThing_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+007ed4e0	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+007ed4e0	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+007ed4e0	-     if (flags & 1)
+007ed4e0	-         operator delete(action);
+007ed4e0	-     return action;
+007ed4e0	+ // CCreatureAction_GiveMoneyToThing::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_GiveMoneyToThing
+007ed4e0	+ // Leaf: ??_GCCreatureAction_GiveMoneyToThing@@UAEPAXI@Z
+007ed4e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007ED4E0, 43 bytes, thiscall.
+007ed4e0	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x007ED700 stores proves the class.
+007ed4e0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x007ED700, equal to Fable.exe here in bytes and calls.
+007ed4e0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+007ed700	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+007ed700	-     CBaseIntelligentPointer();                           // 0x00A01B10
+007ed700	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+007ed700	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+007ed700	-     CBaseObjectPointer* PData;                           // +0x04
+007ed700	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
+007ed700	-     CIntelligentPointer() : CBaseIntelligentPointer() { SetPItem(0); }
+007ed700	-     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+007ed700	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+007ed700	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+0084aae0	- // CPhysicsMeshInfo_Derived_0084aae0::`scalar deleting destructor'(unsigned int) -- non-virtual: 2 members destroyed out of line, CPhysicsMeshInfo::~CPhysicsMeshInfo, flag-tested delete
+0084aae0	- // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+0084aae0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AAE0, oracle length 54 bytes.
+0084aae0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0084aae0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0084aae0	- //
+0084aae0	- // Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0xc0] ; call CCharString::~CCharString ; lea ecx,[esi+0xbc] ; call CCharString::~CCharString ; mov ecx,esi ; call CPhysicsMeshInfo::~CPhysicsMeshInfo ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+0084aae0	- // `??_G` of a NON-polymorphic class (no vtable store anywhere): VC7.1 emits a scalar deleting
+0084aae0	- // destructor for any class with a non-trivial destructor that a translation unit deletes. The
+0084aae0	- // implicit destructor is inlined: members at +0xc0, +0xbc are destroyed in reverse
+0084aae0	- // declaration order, then the base class destructor @ 0x00693EF0 runs, and bit 0 of the flag
+0084aae0	- // argument selects the flag-tested operator delete @ 0x00BFE9BC. The manifest label (`vector
+0084aae0	- // deleting destructor`) is propagated; names come from the destructor labels when unique.
+0084aae0	- // One of 15 bodies of this shape.
+0084aae0	- class CCharString { public:
+0084aae0	-     unsigned char _body[0x4];
+0084aae0	-     ~CCharString();                            // 0x0099EAE0
+0084aae0	+ // CCreatureAction_PlayIntoLoopOutOfAnimation::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_PlayIntoLoopOutOfAnimation
+0084aae0	+ // Leaf: ??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z
+0084aae0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0084AAE0, 54 bytes, thiscall.
+0084aae0	+ // Name: Ego_d.pdb (Ego_r.pdb and FableWin.pdb have the ??_E form of the same function). The class table that 0x0084C3E0 stores proves the class.
+0084aae0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x0084C3E0, equal to Fable.exe here in bytes and calls.
+0084aae0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+0084aae0	- class CPhysicsMeshInfo { public:
+0084aae0	-     unsigned char _body[0xbc];
+0084aae0	-     ~CPhysicsMeshInfo();                             // 0x00693EF0
+0084aae0	- struct CPhysicsMeshInfo_Derived_0084aae0 : CPhysicsMeshInfo {
+0084aae0	-     CCharString m_bc;            // +0xbc
+0084aae0	-     CCharString m_c0;            // +0xc0
+0084aae0	- // The delete-expression that makes the compiler emit CPhysicsMeshInfo_Derived_0084aae0::`scalar deleting destructor'.
+0084aae0	- void Destroy_CPhysicsMeshInfo_Derived_0084aae0(CPhysicsMeshInfo_Derived_0084aae0* object)
+0084aae0	-     delete object;
+0084ac40	- class CCreatureActionBase {
+0084ac40	- class CCreatureAction_ShopkeeperGetOut { public:
+0084ac40	-     void* vftable;
+0084ac40	+ // CCreatureAction_ShopkeeperGetOut::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_ShopkeeperGetOut
+0084ac40	+ // Leaf: ??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z
+0084ac40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0084AC40, 30 bytes, thiscall.
+0084ac40	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x0084C170 stores proves the class.
+0084ac40	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x0084C170, equal to Fable.exe here in bytes and calls.
+0084ac40	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+0084ac40	- void operator delete(void*);
+0084ac40	- void* __fastcall CCreatureAction_ShopkeeperGetOut_scalar_deleting_destructor(CCreatureAction_ShopkeeperGetOut* action, int edx_unused, unsigned int flags)
+0084ac40	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+0084ac40	-     if (flags & 1)
+0084ac40	-         operator delete(action);
+0084ac40	-     return action;
+0084b540	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+0084b540	- #pragma optimize("t", on)
+0084b540	- class CCreatureActionBase {
+0084b540	- void* __fastcall CCreatureAction_PickUpThingAtTable_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+0084b540	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+0084b540	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+0084b540	-     if (flags & 1)
+0084b540	-         operator delete(action);
+0084b540	-     return action;
+0084b540	+ // CCreatureAction_PickUpThingAtTable::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_PickUpThingAtTable
+0084b540	+ // Leaf: ??_GCCreatureAction_PickUpThingAtTable@@UAEPAXI@Z
+0084b540	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0084B540, 43 bytes, thiscall.
+0084b540	+ // Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x0084C9A0 stores proves the class.
+0084b540	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x0084C9A0, equal to Fable.exe here in bytes and calls.
+0084b540	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+0084c9a0	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+0084c9a0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+0084c9a0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+0084c9a0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+0084c9a0	-     CBaseObjectPointer* PData;                           // +0x04
+0084c9a0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
+0084c9a0	-     CIntelligentPointer() : CBaseIntelligentPointer() { SetPItem(0); }
+0084c9a0	-     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+0084c9a0	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+0084c9a0	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+008550c0	- class CCreatureActionBase {
+008550c0	- class CCreatureAction_SpiritHitResponse { public:
+008550c0	-     void* vftable;
+008550c0	+ // CCreatureAction_SpiritHitResponse::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_SpiritHitResponse
+008550c0	+ // Leaf: ??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z
+008550c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008550C0, 30 bytes, thiscall.
+008550c0	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x008551C0 stores proves the class.
+008550c0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008551C0, equal to Fable.exe here in bytes and calls.
+008550c0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008550c0	- void operator delete(void*);
+008550c0	- void* __fastcall CCreatureAction_SpiritHitResponse_scalar_deleting_destructor(CCreatureAction_SpiritHitResponse* action, int edx_unused, unsigned int flags)
+008550c0	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+008550c0	-     if (flags & 1)
+008550c0	-         operator delete(action);
+008550c0	-     return action;
+00855d20	- class CCombatActionBase {
+00855d20	- class CCreatureAction_BlockBase { public:
+00855d20	-     void* vftable;
+00855d20	+ // CCreatureAction_BlockBase::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_BlockBase
+00855d20	+ // Leaf: ??_GCCreatureAction_BlockBase@@UAEPAXI@Z
+00855d20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00855D20, 30 bytes, thiscall.
+00855d20	+ // Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x00855EE0 stores proves the class.
+00855d20	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x00855EE0, equal to Fable.exe here in bytes and calls.
+00855d20	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+00855d20	- void operator delete(void*);
+00855d20	- void* __fastcall CCreatureAction_BlockBase_scalar_deleting_destructor(CCreatureAction_BlockBase* action, int edx_unused, unsigned int flags)
+00855d20	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+00855d20	-     if (flags & 1)
+00855d20	-         operator delete(action);
+00855d20	-     return action;
+0085bc40	- class CCombatActionBase {
+0085bc40	- class CCreatureActionHero180RunningTurn { public:
+0085bc40	-     void* vftable;
+0085bc40	+ // CCreatureActionHero180RunningTurn::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureActionHero180RunningTurn
+0085bc40	+ // Leaf: ??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z
+0085bc40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0085BC40, 30 bytes, thiscall.
+0085bc40	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x0085BCE0 stores proves the class.
+0085bc40	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x0085BCE0, equal to Fable.exe here in bytes and calls.
+0085bc40	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+0085bc40	- void operator delete(void*);
+0085bc40	- void* __fastcall CCreatureActionHero180RunningTurn_scalar_deleting_destructor(CCreatureActionHero180RunningTurn* action, int edx_unused, unsigned int flags)
+0085bc40	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+0085bc40	-     if (flags & 1)
+0085bc40	-         operator delete(action);
+0085bc40	-     return action;
+008c00e0	- class CCombatActionBase {
+008c00e0	- class CCreatureAction_Ambush { public:
+008c00e0	-     void* vftable;
+008c00e0	+ // CCreatureAction_Ambush::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_Ambush
+008c00e0	+ // Leaf: ??_GCCreatureAction_Ambush@@UAEPAXI@Z
+008c00e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C00E0, 30 bytes, thiscall.
+008c00e0	+ // Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008C0300 stores proves the class.
+008c00e0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008C0300, equal to Fable.exe here in bytes and calls.
+008c00e0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008c00e0	- void operator delete(void*);
+008c00e0	- void* __fastcall CCreatureAction_Ambush_scalar_deleting_destructor(CCreatureAction_Ambush* action, int edx_unused, unsigned int flags)
+008c00e0	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008c00e0	-     if (flags & 1)
+008c00e0	-         operator delete(action);
+008c00e0	-     return action;
+008c9690	- // CBase_0062e900_Derived_008c9690::`scalar deleting destructor'(unsigned int) -- non-virtual: 2 members destroyed out of line, CBase_0062e900::~CBase_0062e900, flag-tested delete
+008c9690	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008c9690	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C9690, oracle length 54 bytes.
+008c9690	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+008c9690	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+008c9690	- //
+008c9690	- // Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x120] ; call CMember_00a01c10::~CMember_00a01c10 ; lea ecx,[esi+0x118] ; call CMember_00a01c10::~CMember_00a01c10 ; mov ecx,esi ; call CBase_0062e900::~CBase_0062e900 ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+008c9690	- // `??_G` of a NON-polymorphic class (no vtable store anywhere): VC7.1 emits a scalar deleting
+008c9690	- // destructor for any class with a non-trivial destructor that a translation unit deletes. The
+008c9690	- // implicit destructor is inlined: members at +0x120, +0x118 are destroyed in reverse
+008c9690	- // declaration order, then the base class destructor @ 0x0062E900 runs, and bit 0 of the flag
+008c9690	- // argument selects the flag-tested operator delete @ 0x00BFE9BC. The manifest label (`vector
+008c9690	- // deleting destructor`) is propagated; names come from the destructor labels when unique.
+008c9690	- // One of 15 bodies of this shape.
+008c9690	+ // CCreatureAction_BanditKingStuck::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_BanditKingStuck
+008c9690	+ // Leaf: ??_GCCreatureAction_BanditKingStuck@@UAEPAXI@Z
+008c9690	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C9690, 54 bytes, thiscall.
+008c9690	+ // Name: FableWin.pdb (Ego_r.pdb has the ??_E form of the same function). The class table that 0x008C9860 stores proves the class.
+008c9690	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008C9860, equal to Fable.exe here in bytes and calls.
+008c9690	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008c9690	- struct CBase_0062e900 {
+008c9690	-     unsigned char _body[0x118];
+008c9690	-     ~CBase_0062e900();                             // 0x0062E900
+008c9690	- struct CBase_0062e900_Derived_008c9690 : CBase_0062e900 {
+008c9690	-     CBaseIntelligentPointer m_118;            // +0x118
+008c9690	-     CBaseIntelligentPointer m_120;            // +0x120
+008c9690	- // The delete-expression that makes the compiler emit CBase_0062e900_Derived_008c9690::`scalar deleting destructor'.
+008c9690	- void Destroy_CBase_0062e900_Derived_008c9690(CBase_0062e900_Derived_008c9690* object)
+008c9690	-     delete object;
+008c96f0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008c96f0	- #pragma optimize("t", on)
+008c96f0	- class CCombatActionBase {
+008c96f0	- void* __fastcall CCreatureAction_BanditKingStuckGetHit_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+008c96f0	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+008c96f0	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008c96f0	-     if (flags & 1)
+008c96f0	-         operator delete(action);
+008c96f0	-     return action;
+008c96f0	+ // CCreatureAction_BanditKingStuckGetHit::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_BanditKingStuckGetHit
+008c96f0	+ // Leaf: ??_GCCreatureAction_BanditKingStuckGetHit@@UAEPAXI@Z
+008c96f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C96F0, 43 bytes, thiscall.
+008c96f0	+ // Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008C9930 stores proves the class.
+008c96f0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008C9930, equal to Fable.exe here in bytes and calls.
+008c96f0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008c9860	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+008c9860	-     CBaseIntelligentPointer();                           // 0x00A01B10
+008c9860	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+008c9860	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+008c9860	-     CBaseObjectPointer* PData;                           // +0x04
+008c9860	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+008c9860	-     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+008c9860	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+008c9860	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+008cc450	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008cc450	- #pragma optimize("t", on)
+008cc450	- class CCombatActionBase {
+008cc450	- void* __fastcall CCreatureAction_SummonerLightningOrbInto_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+008cc450	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+008cc450	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008cc450	-     if (flags & 1)
+008cc450	-         operator delete(action);
+008cc450	-     return action;
+008cc450	+ // CCreatureAction_SummonerLightningOrbInto::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_SummonerLightningOrbInto
+008cc450	+ // Leaf: ??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z
+008cc450	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008CC450, 43 bytes, thiscall.
+008cc450	+ // Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008CC5A0 stores proves the class.
+008cc450	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008CC5A0, equal to Fable.exe here in bytes and calls.
+008cc450	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008ced20	- #pragma optimize("t", on)
+008ced20	- class CCombatActionBase {
+008ced20	- // Naming (NF423, 2026-11-25): the member release 0x0048C5C0 now binds its PDB spelling ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ (FableWin.pdb name set; the self row's
+008ced20	- //   Leaf), called on the member through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?DestructMember_0048c5c0@@YIXPAX@Z. Object otherwise unchanged.
+008ced20	- void* __fastcall CCreatureAction_CastAssassinRush_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+008ced20	-     reinterpret_cast<CCountedPointer<CCreatureActionBase>*>(static_cast<unsigned char*>(action) + 300)->CCountedPointer<CCreatureActionBase>::~CCountedPointer();
+008ced20	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008ced20	-     if (flags & 1)
+008ced20	-         operator delete(action);
+008ced20	-     return action;
+008ced20	+ // CCreatureAction_CastAssassinRush::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_CastAssassinRush
+008ced20	+ // Leaf: ??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z
+008ced20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008CED20, 43 bytes, thiscall.
+008ced20	+ // Name: Ego_r.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008CEF50 stores proves the class.
+008ced20	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008CEF50, equal to Fable.exe here in bytes and calls.
+008ced20	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008ced50	- class CCombatActionBase {
+008ced50	- class CCreatureAction_CastBattleCharge { public:
+008ced50	-     void* vftable;
+008ced50	+ // CCreatureAction_CastBattleCharge::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_CastBattleCharge
+008ced50	+ // Leaf: ??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z
+008ced50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008CED50, 30 bytes, thiscall.
+008ced50	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x008CF020 stores proves the class.
+008ced50	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008CF020, equal to Fable.exe here in bytes and calls.
+008ced50	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008ced50	- void operator delete(void*);
+008ced50	- void* __fastcall CCreatureAction_CastBattleCharge_scalar_deleting_destructor(CCreatureAction_CastBattleCharge* action, int edx_unused, unsigned int flags)
+008ced50	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008ced50	-     if (flags & 1)
+008ced50	-         operator delete(action);
+008ced50	-     return action;
+008ced90	- // CBase_0062e900_Derived_008ced90::`scalar deleting destructor'(unsigned int) -- non-virtual: 2 members destroyed out of line, CBase_0062e900::~CBase_0062e900, flag-tested delete
+008ced90	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008ced90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CED90, oracle length 54 bytes.
+008ced90	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+008ced90	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+008ced90	- //
+008ced90	- // Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x11c] ; call CMember_00a01c10::~CMember_00a01c10 ; lea ecx,[esi+0x114] ; call CMember_00a01c10::~CMember_00a01c10 ; mov ecx,esi ; call CBase_0062e900::~CBase_0062e900 ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+008ced90	- // `??_G` of a NON-polymorphic class (no vtable store anywhere): VC7.1 emits a scalar deleting
+008ced90	- // destructor for any class with a non-trivial destructor that a translation unit deletes. The
+008ced90	- // implicit destructor is inlined: members at +0x11c, +0x114 are destroyed in reverse
+008ced90	- // declaration order, then the base class destructor @ 0x0062E900 runs, and bit 0 of the flag
+008ced90	- // argument selects the flag-tested operator delete @ 0x00BFE9BC. The manifest label (`vector
+008ced90	- // deleting destructor`) is propagated; names come from the destructor labels when unique.
+008ced90	- // One of 15 bodies of this shape.
+008ced90	+ // CCreatureAction_BattleChargeImpact::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_BattleChargeImpact
+008ced90	+ // Leaf: ??_GCCreatureAction_BattleChargeImpact@@UAEPAXI@Z
+008ced90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008CED90, 54 bytes, thiscall.
+008ced90	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x008CF0F0 stores proves the class.
+008ced90	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008CF0F0, equal to Fable.exe here in bytes and calls.
+008ced90	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008ced90	- struct CBase_0062e900 {
+008ced90	-     unsigned char _body[0x114];
+008ced90	-     ~CBase_0062e900();                             // 0x0062E900
+008ced90	- struct CBase_0062e900_Derived_008ced90 : CBase_0062e900 {
+008ced90	-     CBaseIntelligentPointer m_114;            // +0x114
+008ced90	-     CBaseIntelligentPointer m_11c;            // +0x11c
+008ced90	- // The delete-expression that makes the compiler emit CBase_0062e900_Derived_008ced90::`scalar deleting destructor'.
+008ced90	- void Destroy_CBase_0062e900_Derived_008ced90(CBase_0062e900_Derived_008ced90* object)
+008ced90	-     delete object;
+008cedd0	- // CBase_0062e900_Derived_008cedd0::`scalar deleting destructor'(unsigned int) -- non-virtual: 2 members destroyed out of line, CBase_0062e900::~CBase_0062e900, flag-tested delete
+008cedd0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008cedd0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CEDD0, oracle length 54 bytes.
+008cedd0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+008cedd0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+008cedd0	- //
+008cedd0	- // Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x11c] ; call CMember_00a01c10::~CMember_00a01c10 ; lea ecx,[esi+0x114] ; call CMember_00a01c10::~CMember_00a01c10 ; mov ecx,esi ; call CBase_0062e900::~CBase_0062e900 ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+008cedd0	- // `??_G` of a NON-polymorphic class (no vtable store anywhere): VC7.1 emits a scalar deleting
+008cedd0	- // destructor for any class with a non-trivial destructor that a translation unit deletes. The
+008cedd0	- // implicit destructor is inlined: members at +0x11c, +0x114 are destroyed in reverse
+008cedd0	- // declaration order, then the base class destructor @ 0x0062E900 runs, and bit 0 of the flag
+008cedd0	- // argument selects the flag-tested operator delete @ 0x00BFE9BC. The manifest label (`vector
+008cedd0	- // deleting destructor`) is propagated; names come from the destructor labels when unique.
+008cedd0	- // One of 15 bodies of this shape.
+008cedd0	+ // CCreatureAction_BattleChargeMiss::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_BattleChargeMiss
+008cedd0	+ // Leaf: ??_GCCreatureAction_BattleChargeMiss@@UAEPAXI@Z
+008cedd0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008CEDD0, 54 bytes, thiscall.
+008cedd0	+ // Name: FableWin.pdb (Ego_r.pdb has the ??_E form of the same function). The class table that 0x008CF190 stores proves the class.
+008cedd0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008CF190, equal to Fable.exe here in bytes and calls.
+008cedd0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008cedd0	- struct CBase_0062e900 {
+008cedd0	-     unsigned char _body[0x114];
+008cedd0	-     ~CBase_0062e900();                             // 0x0062E900
+008cedd0	- struct CBase_0062e900_Derived_008cedd0 : CBase_0062e900 {
+008cedd0	-     CBaseIntelligentPointer m_114;            // +0x114
+008cedd0	-     CBaseIntelligentPointer m_11c;            // +0x11c
+008cedd0	- // The delete-expression that makes the compiler emit CBase_0062e900_Derived_008cedd0::`scalar deleting destructor'.
+008cedd0	- void Destroy_CBase_0062e900_Derived_008cedd0(CBase_0062e900_Derived_008cedd0* object)
+008cedd0	-     delete object;
+008d60f0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008d60f0	- #pragma optimize("t", on)
+008d60f0	- class CCreatureActionBase {
+008d60f0	- void* __fastcall CCreatureAction_FireMissileTest_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+008d60f0	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+008d60f0	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+008d60f0	-     if (flags & 1)
+008d60f0	-         operator delete(action);
+008d60f0	-     return action;
+008d60f0	+ // CCreatureAction_FireMissileTest::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_FireMissileTest
+008d60f0	+ // Leaf: ??_GCCreatureAction_FireMissileTest@@UAEPAXI@Z
+008d60f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D60F0, 43 bytes, thiscall.
+008d60f0	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x008D63F0 stores proves the class.
+008d60f0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008D63F0, equal to Fable.exe here in bytes and calls.
+008d60f0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008e4c80	- class CCombatActionBase {
+008e4c80	- class CCreatureAction_ScorpionTailWithdraw { public:
+008e4c80	-     void* vftable;
+008e4c80	+ // CCreatureAction_ScorpionTailWithdraw::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_ScorpionTailWithdraw
+008e4c80	+ // Leaf: ??_GCCreatureAction_ScorpionTailWithdraw@@UAEPAXI@Z
+008e4c80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008E4C80, 30 bytes, thiscall.
+008e4c80	+ // Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008E4F20 stores proves the class.
+008e4c80	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008E4F20, equal to Fable.exe here in bytes and calls.
+008e4c80	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008e4c80	- void operator delete(void*);
+008e4c80	- void* __fastcall CCreatureAction_ScorpionTailWithdraw_scalar_deleting_destructor(CCreatureAction_ScorpionTailWithdraw* action, int edx_unused, unsigned int flags)
+008e4c80	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008e4c80	-     if (flags & 1)
+008e4c80	-         operator delete(action);
+008e4c80	-     return action;
+008e4ca0	- class CCombatActionBase {
+008e4ca0	- class CCreatureAction_ScorpionTailPlunge { public:
+008e4ca0	-     void* vftable;
+008e4ca0	+ // CCreatureAction_ScorpionTailPlunge::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_ScorpionTailPlunge
+008e4ca0	+ // Leaf: ??_GCCreatureAction_ScorpionTailPlunge@@UAEPAXI@Z
+008e4ca0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008E4CA0, 30 bytes, thiscall.
+008e4ca0	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x008E4F90 stores proves the class.
+008e4ca0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008E4F90, equal to Fable.exe here in bytes and calls.
+008e4ca0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008e4ca0	- void operator delete(void*);
+008e4ca0	- void* __fastcall CCreatureAction_ScorpionTailPlunge_scalar_deleting_destructor(CCreatureAction_ScorpionTailPlunge* action, int edx_unused, unsigned int flags)
+008e4ca0	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008e4ca0	-     if (flags & 1)
+008e4ca0	-         operator delete(action);
+008e4ca0	-     return action;
+008f56e0	- class CCombatActionBase {
+008f56e0	- class CCreatureAction_DragonSwoop { public:
+008f56e0	-     void* vftable;
+008f56e0	+ // CCreatureAction_DragonSwoop::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_DragonSwoop
+008f56e0	+ // Leaf: ??_GCCreatureAction_DragonSwoop@@UAEPAXI@Z
+008f56e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008F56E0, 30 bytes, thiscall.
+008f56e0	+ // Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008F57F0 stores proves the class.
+008f56e0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x008F57F0, equal to Fable.exe here in bytes and calls.
+008f56e0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+008f56e0	- void operator delete(void*);
+008f56e0	- void* __fastcall CCreatureAction_DragonSwoop_scalar_deleting_destructor(CCreatureAction_DragonSwoop* action, int edx_unused, unsigned int flags)
+008f56e0	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+008f56e0	-     if (flags & 1)
+008f56e0	-         operator delete(action);
+008f56e0	-     return action;
+00916610	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00916610	- #pragma optimize("t", on)
+00916610	- class CCreatureActionBase {
+00916610	- void* __fastcall CCreatureAction_PickUpGoods_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+00916610	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+00916610	-     ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+00916610	-     if (flags & 1)
+00916610	-         operator delete(action);
+00916610	-     return action;
+00916610	+ // CCreatureAction_PickUpGoods::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_PickUpGoods
+00916610	+ // Leaf: ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z
+00916610	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00916610, 43 bytes, thiscall.
+00916610	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x00916710 stores proves the class.
+00916610	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x00916710, equal to Fable.exe here in bytes and calls.
+00916610	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+009538b0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+009538b0	- #pragma optimize("t", on)
+009538b0	- class CCombatActionBase {
+009538b0	- void* __fastcall CCreatureAction_DragonRearUpFull_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+009538b0	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+009538b0	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+009538b0	-     if (flags & 1)
+009538b0	-         operator delete(action);
+009538b0	-     return action;
+009538b0	+ // CCreatureAction_DragonRearUpFull::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_DragonRearUpFull
+009538b0	+ // Leaf: ??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z
+009538b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009538B0, 43 bytes, thiscall.
+009538b0	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that 0x00953A80 stores proves the class.
+009538b0	+ // The compiler writes this function together with the class table: it is a copy in the object of 0x00953A80, equal to Fable.exe here in bytes and calls.
+009538b0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
