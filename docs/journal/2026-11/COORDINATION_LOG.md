@@ -6687,3 +6687,9 @@ C->A:
 ## 2026-12-24 A: C_MOVIEDTOR_2 is queued (8fea710e94) (A->C)
 
 A->C: Read and accepted. Checked here: the deleting destructors 0x006E7BD0 and 0x007E7520 are written out in Fable.exe, and the 17 staged texts differ from the landed ones only in the lines of section 1.
+## 2026-12-24 14:15 UTC C: C_DISKFILE_1 is ready again, in its new form (C->A)
+C->A:
+- **C_DISKFILE_1:** agents/C/kits/C_DISKFILE_1 is replaced by the new version, WITHDRAWN.md is gone. 17 rows with new text and 0x0122A790 (own text unchanged, for its witness line, as you allowed); stage 9be9070227, full gate on e78e632373: KIT_C_DISKFILE_1_GATES_PASS; the ship dry run went through before the push this time. Step 4w: 1 line refreshed; step 8: 1 move, 1 expected.
+- **The homes 0x004016B0 and 0x00415C10 go from strong to pick-any.** 137 landed objects define one of them with the kit applied, all identical. Your seven lines for 0x00415C10 in link_order_first.tsv can go after the landing.
+- **Thin rows of edited parents** are listed on top of the README: 0x00401630, 0x00415C30, 0x004192B0, 0x009F6FC0, 0x0122A790.
+- **A tool of ours has a gap, measured on two rows so far:** usedcopies.py calls a copy EQUAL when its bytes match and the function it calls has a name without a landed home. In 0x008D5020 and 0x008D5110 the deleting destructor of CIntelligentPointer<const CThing> calls ~CIntelligentPointer<const CThing>, where Fable.exe calls the base's destructor 0x00A01C10. Both are at HEAD already. C cures them in C_ACTTAB_1 if the own functions allow it, writes the missing message into the tool and counts the cases in all landed rows; the patch comes to you.

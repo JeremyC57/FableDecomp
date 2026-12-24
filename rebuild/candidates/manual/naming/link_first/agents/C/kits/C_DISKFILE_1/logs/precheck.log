@@ -1,25 +1,25 @@
-[step 0] 11:48:42 +2s
-[step 0b] 11:49:01 +21s
-[step 0e] 11:49:04 +24s
-header snapshot: 13 staged sources / tests (0 new); HDR_AS_HEAD 8 rows
-[step 1] 11:49:05 +25s
-include_gate: 13 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 27 file(s)
-placeholder_gate: 14 staged files, 0 new placeholder identifiers
-[step 1e] 11:49:18 +38s
-header policy: 13 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
-[step 1b] 11:49:19 +39s
+[step 0] 13:54:28 +1s
+[step 0b] 13:54:50 +23s
+[step 0e] 13:54:53 +26s
+header snapshot: 17 staged sources / tests (0 new); HDR_AS_HEAD 10 rows
+[step 1] 13:54:54 +27s
+include_gate: 17 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 37 file(s)
+placeholder_gate: 18 staged files, 0 new placeholder identifiers
+[step 1e] 13:55:07 +40s
+header policy: 17 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 13:55:08 +41s
 oracle edits 0
-rows: 0; owners: 13
-[step 2] 11:49:20 +40s
+rows: 0; owners: 18
+[step 2] 13:55:08 +41s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 2b] 11:49:23 +43s
-strict headers: 13 rows, 8 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
-strict leaf: 13 owners, 0 the regrade refuses
-[step 3] 11:49:27 +47s
+[step 2b] 13:55:10 +43s
+strict headers: 18 rows, 10 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 18 owners, 0 the regrade refuses
+[step 3] 13:55:14 +47s
 table lines 1 to apply; 0 adds already in the table
 {'add': 1} misses 0
 multi-target before 25 after 25 new []
@@ -28,10 +28,13 @@ descriptive lines added/replaced 0 (already present 0 )
 self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
 respelt selves 1; descriptive lines left on an old spelling 0
 names with several addresses: 25 (HEAD 25)
-[step 3b] 11:49:30 +50s
+[step 3b] 13:55:16 +49s
 # residual binders: 0
-[step 8] 11:49:32 +52s
-moves 1 expected 1
+[step 8] 13:55:17 +50s
+moves 2 expected 1
+UNEXPECTED 0122a790 ('agree_std', 'standin')
+MOVE	004016b0	rtti_identified	->	agree_pdb	1	??_GCDiskFileWin32@@UAEPAXI@Z
+MOVE	0122a790	agree_std	->	standin	1	_$E2
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step end] 11:49:59 +78s
-KIT_C_DISKFILE_1_PRECHECK_PASS
+[step stop] 13:55:39 +72s
+CHAIN_STOP tracker
