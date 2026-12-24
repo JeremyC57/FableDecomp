@@ -1,0 +1,10 @@
+// C3DMeshFileUniqueVerticesChunk::~C3DMeshFileUniqueVerticesChunk() -- store the own vtable, free UniqueVerticesList's element block (the STLport vector destructor inline: trivial elements, then `if (_M_start) free(_M_start)`), then the CChunkedFileChunk destructor as a tail jump
+// Leaf: ??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABC590, 33 bytes (+ int3 padding to 48), thiscall, tail `jmp` to the base destructor.
+// Identity (proven): C3DMeshFileUniqueVerticesChunk::~C3DMeshFileUniqueVerticesChunk() (Ego_r.pdb / FableWin.pdb ??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ); evidence: it stores the C3DMeshFileUniqueVerticesChunk vtable 0x0129EC6C first (RTTI .?AVC3DMeshFileUniqueVerticesChunk@@; bases CChunkedFileChunk <- CBaseClassNonCopyable <- CBaseClass) and tail-jumps to the parent's destructor
+// Label: the manifest's "OnDie" is propagated across byte-identical bodies (family J023: six destructors of a class
+//   that adds one STLport vector of trivially destroyed elements; one retail address is one class's destructor, named
+//   from the vtable it stores first).
+// Callees: free 0x00BFEA14, CChunkedFileChunk::~CChunkedFileChunk() 0x00AA75C0 (catalog-bound ??1CChunkedFileChunk@@UAE@XZ (Ego_r.pdb; a QAE stand-in also)).
+// Option S thin row: the unit 0x00ABC560 defines this function in retail's source order; it is included below with no code of its own.
+#include "../src/compiled/00/ab/C3DMeshFileUniqueVerticesChunk_C3DMeshFileUniqueVerticesChunk_00abc560.cpp"

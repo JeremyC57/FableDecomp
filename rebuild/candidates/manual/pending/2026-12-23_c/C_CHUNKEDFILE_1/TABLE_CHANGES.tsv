@@ -1,0 +1,42 @@
+action	symbol	target	witness	note
+delete	??1FirstPart@@QAE@XZ	00aa8490	00a9c960	respell_batch C_CHUNKEDFILE_1: every binder of this spelling is respelt (00a9c960)
+delete	??_7CChunkedFileChunk_Retail@@6B@	0129e474	00aa7590	respell_batch C_CHUNKEDFILE_1: every binder of this spelling is respelt (00aa7590,00aa76d0,00aa7850,00aa83b0,00aa8490)
+delete	??_7CChunkedFileRawDataChunk_Retail@@6B@	0129e4b8	00aa76d0	respell_batch C_CHUNKEDFILE_1: every binder of this spelling is respelt (00aa76d0,00aa7850)
+delete	??_7CChunkedFileSuperChunk_Retail@@6B@	0129e4f0	00aa83b0	respell_batch C_CHUNKEDFILE_1: every binder of this spelling is respelt (00aa83b0,00aa8490)
+delete	?Dtor@C3DAnimFileRootChunk@@QAEXXZ	00aa8490	00a9a2e0	respell_batch C_CHUNKEDFILE_1: every binder of this spelling is respelt (00a9a2e0)
+delete	?Dtor@C3DMeshFileRootChunk@@QAEXXZ	00aa8490	00a9ce20	respell_batch C_CHUNKEDFILE_1: every binder of this spelling is respelt (00a9ce20)
+delete	?RemoveAllSubChunks@CChunkedFileSuperChunk_Retail@@QAEXXZ	00aa8400	00aa8490	respell_batch C_CHUNKEDFILE_1: every binder of this spelling is respelt (00aa8490)
+add	??_GC3DAnimFileRootChunk@@UAEPAXI@Z	00a9a2e0	00a9a2e0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00a9a2e0
+add	?_Dest_val_CSymbolInfo___@@YIXPAUPairVal@@@Z	00a9c960	00a9c960	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00a9c960
+add	??_GC3DMeshFileRootChunk@@UAEPAXI@Z	00a9ce20	00a9ce20	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00a9ce20
+add	??1CMirroredTextureHighlightsChunk@@UAE@XZ	00a9d330	00a9d330	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00a9d330
+add	??_GCMirroredTextureHighlightsChunk@@UAEPAXI@Z	00a9d360	00a9d360	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00a9d360
+add	?CreateNewInstance@C3DAnimFileXAllocationSizeChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa4530	00aa4530	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa4530
+add	?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa59c0	00aa59c0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa59c0
+add	??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z	00aa7250	00aa7250	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa7250
+add	??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z	00aa72a0	00aa72a0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa72a0
+add	??0CChunkedFileRawDataChunk@@QAE@PBD@Z	00aa76d0	00aa76d0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa76d0
+add	??1CChunkedFileRawDataChunk@@UAE@XZ	00aa7710	00aa7710	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa7710
+add	?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa7850	00aa7850	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa7850
+add	??0CChunkedFileSuperChunk@@AAE@ABV0@@Z	00aa83b0	00aa83b0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa83b0
+add	?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ	00aa8400	00aa8490	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa8490
+add	??_GCChunkedFileChunk@@UAEPAXI@Z	00aa8d50	00aa8d50	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa8d50
+add	??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	00aa8d80	00aa8d80	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa8d80
+add	?CreateNewInstance@C3DMeshFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa9670	00aa9670	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aa9670
+add	?CreateNewInstance@C3DAnimFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	00aae0b0	00aae0b0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aae0b0
+add	?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ	00aae400	00aae400	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00aae400
+add	?CreateNewInstance@C3DAnimFileBoneMaskChunk@@UBEPAVCChunkedFileChunk@@XZ	00ab0730	00ab0730	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00ab0730
+add	??_GC3DAnimFileBoneMaskChunk@@UAEPAXI@Z	00ab0b50	00ab0b50	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00ab0b50
+add	??0C3DMeshFileTransformationChunk@@QAE@ABVCMatrix3x4@@@Z	00ab9bb0	00ab9bb0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00ab9bb0
+add	??0C3DMeshFileBoneChunk@@QAE@JABVCMatrix3x4@@@Z	00ab9d50	00ab9d50	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00ab9d50
+add	?CreateNewInstance@C3DMeshFileSmoothingGroupsChunk@@UBEPAVCChunkedFileChunk@@XZ	00abc500	00abc500	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abc500
+add	?CreateNewInstance@C3DMeshFileUniqueVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	00abc5f0	00abc5f0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abc5f0
+add	?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ	00abc6e0	00abc6e0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abc6e0
+add	?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ	00abc8e0	00abc8e0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abc8e0
+add	??_GC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z	00abecb0	00abecb0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abecb0
+add	??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z	00abecf0	00abecf0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abecf0
+add	??_GC3DMeshFileGroupChunk@@UAEPAXI@Z	00abedd0	00abedd0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abedd0
+add	??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z	00abee50	00abee50	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abee50
+add	?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ	00abfbb0	00abfbb0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00abfbb0
+add	?CreateNewInstance@C3DMeshFileMaterialExtChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac03b0	00ac03b0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00ac03b0
+add	?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac4fe0	00ac4fe0	respell_batch C_CHUNKEDFILE_1: the PDB spelling, bound by 00ac4fe0
