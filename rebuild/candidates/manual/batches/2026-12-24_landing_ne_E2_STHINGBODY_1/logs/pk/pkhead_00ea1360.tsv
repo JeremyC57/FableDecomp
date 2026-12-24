@@ -1,0 +1,11 @@
+# leaf ?EndMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ  source_a=yes  
+NEQ	NEQ	004ab130	b,c	pickany	30	28	n	y	?IsAlive@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?pop_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	008ac970	b	pickany	50	50	n	n	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ

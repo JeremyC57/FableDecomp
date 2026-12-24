@@ -32,6 +32,7 @@
 #include <stdlib.h>
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/EHeroTrainableStatType.h"
 #include "engine/EOpinionDeedType.h"
@@ -41,7 +42,6 @@
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CExpression_StealScript.h"
 #include "engine/TRetVoid.h"
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
 inline NScript::CIsThingConscious::~CIsThingConscious() { }
 

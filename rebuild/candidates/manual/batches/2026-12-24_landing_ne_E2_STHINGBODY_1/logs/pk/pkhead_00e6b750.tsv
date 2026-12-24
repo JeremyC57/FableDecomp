@@ -1,0 +1,12 @@
+# leaf ?WatchForRegionEntry@CV_ChapelOfEvilScript@NScript@@QAEXXZ  source_a=yes  
+NEQ	NEQ	004115a0	b	pickany	20	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004aad60	b,c	pickany	20	20	n	y	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+NEQ	NEQ	004ab130	b,c	pickany	21	28	n	y	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004aab30	b,c	pickany	17	17	n	y	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+EQ	EQ	004aabf0	b,c	pickany	17	17	n	y	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z

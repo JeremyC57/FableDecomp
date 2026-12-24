@@ -39,6 +39,7 @@
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CLevelScriptBase.h"
@@ -51,7 +52,6 @@ template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointe
 #include "stlport/fable_map.h"
 template <> std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::~map();                      // 0x00CDBFB0
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
 extern CDefPointer<const CScriptDef> pGlobalScriptDef;   // 0x0143E90C
 

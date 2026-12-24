@@ -28,6 +28,7 @@ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST,SCRIPT_AI_PRIORITY_LOW,SCRIPT
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #pragma auto_inline(off)
@@ -47,7 +48,6 @@ template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer
 #include "engine/fable_script_def_global.h"
 FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& CScriptGameResourceObjectScriptedThingBase::operator=(const CScriptGameResourceObjectScriptedThingBase& other) { CScriptGameResourceObjectBase::operator=(other); PImp=other.PImp; return *this; }
 inline CScriptThing::CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 
 void NScript::CV_SwordInTheStoneScript::SwordPullCutscene()
 {

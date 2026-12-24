@@ -1,3 +1,4 @@
+// Leaf: ?EndMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ
 // CV_KnotholeGladeGatesScript::EndMission() -- remove every WB_Villager, then the guard runner, the gate guard (if alive) and the horn blower, and flag the mission as succeeded
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EA1360, 0x2c2 bytes, plain `ret`. PDB ?EndMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ.
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, IsActiveThreadTerminating 0x00CB7940,
@@ -24,10 +25,10 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::~CScriptThing() {}
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 namespace std {
 template<class T> inline void _Destroy(T* first, T* last)
 {

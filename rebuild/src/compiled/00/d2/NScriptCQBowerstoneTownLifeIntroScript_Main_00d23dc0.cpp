@@ -22,6 +22,7 @@
 #include "engine/CCountedPointer.h"
 class CScriptThing;
 template <> CCountedPointer<CScriptThing>& CCountedPointer<CScriptThing>::operator=(const CCountedPointer<CScriptThing>&);   // 0x00704580
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
@@ -42,7 +43,6 @@ FABLE_BTLI_ENTITY(CBowerstoneIntroGuardToPosh)    // Alloc 0x00D24330
 
 inline CScriptThing::CScriptThing() { }
 FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 
 void NScript::CQ_BowerstoneTownLifeIntroScript::Main()
 {

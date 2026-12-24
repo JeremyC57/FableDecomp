@@ -9,15 +9,8 @@
 #include "engine/CCountedPointer.h"
 #include "fable_string.h"
 #include "engine/C3DVector.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_GETPTHING   // the text of this function
 #include "engine/CScriptThing.h"
-
-inline CThing* CScriptThing::GetPThing() const
-{
-    const CScriptThing* imp = PImp.Data;
-    if (!imp)
-        return 0;
-    return imp->GetPThing();
-}
 
 // This member also appears inline in script units. Keep its selectable copy.
 namespace {

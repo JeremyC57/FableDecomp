@@ -1,5 +1,5 @@
 // CQ_UndeadRisingScript::LookAfterHealth(CScriptThing undead) -- thread: while the risen undead lives, keeps it fully engageable, targetable, damageable, opaque and pushable while it is within 6 units of the UndeadRisingCentre marker, and evasive, untouchable and translucent (alpha 0.6) while it is outside
-// Leaf: LookAfterHealth
+// Leaf: ?LookAfterHealth@CQ_UndeadRisingScript@NScript@@QAEXVCScriptThing@@@Z
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
@@ -17,9 +17,9 @@ class CCharString { public:
 
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
 

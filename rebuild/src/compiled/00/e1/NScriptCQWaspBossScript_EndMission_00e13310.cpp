@@ -6,6 +6,7 @@
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST,SCRIPT_AI_PRIORITY_LOW,SCRIPT_AI_PRIORITY_MEDIUM,SCRIPT_AI_PRIORITY_HIGH,SCRIPT_AI_PRIORITY_HIGHEST };
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #pragma auto_inline(off)
@@ -24,7 +25,6 @@ template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer
 inline CScriptThing::CScriptThing() { }
 inline CScriptThing::~CScriptThing() { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp=other.PImp; return *this; }
-inline bool CScriptThing::IsAlive()const{if(PImp.IsNull())return false;return PImp->IsAlive();}
 inline bool CScriptThing::MsgIsKilledBy(const CCharString& name)const{if(PImp.IsNull())return false;return PImp->MsgIsKilledBy(name);}
 void __fastcall RunCutsceneMacro(const CCharString&,std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>&,std::map<CCharString,bool>*,std::map<CCharString,CCharString>*,bool,bool);
 void NScript::CQ_WaspBossScript::EndMission()

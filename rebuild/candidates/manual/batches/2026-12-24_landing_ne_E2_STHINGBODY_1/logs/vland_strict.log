@@ -1,0 +1,35 @@
+addr       parity           behav  name
+004aaa60   MATCH            PASS   GetPThing
+00e13310   RELOCATION_MATCH PASS   EndMission
+00e482f0   RELOCATION_MATCH PASS   CheckForLeaderDead
+00e98fb0   RELOCATION_MATCH PASS   CleanUpHeroDuel
+00eebdf0   RELOCATION_MATCH PASS   Main
+
+WINS: 5
+  004aaa60 MATCH CScriptThing::?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+  00e13310 RELOCATION_MATCH NScript::CQ_WaspBossScript::?EndMission@CQ_WaspBossScript@NScript@@QAEXXZ
+  00e482f0 RELOCATION_MATCH NScript::CV_BanditTollScript::?CheckForLeaderDead@CV_BanditTollScript@NScript@@QAEXXZ
+  00e98fb0 RELOCATION_MATCH NScript::CV_HeroDuelScript::?CleanUpHeroDuel@CV_HeroDuelScript@NScript@@QAEXXZ
+  00eebdf0 RELOCATION_MATCH NScript::CExpression_StealScript::?Main@CExpression_StealScript@NScript@@UAEXXZ
+addr       parity           behav  name
+00d77690   RELOCATION_MATCH PASS   DoCutscene
+00e1fcf0   RELOCATION_MATCH PASS   WatchForExpressionFollow
+00e50e40   RELOCATION_MATCH PASS   GoTalkToBarber
+00ea5230   RELOCATION_MATCH PASS   Main
+
+WINS: 4
+  00d77690 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?DoCutscene@CQ_HangingTreeGoodScript@NScript@@QAEXJ@Z
+  00e1fcf0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?WatchForExpressionFollow@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+  00e50e40 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?GoTalkToBarber@CV_BeardyBaldyScript@NScript@@QAEXXZ
+  00ea5230 RELOCATION_MATCH NScript::CV_LostTraderScript::CLostTraderBanditSpawn::?Main@CLostTraderBanditSpawn@CV_LostTraderScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00e0a820   RELOCATION_MATCH PASS   TurnToBalv
+00e1fef0   RELOCATION_MATCH PASS   WatchForExpressionWait
+00e63890   RELOCATION_MATCH PASS   Main
+00ed5830   RELOCATION_MATCH PASS   SwordPullCutscene
+
+WINS: 4
+  00e0a820 RELOCATION_MATCH NScript::CQ_TraderEscortScript::?TurnToBalv@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z
+  00e1fef0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?WatchForExpressionWait@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+  00e63890 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CSpectator::?Main@CSpectator@CV_ChickenKickingScript@NScript@@EAEXXZ
+  00ed5830 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::?SwordPullCutscene@CV_SwordInTheStoneScript@NScript@@QAEXXZ

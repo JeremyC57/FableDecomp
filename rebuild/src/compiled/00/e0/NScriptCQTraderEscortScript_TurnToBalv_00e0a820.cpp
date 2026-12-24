@@ -17,6 +17,7 @@ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST,SCRIPT_AI_PRIORITY_LOW,SCRIPT
 #include "engine/C3DVector.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 class CScriptGameResourceObjectMovieBase;
@@ -35,7 +36,6 @@ template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer
 #include "stlport/fable_map.h"
 inline CScriptThing::CScriptThing() { }
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive()const{if(PImp.IsNull())return false;return PImp->IsAlive();}
 void __fastcall RunCutsceneMacro(const CCharString&,std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>&,std::map<CCharString,bool>*,std::map<CCharString,CCharString>*,bool,bool);
 #include "engine/NScript_CQ_TraderEscortScript.h"
 inline const C3DVector& CScriptThing::GetPos()const { if(PImp.IsNull())return NullCoord;return PImp->GetPos(); }

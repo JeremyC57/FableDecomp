@@ -1,0 +1,219 @@
+addr       parity           behav  name
+008976f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008976f0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008976f0   RELOCATION_MATCH PASS   EntityGetThingInPrimarySlot
+008a1f30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a1f30   RELOCATION_MATCH PASS   GetThankingPhrase
+008a21e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a21e0   RELOCATION_MATCH PASS   GetIgnoringPhrase
+008a24c0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008a24c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a24c0   RELOCATION_MATCH PASS   GetWanderCentrePoint
+008a2770   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2770   RELOCATION_MATCH PASS   GetWanderMinDistance
+008a2a30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2a30   RELOCATION_MATCH PASS   GetWanderMaxDistance
+008a2cf0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2cf0   RELOCATION_MATCH PASS   GetGossipCounter
+008a2fa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2fa0   RELOCATION_MATCH PASS   GetMaxGossipPhrase
+008a3250   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3250   RELOCATION_MATCH PASS   GetWarningPhrase
+008a3500   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3500   RELOCATION_MATCH PASS   GetBeerRequestPhrase
+008a38a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a38a0   RELOCATION_MATCH PASS   ResetScriptingStateGroup
+008a3b60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3b60   RELOCATION_MATCH PASS   ResetMaxHeroReactionDistance
+008a3e10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3e10   RELOCATION_MATCH PASS   ResetActionFrequency
+008a40d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a40d0   RELOCATION_MATCH PASS   ResetActionFrequencyVariation
+00d506b0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingDepartureScript (engine/CQ_GuildTrainingDepartureScript.h)
+00d506b0   RELOCATION_MATCH PASS   Init
+00d97170   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d97170   RELOCATION_MATCH PASS   CheckJamesKilled
+00e0dbb0   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0dbb0   RELOCATION_MATCH PASS   LookAfterHealth
+00e331f0   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e331f0   RELOCATION_MATCH PASS   WatchForOwnerKilled
+00e50650   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e50650   RELOCATION_MATCH PASS   GoTalkToBeardyBaldy
+00e6b750   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6b750   RELOCATION_MATCH PASS   WatchForRegionEntry
+00e9dc80   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9dc80   RELOCATION_MATCH PASS   WatchForAttack
+00ea2720   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea2720   RELOCATION_MATCH PASS   WatchForCutscene1
+00f09260   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f09260   RELOCATION_MATCH PASS   WatchForHeroAttackOnSentry
+
+WINS: 23
+  008976f0 RELOCATION_MATCH CGameScriptInterface::?EntityGetThingInPrimarySlot@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@@Z
+  008a1f30 RELOCATION_MATCH CGameScriptInterface::?GetThankingPhrase@CGameScriptInterface@@UAEKVCScriptThing@@@Z
+  008a21e0 RELOCATION_MATCH CGameScriptInterface::?GetIgnoringPhrase@CGameScriptInterface@@UAEKVCScriptThing@@@Z
+  008a24c0 RELOCATION_MATCH CGameScriptInterface::?GetWanderCentrePoint@CGameScriptInterface@@UAE?AVC3DVector@@VCScriptThing@@@Z
+  008a2770 RELOCATION_MATCH CGameScriptInterface::?GetWanderMinDistance@CGameScriptInterface@@UAEMVCScriptThing@@@Z
+  008a2a30 RELOCATION_MATCH CGameScriptInterface::?GetWanderMaxDistance@CGameScriptInterface@@UAEMVCScriptThing@@@Z
+  008a2cf0 RELOCATION_MATCH CGameScriptInterface::?GetGossipCounter@CGameScriptInterface@@UAEJVCScriptThing@@@Z
+  008a2fa0 RELOCATION_MATCH CGameScriptInterface::?GetMaxGossipPhrase@CGameScriptInterface@@UAEJVCScriptThing@@@Z
+  008a3250 RELOCATION_MATCH CGameScriptInterface::?GetWarningPhrase@CGameScriptInterface@@UAEKVCScriptThing@@@Z
+  008a3500 RELOCATION_MATCH CGameScriptInterface::?GetBeerRequestPhrase@CGameScriptInterface@@UAEKVCScriptThing@@@Z
+  008a38a0 RELOCATION_MATCH CGameScriptInterface::?ResetScriptingStateGroup@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a3b60 RELOCATION_MATCH CGameScriptInterface::?ResetMaxHeroReactionDistance@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a3e10 RELOCATION_MATCH CGameScriptInterface::?ResetActionFrequency@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a40d0 RELOCATION_MATCH CGameScriptInterface::?ResetActionFrequencyVariation@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  00d506b0 RELOCATION_MATCH NScript::CQ_GuildTrainingDepartureScript::?Init@CQ_GuildTrainingDepartureScript@NScript@@UAEXXZ
+  00d97170 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::?CheckJamesKilled@CQ_HobbeCaveScript@NScript@@QAEXVCScriptThing@@@Z
+  00e0dbb0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::?LookAfterHealth@CQ_UndeadRisingScript@NScript@@QAEXVCScriptThing@@@Z
+  00e331f0 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::?WatchForOwnerKilled@CV_ArcheryCompetitionScript@NScript@@QAEXXZ
+  00e50650 RELOCATION_MATCH CV_BeardyBaldyScript::?GoTalkToBeardyBaldy@CV_BeardyBaldyScript@@QAEXXZ
+  00e6b750 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?WatchForRegionEntry@CV_ChapelOfEvilScript@NScript@@QAEXXZ
+  00e9dc80 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z
+  00ea2720 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?WatchForCutscene1@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ
+  00f09260 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForHeroAttackOnSentry@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+addr       parity           behav  name
+0089faa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0089faa0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0089faa0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0089faa0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0089faa0   WARN SHARED_HEADER_AVAILABLE CTCLight (engine/CTCLight.h)
+0089faa0   WARN SHARED_HEADER_AVAILABLE CThingMarker (engine/CThingMarker.h)
+0089faa0   RELOCATION_MATCH PASS   CreateLight
+008a2020   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2020   RELOCATION_MATCH PASS   ResetThankingPhrase
+008a22d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a22d0   RELOCATION_MATCH PASS   ResetIgnoringPhrase
+008a2590   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2590   RELOCATION_MATCH PASS   ResetWanderCentrePoint
+008a2870   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2870   RELOCATION_MATCH PASS   ResetWanderMinDistance
+008a2b30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2b30   RELOCATION_MATCH PASS   ResetWanderMaxDistance
+008a2de0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2de0   RELOCATION_MATCH PASS   ResetGossipCounter
+008a3090   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3090   RELOCATION_MATCH PASS   ResetMaxGossipPhrase
+008a3340   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3340   RELOCATION_MATCH PASS   ResetWarningPhrase
+008a35f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a35f0   RELOCATION_MATCH PASS   ResetBeerRequestPhrase
+008a3980   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3980   RELOCATION_MATCH PASS   SetMaxHeroReactionDistance
+008a3c40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3c40   RELOCATION_MATCH PASS   SetActionFrequency
+008a3ef0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3ef0   RELOCATION_MATCH PASS   SetActionFrequencyVariation
+00d151d0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d151d0   RELOCATION_MATCH PASS   WatchForEnableFisherCreekHutDoor
+00d6b720   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6b720   RELOCATION_MATCH PASS   CleanUp
+00dd5860   WARN SHARED_HEADER_AVAILABLE CQ_PrisonEscapeRescueMotherScript (engine/CQ_PrisonEscapeRescueMotherScript.h)
+00dd5860   RELOCATION_MATCH PASS   MakePrisonerComment
+00e27ac0   WARN SHARED_HEADER_AVAILABLE CQS_GuardianTrophyDealerInfoScript (engine/CQS_GuardianTrophyDealerInfoScript.h)
+00e27ac0   RELOCATION_MATCH PASS   WaitForPieceOver
+00e36390   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e36390   RELOCATION_MATCH PASS   WatchForAttack
+00e53d90   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e53d90   RELOCATION_MATCH PASS   WatchForAttack
+00e99470   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00e99470   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00e99470   RELOCATION_MATCH PASS   ShowEnemyHealth
+00ea1360   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea1360   RELOCATION_MATCH PASS   EndMission
+00ee4a70   WARN SHARED_HEADER_AVAILABLE CV_TourGuideScript (engine/CV_TourGuideScript.h)
+00ee4a70   RELOCATION_MATCH PASS   WatchForGuideKilled
+
+WINS: 22
+  0089faa0 RELOCATION_MATCH CGameScriptInterface::?CreateLight@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@ABVCRGBColour@@ABVCCharString@@MM_N@Z
+  008a2020 RELOCATION_MATCH CGameScriptInterface::?ResetThankingPhrase@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a22d0 RELOCATION_MATCH CGameScriptInterface::?ResetIgnoringPhrase@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a2590 RELOCATION_MATCH CGameScriptInterface::?ResetWanderCentrePoint@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a2870 RELOCATION_MATCH CGameScriptInterface::?ResetWanderMinDistance@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a2b30 RELOCATION_MATCH CGameScriptInterface::?ResetWanderMaxDistance@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a2de0 RELOCATION_MATCH CGameScriptInterface::?ResetGossipCounter@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a3090 RELOCATION_MATCH CGameScriptInterface::?ResetMaxGossipPhrase@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a3340 RELOCATION_MATCH CGameScriptInterface::?ResetWarningPhrase@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a35f0 RELOCATION_MATCH CGameScriptInterface::?ResetBeerRequestPhrase@CGameScriptInterface@@UAEXVCScriptThing@@@Z
+  008a3980 RELOCATION_MATCH CGameScriptInterface::?SetMaxHeroReactionDistance@CGameScriptInterface@@UAEXVCScriptThing@@M@Z
+  008a3c40 RELOCATION_MATCH CGameScriptInterface::?SetActionFrequency@CGameScriptInterface@@UAEXVCScriptThing@@J@Z
+  008a3ef0 RELOCATION_MATCH CGameScriptInterface::?SetActionFrequencyVariation@CGameScriptInterface@@UAEXVCScriptThing@@M@Z
+  00d151d0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@NScript@@QAEXXZ
+  00d6b720 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::?CleanUp@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+  00dd5860 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z
+  00e27ac0 RELOCATION_MATCH NScript::CQS_GuardianTrophyDealerInfoScript::?WaitForPieceOver@CQS_GuardianTrophyDealerInfoScript@NScript@@QAEXXZ
+  00e36390 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::?WatchForAttack@CV_ArcheryCompetitionScript@NScript@@QAEXVCScriptThing@@@Z
+  00e53d90 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForAttack@CV_BeardyBaldyScript@NScript@@QAEXVCScriptThing@@@Z
+  00e99470 RELOCATION_MATCH NScript::CV_HeroDuelScript::?ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ
+  00ea1360 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?EndMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ
+  00ee4a70 RELOCATION_MATCH NScript::CV_TourGuideScript::?WatchForGuideKilled@CV_TourGuideScript@NScript@@QAEXXZ
+addr       parity           behav  name
+008a1e50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a1e50   RELOCATION_MATCH PASS   SetThankingPhrase
+008a2100   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2100   RELOCATION_MATCH PASS   SetIgnoringPhrase
+008a23b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a23b0   RELOCATION_MATCH PASS   SetWanderCentrePoint
+008a2690   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2690   RELOCATION_MATCH PASS   SetWanderMinDistance
+008a2950   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2950   RELOCATION_MATCH PASS   SetWanderMaxDistance
+008a2c10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2c10   RELOCATION_MATCH PASS   SetGossipCounter
+008a2ec0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a2ec0   RELOCATION_MATCH PASS   SetMaxGossipPhrase
+008a3170   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3170   RELOCATION_MATCH PASS   SetWarningPhrase
+008a3420   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3420   RELOCATION_MATCH PASS   SetBeerRequestPhrase
+008a36d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a36d0   RELOCATION_MATCH PASS   SetScriptingStateGroup
+008a3a60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3a60   RELOCATION_MATCH PASS   GetMaxHeroReactionDistance
+008a3d20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3d20   RELOCATION_MATCH PASS   GetActionFrequency
+008a3fd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a3fd0   RELOCATION_MATCH PASS   GetActionFrequencyVariation
+00d23dc0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d23dc0   RELOCATION_MATCH PASS   Main
+00d72b70   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d72b70   RELOCATION_MATCH PASS   CleanUp
+00ddcf50   WARN SHARED_HEADER_AVAILABLE CQ_PrisonRaceScript (engine/CQ_PrisonRaceScript.h)
+00ddcf50   RELOCATION_MATCH PASS   MakeRacerComment
+00e32200   WARN SHARED_HEADER_AVAILABLE CV_AmbushScamScript (engine/CV_AmbushScamScript.h)
+00e32200   RELOCATION_MATCH PASS   WatchForTricksterComplete
+00e504c0   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e504c0   RELOCATION_MATCH PASS   WatchForBarberLadyDeath
+00e56d10   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e56d10   RELOCATION_MATCH PASS   AdjustHeroReputation
+00e9cfd0   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9cfd0   RELOCATION_MATCH PASS   Main
+00ea1720   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea1720   RELOCATION_MATCH PASS   DoInitialBalverineAttack
+00ee6850   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ee6850   WARN SHARED_HEADER_AVAILABLE CV_TourGuideScript (engine/CV_TourGuideScript.h)
+00ee6850   RELOCATION_MATCH PASS   MoveToNextWaypoint
+
+WINS: 22
+  008a1e50 RELOCATION_MATCH CGameScriptInterface::?SetThankingPhrase@CGameScriptInterface@@UAEXVCScriptThing@@K@Z
+  008a2100 RELOCATION_MATCH CGameScriptInterface::?SetIgnoringPhrase@CGameScriptInterface@@UAEXVCScriptThing@@K@Z
+  008a23b0 RELOCATION_MATCH CGameScriptInterface::?SetWanderCentrePoint@CGameScriptInterface@@UAEXVCScriptThing@@VC3DVector@@@Z
+  008a2690 RELOCATION_MATCH CGameScriptInterface::?SetWanderMinDistance@CGameScriptInterface@@UAEXVCScriptThing@@M@Z
+  008a2950 RELOCATION_MATCH CGameScriptInterface::?SetWanderMaxDistance@CGameScriptInterface@@UAEXVCScriptThing@@M@Z
+  008a2c10 RELOCATION_MATCH CGameScriptInterface::?SetGossipCounter@CGameScriptInterface@@UAEXVCScriptThing@@J@Z
+  008a2ec0 RELOCATION_MATCH CGameScriptInterface::?SetMaxGossipPhrase@CGameScriptInterface@@UAEXVCScriptThing@@J@Z
+  008a3170 RELOCATION_MATCH CGameScriptInterface::?SetWarningPhrase@CGameScriptInterface@@UAEXVCScriptThing@@K@Z
+  008a3420 RELOCATION_MATCH CGameScriptInterface::?SetBeerRequestPhrase@CGameScriptInterface@@UAEXVCScriptThing@@K@Z
+  008a36d0 RELOCATION_MATCH CGameScriptInterface::?SetScriptingStateGroup@CGameScriptInterface@@UAEXVCScriptThing@@W4EScriptingStateGroups@@@Z
+  008a3a60 RELOCATION_MATCH CGameScriptInterface::?GetMaxHeroReactionDistance@CGameScriptInterface@@UAEMVCScriptThing@@@Z
+  008a3d20 RELOCATION_MATCH CGameScriptInterface::?GetActionFrequency@CGameScriptInterface@@UAEJVCScriptThing@@@Z
+  008a3fd0 RELOCATION_MATCH CGameScriptInterface::?GetActionFrequencyVariation@CGameScriptInterface@@UAEMVCScriptThing@@@Z
+  00d23dc0 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::?Main@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEXXZ
+  00d72b70 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?CleanUp@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+  00ddcf50 RELOCATION_MATCH NScript::CQ_PrisonRaceScript::?MakeRacerComment@CQ_PrisonRaceScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z
+  00e32200 RELOCATION_MATCH NScript::CV_AmbushScamScript::?WatchForTricksterComplete@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z
+  00e504c0 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForBarberLadyDeath@CV_BeardyBaldyScript@NScript@@QAEXXZ
+  00e56d10 RELOCATION_MATCH NScript::CV_BookCollectingScript::CBS_Teacher::?AdjustHeroReputation@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXW4EOpinionDeedType@@@Z
+  00e9cfd0 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::CTrophiesIntroWatcher::?Main@CTrophiesIntroWatcher@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
+  00ea1720 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?DoInitialBalverineAttack@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ
+  00ee6850 RELOCATION_MATCH NScript::CV_TourGuideScript::?MoveToNextWaypoint@CV_TourGuideScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z

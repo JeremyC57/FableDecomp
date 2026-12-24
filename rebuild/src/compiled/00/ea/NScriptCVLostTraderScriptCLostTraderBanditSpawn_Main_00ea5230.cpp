@@ -15,13 +15,13 @@
 #define FABLE_RETAIL_CV_LOSTTRADERSCRIPT_BANDITNAME
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
 #include "engine/CEntityScriptBase.h"
 #include "engine/CV_LostTraderScript.h"
 #include "engine/fable_script_distance.h"
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 inline CScriptThing::~CScriptThing() { }
 
 void NScript::CV_LostTraderScript::CLostTraderBanditSpawn::Main()

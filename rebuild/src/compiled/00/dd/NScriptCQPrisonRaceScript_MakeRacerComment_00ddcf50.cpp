@@ -1,3 +1,4 @@
+// Leaf: ?MakeRacerComment@CQ_PrisonRaceScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z
 // CQ_PrisonRaceScript::MakeRacerComment(const CScriptThing&, const CCharString&) -- unless the last comment is still being spoken, start a one-line conversation in which the racer says TEXT_QST_055_RACER_<line>; returns whether it did
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DDCF50, length 225 bytes, `ret 8` (PDB:
 // ?MakeRacerComment@CQ_PrisonRaceScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z).
@@ -28,11 +29,11 @@ void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
 
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() {}
 inline CScriptThing::~CScriptThing() {}
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT

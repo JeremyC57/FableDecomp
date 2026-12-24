@@ -1,0 +1,6 @@
+# leaf ?ResetWanderCentrePoint@CGameScriptInterface@@UAEXVCScriptThing@@@Z  source_a=yes  
+NEQ	NEQ	004aaa60	b,c	pickany	18	15	n	y	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?GetScratchpad@@YAPAUCTCAIScratchpadNative@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z

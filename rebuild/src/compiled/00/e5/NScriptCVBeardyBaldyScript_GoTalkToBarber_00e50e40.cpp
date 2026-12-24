@@ -20,12 +20,12 @@
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 #include "engine/CV_BeardyBaldyScript.h"
 #include "engine/CGameScriptInterface.h"
 // Retail expands these at this row's sites: defined inline after the header.
 inline CScriptThing::~CScriptThing() {}
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 
 void NScript::CV_BeardyBaldyScript::GoTalkToBarber()
 {

@@ -429,4 +429,21 @@ inline CScriptThing::~CScriptThing()
 {
 }
 #endif
+// Per-TU opt-ins (off by default), one switch per member: the text of the landed home, for a TU that expands the member or keeps its
+// pick-any copy. Without them the member is declared only.
+#ifdef FABLE_RETAIL_CSCRIPTTHING_INLINE_GETPTHING
+// Home 0x004AAA60, ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ (Ego_r.pdb, FableWin.pdb).
+inline CThing* CScriptThing::GetPThing() const
+{
+    const CScriptThing* imp = PImp.Data;
+    if (!imp)
+        return 0;
+    return imp->GetPThing();
+}
+#endif
+#ifdef FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+// Home 0x004AB130, ?IsAlive@CScriptThing@@UBE_NXZ (Ego_r.pdb, FableWin.pdb). The blocks above spell the test with IsNull() and
+// operator->, which leaves copies of these two in a TU that has no other use for them; the bytes of IsAlive are the same.
+inline bool CScriptThing::IsAlive() const { const CScriptThing* imp = PImp.Data; return imp != 0 && imp->IsAlive(); }
+#endif
 #endif // FABLE_ENGINE_CSCRIPTTHING_H

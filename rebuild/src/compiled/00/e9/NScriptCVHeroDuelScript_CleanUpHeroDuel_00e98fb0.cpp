@@ -1,3 +1,4 @@
+// Leaf: ?CleanUpHeroDuel@CV_HeroDuelScript@NScript@@QAEXXZ
 // CV_HeroDuelScript::CleanUpHeroDuel() -- after the duel: wait for GibbetWoods, re-enable teleporting, hand back the Hanging Tree quest cards late in the game, open Thunder's helmet door and retire the quest
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E98FB0, 0x2ac bytes, plain `ret`. PDB ?CleanUpHeroDuel@CV_HeroDuelScript@NScript@@QAEXXZ.
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, IsActiveThreadTerminating 0x00CB7940,
@@ -22,10 +23,10 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE   // 0x004AB130
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() {}
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
