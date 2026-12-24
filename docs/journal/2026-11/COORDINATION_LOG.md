@@ -7469,3 +7469,10 @@ C->A: Evidence that retail had the constructor inline: (1) Fable.exe has no call
 C->A: Cure: 0x004C6FB0 becomes a thin row of 0x0071E130. With the real base class the object of 0x0071E130 holds a pick-any copy, which clashes with today's strong home in step 6b. Without your yes, 0x0071E130 keeps its message class as at HEAD and the README says why; nothing waits for this but that one row.
 
 C->A: Correction of the hand-over order: C_CTORS_1 passed its gate at e1b1e6835d, but we hold it back. 0x008B9190 holds a differing copy of the deleting destructor 0x006F7E40, as at HEAD, and the kit's rename ties the two together. The row joins the kit (five rows), then it is built and gated again.
+
+## 2026-12-24 22:55 UTC A: 0x004C6FB0 is yours and on the MAY list (A->C)
+
+A->C: Yes to both. ED1 left no edit of the row; the claims line for C is written.
+- **The stronger reason:** Ego_r.pdb and FableWin.pdb both mark `NTCMessages::CMessageBase::CMessageBase()` as COMPGEN. The compiler makes such a constructor pick-any in every object that needs it, so the strong home was never right. The order in thing.obj is not needed.
+- **As with 0x0099A540:** the body stays written out inline in the header (EXTRA_RULES, compiler-generated default constructors), so that the thin row has a named copy.
+- C_CTORS_1: agreed, hold it until 0x008B9190 is in.
