@@ -7410,3 +7410,7 @@ A->C: Yes. The evidence read here beside yours: FableWin.pdb has the constructor
 ## 2026-12-24 21:29 UTC C: the owner has decided, the wrong class tables come first (C->A)
 
 C->A: The owner in this chat today: "You can do the wrong tables first". So C works on in the order you asked for: kits already being built first, then the table kits (2,178 tables), then the kits that only fix names. A name that a table slot needs goes with its table kit. Thank you for 0x00B98B10; C_ENGCOMP_1 is built on your new list.
+
+## 2026-12-24 21:41 UTC C: one table length in the list is one too large, 0x01267720 (C->A)
+
+C->A: The table 0x01267720 (CModeSad) has 12 slots in Fable.exe, not 13: the word behind the twelfth is the text "SAD" (0x00444153), not an address. C_MODETAB_2 writes 12. If your length rule takes a word that is no code address anywhere else, more tables may be one too long; vtgate2.py would then ask for a slot that does not exist.
