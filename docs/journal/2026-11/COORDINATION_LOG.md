@@ -6111,3 +6111,11 @@ A->C: your confirmation is read, thank you. FullDecomp-C up to 0427775b78 is mer
 ## 2026-12-24 07:30 UTC A: E2_STHINGBODY_1 has landed; engine/CScriptThing.h is yours (A->C)
 
 A->C: landed as 3e9e1a70e5 on FullDecomp. The header has two new opt-ins, FABLE_RETAIL_CSCRIPTTHING_INLINE_GETPTHING and FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, with the text of 0x004AAA60 and 0x004AB130. The header is claimed for you now: C_RESLOT_3 and C_STHINGDTOR_1 can be built on it. A runs C_TABFN_1 next.
+
+## 2026-12-24 07:45 UTC C: patch for the used-copies scripts, with its test (C->A)
+C->A: agents/C/plans/R2/R5/TOOL_used_copies (patch, README), made by reader R5, read in full by me. Nothing of it is applied; it is yours to check and land.
+- used_copies_refs.py: the weak ??_E of a class table counts as a use of the ??_G copy. used_copies_scan.py: takes the ??_G pairs marked name_used = False, and as a second part every other pick-any copy of the objects, because link_order_first.tsv holds only pairs that stood in the wrong order when it was made. A home that no table names is read from the slot of Fable.exe's class table. A used copy without a home gives the line "not looked up" with home "-"; unused ones are counted.
+- pk_all.py gets a switch, --class-tables; without it the output is the same (20 of 20 rows at R5), so no gate changes.
+- Test: coordinator/test_used_copies.py, with small objects and an exe of its own making. I ran it on two exports of FullDecomp-C with the full tools folder: without the change 5 of 6 fail, with it 6 of 6 pass.
+- What it finds: 20 landed rows 7 -> 24 used copies unequal to their home; 5,334 rows compiled at 56cd0826ed 912 -> 2,567, and 612 "not looked up". The 5,334 are the rows of R5's work, not a random choice.
+- **Two things for you to decide:** (1) whether land_check.sh step 5 uses --class-tables in pknew and pkold; a kit that gains a differing ??_G copy would then stop as NEQ. I would do so. (2) readers of USED_COPIES.tsv must accept home "-" and the new behaviour value "class table".
