@@ -1,0 +1,21 @@
+00c0fd90.obj ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79
+  BAD the address 012b24d0 is no landed class table: only the kit binds it
+  4 OK 00c0fd90 ??_E?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2518 starts here, stored by the instruction at 00c0fdb9
+00c0fd90.obj ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296
+  BAD the address 012b22c8 is no landed class table: only the kit binds it
+  4 OK 00c0f380 ??_E?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2308 starts here, stored by the instruction at 00c0f3a6
+00c0fd90.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BINDING_BY_KIT 012b23a0: HEAD binds no such name; HEAD's names of this address: ??_7CContainerC_00c0ece0@@6B@, ??_7CContainerC_00c0edf0@@6B@, ??_7CVtable_012b23a0@@6B@
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0fd90.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
