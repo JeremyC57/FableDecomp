@@ -1,5 +1,5 @@
-// CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager) -- constructs the sprite-trail group manager: keeps a counted reference to the trail manager, sizes the point-light vertex shader table to five and looks up its vertex and pixel shaders by name
-// Leaf: ??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
+// CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager) -- constructs the sprite-trail group manager: keeps a counted reference to the trail manager, sizes the point-light vertex shader table to five and looks up its vertex and pixel shaders by name
+// Leaf: ??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
 // Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb; this self one-PDB): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
 //   `CArray<CEngineScene*>&` (the base in both PDB sets; this constructor's spelling is in one PDB set only (noted one-PDB)); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members RefCount->Info are the header CCountedPointer's (same offsets).
@@ -47,10 +47,10 @@ class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveM
     CPixelShader       PixelShaderStipple;         // +0x28
     CPixelShader       PixelShaderDisplacement;    // +0x30
     CCountedPointer<CEnginePrimitiveManagerSpriteTrails> PTrailManager;   // +0x38
-    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager);
+    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager);
 };
 
-CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager)
+CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager)
     : CEnginePrimitiveManager(scenes), PTrailManager(trailManager)
 {
     VertexShadersSpriteTrailPointLights.resize(5);

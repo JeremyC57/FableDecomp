@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00b621a0	split_fixable	->	agree_pdb	1	??1CEngineSkyRenderer@@UAE@XZ
+MOVE	00b66e70	rtti_identified	->	agree_pdb	1	??_GCEngineSkyRenderer@@UAEPAXI@Z
+MOVE	00bbeaf0	agree_unverified	->	agree_pdb	1	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

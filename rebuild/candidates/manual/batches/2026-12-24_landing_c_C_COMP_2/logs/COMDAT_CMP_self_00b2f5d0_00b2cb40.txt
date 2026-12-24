@@ -1,0 +1,7 @@
+selection	2	2	same
+size	8	8	same
+value	0	0	same
+bytes	eef7c8864d3d961acbc4233f0bb734e32e9c6b62	eef7c8864d3d961acbc4233f0bb734e32e9c6b62	same
+relocs	1	1	same
+  reloc	+4	type 20	??_ECEngineSurfaceCompositionManager@@UAEPAXI@Z
+IDENTICAL

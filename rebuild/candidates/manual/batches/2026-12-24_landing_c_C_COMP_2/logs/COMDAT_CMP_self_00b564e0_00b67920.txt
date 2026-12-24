@@ -1,0 +1,9 @@
+selection	2	2	same
+size	22	22	same
+value	0	0	same
+bytes	7111ee0d71f134cfb65a2d79c2e259aa57e7d6fc	7111ee0d71f134cfb65a2d79c2e259aa57e7d6fc	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7CIndexBuffer@@6B@
+  reloc	+a	type 20	?Uninitialise@CIndexBuffer@@QAEXXZ
+  reloc	+10	type 6	??_7CMovableResource@@6B@
+IDENTICAL

@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 16481 landed candidate objects
+orphan check: preprocessor cache 16711 hits, 203 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 16280 hits (433 of them thin rows read from their unit), 201 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CEnginePrimitiveRenderer@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEngineSkyRenderer@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEngineSurfaceCompositionManager@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CIndexBuffer@@UAE@XZ: 19 landed objects define or reference it, 19 not cleared
+  ??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineSkyRenderer@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z: 1 landed objects define or reference it, 1 not cleared

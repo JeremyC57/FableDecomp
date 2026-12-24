@@ -1,0 +1,5 @@
+00b564e0.obj ??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+  0 OK 00ac2070 ??_ECIndexBuffer@@UAEPAXI@Z ??_G bytes EQ (42)
+00b564e0.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

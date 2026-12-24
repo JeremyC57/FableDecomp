@@ -1,0 +1,15 @@
+NOTE	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp: 12 declarations added to the local model of CEngineComponent, which has a shared header
+NOTE	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp: 4 declarations added to the local model of CEngineSurfaceCompositionManager, which has a shared header
+NOTE	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp: 2 declarations added to the local model of CShaderBase, which has a shared header
+NOTE	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp: 1 declarations added to the local model of CVertexShader, which has a shared header
+NOTE	rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp: 5 declarations added to the local model of CEngineWeatherRenderer, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 12 declarations added to the local model of CEngineComponent, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 6 declarations added to the local model of CEngineSkyRenderer, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 1 declarations added to the local model of CIndexBuffer, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 3 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 1 declarations added to the local model of CPixelShader, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 2 declarations added to the local model of CShaderBase, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 4 declarations added to the local model of CVertexBufferBase, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 4 declarations added to the local model of CVertexBufferWin32, which has a shared header
+NOTE	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp: 1 declarations added to the local model of CVertexShader, which has a shared header
+NOTE	rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp: 3 declarations added to the local model of CEngineOcclusionManager, which has a shared header

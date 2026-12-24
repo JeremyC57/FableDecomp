@@ -1,5 +1,4 @@
 // Leaf: ?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
-// Flags: default
 // Inline-budget: default flags. The two blend helpers and point-light selector expand with FABLE_FORCEINLINE. PROBES.md records the plain-inline and per-row flag ablations.
 #define FABLE_RETAIL_SPRITETRAILGROUP_RENDER_SINGLE_PASS28
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS

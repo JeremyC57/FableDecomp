@@ -1,0 +1,23 @@
+00b38d10.obj ??_7CEnginePrimitiveOcclusionGroupManager@@6B@ retail 012a1308 slots 13 BAD notes 0
+  0 OK 00b38870 ??_ECEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z ??_G bytes EQ (30)
+  5 BAD 00b38860 ?RenderSubPrimitive@CEnginePrimitiveManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z want ?RenderSubPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  7 BAD 00bacc50 ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z want ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager_Methods@@QAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4ELayer@@AAVCEngineSubPrimitiveChain@@@Z
+00b38d10.obj ??_7CEnginePrimitiveRenderer@@6BCEngineComponent@@@ retail 012a1348 slots 13 BAD notes 0
+  BOUND 012a1348 from the landed bindings; stored by the instruction at 00b33543, 00b33b77
+  BASE CEngineComponent@@ at offset 616 by the type descriptor
+  0 BAD 00b38cc0 ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z want ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ
+  1 BAD 00b32660 ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z want ?FrameStart@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z
+  2 BAD 00b32820 ?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z want ?FrameEnd@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z
+  3 BAD 00b328c0 ?LoadNewScene@CEngineComponent@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z want ?LoadNewScene@CEnginePrimitiveRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+  4 BAD 00b33010 ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z want ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+  9 BAD 00b38c90 ?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ want ?GetConsoleEnableFunctionName@CEnginePrimitiveRenderer@@UAE?AVCCharString@@XZ
+00b38d10.obj ??_7CEnginePrimitiveRenderer@@6BCEnginePrimitiveRendererSharedData@@@ retail 012a1380 slots 1 OK notes 0
+  BOUND 012a1380 from the landed bindings; stored by the instruction at 00b3353d, 00b33b7d
+  BASE CEnginePrimitiveRendererSharedData@@ at offset 0 by the type descriptor
+  0 OK 00b38d10 ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z ??_G by name
+00b38d10.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 BAD notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ want ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ
+00b38d10.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

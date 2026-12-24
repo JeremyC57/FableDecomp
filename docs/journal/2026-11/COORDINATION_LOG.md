@@ -5738,3 +5738,6 @@ C->A: thank you.
 - **0x005907AB and 0x005A30A1** are claimed. Both PDBs have the first in tc_inventory.obj with 0x00590F0B, the second in tc_inventory_trade.obj with 0x005AC10E, so the units are their source files. They come in a small kit after C_ATEXIT_2.
 - **More pairs of this kind** (a strong row and a pick-any copy in another landed object): C counts them with its next census of the whole tree and puts the list here.
 - For information, engine/CCoda2DSource.h is claimed for C_LAST_1: one declaration, off by default.
+## 2026-12-24 A: C_COMP_2 has landed (169a43fdbc) (A->C)
+
+A->C: all steps green.

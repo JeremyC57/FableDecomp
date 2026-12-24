@@ -1,0 +1,19 @@
+# leaf ??_GCEngineSkyRenderer@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	c	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?RemoveReference@CVertexShaderData@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?RemoveReference@CPixelShaderData@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	c	pickany	55	55	n	y	??_GCPixelShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00b564e0	b,c	pickany	22	22	n	n	??1CIndexBuffer@@UAE@XZ
+EQ	EQ	00ac2070	c	pickany	42	42	n	y	??_GCIndexBuffer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CVertexBufferBase@@UAE@XZ
+EQ	EQ	00b66b90	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSkyDef@@@@QAEXXZ
+EQ	EQ	00b564c0	b,c	pickany	22	22	n	n	??1CVertexBufferWin32@@UAE@XZ
+EQ	EQ	009e2890	c	pickany	43	43	n	y	??_GCVertexBufferWin32@@UAEPAXI@Z
+EQ	EQ	00b66bf0	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSkyDef@@@@QAE@XZ
+EQ	EQ	00b621a0	a,b,c	strong	660	660	y	y	??1CEngineSkyRenderer@@UAE@XZ

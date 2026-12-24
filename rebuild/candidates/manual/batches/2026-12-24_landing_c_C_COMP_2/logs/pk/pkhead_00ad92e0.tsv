@@ -1,0 +1,9 @@
+# leaf ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?find@CGroupToIndexMap@@QBEPAUSGroupMapNode@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CGroupArray@@QBEPAKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CGroupArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACGroupArray@@QBEABKK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCVertexGroupBlock@@@@QBEPAVCVertexGroupBlock@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@_N@@QBEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CRetailVector@VCVertexGroupBlock@@@@QBEAAVCVertexGroupBlock@@K@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CRetailVector@_N@@QBEAA_NK@Z
