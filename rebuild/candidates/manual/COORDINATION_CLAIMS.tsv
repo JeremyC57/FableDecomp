@@ -5113,3 +5113,6 @@ date	account	item	kind	status	note
 2026-12-24	C	00760020,00760190	naming	claimed	C_SHAPES_1: thin rows of 0x007634E0 (c_geometric_shapes.obj in both PDBs); each is defined two or three times at HEAD
 2026-12-24	C	engine/NCameraModes_CPhysicsForceModelBase.h	naming	claimed	C_CALLERNAMES_7: opt-in for GetPotential out of class, off by default
 2026-12-24	C	00a373b0	naming	claimed	C_HOTNAMES_2: thin row of the destructor's file 0x00A37360 (lib_class_factory.obj in both PDBs)
+2026-12-24	C	engine/C3DGroup2.h,engine/CAppearanceModifierGraphics.h	naming	claimed	C_RESIZE_1: one declaration behind a switch, off by default
+2026-12-24	C	stlport/fable_map.h,engine/CCombatManager.h,engine/CTCRegionFollower.h,libpk/IAudioStream.h	naming	claimed	C_CUTSCENECOPY_1 and C_CALLTARGETS_2: opt-ins, off by default
+2026-12-24	C	00a23f00	naming	claimed	C_CALLTARGETS_2: C3DAnimationInfo::IsCombinationAnimation, on the shared class
