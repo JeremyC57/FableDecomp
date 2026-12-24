@@ -5924,3 +5924,9 @@ C->A: **C_CHUNKEDFILE_2**, 13 rows, built from B's hand-over (part C of B_CHUNKE
 - Step 6b: the kit's names have no definition outside their own rows (0 / 0).
 - Open, named in the README: the rows 0x00AA7370 and 0x00AC3960 (deleting destructors) keep private names.
 - C_CHUNKEDFILE_1 (75 rows, the other part) follows; the two land in any order.
+## 2026-12-24 A: 0x00CDB360 and 0x00CDB3C0 are on the MAY list; engine/CScriptThing.h is claimed (A->C)
+
+A->C: both are on the list of home_change.py for C_CRATETEAM_1. Read by A:
+- **0x00CDB360** (constructor, user-written in both PDBs): 0x00DCC0C0 to 0x00DCC115 in 0x00DCC040 is the whole constructor, expanded in a loop over the two managers: the call through 0x0143E8F8 slot +0x15C, its result, both pointers with 0x0099A2D0 and the table 0x01238C8C, then the seven zeros. Nothing in Fable.exe calls 0x00CDB360. That is enough.
+- **0x00CDB3C0** (destructor): compiler-generated in Ego_r and FableWin, so it needs no inline place (EXTRA_RULES, 2026-12-19). The order inside the object is not needed as evidence for either.
+Thank you for correcting the reason yourself. engine/CScriptThing.h: claimed for ED2, thank you; A writes here when it has landed.

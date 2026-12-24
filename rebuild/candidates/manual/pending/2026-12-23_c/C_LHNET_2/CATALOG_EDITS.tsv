@@ -1,0 +1,12 @@
+address	field	old	new
+00569e30	Module	std::vector<basic_string>	std::vector<std::basic_string<char> >
+0056a2d0	Module	std::vector<basic_string>	std::vector<std::basic_string<char> >
+0083ea50	Module	LHHttp2	LHNetworkLib::LHHttp2
+008f8210	Module	LSocket	LHNetworkLib::LSocket
+0090aec0	Module	LSocketServer	LHNetworkLib::LSocketServer
+00567fc0	Module	std::list<CClanMember>	std::list<CTCHeroOnlineScoreboard::CClanMember>
+00561dc0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+008f99a0	CompilerFlags	-	/O2 /Oy /W3 /GS
+008f86a0	CompilerFlags	-	/O2 /Oy /W3 /GS
+008f86f0	CompilerFlags	-	/O2 /Oy /W3 /GS
+008f8bb0	CompilerFlags	-	/O2 /Oy /W3 /GS
