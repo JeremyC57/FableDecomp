@@ -1,0 +1,2 @@
+symbol	address	reason
+?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	00c271f0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind row 0x012133C0 has this line at HEAD; its parent 0x00C271F0 gets its own with this kit.

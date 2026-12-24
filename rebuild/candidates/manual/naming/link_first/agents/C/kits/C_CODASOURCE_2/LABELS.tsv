@@ -1,0 +1,23 @@
+address	name	evidence
+00c35af0	CODA_SourceSetGain	GameCODA SDK 2.10, CODAApi.lib ApiSource.obj (one source; no PDB covers GameCODA)
+00c35b30	CODA_SourceSetLevelEnvelope	GameCODA SDK 2.10, CODAApi.lib ApiSource.obj (one source; no PDB covers GameCODA)
+00c35c30	CODA_SourceStop	GameCODA SDK 2.10, CODAApi.lib ApiSource.obj (one source; no PDB covers GameCODA)
+00c35c50	CODA_SourceReleaseEnvelopes	GameCODA SDK 2.10, CODAApi.lib ApiSource.obj (one source; no PDB covers GameCODA)
+00c3eaa0	CSalPlatform::IncPlayingVoices	GameCODA SDK 2.10, CODAApi.lib SalPlatform.obj (one source; no PDB covers GameCODA)
+00c42f50	CCodaSource::SetGain	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c42fb0	CCodaSource::SetLevel	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43000	CCodaSource::SetLevelEnvelope	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c430e0	CCodaSource::SetMultiFuncEnvelope	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c431a0	CCodaSource::SetPitchLFO	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43230	CCodaSource::SetMultiFuncLFO	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43330	CCodaSource::SetPlayCallback	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43350	CCodaSource::SetBufferCallback	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43370	CCodaSource::ReleaseEnvelopes	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43570	CCodaSource::SetPlayMode	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43890	CCodaSource::SetPreMixCallback	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43980	CCodaSource::Stop	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43a10	CCodaSource::Process	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43de0	CCodaSource::AllocateVoice	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43fd0	CCodaSource::Play	GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source; no PDB covers GameCODA)
+00c43390	CCodaSource::CanAcquireVoice	class from the GameCODA SDK 2.10; the function name is descriptive
+00c43910	CCodaSource::CanPlay	class from the GameCODA SDK 2.10; the function name is descriptive
