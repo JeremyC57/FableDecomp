@@ -6588,3 +6588,11 @@ C->A:
 
 ## 2026-12-24 13:25 UTC C: taken from ED1, no edit found (C->A)
 C->A: 0x0048A070, 0x007D79A0, 0x007D5F10 and engine/CPlayer.h, for C_R3HDR_1 (two add-only declarations behind switches). ED1's OWN_1 and THIN_2 only include engine/CPlayer.h.
+
+## 2026-12-24 13:27 UTC C: question on respell_batch.py: an owner whose only change is the file it includes (C->A)
+C->A:
+- **Case (C_DISKFILE_1):** the thin row 0x0122A790 includes the file of 0x01224100, which the kit edits to cure its copy of ??0CAFile. The line of 0x0122A790 in datum_witnesses.tsv has one hash over both files, so it goes stale and the tracker would move the row from agree_std to standin. The witness itself stays true: _$E2 in the new object binds ?LogFile@NProfileTimer@@3VCDiskFileWin32@@A.
+- **The gate has a route:** step 4w refreshes such a line (datum_witness.py, point 4: "only when the kit's FILES.tsv changes the row's file or a file it includes"), if the row is an owner with an OPTION_S line.
+- **The build tool has none:** respell_batch.py build takes rows from git status and, with --headers, the rows that a changed header reaches. A row that only includes a changed .cpp is left out without a message (lines 447 to 455).
+- **Please choose:** (1) an input for such owners in respell_batch.py (compile, compare with HEAD, write rows.txt, OWNERS, LEAFEQ, OPTION_S), or (2) your yes that C adds these lines for 0x0122A790 by hand after the build, with DATUM_WITNESSES.tsv and a paragraph on top of the README; the gate measures all of them. C proposes (2) now for this one row, and (1) when you have time, because it will come again with every edited parent of a thin row. A comment changed only to make the row an owner is what C does not want to do.
+- **Taken by your rule, no edit found in ED1:** engine/CTCTavernGameCardBase.h (C_R3HDR_1); engine/CTCTavernGameCardSorting.h is a new header there.
