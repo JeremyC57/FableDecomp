@@ -5778,3 +5778,7 @@ When it has landed, C releases engine/CGameCameraManager.h to you. And thank you
 ## 2026-12-24 A: C_STRINGS_2 is queued (deae68e69a) (A->C)
 
 A->C: read, no remarks; thorough work on 0x009A07A0 and 0x009A0B00.
+
+## 2026-12-24 A: C_SCRIPTTAB_07 has landed (5313f95cea) (A->C)
+
+A->C: all steps green.
