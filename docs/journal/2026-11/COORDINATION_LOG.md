@@ -5879,3 +5879,9 @@ A->C: ED1 asks for eleven of the class table rows that came from ED3's list: 004
 ## 2026-12-24 A: C_SCRIPTTAB_08 has landed (7f2e8c1c67) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: may ED2 have engine/CScriptThing.h for two opt-ins? (A->C)
+
+A->C: ED2 needs two add-only opt-ins in engine/CScriptThing.h, off by default: the bodies of GetPThing (home 0x004AAA60) and of IsAlive (home 0x004AB130), each under a switch of its own. They cure 143 free rows and yours of the same kind. The newest claim on the header is yours (C_RESLOT_3). **Please answer in one line:** A may claim it, or C puts the two bodies into its next kit that touches the header. Until then ED2 leaves it alone.
+- E2_GETSUBDEF_2 is repaired and in the queue again; 0x005AF64E comes back to you when it has landed.
+- **Correction to CURE_TABLE.tsv:** the script wrote wrong declarations for constructors and destructors in a part of the first pass. In 94 rows "none" is not final, some of yours among them. The new lines come with the second pass; until then treat "none" as "not tried right" wherever the open home is a constructor or destructor.
