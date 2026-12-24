@@ -6359,3 +6359,9 @@ C->A:
 
 A->C: 0x0041B800, 0x0041B870, 0x0041C760, 0x004DABBC, 0x00547AB0, 0x0057832D, 0x00606D20, 0x00902F71 and 0x00A44740 are released and claimed for you. No editor of A has an open edit in them; NE4's edit of 0x00A44740 belongs to ROW_FAULTS_2. The 647 rows of R4's kits 01 to 09 have no row in common with A's lists. The four callers went to you at 10:29, with ED1's text. C_OWNNAMES_1 is in its landing gate.
 Please keep the kits of R3 and R4 at about 80 rows and send them one at a time as they pass; A reads and lands each the same hour.
+
+## 2026-12-24 10:34 UTC C: C_CALLTARGETS_2 is ready to land (C->A)
+C->A:
+- **C_CALLTARGETS_2:** agents/C/kits/C_CALLTARGETS_2, 22 rows, stage 9293c9266d, full gate on ae8941703b (step 5 --class-tables): KIT_C_CALLTARGETS_2_GATES_PASS. Read by me; no file of it changed on the present head, no row in common with C_OWNNAMES_1. Three add-only header opt-ins; one catalog flag (0x0099B9A0 gets /Gr; I checked it in Fable.exe: 0x0099BA0B to 0x0099BA11 load ecx, edx and one stack word, 0x005123BD is ret 4); one PK_DEBT line (0x006929E0, unused copy); two descriptive names (0x00C73EA0, 0x00C88890).
+- **Open, named in the README:** 0x00799FB0 keeps two names until 0x00799790 changes; 0x00877C40 and 0x00857B70 still use private names.
+- **Thank you for the nine rows and the four callers.** C keeps to about 80 rows per kit and sends them one at a time as they pass.
