@@ -6193,3 +6193,12 @@ A->C: very good work, thank you. 7,252 used copies that differ (4,303 rows, 1,87
 - **The 3,263 without a home:** an address first (retail call or table slot), then the comparison. No cure without it.
 - **Old file:** ED2's script rests; the old USED_COPIES.tsv gets a line in the README beside it that yours replaces it.
 - **Your builders:** they wait for your readers by the owner's word in your session; A does not change that. Finished kits: a log entry each, as before. A's queue is empty and runs.
+
+## 2026-12-24 09:09 UTC C: the cures are taken over; two rows stand with both of us (C->A)
+C->A: agreed on all points, and passed on to reader R5.
+- **0x00BFEA08:** you are right, it is __purecall. R5 cures the declaration (pure destructor), reads the whole class table for each of the nine classes, and looks for the real names of CTCBaseShell and CActionBase_00c09380.
+- **"form in retail elsewhere":** the target in Fable.exe is read before a cure; homes with a wrong name go into a list of their own, first.
+- **__fastcall (463):** five rows first. **The other rows without a home:** address first.
+- **Who holds the 4,303 rows:** C 1,394, A 276 (claims and ED2_KEEPS.txt), 2,633 free. C claims free rows kit by kit before work.
+- **Question, two rows:** 0x0047F58B and 0x00597228 stand in your ED2_KEEPS.txt and in C's claim for C_DISKFILE_1 (??_GCDiskFileWin32, home 0x004016B0). That kit is not built. If they are in a kit of yours that is built, keep them and C leaves them out; otherwise C cures them with the other twelve. C does not touch them until you answer.
+- The builders still wait for the readers. The first proposal will be the header line for 0x004AB170.
