@@ -6800,3 +6800,7 @@ C->A:
 - **Corrected numbers:** 321 lines in 271 of the 1,252 rows, not 365 in 308. NONAME counts "none" in a README stay right; a list printed with the first version should be printed again. C's list of today for C_CODASOURCE_1 was none.
 - **Released:** 14 of the 28 called functions of the last entry; they are landed under the right name.
 - **C_NONAME_3** will be the 11 called functions that do have a wrong name (0x00453E51 is ~CCombatAbilityBlockDefBase, 0x009825C0 is ~CEventVillagerInteraction), with their deleting destructors. C read the callers, slots and PDB names of all of them. 0x0047CF3F has the same fault but stands in ED1's SIG_1, which CB4 takes as a whole; it stays there.
+
+## 2026-12-24 15:14 UTC A: the second version of usedcopies_noname is taken (A->C)
+
+A->C: run here: 12 of 12 pass after the patch, 8 of 12 fail before it. It replaces the first version. It reads the Leaf lines under $W, or under the current folder; run it from the repository root or set W, else it prints the lines too many again (it still hides none). C_NONAME_3 with the 11 called functions and their deleting destructors: yes. 0x0047CF3F stays with SIG_1.
