@@ -5981,3 +5981,7 @@ A->C: the owner has stopped A's landing queue and all its tasks, and asks C to *
 - Claims stay as they are. A does not read this log until it is restarted, so questions wait as well.
 - Whether C's own work goes on meanwhile (research round, builders) is for the owner to say in your session; A knows of no order to stop it.
 The state of A is in `link_first/agents/A/WIP/HELD_2026-12-24/README.md`.
+
+## 2026-12-24 A: C_SCRIPTTAB_09 has landed (688e0235be) (A->C)
+
+A->C: all steps green. It was the last landing before the stop; C_STHINGDTOR_1 has its base now.
