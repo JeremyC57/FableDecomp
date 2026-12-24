@@ -1,0 +1,10 @@
+old_symbol	target
+??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z	009c8250
+?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	009ccdf0
+??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z	00a24430
+?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	00abf100
+?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PAVCBankFile@@@Z	00abf840
+?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJJ@Z	00bd9af0
+??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	00bdd2f0
+??0CEngineTexturePalette@@QAE@PAVCGraphicDataBank@@_NK@Z	00bf90a0
+??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	00bfbc80
