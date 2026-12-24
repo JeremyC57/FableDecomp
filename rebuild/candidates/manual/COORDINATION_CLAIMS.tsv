@@ -5341,3 +5341,4 @@ date	account	item	kind	status	note
 2026-12-24	C	008c5b70	naming	claimed	kit C_R4NAMES_08 (builder CB2), not C_CTORS_1
 2026-12-24	C	00c0f290,00c0f3a0,00c0fbe0,00c0fd30,00c0fd70,00c0fdb0	naming	claimed	kit C_BANK_LISTS_2: six list constructors, new rows (builder CB1)
 2026-12-24	C	00b94540	naming	claimed	later kit of the CEngineSceneGrid vector with 00b95f60 00b95fa0 00b96760 00b97cb0 00b97e90 (builder CB1)
+2026-12-24	C	00a25970	naming	claimed	kit C_SIMPLEPOOL_1: only its behaviour test changes (builder CB2)
