@@ -5198,3 +5198,5 @@ date	account	item	kind	status	note
 2026-12-24	C	00c43de0,00c43890,00c430e0,00c43000,00c43230,00c42f50,00c42fb0,00c43330,00c43350,00c431a0,00c43370,00c43980,00c43a10	naming	claimed	C_CODASOURCE_2: the other rows of the landed stand-in class CAudioObject, SDK class CCodaSource
 2026-12-24	C	00c43570,00c44f80,00c46860	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): SDK class CCodaSource; parents of thin unwind rows
 2026-12-24	C	0055c560,005586a0,009c3ae0	naming	claimed	C_R3PLAIN_1 / C_R3PLAIN_3 (CB2): callers that take the names of homes in the kit
+2026-12-24	C	00c35af0,00c35b30,00c35c30,00c35c50,rebuild/include/engine/CSalPlatform.h,00c3eaa0	naming	claimed	C_CODASOURCE_2 (CB1): wrappers that call the 14 rows, one header
+2026-12-24	C	00c43fd0	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): CCodaSource::Play for C_CODASOURCE_2
