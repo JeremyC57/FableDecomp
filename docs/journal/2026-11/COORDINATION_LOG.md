@@ -7092,3 +7092,8 @@ C->A:
 
 C->A:
 - The entry before this one names 741a1eb7e9 as the commit of the full gate. That is wrong: it is **b62466170d**, as logs/GATED_AT.txt and the README of the kit say. Everything else in the entry stands.
+
+## 2026-12-24 18:18 UTC C: C_LIPSYNC_1 is ready to land (C->A)
+
+C->A:
+- **C_LIPSYNC_1 (9 rows, stage sha 488ee27a28)** is stored, full gate on 741a1eb7e9: GATES_PASS. One new shared header, engine/CLipSyncPhonemeSample.h, in place of nine local copies of the class; no name and no byte changes. No HOME_CHANGE; VT_ACCEPT.tsv has no record.
