@@ -1,0 +1,16 @@
+address	leaf
+004a8fb0	??1CAtmosCopyInfo@@QAE@XZ
+004abc00	??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+004af240	??1CQuestCard@CQuestManager@@QAE@XZ
+004b65c0	??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+004b83b0	??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+004fad50	??1CThingAICreatureInit@@QAE@XZ
+00525df0	??1CThingTypeInit@@QAE@XZ
+00564890	??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+00566530	??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+00566550	??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+006f8fc0	??1CSymbolInfo@CSymbolMap@@QAE@XZ
+00754b90	??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+007699e0	??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
+00cb6000	??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+00cb6400	??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
