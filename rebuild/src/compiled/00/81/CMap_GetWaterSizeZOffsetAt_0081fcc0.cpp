@@ -1,4 +1,6 @@
 // CMap::GetWaterSizeZOffsetAt(const C2DCoordI& pos) -- the water height at a map cell: 0 unless HasWaterAt, else the blend-weighted sum of the water heights of the (up to three) engine themes painted there (blends +7/+8, the third weight 255 minus both, all scaled by 1/255)
+// Leaf: ?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+// Signature: protected and const in both PDBs (Ego_r.pdb 0x0067AF00, FableWin.pdb), CWorldMap is a friend.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081FCC0, length 512 bytes (`ret 4`).
 // Callees: CMap::HasWaterAt @ 0x0081FB00, CDefinitionManager::GetDef<CEngineThemeDef> @ 0x0063F3A0 (manifest label
 //   GetDef<CThingPhysicalSwitchDef>, a byte-twin), the def's virtual slot 1 (self-destroy) on the last reference. Floats: 0x0122DEDC 0.0f,
@@ -37,7 +39,7 @@ template <class T> struct CRetailVector {          // STLport vector: begin / en
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
-    T& operator[](unsigned long n) { return *(_M_start + n); }
+    T& operator[](unsigned long n) const { return *(_M_start + n); }
 };
 class CHeightMap { public:                                // retail layout
     unsigned char                  _pad00[0x10];
@@ -62,11 +64,12 @@ class CMap { public:
     CRetailVector<CEngineThemePaletteEntry>  EngineThemePalette;  // +0x1a6c
     unsigned char                            _pad1a78[4];
     CHeightMap*                              HeightMap;           // +0x1a7c
-    bool HasWaterAt(const C2DCoordI& pos);       // 0x0081FB00
-    float GetWaterSizeZOffsetAt(const C2DCoordI& pos);
+protected:
+    bool HasWaterAt(const C2DCoordI& pos) const;       // 0x0081FB00
+    float GetWaterSizeZOffsetAt(const C2DCoordI& pos) const;
 };
 
-float CMap::GetWaterSizeZOffsetAt(const C2DCoordI& pos)
+float CMap::GetWaterSizeZOffsetAt(const C2DCoordI& pos) const
 {
     if (!HasWaterAt(pos))
         return 0.0f;

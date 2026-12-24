@@ -1,5 +1,6 @@
 // CMap::GetWaterSizeZOffsetAt(const C3DVector& pos) -- the average water surface height over the four map cells around a world position: for each of (x,y) (x+1,y) (x,y+1) (x+1,y+1) whose water size offset exceeds 0.05, add that offset plus the cell's ground height; the sum over the count, or 0 when no cell has water
-// Leaf: ?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector
+// Leaf: ?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z
+// Signature: protected and const in both PDBs (Ego_r.pdb 0x0067B0F0, FableWin.pdb), CWorldMap is a friend.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081FEC0, length 448 bytes (`ret 4`).
 // Callees: _ftol @ 0x00BFEA70 (the two float -> long casts), CMap::GetWaterSizeZOffsetAt(const C2DCoordI&) @ 0x0081FCC0.
@@ -21,7 +22,7 @@ template <class T> struct CRetailVector {          // STLport vector: begin / en
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
-    T& operator[](unsigned long n) { return *(_M_start + n); }
+    T& operator[](unsigned long n) const { return *(_M_start + n); }
 };
 class CHeightMap { public:                                // retail layout
     unsigned char                  _pad00[0x10];
@@ -36,12 +37,13 @@ class CMap { public:
     void*                                    DefinitionManager;   // +0x1c
     unsigned char                            _pad20[0x1a7c - 0x20];
     CHeightMap*                              HeightMap;           // +0x1a7c
-    bool HasWaterAt(const C2DCoordI& pos);       // 0x0081FB00
-    float GetWaterSizeZOffsetAt(const C2DCoordI& pos);   // 0x0081FCC0
-    float GetWaterSizeZOffsetAt(const C3DVector& pos);
+protected:
+    bool HasWaterAt(const C2DCoordI& pos) const;       // 0x0081FB00
+    float GetWaterSizeZOffsetAt(const C2DCoordI& pos) const;   // 0x0081FCC0
+    float GetWaterSizeZOffsetAt(const C3DVector& pos) const;
 };
 
-float CMap::GetWaterSizeZOffsetAt(const C3DVector& pos)
+float CMap::GetWaterSizeZOffsetAt(const C3DVector& pos) const
 {
     long x = (long)pos.X;
     long y = (long)pos.Y;

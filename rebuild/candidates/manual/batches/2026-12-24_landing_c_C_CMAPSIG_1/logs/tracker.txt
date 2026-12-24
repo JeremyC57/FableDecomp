@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0081fb00	agree_unverified	->	agree_pdb	1	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
+MOVE	0081fcc0	split_unknown	->	agree_pdb	1	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+MOVE	0081fec0	split_unknown	->	agree_pdb	1	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z
+MOVE	00820080	split_unknown	->	agree_pdb	1	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

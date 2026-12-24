@@ -1,0 +1,14 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEngineThemeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCEngineThemeDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCEngineThemeDef@@@@QAE@XZ
+??A?$CRetailVector@UCEngineThemePaletteEntry@@@@QBEAAUCEngineThemePaletteEntry@@K@Z
+??A?$CRetailVector@VCHeightMapCell@@@@QBEAAVCHeightMapCell@@K@Z
+??C?$CDefPointer@$$CBVCEngineThemeDef@@@@QBEPBVCEngineThemeDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@?$CDefPointer@$$CBVCEngineThemeDef@@@@QBEPBVCEngineThemeDef@@XZ
+?GetCellIncludingExtraCells@CHeightMap@@QAEAAVCHeightMapCell@@JJ@Z
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCEngineThemeDef@@@@QAEXXZ

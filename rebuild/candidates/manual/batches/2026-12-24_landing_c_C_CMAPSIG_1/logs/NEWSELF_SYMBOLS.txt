@@ -1,0 +1,4 @@
+?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z
+?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z
+?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z

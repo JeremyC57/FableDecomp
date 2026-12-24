@@ -1,0 +1,7 @@
+?GetGroundSizeZAt@CMap@@QAEMABVC2DCoordI@@@Z	00820080
+?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	00820080
+?GetWaterSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	0081fcc0
+?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	0081fcc0
+?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	0081fec0
+?GetWaterSizeZOffsetAt@CMap@@QBEMABVC3DVector@@@Z	0081fec0
+?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	0081fb00

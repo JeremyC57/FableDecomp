@@ -1,4 +1,6 @@
 // CMap::HasWaterAt(const C2DCoordI& pos) -- true if any of the (up to three) engine themes painted on the map cell is a water theme (WaterType not none/8); each theme def stays referenced until the function returns
+// Leaf: ?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
+// Signature: protected and const in both PDBs (Ego_r.pdb 0x0067AD30, FableWin.pdb), CWorldMap is a friend.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081FB00, length 448 bytes (`ret 4`).
 // Callees: CDefinitionManager::GetDef<CEngineThemeDef> @ 0x0063F3A0 (manifest label GetDef<CThingPhysicalSwitchDef>, a byte-twin), the
 //   def's virtual slot 1 (self-destroy) on the last reference.
@@ -39,7 +41,7 @@ template <class T> struct CRetailVector {          // STLport vector: begin / en
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
-    T& operator[](unsigned long n) { return *(_M_start + n); }
+    T& operator[](unsigned long n) const { return *(_M_start + n); }
 };
 class CHeightMap { public:                                // retail layout
     unsigned char                  _pad00[0x10];
@@ -64,10 +66,11 @@ class CMap { public:
     CRetailVector<CEngineThemePaletteEntry>  EngineThemePalette;  // +0x1a6c
     unsigned char                            _pad1a78[4];
     CHeightMap*                              HeightMap;           // +0x1a7c
-    bool HasWaterAt(const C2DCoordI& pos);
+protected:
+    bool HasWaterAt(const C2DCoordI& pos) const;
 };
 
-bool CMap::HasWaterAt(const C2DCoordI& pos)
+bool CMap::HasWaterAt(const C2DCoordI& pos) const
 {
     long x = pos.X;
     long y = pos.Y;

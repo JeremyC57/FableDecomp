@@ -1,3 +1,4 @@
+// Leaf: ?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
 // CWorldMap::GetGroundSizeZAtBlock(const C2DCoordI&) -- block query: CMap::GetGroundSizeZAt of the loaded map holding the block, else 0.0f
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z. Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail 0x000063a660, 0x79 bytes (world-map theme/height TU, 0x0063Axxx). The block is first converted to a
@@ -26,12 +27,15 @@ class CMap
 public:
     bool IsPassableAt(const C2DCoordI& pos) const;                // 0x0081F3D0
     bool IsCameraPassableAt(const C2DCoordI& pos) const;          // 0x0081F460
+    friend class CWorldMap;                                       // the size-Z family is protected in both PDBs
+protected:
     // theme/height TU callees (0x0063Axxx rows)
     float GetGroundSizeZAt(const C3DVector& localPos) const;      // 0x0081EA50
     float GetInterpolatedSizeZAt(const C3DVector& localPos) const; // 0x008200B0
     float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const; // 0x0081FA90
     float GetThemeSizeZAt(const C2DCoordI& pos) const;            // 0x00820100
     float GetGroundSizeZAt(const C2DCoordI& pos) const;           // 0x00820080
+public:
     long GetSoundAt(const C2DCoordI& pos) const;                  // 0x0081F590
     bool IsPassableAtBlock(const C2DCoordI& pos) const;           // 0x0081F630
     C3DVector GetGroundFaceNormalAt(const C3DVector& localPos) const; // 0x0081F6C0

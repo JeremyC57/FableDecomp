@@ -1,8 +1,9 @@
-// CWorldMap::GetWaterSizeZAtBlock(const C2DCoordI&) -- per-block query: forwards to CMap::GetThemeMinCameraSizeZOffsetAt of the loaded map holding the block, else 0
+// Leaf: ?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+// CWorldMap::GetWaterSizeZAtBlock(const C2DCoordI&) -- per-block query: the ground height plus the water height (CMap::GetGroundSizeZAt + CMap::GetWaterSizeZOffsetAt) of the loaded map holding the block, else 0
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z. Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail 0x000063a850, 0xc0 bytes (world-map theme/height TU, 0x0063Axxx). Callees: IsPosInMap(C2DCoordI) 0x004FC5B0,
 // slot 17 GetMapNumberAt(C2DCoordI) [+0x44], slot 10 IsMapLoaded [+0x28], ConvertWorldMapCoordsToLocalCoords(long,
-// C2DCoordI) 0x004FC3C0 (out of line here), slot 19 PeekMap [+0x4C], CMap::GetThemeMinCameraSizeZOffsetAt 0x0081FA90. Default 0.0f (pool 0x0122DEDC).
+// C2DCoordI) 0x004FC3C0 (out of line here), slot 19 PeekMap [+0x4C], CMap::GetGroundSizeZAt 0x00820080, CMap::GetWaterSizeZOffsetAt 0x0081FCC0. Default 0.0f (pool 0x0122DEDC).
 // Retail calls PeekMap after the conversion and only then forms &local, so the map reference is a named local. 
 // ---- local CWorldMap model (retail offsets; the PDB header rebuild/include/engine/CWorldMap.h
 // uses 16-byte STL containers, retail uses 12-byte STLport vectors, so every member after +0x14
@@ -26,14 +27,17 @@ class CMap
 public:
     bool IsPassableAt(const C2DCoordI& pos) const;                // 0x0081F3D0
     bool IsCameraPassableAt(const C2DCoordI& pos) const;          // 0x0081F460
+    friend class CWorldMap;                                       // the size-Z family is protected in both PDBs
+protected:
     // theme/height TU callees (0x0063Axxx rows)
     float GetGroundSizeZAt(const C3DVector& localPos) const;      // 0x0081EA50
     float GetInterpolatedSizeZAt(const C3DVector& localPos) const; // 0x008200B0
     float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const;
-    float GetWaterSizeZAt(const C2DCoordI& pos) const;
+    float GetWaterSizeZOffsetAt(const C2DCoordI& pos) const;      // 0x0081FCC0
     float GetThemeMinCameraSizeZOffsetAt(const C3DVector& pos) const; // 0x0081FA90
     float GetThemeSizeZAt(const C2DCoordI& pos) const;            // 0x00820100
     float GetGroundSizeZAt(const C2DCoordI& pos) const;           // 0x00820080
+public:
     long GetSoundAt(const C2DCoordI& pos) const;                  // 0x0081F590
     bool IsPassableAtBlock(const C2DCoordI& pos) const;           // 0x0081F630
     C3DVector GetGroundFaceNormalAt(const C3DVector& localPos) const; // 0x0081F6C0
@@ -140,7 +144,7 @@ float CWorldMap::GetWaterSizeZAtBlock(const C2DCoordI& pos) const
         {
             C2DCoordI local = ConvertWorldMapCoordsToLocalCoords(map, pos);
             const CMap& theMap = PeekMap(map);
-            return theMap.GetGroundSizeZAt(local) + theMap.GetWaterSizeZAt(local);
+            return theMap.GetGroundSizeZAt(local) + theMap.GetWaterSizeZOffsetAt(local);
         }
     }
     return 0.0f;

@@ -1,7 +1,7 @@
 // CWorldMap::GetWaterSizeZAt(const C3DVector& pos) const -- water height above the ground at a world position: the
 // position and its +1 neighbours along X and Y must all lie on the same loaded map; the map's water offset at the
 // local position counts only above 0.05, else 0
-// Leaf: GetWaterSizeZAt
+// Leaf: ?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0063A420, 275 bytes, `ret 4`. PDB ?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z.
 // Callees: __ftol2 0x00BFEA70 (x6), IsPosInMap(const C3DVector&) 0x004FC600, IsPosInMap(const C2DCoordI&) 0x004FC5B0,
@@ -14,7 +14,8 @@
 //   &local is pushed), as in the sibling.
 #include "engine/C3DVector.h"
 class CMap {
-public:
+    friend class CWorldMap;                                         // the callee is protected in both PDBs
+protected:
     float GetWaterSizeZOffsetAt(const C3DVector& localPos) const;   // 0x0081FEC0
 };
 class CWorldMap {

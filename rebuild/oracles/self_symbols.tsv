@@ -6604,12 +6604,12 @@ address	symbol	status	leaf_given
 0063a200	?GetClassTypeName@CTCRegionDisplay@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCRegionDisplay@@UBE?AVCCharString@@XZ
 0063a230	??_GCTCRegionDisplay@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCRegionDisplay
 0063a300	?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	RELOCATION_MATCH	GetGroundSizeZAt
-0063a420	?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	RELOCATION_MATCH	GetWaterSizeZAt
+0063a420	?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z
 0063a5f0	?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetThemeMinCameraSizeZOffsetAt
-0063a660	?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetGroundSizeZAtBlock
+0063a660	?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
 0063a6e0	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
 0063a760	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z
-0063a850	?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetWaterSizeZAtBlock
+0063a850	?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
 0063ab10	?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	RELOCATION_MATCH	GetGroundFaceNormalAt
 0063b890	?PointIsWithinCellTR@CWorldMap@@IBE_NPBVC3DVector@@0@Z	RELOCATION_MATCH	?PointIsWithinCellTR@CWorldMap@@IBE_NPBVC3DVector@@0@Z
 0063b920	?PointIsWithinCellBL@CWorldMap@@IBE_NPBVC3DVector@@0@Z	RELOCATION_MATCH	?PointIsWithinCellBL@CWorldMap@@IBE_NPBVC3DVector@@0@Z
@@ -11910,9 +11910,9 @@ address	symbol	status	leaf_given
 0081f460	?IsCameraPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	?IsCameraPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z
 0081fa20	?GetThemeSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetThemeSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
 0081fa90	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
-0081fb00	?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	HasWaterAt
-0081fcc0	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetWaterSizeZOffsetAt
-00820080	?GetGroundSizeZAt@CMap@@QAEMABVC2DCoordI@@@Z	MATCH	GetGroundSizeZAt
+0081fb00	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
+0081fcc0	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+00820080	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	MATCH	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z
 008201e0	?InitPassabilityFromThemesIfNecessary@CMap@@QAEXABVC2DBoxI@@@Z	RELOCATION_MATCH	?InitPassabilityFromThemesIfNecessary@CMap@@QAEXABVC2DBoxI@@@Z
 008203a0	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	RELOCATION_MATCH	?ApplyScriptedMapBrushUpdate@CMap@
 00820790	?ScriptedMapBrushAddThings@CMap@@MAEXABVCScriptedMapBrush@@@Z	RELOCATION_MATCH	?ScriptedMapBrushAddThings@CMap@@MAEXABVCScriptedMapBrush@@@Z
@@ -32741,7 +32741,7 @@ address	symbol	status	leaf_given
 0081bc90	?__pop_heap_aux@std@@YIXPAU?$pair@JUSPayload36@@@1@00UCKeyPairCompareLess@1@@Z	RELOCATION_MATCH	?__pop_heap_aux@std@@YIXPAU?$pair@JUSPayload36@@@1@00UCKeyPairCompareLess@1@@Z
 0081be30	?__linear_insert@std@@YIXPAUSKeyedRecord28@1@0U21@UCKeyCompareLess@1@@Z	RELOCATION_MATCH	?__linear_insert@std@@YIXPAUSKeyedRecord28@1@0U21@UCKeyCompareLess@1@@Z
 0081be80	??$__linear_insert@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0U10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	RELOCATION_MATCH	??$__linear_insert@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0U10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
-0081fec0	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z
+0081fec0	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z
 0082c5e0	?_Construct@N0082c5e0@@YIXPAUCMarkerInfo@@ABU2@@Z	RELOCATION_MATCH	?_Construct@N0082c5e0@@YIXPAUCMarkerInfo@@ABU2@@Z
 0085b2a0	??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x10eef4ad@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x10eef4ad@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@AAV?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x10eef4ad@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x10eef4ad@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@AAV?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z
 0085b5b0	??$GetAllThings@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x1024eca9@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x1024eca9@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@AAV?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x1024eca9@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x1024eca9@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@AAV?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z

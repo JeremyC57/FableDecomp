@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13850 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 1793 landed candidate objects
+orphan check: preprocessor cache 1954 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1793 hits (161 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?GetGroundSizeZAt@CMap@@QAEMABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWaterSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWaterSizeZOffsetAt@CMap@@QBEMABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared

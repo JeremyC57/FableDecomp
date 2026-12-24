@@ -1,0 +1,4 @@
+# leaf ?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CRetailVector@VCHeightMapCell@@@@QBEAAVCHeightMapCell@@K@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?GetCellIncludingExtraCells@CHeightMap@@QAEAAVCHeightMapCell@@JJ@Z

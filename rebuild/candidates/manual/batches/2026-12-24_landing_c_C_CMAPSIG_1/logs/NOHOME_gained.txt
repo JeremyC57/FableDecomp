@@ -1,0 +1,5 @@
+0081fb00	??A?$CRetailVector@UCEngineThemePaletteEntry@@@@QBEAAUCEngineThemePaletteEntry@@K@Z	listed: unbooked, unreached
+0081fb00	??A?$CRetailVector@VCHeightMapCell@@@@QBEAAVCHeightMapCell@@K@Z	listed: unbooked, unreached
+0081fcc0	??A?$CRetailVector@UCEngineThemePaletteEntry@@@@QBEAAUCEngineThemePaletteEntry@@K@Z	listed: unbooked, unreached
+0081fcc0	??A?$CRetailVector@VCHeightMapCell@@@@QBEAAVCHeightMapCell@@K@Z	listed: unbooked, unreached
+0081fec0	??A?$CRetailVector@VCHeightMapCell@@@@QBEAAVCHeightMapCell@@K@Z	listed: unbooked, unreached

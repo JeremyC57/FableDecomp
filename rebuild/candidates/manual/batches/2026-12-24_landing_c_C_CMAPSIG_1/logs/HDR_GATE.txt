@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp: 1 declarations added to the local model of CMap, which has a shared header
+NOTE	rebuild/src/compiled/00/63/CWorldMap_GetGroundSizeZAtBlock_0063a660.cpp: 1 declarations added to the local model of CMap, which has a shared header
+NOTE	rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAtBlock_0063a850.cpp: 1 declarations added to the local model of CMap, which has a shared header

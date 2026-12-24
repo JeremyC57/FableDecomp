@@ -10111,10 +10111,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	00633f10
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00633f10
 ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z	00637da0	00637e70
-?GetWaterSizeZOffsetAt@CMap@@QBEMABVC3DVector@@@Z	0081fec0	0063a420
-?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	00820080	0063a660
 ?GetSoundAt@CMap@@QBEJABVC2DCoordI@@@Z	0081f590	0063a6e0
-?GetWaterSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	0081fcc0	0063a850
 ?GetGroundFaceNormalAt@CMap@@QBE?AVC3DVector@@ABV2@@Z	0081f6c0	0063ab10
 ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z	00a422c0	0063bbc0
 ?Initialise@CPlane@@QAE_NABVC3DVector@@00@Z	00a42170	0063bbc0
@@ -10562,7 +10559,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetName@CModeBlock@@QAEAAVCCharString@@XZ	0082e250	0081e960
 ??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@ABVCHeightMapInit@@@Z	008f63c0	0081ed90
 ??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@PAVCGameMapInit@@@Z	006b7760	0081ee00
-?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	0081fcc0	0081fec0
 ?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	0051ed80	00820790
 ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	008203a0	00820ab0
 ?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z	0081e960	00820ab0
@@ -25973,7 +25969,6 @@ _wcscpy	00bfed76	00999850
 ?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0	007d7fd0
 ?EnterGame@CTCTavernGame@@QAEXXZ	005ec0f0	007d7fd0
 ??$GetSubDef@VCKrakenTentacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z	007f16b0	007f08b0
-?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	0081fb00	0081fcc0
 ?Died@CTCWife@@QAEXXZ	006d0020	00832e60
 ?Murdered@CTCWife@@QAEXXZ	006d00a0	00832e60
 ??0CCreatureAction_ScorpionTailWithdraw@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e45b0	008df510
@@ -47314,3 +47309,8 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ	00abfbb0	00abfbb0
 ?CreateNewInstance@C3DMeshFileMaterialExtChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac03b0	00ac03b0
 ?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac4fe0	00ac4fe0
+?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z	0081fec0	0063a420
+?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	00820080	0063a660
+?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	0063a850	0063a850
+?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0081fcc0	0063a850
+?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z	0081fb00	0081fb00
