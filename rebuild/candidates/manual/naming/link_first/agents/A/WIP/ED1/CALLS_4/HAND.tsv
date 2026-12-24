@@ -7,7 +7,6 @@ owner	old	new	target
 00e33b00	?GetCurrentStateGroupType@CScriptThing@@UBEJXZ	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ	004aaa90
 00e33b00	?IsEqualTo@CScriptThing@@UBE_NABV1@@Z	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	004aa8a0
 005ed240	??1CScriptModuleTavernGame@NCameraModes@@UAE@XZ	??1CScriptModuleGoToLookInDirection@NCameraModes@@UAE@XZ	005ed210
-00a399e0	?CCRCSymbolMap_dtor@@YIXPAVCCRCSymbolMap@@@Z	??1CCRCSymbolMap@@UAE@XZ	004d1d50
 00b288c0	??0CMember_0042fa30Member@@QAE@XZ	??0CEngineInterpolationInfo@@QAE@XZ	0042fa30
 00b424d0	?erase@CRetailBoxVector_00b424d0@@QAEXPAUC2DBoxI_00b424d0@@0@Z	?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z	00515bc0
 0092e890	?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@QAE_NPAVCThing@@@Z	?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z	0092e890
