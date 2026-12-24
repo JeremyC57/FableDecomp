@@ -1,0 +1,18 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPersistContext_TransferableComponentGenericType@@QAE@XZ
+EQ	EQ	0040e250	b	pickany	7	7	n	n	??$GetDefaultVal@M@CPersistContext@@KIMXZ
+EQ	EQ	0040e160	b	pickany	3	3	n	n	??$GetDefaultVal@J@CPersistContext@@KIJXZ
+EQ	EQ	0040e1e0	b	pickany	39	39	n	n	??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableComponent@M@@QAE@AAM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ
+EQ	EQ	00411010	b,c	pickany	76	76	n	n	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+EQ	EQ	004110b0	b,c	pickany	32	32	n	n	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+EQ	EQ	00410620	a2,b	strong	208	208	n	n	??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z
+EQ	EQ	004107e0	b	pickany	32	32	n	n	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z
+EQ	EQ	00761c00	b	strong	821	821	n	n	?OnSerialise@CShape@NShape@@UAEXAAVCPersistContext@@JABVC2DCoordI@@@Z
+NOADDR	NOADDR	-	-	static	29	-	n	n	_$E1
+NOADDR	NOADDR	-	-	static	29	-	n	n	_$E4
+NOADDR	NOADDR	-	-	static	10	-	n	n	_$E5
