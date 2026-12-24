@@ -1,0 +1,6 @@
+# leaf ?UninitCopy_PairCharStringCountedPointer_00cba4a0@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@UCCountedObject@@@@@std@@PBU12@0PAU12@ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@UCCountedObject@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCCountedObject@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0?$pair@VCCharString@@V?$CCountedPointer@UCCountedObject@@@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$_Construct@U?$pair@VCCharString@@V?$CCountedPointer@UCCountedObject@@@@@std@@U12@@@YAXPAU?$pair@VCCharString@@V?$CCountedPointer@UCCountedObject@@@@@std@@ABU01@@Z

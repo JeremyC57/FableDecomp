@@ -1,31 +1,17 @@
-// C3DAnimationBlendState::AddCombinationBlend
-// __fastcall(C3DAnimationBlendState* this, C3DAnimationStateAlpha* alpha) -> returns this
-// retail 009cb910:
-//   push esi; mov esi,ecx; call 0x99e4b0 (thiscall on this)
-//   mov eax,[esp+8]; push eax; lea ecx,[esi+4]; call 0x99ec30 (thiscall on this+4, arg=alpha)
-//   mov eax,esi; pop esi; ret 4
+// CBankCreatorException::CBankCreatorException(const CCharString& error_text) -- an exception with an error text and no entry symbol
+// Leaf: ??0CBankCreatorException@@QAE@ABVCCharString@@@Z
+// Retail: Fable.exe @ 0x009CB910, 27 bytes, `ret 4`: the default constructor on EntrySymbol +0, the copy constructor on ErrorText +4.
+// Name: FableWin.pdb 0x02F72920; both PDBs give the class (8 bytes: EntrySymbol, ErrorText) and this constructor. It stands between the
+//   two-string constructor 0x009CB8F0 and GetText 0x009CB930, both landed. The earlier label AddCombinationBlend was wrong.
+// Home: the header has the body inline, because retail expands it at 0x009CE630 (CBankFile::AddEntryMultipleFiles); this is its COMDAT copy.
+// Callees: CCharString::CCharString() @ 0x0099E4B0, CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+#define FABLE_RETAIL_CBANKCREATOREXCEPTION_TEXT_CTOR
+#include <new>
+#include "engine/CBankCreatorException.h"
 
-class C3DAnimationStateAlpha;
-
-struct SubMember
-{
-    // method at 0x99ec30
-    void AddAlpha(C3DAnimationStateAlpha* alpha);
-};
-
-class C3DAnimationBlendState
-{ public:
-    void* m_head;      // offset +0 (this-relative helper target uses this directly)
-    SubMember m_sub;   // offset +4
-
-    void HelperReset();   // method at 0x99e4b0 (thiscall on this)
-
-    C3DAnimationBlendState* AddCombinationBlend(C3DAnimationStateAlpha* alpha);
-};
-
-C3DAnimationBlendState* C3DAnimationBlendState::AddCombinationBlend(C3DAnimationStateAlpha* alpha)
-{
-    HelperReset();
-    m_sub.AddAlpha(alpha);
-    return this;
+namespace {
+// Fidelity: scaffolding, not retail. Makes the compiler write the inline constructor out. Internal to this TU, never called.
+void EmitConstructor(void* where, const CCharString& error_text) { new (where) CBankCreatorException(error_text); }
 }

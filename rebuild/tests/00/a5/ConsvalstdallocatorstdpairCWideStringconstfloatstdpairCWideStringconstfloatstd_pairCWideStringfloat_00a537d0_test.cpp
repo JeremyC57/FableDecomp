@@ -1,43 +1,29 @@
-#include <cstdio>
+// Behaviour test for 0x00A537D0 std::_Construct of std::pair<const CCharString, float>: links the row object. One element is copied
+// (the string through its copy constructor, once), and a null place is left alone.
+#include <stdio.h>
+#include <string.h>
+class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+}
 
-static int g_ctor_calls = 0;
+static int g_copies = 0;
+static const void* g_place = 0;
+CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
 
-class CWideString { public:
-	// Local stand-in for the external CWideString copy-ctor (0x0099ec30).
-	// Out-of-line so it emits a real symbol s.obj can link against.
-	void CopyCtor(CWideString* src);
-	unsigned short* m_buf;
-};
-
-void CWideString::CopyCtor(CWideString* src) { this->m_buf = src->m_buf; ++g_ctor_calls; }
-
-struct PairKF {
-	CWideString key;
-	float val;
-};
-
-void __fastcall Cons_val(PairKF* dest, PairKF* src);
-
+typedef std::pair<const CCharString, float> TElement;
+static long g_from[32], g_to[32];
 int main()
 {
-	unsigned short buf[] = { 'h', 'e', 'r', 'o', 0 };
-	PairKF src;
-	src.key.m_buf = buf;
-	src.val = 3.5f;
-
-	PairKF dest;
-	dest.key.m_buf = 0;
-	dest.val = 0.0f;
-
-	Cons_val(&dest, &src);
-
-	bool ok = (dest.key.m_buf == buf) && (dest.val == 3.5f) && (g_ctor_calls == 1);
-
-	// null dest must be a no-op (no ctor call, no crash)
-	g_ctor_calls = 0;
-	Cons_val(0, &src);
-	ok = ok && (g_ctor_calls == 0);
-
-	printf(ok ? "CONS_VAL_OK\n" : "CONS_VAL_FAIL\n");
-	return ok ? 0 : 1;
+    TElement* e = reinterpret_cast<TElement*>(g_from);
+    TElement* d = reinterpret_cast<TElement*>(g_to);
+    g_from[0] = 0x1234;                                    // the string's one pointer
+    e->second = 3.5f;
+    std::_Construct(d, *e);
+    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 3.5f;
+    std::_Construct((TElement*)0, *e);
+    ok = ok && g_copies == 1;
+    printf(ok ? "CONS_VAL_OK\n" : "FAIL_00a537d0\n");
+    return ok ? 0 : 1;
 }

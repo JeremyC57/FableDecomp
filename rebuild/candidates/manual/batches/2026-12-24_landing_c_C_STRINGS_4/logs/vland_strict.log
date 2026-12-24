@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00472896   RELOCATION_MATCH PASS   less<long> >
+00511f10   RELOCATION_MATCH PASS   _Construct
+006951a0   WARN STANDIN_LEAF ??$?0JVCCharString@@@?$pair@$$CBJVCCharString@@@std@@QAE@ABU?$pair@JVCCharString@@@1@@Z (catalog std::pair<const long,CCharString>::pair; names another function)
+006951a0   RELOCATION_MATCH PASS   pair
+006fb1a0   RELOCATION_MATCH PASS   _Construct
+00a2a330   RELOCATION_MATCH PASS   _Construct
+00cba4a0   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 6
+  00472896 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCCharString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@@Z
+  00511f10 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@J@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@J@0@ABU10@@Z
+  006951a0 RELOCATION_MATCH std::pair<const long,CCharString>::??$?0JVCCharString@@@?$pair@$$CBJVCCharString@@@std@@QAE@ABU?$pair@JVCCharString@@@1@@Z
+  006fb1a0 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@M@std@@U12@@std@@YIXPAU?$pair@VCCharString@@M@0@ABU10@@Z
+  00a2a330 RELOCATION_MATCH std::??$_Construct@VCLipSyncEntry@CMeshDataBank@@V12@@std@@YIXPAVCLipSyncEntry@CMeshDataBank@@ABV12@@Z
+  00cba4a0 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@00ABU__false_type@0@@Z
+addr       parity           behav  name
+0047b630   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00511f30   RELOCATION_MATCH PASS   _Construct
+006e68a0   RELOCATION_MATCH PASS   __uninitialized_copy
+007ac8f0   RELOCATION_MATCH PASS   __uninitialized_copy
+00a537d0   RELOCATION_MATCH PASS   _Construct
+00cbc940   WARN RELOC_NAME: ??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z -> 00cbb200 labelled 'std::__destroy_aux<struct_std::pair<class_CCharString,_class_CCountedPointer<class_CEntityScriptBindingBase>>_*>'
+00cbc940   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 6
+  0047b630 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCQuestObjectiveDesc@CHeroLogBook@@IV12@@std@@YIPAVCQuestObjectiveDesc@CHeroLogBook@@PAV12@IABV12@ABU__false_type@0@@Z
+  00511f30 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@ABU10@@Z
+  006e68a0 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z
+  007ac8f0 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00a537d0 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@M@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@M@0@ABU10@@Z
+  00cbc940 RELOCATION_MATCH std::vector<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> > >::?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+004b82d0   RELOCATION_MATCH PASS   _Construct
+00518b60   RELOCATION_MATCH PASS   _Construct
+006f0560   RELOCATION_MATCH PASS   _Construct
+0086aaf0   RELOCATION_MATCH PASS   _Construct
+00a6ed60   RELOCATION_MATCH PASS   _Construct
+
+WINS: 5
+  004b82d0 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@K@std@@U12@@std@@YIXPAU?$pair@VCCharString@@K@0@ABU10@@Z
+  00518b60 RELOCATION_MATCH std::??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+  006f0560 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@0@ABU10@@Z
+  0086aaf0 RELOCATION_MATCH std::??$_Construct@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V123@@std@@YIXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV123@@Z
+  00a6ed60 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@@Z

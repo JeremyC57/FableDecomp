@@ -1,48 +1,29 @@
-#include <cstdio>
-typedef unsigned int size_t_;
-inline void* operator new(size_t_, void* p) { return p; }
-
-namespace N_0099ec30 { struct CWideString {
-    void* buf;
-    CWideString(const CWideString& o) { buf = o.buf; }
-    CWideString() { buf = 0; }
-}; } using N_0099ec30::CWideString;
-
-struct WPair {
-    CWideString first;
-    float second;
-};
-
-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
-{
-    if (_Ptr != 0) {
-        new (_Ptr) CWideString(_Val->first);
-        _Ptr->second = _Val->second;
-    }
+// Behaviour test for 0x004B82D0 std::_Construct of std::pair<CCharString, unsigned long>: links the row object. One element is copied
+// (the string through its copy constructor, once), and a null place is left alone.
+#include <stdio.h>
+#include <string.h>
+class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
 }
 
-int main() {
-    WPair src;
-    src.first.buf = (void*)0xDEAD;
-    src.second = 3.5f;
+static int g_copies = 0;
+static const void* g_place = 0;
+CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
 
-    char raw[sizeof(WPair)];
-    WPair* dst = (WPair*)raw;
-    dst->first.buf = 0;
-    dst->second = 0.0f;
-
-    _Cons_val(dst, &src);
-
-    int ok1 = (dst->first.buf == (void*)0xDEAD);
-    int ok2 = (dst->second == 3.5f);
-
-    // null dest must be a no-op (no crash)
-    _Cons_val(0, &src);
-
-    if (ok1 && ok2) {
-        printf("CONS_VAL_OK buf=%p f=%.1f\n", dst->first.buf, dst->second);
-        return 0;
-    }
-    printf("FAIL\n");
-    return 1;
+typedef std::pair<CCharString, unsigned long> TElement;
+static long g_from[32], g_to[32];
+int main()
+{
+    TElement* e = reinterpret_cast<TElement*>(g_from);
+    TElement* d = reinterpret_cast<TElement*>(g_to);
+    g_from[0] = 0x1234;                                    // the string's one pointer
+    e->second = 77;
+    std::_Construct(d, *e);
+    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 77;
+    std::_Construct((TElement*)0, *e);
+    ok = ok && g_copies == 1;
+    printf(ok ? "CONS_VAL_OK\n" : "FAIL_004b82d0\n");
+    return ok ? 0 : 1;
 }

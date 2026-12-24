@@ -1,25 +1,11 @@
-// _Cons_val for std::allocator< std::pair<CWideString const, float> >.
-// Retail 0x00511f10.  ecx = destination pair, edx = source pair.
-//
-// Constructs the pair's `first` (a CWideString) in place from the source pair
-// via the CWideString copy-construct helper (reloc call to 0x0099ec30), then
-// copies the `second` (float) member.  Guards against a null destination.
-
-struct WStr {
-    void* p0;   // opaque CWideString; only its construction matters here
-};
-
-struct Pair {
-    WStr  first;                 // +0 : CWideString (const key)
-    float second;                // +4 : float value
-    void  ConsFirst(Pair* src);  // reloc helper 0x0099ec30 (this = dest, arg = src)
-};
-
-void __fastcall _Cons_val(Pair* dest, Pair* src)
-{
-    if (dest)
-    {
-        dest->ConsFirst(src);
-        dest->second = src->second;
-    }
-}
+// std::_Construct(std::pair<const CCharString, long>* p, const std::pair<const CCharString, long>& value) -- copy-construct one element in place (STLport stl/_construct.h)
+// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@J@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@J@0@ABU10@@Z
+// Retail: Fable.exe @ 0x00511F10, __fastcall (p in ecx, value in edx), nothing for a null p.
+// Name: CWorldMap holds a std::map<CCharString,long> (Ego_r.pdb: LoadedScriptedMapBrushes), the only map or record of world_map.obj / region.obj with a string and 4 bytes. The next function, 0x00511F30, is the one of the C2DVector map of the same file.
+// Copies the key, then the value. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+// Form: explicit instantiation of the shared STLport header on the real element type.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+template void __fastcall std::_Construct(std::pair<const CCharString, long>*, const std::pair<const CCharString, long>&);

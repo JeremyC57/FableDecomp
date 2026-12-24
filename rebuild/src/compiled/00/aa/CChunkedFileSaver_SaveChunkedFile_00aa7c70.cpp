@@ -10,7 +10,6 @@
 #define CChunkedFileChunk CChunkedFileChunk_PDB
 #include "engine/CChunkedFileChunk.h"
 #undef CChunkedFileChunk
-struct CRetailString : CCharString { CRetailString(const CCharString& s); }; // native copy0x0099EC30
 class CChunkedFileSaver; class CDataInputStream; class CChunkedFileLoader;
 class CDataOutputStream { public:
     virtual ~CDataOutputStream();
@@ -60,7 +59,7 @@ class CChunkedFileSaver { public:
 unsigned long CChunkedFileSaver::SaveChunkedFile(CChunkedFile& file,CDataOutputStream& out) {
     unsigned long start=out.GetPosition();
     out.Write(">>>>",4); out.Write(SupportedFileType,4); out.WriteULONG(file.Version);
-    { CRetailString comment(file.FileComment); out.WriteNullTerminatedString(comment); }
+    { CCharString comment(file.FileComment); out.WriteNullTerminatedString(comment); }
     out.Write(file.GetRootChunk()->ChunkType,4);
     unsigned long lengthPosition=out.GetPosition(); out.WriteULONG(0);
     unsigned long contentPosition=out.GetPosition();

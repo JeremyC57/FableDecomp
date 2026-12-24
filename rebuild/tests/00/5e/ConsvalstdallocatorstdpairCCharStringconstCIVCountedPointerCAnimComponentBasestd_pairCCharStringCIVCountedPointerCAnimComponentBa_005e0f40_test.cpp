@@ -1,52 +1,33 @@
+// Behaviour test for 0x005E0F40 std::_Construct of std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >: links the row object. One element is copied
+// (the string through its copy constructor, once), and a null place is left alone.
 #include <stdio.h>
 #include <string.h>
-
-struct RefCounted { void* vfp; int refcount; };
-class CCharString { public: char* buf; };
-struct Pair { CCharString first; RefCounted* second; };
-
-// stand-in for CCharString copy-ctor: mark that it ran
-static int g_copied = 0;
-static void CCharString_copy(CCharString* self, void* /*edx*/, const CCharString* src) {
-    self->buf = src->buf; // shallow model
-    g_copied++;
+class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
+class CAnimComponentBase;
+struct CPointee { void* Table; long IVRefCount; };                      // CIVCountedPointeeBase: the count at +4
+template <class T> class CIVCountedPointer { public: CPointee* Object; };
+static CPointee g_pointee = { 0, 3 };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
 }
 
-static void Cons_val(Pair* self, Pair* src) {
-    if (self) {
-        CCharString_copy(&self->first, 0, &src->first);
-        RefCounted* rc = src->second;
-        self->second = rc;
-        if (rc) rc->refcount++;
-    }
-}
+static int g_copies = 0;
+static const void* g_place = 0;
+CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
 
-int main() {
-    // Case 1: src with a live counted pointer
-    RefCounted rc; rc.vfp = 0; rc.refcount = 5;
-    char keybuf[] = "hello";
-    Pair src; src.first.buf = keybuf; src.second = &rc;
-    Pair dst; dst.first.buf = 0; dst.second = (RefCounted*)0xdead;
-
-    Cons_val(&dst, &src);
-    int ok = 1;
-    ok &= (g_copied == 1);
-    ok &= (dst.second == &rc);
-    ok &= (rc.refcount == 6);        // incremented
-    ok &= (dst.first.buf == keybuf); // key copied
-
-    // Case 2: src->second is null -> no increment, no crash
-    Pair src2; src2.first.buf = keybuf; src2.second = 0;
-    Pair dst2; dst2.first.buf = 0; dst2.second = (RefCounted*)0xbeef;
-    Cons_val(&dst2, &src2);
-    ok &= (g_copied == 2);
-    ok &= (dst2.second == 0);
-
-    // Case 3: self null -> no-op, no crash
-    Cons_val(0, &src);
-    ok &= (g_copied == 2);
-
-    if (ok) printf("CONS_VAL_OK\n");
-    else    printf("CONS_VAL_FAIL\n");
-    return 0;
+typedef std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> > TElement;
+static long g_from[32], g_to[32];
+int main()
+{
+    TElement* e = reinterpret_cast<TElement*>(g_from);
+    TElement* d = reinterpret_cast<TElement*>(g_to);
+    g_from[0] = 0x1234;                                    // the string's one pointer
+    e->second.Object = &g_pointee;
+    std::_Construct(d, *e);
+    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second.Object == &g_pointee && g_pointee.IVRefCount == 4;
+    std::_Construct((TElement*)0, *e);
+    ok = ok && g_copies == 1 && g_pointee.IVRefCount == 4;
+    printf(ok ? "CONS_VAL_OK\n" : "FAIL_005e0f40\n");
+    return ok ? 0 : 1;
 }

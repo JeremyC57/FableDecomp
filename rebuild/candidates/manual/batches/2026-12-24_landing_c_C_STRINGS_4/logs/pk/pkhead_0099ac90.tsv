@@ -1,0 +1,5 @@
+# leaf ?MovePosition@CDiskFileWin32@@UAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CStringFileArgument@@QAE@PBDJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0CExceptionBase@@QAE@PBD@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CStringFileArgument@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CBBBFileException@@QAE@UCStringFileArgument@@W4EFileExceptionType@0@@Z

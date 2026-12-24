@@ -1,43 +1,29 @@
-#include <cstdio>
-
-struct WStr { void* p0; };
-struct Pair {
-    WStr  first;
-    float second;
-    void  ConsFirst(Pair* src);
-};
-
-static int g_called = 0;
-
-// Standalone definition of the helper for the behaviour test.
-void Pair::ConsFirst(Pair* src)
-{
-    g_called++;
-    this->first.p0 = src->first.p0;   // model CWideString copy-construct of `first`
+// Behaviour test for 0x00511F10 std::_Construct of std::pair<const CCharString, long>: links the row object. One element is copied
+// (the string through its copy constructor, once), and a null place is left alone.
+#include <stdio.h>
+#include <string.h>
+class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
 }
 
-void __fastcall _Cons_val(Pair* dest, Pair* src)
-{
-    if (dest)
-    {
-        dest->ConsFirst(src);
-        dest->second = src->second;
-    }
-}
+static int g_copies = 0;
+static const void* g_place = 0;
+CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
 
+typedef std::pair<const CCharString, long> TElement;
+static long g_from[32], g_to[32];
 int main()
 {
-    Pair src; src.first.p0 = (void*)0x1234; src.second = 3.5f;
-    Pair dest; dest.first.p0 = 0; dest.second = 0.0f;
-
-    _Cons_val(&dest, &src);
-
-    // null-dest branch must be a no-op
-    _Cons_val(0, &src);
-
-    if (g_called == 1 && dest.second == 3.5f && dest.first.p0 == (void*)0x1234)
-        printf("CONS_OK second=%.1f called=%d\n", dest.second, g_called);
-    else
-        printf("CONS_FAIL second=%.1f called=%d\n", dest.second, g_called);
-    return 0;
+    TElement* e = reinterpret_cast<TElement*>(g_from);
+    TElement* d = reinterpret_cast<TElement*>(g_to);
+    g_from[0] = 0x1234;                                    // the string's one pointer
+    e->second = 1234;
+    std::_Construct(d, *e);
+    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 1234;
+    std::_Construct((TElement*)0, *e);
+    ok = ok && g_copies == 1;
+    printf(ok ? "CONS_OK\n" : "FAIL_00511f10\n");
+    return ok ? 0 : 1;
 }

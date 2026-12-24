@@ -1,56 +1,32 @@
+// Behaviour test for 0x009CB910 CBankCreatorException::CBankCreatorException(const CCharString&): links the row object. The entry symbol is
+// default-constructed first, then the error text is copied from the argument.
 #include <stdio.h>
-
-class C3DAnimationStateAlpha;
-
-struct SubMember
-{
-    int addCount;
-    C3DAnimationStateAlpha* lastAlpha;
-    void AddAlpha(C3DAnimationStateAlpha* alpha);
+static int g_seq = 0;
+class CCharString { public:
+    unsigned long Word;                 // 4 bytes, as the row's CCharString
+    CCharString();
+    CCharString(const CCharString& other);
+    ~CCharString();
 };
-
-class C3DAnimationBlendState
-{ public:
-    void* m_head;      // offset +0
-    SubMember m_sub;   // offset +4
-    int resetCount;
-
-    void HelperReset();
-    C3DAnimationBlendState* AddCombinationBlend(C3DAnimationStateAlpha* alpha);
+class CBankCreatorException { public:
+    CBankCreatorException(const CCharString& error_text);   // defined by the row
+    CCharString EntrySymbol;            // +0
+    CCharString ErrorText;              // +4
 };
-
-void C3DAnimationBlendState::HelperReset()
-{
-    this->resetCount++;
-    // record ordering: reset must happen before AddAlpha
-    this->m_sub.addCount = this->m_sub.addCount; // no-op
-    this->m_head = (void*)0x1;
-}
-
-void SubMember::AddAlpha(C3DAnimationStateAlpha* alpha)
-{
-    this->addCount++;
-    this->lastAlpha = alpha;
-}
+static const CCharString* g_source = 0;
+static int g_default_at = 0, g_copy_at = 0;
+CCharString::CCharString() { Word = 0x11; g_default_at = ++g_seq; }
+CCharString::CCharString(const CCharString& other) { Word = other.Word; g_source = &other; g_copy_at = ++g_seq; }
+CCharString::~CCharString() { }
 
 int main()
 {
-    C3DAnimationBlendState bs;
-    bs.m_head = 0;
-    bs.m_sub.addCount = 0;
-    bs.m_sub.lastAlpha = 0;
-    bs.resetCount = 0;
-
-    C3DAnimationStateAlpha* alpha = (C3DAnimationStateAlpha*)0xDEAD;
-    C3DAnimationBlendState* r = bs.AddCombinationBlend(alpha);
-
-    bool ok = true;
-    if (r != &bs) ok = false;                 // returns this
-    if (bs.resetCount != 1) ok = false;       // HelperReset ran once
-    if (bs.m_sub.addCount != 1) ok = false;   // AddAlpha ran once
-    if (bs.m_sub.lastAlpha != alpha) ok = false; // alpha forwarded
-    if (bs.m_head == 0) ok = false;           // reset effect present
-
+    CCharString text;
+    text.Word = 0xDEAD;
+    g_seq = 0; g_default_at = 0;
+    CBankCreatorException e(text);
+    bool ok = g_seq == 2 && g_default_at == 1 && g_copy_at == 2 && g_source == &text
+        && e.EntrySymbol.Word == 0x11 && e.ErrorText.Word == 0xDEAD;
     printf(ok ? "COMBBLEND_OK\n" : "COMBBLEND_FAIL\n");
     return ok ? 0 : 1;
 }

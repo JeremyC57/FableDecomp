@@ -1,0 +1,2 @@
+006f0560.obj : error LNK2005: "void __fastcall _Cons_val(struct WPair *,struct WPair *)" (?_Cons_val@@YIXPAUWPair@@0@Z) already defined in 004b82d0.obj
+0086aaf0.obj : error LNK2005: "void __fastcall _Cons_val(struct WPair *,struct WPair *)" (?_Cons_val@@YIXPAUWPair@@0@Z) already defined in 004b82d0.obj

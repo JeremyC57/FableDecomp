@@ -1,0 +1,26 @@
+addr       parity           behav  name
+005e0f40   RELOCATION_MATCH PASS   _Construct
+009cb910   RELOCATION_MATCH PASS   CBankCreatorException
+
+WINS: 2
+  005e0f40 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@ABU10@@Z
+  009cb910 RELOCATION_MATCH CBankCreatorException::??0CBankCreatorException@@QAE@ABVCCharString@@@Z
+addr       parity           behav  name
+008cfe00   RELOCATION_MATCH PASS   GetDataString
+00aa7c70   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa7c70   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa7c70   WARN SHARED_HEADER_AVAILABLE CChunkedFile (engine/CChunkedFile.h)
+00aa7c70   RELOCATION_MATCH PASS   SaveChunkedFile
+
+WINS: 2
+  008cfe00 RELOCATION_MATCH CGameScriptThing::?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ
+  00aa7c70 RELOCATION_MATCH CChunkedFileSaver::?SaveChunkedFile@CChunkedFileSaver@@IAEKAAVCChunkedFile@@AAVCDataOutputStream@@@Z
+addr       parity           behav  name
+0099ac90   WARN SHARED_HEADER_AVAILABLE CExceptionBase (engine/CExceptionBase.h)
+0099ac90   WARN SHARED_HEADER_AVAILABLE CBBBFileException (engine/CBBBFileException.h)
+0099ac90   RELOCATION_MATCH PASS   MovePosition
+00cba4e0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+
+WINS: 2
+  0099ac90 RELOCATION_MATCH CDiskFileWin32::?MovePosition@CDiskFileWin32@@UAEXJ@Z
+  00cba4e0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z

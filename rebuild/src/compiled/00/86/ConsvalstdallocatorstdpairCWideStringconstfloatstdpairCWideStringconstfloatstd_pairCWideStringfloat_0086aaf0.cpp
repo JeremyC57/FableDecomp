@@ -1,23 +1,13 @@
-// _Cons_val for std::pair<CWideString const, float>
-// __fastcall: ecx = dest pair*, edx = source pair*
-typedef unsigned int size_t_;
-inline void* operator new(size_t_, void* p) { return p; }
-
-namespace N_0099ec30 { struct CWideString {
-    void* buf;                          // +0
-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
-}; } using N_0099ec30::CWideString;
-
-struct WPair {
-    CWideString first;   // +0 (one pointer)
-    float second;        // +4
-};
-
-// Free __fastcall: ecx = _Ptr (dest), edx = _Val (source).
-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
-{
-    if (_Ptr != 0) {
-        new (_Ptr) CWideString(_Val->first);
-        _Ptr->second = _Val->second;
-    }
-}
+// std::_Construct(CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph* p, const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph& value) -- copy-construct one element in place (STLport stl/_construct.h)
+// Leaf: ??$_Construct@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V123@@std@@YIXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV123@@Z
+// Retail: Fable.exe @ 0x0086AAF0, __fastcall (p in ecx, value in edx), nothing for a null p.
+// Name: FableWin.pdb has std::_Construct of this class in random_appearance_morph.obj (0x028AC320). The next functions, 0x0086AB10 and 0x0086AB50, are __uninitialized_copy and __uninitialized_fill_n of it.
+// Copies the name, then the 4 bytes after it. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+// Form: explicit instantiation of the shared STLport header on the real element type.
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "engine/CRandomAppearanceMorph.h"
+#include "stlport/fable_containers.h"
+template void __fastcall std::_Construct(CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph*, const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph&);

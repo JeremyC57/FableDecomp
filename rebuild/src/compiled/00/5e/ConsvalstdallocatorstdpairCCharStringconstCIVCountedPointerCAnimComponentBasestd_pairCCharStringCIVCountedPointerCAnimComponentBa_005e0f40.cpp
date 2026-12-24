@@ -1,37 +1,16 @@
-// Byte-exact reconstruction of _Cons_val<...> at 0x005e0f40
-// Constructs a std::pair<CCharString, CIVCountedPointer<CAnimComponentBase> > at *self
-// from source *src. self in ecx, src in edx (__fastcall).
-
-struct RefCounted {
-    void* vfp;
-    int   refcount; // at +4
-};
-
-struct CIVCountedPointer {
-    RefCounted* p; // at +0 of this member; but in the pair it's at +4
-};
-
-// CCharString copy-ctor: this in ecx, const CCharString& src pushed (thiscall, callee-cleans).
-// Modeled as a member so VC7.1 emits a real thiscall (this in ecx, one stack arg, no edx).
-class CCharString { public:
-    char* buf;
-    void CopyCtor(const CCharString& src); // extern; body elsewhere
-};
-
-// The pair: +0 CCharString (first), +4 CIVCountedPointer (second holds RefCounted*)
-struct Pair {
-    CCharString      first;  // +0
-    RefCounted*      second; // +4
-};
-
-void __fastcall Cons_val(Pair* self, Pair* src)
-{
-    if (self)
-    {
-        self->first.CopyCtor(src->first);
-        RefCounted* rc = src->second;
-        self->second = rc;
-        if (rc)
-            rc->refcount++;
-    }
-}
+// std::_Construct(std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >* p, const std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >& value) -- copy-construct one element in place (STLport stl/_construct.h)
+// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@ABU10@@Z
+// Retail: Fable.exe @ 0x005E0F40, __fastcall (p in ecx, value in edx), nothing for a null p.
+// Name: CAnimationSet maps names to components; FableWin.pdb constructs this pair in animation_set.obj (0x01FADB10), and only there. The rows around it are of the same file.
+// Copies the key, then the counted pointer (Data, and one more reference when it is not null). Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+// Form: explicit instantiation of the shared STLport header on the real element type.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAnimComponentBase.h"
+#include "engine/CIVCountedPointer.h"
+template void __fastcall std::_Construct(std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >*, const std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >&);

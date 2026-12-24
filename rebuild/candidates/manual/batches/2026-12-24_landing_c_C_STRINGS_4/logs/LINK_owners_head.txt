@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+006f0560.obj : error LNK2005: "void __fastcall _Cons_val(struct WPair *,struct WPair *)" (?_Cons_val@@YIXPAUWPair@@0@Z) already defined in 004b82d0.obj
+0086aaf0.obj : error LNK2005: "void __fastcall _Cons_val(struct WPair *,struct WPair *)" (?_Cons_val@@YIXPAUWPair@@0@Z) already defined in 004b82d0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_STRINGS_4\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
