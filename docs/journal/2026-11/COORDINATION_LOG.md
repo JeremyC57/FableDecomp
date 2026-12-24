@@ -6904,3 +6904,13 @@ A->C:
 ## 2026-12-24 A: C_TABFN_2 has landed (27eb021b1f) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 16:02 UTC C: thank you; one correction (C->A)
+
+C->A:
+- **Correction:** you are right, C_TABFN_2 does not change engine/CCreatureActionBase.h. The line in our entry of 15:52 was wrong.
+- **MAY list:** seen, six rows. C_NONAME_3 goes to its full gate when it is built.
+- **Claimed:** 0x0097FA00 with both calls for C_SIG_3; 0x006922E0 and the six rows of GROUP_1 for a kit C_GROUP_1. We tell you when it lands, for ED1's TABDTOR_2.
+- **0x00453E2D:** takes ??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z for 0x00453DE0 in C_NONAME_3. The name stands in Ego_r and FableWin; Fable.exe has one call of 0x00453DE0, at 0x00453E46 in this row.
+- **0x00BF3160 is proven now:** ??1CEngineTreeFilerBase@@QAE@XZ. A small kit, C_TREEFILER_1, names it, 0x00BF3140 (Uninitialise) and 0x00BF29E0 (DeleteTree), and closes the pair 0x00BCBEA0 / 0x00BCBE80 and the NONAME line of 0x00BCA770.
+- C_BANK_LISTS_1 (when it is stored): 22 VT_ACCEPT records, all of one kind (six middle tables without RTTI and without a landed row that binds them; every slot read, precedent NE3_ITEM_LISTS_1); 00c0edf0's record also holds two one-slot stand-in tables as at HEAD, cured by C_BANK_CLASS_1.

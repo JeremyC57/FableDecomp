@@ -5278,3 +5278,5 @@ date	account	item	kind	status	note
 2026-12-24	C	007a7d10	naming	claimed	taken from ED1, only mentioned in SIG_1/edit.py, which A gave to C (A 10:38 and 15:18 UTC): C_SIG_1
 2026-12-24	C	0097fa00,006922e0,00812e20,00812eb0,00812f70,00813100,00813860,008138a0	naming	claimed	given by A: ED1 GROUP_1 as a whole (not built), 0097fa00 from CALLS_5, 006922e0
 2026-12-24	C	00bf3160,00bf3140,00bf29e0	naming	claimed	C_TREEFILER_1 (CB3): CEngineTreeFilerBase; nobody had them
+2026-12-24	C	0097fa00	naming	claimed	C_SIG_3 (CB4): given by A 15:54 UTC, both calls (00842570, 00662fa0)
+2026-12-24	C	006922e0,00812eb0,00813860,008138a0,00812e20,00812f70,00813100	naming	claimed	C_GROUP_1 (CB3): given by A 15:54 UTC (agents/A/WIP/ED1/GROUP_1)
