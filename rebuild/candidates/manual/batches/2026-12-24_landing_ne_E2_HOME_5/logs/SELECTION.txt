@@ -1,0 +1,4 @@
+SELECTION_CHANGE 00434870 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Update@CFadeInFadeOutBase@@QAEXM@Z
+SELECTION_CHANGE 00485400 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMemoryDataInputStream@@QAE@XZ
+SELECTION_CHANGE 00579c35 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0SExpSpendUndo@@QAE@ABU0@@Z
+SELECTION_CHANGE summary: 11 rows measured, 8 unchanged, 3 changed, 0 not measured

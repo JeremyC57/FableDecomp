@@ -7,8 +7,12 @@
 //   _M_create_node 0x00579F3E (NF61) binds this spelling. The member copy now binds the Ego_r.pdb implicit ??0SExpSpendUndo@@QAE@ABU0@@Z
 //   0x00579C35. Was the generated stand-in `SPairLongCSecond_00579c35::SPairLongCSecond_00579c35` (a CSecond_00579c35 member stand-in).
 //   Descriptive-by-library (retail is STLport 4.6; both PDBs are Dinkumware builds).
+#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
 #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
 #include "stlport/fable_containers.h"
 #include "engine/EHeroTrainableStatType.h"
 #include "engine/CTCInventoryExperience.h"
 template std::pair<EHeroTrainableStatType const, SExpSpendUndo>::pair(const std::pair<EHeroTrainableStatType const, SExpSpendUndo>&);
+// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
+#pragma optimize("", on)
+#pragma optimize("s", on)

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00485400   RELOCATION_MATCH PASS   CMemoryDataInputStream
+
+WINS: 1
+  00485400 RELOCATION_MATCH CMemoryDataInputStream::??0CMemoryDataInputStream@@QAE@XZ

@@ -1,0 +1,3 @@
+leaf equality 00579cde: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x00579CDE mod 1 = 0, mod 16 = 14; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 00579e1b: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x00579E1B mod 1 = 0, mod 16 = 11; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 00579e4e: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x00579E4E mod 1 = 0, mod 16 = 14; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)

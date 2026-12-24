@@ -51,7 +51,10 @@
 #include "engine/CAFile.h"
 #include "engine/CDiskFileWin32.h"
 #include "engine/CFileDataInputStream.h"
+// Speed setting for this header: its default constructor is a speed function in retail (0x00485400).
+#pragma optimize("", on)
 #include "engine/CMemoryDataInputStream.h"
+#pragma optimize("s", on)
 #include "engine/CStringParser.h"
 #include "engine/CPersistContext.h"
 #include "engine/CPersistContextReadSection.h"

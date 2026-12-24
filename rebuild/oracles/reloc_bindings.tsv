@@ -333,7 +333,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ?InsertOverflow@ObjectiveVector@@QAEXPAUObjective@@ABU2@ABUAllocator@@K_N@Z	0047c030	0047a8e0
 ?Sprintf@CCharString@@QAAXPBDZZ	0099f1f0	0047a8e0
 ??4Str@@QAEAAU0@ABU0@@Z	0099ec30	0047b630
-??0CBase_00993b20@@QAE@XZ	00993b20	00485400
 ??_7CMemoryDataInputStream@@6B@	0123675c	00485400
 ??$__copy_backward@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00485372	0048563d
 ??0value_type@CRetailList_node0x18@@QAE@ABU01@@Z	004853bd	00485a46
@@ -6089,7 +6088,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z	00ac7990	00ac7a90
 ?__copy@@YIPAVCParticleEmitterInfo@NParticleEngine@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	00af1ce0	00af15b0
 ?ReadBlock@CReaderBase_00c4b300@@QAE_NPAXK@Z	00c4b890	00c3a9e0
-??0CLongList@@QAE@ABU0@@Z	00579a1c	00579c35
 ?Seek@PKCBufferedReader@@QAE_NK@Z	00c4aa40	00c4afd0
 ?ResetToDefaultSettings@CIME@NUISystem@@SIXXZ	00404a90	004051c0
 ??0CWideString@N0047b5c0@@QAE@ABU01@@Z	0099b720	0047b5c0
@@ -47398,3 +47396,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$fill@PAVCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@0ABV12@@Z	00ad6b50	00ad7e80
 ??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ	0083ea10	0083ea10
 ?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	0083ecf0	0083ecf0
+??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00579a1c	00579c35

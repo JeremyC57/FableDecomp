@@ -1,0 +1,5 @@
+# leaf ??0CMemoryDataInputStream@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+EQ	EQ	00405fa0	b,c	pickany	4	4	n	y	?GetPosition@CDataInputStream@@UBEKXZ
+EQ	EQ	00485420	c	pickany	30	30	n	y	??_GCMemoryDataInputStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceConstructor@?A0xfcee48b9@@YAPAXXZ

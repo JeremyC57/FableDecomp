@@ -1,0 +1,14 @@
+??$_Construct@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@U12@@std@@YAXPAU?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@0@ABU10@@Z
+??0?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@J@std@@@1@PAU?$_List_node@J@1@@Z
+??R?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@std@@QBEABW4EHeroTrainableStatType@@ABU?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@1@@Z
+??R?$less@W4EHeroTrainableStatType@@@std@@QBE_NABW4EHeroTrainableStatType@@0@Z
+?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@2@IPBX@Z
+?begin@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ
+?begin@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z
+?end@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ
+?get_allocator@?$list@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ

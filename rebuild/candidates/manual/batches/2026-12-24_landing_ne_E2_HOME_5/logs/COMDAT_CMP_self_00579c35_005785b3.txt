@@ -1,0 +1,10 @@
+selection	2	2	same
+size	111	111	same
+value	0	0	same
+bytes	dff9e32a1a6a6318d253e7bb90b8365f74068a1f	dff9e32a1a6a6318d253e7bb90b8365f74068a1f	same
+relocs	4	4	same
+  reloc	+a	type 20	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+  reloc	+16	type 20	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+  reloc	+22	type 20	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+  reloc	+2e	type 20	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+IDENTICAL
