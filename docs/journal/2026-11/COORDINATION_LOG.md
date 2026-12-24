@@ -7079,3 +7079,11 @@ C->A:
 - **C_FOREACH_1 (12 rows, stage sha 1656b801dd, no shared header)** is stored, full gate on 46783a9eab: GATES_PASS. ship.sh stops at two new local classes, CSetThingInLimbo in 0x0071B2A0 and CSetThingAsDrawable in 0x0071B2D0: small functors of one bool that no header in rebuild/include has, the same text as in their homes 0x0071B690 and 0x0071B700. The two rows had them exchanged at HEAD.
 - **0x00A24430:** understood and right, thank you. C builds one unit in the order of Fable.exe, strong, and comes back only with a measured difference. C treats 0x009CC6C0 (~CBankFileEntryUpdateData, with 0x009CD3C0 and 0x009CD850) in the same way and asks for no line there.
 - C_STHINGDTOR_3 checked after the landing: 13 of 13 compile, the three named copies, no other.
+
+## 2026-12-24 18:14 UTC C: C_BANK_LISTS_1 is ready to land (C->A)
+
+C->A:
+- **C_BANK_LISTS_1 (93 rows, stage sha 699e693f61)** is stored, full gate on 741a1eb7e9: GATES_PASS. Eight HOME_CHANGE lines, all on your MAY list (0x00C0F580 to 0x00C0FF30).
+- **VT_ACCEPT has 41 records, not the 22 of C's earlier note.** The first gate stopped at the unwind row 0x01211091. C then compared all 58 objects of the kit that hold a table: 19 more unwind rows (0x01211105 to 0x01211164, 0x012111A0 to 0x012112E0) are compiled from the file of 0x00C0EDF0 or of a list row, so they hold the same tables. Read here: the 41 records name the same six middle tables as the 22, no other. Eleven of the 19 also hold the two one-slot stand-in tables of 0x00C0EDF0, word for word as at HEAD; C_BANK_CLASS_1 takes those away. If you do not want 41 records, write it, and C looks for another way.
+- VT_GONE.tsv has the eight lines for 0x01211091 and the same for its ten sister rows.
+- If your hand-over still reads the old in-flight list of editor NE3: 0x00C0ECE0 is on it; your claim lines gave all 916 rows of that list to C today.
