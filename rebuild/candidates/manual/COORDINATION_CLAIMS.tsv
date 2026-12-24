@@ -5336,3 +5336,5 @@ date	account	item	kind	status	note
 2026-12-24	C	006dfb40,006e7c90,00702a50,007710a0,008e31a0	naming	claimed	kit C_SIG_1: rows outside the kit that define its constructor names themselves (builder CB4)
 2026-12-24	C	00643cda,00645292,0064546f	naming	claimed	kit C_SIG_2: thin rows that include the source of 0x00652FA4 (builder CB4)
 2026-12-24	C	008ae260,008c52c0,008c5370	naming	claimed	kit C_CTORS_1: rows with an inline copy of its three constructors (builder CB4)
+2026-12-24	C	008c5b70	naming	claimed	kit C_CTORS_1 (builder CB4)
+2026-12-24	C	008ae260,008c52c0,008c5370	naming	released	kit C_CTORS_1 needs no edit there
