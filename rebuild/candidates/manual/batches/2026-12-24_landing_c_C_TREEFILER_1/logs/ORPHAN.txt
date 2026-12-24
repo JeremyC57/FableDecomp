@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13795 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 1625 landed candidate objects
+orphan check: preprocessor cache 2015 hits, 138 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1595 hits (528 of them thin rows read from their unit), 30 compiled ($S/orphan_cache)
+  ??1CEnginePrimitiveManagerTrailsBase_00bcbea0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CResourceOwner_00bf3160@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEngineDynamic3DResourceManager@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_sub_bf29e0@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerSpriteTrails@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeaponTrails@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBuffer@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared

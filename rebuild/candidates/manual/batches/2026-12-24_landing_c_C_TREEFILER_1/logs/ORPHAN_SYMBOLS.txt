@@ -1,0 +1,13 @@
+??1CEnginePrimitiveManagerTrailsBase_00bcbea0@@UAE@XZ	00bcbea0
+??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ	00bcd7c0
+??1CResourceOwner_00bf3160@@QAE@XZ	00bf3160
+??_7CEngineDynamic3DResourceManager@@6B@	012a69dc
+?CActiveFile_sub_bf29e0@@YGXPAX@Z	00bf29e0
+?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z	00bcbea0
+?CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerSpriteTrails@@HI@Z	00bcbe80
+?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z	00bcd7c0
+?CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeaponTrails@@HI@Z	00bcd7a0
+?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z	00bf29e0
+?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z	00bf3140
+?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z	00bf3160
+?ReleaseBuffer@@YGXPAX@Z	00bf29e0

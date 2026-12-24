@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00b360d0   MATCH            PASS   DeleteData
+00bca6b0   RELOCATION_MATCH PASS   RenderPrimitive
+00bcc320   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z (catalog CEngineInternalPrimitiveSpriteTrail::`scalar_deleting_destructor'; names another function)
+00bcc320   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00b360d0 MATCH CCountedPointer<CEnginePrimitiveManagerSpriteTrails>::?DeleteData@?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@SIXPAX@Z
+  00bca6b0 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?RenderPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00bcc320 RELOCATION_MATCH CEngineInternalPrimitiveSpriteTrail::??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z
+addr       parity           behav  name
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bca910   RELOCATION_MATCH PASS   GetSupportedTypes
+00bcc7c0   RELOCATION_MATCH PASS   GetSupportedTypes
+
+WINS: 3
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+  00bca910 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+  00bcc7c0 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+addr       parity           behav  name
+00bbe090   RELOCATION_MATCH PASS   RenderSingleSpriteTrail
+00bca950   RELOCATION_MATCH PASS   RenderSpriteTrail
+00bf29e0   RELOCATION_MATCH PASS   DeleteTree
+
+WINS: 3
+  00bbe090 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00bca950 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?RenderSpriteTrail@CEnginePrimitiveManagerSpriteTrails@@QAEXABVCEngineInternalPrimitiveSpriteTrail@@_N@Z
+  00bf29e0 RELOCATION_MATCH CEngineTreeFilerBase::?DeleteTree@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@@Z

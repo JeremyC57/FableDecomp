@@ -1,0 +1,9 @@
+??1?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ
+??1?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAE@XZ
+??1CEnginePrimitiveManager@@UAE@XZ
+??1CEnginePrimitiveRenderUtil@@UAE@XZ
+??1CEngineVertexBufferPool@@QAE@XZ
+??1CShaderBase@@UAE@XZ
+??1CVertexShader@@UAE@XZ
+?CountReferences@CVertexShaderData@@ABEKXZ
+?Release@CVertexShaderData@@AAEXXZ

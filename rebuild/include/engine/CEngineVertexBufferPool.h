@@ -28,6 +28,11 @@ public:
 #endif
  virtual long GetTotalBytesAllocated()const;
  virtual long GetTotalBytesFree()const;
+#ifdef FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_DTOR
+ // Opt-in (rows 0x00BCBEA0 / 0x00BCD7C0): FableWin.pdb ??1?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ, both PDBs
+ // flag it as user-written, not virtual; retail expands it (class table 0x012A69DC stored, then the tree filer's destructor 0x00BF3160).
+ ~CEngineDynamic3DResourceManager() { }
+#endif
 #ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
  void ReleaseResources();
 #endif

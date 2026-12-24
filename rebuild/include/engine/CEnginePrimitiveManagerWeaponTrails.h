@@ -8,7 +8,9 @@
 class CEnginePrimitiveManagerWeaponTrails : public CEnginePrimitiveManager {
 public:
     CEnginePrimitiveManagerWeaponTrails(CArray<CEngineScene*>& scenes);   // 0x00BCC5F0
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERWEAPONTRAILS_IMPLICIT_DTOR   // retail opt-in: both PDBs flag it as compiler-generated; 0x00BCD7C0 stores no class table of its own
     virtual ~CEnginePrimitiveManagerWeaponTrails();
+#endif
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);   // slot 1, 0x00BCD600
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // slot 2, 0x00BCC7C0
     virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub_primitive, ERenderPassType pass);   // slot 5, 0x00BCD490

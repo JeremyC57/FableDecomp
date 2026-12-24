@@ -43630,14 +43630,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bf3140'
-        Module = 'CActiveFile'
+        Module = 'CEngineTreeFilerBase'
         Source = '00/bf/CActiveFile_OnReadFinished_00bf3140.cpp'
         TestSource = '00/bf/CActiveFile_OnReadFinished_00bf3140_test.cpp'
         PassPattern = '00bf3140_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00bf3160'
-        Module = 'CActiveFile'
+        Module = 'CEngineTreeFilerBase'
         Source = '00/bf/CActiveFile_OnReadFinished_00bf3160.cpp'
         TestSource = '00/bf/CActiveFile_OnReadFinished_00bf3160_test.cpp'
         PassPattern = '00bf3160_TEST PASS'
@@ -200868,7 +200868,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bcbea0'
-        Module = 'CEnginePrimitiveManagerTrailsBase_00bcbea0'
+        Module = 'CEnginePrimitiveManagerSpriteTrails'
         Source = '00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp'
         TestSource = '00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0_test.cpp'
         PassPattern = '00bcbea0_TEST PASS'
@@ -200882,7 +200882,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bcd7c0'
-        Module = 'CEnginePrimitiveManagerTrailsBase_00bcd7c0'
+        Module = 'CEnginePrimitiveManagerWeaponTrails'
         Source = '00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp'
         TestSource = '00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0_test.cpp'
         PassPattern = '00bcd7c0_TEST PASS'

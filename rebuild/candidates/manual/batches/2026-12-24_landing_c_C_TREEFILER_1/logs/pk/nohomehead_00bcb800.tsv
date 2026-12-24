@@ -1,0 +1,16 @@
+??0CGraphicFrame@@QAE@XZ
+??0CRenderStateCaptureBlock@@QAE@XZ
+??1CCountedPointer_CTexture@@QAE@XZ
+??1CGraphicFrame@@QAE@XZ
+??1CRenderStateCaptureBlock@@QAE@XZ
+??A?$CRetailVector@VCGraphicInfo@@@@QAEAAVCGraphicInfo@@K@Z
+?Get@CGraphicBank@@QAEPAVCGraphicInfo@@K@Z
+?Get@CShaderRenderManager@@SIAAV1@XZ
+?GetFrame@CGraphicBank@@QAE_NPAVCGraphicFrame@@KK@Z
+?OpenCaptureBlock@CRenderManagerCoreView@@QAEXXZ
+?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+?SetTexture@CRenderManagerCoreView@@QAEXKPAUIDirect3DBaseTexture9@@@Z
+?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+?begin@?$CRetailVector@VCGraphicInfo@@@@QAEPAVCGraphicInfo@@XZ
+?end@?$CRetailVector@VCGraphicInfo@@@@QAEPAVCGraphicInfo@@XZ
+?size@?$CRetailVector@VCGraphicInfo@@@@QAEKXZ

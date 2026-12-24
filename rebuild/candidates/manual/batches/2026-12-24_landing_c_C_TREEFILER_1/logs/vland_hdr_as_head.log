@@ -1,0 +1,69 @@
+addr       parity           behav  name
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEngineScene (engine/CEngineScene.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeaponTrails (engine/CEnginePrimitiveManagerWeaponTrails.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerLines (engine/CEnginePrimitiveManagerLines.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerText (engine/CEnginePrimitiveManagerText.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveGroupManager (engine/CEnginePrimitiveGroupManager.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveChangerManager (engine/CEnginePrimitiveChangerManager.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerDecal (engine/CEnginePrimitiveManagerDecal.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeatherMask (engine/CEnginePrimitiveManagerWeatherMask.h)
+00b33b50   RELOCATION_MATCH PASS   CEnginePrimitiveRenderer
+00bcb800   WARN SHARED_HEADER_AVAILABLE CRenderStateCaptureBlock (engine/CRenderStateCaptureBlock.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSpriteTrail (engine/CEngineInternalPrimitiveSpriteTrail.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00bcb800   WARN RELOC_NAME: ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A -> 01436e98 labelled 'g_pResourceManager'
+00bcb800   RELOCATION_MATCH PASS   RenderSubPrimitive
+00bcc5f0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bcc5f0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderUtil (engine/CEnginePrimitiveRenderUtil.h)
+00bcc5f0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bcc5f0   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+00bcc5f0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeaponTrails (engine/CEnginePrimitiveManagerWeaponTrails.h)
+00bcc5f0   RELOCATION_MATCH PASS   CEnginePrimitiveManagerWeaponTrails
+00bf3140   WARN STANDIN_LEAF ?Uninitialise@CEngineTreeFilerBase@@QAEXXZ (catalog CFileInstaller::CActiveFile::OnReadFinished; names another function)
+00bf3140   RELOCATION_MATCH PASS   OnReadFinished
+00bcc320   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z (catalog CEngineInternalPrimitiveSpriteTrail::`scalar_deleting_destructor'; names another function)
+00bcc320   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  00b33b50 RELOCATION_MATCH CEnginePrimitiveRenderer::??0CEnginePrimitiveRenderer@@QAE@XZ
+  00bcb800 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00bcc5f0 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bf3140 RELOCATION_MATCH CEngineTreeFilerBase::?Uninitialise@CEngineTreeFilerBase@@QAEXXZ
+  00bcc320 RELOCATION_MATCH CEngineInternalPrimitiveSpriteTrail::??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z
+addr       parity           behav  name
+00bca770   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bca770   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderUtil (engine/CEnginePrimitiveRenderUtil.h)
+00bca770   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bca770   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+00bca770   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerSpriteTrails (engine/CEnginePrimitiveManagerSpriteTrails.h)
+00bca770   RELOCATION_MATCH PASS   CEnginePrimitiveManagerSpriteTrails
+00bcbe80   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z (catalog CEnginePrimitiveManagerSpriteTrails::`scalar_deleting_destructor'; names another function)
+00bcbe80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcd7a0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z (catalog CEnginePrimitiveManagerWeaponTrails::`scalar_deleting_destructor'; names another function)
+00bcd7a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bf3160   WARN STANDIN_LEAF ??1CEngineTreeFilerBase@@QAE@XZ (catalog CFileInstaller::CActiveFile::OnReadFinished; names another function)
+00bf3160   RELOCATION_MATCH PASS   OnReadFinished
+
+WINS: 4
+  00bca770 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bcbe80 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+  00bcd7a0 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+  00bf3160 RELOCATION_MATCH CEngineTreeFilerBase::??1CEngineTreeFilerBase@@QAE@XZ
+addr       parity           behav  name
+00bca8b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bca8b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSpriteTrail (engine/CEngineInternalPrimitiveSpriteTrail.h)
+00bca8b0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bcbea0   WARN RELOC_NAME: ??1CEngineTreeFilerBase@@QAE@XZ -> 00bf3160 labelled 'CFileInstaller::CActiveFile::OnReadFinished'
+00bcbea0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerSpriteTrails
+00bcd7c0   WARN RELOC_NAME: ??1CEngineTreeFilerBase@@QAE@XZ -> 00bf3160 labelled 'CFileInstaller::CActiveFile::OnReadFinished'
+00bcd7c0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerWeaponTrails
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00bca8b0 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bcbea0 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+  00bcd7c0 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z

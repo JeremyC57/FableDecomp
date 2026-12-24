@@ -1,0 +1,4 @@
+# leaf ??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@QAE@XZ
+EQ	EQ	009be1e0	c	pickany	35	35	n	n	??1CVertexShader@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CEngineDynamic3DResourceManager@@QAE@XZ

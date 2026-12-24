@@ -8,9 +8,9 @@
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #include "engine/CEngineResourceManager.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
-#define CVertexShader CVertexShader_PDB
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "engine/CVertexShader.h"
-#undef CVertexShader
 #define CShaderDataBank CShaderDataBank_PDB
 #include "engine/CShaderDataBank.h"
 #undef CShaderDataBank
@@ -75,46 +75,6 @@ class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
     bool Enable;
     CEnginePrimitiveManager(CArray<CEngineScene*>&); // 00BACDB0
     void AddEnableConsoleVariable(const CCharString&); // 00BACD80, retail hook
-};
-
-class CShaderBase {
-protected:
-    CShaderBase(); // FableWin PDB: 02C938E0
-    FABLE_FORCEINLINE virtual ~CShaderBase() { } // FableWin PDB: 02C8DBF0, empty body
-    virtual CCharString GetDebugName() const; // FableWin PDB: 02C8DC10
-};
-
-struct CVertexShaderDataTestFactory;
-struct CVertexShaderData {
-    virtual ~CVertexShaderData(); // FableWin PDB: 032F39A0
-    IDirect3DVertexDeclaration9* VertexDeclaration; // +04
-    IDirect3DVertexShader9* VertexShader; // +08
-    const _D3DVERTEXELEMENT9* FormatDecl; // +0C
-    unsigned long ReferenceCount; // +10
-    void ReleaseReference() { if (--ReferenceCount == 0) delete this; }
-private:
-    CVertexShaderData(IDirect3DVertexDeclaration9*, IDirect3DVertexShader9*,
-        const _D3DVERTEXELEMENT9*, const CCharString&, const CCharString&); // genuine private FableWin PDB ctor 032F3880
-    friend struct CVertexShaderDataTestFactory;
-};
-
-// CVertexShader.h is a flattened donor record; retail RTTI/vtable plus PDB
-// signatures prove the real CShaderBase -> CVertexShader virtual hierarchy.
-class CVertexShader : public CShaderBase { public:
-    CVertexShaderData* Data;
-    CVertexShader(); // retail helper 00A62FB0; FableWin PDB 032F34F0
-    CVertexShader(const CVertexShader& other) : CShaderBase(other), Data(other.Data) {
-        if (Data) ++Data->ReferenceCount;
-    }
-    CVertexShader& operator=(const CVertexShader& other) {
-        if (Data) Data->ReleaseReference();
-        Data = other.Data;
-        ++Data->ReferenceCount;
-        return *this;
-    }
-    FABLE_FORCEINLINE virtual ~CVertexShader() { if (Data) Data->ReleaseReference(); }
-    virtual CCharString GetDebugName() const; // PDB: 032F37E0
-    virtual unsigned long CountReferences(); // PDB: 009AD1C0
 };
 
 struct CShaderResourceTestFactory;

@@ -3547,8 +3547,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??0CMember_00bf2880Member@@QAE@XZ	00bf2880	00bc9d60
 ?RealiseRenderState@CRenderStateManager@@QAEXXZ	00a058c0	00bc9f50
 ??_7CEngineInternalPrimitiveSpriteTrail@@6B@	012a6a4c	00bca8b0
-??1CResourceOwner_00bf3160@@QAE@XZ	00bf3160	00bcbea0
-??_7CEngineDynamic3DResourceManager@@6B@	012a69dc	00bcbea0
 ??_7CEngineInternalPrimitiveWeaponTrail@@6B@	012a6b24	00bcd600
 ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveWeaponTrail@@QAEXM@Z	00b8fd40	00bcd660
 ?resize@?$CNativeVector12@M@@QAEXKABM@Z	00442770	00bcd660
@@ -3586,9 +3584,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??0CRetailVector_00befbc0@@QAE@ABU0@@Z	005bb346	00bef9c0
 ?InsertGrow@CEntryVector_00bef9c0@@QAEXPAUSEntry_00befbc0@@ABU2@ABUSScalarTag@@K_N@Z	00bef830	00bef9c0
 ?Push@CEntryTable_00befbc0@@QAEXABUSEntry_00befbc0@@@Z	00bef9c0	00befbc0
-?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z	00bf29e0	00bf29e0
-?CActiveFile_sub_bf29e0@@YGXPAX@Z	00bf29e0	00bf3140
-?ReleaseBuffer@@YGXPAX@Z	00bf29e0	00bf3160
 ?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXPAX@Z	00be0400	00bf63e0
 ?InvalidateEdge@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z	00bf67f0	00bf6cd0
 ?OnPostRelocation@CLandscapeBackgroundTreeNode@@QAEXXZ	00bf6b70	00bf6d10
@@ -38829,8 +38824,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760
 ?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	00b38590	00bc67b0
 ?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00	00bc99e0
-?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z	00bcbea0	00bcbe80
-?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z	00bcd7c0	00bcd7a0
 ?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z	00b38590	00b38870
 ?CEnginePrimitiveRendererSharedData_dtor@@YIXPAUCEnginePrimitiveRendererSharedData@@@Z	00b36ec0	00b37410
 ?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	0098d710	00bdb060
@@ -42724,7 +42717,6 @@ _ForwardCall_00472033	00472033	00472033
 @DeleteIfSet_00a0bb40@4	00a0bb40	00a0bb40
 ?dtor_00a47ef0@@YIXPAUTreeList@@@Z	00a47ef0	00a47ef0
 ?dtor_00a61d20@@YIXPAUTreeList@@@Z	00a61d20	00a61d20
-?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z	00bf3160	00bf3160
 ?ForwardToGlobalVirtual_00c16670@@YIXPAUT@@@Z	00c16670	00c16670
 ?ForwardToGlobalVirtual_00c16680@@YIXPAUT@@@Z	00c16680	00c16680
 ?ReleaseAndFreeBuffer_00c167c0@@YIXPAUCActiveFile@@@Z	00c167c0	00c167c0
@@ -42907,7 +42899,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?InitEmptyList_00bdae60@CRetailList_node0xc@@QAEXXZ	00bdae60	00bdae60
 ?InitEmptyList_00bdae80@CRetailList_node0xc@@QAEXXZ	00bdae80	00bdae80
 ?InitEmptyList_00bdaea0@CRetailList_node0xc@@QAEXXZ	00bdaea0	00bdaea0
-?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z	00bf3140	00bf3140
 ?CompareMembersGreaterEqual_00c1afc0@T@@QAEHXZ	00c1afc0	00c1afc0
 ?ReturnConstant_00c1e210@T@@QAEHH@Z	00c1e210	00c1e210
 ?ReturnTrue_00c26610@T@@QAE_NH@Z	00c26610	00c26610
@@ -47370,3 +47361,9 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCShaderLight@@UAEPAXI@Z	00b49300	00b49300
 ??_GCShaderDirectionalLight@@UAEPAXI@Z	00b499c0	00b499c0
 ??_GCShaderPointLight@@UAEPAXI@Z	00b499e0	00b499e0
+??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z	00bcbe80	00bcbe80
+??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ	00bcbea0	00bcbe80
+??1CEngineTreeFilerBase@@QAE@XZ	00bf3160	00bcbea0
+??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z	00bcd7a0	00bcd7a0
+??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ	00bcd7c0	00bcd7a0
+?Uninitialise@CEngineTreeFilerBase@@QAEXXZ	00bf3140	00bf3140

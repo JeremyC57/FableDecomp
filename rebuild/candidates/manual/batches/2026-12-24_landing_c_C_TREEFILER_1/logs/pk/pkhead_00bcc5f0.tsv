@@ -1,0 +1,12 @@
+# leaf ??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@MAE@XZ
+EQ	EQ	00987d10	t	pickany	31	31	n	y	??_GCShaderBase@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?ReleaseReference@CVertexShaderData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??4CVertexShader@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CEngineDynamic3DResourceManagerNativeView@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0CEngineVertexBufferPoolNativeView@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetVShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@W4EShaderBankNo@@@Z
+EQ	EQ	00bcd7a0	b,c	pickany	30	30	n	y	??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+??0CEngineDynamic3DResourceManagerNativeView@@QAE@XZ
+??0CEngineVertexBufferPoolNativeView@@QAE@XZ
+??1CShaderBase@@MAE@XZ
+??1CVertexShader@@UAE@XZ
+??4CVertexShader@@QAEAAV0@ABV0@@Z
+?Get@?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+?GetVShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@W4EShaderBankNo@@@Z
+?ReleaseReference@CVertexShaderData@@QAEXXZ

@@ -1,0 +1,13 @@
+HEAD	00b33b50 (pickany) v 0x00B33520 (strong): ??1CEnginePrimitiveRenderer@@UAE@XZ
+HEAD	00b33b50 (strong) v 0x00B33AE0 (strong): ?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z
+HEAD	00b38d10 (pickany) v 0x00B33520 (strong): ??1CEnginePrimitiveRenderer@@UAE@XZ
+HEAD	00b38d10 (strong) v 0x00B33AE0 (strong): ?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z
+HEAD	00bbe090 (pickany) v 0x0041C090 (strong): ?Release@CGraphicFrameData@@QAEXXZ
+HEAD	00bca6b0 (pickany) v 0x00BC9C30 (strong): ??0CEngineSubPrimitiveSpriteTrail@@QAE@PAVCEngineInternalPrimitiveSpriteTrail@@@Z
+HEAD	00bca950 (pickany) v 0x00BC9F50 (strong): ?DrawBuffersNonIndexed@CShaderRenderManager@@QAEXAAVCVertexBufferWin32@@KKW4EPrimitiveType@@@Z
+HEAD	00bca950 (pickany) v 0x00BC9B80 (strong): ?FindID@CEngineTreeFilerBase@@QAEKPAK@Z
+HEAD	00bca950 (pickany) v 0x00BC9B30 (strong): ?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z
+HEAD	00bca950 (pickany) v 0x00BCA510 (strong): ?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@
+HEAD	00bca950 (pickany) v 0x00B09B90 (strong): ?Interpolate@CRGBFloatColour@@QBE?AV1@ABV1@M@Z
+HEAD	00bcb800 (pickany) v 0x009D8AD0 (strong): ??0CScopedShadersEnable@@QAE@_N0@Z
+HEAD	00bcb800 (pickany) v 0x009D8B40 (strong): ??1CScopedShadersEnable@@QAE@XZ

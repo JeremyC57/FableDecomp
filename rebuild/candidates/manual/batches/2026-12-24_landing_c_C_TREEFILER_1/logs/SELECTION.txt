@@ -1,0 +1,5 @@
+SELECTION_CHANGE 00bcbe80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+SELECTION_CHANGE 00bcbea0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+SELECTION_CHANGE 00bcd7a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+SELECTION_CHANGE 00bcd7c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+SELECTION_CHANGE summary: 20 rows measured, 16 unchanged, 4 changed, 0 not measured

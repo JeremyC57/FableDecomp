@@ -1,0 +1,2 @@
+HOME_CHANGE 00bcbea0 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README))
+HOME_CHANGE 00bcd7c0 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README))

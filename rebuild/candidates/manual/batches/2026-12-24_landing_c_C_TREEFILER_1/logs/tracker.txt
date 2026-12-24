@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00bcbe80	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+MOVE	00bcbea0	split_unknown	->	agree_pdb	1	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+MOVE	00bcd7a0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+MOVE	00bcd7c0	split_unknown	->	agree_pdb	1	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+MOVE	00bf29e0	split_fixable	->	agree_pdb	1	?DeleteTree@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@@Z
+MOVE	00bf3140	generated_linkonly	->	agree_pdb	1	?Uninitialise@CEngineTreeFilerBase@@QAEXXZ
+MOVE	00bf3160	split_unknown	->	agree_pdb	1	??1CEngineTreeFilerBase@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

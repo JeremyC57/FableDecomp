@@ -1,0 +1,7 @@
+??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+??1CEngineTreeFilerBase@@QAE@XZ
+??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+?DeleteTree@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@@Z
+?Uninitialise@CEngineTreeFilerBase@@QAEXXZ

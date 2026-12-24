@@ -48,6 +48,15 @@ public:
  // ?Initialise@CEngineTreeFilerBase@@QAEXJ@Z, public, retail 0x00BF3180 (out of line; sets KeySize and the root). Declaration only.
  void Initialise(long key_size);                                        // 0x00BF3180
 #endif
+#ifdef FABLE_RETAIL_CENGINETREEFILER_UNINITIALISE
+ // Opt-in (row 0x00BF3160 and its callers): both PDBs ??1CEngineTreeFilerBase@@QAE@XZ (0x00BF3160) and ?Uninitialise@CEngineTreeFilerBase@@QAEXXZ
+ // (0x00BF3140), public, user-written, out of line with the same body: DeleteTree(BaseNode), BaseNode = 0. Declarations only.
+ ~CEngineTreeFilerBase();                                               // 0x00BF3160
+ void Uninitialise();                                                   // 0x00BF3140
+private:
+ void DeleteTree(CNodeHeader* node);                                    // 0x00BF29E0, both PDBs AAEXPAUCNodeHeader@1@@Z
+public:
+#endif
  FABLE_FORCEINLINE unsigned long FindID(unsigned long* key)
  {
   CNodeHeader* node = FindNode(BaseNode, key);

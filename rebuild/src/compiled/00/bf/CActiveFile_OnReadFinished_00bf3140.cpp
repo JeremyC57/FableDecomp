@@ -1,19 +1,18 @@
-// Leaf: ?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z
-// Name: ReleaseAndFreeBuffer_00bf3140 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReleaseAndFreeBuffer) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-// CActiveFile::OnReadFinished @ 00bf3140
-struct CActiveFile {
-    void* pReader; // +0
-};
+// CEngineTreeFilerBase::Uninitialise() -- free the tree
+// Leaf: ?Uninitialise@CEngineTreeFilerBase@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BF3140, 23 bytes, thiscall. Callee: DeleteTree 0x00BF29E0.
+// Name: Ego_r.pdb and FableWin.pdb. Nothing in Fable.exe calls this function, so the name rests on its body and its place: the body frees BaseNode through
+//   DeleteTree and clears it, and it stands before the destructor 0x00BF3160 (same body) and Initialise 0x00BF3180, the order that Ego_r.pdb has:
+//   Uninitialise, ~CEngineTreeFilerBase, Initialise.
+#define FABLE_RETAIL_CENGINETREEFILER_INLINES
+#define FABLE_RETAIL_CENGINETREEFILER_NODEHEADER_STRUCT
+#define FABLE_RETAIL_CENGINETREEFILER_UNINITIALISE
+#include "engine/CEngineTreeFiler.h"
 
-extern void __stdcall CActiveFile_sub_bf29e0(void* p);
-
-void __fastcall ReleaseAndFreeBuffer_00bf3140(CActiveFile* self)
+void CEngineTreeFilerBase::Uninitialise()
 {
-    void* p = self->pReader;
-    if (p) {
-        CActiveFile_sub_bf29e0(p);
-        self->pReader = 0;
-    }
+ if (BaseNode) {
+  DeleteTree(BaseNode);
+  BaseNode = 0;
+ }
 }

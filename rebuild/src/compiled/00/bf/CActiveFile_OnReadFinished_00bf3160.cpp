@@ -1,23 +1,19 @@
-// Leaf: ?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z
-// Name: ReleaseAndFreeBuffer_00bf3160 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReleaseAndFreeBuffer) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?OnReadFinished@@YIXPAUCActiveFile@@@Z was a shared catalog label, also
-//   defined at 0x00478A02, 0x004DD118, 0x005BB5AE, 0x005F8908, 0x0062E820, 0x0065F1C8 and 11 more. Callers resolve through the alias table: they keep their spelling (??1CResourceOwner_00bf3160@@QAE@XZ), which only this address
-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
-// CActiveFile::OnReadFinished @ 00bf3160
-struct CActiveFile {
-    void* buffer;
-};
+// CEngineTreeFilerBase::~CEngineTreeFilerBase() -- free the tree
+// Leaf: ??1CEngineTreeFilerBase@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BF3160, 23 bytes, thiscall. Callee: DeleteTree 0x00BF29E0.
+// Name: Ego_r.pdb and FableWin.pdb; both flag the destructor as user-written.
+// Proof: 0x00BCBEA0, the destructor of CEnginePrimitiveManagerSpriteTrails (slot 0 of the class table 0x012A6A10 calls it), calls it on this + 0x24, where Ego_r.pdb has
+//   CEngineVertexBufferPool (+0x14) with ResourceMappingTree (+0x10), a CEngineTreeFiler<CListHeader> on this base. 0x00BC9D70 only jumps here and stands beside
+//   0x00BC9D60, which only calls the base's constructor 0x00BF2880: destructor and constructor of CEngineTreeFiler<CListHeader>, neighbours in FableWin.pdb too.
+#define FABLE_RETAIL_CENGINETREEFILER_INLINES
+#define FABLE_RETAIL_CENGINETREEFILER_NODEHEADER_STRUCT
+#define FABLE_RETAIL_CENGINETREEFILER_UNINITIALISE
+#include "engine/CEngineTreeFiler.h"
 
-// callee at 0xbf29e0: takes pointer arg on stack, cleans up itself (no add esp,4 in caller)
-void __stdcall ReleaseBuffer(void* p);
-
-void __fastcall ReleaseAndFreeBuffer_00bf3160(CActiveFile* self)
+CEngineTreeFilerBase::~CEngineTreeFilerBase()
 {
-    if (self->buffer)
-    {
-        ReleaseBuffer(self->buffer);
-        self->buffer = 0;
-    }
+ if (BaseNode) {
+  DeleteTree(BaseNode);
+  BaseNode = 0;
+ }
 }

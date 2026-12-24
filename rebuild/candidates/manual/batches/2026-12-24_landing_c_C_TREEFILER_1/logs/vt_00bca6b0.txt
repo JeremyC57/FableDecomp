@@ -1,0 +1,5 @@
+00bca6b0.obj ??_7CEngineSubPrimitiveBase@@6B@ retail 012a3e7c slots 1 OK notes 0
+  0 OK 00b9c110 ??_ECEngineSubPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00bca6b0.obj ??_7CEngineSubPrimitiveSpriteTrail@@6B@ retail 012a69d4 slots 1 OK notes 0
+  0 OK 00bca060 ??_ECEngineSubPrimitiveSpriteTrail@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
