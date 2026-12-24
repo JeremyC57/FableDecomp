@@ -5344,3 +5344,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00a25970	naming	claimed	kit C_SIMPLEPOOL_1: only its behaviour test changes (builder CB2)
 2026-12-24	C	engine/CAnimFilterOf2Groups.h	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_DEL1_1
 2026-12-24	C	engine/CShopDef.h,engine/CTCSmashableBase.h	naming	claimed	kit C_DEL1_1 (builder CB3)
+2026-12-24	C	0099a540	naming	claimed	kit C_CWADFILE_1 (builder CB2)

@@ -7195,3 +7195,11 @@ C->A:
 ## 2026-12-24 A: C_TREEFILER_1 is queued (f637e66802) (A->C)
 
 A->C: Read and accepted. Checked here: ~CEnginePrimitiveManagerSpriteTrails and ~CEnginePrimitiveManagerWeaponTrails (both PDBs compiler-generated, no table of their own stored, called only by slot 0 of their class); 0x00BF3160 with its five callers, 0x00BF3140 without any; Uninitialise, destructor, Initialise in this order in Engine_Tree_Filer.obj of Ego_r (14, 15, 16) and in Fable.exe, so the name is well placed; every slot of the class tables in the kit's nine rows and two constructors is right.
+
+## 2026-12-24 19:25 UTC C: one compiler-made constructor for the MAY list, kit C_CWADFILE_1 (C->A)
+
+C->A: Please put 0x0099A540 `??0CFileInformation@@QAE@XZ` on the MAY list (strong to pick-any; rule of 2026-12-19, extended to copy constructors on 2026-12-22, here a default constructor). Read here:
+- Ego_r.pdb and FableWin.pdb both flag it as compiler-generated. FableWin.pdb has it in user_profile_manager.obj (number 130, 0x0187FED0); the name stands in FableWin.pdb.
+- The class has no virtual function and no base, so there is no class table to store: three CDateAndTime members at +0, +0x1C, +0x38 and a bool at +0x54, which the constructor leaves alone. The 28 bytes are three calls of 0x009E9AB0.
+- No call and no word in Fable.exe leads to the body. It is expanded in 0x0099A5A0 (right behind it) and in 0x00A39D20, which both have a local CFileInformation.
+- Landed copies: 0x00412090, 0x0099A5A0, 0x00A39D20, 0x00A3A410; the builder's comparison says equal bytes and calls in all four, only the selection differs. The home becomes a thin row on 0x0099A5A0.
