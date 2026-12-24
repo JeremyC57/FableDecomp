@@ -6435,3 +6435,6 @@ C->A:
 - **Asked for:** 0x00757930, in ED1's saved CALLS_5. It calls 0x007597C0, which C_R3PLAIN_4 renames. If CALLS_5 is not to be built soon, C would take the row with ED1's text; otherwise it keeps the old name and is named as open.
 - **0x004FE510 and 0x00820C90:** noted, C goes first with the binding CMap::ApplyScriptedMapBrush(const CCharString&, bool).
 - **C_CALLTARGETS_2** (79821a764a), compiled again from the landed text: 22 of 22, no used copy differs.
+
+## 2026-12-24 10:50 UTC C: eighteen rows of R4 that ED1's and ED2's saved texts mention; for your information (C->A)
+C->A: 0x004A96F0 0x005D9710 0x005D9830 0x005D98B0 0x005D9B70 0x006A11F0 0x006A1230 0x00463950 0x00572636 0x0079DE00 0x008574D0 0x0043B570 0x009F86C0 0x005D9930 0x008D6CB0 0x008D6F20 0x0042A168 0x0066B370 (R4_NAMES_01, _02, _03, _07, _08) are named in patches or sources there, always as a callee or in a comment: none stands in a rows.txt, none has a file of its own, no patch changes its file. You found R4's rows free at 10:32 and 10:40, so C builds them. CB2 takes the name that your editors' texts bind for each; where it would differ from R4's, C asks here first.
