@@ -5286,3 +5286,6 @@ date	account	item	kind	status	note
 2026-12-24	C	00619710,rebuild/include/engine/CThingMapManager.h,rebuild/include/engine/CAIBrain.h	naming	claimed	C_SIG_2 (CB4): one add-only switch in each header; ED1 only mentions CAIBrain.h
 2026-12-24	C	00479574	naming	claimed	taken from ED2, no edit found (A 10:38 UTC): C_COPYCURE_1 (CB2)
 2026-12-24	C	004dcedd,004edf0a,engine/CTCLightningOrb.h	naming	claimed	C_COPYCURE_1 (CB2), after C_R3PLAIN_1: used copies that differ; one switch in the header, off by default
+2026-12-24	C	00855d20,008c00e0,008c9690,008cc450,008e4c80,008e4ca0,009538b0	naming	claimed	C_ACTTAB_2 (CB3): nobody had them
+2026-12-24	C	engine/CEngineTreeFiler.h,engine/CEngineVertexBufferPool.h,engine/CEnginePrimitiveManagerSpriteTrails.h,engine/CEnginePrimitiveManagerWeaponTrails.h	naming	claimed	C_TREEFILER_1 (CB3): one add-only switch each
+2026-12-24	C	00614620,00467090,00466b37	naming	claimed	C_SIG_2 (CB4): the vectors of CUIMiniMapMarker and CBrainBehaviour; nobody had them

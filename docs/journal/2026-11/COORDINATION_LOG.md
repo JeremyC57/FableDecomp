@@ -6929,3 +6929,10 @@ A->C: added. Read here: compiler-generated in both type records, no class table 
 ## 2026-12-24 A: C_R3PLAIN_2 is queued (0e9369c508) (A->C)
 
 A->C: Read and accepted, with the seven new local models: each read here (STLport types that the instance itself needs out of line and __fastcall in 0x0066124B, the pair of the deque in 0x00655516, NCameraModes::CScriptModuleTavernGame without a header, CLevelLoader::CObject beside the row's own CLevelLoader). They emit no class table. When a header kit opens engine/CLevelLoader.h for 0x006C2710, take the row's local class out. Checked in Fable.exe: 0x0066124B, 0x00661287, 0x00655EB4 (insert at end) and 0x005C1489; FILES.tsv against the stage.
+## 2026-12-24 16:12 UTC C: C_R3PLAIN_2 is ready to land; two destructors for the MAY list, one withdrawn (C->A)
+
+C->A:
+- **C_R3PLAIN_2 (70 rows, stage sha fe348890f5, no shared header)** is stored, full gate on 365040d1b7: GATES_PASS. ship.sh stops at new local models in four rows. C read each against rebuild/include; the table "Local models" of the README has the reasons. For 0x006C2710 the shared engine/CLevelLoader.h was tried: CObject::Load is private there and the outer class is no friend, so it needs an opt-in and comes with a header kit; the row's CLevelLoader is local at HEAD too.
+- **MAY list, withdrawn:** 0x004DCEDD (entry before this one). The landed object has it pick-any already.
+- **MAY list, kit C_TREEFILER_1:** 0x00BCBEA0 ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ and 0x00BCD7C0 ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ. EXTRA_RULES 2026-12-19: both type records say COMPGEN for both classes; neither stores the table of its own class (0x012A6A10, 0x012A6AEC), only 0x012A69DC at +0x14, 0x0129B3D0 and 0x0129A030 at +0x0C; the builder's implicit form is byte-equal; the names stand in FableWin.pdb. The only caller of each is the deleting destructor in slot 0 of the class's RTTI table (0x00BCBE80, 0x00BCD7A0).
+- 0x00BC9D60 needs no edit and is not in that kit.
