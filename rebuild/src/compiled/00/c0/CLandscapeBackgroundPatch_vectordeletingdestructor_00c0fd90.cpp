@@ -1,15 +1,8 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c0fd90@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c0fd90 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B24D0 (slot 4); the table's landed class name CEventList is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c0f050(); void* ScalarDeletingDestructor_00c0fd90(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c0fd90(unsigned flags) {
-    this->Dtor_00c0f050();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRKeyedList<CDeferredTrigger, unsigned long, &CDeferredTrigger::GetKey>::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C0F050 and frees the object when bit 0 of the flags is set
+// Leaf: ??_G?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0FD90, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B24D0, the only slot in which it differs from the table 0x012B23A0.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?ScalarDeletingDestructor_00c0fd90@T@@QAEPAXI@Z.
+// Option S thin row: the unit of 0x00C0FEE0 emits this function.
+#include "../src/compiled/00/c0/CVtable012b23a0_CVtable012b23a0_00c0fee0.cpp"

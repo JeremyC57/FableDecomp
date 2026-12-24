@@ -1,0 +1,21 @@
+# leaf ??0CDriverList@@QAE@J@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSample@CDriver@@QBEABQAUCSample@@XZ
+EQ	EQ	00c0ef80	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@UCDriver@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c0f040	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+EQ	EQ	00c0f180	c	pickany	18	18	n	n	??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0f270	b,c	pickany	30	30	n	n	??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z
+EQ	EQ	00c0f580	a2,b,c	pickany	73	73	n	y	??1CDriverList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1407
+EQ	EQ	012111a8	a2	static	10	-	n	y	__ehhandler$??1CDriverList@@UAE@XZ
+EQ	EQ	00c0fb80	b,c	pickany	30	30	n	y	??_GCDriverList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0fd50	b,c	pickany	30	30	n	n	??_G?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1453
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CDriverList@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCDriverList@?A0xa435bfe1@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1480
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1506
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCDriverList@?A0xa435bfe1@@YAXXZ

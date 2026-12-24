@@ -1,53 +1,45 @@
-// Behaviour test for 0x00c0f370 PKCTRList<T>::GetCount: the list forwards to its container implementation (+4) and passes the result
-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
-#include <stdio.h>
-
-struct Item { int id; };
-
-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
-public:
-    int last; long arg; void* ret; long count;
-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
-    virtual int IsArray() { last = 0; return 0; }
-    virtual int IsTree() { last = 1; return 1; }
-    virtual void MorphToArray(void*) { last = 2; }
-    virtual void MorphToTree(void*) { last = 3; }
-    virtual void Reserve(long n) { last = 4; arg = n; }
-    virtual void Add(void*, void*) { last = 5; }
-    virtual void Remove(void*, void*) { last = 6; }
-    virtual void* Find(void*, const void*) { last = 7; return 0; }
-    virtual void* FindByKey(void*, const void*) { last = 8; return 0; }
-    virtual void* GetItemByIndex(long i) { last = 9; arg = i; return ret; }
-    virtual long GetCount() { last = 10; return count; }
-    virtual void* GetFirst() { last = 11; return ret; }
-    virtual void* GetLast() { last = 12; return ret; }
-    virtual void ForEach(void*) { last = 13; }
-    virtual ~PKCContainer_00c17b70() { }
+// Behaviour test for 0x00C0F370: PKCTRList<CDeferredTrigger>::GetCount makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <new>
+#include "../src/compiled/00/c0/PKCTRListCUnprovenListItem012b22c8_GetCount_00c0f370.cpp"
+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
+struct CDeferredTrigger { long w[3]; };
+template <class T> void PKCTRList<T>::MorphToArray() { }
+template <class T> void PKCTRList<T>::MorphToTree() { }
+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
+struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
+    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
+    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
+    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
+    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
+    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
+    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
 };
-
-template <class T> class PKCTRList {
-public:
-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
-    virtual ~PKCTRList() { }
-    virtual long GetCount();
-protected:
-    PKCContainer_00c17b70* m_pImpl;
-};
-
-template <class T> long PKCTRList<T>::GetCount()
+typedef PKCTRList<CDeferredTrigger> TList;
+struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
+static int Check()
 {
-    return m_pImpl->GetCount();
+    static CRecorder box; static CDeferredTrigger item, other; box.give = &other; static SList front(&box); TList* list = &front;
+    long answer = list->TList::GetCount();
+    if (box.slot != 10 || answer != 31) return 1;
+    return 0;
 }
-
 int main()
 {
-    int ok = 1;
-    Item item; item.id = 1;
-    PKCContainer_00c17b70 c;
-    PKCTRList<Item> list(&c);
-    c.count = 5; if (list.GetCount() != 5 || c.last != 10) ok = 0;
-    c.count = 0; if (list.GetCount() != 0) ok = 0;
-    if (!ok) { printf("00c0f370_TEST FAIL\n"); return 1; }
-    printf("00c0f370_TEST PASS\n");
+    int step = Check();
+    if (step) { std::printf("00c0f370 FAIL step %d\n", step); return 1; }
+    std::printf("00c0f370_TEST PASS\n");
     return 0;
 }

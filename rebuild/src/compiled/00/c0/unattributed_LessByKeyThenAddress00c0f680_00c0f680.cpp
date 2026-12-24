@@ -1,18 +1,19 @@
-// Leaf: ?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z
-// Retail 0x00C0F680. Slot 1 at 012b2350 and 012b2488 compares unsigned keys and breaks ties by address. CScriptHost.h places the driver list at +0x50. CCustomDriver.h puts its sample pointer at driver +4. The list looks up drivers by sample.
-struct SKeyed {
-    unsigned char _pad[0x4];
-    unsigned long m_key;                   // +0x4
-};
+// PKCTRMultiKeyedList<CDriver, CSample*, &CDriver::GetSample>::IsLess -- the order of two drivers: by sample, then by their own addresses
+// Leaf: ?IsLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F680, 29 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B2350 (CDriverList) and 0x012B2488, the keyed list below it. Class: libpk/PKCTRKeyedList.h; item, key and list: libpk/CStreamSoundBank.h.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z.
+#define FABLE_RETAIL_BANK_LISTS
+#include "libpk/CStreamSoundBank.h"
 
-class CDriverSampleComparator {
-public:
-    static bool __stdcall LessBySampleThenAddress(const SKeyed* a, const SKeyed* b);
-};
-
-bool __stdcall CDriverSampleComparator::LessBySampleThenAddress(const SKeyed* a, const SKeyed* b)
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
 {
-    if (a->m_key != b->m_key)
-        return a->m_key < b->m_key;
-    return a < b;
+    const T* x = static_cast<const T*>(a);
+    const T* y = static_cast<const T*>(b);
+    if ((x->*Getter)() == (y->*Getter)())
+        return x < y;
+    return (x->*Getter)() < (y->*Getter)();
 }
+
+template int PKCTRMultiKeyedList<CDriver, CSample*, &CDriver::GetSample>::IsLess(const void* a, const void* b) const;

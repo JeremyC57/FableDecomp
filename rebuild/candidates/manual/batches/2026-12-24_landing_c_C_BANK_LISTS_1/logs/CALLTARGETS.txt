@@ -1,0 +1,5 @@
+stand-in 00c0ece0 -> 00c0eb40 ?Stop1@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?DeleteAllGroups@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0eaf0 ?Stop2@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?DeleteAllScripts@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0ec60 ?Stop3@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?ClearAll@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0ea10 ?Stop4@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?ClearEvents@CScriptHost@@QAEXXZ
+CALLTARGETS C_BANK_LISTS_1: 121 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 31 funclet rows left out

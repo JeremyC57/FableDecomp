@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L516 in HEAD, $L516 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1?$PKCTRItemAdapter@UCQueuedEvent@@@@UAE@XZ -> ??1?$PKCTRItemAdapter@UCDeferredTrigger@@@@UAE@XZ
+LEAFEQ_EH map line used: ??_7?$PKCTRItemAdapter@UCQueuedEvent@@@@6B@ -> ??_7?$PKCTRItemAdapter@UCDeferredTrigger@@@@6B@
+LEAFEQ_EH map line used: ?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z -> ?ForEach@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAX@Z
+LEAFEQ_EH map line used: __ehhandler$?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z -> __ehhandler$?ForEach@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAX@Z
+LEAFEQ_EH other functions in the objects, not compared: 6 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 76 bytes, 2 tied and 0 named sections, 54 bytes, 10 relocations, 4 map lines used)

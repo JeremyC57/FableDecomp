@@ -1,0 +1,32 @@
+012110db.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BINDING_BY_KIT 012b2560: HEAD binds no such name; HEAD's names of this address: ??_7CContainerA_00c0ece0@@6B@, ??_7CContainerA_00c0edf0@@6B@, ??_7CVtable_012b2560@@6B@
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+012110db.obj ??_7CCombatAbilityStrafeDef_00c0ece0@@6B@ retail 012b25a8 slots 1 BAD notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  0 BAD 00c0e970 ?v00@CDefBase_00c0ece0@@UAEXXZ want ?Post@CScriptHost@@UAEXXZ
+  RETAIL_LONGER next dword 00c0e980 is a manifest function start
+012110db.obj ??_7CDefBase_00c0ece0@@6B@ retail 012b221c slots 1 BAD notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  0 BAD 00bfea08 ?v00@CDefBase_00c0ece0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012110db.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BINDING_BY_KIT 012b23a0: HEAD binds no such name; HEAD's names of this address: ??_7CContainerC_00c0ece0@@6B@, ??_7CContainerC_00c0edf0@@6B@, ??_7CVtable_012b23a0@@6B@
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+012110db.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BINDING_BY_KIT 012b23f0: HEAD binds no such name; HEAD's names of this address: ??_7CContainerD_00c0ece0@@6B@, ??_7CContainerD_00c0edf0@@6B@, ??_7CVtable_012b23f0@@6B@
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+012110db.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BINDING_BY_KIT 012b2350: HEAD binds no such name; HEAD's names of this address: ??_7CContainerB_00c0ece0@@6B@, ??_7CContainerB_00c0edf0@@6B@, ??_7CVtable_012b2350@@6B@
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+012110db.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

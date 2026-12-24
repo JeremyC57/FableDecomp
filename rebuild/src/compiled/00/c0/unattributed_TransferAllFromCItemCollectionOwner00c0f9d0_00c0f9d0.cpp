@@ -1,18 +1,19 @@
-// Leaf: ?TransferAllFrom@CGroupRegistry@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z
-// Retail 0x00C0F9D0. Slot 16 at 012b23f0 reserves the combined count and moves each item through list slots 11, 8 and 9. Slots 10 to 15 match 012b2308. CScriptHost 00c0edf0 installs this registry at +0x74. FindGroup 00c0e950 queries by number and CreateGroup 00c0e8e0 creates a CDriverGroup through 00c1e6d0.
-#include "libpk/PKCTRList.h"
-struct CDriverGroup;
+// PKCTRKeyedList<CDriverGroup, unsigned long, &CDriverGroup::GetNumber>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F9D0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B23F0 (CDriverGroupList) and 0x012B2518, the keyed list below it. Class: libpk/PKCTRKeyedList.h; item, key and list: libpk/CStreamSoundBank.h.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?TransferAllFrom@CGroupRegistry@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z.
+#define FABLE_RETAIL_BANK_LISTS
+#include "libpk/CStreamSoundBank.h"
 
-class CGroupRegistry : public PKCTRList<CDriverGroup> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CDriverGroup>* source);
-};
-
-void CGroupRegistry::TransferAllFrom(PKCTRList<CDriverGroup>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CDriverGroup* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CDriverGroup, unsigned long, &CDriverGroup::GetNumber>::TransferAllFrom(PKCTRList<CDriverGroup>* source);

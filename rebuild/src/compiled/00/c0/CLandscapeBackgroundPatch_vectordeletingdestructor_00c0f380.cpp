@@ -1,9 +1,11 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c0ef90(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c0ef90();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRList<CDeferredTrigger>::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C0EF90 and frees the object when bit 0 of the flags is set
+// Leaf: ??_G?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F380, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B22C8. Class: libpk/PKCTRList.h; the item is what the bank's member 0x00C0E9E0 adds to the list.
+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the self was ?VecDel@T@@QAEPAXI@Z.
+#define FABLE_RETAIL_PKCTRLIST_DTOR
+#include "libpk/PKCTRList.h"
+
+struct CDeferredTrigger;
+
+template class PKCTRList<CDeferredTrigger>;

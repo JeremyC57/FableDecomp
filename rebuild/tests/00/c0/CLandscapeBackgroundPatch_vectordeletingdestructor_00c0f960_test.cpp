@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C0F960 (PKCTRItemAdapter<CQueuedEvent>, the adapter of PKCTRList<CQueuedEvent>::ForEach): one destructor run and one free
+// Behaviour test for 0x00C0F960 (PKCTRItemAdapter<CDeferredTrigger>, the adapter of PKCTRList<CDeferredTrigger>::ForEach): one destructor run and one free
 #include <cstdio>
 #include <cstdlib>
 #include <new>

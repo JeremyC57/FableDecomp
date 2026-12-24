@@ -1,0 +1,6 @@
+012111a0.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+??_7CVtable_012b2350@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

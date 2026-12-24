@@ -1,0 +1,12 @@
+selection	2	2	same
+size	79	79	same
+value	0	0	same
+bytes	ed3e8ed9f1638b77e381c10c20e3d81d5d7a2cfb	ed3e8ed9f1638b77e381c10c20e3d81d5d7a2cfb	same
+relocs	6	6	same
+  reloc	+3	type 6	__ehhandler$??0CDriverGroupList@@QAE@PAUPKCTRAllocator@@@Z
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+32	type 6	??_7CDriverGroupList@@6B@
+  reloc	+37	type 20	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+  reloc	+45	type 6	__except_list
+IDENTICAL

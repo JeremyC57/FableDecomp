@@ -24,3 +24,22 @@ public:
 };
 
 #endif
+
+#if defined(FABLE_RETAIL_PKCTRMULTIKEYEDLIST) && !defined(FABLE_LIBPK_PKCTRMULTIKEYEDLIST)     // a guard of its own: another header may have included this one without the opt-in
+#define FABLE_LIBPK_PKCTRMULTIKEYEDLIST
+// PKCTRMultiKeyedList<T, V, Getter> -- the keyed list that takes several items with one key: two items are the same only when they are one object (IsEqual compares the addresses) and
+// items with one key are ordered by address (IsLess); the other four functions are those of PKCTRKeyedList. Descriptive, like PKCTRKeyedList: libpk has no PDB or RTTI. Read in retail for
+// the drivers of a sound bank, keyed by their sample: tables 0x012B2488 (this class) and 0x012B2350 (CDriverList), comparators 0x00C0F660, 0x00C0F680, 0x00C0F6A0 and 0x00C0F6C0.
+template <class T, class V, const V& (T::*Getter)() const>
+class PKCTRMultiKeyedList : public PKCTRList<T> {
+public:
+    explicit PKCTRMultiKeyedList(PKCContainer_00c17b70* impl) : PKCTRList<T>(impl) { }
+    virtual ~PKCTRMultiKeyedList() { }
+    virtual int IsEqual(const void* a, const void* b) const;            // slot 0
+    virtual int IsLess(const void* a, const void* b) const;             // slot 1
+    virtual int IsKeyEqual(const void* key, const void* item) const;    // slot 2
+    virtual int IsKeyLess(const void* key, const void* item) const;     // slot 3
+    virtual void TransferAllFrom(PKCTRList<T>* source);                 // slot 16
+    virtual T* FindByKey(const V& key);                                 // slot 17: the first item found with the key
+};
+#endif

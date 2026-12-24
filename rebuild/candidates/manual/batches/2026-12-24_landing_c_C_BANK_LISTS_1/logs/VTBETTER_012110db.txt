@@ -1,0 +1,14 @@
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110db tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0

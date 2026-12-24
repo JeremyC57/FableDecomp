@@ -1,0 +1,38 @@
+00c0f040.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0ef90.obj
+00c0f050.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0ef90.obj
+00c0f060.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0ef90.obj
+00c0f4d0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0ef90.obj
+00c0fba0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0fb80.obj
+00c0fdd0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0fb80.obj
+00c0ff80.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0fb80.obj
+01211091.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+01211099.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110a4.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110af.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110ba.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110c5.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110d0.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110db.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110e3.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110eb.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110f3.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+01211105.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121110d.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211118.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211123.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121112b.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211136.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121113e.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211149.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211151.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121115c.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211164.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+012111a0.obj : error LNK2005: "public: __thiscall CVtable_012b2350::~CVtable_012b2350(void)" (??1CVtable_012b2350@@QAE@XZ) already defined in 00c0f580.obj
+012111e0.obj : error LNK2005: "public: __thiscall CVtable_012b23a0::~CVtable_012b23a0(void)" (??1CVtable_012b23a0@@QAE@XZ) already defined in 00c0f780.obj
+01211200.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CQueuedEvent>::ForEach(void *)" (?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z) already defined in 00c0f8e0.obj
+01211220.obj : error LNK2005: "public: __thiscall CVtable_012b23f0::~CVtable_012b23f0(void)" (??1CVtable_012b23f0@@QAE@XZ) already defined in 00c0f980.obj
+01211260.obj : error LNK2005: "public: __thiscall CVtable_012b2560::CVtable_012b2560(void *)" (??0CVtable_012b2560@@QAE@PAX@Z) already defined in 00c0fdf0.obj
+01211280.obj : error LNK2005: "public: __thiscall CVtable_012b2560::~CVtable_012b2560(void)" (??1CVtable_012b2560@@QAE@XZ) already defined in 00c0fe40.obj
+012112a0.obj : error LNK2005: "public: __thiscall CVtable_012b2350::CVtable_012b2350(void *)" (??0CVtable_012b2350@@QAE@PAX@Z) already defined in 00c0fe90.obj
+012112c0.obj : error LNK2005: "public: __thiscall CVtable_012b23a0::CVtable_012b23a0(void *)" (??0CVtable_012b23a0@@QAE@PAX@Z) already defined in 00c0fee0.obj
+012112e0.obj : error LNK2005: "public: __thiscall CVtable_012b23f0::CVtable_012b23f0(void *)" (??0CVtable_012b23f0@@QAE@PAX@Z) already defined in 00c0ff30.obj

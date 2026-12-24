@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c0f2d0   MATCH            PASS   Find
+00c0fdd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c0f2d0 MATCH PKCTRList<CDeferredTrigger>::?Find@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@PBU2@@Z
+  00c0fdd0 RELOCATION_MATCH PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>::??_G?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+addr       parity           behav  name
+00c0fb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0ff80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c0fb80 RELOCATION_MATCH CDriverList::??_GCDriverList@@UAEPAXI@Z
+  00c0ff80 RELOCATION_MATCH CBufferedSampleList::??_GCBufferedSampleList@@UAEPAXI@Z
+addr       parity           behav  name
+00c0fba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00c0fba0 RELOCATION_MATCH CDeferredTriggerList::??_GCDeferredTriggerList@@UAEPAXI@Z

@@ -5,6 +5,7 @@
 // Retail bytes:  ... mov eax,[esp+1Ch] ; xor edi,edi ; lea ecx,[esi+0Ch] ; mov [esp+14h],edi ; mov dword ptr [esi],12B25A8h ; mov [esi+4],edi ; mov [esi+8],eax ; call 0x00C0A6D0 ; mov [esi+2Ch],edi ; mov [esi+30h],edi ; mov [esi+34h],edi ; lea eax,[esi+38h] ; lea ecx,[eax+8] ; mov [esp+1Ch],eax ; mov [eax+4],ecx ; push 1 ; mov byte ptr [esp+18h],3 ; mov dword ptr [eax],12B2560h ; call CSmallNode::CSmallNode ; lea eax,[esi+50h] ; lea ecx,[eax+8] ; mov [esi+48h],edi ; mov dword ptr [esi+4Ch],1 ; ... (12B2350h, 5) ... (12B23A0h, 7) ... mov dword ptr [esi+70h],-1 ; ... push edi ; mov byte ptr [esp+18h],9 ; mov dword ptr [eax],12B23F0h ; call CNode::CNode ; mov eax,[esi+8] ; mov edx,[eax+4] ; lea ecx,[eax+4] ; push esi ; mov byte ptr [esp+18h],0Ah ; call [edx+24h] ; ... mov eax,esi ; ... ret 4
 // The classes are named by address.
 // The three small list members are built on libpk/PKCTRMorphable.h (constructor 0x00C185B0) since kit NE3_MORPHABLE_1, 2026-12-23; a local model stood here under the name CSmallNode_00c0edf0.
+#define FABLE_RETAIL_BANK_LISTS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #include "libpk/PKCTRMorphable.h"
 
@@ -34,40 +35,26 @@ struct CBuffer_00c0edf0 {                  // three words
     ~CBuffer_00c0edf0();                   // 0x00C0EF40
 };
 
-struct CNode_00c0edf0 {                    // 0x28-byte node
-    unsigned char _body[0x28];
-    CNode_00c0edf0(long mode);             // 0x00C194F0
-    ~CNode_00c0edf0();                     // 0x00C19250
-};
-
 #include "libpk/CItemList.h"      // CItemDispatcher, the member at +0xc (kit NE3_ITEM_LISTS_1, 2026-12-23; was CNavButton_00c0edf0)
-struct CRootA_00c0edf0 { virtual void v00(); PKCTRMorphable* m_pNode; CRootA_00c0edf0(PKCTRMorphable* node) : m_pNode(node) { } ~CRootA_00c0edf0(); };   // 0x00C0F4D0
-struct CRootB_00c0edf0 { virtual void v00(); PKCTRMorphable* m_pNode; CRootB_00c0edf0(PKCTRMorphable* node) : m_pNode(node) { } ~CRootB_00c0edf0(); };   // 0x00C0F040
-struct CRootC_00c0edf0 { virtual void v00(); PKCTRMorphable* m_pNode; CRootC_00c0edf0(PKCTRMorphable* node) : m_pNode(node) { } ~CRootC_00c0edf0(); };   // 0x00C0F050
-struct CRootD_00c0edf0 { virtual void v00(); CNode_00c0edf0* m_pNode; CRootD_00c0edf0(CNode_00c0edf0* node) : m_pNode(node) { } ~CRootD_00c0edf0(); };            // 0x00C0F060
-
-struct CContainerA_00c0edf0 : CRootA_00c0edf0 { PKCTRMorphable m_node; CContainerA_00c0edf0() : CRootA_00c0edf0(&m_node), m_node(1) { } ~CContainerA_00c0edf0(); };   // vtable 0x012B2560, +0x38; dtor 0x00C0FE40
-struct CContainerB_00c0edf0 : CRootB_00c0edf0 { PKCTRMorphable m_node; CContainerB_00c0edf0() : CRootB_00c0edf0(&m_node), m_node(1) { } ~CContainerB_00c0edf0(); };   // vtable 0x012B2350, +0x50; dtor 0x00C0F580
-struct CContainerC_00c0edf0 : CRootC_00c0edf0 { PKCTRMorphable m_node; CContainerC_00c0edf0() : CRootC_00c0edf0(&m_node), m_node(1) { } ~CContainerC_00c0edf0(); };   // vtable 0x012B23A0, +0x60; dtor 0x00C0F780
-struct CContainerD_00c0edf0 : CRootD_00c0edf0 { CNode_00c0edf0 m_node; CContainerD_00c0edf0() : CRootD_00c0edf0(&m_node), m_node(0) { } ~CContainerD_00c0edf0(); };                  // vtable 0x012B23F0, +0x74; dtor 0x00C0F980
+#include "libpk/CStreamSoundBank.h"  // the four lists at +0x38, +0x50, +0x60 and +0x74 (kit C_BANK_LISTS_1, 2026-12-23; they were CContainerA_00c0edf0 to CContainerD_00c0edf0, models of this row)
 
 struct CCombatAbilityStrafeDef_00c0edf0 : CDefBase_00c0edf0 {
     long m_4;
     COwner_00c0edf0* m_pOwner;             // +8
     CItemDispatcher m_items;             // +0xc
     CBuffer_00c0edf0 m_buffer;             // +0x2c
-    CContainerA_00c0edf0 m_38;
+    CBufferedSampleList m_38;
     long m_48;
     long m_4c;
-    CContainerB_00c0edf0 m_50;
-    CContainerC_00c0edf0 m_60;
+    CDriverList m_50;
+    CDeferredTriggerList m_60;
     long m_70;
-    CContainerD_00c0edf0 m_74;
+    CDriverGroupList m_74;
     CCombatAbilityStrafeDef_00c0edf0(COwner_00c0edf0* owner);
 };
 
 CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(COwner_00c0edf0* owner)
-    : m_4(0), m_pOwner(owner), m_items(), m_buffer(), m_38(), m_48(0), m_4c(1), m_50(), m_60(), m_70(-1), m_74()
+    : m_4(0), m_pOwner(owner), m_items(), m_buffer(), m_38(1), m_48(0), m_4c(1), m_50(1), m_60(1), m_70(-1), m_74(0)
 {
     m_pOwner->m_registry.Add(this);
 }

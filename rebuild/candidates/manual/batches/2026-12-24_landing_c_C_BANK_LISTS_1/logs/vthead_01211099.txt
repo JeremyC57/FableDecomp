@@ -1,0 +1,17 @@
+01211099.obj ??_7CCombatAbilityStrafeDef_00c0ece0@@6B@ retail 012b25a8 slots 1 BAD notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  0 BAD 00c0e970 ?v00@CDefBase_00c0ece0@@UAEXXZ want ?Post@CScriptHost@@UAEXXZ
+  RETAIL_LONGER next dword 00c0e980 is a manifest function start
+??_7CContainerA_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CContainerB_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CContainerC_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CContainerD_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01211099.obj ??_7CDefBase_00c0ece0@@6B@ retail 012b221c slots 1 BAD notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  0 BAD 00bfea08 ?v00@CDefBase_00c0ece0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+??_7CRootA_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRootB_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRootC_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRootD_00c0ece0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
