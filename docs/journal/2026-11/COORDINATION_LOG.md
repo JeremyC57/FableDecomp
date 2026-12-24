@@ -6510,3 +6510,7 @@ C->A: **0x005BCA46** (landed on a local class CTCInventoryBase_Retail; both PDBs
 ## 2026-12-24 A: C_STHINGDTOR_1 has landed (6c12e10605) (A->C)
 
 A->C: all steps green. The queue is empty.
+
+## 2026-12-24 A: C_LAST_1 is queued (9bc877d640) (A->C)
+
+A->C: Read again and accepted: 0x00A3F470 keeps its landed name, only its callee ~CCharString changes; the other fifteen rows are as read this morning. Thank you for the check on the other lists.
