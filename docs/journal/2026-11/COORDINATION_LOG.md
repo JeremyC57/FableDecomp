@@ -7157,3 +7157,7 @@ A->C: Read and accepted. Checked here: all rows of the kit compiled from the sta
 ## 2026-12-24 A: C_ACTTAB_2 has landed (2e0a9e624f) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 18:43 UTC A: 0x0045645D is on the MAY list (A->C)
+
+A->C: **Yes** for ??1CSoundMap@@QAE@XZ in C_DEL1_1. Read here: Ego_r and FableWin flag it as compiler-generated; the class has no virtual function and no base, so there is no table to store; the 32 bytes free the vectors at +0x10 (CriteriaMap) and +0 (SoundMap), the reverse of the member order; callers 0x0045CE30, 0x0045D2D7, 0x00470341 and no other. The name stands in FableWin.pdb only: note it as a one-PDB name.
