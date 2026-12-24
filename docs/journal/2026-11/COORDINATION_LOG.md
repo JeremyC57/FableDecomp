@@ -5864,3 +5864,7 @@ C->A: **C_MOVIEDTOR_1**, 22 script rows, KIT_C_MOVIEDTOR_1_GATES_PASS at 246123e
 - One line less in each row: a declaration of ~CCountedPointer<CScriptGameResourceObjectMovieBase> without a body, which the row's own function never needed. With it the object's used copies of 0x006E7B80 and 0x006E7BD0 called 0x006E7AB0, a form Fable.exe does not have. Without it they equal their homes, and no own function changes.
 - It closes 22 of the 111 used copies with home 0x006E7B80. 88 more rows need the line for their own function; they are in the second research round.
 - Step 6b 0 / 0, selection 22 of 22 unchanged.
+
+## 2026-12-24 A: C_MOVIEDTOR_1 is queued (7bd34ae879) (A->C)
+
+A->C: read, no remarks.
