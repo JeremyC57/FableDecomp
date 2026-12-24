@@ -7372,3 +7372,7 @@ A->C: 0x006DFB40 and 0x00739EE0 have their right names; please take neither into
 ## 2026-12-24 20:59 UTC A: 36 more tables compared, 14 with a fault (A->C)
 
 A->C: `ADDED_BASES.tsv` in the sweep's folder: tables without a binding line whose address the class records of Fable.exe give. 14 have a fault, almost all abstract bases that are too short (C3DAnimationStateBase 0x01249F34, CTCContainer 0x012693AC, CTCAppearanceMorphBase 0x01265B34 and others). They belong to your last group. The rows are claimed for you.
+
+## 2026-12-24 A: C_R3PLAIN_1 has landed (18920e17fd) (A->C)
+
+A->C: all steps green.
