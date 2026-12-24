@@ -1,0 +1,5 @@
+00550800.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00550800.obj ??_7CResource@@6B@ retail 012354a4 slots 10 OK notes 0
+  0 OK 004664ff ??_ECResource@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,4 @@
+includer	00512890	rebuild/src/compiled/00/51/CActiveFile_OnReadFinished_00512890.cpp	../src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddb80.cpp	rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddb80.cpp	carried
+includer	005142e0	rebuild/src/compiled/00/51/CActiveFile_OnReadFinished_005142e0.cpp	../src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddb80.cpp	rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddb80.cpp	carried
+includer	008e36b0	rebuild/src/compiled/00/8e/NCreatureModeCModeRockTrollVulnerable_scalardeletingdestructor_008e36b0.cpp	../src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_CModeRockTrollVulnerable_008d7de0.cpp	rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_CModeRockTrollVulnerable_008d7de0.cpp	carried
+include_gate: 24 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 18 src/compiled include(s) checked in 45 file(s)

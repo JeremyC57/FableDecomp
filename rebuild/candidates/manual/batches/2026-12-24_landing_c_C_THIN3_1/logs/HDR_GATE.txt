@@ -1,0 +1,8 @@
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_00512890_test.cpp: gains SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_00512890_test.cpp: new local class Element (no shared header)
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_00512890_test.cpp: new local class List (no shared header)
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_00512890_test.cpp: new local class Node (no shared header)
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_005142e0_test.cpp: gains SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_005142e0_test.cpp: new local class Element (no shared header)
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_005142e0_test.cpp: new local class List (no shared header)
+NOTE	rebuild/tests/00/51/CActiveFile_OnReadFinished_005142e0_test.cpp: new local class Node (no shared header)

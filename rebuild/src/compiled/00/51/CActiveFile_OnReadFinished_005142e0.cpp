@@ -1,24 +1,5 @@
-// CActiveFile::OnReadFinished @ 005142e0
-// Leaf: OnReadFinished
-// 56 8bf1 e8.. 8b36 85f6 7409 56 e8.. 83c404 5e c3
-//   push esi; mov esi,ecx; call base(this); mov esi,[esi];
-//   test esi,esi; je +; push esi; call free; add esp,4; pop esi; ret
-
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-struct CActiveFile;
-
-// base method @ 0x510d40, __fastcall(this)
-void __fastcall CActiveFile_base_00510d40(CActiveFile* self);
-
-struct CActiveFile {
-    void* buffer; // +0
-};
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
-{
-    CActiveFile_base_00510d40(self);
-    void* p = self->buffer;
-    if (p)
-        free(p);
-}
+// std::list<CIntelligentPointer<CThingAICreature>, std::allocator<CIntelligentPointer<CThingAICreature>>>::~list<CIntelligentPointer<CThingAICreature>, std::allocator<CIntelligentPointer<CThingAICreature>>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x006DDB80, whose file uses this function, so its object holds it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005142E0; the callees are named by the unit.
+#include "../src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddb80.cpp"

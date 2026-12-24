@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	9203ec7d7d5b5033d29fe6383b3b0e5f5c69d593	9203ec7d7d5b5033d29fe6383b3b0e5f5c69d593	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CAnimFilterOfGroup@@UAE@XZ
+  reloc	+e	type 20	??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

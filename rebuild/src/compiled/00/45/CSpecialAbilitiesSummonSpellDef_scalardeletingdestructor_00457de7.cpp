@@ -1,12 +1,5 @@
-#pragma optimize("s",on)
-class CSpecialAbilitiesSummonSpellDef { public: void* vftable; };
-
-extern void __fastcall CSpecialAbilitiesSummonSpellDef_dtor(CSpecialAbilitiesSummonSpellDef* def);
-
-void* __fastcall CSpecialAbilitiesSummonSpellDef_scalar_deleting_destructor(CSpecialAbilitiesSummonSpellDef* def, int /*edx*/, unsigned int flags)
-{
-    CSpecialAbilitiesSummonSpellDef_dtor(def);
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CSpecialAbilitiesSummonSpellDef::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00457DA9, whose file writes the class table and with it this function; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00457DE7; the callees are named by the unit.
+#include "../src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp"

@@ -23,6 +23,8 @@ class CCharString { public:
     CCharString(const char* text, long length = -1);   // 0x0099EBF0
     ~CCharString();                        // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+    const char* GetAsCharArray() const { return m_pData == 0 ? "" : m_pData->m_pData; }
 };
 
 class CCRC {
@@ -49,17 +51,7 @@ public:
         : m_string()
     {
         m_string = name;
-        const char* data;
-        unsigned long length;
-        if (name.m_pData == 0) {
-            length = 0;
-            data = "";
-        }
-        else {
-            length = name.m_pData->m_length;
-            data = name.m_pData->m_pData;
-        }
-        m_hash = CCRC::Calc(0, data, length);
+        m_hash = CCRC::Calc(0, name.GetAsCharArray(), name.GetLength());
     }
 };
 

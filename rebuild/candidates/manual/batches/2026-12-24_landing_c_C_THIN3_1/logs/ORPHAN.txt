@@ -1,0 +1,36 @@
+orphan check: 30 symbols leave the tables; 1 of them are still a landed row's live self (Leaf line, naming_status reader; 13799 live self addresses added)
+orphan check: 29 symbols lose their last address
+orphan check: 31093 landed candidate objects
+orphan check: 2 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @CActiveFile_Helper@4 @base_510d40@4
+orphan check: preprocessor cache 31929 hits, 66 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31049 hits (902 of them thin rows read from their unit), 44 compiled ($S/orphan_cache)
+  ??1CRetailTree_erase004aa650@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCModeIntangiblePointer_00743a40@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_base_00510d40@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_step@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeConversation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeConversation_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeDragonStrafe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeDragonStrafe_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeRockTrollVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeRockTrollVulnerable_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesSummonSpellDef_dtor@@YIXPAVCSpecialAbilitiesSummonSpellDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesSummonSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesSummonSpellDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBed_dtor@@YIXPAVCTCBed@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBed_scalar_deleting_destructor@@YIPAXPAVCTCBed@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreditsUI_dtor@@YIXPAVCTCCreditsUI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreditsUI_scalar_deleting_destructor@@YIPAXPAVCTCCreditsUI@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroRangedAttacks_dtor@@YIXPAVCTCHeroRangedAttacks@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroRangedAttacks_scalar_deleting_destructor@@YIPAXPAVCTCHeroRangedAttacks@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernTable_dtor@@YIXPAVCTCTavernTable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernTable_scalar_deleting_destructor@@YIPAXPAVCTCTavernTable@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWillResponse_dtor@@YIXPAVCTCWillResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWillResponse_scalar_deleting_destructor@@YIPAXPAVCTCWillResponse@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Handle@CTree@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LTextTreeWalkThrough_BuildTreeArray@@YIXPAUCTree@@PAXPAUNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_004519c2@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_Helper@4: 0 landed objects define or reference it, 0 not cleared
+  @base_510d40@4: 0 landed objects define or reference it, 0 not cleared

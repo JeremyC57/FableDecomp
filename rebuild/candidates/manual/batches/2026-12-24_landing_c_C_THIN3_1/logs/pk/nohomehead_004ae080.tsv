@@ -1,0 +1,8 @@
+??1?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@QAE@XZ
+??_GCBulletTimeManager@@QAEPAXI@Z
+?_M_leftmost@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+?_M_rightmost@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+?_M_root@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+?clear@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@QAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@@@QAEXPAU?$_Rb_tree_node@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@I@Z

@@ -1,0 +1,10 @@
+# leaf ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_root@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_leftmost@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_rightmost@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@@@QAEXPAU?$_Rb_tree_node@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@QAE@XZ
+EQ	EQ	004ad960	b,c	pickany	66	66	n	n	??1CBulletTimeManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??_GCBulletTimeManager@@QAEPAXI@Z

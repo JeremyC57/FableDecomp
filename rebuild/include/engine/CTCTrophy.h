@@ -94,6 +94,12 @@ public:
     // (`mov al,[ecx+14h]` = MinigameInProgress in place, 0x004A3F8D). Body only: no layout change.
     bool IsMiniGameInProgress() const { return MinigameInProgress; }
 #endif // FABLE_RETAIL_CTCTROPHY_ISMINIGAMEINPROGRESS
+#ifdef FABLE_RETAIL_CTCTROPHY_HASFRAMEUPDATE
+public:
+    // Opt-in (row 0x006DDB80, the destructor): the slot-8 override of the class table 0x0125FC54; FableWin.pdb (one PDB)
+    // ?HasFrameUpdate@CTCTrophy@@UBE_NXZ. Declaration only: no new slot, no layout change.
+    virtual bool HasFrameUpdate() const;                                 //  8 0x006DFA40
+#endif // FABLE_RETAIL_CTCTROPHY_HASFRAMEUPDATE
 };
 #ifdef FABLE_RETAIL_CTCTROPHY_PLAYSOUND_BODY_PASS26
 #include "engine/CThing.h"

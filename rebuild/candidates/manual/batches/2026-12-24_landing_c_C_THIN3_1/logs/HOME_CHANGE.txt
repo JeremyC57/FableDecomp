@@ -1,0 +1,2 @@
+HOME_CHANGE 004ad960 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table (EXTRA_RULES 2026-12-19))
+HOME_CHANGE 00550800 NODUPLICATES -> ANY, as measured (inline in the shared header: FableWin.pdb has it from definition_manager.obj, Fable.exe has the body inline in a function of another source file (0x004C2F50))

@@ -1,0 +1,36 @@
+addr       parity           behav  name
+0045071a   RELOCATION_MATCH PASS   _M_erase
+00550800   RELOCATION_MATCH PASS   ~CIVCountedPointeeBase
+00743a40   WARN STANDIN_LEAF ??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeDragonStrafeBurninate::`scalar_deleting_destructor'; names another function)
+00743a40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e39d0   WARN STANDIN_LEAF ??_GCModeConversation@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeConversation::`scalar_deleting_destructor'; names another function)
+008e39d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  0045071a RELOCATION_MATCH std::_Rb_tree::?_M_erase@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@Z
+  00550800 RELOCATION_MATCH CIVCountedPointeeBase::??1CIVCountedPointeeBase@@UAE@XZ
+  00743a40 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z
+  008e39d0 RELOCATION_MATCH NCreatureMode::CModeConversation::??_GCModeConversation@NCreatureMode@@UAEPAXI@Z
+addr       parity           behav  name
+00457de7   WARN STANDIN_LEAF ??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z (catalog CSpecialAbilitiesSummonSpellDef::`scalar_deleting_destructor'; names another function)
+00457de7   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005938d5   WARN STANDIN_LEAF ??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z (catalog std::pair::`scalar_deleting_destructor'; names another function)
+005938d5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e4c50   WARN STANDIN_LEAF ??_GCTCCreditsUI@@UAEPAXI@Z (catalog CTCCreditsUI::`scalar_deleting_destructor'; names another function)
+007e4c50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00457de7 RELOCATION_MATCH CSpecialAbilitiesSummonSpellDef::??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z
+  005938d5 RELOCATION_MATCH std::pair::??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z
+  007e4c50 RELOCATION_MATCH CTCCreditsUI::??_GCTCCreditsUI@@UAEPAXI@Z
+addr       parity           behav  name
+004ad960   RELOCATION_MATCH PASS   ~CBulletTimeManager
+00743960   WARN STANDIN_LEAF ??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeDragonStrafe::`scalar_deleting_destructor'; names another function)
+00743960   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e36b0   WARN STANDIN_LEAF ??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeRockTrollVulnerable::`scalar_deleting_destructor'; names another function)
+008e36b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  004ad960 RELOCATION_MATCH CBulletTimeManager::??1CBulletTimeManager@@QAE@XZ
+  00743960 RELOCATION_MATCH NCreatureMode::CModeDragonStrafe::??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z
+  008e36b0 RELOCATION_MATCH NCreatureMode::CModeRockTrollVulnerable::??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z

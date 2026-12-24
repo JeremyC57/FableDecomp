@@ -1,0 +1,19 @@
+SELECTION_CHANGE 004405d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00440cb0 NODUPLICATES -> ANY NOT STATED (template) ??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 0045071a NODUPLICATES -> ANY NOT STATED (template) ?_M_erase@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@Z
+SELECTION_CHANGE 004519c2 NODUPLICATES -> ANY NOT STATED (template) ??1?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 00457de7 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z
+SELECTION_CHANGE 004ad960 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CBulletTimeManager@@QAE@XZ
+SELECTION_CHANGE 00512890 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 005142e0 NODUPLICATES -> ANY NOT STATED (template) ??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00550800 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CIVCountedPointeeBase@@UAE@XZ
+SELECTION_CHANGE 005938d5 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z
+SELECTION_CHANGE 00743960 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00746ce0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCBed@@UAEPAXI@Z
+SELECTION_CHANGE 0078afa0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHeroRangedAttacks@@UAEPAXI@Z
+SELECTION_CHANGE 007b9d10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTavernTable@@UAEPAXI@Z
+SELECTION_CHANGE 007e48c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCWillResponse@@UAEPAXI@Z
+SELECTION_CHANGE 007e4c50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCreditsUI@@UAEPAXI@Z
+SELECTION_CHANGE 008e36b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e39d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeConversation@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE summary: 22 rows measured, 4 unchanged, 18 changed, 0 not measured

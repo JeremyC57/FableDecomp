@@ -1,0 +1,9 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	2f7bf9e5d0c2e3ebe996e1406a4b2a1977a76c1a	2f7bf9e5d0c2e3ebe996e1406a4b2a1977a76c1a	same
+relocs	3	3	same
+  reloc	+a	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+11	type 20	??1CModeDragonFlying@NCreatureMode@@UAE@XZ
+  reloc	+1e	type 20	??3@YAXPAX@Z
+IDENTICAL

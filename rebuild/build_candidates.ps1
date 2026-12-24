@@ -3521,7 +3521,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004519c2'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/45/CActiveFile_OnReadFinished_004519c2.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_004519c2_test.cpp'
         PassPattern = 'CActiveFile_004519c2_TEST PASS'
@@ -3762,7 +3762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045071a'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree'
         Source = '00/45/LTextTreeWalkThrough_BuildTreeArray_0045071a.cpp'
         TestSource = '00/45/LTextTreeWalkThrough_BuildTreeArray_0045071a_test.cpp'
         PassPattern = 'LTextTreeWalkThrough_0045071a_TEST PASS'
@@ -5275,7 +5275,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004405d0'
-        Module = '_global'
+        Module = 'std::_List_base'
         Source = '00/44/CActiveFile_OnReadFinished_004405d0.cpp'
         TestSource = '00/44/CActiveFile_OnReadFinished_004405d0_test.cpp'
         PassPattern = 'CActiveFile_004405d0_TEST PASS'
@@ -18417,7 +18417,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005938d5'
-        Module = '_global'
+        Module = 'std::pair'
         Source = '00/59/CLandscapeBackgroundPatch_vectordeletingdestructor_005938d5.cpp'
         TestSource = '00/59/CLandscapeBackgroundPatch_vectordeletingdestructor_005938d5_test.cpp'
         PassPattern = 'AUTO_TINY_005938d5_TEST PASS'
@@ -44693,7 +44693,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00512890'
-        Module = '_global'
+        Module = 'std::_List_base'
         Source = '00/51/CActiveFile_OnReadFinished_00512890.cpp'
         TestSource = '00/51/CActiveFile_OnReadFinished_00512890_test.cpp'
         PassPattern = '00512890_TEST PASS'
@@ -44826,7 +44826,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005142e0'
-        Module = '_global'
+        Module = 'std::list'
         Source = '00/51/CActiveFile_OnReadFinished_005142e0.cpp'
         TestSource = '00/51/CActiveFile_OnReadFinished_005142e0_test.cpp'
         PassPattern = '005142e0_TEST PASS'
@@ -93920,7 +93920,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440cb0'
-        Module = '_global'
+        Module = 'std::list'
         Source = '00/44/CActiveFile_OnReadFinished_00440cb0.cpp'
         TestSource = '00/44/CActiveFile_OnReadFinished_00440cb0_test.cpp'
         PassPattern = 'PASS_00440cb0'
@@ -118256,7 +118256,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00550800'
-        Module = '_gapscan'
+        Module = 'CIVCountedPointeeBase'
         Source = '00/55/gapscan_sub00550800_00550800.cpp'
         TestSource = '00/55/gapscan_sub00550800_00550800_test.cpp'
         PassPattern = 'PASS_00550800'
@@ -151903,7 +151903,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ad960'
-        Module = 'CRetailTree_erase004aa650'
+        Module = 'CBulletTimeManager'
         Source = '00/4a/CRetailTreeerase004aa650_CRetailTreeerase004aa650_004ad960.cpp'
         TestSource = '00/4a/CRetailTreeerase004aa650_CRetailTreeerase004aa650_004ad960_test.cpp'
         PassPattern = '004ad960_TEST PASS'

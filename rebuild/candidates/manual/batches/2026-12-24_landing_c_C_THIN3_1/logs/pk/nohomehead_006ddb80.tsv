@@ -1,0 +1,4 @@
+??$_Destroy@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+??1?$CDefPointer@$$CBVCTrophyDef@@@@QAE@XZ
+?Release@?$CDefPointer@$$CBVCTrophyDef@@@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@2@I@Z

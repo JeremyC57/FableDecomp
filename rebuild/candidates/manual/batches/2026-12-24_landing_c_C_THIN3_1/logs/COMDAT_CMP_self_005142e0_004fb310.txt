@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	84a36bc39a68a14cf179fb164621b464d436ef62	84a36bc39a68a14cf179fb164621b464d436ef62	same
+relocs	2	2	same
+  reloc	+4	type 20	?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ
+  reloc	+10	type 20	_free
+IDENTICAL

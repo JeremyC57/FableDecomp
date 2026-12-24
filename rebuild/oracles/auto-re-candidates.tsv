@@ -494,7 +494,7 @@ address	name	length	bytes
 0045185f	std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::~_Rb_tree	23	568bf1e845f7ffff8b3685f6740756e8a1d17a00595ec3
 00451940	std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float>>, std::less<ETargetingType>, std::allocator<std::pair<ETargetingType const, float>>>::~_Rb_tree	23	568bf1e877f7ffff8b3685f6740756e8c0d07a00595ec3
 00451981	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >::~_Rb_tree	23	568bf1e883f7ffff8b3685f6740756e87fd07a00595ec3
-004519c2	_global::StdList_Dtor_004519c2	23	568bf1e88ff7ffff8b3685f6740756e83ed07a00595ec3
+004519c2	std::_Rb_tree::~_Rb_tree	23	568bf1e88ff7ffff8b3685f6740756e83ed07a00595ec3
 00451a03	_global::StdList_Dtor_00451a03	23	568bf1e89bf7ffff8b3685f6740756e8fdcf7a00595ec3
 00451a85	std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, float>, std::_Select1st<std::pair<EObjectAugmentationType const, float> >, std::less<EObjectAugmentationType >, std::allocator<std::pair<EObjectAugmentationType const, float> > >::~_Rb_tree	23	568bf1e8b3f7ffff8b3685f6740756e87bcf7a00595ec3
 00451b4b	std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>::_M_erase	55	53568b74240c85f68bd9742657ff760c8bcbe8e9ffffff8b7e086a008d4e10e86aeeffff56e89fce7a0085ff598bf775dc5f5e5bc20400
@@ -528,7 +528,7 @@ address	name	length	bytes
 0044f3b2	CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::ReleaseData	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e8e8f57a0059832600836604005ec3
 004506c0	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, long> > >::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e834e37a0085ff598bf775e65f5e5bc20400
 004506ed	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, float> > >::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e807e37a0085ff598bf775e65f5e5bc20400
-0045071a	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8dae27a0085ff598bf775e65f5e5bc20400
+0045071a	std::_Rb_tree::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8dae27a0085ff598bf775e65f5e5bc20400
 00450747	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8ade27a0085ff598bf775e65f5e5bc20400
 00450774	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e880e27a0085ff598bf775e65f5e5bc20400
 004507a1	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e853e27a0085ff598bf775e65f5e5bc20400
@@ -744,7 +744,7 @@ address	name	length	bytes
 00450dab	std::_List_base<COpinionTransientOffset>::~_List_base	23	568bf1e8a2faffff8b3685f6740756e855dc7a00595ec3
 00428cbf	_global::CIVCountedPointer_Release_00428cbf	24	568bf18b0e85c9740dff490475058b01ff50048326005ec3
 0044eb34	_global::CIVCountedPointer_Release_0044eb34	24	568bf18b0e85c9740dff490475058b01ff50048326005ec3
-004405d0	_global::StdList_Dtor_004405d0	25	568bf1e818f8ffff8b3685f6740956e830e47b0083c4045ec3
+004405d0	std::_List_base::~_List_base	25	568bf1e818f8ffff8b3685f6740956e830e47b0083c4045ec3
 00441670	std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >::~list	25	568bf1e8b8f0ffff8b3685f6740956e890d37b0083c4045ec3
 00457b72	CSpecialAbilitiesFireballSpellDef::~CSpecialAbilitiesFireballSpellDef	25	568bf18b464485c0740750e8926e7a00598bce5ee97587fdff
 00457e77	CSpecialAbilitiesBurntEffectDef::~CSpecialAbilitiesBurntEffectDef	25	568bf18b464885c0740750e88d6b7a00598bce5ee97084fdff
@@ -2604,7 +2604,7 @@ address	name	length	bytes
 0053cfa6	NUISystem::CList::`scalar deleting destructor'	28	568bf1e842e8fffff644240801740756e8011a6c00598bc65ec20400
 005814c9	CTCHeroStats::`scalar_deleting_destructor'	28	568bf1e814000000f644240801740756e8ded46700598bc65ec20400
 00592701	_global::ScalarDeletingDtor_00592701	28	568bf1e859f8fffff644240801740756e8a6c26600598bc65ec20400
-005938d5	_global::ScalarDeletingDtor_005938d5	28	568bf1e816f8fffff644240801740756e8d2b06600598bc65ec20400
+005938d5	std::pair::`scalar_deleting_destructor'	28	568bf1e816f8fffff644240801740756e8d2b06600598bc65ec20400
 00594cd2	CTCInventory::`scalar deleting destructor'	28	568bf1e87b4ffffff644240801740756e8d59c6600598bc65ec20400
 00594f78	CVirtualKeyboard::`scalar deleting destructor'	28	568bf1e8a0c72b00f644240801740756e82f9a6600598bc65ec20400
 005b320f	CTCInventoryTrade::`scalar_deleting_destructor'	28	568bf1e831bafefff644240801740756e898b76400598bc65ec20400
@@ -6323,7 +6323,7 @@ address	name	length	bytes
 004e0f34	CFireballSpellLevelDef::Copy	25	56578b7c240c578bf1e8ce0ff5ff8b47285f8946285ec20400
 004d2600	CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude > >::Sort	25	568bf18b56048b0e33c08a460c50e85dfeffffc6460d005ec3
 004f9cfc	CCardPositionsDef::~CCardPositionsDef	25	568bf18b463c85c0740750e8084d7000598bce5ee9eb65f3ff
-00512890	_global::StdList_Dtor_00512890	25	568bf1e8a8e4ffff8b3685f6740956e870c16e0083c4045ec3
+00512890	std::_List_base::~_List_base	25	568bf1e8a8e4ffff8b3685f6740956e870c16e0083c4045ec3
 005357e0	std::_List_base<CCountedPointer<NUISystem::CAction> >::~_List_base	25	568bf1e8b8feffff8b3685f6740956e820926c0083c4045ec3
 00567880	_global::StdList_Dtor_00567880	25	568bf1e888f5ffff8b3685f6740956e88071690083c4045ec3
 00567f80	_global::StdList_Dtor_00567f80	25	568bf1e838eeffff8b3685f6740956e8806a690083c4045ec3
@@ -6342,7 +6342,7 @@ address	name	length	bytes
 00692150	NCreatureAction::CActionEventTriggerParticle::GetHook	25	568b7424086aff68ecc025018bcee88dca30008bc65ec20400
 00692190	NCreatureAction::CActionEventCameraShake::GetHook	25	568b7424086aff6810c125018bcee84dca30008bc65ec20400
 006921d0	NCreatureAction::CActionEventSound::GetHook	25	568b7424086aff6830c125018bcee80dca30008bc65ec20400
-005142e0	_global::StdList_Dtor_005142e0	25	568bf1e858caffff8b3685f6740956e820a76e0083c4045ec3
+005142e0	std::list::~list	25	568bf1e858caffff8b3685f6740956e820a76e0083c4045ec3
 006afd40	CTCPhysicsBase::GetThingSearchTools	9	e83b6dfdff8b4020c3
 00692250	NCreatureAction::CActionEventExplosion::GetHook	25	568b7424086aff6868c125018bcee88dc930008bc65ec20400
 006922a0	NCreatureAction::CActionEventAddObject::GetHook	25	568b7424086aff688cc125018bcee83dc930008bc65ec20400
@@ -13319,7 +13319,7 @@ address	name	length	bytes
 00430345	std::map<T_00430345>::map	25	558bec51568d45ff508d45ff508bf1e846feffff8bc65ec9c3
 0043fcd0	std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>::~_List_base	25	568bf1e858f5ffff8b3685f6740956e830ed7b0083c4045ec3
 00440070	std::vector<float,std::allocator<float>>::_M_clear	14	8b0185c0740750e898e97b0059c3
-00440cb0	_global::StdList_Dtor_00440cb0	25	568bf1e838f1ffff8b3685f6740956e850dd7b0083c4045ec3
+00440cb0	std::list::~list	25	568bf1e838f1ffff8b3685f6740956e850dd7b0083c4045ec3
 00440d40	_global::StdList_Dtor_00440d40	25	568bf1e8f8f0ffff8b3685f6740956e8c0dc7b0083c4045ec3
 00440d60	_unattributed::ReleaseFirstMember_00440d60	14	8b0185c0740750e8a8dc7b0059c3
 00440e40	_global::StdList_Dtor_00440e40	25	568bf1e8e8f8ffff8b3685f6740956e8c0db7b0083c4045ec3
@@ -17762,7 +17762,7 @@ address	name	length	bytes
 00eb88c0	NScript::CV_MayorsInvitationScript::CMI_InfoKeeper::Init	9	33c089411c884120c3
 00f35a90	CCountedPointer<class_NScript::CPredicateBase_const>::DeleteData	12	85c974078b016a01ff5008c3
 004195f8	sub_004195f8	11	8bc18b4c24088908c20800
-00550800	sub_00550800	7	c701d0542301c3
+00550800	CIVCountedPointeeBase::~CIVCountedPointeeBase	7	c701d0542301c3
 00565f90	sub_00565f90	11	8bc18b4c24088908c20800
 0057f504	sub_0057f504	11	8bc18b4c24088908c20800
 00581928	sub_00581928	4	6a2758c3
@@ -21623,7 +21623,7 @@ address	name	length	bytes
 00bd9200	CEngineInternalPrimitiveAnimatedMesh::CCache::~CCache	66	568bf18b460485c074278b068b4804518bcee8f9f7ffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e8d757020083c4045ec3
 00cdbfb0	std::map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>::~map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>	66	568bf18b460485c074278b068b4804518bcee88374ffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e8272af2ff83c4045ec3
 004ad4a0	std::set<CCharString,std::less<CCharString>,std::allocator<CCharString>>::~set	66	568bf18b460485c074278b068b4804518bcee8b9e5ffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e83715750083c4045ec3
-004ad960	CRetailTree_erase004aa650::~CRetailTree_erase004aa650	66	568bf18b460485c074278b068b4804518bcee8d9ccffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e87710750083c4045ec3
+004ad960	CBulletTimeManager::~CBulletTimeManager	66	568bf18b460485c074278b068b4804518bcee8d9ccffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e87710750083c4045ec3
 004ae200	std::map::~map	66	568bf18b460485c074278b068b4804518bcee879f4ffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e8d707750083c4045ec3
 004c3f10	std::_Rb_tree::~_Rb_tree	66	568bf18b460485c074278b068b4804518bcee829eaffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e8c7aa730083c4045ec3
 004c4310	std::map::~map	66	568bf18b460485c074278b068b4804518bcee829e6ffff8b068940088b16c74204000000008b0689400cc74604000000008b3685f6740956e8c7a6730083c4045ec3

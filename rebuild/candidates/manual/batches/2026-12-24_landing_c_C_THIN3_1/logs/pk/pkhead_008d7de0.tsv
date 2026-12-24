@@ -1,0 +1,8 @@
+# leaf ??0CModeRockTrollVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	0041cce4	c	pickany	29	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+NEQ	NEQ	0073e8f0	b,c	pickany	74	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+EQ	EQ	00739db0	a2,b,c	pickany	19	19	n	y	??1CAnimFilterOfGroup@@UAE@XZ
+EQ	EQ	0073e970	c	pickany	39	39	n	y	??_GCAnimFilterOfGroup@@UAEPAXI@Z
+EQ	EQ	008e36b0	b,c	pickany	40	40	n	y	??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z

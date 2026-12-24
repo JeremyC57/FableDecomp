@@ -1,11 +1,5 @@
-#pragma optimize("t", on)
-extern void __fastcall DestructMember_00739db0(void* member);
-extern void __fastcall CModeDragonStrafe_Destruct(void* mode);
-void* __fastcall CModeDragonStrafe_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
-{
-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 56);
-    CModeDragonStrafe_Destruct(mode);
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// NCreatureMode::CModeDragonStrafe::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x007438A0, whose file writes the class table and with it this function; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00743960; the callees are named by the unit.
+#include "../src/compiled/00/74/NCreatureModeCModeDragonStrafe_CModeDragonStrafe_007438a0.cpp"

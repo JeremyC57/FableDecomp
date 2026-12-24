@@ -1601,7 +1601,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004404b0	Dtor_CCharStringBase_004404b0	_global	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\Destvalstd_allocatorCMacroCMacro_004404b0.cpp
 00440550	erase	std::vector<float>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00440550_global_Buffer_MoveData.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_BufferMoveData_00440550.cpp
 00440590	erase	std::vector<long, std::allocator<long>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00440590_global_Buffer_Relocate.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_BufferRelocate_00440590.cpp
-004405d0	StdList_Dtor_004405d0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_004405d0.cpp
+004405d0	~_List_base	std::_List_base	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_004405d0.cpp
 004405f0	insert	std::list<CUnprovenValue_004405f0, std::allocator<CUnprovenValue_004405f0>>	unknown	undefined	0		0			discovered	gapscan							
 00440650	~list	std::list<T_00440650>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_00440650.cpp
 004406a0	~list	std::list<T_004406a0>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_004406a0.cpp
@@ -1619,7 +1619,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00440c00	__destroy_aux	std	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00440C00_global_Vector_CopyPairRange.cpp				
 00440c40	~vector<class_CEnginePrimitiveHandle,_class_std::allocator<class_CEnginePrimitiveHandle>>	std::vector<class_CEnginePrimitiveHandle,_class_std::allocator<class_CEnginePrimitiveHandle>>	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\vectorCConversationstd_allocatorCConversation_00440c40.cpp
 00440c90	list	std::list<T_0x18_00440c90>	unknown	undefined	0		0	yes	review-medium									
-00440cb0	StdList_Dtor_00440cb0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_00440cb0.cpp
+00440cb0	~list	std::list	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_00440cb0.cpp
 00440cd0	list	std::list<T_0x10_00440cd0>	unknown	undefined	0		0	yes	review-medium									
 00440d40	StdList_Dtor_00440d40	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_00440d40.cpp
 00440d60	ReleaseFirstMember_00440d60	_unattributed	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_00440d60.cpp
@@ -2099,7 +2099,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0045036f	__EH_epilog3	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x0045036F_global_EH_epilog3.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_EHepilog3_0045036f.cpp
 004506c0	_M_erase	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, long> > >	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\LTextTreeWalkThrough_BuildTreeArray_004506c0.cpp
 004506ed	_M_erase	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, float> > >	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\LTextTreeWalkThrough_BuildTreeArray_004506ed.cpp
-0045071a	BuildTreeArray	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\LTextTreeWalkThrough_BuildTreeArray_0045071a.cpp
+0045071a	_M_erase	std::_Rb_tree	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\LTextTreeWalkThrough_BuildTreeArray_0045071a.cpp
 00450747	BuildTreeArray	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\LTextTreeWalkThrough_BuildTreeArray_00450747.cpp
 00450774	BuildTreeArray	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\LTextTreeWalkThrough_BuildTreeArray_00450774.cpp
 004507a1	_M_erase	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\LTextTreeWalkThrough_BuildTreeArray_004507a1.cpp
@@ -2189,7 +2189,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00451957	ListNode_Init_J	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x00451957_global_ListNode_Init_J.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_ListNodeInitJ_00451957.cpp
 00451981	~_Rb_tree	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_00451981.cpp
 00451998	ListNode_Init_K	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x00451998_global_ListNode_Init_K.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_ListNodeInitK_00451998.cpp
-004519c2	StdList_Dtor_004519c2	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_004519c2.cpp
+004519c2	~_Rb_tree	std::_Rb_tree	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_004519c2.cpp
 004519d9	ListNode_Init_L	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x004519D9_global_ListNode_Init_L.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_ListNodeInitL_004519d9.cpp
 00451a03	StdList_Dtor_00451a03	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_00451a03.cpp
 00451a1a	ListNode_Init_M	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x00451A1A_global_ListNode_Init_M.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_ListNodeInitM_00451a1a.cpp
@@ -4667,7 +4667,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ad890	for_each	std	__fastcall	CAddDefNamesToComboBox	3	pair<long,CCharString> *,pair<long,CCharString> *,CAddDefNamesToComboBox	1	yes	accepted									
 004ad8d0	`scalar deleting destructor'	CEntryListOwner_004ad8d0	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
 004ad930	ScalarDeletingDestructor_CBufferOwner_004ad930	_unattributed	__thiscall	void	1	CSystemRegistry *	1	yes	accepted									
-004ad960	~CRetailTree_erase004aa650	CRetailTree_erase004aa650	unknown	undefined	0		0	yes	accepted									
+004ad960	~CBulletTimeManager	CBulletTimeManager	unknown	undefined	0		0	yes	accepted									
 004ad9e0	__destroy_aux<std::pair<unsigned long, CCountedPointer<CFaction>> *>	std	__fastcall	void	4	pair<long,CCountedPointer<CRegionConnectionNode>_> *,pair<long,CCountedPointer<CRegionConnectionNode>_> *,allocator<std::pair<long,CCountedPointer<CRegionConnectionNode>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 004adaa0	clear	std::vector<CTestQuest, std::allocator<CTestQuest>>	unknown	undefined	0		0			discovered	gapscan							
 004adae0	Reset	CCountedPointer<COpinionReactionManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
@@ -8523,7 +8523,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00512780	list	std::list<T_0x10_00512780>	unknown	undefined	0		0	yes	accepted									
 005127a0	~_List_base	std::_List_base<C2DLineF>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CGuiControlTreePane_SortTreeRecursively_005127a0.cpp
 00512870	list	std::list<T_0x8_00512870>	unknown	undefined	0		0	yes	accepted									
-00512890	StdList_Dtor_00512890	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CActiveFile_OnReadFinished_00512890.cpp
+00512890	~_List_base	std::_List_base	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CActiveFile_OnReadFinished_00512890.cpp
 005128b0	Vector_UninitializedCopy_Allocator	_global	unknown	undefined	0		0	yes	accepted									
 005128f0	StdList_Ctor_005128f0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\global_DListInit0xc_005128f0.cpp
 00512910	StdList_Clear_00512910	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CGuiControlTreePane_SortTreeRecursively_00512910.cpp
@@ -8574,7 +8574,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00514210	operator=	std::set<long,std::less<long>,std::allocator<long> >	unknown	undefined	0		0			discovered	gapscan							
 00514230	insert	std::set	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 00514260	list	std::list<T_0x10_00514260>	unknown	undefined	0		0	yes	accepted									
-005142e0	StdList_Dtor_005142e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CActiveFile_OnReadFinished_005142e0.cpp
+005142e0	~list	std::list	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CActiveFile_OnReadFinished_005142e0.cpp
 00514300	StdList_Ctor_00514300	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\global_DListInit0xc_00514300.cpp
 00514350	vector	std::vector	unknown	undefined	0		0	yes	accepted									
 005143e0	size	std::list<CThingAICreature*, std::allocator<CThingAICreature*>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CGuiControlTreePane_SortTreeRecursively_005143e0.cpp
@@ -9818,7 +9818,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00550190	CMesh	NUISystem::CMesh	__thiscall	undefined	2	CMesh *,long	0	yes	accepted									
 00550230	~CMesh	NUISystem::CMesh	__thiscall	void	1	CMesh *	1	yes	accepted									
 005502e0	Draw	NUISystem::CMesh	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00550800	sub_00550800	_global	unknown	undefined	0		0			discovered	gapscan							
+00550800	~CIVCountedPointeeBase	CIVCountedPointeeBase	unknown	undefined	0		0			discovered	gapscan							
 00550820	`scalar deleting destructor'	C3DAnimationStateBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00550880	GetType	C3DAnimationState	__thiscall	C3DAnimationStateBase::EType	1	C3DAnimationState *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\C3DAnimationState_GetType_00550880.cpp
 00550890	FindFirstAnimation	C3DAnimationState	__thiscall	C3DAnimationState const &	1	C3DAnimationState *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\C3DAnimationState_FindFirstAnimation_00550890.cpp
@@ -11066,7 +11066,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0059387c	uninitialized_fill_n<CFadeInFadeOutBase*, unsigned int, CFadeInFadeOutBase>	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\59\std_Umove_0059387c.cpp
 0059388f	_M_create_node	std::_Rb_tree<long, std::pair<long const, NUISystem::CComponent*>, std::_Select1st<std::pair<long const, NUISystem::CComponent*> >, std::less<long>, std::allocator<std::pair<long const, NUISystem::CComponent*> > >	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\59\global_AllocPairGeneric_0059388f.cpp
 005938b1	Buynode	CRetailList_node0x30	__fastcall	CScriptDataBase *	0		1	yes	accepted									
-005938d5	ScalarDeletingDtor_005938d5	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\59\CLandscapeBackgroundPatch_vectordeletingdestructor_005938d5.cpp
+005938d5	`scalar_deleting_destructor'	std::pair	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\59\CLandscapeBackgroundPatch_vectordeletingdestructor_005938d5.cpp
 005938f1	swap	std	__fastcall	void	2	CRegisteredTCInfo *,CRegisteredTCInfo *	1	yes	accepted									
 00593924	__unguarded_linear_insert<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>	std	unknown	undefined	0		0	yes	accepted									
 00593965	__push_heap	std	__fastcall	void	5	pair<long,CDefPointer<CContextSensitiveItemDef_const_>_> *,int,int,pair<long,class_CDefPointer<class_CContextSensitiveItemDef_const_>_> *,CContextSensitivePriorityCompare	1	yes	accepted									

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00440cb0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004405d0.obj
+00512890.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004405d0.obj
+005142e0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004405d0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_THIN3_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

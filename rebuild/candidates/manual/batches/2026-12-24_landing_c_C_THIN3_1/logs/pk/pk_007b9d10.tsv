@@ -1,0 +1,6 @@
+# leaf ??_GCTCTavernTable@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAVCThingAICreature@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCIntelligentPointerSlot@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@K@@QAE@XZ
+EQ	EQ	007b8710	b	strong	303	303	n	n	??0CTCTavernTable@@QAE@AAVCThing@@@Z

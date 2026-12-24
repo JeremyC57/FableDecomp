@@ -1,0 +1,10 @@
+# leaf ??1CTCTrophy@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCTrophyDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCTrophyDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00510d40	a,a2,b	pickany	58	58	y	y	?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ
+EQ	EQ	00512890	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+EQ	EQ	005142e0	b,c	pickany	25	25	n	n	??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+EQ	EQ	006dfb40	c	pickany	30	30	n	y	??_GCTCTrophy@@UAEPAXI@Z

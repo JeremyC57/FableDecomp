@@ -1,14 +1,5 @@
-class CTCBed { public:
-    void* vftable;
-};
-
-void __fastcall CTCBed_dtor(CTCBed* bed);
-void operator delete(void*);
-
-void* __fastcall CTCBed_scalar_deleting_destructor(CTCBed* bed, int edx_unused, unsigned int flags)
-{
-    CTCBed_dtor(bed);
-    if (flags & 1)
-        operator delete(bed);
-    return bed;
-}
+// CTCBed::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCTCBed@@UAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00746820, whose file writes the class table and with it this function; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00746CE0; the callees are named by the unit.
+#include "../src/compiled/00/74/CTCBed_CTCBed_00746820.cpp"

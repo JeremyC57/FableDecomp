@@ -1,23 +1,5 @@
-#pragma optimize("s",on)
-struct Node {
-    char pad0[8];
-    Node* next;   /* +0x8 */
-    int   value;  /* +0xc */
-};
-
-struct CTree {
-    void Handle(int v);
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void __fastcall LTextTreeWalkThrough_BuildTreeArray(CTree* self, void* edx, Node* node)
-{
-    (void)edx;
-    while (node != 0) {
-        self->Handle(node->value);
-        Node* nxt = node->next;
-        free(node);
-        node = nxt;
-    }
-}
+// void std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long>>, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long>>>::_M_erase(std::_Rb_tree_node<std::pair<EWorldMapNameGraphic const, unsigned long>> *) -- compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ?_M_erase@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00450F50, whose file uses this function, so its object holds it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045071A; the callees are named by the unit.
+#include "../src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp"

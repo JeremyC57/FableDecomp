@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	ada177e4b68cdba9472a24249c0266de4e250842	ada177e4b68cdba9472a24249c0266de4e250842	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CAnimFilterOfGroup@@UAE@XZ
+  reloc	+e	type 20	??1CModeBase@CTCCreatureModeManager@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

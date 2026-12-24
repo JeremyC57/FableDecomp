@@ -1,14 +1,5 @@
-class CTCWillResponse { public:
-    void* vftable;
-};
-
-void __fastcall CTCWillResponse_dtor(CTCWillResponse* response);
-void operator delete(void*);
-
-void* __fastcall CTCWillResponse_scalar_deleting_destructor(CTCWillResponse* response, int edx_unused, unsigned int flags)
-{
-    CTCWillResponse_dtor(response);
-    if (flags & 1)
-        operator delete(response);
-    return response;
-}
+// CTCWillResponse::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCTCWillResponse@@UAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x007E3C70, whose file writes the class table and with it this function; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E48C0; the callees are named by the unit.
+#include "../src/compiled/00/7e/CTCWillResponse_CTCWillResponse_007e3c70.cpp"
