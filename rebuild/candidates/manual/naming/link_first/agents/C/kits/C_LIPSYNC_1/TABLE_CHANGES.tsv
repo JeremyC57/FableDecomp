@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?WriteToFile@CLipSyncPhonemeSample@@QBEXAAVCDataOutputStream@@@Z	00a48b50	00a48b50	respell_batch C_LIPSYNC_1: the PDB spelling, bound by 00a48b50
+add	??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z	00a49ce0	00a49ce0	respell_batch C_LIPSYNC_1: the PDB spelling, bound by 00a49ce0
+add	??$__copy@PAVCLipSyncPhonemeSample@@PAV1@H@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a49e00	00a49e00	respell_batch C_LIPSYNC_1: the PDB spelling, bound by 00a49e00
+add	?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z	00a4ae00	00a4ae00	respell_batch C_LIPSYNC_1: the PDB spelling, bound by 00a4ae00

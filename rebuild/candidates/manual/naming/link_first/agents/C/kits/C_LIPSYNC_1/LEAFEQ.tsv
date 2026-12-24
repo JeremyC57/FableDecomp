@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a49bc0	??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z
+00a49ce0	??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z	??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z
+00a4ac60	?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@ABV3@ABU__false_type@2@I_N@Z
