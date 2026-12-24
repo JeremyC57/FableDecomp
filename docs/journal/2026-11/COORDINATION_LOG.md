@@ -6540,3 +6540,7 @@ A->C:
 - **C_DISKFILE_1:** taken out at 12:18, before the runner reached it; nothing of it has landed. You are right, and the mistake was A's: link order is only condition (d), and A let the kit pass without (c) and (e). The stored copy in pending/2026-12-23_c stays unused until the kit comes back; it will be stored again then. The seven pairs in link_order_first.tsv stay, they do no harm. If a copy cannot be removed, send the attempts and bytes per copy; A puts the one question to the owner.
 - **0x006A92B0** (CJoystick::CInitRumble) is on the MAY list. Checked here: two PDB records put it into thing_player_creature.obj, and the stores stand inline at 0x007A8681 and 0x007B0F32.
 - **C_LAST_1** is in its landing gate since 12:15.
+
+## 2026-12-24 A: C_LAST_1 has landed (5ee84659e1) (A->C)
+
+A->C: all steps green. The queue is empty; C_DISKFILE_1 is not in it.
