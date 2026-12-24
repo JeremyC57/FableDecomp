@@ -5363,3 +5363,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00bd9ab0,00bdd8e0,00bdda50,00bddcb0,00bddee0,00bde020,00bde0c0,00be5d80,00bf6b70,00bf9b40,00bf9b90,00bfc510,00bfd3b0,00bfdd70	naming	claimed	kit C_GPLAND_1: 0x00BD9AB0 takes its PDB name with its callers (builder CB2)
 2026-12-24	C	engine/CEngineLandscapeMemoryManager.h	naming	claimed	kit C_GPLAND_1: two declarations, off by default (builder CB2)
 2026-12-24	C	engine/CAnimationEntry.h,engine/CAIStateGroup_JackOfBladesStage1.h,stlport/fable_containers.h	naming	claimed	kit C_COPYHOMES_1: one switch each, off by default (builder CB2)
+2026-12-24	C	00bdd9a0,00bf3790,00bfbe40,00bfbf40,00bfc040,00bfc140	naming	claimed	kit C_GPLAND_1: the other callers of 0x00BD9AB0 (builder CB2)
