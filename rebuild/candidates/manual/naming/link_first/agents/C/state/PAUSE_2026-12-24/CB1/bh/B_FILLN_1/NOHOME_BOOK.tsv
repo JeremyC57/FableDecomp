@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCFireHeartPatternDef@@UAEPAXI@Z	addr:00d34f60	B_FILLN_1	slot 0 of the CFireHeartPatternDef vftable 0x012CCC50 that 0x00D34EC0 stores (reached by the leaf through its class table); 30 bytes, equal to retail

@@ -4,6 +4,9 @@ The owner paused the builders so that the readers of the second round can finish
 
 | Folder | What it holds |
 |---|---|
+| CB1/RESUME.md | the same for CB1 |
+| CB1/k/ | inputs, patches and README drafts per kit (C_FILLN_1 and C_HOTNAMES_2 as .xz). In C_ATEXIT_2.patch the quoted retail bytes of the comments are left out; they must also go from the kit before it is built |
+| CB1/t, bh, v12 | CB1's scripts, B's hand-over as it was worked on, trial texts |
 | CB2/RESUME.md | state of every open kit, next commands, questions, claims |
 | CB2/trial_tree_text.patch.xz | all changes of CB2's trial tree in rebuild/src, include and tests, against fbdbb63ea5 (566 files). `xz -d`, then `patch -p1` |
 | CB2/text/ | one more source of that tree (0x00AC6D50) |
@@ -13,6 +16,6 @@ The owner paused the builders so that the readers of the second round can finish
 | CB3/nv/act1, act2 | trial texts of the action tables |
 | CB3/tools, later | CB3's scripts and later texts |
 
-CB1's note follows when its last gate has ended. Paths in the scripts and notes are those of the session. Nothing here is a finished kit; finished ones are in agents/C/kits.
+Paths in the scripts and notes are those of the session. Nothing here is a finished kit; finished ones are in agents/C/kits.
 
 Left out: compiled objects, copies of the repository, files over 150 KB, and the oracle tables and tools of the trial tree (made again by the build).

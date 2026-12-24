@@ -1,0 +1,382 @@
+diff --git a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp
+index d7ead88059..476bea06eb 100644
+--- a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp
++++ b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CWideString first;
++    CWideString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++    this->second.~CWideString();
++    this->first.~CWideString();
++}
+diff --git a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp
+index d7ead88059..476bea06eb 100644
+--- a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp
++++ b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CWideString first;
++    CWideString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++    this->second.~CWideString();
++    this->first.~CWideString();
++}
+diff --git a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
+index 29dc6e6156..082ddbc3c1 100644
+--- a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
++++ b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CCharString first;
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp
+index 29dc6e6156..082ddbc3c1 100644
+--- a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp
++++ b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CCharString first;
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp
+index 29dc6e6156..082ddbc3c1 100644
+--- a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp
++++ b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CCharString first;
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp b/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp
+index 517a70709f..4185735258 100644
+--- a/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp
++++ b/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // (this+0x8 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+     char lead[0x8];
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CCharString first;
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp b/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
+index 8f1005c112..a2137b9c3a 100644
+--- a/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
++++ b/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
+@@ -1,16 +1,17 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // (this+0xc and this+0x14). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+     char lead[0xc];
+-    Part first;
+-    char pad[0x7];
+-    Part second;
++    CCharString first;
++    char pad[0x4];
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
+index 8c160a0eff..54a4f3e452 100644
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
+@@ -1,16 +1,17 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x7];
+-    Part second;
++    CWideString first;
++    char pad[0x4];
++    CWideString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++    this->second.~CWideString();
++    this->first.~CWideString();
++}
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp
+index 8c160a0eff..54a4f3e452 100644
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp
+@@ -1,16 +1,17 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x7];
+-    Part second;
++    CWideString first;
++    char pad[0x4];
++    CWideString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++    this->second.~CWideString();
++    this->first.~CWideString();
++}
+diff --git a/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp b/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp
+index 29dc6e6156..082ddbc3c1 100644
+--- a/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp
++++ b/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CCharString first;
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp b/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp
+index 2e4d3d17bf..c02a527c18 100644
+--- a/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp
++++ b/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp
+@@ -1,16 +1,17 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // (this+0x4 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+     char lead[0x4];
+-    Part first;
+-    char pad[0x7];
+-    Part second;
++    CCharString first;
++    char pad[0x4];
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp b/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp
+index 29dc6e6156..082ddbc3c1 100644
+--- a/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp
++++ b/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp
+@@ -1,16 +1,16 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
++    CCharString first;
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp b/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp
+index 29f5cff9f1..6aa02b1b56 100644
+--- a/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp
++++ b/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp
+@@ -1,16 +1,17 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release(); };
+ struct Pair {
+-    Part first;
+-    char pad[0xb];
+-    Part second;
++    CCharString first;
++    char pad[0x8];
++    CCharString second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++    this->second.~CCharString();
++    this->first.~CCharString();
++}

@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+add	00c73ea0	??1CTestToneAudioStream@@UAE@XZ	style	destructor of the descriptive class of libpk/IAudioStream.h, by its only caller 0x00C73F80; no PDB name
+add	00c88890	??1CNullAudioStream@@UAE@XZ	style	destructor of the descriptive class of libpk/IAudioStream.h, by its only caller 0x00C88900; no PDB name

@@ -1,0 +1,2 @@
+address	verdict
+00b2ee00	record for slot 10 of ??_7CCompositeSurfaceCache@@6B@ (012A116C): its landed row 0x00B2B120 still has the stand-in name ?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ; the unit has the PDB name. C_RES_1 renames 0x00B2B120. The verdict is that of the landed unit 0x00B2B910, word for word (logs/vt_00b2ee00.expected). All other slots OK

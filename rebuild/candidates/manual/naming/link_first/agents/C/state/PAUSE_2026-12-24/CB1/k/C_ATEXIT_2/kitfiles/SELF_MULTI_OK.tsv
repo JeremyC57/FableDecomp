@@ -1,0 +1,11 @@
+symbol	address	reason
+_$E1	0121a8c1	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	0121a9a9	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	0121dfe0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	01228eec	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	01228f4d	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	01229250	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E4	0121a9c6	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E5	01228f57	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E7	0121a9e3	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E8	01228f61	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it

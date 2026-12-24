@@ -1,0 +1,10 @@
+**Open work: four double definitions.** The units 0x00590F0B and 0x005AC10E also hold copies of functions whose homes are strong definitions, so a program cannot link both. They stand at HEAD and this kit neither adds nor changes one:
+
+| Unit | Function | Home |
+|---|---|---|
+| 0x00590F0B | `CTCInventory::ConstructItemCategoryListPC` (the copy also differs from the home) | 0x005907AB |
+| 0x00590F0B, 0x005AC10E | `CCountedPointer<NUISystem::CComponent>::DeleteData` | 0x00428B10 |
+| 0x005AC10E | `CTCInventoryTrade::InitialiseBuyableItems` | 0x005A30A1 |
+| 0x005AC10E | `CDefClassBase::GetSubDef<CHeroTitleDef>` | 0x005B1E5A |
+
+The two units got their one-line edit in C_LHNET_2 and not here for this reason: gate step 6b takes such copies in a thin row as HEAD's debt only when the unit is not a row of the same kit. Expected cure: the member functions become part of the units' files, if the PDBs have them in the same object, and 0x00428B10 an instance of the shared template.

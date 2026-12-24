@@ -1,0 +1,1045 @@
+diff --git a/rebuild/src/compiled/00/a8/C3DMeshStripifier_scalardeletingdestructor_00a8e040.cpp b/rebuild/src/compiled/00/a8/C3DMeshStripifier_scalardeletingdestructor_00a8e040.cpp
+index f769557e8d..46be54cc33 100644
+--- a/rebuild/src/compiled/00/a8/C3DMeshStripifier_scalardeletingdestructor_00a8e040.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMeshStripifier_scalardeletingdestructor_00a8e040.cpp
+@@ -8,11 +8,11 @@ struct CBaseClassNonCopyable {              // vtable 0x0129A7C4 (.?AVCBaseClass
+     void* _vptr;
+     ~CBaseClassNonCopyable();               // 0x0099A300 (re-points to the CBaseClass vtable)
+ };
+-struct CCountedPointer_00a8e000 {           // counted pointer: control block {count, release fn, object} at +4
++class CUnprovenPointee_00a8e000; template <class> class CCountedPointer; template <> class CCountedPointer<class CUnprovenPointee_00a8e000> { public:           // counted pointer: control block {count, release fn, object} at +4
+     void* _vptr;
+     void* PCount;
+-    ~CCountedPointer_00a8e000();            // 0x00A8E000 (label: the _Dest_val of CCountedPointer<COptimisedPrimitive>; element type not proven)
+-};
++    ~CCountedPointer();            // 0x00A8E000 (label: the _Dest_val of CCountedPointer<COptimisedPrimitive>; element type not proven)
++}; typedef CCountedPointer<class CUnprovenPointee_00a8e000> CCountedPointer_00a8e000;
+ void __cdecl operator delete(void* block);  // MSVCR71 import thunk 0x00BFE9BC
+ 
+ #pragma pack(push, 1)
+diff --git a/rebuild/src/compiled/00/a8/CVectorMap_DeallocateMemory_00a83fd0.cpp b/rebuild/src/compiled/00/a8/CVectorMap_DeallocateMemory_00a83fd0.cpp
+index 5121467195..e62876ec65 100644
+--- a/rebuild/src/compiled/00/a8/CVectorMap_DeallocateMemory_00a83fd0.cpp
++++ b/rebuild/src/compiled/00/a8/CVectorMap_DeallocateMemory_00a83fd0.cpp
+@@ -28,7 +28,7 @@ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ 
+ template <class _Tp> inline void swap(_Tp& __a, _Tp& __b) { _Tp __tmp = __a; __a = __b; __b = __tmp; }
+ 
+-template <class _T1, class _T2> class pair {
++template <class _T1, class _T2> struct pair { private:
+ public:
+     _T1 first;                                          // +0x00
+     _T2 second;                                         // +0x04
+diff --git a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_ReadFromFile_00a98af0.cpp b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_ReadFromFile_00a98af0.cpp
+index 49812d5ff7..a2f1be63d0 100644
+--- a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_ReadFromFile_00a98af0.cpp
++++ b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_ReadFromFile_00a98af0.cpp
+@@ -50,7 +50,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ class C3DAnimFileRootChunk : public CChunkedFileSuperChunk { public:
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_FreeData_00a901e0.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_FreeData_00a901e0.cpp
+index aad1ed886e..fea13c10bf 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_FreeData_00a901e0.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_FreeData_00a901e0.cpp
+@@ -30,7 +30,7 @@ class CIndexBuffer : public CPolymorphicResource { public:};
+ struct CStaticBlock;
+ struct CAnimatedBlock;
+ struct CCountedPointerAny { void* m_object; void* m_block; };
+-void __fastcall DestroyAnimatedBlocks(CAnimatedBlock* blocks, unsigned long count);   // 0x00A96810
++template <class _A0> void __fastcall DestructArray(struct CAnimatedBlock *, unsigned long);   // 0x00A96810
+ 
+ class C3DPrimitive2 { public:
+     virtual void v00();
+@@ -62,7 +62,7 @@ void C3DPrimitive2::FreeData()
+     VertexBufferStatus = 0;
+     IndexBuffer.reset();
+     IndexBufferStatus = 0;
+-    DestroyAnimatedBlocks(AnimatedBlocks, AnimatedBlockCount);
++    DestructArray<struct CAnimatedBlock >(AnimatedBlocks, AnimatedBlockCount);
+     StaticBlocks = 0;
+     AnimatedBlocks = 0;
+     AnimatedBlocksStatus = 0;
+diff --git a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
+index d9b13bea5d..2929978000 100644
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
+@@ -1,13 +1,13 @@
+-struct CDeviceIndependent {
+-    void* vftable;
+-};
++namespace N3DPrimitive { struct CDeviceIndependent {
++    virtual ~CDeviceIndependent();
++}; } using N3DPrimitive::CDeviceIndependent;
++
+ 
+-void __fastcall CDeviceIndependent_dtor_00a98470(CDeviceIndependent* independent);
+ void operator delete(void*);
+ 
+ void* __fastcall CDeviceIndependent_scalar_deleting_destructor(CDeviceIndependent* independent, int edx_unused, unsigned int flags)
+ {
+-    CDeviceIndependent_dtor_00a98470(independent);
++    independent->CDeviceIndependent::~CDeviceIndependent();
+     if (flags & 1)
+         operator delete(independent);
+     return independent;
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileConvexVolumeChunk_ReadFromFile_00aaab10.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileConvexVolumeChunk_ReadFromFile_00aaab10.cpp
+index 37eeebbb44..4d242b842c 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileConvexVolumeChunk_ReadFromFile_00aaab10.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileConvexVolumeChunk_ReadFromFile_00aaab10.cpp
+@@ -11,6 +11,7 @@
+ // plane at end()); then one Read3DVector + ReadFloat per plane. No sub-chunk call: the chunk is a leaf.
+ // Layout: retail C3DMeshFileChunk base is 0x2c bytes (Ego_r.pdb 0x34): Name +0x2c, Planes +0x30 (PDB +8 each).
+ #include "fable_compiler.h"
++namespace std { template <class> class allocator; }
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -62,7 +63,7 @@ private:
+ };
+ 
+ // CArray<CPlane>: an STLport vector (begin, end, end-of-storage).
+-struct CPlaneArray {
++namespace std { template <class, class> class vector; template <> class vector<class CPlane, class std::allocator<class CPlane> > { public:
+     CPlane* _M_start;
+     CPlane* _M_finish;
+     CPlane* _M_end_of_storage;
+@@ -80,7 +81,7 @@ struct CPlaneArray {
+             insert(end(), newSize - size(), x);
+     }
+     void resize(unsigned long newSize) { resize(newSize, CPlane()); }
+-};
++}; } typedef std::vector<class CPlane, class std::allocator<class CPlane> > CPlaneArray;
+ 
+ struct C3DMeshFileChunk {
+     virtual void v0();
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileHelperPointChunk_ReadFromFile_00aa9ba0.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileHelperPointChunk_ReadFromFile_00aa9ba0.cpp
+index 2dd2e385df..2995b4f5bf 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileHelperPointChunk_ReadFromFile_00aa9ba0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileHelperPointChunk_ReadFromFile_00aa9ba0.cpp
+@@ -55,7 +55,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ #include "engine/C3DVector.h"
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp
+index b867b14ef1..293ae0046e 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp
+@@ -106,7 +106,7 @@ class CVertexGroupBlock { public:                 // retail 0x18 bytes
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ class C3DMeshFileXAnimatedPrimitiveBlockChunk : public CChunkedFileSuperChunk { public:
+     CVertexGroupBlock GroupBlock;          // +0x2c
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveChunk_ReadFromFile_00aa5370.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveChunk_ReadFromFile_00aa5370.cpp
+index 13e51c7219..db89da2916 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveChunk_ReadFromFile_00aa5370.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveChunk_ReadFromFile_00aa5370.cpp
+@@ -50,7 +50,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ class C3DMeshFileXAnimatedPrimitiveChunk : public CChunkedFileSuperChunk { public:
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
+index 116b6c089f..deb9043d60 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
+@@ -1,13 +1,12 @@
+-class C3DMeshFileXLoader { public:
+-    void* vftable;
+-};
+ 
+-void __fastcall C3DMeshFileXLoader_dtor(C3DMeshFileXLoader* loader);
++
++
++#include "engine/C3DMeshFileLoader.h"
+ void operator delete(void*);
+ 
+-void* __fastcall C3DMeshFileXLoader_scalar_deleting_destructor(C3DMeshFileXLoader* loader, int edx_unused, unsigned int flags)
++void* __fastcall C3DMeshFileXLoader_scalar_deleting_destructor(C3DMeshFileLoader* loader, int edx_unused, unsigned int flags)
+ {
+-    C3DMeshFileXLoader_dtor(loader);
++    loader->C3DMeshFileLoader::~C3DMeshFileLoader();
+     if (flags & 1)
+         operator delete(loader);
+     return loader;
+diff --git a/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_ReadFromFile_00ab0130.cpp b/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_ReadFromFile_00ab0130.cpp
+index f357d5f5dc..01ecfbcf2b 100644
+--- a/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_ReadFromFile_00ab0130.cpp
++++ b/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_ReadFromFile_00ab0130.cpp
+@@ -58,7 +58,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ class C3DAnimFileObjectChunk : public CChunkedFileSuperChunk { public:
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileBoneChunk_ReadFromFile_00aba170.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileBoneChunk_ReadFromFile_00aba170.cpp
+index 392ed5a609..60b6009a11 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileBoneChunk_ReadFromFile_00aba170.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileBoneChunk_ReadFromFile_00aba170.cpp
+@@ -57,7 +57,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ class C3DMeshFileBoneChunk : public CChunkedFileSuperChunk { public:
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileGroupChunk_ReadFromFile_00abcc80.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileGroupChunk_ReadFromFile_00abcc80.cpp
+index 50f57e8fa4..bed9f90737 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileGroupChunk_ReadFromFile_00abcc80.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileGroupChunk_ReadFromFile_00abcc80.cpp
+@@ -58,7 +58,7 @@ class C3DVertexBlend2 { public:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ class C3DMeshFileGroupChunk : public CChunkedFileSuperChunk { public:
+     long BoneIndex;                        // +0x2c (PDB +0x34)
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_scalardeletingdestructor_00abeeb0.cpp b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_scalardeletingdestructor_00abeeb0.cpp
+index ad480f437b..e68f2c6a71 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_scalardeletingdestructor_00abeeb0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_scalardeletingdestructor_00abeeb0.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class C3DMeshFilePrimitiveChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class C3DMeshFilePrimitiveChunk { public: virtual ~C3DMeshFilePrimitiveChunk(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* C3DMeshFilePrimitiveChunk::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->C3DMeshFilePrimitiveChunk::~C3DMeshFilePrimitiveChunk();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_ReadFromFile_00ab9fc0.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_ReadFromFile_00ab9fc0.cpp
+index 46ea303e16..f3744a7044 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_ReadFromFile_00ab9fc0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_ReadFromFile_00ab9fc0.cpp
+@@ -54,7 +54,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk { public:
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp
+index 88f00d2c08..299e86ed11 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class C3DMeshFileClothChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class C3DMeshFileClothChunk { public: virtual ~C3DMeshFileClothChunk(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* C3DMeshFileClothChunk::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->C3DMeshFileClothChunk::~C3DMeshFileClothChunk();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_scalardeletingdestructor_00ac6290.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_scalardeletingdestructor_00ac6290.cpp
+index 7376ab699d..c68a1fe0b0 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_scalardeletingdestructor_00ac6290.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_scalardeletingdestructor_00ac6290.cpp
+@@ -1,13 +1,13 @@
+ class C3DMeshFileEngineMaterialChunk { public:
+-    void* vftable;
++    virtual ~C3DMeshFileEngineMaterialChunk();
+ };
+ 
+-void __fastcall C3DMeshFileEngineMaterialChunk_dtor(C3DMeshFileEngineMaterialChunk* chunk);
++
+ void operator delete(void*);
+ 
+ void* __fastcall C3DMeshFileEngineMaterialChunk_scalar_deleting_destructor(C3DMeshFileEngineMaterialChunk* chunk, int edx_unused, unsigned int flags)
+ {
+-    C3DMeshFileEngineMaterialChunk_dtor(chunk);
++    chunk->C3DMeshFileEngineMaterialChunk::~C3DMeshFileEngineMaterialChunk();
+     if (flags & 1)
+         operator delete(chunk);
+     return chunk;
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMapChunk_ReadFromFile_00ac03f0.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMapChunk_ReadFromFile_00ac03f0.cpp
+index b5b0bf277b..632a8595f3 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMapChunk_ReadFromFile_00ac03f0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMapChunk_ReadFromFile_00ac03f0.cpp
+@@ -59,7 +59,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ class C3DMeshFileMapChunk : public CChunkedFileSuperChunk { public:
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_ReadFromFile_00ac0010.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_ReadFromFile_00ac0010.cpp
+index 6a317cd18a..a562368429 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_ReadFromFile_00ac0010.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_ReadFromFile_00ac0010.cpp
+@@ -62,7 +62,7 @@ private:
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk { public:
+     long MaterialIndex;                    // +0x2c (PDB +0x34)
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
+index e10b006657..200c94186c 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
+@@ -23,11 +23,11 @@ struct SCountBlock {                               // the shared count block
+ namespace NParticleEngine { class CParticleEmitter; }
+ typedef NParticleEngine::CParticleEmitter CEmitter;
+ 
+-struct CEmitterPointer {                           // CCountedPointer<CParticleEmitter> (names as the landed twin 0x00AE89E0)
++template <class> class CCountedPointer; template <> class CCountedPointer<class NParticleEngine::CParticleEmitter> { public:                           // CCountedPointer<CParticleEmitter> (names as the landed twin 0x00AE89E0)
+     CEmitter*    Object;
+     SCountBlock* Block;
+-    CEmitterPointer() : Object(0), Block(0) { }
+-    ~CEmitterPointer()                             // inline here (the twin calls it out of line @ 0x00AE94A0)
++    CCountedPointer() : Object(0), Block(0) { }
++    ~CCountedPointer()                             // inline here (the twin calls it out of line @ 0x00AE94A0)
+     {
+         if (Block) {
+             if (--Block->m_count == 0) {
+@@ -36,7 +36,7 @@ struct CEmitterPointer {                           // CCountedPointer<CParticleE
+             }
+         }
+     }
+-};
++}; typedef CCountedPointer<class NParticleEngine::CParticleEmitter> CEmitterPointer;
+ 
+ struct CParticleEmitterInfo {
+     bool GetEmitterTemplate(CEmitterPointer& out, long forceLoad);   // 0x00AF1480 (bool in the PDB; the twin's spelling)
+diff --git a/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp b/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp
+index 32e9a2f2c4..36b00ec0a1 100644
+--- a/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp
++++ b/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp
+@@ -10,22 +10,22 @@
+ // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+ // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+ // is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement12 {
++template <class> class CCountedPointer; namespace NParticleEngine { class CParticleEmitter; } namespace std { template <class, class> struct pair; template <> struct pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > {
+     unsigned char _body[0xc];
+-};
++}; } typedef std::pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > SElement12;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; typedef CKeyPairCompareLess<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > SCompare;
+ 
+ void __fastcall InsertionSort_00aea530(SElement12* first, SElement12* last, SCompare comp);   // 0x00AEA530
+-void __fastcall UnguardedInsertionSortAux_00ae9db0(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x00AE9DB0
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __unguarded_insertion_sort_aux(_A0, _A0, _A0, _A2); }   // 0x00AE9DB0
+ 
+ void __fastcall FinalInsertionSort_SElement12_00aea680(SElement12* first, SElement12* last, SCompare comp)
+ {
+     if (last - first > 16) {
+         InsertionSort_00aea530(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00ae9db0(first + 16, last, (SElement12*)0, comp);
++        std::__unguarded_insertion_sort_aux<struct std::pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > *, struct std::pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> >, class CKeyPairCompareLess<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > >(first + 16, last, (SElement12*)0, comp);
+     }
+     else
+         InsertionSort_00aea530(first, last, comp);
+diff --git a/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp b/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
+index b0743185c9..6771145131 100644
+--- a/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
++++ b/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
+@@ -13,6 +13,7 @@
+ // Shape: the 20-byte pair temporary is built by an inline pair constructor: the out-of-line CCharString key copy, then
+ //   the info's implicit copy constructor (two dwords through ecx/edx, the argument advanced by 8 for its own CCharString
+ //   copy); inner scope so the two string destructors (info first, key second) precede the Dirty store.
++namespace std { template <class, class> struct pair; }
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);   // 0x0099EC30
+@@ -33,18 +34,18 @@ class CRegisteredPSCInfo { public:
+ 
+ }
+ 
+-struct SNamedEntryPair {           // std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> (20 bytes)
++namespace std {  template <> struct pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> {           // std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> (20 bytes)
+     CCharString first;
+     NParticleEngine::CRegisteredPSCInfo second;
+-    SNamedEntryPair(const CCharString& key, const NParticleEngine::CRegisteredPSCInfo& value) : first(key), second(value) { }
+-};
++    pair(const CCharString& key, const NParticleEngine::CRegisteredPSCInfo& value) : first(key), second(value) { }
++}; } typedef std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> SNamedEntryPair;
+ 
+-struct SNamedEntryPairVector {
++namespace std { template <class, class> struct pair; template <class> class allocator; template <class, class> class vector; template <> class vector<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class std::allocator<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> > > { public:
+     SNamedEntryPair* m_pFirst;
+     SNamedEntryPair* m_pLast;
+     SNamedEntryPair* m_pEnd;
+-    void PushBack(const SNamedEntryPair& pair);   // 0x00AF39C0
+-};
++    void push_back(const SNamedEntryPair& pair);   // 0x00AF39C0
++}; } typedef std::vector<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class std::allocator<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> > > SNamedEntryPairVector;
+ 
+ namespace NParticleEngine {
+ 
+@@ -60,7 +61,7 @@ void CPSCManager::RegisterPSC(const CCharString& name, const CRegisteredPSCInfo&
+ {
+     {
+         SNamedEntryPair pair(name, info);
+-        RegisteredPSCs.PushBack(pair);
++        RegisteredPSCs.push_back(pair);
+     }
+     Dirty = true;
+ }
+diff --git a/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af3a40.cpp b/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af3a40.cpp
+index 3ae7c199c7..0d277bdd06 100644
+--- a/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af3a40.cpp
++++ b/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af3a40.cpp
+@@ -9,6 +9,7 @@
+ // Shape: the 20-byte pair temporary is built by an inline pair constructor: the out-of-line CCharString key copy, then
+ // the entry's implicit copy constructor (two dwords through ecx/edx, the argument advanced by 8 for its own CCharString
+ // copy); inner scope so the two string destructors (entry first, key second) precede the Dirty store.
++namespace std { template <class, class> struct pair; }
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);   // 0x0099EC30
+@@ -20,18 +21,18 @@ struct SNamedEntry {
+     long        m_word4;
+     CCharString m_name;
+ };
+-struct SNamedEntryPair {
++namespace NParticleEngine { class CRegisteredPSCInfo; } namespace std {  template <> struct pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> {
+     CCharString first;
+     SNamedEntry second;
+-    SNamedEntryPair(const CCharString& key, const SNamedEntry& value) : first(key), second(value) { }
+-};
++    pair(const CCharString& key, const SNamedEntry& value) : first(key), second(value) { }
++}; } typedef std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> SNamedEntryPair;
+ 
+-struct SNamedEntryPairVector {
++namespace NParticleEngine { class CRegisteredPSCInfo; } namespace std { template <class, class> struct pair; template <class> class allocator; template <class, class> class vector; template <> class vector<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class std::allocator<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> > > { public:
+     SNamedEntryPair* m_pFirst;
+     SNamedEntryPair* m_pLast;
+     SNamedEntryPair* m_pEnd;
+-    void PushBack(const SNamedEntryPair& pair);   // 0x00AF39C0
+-};
++    void push_back(const SNamedEntryPair& pair);   // 0x00AF39C0
++}; } typedef std::vector<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class std::allocator<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> > > SNamedEntryPairVector;
+ 
+ struct CVectorMap_NamedEntry {
+     SNamedEntryPairVector m_vector;               // +0x00
+@@ -44,7 +45,7 @@ void CVectorMap_NamedEntry::Add(const CCharString& key, const SNamedEntry& value
+ {
+     {
+         SNamedEntryPair pair(key, value);
+-        m_vector.PushBack(pair);
++        m_vector.push_back(pair);
+     }
+     Dirty = true;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp
+index 4fd67c5691..0d725350a6 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp
+@@ -16,16 +16,13 @@
+ //   either way), and the erase(begin(), end()) around it is STLport's, not VC6/VC7.1 Dinkumware. Bytes unchanged.
+ // Respelt (kit P2_BF_2, 2026-12-18): the base call binds ?Close@CBankFile@@UAEXXZ (was the stand-in ?Close_009ce360@CBankFile@@QAEXXZ);
+ //   the local CBankFile declares Close virtual as both PDBs do; the qualified call stays direct. Bytes unchanged.
+-struct __false_type { __false_type() {} };
+-struct random_access_iterator_tag { random_access_iterator_tag() {} };
++namespace std { struct __false_type { __false_type() {} }; } using std::__false_type;
++namespace std { struct random_access_iterator_tag { random_access_iterator_tag() {} }; } using std::random_access_iterator_tag;
+ namespace NParticleEngine {
+ class CParticleEmitterInfo;
+ }
+-NParticleEngine::CParticleEmitterInfo* __fastcall __copy(const NParticleEngine::CParticleEmitterInfo* first,
+-    const NParticleEngine::CParticleEmitterInfo* last, NParticleEngine::CParticleEmitterInfo* result,
+-    const random_access_iterator_tag&, int*);                                           // 0x00AF1CE0
+-void __fastcall DestroyRange(NParticleEngine::CParticleEmitterInfo* first, NParticleEngine::CParticleEmitterInfo* last,
+-                             const __false_type& tag);                                  // 0x00AF1D90
++namespace std { template <class _A0, class _A1, class _A2> _A0 __fastcall __copy(_A0, _A0, _A0, struct std::random_access_iterator_tag const &, int *); }                                           // 0x00AF1CE0
++namespace std { template <class _A0> void __fastcall __destroy_aux(_A0, _A0, struct std::__false_type const &); }                                  // 0x00AF1D90
+ 
+ class CBankFile { public:
+     virtual ~CBankFile();                                   // +0x00 vptr (retail slot 0)
+@@ -49,8 +46,8 @@ void CParticleDataBank::Close()
+ {
+     CParticleEmitterInfo* last = ParticleEmitters._M_finish;
+     CParticleEmitterInfo* first = ParticleEmitters._M_start;
+-    CParticleEmitterInfo* kept = ::__copy(last, last, first, random_access_iterator_tag(), (int*)0);
+-    DestroyRange(kept, ParticleEmitters._M_finish, __false_type());
++    CParticleEmitterInfo* kept = ::std::__copy<class NParticleEngine::CParticleEmitterInfo *, class NParticleEngine::CParticleEmitterInfo *, int >(last, last, first, random_access_iterator_tag(), (int*)0);
++    std::__destroy_aux<class NParticleEngine::CParticleEmitterInfo * >(kept, ParticleEmitters._M_finish, __false_type());
+     ParticleEmitters._M_finish = kept;
+     CBankFile::Close();
+ }
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp
+index 30edc03437..4fb0f52e51 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp
+@@ -24,13 +24,13 @@ class CParticleEmitterInfo { public:
+ 
+ } // namespace NParticleEngine
+ 
+-struct CParticleEmitterInfoArray {                                        // retail CArray<CParticleEmitterInfo> (12 bytes)
++namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class NParticleEngine::CParticleEmitterInfo, class std::allocator<class NParticleEngine::CParticleEmitterInfo> > { public:                                        // retail CArray<CParticleEmitterInfo> (12 bytes)
+     NParticleEngine::CParticleEmitterInfo* m_pData;
+     long                                   m_size;
+     long                                   m_capacity;
+-    void Resize(unsigned long count, const NParticleEngine::CParticleEmitterInfo& value);   // 0x00AF2170
++    void resize(unsigned int count, const NParticleEngine::CParticleEmitterInfo& value);   // 0x00AF2170
+     NParticleEngine::CParticleEmitterInfo& operator[](unsigned long i) { return m_pData[i]; }
+-};
++}; } typedef std::vector<class NParticleEngine::CParticleEmitterInfo, class std::allocator<class NParticleEngine::CParticleEmitterInfo> > CParticleEmitterInfoArray;
+ 
+ struct CParticleDataBank {
+     virtual void v00();
+@@ -41,7 +41,7 @@ struct CParticleDataBank {
+ 
+ void CParticleDataBank::NotifyBankSize(unsigned long count, void* typeCounts)
+ {
+-    ParticleEmitters.Resize(count, NParticleEngine::CParticleEmitterInfo());
++    ParticleEmitters.resize((unsigned int)(count), NParticleEngine::CParticleEmitterInfo());
+     for (unsigned long i = 0; i < count; ++i) {
+         NParticleEngine::CParticleEmitterInfo& info = ParticleEmitters[i];
+         info.Index = i;
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp
+index f40bb06d2d..982b275692 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp
+@@ -26,19 +26,18 @@
+ // +0x1E0/+0x1EC/+0x210 (retail CBankFile 0x164 bytes, 12-byte array, 36-byte symbol maps).
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ 
+-struct __false_type { __false_type() {} };
++namespace std { struct __false_type { __false_type() {} }; } using std::__false_type;
+ namespace NParticleEngine {
+ class CParticleEmitterInfo;
+ }
+-void __fastcall DestroyRange(NParticleEngine::CParticleEmitterInfo* first, NParticleEngine::CParticleEmitterInfo* last,
+-                             const __false_type& tag);         // 0x00AF1D90
++namespace std { template <class _A0> void __fastcall __destroy_aux(_A0, _A0, struct std::__false_type const &); }         // 0x00AF1D90
+ template<class T> class CArray { public:                              // retail 12 bytes: {first, last, end}
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+     ~CArray()
+     {
+-        DestroyRange(_M_start, _M_finish, __false_type());
++        std::__destroy_aux<class NParticleEngine::CParticleEmitterInfo * >(_M_start, _M_finish, __false_type());
+         if (_M_start)
+             free(_M_start);
+     }
+diff --git a/rebuild/src/compiled/00/af/global_SortSElement1600af3b70_00af3b70.cpp b/rebuild/src/compiled/00/af/global_SortSElement1600af3b70_00af3b70.cpp
+index 8b5072d526..ba6092e09d 100644
+--- a/rebuild/src/compiled/00/af/global_SortSElement1600af3b70_00af3b70.cpp
++++ b/rebuild/src/compiled/00/af/global_SortSElement1600af3b70_00af3b70.cpp
+@@ -11,13 +11,13 @@
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+ #include "fable_compiler.h"
+-struct SElement16 {
++class CCharString; namespace NParticleEngine { class CRegisteredPSCInfo; } namespace std { template <class, class> struct pair; template <> struct pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> {
+     unsigned char _body[0x10];
+-};
++}; } typedef std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> SElement16;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; typedef CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> SCompare;
+ 
+ template<class Size> inline Size Lg(Size n)
+ {
+@@ -27,14 +27,14 @@ template<class Size> inline Size Lg(Size n)
+     return k;
+ }
+ 
+-void __fastcall IntrosortLoop_00af3aa0(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00AF3AA0
++namespace std { template <class _A0, class _A1, class _A2, class _A3> void __fastcall __introsort_loop(_A0, _A0, _A0, _A2, _A3); }   // 0x00AF3AA0
+ void __fastcall InsertionSort_00af3700(SElement16* first, SElement16* last, SCompare comp);   // 0x00AF3700
+-void __fastcall UnguardedInsertionSortAux_00af3240(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00AF3240
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __unguarded_insertion_sort_aux(_A0, _A0, _A0, _A2); }   // 0x00AF3240
+ FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+ {
+     if (last - first > 16) {
+         InsertionSort_00af3700(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00af3240(first + 16, last, (SElement16*)0, comp);
++        std::__unguarded_insertion_sort_aux<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> *, struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> >(first + 16, last, (SElement16*)0, comp);
+     }
+     else
+         InsertionSort_00af3700(first, last, comp);
+@@ -42,7 +42,7 @@ FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, S
+ void __fastcall Sort_SElement16_00af3b70(SElement16* first, SElement16* last, SCompare comp)
+ {
+     if (first != last) {
+-        IntrosortLoop_00af3aa0(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
++        std::__introsort_loop<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> *, struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, int, class CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> >(first, last, (SElement16*)0, (int)(Lg(last - first) * 2), comp);
+         FinalInsertionSort(first, last, comp);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp b/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp
+index f6910119ec..8340b14fe5 100644
+--- a/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp
++++ b/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp
+@@ -9,10 +9,10 @@
+ // (0x012354D0, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+ // delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+ // is named by its base. One of 14 bodies of this shape.
+-struct CListMember_00b83df0 {
++template <class> class CCountedPointer; class CEngineSimulationBase; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CCountedPointer<class CEngineSimulationBase>, class std::allocator<class CCountedPointer<class CEngineSimulationBase> > > { public:
+     void* m_head;
+-    ~CListMember_00b83df0();            // 0x00B83DF0
+-};
++    ~vector();            // 0x00B83DF0
++}; } typedef std::vector<class CCountedPointer<class CEngineSimulationBase>, class std::allocator<class CCountedPointer<class CEngineSimulationBase> > > CListMember_00b83df0;
+ 
+ class CIVCountedPointeeBase { public:
+     virtual ~CIVCountedPointeeBase() { }
+diff --git a/rebuild/src/compiled/00/b9/CEngineSceneGridCell_scalardeletingdestructor_00b970f0.cpp b/rebuild/src/compiled/00/b9/CEngineSceneGridCell_scalardeletingdestructor_00b970f0.cpp
+index 192cd310cb..902bdda5e7 100644
+--- a/rebuild/src/compiled/00/b9/CEngineSceneGridCell_scalardeletingdestructor_00b970f0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneGridCell_scalardeletingdestructor_00b970f0.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineSceneGridCell { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CEngineSceneGridCell { public: ~CEngineSceneGridCell(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CEngineSceneGridCell::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CEngineSceneGridCell::~CEngineSceneGridCell();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b9/CEngineSceneMap_Initialise_00b949a0.cpp b/rebuild/src/compiled/00/b9/CEngineSceneMap_Initialise_00b949a0.cpp
+index 7d2a38a2fa..0764ba029e 100644
+--- a/rebuild/src/compiled/00/b9/CEngineSceneMap_Initialise_00b949a0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneMap_Initialise_00b949a0.cpp
+@@ -18,7 +18,7 @@ class CEngineScene;
+ 
+ class CEngineSceneGrid { public:
+     unsigned char _body[0x20];
+-    CEngineSceneGrid(CEngineSceneGrid* levelUp);   // 0x00B93EB0
++    CEngineSceneGrid(unsigned long levelUp);   // 0x00B93EB0
+ };
+ 
+ class C2DBoxF { public: float MinX, MinY, MaxX, MaxY; };
+@@ -51,5 +51,5 @@ void CEngineSceneMap::Initialise(CEngineScene* scene, unsigned long maxLevels, c
+     MaxLevels = maxLevels;
+     Area = area;
+     GridLevels.resize(1, CCountedPointer<CEngineSceneGrid>());
+-    GridLevels[0].Reset(new CEngineSceneGrid(0));
++    GridLevels[0].Reset(new CEngineSceneGrid((unsigned long)(0)));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b9/CEngineScene_CheckVisibility_00b93cc0.cpp b/rebuild/src/compiled/00/b9/CEngineScene_CheckVisibility_00b93cc0.cpp
+index 27cfa480dd..b328ba6370 100644
+--- a/rebuild/src/compiled/00/b9/CEngineScene_CheckVisibility_00b93cc0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineScene_CheckVisibility_00b93cc0.cpp
+@@ -17,8 +17,7 @@ class CEngineSceneEnumerator;
+ class CEngineSceneGrid { public:
+     void EnumeratePrimitives(unsigned long x, unsigned long y, CEngineSceneEnumerator& enumerator);   // 0x00B92250
+     void InvalidateBoundingBoxAndDrawDistance(unsigned long x, unsigned long y, bool all);           // 0x00B91CA0
+-    bool CheckVisibilityResults(long layer, unsigned long x, unsigned long y, unsigned long groupDelay,
+-                                unsigned long minGroupSize, bool force);                           // 0x00B939E0
++    bool CheckVisibilityResults(enum EEngineOcclusionLayer layer, unsigned long x, unsigned long y, unsigned long groupDelay, unsigned long minGroupSize, bool force);                           // 0x00B939E0
+ };
+ struct CGridPointer { CEngineSceneGrid* m_pObject; long* m_pCount; };   // CCountedPointer<CEngineSceneGrid>
+ class CEngineSceneMap { public:
+@@ -50,6 +49,5 @@ void CEngineScene::CheckVisibility(long layer, bool force)
+ {
+     for (COuterNode* outer = MapListHead->Left; outer != MapListHead; outer = Next(outer))
+         for (CMapNode* inner = outer->Maps.Head->Left; inner != outer->Maps.Head; inner = Next(inner))
+-            inner->Data->GridLevelsFirst->m_pObject->CheckVisibilityResults(layer, 0, 0, OcclusionGroupDelay,
+-                                                                            OcclusionMinGroupSize, force);
++            inner->Data->GridLevelsFirst->m_pObject->CheckVisibilityResults((enum EEngineOcclusionLayer)(layer), 0, 0, OcclusionGroupDelay, OcclusionMinGroupSize, force);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230.cpp b/rebuild/src/compiled/00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230.cpp
+index 096dac3c3c..2e64b3cf1c 100644
+--- a/rebuild/src/compiled/00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230.cpp
++++ b/rebuild/src/compiled/00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230.cpp
+@@ -4,34 +4,34 @@
+ // Shape: as the landed @ 0x004AD8D0 with the list at +4 (`lea esi,[edi+4]`). The chunk label is propagated; the class is named by address.
+ extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+ 
+-struct SEntryNode_00b98230 {                          // the list node: +4 the first entry link, +8 next, +0xc prev
++template <class> class CCountedPointer; class CEngineSceneMap; namespace std { template <class, class> struct pair; template <class> struct _Rb_tree_node; template <> struct _Rb_tree_node<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > {                          // the list node: +4 the first entry link, +8 next, +0xc prev
+     long             m_0;
+-    SEntryNode_00b98230* m_pFirst;                    // +0x04
+-    SEntryNode_00b98230* m_pNext;                     // +0x08
+-    SEntryNode_00b98230* m_pPrev;                     // +0x0c
+-};
++    _Rb_tree_node* m_pFirst;                    // +0x04
++    _Rb_tree_node* m_pNext;                     // +0x08
++    _Rb_tree_node* m_pPrev;                     // +0x0c
++}; } typedef std::_Rb_tree_node<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > SEntryNode_00b98230;
+ 
+-struct CRetailEntryList_00b98230 {                    // a retail list: head node and count; clear() erases from the head's first link and re-links the head
++template <class> class CCountedPointer; class CEngineSceneMap; namespace std { template <class, class> struct pair; template <class> struct _Select1st; template <class> struct less; template <class> class allocator; template <class, class, class, class, class> class _Rb_tree; template <> class _Rb_tree<long, struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> >, struct std::_Select1st<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > >, struct std::less<long>, class std::allocator<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > > { public:                    // a retail list: head node and count; clear() erases from the head's first link and re-links the head
+     SEntryNode_00b98230* m_pHead;                     // +0x00
+     long             m_count;                      // +0x04
+-    void EraseFrom(SEntryNode_00b98230* node);        // 0x00B97580
++    private: void _M_erase(SEntryNode_00b98230* node); public:        // 0x00B97580
+     void clear()
+     {
+         if (m_count) {
+-            EraseFrom(m_pHead->m_pFirst);
++            _M_erase(m_pHead->m_pFirst);
+             m_pHead->m_pNext = m_pHead;
+             m_pHead->m_pFirst = 0;
+             m_pHead->m_pPrev = m_pHead;
+             m_count = 0;
+         }
+     }
+-    ~CRetailEntryList_00b98230()
++    ~_Rb_tree()
+     {
+         clear();
+         if (m_pHead)
+             free(m_pHead);
+     }
+-};
++}; } typedef std::_Rb_tree<long, struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> >, struct std::_Select1st<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > >, struct std::less<long>, class std::allocator<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > > CRetailEntryList_00b98230;
+ 
+ struct CEntryListOwner_00b98230 {
+     long                      m_0;
+diff --git a/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp b/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp
+index 27af355811..05d61401e5 100644
+--- a/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp
+@@ -13,7 +13,7 @@
+ //   sentinel), its resize out of line with a zero long temporary in the same frame word.
+ extern "C" void __cdecl free(void* block);             // 0x00BFEA14
+ 
+-struct CHandleList {                                   // list<CEnginePrimitiveHandle> (4 bytes)
++struct CEnginePrimitiveHandleList {                                   // list<CEnginePrimitiveHandle> (4 bytes)
+     void* _M_node;
+     void clear();                                      // 0x00834F90
+     void resize(unsigned long count);                  // 0x00BBDCB0
+@@ -63,7 +63,7 @@ struct SLongListNode {
+     SLongListNode* _M_prev;
+     long           _M_data;
+ };
+-struct CLongList {                                     // STLport list<long> (4 bytes: the sentinel node)
++namespace std { template <class, class> class list; template <> class list<long, class std::allocator<long> > { public:                                     // STLport list<long> (4 bytes: the sentinel node)
+     SLongListNode* _M_node;
+     void clear()
+     {
+@@ -76,8 +76,8 @@ struct CLongList {                                     // STLport list<long> (4
+         _M_node->_M_next = _M_node;
+         _M_node->_M_prev = _M_node;
+     }
+-    void resize(unsigned long newSize, const long& x = long());   // 0x00BBDA70
+-};
++    void resize(unsigned int newSize, const long& x = long());   // 0x00BBDA70
++}; } typedef std::list<long, class std::allocator<long> > CLongList;
+ 
+ struct CEngineInternalPrimitiveParticleGroup {
+     class CPrimitiveIterator {                         // Ego_r.pdb, 8 bytes: in-use flag and the list node
+@@ -87,7 +87,7 @@ struct CEngineInternalPrimitiveParticleGroup {
+         CPrimitiveIterator() : Valid(false) { }
+     };
+     unsigned char _pad00[0x44];
+-    CHandleList     Primitives;                        // +0x48
++    CEnginePrimitiveHandleList     Primitives;                        // +0x48
+     std::vector<CPrimitiveIterator> PrimitiveIDToIterator;   // +0x4c
+     CLongList       FreePrimitiveIDs;                  // +0x58
+     virtual void ClearAllChildPrimitives();
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveChanger_Update_00bc5ae0.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveChanger_Update_00bc5ae0.cpp
+index 583dd08027..cb4577041f 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveChanger_Update_00bc5ae0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveChanger_Update_00bc5ae0.cpp
+@@ -9,6 +9,7 @@
+ // pointee; the vector address stays in ebx from the reserve call, so the inline mask helper reads `[ebx]`/`[ebx+4]`; the flags
+ // argument is still in edx for the `__fastcall` UpdatePosition (no reload of +0x60).
+ #include "fable_compiler.h"
++namespace std { template <class> class allocator; }
+ class CEnginePrimitiveHandle;
+ 
+ class CEnginePersistentPrimitiveBase {
+@@ -74,13 +75,13 @@ public:
+     }
+ };
+ 
+-struct CRetailHandleVector {                       // STLport vector<CEnginePrimitiveHandle>: first, last, end
++namespace std { template <class, class> class vector; template <> class vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > { public:                       // STLport vector<CEnginePrimitiveHandle>: first, last, end
+     CEnginePrimitiveHandle* m_pFirst;
+     CEnginePrimitiveHandle* m_pLast;
+     CEnginePrimitiveHandle* m_pEnd;
+     unsigned long GetCount() const { return m_pLast - m_pFirst; }
+-    void reserve_00bc5e90(unsigned long count);             // 0x00BC5E90
+-};
++    void reserve(unsigned int count);             // 0x00BC5E90
++}; } typedef std::vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > CRetailHandleVector;
+ 
+ class CEnginePrimitive {                           // 12 bytes: Type, InterpolationSet, ThemeChannelDesc
+ public:
+@@ -135,7 +136,7 @@ public:
+ void CEngineInternalPrimitiveChanger::Update(const CEnginePrimitive& primitive, unsigned long flags)
+ {
+     const CEnginePrimitiveChanger& desc = static_cast<const CEnginePrimitiveChanger&>(primitive);
+-    Primitives.reserve_00bc5e90(desc.InitialSize);
++    Primitives.reserve((unsigned int)(desc.InitialSize));
+     MeshEffect = desc.MeshEffect;
+     m_currentIndex = desc.ActiveIndex;
+     PreloadAll = desc.PreloadAll;
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_Update_00bc64d0.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_Update_00bc64d0.cpp
+index 0a862b6d4d..8194429108 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_Update_00bc64d0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_Update_00bc64d0.cpp
+@@ -11,9 +11,9 @@ class CEnginePrimitive { public:
+ 
+ // sub-object living at CEngineInternalPrimitiveGroup+0x50; the callee 0xbc5e90 is
+ // a __fastcall member taking one int arg.
+-struct CInner {
+-    void Add(int v);  // 0xbc5e90 — real logic elsewhere
+-};
++class CEnginePrimitiveHandle; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > { public:
++    void reserve(unsigned int v);  // 0xbc5e90 — real logic elsewhere
++}; } typedef std::vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > CInner;
+ 
+ struct CEngineInternalPrimitiveGroup {
+     char pad_0[0x4c];   // +0x04 .. +0x4f (the vptr takes +0x00)
+@@ -27,5 +27,5 @@ struct CEngineInternalPrimitiveGroup {
+ void CEngineInternalPrimitiveGroup::Update(const CEnginePrimitive& prim, unsigned long a3)
+ {
+     m_5c = a3;
+-    inner.Add(prim.fieldC);
++    inner.reserve((unsigned int)(prim.fieldC));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bc/unattributed_CStringOwner00bc9d60_00bc9d60.cpp b/rebuild/src/compiled/00/bc/unattributed_CStringOwner00bc9d60_00bc9d60.cpp
+index ce68637232..d207f88e7f 100644
+--- a/rebuild/src/compiled/00/bc/unattributed_CStringOwner00bc9d60_00bc9d60.cpp
++++ b/rebuild/src/compiled/00/bc/unattributed_CStringOwner00bc9d60_00bc9d60.cpp
+@@ -1,24 +1,19 @@
+-// CStringOwner_00bc9d60::CStringOwner_00bc9d60() -- constructs one CMember_00bf2880 member at +0x0; the owning class is not identifiable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC9D60, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CMember_00bf2880::CMember_00bf2880 ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a non-polymorphic class whose only constructed member is a CMember_00bf2880
+-// at +0x0 (default constructor @ 0x00BF2880: stores a null data pointer and bumps the
+-// string-instance counter). No vtable store and no other initialisation, so the owning class
+-// cannot be named from the body; it is landed under a descriptive placeholder. One of
+-// 20 bodies of this shape.
+-struct CMember_00bf2880Member {
+-    CMember_00bf2880Member();                        // 0x00BF2880
+-};
++// CStringOwner_00bc9d60::CStringOwner_00bc9d60() -- constructs one CEngineTreeFilerBase member at +0x0; the owning class is not identifiable
++// Leaf: ??0CStringOwner_00bc9d60@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC9D60, 12 bytes.
++// Retail bytes:  push esi ; mov esi,ecx ; call CEngineTreeFilerBase::CEngineTreeFilerBase 0x00BF2880 ; mov eax,esi ; pop esi ; ret
++// Default constructor of a non-polymorphic class whose only constructed part is a CEngineTreeFilerBase at +0x0. No class table store and no
++// other initialisation, so the owning class cannot be named from the body; it has a descriptive name.
++#define FABLE_RETAIL_CENGINETREEFILER_INLINES
++#define FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
++#include "engine/CEngineTreeFiler.h"   // CEngineTreeFilerBase
+ 
+ struct CStringOwner_00bc9d60 {
+-    CMember_00bf2880Member m_string;                 // +0x0
++    CEngineTreeFilerBase m_string;                 // +0x0
+     CStringOwner_00bc9d60();
+ };
+ 
+ CStringOwner_00bc9d60::CStringOwner_00bc9d60()
+     : m_string()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdd980.cpp b/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdd980.cpp
+index 2230f60ba3..5791850b8c 100644
+--- a/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdd980.cpp
++++ b/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdd980.cpp
+@@ -5,7 +5,7 @@
+ // Model as a real (non-virtual) member method so the compiler emits ecx=this,
+ // arg pushed, edx untouched — matching retail's `mov ecx,[esp+8]; push eax; call`.
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseBlock(void* arg);
++    void ReleaseRequest(long arg);
+ };
+ 
+ struct CObjectCacheGroupCollection {
+@@ -24,7 +24,7 @@ void __fastcall CObjectCacheGroupCollection_ClearLoadRequest(CObjectCacheGroupCo
+ {
+     (void)edx_dummy;
+     if (self->flags & 2) {
+-        mgr->ReleaseBlock(self->field_28);
++        mgr->ReleaseRequest((long)(self->field_28));
+         self->flags &= (unsigned char)0xfd;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdda30.cpp b/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdda30.cpp
+index caaff5ea92..047872e314 100644
+--- a/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdda30.cpp
++++ b/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdda30.cpp
+@@ -1,6 +1,6 @@
+ // Leaf: ?CObjectCacheGroupCollection_ClearLoadRequest@@YIXPAUCObjectCacheGroupCollection@@PAXPAVCEngineStaticMapFileBlockManager@@@Z
+ class CEngineStaticMapFileBlockManager { public:
+-    void Release(void* block);  // __fastcall -> rewritten to __fastcall(this): ecx=this, stack arg
++    void ReleaseRequest(long block);  // __fastcall -> rewritten to __fastcall(this): ecx=this, stack arg
+ };
+ 
+ struct CObjectCacheGroupCollection {
+@@ -13,7 +13,7 @@ struct CObjectCacheGroupCollection {
+ void __fastcall CObjectCacheGroupCollection_ClearLoadRequest(CObjectCacheGroupCollection* self, void* edx, CEngineStaticMapFileBlockManager* mgr)
+ {
+     if (self->flags & 8) {
+-        mgr->Release(self->field_34);
++        mgr->ReleaseRequest((long)(self->field_34));
+         self->flags &= 0xf7;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RenderWithOcclusion_00be79d0.cpp b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RenderWithOcclusion_00be79d0.cpp
+index 3bd62f7aad..fdce3b5bcd 100644
+--- a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RenderWithOcclusion_00be79d0.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RenderWithOcclusion_00be79d0.cpp
+@@ -29,7 +29,7 @@ class CEngineOcclusionManager { public:
+     unsigned long    QueryCount;                    // +0x401C
+     void StartOcclusionTest();                     // 0x00B8D090 (NF34: Ego_r + FableWin)
+     void EndOcclusionTest(unsigned long handle);         // 0x00B8D0A0 (NF34: Ego_r + FableWin)
+-    unsigned long GetQueryResult(long handle, bool wait);   // 0x00B8D0B0
++    unsigned long GetResult(unsigned long handle, bool wait);   // 0x00B8D0B0
+     unsigned long RenderOcclusionBox(const CMatrix3x4& box); // 0x00B8D420 (Ego_r + FableWin QAEK)
+     FABLE_FORCEINLINE long AddQuery()
+     {
+@@ -79,7 +79,7 @@ void CLandscapeBackgroundPatch::RenderWithOcclusion(long& queryHandle, bool& occ
+ {
+     if (g_pEngine->OcclusionEnabled) {
+         if (queryHandle >= 0) {
+-            if (NEngineInternal::GPOcclusionManager->GetQueryResult(queryHandle, true) == 0) {
++            if (NEngineInternal::GPOcclusionManager->GetResult((unsigned long)(queryHandle), true) == 0) {
+                 float y = (float)((Parent->Map->Header)->OriginY + MapY);
+                 float x = (float)((Parent->Map->Header)->OriginX + MapX);
+                 CMatrix3x4 box;
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_CLandscapeBackgroundLoadTask_00bf63e0.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_CLandscapeBackgroundLoadTask_00bf63e0.cpp
+index c452ab6e6e..e75cb55816 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_CLandscapeBackgroundLoadTask_00bf63e0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_CLandscapeBackgroundLoadTask_00bf63e0.cpp
+@@ -5,7 +5,7 @@ struct CRequestOwner_00bf63e0 {                   // the owned object: a virtual
+     virtual ~CRequestOwner_00bf63e0();
+ };
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(void* request);            // 0x00BE0400
++    void ReleaseRequest(long request);            // 0x00BE0400
+ };
+ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable
+     CRequestOwner_00bf63e0*             m_pOwner;      // +0x00
+@@ -23,5 +23,5 @@ CLandscapeBackgroundLoadTask::~CLandscapeBackgroundLoadTask()
+     if (m_pOwner)
+         delete m_pOwner;
+     if (m_requested)
+-        m_pManager->ReleaseRequest(m_pRequest);
++        m_pManager->ReleaseRequest((long)(m_pRequest));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bf6410.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bf6410.cpp
+index 4c8ca77bb1..088c3af71a 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bf6410.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bf6410.cpp
+@@ -5,7 +5,7 @@ struct CRequestOwner_00bf63e0 {                   // the owned object: a virtual
+     virtual ~CRequestOwner_00bf63e0();
+ };
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(void* request);            // 0x00BE0400
++    void ReleaseRequest(long request);            // 0x00BE0400
+ };
+ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable
+     CRequestOwner_00bf63e0*             m_pOwner;      // +0x00
+@@ -21,7 +21,7 @@ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable
+ void CLandscapeBackgroundLoadTask::ReleaseFileBlockLoad()
+ {
+     if (m_requested) {
+-        m_pManager->ReleaseRequest(m_pRequest);
++        m_pManager->ReleaseRequest((long)(m_pRequest));
+         m_requested = false;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp
+index 063088936b..a8c9a0fbcd 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp
+@@ -11,7 +11,7 @@ struct CRequestOwner_00bf8c10 {                   // the owned object: a virtual
+     virtual ~CRequestOwner_00bf8c10();
+ };
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(void* request);            // 0x00BE0400
++    void ReleaseRequest(long request);            // 0x00BE0400
+ };
+ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable: freed through the landscape memory manager
+     CRequestOwner_00bf8c10*             m_pOwner;      // +0x00
+@@ -25,7 +25,7 @@ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable: freed
+         if (m_pOwner)
+             delete m_pOwner;
+         if (m_requested)
+-            m_pManager->ReleaseRequest(m_pRequest);
++            m_pManager->ReleaseRequest((long)(m_pRequest));
+     }
+     static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+diff --git a/rebuild/src/compiled/00/bf/STLvector_resize_00bf97a0.cpp b/rebuild/src/compiled/00/bf/STLvector_resize_00bf97a0.cpp
+index 8b21bf2a7e..96537c0eee 100644
+--- a/rebuild/src/compiled/00/bf/STLvector_resize_00bf97a0.cpp
++++ b/rebuild/src/compiled/00/bf/STLvector_resize_00bf97a0.cpp
+@@ -28,7 +28,7 @@ public:
+ };
+ 
+ namespace std {
+-template <class _Tp>
++template <class _Tp> class allocator; template <class _Tp, class _Alloc = allocator<_Tp> >
+ class vector {
+ public:
+     _Tp* _M_start;                                      // +0x00
+diff --git a/rebuild/src/compiled/00/f3/CSurfaceCompositor_scalardeletingdestructor_00f39d10.cpp b/rebuild/src/compiled/00/f3/CSurfaceCompositor_scalardeletingdestructor_00f39d10.cpp
+index 2d87ce1ed2..1f94cfaadc 100644
+--- a/rebuild/src/compiled/00/f3/CSurfaceCompositor_scalardeletingdestructor_00f39d10.cpp
++++ b/rebuild/src/compiled/00/f3/CSurfaceCompositor_scalardeletingdestructor_00f39d10.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CSurfaceCompositor { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++struct CSurfaceCompositor { virtual ~CSurfaceCompositor(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CSurfaceCompositor::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CSurfaceCompositor::~CSurfaceCompositor();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

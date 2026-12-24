@@ -1,0 +1,595 @@
+changed lines 1744 kinds 594 headers []
+84 tor_00bb17b0.cpp | -
+42 tor_00bb17b0.cpp | -}
+37 tor_00bb17b0.cpp | -};
+37 tor_00bb17b0.cpp | -{
+34 tor_00bb17b0.cpp | +// Retail: Fable.exe (TLC, VC7.1) @ 0x00BB17B0.
+33 tor_00bb17b0.cpp | +//   0x00BB1780 emits it.
+27 tor_00bb17b0.cpp | -    if (flags & 1)
+26 tor_00bb17b0.cpp | +// CEngineSubPrimitive2DClockSprite::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+26 nce_00aa8460.cpp | +}
+22 tor_00bb17b0.cpp | +// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
+16 tor_00bb6710.cpp | -    void* vftable;
+16 tor_00bb6710.cpp | -void operator delete(void*);
+15 tor_00bb6710.cpp | -class CEngineClothRenderer { public:
+15 ive_00b8d0b0.cpp | +{
+14 tor_00bb17b0.cpp | -    return this;
+14 tor_00bb17b0.cpp | +// Identity: slot 0 of the class table 0x012A55AC in Fable.exe, whose type descriptor names CEngineSubPrimitive2DClockSprite; the name is in
+14 0bbbb60_test.cpp | +// an explicit destructor call (flags 0) runs it and frees nothing. Self-contained model: the row's object is the unit that emits the function.
+14 0bbbb60_test.cpp | +#include <cstdlib>
+14 0bbbb60_test.cpp | +static int g_destroyed = 0, g_freed = 0;
+14 0bbbb60_test.cpp | +static void* g_block = 0;
+14 0bbbb60_test.cpp | +struct Base { virtual ~Base() { } };
+14 0bbbb60_test.cpp | +struct Object : Base {
+14 0bbbb60_test.cpp | +    int state;
+14 0bbbb60_test.cpp | +    Object() : state(1) { }
+14 0bbbb60_test.cpp | +    virtual ~Object() { ++g_destroyed; }
+14 0bbbb60_test.cpp | +    static void* operator new(size_t size) { return std::malloc(size); }
+14 0bbbb60_test.cpp | +    static void operator delete(void* block) { ++g_freed; g_block = block; std::free(block); }
+14 0bbbb60_test.cpp | +    Object* object = new Object;
+14 0bbbb60_test.cpp | +    Base* base = object;
+14 0bbbb60_test.cpp | +    delete base;
+14 0bbbb60_test.cpp | +    if (g_destroyed != 1 || g_freed != 1 || g_block != object) { std::printf("00bbbb60 FAIL delete\n"); return 1; }
+14 0bbbb60_test.cpp | +    Object* kept = new Object;
+14 0bbbb60_test.cpp | +    kept->~Object();
+14 0bbbb60_test.cpp | +    if (g_destroyed != 2 || g_freed != 1) { std::printf("00bbbb60 FAIL destructor call\n"); return 1; }
+14 0bbbb60_test.cpp | +    std::free(kept);
+14 0bbbb60_test.cpp | +    return 0;
+13 tor_00ba7be0.cpp | +#include "../src/compiled/00/b9/CEngineSubPrimitiveStaticMesh_CEngineSubPrimitiveStaticMesh_00b9cb10.cpp"
+13 nce_00aa8460.cpp | +namespace std {
+13 0bbbb60_test.cpp | -#include <stdio.h>
+13 0bbbb60_test.cpp | +// Behaviour of CEngineSubPrimitiveDecal's deleting destructor (0x00BBBB60): `delete` through a pointer to the base runs the destructor once and frees the object once;
+13 0bbbb60_test.cpp | +#include <cstdio>
+13 0bbbb60_test.cpp | +};
+13 0bbbb60_test.cpp | +int main()
+12 tor_00bb17b0.cpp | -struct CEngineSubPrimitive2DClockSprite {
+12 0bbbb60_test.cpp | -int main(void){ printf("PASS_00bbbb60\n"); return 0; }
+12 0bbbb60_test.cpp | +    std::printf("PASS_00bbbb60\n");
+9 ite_00bb1780.cpp | +    static void __fastcall operator delete(void* object);   // 0x00BEB550
+9 tor_00bbbb60.cpp | -//
+9 tor_00af21e0.cpp | +// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the destructor
+6 tor_00bb17b0.cpp | +//   FableWin.pdb, Ego_d.pdb (`vector deleting destructor'). It calls 0x0099A300 and 0x00BEB550.
+6 tor_00bbbb60.cpp | -// CEngineSubPrimitiveDecal::`vector deleting destructor'
+6 tor_00bbbb60.cpp | -// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+6 tor_00bbbb60.cpp | -//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+6 tor_00bbbb60.cpp | -//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+6 tor_00bbbb60.cpp | -// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+6 tor_00bbbb60.cpp | -// Deallocator @0x4c73b0 is called thiscall (self in ecx).
+6 tor_00bbbb60.cpp | -// Both callees are declared but NOT defined in this TU so /O2 cannot
+6 tor_00bbbb60.cpp | -// inline them away -- the compiler must emit a real `call`.
+6 tor_00bbbb60.cpp | -    void Destroy();                 // @0x838a00
+6 tor_00bbbb60.cpp | -    void FreeSelf();                // @0x4c73b0
+6 tor_00bbbb60.cpp | -    void *ScalarDeletingDestructor(unsigned int flags);
+6 tor_00bbbb60.cpp | -void *CEngineSubPrimitiveDecal::ScalarDeletingDestructor(unsigned int flags)
+6 tor_00bbbb60.cpp | -    Destroy();
+6 tor_00bbbb60.cpp | -        FreeSelf();
+6 tor_00bb6c20.cpp | +//   Ego_d.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x0099A300 and 0x00BEB550.
+6 tor_00b3ab80.cpp | -// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+6 tor_00b3ab80.cpp | -void __cdecl operator delete(void* p);
+6 tor_00b3ab80.cpp | -void* CEngineInternalAttachedPrimitiveInfo::ScalarDeletingDestructor(unsigned flags) {
+6 tor_00b3ab80.cpp | -    this->Dtor();
+6 tor_00b3ab80.cpp | -    if (flags & 1) ::operator delete(this);
+6 nce_00aa8460.cpp | +// Fidelity: scaffolding, an explicit specialization: the template under its own name with the layout this function reads; not retail text.
+6 nce_00aa8460.cpp | +public:
+6 lID_00b8d6c0.cpp | +template <class, class> struct pair;
+6 f60_00bdaec0.cpp | -    virtual void Override_00bdaf60();
+5 tor_00bbbb60.cpp | -struct CEngineSubPrimitiveDecal
+5 tor_00af21e0.cpp | +//   Ego_r.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x00AF1600 and 0x00BFE9BC.
+4 tor_00bb17b0.cpp | +#include "../src/compiled/00/bb/CEngineSubPrimitive2DClockSprite_CEngineSubPrimitive2DClockSprite_00bb1780.cpp"
+4 tor_00bb6710.cpp | +// Identity: slot 0 of the class table 0x012A56EC in Fable.exe, whose type descriptor names CEngineClothRenderer; the name is in Ego_r.pdb,
+4 tor_00bb6710.cpp | +//   FableWin.pdb (`vector deleting destructor'). It calls 0x00BB6730 and 0x00BFE9BC.
+4 tor_00bbbb60.cpp | +// Identity: slot 0 of the class table 0x012A5ADC in Fable.exe, whose type descriptor names CEngineSubPrimitiveDecal; the name is in Ego_d.pdb,
+4 new_00af8b00.cpp | -template<long ObjectSize,long BlockCount>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry B
+4 new_00af8b00.cpp | +template<long ObjectSize,long BlockCount>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry B
+4 tor_00af7b40.cpp | -void* __fastcall CParticle_scalar_deleting_destructor(
+4 tor_00b3ab80.cpp | -class CEngineInternalAttachedPrimitiveInfo { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+4 nce_00aa8460.cpp | +template <class> class allocator;
+4 nce_00aa8460.cpp | +template <class> class CCountedPointer;
+4 nce_00aa8460.cpp | +class CChunkedFileChunk;
+4 nce_00aa8460.cpp | +template <class, class> class vector;
+4 tor_00aa4150.cpp | -        operator delete(manager);
+4 tor_00aa4150.cpp | -    return manager;
+4 tor_00aa4150.cpp | +#include "../src/compiled/00/aa/C3DAnimationManager_C3DAnimationManager_00aa0f60.cpp"
+4 ive_00b8d0b0.cpp | -class CEnginePrimitive;
+4 tor_00bd7cb0.cpp | +#include "../src/compiled/00/bc/CEngineSubPrimitiveAnimatedMesh_CEngineSubPrimitiveAnimatedMesh_00bce740.cpp"
+3 ays_00adf2a0.cpp | +private:
+3 tor_00b29760.cpp | +//   Ego_r.pdb (`vector deleting destructor'), FableWin.pdb (`vector deleting destructor'). It calls 0x00B29780 and 0x00BFE9BC.
+3 tor_00aa7370.cpp | -    }
+3 tor_00bf3490.cpp | +// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the function
+3 tor_00b83fa0.cpp | -void __fastcall CEngineSimulationManager_dtor(CEngineSimulationManager* manager);
+3 tor_00b83fa0.cpp | -void* __fastcall CEngineSimulationManager_scalar_deleting_destructor(CEngineSimulationManager* manager, int edx_unused, unsigned int flags)
+3 tor_00b83fa0.cpp | -    CEngineSimulationManager_dtor(manager);
+3 850_00a97850.cpp | -struct __declspec(novtable) CCountedBufferPair_00a97850 : CIVCountedPointeeBase {
+3 850_00a97850.cpp | +struct __declspec(novtable) CTriangleList : CIVCountedPointeeBase {
+3 850_00a97850.cpp | -    ~CCountedBufferPair_00a97850();
+3 850_00a97850.cpp | -CCountedBufferPair_00a97850::~CCountedBufferPair_00a97850()
+3 tor_00bdbf20.cpp | +#include "../src/compiled/00/bd/CEngineVSConstantLayoutBasic_CEngineVSConstantLayoutBasic_00bdbb70.cpp"
+3 0af7b40_test.cpp | -    g_dtor = g_free = 0;
+3 0af7b40_test.cpp | -    void* r0 = CParticle_scalar_deleting_destructor(&a, 0, 0);
+3 0af7b40_test.cpp | -    bool ok0 = (r0 == &a) && (g_dtor == 1) && (g_free == 0);
+3 0b9c150_test.cpp | -    void* r0 = CEngineSubPrimitiveMeshBase_scalar_deleting_destructor(obj, 0, 0);
+2 tor_00bb6710.cpp | -void __fastcall CEngineClothRenderer_dtor(CEngineClothRenderer* renderer);
+2 tor_00bb6710.cpp | -void* __fastcall CEngineClothRenderer_scalar_deleting_destructor(CEngineClothRenderer* renderer, int edx_unused, unsigned int flags)
+2 tor_00bb6710.cpp | -    CEngineClothRenderer_dtor(renderer);
+2 tor_00bb6710.cpp | -        operator delete(renderer);
+2 tor_00bb6710.cpp | -    return renderer;
+2 ays_00adf2a0.cpp | +bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool& pool)
+2 tor_00af21e0.cpp | +// NParticleEngine::CParticleDataBank::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+2 tor_00af21e0.cpp | +// Identity: slot 0 of the class table 0x0129F38C in Fable.exe, whose type descriptor names NParticleEngine::CParticleDataBank; the name is in
+2 tor_00af21e0.cpp | +#include "../src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp"
+2 tor_00af7b40.cpp | -namespace NParticleEngine {
+2 tor_00af7b40.cpp | -using NParticleEngine::CParticle;
+2 tor_00af7b40.cpp | +//   Ego_d.pdb, Ego_r.pdb (`vector deleting destructor'), FableWin.pdb (`vector deleting destructor'). It calls 0x00AF7B60 and 0x00AF8650.
+2 tor_00ba7be0.cpp | -class CEngineSubPrimitiveStaticMesh
+2 tor_00ba7be0.cpp | -{ public:
+2 ace_00bacba0.cpp | -    bool occ(C3DBoundingBox& bbox, int f58, int f5c);
+2 ace_00bacba0.cpp | +    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
+2 tor_00baa380.cpp | -    unsigned char _body[0x4];
+2 tor_00baa380.cpp | +#include "engine/CEngineInternalPrimitiveMorphInfo.h"
+2 tor_00b3ab80.cpp | +// Identity: slot 0 of the class table 0x012A1AB8 in Fable.exe, whose type descriptor names CEngineInternalAttachedPrimitiveInfo; the name is
+2 tor_00aa7370.cpp | +//   0x00BFEA14.
+2 tor_00bfc860.cpp | +#include "../src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc410.cpp"
+2 tor_00b8b600.cpp | -struct CEnginePrimitiveRenderUtil { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+2 lID_00b8d6c0.cpp | -struct SHandlePair {                            // std::pair<unsigned long, unsigned long>
+2 lID_00b8d6c0.cpp | +template <> struct pair<unsigned long, unsigned long> {   // std::pair<unsigned long, unsigned long>
+2 lID_00b8d6c0.cpp | -    SHandlePair(unsigned long a, unsigned long b) : first(a), second(b) { }
+2 lID_00b8d6c0.cpp | +    pair(unsigned long a, unsigned long b) : first(a), second(b) { }
+2 lID_00b8d6c0.cpp | +typedef std::pair<unsigned long, unsigned long> SHandlePair;
+2 lID_00b8d6c0.cpp | -struct CHandleMapper {                          // STLport vector<pair<unsigned long, unsigned long> >
+2 tor_00a85e20.cpp | +#include "../src/compiled/00/a7/CNavQuadTree_CNavQuadTree_00a7a760.cpp"
+2 ort_00a84ff0.cpp | +template <class, class> class CKeyPairCompareLess;
+2 les_00ae1030.cpp | -    bool AllocateArrays(CMovableResourceMemoryPool&); // 0x00adf2a0
+2 les_00ae1030.cpp | +    bool AllocateArrays(CMovableResourceMemoryPool&);   // 0x00adf2a0
+2 ist_00b6e260.cpp | -    long IsQueryVisible(unsigned long id, bool wait);   // 0x00B8D0B0
+2 ist_00b6e260.cpp | +    unsigned long GetResult(unsigned long id, bool wait);   // 0x00B8D0B0
+2 f60_00bdaec0.cpp | -// [thunk] CMulti_00bdaf60::Override_00bdaf60 `adjustor{4}' -- second-base override entry: this -= 4, jump to CMulti_00bdaf60::Override_00bdaf60 @ 0x00BDAF60
+2 f60_00bdaec0.cpp | -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDAEC0, oracle length 8 bytes.
+2 f60_00bdaec0.cpp | -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+2 f60_00bdaec0.cpp | -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+2 f60_00bdaec0.cpp | -// Retail bytes:  sub ecx,4 ; jmp CMulti_00bdaf60::Override_00bdaf60
+2 f60_00bdaec0.cpp | -// Compiler-generated adjustor thunk: CMulti_00bdaf60 inherits two polymorphic bases that both declare the
+2 f60_00bdaec0.cpp | -// virtual; the override sits in the primary vtable and the SECOND base's vtable (at +4) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+2 f60_00bdaec0.cpp | -// the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+2 f60_00bdaec0.cpp | -// @ 0x00BDAF60 (named from the manifest when its label is unique). The override itself is a
+2 f60_00bdaec0.cpp | -// separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+2 f60_00bdaec0.cpp | -// Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+2 f60_00bdaec0.cpp | -// and the second base's vtable gets this adjustor thunk.
+2 f60_00bdaec0.cpp | -struct CMulti_00bdaf60 : CFirstBase, CSecondBase {
+2 f60_00bdaec0.cpp | -void CMulti_00bdaf60::Override_00bdaf60()
+2 f60_00bdaec0.cpp | -// The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+2 f60_00bdaec0.cpp | -// constructs the object; this helper is that construction, nothing more. The lander grades the
+2 f60_00bdaec0.cpp | -// largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+2 f60_00bdaec0.cpp | -// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+2 f60_00bdaec0.cpp | -//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+2 f60_00bdaec0.cpp | -namespace {
+2 f60_00bdaec0.cpp | -void* MakeOne()
+2 f60_00bdaec0.cpp | -    return new CMulti_00bdaf60;
+2 f60_00bdaec0.cpp | +// [thunk] CEngineLandscapeMemoryManager::`vector deleting destructor' `adjustor{4}'(unsigned int) -- entry in the table of the second base: this -= 4, jump to the deleting destructor 0x00BDAF60
+2 f60_00bdaec0.cpp | +// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDAEC0, 8 bytes: `sub ecx,4 ; jmp 0x00BDAF60`.
+2 f60_00bdaec0.cpp | +// Identity: slot 0 of the class table 0x012A7CA8 in Fable.exe, the table of the base at +4 of CEngineLandscapeMemoryManager. No PDB lists thunks: this is
+2 f60_00bdaec0.cpp | +//   the compiler's spelling, as in the landed 0x00B83D20 and 0x009D80A0.
+2 f60_00bdaec0.cpp | +// Unit (Option S): the compiler generates this function beside the class tables and it has no text of its own. The unit of the destructor 0x00BD9ED0 emits it.
+2 tor_00bcd7a0.cpp | -void __fastcall CEnginePrimitiveManagerWeaponTrails_dtor(CEnginePrimitiveManagerWeaponTrails* trails);
+2 tor_00bcd7a0.cpp | -void* __fastcall CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor(CEnginePrimitiveManagerWeaponTrails* trails, int edx_unused, unsigned int flags)
+2 tor_00bcd7a0.cpp | -    CEnginePrimitiveManagerWeaponTrails_dtor(trails);
+2 tor_00bcd7a0.cpp | -        operator delete(trails);
+2 tor_00bcd7a0.cpp | -    return trails;
+2 ea0_00bcbea0.cpp | -// Leaf: ??1CEnginePrimitiveManagerTrailsBase_00bcbea0@
+2 ea0_00bcbea0.cpp | +// CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0xc, then ~CBase
+2 ea0_00bcbea0.cpp | -// CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (abstract: `__declspec(novtable)`). The
+2 ea0_00bcbea0.cpp | -// chunk label "CEnginePrimitiveManagerSpriteTrails `scalar deleting destructor'" is wrong (no flag test): this is the inline destructor of the trails
+2 ea0_00bcbea0.cpp | -// managers' shared base, emitted in the sprite-trail and weapon-trail translation units; named by address.
+2 ea0_00bcbea0.cpp | +// CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (`__declspec(novtable)`).
+2 ea0_00bcbea0.cpp | +// Identity: the only caller is the scalar deleting destructor 0x00BCBE80, slot 0 of the class table of CEnginePrimitiveManagerSpriteTrails (RTTI in
+2 ea0_00bcbea0.cpp | +// Fable.exe); FableWin.pdb lists the destructor under this name.
+2 ea0_00bcbea0.cpp | +    ~CEnginePrimitiveManagerSpriteTrails();
+2 ea0_00bcbea0.cpp | +CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails()
+2 ves_00b0c910.cpp | -    void PreparePrimitives(float distance, const CEnginePrimitivePrepareInfo* info);     // 0x00AEE560
+2 ves_00b0c910.cpp | -            it->Get()->PreparePrimitives(distance, &info);
+2 ves_00b0c910.cpp | +            it->Get()->PreparePrimitives(distance, info);
+2 ate_00b49660.cpp | +template <long, long> class CDynamicObjectHeap;
+2 ate_00b49660.cpp | -void* CDynamicObjectHeap_56_16::Allocate(unsigned long size)
+2 ate_00b49660.cpp | +void* CDynamicObjectHeap<56, 16>::Alloc(long size)
+2 eap_00b48be0.cpp | -template<long ObjectSize,long BlockCount>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry B
+2 eap_00b48be0.cpp | +template<long ObjectSize,long BlockCount>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry B
+2 0af7b40_test.cpp | -static int g_dtor = 0;
+2 0af7b40_test.cpp | -        return 0;
+2 0b8d0b0_test.cpp | -    if (r1 != 0) { printf("FAIL r1\n"); return 1; }
+2 0b9c150_test.cpp | -    g_dtor = g_del = 0; g_lastDel = 0;
+2 0b9c150_test.cpp | -    bool ok0 = (r0 == obj) && (g_dtor == 1) && (g_del == 0);
+2 0bcbea0_test.cpp | -struct CEnginePrimitiveManagerTrailsBase_00bcbea0 : CBaseClassNonCopyable { long m_type; bool m_enabled; CVertexShader m_vertexShader; CEngineDynamic3DResourceManager m_resources; ~CEnginePrimitiveManagerTrailsBase_00bcbea0() { }
+2 0bcbea0_test.cpp | +struct CEnginePrimitiveManagerSpriteTrails : CBaseClassNonCopyable { long m_type; bool m_enabled; CVertexShader m_vertexShader; CEngineDynamic3DResourceManager m_resources; ~CEnginePrimitiveManagerSpriteTrails() { } };
+1 tor_00bb17b0.cpp | -// CEngineSubPrimitive2DClockSprite::`vector deleting destructor'  @ 0x00bb17b0
+1 tor_00bb17b0.cpp | -// push esi; mov esi,ecx; call dtor; test [esp+8],1; je L; mov ecx,esi; call delete; L: mov eax,esi; ret 4
+1 tor_00bb17b0.cpp | -    void destroy();                       // 0x0099a300  scalar destructor
+1 tor_00bb17b0.cpp | -    void freeMem();                       // 0x00beb550  member operator delete (this in ecx)
+1 tor_00bb17b0.cpp | -    void* vec_deleting_destructor(unsigned int flags);
+1 tor_00bb17b0.cpp | -void* CEngineSubPrimitive2DClockSprite::vec_deleting_destructor(unsigned int flags)
+1 tor_00bb17b0.cpp | -    this->destroy();
+1 tor_00bb17b0.cpp | -        this->freeMem();
+1 tor_00bb17b0.cpp | +// Leaf: ??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z
+1 tor_00bb6710.cpp | +// Leaf: ??_GCEngineClothRenderer@@UAEPAXI@Z
+1 tor_00bbbb60.cpp | +// Leaf: ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z
+1 tor_00bb6c20.cpp | +// Leaf: ??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z
+1 ays_00adf2a0.cpp | -// CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool*) -- allocates one movable block of Size * 0x44 bytes from the pool and carves it into the positions, last positions, saved positions, accelerations and alphas arr
+1 ays_00adf2a0.cpp | +// Leaf: ?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z
+1 ays_00adf2a0.cpp | +// CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool&) -- allocates one movable block of Size * 0x44 bytes from the pool and carves it into the positions, last positions, saved positions, accelerations and alphas arr
+1 ays_00adf2a0.cpp | -    bool AllocateArrays(CMovableResourceMemoryPool* pool);
+1 ays_00adf2a0.cpp | +    bool AllocateArrays(CMovableResourceMemoryPool& pool);
+1 ays_00adf2a0.cpp | -bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool* pool)
+1 ays_00adf2a0.cpp | -    MemoryPool = pool;
+1 ays_00adf2a0.cpp | -    if (!pool->AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
+1 ays_00adf2a0.cpp | +    MemoryPool = &pool;
+1 ays_00adf2a0.cpp | +    if (!pool.AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
+1 cle_00af7a90.cpp | -// Leaf: ??0CParticle
+1 cle_00af7a90.cpp | +// Leaf: ??0CParticle@NParticleEngine@@QAE@XZ
+1 cle_00af7a90.cpp | +    static void __fastcall operator delete(void* object);                 // 0x00AF8650
+1 cle_00af7a90.cpp | +    virtual ~CParticle();                                                 // 0x00AF7B60
+1 tor_00af21e0.cpp | -void __fastcall CParticleDataBank_dtor(CParticleDataBank* bank);
+1 tor_00af21e0.cpp | -void* __fastcall CParticleDataBank_scalar_deleting_destructor(CParticleDataBank* bank, int edx_unused, unsigned int flags)
+1 tor_00af21e0.cpp | -    CParticleDataBank_dtor(bank);
+1 tor_00af21e0.cpp | -        operator delete(bank);
+1 tor_00af21e0.cpp | -    return bank;
+1 tor_00af21e0.cpp | +// Leaf: ??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
+1 tor_00af7b40.cpp | -// CParticle::`vector_deleting_destructor'
+1 tor_00af7b40.cpp | -// Retail 0x00af7b40 — MSVC scalar/vector deleting destructor thunk.
+1 tor_00af7b40.cpp | -// push esi; mov esi,ecx; call 0xaf7b60 (dtor body); test [esp+8],1;
+1 tor_00af7b40.cpp | -// je skip; mov ecx,esi; call 0xaf8650 (member operator delete);
+1 tor_00af7b40.cpp | -// skip: mov eax,esi; pop esi; ret 4
+1 tor_00af7b40.cpp | -// Naming (NF460, queue nf458): the callees are NParticleEngine::CParticle::~CParticle 0x00AF7B60 (??1CParticle@NParticleEngine@@UAE@XZ) and
+1 tor_00af7b40.cpp | -//   CParticle::operator delete 0x00AF8650 (??3CParticle@NParticleEngine@@SIXPAX@Z), Ego_r + FableWin and both rows' Leaf lines (were the stand-ins
+1 tor_00af7b40.cpp | -//   CParticle::inner_dtor / member_free on a global CParticle). The class moves into NParticleEngine, so this row's own descriptive free self
+1 tor_00af7b40.cpp | -//   now takes a NParticleEngine::CParticle* (r456a). Same bytes.
+1 tor_00af7b40.cpp | -    virtual ~CParticle();                                  // 0x00AF7B60
+1 tor_00af7b40.cpp | -    static void __fastcall operator delete(void* object);  // 0x00AF8650 (the class pool free, object in ecx)
+1 tor_00af7b40.cpp | -    CParticle* particle, int /*edx*/, unsigned int flags)
+1 tor_00af7b40.cpp | -    particle->CParticle::~CParticle();
+1 tor_00af7b40.cpp | -        CParticle::operator delete(particle);
+1 tor_00af7b40.cpp | -    return particle;
+1 tor_00af7b40.cpp | +// Leaf: ??_GCParticle@NParticleEngine@@UAEPAXI@Z
+1 tor_00be2520.cpp | -// CEngineSubPrimitive2DViewport::`vector_deleting_destructor'  @ 0x00be2520
+1 tor_00be2520.cpp | -// Standard MSVC vector deleting destructor idiom:
+1 tor_00be2520.cpp | -//   push esi; mov esi,ecx; call scalar_dtor; test [esp+8],1; je L;
+1 tor_00be2520.cpp | -//   mov ecx,esi; call delete_helper; L: mov eax,esi; pop esi; ret 4
+1 tor_00be2520.cpp | -    void Destroy();      // scalar destructor body   @ 0x0099a300
+1 tor_00be2520.cpp | -    void FreeMemory();   // delete-path helper        @ 0x00beb550
+1 tor_00be2520.cpp | -    void* scalar_deleting_destructor(unsigned int flags);
+1 tor_00be2520.cpp | -// Destroy() / FreeMemory() are intentionally left undefined in this TU so the
+1 tor_00be2520.cpp | -// compiler must emit real external thiscall CALLs (matching retail).
+1 tor_00be2520.cpp | -void* CEngineSubPrimitive2DViewport::scalar_deleting_destructor(unsigned int flags)
+1 tor_00be2520.cpp | -    this->Destroy();
+1 tor_00be2520.cpp | -        this->FreeMemory();
+1 tor_00be2520.cpp | +// Leaf: ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
+1 tor_00be2520.cpp | +#include "../src/compiled/00/be/CEngineSubPrimitive2DViewport_CEngineSubPrimitive2DViewport_00be1b50.cpp"
+1 ion_00be79d0.cpp | -//   EndQuery(long) 0x00B8D0A0 (empty in retail; byte-identical bodies carry propagated labels), GetQueryResult(long, bool)
+1 ion_00be79d0.cpp | +//   EndQuery(long) 0x00B8D0A0 (empty in retail; byte-identical bodies carry propagated labels), GetResult(unsigned long, bool)
+1 ion_00be79d0.cpp | -    unsigned long GetQueryResult(long handle, bool wait);   // 0x00B8D0B0
+1 ion_00be79d0.cpp | +    unsigned long GetResult(unsigned long handle, bool wait);   // 0x00B8D0B0
+1 ion_00be79d0.cpp | -            if (NEngineInternal::GPOcclusionManager->GetQueryResult(queryHandle, true) == 0) {
+1 ion_00be79d0.cpp | +            if (NEngineInternal::GPOcclusionManager->GetResult(queryHandle, true) == 0) {
+1 tor_00ba7be0.cpp | +// Leaf: ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+1 ace_00bacba0.cpp | +// Leaf: ?CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace@@YI_NPAVCEngineInternalPrimitiveOcclusionGroup@@HAAVC3DBoundingBox@@@Z
+1 ace_00bacba0.cpp | -// bool CEngineSceneGrid::occ(C3DBoundingBox& bbox, int f58, int f5c)
+1 ace_00bacba0.cpp | +// bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox&, unsigned long, unsigned long) (Ego_r.pdb)
+1 ace_00bacba0.cpp | -    return self->Grid->occ(bbox, self->GridX, self->GridY);
+1 ace_00bacba0.cpp | +    return self->Grid->GetCellBoundingBox(bbox, (unsigned long)(self->GridX), (unsigned long)(self->GridY));
+1 tor_00baa380.cpp | +// Leaf: ??_GCMeshBaseWithStrip_00baa380@@QAEPAXI@Z
+1 tor_00baa380.cpp | -// Callees: the member destructor @ 0x00BAA2B0 (CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip), the base destructor @ 0x00BEBC50 (CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase), operator delete @ 0
+1 tor_00baa380.cpp | +// Callees: the member destructor @ 0x00BAA2B0 (CEngineInternalPrimitiveMorphInfo::~CEngineInternalPrimitiveMorphInfo), the base destructor @ 0x00BEBC50 (CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase), opera
+1 tor_00baa380.cpp | -    ~CPatchTesselationEdgeStrip();                                  // 0x00BAA2B0
+1 tor_00baa380.cpp | +#define FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
+1 tor_00baa380.cpp | +#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+1 tor_00baa380.cpp | -    CPatchTesselationEdgeStrip m_member;                            // +0xac
+1 tor_00baa380.cpp | +    CEngineInternalPrimitiveMorphInfo m_member;                            // +0xac
+1 tor_00b37410.cpp | -void __fastcall CEnginePrimitiveRendererSharedData_dtor(CEnginePrimitiveRendererSharedData* shared);
+1 tor_00b37410.cpp | -void* __fastcall CEnginePrimitiveRendererSharedData_scalar_deleting_destructor(CEnginePrimitiveRendererSharedData* shared, int edx_unused, unsigned int flags)
+1 tor_00b37410.cpp | -    CEnginePrimitiveRendererSharedData_dtor(shared);
+1 tor_00b37410.cpp | -        operator delete(shared);
+1 tor_00b37410.cpp | -    return shared;
+1 tor_00b37410.cpp | +// Leaf: ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z
+1 tor_00b3ab80.cpp | +// Leaf: ??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z
+1 tor_00b3ab80.cpp | +//   in Ego_d.pdb, Ego_r.pdb (`vector deleting destructor'), FableWin.pdb (`vector deleting destructor'). It calls 0x00B3AB10 and 0x00BFE9BC.
+1 tor_00b2ee00.cpp | +// Leaf: ??_GCCompositeSurfaceCache@@UAEPAXI@Z
+1 tor_00b29760.cpp | +// Leaf: ??_GCEngineLayerRenderer@@UAEPAXI@Z
+1 tor_00b7ee60.cpp | +// Leaf: ??_GCEngineWaterRenderer@@UAEPAXI@Z
+1 nce_00aa8460.cpp | -struct CRetailChunkArray {                                  // retail CArray<CCountedPointer<CChunkedFileChunk>>: {first, last, end}
+1 nce_00aa8460.cpp | +template <> class vector<CCountedPointer<CChunkedFileChunk>, std::allocator<CCountedPointer<CChunkedFileChunk> > > {   // retail CArray<CCountedPointer<CChunkedFileChunk>>: {first, last, end}
+1 nce_00aa8460.cpp | -    CRetailChunkArray& operator=(const CRetailChunkArray& other);   // 0x00AA9330
+1 nce_00aa8460.cpp | +    vector& operator=(const vector& other);   // 0x00AA9330
+1 nce_00aa8460.cpp | +typedef std::vector<CCountedPointer<CChunkedFileChunk>, std::allocator<CCountedPointer<CChunkedFileChunk> > > CRetailChunkArray;
+1 tor_00aa4150.cpp | -class C3DAnimationManager { public:
+1 tor_00aa4150.cpp | -void __fastcall C3DAnimationManager_dtor(C3DAnimationManager* manager);
+1 tor_00aa4150.cpp | -void* __fastcall C3DAnimationManager_scalar_deleting_destructor(C3DAnimationManager* manager, int edx_unused, unsigned int flags)
+1 tor_00aa4150.cpp | -    C3DAnimationManager_dtor(manager);
+1 tor_00aa4150.cpp | +// C3DAnimationManager::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+1 tor_00aa4150.cpp | +// Leaf: ??_GC3DAnimationManager@@UAEPAXI@Z
+1 tor_00aa4150.cpp | +// Identity: slot 0 of the class table 0x0129E134 in Fable.exe, whose type descriptor names C3DAnimationManager; the name is in Ego_r.pdb,
+1 tor_00aa7370.cpp | -// C3DMeshFileXUVTangentChunk::`scalar deleting destructor'(unsigned int) -- non-virtual: free the buffers at +0x1c and +0x10 (each when held), the CChunkedFileChunk base destructor, then the flag-tested operator delete
+1 tor_00aa7370.cpp | -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA7370, length 64 bytes.
+1 tor_00aa7370.cpp | -// Callees: free @ 0x00BFEA14 twice, CChunkedFileChunk::~CChunkedFileChunk @ 0x00AA75C0 (on `this`: a non-polymorphic base at +0), operator delete @ 0x00BFE9BC. Shape:
+1 tor_00aa7370.cpp | -// the landed CBufferOwner family with a base destructor call before `test byte ptr [esp+8],1`. The chunk label is propagated; the class is named by address.
+1 tor_00aa7370.cpp | -extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+1 tor_00aa7370.cpp | -class CChunkedFileChunk { public:                        // non-polymorphic: 0x10 bytes
+1 tor_00aa7370.cpp | -    ~CChunkedFileChunk();                          // 0x00AA75C0
+1 tor_00aa7370.cpp | -struct CChunkedFileChunkBuffers_00aa7370 : CChunkedFileChunk {
+1 tor_00aa7370.cpp | -    void*         m_bufferA;                       // +0x10
+1 tor_00aa7370.cpp | -    unsigned char _pad14[8];
+1 tor_00aa7370.cpp | -    void*         m_bufferB;                       // +0x1c
+1 tor_00aa7370.cpp | -    ~CChunkedFileChunkBuffers_00aa7370()
+1 tor_00aa7370.cpp | -    {
+1 tor_00aa7370.cpp | -        if (m_bufferB)
+1 tor_00aa7370.cpp | -            free(m_bufferB);
+1 tor_00aa7370.cpp | -        if (m_bufferA)
+1 tor_00aa7370.cpp | -            free(m_bufferA);
+1 tor_00aa7370.cpp | -// The delete-expression that makes the compiler emit the scalar deleting destructor.
+1 tor_00aa7370.cpp | -void Destroy_CChunkedFileChunkBuffers_00aa7370(CChunkedFileChunkBuffers_00aa7370* object)
+1 tor_00aa7370.cpp | -    delete object;
+1 tor_00aa7370.cpp | +// C3DMeshFileXUVTangentChunk::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+1 tor_00aa7370.cpp | +// Leaf: ??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z
+1 tor_00aa7370.cpp | +// Identity: slot 0 of the class table 0x0129E3C0 in Fable.exe, whose type descriptor names C3DMeshFileXUVTangentChunk; the name is in
+1 tor_00aa7370.cpp | +//   Ego_d.pdb, Ego_r.pdb (`vector deleting destructor'), FableWin.pdb (`vector deleting destructor'). It calls 0x00AA75C0 and 0x00BFE9BC and
+1 tor_00aac7d0.cpp | -#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+1 tor_00aac7d0.cpp | -void* __fastcall CActiveSoundInfo_scalar_deleting_destructor(CActiveSoundInfo* info, int edx_unused, unsigned int flags)
+1 tor_00aac7d0.cpp | -    ((CBaseClass*)(info))->CBaseClass::~CBaseClass();
+1 tor_00aac7d0.cpp | -        operator delete(info);
+1 tor_00aac7d0.cpp | -    return info;
+1 tor_00aac7d0.cpp | +// Leaf: ??_GCActiveSoundInfo@@UAEPAXI@Z
+1 tor_00aac7d0.cpp | +// Identity: slot 0 of the class table 0x0129E674 in Fable.exe, whose type descriptor names CActiveSoundInfo. It calls 0x0099A2E0 and
+1 tor_00aac7f0.cpp | -#pragma optimize("t", on)
+1 tor_00aac7f0.cpp | -    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+1 tor_00aac7f0.cpp | -extern void __fastcall CActiveSound_Destruct(void* sound);
+1 tor_00aac7f0.cpp | -void* __fastcall CActiveSound_CompositeScalarDeletingDestructor(void* sound, int, unsigned int flags)
+1 tor_00aac7f0.cpp | -    ((CCharString*)(static_cast<unsigned char*>(sound) + 28))->~CCharString();
+1 tor_00aac7f0.cpp | -    CActiveSound_Destruct(sound);
+1 tor_00aac7f0.cpp | -        operator delete(sound);
+1 tor_00aac7f0.cpp | -    return sound;
+1 tor_00aac7f0.cpp | +// CSoundEmitterLH::CActiveSound::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+1 tor_00aac7f0.cpp | +// Leaf: ??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z
+1 tor_00aac7f0.cpp | +// Identity: slot 0 of the class table 0x0129E67C in Fable.exe, whose type descriptor names CSoundEmitterLH::CActiveSound. It calls 0x0099A300
+1 tor_00aac7f0.cpp | +//   and 0x0099EAE0 and 0x00BFE9BC.
+1 tor_00bfc860.cpp | -void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* strip);
+1 tor_00bfc860.cpp | -void* __fastcall CPatchTesselationEdgeStrip_scalar_deleting_destructor(CPatchTesselationEdgeStrip* strip, int edx_unused, unsigned int flags)
+1 tor_00bfc860.cpp | -    CPatchTesselationEdgeStrip_dtor(strip);
+1 tor_00bfc860.cpp | -        operator delete(strip);
+1 tor_00bfc860.cpp | -    return strip;
+1 tor_00bfc860.cpp | +// Leaf: ??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z
+1 tor_00bf3490.cpp | -void __fastcall CEngineDynamic3DResource_dtor(CEngineDynamic3DResource* resource);
+1 tor_00bf3490.cpp | -void* __fastcall CEngineDynamic3DResource_scalar_deleting_destructor(CEngineDynamic3DResource* resource, int edx_unused, unsigned int flags)
+1 tor_00bf3490.cpp | -    CEngineDynamic3DResource_dtor(resource);
+1 tor_00bf3490.cpp | -        operator delete(resource);
+1 tor_00bf3490.cpp | -    return resource;
+1 tor_00bf3490.cpp | +// CEngineDynamic3DResource<CVertexBufferWin32, 3>::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+1 tor_00bf3490.cpp | +// Leaf: ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z
+1 tor_00bf3490.cpp | +// Identity: slot 0 of the class table 0x012A81A0 in Fable.exe, whose type descriptor names CEngineDynamic3DResource<CVertexBufferWin32, 3>;
+1 tor_00bf3490.cpp | +//   the name is in Ego_d.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x00B564C0 and 0x00BFE9BC.
+1 tor_00bf3490.cpp | +//   0x00BF3380 (BuildNewBuffer, where retail makes the buffer with new) emits it.
+1 tor_00b8b600.cpp | +// Leaf: ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+1 ive_00b8d0b0.cpp | -// Leaf: AddChildPrimitive
+1 ive_00b8d0b0.cpp | -    unsigned long __fastcall AddChildPrimitive(int /*edx*/, CEnginePrimitive* prim, unsigned long flags);
+1 ive_00b8d0b0.cpp | -unsigned long __fastcall CEngineInternalPrimitiveBase::AddChildPrimitive(int, CEnginePrimitive* prim, unsigned long flags) {
+1 ive_00b8d0b0.cpp | -    (void)prim; (void)flags;
+1 ive_00b8d0b0.cpp | +// CEngineOcclusionManager::GetResult(unsigned long handle, bool wait) -- the PC build has no occlusion queries: the visible pixel count is always 0
+1 ive_00b8d0b0.cpp | +// Leaf: ?GetResult@CEngineOcclusionManager@@QAEKK_N@Z
+1 ive_00b8d0b0.cpp | +// Retail: Fable.exe (TLC, VC7.1) @ 0x00B8D0B0, 5 bytes (`xor eax,eax ; ret 8`).
+1 ive_00b8d0b0.cpp | +// Identity: Ego_r.pdb (0x00A347C0) and FableWin.pdb (0x02DC6540) list the name. The callers 0x00B2F8E0, 0x00B6E260 and 0x00BE79D0 call it
+1 ive_00b8d0b0.cpp | +//   on the global NEngineInternal::GPOcclusionManager with a query handle and `true`. It stands between StartOcclusionTest 0x00B8D090,
+1 ive_00b8d0b0.cpp | +//   EndOcclusionTest 0x00B8D0A0 and RenderOcclusionBox 0x00B8D420, in the order and at the distance the PDB gives.
+1 ive_00b8d0b0.cpp | +#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_GETRESULT
+1 ive_00b8d0b0.cpp | +
+1 ive_00b8d0b0.cpp | +unsigned long CEngineOcclusionManager::GetResult(unsigned long, bool)
+1 tor_00b83fa0.cpp | +// Leaf: ??_GCEngineSimulationManager@@UAEPAXI@Z
+1 lID_00b8d6c0.cpp | +// Leaf: ?AllocateOccluderHandleWithRetrivalID@CEngineOcclusionManager@@QAEKK@Z
+1 lID_00b8d6c0.cpp | +template <> class vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> > > {   // STLport vector<pair<unsigned long, unsigned long> >
+1 lID_00b8d6c0.cpp | +typedef std::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> > > CHandleMapper;
+1 tor_00a85e20.cpp | -void __fastcall CNavQuadTree_dtor(CNavQuadTree* tree);
+1 tor_00a85e20.cpp | -void* __fastcall CNavQuadTree_scalar_deleting_destructor(CNavQuadTree* tree, int edx_unused, unsigned int flags)
+1 tor_00a85e20.cpp | -    CNavQuadTree_dtor(tree);
+1 tor_00a85e20.cpp | -        operator delete(tree);
+1 tor_00a85e20.cpp | -    return tree;
+1 tor_00a85e20.cpp | +// Leaf: ??_GCNavQuadTree@@UAEPAXI@Z
+1 tor_00a85e20.cpp | +// Identity: slot 0 of the class table 0x0129DE64 in Fable.exe, whose type descriptor names CNavQuadTree; the name is in FableWin.pdb,
+1 tor_00a85e20.cpp | +//   Ego_r.pdb (`vector deleting destructor'). It calls 0x00A7A7F0 and 0x00BFE9BC.
+1 ort_00a84ff0.cpp | -// Leaf: ?Sort@CVectorMap_T_00a84ff0@
+1 ort_00a84ff0.cpp | +// Leaf: ?Sort@CVectorMap_T_00a84ff0@@QAEXXZ
+1 ort_00a84ff0.cpp | -struct SElement12_00a84cf0 {                       // 12-byte element (opaque)
+1 ort_00a84ff0.cpp | +template <> struct pair<long, CCountedPointer<CNavConnectorNode> > {   // 12-byte element (opaque)
+1 ort_00a84ff0.cpp | +typedef std::pair<long, CCountedPointer<CNavConnectorNode> > SElement12_00a84cf0;
+1 ort_00a84ff0.cpp | -struct CCompare_00a84ff0 { };                      // the map's empty comparator (1 byte, copied by value)
+1 ort_00a84ff0.cpp | +template <> class CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode> > { public: };
+1 ort_00a84ff0.cpp | +typedef CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode> > CCompare_00a84ff0;   // the map's empty comparator (1 byte, copied by value)
+1 ort_00a84ff0.cpp | -void __fastcall Sort_00a84cf0(SElement12_00a84cf0* first, SElement12_00a84cf0* last, CCompare_00a84ff0 comp);   // 0x00A84CF0
+1 ort_00a84ff0.cpp | +template <class _A0, class _A1> void __fastcall sort(_A0, _A0, _A1);   // 0x00A84CF0
+1 ort_00a84ff0.cpp | -    Sort_00a84cf0(First, Last, Compare);
+1 ort_00a84ff0.cpp | +    std::sort(First, Last, Compare);
+1 les_00ae1030.cpp | +// Leaf: ?SetParticles@CParticleSimulation@@QAEXABV?$CArray@VC3DVector@@@@ABV?$CArray@M@@AAVCMovableResourceMemoryPool@@@Z
+1 850_00a97850.cpp | -// CCountedBufferPair_00a97850::~CCountedBufferPair_00a97850() -- free the buffers at +0x14 and +8 (each when held), then the CIVCountedPointeeBase base's vtable (copy a of two)
+1 850_00a97850.cpp | +// N3DPrimitive::CTriangleList::~CTriangleList() -- free the buffers at +0x14 and +8 (each when held), then the CIVCountedPointeeBase base's vtable
+1 850_00a97850.cpp | +// Leaf: ??1CTriangleList@N3DPrimitive@@UAE@XZ
+1 850_00a97850.cpp | -// class's own (`__declspec(novtable)`). Shape: members destroyed in reverse declaration order, each `test ; je ; push ; call ; add esp,4`. The chunk label is
+1 850_00a97850.cpp | -// propagated; the class is named by address.
+1 850_00a97850.cpp | +// class's own (`__declspec(novtable)`). Shape: members destroyed in reverse declaration order, each `test ; je ; push ; call ; add esp,4`.
+1 850_00a97850.cpp | +// Identity: the only caller is the scalar deleting destructor 0x00A97830, slot 0 of the class table 0x0129DF7C, whose type descriptor names
+1 850_00a97850.cpp | +// N3DPrimitive::CTriangleList; FableWin.pdb lists the destructor under this name.
+1 850_00a97850.cpp | +namespace N3DPrimitive {
+1 850_00a97850.cpp | +    virtual ~CTriangleList();
+1 850_00a97850.cpp | +N3DPrimitive::CTriangleList::~CTriangleList()
+1 tor_00a97830.cpp | -void __fastcall CTriangleList_dtor(CTriangleList* list);
+1 tor_00a97830.cpp | -void* __fastcall CTriangleList_scalar_deleting_destructor(CTriangleList* list, int edx_unused, unsigned int flags)
+1 tor_00a97830.cpp | -    CTriangleList_dtor(list);
+1 tor_00a97830.cpp | -        operator delete(list);
+1 tor_00a97830.cpp | -    return list;
+1 tor_00a97830.cpp | +// N3DPrimitive::CTriangleList::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+1 tor_00a97830.cpp | +// Leaf: ??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z
+1 tor_00a97830.cpp | +// Identity: slot 0 of the class table 0x0129DF7C in Fable.exe, whose type descriptor names N3DPrimitive::CTriangleList; the name is in
+1 tor_00a97830.cpp | +// Pick-any: ?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x005149F0 differs (EXTRA_RULES, pick-any d
+1 tor_00a97830.cpp | +// Pick-any: ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_c
+1 tor_00a97830.cpp | +// Pick-any: ?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home
+1 tor_00a97830.cpp | +// Pick-any: ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@
+1 ree_00a7a760.cpp | -// Leaf: ??0CNavQuadTree
+1 ree_00a7a760.cpp | +// Leaf: ??0CNavQuadTree@@QAE@XZ
+1 ree_00a7a760.cpp | +    virtual ~CNavQuadTree();                                      // 0x00A7A7F0
+1 tor_00ac61f0.cpp | -void __fastcall CMapFilenames_dtor(CMapFilenames* filenames);
+1 tor_00ac61f0.cpp | -void* __fastcall CMapFilenames_scalar_deleting_destructor(CMapFilenames* filenames, int edx_unused, unsigned int flags)
+1 tor_00ac61f0.cpp | -    CMapFilenames_dtor(filenames);
+1 tor_00ac61f0.cpp | -        operator delete(filenames);
+1 tor_00ac61f0.cpp | -    return filenames;
+1 tor_00ac61f0.cpp | +// C3DMeshFileEngineMaterialChunk::CMapFilenames::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+1 tor_00ac61f0.cpp | +// Leaf: ??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+1 tor_00ac61f0.cpp | +// Identity: slot 0 of the class table 0x0129EFBC in Fable.exe, whose type descriptor names C3DMeshFileEngineMaterialChunk::CMapFilenames; the
+1 tor_00ac61f0.cpp | +//   name is in Ego_d.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x00AC6210 and 0x00BFE9BC.
+1 tor_00ac61f0.cpp | +#include "../src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_C3DMeshFileEngineMaterialChunk_00ac53f0.cpp"
+1 tor_00b9c150.cpp | -// Retail 0x00b9c150 CEngineSubPrimitiveMeshBase::`vector_deleting_destructor'
+1 tor_00b9c150.cpp | -// push esi; mov esi,ecx; call scalar_dtor(this); test [esp+8],1;
+1 tor_00b9c150.cpp | -// if set { mov ecx,esi; call operator_delete(this); } mov eax,esi; ret 4
+1 tor_00b9c150.cpp | -// scalar destructor at 0x0099a300 (this in ecx)
+1 tor_00b9c150.cpp | -extern void __fastcall SubPrim_ScalarDtor(CEngineSubPrimitiveMeshBase* mesh);
+1 tor_00b9c150.cpp | -// operator delete at 0x00beb550 (this in ecx)
+1 tor_00b9c150.cpp | -extern void __fastcall SubPrim_Delete(CEngineSubPrimitiveMeshBase* mesh);
+1 tor_00b9c150.cpp | -        CEngineSubPrimitiveMeshBase* mesh, int /*edx*/, unsigned int flags)
+1 tor_00b9c150.cpp | -    SubPrim_ScalarDtor(mesh);
+1 tor_00b9c150.cpp | -        SubPrim_Delete(mesh);
+1 tor_00b9c150.cpp | -    return mesh;
+1 tor_00b9c150.cpp | +// Leaf: ??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z
+1 tor_00b9c150.cpp | +#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_DrawImmediately_00ba6dc0.cpp"
+1 tor_00b9c170.cpp | +// Leaf: ??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+1 tor_00b9c170.cpp | +//   in Ego_d.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x0099A300 and 0x00BEB550.
+1 ist_00b6e260.cpp | -            if ((*it)->OcclusionID > 0 && !NEngineInternal::GPOcclusionManager->IsQueryVisible((*it)->OcclusionID, true)) {
+1 ist_00b6e260.cpp | +            if ((*it)->OcclusionID > 0 && !NEngineInternal::GPOcclusionManager->GetResult((*it)->OcclusionID, true)) {
+1 tor_00b6cab0.cpp | +// Leaf: ??_GCEngineLandscapeRenderer@@UAEPAXI@Z
+1 tor_00bdbf20.cpp | +// Leaf: ??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z
+1 tor_00bd7cb0.cpp | +// Leaf: ??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z
+1 f60_00bdaec0.cpp | -// Leaf: ?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ
+1 f60_00bdaec0.cpp | +// Leaf: ??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z
+1 tor_00bdaf60.cpp | +// Leaf: ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
+1 tor_00bcd7a0.cpp | +// Leaf: ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+1 ea0_00bcbea0.cpp | -// CEnginePrimitiveManagerTrailsBase_00bcbea0::~CEnginePrimitiveManagerTrailsBase_00bcbea0() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0x
+1 ea0_00bcbea0.cpp | +// Leaf: ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+1 tor_00bcc4f0.cpp | +// Leaf: ??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z
+1 tor_00bcbe80.cpp | +// Leaf: ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+1 7c0_00bcd7c0.cpp | -// CEnginePrimitiveManagerTrailsBase_00bcd7c0::~CEnginePrimitiveManagerTrailsBase_00bcd7c0() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0x
+1 7c0_00bcd7c0.cpp | +// Leaf: ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+1 ves_00b0c910.cpp | +    void PreparePrimitives(float distance, CEnginePrimitivePrepareInfo const & info);     // 0x00AEE560
+1 ate_00b49660.cpp | -// CDynamicObjectHeap<56,16>::Allocate(unsigned long) -- pops the free-list head, growing the heap when it is empty and growth is allowed
+1 ate_00b49660.cpp | +// CDynamicObjectHeap<56,16>::Alloc(long) -- pops the free-list head, growing the heap when it is empty and growth is allowed
+1 ate_00b49660.cpp | +// Leaf: ?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z (FableWin.pdb 0x02CF9200)
+1 ate_00b49660.cpp | +template <> class CDynamicObjectHeap<56, 16> {
+1 ate_00b49660.cpp | -    void* Allocate(unsigned long size);
+1 ate_00b49660.cpp | +    void* Alloc(long size);
+1 tor_00b4a4a0.cpp | +// Leaf: ??_GCEngineLightingManager@@UAEPAXI@Z
+1 4a0_00b4a480.cpp | -// Leaf: ?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ
+1 4a0_00b4a480.cpp | -    unsigned char _body[0x8];           // the second base sits at +0xc
+1 4a0_00b4a480.cpp | +// Leaf: ??_ECEngineLightingManager@@WM@AEPAXI@Z
+1 0adf2a0_test.cpp | -    bool AllocateArrays(CMovableResourceMemoryPool* pool)
+1 0adf2a0_test.cpp | +    bool AllocateArrays(CMovableResourceMemoryPool& pool)
+1 0adf2a0_test.cpp | -        MemoryPool = pool;
+1 0adf2a0_test.cpp | -        if (!pool->AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
+1 0adf2a0_test.cpp | +        MemoryPool = &pool;
+1 0adf2a0_test.cpp | +        if (!pool.AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
+1 0adf2a0_test.cpp | -    if (!s.AllocateArrays(&pool) || s.MemoryPool != &pool || pool.m_owner != &s || pool.m_size != 8 * 0x44 || s.MemoryHandle != 5) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
+1 0adf2a0_test.cpp | +    if (!s.AllocateArrays(pool) || s.MemoryPool != &pool || pool.m_owner != &s || pool.m_size != 8 * 0x44 || s.MemoryHandle != 5) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
+1 0adf2a0_test.cpp | -    if (t.AllocateArrays(&pool) || t.Positions != 0 || t.MemoryPool != &pool) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
+1 0adf2a0_test.cpp | +    if (t.AllocateArrays(pool) || t.Positions != 0 || t.MemoryPool != &pool) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
+1 0af7b40_test.cpp | +// Behaviour of NParticleEngine::CParticle's deleting destructor (0x00AF7B40): `delete` through a pointer to the base runs the destructor once and frees the object once;
+1 0af7b40_test.cpp | -static int g_free = 0;
+1 0af7b40_test.cpp | -// NF460: the row now calls NParticleEngine::CParticle::~CParticle (0x00AF7B60) and CParticle::operator delete (0x00AF8650); the test
+1 0af7b40_test.cpp | -//   defines both (counted).
+1 0af7b40_test.cpp | -    int marker;
+1 0af7b40_test.cpp | -    virtual ~CParticle();
+1 0af7b40_test.cpp | -    static void __fastcall operator delete(void* object);
+1 0af7b40_test.cpp | -CParticle::~CParticle() { g_dtor++; }
+1 0af7b40_test.cpp | -void __fastcall CParticle::operator delete(void*) { g_free++; }
+1 0af7b40_test.cpp | -    CParticle* particle, int edx, unsigned int flags);
+1 0af7b40_test.cpp | -    CParticle a;
+1 0af7b40_test.cpp | -    a.marker = 0x1234;
+1 0af7b40_test.cpp | -    // flags bit0 clear: dtor only, no free
+1 0af7b40_test.cpp | -    // flags bit0 set: dtor + free
+1 0af7b40_test.cpp | -    // even flags (bit0 clear) => no free
+1 0af7b40_test.cpp | -    if (ok0 && ok1 && ok2) {
+1 0af7b40_test.cpp | -        printf("VDD_OK\n");
+1 0af7b40_test.cpp | -    printf("VDD_FAIL d=%d f=%d\n", g_dtor, g_free);
+1 0af7b40_test.cpp | -    return 1;
+1 0af7b40_test.cpp | +    std::printf("VDD_OK\n");
+1 0be79d0_test.cpp | -    unsigned long GetQueryResult(long, bool) { return result; }
+1 0be79d0_test.cpp | +    unsigned long GetResult(unsigned long, bool) { return result; }
+1 0be79d0_test.cpp | -                if (g_pOcclusionManager->GetQueryResult(queryHandle, true) == 0) {
+1 0be79d0_test.cpp | +                if (g_pOcclusionManager->GetResult(queryHandle, true) == 0) {
+1 0bacba0_test.cpp | -bool CEngineSceneGrid::occ(C3DBoundingBox& bbox, int f58, int f5c)
+1 0bacba0_test.cpp | +bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c)
+1 0baa380_test.cpp | -class CPatchTesselationEdgeStrip { public: unsigned char _body[4]; ~CPatchTesselationEdgeStrip() { g_seq[g_n++] = 'm'; } };
+1 0baa380_test.cpp | +class CEngineInternalPrimitiveMorphInfo { public: unsigned char _body[4]; ~CEngineInternalPrimitiveMorphInfo() { g_seq[g_n++] = 'm'; } };
+1 0baa380_test.cpp | -struct CMeshBaseWithStrip_00baa380 { CEngineInternalPrimitiveMeshBase m_base; CPatchTesselationEdgeStrip m_member; ~CMeshBaseWithStrip_00baa380() { } };
+1 0baa380_test.cpp | +struct CMeshBaseWithStrip_00baa380 { CEngineInternalPrimitiveMeshBase m_base; CEngineInternalPrimitiveMorphInfo m_member; ~CMeshBaseWithStrip_00baa380() { } };
+1 0aa8460_test.cpp | -struct CRetailChunkArray { CCountedChunk* first; CCountedChunk* last; CCountedChunk* end_of_storage; CRetailChunkArray& operator=(const CRetailChunkArray& o) { first = o.first; last = o.last; end_of_storage = o.end_of_storage; ++
+1 0aa8460_test.cpp | +template <> class vector<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > { public: CCountedChunk* first; CCountedChunk* last; CCountedChunk* end_of_storage; 
+1 0aa8460_test.cpp | +typedef std::vector<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > CRetailChunkArray;
+1 0b8d6c0_test.cpp | +template <> class vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > {   // STLport vector<pair<unsigned long, unsigned long> >
+1 0b8d6c0_test.cpp | +typedef std::vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > CHandleMapper;
+1 0b8d6c0_test.cpp | -SHandlePair* CHandleMapper::insert(SHandlePair* position, const SHandlePair& value)
+1 0b8d6c0_test.cpp | +std::pair<unsigned long, unsigned long>* std::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> > >::insert(SHandlePair* position, const SHandlePair& value)
+1 0b8d0b0_test.cpp | +// 00b8d0b0 behaviour test: CEngineOcclusionManager::GetResult answers 0 for every handle, with and without waiting
+1 0b8d0b0_test.cpp | -    unsigned long AddChildPrimitive(CEnginePrimitive* prim, unsigned long flags) {
+1 0b8d0b0_test.cpp | -        (void)prim; (void)flags;
+1 0b8d0b0_test.cpp | -int main() {
+1 0b8d0b0_test.cpp | -    CEngineInternalPrimitiveBase b;
+1 0b8d0b0_test.cpp | -    unsigned long r1 = b.AddChildPrimitive((CEnginePrimitive*)0, 0);
+1 0b8d0b0_test.cpp | -    unsigned long r2 = b.AddChildPrimitive((CEnginePrimitive*)0x1234, 99);
+1 0b8d0b0_test.cpp | +static CEngineOcclusionManager manager;
+1 0b8d0b0_test.cpp | +    if (manager.GetResult(0, true) != 0) { printf("FAIL handle 0\n"); return 1; }
+1 0b8d0b0_test.cpp | +    if (manager.GetResult(0x1234, false) != 0) { printf("FAIL handle 0x1234\n"); return 1; }
+1 0b8d0b0_test.cpp | +    if (manager.GetResult(0xffffffff, true) != 0) { printf("FAIL no handle\n"); return 1; }
+1 0a84ff0_test.cpp | -struct SElement12_00a84cf0 { unsigned char _body[12]; };
+1 0a84ff0_test.cpp | -struct CCompare_00a84ff0 { };
+1 0a84ff0_test.cpp | +template <> struct pair<long, class CCountedPointer<class CNavConnectorNode> > { unsigned char _body[12]; };
+1 0a84ff0_test.cpp | +typedef std::pair<long, class CCountedPointer<class CNavConnectorNode> > SElement12_00a84cf0;
+1 0a84ff0_test.cpp | +template <> class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > { public: };
+1 0a84ff0_test.cpp | +typedef CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > CCompare_00a84ff0;
+1 0a84ff0_test.cpp | -void __fastcall Sort_00a84cf0(SElement12_00a84cf0* first, SElement12_00a84cf0* last, CCompare_00a84ff0) { ++g_sorts; g_first = first; g_last = last; }
+1 0a84ff0_test.cpp | +template <class _A0, class _A1> void __fastcall sort(_A0, _A0, _A1);
+1 0a84ff0_test.cpp | +template <> void __fastcall std::sort<struct std::pair<long, class CCountedPointer<class CNavConnectorNode> > *, class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > >(struct std::pair<long, class CCou
+1 0ae1030_test.cpp | -bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool& pool) {
+1 0a97850_test.cpp | -struct CCountedBufferPair_00a97850 : CIVCountedPointeeBase { void* m_bufferA; unsigned char _pad0c[8]; void* m_bufferB; ~CCountedBufferPair_00a97850() { if (m_bufferB) free(m_bufferB); if (m_bufferA) free(m_bufferA); } };
+1 0a97850_test.cpp | +namespace N3DPrimitive { struct CTriangleList : CIVCountedPointeeBase { void* m_bufferA; unsigned char _pad0c[8]; void* m_bufferB; ~CTriangleList() { if (m_bufferB) free(m_bufferB); if (m_bufferA) free(m_bufferA); } }; }
+1 0a97850_test.cpp | -    int x1, x2; { CCountedBufferPair_00a97850 p; p.m_bufferA = &x1; p.m_bufferB = &x2; } if (g_freed != 2 || g_freedPtr[0] != &x2 || g_freedPtr[1] != &x1 || g_base != 1) { std::printf("00a97850_TEST FAIL\n"); return 1; }
+1 0a97850_test.cpp | +    int x1, x2; { N3DPrimitive::CTriangleList p; p.m_bufferA = &x1; p.m_bufferB = &x2; } if (g_freed != 2 || g_freedPtr[0] != &x2 || g_freedPtr[1] != &x1 || g_base != 1) { std::printf("00a97850_TEST FAIL\n"); return 1; }
+1 0b9c150_test.cpp | -static int g_del = 0;
+1 0b9c150_test.cpp | -static CEngineSubPrimitiveMeshBase* g_lastDel = 0;
+1 0b9c150_test.cpp | -void __fastcall SubPrim_ScalarDtor(CEngineSubPrimitiveMeshBase* mesh) { g_dtor++; }
+1 0b9c150_test.cpp | -void __fastcall SubPrim_Delete(CEngineSubPrimitiveMeshBase* mesh) { g_del++; g_lastDel = mesh; }
+1 0b9c150_test.cpp | -        CEngineSubPrimitiveMeshBase* mesh, int edx, unsigned int flags);
+1 0b9c150_test.cpp | -    CEngineSubPrimitiveMeshBase* obj = (CEngineSubPrimitiveMeshBase*)0x1234;
+1 0b9c150_test.cpp | -    // flags bit0 clear -> dtor only, no delete
+1 0b9c150_test.cpp | -    // flags bit0 set -> dtor + delete
+1 0b9c150_test.cpp | -    bool ok1 = (r1 == obj) && (g_dtor == 1) && (g_del == 1) && (g_lastDel == obj);
+1 0b9c150_test.cpp | -    // even flag (bit0 clear, higher bits) -> no delete
+1 0b9c150_test.cpp | -    g_dtor = g_del = 0;
+1 0b9c150_test.cpp | -    if (ok0 && ok1 && ok2)
+1 0b9c150_test.cpp | -        printf("VDD_PARITY_OK\n");
+1 0b9c150_test.cpp | -    else
+1 0b9c150_test.cpp | -        printf("VDD_PARITY_FAIL d=%d del=%d\n", g_dtor, g_del);
+1 0b9c150_test.cpp | -    return (ok0 && ok1 && ok2) ? 0 : 1;
+1 0b9c150_test.cpp | +    std::printf("VDD_PARITY_OK\n");
+1 0b6e260_test.cpp | -            if ((*it)->OcclusionID > 0 && !g_pEngineOcclusionManager->IsQueryVisible((*it)->OcclusionID, true)) {
+1 0b6e260_test.cpp | +            if ((*it)->OcclusionID > 0 && !g_pEngineOcclusionManager->GetResult((*it)->OcclusionID, true)) {
+1 0b6e260_test.cpp | -long CEngineOcclusionManager::IsQueryVisible(unsigned long id, bool wait) { ++g_visTests; return wait ? g_visible : 0; }
+1 0b6e260_test.cpp | +unsigned long CEngineOcclusionManager::GetResult(unsigned long id, bool wait)
+1 0b6e260_test.cpp | +{ ++g_visTests; return wait ? g_visible : 0; }
+1 0bcbea0_test.cpp | -    { CEnginePrimitiveManagerTrailsBase_00bcbea0 m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcbea0_TEST FAIL\n"); return 1; }
+1 0bcbea0_test.cpp | +    { CEnginePrimitiveManagerSpriteTrails m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcbea0_TEST FAIL\n"); return 1; }
+1 0bcd7c0_test.cpp | -    { CEnginePrimitiveManagerTrailsBase_00bcd7c0 m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcd7c0_TEST FAIL\n"); return 1; }
+1 0bcd7c0_test.cpp | +    { CEnginePrimitiveManagerWeaponTrails m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcd7c0_TEST FAIL\n"); return 1; }
+1 0b0c910_test.cpp | +    void PreparePrimitives(float distance, class CEnginePrimitivePrepareInfo const & info);     // 0x00AEE560
+1 0b0c910_test.cpp | -void NParticleEngine::CParticleEmitter::PreparePrimitives(float distance, const CEnginePrimitivePrepareInfo*) { if (distance == 2.5f) g_prepared[this - g_pool] = ++g_order; }
+1 0b0c910_test.cpp | +void NParticleEngine::CParticleEmitter::PreparePrimitives(float distance, class CEnginePrimitivePrepareInfo const &)
+1 0b0c910_test.cpp | +{ if (distance == 2.5f) g_prepared[this - g_pool] = ++g_order; }
+1 0b49660_test.cpp | -struct CDynamicObjectHeap_56_16 { void* __vftable; unsigned long m_allocated; unsigned char _pad0[0x0c]; SFreeNode* m_pFreeList; unsigned char _pad1[0x384]; bool m_bCanGrow; void CreateMoreBlocks(); void* Allocate(unsigned long s
+1 0b49660_test.cpp | -void CDynamicObjectHeap_56_16::CreateMoreBlocks() { ++g_grows; g_nodes[0].next = &g_nodes[1]; g_nodes[1].next = &g_nodes[2]; g_nodes[2].next = 0; m_pFreeList = &g_nodes[0]; }
+1 0b49660_test.cpp | +template <> class CDynamicObjectHeap<56, 16> { public: void* __vftable; unsigned long m_allocated; unsigned char _pad0[0x0c]; SFreeNode* m_pFreeList; unsigned char _pad1[0x384]; bool m_bCanGrow; void CreateMoreBlocks(); void* All
+1 0b49660_test.cpp | +void CDynamicObjectHeap<56, 16>::CreateMoreBlocks() { ++g_grows; g_nodes[0].next = &g_nodes[1]; g_nodes[1].next = &g_nodes[2]; g_nodes[2].next = 0; m_pFreeList = &g_nodes[0]; }
+1 0b49660_test.cpp | -    CDynamicObjectHeap_56_16 h; h.m_allocated = 0; h.m_pFreeList = 0; h.m_bCanGrow = false;
+1 0b49660_test.cpp | -    if (h.Allocate(56) != 0 || h.m_allocated != 0) { std::printf("00b49660_TEST FAIL\n"); return 1; }
+1 0b49660_test.cpp | +    CDynamicObjectHeap<56, 16> h; h.m_allocated = 0; h.m_pFreeList = 0; h.m_bCanGrow = false;
+1 0b49660_test.cpp | +    if (h.Alloc(56) != 0 || h.m_allocated != 0) { std::printf("00b49660_TEST FAIL\n"); return 1; }
+1 0b49660_test.cpp | -    if (h.Allocate(56) != &g_nodes[0] || g_grows != 1 || h.m_allocated != 1 || h.m_pFreeList != &g_nodes[1]) { std::printf("00b49660_TEST FAIL\n"); return 1; }
+1 0b49660_test.cpp | -    if (h.Allocate(56) != &g_nodes[1] || g_grows != 1 || h.m_allocated != 2) { std::printf("00b49660_TEST FAIL\n"); return 1; }
+1 0b49660_test.cpp | +    if (h.Alloc(56) != &g_nodes[0] || g_grows != 1 || h.m_allocated != 1 || h.m_pFreeList != &g_nodes[1]) { std::printf("00b49660_TEST FAIL\n"); return 1; }
+1 0b49660_test.cpp | +    if (h.Alloc(56) != &g_nodes[1] || g_grows != 1 || h.m_allocated != 2) { std::printf("00b49660_TEST FAIL\n"); return 1; }

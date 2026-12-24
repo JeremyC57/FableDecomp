@@ -1,0 +1,98 @@
+00403510
+    leaf # leaf ?Dest_val@@YIXPAUHost@@@Z  source_a=yes  
+004060e0
+    leaf # leaf ??0CStringOwner_004060e0@@QAE@XZ  source_a=yes  
+00406f70
+    leaf # leaf ?GetAutoSavePathName@CUserProfileManager@@QAE?AVCWideString@@XZ  source_a=yes  
+00414ef0
+    leaf # leaf ?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z  source_a=yes  
+0042feac
+    leaf # leaf ?ScalarDeletingDestructor_0042feac@T@@QAEPAXI@Z  source_a=yes  
+0043c3f0
+    leaf # leaf ??0CStringOwner_0043c3f0@@QAE@XZ  source_a=yes  
+0043e3b0
+    leaf # leaf ?ScalarDeletingDestructor_0043e3b0@T@@QAEPAXI@Z  source_a=yes  
+004404b0
+    leaf # leaf ?Dest_val@@YIXPAUHost@@@Z  source_a=yes  
+00455c1d
+    leaf # leaf ?scalar_deleting_destructor@CEnvironmentDef@@QAEPAXI@Z  source_a=yes  
+0045ce22
+    leaf # leaf ?CAIStateGroup_HoverHornetQueen_dtor@@YIXPAUCAIStateGroup_HoverHornetQueen@@@Z  source_a=yes  
+0049378c
+    leaf # leaf ??0CStringOwner_0049378c@@QAE@XZ  source_a=yes  
+004b7630
+    leaf # leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z  source_a=yes  
+004b8110
+    leaf # leaf ??1SymPair_Dest_val@@QAE@XZ  source_a=yes  
+00511d40
+    leaf # leaf ?ScalarDeletingDestructor_00511d40@T@@QAEPAXI@Z  source_a=yes  
+0055de90
+    leaf # leaf ??0SStringPairRecord_0055de90@@QAE@XZ  source_a=yes  
+0056c820
+    leaf # leaf ??1SymPair@@QAE@XZ  source_a=yes  
+00578cb2
+    leaf # leaf ?ScalarDeletingDestructor_00578cb2@T@@QAEPAXI@Z  source_a=yes  
+0057f1c7
+    leaf # leaf ?ScalarDeletingDestructor_0057f1c7@T@@QAEPAXI@Z  source_a=yes  
+00592d37
+    leaf # leaf ??0CStringOwner_00592d37@@QAE@XZ  source_a=yes  
+005e0de0
+    leaf # leaf ??_GCCountedDataOwner005e0de0@@QAEPAXI@Z  source_a=yes  
+00619f70
+    leaf # leaf ??0CStringOwner_00619f70@@QAE@XZ  source_a=yes  
+006c3130
+    leaf # leaf ?ScalarDeletingDestructor_006c3130@T@@QAEPAXI@Z  source_a=yes  
+006e4a80
+    leaf # leaf ?ScalarDeletingDestructor_006e4a80@T@@QAEPAXI@Z  source_a=yes  
+006ef050
+    leaf # leaf ?ScalarDeletingDestructor_006ef050@T@@QAEPAXI@Z  source_a=yes  
+00714f60
+    leaf # leaf ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ  source_a=yes  
+0071ea90
+    leaf # leaf ?ScalarDeletingDestructor_0071ea90@T@@QAEPAXI@Z  source_a=yes  
+00727a10
+    leaf # leaf ?ScalarDeletingDestructor_00727a10@T@@QAEPAXI@Z  source_a=yes  
+00755830
+    leaf # leaf ?ScalarDeletingDestructor_00755830@T@@QAEPAXI@Z  source_a=yes  
+007ab8e0
+    leaf # leaf ?ScalarDeletingDestructor_007ab8e0@T@@QAEPAXI@Z  source_a=yes  
+008fe880
+    leaf # leaf @FableDestVal_008fe880@4  source_a=yes  
+00927be0
+    leaf # leaf ?_Dest_val@@YIXPAUSymPair@@PAX@Z  source_a=yes  
+0098cec0
+    leaf # leaf @FableDestVal_0098cec0@4  source_a=yes  
+009a64b0
+    leaf # leaf ?InitWindow@CSystemManager@@AAE_NJJ@Z  source_a=yes  
+009e63f0
+    leaf # leaf @FableDestVal_009e63f0@4  source_a=yes  
+00a294b0
+    leaf # leaf ?ScalarDeletingDestructor_00a294b0@T@@QAEPAXI@Z  source_a=yes  
+00a3fd40
+    leaf # leaf @FableDestVal_00a3fd40@4  source_a=yes  
+00a52170
+    leaf # leaf ?ScalarDeletingDestructor_00a52170@T@@QAEPAXI@Z  source_a=yes  
+00a6e590
+    leaf # leaf ?ScalarDeletingDestructor_00a6e590@T@@QAEPAXI@Z  source_a=yes  
+00a9c910
+    leaf # leaf @FableDestVal_00a9c910@4  source_a=yes  
+00a9c980
+    leaf # leaf @FableDestVal_00a9c980@4  source_a=yes  
+00a9c9a0
+    leaf # leaf @FableDestVal_00a9c9a0@4  source_a=yes  
+00ad0870
+    leaf # leaf ?ScalarDeletingDestructor_00ad0870@T@@QAEPAXI@Z  source_a=yes  
+00b59760
+    leaf # leaf ?GetControlAngleXY@CAIGameCameraBase@@QAEXXZ  source_a=yes  
+00cb6400
+    leaf # leaf @FableDestVal_00cb6400@4  source_a=yes  
+00cd27b4
+    leaf # leaf @FableDestVal_00cd27b4@4  source_a=yes  
+00cd44e0
+    leaf # leaf @FableDestVal_00cd44e0@4  source_a=yes  
+00cd45c0
+    leaf # leaf @FableDestVal_00cd45c0@4  source_a=yes  
+00cd4600
+    leaf # leaf ?_Dest_val@AllocDestVal_pair_CCharString_CSymbolInfo@@QAEXXZ  source_a=yes  
+00cd4fd0
+    leaf # leaf @FableDestVal_00cd4fd0@4  source_a=yes  

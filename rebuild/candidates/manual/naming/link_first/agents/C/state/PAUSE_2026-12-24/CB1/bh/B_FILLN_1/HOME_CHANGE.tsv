@@ -1,0 +1,5 @@
+address	from	to	rule
+0049d380	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+00cd2ae2	NODUPLICATES	ANY	compiler-generated copy constructor in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, extended to copy constructors 2026-12-22, four conditions in the README); MAY list, coordinator 2026-12-23
+00f37970	NODUPLICATES	ANY	compiler-generated copy constructor in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, extended to copy constructors 2026-12-22, four conditions in the README); MAY list, coordinator 2026-12-23
+00cdbc50	NODUPLICATES	ANY	compiler-generated destructor in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23

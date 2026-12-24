@@ -1,0 +1,16 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00aac7d0	C_ENGNAMES_3	respell	self	hand_port	??_GCActiveSoundInfo@@UAEPAXI@Z	00aac7d0	
+00af7a90	C_ENGNAMES_3	respell	self	hand_port	??0CParticle@NParticleEngine@@QAE@XZ	00af7a90	
+00af7b40	C_ENGNAMES_3	respell	self	hand_port	??_GCParticle@NParticleEngine@@UAEPAXI@Z	00af7b40	
+00bcbe80	C_ENGNAMES_3	respell	self	hand_port	??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z	00bcbe80	
+00bcbea0	C_ENGNAMES_3	respell	self	hand_port	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ	00bcbe80,00bcbea0	
+00bcd7a0	C_ENGNAMES_3	respell	self	hand_port	??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z	00bcd7a0	
+00bcd7c0	C_ENGNAMES_3	respell	self	hand_port	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ	00bcd7a0,00bcd7c0	
+00bd9ed0	C_ENGNAMES_3	respell	callee	hand_port	??1CEngineLandscapeMemoryManager@@UAE@XZ	00bdaf60	
+00bdaec0	C_ENGNAMES_3	respell	self	hand_port	??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z	00bdaec0	
+00bdaf60	C_ENGNAMES_3	respell	callee	hand_port	??_ECEngineLandscapeMemoryManager@@UAEPAXI@Z	00bdaec0	
+00bdaf60	C_ENGNAMES_3	respell	self	hand_port	??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z	00bdaf60	
+00aab810	C_ENGNAMES_3	respell	self	hand_port	??0CActiveSoundInfo@@QAE@PAX00@Z	00aab810	
+00bd9ed0	C_ENGNAMES_3	respell	self	hand_port	??1CEngineLandscapeMemoryManager@@UAE@XZ	00bd9ed0	
+00bca770	C_ENGNAMES_3	respell	self	hand_port	??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bca770	
+00bcc5f0	C_ENGNAMES_3	respell	self	hand_port	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bcc5f0	

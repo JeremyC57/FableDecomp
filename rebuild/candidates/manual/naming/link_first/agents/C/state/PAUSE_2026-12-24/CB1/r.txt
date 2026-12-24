@@ -1,0 +1,65 @@
+   0:	push   ebx
+   1:	push   ebp
+   2:	push   esi
+   3:	mov    esi,ecx
+   5:	mov    eax,DWORD PTR [esi]
+   7:	test   eax,eax
+   9:	push   edi
+   a:	je     0x1b
+   c:	push   eax
+   d:	call   0x25e78c
+  12:	add    esp,0x4
+  15:	mov    DWORD PTR [esi],0x0
+  1b:	mov    ebp,DWORD PTR [esp+0x14]
+  1f:	lea    ebx,[ebp+0x4]
+  22:	and    ebx,0xfffffffc
+  25:	push   ebx
+  26:	call   0x25e792
+  2b:	mov    ecx,DWORD PTR [esi+0x8]
+  2e:	mov    edi,eax
+  30:	mov    eax,DWORD PTR [esi+0x8]
+  33:	xor    eax,ebx
+  35:	and    eax,0x7fffffff
+  3a:	xor    ecx,eax
+  3c:	add    esp,0x4
+  3f:	test   ebp,ebp
+  41:	mov    DWORD PTR [esi],edi
+  43:	mov    DWORD PTR [esi+0x8],ecx
+  46:	jbe    0x68
+  48:	mov    al,BYTE PTR [esp+0x18]
+  4c:	mov    bl,al
+  4e:	mov    bh,bl
+  50:	mov    ecx,ebp
+  52:	mov    edx,ecx
+  54:	shr    ecx,0x2
+  57:	mov    eax,ebx
+  59:	shl    eax,0x10
+  5c:	mov    ax,bx
+  5f:	rep stos DWORD PTR es:[edi],eax
+  61:	mov    ecx,edx
+  63:	and    ecx,0x3
+  66:	rep stos BYTE PTR es:[edi],al
+  68:	mov    eax,DWORD PTR [esi]
+  6a:	mov    BYTE PTR [eax+ebp*1],0x0
+  6e:	mov    ecx,DWORD PTR [esi]
+  70:	mov    DWORD PTR [esi+0x4],ebp
+  73:	mov    BYTE PTR [ecx+ebp*1],0x0
+  77:	mov    edx,DWORD PTR [esi+0x4]
+  7a:	mov    edi,DWORD PTR [esi]
+  7c:	inc    edx
+  7d:	lea    ecx,[edx+0x3]
+  80:	and    ecx,0xfffffffc
+  83:	sub    ecx,edx
+  85:	add    edi,edx
+  87:	mov    edx,ecx
+  89:	shr    ecx,0x2
+  8c:	xor    eax,eax
+  8e:	rep stos DWORD PTR es:[edi],eax
+  90:	mov    ecx,edx
+  92:	and    ecx,0x3
+  95:	rep stos BYTE PTR es:[edi],al
+  97:	pop    edi
+  98:	pop    esi
+  99:	pop    ebp
+  9a:	pop    ebx
+  9b:	ret    0x8

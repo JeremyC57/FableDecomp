@@ -7,7 +7,8 @@ Base = the newest origin/FullDecomp-C (both trees stand on 07e865b17f, no local 
 
 ## Built kits
 ### C_CALLERNAMES_7 (77 rows) - stage 5548958e4cc9429efa38dff7acd1118c39fd57ce, accepted
-@@GATE@@
+Full gate PASSED at 07e865b17f (KIT_C_CALLERNAMES_7_GATES_PASS, log $L/C_CALLERNAMES_7.land_check.log line 358). README with the table of the six used ??_G copies (open work) copied into the kit after the gate; stage unchanged. Its run folder is deleted, wt_cb1 is clean. It waits for main's landing. Nothing left to do for it except: tell main if a reader's name change touches one of its rows.
+Open work it names: three copies in 0x009ED190 (C_CONSOLE_1), one each in 0x00D823A0, 0x00E2A900, 0x00EE2DB0 (C_MOVIEDTOR_2).
 ### C_HOTNAMES_2 (36 rows) - stage 7b2aac08b4633598d259625775db484d42317aef, accepted by main ("then the gate without waiting for me, as long as no stage file changes")
 Nothing run on this stage yet. Next, one after the other:
 1. headtree clean, then `CHKTREE=$L/headtree bash $L/t/allchecks.sh C_HOTNAMES_2 > $L/ac_HN2.log 2>&1` (background; tests, local_models, thinof, pre-check, steps 4-6, usedcopies). usedcopies is new in pre56.sh and has not run there yet: look at $L/C_HOTNAMES_2.usedcopies.log.

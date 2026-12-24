@@ -1,0 +1,68 @@
+00000000 <?SetString@?$CBasicString@D@@IAEXKD@Z>:
+   0:	push   ebx
+   1:	push   ebp
+   2:	push   esi
+   3:	mov    esi,ecx
+   5:	mov    eax,DWORD PTR [esi]
+   7:	test   eax,eax
+   9:	push   edi
+   a:	je     1b <?SetString@?$CBasicString@D@@IAEXKD@Z+0x1b>
+   c:	push   eax
+   d:	call   12 <?SetString@?$CBasicString@D@@IAEXKD@Z+0x12>
+	
+  12:	add    esp,0x4
+  15:	mov    DWORD PTR [esi],0x0
+  1b:	mov    ebp,DWORD PTR [esp+0x14]
+  1f:	lea    ebx,[ebp+0x4]
+  22:	and    ebx,0xfffffffc
+  25:	push   ebx
+  26:	call   2b <?SetString@?$CBasicString@D@@IAEXKD@Z+0x2b>
+	
+  2b:	mov    ecx,DWORD PTR [esi+0x8]
+  2e:	mov    edi,eax
+  30:	mov    eax,DWORD PTR [esi+0x8]
+  33:	xor    eax,ebx
+  35:	and    eax,0x7fffffff
+  3a:	xor    ecx,eax
+  3c:	add    esp,0x4
+  3f:	test   ebp,ebp
+  41:	mov    DWORD PTR [esi],edi
+  43:	mov    DWORD PTR [esi+0x8],ecx
+  46:	jbe    69 <?SetString@?$CBasicString@D@@IAEXKD@Z+0x69>
+  48:	movsx  eax,BYTE PTR [esp+0x18]
+  4d:	mov    bl,al
+  4f:	mov    bh,bl
+  51:	mov    ecx,ebp
+  53:	mov    edx,ecx
+  55:	shr    ecx,0x2
+  58:	mov    eax,ebx
+  5a:	shl    eax,0x10
+  5d:	mov    ax,bx
+  60:	rep stos DWORD PTR es:[edi],eax
+  62:	mov    ecx,edx
+  64:	and    ecx,0x3
+  67:	rep stos BYTE PTR es:[edi],al
+  69:	mov    eax,DWORD PTR [esi]
+  6b:	mov    BYTE PTR [eax+ebp*1],0x0
+  6f:	mov    ecx,DWORD PTR [esi]
+  71:	mov    DWORD PTR [esi+0x4],ebp
+  74:	mov    BYTE PTR [ecx+ebp*1],0x0
+  78:	mov    edx,DWORD PTR [esi+0x4]
+  7b:	mov    edi,DWORD PTR [esi]
+  7d:	inc    edx
+  7e:	lea    ecx,[edx+0x3]
+  81:	and    ecx,0xfffffffc
+  84:	sub    ecx,edx
+  86:	add    edi,edx
+  88:	mov    edx,ecx
+  8a:	shr    ecx,0x2
+  8d:	xor    eax,eax
+  8f:	rep stos DWORD PTR es:[edi],eax
+  91:	mov    ecx,edx
+  93:	and    ecx,0x3
+  96:	rep stos BYTE PTR es:[edi],al
+  98:	pop    edi
+  99:	pop    esi
+  9a:	pop    ebp
+  9b:	pop    ebx
+  9c:	ret    0x8

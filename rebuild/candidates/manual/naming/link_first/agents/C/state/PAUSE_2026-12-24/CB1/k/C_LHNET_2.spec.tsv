@@ -1,0 +1,11 @@
+00569e30	std::vector<std::basic_string<char> >	_M_insert_overflow	the STLport class of the shared header
+0056a2d0	std::vector<std::basic_string<char> >	push_back	the STLport class of the shared header
+0083ea50	LHNetworkLib::LHHttp2	IsDataAvailable	Ego_r.pdb and FableWin.pdb name the member
+008f8210	LHNetworkLib::LSocket	IsReadable	Ego_r.pdb and FableWin.pdb name the member
+0090aec0	LHNetworkLib::LSocketServer	LSocketServer	Ego_r.pdb and FableWin.pdb name the member
+00567fc0	std::list<CTCHeroOnlineScoreboard::CClanMember>	push_back	the STLport class of the shared header
+00561dc0	=flags	-	/O2 /Oy /W3 /Gr
+008f99a0	=flags	-	/O2 /Oy /W3 /GS
+008f86a0	=flags	-	/O2 /Oy /W3 /GS
+008f86f0	=flags	-	/O2 /Oy /W3 /GS
+008f8bb0	=flags	-	/O2 /Oy /W3 /GS

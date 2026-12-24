@@ -1,0 +1,496 @@
+diff --git a/rebuild/src/compiled/00/aa/CActiveSoundInfo_CActiveSoundInfo_00aab810.cpp b/rebuild/src/compiled/00/aa/CActiveSoundInfo_CActiveSoundInfo_00aab810.cpp
+index 9f08f827be..14984254c2 100644
+--- a/rebuild/src/compiled/00/aa/CActiveSoundInfo_CActiveSoundInfo_00aab810.cpp
++++ b/rebuild/src/compiled/00/aa/CActiveSoundInfo_CActiveSoundInfo_00aab810.cpp
+@@ -14,7 +14,6 @@ struct __declspec(novtable) CActiveSoundInfoBase : CBaseClass {
+ struct CActiveSoundInfo : CActiveSoundInfoBase {              // vtable 0x0129E674
+     void* m_pOwner;                           // +0x08 (first argument)
+     void* m_pInfo;                            // +0x0c (third argument)
+-    virtual void v00();
+     CActiveSoundInfo(void* owner, void* sound, void* info);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/aa/CActiveSoundInfo_scalardeletingdestructor_00aac7d0.cpp b/rebuild/src/compiled/00/aa/CActiveSoundInfo_scalardeletingdestructor_00aac7d0.cpp
+index 98ed4d7c35..8595e0d196 100644
+--- a/rebuild/src/compiled/00/aa/CActiveSoundInfo_scalardeletingdestructor_00aac7d0.cpp
++++ b/rebuild/src/compiled/00/aa/CActiveSoundInfo_scalardeletingdestructor_00aac7d0.cpp
+@@ -1,14 +1,8 @@
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-struct CActiveSoundInfo {
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CActiveSoundInfo_scalar_deleting_destructor(CActiveSoundInfo* info, int edx_unused, unsigned int flags)
+-{
+-    ((CBaseClass*)(info))->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(info);
+-    return info;
+-}
+\ No newline at end of file
++// CActiveSoundInfo::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCActiveSoundInfo@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAC7D0.
++// Identity: slot 0 of the class table 0x0129E674 in Fable.exe, whose type descriptor names CActiveSoundInfo. It calls 0x0099A2E0 and
++//   0x00BFE9BC.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
++//   0x00AAB810 emits it.
++#include "../src/compiled/00/aa/CActiveSoundInfo_CActiveSoundInfo_00aab810.cpp"
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp
+index f967e14649..567bfb9276 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp
+@@ -1,5 +1,5 @@
+ // NParticleEngine::CParticle::CParticle() -- default constructor: base CBase(), own vtable, the RandomAcceleration scoped_ptr and the two CArray members zeroed by their inline constructors, then RandomAcceleration.reset() deletes any held object
+-// Leaf: ??0CParticle
++// Leaf: ??0CParticle@NParticleEngine@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF7A90, length 84 bytes.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0; the held CRandomAcceleration's virtual deleting destructor
+ //          (vtable slot 0) on the reset path.
+@@ -52,11 +52,14 @@ struct CPrimitiveHandleArray {                                            // ret
+ };
+ 
+ class CParticle : public CBaseClassNonCopyable { public:                                                // vtable 0x0129F4F0
++    static void __fastcall operator delete(void* object);                 // 0x00AF8650
+     unsigned char                _state[0x7c];                            // +0x04 Orientation .. ClosestAttractorDistance
+     CRandomAccelerationScopedPtr RandomAcceleration;                      // +0x80
+     CLongArrayArray              PrimIDList;                              // +0x84
+     CPrimitiveHandleArray        ParentHandleList;                        // +0x90
+     CParticle();
++    virtual ~CParticle();                                                 // 0x00AF7B60
++    virtual void Delete();                                                // slot 1 0x00AF7AF0
+ };
+ 
+ CParticle::CParticle()
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp
+index 900ac49fd3..f0f041fa4d 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp
+@@ -1,27 +1,8 @@
+-// CParticle::`vector_deleting_destructor'
+-// Retail 0x00af7b40 — MSVC scalar/vector deleting destructor thunk.
+-//
+-// push esi; mov esi,ecx; call 0xaf7b60 (dtor body); test [esp+8],1;
+-// je skip; mov ecx,esi; call 0xaf8650 (member operator delete);
+-// skip: mov eax,esi; pop esi; ret 4
+-// Naming (NF460, queue nf458): the callees are NParticleEngine::CParticle::~CParticle 0x00AF7B60 (??1CParticle@NParticleEngine@@UAE@XZ) and
+-//   CParticle::operator delete 0x00AF8650 (??3CParticle@NParticleEngine@@SIXPAX@Z), Ego_r + FableWin and both rows' Leaf lines (were the stand-ins
+-//   CParticle::inner_dtor / member_free on a global CParticle). The class moves into NParticleEngine, so this row's own descriptive free self
+-//   now takes a NParticleEngine::CParticle* (r456a). Same bytes.
+-
+-namespace NParticleEngine {
+-class CParticle { public:
+-    virtual ~CParticle();                                  // 0x00AF7B60
+-    static void __fastcall operator delete(void* object);  // 0x00AF8650 (the class pool free, object in ecx)
+-};
+-}
+-using NParticleEngine::CParticle;
+-
+-void* __fastcall CParticle_scalar_deleting_destructor(
+-    CParticle* particle, int /*edx*/, unsigned int flags)
+-{
+-    particle->CParticle::~CParticle();
+-    if (flags & 1)
+-        CParticle::operator delete(particle);
+-    return particle;
+-}
+\ No newline at end of file
++// NParticleEngine::CParticle::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCParticle@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF7B40.
++// Identity: slot 0 of the class table 0x0129F4F0 in Fable.exe, whose type descriptor names NParticleEngine::CParticle; the name is in
++//   Ego_d.pdb, Ego_r.pdb (`vector deleting destructor'), FableWin.pdb (`vector deleting destructor'). It calls 0x00AF7B60 and 0x00AF8650.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
++//   0x00AF7A90 emits it.
++#include "../src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp"
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
+index 2369966b7c..d2f0334052 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
+@@ -82,6 +82,7 @@ protected:
+     CShaderBase(); // FableWin PDB: 02C938E0
+     FABLE_FORCEINLINE virtual ~CShaderBase() { } // FableWin PDB: 02C8DBF0, empty body
+     virtual CCharString GetDebugName() const; // FableWin PDB: 02C8DC10
++    virtual unsigned long CountReferences() = 0; // slot 2, pure in Fable.exe (class table 0x0129A030)
+ };
+ 
+ struct CVertexShaderDataTestFactory;
+@@ -113,8 +114,8 @@ class CVertexShader : public CShaderBase { public:
+         return *this;
+     }
+     FABLE_FORCEINLINE virtual ~CVertexShader() { if (Data) Data->ReleaseReference(); }
+-    virtual CCharString GetDebugName() const; // PDB: 032F37E0
+-    virtual unsigned long CountReferences(); // PDB: 009AD1C0
++private:
++    virtual unsigned long CountReferences(); // PDB: 009AD1C0, private
+ };
+ 
+ struct CShaderResourceTestFactory;
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_scalardeletingdestructor_00bcbe80.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_scalardeletingdestructor_00bcbe80.cpp
+index 1d4ef46808..d5a8bb76ac 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_scalardeletingdestructor_00bcbe80.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_scalardeletingdestructor_00bcbe80.cpp
+@@ -1,14 +1,8 @@
+-class CEnginePrimitiveManagerSpriteTrails { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveManagerSpriteTrails_dtor(CEnginePrimitiveManagerSpriteTrails* trails);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor(CEnginePrimitiveManagerSpriteTrails* trails, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveManagerSpriteTrails_dtor(trails);
+-    if (flags & 1)
+-        operator delete(trails);
+-    return trails;
+-}
+\ No newline at end of file
++// CEnginePrimitiveManagerSpriteTrails::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCBE80.
++// Identity: slot 0 of the class table 0x012A6A10 in Fable.exe, whose type descriptor names CEnginePrimitiveManagerSpriteTrails; the name is in
++//   Ego_r.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x00BCBEA0 and 0x00BFE9BC.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
++//   0x00BCA770 emits it.
++#include "../src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp"
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
+index 9375b5a612..884e02a4e9 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
+@@ -1,11 +1,11 @@
+-// CEnginePrimitiveManagerTrailsBase_00bcbea0::~CEnginePrimitiveManagerTrailsBase_00bcbea0() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0xc, then ~CBase (copy a of two)
+-// Leaf: ??1CEnginePrimitiveManagerTrailsBase_00bcbea0@
++// CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0xc, then ~CBase
++// Leaf: ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCBEA0, length 58 bytes.
+ // Callees: the resource manager's member destructor @ 0x00BF3160 (the manifest label "CActiveFile::OnReadFinished" is propagated), the shared shader's virtual
+ // deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (a tail jump). Vtables 0x012A69DC = CEngineDynamic3DResourceManager, 0x0129B3D0 =
+-// CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (abstract: `__declspec(novtable)`). The
+-// chunk label "CEnginePrimitiveManagerSpriteTrails `scalar deleting destructor'" is wrong (no flag test): this is the inline destructor of the trails
+-// managers' shared base, emitted in the sprite-trail and weapon-trail translation units; named by address.
++// CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (`__declspec(novtable)`).
++// Identity: the only caller is the scalar deleting destructor 0x00BCBE80, slot 0 of the class table of CEnginePrimitiveManagerSpriteTrails (RTTI in
++// Fable.exe); FableWin.pdb lists the destructor under this name.
+ struct CRefCountedShader_00bc9a00 {              // the shared shader object: an intrusive count at +0x10 and a virtual deleting destructor in slot 0
+     virtual ~CRefCountedShader_00bc9a00();
+     unsigned char _pad[0xc];
+@@ -46,14 +46,14 @@ struct CEngineDynamic3DResourceManager {           // vtable 0x012A69DC: 0x14 by
+     ~CEngineDynamic3DResourceManager() { }
+ };
+ 
+-struct __declspec(novtable) CEnginePrimitiveManagerTrailsBase_00bcbea0 : CBaseClassNonCopyable {
++struct __declspec(novtable) CEnginePrimitiveManagerSpriteTrails : CBaseClassNonCopyable {
+     long                           m_type;         // +0x04
+     bool                           m_enabled;      // +0x08
+     CVertexShader                  m_vertexShader; // +0x0c
+     CEngineDynamic3DResourceManager m_resources;   // +0x14
+-    ~CEnginePrimitiveManagerTrailsBase_00bcbea0();
++    ~CEnginePrimitiveManagerSpriteTrails();
+ };
+ 
+-CEnginePrimitiveManagerTrailsBase_00bcbea0::~CEnginePrimitiveManagerTrailsBase_00bcbea0()
++CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails()
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
+index 13618e6a33..52b32c7b3b 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
+@@ -1,11 +1,11 @@
+-// CEnginePrimitiveManagerTrailsBase_00bcd7c0::~CEnginePrimitiveManagerTrailsBase_00bcd7c0() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0xc, then ~CBase (copy b of two)
+-// Leaf: ??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@
++// CEnginePrimitiveManagerWeaponTrails::~CEnginePrimitiveManagerWeaponTrails() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0xc, then ~CBase
++// Leaf: ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCD7C0, length 58 bytes.
+ // Callees: the resource manager's member destructor @ 0x00BF3160 (the manifest label "CActiveFile::OnReadFinished" is propagated), the shared shader's virtual
+ // deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (a tail jump). Vtables 0x012A69DC = CEngineDynamic3DResourceManager, 0x0129B3D0 =
+-// CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (abstract: `__declspec(novtable)`). The
+-// chunk label "CEnginePrimitiveManagerSpriteTrails `scalar deleting destructor'" is wrong (no flag test): this is the inline destructor of the trails
+-// managers' shared base, emitted in the sprite-trail and weapon-trail translation units; named by address.
++// CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (`__declspec(novtable)`).
++// Identity: the only caller is the scalar deleting destructor 0x00BCD7A0, slot 0 of the class table of CEnginePrimitiveManagerWeaponTrails (RTTI in
++// Fable.exe); FableWin.pdb lists the destructor under this name.
+ struct CRefCountedShader_00bc9a00 {              // the shared shader object: an intrusive count at +0x10 and a virtual deleting destructor in slot 0
+     virtual ~CRefCountedShader_00bc9a00();
+     unsigned char _pad[0xc];
+@@ -46,14 +46,14 @@ struct CEngineDynamic3DResourceManager {           // vtable 0x012A69DC: 0x14 by
+     ~CEngineDynamic3DResourceManager() { }
+ };
+ 
+-struct __declspec(novtable) CEnginePrimitiveManagerTrailsBase_00bcd7c0 : CBaseClassNonCopyable {
++struct __declspec(novtable) CEnginePrimitiveManagerWeaponTrails : CBaseClassNonCopyable {
+     long                           m_type;         // +0x04
+     bool                           m_enabled;      // +0x08
+     CVertexShader                  m_vertexShader; // +0x0c
+     CEngineDynamic3DResourceManager m_resources;   // +0x14
+-    ~CEnginePrimitiveManagerTrailsBase_00bcd7c0();
++    ~CEnginePrimitiveManagerWeaponTrails();
+ };
+ 
+-CEnginePrimitiveManagerTrailsBase_00bcd7c0::~CEnginePrimitiveManagerTrailsBase_00bcd7c0()
++CEnginePrimitiveManagerWeaponTrails::~CEnginePrimitiveManagerWeaponTrails()
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
+index 39ab3a6a8e..c012c60651 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
+@@ -82,6 +82,7 @@ protected:
+     CShaderBase(); // FableWin PDB: 02C938E0
+     FABLE_FORCEINLINE virtual ~CShaderBase() { } // FableWin PDB: 02C8DBF0, empty body
+     virtual CCharString GetDebugName() const; // FableWin PDB: 02C8DC10
++    virtual unsigned long CountReferences() = 0; // slot 2, pure in Fable.exe (class table 0x0129A030)
+ };
+ 
+ struct CVertexShaderDataTestFactory;
+@@ -113,8 +114,8 @@ class CVertexShader : public CShaderBase { public:
+         return *this;
+     }
+     FABLE_FORCEINLINE virtual ~CVertexShader() { if (Data) Data->ReleaseReference(); }
+-    virtual CCharString GetDebugName() const; // PDB: 032F37E0
+-    virtual unsigned long CountReferences(); // PDB: 009AD1C0
++private:
++    virtual unsigned long CountReferences(); // PDB: 009AD1C0, private
+ };
+ 
+ struct CShaderResourceTestFactory;
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_scalardeletingdestructor_00bcd7a0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_scalardeletingdestructor_00bcd7a0.cpp
+index 472770f6b3..55d26a5801 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_scalardeletingdestructor_00bcd7a0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_scalardeletingdestructor_00bcd7a0.cpp
+@@ -1,14 +1,8 @@
+-class CEnginePrimitiveManagerWeaponTrails { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveManagerWeaponTrails_dtor(CEnginePrimitiveManagerWeaponTrails* trails);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor(CEnginePrimitiveManagerWeaponTrails* trails, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveManagerWeaponTrails_dtor(trails);
+-    if (flags & 1)
+-        operator delete(trails);
+-    return trails;
+-}
+\ No newline at end of file
++// CEnginePrimitiveManagerWeaponTrails::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCD7A0.
++// Identity: slot 0 of the class table 0x012A6AEC in Fable.exe, whose type descriptor names CEnginePrimitiveManagerWeaponTrails; the name is in
++//   FableWin.pdb, Ego_d.pdb (`vector deleting destructor'). It calls 0x00BCD7C0 and 0x00BFE9BC.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
++//   0x00BCC5F0 emits it.
++#include "../src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp
+index fbbc2db6eb..93ac94eadf 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp
+@@ -83,7 +83,7 @@ class CMovableResource {                                   // vtable 0x0129B860
+ public:
+     virtual ~CMovableResource() { }
+     virtual void RelocateData(long id, void* from, void* to, long size) = 0;
+-    virtual bool CanRelocateData(long id) const = 0;
++    virtual bool CanRelocateData(long id) const;           // slot 2 0x009D50F0 (the base has a body)
+     virtual unsigned long Verify() const;
+ };
+ 
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
+index 94c8ba2ab9..5d85c7cf25 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
+@@ -1,14 +1,8 @@
+-class CEngineLandscapeMemoryManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineLandscapeMemoryManager_dtor(CEngineLandscapeMemoryManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineLandscapeMemoryManager_scalar_deleting_destructor(CEngineLandscapeMemoryManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEngineLandscapeMemoryManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// CEngineLandscapeMemoryManager::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDAF60.
++// Identity: slot 0 of the class table 0x012A7CBC in Fable.exe, whose type descriptor names CEngineLandscapeMemoryManager; the name is in
++//   Ego_r.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x00BD9ED0 and 0x00BFE9BC.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the destructor
++//   0x00BD9ED0 emits it.
++#include "../src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp b/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp
+index 8e3d8bb88b..41f8d540dd 100644
+--- a/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp
++++ b/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp
+@@ -1,41 +1,7 @@
+-// Leaf: ?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ
+-// [thunk] CMulti_00bdaf60::Override_00bdaf60 `adjustor{4}' -- second-base override entry: this -= 4, jump to CMulti_00bdaf60::Override_00bdaf60 @ 0x00BDAF60
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDAEC0, oracle length 8 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub ecx,4 ; jmp CMulti_00bdaf60::Override_00bdaf60
+-// Compiler-generated adjustor thunk: CMulti_00bdaf60 inherits two polymorphic bases that both declare the
+-// virtual; the override sits in the primary vtable and the SECOND base's vtable (at +4) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+-// the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+-// @ 0x00BDAF60 (named from the manifest when its label is unique). The override itself is a
+-// separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+-// Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+-// and the second base's vtable gets this adjustor thunk.
+-struct CFirstBase {
+-    virtual void Override_00bdaf60();
+-};
+-
+-struct CSecondBase {
+-    virtual void Override_00bdaf60();
+-};
+-
+-struct CMulti_00bdaf60 : CFirstBase, CSecondBase {
+-    virtual void Override_00bdaf60();
+-};
+-
+-void CMulti_00bdaf60::Override_00bdaf60()
+-{
+-}
+-
+-// The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+-// constructs the object; this helper is that construction, nothing more. The lander grades the
+-// largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CMulti_00bdaf60;
+-}
+-}
+\ No newline at end of file
++// [thunk] CEngineLandscapeMemoryManager::`vector deleting destructor' `adjustor{4}'(unsigned int) -- entry in the table of the second base: this -= 4, jump to the deleting destructor 0x00BDAF60
++// Leaf: ??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDAEC0, 8 bytes: `sub ecx,4 ; jmp 0x00BDAF60`.
++// Identity: slot 0 of the class table 0x012A7CA8 in Fable.exe, the table of the base at +4 of CEngineLandscapeMemoryManager. No PDB lists thunks: this is
++//   the compiler's spelling, as in the landed 0x00B83D20 and 0x009D80A0.
++// Unit (Option S): the compiler generates this function beside the class tables and it has no text of its own. The unit of the destructor 0x00BD9ED0 emits it.
++#include "../src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp"
+diff --git a/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp b/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp
+index 61d666a93b..11052e38d2 100644
+--- a/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp
++++ b/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp
+@@ -1,49 +1,27 @@
++// Behaviour of NParticleEngine::CParticle's deleting destructor (0x00AF7B40): `delete` through a pointer to the base runs the destructor once and frees the object once;
++// an explicit destructor call (flags 0) runs it and frees nothing. Self-contained model: the row's object is the unit that emits the function.
+ #include <cstdio>
+-
+-static int g_dtor = 0;
+-static int g_free = 0;
+-
+-// NF460: the row now calls NParticleEngine::CParticle::~CParticle (0x00AF7B60) and CParticle::operator delete (0x00AF8650); the test
+-//   defines both (counted).
+-namespace NParticleEngine {
+-class CParticle { public:
+-    int marker;
+-    virtual ~CParticle();
+-    static void __fastcall operator delete(void* object);
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_block = 0;
++struct Base { virtual ~Base() { } };
++struct Object : Base {
++    int state;
++    Object() : state(1) { }
++    virtual ~Object() { ++g_destroyed; }
++    static void* operator new(size_t size) { return std::malloc(size); }
++    static void operator delete(void* block) { ++g_freed; g_block = block; std::free(block); }
+ };
+-}
+-using NParticleEngine::CParticle;
+-
+-CParticle::~CParticle() { g_dtor++; }
+-void __fastcall CParticle::operator delete(void*) { g_free++; }
+-
+-void* __fastcall CParticle_scalar_deleting_destructor(
+-    CParticle* particle, int edx, unsigned int flags);
+-
+ int main()
+ {
+-    CParticle a;
+-    a.marker = 0x1234;
+-
+-    // flags bit0 clear: dtor only, no free
+-    g_dtor = g_free = 0;
+-    void* r0 = CParticle_scalar_deleting_destructor(&a, 0, 0);
+-    bool ok0 = (r0 == &a) && (g_dtor == 1) && (g_free == 0);
+-
+-    // flags bit0 set: dtor + free
+-    g_dtor = g_free = 0;
+-    void* r1 = CParticle_scalar_deleting_destructor(&a, 0, 1);
+-    bool ok1 = (r1 == &a) && (g_dtor == 1) && (g_free == 1);
+-
+-    // even flags (bit0 clear) => no free
+-    g_dtor = g_free = 0;
+-    void* r2 = CParticle_scalar_deleting_destructor(&a, 0, 2);
+-    bool ok2 = (r2 == &a) && (g_dtor == 1) && (g_free == 0);
+-
+-    if (ok0 && ok1 && ok2) {
+-        printf("VDD_OK\n");
+-        return 0;
+-    }
+-    printf("VDD_FAIL d=%d f=%d\n", g_dtor, g_free);
+-    return 1;
+-}
+\ No newline at end of file
++    Object* object = new Object;
++    Base* base = object;
++    delete base;
++    if (g_destroyed != 1 || g_freed != 1 || g_block != object) { std::printf("00af7b40 FAIL delete\n"); return 1; }
++    Object* kept = new Object;
++    kept->~Object();
++    if (g_destroyed != 2 || g_freed != 1) { std::printf("00af7b40 FAIL destructor call\n"); return 1; }
++    std::free(kept);
++    std::printf("VDD_OK\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0_test.cpp b/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0_test.cpp
+index 30d7a7a0fb..5fc228b1f2 100644
+--- a/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0_test.cpp
++++ b/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0_test.cpp
+@@ -8,9 +8,9 @@ public:   virtual ~CBaseClassNonCopyable() { ++g_baseDtor; } };
+ static int g_owner = 0;
+ struct CResourceOwner_00bf3160 { unsigned char _body[4]; ~CResourceOwner_00bf3160() { ++g_owner; } };
+ struct CEngineDynamic3DResourceManager { virtual void v00() { } unsigned char _pad[0xc]; CResourceOwner_00bf3160 m_owner; ~CEngineDynamic3DResourceManager() { } };
+-struct CEnginePrimitiveManagerTrailsBase_00bcbea0 : CBaseClassNonCopyable { long m_type; bool m_enabled; CVertexShader m_vertexShader; CEngineDynamic3DResourceManager m_resources; ~CEnginePrimitiveManagerTrailsBase_00bcbea0() { } };
++struct CEnginePrimitiveManagerSpriteTrails : CBaseClassNonCopyable { long m_type; bool m_enabled; CVertexShader m_vertexShader; CEngineDynamic3DResourceManager m_resources; ~CEnginePrimitiveManagerSpriteTrails() { } };
+ int main() {
+     CRefCountedShader_00bc9a00* sh = new CRefCountedShader_00bc9a00; sh->m_refCount = 1;
+-    { CEnginePrimitiveManagerTrailsBase_00bcbea0 m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcbea0_TEST FAIL\n"); return 1; }
++    { CEnginePrimitiveManagerSpriteTrails m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcbea0_TEST FAIL\n"); return 1; }
+     std::printf("00bcbea0_TEST PASS\n"); return 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0_test.cpp b/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0_test.cpp
+index 0d6bfdd136..a57390fa9b 100644
+--- a/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0_test.cpp
++++ b/rebuild/tests/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0_test.cpp
+@@ -8,9 +8,9 @@ public:   virtual ~CBaseClassNonCopyable() { ++g_baseDtor; } };
+ static int g_owner = 0;
+ struct CResourceOwner_00bf3160 { unsigned char _body[4]; ~CResourceOwner_00bf3160() { ++g_owner; } };
+ struct CEngineDynamic3DResourceManager { virtual void v00() { } unsigned char _pad[0xc]; CResourceOwner_00bf3160 m_owner; ~CEngineDynamic3DResourceManager() { } };
+-struct CEnginePrimitiveManagerTrailsBase_00bcd7c0 : CBaseClassNonCopyable { long m_type; bool m_enabled; CVertexShader m_vertexShader; CEngineDynamic3DResourceManager m_resources; ~CEnginePrimitiveManagerTrailsBase_00bcd7c0() { } };
++struct CEnginePrimitiveManagerWeaponTrails : CBaseClassNonCopyable { long m_type; bool m_enabled; CVertexShader m_vertexShader; CEngineDynamic3DResourceManager m_resources; ~CEnginePrimitiveManagerWeaponTrails() { } };
+ int main() {
+     CRefCountedShader_00bc9a00* sh = new CRefCountedShader_00bc9a00; sh->m_refCount = 1;
+-    { CEnginePrimitiveManagerTrailsBase_00bcd7c0 m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcd7c0_TEST FAIL\n"); return 1; }
++    { CEnginePrimitiveManagerWeaponTrails m; m.m_vertexShader.m_pShader = sh; } if (g_owner != 1 || g_deleted != 1 || g_baseDtor != 1) { std::printf("00bcd7c0_TEST FAIL\n"); return 1; }
+     std::printf("00bcd7c0_TEST PASS\n"); return 0;
+ }
+\ No newline at end of file

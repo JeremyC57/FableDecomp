@@ -1,0 +1,8 @@
+address	name	evidence
+00619470	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::Resize	FableWin.pdb; slot 1 of the class table 0x012571A0
+00619620	GFSerialiseVectorBinaryIn<CHeroLogBook::CHeroLogBookEntry::ECategory>	FableWin.pdb; the caller 0x00619890 is TransferVector of the same element
+00619890	CPersistContext::TransferVector<CHeroLogBook::CHeroLogBookEntry::ECategory>	Ego_r.pdb and FableWin.pdb
+00778b30	CTCFamilyMember::AddRelative	Ego_r.pdb and FableWin.pdb
+00c73ea0	CTestToneAudioStream::~CTestToneAudioStream	the only caller is the deleting destructor 0x00C73F80, slot 0 of the class table 0x012BF014
+0056cb60	std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>::pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>	STLport instance of the shared header
+00c88890	CNullAudioStream::~CNullAudioStream	the only caller is the deleting destructor 0x00C88900, slot 0 of the class table 0x012BF1DC

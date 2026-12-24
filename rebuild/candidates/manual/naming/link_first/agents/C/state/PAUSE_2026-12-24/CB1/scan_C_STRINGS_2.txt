@@ -1,0 +1,33 @@
+0099b070
+    leaf # leaf ?FindCharPos@CWideString@@QBEJG@Z  source_a=yes  
+0099b2a0
+    leaf # leaf ?Sizeof@CWideString@@QBEKXZ  source_a=yes  
+0099e500
+    leaf # leaf ?Sizeof@CCharString@@QBEKXZ  source_a=yes  
+0099eb40
+    leaf # leaf ?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ  source_a=yes  
+0099ed10
+    leaf # leaf ?GetAsLowerCase@CCharString@@QBE?AV1@XZ  source_a=yes  
+      SAME_AT_HEAD NEQ 00403a00 size 13 leafref n reach n ?GetLength@CCharString@@QBEJXZ
+      SAME_AT_HEAD NEQ 0099eae0 size 79 leafref n reach n ??1CCharString@@QAE@XZ
+0099f040
+    leaf # leaf ??4CCharString@@QAEABV0@D@Z  source_a=yes  
+0099f390
+    leaf # leaf ?SetChar@CCharString@@QAEXJD@Z  source_a=yes  
+0099f400
+    leaf # leaf ?Erase@CCharString@@QAEXJJ@Z  source_a=yes  
+009a0390
+    leaf # leaf ?SetString@?$CBasicString@D@@IAEXKD@Z  source_a=yes  
+009a0550
+    leaf # leaf ??0?$CBasicString@D@@QAE@KD@Z  source_a=yes  
+009a07a0
+    leaf # leaf ??0CCharStringData@@QAE@JD@Z  source_a=yes  
+009a07f0
+    leaf # leaf ??0CCharStringData@@QAE@PBDJ@Z  source_a=yes  
+009eb260
+    leaf # leaf ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 40 leafref n reach y ??_GCConsoleCommandLine@@UAEPAXI@Z
+009eb590
+    leaf # leaf ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z  source_a=yes  
+00aa49d0
+    leaf # leaf ?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ  source_a=yes  

@@ -1,0 +1,16 @@
+k/C_STRINGS_2/HAND.tsv:009eb260	?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260
+k/C_STRINGS_2/HAND.tsv:009eb260	?AddCommandLineToHistory@CConsole_Retail@@QAEXABVCConsoleCommandLine@@@Z	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	009eaf80
+k/C_STRINGS_2/HAND.tsv:009eb590	?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?$vector@UCGenericVar@X_009eb590@@@std@2@@Z	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@s
+k/C_STRINGS_2/HAND.tsv:009eb590	??0CCharString@X_009eb590@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30
+k/C_STRINGS_2/HAND.tsv:009eb590	??1CCharString@X_009eb590@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0
+k/C_STRINGS_2/HAND.tsv:009eb590	?EmptyString@X_009eb590@@3QBDB	?NullChar@CCharString@@1DB	0129aaf4
+k/C_STRINGS_2/HAND.tsv:009eb590	?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ	?GetAsLowerCase@CCharString@@QBE?AV1@XZ	0099ed10
+k/C_STRINGS_2/HAND.tsv:009eb590	?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260
+k/C_STRINGS_2/KIT.tsv:address	family	kind	side	route	target_spelling	owner_rows	flags
+k/C_STRINGS_2/KIT.tsv:0099eae0	C_STRINGS_2	respell	callee	hand_port	??1CCharString@@QAE@XZ	009eb590	
+k/C_STRINGS_2/KIT.tsv:0099ec30	C_STRINGS_2	respell	callee	hand_port	??0CCharString@@QAE@ABV0@@Z	009eb590	
+k/C_STRINGS_2/KIT.tsv:0099ed10	C_STRINGS_2	respell	callee	hand_port	?GetAsLowerCase@CCharString@@QBE?AV1@XZ	009eb590	
+k/C_STRINGS_2/KIT.tsv:009eaf80	C_STRINGS_2	respell	callee	hand_port	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	009eb260	
+k/C_STRINGS_2/KIT.tsv:009eb260	C_STRINGS_2	respell	self	hand_port	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260,009eb590	
+k/C_STRINGS_2/KIT.tsv:009eb590	C_STRINGS_2	respell	self	hand_port	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	009eb590	
+k/C_STRINGS_2/KIT.tsv:0129aaf4	C_STRINGS_2	respell	callee	hand_port	?NullChar@CCharString@@1DB	009eb590	

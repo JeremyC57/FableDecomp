@@ -1,0 +1,67 @@
+004d9861		CFireheartMinigameDef	004d6638	empty	??0CFireheartMinigameDef@@QAE@XZ	
+005562d0		CScrollableList	00555180	init	??0CScrollableList@NUISystem@@QAE@J@Z	long def
+005562e0		CScrollableList	00555180	init	??0CScrollableList@NUISystem@@QAE@J@Z	long def
+00557340		CRedefinerList	00556350	init	??0CRedefinerList@NUISystem@@QAE@J@Z	long def
+00557350		CRedefinerList	00556350	init	??0CRedefinerList@NUISystem@@QAE@J@Z	long def
+005bb9e4		CEnginePrimitiveHandle	0041be50	empty	??0CEnginePrimitiveHandle@@QAE@XZ	
+00699b00		NCameraModes::CScriptedControl	0069dfe0	init	??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z	CGameCameraManager&manager,const CDefPointer<const CCameraModeDef>&def,CCountedPointer<CScriptModuleBase>&module
+006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	COpinionDeed	006c54c0	init	??0COpinionDeed@@QAE@W4EOpinionDeedType@@JABVC3DVector@@PBVCThing@@_N3J@Z	EOpinionDeedType type,long handle,const C3DVector& position,const CThing* target,bool happening,bool crime,long data
+006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	CWitnessesSearchingDeed	006c5410	init	??0CWitnessesSearchingDeed@@QAE@JW4EOpinionDeedType@@PAVCThingAICreature@@W4EOpinionPostDeedType@@PBVCFaction@@_N@Z	long handle,EOpinionDeedType type,CThingAICreature* recipient,EOpinionPostDeedType post,const CFaction* faction,bool reverse
+00740420		CModeJackOfBladesFloat	00740340	init	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	CThing& thing
+00743fe0		CModeIceTrollGroundSmashIcicleAssault	00743be0	init	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	CThing& thing
+0077bec0	?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z	CEnginePrimitiveStaticMesh	0077bd70	init	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	unsigned __int64 uid,unsigned long mesh_index,const C3DVector& world_pos,const CRightHandedSet& rhset,float size,bool lit,unsigned char alpha,CRGBColour tint_colour,float fade_start,EEngineInterpolationSet interp_set,const CEnginePrimitiveThemeChannelDesc& theme_channel_desc,bool bullet_time_affects_cloth
+0077c4d0	?OnAppearanceDraw@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z	CEnginePrimitiveSprite	006558ce	init	??0CEnginePrimitiveSprite@@QAE@ABVC3DVector@@KKGMMMW4EEnginePrimitiveBlendMode@@EEEEMW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	const C3DVector& world_pos,unsigned long bank_index,unsigned long frame,unsigned short flags,float angle,float size_x,float size_y,EEnginePrimitiveBlendMode blend_mode,unsigned char alpha,unsigned char r,unsigned char g,unsigned char b,float fade_start,EEngineInterpolationSet interp_set,EEnginePrimitiveBlendOp blend_op
+007a6760	?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z	CEnginePrimitiveStaticMesh	0077bd70	init	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	unsigned __int64 uid,unsigned long mesh_index,const C3DVector& world_pos,const CRightHandedSet& rhset,float size,bool lit,unsigned char alpha,CRGBColour tint_colour,float fade_start,EEngineInterpolationSet interp_set,const CEnginePrimitiveThemeChannelDesc& theme_channel_desc,bool bullet_time_affects_cloth
+007aff70		CTCBoss	007aefd0	init	??0CTCBoss@@QAE@AAVCThing@@@Z	CThing& thing
+007dfaf0		CTCWallMountEffects	007df610	init	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z	CThing& parent
+007e24d0		CTCFishingRod	007e2450	init	??0CTCFishingRod@@QAE@AAVCThing@@@Z	CThing& parent
+0087b660		CProjectileWeapon	00879620	init	??0CProjectileWeapon@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MM@Z	CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def, float maxZoomInFOV, float minZoomInFOV
+00881690		NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry	00882c90	init	??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z	const CRadialBlurEntry& other
+008e37c0		CModeScorpionKingTailPlunge	008d81f0	init	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	CThing& thing
+00903710	??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z	CScriptGameResourceObjectScriptedThing	009039d0	init	??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@AAVCThing@@JW4EScriptAIPriority@@@Z	CGameScriptInterface& scriptInterface
+00993b50	??0CDataInputStream@@QAE@PBEJJ@Z	CCompressedMemoryDataInputStream	00995dc0	init	??0CCompressedMemoryDataInputStream@@QAE@XZ	
+00993b50	??0CDataInputStream@@QAE@PBEJJ@Z	CDataInputStream	00993b20	init	??0CDataInputStream@@QAE@XZ	
+00993b50	??0CDataInputStream@@QAE@PBEJJ@Z	CDataInputStream	00993b20	init	??0CDataInputStream@@QAE@XZ	const unsigned char* source, long size, long chunk_bytes_remaining
+00993b50	??0CDataInputStream@@QAE@PBEJJ@Z	CDataOutputStream	00993e00	init	??0CDataOutputStream@@QAE@XZ	
+00993b50	??0CDataInputStream@@QAE@PBEJJ@Z	CDataStream	00993af0	empty	??0CDataStream@@IAE@XZ	
+00993b50	??0CDataInputStream@@QAE@PBEJJ@Z	CMemoryDataOutputStream	00996af0	init	??0CMemoryDataOutputStream@@QAE@XZ	
+0099a2f0		CBaseClass	0099a2d0	empty	??0CBaseClass@@QAE@XZ	
+009ac7c0		CRetailBank	009ac4d0	init	??0CRetailBank@NBankFileManager@@QAE@XZ	
+009c2fd0		CRenderManager2D	009d9a30	init	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	CDisplayManager& displayManager, const CWideString& name, unsigned long flags
+009c53a0	?ProcessReads@CFileInstaller@@IAEXXZ	CFileInstaller::CActiveFile	009c4330	init	??0CActiveFile@CFileInstaller@@QAE@AAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z	CCountedPointer<const CFileInfo>& fileInfo
+009e16e0		CRenderManager2D	009d9a30	empty	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	CDisplayManager&, const CWideString&, unsigned long
+00a5fa30		CStreamingFontDataBank	00a5f290	empty	??0CStreamingFontDataBank@@QAE@XZ	
+00a628d0		CShaderBankEntry	00a62120	init	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	unsigned long shaderType, unsigned long, CShaderDataBank*
+00a6b5b0		CManagedTextureData	00a69980	init	??0CManagedTextureData@@QAE@XZ	
+00a7d900		CNavQuadTreeNode	00a76580	empty	??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z	const C2DVector&, unsigned char, unsigned char, CAFile&
+00a8d700		C3DMesh2	00a89190	empty	??0C3DMesh2@@QAE@XZ	
+00a98e60	??0C3DAnimFile@@QAE@XZ	C3DAnimFile	00a98f40	init	??0C3DAnimFile@@AAE@ABV?$CCountedPointer@VC3DAnimFileRootChunk@@@@@Z	const CCountedPointer<C3DAnimFileRootChunk>& root
+00a9ad80	??0C3DMeshFile@@QAE@XZ	C3DMeshFile	00a9ae60	init	??0C3DMeshFile@@AAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z	const CCountedPointer<C3DMeshFileRootChunk>& root
+00b0a060	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	CPSCSplineBase	00b21530	init	??0CPSCSplineBase@NParticleEngine@@QAE@XZ	
+00b1f200		CEnginePrimitiveParticleDecal	00b1fe80	init	??0CEnginePrimitiveParticleDecal@@QAE@JABVC3DVector@@ABVC2DVector@@ABVCRGBColour@@ABVCRightHandedSet@@@Z	long decal_frame, const C3DVector& world_pos, const C2DVector& size, const CRGBColour& colour, const CRightHandedSet& rh_set
+00b2f6e0		CEngineSurfaceCompositionManager	00b2cb40	empty	??0CEngineSurfaceCompositionManager@@QAE@XZ	
+00b36ec0		CEnginePrimitiveRendererSharedData	00b36ce0	empty	??0CEnginePrimitiveRendererSharedData@@QAE@XZ	
+00b3ab10		CEngineInternalAttachedPrimitiveInfo	00b3aae0	empty	??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ	
+00bac970		CEnginePrimitiveManagerRepeatedZSprites	00babb50	empty	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	CArray<CEngineScene*>&
+00bb6520		CEngineParticleSimulationRenderData	00bb63a0	init	??0CEngineParticleSimulationRenderData@@QAE@XZ	
+00bbbbc0	??1CEnginePrimitiveManagerDecal@@UAE@XZ	CEnginePrimitiveManagerDecal	00bba480	init	??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	CArray<CEngineScene*>& scenes
+00bc7a80		CEngineSubPrimitiveText	00bc7a50	init	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z	CEngineInternalPrimitiveText* parent
+00be21f0	??0CEngineInternalPrimitive2DViewport@@QAE@XZ	CEnginePrimitive2DViewportManager	00be1e20	init	??0CEnginePrimitive2DViewportManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	CArray<CEngineScene*>& scenes
+00c2dfe0		CSegmentList	01213b60	init	??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z	PKCTRAllocator* allocator
+00c2eed0		CBankData	01213f50/01213f58	init	??0CBankData@@QAE@XZ	
+00c363e0	?PostFinish@CSequenceTrack@@QAEXPAX@Z	CVtable_012b50e4	00c362d0	init	??0CVtable_012b50e4@@QAE@PAX@Z	void* first
+00c36e00	?Begin@CGridCursor@@QAEXPAUCVector3@@@Z	CVtable_012b51d0	00c36d60	init	??0CVtable_012b51d0@@QAE@PAX@Z	void* first
+00c6e630	??1CSalRender@@UAE@XZ	CSalRender	00c6e6a0	init	??0CSalRender@@QAE@XZ	
+00d2f640		CQ_EndGameFocalSitesScript	00d2a820	init	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	CScriptDataBase* data, CGameScriptInterfaceBase& game
+00d69450		CQ_HangingTreeEvilScript	00d68f00	init	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	void* data, CGameScriptInterface* game
+00d6ed40		CQ_HangingTreeEvilScript	00d68f00	init	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	void* data, CGameScriptInterface* game
+00d80e10		NScript::CQ_HeroSoulsBriarScript	00d80c30	init	??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	void* data, CGameScriptInterface* game
+00e542b0		CV_BeardyBaldyScript	00e4f5b0	init	??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	CScriptDataBase* data, CGameScriptInterfaceBase& game
+00e57aa0		CV_BookCollectingScript	00e54310	init	??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	CScriptDataBase* data, CGameScriptInterfaceBase& game
+00e93e60	?OnPersist@CV_HauntedHouseScript@NScript@@UAEXAAVCPersistContext@@@Z	NScript::CV_HauntedHouseScript	00e93d50	init	??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	CScriptDataBase* data, CGameScriptInterfaceBase& game
+00e96e10	??_GCV_HauntedHouseScript@NScript@@UAEPAXI@Z	NScript::CV_HauntedHouseScript	00e93d50	init	??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	CScriptDataBase* data, CGameScriptInterfaceBase& game
+00f25f50		CArenaWaveDef	00f25c60	init	??0CArenaWaveDef@@QAE@ABV0@@Z	const CArenaWaveDef& other
+00f29530		CScriptDef	00f28f90	empty	??0CScriptDef@@QAE@XZ	
+00f29dc0		CCutsceneDef	00f29d00	empty	??0CCutsceneDef@@QAE@XZ	
+00f2a250		CScriptDef	00f28f90	empty	??0CScriptDef@@QAE@XZ	
+00f2d6e0	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	CScriptDef	00f28f90	empty	??0CScriptDef@@QAE@XZ	

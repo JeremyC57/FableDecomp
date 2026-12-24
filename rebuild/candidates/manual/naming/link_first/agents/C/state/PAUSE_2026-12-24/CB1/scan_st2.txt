@@ -1,0 +1,52 @@
+004060e0
+    leaf # leaf ??0CStringOwner_004060e0@@QAE@XZ  source_a=yes  
+00406f70
+    leaf # leaf ?GetAutoSavePathName@CUserProfileManager@@QAE?AVCWideString@@XZ  source_a=yes  
+0043c3f0
+    leaf # leaf ??0CStringOwner_0043c3f0@@QAE@XZ  source_a=yes  
+004404b0
+    leaf # leaf ?Dest_val@@YIXPAUHost@@@Z  source_a=yes  
+0049378c
+    leaf # leaf ??0CStringOwner_0049378c@@QAE@XZ  source_a=yes  
+004b7630
+    leaf # leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z  source_a=yes  
+004b82d0
+    leaf # leaf ?_Cons_val@@YIXPAUWPair@@0@Z  source_a=yes  
+0055de90
+    leaf # leaf ??0SStringPairRecord_0055de90@@QAE@XZ  source_a=yes  
+00592d37
+    leaf # leaf ??0CStringOwner_00592d37@@QAE@XZ  source_a=yes  
+00619f70
+    leaf # leaf ??0CStringOwner_00619f70@@QAE@XZ  source_a=yes  
+006f0560
+    leaf # leaf ?_Cons_val@@YIXPAUWPair@@0@Z  source_a=yes  
+00714f60
+    leaf # leaf ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ  source_a=yes  
+0086aaf0
+    leaf # leaf ?_Cons_val@@YIXPAUWPair@@0@Z  source_a=yes  
+0099b070
+    leaf # leaf ?FindCharPos@CWideString@@QBEJG@Z  source_a=yes  
+0099b2a0
+    leaf # leaf ?Sizeof@CWideString@@QBEKXZ  source_a=yes  
+0099e500
+    leaf # leaf ?Sizeof@CCharString@@QBEKXZ  source_a=yes  
+0099eb40
+    leaf # leaf ?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ  source_a=yes  
+0099ed10
+    leaf # leaf ?GetAsLowerCase@CCharString@@QBE?AV1@XZ  source_a=yes  
+      SAME_AT_HEAD NEQ 00403a00 size 13 leafref n reach n ?GetLength@CCharString@@QBEJXZ
+      SAME_AT_HEAD NEQ 0099eae0 size 79 leafref n reach n ??1CCharString@@QAE@XZ
+0099f040
+    leaf # leaf ??4CCharString@@QAEABV0@D@Z  source_a=yes  
+0099f390
+    leaf # leaf ?SetChar@CCharString@@QAEXJD@Z  source_a=yes  
+0099f400
+    leaf # leaf ?Erase@CCharString@@QAEXJJ@Z  source_a=yes  
+009a07f0
+    leaf # leaf ??0CBasicString_009a07f0@@QAE@PBDK@Z  source_a=yes  
+009a64b0
+    leaf # leaf ?InitWindow@CSystemManager@@AAE_NJJ@Z  source_a=yes  
+009eb590
+    leaf # leaf ?ConsoleConsoleListContainingString@CConsole@@SIXAAU1@ABU?$vector@UCGenericVar@@@std@@@Z  source_a=yes  
+00a6ed60
+    leaf # leaf ?Cons_val_CEntry___@@YIXPAUMyPair@@0@Z  source_a=yes  

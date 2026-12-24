@@ -1,0 +1,997 @@
+diff --git a/rebuild/include/engine/CConsole.h b/rebuild/include/engine/CConsole.h
+index bd81f39a90..d10222667e 100644
+--- a/rebuild/include/engine/CConsole.h
++++ b/rebuild/include/engine/CConsole.h
+@@ -14,6 +14,14 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CGenericVar.h"
+ #endif
++#ifdef FABLE_RETAIL_CCONSOLE_CONSOLELIST
++// (opt-in below: RegisteredConsoleInputs as the Ego_r.pdb map<CCharString,CCountedPointer<CConsoleInputBase> >)
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/CGenericVar.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CConsoleCommandBase.h"
++#endif
+ class CFontBank;
+ 
+ // FableWin complete TPI record 0xBCAD. Retail 009ECD80 gives the STLport
+@@ -54,7 +62,13 @@ private:
+     CConsoleCommandLine FrontCommandLine;       // +0x1C
+     CConsoleCommandLine BackCommandLine;        // +0x2C
+     CCharString HelpBarString;                  // +0x3C
++#ifdef FABLE_RETAIL_CCONSOLE_CONSOLELIST
++    // Opt-in (row 0x009EB590 CConsole::ConsoleConsoleListContainingString): RegisteredConsoleInputs typed as Ego_r.pdb types it, the retail
++    // STLport map (12 bytes, same offset +0x40; the row walks it from the header's left node). No layout change.
++    std::map<CCharString, CCountedPointer<CConsoleInputBase> > RegisteredConsoleInputs;   // +0x40 TInputsMap
++#else
+     unsigned char RegisteredConsoleInputs[0xC]; // +0x40 TInputsMap
++#endif
+     unsigned char CommandLineHistory[4];        // +0x4C STLport list
+     void* VisibleHistoryStart;       // +0x50 STLport list iterator
+     void* VisibleHistoryFinish;      // +0x54 STLport list iterator
+@@ -102,6 +116,21 @@ public:
+ #endif
+     void RunTextCommand(const CCharString&);                                                          // 0x009EC710
+ #endif
++#ifdef FABLE_RETAIL_CCONSOLE_CONSOLELIST
++    // (same opt-in) declaration only: Ego_r.pdb 0x00B3EC20 + FableWin.pdb 0x030B0370 ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV
++    // ?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (public static).
++public:
++    static void FABLE_FASTCALL ConsoleConsoleListContainingString(CConsole&, const std::vector<CGenericVar>&);   // 0x009EB590
++#endif
++#if defined(FABLE_RETAIL_CCONSOLE_CONSOLELIST) || defined(FABLE_RETAIL_CCONSOLE_SENDMESSAGE)
++    // Opt-in (rows 0x009EB260 and 0x009EB590), declarations only: both PDBs ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z (public) and
++    // ?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z (private).
++public:
++    void SendMessageToUser(const CCharString&);                                                                   // 0x009EB260
++private:
++    void AddCommandLineToHistory(const CConsoleCommandLine&);                                                     // 0x009EAF80
++public:
++#endif
+ #ifdef FABLE_RETAIL_CCONSOLE_RUNCOMMANDLINE
+     // Opt-in (agent DEF, 2026-12-06, row 0x009EC710 CConsole::RunTextCommand): Ego_r.pdb + FableWin.pdb ?RunCommandLine@CConsole@@AAEXXZ
+     // (private), out of line at 0x009EB430 (landed). Declaration only.
+diff --git a/rebuild/include/engine/CConsoleCommandBase.h b/rebuild/include/engine/CConsoleCommandBase.h
+index d73b094da4..cb0bb52b3d 100644
+--- a/rebuild/include/engine/CConsoleCommandBase.h
++++ b/rebuild/include/engine/CConsoleCommandBase.h
+@@ -28,6 +28,10 @@ public:
+     CCharString GetParameterTypeAsString(long) const;
+ };
+ class CConsoleInputBase {
++#ifdef FABLE_RETAIL_CCONSOLE_CONSOLELIST
++    // Opt-in (row 0x009EB590): the console's own commands read the protected GetName. No layout change.
++    friend class CConsole;
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CCONSOLEINPUTBASE_INLINE_DTOR
+     // wfb1 opt-in (2026-12-01, rows 0x00413480 ??_GCConsoleInputBase / 0x00413780 ??_GCConsoleVariable): Ego_r.pdb + FableWin.pdb ??1CConsoleInputBase@@UAE@XZ
+diff --git a/rebuild/include/engine/CConsoleCommandLine.h b/rebuild/include/engine/CConsoleCommandLine.h
+index 0ed124551f..6c980b8226 100644
+--- a/rebuild/include/engine/CConsoleCommandLine.h
++++ b/rebuild/include/engine/CConsoleCommandLine.h
+@@ -7,7 +7,14 @@
+ class CConsoleCommandLine : public CBaseClass {
+ public:
+     CConsoleCommandLine();
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_TEXT_CTOR
++    // Opt-in (row 0x009EB260 CConsole::SendMessageToUser): FableWin.pdb ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z, expanded in retail
++    // (0x009EB26A..0x009EB29A: the copied text, UserEntry cleared, the text's length into CursorPosition). The destructor is implicit here:
++    // retail destroys the string and calls ~CBaseClass 0x0099A2E0 in place, without storing the vtable again. No layout change.
++    CConsoleCommandLine(const CCharString& string) : CurrentEntry(string), UserEntry(false), CursorPosition(string.GetLength()) {}
++#else
+     virtual ~CConsoleCommandLine();
++#endif
+ private:
+     CCharString CurrentEntry;
+     bool UserEntry;
+diff --git a/rebuild/include/fable_string.h b/rebuild/include/fable_string.h
+index 50015c3135..b48021befc 100644
+--- a/rebuild/include/fable_string.h
++++ b/rebuild/include/fable_string.h
+@@ -241,6 +241,16 @@ public:
+     {
+         SetString(text, length);
+     }
++#endif
++#ifdef FABLE_RETAIL_CBASICSTRING_FILL
++    // Opt-in (rows 0x009A0390, 0x009A0550, 0x009A07A0, 0x0099EB40): FableWin.pdb ?SetString@?$CBasicString@D@@IAEXKD@Z (0x02F652A0, protected)
++    // and ??0?$CBasicString@D@@QAE@KD@Z (0x02F64EF0): a string of `length` characters, each `fill`. Retail has both out of line (0x009A0390,
++    // 0x009A0550) and expands the constructor in CCharStringData(long, char) (0x009A07A0) and in MakeOwnCopyOfDataOrEmptyString (0x0099EB40).
++protected:
++    void SetString(unsigned long length, T fill);
++public:
++    FABLE_FORCEINLINE CBasicString(unsigned long length, T fill)
++        : PData(0), StringLength(0), DataLength(0), UseFastExtend(true) { SetString(length, fill); }
+ #endif
+     const T* PeekData() const { return PData; }
+     unsigned long GetLength() const { return StringLength; }
+@@ -401,13 +411,26 @@ class CCharStringData
+ #ifdef FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
+     void Reserve(long length) { Data.Reserve(length); }
+ #endif
++#ifdef FABLE_RETAIL_CBASICSTRING_FILL
++#ifdef FABLE_RETAIL_CCHARSTRINGDATA_FILL_CTOR_OUTOFLINE
++    // Nested opt-in (row 0x009A07A0): FableWin.pdb ??0CCharStringData@@QAE@JD@Z (0x02F64E30), the out-of-line copy. Declaration only.
++    CCharStringData(long length, char fill);
++#else
++    FABLE_FORCEINLINE CCharStringData(long length, char fill) : Data(length, fill), NoRefs(1) { }
++#endif
++#endif
+ #if defined(FABLE_RETAIL_SHOP_STRING_DATA_CTORS26) && !defined(FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29)
+     CCharStringData(const char* text) : Data(text), NoRefs(1) {}
+     FABLE_FORCEINLINE CCharStringData(const char* text, long length) : Data(text, length), NoRefs(1) {}
+ #endif
+ #ifdef FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
+     CCharStringData(const char* string) : Data(string), NoRefs(1) { }
++#ifdef FABLE_RETAIL_CCHARSTRINGDATA_TEXT_CTOR_OUTOFLINE
++    // Nested opt-in (row 0x009A07F0): FableWin.pdb ??0CCharStringData@@QAE@PBDJ@Z (0x02F64E70), the out-of-line copy. Declaration only.
++    CCharStringData(const char* string, long length);
++#else
+     FABLE_FORCEINLINE CCharStringData(const char* string, long length) : Data(string, length), NoRefs(1) { }
++#endif
+     void IncRef() { ++NoRefs; }
+ #endif
+ 
+diff --git a/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp b/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
+index 1b9b5f1f90..19abb29427 100644
+--- a/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
+@@ -4,35 +4,19 @@
+ // Callees: CCharString::MakeOwnCopyOfData @ 0x0099EAF0, memmove @ 0x00BFEAE6 (cdecl, 3 args popped together),
+ // CBasicString<char>::Truncate @ 0x009A0080 on the block. The block pointer replaces `this` in esi after the
+ // copy (this is dead from then on); StringLength is re-read for the Truncate argument.
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_ERASE
++#include "fable_string.h"
+ #include <string.h>
+-// CCharString model (Ego_r.pdb layout, byte-exact with retail): a 4-byte handle on a 17-byte shared
+-// block. CBasicString<char> is {PData +0, StringLength +4, DataLength:31 +8, UseFastExtend:1 +0xc}
+-// (13 bytes, packed) and CCharStringData appends the reference count NoRefs at +0xd.
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08 (the top bit is never touched)
+-    bool          UseFastExtend : 1;            // +0x0c
+-    CBasicStringChar(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
+-    void Truncate(unsigned long length);        // 0x009A0080
+-    void Insert(long position, const char* text); // 0x009A06B0
+-    bool operator==(const char* text) const;    // 0x004115A0
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;               // +0x00
+-    protected:
+-    void MakeOwnCopyOfData();                   // 0x0099EAF0
+-    public:
+-    void Erase(long position, long count);
+-};
+ 
+ void CCharString::Erase(long position, long count)
+ {
+@@ -40,7 +24,7 @@ void CCharString::Erase(long position, long count)
+         MakeOwnCopyOfData();
+         CCharStringData* data = PStringData;
+         long end = position + count;
+-        memmove(data->Data.PData + position, data->Data.PData + end, data->Data.StringLength - end);
+-        data->Data.Truncate(data->Data.StringLength - count);
++        memmove((char*)data->Data.PeekData() + position, data->Data.PeekData() + end, data->Data.GetLength() - end);
++        data->Data.Truncate(data->Data.GetLength() - count);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+index f383ced952..96b14924f1 100644
+--- a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+@@ -24,13 +24,13 @@ void __cdecl operator delete[](void* block);           // 0x00BFEB1C
+ extern long g_CCharStringInstanceCount;                // 0x013BD800
+ 
+ #pragma pack(push, 1)
+-struct CBasicStringChar {                              // CBasicString<char>, 13 bytes
++template <class> class CBasicString; template <> class CBasicString<char> { public:                              // CBasicString<char>, 13 bytes
+     char*         PData;                               // +0x00
+     unsigned long StringLength;                        // +0x04
+     unsigned long DataLength : 31;                     // +0x08
+     bool          UseFastExtend : 1;                   // +0x0b..0x0c
+-    CBasicStringChar(const char* text);                // 0x009A0590
+-    ~CBasicStringChar()
++    CBasicString(const char* text);                // 0x009A0590
++    ~CBasicString()
+     {
+         if (PData) {
+             delete[] PData;
+@@ -39,7 +39,7 @@ struct CBasicStringChar {                              // CBasicString<char>, 13
+         StringLength = 0;
+         DataLength = 0;
+     }
+-};
++}; typedef CBasicString<char> CBasicStringChar;
+ class CCharStringData { public:                               // 17 bytes
+     CBasicStringChar Data;                             // +0x00
+     long             NoRefs;                           // +0x0d
+diff --git a/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp b/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
+index ba83bbc434..78d09cc3c0 100644
+--- a/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
+@@ -1,59 +1,40 @@
+-// CCharString::MakeOwnCopyOfDataOrEmptyString() -- copy-on-write for a shared block (clone the text, drop the old reference); an unassigned string gets a fresh empty block with a 0x20-byte growth reserve
++// CCharString::MakeOwnCopyOfDataOrEmptyString() -- copy-on-write for a shared block (clone the text, drop the old reference); an unassigned string gets a fresh empty block with a ' ' fill for its reserve
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099EB40, 176 bytes incl. padding (plain `ret`).
+ // Callees: operator new @ 0x00BFEA1A (17-byte block, null-checked), CBasicString<char>::CBasicString(const char*) @ 0x009A0590,
+-//          CBasicString<char>::Initialise(long length, unsigned long growth) @ 0x009A0390 (as in the CCharString::LoadFromFile
++//          CBasicString<char>::SetString(unsigned long length, char fill) @ 0x009A0390 (as in the CCharString::LoadFromFile
+ //          oracle 0x0099F2E0), CCharString::UnassignString @ 0x0099E9B0.
+ // Layout: the landed CCharString block model (Ego_r.pdb): CBasicString<char> {PData +0, StringLength +4, DataLength:31 +8
+ //          (bit 31 untouched), UseFastExtend:1 +0xc} then NoRefs +0xd.
+ // Shape: the shared-block arm is the landed MakeOwnCopyOfData 0x0099EAF0 body; the empty arm inlines the block's
+-//          (length, growth) constructor (`__forceinline`: zero words, bitfield read/modify/write, then Initialise(0, 0x20)),
++//          (length, fill) constructor (`__forceinline`: zero words, bitfield read/modify/write, then SetString(0, ' ')),
+ //          NoRefs = 1 after it; both arms publish the (possibly null) block last.
+ // Leaf: ?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ
+ // Naming (NF129, 2026-11-20, q3967): Ego_r.pdb 0x00AFA4D0 + FableWin.pdb 0x02F62460 spell it protected (IAE); the declaration moves into
+ //   the existing local model's protected section (in-place respell), as the landed callers 0x0099F3B0 Append / 0x0099F3D0 bind it.
+-#include "fable_compiler.h"
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                     // CBasicString<char>, 13 bytes
+-    char*         PData;                      // +0x00
+-    unsigned long StringLength;               // +0x04
+-    unsigned long DataLength    : 31;         // +0x08 bits 0..30
+-    unsigned long m_reserved    : 1;          // +0x08 bit 31 (not initialised here)
+-    unsigned char UseFastExtend : 1;          // +0x0c bit 0
+-    CBasicStringChar(const char* text);       // 0x009A0590
+-    FABLE_FORCEINLINE CBasicStringChar(long length, unsigned long growth)
+-        : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+-    {
+-        Initialise(length, growth);
+-    }
+-    void Initialise(long length, unsigned long growth);   // 0x009A0390
+-};
+-class CCharStringData { public:                      // 17 bytes
+-    CBasicStringChar Data;                    // +0x00
+-    long             NoRefs;                  // +0x0d
+-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
+-    FABLE_FORCEINLINE CCharStringData(long length, unsigned long growth) : Data(length, growth), NoRefs(1) { }
+-};
+-#pragma pack(pop)
+-
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;             // +0x00
+-protected:
+-    void UnassignString();                    // 0x0099E9B0
+-    void MakeOwnCopyOfDataOrEmptyString();    // Ego_r / FableWin ?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ (protected)
+-};
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#include "fable_string.h"
+ 
+ void CCharString::MakeOwnCopyOfDataOrEmptyString()
+ {
+     CCharStringData* data = PStringData;
+     if (data != 0) {
+         if (data->NoRefs > 1) {
+-            const char* text = data->Data.PData;
++            const char* text = data->Data.PeekData();
+             CCharStringData* copy = new CCharStringData(text);
+             UnassignString();
+             PStringData = copy;
+         }
+     } else {
+-        PStringData = new CCharStringData(0, 0x20);
++        PStringData = new CCharStringData(0L, ' ');
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp b/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
+index 77bb884080..d92dec759f 100644
+--- a/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
+@@ -1,20 +1,19 @@
+-// CCharString::SetChar @ 0x0099f390  __fastcall void(long index, char ch)
+-// Leaf: ?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z
++// CCharString::SetChar @ 0x0099f390  void(long index, char ch)
++// Leaf: ?SetChar@CCharString@@QAEXJD@Z
+ struct CharStringData { char* buffer; };  // *data == buffer base pointer
+ 
+ class CCharString { public:
+     CharStringData* data;  // [this+0] : 0 means empty
++    void SetChar(long index, char ch);
++protected:
++    void MakeOwnCopyOfData();  // 0x0099EAF0
+ };
+ 
+-// 0x99eaf0 : CopyOnWrite / detach helper (thiscall, no args)
+-extern "C" void __fastcall CCharString_Detach(CCharString* self);
+-
+-// self in ecx, dummy in edx (unused), index+ch on stack -> matches thiscall stack layout, ret 8
+-void __fastcall CCharString_SetChar(CCharString* self, int /*edx*/, long index, char ch)
++void CCharString::SetChar(long index, char ch)
+ {
+-    if (self->data != 0) {
+-        CCharString_Detach(self);
+-        char* base = *(char**)self->data;   // ecx = *(*this)
++    if (data != 0) {
++        MakeOwnCopyOfData();
++        char* base = data->buffer;           // ecx = *(*this)
+         base[index] = ch;                    // [eax+ecx] = dl
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp b/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
+index e517cd0166..29fda4dfca 100644
+--- a/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
+@@ -1,5 +1,5 @@
+ // CCharString::Sizeof @ 0x0099e500
+-// Leaf: ?CCharString_Sizeof@@YIKPAVCCharString@@@Z
++// Leaf: ?Sizeof@CCharString@@QBEKXZ
+ // Reads [ecx] (data header pointer). If null -> 4. Else (header->len & 0x7fffffff) + 0x15.
+ 
+ struct StringHeader {
+@@ -10,10 +10,11 @@ struct StringHeader {
+ 
+ class CCharString { public:
+     StringHeader* header;     // +0
++    unsigned long Sizeof() const;
+ };
+ 
+-unsigned long __fastcall CCharString_Sizeof(CCharString* self) {
+-    StringHeader* h = self->header;
++unsigned long CCharString::Sizeof() const {
++    StringHeader* h = header;
+     unsigned long result = 4;
+     if (h != 0)
+         result = (h->length & 0x7fffffff) + 0x15;
+diff --git a/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp b/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
+index 1726d7b8c1..634be00c26 100644
+--- a/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
+@@ -3,32 +3,18 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099F040, length 89 bytes.
+ // Callees: CCharString::UnassignString @ 0x0099E9B0, operator new @ 0x00BFEA1A (null-checked),
+ // CBasicString<char>::CBasicString(const char*) @ 0x009A0590. A NUL character leaves the string unassigned.
+-// CCharString model (Ego_r.pdb layout, byte-exact with retail): a 4-byte handle on a 17-byte shared
+-// block. CBasicString<char> is {PData +0, StringLength +4, DataLength:31 +8, UseFastExtend:1 +0xc}
+-// (13 bytes, packed) and CCharStringData appends the reference count NoRefs at +0xd.
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08 (the top bit is never touched)
+-    bool          UseFastExtend : 1;            // +0x0c
+-    CBasicStringChar(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
+-    void Truncate(unsigned long length);        // 0x009A0080
+-    void Insert(long position, const char* text); // 0x009A06B0
+-    bool operator==(const char* text) const;    // 0x004115A0
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;               // +0x00
+-    protected: void UnassignString(); public:                      // 0x0099E9B0
+-    const CCharString& operator=(char c);
+-};
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_ASSIGN_CHAR
++#include "fable_string.h"
+ 
+ const CCharString& CCharString::operator=(char c)
+ {
+diff --git a/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp b/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
+index 8677f6c6f1..70de04a733 100644
+--- a/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
+@@ -1,10 +1,11 @@
+-// CWideString::FindCharPos(long c) -- index of the first occurrence of c, or -1. The text pointer is an
++// CWideString::FindCharPos(wchar_t c) -- index of the first occurrence of c, or -1. The text pointer is an
+ // inline accessor (block ? block->Start : the empty wide literal) evaluated twice: once for wcschr and
+ // once to form the difference (pointer subtraction on wchar_t*, hence the `sar eax,1`).
++// Leaf: ?FindCharPos@CWideString@@QBEJG@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099B070, length 72 bytes.
+ // Callees: wcschr @ 0x00BFED8E (cdecl). Globals: empty wide string @ 0x0129A8E0.
+ // Manifest label (CCharString::FindCharPos) corrected: the halved difference and wcschr are the wide class.
+-// The character argument is read as a dword (no movzx): a `long`, truncated by wcschr's wchar_t parameter.
++// Name: Ego_r.pdb 0x00B02460 and FableWin.pdb 0x02F66050 (one wchar_t parameter). Retail pushes the parameter's whole dword (no movzx).
+ // CWideString model: a 4-byte handle on a shared 16-byte block whose first three dwords are the retail
+ // (STLport-era) basic_string<wchar_t> {Start, Finish, EndOfStorage} and the fourth is NoRefs.
+ // (The Ego_r PDB shows a 28-byte VC7 basic_string there; retail is the 12-byte form.)
+@@ -22,12 +23,12 @@ class CWideString {
+ public:
+     CWideStringData* PStringData;               // +0x00
+     const wchar_t* GetText() const { return PStringData == 0 ? g_emptyWideString : PStringData->Start; }
+-    long FindCharPos(long c) const;
++    long FindCharPos(wchar_t c) const;
+ };
+ 
+-long CWideString::FindCharPos(long c) const
++long CWideString::FindCharPos(wchar_t c) const
+ {
+-    const wchar_t* found = wcschr(GetText(), (wchar_t)c);
++    const wchar_t* found = wcschr(GetText(), c);
+     if (found != 0)
+         return found - GetText();
+     return -1;
+diff --git a/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp b/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
+index a94a8a9168..67613aa7da 100644
+--- a/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
+@@ -1,11 +1,11 @@
+ // CWideString::Sizeof @ 0099b2a0
+-// Leaf: ?CWideString_Sizeof@@YIKPAVCWideString@@@Z
++// Leaf: ?Sizeof@CWideString@@QBEKXZ
+ struct WVec { long begin; long end; };
+-class CWideString { public: WVec* vec; };
++class CWideString { public: WVec* vec; unsigned long Sizeof() const; };
+ 
+-unsigned long __fastcall CWideString_Sizeof(CWideString* self)
++unsigned long CWideString::Sizeof() const
+ {
+-    WVec* v = self->vec;
++    WVec* v = vec;
+     unsigned long r = 4;
+     if (v != 0)
+         r = (unsigned long)((((v->end - v->begin) >> 1)) * 2 + 4);
+diff --git a/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp b/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp
+index b253c534fa..be605af08b 100644
+--- a/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp
+@@ -1,27 +1,11 @@
+-// CBasicString_009a07a0::CBasicString_009a07a0(unsigned long count, char fill) -- a packed string record: keep only the static-buffer bit of the capacity word, set the owned bit, null the data and length, fill `count` characters, reference count 1 at the odd offset +0xd
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A07A0, length 64 bytes.
+-// Callees: CBasicString<char>::SetString(unsigned long, char) @ 0x009A0390 (on `this`). Shape: the capacity word and the flag byte are read before the
+-// argument pushes and written back around the two null stores (`and eax,80000000h`, `or dl,1`), the reference count is an immediate dword store at +0xd
+-// (a `#pragma pack(1)` record); returns `this`, `ret 8`. The chunk label "CEngineInternalPrimitiveChanger::CEngineInternalPrimitiveChanger" is propagated
+-// (the body is the packed-string constructor); the class is named by address.
+-#pragma pack(push, 1)
+-struct CBasicString_009a07a0 {
+-    char*         m_pData;                         // +0x00
+-    unsigned long m_length;                        // +0x04
+-    unsigned long m_capacity;                      // +0x08: bit 31 = static buffer
+-    unsigned char m_flags;                         // +0x0c: bit 0 = owned
+-    long          m_references;                    // +0x0d
+-    void SetString(unsigned long count, char fill);   // 0x009A0390
+-    CBasicString_009a07a0(unsigned long count, char fill);
+-};
+-#pragma pack(pop)
+-
+-CBasicString_009a07a0::CBasicString_009a07a0(unsigned long count, char fill)
++// CCharStringData::CCharStringData(long length, char fill) -- a string block of `length` copies of `fill` with one reference
++// Leaf: ??0CCharStringData@@QAE@JD@Z
++// Name: FableWin.pdb 0x02F64E30. Retail: Fable.exe @ 0x009A07A0, 64 bytes, `ret 8`. Callee: CBasicString<char>::SetString(unsigned long, char)
++//   @ 0x009A0390; the CBasicString<char> constructor (0x009A0550) is expanded, then NoRefs (+0xd) = 1.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#define FABLE_RETAIL_CCHARSTRINGDATA_FILL_CTOR_OUTOFLINE
++#include "fable_string.h"
++CCharStringData::CCharStringData(long length, char fill) : Data(length, fill), NoRefs(1)
+ {
+-    m_capacity &= 0x80000000;
+-    m_pData = 0;
+-    m_length = 0;
+-    m_flags |= 1;
+-    SetString(count, fill);
+-    m_references = 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp b/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
+index 9367333ea3..a3caf3f705 100644
+--- a/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
+@@ -1,34 +1,19 @@
+-// CBasicString_009a07f0::CBasicString_009a07f0(const char* text, unsigned long length) -- the CBasicString<char> constructor inlined, then the derived class's own flag set
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A07F0, length 66 bytes.
+-// Callees: CBasicString<char>::AssignFromData(const char*, unsigned long) @ 0x009A0300.
+-// Shape: byte-identical to the base constructor @ 0x009A05E0 up to the call, then
+-// `mov dword ptr [esi+0Dh],1`: a derived class (packed, the base is 13 bytes) whose single long
+-// member at +0x0d is set to 1 in its body. The derived class cannot be named from the body; it is
+-// named by its address. The PDB base layout: PData +0, StringLength +4, DataLength:31 +8 (bit 31
+-// is a second untouched bitfield), UseFastExtend:1 +0xc.
+-#pragma pack(push, 1)
+-struct CBasicString_char {
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength    : 31;           // +0x08 bits 0..30
+-    unsigned long m_reserved    : 1;            // +0x08 bit 31 (not initialised here)
+-    unsigned char UseFastExtend : 1;            // +0x0c bit 0
+-    void AssignFromData(const char* text, unsigned long length);   // 0x009A0300
+-    CBasicString_char(const char* text, unsigned long length)
+-        : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+-    {
+-        AssignFromData(text, length);
+-    }
+-};
+-
+-struct CBasicString_009a07f0 : CBasicString_char {
+-    long m_mode;                                // +0x0d (unaligned: the base is 13 bytes)
+-    CBasicString_009a07f0(const char* text, unsigned long length);
+-};
+-#pragma pack(pop)
+-
+-CBasicString_009a07f0::CBasicString_009a07f0(const char* text, unsigned long length)
+-    : CBasicString_char(text, length)
++// CCharStringData::CCharStringData(const char* string, long length) -- a string block of the first `length` characters with one reference
++// Leaf: ??0CCharStringData@@QAE@PBDJ@Z
++// Name: FableWin.pdb 0x02F64E70. Retail: Fable.exe @ 0x009A07F0, 66 bytes. Callee: CBasicString<char>::SetString(const char*, unsigned long)
++//   @ 0x009A0300; the CBasicString<char> constructor (0x009A05E0) is expanded, then NoRefs (+0xd) = 1.
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRINGDATA_TEXT_CTOR_OUTOFLINE
++#include "fable_string.h"
++CCharStringData::CCharStringData(const char* string, long length) : Data(string, length), NoRefs(1)
+ {
+-    m_mode = 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp b/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp
+index 57750b620d..2968d23195 100644
+--- a/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp
+@@ -1,22 +1,8 @@
+-// CBasicString<char>::CBasicString(unsigned long count, char fill) -- empty header, fast-extend on, then SetString(count, fill)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A0550, length 59 bytes (+ int3 padding).
+-// Callees: CBasicString<char>::SetString(unsigned long, char) @ 0x009A0390.
+-// Layout (Ego_r.pdb CBasicString<char>, 13 bytes): PData +0, StringLength +4, DataLength:31 at +8
+-// (the top bit of that dword is a second, untouched bitfield: retail keeps it with
+-// `and eax,80000000h`), UseFastExtend:1 at +0xc (retail `or dl,1`). The two bitfield writes are
+-// read/modify/write of their storage units; PData and StringLength take immediate zero stores.
+-struct CBasicString_char {
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength    : 31;           // +0x08 bits 0..30
+-    unsigned long m_reserved    : 1;            // +0x08 bit 31 (not initialised here)
+-    unsigned char UseFastExtend : 1;            // +0x0c bit 0
+-    void SetString(unsigned long count, char fill);   // 0x009A0390
+-    CBasicString_char(unsigned long count, char fill);
+-};
+-
+-CBasicString_char::CBasicString_char(unsigned long count, char fill)
+-    : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+-{
+-    SetString(count, fill);
+-}
+\ No newline at end of file
++// CBasicString<char>::CBasicString(unsigned long length, char fill) -- empty header, fast-extend on, then SetString(length, fill)
++// Leaf: ??0?$CBasicString@D@@QAE@KD@Z
++// Name: FableWin.pdb 0x02F64EF0. Retail: Fable.exe @ 0x009A0550, 59 bytes. Callee: SetString(unsigned long, char) @ 0x009A0390.
++// The body is the inline constructor of the shared header; this row is its out-of-line copy.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#include "fable_string.h"
++template CBasicString<char>::CBasicString(unsigned long, char);
+diff --git a/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp b/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp
+index 4938f64d9f..d24eb38a1b 100644
+--- a/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp
+@@ -1,46 +1,28 @@
+-extern "C" void* memset(void*, int, unsigned int);
+-
+-void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
+-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C
+-
+-struct CBasicStringChar
++// CBasicString<char>::SetString(unsigned long length, char fill) -- replace the text by `length` copies of `fill`, terminated and padded with zeros to a multiple of 4
++// Leaf: ?SetString@?$CBasicString@D@@IAEXKD@Z
++// Name: FableWin.pdb 0x02F652A0 and Ego_r.pdb 0x00AFB900 (protected). Its twin over a text is 0x009A0300.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#include "fable_string.h"
++#include <string.h>
++void* __cdecl operator new[](unsigned int);
++void __cdecl operator delete[](void*);
++template<> void CBasicString<char>::SetString(unsigned long length, char fill)
+ {
+-    char* data;
+-    unsigned int len;
+-    unsigned int capField;
+-
+-    void __fastcall SetString(void* /*edx_unused*/, unsigned int count, int ch);
+-};
+-
+-void __fastcall CBasicStringChar::SetString(void* /*edx_unused*/, unsigned int count, int ch)
+-{
+-    if (data != 0)
+-    {
+-        operator delete[](data);
+-        data = 0;
+-    }
+-
+-    unsigned int allocSize = (count + 4) & ~3u;
+-    char* newData = (char*)operator new[](allocSize);
+-
+-    unsigned int mergedCap = capField ^ ((capField ^ allocSize) & 0x7fffffff);
+-
+-    data = newData;
+-    capField = mergedCap;
+-
+-    if (count > 0)
+-    {
+-        memset(newData, ch, count);
++    if (PData) {
++        delete[] PData;
++        PData = 0;
+     }
+-
+-    data[count] = 0;
+-    len = count;
+-    data[count] = 0;
+-
+-    unsigned int padStart = len + 1;
+-    unsigned int alignedPadEnd = (padStart + 3) & ~3u;
+-    unsigned int padCount = alignedPadEnd - padStart;
+-    char* padPtr = data + padStart;
+-
+-    memset(padPtr, 0, padCount);
+-}
+\ No newline at end of file
++    unsigned long size = (length + 4) & ~3UL;
++    char* allocated = static_cast<char*>(::operator new[](size));
++    PData = allocated;
++    DataLength = size;
++    for (unsigned long i = 0; i < length; ++i)
++        allocated[i] = fill;
++    PData[length] = 0;
++    StringLength = length;
++    PData[length] = 0;
++    unsigned long start = StringLength + 1;
++    unsigned long end = (start + 3) & ~3UL;
++    memset(PData + start, 0, end - start);
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
+index 45f334a746..7fd35df7f2 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
+@@ -1,24 +1,31 @@
+-// 009eb590 CConsole::ConsoleConsoleListContainingString
+-// Flags: /O2 /Oy /W3
+-// Leaf: ConsoleConsoleListContainingString
+-#include "fable_compiler.h"
+-#include <string.h>
+-namespace X_009eb590{
+-#pragma pack(push,1)
+-// Layout: CCharStringData retail17 bytes: text0,length4,capacity8,owned12,refs13.
+-struct CCharStringData{char*Text;unsigned long Length,Capacity;bool Owned;long References;};
+-#pragma pack(pop)
+-extern const char EmptyString[];
+-struct CCharString{CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
+-// Layout: PDB CGenericVar28, ValString+8; CConsoleInputBase8 Name+4.
+-struct CGenericVar{unsigned Prefix,Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;};
+-namespace std{template<class T>struct vector{T*Start,*Finish,*Storage;};}
+-struct CConsoleInputBase{unsigned Prefix;CCharString Name;};
+-struct Node{unsigned Colour;Node*Parent,*Left,*Right;CCharString Key;CConsoleInputBase*Input;void*Info;};
+-struct Iterator{Node*P;FABLE_FORCEINLINE Iterator&operator++(){Node*x=P;if(x->Right){x=x->Right;while(x->Left)x=x->Left;}else{Node*y=x->Parent;while(x==y->Right){x=y;y=y->Parent;}if(x->Right!=y)x=y;}P=x;return *this;}};
+-// Layout: CConsole retail RegisteredConsoleInputs header at+40; PDB donor+48 differs by two preceding map sizes. No active CConsole header exists.
+-struct CConsole{unsigned char Prefix[0x40];Node*Header;void SendMessageToUser(const CCharString&);static void __fastcall ConsoleConsoleListContainingString(CConsole&,const std::vector<CGenericVar>&);};
+-void __fastcall CConsole::ConsoleConsoleListContainingString(CConsole&console,const std::vector<CGenericVar>&args){
+- Iterator it;it.P=console.Header->Left;for(;it.P!=console.Header;++it){bool found;{CCharString text(args.Start[0].ValString);CConsoleInputBase*input=it.P->Input;found=input->Name.GetAsLowerCase().Contains(text.GetAsLowerCase());}if(found)console.SendMessageToUser(it.P->Input->Name);}
++// CConsole::ConsoleConsoleListContainingString(CConsole&, const std::vector<CGenericVar>&) -- console command: print the name of each registered input whose name contains the first argument, upper and lower case alike
++// Leaf: ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EB590 (public static __fastcall: console in ecx, args in edx).
++// Name: Ego_r.pdb 0x00B3EC20 + FableWin.pdb 0x030B0370; CConsole::Initialise 0x009ED190 (landed) registers it under this spelling.
++// Callees: CCharString copy 0x0099EC30 / ~CCharString 0x0099EAE0, CCharString::GetAsLowerCase 0x0099ED10, strstr, SendMessageToUser 0x009EB260.
++// Model: engine/CConsole.h opt-in FABLE_RETAIL_CCONSOLE_CONSOLELIST (RegisteredConsoleInputs as the PDB's map, at retail +0x40).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_CONTAINS
++#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_CGENERICVAR_GETSTRING
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
++#define FABLE_RETAIL_CCONSOLE_CONSOLELIST
++#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
++#include "fable_string.h"
++#include "engine/CConsole.h"
++
++void FABLE_FASTCALL CConsole::ConsoleConsoleListContainingString(CConsole& console, const std::vector<CGenericVar>& args)
++{
++    typedef std::map<CCharString, CCountedPointer<CConsoleInputBase> > TInputsMap;
++    for (TInputsMap::iterator it = console.RegisteredConsoleInputs.begin(); it != console.RegisteredConsoleInputs.end(); ++it) {
++        bool found;
++        {
++            CCharString text = args[0].GetString();
++            found = it->second->GetName().GetAsLowerCase().Contains(text.GetAsLowerCase());
++        }
++        if (found)
++            console.SendMessageToUser(it->second->GetName());
++    }
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp b/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
+index 6acb3b0e78..8e968a5d11 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
+@@ -1,4 +1,5 @@
+ // CConsole::SendMessageToUser(const CCharString&) -- wrap the text in a non-user command line (cursor at its end) and add it to the console's history
++// Leaf: ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EB260, length 94 bytes (+ int3 padding).
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0 and CBaseClass::~CBaseClass @ 0x0099A2E0 (the command
+ // line's base, both out of line), CCharString::CCharString(const CCharString&) @ 0x0099EC30,
+@@ -9,43 +10,15 @@
+ // UserEntry and takes the text's length (the inline GetLength: `p ? p->StringLength : 0`, where the
+ // null pointer itself serves as the zero); the inlined destructor destroys the string and calls the
+ // base destructor without re-storing the line's vtable.
+-class CCharStringData { public:
+-    const char*   PData;                                        // +0
+-    unsigned long StringLength;                                 // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETLENGTH_IFELSE
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_TEXT_CTOR
++#define FABLE_RETAIL_CCONSOLE_SENDMESSAGE
++#include "fable_string.h"
++#include "engine/CConsole.h"
+ 
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);                      // 0x0099EC30
+-    ~CCharString();                                             // 0x0099EAE0
+-    long GetLength() const
+-    {
+-        if (PStringData == 0)
+-            return 0;                                           // the null block pointer itself is the zero
+-        return PStringData->StringLength;
+-    }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    CConsoleCommandLine(const CCharString& text)
+-        : CBaseClass(), CurrentEntry(text), UserEntry(false), CursorPosition(text.GetLength())
+-    {
+-    }
+-};
+-
+-struct CConsole_Retail {
+-    virtual void v00();
+-    void AddCommandLineToHistory(const CConsoleCommandLine& line);   // 0x009EAF80
+-    void SendMessageToUser(const CCharString& message);
+-};
+-
+-void CConsole_Retail::SendMessageToUser(const CCharString& message)
++void CConsole::SendMessageToUser(const CCharString& message)
+ {
+     CConsoleCommandLine line(message);
+     AddCommandLineToHistory(line);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp
+index 37757f268f..28a84a6cc0 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp
+@@ -1,29 +1,14 @@
+-// Leaf: @C3DAnimFileXSequenceChunk_GetChunkDescription@12
+-#include "rebuild_abi.h"
++// C3DAnimFileXSequenceChunk::GetChunkDescription() const -- the chunk's description text, by value
++// Leaf: ?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AA49D0, `ret 4` (hidden return buffer). Slot 1 of the class table 0x0129E194 (rtti-vtables.tsv).
++// Name: Ego_r.pdb + FableWin.pdb. Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0.
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_C3DANIMFILEXSEQUENCECHUNK
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DAnimFileXSequenceChunk.h"
+ 
+-// C3DAnimFileXSequenceChunk::GetChunkDescription @ 0x00aa49d0
+-// Retail: __fastcall virtual member returning a CCharString BY VALUE.
+-// ecx = this (C3DAnimFileXSequenceChunk, unused); the hidden return-buffer
+-// pointer is the first stack arg. Modeled as a free __fastcall so ecx (this)
+-// and edx are consumed/ignored and the return buffer arrives as the first stack
+-// slot ([esp+4] -> after push esi -> [esp+8], loaded into esi). Body constructs
+-// the CCharString from a relocated string constant with length -1 and returns
+-// the buffer ptr in eax.
+-// Shape: push esi; mov esi,[esp+8]; push -1; push STR; mov ecx,esi;
+-//        call ctor(0x99ebf0); mov eax,esi; pop esi; ret 4.
+-
+-// CCharString ctor at 0x99ebf0: __fastcall (this in ecx), two callee-cleaned
+-// stack args (const char* lit, int len). Model as a real member so a genuine
+-// thiscall call site is emitted (ecx=this, edx untouched).
+-class CCharString { public:
+-    int dummy;
+-    CCharString* ctor_99ebf0(const char* lit, int len);
+-};
+-
+-extern "C" CCharString* FABLE_FASTCALL
+-C3DAnimFileXSequenceChunk_GetChunkDescription(void* thisptr, void* edx, CCharString* result)
++const CCharString C3DAnimFileXSequenceChunk::GetChunkDescription() const
+ {
+-    result->ctor_99ebf0("Compressed Animation Sequence", -1);
+-    return result;
++    return CCharString("Compressed Animation Sequence", -1);
+ }
+-// Stand-in (owner rule 2026-11-05): C3DAnimFileXSequenceChunk_GetChunkDescription for C3DAnimFileXSequenceChunk::GetChunkDescription; RTTI vtable slot ?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ + PDB name set (egor/fablewin).
+diff --git a/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp b/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp
+index 1437075928..a47fc2b486 100644
+--- a/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp
++++ b/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp
+@@ -8,23 +8,23 @@ struct StringHeader {
+ 
+ class CCharString { public:
+     StringHeader* header;
++    unsigned long Sizeof() const;
+ };
+ 
+-unsigned long __fastcall CCharString_Sizeof(CCharString* self);
+ 
+ int main() {
+     CCharString a;
+     a.header = 0;
+-    bool ok = (CCharString_Sizeof(&a) == 4);
++    bool ok = (a.Sizeof() == 4);
+ 
+     StringHeader h;
+     h.refcount = 1; h.field4 = 0; h.length = 10;
+     CCharString b;
+     b.header = &h;
+-    ok = ok && (CCharString_Sizeof(&b) == (unsigned long)(10 + 0x15));
++    ok = ok && (b.Sizeof() == (unsigned long)(10 + 0x15));
+ 
+     h.length = 0x80000005; // high bit set -> masked to 5
+-    ok = ok && (CCharString_Sizeof(&b) == (unsigned long)(5 + 0x15));
++    ok = ok && (b.Sizeof() == (unsigned long)(5 + 0x15));
+ 
+     if (ok) printf("0099e500_TEST PASS\n");
+     else printf("FAIL\n");
+diff --git a/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp b/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp
+index bd3321d227..14102ae11c 100644
+--- a/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp
++++ b/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp
+@@ -1,23 +1,22 @@
+ #include <cstdio>
+ 
+ struct WVec { long begin; long end; };
+-class CWideString { public: WVec* vec; };
++class CWideString { public: WVec* vec; unsigned long Sizeof() const; };
+ 
+-unsigned long __fastcall CWideString_Sizeof(CWideString* self);
+ 
+ int main()
+ {
+     CWideString a; a.vec = 0;
+-    unsigned long r0 = CWideString_Sizeof(&a);
++    unsigned long r0 = a.Sizeof();
+ 
+     // end-begin = 10 => count=5 => 5*2+4 = 14
+     WVec v; v.begin = 100; v.end = 110;
+     CWideString b; b.vec = &v;
+-    unsigned long r1 = CWideString_Sizeof(&b);
++    unsigned long r1 = b.Sizeof();
+ 
+     WVec v2; v2.begin = 200; v2.end = 200;
+     CWideString c; c.vec = &v2;
+-    unsigned long r2 = CWideString_Sizeof(&c);
++    unsigned long r2 = c.Sizeof();
+ 
+     if (r0 == 4 && r1 == 14 && r2 == 4)
+         printf("0099b2a0_TEST PASS\n");
+diff --git a/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp b/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp
+index ca4fdc81b9..afdb536cf1 100644
+--- a/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp
++++ b/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp
+@@ -1,44 +1,27 @@
+-#include "rebuild_abi.h"
+-#include <cstdio>
++// Behaviour test for 0x00AA49D0 C3DAnimFileXSequenceChunk::GetChunkDescription: links the row object and asserts the string the row hands to
++// CCharString::CCharString(const char*, long): "Compressed Animation Sequence", length -1, one call, into the hidden return slot.
++#include <stdio.h>
++#include <string.h>
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_C3DANIMFILEXSEQUENCECHUNK
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DAnimFileXSequenceChunk.h"
+ 
+-// NF410: the row spells retail's literal now, so compare the text it passes, not a retail address.
+-static bool RetailTextEquals(const void* p, const char* want)
++static const char* g_text = 0;
++static long g_len = 0;
++static int g_calls = 0;
++static const void* g_slot = 0;
++static char g_storage[256];
++CCharString::CCharString(const char* s, long n) { g_text = s; g_len = n; ++g_calls; g_slot = this; }
++CCharString::~CCharString() {}
++int main(void)
+ {
+-    const char* s = (const char*)p;
+-    if (s == 0) return false;
+-    while (*want != 0) { if (*s != *want) return false; ++s; ++want; }
+-    return *s == 0;
+-}
+-
+-class CCharString { public:
+-    int dummy;
+-    const char* seen_lit;
+-    int seen_len;
+-    CCharString* ctor_99ebf0(const char* lit, int len);
+-};
+-
+-CCharString* CCharString::ctor_99ebf0(const char* lit, int len)
+-{
+-    seen_lit = lit;
+-    seen_len = len;
+-    dummy = 0x1234;
+-    return this;
+-}
+-
+-extern "C" CCharString* FABLE_FASTCALL
+-C3DAnimFileXSequenceChunk_GetChunkDescription(void* thisptr, void* edx, CCharString* result);
+-
+-int main()
+-{
+-    CCharString r;
+-    r.dummy = 0;
+-    r.seen_lit = 0;
+-    r.seen_len = 0;
+-    CCharString* got = C3DAnimFileXSequenceChunk_GetChunkDescription((void*)0xDEAD, (void*)0, &r);
+-    if (got != &r) { std::printf("BAD_IDENTITY\n"); return 1; }
+-    if (r.seen_len != -1) { std::printf("BAD_LEN\n"); return 1; }
+-    if (!RetailTextEquals(r.seen_lit, "Compressed Animation Sequence")) { std::printf("BAD_TEXT\n"); return 1; }
+-    if (r.dummy != 0x1234) { std::printf("BAD_CTOR\n"); return 1; }
+-    std::printf("GETCHUNKDESC_00aa49d0_OK\n");
++    CCharString r = ((C3DAnimFileXSequenceChunk*)g_storage)->C3DAnimFileXSequenceChunk::GetChunkDescription();
++    if (g_calls != 1 || g_len != -1 || g_text == 0 || strcmp(g_text, "Compressed Animation Sequence") != 0 || g_slot != &r) {
++        printf("FAIL_00aa49d0 calls=%d len=%ld text=%s\n", g_calls, g_len, g_text ? g_text : "(null)");
++        return 1;
++    }
++    printf("GETCHUNKDESC_00aa49d0_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}

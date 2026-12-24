@@ -1,0 +1,2 @@
+symbol	reason
+_$E1	the compiler numbers a file's own initializers and exit functions from 1; the text hits are the `_$E1` of other files, static functions no other object can see. 0x0121A9C6 is `_$E4` and 0x0121A9E3 `_$E7` of its unit 0x005AC10E

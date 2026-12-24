@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004a8fb0	C_STRINGS_3	respell	self	hand_port	??1CAtmosCopyInfo@@QAE@XZ	004a8fb0	
+004abc00	C_STRINGS_3	respell	self	hand_port	??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z	004abc00	
+004af240	C_STRINGS_3	respell	self	hand_port	??1CQuestCard@CQuestManager@@QAE@XZ	004af240	
+004b65c0	C_STRINGS_3	respell	self	hand_port	??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ	004b65c0	
+004b83b0	C_STRINGS_3	respell	self	hand_port	??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z	004b83b0	
+004fad50	C_STRINGS_3	respell	self	hand_port	??1CThingAICreatureInit@@QAE@XZ	004fad50	
+00525df0	C_STRINGS_3	respell	self	hand_port	??1CThingTypeInit@@QAE@XZ	00525df0	
+00564890	C_STRINGS_3	respell	self	hand_port	??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ	00564890	
+00566530	C_STRINGS_3	respell	self	hand_port	??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z	00566530	
+00566550	C_STRINGS_3	respell	self	hand_port	??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z	00566550	
+006f8fc0	C_STRINGS_3	respell	self	hand_port	??1CSymbolInfo@CSymbolMap@@QAE@XZ	006f8fc0	
+00754b90	C_STRINGS_3	respell	self	hand_port	??1CEnginePrimitiveAttachmentInfo@@QAE@XZ	00754b90	
+007699e0	C_STRINGS_3	respell	self	hand_port	??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z	007699e0	
+0099b510	C_STRINGS_3	respell	callee	hand_port	??1CWideString@@QAE@XZ	004a8fb0,004abc00,00564890,00566550	
+0099eae0	C_STRINGS_3	respell	callee	hand_port	??1CCharString@@QAE@XZ	004af240,004b65c0,004b83b0,004fad50,00525df0,00566530,006f8fc0,00754b90,007699e0,00cb6000	
+00cb6000	C_STRINGS_3	respell	self	hand_port	??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ	00cb6000	
+00cb6400	C_STRINGS_3	respell	self	hand_port	??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z	00cb6400	

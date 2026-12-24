@@ -1,0 +1,39 @@
+00806c00	std	__uninitialized_copy<NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>	shared STLport instance
+00806ea0	std	__copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*, int>	shared STLport instance
+00806e10	std	__copy<NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*, int>	shared STLport instance
+00807980	std	__uninitialized_copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>	shared STLport instance
+0082cb70	std	__uninitialized_copy<CMinimapData*, CMinimapData*>	shared STLport instance
+0091ad70	std::list<CThingObject*>	remove	FableWin.pdb has the instance; called by AcquireWorkSpot 0x0091B010
+0085d680	std	fill<NThingMap::CMapwhoLevelInfo*, NThingMap::CMapwhoLevelInfo>	shared STLport instance
+0085d7a0	std	__uninitialized_fill_n<NThingMap::CMapwhoLevelInfo*, unsigned int, NThingMap::CMapwhoLevelInfo>	shared STLport instance
+0085d870	std	__copy_backward<NThingMap::CMapwhoLevelInfo*, NThingMap::CMapwhoLevelInfo*, int>	shared STLport instance
+0085db50	std	__uninitialized_copy<NThingMap::CMapwhoLevelInfo*, NThingMap::CMapwhoLevelInfo*>	shared STLport instance
+0085e200	std::vector<NThingMap::CMapwhoLevelInfo>	_M_insert_overflow	shared STLport instance
+0085e570	std::vector<NThingMap::CMapwhoLevelInfo>	_M_fill_insert	shared STLport instance
+0085de40	std::vector<NThingMap::CThingMapCell>	vector	copy constructor; shared STLport instance
+0085dfd0	std::vector<NThingMap::CThingMapCell>	operator=	shared STLport instance
+0085e3e0	std	__uninitialized_copy<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*>	shared STLport instance
+0085e440	std	uninitialized_fill_n<std::vector<NThingMap::CThingMapCell>*, unsigned int, std::vector<NThingMap::CThingMapCell>>	shared STLport instance
+0085e4c0	std	__copy_backward<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*, int>	shared STLport instance
+0085e410	std	fill<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>>	shared STLport instance
+0085e470	std	__copy<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*, int>	shared STLport instance
+0085ebb0	std::vector<std::vector<NThingMap::CThingMapCell>>	_M_fill_insert	shared STLport instance
+009ebd90	CConsoleCommandParameters	AddParameterType	Ego_r.pdb and FableWin.pdb; the constructors 0x009EBB30, 0x009EBB80, 0x009EBC00 and 0x009EBCB0 stand before it, as in the PDBs
+0086d870	std	__uninitialized_copy<CRandomAppearanceMorph::CBodyPartMesh*, CRandomAppearanceMorph::CBodyPartMesh*>	shared STLport instance
+0086e3b0	std::vector<CRandomAppearanceMorph::CBodyPartMesh>	_M_insert_overflow	shared STLport instance
+008001f0	std	__copy<pair<C2DVector, unsigned char>*, pair<C2DVector, unsigned char>*, int>	shared STLport instance
+00800c60	std::vector<pair<C2DVector, unsigned char>>	erase	shared STLport instance
+00722c90	std	__copy<const CTCSmokeGenerator::CGenerationPos*, CTCSmokeGenerator::CGenerationPos*, int>	shared STLport instance
+00769c00	std	__copy<const AttackParticleAndEndPoints*, AttackParticleAndEndPoints*, int>	shared STLport instance
+0084f130	std	__copy<const CCountedPointer<NCameraModes::CSubComponentBase>*, CCountedPointer<NCameraModes::CSubComponentBase>*, int>	shared STLport instance
+007b5400	std	__copy<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> >, int>	shared STLport instance
+007b5530	std	__copy_aux<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> > >	shared STLport instance
+007b5560	std	copy<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> > >	shared STLport instance
+007b4f70	std::deque<CCrimeWaitingForBribe>	_M_push_back_aux_v	shared STLport instance
+007b5270	std::back_insert_iterator<deque<CCrimeWaitingForBribe> >	operator=	FableWin.pdb has back_insert_iterator<deque<CCrimeWaitingForBribe> >::operator=
+00e2a900	NScript::CQS_ScytheInfoScript	PlayCutscene	Ego_r.pdb and FableWin.pdb; called by CScytheNearOracle::Main 0x00E2A320
+00e80d60	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	PlayCutscene	Ego_r.pdb and FableWin.pdb; called by AskForFish 0x00E80F10 and GetBiggestFishWeight 0x00E81B40
+0085d180	=flags	-	/O2 /Oy /W3 /Gr
+008fadb0	=flags	-	/O2 /Oy /W3 /d2inlT370
+008fbb90	=flags	-	/O2 /Oy /W3 /d2inlT370
+008fac30	=flags	/O2 /Oy /W3 /d2inlT400	/O2 /Oy /W3 /d2inlT370
