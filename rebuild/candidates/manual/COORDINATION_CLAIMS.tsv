@@ -5244,3 +5244,4 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CBlendedParticleEffectSet.h	naming	claimed	C_MAPCTOR_1 (CB4): new shared header, 16 bytes, Ego_r.pdb
 2026-12-24	C	rebuild/include/engine/CDefinitionManager.h	naming	claimed	C_R3HDR_1 (CB4): one add-only switch, CDefClassInfo public
 2026-12-24	C	004d3075	naming	claimed	given by A (was ED1 SIG_1 and OWN_2, not built): last caller of 0x0059EB0C, for C_MAPCTOR_2
+2026-12-24	C	00c098f0	naming	claimed	C_BANK_CLASS_1 (CB1): ~PKCAutoDelete<CStreamSoundBank>, unwind code of CSoundSystem::LoadBank
