@@ -1,0 +1,18 @@
+TITLE='NROWS landed rows take the names of the PDBs and of STLport'
+PROBLEM='Rows and their callers had stand-in names, such as `FableDestVal_008fd8d7`, `ListNodeOwner_0052af6e` and `T::Init`. Callers and homes used different names for one address, so a link left the reference open.'
+ITEMS=['**Four destructors of AI state groups**, 0x008FD8D7, 0x008FE094, 0x008FE5DD and 0x00901596, are `??1CAIStateGroup_...@@UAE@XZ` of the shared classes. At HEAD they were free functions, and one was a member of a class `CAggregate_00901596`.',
+'**Two static initialisers**, 0x0122A680 and 0x0122AE30, come from the units that hold their objects. The compiler names them `_$E2` there.',
+'**0x009F1540 is the deleting destructor `??_GCCodeSectionManager`**, from engine/CCodeSectionManager.h.',
+'**0x00A86EA0 `CIPhysicsFacesSegmentBase::GetCollidedWithTriangles` gets the parameters of the PDBs**: `const CPhysicsMesh*, float, const C3DVector&, const C3DVector&, vector<long>&`. The name at HEAD had `CWorldMap*` and four `long`. The landed callers 0x00A177A0 and 0x00A17AF0 have the right name already.',
+'**0x00BF7F70 `FreeableResourceFreeBlock` is private virtual** in both PDBs, and stands in the class table 0x012A8250. The name at HEAD said public and not virtual.',
+'**0x00461B98 `CCombatAbilityBlockLightWeaponAttackDef::Copy` is virtual** (class table 0x01232F20). The name stands in FableWin.pdb only.',
+'**0x0055BB40 `CHoverable::GIsAnyAlreadyHovered` is protected and takes a global `C2DBoxI&`**; **0x004BC620 `UpdateRenderedLastFrameFlag` is a protected const member of `CTCGraphicAppearance`**. Both PDBs have both names. The only callers, 0x0055BF10 and 0x004BD200, are in the kit.',
+'**Two predicates of an anonymous namespace**: 0x00668AB0 `CThingFindHeightZBelowAt::operator()` (Ego_r.pdb and FableWin.pdb) and 0x00945E70 `CIsSeatWithSpaceOwnedBy::operator()` (FableWin.pdb only). The number after `?A0x` belongs to the source file, so it is another one here.',
+'**0x008ACA50 is `vector<CScriptThing>::_M_clear`**, protected as STLport declares it. The name at HEAD was a destructor.',
+'**0x00CD2410 is the increment of a tree iterator**, `_Rb_tree_iterator<pair<const CCharString, CScriptGameResourceObjectScriptedThingBase> >::operator++`. The name at HEAD was `SetMiniMapRegionExitTextOffsetX`.',
+'**Callers of the changed homes.** They were listed from Fable.exe and from all landed objects. No landed caller keeps an old name of 0x0055BB40, 0x004BC620, 0x00A86EA0, 0x00BF7F70 or 0x00461B98.']
+DIRECTION='One changed name has the old spelling in a PDB and the new one in none: the callee `swap` of 0x00BEDFE0. The new name has the element type of the vector that the caller swaps.'
+SIGS='Six differ from the PDB and stay, because the PDB builds use another STL and STLport 4.6 declares the function so: `resize(n, const T&)` 0x004428F0, 0x0076BF80 and 0x00B7FD00, `erase` 0x00669AF0, `CVectorMap::LowerBound` with STLport\'s plain pointer 0x005F7F89, and the `vector` constructor with an allocator argument 0x00CD2D28.'
+OPEN='Eight rows keep a wrong name of their own; the kit changes only names that they call. They are the deleting destructors 0x00900B93 and 0x00455FF4, and 0x0042D201, 0x005ED940, 0x00891C80, 0x00731BF0, 0x00696830 and 0x00726750.'
+SUBJECT='NROWS destructor, initialiser and container rows take their PDB and STLport names'
+BODY='Destructors of AI state groups, two static initialisers, tree constructors, sort helpers and list members had stand-in names, and callers used other names than the homes. They take the names of the PDBs, or the STLport 4.6 name where the PDBs have no instance. No shared header changes.'

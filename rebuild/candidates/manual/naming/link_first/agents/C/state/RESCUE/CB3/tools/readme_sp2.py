@@ -14,6 +14,17 @@ for f in glob.glob(D+'/stage/rebuild/src/compiled/*/*/*.cpp'):
 T=[f[-17:-9] for f in glob.glob(D+'/stage/rebuild/tests/*/*/*_test.cpp')]; w=[]; p=w.append; BOTH=[r for k in '234' for r in open(f'{L}/uc/spawned_{k}.all.txt').read().split() if r in open(L+'/uc/sp_both.txt').read().split()]; assert len(BOTH)==14
 p(f"# {K}: {R} script rows get retail's `~CSpawnedFuncBase` ({O} of four kits)\n")
 p(f"Account C kit (builder CB3). {R} landed rows, one `#define` more in each"+(f", one line in the test{'s' if len(T)>1 else ''} of {X(T)}" if T else '')+(', and two rows that call one function by its landed name' if n=='4' else '')+f". The switch stands in `engine/CSpawnedFuncBase.h` since C_SPAWNEDHDR_1; no shared header and no compiler flag changes.\nBuilt with `respell_batch.py prep / build` (`--model`, `--hand`) at BASESHA, gated at GATEDSHA.\n")
+EX={}
+import difflib
+SW='#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY'
+for f in glob.glob(D+'/stage/rebuild/src/compiled/*/*/*.cpp'):
+    r=f[-12:-4]; h=open(W+f[len(D+'/stage'):],encoding='latin-1').read().splitlines(); s=open(f,encoding='latin-1').read().splitlines()
+    c=[x for x in difflib.ndiff(h,s) if x[:2] in('+ ','- ')]
+    if c!=['+ '+SW]:
+        cc=[x for x in c if x!='+ '+SW]; EX[r]='a `// Leaf:` comment' if all('Leaf:' in x for x in cc) else f'{len(cc)} other changed lines, read below'
+for r in T: EX[r]=(EX[r]+'; ' if r in EX else '')+'its test, one line'
+p(f"**Exceptions first.** {R-len([r for r in EX if r in rows])} rows get exactly one line, `{SW}`. "+('No row and no test is an exception.' if not EX else 'More than that line changes in:')+'\n')
+if EX: p('\n'.join(f'- 0x{r.upper()}: {v}' for r,v in sorted(EX.items()))+'\n')
 p('## 1. What changes, and why\n')
 p("Script rows that start a function in a thread of its own (`CSpawnedFunc<T>`, `CActiveEntityScript<T>` and the like) hold a copy of the base class's destructor `??1CSpawnedFuncBase@@UAE@XZ` (home 0x00CDD4C0) in their object. That destructor is the compiler's own.\nIts member `PPredicate` is a `CCountedPointer<const NScript::CPredicateBase>`. Fable.exe calls the pointer's destructor out of line at 0x00CDD4F0; in these rows VC7.1 wrote its body into the copy.\n")
 p('| | Fable.exe 0x00CDD4C0 | The copy before | Now |\n|---|---|---|---|\n| Length | 35 bytes | 76 bytes | 35 bytes |\n| Release of the predicate | calls 0x00CDD4F0 | written out in place | calls 0x00CDD4F0 |\n')

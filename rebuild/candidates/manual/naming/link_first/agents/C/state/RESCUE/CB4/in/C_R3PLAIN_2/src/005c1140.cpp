@@ -4,14 +4,7 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_NINVENTORY_CITEM_QUESTFLAG
 #include "engine/CItem.h"
-namespace std {
-struct __false_type { __false_type() { } };
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&);
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall uninitialized_fill_n(ForwardIter first, Size n, const T& x)
-{
-    return __uninitialized_fill_n(first, n, x, __false_type());
-}
-}
+#define FABLE_RETAIL_CHUNK_READER_PASS29
+#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+#include "stlport/fable_containers.h"
 template NInventory::CItem* __fastcall std::uninitialized_fill_n(NInventory::CItem*, unsigned int, const NInventory::CItem&);

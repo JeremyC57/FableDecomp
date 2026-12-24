@@ -1,3 +1,0 @@
-# waitk.sh KIT [SECONDS]: waits until the build line has finished KIT (or stopped), prints the ends of its logs and the gate state
-L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3; K=$1; n=$((${2:-570}/10)); for i in $(seq $n); do grep -q "PREBDONE\|CACHE MISS" $L/$K.pb.log 2>/dev/null && [ $L/$K.pb.log -nt $L/line2.done/$K ] && break; grep -q "STOP" $L/$K.chain.log 2>/dev/null && [ $L/$K.chain.log -nt $L/line2.done/$K ] && break; sleep 10; done
-tail -n 3 $L/$K.build.log | cut -c1-250; tail -n 4 $L/$K.chain.log | cut -c1-250; [ $L/$K.pb.log -nt $L/line2.done/$K ] && tail -n 12 $L/$K.pb.log | cut -c1-300; tail -n 2 $L/gates_t.log | cut -c1-200; date +%H:%M

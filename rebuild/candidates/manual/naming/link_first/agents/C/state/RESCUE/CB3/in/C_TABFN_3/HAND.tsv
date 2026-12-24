@@ -1,0 +1,4 @@
+owner	old	new	target
+005d9380	?OnCreate@CTCInventoryItem_Methods@@QAEXXZ	?OnCreate@CTCInventoryItem@@UAEXXZ	005d9380
+005d9bf0	?Persist@CTCInventoryItem_Persist@@QAEXPAVCPersistContext@@_N@Z	?OnSerialise@CTCInventoryItem@@UAEXAAVCPersistContext@@_N@Z	005d9bf0
+00871250	?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z	?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	00871250

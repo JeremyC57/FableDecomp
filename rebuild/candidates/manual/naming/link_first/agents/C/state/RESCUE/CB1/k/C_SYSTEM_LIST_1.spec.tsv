@@ -1,0 +1,24 @@
+00c098d0	PKCTRList<CStreamSoundBank>	~PKCTRList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C09F10; the compiled name of the row is ??1?$PKCTRList@VCStreamSoundBank@@@@UAE@XZ
+00c09db0	=flags	-	/O2 /Oy /W3 /EHsc
+00c09db0	PKCTRUnkeyedList<CStreamSoundBank>	~PKCTRUnkeyedList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C0A530; the compiled name of the row is ??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+00c09e40	PKCTRList<CStreamSoundBank>	MorphToArray	descriptive (libpk, no PDB or RTTI): slot 5 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?MorphToArray@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+00c09e50	PKCTRList<CStreamSoundBank>	MorphToTree	descriptive (libpk, no PDB or RTTI): slot 6 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?MorphToTree@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+00c09e60	PKCTRList<CStreamSoundBank>	Find	descriptive (libpk, no PDB or RTTI): slot 7 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?Find@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@PBV2@@Z
+00c09ea0	PKCTRList<CStreamSoundBank>	Add	descriptive (libpk, no PDB or RTTI): slot 9 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?Add@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAVCStreamSoundBank@@@Z
+00c09ec0	PKCTRList<CStreamSoundBank>	GetFirst	descriptive (libpk, no PDB or RTTI): slot 11 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?GetFirst@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@XZ
+00c09ed0	PKCTRList<CStreamSoundBank>	GetLast	descriptive (libpk, no PDB or RTTI): slot 12 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?GetLast@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@XZ
+00c09ee0	PKCTRList<CStreamSoundBank>	GetItemByIndex	descriptive (libpk, no PDB or RTTI): slot 13 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?GetItemByIndex@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@J@Z
+00c09ef0	PKCTRList<CStreamSoundBank>	Reserve	descriptive (libpk, no PDB or RTTI): slot 14 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?Reserve@?$PKCTRList@VCStreamSoundBank@@@@UAEXJ@Z
+00c09f00	PKCTRList<CStreamSoundBank>	GetCount	descriptive (libpk, no PDB or RTTI): slot 15 of tables 0x012B1C00, 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?GetCount@?$PKCTRList@VCStreamSoundBank@@@@UAEJXZ
+00c09f10	PKCTRList<CStreamSoundBank>	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1C00; the compiled name of the row is ??_G?$PKCTRList@VCStreamSoundBank@@@@UAEPAXI@Z
+00c0a160	CSoundSystemList	~CSoundSystemList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C0A470; the compiled name of the row is ??1CSoundSystemList@@UAE@XZ
+00c0a1b0	PKCTRUnkeyedList<CStreamSoundBank>	TransferAllFrom	descriptive (libpk, no PDB or RTTI): slot 16 of tables 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCStreamSoundBank@@@@@Z
+00c0a220	PKCTRUnkeyedList<CStreamSoundBank>	IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of tables 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?IsEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+00c0a240	PKCTRUnkeyedList<CStreamSoundBank>	IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of tables 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?IsLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+00c0a250	PKCTRUnkeyedList<CStreamSoundBank>	IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of tables 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+00c0a300	PKCTRUnkeyedList<CStreamSoundBank>	IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of tables 0x012B1DE0, 0x012B1C98; the compiled name of the row is ?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+00c0a470	=flags	-	/O2 /Oy /W3 /EHsc
+00c0a470	CSoundSystemList	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1C98; the compiled name of the row is ??_GCSoundSystemList@@UAEPAXI@Z
+00c0a530	=flags	-	/O2 /Oy /W3 /EHsc
+00c0a530	PKCTRUnkeyedList<CStreamSoundBank>	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1DE0; the compiled name of the row is ??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z
+00c0a660	CSoundSystemList	CSoundSystemList	descriptive (libpk, no PDB or RTTI): stores table 0x012B1C98; the compiled name of the row is ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z

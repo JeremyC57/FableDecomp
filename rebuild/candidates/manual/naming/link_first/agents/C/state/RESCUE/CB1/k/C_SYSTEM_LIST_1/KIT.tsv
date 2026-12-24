@@ -1,0 +1,22 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c098d0	C_SYSTEM_LIST_1	respell	self	hand_port	??1?$PKCTRList@VCStreamSoundBank@@@@UAE@XZ	00c098d0	
+00c09db0	C_SYSTEM_LIST_1	respell	self	hand_port	??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ	00c09db0	
+00c09e40	C_SYSTEM_LIST_1	respell	self	hand_port	?MorphToArray@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ	00c09e40	
+00c09e50	C_SYSTEM_LIST_1	respell	self	hand_port	?MorphToTree@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ	00c09e50	
+00c09e60	C_SYSTEM_LIST_1	respell	self	hand_port	?Find@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@PBV2@@Z	00c09e60	
+00c09ea0	C_SYSTEM_LIST_1	respell	self	hand_port	?Add@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAVCStreamSoundBank@@@Z	00c09ea0	
+00c09ec0	C_SYSTEM_LIST_1	respell	self	hand_port	?GetFirst@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@XZ	00c09ec0	
+00c09ed0	C_SYSTEM_LIST_1	respell	self	hand_port	?GetLast@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@XZ	00c09ed0	
+00c09ee0	C_SYSTEM_LIST_1	respell	self	hand_port	?GetItemByIndex@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@J@Z	00c09ee0	
+00c09ef0	C_SYSTEM_LIST_1	respell	self	hand_port	?Reserve@?$PKCTRList@VCStreamSoundBank@@@@UAEXJ@Z	00c09ef0	
+00c09f00	C_SYSTEM_LIST_1	respell	self	hand_port	?GetCount@?$PKCTRList@VCStreamSoundBank@@@@UAEJXZ	00c09f00	
+00c09f10	C_SYSTEM_LIST_1	respell	self	hand_port	??_G?$PKCTRList@VCStreamSoundBank@@@@UAEPAXI@Z	00c09f10	
+00c0a160	C_SYSTEM_LIST_1	respell	self	hand_port	??1CSoundSystemList@@UAE@XZ	00c0a160	
+00c0a1b0	C_SYSTEM_LIST_1	respell	self	hand_port	?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCStreamSoundBank@@@@@Z	00c0a1b0	
+00c0a220	C_SYSTEM_LIST_1	respell	self	hand_port	?IsEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	00c0a220	
+00c0a240	C_SYSTEM_LIST_1	respell	self	hand_port	?IsLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	00c0a240	
+00c0a250	C_SYSTEM_LIST_1	respell	self	hand_port	?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	00c0a250	
+00c0a300	C_SYSTEM_LIST_1	respell	self	hand_port	?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	00c0a300	
+00c0a470	C_SYSTEM_LIST_1	respell	self	hand_port	??_GCSoundSystemList@@UAEPAXI@Z	00c0a470	
+00c0a530	C_SYSTEM_LIST_1	respell	self	hand_port	??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z	00c0a530	
+00c0a660	C_SYSTEM_LIST_1	respell	self	hand_port	??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z	00c0a660	

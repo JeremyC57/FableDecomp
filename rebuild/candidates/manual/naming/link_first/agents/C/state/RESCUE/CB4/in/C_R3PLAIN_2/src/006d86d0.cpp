@@ -18,6 +18,7 @@
 // [esi+54h] after the call, 154 bytes).
 class CDefString { public: long Index; };
 
+#include "stlport/fable_containers.h"   // pair, _Const_traits
 namespace std {
 
 struct _Rb_tree_node_base {
@@ -27,8 +28,6 @@ struct _Rb_tree_node_base {
     _Rb_tree_node_base* _M_right;                           // +0x0C
 };
 
-template <class T1, class T2> struct pair { T1 first; T2 second; };
-template <class T> struct _Const_traits { };
 template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
     V _M_value_field;                                       // +0x10
 };

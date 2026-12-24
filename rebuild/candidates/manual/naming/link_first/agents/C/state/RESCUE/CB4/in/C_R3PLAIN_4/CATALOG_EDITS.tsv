@@ -1,0 +1,26 @@
+address	field	old	new
+0065602f	Module	CRetailList_node0x2c	std::list<NPlayerGui::CStatBar::CChangeText>
+00656239	Module	_global	std::list<NPlayerGui::CStatBar::CChangeText>
+006567ec	Module	_global	std::list<NPlayerGui::CStatBar::CChangeText>
+00680dc0	Module	_global	std
+006813a0	Module	_global	std
+00686240	Module	CPersistTraits<CAppearanceModifierGraphics::CEntry>	CPersistTraits<COpinionTransientOffset>
+006a92b0	Module	CRecord_006a92b0	CJoystick::CInitRumble
+006fce50	Module	_global	std
+006fd380	Module	_global	std
+007597c0	Module	CWoundMorphs	std
+00a8ea70	Module	CStaticBlock	N3DPrimitive::CStaticBlock
+00adc830	Module	std	std::_List_base<CVertexGroupBlock>
+00adc950	Module	std	std::list<CVertexGroupBlock>
+00ae7d10	Module	std::vector<pair<CCharString,unsigned long> >	std::vector<std::pair<CCharString, unsigned long>>
+00aeb000	Module	CParticleEmitterManager	NParticleEngine::CParticleEmitterManager
+00aed290	Module	CParticleEmitter	NParticleEngine::CParticleEmitter
+00af3fb0	Module	CParticleSystem	NParticleEngine::CParticleSystem
+00af4010	Module	CParticleSystem	NParticleEngine::CParticleSystem
+00af40b0	Module	CParticleSystem	NParticleEngine::CParticleSystem
+00b44170	Module	_global	std::vector<CEngineMap*>
+00cba190	Module	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>
+00cba1f0	Module	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>
+00cbac70	Module	_Push_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>*,int,std	std
+00cbb4d0	Module	_Adjust_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>*,int,std	std
+00cbd310	Module	CScriptThingVector	std::vector<std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase>>>

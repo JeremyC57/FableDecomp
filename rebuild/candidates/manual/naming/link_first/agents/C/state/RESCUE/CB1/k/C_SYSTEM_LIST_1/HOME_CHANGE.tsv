@@ -1,0 +1,3 @@
+address	from	to	rule
+00c0a160	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CSoundSystemOwner.h; Fable.exe has it inline in 0x00C09380
+00c0a660	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CSoundSystemOwner.h; Fable.exe has it inline in 0x00C094A0
