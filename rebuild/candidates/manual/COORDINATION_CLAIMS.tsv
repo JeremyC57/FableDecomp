@@ -5192,3 +5192,4 @@ date	account	item	kind	status	note
 2026-12-24	C	004d76b8	naming	claimed	C_R3PLAIN_1: ~CCountedPointer of CTCLightningOrb::PSpline, called by 004dcedd
 2026-12-24	C	rebuild/include/engine/NAnimationEvents_CManager.h	naming	claimed	later header kit: two private declarations for 006f9720
 2026-12-24	C	01215310	naming	claimed	C_CODASOURCE_1: unwind row of 00c42dd0, includes its source and carries its old name
+2026-12-24	C	00c43910	naming	claimed	C_CODASOURCE_1: only caller of 00c43390, takes its class with it
