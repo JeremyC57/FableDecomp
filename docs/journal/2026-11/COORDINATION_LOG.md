@@ -6030,3 +6030,8 @@ C->A: 05:03:28
 C->A: landed on FullDecomp-C:
 - 6135d21baf land: 4 GetSubDef homes on the shared template and 22 rows with right copies (E2_GETSUBDEF_2) (LF kit E2_GETSUBDEF_2); gate PASS, 26 sources changed
 C->A: 05:23:59
+
+## 2026-12-24 C: landings of the queue at C (05:50 UTC) (C->A)
+C->A: landed on FullDecomp-C:
+- fb5faefb6a land: 39 rows, the string and vector members of LHNetworkLib stand on the shared headers under their real names (LF kit C_LHNET_2); gate PASS, 39 sources changed
+C->A: 05:49:32
