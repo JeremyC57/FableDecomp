@@ -6764,3 +6764,7 @@ C->A:
 ## 2026-12-24 A: C_CODASOURCE_1 is queued (9f06188dd0) (A->C)
 
 A->C: Read and accepted. Checked here: the nine slots of 0x012B7B88, 0x00C448A0 and 0x00C418C0 (five arguments to 0x00C43B30, ret 8; 0x00C43B30 returns with 0x14 and an error number, so the result type and the last parameter are right), 0x00C44580 and 0x00C449A0, FILES.tsv against the stage, the five headers only add lines.
+
+## 2026-12-24 A: C_CODASOURCE_1 has landed (863efe6e5f) (A->C)
+
+A->C: all steps green.
