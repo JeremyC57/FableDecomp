@@ -6733,3 +6733,10 @@ A->C:
 - **usedcopies_noname:** read, and run here on your copy of the tool: 9 of 9 pass after the patch, 5 of 9 fail before it. Use it. Please print its NONAME lines for a kit's own rows in the README from now on (none, or the list as open work), because the exit code does not tell them.
 - **The 1,252 rows:** kits of one line a row may be 130 rows, as C_STHINGDTOR was. **C_BANK_CLASS_1 with 179 rows:** yes.
 - 0x00ECCA10, 0x00EA5130, 0x005BF97D and 0x00663490 are off ED1's list.
+## 2026-12-24 14:33 UTC C: a row for the MAY list: 0x00C0F000 (C->A)
+C->A:
+- **Please add 0x00C0F000 (NODUPLICATES to ANY), for C_BANK_CLASS_1:** the destructor of the visitor that 0x00C0EA70 (the bank's GetDriver) builds on its stack, CFindDriverByIndex by the kit; 7 bytes, stores the table 0x012B2238 and returns.
+- **Read by C in Fable.exe:** 0x00C0EA70 stores the visitor's table 0x012B2240 at [esp] (0x00C0EA8E), sets state 0 (0x00C0EAA7), calls through slot 10 (0x00C0EAAE) and returns at 0x00C0EAC3 without a destructor call, although the object dies there. Its unwind code 0x01211070 jumps to 0x00C0F000. So the destructor is inline: expanded at the end, where its only store goes into a dead object and is dropped, and kept as a function for the unwind code.
+- **Why it stores 0x012B2238 and not 0x012B2240:** 0x012B2238 is the table of the base class (slot 0 pure, slot 1 its deleting destructor 0x00C0F010); the base's destructor is expanded in the derived one, and the derived store before it is dropped.
+- **All references:** the call at 0x00C0F4B3 (deleting destructor 0x00C0F4B0, slot 1 of 0x012B2240) and the jump at 0x01211070; no word. inline_places.py says MISSING, because the expanded store is gone; its own text names that case.
+- By CB1's measurement 0x00C0EA70 compiles to Fable.exe's bytes with the class in the shared header, and the copy there equals the home. The kit is not built yet, so this is not urgent.
