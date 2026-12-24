@@ -1,0 +1,1105 @@
+0041c760	?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z	A	NUISystem::CSprite:0122f5d4:0	NUISystem::CSprite
+0042feac	?ScalarDeletingDestructor_0042feac@T@@QAEPAXI@Z	C		
+004317b0	?ScalarDeletingDestructor@CUIMiscThingsDef@@QAEPAXI@Z	A	NUISystem::CUIMiscThingsDef:01230eec:0	NUISystem::CUIMiscThingsDef
+00436a20	?ScalarDeletingDestructor_00436a20@Slot@@QAEPAXI@Z	none		
+0043dd10	?ScalarDeletingDestructor_0043dd10@@YIPAXPAXHI@Z	none		
+0043dd40	?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z	A		
+0043e3b0	?ScalarDeletingDestructor_0043e3b0@T@@QAEPAXI@Z	C		
+0043f700	?ScalarDeletingDestructor_0043f700@T@@QAEPAXI@Z	none		
+0043f960	?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z	A		
+00440340	?ScalarDeletingDestructor_00440340@Slot@@QAEPAXI@Z	none		
+004426e0	?ScalarDeletingDestructor@CMiniMapDisplay@@QAEPAXI@Z	A	CMiniMapDisplay:01231768:0	CMiniMapDisplay
+00448080	?ScalarDeletingDestructor_00448080@Slot@@QAEPAXI@Z	none		
+0044c030	?CPlayerManager_scalar_deleting_destructor@CPlayerManager@@QAEPAXI@Z	A	CPlayerManager:01231cd0:0	CPlayerManager
+0044f71b	?ScalarDeletingDestructor@CTCNoiseDef@@QAEPAXI@Z	A	CTCNoiseDef:01231e9c:0	CTCNoiseDef
+0044f753	?ScalarDeletingDestructor@CCarrySlotDef@@QAEPAXI@Z	A	CCarrySlotDef:01231f04:0	CCarrySlotDef
+0044f78b	?ScalarDeletingDestructor@CSmashableDef@@QAEPAXI@Z	none	CSmashableDef:01231f7c:0	CSmashableDef
+0044f7c3	?ScalarDeletingDestructor@CActionUseDef@@QAEPAXI@Z	none	CActionUseDef:0123200c:0	CActionUseDef
+0044f7fe	?CHeroMarriageDef_scalar_deleting_destructor@CHeroMarriageDef@@QAEPAXI@Z	A	CHeroMarriageDef:01232074:0	CHeroMarriageDef
+0044f98d	?ScalarDeletingDestructor@CContextSensitiveItemDef@@QAEPAXI@Z	A	CContextSensitiveItemDef:0123227c:0	CContextSensitiveItemDef
+0044fa51	?CTattooDef_scalar_deleting_destructor@@YIPAXPAXHI@Z	A	CTattooDef:012323b4:0	CTattooDef
+0044feeb	?ScalarDeletingDestructor@CDragonActionHoverDef@@QAEPAXI@Z	A	CDragonActionHoverDef:01232814:0	
+004509f8	?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z	A		
+00450be3	?CGameDefinitionManager_scalar_deleting_destructor@@YIPAXPAXHI@Z	C	CGameDefinitionManager:01232c24:0	CGameDefinitionManager
+0045470e	?CTargetingDef_scalar_deleting_destructor@CTargetingDef@@QAEPAXE@Z	none	CTargetingDef:01232d84:0	CTargetingDef
+004549ce	?ScalarDeletingDestructor@CCombatAbilityBlockDefBase@@QAEPAXI@Z	A	CCombatAbilityBlockDefBase:01232e04:0	CCombatAbilityBlockDefBase
+00454a00	?ScalarDeletingDestructor@CCombatAbilityBlockUnarmedAttackDef@@QAEPAXI@Z	C	CCombatAbilityBlockUnarmedAttackDef:01232e6c:0	CCombatAbilityBlockUnarmedAttackDef
+00454a32	?ScalarDeletingDestructor@CCombatAbilityBlockLightWeaponAttackDef@@QAEPAXI@Z	C	CCombatAbilityBlockLightWeaponAttackDef:01232ed4:0	CCombatAbilityBlockLightWeaponAttackDef
+00454a64	?ScalarDeletingDestructor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEPAXI@Z	C	CCombatAbilityBlockHeavyWeaponAttackDef:01232f3c:0	CCombatAbilityBlockHeavyWeaponAttackDef
+00454a96	?CCombatAbilityBlockProjectileWeaponAttackDef_scalar_deleting_destructor@@YIPAXPAVCCombatAbilityBlockProjectileWeaponAttackDef@@HI@Z	C	CCombatAbilityBlockProjectileWeaponAttackDef:01232fa4:0	CCombatAbilityBlockProjectileWeaponAttackDef
+004554aa	?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z	none	CInventoryDef:01233404:0	CInventoryDef
+0045569c	?CInventoryCategoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryCategoryDef@@HI@Z	A	CInventoryCategoryDef:0123346c:0	
+0045585a	?CMessageEventDef_scalar_deleting_destructor@CLBP_Vtbl@@QAEPAXI@Z	A	CMessageEventDef:012334d4:0	CMessageEventDef
+00455899	?CSkyDef_scalar_deleting_destructor@@YIPAXPAVCSkyDef@@HI@Z	A	CSkyDef:0123353c:0	CSkyDef
+00455c1d	?scalar_deleting_destructor@CEnvironmentDef@@QAEPAXI@Z	C	CEnvironmentDef:012335a4:0	CEnvironmentDef
+00455cab	?CEngineLocalDetailGeneratorDef_scalar_deleting_destructor@@YIPAXPAVCEngineLocalDetailGeneratorDef@@HI@Z	A	CEngineLocalDetailGeneratorDef:01233674:0	
+00455de3	?scalar_deleting_destructor@CCombatTypeDef@@QAEPAXI@Z	A	CCombatTypeDef:01233744:0	CCombatTypeDef
+00455ff4	?CCreatureGenerationFamilyDef_scalar_deleting_destructor@@YIPAXPAVCCreatureGenerationFamilyDef@@HI@Z	C	CCreatureGenerationFamilyDef:0123390c:0	CCreatureGenerationFamilyDef
+00456182	?CHeroStatsDef_scalar_deleting_destructor@@YIPAXPAVCHeroStatsDef@@HI@Z	A	CHeroStatsDef:012339dc:0	CHeroStatsDef
+004563fe	?CAppearanceModifierDef_scalar_deleting_destructor@CAppearanceModifierDef@@QAEPAXI@Z	A	CAppearanceModifierDef:012330dc:0	CAppearanceModifierDef
+00456515	?CFactionDef_scalar_deleting_destructor@CFactionDef@@QAEPAXI@Z	none	CFactionDef:01233b14:0	CFactionDef
+00456779	?CCameraModeDef_scalar_deleting_destructor@@YIPAXPAVCCameraModeDef@@HI@Z	A	CCameraModeDef:01233b7c:0	CCameraModeDef
+004567bf	?scalar_deleting_destructor@CCameraManagerDef@@QAEPAXI@Z	A	CCameraManagerDef:01233be4:0	CCameraManagerDef
+00456cff	?COpinionReactionMaskDef_scalar_deleting_destructor@@YIPAXPAVCOpinionReactionMaskDef@@HI@Z	A	COpinionReactionMaskDef:01233d84:0	COpinionReactionMaskDef
+00456d43	?COpinionDeedMaskDef_scalar_deleting_destructor@@YIPAXPADHI@Z	none	COpinionDeedMaskDef:01233dec:0	
+00456eed	?CCombatDialogueDef_scalar_deleting_destructor@@YIPAXPAVCCombatDialogueDef@@HI@Z	A	CCombatDialogueDef:01233ebc:0	CCombatDialogueDef
+00456fbc	?COpinionPersonalityDef_scalar_deleting_destructor@@YIPAXPAVCOpinionPersonalityDef@@HI@Z	none	COpinionPersonalityDef:01233f8c:0	COpinionPersonalityDef
+00457116	?CSpecialAbilitiesBattleChargeDef_scalar_deleting_destructor@@YIPAXPAXHI@Z	A	CSpecialAbilitiesBattleChargeDef:012340c4:0	
+004571ee	?CSpecialAbilitiesMultiStrikeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesMultiStrikeDef@@HI@Z	A	CSpecialAbilitiesMultiStrikeDef:0123412c:0	CSpecialAbilitiesMultiStrikeDef
+0045728b	?CSpecialAbilitiesMultiArrowDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesMultiArrowDef@@PAXI@Z	A	CSpecialAbilitiesMultiArrowDef:01234194:0	
+004573e1	?CSpecialAbilitiesBerserkDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesBerserkDef@@HI@Z	A	CSpecialAbilitiesBerserkDef:012341fc:0	CSpecialAbilitiesBerserkDef
+004575e0	?CSpecialAbilitiesBulletTimeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesBulletTimeDef@@HI@Z	A	CSpecialAbilitiesBulletTimeDef:01234264:0	CSpecialAbilitiesBulletTimeDef
+004576bf	?CSpecialAbilitiesForcePushDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesForcePushDef@@HI@Z	none	CSpecialAbilitiesForcePushDef:012342cc:0	CSpecialAbilitiesForcePushDef
+0045782f	?CSpecialAbilitiesPhysicalShieldDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesPhysicalShieldDef@@HI@Z	A	CSpecialAbilitiesPhysicalShieldDef:0123439c:0	CSpecialAbilitiesPhysicalShieldDef
+0045791a	?CSpecialAbilitiesDrainLifeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesDrainLifeDef@@HI@Z	none	CSpecialAbilitiesDrainLifeDef:01234404:0	CSpecialAbilitiesDrainLifeDef
+004579a6	?CSpecialAbilitiesHealLifeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesHealLifeDef@@HI@Z	A	CSpecialAbilitiesHealLifeDef:0123446c:0	CSpecialAbilitiesHealLifeDef
+00457a67	?CSpecialAbilitiesGhostSwordDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesGhostSwordDef@@HI@Z	A	CSpecialAbilitiesGhostSwordDef:012344d4:0	
+00457ac8	?CSpecialAbilitiesTurncoatSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesTurncoatSpellDef@@HI@Z	A	CSpecialAbilitiesTurncoatSpellDef:0123453c:0	CSpecialAbilitiesTurncoatSpellDef
+00457c84	?CSpecialAbilitiesLightningSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesLightningSpellDef@@HI@Z	A	CSpecialAbilitiesLightningSpellDef:0123460c:0	CSpecialAbilitiesLightningSpellDef
+00457de7	?CSpecialAbilitiesSummonSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesSummonSpellDef@@HI@Z	A	CSpecialAbilitiesSummonSpellDef:01234674:0	
+00457f57	?CSpecialAbilitiesDrunkennessDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesDrunkennessDef@@HI@Z	A	CSpecialAbilitiesDrunkennessDef:012347ac:0	
+004580f5	?CSpecialAbilitiesDivineWrathDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesDivineWrathDef@@HI@Z	A	CSpecialAbilitiesDivineWrathDef:0123487c:0	CSpecialAbilitiesDivineWrathDef
+004583de	?CSpecialAbilitiesCreatureTintDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CSpecialAbilitiesCreatureTintDef:0123494c:0	
+0045845a	?LandscapeBackgroundPatch_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	none	CSoundDef:012349b4:0	CSoundDef
+004585a1	?CArmourDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CArmourDef:01234aec:0	CArmourDef
+0045887f	?CHitLocationDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CHitLocationDef:01234b54:0	CHitLocationDef
+00458d23	?CMeleeCombatKnockdownEffects_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CMeleeCombatKnockdownEffects:01234dc4:0	
+004592ec	?ScalarDeletingDestructor@CThingObjectDef@@QAEPAXI@Z	none	CThingObjectDef:01234e94:0	CThingObjectDef
+00459321	?CThingBuildingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CThingBuildingDef:01233144:0	CThingBuildingDef
+00459407	?ScalarDeletingDestructor@CCreatureAbilityDef@@QAEPAXI@Z	A	CCreatureAbilityDef:01234f24:0	
+0045943c	?ScalarDeletingDestructor@CThingHolySiteDef@@QAEPAXI@Z	none	CThingHolySiteDef:012331fc:0	CThingHolySiteDef
+00459471	?CThingMarkerDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CThingMarkerDef:01233264:0	CThingMarkerDef
+004594e6	?ScalarDeletingDestructor@CThingVillageDef@@QAEPAXI@Z	none	CThingVillageDef:01233334:0	CThingVillageDef
+0045951b	?CThingPhysicalSwitchDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CThingPhysicalSwitchDef:0123339c:0	CThingPhysicalSwitchDef
+00459550	?CThingGroupDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CThingGroupDef:01234f8c:0	
+004595e3	?CPlayerDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CPlayerDef:01234ff4:0	CPlayerDef
+004596d2	?CPlayerMovementDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CPlayerMovementDef:0123505c:0	CPlayerMovementDef
+00459732	?CSimBuildingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CSimBuildingDef:012350c4:0	CSimBuildingDef
+00459767	?CEngineThemeGroupDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CEngineThemeGroupDef:0123512c:0	
+00459a53	?CEngineThemeDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CEngineThemeDef:01235194:0	CEngineThemeDef
+00459b57	?CPlayerInventoryDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CPlayerInventoryDef:01235274:0	
+00459e2a	?CPlayerGuiDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CPlayerGuiDef:012352dc:0	CPlayerGuiDef
+0045d2d1	?CRegionDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CRegionDef:01233aac:0	CRegionDef
+0046642a	?CDialogueLayerDef_vector_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	A	NSpeechGainManager::CDialogueLayerDef:0123543c:0	
+0047200d	?COpinionDeedReactionDef_scalar_deleting_dtor@@YIPAXPAUCEngineSubPrimitiveText@@HI@Z	C	COpinionDeedReactionDef:012361dc:0	COpinionDeedReactionDef
+0047b300	@ScalarDeletingDestructor_0047b300@12	none		
+0047b330	?ScalarDeletingDestructor_0047b330@@YIPAXPAXHI@Z	none		
+004852d1	?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z	A		
+004861c3	?CTCInGameMenu_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCInGameMenu:01236804:0	CTCInGameMenu
+004aa690	?ScalarDeletingDestructor_004aa690@@YIPAXPAXHI@Z	none		
+004ae300	@ScalarDeletingDestructor_004ae300@12	A		
+004b75e0	?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z	A		
+004b7600	?ScalarDeletingDestructor_004b7600@@YIPAXPAXHI@Z	none		
+004b77e0	?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z	A		
+004b8350	?ScalarDeletingDestructor_004b8350@Slot@@QAEPAXI@Z	none		
+004bb7f0	?CGameScriptThingManager_scalar_deleting_destructor@@YIPAXPAVCGameScriptThingManager@@HI@Z	A		
+004c5d80	?CTCGraphicAppearance_scalar_deleting_destructor@@YIPAXPAUCTCGraphicAppearance@@HI@Z	A	NGraphicAppearance::CTCGraphicAppearance:0123986c:0	NGraphicAppearance::CTCGraphicAppearance
+004c7000	?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z	C	NTCMessages::CMessageBase:012398f8:0	
+004cb450	?ScalarDeletingDestructor_004cb450@T@@QAEPAXI@Z	none		
+004cb780	?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z	C	NTCMessages::CMessageClearPrimitives:01239a8c:0	
+004cf3a0	@ScalarDeletingDestructor_004cf3a0@12	none		
+004d486f	?CTCSwitchableNavigation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCSwitchableNavigation:0123c02c:0	CTCSwitchableNavigation
+004d7952	?ScalarDeletingDestructor_004d7952@@YIPAXPAXHI@Z	none		
+004d7aad	?CTCRotate_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCRotate:0123a024:0	CTCRotate
+004d7b06	?CTCUndeadSoul_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCUndeadSoul:0123a364:0	
+004d7b3f	?CTCMeshAutomaticEntityCreator_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCMeshAutomaticEntityCreator:0123a54c:0	
+004d7d62	?CTCWeatherVane_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCWeatherVane:0123a984:0	CTCWeatherVane
+004d7dbc	?CTCExclusiveUse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCExclusiveUse:0123ea5c:0	CTCExclusiveUse
+004d7e20	?CTCCreatedEntity_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCreatedEntity:0123ead4:0	CTCCreatedEntity
+004d7e90	?CTCOwnedEntity_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCOwnedEntity:0123eb4c:0	CTCOwnedEntity
+004d7f5f	?CTCCupboard_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCupboard:0123ab9c:0	
+004d7f91	?CTrophyDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTrophyDef:0123ac1c:0	CTrophyDef
+004d8036	?CTCGeneratedCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCGeneratedCreature:0123ebc4:0	CTCGeneratedCreature
+004d8177	?CTCDCameraPoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDCameraPoint:0123ec3c:0	
+004d81ca	?CTCCameraPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCameraPointBuilding:0123ecbc:0	CTCCameraPointBuilding
+004d833e	?CTCCarryable_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCarryable:0123b35c:0	CTCCarryable
+004d83bd	?CTCDNone_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDNone:0123b504:0	
+004d8466	?CTCBlacksmiths_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCBlacksmiths:0123b6c4:0	
+004d852b	?CTCGift_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCGift:0123b83c:0	CTCGift
+004d85aa	?CTCDNavigationSeed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDNavigationSeed:0123b944:0	CTCDNavigationSeed
+004d85e3	?CTCDInternalMarker_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDInternalMarker:0123b9e4:0	CTCDInternalMarker
+004d861c	?CTCDRegionEntrance_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDRegionEntrance:0123ba74:0	
+004d8655	?CTCActivationTrigger_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCActivationTrigger:0123bbac:0	CTCActivationTrigger
+004d86d4	?CTCCreatureHive_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCreatureHive:0123bdcc:0	CTCCreatureHive
+004d87fc	?CTCMoneyReceiver_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCMoneyReceiver:0123c1c4:0	
+004d88d6	?CTCSinglePersonOccupiable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCSinglePersonOccupiable:0123ed54:0	CTCSinglePersonOccupiable
+004d895f	?CTCCombatLeader_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCombatLeader:0123c5ac:0	CTCCombatLeader
+004d8998	?CTCStealableItemLocation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCStealableItemLocation:0123c65c:0	
+004d8b82	?CTCTavernTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCTavernTankard:0123edcc:0	CTCTavernTankard
+004d8bc5	?CTCTavernJug_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCTavernJug:0123ca14:0	CTCTavernJug
+004d8c6b	?CTCGossip_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCGossip:0123ee44:0	CTCGossip
+004d8cf4	?CTCOnHeroPush_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCOnHeroPush:0123cbc4:0	CTCOnHeroPush
+004d8dbc	?CTCShotDefinitionThrow_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NThingShot::CTCShotDefinitionThrow:0123cdc4:0	
+004d8df8	?CTCShotDefinitionThrowPredictive_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NThingShot::CTCShotDefinitionThrowPredictive:0123ce9c:0	NThingShot::CTCShotDefinitionThrowPredictive
+004d8e34	?CTCShotDefinitionTearInGround_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NThingShot::CTCShotDefinitionTearInGround:0123cf9c:0	
+004d8e70	?CTCShotDefinitionDragonFireball_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NThingShot::CTCShotDefinitionDragonFireball:0123d0cc:0	NThingShot::CTCShotDefinitionDragonFireball
+004d8ea9	?CTCGeneratesExperienceOnKilling_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCGeneratesExperienceOnKilling:0123d224:0	
+004d9021	?CTCGamePlayer_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCGamePlayer:0123eebc:0	CTCGamePlayer
+004d90aa	?CTCTavernGameMaster_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCTavernGameMaster:0123d664:0	CTCTavernGameMaster
+004d9305	?CTCAmbientBird_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCAmbientBird:0123dc0c:0	
+004d9384	?CTCSleep_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCSleep:0123dd94:0	CTCSleep
+004d9449	?CTCWobble_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCWobble:0123df34:0	CTCWobble
+004d952b	?CTCDestroyThingOnActionFinish_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDestroyThingOnActionFinish:0123e16c:0	
+004d9564	?CTCDestroyThingOnSpecialAbilityFinish_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDestroyThingOnSpecialAbilityFinish:0123e20c:0	
+004d95cf	?CTCObstacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCObstacle:0123e28c:0	CTCObstacle
+004d96b7	?CTCFlourishTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCFlourishTarget:0123ef34:0	CTCFlourishTarget
+004d9740	?CTCFireRangedWeaponOnLeavingStateGroup_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCFireRangedWeaponOnLeavingStateGroup:0123e464:0	
+004d97b2	?CTCAvoidRegionExit_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCAvoidRegionExit:0123efac:0	CTCAvoidRegionExit
+004d9845	?CFireheartMinigameDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CFireheartMinigameDef:0123e584:0	CFireheartMinigameDef
+004d992b	?CTCAbsorbHits_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCAbsorbHits:0123e764:0	CTCAbsorbHits
+004da54e	?ScalarDeletingDestructor_004da54e@@YIPAXPAXHI@Z	none		
+004dac1a	?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCActionUseBed:0123f784:0	CTCActionUseBed
+004db1a6	?CTCShotDefinitionDrainLife_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NThingShot::CTCShotDefinitionDrainLife:012403f4:0	NThingShot::CTCShotDefinitionDrainLife
+004db417	?CTCDiceGame_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCDiceGame:0124093c:0	
+004db461	?CTCPlot_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCPlot:012409b4:0	
+004dbe1d	?ScalarDeletingDestructor_004dbe1d@@YIPAXPAXHI@Z	C		
+004dbee7	?ScalarDeletingDestructor_004dbee7@T@@QAEPAXI@Z	C		
+004dbf3a	?CTCTargeted_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCTargeted:0123f024:0	CTCTargeted
+004dbf76	?CTCActionUseBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCActionUseBase:0123f09c:0	CTCActionUseBase
+004dc021	?CTCActionUseReadable_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCActionUseReadable:0123f234:0	CTCActionUseReadable
+004dc5e4	?CTCInventoryItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCInventoryItem:01240004:0	CTCInventoryItem
+004dc63d	?CTCVillageMember_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCVillageMember:0124007c:0	CTCVillageMember
+004dc6e2	?CTCSmashableWindow_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCSmashableWindow:01240ba4:0	
+004dc71b	?CTCSmashableBarrier_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCSmashableBarrier:0124017c:0	
+004dc7ac	?CTCExpression_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCExpression:012401f4:0	CTCExpression
+004dc8fa	?CTCInterestingToVillagers_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCInterestingToVillagers:012402f4:0	CTCInterestingToVillagers
+004dcb20	?CTCShotDefinitionFireballSpell_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NThingShot::CTCShotDefinitionFireballSpell:01241064:0	
+004dcbb2	?CTCDecapitation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCDecapitation:01240534:0	CTCDecapitation
+004dccb6	?CTCResurrectionItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCResurrectionItem:01240744:0	
+004dcd0f	?CTCKrakenTentacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCKrakenTentacle:012407bc:0	CTCKrakenTentacle
+004dcde1	?CTCDRumble_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCDRumble:012408bc:0	CTCDRumble
+004dcec1	?CTCLightningOrb_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCLightningOrb:01240a2c:0	CTCLightningOrb
+004dcf32	?CTCHasName_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCHasName:01240aa4:0	CTCHasName
+004de431	?CTCStockItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCStockItem:01240c1c:0	CTCStockItem
+004dea77	?CTCShotDefinitionProjectile_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NThingShot::CTCShotDefinitionProjectile:01240ccc:0	
+004deab3	?CTCShotDefinitionSpreadShotProjectile_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NThingShot::CTCShotDefinitionSpreadShotProjectile:01240d84:0	NThingShot::CTCShotDefinitionSpreadShotProjectile
+004deaef	?CTCShotDefinitionNymphFun_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NThingShot::CTCShotDefinitionNymphFun:01240e3c:0	NThingShot::CTCShotDefinitionNymphFun
+004deb2b	?CTCShotDefinitionProjectilePredictive_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NThingShot::CTCShotDefinitionProjectilePredictive:01240ef4:0	NThingShot::CTCShotDefinitionProjectilePredictive
+004deb67	?CTCShotDefinitionForcePushBall_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NThingShot::CTCShotDefinitionForcePushBall:01240fac:0	
+004e015e	?CBuyableHouseDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CBuyableHouseDef:0124131c:0	CBuyableHouseDef
+004e037c	?CTCSingleUserActionPoints_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCSingleUserActionPoints:01241eac:0	
+004e0968	?CTCCreatureItemLevitationBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCCreatureItemLevitationBase:0124156c:0	CTCCreatureItemLevitationBase
+004e09a1	?CTCCreatureItemLevitationNymph_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCCreatureItemLevitationNymph:012415f4:0	
+004e09e4	?CTCCreatureItemLevitationHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCCreatureItemLevitationHero:0124167c:0	
+004e0bda	?CTCParticleAttacher_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCParticleAttacher:0124176c:0	CTCParticleAttacher
+004e0c3b	?CTCAnimatingObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCAnimatingObject:012417e4:0	CTCAnimatingObject
+004e0d62	?CBossDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CBossDef:0124185c:0	CBossDef
+004e11dc	?CTavernGameSpotTheAdditionDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTavernGameSpotTheAdditionDef:01241a4c:0	CTavernGameSpotTheAdditionDef
+004e1261	?CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCParticleAttachmentTracker:01241ab4:0	CTCParticleAttachmentTracker
+004e141b	?CTCKraken_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCKraken:01241b94:0	CTCKraken
+004e15f0	?CTCDPhysicalObstruction_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDPhysicalObstruction:01241c0c:0	CTCDPhysicalObstruction
+004e183a	?CTCAISummon_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCAISummon:01241c8c:0	CTCAISummon
+004e2154	?CVillageDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CVillageDef:01241ddc:0	CVillageDef
+004e2349	?CQuestCardDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CQuestCardDef:01241e44:0	CQuestCardDef
+004e241c	?CTCNamedUserActionPoints_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCNamedUserActionPoints:01241f24:0	CTCNamedUserActionPoints
+004e26d5	?CShopDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CShopDef:01241f9c:0	CShopDef
+004e2747	?CTCDHeroSuit_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDHeroSuit:01242004:0	CTCDHeroSuit
+004e27c4	?CExperienceDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CExperienceDef:01242104:0	CExperienceDef
+004e281f	?CHeroSuitDef_scalar_deleting_destructor@@YIPAXPAVCHeroSuitDef@@HE@Z	C	CHeroSuitDef:0124216c:0	CHeroSuitDef
+004e28d5	?CTCGatherPointBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCGatherPointBase:012421e4:0	CTCGatherPointBase
+004e290e	?CTCGatherPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCGatherPointBuilding:01242264:0	
+004e2947	?CTCGatherPointRadialArea_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCGatherPointRadialArea:012422e4:0	
+004e2b68	?CTCHaste_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCHaste:012423cc:0	CTCHaste
+004e2bab	?CTCPreCalculatedNavigationRoute_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCPreCalculatedNavigationRoute:01242444:0	CTCPreCalculatedNavigationRoute
+004e2d54	?ScalarDeletingDestructor@CTavernGameDef@@QAEPAXI@Z	A	CTavernGameDef:012424bc:0	CTavernGameDef
+004e3210	?CMultiStaticMeshDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshDef@@HE@Z	none	CMultiStaticMeshDef:0124265c:0	
+004e32f9	?CSoundAtmospheresDef_scalar_deleting_destructor@@YIPAXPAVCSoundAtmospheresDef@@HE@Z	none	CSoundAtmospheresDef:012427a4:0	
+004e339f	?CTCNymph_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCNymph:01242ad4:0	CTCNymph
+004e38b2	?CMazeBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CMazeBattleDef:01242c9c:0	
+004e391d	?CThunderBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CThunderBattleDef:01242d04:0	CThunderBattleDef
+004e3970	?CWhisperBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CWhisperBattleDef:01242d6c:0	CWhisperBattleDef
+004e39b2	?CWaspQueenBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CWaspQueenBattleDef:01242dd4:0	CWaspQueenBattleDef
+004e3aae	?CJackOfBladesBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CJackOfBladesBattleDef:01242e3c:0	CJackOfBladesBattleDef
+004e3b50	?CScorpionKingBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CScorpionKingBattleDef:01242ea4:0	CScorpionKingBattleDef
+004e3c52	?CBalverineBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CBalverineBattleDef:01242f74:0	CBalverineBattleDef
+004e3c97	?CContainerRewardHeroDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CContainerRewardHeroDef:012428b4:0	CContainerRewardHeroDef
+004e3d2e	?CWeaponDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CWeaponDef:0124291c:0	CWeaponDef
+004e3ec5	?CTCDExplosion_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCDExplosion:01242a54:0	CTCDExplosion
+004e3fb4	?CAreaOfEffectAttackDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAreaOfEffectAttackDef:0124318c:0	CAreaOfEffectAttackDef
+004e4029	?CTCDExplosiveTrail_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCDExplosiveTrail:01242b4c:0	CTCDExplosiveTrail
+004e422f	?CHeroMorphDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CHeroMorphDef:01242bcc:0	
+004e4552	?CClockDef_scalar_deleting_destructor@@YIPAXPAVCClockDef@@HE@Z	none	CClockDef:01242c34:0	
+004e48da	?CTCSearchableContainer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCSearchableContainer:012431f4:0	
+004e4913	?CTCEntityEvents_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCEntityEvents:01242fdc:0	CTCEntityEvents
+004e5eec	?CTrapDef_scalar_deleting_destructor@@YIPAXPAVCTrapDef@@HE@Z	none	CTrapDef:01243054:0	CTrapDef
+004e74dc	?CTCCarrying_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCarrying:012433f4:0	CTCCarrying
+004e755c	?CTCBoastingPodium_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCBoastingPodium:0124346c:0	CTCBoastingPodium
+004e75bd	?CTCCreatureGroup_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCCreatureGroup:0124326c:0	CTCCreatureGroup
+004e764a	?CTCCreatureGroupTag_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCreatureGroupTag:012432f4:0	CTCCreatureGroupTag
+004e7683	?CTCLightningNode_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCLightningNode:0124337c:0	CTCLightningNode
+004e7d7b	?CTCInventoryClothing_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCInventoryClothing:0124356c:0	CTCInventoryClothing
+004e7e63	?CTCHitLocations_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCHitLocations:012434e4:0	CTCHitLocations
+004eba84	?CAnimatingObjectDef_scalar_deleting_destructor@@YIPAXPAVCAnimatingObjectDef@@HE@Z	A	CAnimatingObjectDef:0124376c:0	CAnimatingObjectDef
+004ebb00	?CHeroExperienceDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CHeroExperienceDef:0124390c:0	CHeroExperienceDef
+004ebe96	?CCardPositionsDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCardPositionsDef:012439dc:0	CCardPositionsDef
+004ecae1	?CObjectAugmentationsDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CObjectAugmentationsDef:01243974:0	CObjectAugmentationsDef
+0050f070	?CWADBank_scalar_deleting_destructor@@YIPAXPAVCWADBank@@HI@Z	A	CWADBank:012442dc:0	CWADBank
+00511d40	?ScalarDeletingDestructor_00511d40@T@@QAEPAXI@Z	C		
+0051a080	?CThingMapManager_scalar_deleting_destructor@@YIPAXPAUCThingMapManager@@HI@Z	none	NThingMap::CThingMapManager:01244678:0	
+0051a3d0	?ScalarDeletingDestructor@CObject@@QAEPAXI@Z	none		
+005299a0	?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	C	CThingBuilding:0124509c:0	CThingBuilding
+00529ab0	?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z	none	CThingHolySite:012452dc:0	CThingHolySite
+00529c30	?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z	C	CThingMarker:01245524:0	CThingMarker
+00529ca0	?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z	none	CThingPhysicalSwitch:01245644:0	CThingPhysicalSwitch
+0052abf0	?vec_deleting_destructor@CThingPlayerCreature@@QAEPAXI@Z	A	CThingPlayerCreature:012457fc:0	CThingPlayerCreature
+00534ce0	?ScalarDeletingDestructor_00534ce0@Slot@@QAEPAXI@Z	none		
+00535080	?ScalarDeletingDestructor_00535080@Slot@@QAEPAXI@Z	none		
+00535c10	?ScalarDeletingDestructor@CComponent@@QAEPAXI@Z	A	NUISystem::CComponent:0124608c:0	NUISystem::CComponent
+00540dd0	?CEditBox_scalar_deleting_destructor@@YIPAXPAUCEditBox@@HI@Z	A	NUISystem::CEditBox:01246b8c:0	NUISystem::CEditBox
+005460a0	?CSpellContainer_scalar_deleting_destructor@@YIPAXPAUCSpellContainer@@HI@Z	A	NUISystem::CSpellContainer:0124786c:0	NUISystem::CSpellContainer
+00547b70	?CVideoSys_scalar_deleting_destructor@@YIPAXPAUCVideoSys@@HI@Z	C		
+00548550	?CMovie_scalar_deleting_destructor@@YIPAXPAUCMovie@@HI@Z	C	NUISystem::CMovie:0124881c:0	
+0054e580	?CFrontEndScreen_scalar_deleting_destructor@@YIPAXPAUCFrontEndScreen@@HI@Z	A	NUISystem::CFrontEndScreen:012497e4:0	NUISystem::CFrontEndScreen
+00550030	?ScalarDeletingDestructor@CText@@QAEPAXI@Z	A	NUISystem::CText:01249ccc:0	NUISystem::CText
+00550c30	?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z	A	NUISystem::CMesh:01249f9c:0	NUISystem::CMesh
+005562f0	?ScalarDeletingDestructor@CScrollableList@@QAEPAXI@Z	A	NUISystem::CScrollableList:0124a72c:0	NUISystem::CScrollableList
+005595c0	?ScalarDeletingDestructor@CScrollBarOutside@@QAEPAXI@Z	A	NUISystem::CScrollBarOutside:0124b54c:0	NUISystem::CScrollBarOutside
+0055ac70	?CDraggable_scalar_deleting_destructor@@YIPAXPAUCDraggable@@HI@Z	A	NUISystem::CDraggable:0124ba94:0	
+0055c4a0	?CHoverable_scalar_deleting_destructor@@YIPAXPAUCHoverable@@HI@Z	A	NUISystem::CHoverable:0124bfb4:0	
+00565870	?ScalarDeletingDestructor_00565870@@YIPAXPAXHI@Z	none		
+005658a0	?ScalarDeletingDestructor_005658a0@@YIPAXPAXHI@Z	none		
+00565bb0	?ScalarDeletingDestructor_00565bb0@@YIPAXPAXHI@Z	none		
+00565be0	@ScalarDeletingDestructor_00565be0@12	none		
+0056a740	?ScalarDeletingDestructor@CTCHeroOnlineScoreboard@@QAEPAXI@Z	A	CTCHeroOnlineScoreboard:0124db34:0	CTCHeroOnlineScoreboard
+0056d230	?ScalarDeletingDestructor_0056d230@Slot@@QAEPAXI@Z	none		
+0056e1f0	?ScalarDeletingDestructor@CBase@@QAEPAXI@Z	A	NCameraModes::CBase:0124dd74:0	NCameraModes::CBase
+0056e410	?ScalarDeletingDestructor@CTCBoastUI@@QAEPAXI@Z	A	CTCBoastUI:0124dcfc:0	CTCBoastUI
+00578cb2	?ScalarDeletingDestructor_00578cb2@T@@QAEPAXI@Z	C		
+0057a28b	?ScalarDeletingDestructor@CTCInventoryExperience@@QAEPAXI@Z	A	CTCInventoryExperience:0124f11c:0	CTCInventoryExperience
+0057f1c7	?ScalarDeletingDestructor_0057f1c7@T@@QAEPAXI@Z	C		
+005814c9	?CTCHeroStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCHeroStats:0124f70c:0	CTCHeroStats
+00592701	?ScalarDeletingDestructor_00592701@@YIPAXPAXHI@Z	C		
+0059b641	?ScalarDeletingDestructor@CFrontEndManager@@QAEPAXI@Z	A	NUISystem::CFrontEndManager:012521a8:0	
+005b320f	?CTCInventoryTrade_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCInventoryTrade:01253034:0	CTCInventoryTrade
+005c2d16	?CTCInventoryBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NInventory::CTCInventoryBase:01253dbc:0	NInventory::CTCInventoryBase
+005cc512	?CTCInventoryWeapons_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCInventoryWeapons:01253ff4:0	CTCInventoryWeapons
+005d8135	?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z	A		
+005d9f50	?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z	C	NTCMessages::CMessageOnPickup:012554e0:0	
+005dae20	?CTCWeapon_scalar_deleting_destructor@@YIPAXPAVCTCWeapon@@HI@Z	A	CTCWeapon:012554fc:0	CTCWeapon
+005e9800	?CTCQuestCompletionUI_scalar_deleting_destructor@@YIPAXPAVCTCQuestCompletionUI@@HI@Z	A	CTCQuestCompletionUI:0125589c:0	CTCQuestCompletionUI
+005ed420	?CScriptModuleTavernGame_scalar_deleting_destructor@@YIPAXPAUCScriptModuleTavernGame@@HI@Z	A	NCameraModes::CScriptModuleTavernGame:01255fc4:0	
+005eda30	?CTCTavernGame_scalar_deleting_destructor@@YIPAXPAVCTCTavernGame@@HI@Z	A	CTCTavernGame:012560bc:0	CTCTavernGame
+005fa461	?CTCInventoryAbilities_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCInventoryAbilities:01256ad4:0	CTCInventoryAbilities
+006129c0	@ScalarDeletingDestructor_006129c0@12	none		
+006232c0	@ScalarDeletingDestructor_006232c0@12	none		
+00625090	?CTCInventoryQuests_scalar_deleting_destructor@@YIPAXPAVCTCInventoryQuests@@HI@Z	A	CTCInventoryQuests:012585b4:0	CTCInventoryQuests
+00628610	?ScalarDeletingDestructor@CTCQuickAccessMenu@@QAEPAXI@Z	A	CTCQuickAccessMenu:01258b74:0	CTCQuickAccessMenu
+0062db90	?CCreatureAction_PlayerInteractionGreet_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PlayerInteractionGreet:012592d4:0	CCreatureAction_PlayerInteractionGreet
+0062dc70	?CCreatureAction_PlayerInteractionInsult_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_PlayerInteractionInsult:01259404:0	CCreatureAction_PlayerInteractionInsult
+0062dd50	?CCreatureAction_PlayerInteractionThreaten_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PlayerInteractionThreaten:01259534:0	CCreatureAction_PlayerInteractionThreaten
+0062de30	?CCreatureAction_PlayerInteractionBribe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PlayerInteractionBribe:01259664:0	CCreatureAction_PlayerInteractionBribe
+0062df10	?CCreatureAction_PlayerInteractionFlirt_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PlayerInteractionFlirt:01259794:0	CCreatureAction_PlayerInteractionFlirt
+0062dff0	?CCreatureAction_TavernGameMasterInteraction_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_TavernGameMasterInteraction:012598c4:0	CCreatureAction_TavernGameMasterInteraction
+0062e110	?ScalarDeletingDestructor_0062e110@Slot@@QAEPAXI@Z	none		
+0062ed20	?CCreatureActionBase_scalar_deleting_destructor@@YIPAXPAVCCreatureActionBase@@HI@Z	A	CCreatureActionBase:01259d24:0	CCreatureActionBase
+00630a50	@ScalarDeletingDestructor_00630a50@12	none		
+00637830	?ScalarDeletingDestructor@CMoveOnCylinder@@QAEPAXI@Z	A	NCameraModes::CMoveOnCylinder:0125a064:0	NCameraModes::CMoveOnCylinder
+00642670	?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z	A	CTCLight:0125a194:0	CTCLight
+0066126b	?CTCVillage_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCVillage:0125a9ac:0	CTCVillage
+00668ef0	?ScalarDeletingDestructor_00668ef0@Slot@@QAEPAXI@Z	none		
+0066a6f0	?vecDeletingDestructor@CThingCreatureBase@@QAEPAXI@Z	A	CThingCreatureBase:0125ac0c:0	CThingCreatureBase
+0066a730	?CCombatAction_GenericResponseToExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCombatAction_GenericResponseToExplosion:0125aedc:0	CCombatAction_GenericResponseToExplosion
+0066a760	?CCombatAction_GenericResponseToDrain_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericResponseToDrain@@HI@Z	none	CCombatAction_GenericResponseToDrain:0125b024:0	CCombatAction_GenericResponseToDrain
+0066c2d0	?CTCSoundPlayer_scalar_deleting_destructor@@YIPAXPAVCTCSoundPlayer@@HI@Z	A	CTCSoundPlayer:0125b1c4:0	CTCSoundPlayer
+006710e0	?CThingCreatureDef_scalar_deleting_destructor@@YIPAXPAVCThingCreatureDef@@HI@Z	A	CThingCreatureDef:0125b2dc:0	CThingCreatureDef
+006768d0	?CCreatureDef_scalar_deleting_destructor@@YIPAXPAVCCreatureDef@@HI@Z	A	CCreatureDef:0125b43c:0	CCreatureDef
+0067fd60	?ScalarDeletingDestructor_0067fd60@Slot@@QAEPAXI@Z	none		
+006866d0	?CTCCreatureOpinionOfHero_scalar_deleting_destructor@@YIPAXPAVCTCCreatureOpinionOfHero@@HI@Z	A	CTCCreatureOpinionOfHero:0125bc3c:0	CTCCreatureOpinionOfHero
+00687df0	?CInputProcessGameBase_scalar_deleting_destructor@@YIPAXPAUCInputProcessGameBase@@HI@Z	A	CInputProcessGameBase:0125be98:0	CInputProcessGameBase
+006953c0	?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z	C	NCreatureAction::CActionEventBase:0125c0c0:0	
+00695450	?CActionEventTriggerParticle_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureAction::CActionEventTriggerParticle:0125c0d8:0	
+006954d0	?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z	C	NCreatureAction::CActionEventCameraShake:0125c0fc:0	
+00695540	?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z	C	NCreatureAction::CActionEventSound:0125c11c:0	
+006955b0	?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z	C	NCreatureAction::CActionEventShot:0125c13c:0	
+00695640	?CActionEventExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureAction::CActionEventExplosion:0125c154:0	
+006956e0	?CActionEventAddObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureAction::CActionEventAddObject:0125c178:0	
+00695760	?CActionEventRemoveObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureAction::CActionEventRemoveObject:0125c1a0:0	
+00695ee0	?ScalarDeletingDestructor_00695ee0@Slot@@QAEPAXI@Z	none		
+0069e700	?CScriptedControl_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NCameraModes::CScriptedControl:0125c58c:0	NCameraModes::CScriptedControl
+0069e750	?CRotateAround_scalar_deleting_destructor@@YIPAXPAUCRotateAround@@HI@Z	A	NCameraModes::CRotateAround:0125c674:0	NCameraModes::CRotateAround
+0069e770	?COrbitGame_scalar_deleting_destructor@@YIPAXPAUCOrbitGame@@HI@Z	A	NCameraModes::COrbitGame:0125c6dc:0	
+0069e790	?ScalarDeletingDestructor@CGameCameraManager@@QAEPAXI@Z	A	CGameCameraManager:0125c754:24	CGameCameraManager
+006a0880	?CCreatureAction_UseObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_UseObject:0125cefc:0	CCreatureAction_UseObject
+006a08d0	?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@HI@Z	none	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction:0125cddc:0	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction
+006a2900	?ScalarDeletingDestructor_006a2900@T@@QAEPAXI@Z	none		
+006a91d0	?CInputProcessControlSpirit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CInputProcessControlSpirit:0125d110:0	CInputProcessControlSpirit
+006af080	?CTCRegionFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCRegionFollower:0125d234:0	CTCRegionFollower
+006b14d0	?CTCPhysicsBase_scalar_deleting_destructor@@YIPAXPAVCTCPhysicsBase@@HI@Z	A	CTCPhysicsBase:0125d2c4:0	CTCPhysicsBase
+006b7360	?CEnvironment_scalar_deleting_destructor@@YIPAXPAVCEnvironment@@HI@Z	A	CEnvironment:0125d53c:0	CEnvironment
+006c1bc0	?CTCBuyableHouse_scalar_deleting_destructor@@YIPAXPAVCTCBuyableHouse@@HI@Z	A	CTCBuyableHouse:0125d6a4:0	CTCBuyableHouse
+006c28f0	?ScalarDeletingDestructor_006c28f0@Slot@@QAEPAXI@Z	none		
+006c2e90	?CLevelLoader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CLevelLoader:0125d9b0:0	CLevelLoader
+006c3130	?ScalarDeletingDestructor_006c3130@T@@QAEPAXI@Z	C		
+006ca740	?CTCHero_scalar_deleting_destructor@@YIPAXPAVCTCHero@@HI@Z	A	CTCHero:0125eb54:0	CTCHero
+006cd7f0	?ScalarDeletingDestructor@CTCCreatureNavigation@@QAEPAXI@Z	A	CTCCreatureNavigation:0125ec24:0	CTCCreatureNavigation
+006d4730	?CTCWife_scalar_deleting_destructor@@YIPAXPAVCTCWife@@HI@Z	A	CTCWife:0125ed5c:0	CTCWife
+006d58f0	?CTCFollowed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCFollowed:0125f644:0	CTCFollowed
+006db7c0	?CTCHeroExperience_scalar_deleting_destructor@@YIPAXPAVCTCHeroExperience@@HI@Z	A	CTCHeroExperience:0125f6c4:0	CTCHeroExperience
+006e1cc0	@ScalarDeletingDestructor_006e1cc0@12	none		
+006e1e40	?CTCDParticleEmitter_scalar_deleting_destructor@@YIPAXPAVCTCDParticleEmitter@@HI@Z	A	CTCDParticleEmitter:0125feec:0	CTCDParticleEmitter
+006e2550	?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z	none	CParticleUpdateParameters:0125ffdc:0	CParticleUpdateParameters
+006e44e0	?ScalarDeletingDestructor_006e44e0@T@@QAEPAXI@Z	none		
+006e4a80	?ScalarDeletingDestructor_006e4a80@T@@QAEPAXI@Z	C		
+006ef050	?ScalarDeletingDestructor_006ef050@T@@QAEPAXI@Z	C		
+006f05f0	?ScalarDeletingDestructor_006f05f0@Slot@@QAEPAXI@Z	none		
+006f1750	?CCombatSequenceGeneric_scalar_deleting_destructor@@YIPAXPAUCCombatSequenceGeneric@@HI@Z	A	CCombatSequenceGeneric:01261d74:0	CCombatSequenceGeneric
+006f7e40	?CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScreamerDrainOutOf@@HI@Z	A	CCreatureAction_ScreamerDrainOutOf:012620c4:0	CCreatureAction_ScreamerDrainOutOf
+006f7ec0	?CCombatAction_StrikeResponseMazeDoForcePush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseMazeDoForcePush@@HI@Z	none	CCombatAction_StrikeResponseMazeDoForcePush:012625e4:0	
+006f7f00	?CCombatAction_StrikeResponseScorpionKing_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseScorpionKing@@HI@Z	none	CCombatAction_StrikeResponseScorpionKing:01262874:0	CCombatAction_StrikeResponseScorpionKing
+006f80f0	?CCreatureAction_BanditKingGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingGetHit@@HI@Z	none	CCreatureAction_BanditKingGetHit:01263bac:0	CCreatureAction_BanditKingGetHit
+006f8110	?CCreatureAction_HobbeSpellcasterAim_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_HobbeSpellcasterAim:01263cf4:0	
+006f8160	?CCreatureAction_NymphGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphGetHit@@HI@Z	none	CCreatureAction_NymphGetHit:01263f84:0	CCreatureAction_NymphGetHit
+006f8180	?CCreatureAction_NymphGetHitDie_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphGetHitDie@@HI@Z	none	CCreatureAction_NymphGetHitDie:012640cc:0	CCreatureAction_NymphGetHitDie
+006f84a0	?CCombatAction_GenericStrikeResponseBase_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCombatAction_GenericStrikeResponseBase:01264734:0	CCombatAction_GenericStrikeResponseBase
+006f8fa0	?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z	A		
+00702a30	?CTCQuestCard_scalar_deleting_destructor@@YIPAXPAVCTCQuestCard@@HI@Z	A	CTCQuestCard:01264c44:0	CTCQuestCard
+00702bf0	?ScalarDeletingDestructor@CTCDayOrNightOnlySupport@@QAEPAXI@Z	A	CTCDayOrNightOnlySupport:01264d3c:0	CTCDayOrNightOnlySupport
+00709970	?ScalarDeletingDestructor@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z	A	CTCHeroAttachableAppearanceModifiers:01264f0c:0	CTCHeroAttachableAppearanceModifiers
+0070b320	?CTCTextureDecal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCTextureDecal:01264fac:0	CTCTextureDecal
+0070b680	?ScalarDeletingDestructor@CTCAnimationBase@@QAEPAXI@Z	C	CTCAnimationBase:01265024:0	CTCAnimationBase
+007185b0	?CActionBase_scalar_deleting_destructor@@YIPAXPAUCActionBase@@HI@Z	C	CTCScriptedControl::CActionBase:01265504:0	
+00718630	?CActionTurnToFacePosition_scalar_deleting_destructor@@YIPAXPAUCActionTurnToFacePosition@@HI@Z	C	NTCScriptedControl::CActionTurnToFacePosition:01265534:0	NTCScriptedControl::CActionTurnToFacePosition
+007186e0	?CCreatureAction_AimMissileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_AimMissileWeapon:0126556c:0	CCreatureAction_AimMissileWeapon
+00718790	?CCreatureAction_ReloadMissileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_ReloadMissileWeapon:012656a4:0	CCreatureAction_ReloadMissileWeapon
+00718810	?CScriptModuleGoToLookAt_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NCameraModes::CScriptModuleGoToLookAt:012657d8:0	
+00718840	?CScriptConversation_scalar_deleting_destructor@@YIPAXPAVCScriptConversation@@HI@Z	C	NTCScriptedControl::CScriptConversation:01265520:0	NTCScriptedControl::CScriptConversation
+00718c50	?ScalarDeletingDestructor_00718c50@Slot@@QAEPAXI@Z	none		
+007190c0	?CActionTalkedTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionTalkedTo:0126580c:0	
+007190f0	?CActionDoCreatureAction_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionDoCreatureAction:01265838:0	NTCScriptedControl::CActionDoCreatureAction
+00719150	?CActionPickUpGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionPickUpGenericBox:012658b0:0	NTCScriptedControl::CActionPickUpGenericBox
+00719c50	?CTCScriptedControl_scalar_deleting_destructor@@YIPAXPAVCTCScriptedControl@@HI@Z	A	CTCScriptedControl:012658e4:0	CTCScriptedControl
+00719cb0	?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionFireProjectileWeapon:01265960:0	NTCScriptedControl::CActionFireProjectileWeapon
+0071a530	?CActionTalkBase_scalar_deleting_destructor@@YIPAXPAUCActionTalkBase@@HI@Z	A	NTCScriptedControl::CActionTalkBase:012659a8:0	NTCScriptedControl::CActionTalkBase
+0071a550	?CActionTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionTalkToThing@@HI@Z	A	NTCScriptedControl::CActionTalkToThing:012659c8:0	NTCScriptedControl::CActionTalkToThing
+0071a5a0	?CActionOverheadTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionOverheadTalkToThing@@HI@Z	none	NTCScriptedControl::CActionOverheadTalkToThing:012659fc:0	
+0071b100	?CTCEmoteIcon_scalar_deleting_destructor@@YIPAXPAVCTCEmoteIcon@@HI@Z	A	CTCEmoteIcon:01265abc:0	CTCEmoteIcon
+0071ea90	?ScalarDeletingDestructor_0071ea90@T@@QAEPAXI@Z	C		
+0071ee30	?CTCAppearanceMorphBase_scalar_deleting_destructor@@YIPAXPAVCTCAppearanceMorphBase@@HI@Z	A	CTCAppearanceMorphBase:01265b34:0	CTCAppearanceMorphBase
+0071ee50	?CMessageOnMorphChanged_scalar_deleting_destructor@@YIPAXPAUCMessageOnMorphChanged@@HI@Z	none	NTCMessages::CMessageOnMorphChanged:01265bb0:0	
+007223b0	?CTCHeroMorph_scalar_deleting_destructor@@YIPAXPAVCTCHeroMorph@@HI@Z	A	CTCHeroMorph:01265cf4:0	CTCHeroMorph
+00723240	?CTCSmokeGenerator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCSmokeGenerator:01265d74:0	CTCSmokeGenerator
+00723450	?ScalarDeletingDestructor@CTCPhysicsLight@@QAEPAXI@Z	none	CTCPhysicsLight:01265dfc:0	
+00725ef0	?CTCPhysicsControlled_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsControlled@@HI@Z	A	CTCPhysicsControlled:0126616c:0	CTCPhysicsControlled
+00727200	?CTCPhysicsNavigator_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsNavigator@@HI@Z	A	CTCPhysicsNavigator:01266314:0	CTCPhysicsNavigator
+007276d0	?CTCSimpleAppearanceMorph_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCSimpleAppearanceMorph:012664a4:0	
+00727a10	?ScalarDeletingDestructor_00727a10@T@@QAEPAXI@Z	C		
+00728590	?ScalarDeletingDestructor@CTCRandomAppearanceMorph@@QAEPAXI@Z	A	CTCRandomAppearanceMorph:0126653c:0	CTCRandomAppearanceMorph
+0072d330	@ScalarDeletingDestructor_0072d330@12	none		
+0072da40	?CTCSpecialAbilities_scalar_deleting_destructor@@YIPAXPAVCTCSpecialAbilities@@HI@Z	A	CTCSpecialAbilities:0126683c:0	CTCSpecialAbilities
+0072dd30	?ScalarDeletingDestructor@CTCInventoryMagic@@QAEPAXI@Z	A	CTCInventoryMagic:012668ec:0	CTCInventoryMagic
+00730420	?CTCDummyVillager_scalar_deleting_destructor@@YIPAXPAVCTCDummyVillager@@HI@Z	A	CTCDummyVillager:01266cdc:0	CTCDummyVillager
+00731310	?CTCDoor_scalar_deleting_destructor@@YIPAXPAVCTCDoor@@HI@Z	A	CTCDoor:01266de4:0	CTCDoor
+00731a00	?ScalarDeletingDestructor@CTCJackPillar@@QAEPAXI@Z	A	CTCJackPillar:01266e84:0	
+00731a50	?CTCJackShield_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCJackShield:01266efc:0	CTCJackShield
+00732c90	?CTCClock_scalar_deleting_destructor@@YIPAXPAVCTCClock@@HI@Z	A	CTCClock:01267044:0	CTCClock
+00739d20	?ScalarDeletingDestructor@CTCCombat@@QAEPAXI@Z	A	CTCCombat:0126724c:0	CTCCombat
+0073d5e0	?ScalarDeletingDestructor_0073d5e0@Slot@@QAEPAXI@Z	none		
+0073d770	?ScalarDeletingDestructor_0073d770@@YIPAXPAXHI@Z	none		
+0073d7a0	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z	A		
+0073da30	?CModeOutOfActionBase_scalar_deleting_destructor@@YIPAXPAUCModeOutOfActionBase@@HI@Z	none	NCreatureMode::CModeOutOfActionBase:0126743c:0	
+0073dda0	?ScalarDeletingDestructor_0073dda0@Slot@@QAEPAXI@Z	none		
+0073e3e0	?CModeStandFront_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeStandFront:012674ac:0	
+0073e4d0	?CModeStandLeft_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeStandLeft:012674f4:0	
+0073e5c0	?CModeStandRight_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeStandRight:01267534:0	
+0073e5f0	?ScalarDeletingDestructor@CModeCarryingStandBase@@QAEPAXI@Z	A	NCreatureMode::CModeCarryingStandBase:01267400:0	
+0073eb70	?ScalarDeletingDestructor@CModeNull@@QAEPAXI@Z	A	NCreatureMode::CModeNull:01267588:0	
+0073ebc0	?ScalarDeletingDestructor@CModeBasic@@QAEPAXI@Z	A	NCreatureMode::CModeBasic:012675bc:0	
+0073ed20	?CModeStandHappy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeStandHappy:012675f0:0	
+0073ee00	?CModeStandBored_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeStandBored:01267630:0	
+0073eed0	?CModeScripted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeScripted:01267670:0	
+0073efa0	?CModeScared_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeScared:012676a4:0	
+0073f070	?CModeOutraged_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeOutraged:012676e0:0	
+0073f140	?CModeSad_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSad:01267720:0	
+0073f210	?CModeAttracted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeAttracted:01267758:0	
+0073f2e0	?CModeCreeping_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCreeping:0126778c:0	
+0073f3b0	?CModeCheering_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCheering:012677cc:0	
+0073f480	?CModeHeckling_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeHeckling:0126780c:0	
+0073f550	?CModeHeroImitation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeHeroImitation:0126784c:0	
+0073f620	?CModeCurious_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCurious:01267890:0	
+0073f6f0	?CModeBully_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeBully:012678cc:0	
+0073f7c0	?CModeCook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCook:01267908:0	
+0073f890	?CModeHandsBound_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeHandsBound:01267944:0	
+0073f960	?CModeJackOfBladesVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeJackOfBladesVulnerable:01267984:0	
+0073fa30	?CModeVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeVulnerable:012679d4:0	
+0073fb00	?CModeUnderwater_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeUnderwater:01267a14:0	
+0073fbe0	?CModeCarryingGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCarryingGenericBox:01267a54:0	
+0073fe70	?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NCreatureMode::CModeCrouch:01267b34:0	
+0073ff40	?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSitChair:01267b74:0	
+00740010	?CModeSitFloor_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSitFloor:01267bbc:0	NCreatureMode::CModeSitFloor
+007400e0	?CModeSitBench_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSitBench:01267bfc:0	
+00740140	?CModeBlock_scalar_deleting_destructor@@YIPAXPAUCModeBlock@@HI@Z	A	NCreatureMode::CModeBlock:01267c3c:0	
+00740220	?CModeStunned_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeStunned:01267c74:0	
+00740310	?CModeDazed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDazed:01267cc4:0	
+00740400	?CModeJackOfBladesFloat_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesFloat@@HI@Z	A	NCreatureMode::CModeJackOfBladesFloat:01267d10:0	NCreatureMode::CModeJackOfBladesFloat
+00740520	?CModeJackOfBladesScream_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesScream@@HI@Z	A	NCreatureMode::CModeJackOfBladesScream:01267d5c:0	
+00740610	?CModeJackOfBladesDeath_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeJackOfBladesDeath:01267da8:0	
+007407f0	?CModeUnderground_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeUnderground:01267e38:0	
+007408c0	?CModeKnockedDown_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeKnockedDown:01267e78:0	NCreatureMode::CModeKnockedDown
+00740990	?CModeForcePushed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeForcePushed:01267ebc:0	
+00740a60	?CModeBerserk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeBerserk:01267f00:0	
+00740b30	?CModeWading_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeWading:01267f48:0	
+00740c00	?CModeBattleCharge_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeBattleCharge:01267f90:0	
+00740cd0	?CModeAssassinRush_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeAssassinRush:01267fd4:0	
+00740da0	?CModeDrinkingFromTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDrinkingFromTankard:01268018:0	
+00740e70	?CModeEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeEatingAtTable:01268064:0	
+00740f40	?CModeHoldJug_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeHoldJug:012680a8:0	
+00741010	?CModeServeCustomer_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeServeCustomer:012680e8:0	
+007410e0	?CModeFillJug_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeFillJug:0126812c:0	
+007411b0	?CModeDrunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDrunk:0126816c:0	
+00741280	?CModeArmsOffTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeArmsOffTable:012681a8:0	
+00741490	?CModeDrained_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDrained:01268234:0	NCreatureMode::CModeDrained
+00741560	?CModeRollAround_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeRollAround:01268270:0	
+00741630	?CModeCaged_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCaged:012682b0:0	
+00741700	?CModeSummonerDie_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSummonerDie:012682ec:0	
+007417d0	?CModeChargeForcePush_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeChargeForcePush:01268328:0	
+007418a0	?CModeGuildmasterConcentrate_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeGuildmasterConcentrate:01268368:0	
+00741980	?CModeDragonLanded_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDragonLanded:012683a8:0	NCreatureMode::CModeDragonLanded
+00741a60	?CModeDragonGetHit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDragonGetHit:012683e4:0	
+00741b30	?CModeDragonRearUp_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDragonRearUp:01268420:0	
+00741c10	?CModeDragonHover_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDragonHover:0126845c:0	NCreatureMode::CModeDragonHover
+00741ce0	?CModeHitByEpicSpell_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeHitByEpicSpell:01268498:0	
+00741eb0	?CModeIntangible_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NCreatureMode::CModeIntangible:01268514:0	NCreatureMode::CModeIntangible
+007420c0	?CModeStrafe_scalar_deleting_destructor@@YIPAXPAVCModeStrafe@NCreatureMode@@HI@Z	A	NCreatureMode::CModeStrafe:01268588:0	NCreatureMode::CModeStrafe
+00742910	?CModeThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAUCModeThunderLightningStorm@@HI@Z	A	NCreatureMode::CModeThunderLightningStorm:01267df4:0	NCreatureMode::CModeThunderLightningStorm
+00743100	?CModeBriarRoseConcentrate_scalar_deleting_destructor@@YIPAXPAUCModeBriarRoseConcentrate@@HI@Z	A	NCreatureMode::CModeBriarRoseConcentrate:01268548:0	NCreatureMode::CModeBriarRoseConcentrate
+00743510	?CModeGuildmasterPowerUpHeal_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpHeal@@HI@Z	A	NCreatureMode::CModeGuildmasterPowerUpHeal:012685bc:0	NCreatureMode::CModeGuildmasterPowerUpHeal
+007435e0	?CModeGuildmasterPowerUpShield_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpShield@@HI@Z	C	NCreatureMode::CModeGuildmasterPowerUpShield:012685f0:0	NCreatureMode::CModeGuildmasterPowerUpShield
+007436b0	?CModeGuildmasterPowerUpSpeed_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpSpeed@@HI@Z	A	NCreatureMode::CModeGuildmasterPowerUpSpeed:01268624:0	
+00743880	?CModeDragonFlying_scalar_deleting_destructor@@YIPAXPAUCModeDragonFlying@@HI@Z	A	NCreatureMode::CModeDragonFlying:0126868c:0	NCreatureMode::CModeDragonFlying
+00743960	?CModeDragonStrafe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeDragonStrafe:012686c8:0	
+00743fc0	?CModeIceTrollGroundSmashIcicleAssault_scalar_deleting_destructor@@YIPAXPAUCModeIceTrollGroundSmashIcicleAssault@@HI@Z	A	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault:01268774:0	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault
+007442b0	?CTCCreatureModeManager_scalar_deleting_destructor@@YIPAXPAVCTCCreatureModeManager@@HI@Z	A	CTCCreatureModeManager:01268854:0	CTCCreatureModeManager
+007462d0	?CTCPerceiveThing_scalar_deleting_destructor@@YIPAXPAVCTCPerceiveThing@@HI@Z	A	CTCPerceiveThing:012688cc:0	CTCPerceiveThing
+00746ce0	?CTCBed_scalar_deleting_destructor@@YIPAXPAVCTCBed@@HI@Z	A	CTCBed:01268964:0	CTCBed
+00748370	?ScalarDeletingDestructor_00748370@T@@QAEPAXI@Z	none		
+007495b0	?CTCStealth_scalar_deleting_destructor@@YIPAXPAVCTCStealth@@HI@Z	A	CTCStealth:012689ec:0	CTCStealth
+00749a50	?CTCNoise_scalar_deleting_destructor@@YIPAXPAVCTCNoise@@HI@Z	A	CTCNoise:01268a74:0	CTCNoise
+0074dd90	?CTCCreatureGenerator_scalar_deleting_destructor@@YIPAXPAVCTCCreatureGenerator@@HI@Z	A	CTCCreatureGenerator:01268c24:0	CTCCreatureGenerator
+0074ddf0	?CCreatureAction_OnGenerate_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_OnGenerate@@HI@Z	A	CCreatureAction_OnGenerate:01268dec:0	CCreatureAction_OnGenerate
+0074fe30	?CTCContainerRewardHero_scalar_deleting_destructor@@YIPAXPAVCTCContainerRewardHero@@HI@Z	A	CTCContainerRewardHero:01269424:0	CTCContainerRewardHero
+00750980	?CTCChest_scalar_deleting_destructor@@YIPAXPAVCTCChest@@HI@Z	A	CTCChest:0126957c:0	CTCChest
+00750a60	?CTCDiscovery_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDiscovery:012695f4:0	CTCDiscovery
+007512a0	?CTCExplodingObject_scalar_deleting_destructor@@YIPAXPAVCTCExplodingObject@@HI@Z	A	CTCExplodingObject:01269674:0	CTCExplodingObject
+00755460	?ScalarDeletingDestructor@CTCLook@@QAEPAXI@Z	A	CTCLook:01269744:0	CTCLook
+00755830	?ScalarDeletingDestructor_00755830@T@@QAEPAXI@Z	C		
+00756cc0	?CTCHeroRememberCrimes_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCHeroRememberCrimes:0126980c:0	CTCHeroRememberCrimes
+00759550	?CTCWound_scalar_deleting_destructor@@YIPAXPAVCTCWound@@HI@Z	A	CTCWound:012698b4:0	CTCWound
+0075c020	?CTCPhysicsRigidBody_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsRigidBody@@HI@Z	A	CTCPhysicsRigidBody:0126996c:0	CTCPhysicsRigidBody
+0075c950	?ScalarDeletingDestructor@CTCCameraPointDefinitionBase@@QAEPAXI@Z	A	CTCCameraPointDefinitionBase:01269b04:0	
+0075f290	?CTCCameraPointScripted_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointScripted@@HI@Z	C	CTCCameraPointScripted:01269c84:0	
+0075fc20	?CTCCameraPointScriptedSpline_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointScriptedSpline@@HI@Z	A	CTCCameraPointScriptedSpline:0126a0bc:0	CTCCameraPointScriptedSpline
+007645c0	?ScalarDeletingDestructor_007645c0@Slot@@QAEPAXI@Z	none		
+007647a0	?ScalarDeletingDestructor_007647a0@Slot@@QAEPAXI@Z	none		
+00765810	?ScalarDeletingDestructor@CTCShapeManager@@QAEPAXI@Z	A	CTCShapeManager:0126a2a4:0	CTCShapeManager
+00765b10	?ScalarDeletingDestructor@CBasicShape@@QAEPAXI@Z	A	NShape::CBasicShape:0126a31c:0	NShape::CBasicShape
+007692a0	?ScalarDeletingDestructor_007692a0@@YIPAXPAXHI@Z	none		
+007692d0	?ScalarDeletingDestructor_007692d0@@YIPAXPAXHI@Z	none		
+0076c790	?ScalarDeletingDestructor@CTCObjectAugmentations@@QAEPAXI@Z	A	CTCObjectAugmentations:0126a3a4:0	CTCObjectAugmentations
+0076d900	?CTCEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCEnemy:0126a47c:0	CTCEnemy
+0076d980	?ScalarDeletingDestructor@CTCBandit@@QAEPAXI@Z	A	CTCBandit:0126a534:0	
+00770aa0	?CTCWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCTCWeaponTrail@@HI@Z	A	CTCWeaponTrail:0126a5b4:0	CTCWeaponTrail
+00771030	?CTCSolidToThing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCSolidToThing:0126a62c:0	CTCSolidToThing
+00771120	?CTCDegradableBarrier_scalar_deleting_destructor@@YIPAXPAUCTCDegradableBarrier@@HI@Z	A	CTCDegradableBarrier:0126a6a4:0	
+007711e0	?CTCThingUIDDummyForSerialisation_scalar_deleting_destructor@@YIPAXPAVCTCThingUIDDummyForSerialisation@@HI@Z	A	CTCThingUIDDummyForSerialisation:0126a724:0	
+00771250	?ScalarDeletingDestructor@CTCDriverBase@@QAEPAXI@Z	A	CTCDriverBase:0126a79c:0	CTCDriverBase
+00771f10	?CTCHeroPodium_scalar_deleting_destructor@@YIPAXPAVCTCHeroPodium@@HI@Z	A	CTCHeroPodium:0126a89c:0	CTCHeroPodium
+007783d0	?CTCShop_scalar_deleting_destructor@@YIPAXPAVCTCShop@@HI@Z	A	CTCShop:0126a94c:0	CTCShop
+00778860	?CTCTimeAppearanceFade_scalar_deleting_destructor@@YIPAXPAUCTCTimeAppearanceFade@@HI@Z	A	CTCTimeAppearanceFade:0126aa64:0	
+00778d00	?CTCFamilyMember_scalar_deleting_destructor@@YIPAXPAVCTCFamilyMember@@HI@Z	A	CTCFamilyMember:0126aadc:0	CTCFamilyMember
+00779990	?ScalarDeletingDestructor@CTCDRegionExit@@QAEPAXI@Z	A	CTCDRegionExit:0126ab54:0	CTCDRegionExit
+0077e0a0	?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z	A		
+0077fed0	?ScalarDeletingDestructor@CTCHeroCentreDoorMarker@@QAEPAXI@Z	A	CTCHeroCentreDoorMarker:0126b044:0	
+00780310	?CTCHeroGuide_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCHeroGuide:0126b0f4:0	
+007811d0	?ScalarDeletingDestructor_007811d0@@YIPAXPAXHI@Z	none		
+00782700	?ScalarDeletingDestructor@CTCBoastingPosition@@QAEPAXI@Z	A	CTCBoastingPosition:0126b24c:0	CTCBoastingPosition
+00782b20	?ScalarDeletingDestructor@CTCBoastingArea@@QAEPAXI@Z	A	CTCBoastingArea:0126b314:0	
+00784ce0	?ScalarDeletingDestructor@CTCCreatureGroupBoastingCrowd@@QAEPAXI@Z	A	CTCCreatureGroupBoastingCrowd:0126b5dc:0	CTCCreatureGroupBoastingCrowd
+00785d60	?CTCVolumeContainmentTracker_scalar_deleting_destructor@@YIPAXPAVCTCVolumeContainmentTracker@@HI@Z	A	CTCVolumeContainmentTracker:0126b66c:0	CTCVolumeContainmentTracker
+00786b10	@ScalarDeletingDestructor_00786b10@12	none		
+00787a40	?CTCBob_scalar_deleting_destructor@@YIPAXPAVCTCBob@@HI@Z	A	CTCBob:0126b76c:0	CTCBob
+007894b7	?CTCTrapBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCTrapBase:0126b7fc:0	CTCTrapBase
+007894d3	?CTCMeleeTrap_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCMeleeTrap:0126b884:0	CTCMeleeTrap
+007894ef	?CTCProjectileTrap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCProjectileTrap:0126b90c:0	
+0078afa0	?CTCHeroRangedAttacks_scalar_deleting_destructor@@YIPAXPAVCTCHeroRangedAttacks@@HI@Z	A	CTCHeroRangedAttacks:0126baf4:0	CTCHeroRangedAttacks
+0078db00	?CTCBerserk_scalar_deleting_destructor@@YIPAXPAVCTCBerserk@@HI@Z	A	CTCBerserk:0126bb94:0	CTCBerserk
+007934d0	?CTCDivineWrath_scalar_deleting_destructor@@YIPAXPAVCTCDivineWrath@@HI@Z	A	CTCDivineWrath:0126be84:0	CTCDivineWrath
+00798310	?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z	A	CTCUnholyPower:0126bfdc:0	CTCUnholyPower
+00798cc0	?ScalarDeletingDestructor@CTCForcePushed@@QAEPAXI@Z	A	CTCForcePushed:0126c09c:0	CTCForcePushed
+0079a4b0	?CTCShopKeeper_scalar_deleting_destructor@@YIPAXPAVCTCShopKeeper@@HI@Z	A	CTCShopKeeper:0126c154:0	CTCShopKeeper
+0079dc90	?CTCBulletTime_scalar_deleting_destructor@@YIPAXPAVCTCBulletTime@@HI@Z	A	CTCBulletTime:0126c49c:0	CTCBulletTime
+0079f510	?ScalarDeletingDestructor@CTCPhysicalShieldSpell@@QAEPAXI@Z	A	CTCPhysicalShieldSpell:0126c53c:0	CTCPhysicalShieldSpell
+007a32d0	?ScalarDeletingDestructor_007a32d0@Slot@@QAEPAXI@Z	none		
+007a4090	?CTCWillLightning_scalar_deleting_destructor@@YIPAXPAVCTCWillLightning@@HI@Z	A	CTCWillLightning:0126c724:0	CTCWillLightning
+007a6be0	?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z	C	NTCMessages::CMessageOnMeshReplaced:0126cb54:0	
+007a6df0	?ScalarDeletingDestructor@CTCGraphicAppearanceReplaceableMesh@@QAEPAXI@Z	A	NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh:0126cb7c:0	NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh
+007a9800	?CTCBattleCharge_scalar_deleting_destructor@@YIPAXPAVCTCBattleCharge@@HI@Z	A	CTCBattleCharge:0126cbfc:0	CTCBattleCharge
+007ab4b0	?CScriptModuleCameraOnAStick_scalar_deleting_destructor@@YIPAXPAUCScriptModuleCameraOnAStick@@HI@Z	A	NCameraModes::CScriptModuleCameraOnAStick:0126cf04:0	
+007ab5e0	?ScalarDeletingDestructor@CTCAssassinRush@@QAEPAXI@Z	A	CTCAssassinRush:0126cf2c:0	CTCAssassinRush
+007ab8e0	?ScalarDeletingDestructor_007ab8e0@T@@QAEPAXI@Z	C		
+007af870	?CTCRockTrollShield_scalar_deleting_destructor@@YIPAXPAUCTCRockTrollShield@@HI@Z	A	CTCRockTrollShield:0126d41c:0	
+007aff50	?CTCBoss_scalar_deleting_destructor@@YIPAXPAVCTCBoss@@HI@Z	A	CTCBoss:0126d494:0	CTCBoss
+007b2700	?CTCFishing_scalar_deleting_destructor@@YIPAXPAVCTCFishing@@HI@Z	A	CTCFishing:0126d5cc:0	CTCFishing
+007b5110	?CTCGuard_scalar_deleting_destructor@@YIPAXPAVCTCGuard@@HI@Z	A	CTCGuard:0126d80c:0	CTCGuard
+007b62e0	?CTCWaterWader_scalar_deleting_destructor@@YIPAXPAUCTCWaterWader@@HI@Z	A	CTCWaterWader:0126d95c:0	CTCWaterWader
+007b8090	?CTCOverheadDisplay_scalar_deleting_destructor@@YIPAXPAVCTCOverheadDisplay@@HI@Z	A	CTCOverheadDisplay:0126da94:0	CTCOverheadDisplay
+007b9d10	?CTCTavernTable_scalar_deleting_destructor@@YIPAXPAVCTCTavernTable@@HI@Z	A	CTCTavernTable:0126dbb4:0	CTCTavernTable
+007bab30	?CTCTavernBar_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCTavernBar:0126dc4c:0	CTCTavernBar
+007bad00	?CTCTavern_scalar_deleting_destructor@@YIPAXPAVCTCTavern@@HI@Z	A	CTCTavern:0126dd24:0	
+007bad80	?ScalarDeletingDestructor@CTCTrespassable@@QAEPAXI@Z	A	CTCTrespassable:0126dd9c:0	CTCTrespassable
+007bb630	?CTCTrespasser_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCTrespasser:0126de14:0	CTCTrespasser
+007bba30	?CTCDrunkenness_scalar_deleting_destructor@@YIPAXPAVCTCDrunkenness@@HI@Z	A	CTCDrunkenness:0126deb4:0	CTCDrunkenness
+007be696	?ScalarDeletingDestructor@CTCShotDefinitionMultiArrow@@QAEPAXI@Z	A	NThingShot::CTCShotDefinitionMultiArrow:0126df34:0	NThingShot::CTCShotDefinitionMultiArrow
+007be9ec	?CTCShotDefinitionQueenHornetShot_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NThingShot::CTCShotDefinitionQueenHornetShot:0126dfec:0	
+007c2cf0	?CTCShotDefinitionBase_scalar_deleting_destructor@@YIPAXPAUCTCShotDefinitionBase@@HI@Z	A	NThingShot::CTCShotDefinitionBase:0126e1a4:0	NThingShot::CTCShotDefinitionBase
+007c3e70	?CTCDrainLife_scalar_deleting_destructor@@YIPAXPAVCTCDrainLife@@HI@Z	A	CTCDrainLife:0126e284:0	CTCDrainLife
+007c53d0	?CTCHealLife_scalar_deleting_destructor@@YIPAXPAVCTCHealLife@@HI@Z	A	CTCHealLife:0126e36c:0	CTCHealLife
+007c66b0	?ScalarDeletingDestructor@CTCGhostSword@@QAEPAXI@Z	A	CTCGhostSword:0126e494:0	CTCGhostSword
+007c8100	?ScalarDeletingDestructor@CTCTurncoat@@QAEPAXI@Z	A	CTCTurncoat:0126e6f4:0	CTCTurncoat
+007c95c0	?ScalarDeletingDestructor@CTCFireballSpell@@QAEPAXI@Z	A	CTCFireballSpell:0126e964:0	CTCFireballSpell
+007c9eb0	?CTCCreatureGeneratorCreator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCCreatureGeneratorCreator:0126eb3c:0	CTCCreatureGeneratorCreator
+007cbd80	?CTCHeroReceiveItems_scalar_deleting_destructor@@YIPAXPAVCTCHeroReceiveItems@@HI@Z	A	CTCHeroReceiveItems:0126ebfc:0	CTCHeroReceiveItems
+007cbea0	?ScalarDeletingDestructor@CTCGold@@QAEPAXI@Z	A	CTCGold:0126ed04:0	CTCGold
+007cc990	?CTCMultiArrow_scalar_deleting_destructor@@YIPAXPAVCTCMultiArrow@@HI@Z	A	CTCMultiArrow:0126ed7c:0	CTCMultiArrow
+007ce1b0	?ScalarDeletingDestructor@CTCBurntEffect@@QAEPAXI@Z	A	CTCBurntEffect:0126efbc:0	CTCBurntEffect
+007d2200	?CTCTavernGameCoinBase_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCoinBase@@HI@Z	A	CTCTavernGameCoinBase:0126f224:0	CTCTavernGameCoinBase
+007d2240	?CTCTavernGameShoveHaPenny_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameShoveHaPenny@@HI@Z	none	CTCTavernGameShoveHaPenny:0126f2f4:0	CTCTavernGameShoveHaPenny
+007d4d90	?ScalarDeletingDestructor@CTCTavernGameCoinGolf@@QAEPAXI@Z	none	CTCTavernGameCoinGolf:0126f49c:0	CTCTavernGameCoinGolf
+007d5f10	?ScalarDeletingDestructor@CTCTavernGameCardSorting@@QAEPAXI@Z	A	CTCTavernGameCardSorting:0126f5b4:0	
+007d79a0	?CTCTavernGameCardPairs_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardPairs@@HI@Z	A	CTCTavernGameCardPairs:0126f6fc:0	CTCTavernGameCardPairs
+007dca70	?CTCTavernGameCardBlackjack_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardBlackjack@@HI@Z	A	CTCTavernGameCardBlackjack:0126f8f4:0	CTCTavernGameCardBlackjack
+007dd1c0	?CTCCreatureFlyOnSpline_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CTCCreatureFlyOnSpline:0126f9f4:0	CTCCreatureFlyOnSpline
+007de420	?CTCCreatureFlyInCircles_scalar_deleting_destructor@@YIPAXPAUCTCCreatureFlyInCircles@@HI@Z	A	CTCCreatureFlyInCircles:0126fb04:0	CTCCreatureFlyInCircles
+007df2e0	?CTCWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCWallMount:0126fb7c:0	CTCWallMount
+007dfad0	?CTCWallMountEffects_scalar_deleting_destructor@@YIPAXPAVCTCWallMountEffects@@HI@Z	A	CTCWallMountEffects:0126fc84:0	CTCWallMountEffects
+007dfc80	?CTCFish_scalar_deleting_destructor@@YIPAXPAVCTCFish@@HI@Z	A	CTCFish:0126fd2c:0	CTCFish
+007e0600	?ScalarDeletingDestructor@CTCTeleporter@@QAEPAXI@Z	A	CTCTeleporter:0126fda4:0	CTCTeleporter
+007e0b00	?CTCHeroSpecialMovement_scalar_deleting_destructor@@YIPAXPAVCTCHeroSpecialMovement@@HI@Z	A	CTCHeroSpecialMovement:0126fe3c:0	CTCHeroSpecialMovement
+007e1180	?CTCAICreatureWillPowerIndicator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCAICreatureWillPowerIndicator:0126ff2c:0	CTCAICreatureWillPowerIndicator
+007e1aa0	?CTCGraphicAppearanceMultipleStaticMeshes_scalar_deleting_destructor@@YIPAXPAUCTCGraphicAppearanceMultipleStaticMeshes@@HI@Z	A	NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes:0126ffcc:0	
+007e1c30	?CTCInfoDisplay_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CTCInfoDisplay:01270044:0	
+007e24b0	?CTCFishingRod_scalar_deleting_destructor@@YIPAXPAVCTCFishingRod@@HI@Z	A	CTCFishingRod:01270104:0	
+007e25c0	?CTCDiggingSpot_scalar_deleting_destructor@@YIPAXPAVCTCDiggingSpot@@HI@Z	A	CTCDiggingSpot:0127017c:0	CTCDiggingSpot
+007e2710	?CTCElectrocuteOnTouch_scalar_deleting_destructor@@YIPAXPAVCTCElectrocuteOnTouch@@HI@Z	A	CTCElectrocuteOnTouch:012701fc:0	CTCElectrocuteOnTouch
+007e3350	?CTCCameraCollision_scalar_deleting_destructor@@YIPAXPAVCTCCameraCollision@@HI@Z	A	CTCCameraCollision:01270394:0	CTCCameraCollision
+007e3570	?CTCDeadShotInThingTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCDeadShotInThingTracker:0127040c:0	CTCDeadShotInThingTracker
+007e37a0	?CTCAtmosPlayer_scalar_deleting_destructor@@YIPAXPAUCTCAtmosPlayer@@HI@Z	A	CTCAtmosPlayer:01270484:0	
+007e48c0	?CTCWillResponse_scalar_deleting_destructor@@YIPAXPAVCTCWillResponse@@HI@Z	A	CTCWillResponse:01270534:0	CTCWillResponse
+007e4c50	?CTCCreditsUI_scalar_deleting_destructor@@YIPAXPAVCTCCreditsUI@@HI@Z	A	CTCCreditsUI:012705ac:0	
+007e5920	?CTCBetting_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CTCBetting:01270624:0	CTCBetting
+007e5b10	?ScalarDeletingDestructor@CTCLifeTimer@@QAEPAXI@Z	A	CTCLifeTimer:012706a4:0	
+007e7010	?CTCOracleMinigame_scalar_deleting_destructor@@YIPAXPAVCTCOracleMinigame@@HI@Z	A	CTCOracleMinigame:012707b4:0	CTCOracleMinigame
+007e7e40	?CActionMoveTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionMoveTo:0127091c:0	NTCScriptedControl::CActionMoveTo
+007e7eb0	?CTCFireheartMinigame_scalar_deleting_destructor@@YIPAXPAVCTCFireheartMinigame@@HI@Z	none	CTCFireheartMinigame:012709cc:0	CTCFireheartMinigame
+007e8350	?CMessageOnSetThingOwner_scalar_deleting_destructor@@YIPAXPAUCMessageOnSetThingOwner@@HI@Z	A	NTCMessages::CMessageOnSetThingOwner:01270bf0:0	
+007eb360	?CCreatureAction_AddRealObjectToInventory_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_AddRealObjectToInventory:01270d5c:0	
+007eb540	?CCreatureAction_PlayerInteractionViewQuests_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_PlayerInteractionViewQuests:01270e7c:0	CCreatureAction_PlayerInteractionViewQuests
+007ed4e0	?CCreatureAction_GiveMoneyToThing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_GiveMoneyToThing:0127139c:0	
+007ee0a0	?CCreatureAction_UseSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_UseSwitch:01271604:0	
+007ee870	?CCreatureAction_OpenChest_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_OpenChest:0127173c:0	CCreatureAction_OpenChest
+007eef60	?ScalarDeletingDestructor@CTCSmashableBase@@QAEPAXI@Z	A	CTCSmashableBase:0127185c:0	CTCSmashableBase
+007f06b0	?CCombatAction_GenericStrikeResponseKnockdownRecoverBase_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@HI@Z	A	CCombatAction_GenericStrikeResponseKnockdownRecoverBase:01271bac:0	CCombatAction_GenericStrikeResponseKnockdownRecoverBase
+007fefa0	?CTCUserActionPointBase_scalar_deleting_destructor@@YIPAXPAUCTCUserActionPointBase@@HI@Z	A	CTCUserActionPointBase:0127216c:0	CTCUserActionPointBase
+00812130	?CEventShownItem_scalar_deleting_destructor@@YIPAXPAUCEventShownItem@@HI@Z	A	NEntityEvents::CEventShownItem:012723d8:0	
+00812320	?CEventHitBySpecialAbility_scalar_deleting_destructor@@YIPAXPAUCEventHitBySpecialAbility@@HI@Z	C	NEntityEvents::CEventHitBySpecialAbility:012723f0:0	
+008233c0	@ScalarDeletingDestructor_008233c0@12	none		
+008270c0	?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z	A	CScriptedMapBrush:01272518:0	CScriptedMapBrush
+008278b0	?ScalarDeletingDestructor@CMap@@QAEPAXI@Z	C	CMap:0127252c:0	CMap
+008359c0	?ScalarDeletingDestructor@CThingAICreature@@QAEPAXI@Z	A	CThingAICreature:0127293c:0	CThingAICreature
+00836680	?ScalarDeletingDestructor@CThingDeadCreature@@QAEPAXI@Z	A	CThingDeadCreature:01272b04:0	CThingDeadCreature
+0083b0f0	?ScalarDeletingDestructor@CEventHitBy@@QAEPAXI@Z	C	NEntityEvents::CEventHitBy:01272fa8:0	NEntityEvents::CEventHitBy
+0084ac40	?CCreatureAction_ShopkeeperGetOut_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ShopkeeperGetOut@@HI@Z	A	CCreatureAction_ShopkeeperGetOut:01273fcc:0	CCreatureAction_ShopkeeperGetOut
+0084ac70	?ScalarDeletingDestructor@CCreatureAction_PlayAnimationWithLookTurning@@QAEPAXI@Z	none	CCreatureAction_PlayAnimationWithLookTurning:012740f4:0	CCreatureAction_PlayAnimationWithLookTurning
+0084b240	?CCreatureAction_BlowHorn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_BlowHorn:0127428c:0	CCreatureAction_BlowHorn
+0084b300	?CCreatureAction_UseLamp_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_UseLamp:0127486c:0	CCreatureAction_UseLamp
+0084b330	?CCreatureAction_UseWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_UseWallMount:0127498c:0	CCreatureAction_UseWallMount
+0084b360	?CCreatureAction_ShopkeeperPutAway_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_ShopkeeperPutAway:01274aac:0	CCreatureAction_ShopkeeperPutAway
+0084b3b0	?CCreatureAction_PickUpGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PickUpGenericBox:01274bd4:0	CCreatureAction_PickUpGenericBox
+0084b430	?CCreatureAction_FillBucket_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_FillBucket:01274e2c:0	CCreatureAction_FillBucket
+0084b460	?CCreatureAction_ShowLove_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_ShowLove:01274f4c:0	CCreatureAction_ShowLove
+0084b4d0	?CCreatureAction_Hammer_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_Hammer:0127519c:0	CCreatureAction_Hammer
+0084b540	?CCreatureAction_PickUpThingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_PickUpThingAtTable:012753e4:0	
+0084b570	?CCreatureAction_PickUpJugToFill_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_PickUpJugToFill:01275504:0	CCreatureAction_PickUpJugToFill
+0084b5a0	?CCreatureAction_PutDownJugFromFilling_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PutDownJugFromFilling:01275634:0	CCreatureAction_PutDownJugFromFilling
+0084b670	?CEventExpressionPerformedTo_scalar_deleting_destructor@@YIPAXPAUCEventExpressionPerformedTo@@HI@Z	A	NEntityEvents::CEventExpressionPerformedTo:01274240:0	NEntityEvents::CEventExpressionPerformedTo
+0084b820	?CModeSleepBed_scalar_deleting_destructor@@YIPAXPAVCModeSleepBed@NCreatureMode@@HI@Z	A	NCreatureMode::CModeSleepBed:01275760:0	
+00850240	@ScalarDeletingDestructor_00850240@12	C		
+00854450	?CScriptModuleTransitionBetweenPoints_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NCameraModes::CScriptModuleTransitionBetweenPoints:012759f4:0	
+00854580	?CScriptModuleOpenGate_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NCameraModes::CScriptModuleOpenGate:01275b0c:0	NCameraModes::CScriptModuleOpenGate
+008545b0	?CScriptModuleFullTransition_scalar_deleting_destructor@@YIPAXPAUCScriptModuleFullTransition@@HI@Z	A	NCameraModes::CScriptModuleFullTransition:01275a44:0	
+008545d0	?CScriptModuleSpline_scalar_deleting_destructor@@YIPAXPAUCScriptModuleSpline@@HI@Z	A	NCameraModes::CScriptModuleSpline:01275a6c:0	
+008550c0	?CCreatureAction_SpiritHitResponse_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SpiritHitResponse@@HI@Z	A	CCreatureAction_SpiritHitResponse:01275b34:0	CCreatureAction_SpiritHitResponse
+00855d20	?CCreatureAction_BlockBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BlockBase@@HI@Z	C	CCreatureAction_BlockBase:01275f3c:0	CCreatureAction_BlockBase
+00855d90	?CCreatureAction_BlockRespond_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BlockRespond@@HI@Z	A	CCreatureAction_BlockRespond:01276084:0	CCreatureAction_BlockRespond
+00855db0	?CCreatureAction_BlockCounter_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BlockCounter@@HI@Z	A	CCreatureAction_BlockCounter:01276324:0	CCreatureAction_BlockCounter
+0085bc40	?CCreatureActionHero180RunningTurn_scalar_deleting_destructor@@YIPAXPAVCCreatureActionHero180RunningTurn@@HI@Z	A	CCreatureActionHero180RunningTurn:0127655c:0	CCreatureActionHero180RunningTurn
+0085ecf0	?ScalarDeletingDestructor@CThingMap@@QAEPAXI@Z	A	NThingMap::CThingMap:01276b00:0	NThingMap::CThingMap
+00860100	?CCreatureAction_GetOutOfBed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_GetOutOfBed:01276b0c:0	CCreatureAction_GetOutOfBed
+00868100	?CModeExplosiveForcePushed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeExplosiveForcePushed:012770b4:0	NCreatureMode::CModeExplosiveForcePushed
+00868330	?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z	none	CCombatAction_GenericStrikeResponse:012771fc:0	CCombatAction_GenericStrikeResponse
+00873490	?CZTargetNew_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	NCameraModes::CZTargetNew:0127754c:0	NCameraModes::CZTargetNew
+00873b20	?CSimplePointBase_scalar_deleting_destructor@@YIPAXPAUCSimplePointBase@@HI@Z	A	NCameraModes::CSimplePointBase:01277644:0	NCameraModes::CSimplePointBase
+00873b40	?CFirstPerson_scalar_deleting_destructor@@YIPAXPAUCFirstPerson@@HI@Z	A	NCameraModes::CFirstPerson:012776ac:0	NCameraModes::CFirstPerson
+00873b60	?ScalarDeletingDestructor@CLookAtFront@@QAEPAXI@Z	A	NCameraModes::CLookAtFront:01277714:0	NCameraModes::CLookAtFront
+00874e70	?CPCMouseLook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCameraModes::CPCMouseLook:01277784:0	NCameraModes::CPCMouseLook
+0087b640	?CProjectileWeapon_scalar_deleting_destructor@@YIPAXPAUCProjectileWeapon@@HI@Z	A	NCameraModes::CProjectileWeapon:01277804:0	NCameraModes::CProjectileWeapon
+00880080	?CCombatAction_KickThingOnGround_scalar_deleting_destructor@@YIPAXPAVCCombatAction_KickThingOnGround@@HI@Z	none	CCombatAction_KickThingOnGround:01277d3c:0	CCombatAction_KickThingOnGround
+008800a0	?CCombatAction_StabThing_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StabThing@@HI@Z	none	CCombatAction_StabThing:01277e84:0	CCombatAction_StabThing
+00882490	@ScalarDeletingDestructor_00882490@12	none		
+00884be0	?ScalarDeletingDestructor@CScreenEffectPriorityStack@@QAEPAXI@Z	A	NScreenEffect::CScreenEffectPriorityStack:01278058:0	NScreenEffect::CScreenEffectPriorityStack
+0088cf00	?CAIBrain_scalar_deleting_destructor@@YIPAXPAVCAIBrain@@HI@Z	A	CAIBrain:012780c4:0	CAIBrain
+008aaed0	?CScriptModuleDolly_scalar_deleting_destructor@@YIPAXPAUCScriptModuleDolly@@HI@Z	A	NCameraModes::CScriptModuleDolly:01278160:0	
+008aaf30	?ScalarDeletingDestructor@CScriptModuleDollyThing@@QAEPAXI@Z	A	NCameraModes::CScriptModuleDollyThing:01278188:0	
+008ae280	?CCombatAction_RecoverFromStunned_scalar_deleting_destructor@@YIPAXPAVCCombatAction_RecoverFromStunned@@HI@Z	A	CCombatAction_RecoverFromStunned:0127851c:0	
+008b26d0	?ScalarDeletingDestructor_008b26d0@Slot@@QAEPAXI@Z	none		
+008b8720	?CCreatureAction_PlayCombatAnimationWithLooking_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PlayCombatAnimationWithLooking@@HI@Z	none	CCreatureAction_PlayCombatAnimationWithLooking:0127a74c:0	CCreatureAction_PlayCombatAnimationWithLooking
+008b8740	?CCreatureAction_LeapLong_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_LeapLong@@HI@Z	A	CCreatureAction_LeapLong:0127a9ec:0	CCreatureAction_LeapLong
+008b87c0	?CCreatureAction_ProjectileCrouch_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ProjectileCrouch@@HI@Z	A	CCreatureAction_ProjectileCrouch:0127ac94:0	CCreatureAction_ProjectileCrouch
+008b91e0	?CCreatureAction_ScreamerDie_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_ScreamerDie:0127b374:0	
+008bdd00	?CCreatureAction_CastWillForceSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillForceSpell@@HI@Z	A	CCreatureAction_CastWillForceSpell:0127b50c:0	CCreatureAction_CastWillForceSpell
+008bdfa0	?CCreatureAction_CastWillHarvestSoulSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillHarvestSoulSpell@@HI@Z	A	CCreatureAction_CastWillHarvestSoulSpell:0127d2b4:0	
+008bdfc0	?CCreatureAction_CastWillRaiseDeadSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillRaiseDeadSpell@@HI@Z	A	CCreatureAction_CastWillRaiseDeadSpell:0127d41c:0	
+008bdfe0	?CCreatureAction_CastWillReclaimUndeadFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_CastWillReclaimUndeadFollower:0127d5bc:0	
+008be0d0	?CCreatureAction_CastWillFireballSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillFireballSpell@@HI@Z	A	CCreatureAction_CastWillFireballSpell:0127df4c:0	CCreatureAction_CastWillFireballSpell
+008be130	?CCreatureAction_TeleportOut_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TeleportOut@@HI@Z	A	CCreatureAction_TeleportOut:0127e344:0	CCreatureAction_TeleportOut
+008c00e0	?CCreatureAction_Ambush_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_Ambush@@HI@Z	C	CCreatureAction_Ambush:0127ff14:0	CCreatureAction_Ambush
+008c36b0	?CModeBriarRoseTeleportInvulnerable_scalar_deleting_destructor@@YIPAXPAUCModeBriarRoseTeleportInvulnerable@@HI@Z	A	NCreatureMode::CModeBriarRoseTeleportInvulnerable:01280228:0	
+008c3af0	?CCreatureAction_JackGetUp_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackGetUp@@HI@Z	A	CCreatureAction_JackGetUp:0128039c:0	
+008c3b10	?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z	none	CCombatAction_StrikeResponseJackOfBladesIntoRush:012808ec:0	CCombatAction_StrikeResponseJackOfBladesIntoRush
+008c3b50	?CCombatAction_WillForcePushInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillForcePushInto@@HI@Z	A	CCombatAction_WillForcePushInto:012804fc:0	CCombatAction_WillForcePushInto
+008c3b90	?CCreatureAction_BriarRoseShotFarOutof_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_BriarRoseShotFarOutof:012807a4:0	CCreatureAction_BriarRoseShotFarOutof
+008c3bc0	?CCreatureAction_BriarRoseConcentrateOutof_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BriarRoseConcentrateOutof@@HI@Z	A	CCreatureAction_BriarRoseConcentrateOutof:01280bb4:0	
+008c5c90	?CCreatureAction_ScorpionCharge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionCharge@@HI@Z	A	CCreatureAction_ScorpionCharge:01281024:0	CCreatureAction_ScorpionCharge
+008c5cb0	?CCreatureAction_ScorpionChargeStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionChargeStrike@@HI@Z	A	CCreatureAction_ScorpionChargeStrike:01281184:0	CCreatureAction_ScorpionChargeStrike
+008c5cf0	?CCreatureAction_WaspQueenDiveAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WaspQueenDiveAttack@@HI@Z	A	CCreatureAction_WaspQueenDiveAttack:01281304:0	CCreatureAction_WaspQueenDiveAttack
+008c7d00	?CCreatureAction_TrollThrowProjectile_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_TrollThrowProjectile:01281694:0	CCreatureAction_TrollThrowProjectile
+008c93e0	?CCreatureAction_BanditKingThrowWeapons_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_BanditKingThrowWeapons:0128193c:0	CCreatureAction_BanditKingThrowWeapons
+008c96d0	?CCreatureAction_BanditKingUnstuck_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingUnstuck@@HI@Z	A	CCreatureAction_BanditKingUnstuck:01281d9c:0	CCreatureAction_BanditKingUnstuck
+008c96f0	?CCreatureAction_BanditKingStuckGetHit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_BanditKingStuckGetHit:01281ee4:0	
+008ca960	?CCreatureAction_NymphTeleportLimboBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportLimboBase@@HI@Z	A	CCreatureAction_NymphTeleportLimboBase:01282754:0	CCreatureAction_NymphTeleportLimboBase
+008ca9c0	?CCreatureAction_NymphTeleportIntoLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportIntoLimbo@@HI@Z	none	CCreatureAction_NymphTeleportIntoLimbo:012828a4:0	
+008ca9e0	?CCreatureAction_NymphTeleportOutOfLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportOutOfLimbo@@HI@Z	A	CCreatureAction_NymphTeleportOutOfLimbo:01282a04:0	
+008caa00	?CCreatureAction_NymphShot_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphShot@@HI@Z	A	CCreatureAction_NymphShot:012824b4:0	CCreatureAction_NymphShot
+008caa20	?CCreatureAction_NymphIdleAfterShot_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphIdleAfterShot@@HI@Z	A	CCreatureAction_NymphIdleAfterShot:012825fc:0	CCreatureAction_NymphIdleAfterShot
+008cc260	?CModeSummonerLightningOrb_scalar_deleting_destructor@@YIPAXPAUCModeSummonerLightningOrb@@HI@Z	C	NCreatureMode::CModeSummonerLightningOrb:01282bdc:0	NCreatureMode::CModeSummonerLightningOrb
+008cc450	?CCreatureAction_SummonerLightningOrbInto_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_SummonerLightningOrbInto:012830ec:0	CCreatureAction_SummonerLightningOrbInto
+008cc4c0	?CCreatureAction_SummonerUnsheatheStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerUnsheatheStrike@@HI@Z	A	CCreatureAction_SummonerUnsheatheStrike:012834c4:0	CCreatureAction_SummonerUnsheatheStrike
+008cc4e0	?CCreatureAction_SummonerSheatheWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSheatheWeapon@@HI@Z	none	CCreatureAction_SummonerSheatheWeapon:0128360c:0	
+008cecc0	?CCreatureAction_CastTimeSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastTimeSpell@@HI@Z	A	CCreatureAction_CastTimeSpell:01283e4c:0	CCreatureAction_CastTimeSpell
+008ced20	?CCreatureAction_CastAssassinRush_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_CastAssassinRush:01284254:0	CCreatureAction_CastAssassinRush
+008ced50	?CCreatureAction_CastBattleCharge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastBattleCharge@@HI@Z	A	CCreatureAction_CastBattleCharge:0128439c:0	CCreatureAction_CastBattleCharge
+008ced70	?CCreatureAction_BuildUpBattleCharge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BuildUpBattleCharge@@HI@Z	A	CCreatureAction_BuildUpBattleCharge:012844e4:0	CCreatureAction_BuildUpBattleCharge
+008cfae0	?CCreatureAction_TentacleStrikeLoop_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TentacleStrikeLoop@@HI@Z	A	CCreatureAction_TentacleStrikeLoop:01284ef4:0	
+008d60f0	?CCreatureAction_FireMissileTest_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_FireMissileTest:01285544:0	
+008e3570	?ScalarDeletingDestructor@CModeSitBase@@QAEPAXI@Z	A	NCreatureMode::CModeSitBase:01285698:0	
+008e3610	?CModeCarryingWeaponStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCarryingWeaponStand:012856e4:0	
+008e3660	?CModeCreatureIsProjectile_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeCreatureIsProjectile:01285728:0	
+008e36b0	?CModeRockTrollVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeRockTrollVulnerable:01285774:0	
+008e37a0	?CModeScorpionKingTailPlunge_scalar_deleting_destructor@@YIPAXPAUCModeScorpionKingTailPlunge@@HI@Z	A	NCreatureMode::CModeScorpionKingTailPlunge:01285860:0	
+008e3820	?CModeScorpionKingExhausted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeScorpionKingExhausted:012858a0:0	
+008e39d0	?CModeConversation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeConversation:01285990:0	
+008e3a00	?CModeScorpionKingVulnerable_scalar_deleting_destructor@@YIPAXPAUCModeScorpionKingVulnerable@@HI@Z	A	NCreatureMode::CModeScorpionKingVulnerable:0128582c:0	NCreatureMode::CModeScorpionKingVulnerable
+008e4c80	?CCreatureAction_ScorpionTailWithdraw_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionTailWithdraw@@HI@Z	C	CCreatureAction_ScorpionTailWithdraw:01286334:0	CCreatureAction_ScorpionTailWithdraw
+008e4ca0	?CCreatureAction_ScorpionTailPlunge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionTailPlunge@@HI@Z	C	CCreatureAction_ScorpionTailPlunge:01286494:0	
+008e4d00	?CCreatureAction_ForcePushOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ForcePushOutOf@@HI@Z	A	CCreatureAction_ForcePushOutOf:01286874:0	CCreatureAction_ForcePushOutOf
+008e4da0	?CCreatureAction_DragonFireBeamOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBeamOutOf@@HI@Z	A	CCreatureAction_DragonFireBeamOutOf:01286ee4:0	
+008e4dc0	?CCreatureAction_DragonStrafeOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonStrafeOutOf@@HI@Z	A	CCreatureAction_DragonStrafeOutOf:0128702c:0	CCreatureAction_DragonStrafeOutOf
+008e8cd0	?CCreatureAction_BriarRoseConcentrateInto_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_BriarRoseConcentrateInto:01287904:0	CCreatureAction_BriarRoseConcentrateInto
+008e8d00	?CCreatureAction_BriarRoseInvulnerableTeleport_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_BriarRoseInvulnerableTeleport:01287a4c:0	CCreatureAction_BriarRoseInvulnerableTeleport
+008eba00	@ScalarDeletingDestructor_008eba00@12	none		
+008ece80	?ScalarDeletingDestructor@CTCDegradableBase@@QAEPAXI@Z	A	CTCDegradableBase:01287f2c:0	CTCDegradableBase
+008f2ac0	?CTCTavernGameCardBase_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardBase@@HI@Z	A	CTCTavernGameCardBase:01288294:0	CTCTavernGameCardBase
+008f56a0	?CCreatureAction_DragonFlight_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFlight@@HI@Z	A	CCreatureAction_DragonFlight:01288544:0	CCreatureAction_DragonFlight
+008f56e0	?CCreatureAction_DragonSwoop_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonSwoop@@HI@Z	A	CCreatureAction_DragonSwoop:012887d4:0	CCreatureAction_DragonSwoop
+008fd29b	?CAIStateGroupBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroupBase:01288c60:0	CAIStateGroupBase
+008fda2e	?CAIStateGroup_WorkBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_WorkBase:01289890:0	CAIStateGroup_WorkBase
+008fecd0	?CAIStateGroup_MinionReactToCriminal_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_MinionReactToCriminal:0128b1f4:0	CAIStateGroup_MinionReactToCriminal
+008fed2b	?CAIStateGroup_MinionGuardReactToCriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionGuardReactToCriminal:0128b230:0	CAIStateGroup_MinionGuardReactToCriminal
+008fed75	?CAIStateGroup_MinionGuardReactToBribe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionGuardReactToBribe:0128b26c:0	CAIStateGroup_MinionGuardReactToBribe
+008feead	?CAIStateGroup_MinionMotherProtectFamily_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionMotherProtectFamily:0128b2e4:0	CAIStateGroup_MinionMotherProtectFamily
+008feef7	?CAIStateGroup_MinionKidAnnoy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_MinionKidAnnoy:0128b320:0	CAIStateGroup_MinionKidAnnoy
+008fefdd	?CAIStateGroup_MinionFaceHero_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionFaceHero:0128b3d4:0	CAIStateGroup_MinionFaceHero
+008ff074	?CAIStateGroup_MinionWatchFires_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionWatchFires:0128b44c:0	CAIStateGroup_MinionWatchFires
+008ff108	?CAIStateGroup_MinionReactToUnconsciousPerson_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionReactToUnconsciousPerson:0128b4c4:0	
+008ff152	?CAIStateGroup_MinionReactToEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_MinionReactToEnemy:0128b500:0	
+008ff22b	?CAIStateGroup_UsesSeat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_UsesSeat:0128b53c:0	CAIStateGroup_UsesSeat
+008ff2d0	?CAIStateGroup_MinionSitAtInn_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_MinionSitAtInn:0128b624:0	CAIStateGroup_MinionSitAtInn
+008ff2fe	?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_MinionSitAtSchool:0128b674:0	
+008ff3b2	?CAIStateGroup_SitRoundCampfire_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SitRoundCampfire:0128b714:0	CAIStateGroup_SitRoundCampfire
+008ff43c	?CAIStateGroup_MinionGuardReactToPlayerWithWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionGuardReactToPlayerWithWeapon:0128b750:0	CAIStateGroup_MinionGuardReactToPlayerWithWeapon
+008ff514	?CAIStateGroup_SeekEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SeekEnemy:0128b7c8:0	CAIStateGroup_SeekEnemy
+008ff562	?CAIStateGroup_SeekScriptTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SeekScriptTarget:0128b804:0	CAIStateGroup_SeekScriptTarget
+008ff5b0	?CAIStateGroup_StealthSeekEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_StealthSeekEnemy:0128b840:0	CAIStateGroup_StealthSeekEnemy
+008ff5fa	?CAIStateGroup_NonVillageGuardPatrol_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_NonVillageGuardPatrol:0128b87c:0	CAIStateGroup_NonVillageGuardPatrol
+008ff744	?CAIStateGroup_EnemyCreatureBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_EnemyCreatureBase:0128b8bc:0	CAIStateGroup_EnemyCreatureBase
+008ff972	?CAIStateGroup_MeleeCombatNearbyBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MeleeCombatNearbyBase:0128b954:0	CAIStateGroup_MeleeCombatNearbyBase
+008ff9a4	?CAIStateGroup_MeleeCombatNearby2_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MeleeCombatNearby2:0128b99c:0	CAIStateGroup_MeleeCombatNearby2
+008ff9d6	?CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose:0128b9e4:0	CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose
+008ffa16	?CAIStateGroup_VillageTaskTorch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_VillageTaskTorch:0128ba28:0	CAIStateGroup_VillageTaskTorch
+008ffa60	?CAIStateGroup_VillageTaskPatrol_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_VillageTaskPatrol:0128ba64:0	CAIStateGroup_VillageTaskPatrol
+008ffaaa	?CAIStateGroup_VillageTaskSecuritySweep_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_VillageTaskSecuritySweep:0128baa0:0	CAIStateGroup_VillageTaskSecuritySweep
+008ffaf4	?CAIStateGroup_VillageTaskPickCrops_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_VillageTaskPickCrops:0128badc:0	CAIStateGroup_VillageTaskPickCrops
+008ffb3e	?CAIStateGroup_VillageTaskHorn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_VillageTaskHorn:0128bb18:0	CAIStateGroup_VillageTaskHorn
+008ffc12	?CAIStateGroup_KidPlayHopscotch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_KidPlayHopscotch:0128bb90:0	CAIStateGroup_KidPlayHopscotch
+008ffd1e	?CAIStateGroup_MoveGoodsBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_MoveGoodsBase:012898dc:0	CAIStateGroup_MoveGoodsBase
+008ffd5e	?CAIStateGroup_WorkInWarehouse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_WorkInWarehouse:0128bc80:0	CAIStateGroup_WorkInWarehouse
+008ffda8	?CAIStateGroup_WorkSawingWood_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_WorkSawingWood:0128bcbc:0	CAIStateGroup_WorkSawingWood
+008ffdf2	?CAIStateGroup_WorkHammerAnvil_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_WorkHammerAnvil:0128bcf8:0	CAIStateGroup_WorkHammerAnvil
+008ffed8	?CAIStateGroup_Clean_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_Clean:01289a4c:0	CAIStateGroup_Clean
+008fff98	?CAIStateGroup_SitForMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SitForMeal:0128bd34:0	CAIStateGroup_SitForMeal
+008fffe2	?CAIStateGroup_PrepareMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_PrepareMeal:0128bd7c:0	CAIStateGroup_PrepareMeal
+0090002f	?CAIStateGroup_LightHomeCandle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_LightHomeCandle:0128bdbc:0	CAIStateGroup_LightHomeCandle
+00900060	?CAIStateGroup_LightWorkCandle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_LightWorkCandle:0128be04:0	CAIStateGroup_LightWorkCandle
+009000f2	?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_WanderAroundShops:0128be4c:0	CAIStateGroup_WanderAroundShops
+0090014d	?CAIStateGroup_StayNearFoodHall_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_StayNearFoodHall:0128be88:0	CAIStateGroup_StayNearFoodHall
+0090021b	?CAIStateGroup_SitInPub_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SitInPub:0128bf04:0	CAIStateGroup_SitInPub
+00900384	?CAIStateGroup_TrollBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_TrollBase:0128c008:0	CAIStateGroup_TrollBase
+009003b6	?CAIStateGroup_EarthTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_EarthTroll:0128c044:0	CAIStateGroup_EarthTroll
+0090043a	?CAIStateGroup_FollowPlayer_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_FollowPlayer:0128c080:0	CAIStateGroup_FollowPlayer
+00900576	?CAIStateGroup_BalverineJumpAtFleeingEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_BalverineJumpAtFleeingEnemy:0128c0f8:0	CAIStateGroup_BalverineJumpAtFleeingEnemy
+009005d0	?CAIStateGroup_NymphFloatAround_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_NymphFloatAround:0128c134:0	
+009006c1	?CAIStateGroup_JackDragon_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_JackDragon:0128c170:0	CAIStateGroup_JackDragon
+00900744	?CAIStateGroup_MazeBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_MazeBase:0128c1ac:0	CAIStateGroup_MazeBase
+009008e9	?CAIStateGroup_BriarRose_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_BriarRose:0128c38c:0	CAIStateGroup_BriarRose
+00900937	?CAIStateGroup_BriarRoseWillUse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_BriarRoseWillUse:0128c3c8:0	CAIStateGroup_BriarRoseWillUse
+00900981	?CAIStateGroup_MinionBehaviourGreetCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionBehaviourGreetCreature:0128c404:0	
+009009ce	?CAIStateGroupBehaviourBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroupBehaviourBase:0128c444:0	CAIStateGroupBehaviourBase
+00900a91	?CAIStateGroup_MinionReactToBurglary_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionReactToBurglary:0128c4e0:0	
+00900adb	?CAIStateGroup_MinionReactToTrespassing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionReactToTrespassing:0128c51c:0	CAIStateGroup_MinionReactToTrespassing
+00900b93	?CAIStateGroup_MinionReactToCrimeFromSleep_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_MinionReactToCrimeFromSleep:0128c594:0	
+00900e46	?CAIStateGroup_CreatureRangedCombat2_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_CreatureRangedCombat2:0128c814:0	CAIStateGroup_CreatureRangedCombat2
+00900f27	?CAIStateGroup_RangedCombatUsePreferredFirePoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_RangedCombatUsePreferredFirePoint:0128c854:0	CAIStateGroup_RangedCombatUsePreferredFirePoint
+00900f86	?CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets:0128c894:0	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets
+00900fd4	?CAIStateGroup_ReactToDeadLeader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_ReactToDeadLeader:0128c8d0:0	CAIStateGroup_ReactToDeadLeader
+009010e8	?CAIStateGroup_BoastingCrowdMember_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_BoastingCrowdMember:0128c948:0	
+00901152	?CAIStateGroup_OpinionReactionRoot_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_OpinionReactionRoot:0128c984:0	CAIStateGroup_OpinionReactionRoot
+0090119c	?CAIStateGroup_DeedReactionRoot_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_DeedReactionRoot:0128c9c0:0	CAIStateGroup_DeedReactionRoot
+009011ca	?CAIStateGroup_DeedReactionRootFromSleep_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_DeedReactionRootFromSleep:0128c9fc:0	
+0090124e	?CAIStateGroup_BanditKingCharge_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_BanditKingCharge:0128ca38:0	CAIStateGroup_BanditKingCharge
+0090129c	?CAIStateGroup_BanditKingLunge_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_BanditKingLunge:0128ca74:0	CAIStateGroup_BanditKingLunge
+009012ea	?CAIStateGroup_BanditKingThrowWeapons_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_BanditKingThrowWeapons:0128cab0:0	CAIStateGroup_BanditKingThrowWeapons
+00901338	?CAIStateGroup_IceTrollIcicleAttack_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_IceTrollIcicleAttack:0128caec:0	CAIStateGroup_IceTrollIcicleAttack
+00901386	?CAIStateGroup_IceTrollPoundGroundAttack_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_IceTrollPoundGroundAttack:0128cb28:0	CAIStateGroup_IceTrollPoundGroundAttack
+009013d4	?CAIStateGroup_IceTrollIcicleAssault_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_IceTrollIcicleAssault:0128cb64:0	CAIStateGroup_IceTrollIcicleAssault
+00901422	?CAIStateGroup_VersusEnemyBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_VersusEnemyBase:0128cba4:0	CAIStateGroup_VersusEnemyBase
+00901466	?CAIStateGroup_VersusScorpionKing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_VersusScorpionKing:0128cbe4:0	CAIStateGroup_VersusScorpionKing
+009014b4	?CAIStateGroup_MinionFollowThing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionFollowThing:0128cc24:0	CAIStateGroup_MinionFollowThing
+0090157a	?CAIStateGroup_StealStealableItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_StealStealableItem:0128cc60:0	CAIStateGroup_StealStealableItem
+00901619	?CAIStateGroup_RecoverStealableItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_RecoverStealableItem:0128cc9c:0	CAIStateGroup_RecoverStealableItem
+0090169a	?CAIStateGroup_CarryCrateAndFollow_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_CarryCrateAndFollow:0128ccd8:0	CAIStateGroup_CarryCrateAndFollow
+00901734	?CAIStateGroup_TavernServer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_TavernServer:0128cd14:0	CAIStateGroup_TavernServer
+009017d6	?CAIStateGroup_TavernKeeper_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_TavernKeeper:0128cd50:0	CAIStateGroup_TavernKeeper
+00901841	?CAIStateGroup_SleepOnFloor_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SleepOnFloor:0128cd8c:0	
+00901892	?CAIStateGroup_WhisperRetreat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_WhisperRetreat:0128cdcc:0	CAIStateGroup_WhisperRetreat
+009018f3	?CAIStateGroup_Thunder_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_Thunder:0128ce2c:0	CAIStateGroup_Thunder
+009019ce	?CAIStateGroup_EatAtTable_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_EatAtTable:0128ce6c:0	CAIStateGroup_EatAtTable
+009019fc	?CAIStateGroup_EatAtTavern_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_EatAtTavern:0128ceb4:0	
+00901da9	?CAIStateGroup_ApprenticeHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_ApprenticeHero:0128aec4:0	CAIStateGroup_ApprenticeHero
+00901de9	?CAIStateGroup_SkillPractice_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_SkillPractice:0128af1c:0	
+00901ead	?CAIStateGroup_SummonerSummon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SummonerSummon:0128cf80:0	CAIStateGroup_SummonerSummon
+00902140	?CAIStateGroup_MinionSitOnSeat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_MinionSitOnSeat:0128cfbc:0	CAIStateGroup_MinionSitOnSeat
+009021dd	?CAIStateGroup_MinionSitOutside_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_MinionSitOutside:0128d00c:0	CAIStateGroup_MinionSitOutside
+00902352	?CAIStateGroup_MeleeCombatNearby_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MeleeCombatNearby:0128d05c:0	CAIStateGroup_MeleeCombatNearby
+00902604	?CAIStateGroup_RockTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_RockTroll:0128d0a0:0	CAIStateGroup_RockTroll
+0090284d	?CAIStateGroup_MinionBehaviourSad_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_MinionBehaviourSad:0128d11c:0	
+00902b86	?CAIStateGroup_VersusRockTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_VersusRockTroll:0128d21c:0	CAIStateGroup_VersusRockTroll
+00902c67	?CAIStateGroup_EatAtHome_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_EatAtHome:0128d25c:0	CAIStateGroup_EatAtHome
+00902ed3	?CAIStateGroup_SummonerLightningAttack_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SummonerLightningAttack:0128d2a0:0	CAIStateGroup_SummonerLightningAttack
+00902f2d	?CAIStateGroup_SummonerCharge_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_SummonerCharge:0128d2dc:0	CAIStateGroup_SummonerCharge
+00902f9d	?CAIStateGroup_CreatureUseCoverBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_CreatureUseCoverBase:0128d31c:0	CAIStateGroup_CreatureUseCoverBase
+00903249	?CAIStateGroup_JackOfBladesStage1_ScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_JackOfBladesStage1:0128d6b4:0	CAIStateGroup_JackOfBladesStage1
+00903296	?CAIStateGroup_JackOfBladesStage2_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_JackOfBladesStage2:0128d3c4:0	CAIStateGroup_JackOfBladesStage2
+00903312	?CAIStateGroup_Guildmaster_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_Guildmaster:0128d444:0	CAIStateGroup_Guildmaster
+0090343a	?CAIStateGroup_ScorpionKing_ScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CAIStateGroup_ScorpionKing:0128d5b0:0	CAIStateGroup_ScorpionKing
+0090348f	?CAIStateGroup_WhisperPotionCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CAIStateGroup_WhisperPotionCombat:0128d5ec:0	CAIStateGroup_WhisperPotionCombat
+00905070	?CActionPlayAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionPlayAnimation:0128d6f4:0	NTCScriptedControl::CActionPlayAnimation
+009050a0	?CActionPlayCombatAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionPlayCombatAnimation:0128d728:0	NTCScriptedControl::CActionPlayCombatAnimation
+009050d0	?CActionWait_scalar_deleting_destructor@@YIPAXPAUCActionWait@@HI@Z	C	NTCScriptedControl::CActionWait:0128d760:0	NTCScriptedControl::CActionWait
+009050f0	?CActionStopScripting_scalar_deleting_destructor@@YIPAXPAUCActionStopScripting@@HI@Z	C	NTCScriptedControl::CActionStopScripting:0128d788:0	NTCScriptedControl::CActionStopScripting
+00905110	?CActionDropGenericBox_scalar_deleting_destructor@@YIPAXPAUCActionDropGenericBox@@HI@Z	C	NTCScriptedControl::CActionDropGenericBox:0128d7bc:0	NTCScriptedControl::CActionDropGenericBox
+00905470	?CActionWaitForThingToFinishPerformingTasks_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks:0128d7f0:0	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks
+009054a0	?CActionFollowCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	NTCScriptedControl::CActionFollowCreature:0128d838:0	NTCScriptedControl::CActionFollowCreature
+009054d0	?CScriptGameResourceObjectScriptedThing_scalar_deleting_destructor@@YIPAXPAVCScriptGameResourceObjectScriptedThing@@HI@Z	A	CScriptGameResourceObjectScriptedThing:0128d86c:0	CScriptGameResourceObjectScriptedThing
+00907590	?CCreatureAction_FodderIdle_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_FodderIdle@@HI@Z	A	CCreatureAction_FodderIdle:0128dfa4:0	CCreatureAction_FodderIdle
+009108e0	?CModeSitChairStudious_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSitChairStudious:0128f590:0	
+00910c90	?CCreatureAction_DeclarePlayerACriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_DeclarePlayerACriminal:0128f624:0	CCreatureAction_DeclarePlayerACriminal
+00916610	?CCreatureAction_PickUpGoods_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_PickUpGoods:0128fbf4:0	CCreatureAction_PickUpGoods
+00918ee0	?CAIStateGroup_Gaze_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CAIStateGroup_Gaze:0128fdec:0	CAIStateGroup_Gaze
+00918f30	?CAIStateGroup_GazeOutside_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeOutside@@HI@Z	none	CAIStateGroup_GazeOutside:0128fe34:0	CAIStateGroup_GazeOutside
+00918f70	?CAIStateGroup_GazeAtHome_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeAtHome@@HI@Z	A	CAIStateGroup_GazeAtHome:0128fe7c:0	CAIStateGroup_GazeAtHome
+00918f90	?CAIStateGroup_GazeAtWork_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeAtWork@@HI@Z	none	CAIStateGroup_GazeAtWork:0128fec4:0	CAIStateGroup_GazeAtWork
+0091a570	?ScalarDeletingDestructor@CAIStateGroup_BuyFromSeller@@QAEPAXI@Z	A	CAIStateGroup_BuyFromSeller:0128ff0c:0	CAIStateGroup_BuyFromSeller
+00923b60	?CCreatureAction_RemoveFoodFromTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_RemoveFoodFromTable:0129007c:0	
+00923b90	?CCreatureAction_AddFoodToTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_AddFoodToTable@@HI@Z	A	CCreatureAction_AddFoodToTable:012901b4:0	
+00925a70	?CCreatureAction_KrakenRiseUp_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRiseUp@@HI@Z	none	?A0x29922355::CCreatureAction_KrakenRiseUp:01290594:0	
+00925a90	?CCreatureAction_KrakenReturnToWater_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenReturnToWater@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenReturnToWater:012906f4:0	
+00925ab0	?CCreatureAction_KrakenLowPoseInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowPoseInto@@HI@Z	none	?A0x29922355::CCreatureAction_KrakenLowPoseInto:01290854:0	
+00925ad0	?CCreatureAction_KrakenLowChargeLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowChargeLoop@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenLowChargeLoop:012909c4:0	
+00925af0	?CCreatureAction_KrakenLowAttackInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowAttackInto@@HI@Z	C	?A0x29922355::CCreatureAction_KrakenLowAttackInto:01290b0c:0	
+00925b10	?CCreatureAction_KrakenLowAttackLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowAttackLoop@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenLowAttackLoop:01290c64:0	
+00925b30	?CCreatureAction_KrakenLowAttackOutOf_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowAttackOutOf@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenLowAttackOutOf:01290dbc:0	
+00925b50	?CCreatureAction_KrakenHighAttackInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenHighAttackInto@@HI@Z	none	?A0x29922355::CCreatureAction_KrakenHighAttackInto:01290f1c:0	
+00925b70	?CCreatureAction_KrakenHighAttackLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenHighAttackLoop@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenHighAttackLoop:0129107c:0	
+00925b90	?CCreatureAction_KrakenHighAttackOutOf_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenHighAttackOutOf@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenHighAttackOutOf:012911dc:0	
+00925bb0	?CCreatureAction_KrakenRoarInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRoarInto@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenRoarInto:0129133c:0	
+00925bd0	?CCreatureAction_KrakenRoarLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRoarLoop@@HI@Z	none	?A0x29922355::CCreatureAction_KrakenRoarLoop:01291494:0	
+00925bf0	?CCreatureAction_KrakenRoarOutOf_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRoarOutOf@@HI@Z	A	?A0x29922355::CCreatureAction_KrakenRoarOutOf:012915ec:0	
+00927da0	?ScalarDeletingDestructor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEPAXI@Z	none	CAIStateGroup_ShopkeeperWatchPlayer:01291784:0	
+00933fa0	?CCreatureAction_KickCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_KickCreature:0129215c:0	CCreatureAction_KickCreature
+00938180	?CModeSitChairBored_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSitChairBored:01292354:0	
+00938250	?CModeSitChairSleeping_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSitChairSleeping:01292398:0	
+00940680	?CCreatureAction_PickCrop_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PickCrop:012925f4:0	CCreatureAction_PickCrop
+0094b350	?CCreatureAction_PickUpTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_PickUpTankard:01292d6c:0	
+0094b380	?CCreatureAction_PutDownTankard_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownTankard@@HI@Z	A	CCreatureAction_PutDownTankard:01292e9c:0	
+0094b5d0	?CModeSitTavernStool_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	NCreatureMode::CModeSitTavernStool:01292ff8:0	
+0094e660	?CCreatureAction_TrollGroundPound_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollGroundPound@@HI@Z	A	CCreatureAction_TrollGroundPound:012931cc:0	CCreatureAction_TrollGroundPound
+009538b0	?CCreatureAction_DragonRearUpFull_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_DragonRearUpFull:01293404:0	CCreatureAction_DragonRearUpFull
+00953980	?CCreatureAction_DragonHoverInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonHoverInto@@HI@Z	A	CCreatureAction_DragonHoverInto:01293bc4:0	
+009539e0	?CCreatureAction_DragonFireBlastBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBlastBase@@HI@Z	A	CCreatureAction_DragonFireBlastBase:01293f9c:0	CCreatureAction_DragonFireBlastBase
+00953a20	?CCreatureAction_DragonFireBlastLeft_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBlastLeft@@HI@Z	none	CCreatureAction_DragonFireBlastLeft:0129422c:0	CCreatureAction_DragonFireBlastLeft
+00957340	?CCreatureAction_BriarRoseIntoInvulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_BriarRoseIntoInvulnerable:01294b8c:0	CCreatureAction_BriarRoseIntoInvulnerable
+00957370	?CCreatureAction_BriarRoseForcePush_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	A	CCreatureAction_BriarRoseForcePush:01294cd4:0	
+00968070	?CCreatureAction_PutDownJug_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownJug@@HI@Z	A	CCreatureAction_PutDownJug:012964dc:0	
+0096c0a0	?CCreatureAction_WhisperSommersaultForward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WhisperSommersaultForward@@HI@Z	A	CCreatureAction_WhisperSommersaultForward:01296754:0	CCreatureAction_WhisperSommersaultForward
+0096c0c0	?CCreatureAction_WhisperSommersaultBackward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WhisperSommersaultBackward@@HI@Z	A	CCreatureAction_WhisperSommersaultBackward:0129689c:0	CCreatureAction_WhisperSommersaultBackward
+0096c760	?CCreatureAction_ThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ThunderLightningStorm@@HI@Z	A	CCreatureAction_ThunderLightningStorm:01296b54:0	CCreatureAction_ThunderLightningStorm
+0096d480	?CCreatureAction_StartEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CCreatureAction_StartEatingAtTable:01296c9c:0	
+0096d4b0	?CCreatureAction_StopEatingAtTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StopEatingAtTable@@HI@Z	A	CCreatureAction_StopEatingAtTable:01296dcc:0	
+00970470	?CCreatureAction_SummonerLightningIdle_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerLightningIdle@@HI@Z	A	?A0xe09fd86b::CCreatureAction_SummonerLightningIdle:0129708c:0	
+00970490	?CCreatureAction_SummonerCharge_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerCharge@@HI@Z	A	?A0xe09fd86b::CCreatureAction_SummonerCharge:012971ec:0	
+00971820	?CCreatureAction_DuckAndCover_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DuckAndCover@@HI@Z	A	CCreatureAction_DuckAndCover:012974a4:0	CCreatureAction_DuckAndCover
+009774a0	?CCreatureAction_JackDeathInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackDeathInto@@HI@Z	A	CCreatureAction_JackDeathInto:01297dfc:0	CCreatureAction_JackDeathInto
+009774c0	?CCreatureAction_JackFloatUp_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackFloatUp@@HI@Z	A	CCreatureAction_JackFloatUp:01297f54:0	CCreatureAction_JackFloatUp
+009774e0	?CCreatureAction_JackFall_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackFall@@HI@Z	A	CCreatureAction_JackFall:012980a4:0	CCreatureAction_JackFall
+0097ca00	?CCreatureAction_ScorpionPrepareTailPlunge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionPrepareTailPlunge@@HI@Z	A	CCreatureAction_ScorpionPrepareTailPlunge:01298cd4:0	CCreatureAction_ScorpionPrepareTailPlunge
+0097d150	?CCreatureAction_VillagerAdvance_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_VillagerAdvance@@HI@Z	A	CCreatureAction_VillagerAdvance:012990bc:0	CCreatureAction_VillagerAdvance
+0097d170	?CCreatureAction_VillagerBackOff_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_VillagerBackOff@@HI@Z	A	CCreatureAction_VillagerBackOff:01299204:0	CCreatureAction_VillagerBackOff
+009821e0	?CCreatureAction_MagicBlast_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CCreatureAction_MagicBlast:0129935c:0	
+009825a0	?CEventVillagerInteraction_scalar_deleting_destructor@@YIPAXPAUCEventVillagerInteraction@@HI@Z	C	NEntityEvents::CEventVillagerInteraction:012995a8:0	NEntityEvents::CEventVillagerInteraction
+0098c940	?ScalarDeletingDestructor_0098c940@Slot@@QAEPAXI@Z	none		
+0098cbb0	?ScalarDeletingDestructor_0098cbb0@@YIPAXPAXHI@Z	none		
+0098de90	?ScalarDeletingDestructor@CShaderRenderManager@@QAEPAXI@Z	C	CShaderRenderManager:0129a080:0	CShaderRenderManager
+00991330	?CThreadedFileManager_scalar_deleting_destructor@@YIPAXPAVCThreadedFileManager@@HI@Z	none	CThreadedFileManager:0129a164:0	CThreadedFileManager
+009a9940	?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z	A		
+009a99b0	?ScalarDeletingDestructor_009a99b0@@YIPAXPAXHI@Z	none		
+009aa250	?ScalarDeletingDestructor_009aa250@Slot@@QAEPAXI@Z	none		
+009ac7a0	?CRetailBank_scalar_deleting_destructor@@YIPAXPAUCRetailBank@@HI@Z	none	NBankFileManager::CRetailBank:0129b010:0	
+009ac870	?ScalarDeletingDestructor@CBankFileManager@@QAEPAXI@Z	none	CBankFileManager:0129b018:0	CBankFileManager
+009b9270	?CDefinitionManager_scalar_deleting_destructor@@YIPAXPAVCDefinitionManager@@HI@Z	C	CDefinitionManager:0129b28c:0	CDefinitionManager
+009be1b0	?ScalarDeletingDestructor@CXMVPlayer@@QAEPAXI@Z	none	CXMVPlayer:0129b3bc:0	CXMVPlayer
+009c61b0	?ScalarDeletingDestructor_009c61b0@@YIPAXPAXHI@Z	none		
+009c6460	?ScalarDeletingDestructor_009c6460@Slot@@QAEPAXI@Z	none		
+009c9e40	@ScalarDeletingDestructor_009c9e40@12	none		
+009cae40	?CGroupEntry_scalar_deleting_destructor@@YIPAXPAUCGroupEntry@@HI@Z	none	NGameText::CGroupEntry:0129b478:0	
+009cb840	?ScalarDeletingDestructor@CDataBank@@QAEPAXI@Z	C	NGameText::CDataBank:0129b4d4:0	NGameText::CDataBank
+009d7490	?ScalarDeletingDestructor_009d7490@Slot@@QAEPAXI@Z	none		
+009e4980	?ScalarDeletingDestructor@CJoystick@@QAEPAXI@Z	none	CJoystick:0129c0ec:9	CJoystick
+009e60c0	?ScalarDeletingDestructor_009e60c0@@YIPAXPAXHI@Z	none		
+009e7bd0	?CSymbolMap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CSymbolMap:0129c158:0	CSymbolMap
+009ee2c0	@ScalarDeletingDestructor_009ee2c0@12	none		
+009f0040	?CConsole_scalar_deleting_destructor@@YIPAXPAVCConsole@@HI@Z	C	CConsole:0129c600:0	CConsole
+009f1540	?CCodeSectionManager_ScalarDeletingDestructor@@YIPAXPAVCCodeSectionManager@@HI@Z	C	CCodeSectionManager:0129c764:0	CCodeSectionManager
+009f6530	?ScalarDeletingDestructor_009f6530@Slot@@QAEPAXI@Z	none		
+009f8af0	?CGraphicBankManager_scalar_deleting_destructor@@YIPAXPAVCGraphicBankManager@@HI@Z	C	CGraphicBankManager:0129c7e4:0	CGraphicBankManager
+00a01800	?CGraphicDataBank_scalar_deleting_destructor@@YIPAXPAVCGraphicDataBank@@HI@Z	C	CGraphicDataBank:0129c8cc:0	CGraphicDataBank
+00a0a8a0	?ScalarDeletingDestructor@CMeshBankManager@@QAEPAXI@Z	C	CMeshBankManager:0129c98c:0	CMeshBankManager
+00a19b20	?ScalarDeletingDestructor@CNavigatorFlyer@@QAEPAXI@Z	C	CNavigatorFlyer:0129cb54:0	CNavigatorFlyer
+00a294b0	?ScalarDeletingDestructor_00a294b0@T@@QAEPAXI@Z	C		
+00a2aa30	?ScalarDeletingDestructor_00a2aa30@Slot@@QAEPAXI@Z	none		
+00a37850	?ScalarDeletingDestructor_00a37850@@YIPAXPAXHI@Z	C		
+00a399e0	?CCRCSymbolMap_scalar_deleting_destructor@@YIPAXPAVCCRCSymbolMap@@HI@Z	A	CCRCSymbolMap:0129cf84:0	CCRCSymbolMap
+00a3d440	?CSharedData_scalar_deleting_destructor@@YIPAXPAUCSharedData@@HI@Z	C	C3DAnimationBlendState::CSharedData:0129d1f8:0	
+00a3f700	?ScalarDeletingDestructor_00a3f700@@YIPAXPAXHI@Z	none		
+00a3f730	?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z	A		
+00a437b0	?CData_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CLipSyncDataBankEntry::CData:0129d3a4:0	
+00a45ff0	?ScalarDeletingDestructor_00a45ff0@Slot@@QAEPAXI@Z	none		
+00a47020	?C3DSkeletalMorph_scalar_deleting_destructor@@YIPAXPAVC3DSkeletalMorph@@HI@Z	C	C3DSkeletalMorph:0129d498:0	C3DSkeletalMorph
+00a470e0	?CSteeringAgent_scalar_deleting_destructor@@YIPAXPAVCSteeringAgent@@HI@Z	C		
+00a52170	?ScalarDeletingDestructor_00a52170@T@@QAEPAXI@Z	C		
+00a606f0	?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z	A		
+00a62f90	?CMovableResourceMemoryPool_scalar_deleting_destructor@@YIPAXPAVCMovableResourceMemoryPool@@HI@Z	C	CMovableResourceMemoryPool:0129d6a0:0	CMovableResourceMemoryPool
+00a65c60	?ScalarDeletingDestructor@CMemoryAllocatorVariableSize@@QAEPAXI@Z	C	CMemoryAllocatorVariableSize:0129db1c:15	CMemoryAllocatorVariableSize
+00a6e570	?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z	A		
+00a6e590	?ScalarDeletingDestructor_00a6e590@T@@QAEPAXI@Z	C		
+00a7e6b0	?ScalarDeletingDestructor_00a7e6b0@Slot@@QAEPAXI@Z	none		
+00a87120	?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z	C	CPhysicsFacesSegmentLeaf:0129dea4:3	CPhysicsFacesSegmentLeaf
+00a8d660	?ScalarDeletingDestructor_00a8d660@Slot@@QAEPAXI@Z	none		
+00a8d6b0	?ScalarDeletingDestructor_00a8d6b0@Slot@@QAEPAXI@Z	none		
+00a8e040	?C3DMeshStripifier_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	C3DMeshStripifier:0129df20:0	
+00a95ed0	?ScalarDeletingDestructor_00a95ed0@Slot@@QAEPAXI@Z	none		
+00a95f50	?ScalarDeletingDestructor_00a95f50@Slot@@QAEPAXI@Z	none		
+00a98450	?CDeviceIndependent_scalar_deleting_destructor@@YIPAXPAUCDeviceIndependent@@HI@Z	C	N3DPrimitive::CDeviceIndependent:0129dfa8:0	
+00a9a2c0	?C3DAnimFileSaver_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileSaver@@HI@Z	none	C3DAnimFileSaver:0129dfe0:0	
+00a9ce00	?C3DMeshFileSaver_scalar_deleting_destructor@@YIPAXPAUC3DMeshFileSaver@@HI@Z	none	C3DMeshFileSaver:0129e080:0	
+00aa4a20	?ScalarDeletingDestructor@C3DAnimFileXLoader@@QAEPAXI@Z	none	C3DAnimFileXLoader:0129e1e4:0	C3DAnimFileXLoader
+00aa7440	?C3DMeshFileXLoader_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileXLoader@@HI@Z	C	C3DMeshFileXLoader:0129e450:0	C3DMeshFileXLoader
+00aa8eb0	?ScalarDeletingDestructor_00aa8eb0@Slot@@QAEPAXI@Z	none		
+00aab110	?C3DMeshFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileHelpersChunk@@HI@Z	none	C3DMeshFileHelpersChunk:0129e538:0	C3DMeshFileHelpersChunk
+00aab1a0	?ScalarDeletingDestructor@C3DMeshFileDummyObjectChunk@@QAEPAXI@Z	none	C3DMeshFileDummyObjectChunk:0129e5f4:0	C3DMeshFileDummyObjectChunk
+00aab9a0	?ScalarDeletingDestructor@CASoundEmitter@@QAEPAXI@Z	C	CASoundEmitter:0129e684:0	CASoundEmitter
+00aac7d0	?CActiveSoundInfo_scalar_deleting_destructor@@YIPAXPAUCActiveSoundInfo@@HI@Z	C	CActiveSoundInfo:0129e674:0	CActiveSoundInfo
+00aac960	?ScalarDeletingDestructor_00aac960@Slot@@QAEPAXI@Z	none		
+00aacf70	?ScalarDeletingDestructor@CASoundReceiver@@QAEPAXI@Z	C	CASoundReceiver:0129e754:0	
+00aad0d0	?ScalarDeletingDestructor@CSoundReceiverLH@@QAEPAXI@Z	C	CSoundReceiverLH:0129e76c:0	
+00aaee70	?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z	none	C3DAnimFileHelpersChunk:0129e7c0:0	C3DAnimFileHelpersChunk
+00aaeeb0	?C3DAnimFileMovementVectorChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileMovementVectorChunk@@HI@Z	none	C3DAnimFileMovementVectorChunk:0129e83c:0	C3DAnimFileMovementVectorChunk
+00aaeed0	?C3DAnimFileTimingEventChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	C3DAnimFileTimingEventChunk:0129e7f0:0	
+00aafff0	?ScalarDeletingDestructor@C3DAnimFileSequenceChunk@@QAEPAXI@Z	C	C3DAnimFileSequenceChunk:0129e8b8:0	C3DAnimFileSequenceChunk
+00ab0a10	?C3DAnimFileObjectChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	C3DAnimFileObjectChunk:0129e904:0	C3DAnimFileObjectChunk
+00ab1550	?ScalarDeletingDestructor_00ab1550@Slot@@QAEPAXI@Z	none		
+00ab15a0	?ScalarDeletingDestructor_00ab15a0@Slot@@QAEPAXI@Z	none		
+00ab3550	?C3DAnimationBuilder_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	C3DAnimationBuilder:0129e9c8:0	C3DAnimationBuilder
+00ab4690	?ScalarDeletingDestructor@CVertexShaderInput@@QAEPAXI@Z	C	CVertexShaderInput:0129ea08:0	CVertexShaderInput
+00abeeb0	?ScalarDeletingDestructor@C3DMeshFilePrimitiveChunk@@QAEPAXI@Z	C	C3DMeshFilePrimitiveChunk:0129ed74:0	C3DMeshFilePrimitiveChunk
+00ac1900	?C3DMeshFileMaterialListChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileMaterialListChunk@@HI@Z	none	C3DMeshFileMaterialListChunk:0129ede0:0	C3DMeshFileMaterialListChunk
+00ac3960	?C3DMeshFilePartitionChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	C3DMeshFilePartitionChunk:0129ef4c:0	C3DMeshFilePartitionChunk
+00ac61f0	?CMapFilenames_scalar_deleting_destructor@@YIPAXPAUCMapFilenames@@HI@Z	C	C3DMeshFileEngineMaterialChunk::CMapFilenames:0129efbc:0	
+00ac6290	?C3DMeshFileEngineMaterialChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileEngineMaterialChunk@@HI@Z	C	C3DMeshFileEngineMaterialChunk:0129efc8:0	C3DMeshFileEngineMaterialChunk
+00ac69d0	?ScalarDeletingDestructor@C3DMeshFileClothChunk@@QAEPAXI@Z	C	C3DMeshFileClothChunk:0129f008:0	C3DMeshFileClothChunk
+00ad0870	?ScalarDeletingDestructor_00ad0870@T@@QAEPAXI@Z	C		
+00ad1d30	?ScalarDeletingDestructor_00ad1d30@Slot@@QAEPAXI@Z	none		
+00ad1d80	?ScalarDeletingDestructor_00ad1d80@Slot@@QAEPAXI@Z	none		
+00ad8770	?ScalarDeletingDestructor@COptimisedPrimitive@@QAEPAXI@Z	none		
+00aec4e0	?ScalarDeletingDestructor_00aec4e0@Slot@@QAEPAXI@Z	none		
+00aec6a0	?ScalarDeletingDestructor_00aec6a0@@YIPAXPAXHI@Z	none		
+00af0ad0	?ScalarDeletingDestructor_00af0ad0@Slot@@QAEPAXI@Z	none		
+00af10c0	?CParticleEmitter_scalar_deleting_destructor@@YIPAXPAUCParticleEmitter@@HI@Z	C	NParticleEngine::CParticleEmitter:0129f348:0	
+00af21e0	?CParticleDataBank_scalar_deleting_destructor@@YIPAXPAUCParticleDataBank@@HI@Z	C	NParticleEngine::CParticleDataBank:0129f38c:0	
+00af7b40	?CParticle_scalar_deleting_destructor@@YIPAXPAVCParticle@NParticleEngine@@HI@Z	C	NParticleEngine::CParticle:0129f4f0:0	
+00af7c80	?vector_deleting_destructor@CEngineSubPrimitiveGameMesh@@QAEPAXI@Z	none		
+00afe5a0	?CPSCRenderSprite_scalar_deleting_destructor@@YIPAXPAUCPSCRenderSprite@@HI@Z	C	NParticleEngine::CPSCRenderSprite:0129f67c:0	
+00b05ad0	?ScalarDeletingDestructor@CPSCRenderMesh@@QAEPAXI@Z	C	NParticleEngine::CPSCRenderMesh:0129f96c:0	
+00b0a140	?CPSCSingleSprite_scalar_deleting_destructor@@YIPAXPAUCPSCSingleSprite@@HI@Z	C	NParticleEngine::CPSCSingleSprite:0129fb84:0	
+00b18760	?CPSCAttractor_scalar_deleting_destructor@@YIPAXPAUCPSCAttractor@@HI@Z	C	NParticleEngine::CPSCAttractor:012a04ac:0	
+00b1ae90	?CPSCLight_scalar_deleting_destructor@@YIPAXPAUCPSCLight@@HI@Z	C	NParticleEngine::CPSCLight:012a0624:0	
+00b1b490	?CPSCSpline_scalar_deleting_destructor@@YIPAXPAUCPSCSpline@@HI@Z	C	NParticleEngine::CPSCSpline:012a0934:0	
+00b1ffa0	?CPSCDecalRenderer_scalar_deleting_destructor@@YIPAXPAUCPSCDecalRenderer@@HI@Z	C	NParticleEngine::CPSCDecalRenderer:012a09bc:0	
+00b230c0	?CPSCSplineBase_scalar_deleting_destructor@@YIPAXPAUCPSCSplineBase@@HI@Z	C	NParticleEngine::CPSCSplineBase:012a0b14:0	
+00b28cf0	?ScalarDeletingDestructor@CEngineStateBlocks@@QAEPAXI@Z	C	CEngineStateBlocks:012a0ecc:0	CEngineStateBlocks
+00b29760	?CEngineLayerRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineLayerRenderer@@HI@Z	C	CEngineLayerRenderer:012a0f04:0	CEngineLayerRenderer
+00b2e590	?ScalarDeletingDestructor_00b2e590@Slot@@QAEPAXI@Z	none		
+00b2ee00	?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z	C	CCompositeSurfaceCache:012a116c:0	CCompositeSurfaceCache
+00b37410	?CEnginePrimitiveRendererSharedData_scalar_deleting_destructor@@YIPAXPAUCEnginePrimitiveRendererSharedData@@HI@Z	C	CEnginePrimitiveRendererSharedData:012a1300:0	CEnginePrimitiveRendererSharedData
+00b38540	?ScalarDeletingDestructor_00b38540@Slot@@QAEPAXI@Z	none		
+00b38870	?CEnginePrimitiveOcclusionGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionGroupManager@@HI@Z	none	CEnginePrimitiveOcclusionGroupManager:012a1308:0	CEnginePrimitiveOcclusionGroupManager
+00b6cab0	?ScalarDeletingDestructor@CEngineLandscapeRenderer@@QAEPAXI@Z	C	CEngineLandscapeRenderer:012a2b54:0	CEngineLandscapeRenderer
+00b7ee60	?ScalarDeletingDestructor@CEngineWaterRenderer@@QAEPAXI@Z	C	CEngineWaterRenderer:012a3364:0	CEngineWaterRenderer
+00b82d50	?ScalarDeletingDestructor_00b82d50@Slot@@QAEPAXI@Z	none		
+00b830a0	?ScalarDeletingDestructor_00b830a0@Slot@@QAEPAXI@Z	none		
+00b8b600	?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z	C	CEnginePrimitiveRenderUtil:012a3bd0:0	CEnginePrimitiveRenderUtil
+00b8cfd0	?ScalarDeletingDestructor@CEngineEnvironment@@QAEPAXI@Z	C	CEngineEnvironment:012a3c68:0	CEngineEnvironment
+00b95fd0	?ScalarDeletingDestructor_00b95fd0@Slot@@QAEPAXI@Z	none		
+00b970f0	?ScalarDeletingDestructor@CEngineSceneGridCell@@QAEPAXI@Z	C		
+00b98560	?CEngineSceneMap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	C	CEngineSceneMap:012a3e60:0	CEngineSceneMap
+00b9c710	?ScalarDeletingDestructor@CEngineInternalPrimitiveRepeatedStaticMesh@@QAEPAXI@Z	C	CEngineInternalPrimitiveRepeatedStaticMesh:012a3f4c:0	CEngineInternalPrimitiveRepeatedStaticMesh
+00ba80f0	?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMesh@@QAEPAXI@Z	C	CEngineInternalPrimitiveStaticMesh:012a425c:0	CEngineInternalPrimitiveStaticMesh
+00ba8210	?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEPAXI@Z	C	CEngineInternalPrimitiveStaticMeshFromFile:012a4374:0	CEngineInternalPrimitiveStaticMeshFromFile
+00bac6e0	?ScalarDeletingDestructor@CEngineInternalPrimitiveRepeatedZSprite@@QAEPAXI@Z	C	CEngineInternalPrimitiveRepeatedZSprite:012a524c:0	CEngineInternalPrimitiveRepeatedZSprite
+00bb1760	?scalar_deleting_destructor@CEngineSubPrimitiveGameMesh@@QAEPAXI@Z	C	CEngineSubPrimitive2DSprite:012a5438:0	CEngineSubPrimitive2DSprite
+00bb6710	?CEngineClothRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineClothRenderer@@HI@Z	C	CEngineClothRenderer:012a56ec:0	CEngineClothRenderer
+00bba240	?CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleDecalGroup@@HI@Z	C	CEngineInternalPrimitiveParticleDecalGroup:012a5a54:0	CEngineInternalPrimitiveParticleDecalGroup
+00bc67b0	?CEnginePrimitiveGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveGroupManager@@HI@Z	none	CEnginePrimitiveGroupManager:012a66ac:0	CEnginePrimitiveGroupManager
+00bc67d0	?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	none	CEngineInternalPrimitiveGroup:012a66e4:0	CEngineInternalPrimitiveGroup
+00bc99e0	?CEnginePrimitiveManagerLines_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerLines@@HI@Z	C	CEnginePrimitiveManagerLines:012a6990:0	CEnginePrimitiveManagerLines
+00bcbe80	?CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerSpriteTrails@@HI@Z	C	CEnginePrimitiveManagerSpriteTrails:012a6a10:0	CEnginePrimitiveManagerSpriteTrails
+00bcd7a0	?CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeaponTrails@@HI@Z	C	CEnginePrimitiveManagerWeaponTrails:012a6aec:0	CEnginePrimitiveManagerWeaponTrails
+00bd94c0	?CEngineInternalPrimitiveAnimatedMesh_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveAnimatedMesh@@HI@Z	C	CEngineInternalPrimitiveAnimatedMesh:012a79b4:0	CEngineInternalPrimitiveAnimatedMesh
+00bd96f0	?CEngineInternalPrimitive2DAnimatedMesh_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitive2DAnimatedMesh@@HI@Z	C	CEngineInternalPrimitive2DAnimatedMesh:012a7a44:0	CEngineInternalPrimitive2DAnimatedMesh
+00bd9920	?CEngineInternalPrimitiveAnimatedMeshFromFile_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitiveAnimatedMeshFromFile@@HI@Z	C	CEngineInternalPrimitiveAnimatedMeshFromFile:012a7b74:0	CEngineInternalPrimitiveAnimatedMeshFromFile
+00bdaf60	?CEngineLandscapeMemoryManager_scalar_deleting_destructor@@YIPAXPAVCEngineLandscapeMemoryManager@@HI@Z	C	CEngineLandscapeMemoryManager:012a7cbc:0	CEngineLandscapeMemoryManager
+00bdb060	?CEngineVSConstantLayoutParticles_scalar_deleting_destructor@@YIPAXPAUCEngineVSConstantLayoutParticles@@HI@Z	C	CEngineVSConstantLayoutParticles:012a7cc8:0	CEngineVSConstantLayoutParticles
+00bdb220	?ScalarDeletingDestructor@CEngineVSConstantLayoutRepeatedMesh@@QAEPAXI@Z	none	CEngineVSConstantLayoutRepeatedMesh:012a7ce4:0	CEngineVSConstantLayoutRepeatedMesh
+00bdb310	?ScalarDeletingDestructor@CEngineVSConstantLayoutLightsBones@@QAEPAXI@Z	none	CEngineVSConstantLayoutLightsBones:012a7d04:0	CEngineVSConstantLayoutLightsBones
+00bdb5a0	?ScalarDeletingDestructor@CEngineVSConstantLayoutLights@@QAEPAXI@Z	none	CEngineVSConstantLayoutLights:012a7d24:0	CEngineVSConstantLayoutLights
+00bdd480	@ScalarDeletingDestructor_00bdd480@12	none		
+00bdfa10	?ScalarDeletingDestructor@CQuadTreeElement@CLocalDetailCacheMap@@QAEPAXI@Z	none	CLocalDetailCacheMap::CQuadTreeElement:012a7df0:0	
+00bdfd60	?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z	C	CLocalDetailPrimitiveMesh:012a7e04:0	
+00bf34b0	?ScalarDeletingDestructor@CEngineDynamic3DResource@@QAEPAXI@Z	C	CEngineDynamic3DResource:012a81b8:0	
+00bfe96b		none	type_info:012a8370:0	
+00c09830	?ScalarDeletingDestructor_00c09830@T@@QAEPAXI@Z	C		
+00c09ae0	?ScalarDeletingDestructor_00c09ae0@T@@QAEPAXI@Z	C		
+00c0a530	?ScalarDeletingDestructor_00c0a530@T@@QAEPAXI@Z	C		
+00c0fbc0	?ScalarDeletingDestructor_00c0fbc0@T@@QAEPAXI@Z	C		
+00c0fd10	?ScalarDeletingDestructor_00c0fd10@T@@QAEPAXI@Z	C		
+00c0fd50	?ScalarDeletingDestructor_00c0fd50@T@@QAEPAXI@Z	C		
+00c0fd90	?ScalarDeletingDestructor_00c0fd90@T@@QAEPAXI@Z	C		
+00c14740	?ScalarDeletingDestructor_00c14740@T@@QAEPAXI@Z	C		
+00c150b0	?ScalarDeletingDestructor_00c150b0@T@@QAEPAXI@Z	C		
+00c15110	?ScalarDeletingDestructor_00c15110@T@@QAEPAXI@Z	C		
+00c15270	?ScalarDeletingDestructor_00c15270@T@@QAEPAXI@Z	C		
+00c158a0	?ScalarDeletingDestructor_00c158a0@T@@QAEPAXI@Z	C		
+00c162c0	?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z	C		
+00c16730	?ScalarDeletingDestructor_00c16730@T@@QAEPAXI@Z	none		
+00c19f20	?ScalarDeletingDestructor_00c19f20@T@@QAEPAXI@Z	C		
+00c19f40	?ScalarDeletingDestructor_00c19f40@T@@QAEPAXI@Z	C		
+00c1e230	?ScalarDeletingDestructor_00c1e230@T@@QAEPAXI@Z	C		
+00c1ff00	?ScalarDeletingDestructor_00c1ff00@T@@QAEPAXI@Z	A		
+00c1ff70	?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z	A		
+00c1ffe0	?ScalarDeletingDestructor_00c1ffe0@T@@QAEPAXI@Z	A		
+00c20050	?ScalarDeletingDestructor_00c20050@T@@QAEPAXI@Z	A		
+00c20070	?ScalarDeletingDestructor_00c20070@T@@QAEPAXI@Z	A		
+00c20090	?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z	A		
+00c200b0	?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z	A		
+00c20130	?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z	A		
+00c201b0	?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z	A		
+00c23620	?ScalarDeletingDestructor_00c23620@T@@QAEPAXI@Z	none		
+00c23730	?ScalarDeletingDestructor_00c23730@T@@QAEPAXI@Z	none		
+00c23840	?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z	none		
+00c23950	?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z	none		
+00c24da0	?ScalarDeletingDestructor_00c24da0@T@@QAEPAXI@Z	none		
+00c24f00	?ScalarDeletingDestructor_00c24f00@T@@QAEPAXI@Z	none		
+00c25050	?ScalarDeletingDestructor_00c25050@T@@QAEPAXI@Z	none		
+00c25090	?ScalarDeletingDestructor_00c25090@T@@QAEPAXI@Z	none		
+00c250d0	?ScalarDeletingDestructor_00c250d0@T@@QAEPAXI@Z	none		
+00c25110	?ScalarDeletingDestructor_00c25110@T@@QAEPAXI@Z	none		
+00c25150	?ScalarDeletingDestructor_00c25150@T@@QAEPAXI@Z	none		
+00c25190	?ScalarDeletingDestructor_00c25190@T@@QAEPAXI@Z	none		
+00c251d0	?ScalarDeletingDestructor_00c251d0@T@@QAEPAXI@Z	none		
+00c25210	?ScalarDeletingDestructor_00c25210@T@@QAEPAXI@Z	none		
+00c259c0	?ScalarDeletingDestructor_00c259c0@T@@QAEPAXI@Z	none		
+00c2aab0	?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z	none		
+00c2adf0	?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z	none		
+00c2af00	?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z	none		
+00c2b680	?ScalarDeletingDestructor_00c2b680@T@@QAEPAXI@Z	none		
+00c2b810	?ScalarDeletingDestructor_00c2b810@T@@QAEPAXI@Z	none		
+00c2b850	?ScalarDeletingDestructor_00c2b850@T@@QAEPAXI@Z	none		
+00c2b890	?ScalarDeletingDestructor_00c2b890@T@@QAEPAXI@Z	none		
+00c2ba80	?ScalarDeletingDestructor_00c2ba80@T@@QAEPAXI@Z	none		
+00c2bea0	?ScalarDeletingDestructor_00c2bea0@T@@QAEPAXI@Z	none		
+00c2bef0	?ScalarDeletingDestructor_00c2bef0@T@@QAEPAXI@Z	none		
+00c2c2d0	?ScalarDeletingDestructor_00c2c2d0@T@@QAEPAXI@Z	none		
+00c2c420	?ScalarDeletingDestructor_00c2c420@T@@QAEPAXI@Z	none		
+00c2cd50	?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z	none		
+00c2cfc0	?ScalarDeletingDestructor_00c2cfc0@T@@QAEPAXI@Z	A		
+00c2ef90	?ScalarDeletingDestructor_00c2ef90@T@@QAEPAXI@Z	none		
+00c2efc0	?ScalarDeletingDestructor_00c2efc0@T@@QAEPAXI@Z	none		
+00c2eff0	?ScalarDeletingDestructor_00c2eff0@T@@QAEPAXI@Z	none		
+00c2f420	?ScalarDeletingDestructor_00c2f420@T@@QAEPAXI@Z	none		
+00c2fff0	?ScalarDeletingDestructor_00c2fff0@T@@QAEPAXI@Z	none		
+00c30140	?ScalarDeletingDestructor_00c30140@T@@QAEPAXI@Z	none		
+00c32040	?CLandscapeBackgroundPatch_scalar_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	none		
+00c36650	?ScalarDeletingDestructor_00c36650@T@@QAEPAXI@Z	none		
+00c366e0	?ScalarDeletingDestructor_00c366e0@T@@QAEPAXI@Z	none		
+00c373a0	?ScalarDeletingDestructor_00c373a0@T@@QAEPAXI@Z	none		
+00c376c0	?ScalarDeletingDestructor_00c376c0@T@@QAEPAXI@Z	none		
+00c37e80	?ScalarDeletingDestructor_00c37e80@T@@QAEPAXI@Z	none		
+00c37ed0	?ScalarDeletingDestructor_00c37ed0@T@@QAEPAXI@Z	none		
+00c38300	?ScalarDeletingDestructor_00c38300@T@@QAEPAXI@Z	none		
+00c3b620	?ScalarDeletingDestructor_00c3b620@T@@QAEPAXI@Z	none		
+00c3c810	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	none		
+00c45030	?ScalarDeletingDestructor_00c45030@T@@QAEPAXI@Z	none		
+00c45400	?ScalarDeletingDestructor_00c45400@T@@QAEPAXI@Z	none		
+00c46cc0	?ScalarDeletingDestructor_00c46cc0@T@@QAEPAXI@Z	none		
+00c474d0	?ScalarDeletingDestructor_00c474d0@T@@QAEPAXI@Z	A		
+00c47ab0	?ScalarDeletingDestructor_00c47ab0@T@@QAEPAXI@Z	none		
+00c47e70	?ScalarDeletingDestructor_00c47e70@T@@QAEPAXI@Z	A		
+00c55660	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	A		
+00c57440	?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z	A		
+00c57d60	?ScalarDeletingDestructor_00c57d60@T@@QAEPAXI@Z	A		
+00c73f80	?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z	A		
+00c88900	?ScalarDeletingDestructor_00c88900@T@@QAEPAXI@Z	A		
+00cb6200	?ScalarDeletingDestructor_00cb6200@@YIPAXPAXHI@Z	none		
+00cb9bd0	?ScalarDeletingDestructor_00cb9bd0@Slot@@QAEPAXI@Z	none		
+00cd22a4	?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z	A		
+00cd4a30	?ScalarDeletingDestructor_00cd4a30@@YIPAXPAXHI@Z	none		
+00f388d0	?ScalarDeletingDestructor@CGPUScratchBufferTextureManager@@QAEPAXI@Z	none	CGPUScratchBufferTextureManager:01301ce4:0	CGPUScratchBufferTextureManager
+00f39d10	?ScalarDeletingDestructor@CSurfaceCompositor@@QAEPAXI@Z	C	CSurfaceCompositor:01301cf0:0	CSurfaceCompositor
