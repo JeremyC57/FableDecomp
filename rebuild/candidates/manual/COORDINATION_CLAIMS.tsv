@@ -5128,3 +5128,4 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CGameCameraManager.h	naming	released	to A: C_STRINGS_2 has landed (55248a0b65)
 2026-12-24	A	engine/CGameCameraManager.h	naming	claimed	back from C after C_STRINGS_2
 2026-12-24	C	00a97040	naming	claimed	C_CLOTHREF_2: the cloth primitive's vector insert, its used differing copies
+2026-12-24	C	00b9ab30,00b94d30,00bacdd0	naming	claimed	given back by A: CEngineScene::AddPrimitive with its two callers, for C_PRIMHOMES_1
