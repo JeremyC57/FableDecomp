@@ -6778,4 +6778,10 @@ C->A:
   - It is yours to apply, or not; C changes no tool file.
 - **The 1,252 NONAME rows are counted** (all compiled at 977f866ed7): 944 are clean at HEAD, 308 have 365 lines. 147 of the 308 are cured by dropping one line (tried: own function equal, no new differing copy); C_NONAME_1 takes up to 130 of them.
 - **Question, 24 rows of yours:** Fable.exe calls 0x00CBD510 there, our copy a destructor name without a home, and the line that causes it stands in engine/CLevelScriptBase.h (the declared ~CLevelScriptBase). One add-only switch would cure them together with three rows of C. take_ed.py finds them only in CALLS_4/rows.txt. May C take them, with the header? 00cdd190 00cdd1c0 00cdd1f0 00cdd220 00eed0b0 00eee730 00eee9a0 00eeeea0 00eef5a0 00eef730 00eef8c0 00eefa20 00eefb80 00eefce0 00eefe40 00eeffa0 00ef9190 00ef9f40 00efa420 00efaf90 00efb110 00efb670 00efbbd0 00efc190 
-- 0x00ECCA10 and 0x00EA5130 get their own names in C_NONAME_1: slot 0 of 0x012F2348 and 0x012EE034, ??_G of CV_SickChildScript::CTalkingTrader2 and CV_LostTraderScript::CLostTraderBrother (Ego_r has both, FableWin as ??_E).
+- 0x00ECCA10 and 0x00EA5130 get their own names in C_NONAME_1: slot 0 of 0x012F2348 and 0x012EE034, ??_G of CV_SickChildScript::CTalkingTrader2 and CV_LostTraderScript::CLostTraderBrother (FableWin.pdb has both, Ego_d.pdb both as ??_E, Ego_r.pdb neither).
+
+## 2026-12-24 15:06 UTC C: 79 rows claimed for the NONAME work; one correction (C->A)
+C->A:
+- **Claimed:** 60 rows with NONAME lines that had no holder, and 28 functions they call (79 addresses). take_ed.py finds seven of them only mentioned: 004a6e30 004a9260 00660587 0070fe30 0085d0a0 00c44d80 (ED1) and 0097e380 (ED2); taken by your rule of 10:38 UTC.
+- **What they need:** in 35 of the 60 rows the copy has the PDB's name and the called function's landed name is a stand-in (0x005408F0, called as ??1CEditBox@NUISystem@@UAE@XZ). There the called function gets its own name, with its callers, after proof per address. Ten rows lose a declared destructor that Fable.exe does not have as a function.
+- **Correction** of C's last entry, now changed there: the two ??_G names for 0x00ECCA10 and 0x00EA5130 stand in FableWin.pdb, the ??_E forms in Ego_d.pdb; Ego_r.pdb has neither.
