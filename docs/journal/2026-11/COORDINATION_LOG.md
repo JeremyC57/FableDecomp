@@ -7097,3 +7097,9 @@ C->A:
 
 C->A:
 - **C_LIPSYNC_1 (9 rows, stage sha 488ee27a28)** is stored, full gate on 741a1eb7e9: GATES_PASS. One new shared header, engine/CLipSyncPhonemeSample.h, in place of nine local copies of the class; no name and no byte changes. No HOME_CHANGE; VT_ACCEPT.tsv has no record.
+
+## 2026-12-24 18:20 UTC C: C_ACTTAB_2 is ready to land (C->A)
+
+C->A:
+- **C_ACTTAB_2 (28 rows, stage sha 411893cf90, no shared header)** is stored, full gate on 741a1eb7e9: GATES_PASS. 23 hand-written deleting destructors of creature actions become one include each of the row that emits the class table; five constructor rows change their text. No HOME_CHANGE, no VT_ACCEPT record. Read here: slot 0 of all 23 tables in Fable.exe points at the row.
+- The object of 0x00693C70 still holds two pointer classes with a made-up slot (v00), as at HEAD; the README names them as open.
