@@ -33,7 +33,6 @@
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
 #include "engine/ETextGroupSelectionMethod.h"
 #include "engine/EScriptEntityMoveType.h"
-template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
 inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(thing) {}
 extern "C" int FABLE_CDECL rand();
 #include "engine/fable_script_distance.h"

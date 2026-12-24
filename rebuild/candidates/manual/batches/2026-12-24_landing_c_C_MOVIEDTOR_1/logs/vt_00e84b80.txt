@@ -1,0 +1,25 @@
+00e84b80.obj ??_7?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@6B@ retail 012ea430 slots 3 OK notes 0
+  BOUND 012ea430 from the landed bindings; stored by the instruction at 00e7c943, 00e7dfe3, 00e7e02a
+  2 OK 00e7dfe0 ??_E?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012ea43c starts here, stored by the instruction at 00e7c8f9
+00e84b80.obj ??_7?$CSpawnedFunc@VCV_FisticuffsClubScript@NScript@@@@6B@ retail 012eaf28 slots 7 OK notes 0
+  BOUND 012eaf28 from the landed bindings; stored by the instruction at 00e82111, 00e82409, 00e82480
+  0 OK 00e82170 ??_E?$CSpawnedFunc@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z ??_G by name
+00e84b80.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 3 OK notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  2 OK 00cdf160 ??_ECIsThingAlive@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c32fc starts here, stored by the instruction at 00cdf1c4
+00e84b80.obj ??_7CIsVariableFalse@NScript@@6B@ retail 012ea43c slots 3 OK notes 0
+  BOUND 012ea43c from the landed bindings; stored by the instruction at 00e7c8f9, 00e7ddf4, 00e7e044
+  2 OK 00e7de10 ??_ECIsVariableFalse@NScript@@UAEPAXI@Z ??_G by name
+00e84b80.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 3 OK notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  2 OK 00cddb40 ??_ECPredicateBase@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c3000 starts here, stored by the instruction at 00cddbd6
+00e84b80.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e84b80.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+  0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e84b80.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

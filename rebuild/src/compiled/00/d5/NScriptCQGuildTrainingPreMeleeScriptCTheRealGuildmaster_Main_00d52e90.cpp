@@ -26,8 +26,6 @@
 #include "engine/CQ_SunnyvaleMasterData.h"
 #include "engine/CQ_GuildTrainingPreMeleeScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-class CScriptGameResourceObjectMovieBase;
-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"

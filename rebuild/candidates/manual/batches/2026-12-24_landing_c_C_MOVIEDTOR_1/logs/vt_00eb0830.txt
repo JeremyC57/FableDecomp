@@ -1,0 +1,5 @@
+00eb0830.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eb0830.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+  0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

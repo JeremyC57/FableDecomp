@@ -36,7 +36,6 @@ enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0, GROUP_SELECT_RANDOM=1, GRO
 #include "engine/fable_script_text.h"
 enum ECrime { CRIME_NONE=0, CRIME_WEAPON_OUT=1, CRIME_TRESPASS=2, CRIME_VANDALISM=3, CRIME_LOCKPICKING=4, CRIME_PICK_POCKETS=5, CRIME_THEFT=6, CRIME_ASSAULT=7, CRIME_GBH=8, CRIME_MURDER=9, CRIME_LAST=10 };
 enum EOpinionPostDeedType { OPINION_POST_DEED_TYPE_NULL=0, OPINION_POST_DEED_TYPE_RECIPIENT=1, OPINION_POST_DEED_TYPE_WITNESSES=2, OPINION_POST_DEED_TYPE_VILLAGE=4, OPINION_POST_DEED_TYPE_GUARDS=16, OPINION_POST_DEED_TYPE_RECIPIENT_AND_WITNESSES=3, OPINION_POST_DEED_TYPE_ALL=7 };
-template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
 inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(thing) {}
 extern CGameScriptInterfaceBase* pDSTGame;
 inline bool CScriptThing::IsDead() const { return !IsAlive(); }

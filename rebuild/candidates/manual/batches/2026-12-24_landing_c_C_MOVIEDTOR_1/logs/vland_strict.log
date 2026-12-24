@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00d524a0   RELOCATION_MATCH PASS   Main
+00daf080   RELOCATION_MATCH PASS   Main
+00e2ff00   RELOCATION_MATCH PASS   Main
+00e8bef0   RELOCATION_MATCH PASS   Main
+00ec68a0   RELOCATION_MATCH PASS   Main
+00f14a90   RELOCATION_MATCH PASS   Main
+00f19bb0   RELOCATION_MATCH PASS   Main
+
+WINS: 7
+  00d524a0 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CPreMeleeWhisper::?Main@CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ
+  00daf080 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl::?Main@CNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e2ff00 RELOCATION_MATCH NScript::CV_AmbushScamScript::CAS_Buddy::?Main@CAS_Buddy@CV_AmbushScamScript@NScript@@EAEXXZ
+  00e8bef0 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::CGhostGrannyDaughterInLaw::?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+  00ec68a0 RELOCATION_MATCH NScript::CV_SickChildScript::CSickChildsSister::?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ
+  00f14a90 RELOCATION_MATCH NScript::CQ_ArenaScript::CFlick::?Main@CFlick@CQ_ArenaScript@NScript@@EAEXXZ
+  00f19bb0 RELOCATION_MATCH NScript::CQ_ArenaScript::CArenaCellDoorGuard2::?Main@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d52e90   RELOCATION_MATCH PASS   Main
+00db09e0   RELOCATION_MATCH PASS   Main
+00e6bc50   RELOCATION_MATCH PASS   Main
+00eb0830   RELOCATION_MATCH PASS   DoRemindingHeroToKillAssassin
+00ec9d30   RELOCATION_MATCH PASS   Main
+00f15660   RELOCATION_MATCH PASS   Main
+00f1b9c0   RELOCATION_MATCH PASS   Main
+
+WINS: 7
+  00d52e90 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CTheRealGuildmaster::?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ
+  00db09e0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairMan::?Main@CNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e6bc50 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::CCOE_AcolyteEvil::?Main@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ
+  00eb0830 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff::?DoRemindingHeroToKillAssassin@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+  00ec9d30 RELOCATION_MATCH NScript::CV_SickChildScript::CMansLover::?Main@CMansLover@CV_SickChildScript@NScript@@EAEXXZ
+  00f15660 RELOCATION_MATCH NScript::CQ_ArenaScript::CNeedle::?Main@CNeedle@CQ_ArenaScript@NScript@@EAEXXZ
+  00f1b9c0 RELOCATION_MATCH NScript::CQ_ArenaScript::CArenaCellExitGuard::?Main@CArenaCellExitGuard@CQ_ArenaScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d7e0c0   RELOCATION_MATCH PASS   Main
+00db2b10   RELOCATION_MATCH PASS   Main
+00e740c0   RELOCATION_MATCH PASS   Main
+00eb7b00   RELOCATION_MATCH PASS   Main
+00ecb0e0   RELOCATION_MATCH PASS   Main
+00f162b0   RELOCATION_MATCH PASS   Main
+
+WINS: 6
+  00d7e0c0 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CHOHGuard::?Main@CHOHGuard@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+  00db2b10 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWife::?Main@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e740c0 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_KeyHoarder::?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00eb7b00 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::CWiseVillager::?Main@CWiseVillager@CV_MayorsInvitationScript@NScript@@EAEXXZ
+  00ecb0e0 RELOCATION_MATCH NScript::CV_SickChildScript::CIngredientOwner::?Main@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
+  00f162b0 RELOCATION_MATCH NScript::CQ_ArenaScript::CShadow::?Main@CShadow@CQ_ArenaScript@NScript@@EAEXXZ

@@ -1,0 +1,2 @@
+  CURED ??_7CScriptGameResourceObjectMovieBase@@6B@ 01260ef4
+VTBETTER 00db2b10 tables compared: HEAD 6 of 6, now 6 of 6; cured or new 1, gone 0, stopping 0

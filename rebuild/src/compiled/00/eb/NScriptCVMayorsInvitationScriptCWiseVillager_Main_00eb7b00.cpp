@@ -33,8 +33,6 @@
 #include "engine/CV_MayorsInvitationScript.h"
 #include "engine/CIsThingAlive.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-class CScriptGameResourceObjectMovieBase;
-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"

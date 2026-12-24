@@ -29,7 +29,6 @@
 #include "engine/C3DVector.h"
 #include "engine/CQ_GuildTrainingPreMeleeScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"

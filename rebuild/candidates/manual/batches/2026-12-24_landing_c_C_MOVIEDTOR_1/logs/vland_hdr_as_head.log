@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00e84b80   WARN SHARED_HEADER_AVAILABLE CIsVariableFalse (engine/CIsVariableFalse.h)
+00e84b80   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00e84b80 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CFisticuffsMember::?Main@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ea0090   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea0090   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ea0090 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_VillagerOutside::?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
