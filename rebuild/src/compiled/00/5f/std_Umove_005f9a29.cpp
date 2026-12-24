@@ -1,14 +1,12 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// vector<EWeaponClass>::_Umove @ 0x005f9a29
-// push ebp; mov ebp,esp; lea eax,[ebp+0xb]; push eax; push [ebp+8];
-// call construct; pop ebp; ret 4   (stdcall, one pointer arg + stack local)
-struct FableUmoveElem_005f9a29;
-void FABLE_STDCALL FableUmove_construct_005f9a29(FableUmoveElem_005f9a29* p, char* local);
-
-extern "C" void FABLE_STDCALL FableUmove_005f9a29(FableUmoveElem_005f9a29* p)
-{
-    char local;
-    FableUmove_construct_005f9a29(p, &local);
-}
+// struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> * __fastcall std::uninitialized_fill_n<struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> *, unsigned int, struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>>>(struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> *, unsigned int, struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> const &)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F9A29.
+// Leaf: ??$uninitialized_fill_n@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PAU10@IABU10@@Z
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CHUNK_READER_PASS29
+#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+class CHeroAbilityDef;
+typedef std::pair<long, CDefPointer<const CHeroAbilityDef> > CEntry;
+template CEntry* __fastcall std::uninitialized_fill_n(CEntry*, unsigned int, const CEntry&);

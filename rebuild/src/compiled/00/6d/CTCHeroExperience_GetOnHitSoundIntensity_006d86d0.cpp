@@ -18,6 +18,7 @@
 // [esi+54h] after the call, 154 bytes).
 class CDefString { public: long Index; };
 
+#include "stlport/fable_containers.h"   // pair, _Const_traits
 namespace std {
 
 struct _Rb_tree_node_base {
@@ -27,16 +28,15 @@ struct _Rb_tree_node_base {
     _Rb_tree_node_base* _M_right;                           // +0x0C
 };
 
-template <class K, class V> struct _Rb_tree_node : public _Rb_tree_node_base {
-    K first;                                                // +0x10
-    V second;                                               // +0x14
+template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+    V _M_value_field;                                       // +0x10
 };
 
-template <class K, class V> struct _Rb_tree_iterator {
+template <class V, class Tr> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
     _Rb_tree_iterator& operator--();                        // 0x006DA140
-    _Rb_tree_node<K, V>& operator*() const { return *(_Rb_tree_node<K, V>*)_M_node; }
+    const V& operator*() const { return ((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
 };
 
 template <class It, class Value> struct reverse_iterator {
@@ -47,7 +47,7 @@ template <class It, class Value> struct reverse_iterator {
 };
 
 #pragma auto_inline(off)
-template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::operator--()
+template <class V, class Tr> _Rb_tree_iterator<V, Tr>& _Rb_tree_iterator<V, Tr>::operator--()
 {
     _Rb_tree_node_base* x = _M_node;
     if (x->_M_color == 0 && x->_M_parent->_M_parent == x)
@@ -73,12 +73,13 @@ template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::op
 
 template <class K, class V> class map {
 public:
-    typedef _Rb_tree_iterator<K, V> const_iterator;
+    typedef pair<const K, V> value_type;
+    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
     _Rb_tree_node_base* _M_header;                          // +0x00
     unsigned long       _M_node_count;                      // +0x04
     unsigned char       _M_key_compare[4];                  // +0x08
     const_iterator end() const { return const_iterator(_M_header); }
-    typedef reverse_iterator<const_iterator, _Rb_tree_node<K, V> > const_reverse_iterator;
+    typedef reverse_iterator<const_iterator, const value_type> const_reverse_iterator;
     const_reverse_iterator rbegin() const { return const_reverse_iterator(end()); }
 };
 

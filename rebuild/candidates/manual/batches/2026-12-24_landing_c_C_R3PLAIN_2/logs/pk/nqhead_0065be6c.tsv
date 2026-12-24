@@ -1,0 +1,9 @@
+0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+004a96f0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+004a9710	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+0065d89b	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z
+0065edba	??0CVillageTaskHorn@@QAE@AAVCThing@@@Z
+0065edf0	??_GCVillageTaskHorn@@UAEPAXI@Z
+0065f116	??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+0065f37a	?_M_create_node@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskHorn@@@@@2@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+0065fd39	?insert@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z

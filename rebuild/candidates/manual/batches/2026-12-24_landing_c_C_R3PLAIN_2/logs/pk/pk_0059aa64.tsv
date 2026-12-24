@@ -1,0 +1,2 @@
+# leaf ?_M_destroy_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z

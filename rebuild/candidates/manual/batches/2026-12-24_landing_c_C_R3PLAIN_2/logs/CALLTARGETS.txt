@@ -1,0 +1,4 @@
+stand-in 0059310d -> 0059266b ??$__copy@PAVCContextSensitiveItem@CTCInventory@@PAV12@H@std@@YIPAVCCo | home self ??$__copy@PAUCContextSensitiveItem@@PAU1@H@std@@YIPAUCContextSensitive
+stand-in 005c2831 -> 005c1121 ?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z | home self ?Destroy_range_pair_unsigned_long_CAnimationEntry@@YIXPAUPair@@0PAUAll
+stand-in 0065ce9b -> 00514230 ?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_ | home self ?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_
+CALLTARGETS C_R3PLAIN_2: 256 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

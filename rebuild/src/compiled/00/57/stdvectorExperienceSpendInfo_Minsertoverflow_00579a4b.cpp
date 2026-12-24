@@ -1,5 +1,5 @@
 // std::vector<ExperienceSpendInfo>::_M_insert_overflow(pointer pos, const T& x, const __false_type&, size_type fill_len, bool atend) -- STLport grow-and-insert for 12-byte spend records
-// Leaf: ?_M_insert_overflow@
+// Leaf: ?_M_insert_overflow@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@IAEXPAUExperienceSpendInfo@CTCInventoryExperience@@ABU34@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00579A4B, 191 bytes, thiscall `ret 14h`, ebp frame (size TU). Called by the
 //   vector's _M_fill_insert (0x00579B3C, this chunk) when the capacity is short. The element is
 //   CTCInventoryExperience::ExperienceSpendInfo (the ExperienceSpendValues* vectors; landed 0x005724CD). The
@@ -35,6 +35,7 @@ template <class _Tp> class allocator {
 public:
     allocator() { }
     allocator(const allocator&) { }
+    _Tp* allocate(unsigned int __n, const void* __hint = 0);           // 0x00578BDE
     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
 };
 
@@ -43,7 +44,6 @@ class _STLP_alloc_proxy : public _MaybeReboundAlloc {
 public:
     _Value _M_data;
     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-    _Tp* allocate(unsigned int __n, const void* __hint = 0);                    // 0x00578BDE
 };
 
 template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }

@@ -1,0 +1,8 @@
+??0?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??0?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@std@@QAE@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@1@@Z
+??C?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@std@@QBEPBU?$pair@$$CBJVCDefString@@@1@XZ
+??D?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QBEABU?$pair@$$CBJVCDefString@@@1@XZ
+??D?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@std@@QBEABU?$pair@$$CBJVCDefString@@@1@XZ
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+?end@?$map@JVCDefString@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@2@XZ
+?rbegin@?$map@JVCDefString@@@std@@QBE?AU?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@2@XZ

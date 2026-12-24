@@ -1,0 +1,10 @@
+??$GetInterface@VCTCSoundPlayer@@@CThing@@QAE_NPAPAVCTCSoundPlayer@@J@Z
+??0?$_Rb_tree_iterator@JVCDefString@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??8?$_Rb_tree_iterator@JVCDefString@@@std@@QBE_NABU01@@Z
+??C?$_Rb_tree_iterator@JVCDefString@@@std@@QBEPAU?$_Rb_tree_node@JVCDefString@@@1@XZ
+?_M_lower_bound@?$map@JVCDefString@@@std@@QBEPAU_Rb_tree_node_base@2@ABJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?empty@?$map@JVCDefString@@@std@@QBE_NXZ
+?end@?$map@JVCDefString@@@std@@QBE?AU?$_Rb_tree_iterator@JVCDefString@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?lower_bound@?$map@JVCDefString@@@std@@QBE?AU?$_Rb_tree_iterator@JVCDefString@@@2@ABJ@Z

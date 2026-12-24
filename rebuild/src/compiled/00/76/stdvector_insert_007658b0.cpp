@@ -1,75 +1,23 @@
 // std::vector::insert(CCountedPointer<NShape::CShape>* pos, const CCountedPointer<NShape::CShape>& x) -- STLport single-element insert into CTCShapeManager's shape list: append in place, or open a slot by copying the tail up one and assign x, or grow; returns begin() + the old index
-// Leaf: ?insert@?$vector@
+// Leaf: ?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007658B0, length 247 bytes (thiscall, `ret 8`).
 // Identity: the catalog label "Vector_Insert_CCountedPointer_MoveAndRealloc" is descriptive. The only caller is the landed
 //   CTCShapeManager::AddNewShape 0x00762580 (`PersistantShapes.insert(PersistantShapes.begin(), shape)`), so the vector
-//   is vector<CCountedPointer<NShape::CShape> > (8-byte elements {Data, Info}; count block {m_references, destroy member
-//   pointer, m_pItem}, released with operator delete 0x00BFE9BC).
+//   is vector<CCountedPointer<NShape::CShape> > (8-byte elements {Data, Info}; count block CCPPointerInfo, released
+//   with operator delete 0x00BFE9BC).
 // Callees: __copy_backward(first, last, result, random_access_iterator_tag, int*) 0x00764640 (catalog
-//   "_Copy_backward<CCountedPointer<C3DGroup2>*,...>", a byte-identical COMDAT), CCountedPointer::operator= 0x00764400
-//   (catalog "CCountedPointer<CDiskFileWin32>", the same folded COMDAT), operator delete 0x00BFE9BC (x_copy's inlined
+//   "_Copy_backward<CCountedPointer<C3DGroup2>*,...>", a byte-identical COMDAT), CCountedPointer::operator= 0x00764400, operator delete 0x00BFE9BC (x_copy's inlined
 //   destructor), _M_insert_overflow(pos, x, __false_type, 1, false) 0x007656D0.
 // Shape: STLport 4.x `insert(iterator, const T&)` verbatim: `n = pos - begin()`; with room, append via _Copy_Construct
 //   (inline copy constructor: two words + the count increment under the placement-new null test) or copy-construct
 //   finish from finish[-1], ++finish, `T x_copy = x`, `__copy_backward_ptrs(pos, finish - 2, finish - 1, _TrivialAss())`,
 //   `*pos = x_copy` and x_copy's inline destructor; else _M_insert_overflow(pos, x, _IsPODType(), 1). __copy_backward is a
 //   same-TU `__declspec(noinline)` body that never reads its tag, so VC7.1 homes both tags on the dead `x` slot; the
-//   element operator= also carries its same-TU noinline body, which lets VC7.1 treat x_copy as uncaptured and keep its
+//   element operator= has its body in engine/CCountedPointer.h, which lets VC7.1 treat x_copy as uncaptured and keep its
 //   count block in edi across both calls (declared-only, x_copy is reloaded from the frame).
 inline void* operator new(unsigned int, void* p) { return p; }
-void __cdecl operator delete(void* block);                                         // 0x00BFE9BC
-
-namespace NShape {
-class CShape;
-}
-
-template <class T> struct SCountBlock {
-    long m_references;                                      // +0x00
-    void (T::*m_pfnDestroy)();                              // +0x04
-    T*   m_pItem;                                           // +0x08
-};
-
-template <class T> class CCountedPointer {
-public:
-    T*              Data;                                   // +0x00
-    SCountBlock<T>* Info;                                   // +0x04
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info)
-            ++Info->m_references;
-    }
-    ~CCountedPointer()
-    {
-        if (Info && --Info->m_references == 0) {
-            (Info->m_pItem->*Info->m_pfnDestroy)();
-            operator delete(Info);
-        }
-    }
-    CCountedPointer& operator=(const CCountedPointer& other);                    // 0x00764400
-};
-
-class NShape::CShape {
-public:
-    void DeleteData();
-};
-
-#pragma auto_inline(off)
-template <class T>
-__declspec(noinline) CCountedPointer<T>& CCountedPointer<T>::operator=(const CCountedPointer<T>& other)
-{                                                                                              // 0x00764400
-    if (Info != other.Info) {
-        if (Info && --Info->m_references == 0) {
-            (Info->m_pItem->*Info->m_pfnDestroy)();
-            operator delete(Info);
-        }
-        Data = other.Data;
-        Info = other.Info;
-        if (Info)
-            ++Info->m_references;
-    }
-    return *this;
-}
-#pragma auto_inline(on)
+#include "engine/CCountedPointer.h"
+namespace NShape { class CShape; }
 
 namespace std {
 

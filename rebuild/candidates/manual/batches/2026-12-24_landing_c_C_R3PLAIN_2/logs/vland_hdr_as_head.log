@@ -1,0 +1,141 @@
+addr       parity           behav  name
+00579a4b   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+00579a4b   RELOCATION_MATCH PASS   _M_insert_overflow
+005c144a   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005c144a   RELOCATION_MATCH PASS   CItem const *>
+0061a170   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061a170   MATCH            PASS   ProcessButtonYReleased
+006253d0   WARN SHARED_HEADER_AVAILABLE CQuestCardItem (engine/CQuestCardItem.h)
+006253d0   RELOCATION_MATCH PASS   resize
+00654e46   RELOCATION_MATCH PASS   _M_create_nodes
+0065ce9b   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065ce9b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0065ce9b   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065ce9b   WARN RELOC_NAME: ??$copy@U?$_Rb_tree_iterator@J@std@@V?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@U?$_Rb_tree_iterator@J@0@0V10@@Z -> 00661287 labelled 'std::copy<std::_Rb_tree_iterator<long>, std::back_insert_iterator<std::vector<long>>>'
+0065ce9b   RELOCATION_MATCH PASS   OnSerialise
+0065ee50   RELOCATION_MATCH PASS   IsTaskAvailable
+006892a0   RELOCATION_MATCH PASS   CIntelligentPointer
+006c2710   WARN SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+006c2710   WARN SHARED_HEADER_AVAILABLE CLevelLoader (engine/CLevelLoader.h)
+006c2710   RELOCATION_MATCH PASS   ProcessHoverAnimQueue
+006d75c0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+006d75c0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+006d75c0   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ -> 006da140 labelled 'CRetailTreeIterator::Decrement'
+006d75c0   RELOCATION_MATCH PASS   GetSoundCriteriaStringFromMap
+006d80e0   WARN SHARED_HEADER_AVAILABLE CComboMultiplierData (engine/CComboMultiplierData.h)
+006d80e0   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d80e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006d80e0   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d80e0   RELOCATION_MATCH PASS   SetAsHit
+00701ab0   RELOCATION_MATCH PASS   CIntelligentPointer
+007189c0   RELOCATION_MATCH PASS   CIntelligentPointer
+
+WINS: 13
+  00579a4b RELOCATION_MATCH std::vector<ExperienceSpendInfo>::?_M_insert_overflow@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@IAEXPAUExperienceSpendInfo@CTCInventoryExperience@@ABU34@ABU__false_type@2@I_N@Z
+  005c144a RELOCATION_MATCH std::vector<NInventory::CItem>::??$_M_allocate_and_copy@PBVCItem@NInventory@@@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEPAVCItem@NInventory@@IPBV23@0@Z
+  0061a170 MATCH CTCInventoryQuests::?ProcessButtonYReleased@CTCInventoryQuests@@UAEXXZ
+  006253d0 RELOCATION_MATCH std::vector<CQuestCardItem>::?resize@?$vector@VCQuestCardItem@@V?$allocator@VCQuestCardItem@@@std@@@std@@QAEXI@Z
+  00654e46 RELOCATION_MATCH std::_Deque_base<std::pair<CCharString, long>>::?_M_create_nodes@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAPAU?$pair@VCCharString@@J@2@0@Z
+  0065ce9b RELOCATION_MATCH CTCVillage::?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z
+  0065ee50 RELOCATION_MATCH CVillageTaskHorn::?IsTaskAvailable@CVillageTaskHorn@@UBE_NXZ
+  006892a0 RELOCATION_MATCH CIntelligentPointer<const CThingPlayerCreature>::??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z
+  006c2710 RELOCATION_MATCH CLevelLoader::?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ
+  006d75c0 RELOCATION_MATCH `anonymous namespace::?GetSoundCriteriaStringFromMap@?A0x120ea85e@@YI_NABV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@JAAVCCharString@@@Z
+  006d80e0 RELOCATION_MATCH CTCHeroExperience::?SetAsHit@CTCHeroExperience@@QAEXXZ
+  00701ab0 RELOCATION_MATCH CIntelligentPointer<const CThingAICreature>::??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@XZ
+  007189c0 RELOCATION_MATCH CIntelligentPointer<NTCScriptedControl::CScriptConversation>::??0?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@PAVCScriptConversation@NTCScriptedControl@@@Z
+addr       parity           behav  name
+0059310d   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0059310d   RELOCATION_MATCH PASS   erase
+005c2831   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005c2831   WARN RELOC_NAME: ?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z -> 005c1121 labelled '_global::ForEachElem0x14_operator__005c1121'
+005c2831   RELOCATION_MATCH PASS   _M_fill_insert
+0061a1a0   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061a1a0   RELOCATION_MATCH PASS   IncrementQuestCardItemSelection
+006472b2   WARN SHARED_HEADER_AVAILABLE CDrawDamage (engine/NPlayerGui_CDrawDamage.h)
+006472b2   RELOCATION_MATCH PASS   AddDamageChange
+0065544c   RELOCATION_MATCH PASS   _M_create_node
+0065e0f8   RELOCATION_MATCH PASS   CIntelligentPointer
+0067e650   MATCH            PASS   CIsHealth1GTHealth2>
+006a6ab0   RELOCATION_MATCH PASS   CIntelligentPointer
+006d3b90   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006d3b90   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+006d3b90   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006d3b90   RELOCATION_MATCH PASS   TransferBinaryIn
+006d7640   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+006d7640   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+006d7640   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+006d7640   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006d7640   RELOCATION_MATCH PASS   PlayCombatMultiplierSound
+006d86d0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+006d86d0   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d86d0   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d86d0   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ -> 006da140 labelled 'CRetailTreeIterator::Decrement'
+006d86d0   RELOCATION_MATCH PASS   GetOnHitSoundIntensity
+00717eb0   RELOCATION_MATCH PASS   CIntelligentPointer
+0073e1d0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0073e1d0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+0073e1d0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0073e1d0   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 13
+  0059310d RELOCATION_MATCH std::vector::?erase@?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@QAEPAVCContextSensitiveItem@CTCInventory@@PAV34@@Z
+  005c2831 RELOCATION_MATCH std::vector<NInventory::CItem>::?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z
+  0061a1a0 RELOCATION_MATCH CTCInventoryQuests::?IncrementQuestCardItemSelection@CTCInventoryQuests@@UAEXXZ
+  006472b2 RELOCATION_MATCH NPlayerGui::CDrawDamage::?AddDamageChange@CDrawDamage@NPlayerGui@@QAEXM_N@Z
+  0065544c RELOCATION_MATCH std::list<NPlayerGui::CDrawDamage::SDamageValue>::?_M_create_node@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@IAEPAU?$_List_node@VSDamageValue@CDrawDamage@NPlayerGui@@@2@ABVSDamageValue@CDrawDamage@NPlayerGui@@@Z
+  0065e0f8 RELOCATION_MATCH CIntelligentPointer<const CThingTrackNode>::??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z
+  0067e650 MATCH std::??$__push_heap@PAVCDegradableInfo@@HV1@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@HHV1@VCIsHealth1GTHealth2@CDegradableDef@@@Z
+  006a6ab0 RELOCATION_MATCH CIntelligentPointer<CThingPhysical>::??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThingPhysical@@@Z
+  006d3b90 RELOCATION_MATCH CPersistTraits<std::pair<CCharString,long> >::?TransferBinaryIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCMemoryDataInputStream@@AAU?$pair@VCCharString@@J@std@@@Z
+  006d7640 RELOCATION_MATCH `anonymous namespace::?PlayCombatMultiplierSound@?A0x20a9f019@@YIXAAVCThing@@ABV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@J@Z
+  006d86d0 RELOCATION_MATCH CTCHeroExperience::?GetOnHitSoundIntensity@CTCHeroExperience@@ABEJXZ
+  00717eb0 RELOCATION_MATCH CIntelligentPointer<CScriptGameResourceObjectScriptedThing>::??0?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAE@XZ
+  0073e1d0 RELOCATION_MATCH CAnimFilterOf3Groups::?Accepts@CAnimFilterOf3Groups@@UAEJPBVCAnimationEntry@@@Z
+addr       parity           behav  name
+005c10f7   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005c10f7   RELOCATION_MATCH PASS   CItem *>
+005ccbbd   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005ccbbd   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005ccbbd   RELOCATION_MATCH PASS   GetHeroSexualityAsString
+0061a1d0   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061a1d0   RELOCATION_MATCH PASS   DecrementQuestCardItemSelection
+00647319   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00647319   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00647319   RELOCATION_MATCH PASS   Clear
+00655516   RELOCATION_MATCH PASS   _M_initialize_map
+0065e37e   RELOCATION_MATCH PASS   CIntelligentPointer
+0067f040   RELOCATION_MATCH PASS   CIsHealth1GTHealth2>
+006bab80   WARN SHARED_HEADER_AVAILABLE CFaction (engine/CFaction.h)
+006bab80   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006bab80   WARN STANDIN_LEAF ??$GetDefaultVal@VCFaction@@@CPersistContext@@KI?AVCFaction@@XZ (catalog CSharerParserOutputToDebugContextMapper::NewEntry; names another function)
+006bab80   RELOCATION_MATCH PASS   NewEntry
+006d4b40   RELOCATION_MATCH PASS   pair<CCharString, long>>
+006d7f20   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+006d7f20   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+006d7f20   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+006d7f20   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d7f20   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d7f20   RELOCATION_MATCH PASS   UpdateComboMultiplier
+006f9640   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+006f9640   WARN SHARED_HEADER_AVAILABLE CSmallVector (engine/CSmallVector.h)
+006f9640   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+006f9640   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006f9640   RELOCATION_MATCH PASS   AnimHasExtraEvent
+00718860   RELOCATION_MATCH PASS   CIntelligentPointer
+007658b0   RELOCATION_MATCH PASS   insert
+
+WINS: 13
+  005c10f7 RELOCATION_MATCH std::vector<NInventory::CItem>::??$_M_allocate_and_copy@PAVCItem@NInventory@@@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEPAVCItem@NInventory@@IPAV23@0@Z
+  005ccbbd RELOCATION_MATCH CTCInventoryStats::?GetHeroSexualityAsString@CTCInventoryStats@@QAE?AVCWideString@@W4EHeroSexuality@@@Z
+  0061a1d0 RELOCATION_MATCH CTCInventoryQuests::?DecrementQuestCardItemSelection@CTCInventoryQuests@@UAEXXZ
+  00647319 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ
+  00655516 RELOCATION_MATCH std::_Deque_base<std::pair<CCharString, long>>::?_M_initialize_map@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z
+  0065e37e RELOCATION_MATCH CIntelligentPointer<CVillageTaskBase>::??0?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@ABV0@@Z
+  0067f040 RELOCATION_MATCH std::??$sort_heap@PAVCDegradableInfo@@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@0VCIsHealth1GTHealth2@CDegradableDef@@@Z
+  006bab80 RELOCATION_MATCH CSharerParserOutputToDebugContextMapper::??$GetDefaultVal@VCFaction@@@CPersistContext@@KI?AVCFaction@@XZ
+  006d4b40 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@U?$pair@VCCharString@@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@@Z
+  006d7f20 RELOCATION_MATCH CTCHeroExperience::?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z
+  006f9640 RELOCATION_MATCH NAnimationEvents::CManager::?AnimHasExtraEvent@CManager@NAnimationEvents@@ABE_NKABVCCharString@@@Z
+  00718860 RELOCATION_MATCH CIntelligentPointer<CScriptGameResourceObjectScriptedThing>::??0?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAE@PAVCScriptGameResourceObjectScriptedThing@@@Z
+  007658b0 RELOCATION_MATCH std::vector::?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z

@@ -1,0 +1,3 @@
+# leaf ??4?$CCountedPointer@VCShape@NShape@@@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShape@NShape@@@@QAEXXZ
+EQ	EQ	00763d30	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@PAVCCPPointerInfo@@@Z

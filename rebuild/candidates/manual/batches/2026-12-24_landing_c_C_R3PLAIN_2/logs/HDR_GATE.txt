@@ -1,0 +1,11 @@
+NOTE	rebuild/tests/00/5c/std_Umove_005c1140_test.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/src/compiled/00/5e/unattributed_vfunc5_005ed260.cpp: new local class CScriptModuleTavernGame (no shared header)
+NOTE	rebuild/tests/00/5f/std_Umove_005f9a29_test.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/tests/00/5f/std_Umove_005f9a29_test.cpp: new local class pair (no shared header)
+NOTE	rebuild/src/compiled/00/65/stdDequebaseC2DVector_Minitializemap_00655516.cpp: new local class pair (no shared header)
+NOTE	rebuild/src/compiled/00/66/global_ConstructString_0066124b.cpp: new local class _Rb_tree_iterator (no shared header)
+NOTE	rebuild/src/compiled/00/66/global_ConstructString_0066124b.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/src/compiled/00/66/global_ConstructString_0066124b.cpp: new local class back_insert_iterator (no shared header)
+NOTE	rebuild/src/compiled/00/66/global_ConstructString_0066124b.cpp: new local class input_iterator_tag (no shared header)
+NOTE	rebuild/src/compiled/00/6c/CLevelLoader_ProcessHoverAnimQueue_006c2710.cpp: 1 declarations added to the local model of CLevelLoader, which has a shared header
+NOTE	rebuild/src/compiled/00/6c/CLevelLoader_ProcessHoverAnimQueue_006c2710.cpp: new local class CObject (no shared header)

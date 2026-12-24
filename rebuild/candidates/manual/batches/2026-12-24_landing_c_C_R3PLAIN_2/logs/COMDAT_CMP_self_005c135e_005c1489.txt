@@ -1,0 +1,7 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	ba67c781d39fd80c0916ea1a31c0768fa5638ace	ba67c781d39fd80c0916ea1a31c0768fa5638ace	same
+relocs	1	1	same
+  reloc	+22	type 20	??4CItem@NInventory@@QAEAAV01@ABV01@@Z
+IDENTICAL

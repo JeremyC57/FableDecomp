@@ -1,0 +1,6 @@
+??0?$_List_iterator@V?$CCountedPointer@VCObject@CLevelLoader@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??C?$CCountedPointer@VCObject@CLevelLoader@@@@QBEPAVCObject@CLevelLoader@@XZ
+??D?$_List_iterator@V?$CCountedPointer@VCObject@CLevelLoader@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCObject@CLevelLoader@@@@XZ
+?begin@?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCObject@CLevelLoader@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@2@XZ
+?empty@?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QBE_NXZ
+?front@?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCObject@CLevelLoader@@@@XZ

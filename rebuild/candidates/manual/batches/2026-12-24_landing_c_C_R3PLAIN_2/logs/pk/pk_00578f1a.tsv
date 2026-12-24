@@ -1,0 +1,3 @@
+# leaf ?_M_create_node@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@IAEPAU?$_List_node@VCSliderAnimator@@@2@ABVCSliderAnimator@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAEPAU?$_List_node@VCSliderAnimator@@@2@IPBX@Z

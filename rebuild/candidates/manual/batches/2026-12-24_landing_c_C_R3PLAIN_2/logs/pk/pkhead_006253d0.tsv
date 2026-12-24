@@ -1,0 +1,8 @@
+# leaf ?resize@?$vector@VCQuestCardItem@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CQuestCardItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestCardItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCQuestCardItem@@@std@@QAEPAVCQuestCardItem@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCQuestCardItem@@@std@@QAEPAVCQuestCardItem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCQuestCardItem@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@VCQuestCardItem@@@std@@QAEXPAVCQuestCardItem@@IABV3@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@VCQuestCardItem@@@std@@QAEXIABVCQuestCardItem@@@Z

@@ -1,0 +1,3 @@
+00701ab0.obj ??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@ retail 01264bac slots 1 OK notes 0
+  0 OK 00701ad0 ??_E?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

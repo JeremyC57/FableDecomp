@@ -1,0 +1,11 @@
+??0?$CPersistTraits@J@@QAE@XZ
+??0?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+??0?$pair@VCCharString@@J@std@@QAE@ABVCCharString@@ABJ@Z
+??1?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+??1?$pair@VCCharString@@J@std@@QAE@XZ
+??A?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEAAU?$pair@VCCharString@@J@1@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadCount@@YAXAAVCMemoryDataInputStream@@PAJ@Z
+?begin@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEPAU?$pair@VCCharString@@J@2@XZ

@@ -1,0 +1,12 @@
+??$_Copy_Construct@V?$CCountedPointer@VCShape@NShape@@@@V1@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@ABV1@@Z
+??$__copy_backward_ptrs@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z
+??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0input_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+?ReleaseData@?$CCountedPointer@VCShape@NShape@@@@QAEXXZ
+?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ

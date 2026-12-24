@@ -1,0 +1,5 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXPAVCMemoryDataInputStream@@PAU?$pair@VCCharString@@J@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?TransferBinaryInElement@@YAXPAVCMemoryDataInputStream@@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?TransferBinaryInElement@@YAXPAVCMemoryDataInputStream@@PAJ@Z

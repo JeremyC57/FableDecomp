@@ -1,0 +1,13 @@
+# leaf ??$GFSerialiseVectorBinaryIn@U?$pair@VCCharString@@J@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@U?$pair@VCCharString@@J@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0?$pair@VCCharString@@J@std@@QAE@ABVCCharString@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@J@std@@@std@@QAEPAU?$pair@VCCharString@@J@2@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@U?$pair@VCCharString@@J@std@@@std@@QAEAAU?$pair@VCCharString@@J@1@I@Z

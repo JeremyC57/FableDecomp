@@ -1,5 +1,5 @@
 // CTCVillage::OnSerialise(CPersistContext& context, bool fullSave) -- persists the village's population flag, the player's crime set (as a vector), the guard-sighting frame (relative to now), the fine paid, limbo state, enemy flag and hero-criminal flag
-// Leaf: ?OnSerialise@
+// Leaf: ?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065CE9B, 372 bytes, unaligned in the /Os frame-pointer CTCVillage TU, thiscall
 //   `ret 8`. Ego_r.pdb name set: ?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z (vtable 0x0125A9AC slot 1).
 //   Catalog label "Player_TransferPersistence" is propagated and wrong.
@@ -79,13 +79,12 @@ public:
     unsigned int size() const { return _M_node_count; }
     pair<iterator, bool> insert(const _Key& __x);      // 0x00514230
 };
-template <class C> struct back_insert_iterator {
+template <class C> class back_insert_iterator { public:
     C* container;
     explicit back_insert_iterator(C& x) : container(&x) { }
 };
 template <class C> inline back_insert_iterator<C> back_inserter(C& x) { return back_insert_iterator<C>(x); }
-back_insert_iterator<vector<long> > __fastcall copy(_Rb_tree_iterator<long> first, _Rb_tree_iterator<long> last,
-                                                    back_insert_iterator<vector<long> > result);   // 0x00661287
+template <class I, class O> O __fastcall copy(I first, I last, O result);   // 0x00661287
 }
 
 class CPersistContext {

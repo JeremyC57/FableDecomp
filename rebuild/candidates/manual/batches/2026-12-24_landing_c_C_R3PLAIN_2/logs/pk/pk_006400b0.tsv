@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCViewBase@NDisplayView@@@@QAEXPAVCViewBase@NDisplayView@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCViewBase@NDisplayView@@@@QAEXXZ
+EQ	EQ	006400a0	a,b,c	pickany	8	8	y	y	?DeleteData@?$CCountedPointer@VCViewBase@NDisplayView@@@@SIXPAX@Z

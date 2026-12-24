@@ -1,0 +1,74 @@
+orphan check: 67 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13785 live self addresses added)
+orphan check: 67 symbols lose their last address
+orphan check: operator ??F?$_Rb_tree_iterator@JVCDefString@@@std@@QAEAAU01@XZ: 16843 class-token rows, 877 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 39436 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: @ConstructString_helper@24 _FableUmove_005c1140@4 _FableUmove_005f9a29@4
+orphan check: preprocessor cache 55842 hits, 1037 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39355 hits (1156 of them thin rows read from their unit), 81 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@U?$pair@VCCharString@@J@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@U?$pair@VCCharString@@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$InsertionSort@U?$Pair_00758fc0@HU?$Payload_00758fc0@$09@@@@UCompare_00758fc0@@@@YIXPAU?$Pair_00758fc0@HU?$Payload_00758fc0@$09@@@@0UCompare_00758fc0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__adjust_heap@PAUCDegradableInfo@N0067f040@@HU12@UCIsHealth1GTHealth2@CDegradableDef@2@@N0067f040@@YIXPAUCDegradableInfo@0@HHU10@UCIsHealth1GTHealth2@CDegradableDef@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward@PAUCItem_Assignable@@PAU1@H@std@@YIPAUCItem_Assignable@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@PAUCItem@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@std@@@std@@YIPAUCItem@@PAU1@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@PBUCItem@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@std@@@std@@YIPBUCItem@@PBU1@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@PAUCDegradableInfo@N0067f040@@UCIsHealth1GTHealth2@CDegradableDef@2@@N0067f040@@YIXPAUCDegradableInfo@0@0UCIsHealth1GTHealth2@CDegradableDef@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SStringSet@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CItem_Assignable@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??F?$_Rb_tree_iterator@JVCDefString@@@std@@QAEAAU01@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_00655af3@@YGPAUInsertNode_00655af3@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_0065fd39@@YGPAUInsertNode_0065fd39@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructString@@YIPAVCWideString@@PAV1@PAXJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_006400a0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FableUmove_construct_005c1140@@YGXPAUFableUmoveElem_005c1140@@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FableUmove_construct_005f9a29@@YGXPAUFableUmoveElem_005f9a29@@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Forward_CForwarder_005c1489@CForwarder_005c1489@@QAEPAXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Forward_CForwarder_005f911d@CForwarder_005f911d@@QAEPAXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf_006400a0@CClass_006400a0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHeroSexualityAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundCriteriaStringFromMap@?A0x@@YI_NABV?$map@JVCDefString@@@std@@JAAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper@CForwarder_005c1489@@QAEPAXPAXABUSScalarTag@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper@CForwarder_005f911d@@QAEPAXPAXABUSScalarTag@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_00655eb4@@QAEXPAKUListIterator_00655eb4@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_00655eb4@ListWrapper_00655eb4@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Load@CLevelLoaderObject@@QAEXPAVCASuspendableProcess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayCombatMultiplierSound@?A0x@@YIXAAVCThing@@ABV?$map@JVCDefString@@@std@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayCombatMultiplierSound@@YIXAAVCThing@@ABVCComboMultiplierSounds@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayCombatMultiplierSound@@YIXPAVCThing@@ABUCComboMultiplierSounds@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedPointer_006400a0@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXAAUCMemoryDataInputStreamReader@@PAU?$pair@VCCharString@@J@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXPAVCMemoryDataInputStream@@PAU?$pair@VCCharString@@J@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_node@list@FableList_00578f1a@@QAEPAU_List_node@2@ABUSRecord0x1C@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_nodes@?$_Deque_base@PAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_nodes@?$_Deque_base@VC2DVector@@@std@@QAEXPAPAVC2DVector@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_destroy_nodes@?$_Deque_base@PAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCQuestCardItem@@@std@@QAEXPAVCQuestCardItem@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_increment@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_initialize_map@?$_Deque_base@PAVCComponent@NUISystem@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_initialize_map@?$_Deque_base@VC2DVector@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@N0067e650@@YIXPAUCDegradableInfo@1@HHU21@UCIsHealth1GTHealth2@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_aux@std@@YI?AU?$back_insert_iterator@U?$vector@K@std@@@1@U?$_Rb_tree_iterator@K@1@0U21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@std@@YIXPAUSKeyedRecord2C@1@0U21@UCKeyCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@std@@YIXPAUSKeyedRecord2C@1@U21@UCKeyCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?allocate@?$_STLP_alloc_proxy@PAUExperienceSpendInfo@CTCInventoryExperience@@U12@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEPAUExperienceSpendInfo@CTCInventoryExperience@@IPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?allocate@?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@IPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_00592ccd@List@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?copy@std@@YI?AU?$back_insert_iterator@U?$vector@K@std@@@1@U?$_Rb_tree_iterator@K@1@0U21@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?copy@std@@YI?AU?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@1@U?$_Rb_tree_iterator@J@1@0U21@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?copy_backward@std@@YIPAUSKeyedRecord2C@1@PAU21@00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@VCQuestCardItem@@@std@@QAEPAVCQuestCardItem@@PAV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CObjectList@@QAE?AUiterator@1@U21@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@PAUCReactionMatch_@@@std@@QAE?AU?$_List_iterator@PAUCReactionMatch_@@@2@U32@ABQAUCReactionMatch_@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@PAUCReactionMatch_@@@std@@QAEXU?$_List_iterator@PAUCReactionMatch_@@@2@00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@PAVCReactionMatch@@@std@@QAE?AU?$_List_iterator@PAVCReactionMatch@@@2@U32@ABQAVCReactionMatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_front@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEXABVSDamageValue@CDrawDamage@NPlayerGui@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@U?$pair@VCCharString@@J@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?std_list_insert_node_before@@YGPAPAUInsertNode_00655af3@@PAPAU1@PAU1@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_17@CTCCameraPointScripted@@QBE_NAAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_5@CClass_005ed260@@QAE_NPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_61@CTCInventoryQuests@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_71@CTCInventoryQuests@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_72@CTCInventoryQuests@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @ConstructString_helper@24: 0 landed objects define or reference it, 0 not cleared
+  _FableUmove_005c1140@4: 0 landed objects define or reference it, 0 not cleared
+  _FableUmove_005f9a29@4: 0 landed objects define or reference it, 0 not cleared

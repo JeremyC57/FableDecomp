@@ -1,5 +1,5 @@
 // std::vector<CQuestCardItem>::resize(unsigned int new_size) -- STLport one-argument resize of the quest screen's card-item vector: resize(n, CQuestCardItem()) with the default item destroyed on both exits
-// Leaf: ?resize@?$vector@VCQuestCardItem@@@std@@QAEXI@Z
+// Leaf: ?resize@?$vector@VCQuestCardItem@@V?$allocator@VCQuestCardItem@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006253D0, 108 bytes (+ int3 padding), `__fastcall` (this -> esi), `ret 4`.
 // Identity: Ego_r.pdb `?resize@?$vector@VCQuestCardItem@@...@@QAEXI@Z` (CTCInventoryQuests::QuestCardItemList is a
 //   vector<CQuestCardItem>); the one caller 0x0061A731 is CTCInventoryQuests::OnCreate 0x0061A6A0. The 8-byte element is
@@ -25,7 +25,8 @@ public:
 };
 
 namespace std {
-template <class _Tp>
+template <class T> class allocator;
+template <class _Tp, class A_ = allocator<_Tp> >
 class vector {
 public:
     _Tp* _M_start;                                      // +0x00

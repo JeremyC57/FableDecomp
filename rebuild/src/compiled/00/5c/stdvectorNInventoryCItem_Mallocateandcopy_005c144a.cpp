@@ -13,11 +13,12 @@
 namespace NInventory { class CItem { public: unsigned long Members[5]; }; }
 namespace std {
 struct __false_type { __false_type() { } };
-template <class _Tp> class allocator { public: allocator() { } };
+template <class _Tp> class allocator { public: allocator() { }
+    _Tp* allocate(unsigned int __n, const void* = 0);           // 0x005C0436 for CItem
+    };
 template <class _Value, class _Tp, class _MaybeReboundAlloc>
 class _STLP_alloc_proxy : public _MaybeReboundAlloc {
 public:
-    _Value allocate(unsigned int __n, const void* = 0);
     _Value _M_data;
 };
 template <class _InputIter, class _ForwardIter>

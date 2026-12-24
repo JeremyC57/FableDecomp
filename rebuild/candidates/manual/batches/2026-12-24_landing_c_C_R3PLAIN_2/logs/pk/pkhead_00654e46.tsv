@@ -1,0 +1,4 @@
+# leaf ?_M_create_nodes@?$_Deque_base@VC2DVector@@@std@@QAEXPAPAVC2DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?__deque_buf_size@std@@YAII@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?buffer_size@?$_Deque_base@VC2DVector@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?allocate@?$__malloc_node_allocator@VC2DVector@@@std@@QAEPAVC2DVector@@I@Z

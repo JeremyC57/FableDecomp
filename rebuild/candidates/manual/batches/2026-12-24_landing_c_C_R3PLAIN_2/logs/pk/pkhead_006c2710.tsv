@@ -1,0 +1,6 @@
+# leaf ?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCCountedPointer_CObject@@QBEPAUCLevelLoaderObject@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CObjectList@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CObjectList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CObjectList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@CObjectList@@QAEAAUCCountedPointer_CObject@@XZ

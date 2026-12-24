@@ -16,6 +16,8 @@
 //   ??GSDequeIterator@@QBEJABU0@@Z).
 // Port (NF84): stlport/fable_deque.h with the NF84 overlay opt-in FABLE_RETAIL_STLP_DEQUE_COPY_CTOR (+ NF79's STACK_SIZE_PUSH /
 //   STACK_TOP_POP for the out-of-line _M_subtract), explicitly instantiated.
+// Copies: _M_destroy_nodes is declared `extern template`: it is the row 0x0059AA64. A copy written here has a frame pointer, because this
+//   file is compiled with `optimize("y", off)`; the home has none.
 // Leaf: ??0?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -24,4 +26,5 @@
 #define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
 #include "stlport/fable_deque.h"
 namespace NUISystem { class CComponent; }
+extern template void std::_Deque_base<NUISystem::CComponent*, std::allocator<NUISystem::CComponent*> >::_M_destroy_nodes(NUISystem::CComponent***, NUISystem::CComponent***);   // 0x0059AA64
 template std::deque<NUISystem::CComponent*>::deque(const std::deque<NUISystem::CComponent*>& x);

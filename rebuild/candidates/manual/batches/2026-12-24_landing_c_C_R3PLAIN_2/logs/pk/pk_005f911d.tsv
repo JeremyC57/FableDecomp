@@ -1,0 +1,9 @@
+# leaf ??$__copy_ptrs@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	005f853e	a2,b	pickany	58	58	n	y	??4?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	005f8c63	a,b	pickany	45	45	y	y	??$__copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z

@@ -1,0 +1,3 @@
+?_M_set_node@?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@std@@QAEXPAPAU?$pair@VCCharString@@J@2@@Z
+?_S_buffer_size@?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@std@@SAIXZ
+?allocate@?$allocator@PAU?$pair@VCCharString@@J@std@@@std@@QAEPAPAU?$pair@VCCharString@@J@2@IPBX@Z

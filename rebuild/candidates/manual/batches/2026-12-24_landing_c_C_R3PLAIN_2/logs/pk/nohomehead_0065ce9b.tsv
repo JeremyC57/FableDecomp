@@ -1,0 +1,14 @@
+??$back_inserter@V?$vector@JV?$allocator@J@std@@@std@@@std@@YA?AU?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@AAV?$vector@JV?$allocator@J@std@@@0@@Z
+??0?$_Rb_tree_iterator@J@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+??0?$allocator@J@std@@QAE@XZ
+??0?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@std@@QAE@AAV?$vector@JV?$allocator@J@std@@@1@@Z
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+?begin@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@J@2@XZ
+?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@J@2@XZ
+?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+?size@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBEIXZ

@@ -1,0 +1,73 @@
+addr       parity           behav  name
+00578f1a   RELOCATION_MATCH PASS   _M_create_node
+0059aa64   RELOCATION_MATCH PASS   _M_destroy_nodes
+0059b4fe   RELOCATION_MATCH PASS   deque
+005c11fa   MATCH            PASS   CItem, long>>>
+005ed260   MATCH            PASS   GetModuleFOV
+006400a0   RELOCATION_MATCH PASS   DeleteData
+00655eb4   RELOCATION_MATCH PASS   push_back
+0065fd39   RELOCATION_MATCH PASS   insert
+00661287   WARN RELOC_NAME: ??$__copy_aux@U?$_Rb_tree_iterator@J@std@@V?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@U?$_Rb_tree_iterator@J@0@0V10@ABU__false_type@0@@Z -> 0066124b labelled 'std::__copy_aux<std::_Rb_tree_iterator<long>, std::back_insert_iterator<std::vector<long>>>'
+00661287   RELOCATION_MATCH PASS   vector<long>>>
+00758e00   RELOCATION_MATCH PASS   CEntry>>
+00764400   RELOCATION_MATCH PASS   operator=
+
+WINS: 11
+  00578f1a RELOCATION_MATCH std::list<CSliderAnimator>::?_M_create_node@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@IAEPAU?$_List_node@VCSliderAnimator@@@2@ABVCSliderAnimator@@@Z
+  0059aa64 RELOCATION_MATCH std::_Deque_base<NUISystem::CComponent*>::?_M_destroy_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z
+  0059b4fe RELOCATION_MATCH std::deque<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *>>::??0?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+  005c11fa MATCH std::??$__find_if@PAVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@std@@@std@@YIPAVCItem@NInventory@@PAV12@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+  005ed260 MATCH NCameraModes::CScriptModuleTavernGame::?GetModuleFOV@CScriptModuleTavernGame@NCameraModes@@UBE_NAAM@Z
+  006400a0 RELOCATION_MATCH CCountedPointer<NDisplayView::CViewBase>::?DeleteData@?$CCountedPointer@VCViewBase@NDisplayView@@@@SIXPAX@Z
+  00655eb4 RELOCATION_MATCH std::list<NPlayerGui::CDrawDamage::SDamageValue>::?push_back@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEXABVSDamageValue@CDrawDamage@NPlayerGui@@@Z
+  0065fd39 RELOCATION_MATCH std::list<CCountedPointer<CVillageTaskHorn>>::?insert@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+  00661287 RELOCATION_MATCH std::??$copy@U?$_Rb_tree_iterator@J@std@@V?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@U?$_Rb_tree_iterator@J@0@0V10@@Z
+  00758e00 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0U10@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+  00764400 RELOCATION_MATCH CCountedPointer<NShape::CShape>::??4?$CCountedPointer@VCShape@NShape@@@@QAEAAV0@ABV0@@Z
+addr       parity           behav  name
+00592ccd   RELOCATION_MATCH PASS   clear
+0059aaf9   MATCH            PASS   _M_increment
+005c1140   RELOCATION_MATCH PASS   CItem>
+005c135e   RELOCATION_MATCH PASS   CItem*, int>
+005f911d   RELOCATION_MATCH PASS   pair<long, CDefPointer<CHeroAbilityDef const>>*>
+006400b0   RELOCATION_MATCH PASS   Reset
+0065be6c   WARN RELOC_NAME: ?push_back@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z -> 00660539 labelled 'UpdateHornTasks_LuaClosure'
+0065be6c   RELOCATION_MATCH PASS   UpdateHornTasks
+0065fecb   RELOCATION_MATCH PASS   clear
+0067b5b0   RELOCATION_MATCH PASS   insert
+00758fc0   MATCH            PASS   CEntry>>
+
+WINS: 10
+  00592ccd RELOCATION_MATCH std::_List_base<std::pair<NUISystem::CComponent*, NUISystem::CComponent*>>::?clear@?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEXXZ
+  0059aaf9 MATCH std::_Deque_iterator_base<NUISystem::CComponent*>::?_M_increment@?$_Deque_iterator_base@PAVCComponent@NUISystem@@@std@@QAEXXZ
+  005c1140 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@@Z
+  005c135e RELOCATION_MATCH std::??$__copy_backward@PAVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  005f911d RELOCATION_MATCH std::??$__copy_ptrs@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  006400b0 RELOCATION_MATCH CCountedPointer<NDisplayView::CViewBase>::?Reset@?$CCountedPointer@VCViewBase@NDisplayView@@@@QAEXPAVCViewBase@NDisplayView@@@Z
+  0065be6c RELOCATION_MATCH CTCVillage::?UpdateHornTasks@CTCVillage@@AAEXXZ
+  0065fecb RELOCATION_MATCH std::_List_base<CCountedPointer<CVillageTaskPickCrops>>::?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEXXZ
+  0067b5b0 RELOCATION_MATCH std::list<CReactionMatch*>::?insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE?AU?$_List_iterator@PAVCReactionMatch@@U?$_Nonconst_traits@PAVCReactionMatch@@@std@@@2@U32@ABQAVCReactionMatch@@@Z
+  00758fc0 MATCH std::??$__insertion_sort@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+addr       parity           behav  name
+0059aa43   RELOCATION_MATCH PASS   _M_create_nodes
+0059ac9f   RELOCATION_MATCH PASS   _M_initialize_map
+005c1153   MATCH            PASS   CItem, long>>>
+005c1489   RELOCATION_MATCH PASS   CItem*>
+005f9a29   RELOCATION_MATCH PASS   pair<long, CDefPointer<CHeroAbilityDef const>>>
+00655af3   RELOCATION_MATCH PASS   insert
+0065f37a   RELOCATION_MATCH PASS   _M_create_node
+0066124b   RELOCATION_MATCH PASS   vector<long>>>
+0067cff0   RELOCATION_MATCH PASS   insert
+0075cdf0   RELOCATION_MATCH PASS   Validate
+
+WINS: 10
+  0059aa43 RELOCATION_MATCH std::_Deque_base<NUISystem::CComponent*>::?_M_create_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z
+  0059ac9f RELOCATION_MATCH std::_Deque_base<NUISystem::CComponent*>::?_M_initialize_map@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXI@Z
+  005c1153 MATCH std::??$__find_if@PBVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@std@@@std@@YIPBVCItem@NInventory@@PBV12@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+  005c1489 RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+  005f9a29 RELOCATION_MATCH std::??$uninitialized_fill_n@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PAU10@IABU10@@Z
+  00655af3 RELOCATION_MATCH std::list<NPlayerGui::CDrawDamage::SDamageValue>::?insert@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VSDamageValue@CDrawDamage@NPlayerGui@@U?$_Nonconst_traits@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@2@U32@ABVSDamageValue@CDrawDamage@NPlayerGui@@@Z
+  0065f37a RELOCATION_MATCH std::list<CCountedPointer<CVillageTaskHorn>>::?_M_create_node@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskHorn@@@@@2@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+  0066124b RELOCATION_MATCH std::??$__copy_aux@U?$_Rb_tree_iterator@J@std@@V?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@U?$_Rb_tree_iterator@J@0@0V10@ABU__false_type@0@@Z
+  0067cff0 RELOCATION_MATCH std::list<CReactionMatch*>::?insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXU?$_List_iterator@PAVCReactionMatch@@U?$_Nonconst_traits@PAVCReactionMatch@@@std@@@2@U?$_List_iterator@PAVCReactionMatch@@U?$_Const_traits@PAVCReactionMatch@@@std@@@2@1@Z
+  0075cdf0 RELOCATION_MATCH CTCCameraPointScripted::?Validate@CTCCameraPointScripted@@UBE_NAAVCCharString@@@Z

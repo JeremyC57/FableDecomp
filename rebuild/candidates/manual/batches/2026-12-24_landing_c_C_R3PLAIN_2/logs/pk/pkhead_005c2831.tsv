@@ -1,0 +1,11 @@
+# leaf ?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	005c0df0	a,b	strong	46	43	y	y	??$__uninitialized_copy@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+EQ	EQ	005c0e1b	a,b	strong	38	38	y	y	??$__uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z
+EQ	EQ	005c135e	a	strong	50	50	y	y	?__copy_backward@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@@PAH@Z
+EQ	EQ	005c1121	a,b	strong	31	31	y	y	?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?__copy_backward_ptrs@@YAPAVCItem@NInventory@@PAV12@00ABU__false_type@std@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CItem@NInventory@@QAE@XZ

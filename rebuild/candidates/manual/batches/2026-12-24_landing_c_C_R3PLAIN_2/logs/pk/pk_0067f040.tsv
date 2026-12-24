@@ -1,0 +1,6 @@
+# leaf ??$sort_heap@PAVCDegradableInfo@@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@0VCIsHealth1GTHealth2@CDegradableDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__value_type@VCDegradableInfo@@@std@@YIPAVCDegradableInfo@@PBV1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__distance_type@VCDegradableInfo@@@std@@YIPAHPBVCDegradableInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??$__pop_heap@PAVCDegradableInfo@@V1@VCIsHealth1GTHealth2@CDegradableDef@@H@std@@YIXPAVCDegradableInfo@@00V1@VCIsHealth1GTHealth2@CDegradableDef@@PAH@Z
+EQ	EQ	0067eb70	c	pickany	101	101	n	n	??$__pop_heap_aux@PAVCDegradableInfo@@V1@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@00VCIsHealth1GTHealth2@CDegradableDef@@@Z
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	??$pop_heap@PAVCDegradableInfo@@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@0VCIsHealth1GTHealth2@CDegradableDef@@@Z

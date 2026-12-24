@@ -1,0 +1,4 @@
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+?TransferBinaryInElement@@YAXAAVCMemoryDataInputStream@@AAJ@Z
+?TransferBinaryInElement@@YAXAAVCMemoryDataInputStream@@AAVCCharString@@@Z

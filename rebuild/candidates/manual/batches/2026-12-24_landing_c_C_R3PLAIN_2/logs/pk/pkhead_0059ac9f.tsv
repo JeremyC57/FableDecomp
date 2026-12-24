@@ -1,0 +1,6 @@
+# leaf ?_M_initialize_map@?$_Deque_base@PAVCComponent@NUISystem@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?__deque_buf_size@std@@YAII@Z
+NEQ	NEQ	0059a9e0	c	pickany	28	25	n	n	?allocate@?$allocator@PAPAVCComponent@NUISystem@@@std@@QAEPAPAPAVCComponent@NUISystem@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_buffer_size@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?_M_set_node@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@@Z

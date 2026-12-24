@@ -1,5 +1,5 @@
 // NAnimationEvents::CManager::AnimHasExtraEvent(unsigned long anim, const CCharString& name) const -- true when `anim` has an extra event whose index is the symbol `name`
-// Leaf: ?AnimHasExtraEvent@CManager@NAnimationEvents@@QBE_NKABVCCharString@@@Z
+// Leaf: ?AnimHasExtraEvent@CManager@NAnimationEvents@@ABE_NKABVCCharString@@@Z
 // Grade: RELOCATION_MATCH (near-miss retry agent901) -- a same-TU read-only noinline LowerBound body (0x006FAF80; the second escaping callee next to the __find_if body) packs the key copy into the dead anim slot
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006F9640, 126 bytes, `ret 8`.
 // Label correction: catalog "AnimHasEvent_Check" is propagated; Ego_r.pdb `?AnimHasExtraEvent@CManager@NAnimationEvents@@`.
@@ -132,7 +132,9 @@ public:
             result = &it->second;
         return result;
     }
+private:
     bool AnimHasExtraEvent(unsigned long anim, const CCharString& name) const;
+public:
     float GetExtraEventTime(unsigned long anim, const CCharString& name) const;
     void GetExtraEventNames(unsigned long anim, std::vector<CCharString>& names) const;
     void GetExtraEvents(unsigned long anim, std::vector<std::pair<CCharString, float> >& events) const;

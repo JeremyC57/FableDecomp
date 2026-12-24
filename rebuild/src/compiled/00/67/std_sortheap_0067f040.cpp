@@ -1,6 +1,6 @@
 // std::sort_heap(CDegradableInfo* first, CDegradableInfo* last, CDegradableDef::CIsHealth1GTHealth2 comp) -- order a heap of degradable stages by health by repeatedly popping the front to the back
 // Flags: /Gr
-// Leaf: sort_heap
+// Leaf: ??$sort_heap@PAVCDegradableInfo@@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@0VCIsHealth1GTHealth2@CDegradableDef@@@Z
 // Retail: Fable.exe @ 0x0067F040, 152 bytes of code (/O2). Callee: STLport __adjust_heap<CDegradableInfo*,int,
 // CDegradableInfo,CDegradableDef::CIsHealth1GTHealth2> 0x0067E8F0 (`__fastcall`: first ecx, hole edx, the
 // count, the 28-byte value and the empty comparator on the stack; it compares HealthPercentage with `fcomp`
@@ -14,25 +14,13 @@
 // Label correction: catalog `_Sort_heap<CDegradableInfo*,CDegradableDef::CIsHealth1GTHealth2>` is the Ego_r
 // (Dinkumware) spelling; retail is STLport sort_heap.
 #include "fable_compiler.h"
-namespace N0067f040 {
-struct CEngineGraphic {                                   // 14 bytes (+2 pad)
-    unsigned long BankIndex;                              // +0x0
-    float AnimStep;                                       // +0x4
-    float RenderSizeX;                                    // +0x8
-    bool AdditiveAlpha;                                   // +0xC
-    unsigned char Type;                                   // +0xD
-};
-struct CDegradableInfo {                                  // 0x1c bytes
-    float HealthPercentage;                               // +0x00
-    CEngineGraphic EngineGraphic;                         // +0x04
-    long SmashParticleEmitter;                            // +0x14
-    bool BlocksNavigation;                                // +0x18
-};
-struct CDegradableDef {
-    struct CIsHealth1GTHealth2 {
-        bool operator()(const CDegradableInfo& a, const CDegradableInfo& b) const { return a.HealthPercentage > b.HealthPercentage; }
-    };
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDegradableDef.h"
+inline bool CDegradableDef::CIsHealth1GTHealth2::operator()(const CDegradableInfo& info1, const CDegradableInfo& info2) const
+{
+    return info1.HealthPercentage > info2.HealthPercentage;
+}
+namespace std {
 template <class _Tp> inline _Tp* __value_type(const _Tp*) { return (_Tp*)0; }
 template <class _Tp> inline int* __distance_type(const _Tp*) { return (int*)0; }
 template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>

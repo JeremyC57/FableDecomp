@@ -1,0 +1,5 @@
+# leaf ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CRetailElementList@NPlayerGui@@QAE@PAUnode@12@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CRetailElementList@NPlayerGui@@QBEAAUCCountedElementPointer@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?empty@CRetailElementList@NPlayerGui@@QBE_NXZ

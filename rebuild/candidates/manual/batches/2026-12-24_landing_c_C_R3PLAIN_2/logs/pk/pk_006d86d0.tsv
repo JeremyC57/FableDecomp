@@ -1,0 +1,12 @@
+# leaf ?GetOnHitSoundIntensity@CTCHeroExperience@@ABEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+EQ	EQ	006d6570	b,c	pickany	31	31	n	n	?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ
+EQ	EQ	006d7de0	c	pickany	43	43	n	n	?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@std@@QAE@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QBEABU?$pair@$$CBJVCDefString@@@1@XZ
+EQ	EQ	006da140	a,b,c	pickany	79	79	y	y	??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@JVCDefString@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??D?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@std@@QBEABU?$pair@$$CBJVCDefString@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?rbegin@?$map@JVCDefString@@@std@@QBE?AU?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??C?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@$$CBU?$pair@$$CBJVCDefString@@@2@@std@@QBEPBU?$pair@$$CBJVCDefString@@@1@XZ

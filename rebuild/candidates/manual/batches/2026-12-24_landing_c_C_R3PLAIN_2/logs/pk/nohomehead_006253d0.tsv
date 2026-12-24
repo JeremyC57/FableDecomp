@@ -1,0 +1,7 @@
+??0CQuestCardItem@@QAE@XZ
+??1CQuestCardItem@@QAE@XZ
+?begin@?$vector@VCQuestCardItem@@@std@@QAEPAVCQuestCardItem@@XZ
+?end@?$vector@VCQuestCardItem@@@std@@QAEPAVCQuestCardItem@@XZ
+?insert@?$vector@VCQuestCardItem@@@std@@QAEXPAVCQuestCardItem@@IABV3@@Z
+?resize@?$vector@VCQuestCardItem@@@std@@QAEXIABVCQuestCardItem@@@Z
+?size@?$vector@VCQuestCardItem@@@std@@QBEIXZ

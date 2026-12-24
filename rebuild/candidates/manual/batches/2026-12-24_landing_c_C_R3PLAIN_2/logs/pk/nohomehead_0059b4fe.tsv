@@ -1,0 +1,15 @@
+??0?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@@Z
+??0?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z
+??0?$allocator@PAVCComponent@NUISystem@@@std@@QAE@ABV01@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@IPAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAPAVCComponent@NUISystem@@PAPAV12@V?$allocator@PAPAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$allocator@PAPAVCComponent@NUISystem@@@std@@QAE@XZ
+??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+?begin@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AU?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@2@XZ
+?buffer_size@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@SAIXZ
+?deallocate@?$allocator@PAPAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@I@Z
+?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z
+?end@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AU?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@2@XZ
+?get_allocator@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AV?$allocator@PAVCComponent@NUISystem@@@2@XZ
+?size@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ

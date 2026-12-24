@@ -1,0 +1,3 @@
+# leaf ?_M_create_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?buffer_size@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEPAPAVCComponent@NUISystem@@IPBX@Z

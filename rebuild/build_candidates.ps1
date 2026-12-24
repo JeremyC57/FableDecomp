@@ -86717,7 +86717,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00592ccd'
-        Module = '_global'
+        Module = 'std::_List_base<std::pair<NUISystem::CComponent*, NUISystem::CComponent*>>'
         Source = '00/59/CGuiControlTreePane_SortTreeRecursively_00592ccd.cpp'
         TestSource = '00/59/CGuiControlTreePane_SortTreeRecursively_00592ccd_test.cpp'
         PassPattern = 'PASS_00592ccd'
@@ -125637,7 +125637,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655af3'
-        Module = '_global'
+        Module = 'std::list<NPlayerGui::CDrawDamage::SDamageValue>'
         Source = '00/65/global_stdlistinsertnodebefore_00655af3.cpp'
         TestSource = '00/65/global_stdlistinsertnodebefore_00655af3_test.cpp'
         PassPattern = 'LISTINSERT_00655af3_PASS'
@@ -125749,7 +125749,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065fd39'
-        Module = '_global'
+        Module = 'std::list<CCountedPointer<CVillageTaskHorn>>'
         Source = '00/65/global_ListNodeInsertBefore0065fd39_0065fd39.cpp'
         TestSource = '00/65/global_ListNodeInsertBefore0065fd39_0065fd39_test.cpp'
         PassPattern = 'LISTINSERT_0065fd39_PASS'
@@ -125973,7 +125973,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655eb4'
-        Module = '_global'
+        Module = 'std::list<NPlayerGui::CDrawDamage::SDamageValue>'
         Source = '00/65/global_ListPushFrontWrapper00655eb4_00655eb4.cpp'
         TestSource = '00/65/global_ListPushFrontWrapper00655eb4_00655eb4_test.cpp'
         PassPattern = 'LISTPUSH_00655eb4_PASS'
@@ -150364,7 +150364,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006400b0'
-        Module = 'CCountedPointer_006400a0'
+        Module = 'CCountedPointer<NDisplayView::CViewBase>'
         Source = '00/64/CCountedPointer006400a0_Reset_006400b0.cpp'
         TestSource = '00/64/CCountedPointer006400a0_Reset_006400b0_test.cpp'
         PassPattern = '006400b0_TEST PASS'
@@ -158631,7 +158631,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065f37a'
-        Module = '_global'
+        Module = 'std::list<CCountedPointer<CVillageTaskHorn>>'
         Source = '00/65/global_StdListCreateNodesz0x100065f37a_0065f37a.cpp'
         TestSource = '00/65/global_StdListCreateNodesz0x100065f37a_0065f37a_test.cpp'
         PassPattern = '0065f37a_TEST PASS'
@@ -173595,7 +173595,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065fecb'
-        Module = 'CRetailList_CValue_0065d533'
+        Module = 'std::_List_base<CCountedPointer<CVillageTaskPickCrops>>'
         Source = '00/65/CRetailListCValue0065d533_clear_0065fecb.cpp'
         TestSource = '00/65/CRetailListCValue0065d533_clear_0065fecb_test.cpp'
         PassPattern = '0065fecb_TEST PASS'
@@ -176045,7 +176045,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c1489'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/5c/unattributed_ForwardCForwarder005c1489_005c1489.cpp'
         TestSource = '00/5c/unattributed_ForwardCForwarder005c1489_005c1489_test.cpp'
         PassPattern = '005c1489_TEST PASS'
@@ -176115,7 +176115,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f911d'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/5f/unattributed_ForwardCForwarder005f911d_005f911d.cpp'
         TestSource = '00/5f/unattributed_ForwardCForwarder005f911d_005f911d_test.cpp'
         PassPattern = '005f911d_TEST PASS'
@@ -183963,7 +183963,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006400a0'
-        Module = '_unattributed'
+        Module = 'CCountedPointer<NDisplayView::CViewBase>'
         Source = '00/64/unattributed_FreeSelf006400a0_006400a0.cpp'
         TestSource = '00/64/unattributed_FreeSelf006400a0_006400a0_test.cpp'
         PassPattern = '006400a0_TEST PASS'
@@ -261855,7 +261855,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0059aaf9'
-        Module = 'std::_Deque_iterator<NUISystem::CComponent*>'
+        Module = 'std::_Deque_iterator_base<NUISystem::CComponent*>'
         Source = '00/59/stdDequeiteratorNUISystemCComponent_Mincrement_0059aaf9.cpp'
         TestSource = '00/59/stdDequeiteratorNUISystemCComponent_Mincrement_0059aaf9_test.cpp'
         PassPattern = '0059aaf9_TEST PASS'
@@ -262037,7 +262037,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00654e46'
-        Module = 'std::_Deque_base<C2DVector>'
+        Module = 'std::_Deque_base<std::pair<CCharString, long>>'
         Source = '00/65/stdDequebaseC2DVector_Mcreatenodes_00654e46.cpp'
         TestSource = '00/65/stdDequebaseC2DVector_Mcreatenodes_00654e46_test.cpp'
         PassPattern = '00654e46_TEST PASS'
@@ -274824,7 +274824,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00758fc0'
-        Module = 'SGI'
+        Module = 'std'
         Source = '00/75/SGI_InsertionSortKeyPayload1000758fc0_00758fc0.cpp'
         TestSource = '00/75/SGI_InsertionSortKeyPayload1000758fc0_00758fc0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -279573,7 +279573,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067cff0'
-        Module = 'std::list<CReactionMatch_*>'
+        Module = 'std::list<CReactionMatch*>'
         Source = '00/67/stdlistCReactionMatch_insert_0067cff0.cpp'
         TestSource = '00/67/stdlistCReactionMatch_insert_0067cff0_test.cpp'
         PassPattern = '0067cff0_TEST PASS'
@@ -282795,7 +282795,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00578f1a'
-        Module = 'std::list<SRecord0x1C>'
+        Module = 'std::list<CSliderAnimator>'
         Source = '00/57/stdlistSRecord0x1C_Mcreatenode_00578f1a.cpp'
         TestSource = '00/57/stdlistSRecord0x1C_Mcreatenode_00578f1a_test.cpp'
         PassPattern = '00578f1a_TEST PASS'
@@ -285715,7 +285715,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067e650'
-        Module = '_global'
+        Module = 'std'
         Source = '00/67/global_Pushheap_0067e650.cpp'
         TestSource = '00/67/global_Pushheap_0067e650_test.cpp'
         PassPattern = '0067e650_TEST PASS'
@@ -291083,7 +291083,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0059ac9f'
-        Module = 'std::_Deque_base<CComponent*>'
+        Module = 'std::_Deque_base<NUISystem::CComponent*>'
         Source = '00/59/stdDequebaseCComponent_Minitializemap_0059ac9f.cpp'
         TestSource = '00/59/stdDequebaseCComponent_Minitializemap_0059ac9f_test.cpp'
         PassPattern = '0059ac9f_TEST PASS'
@@ -292443,7 +292443,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655516'
-        Module = 'std::_Deque_base<C2DVector>'
+        Module = 'std::_Deque_base<std::pair<CCharString, long>>'
         Source = '00/65/stdDequebaseC2DVector_Minitializemap_00655516.cpp'
         TestSource = '00/65/stdDequebaseC2DVector_Minitializemap_00655516_test.cpp'
         PassPattern = '00655516_TEST PASS'
@@ -293851,14 +293851,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006d75c0'
-        Module = '_global'
+        Module = '`anonymous namespace''
         Source = '00/6d/global_GetSoundCriteriaStringFromMap_006d75c0.cpp'
         TestSource = '00/6d/global_GetSoundCriteriaStringFromMap_006d75c0_test.cpp'
         PassPattern = '006d75c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006d7640'
-        Module = '_global'
+        Module = '`anonymous namespace''
         Source = '00/6d/global_PlayCombatMultiplierSound_006d7640.cpp'
         TestSource = '00/6d/global_PlayCombatMultiplierSound_006d7640_test.cpp'
         PassPattern = '006d7640_TEST PASS'

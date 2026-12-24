@@ -1,0 +1,5 @@
+??0iterator@CObjectList@@QAE@PAUnode@1@@Z
+??CCCountedPointer_CObject@@QBEPAUCLevelLoaderObject@@XZ
+?begin@CObjectList@@QAE?AUiterator@1@XZ
+?empty@CObjectList@@QBE_NXZ
+?front@CObjectList@@QAEAAUCCountedPointer_CObject@@XZ

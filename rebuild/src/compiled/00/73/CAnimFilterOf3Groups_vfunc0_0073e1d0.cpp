@@ -1,16 +1,19 @@
+// public: virtual long __thiscall CAnimFilterOf3Groups::Accepts(class CAnimationEntry const *)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073E1D0.
 // CAnimFilterOf3Groups::Accepts(const CAnimationEntry*) -- accept an animation in any of three named groups.
 // Retail: 0x0073E1D0, 278 bytes; vtable 0x01267480 slot 0.
-// Leaf: Accepts
+// Leaf: ?Accepts@CAnimFilterOf3Groups@@UAEJPBVCAnimationEntry@@@Z
 // No shared CAnimFilterOf3Groups, CAnimationEntry, CCharString or CDefString header exists.
 // Filter layout agrees with landed Clone 0x0073E2F0: strings +4/+8/+c, CRCs +10/+14/+18.
 // Entry group ID +8 agrees with sibling filter 0x0073E940; string data text pointer +0.
 // Callee: CDefStringTable::GetStringAsCharArray 0x009D49F0; table 0x013CA828.
 #include <string.h>
-extern const char g_EmptyString[]; // 0x0129AAF4
 class CCharStringData { public: const char* Text; };
 class CCharString { public:
+    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
+    protected: static const char NullChar; public:
     CCharStringData* PStringData;
-    const char* c_str() const { if (!PStringData) return g_EmptyString; return PStringData->Text; }
+    const char* c_str() const { if (!PStringData) return &NullChar; return PStringData->Text; }
 };
 class CDefString { public: long TablePos; };
 class CAnimationEntry { public: long BankIndex; CDefString AnimName; CDefString GroupName; void* Components; };

@@ -6,6 +6,8 @@
 //   TU calls the home row 0x0065E29D (as retail does) and no longer emits its own pick-any copy of it (65 bytes: this frame-pointer
 //   TU's `optimize("y", off)` gave the copy a push ebp / mov ebp,esp frame; retail's home is the 62-byte FPO body). The leaf is unchanged.
 // Flags: /d2inlS10
+// Copies: _M_create_node and insert of list<CCountedPointer<CVillageTaskHorn> > are declared `extern template`: they are the rows 0x0065F37A and
+//   0x0065FD39. A copy written here has a frame pointer, because this file is compiled with `optimize("y", off)`; the homes have none.
 #define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
 #define FABLE_RETAIL_HORN_TASKS
 #define FABLE_RETAIL_BASE_OBJECT
@@ -33,6 +35,8 @@
 #include "engine/CWorld.h"
 #include "engine/CIsHornTaskWithThisHorn.h"
 #include "stlport/fable_algorithm.h"
+extern template std::_List_node<CCountedPointer<CVillageTaskHorn> >* std::list<CCountedPointer<CVillageTaskHorn> >::_M_create_node(const CCountedPointer<CVillageTaskHorn>&);   // 0x0065F37A
+extern template std::list<CCountedPointer<CVillageTaskHorn> >::iterator std::list<CCountedPointer<CVillageTaskHorn> >::insert(std::list<CCountedPointer<CVillageTaskHorn> >::iterator, const CCountedPointer<CVillageTaskHorn>&);   // 0x0065FD39
 #pragma optimize("y",off)
 #pragma optimize("s",on)
 void CTCVillage::UpdateHornTasks()

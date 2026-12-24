@@ -19,7 +19,7 @@
 #pragma optimize("s", on)
 namespace std { struct __false_type { __false_type() {} }; }
 using std::__false_type;
-struct random_access_iterator_tag { random_access_iterator_tag() {} };
+namespace std { struct random_access_iterator_tag { random_access_iterator_tag() {} }; }
 inline void* operator new(unsigned int, void* where) { return where; }
 namespace NInventory { class CPerItemData; }
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF; ~CCountedPointer is expanded
@@ -57,11 +57,14 @@ CItem* __fastcall __uninitialized_fill_n<CItem*, unsigned int, CItem>(CItem* fir
     return first;
 }
 }
-CItem* __fastcall __copy_backward(CItem* first, CItem* last, CItem* result, const random_access_iterator_tag&, int*)   // 0x005C135E
+namespace std {
+template <class _RandomIter, class _BidiIter, class _Distance>
+_BidiIter __fastcall __copy_backward(_RandomIter first, _RandomIter last, _BidiIter result, const random_access_iterator_tag&, _Distance*)
 {
-    for (int n = int(last - first); n > 0; --n)
+    for (_Distance n = last - first; n > 0; --n)
         *--result = *--last;
     return result;
+}
 }
 void __fastcall fill(CItem* first, CItem* last, const CItem& x)   // 0x005C1121
 {
@@ -71,7 +74,7 @@ void __fastcall fill(CItem* first, CItem* last, const CItem& x)   // 0x005C1121
 #pragma auto_inline(on)
 inline CItem* __copy_backward_ptrs(CItem* first, CItem* last, CItem* result, const __false_type&)
 {
-    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+    return std::__copy_backward(first, last, result, std::random_access_iterator_tag(), (int*)0);
 }
 namespace std {
 template <class T> class allocator;

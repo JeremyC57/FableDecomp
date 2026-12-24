@@ -1,5 +1,6 @@
 // PlayCombatMultiplierSound(CThing& thing, const map<long, CDefString>& sounds, long multiplier) -- (anonymous namespace) play the sound the combo-multiplier map gives for this multiplier on the thing's sound player, if it has one
-// Leaf: ?PlayCombatMultiplierSound@
+// Leaf: ?PlayCombatMultiplierSound@?A0x20a9f019@@YIXAAVCThing@@ABV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@J@Z
+// Shared header (2026-12-24): the map, its tree and its iterator come from stlport/fable_map.h; that gives the function the name of both PDBs, with the map's full type.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7640, length 118 bytes (+ int3 padding), `__fastcall` (thing in ecx,
 // sounds in edx, multiplier on the stack = `ret 4`). Ego_r.pdb `?PlayCombatMultiplierSound@?A0x95990025@@YIXAAVCThing@@
@@ -28,86 +29,25 @@ class CDefString;
 
 class CDefStringTable {
 public:
-    CCharString GetString(CDefString name);                 // 0x009D49B0
+    CCharString GetString(long name) const;                // 0x009D49B0
 };
 extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                    // 0x013CA828
 
 class CDefString {
 public:
     long Index;
-    CCharString GetString() const { return GDefStringTable.GetString(*this); }
+    CCharString GetString() const { return GDefStringTable.GetString((*this).Index); }
 };
 
-namespace std {
-
-struct _Rb_tree_node_base {
-    unsigned char       _M_color;                           // +0x00
-    _Rb_tree_node_base* _M_parent;                          // +0x04
-    _Rb_tree_node_base* _M_left;                            // +0x08
-    _Rb_tree_node_base* _M_right;                           // +0x0C
-};
-
-template <class K, class V> struct _Rb_tree_node : public _Rb_tree_node_base {
-    K first;                                                // +0x10
-    V second;                                               // +0x14
-};
-
-template <class K, class V> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
-    _Rb_tree_iterator& operator--();                        // 0x006DA140
-    bool operator==(const _Rb_tree_iterator& x) const { return _M_node == x._M_node; }
-    _Rb_tree_node<K, V>* operator->() const { return (_Rb_tree_node<K, V>*)_M_node; }
-};
-
-#pragma auto_inline(off)
-template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::operator--()
-{
-    _Rb_tree_node_base* x = _M_node;
-    if (x->_M_color == 0 && x->_M_parent->_M_parent == x)
-        x = x->_M_right;
-    else if (x->_M_left != 0) {
-        _Rb_tree_node_base* y = x->_M_left;
-        while (y->_M_right != 0)
-            y = y->_M_right;
-        x = y;
-    }
-    else {
-        _Rb_tree_node_base* y = x->_M_parent;
-        while (x == y->_M_left) {
-            x = y;
-            y = y->_M_parent;
-        }
-        x = y;
-    }
-    _M_node = x;
-    return *this;
-}
-#pragma auto_inline(on)
-
-template <class K, class V> class map {
-public:
-    typedef _Rb_tree_iterator<K, V> const_iterator;
-    _Rb_tree_node_base* _M_header;                          // +0x00
-    unsigned long       _M_node_count;                      // +0x04
-    unsigned char       _M_key_compare[4];                  // +0x08
-    const_iterator end() const { return const_iterator(_M_header); }
-    bool empty() const { return _M_node_count == 0; }
-    _Rb_tree_node_base* _M_lower_bound(const K& k) const
-    {
-        _Rb_tree_node_base* y = _M_header;
-        _Rb_tree_node_base* x = _M_header->_M_parent;
-        while (x != 0)
-            if (!(((_Rb_tree_node<K, V>*)x)->first < k))
-                y = x, x = x->_M_left;
-            else
-                x = x->_M_right;
-        return y;
-    }
-    const_iterator lower_bound(const K& k) const { return const_iterator(_M_lower_bound(k)); }
-};
-
-}
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_EMPTY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#define FABLE_RETAIL_EXPERIENCE_ORB_CREATE_PASS29         // the const lower_bound of _map.h
+#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE              // retail calls the iterator's operator--, 0x006DA140
+#include "stlport/fable_map.h"
 
 namespace {
 

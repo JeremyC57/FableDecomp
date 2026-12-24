@@ -1,14 +1,10 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// vector<EWeaponClass>::_Umove @ 0x005c1140
-// push ebp; mov ebp,esp; lea eax,[ebp+0xb]; push eax; push [ebp+8];
-// call construct; pop ebp; ret 4   (stdcall, one pointer arg + stack local)
-struct FableUmoveElem_005c1140;
-void FABLE_STDCALL FableUmove_construct_005c1140(FableUmoveElem_005c1140* p, char* local);
-
-extern "C" void FABLE_STDCALL FableUmove_005c1140(FableUmoveElem_005c1140* p)
-{
-    char local;
-    FableUmove_construct_005c1140(p, &local);
-}
+// class NInventory::CItem * __fastcall std::uninitialized_fill_n<class NInventory::CItem *, unsigned int, class NInventory::CItem>(class NInventory::CItem *, unsigned int, class NInventory::CItem const &)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1140.
+// Leaf: ??$uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@@Z
+#pragma optimize("s", on)
+#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTFLAG
+#include "engine/CItem.h"
+#define FABLE_RETAIL_CHUNK_READER_PASS29
+#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+template NInventory::CItem* __fastcall std::uninitialized_fill_n(NInventory::CItem*, unsigned int, const NInventory::CItem&);

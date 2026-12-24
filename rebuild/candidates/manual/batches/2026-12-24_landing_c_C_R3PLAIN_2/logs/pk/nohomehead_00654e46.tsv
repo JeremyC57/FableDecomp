@@ -1,0 +1,3 @@
+?__deque_buf_size@std@@YAII@Z
+?allocate@?$__malloc_node_allocator@VC2DVector@@@std@@QAEPAVC2DVector@@I@Z
+?buffer_size@?$_Deque_base@VC2DVector@@@std@@SAIXZ
