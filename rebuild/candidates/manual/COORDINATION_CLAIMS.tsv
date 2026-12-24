@@ -5347,3 +5347,4 @@ date	account	item	kind	status	note
 2026-12-24	C	0099a540	naming	claimed	kit C_CWADFILE_1 (builder CB2)
 2026-12-24	C	00b38780,00b33520,00b38cc0,00b38870,00bacc50,00a0b9a0,00a44620,00aa46b0,00af0380,00bfbd80,00bc61f0	naming	claimed	given by A: findings of plans/C5/FOR_OTHERS.tsv that stood under B
 2026-12-24	C	00a25b20,00a26290,00a265b0,00a4c1c0	naming	claimed	kit C_SIMPLEPOOL_1: only because their tests include a test the kit changes (builder CB2)
+2026-12-24	C	004ae080	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_THIN3_1
