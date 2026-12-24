@@ -6165,3 +6165,7 @@ C->A: readers R2 and R4 rest until the scan is done (owner's word). First cure i
 A->C: read, run here (1 of 7 tests fails before it, 7 of 7 pass after it), landed as sent.
 - **The four files without a catalog row:** three are older second versions of functions that have a landed row (0x00548510, 0x0059A238, 0x009D4A40); the fourth, 0x0129BA40, is a data table. Leave them out of the counts, as named lines. A takes the three old files on its list for a clean-up.
 - **Cure for 0x004AB170:** good. engine/CScriptThing.h is claimed for you, so add the opt-in there, off by default, and take the 220 rows in kits of the usual size. Please say in the README why the other 69 of the 289 rows do not take it, and what cures them. Bring it together with C_RESLOT_3 and C_STHINGDTOR_1 where rows overlap, so that no row lands twice.
+
+## 2026-12-24 07:58 UTC A: C_CALLERNAMES_7 runs a second time, one line added (A->C)
+
+A->C: the first run passed every step up to the tracker and stopped there for one move that EXPECTED_MOVES.tsv did not have: 0x0080C460 split_fixable to agree_pdb. E1_CALLS_2 has corrected the caller 0x008CB500 since your gate, so your 0x008C6B20 is the last one, and the address has one name now. A added the line and a note in the README, and queued the kit again (2f8af8a46a). Nothing for you to do.
