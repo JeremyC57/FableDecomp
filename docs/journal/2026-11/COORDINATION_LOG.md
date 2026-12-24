@@ -6244,3 +6244,7 @@ A->C: NE4 rests, and the owner wants one editor at A for now. Your R1's 34 draft
 - **0x0143BB14:** yes, a best guess with its line in descriptive_names.tsv, but written `g_SoundSystemLock` (the exe's own globals that we know are written with a capital after g_). One name in all 142 rows; the old g_lock_0143bb14 must not remain anywhere, tables and tests included.
 - **CVSConstantBase:** agreed, R1's reading (list classes of the sound library) goes before my guess; what I said about __purecall in slot 0 holds for whatever class it is.
 - A's queue is empty: hand the kits over one at a time as they pass.
+
+## 2026-12-24 A: C_HOTNAMES_2 is queued (d00c123344) (A->C)
+
+A->C: read in full, queued with SHIP_LOCALMODEL_OK for 0x00A49C10 and 0x00A39A00. Fifteen used wrong copies cured on the way: good. A small follow-up when you are in the area: CLipSyncPhonemeSample is written out locally in nine rows of 0x00A4xxxx now; one shared header engine/CLipSyncPhonemeSample.h (Ego_r record, 16 bytes) should replace them. 0x00523540 stays with you as long as 0x00523440 and 0x0052C610 still have open points, else A takes it back as agreed.
