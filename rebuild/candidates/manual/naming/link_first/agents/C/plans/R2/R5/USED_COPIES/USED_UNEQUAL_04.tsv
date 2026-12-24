@@ -1,0 +1,341 @@
+home	copy_row	function	behaviour	result	places	references_in_object
+00cdf160	00e73410	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e73930	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e740c0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e74d70	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e7bb30	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e7c010	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e7c8e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e7dfe0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e7e020	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e7e060	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e801a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e82950	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e84b80	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e86e60	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e87030	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e8b020	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e8bef0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e8dfa0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e8ef80	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e90be0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e93120	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e95e80	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e998f0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e9a5c0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00e9e420	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ea0090	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ea0b10	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ea36b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ea59e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ea8f40	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eaafe0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eabb30	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eac5b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eacf00	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ead800	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eadbb0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eaef30	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eb2140	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eb3f40	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eb55d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eb7b00	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eb8900	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eb9980	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ebcf70	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ebe620	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ebfd10	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec0ba0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec1ef0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec42f0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec46b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec5010	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec5de0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec68a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec8300	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ec9d30	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ecb0e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ecbdf0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eccad0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ecd530	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ecd9e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ece7f0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ecf7f0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ed17d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ed54d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ed5f50	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ed7320	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ed8680	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ed94d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ed9790	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00edc980	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00edcb80	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00edf3a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00edfa00	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee06b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee0a20	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee0c50	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee1500	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee1e40	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee2490	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee3140	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee36a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee3b20	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee3ee0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee3fc0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee76f0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ee7a20	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eed6b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eed8b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00eedc20	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef12f0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef1690	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef1e10	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef2150	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef2290	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef25e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef29e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef2ba0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef3000	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef3200	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef34a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef3840	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef3aa0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef4320	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef45b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef54a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5670	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5840	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5b50	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5bc0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5c00	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5c40	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5cb0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef5ff0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef6d50	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef6d90	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef6de0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef6ea0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef6f00	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef6f40	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef6fa0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7020	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7060	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef70b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7100	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef71e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7600	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7800	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7b10	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7b50	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7b90	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef7be0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef80a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef87d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00ef8d30	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00efeb60	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00f000e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00f00c90	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00f04cc0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00f051d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00f063b0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00f0a960	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00cdf160	00f0d630	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	shape only, call targets differ	0040ec50,00412b00,00413230	1
+00ce1100	00ce10b0	?DeleteData@?$CCountedPointer@VCActiveEntityScriptBase@@@@SIXPAX@Z	differs	form in retail elsewhere, call targets fit	00404a70?,004c73b0?,004c73c0?,0050cdd0?	1
+00ce1c70	00ce1af0	?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ	differs	not in retail		1
+00ce1c70	00ce6be0	?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ	differs	not in retail		1
+00cef9a0	00ce6cb0	??_GCGameflowScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00cef9a0	00cef950	??_GCGameflowScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00d0eba0	00d0edb0	?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ	differs	not in retail		1
+00d13110	00d17a80	??_G?$CSpawnedFunc@VCQ_BountyHuntScript@NScript@@@@UAEPAXI@Z	same	not in retail		1
+00d16780	00d172e0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00d2d530	00d2d6d0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00d346f0	00d3ad60	?SuspendableProcess@?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@UAEXXZ	class table	not in retail		1
+00d34ec0	00d35020	??$_Construct@VCFireHeartPatternDef@@V1@@std@@YIXPAVCFireHeartPatternDef@@ABV1@@Z	-	form in retail elsewhere, call targets fit	0040dd00?,0042a90c?,0042b60e?,0042b619?	2
+00d34f60	00f33ef0	??_GCFireHeartPatternDef@@UAEPAXI@Z	same	not in retail		1
+00d34f60	00f34160	??_GCFireHeartPatternDef@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0041c9c0?,0042d9a0?,0042dab0?,0044f620?	1
+00d34f60	00f342b0	??_GCFireHeartPatternDef@@UAEPAXI@Z	same	not in retail		1
+00d84470	00d83e60	??_GCHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00d84470	00d83f00	??_GCHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00d87ab0	00d84b50	??_GCQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00da77f0	00da6d50	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ	differs	not in retail		1
+00da77f0	00da7830	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ	differs	not in retail		1
+00da77f0	00da8480	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00da77f0	00da9c70	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00dc2540	00dbf190	??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00dc2540	00dc24e0	??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00dc3df0	00dc3ea0	??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	-	not in retail		1
+00debcb0	00de0320	??1CQ_RansomVictimScript@NScript@@UAE@XZ	same	not in retail		1
+00dfa080	00df5c90	??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00e01670	00e016f0	??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	-	not in retail		1
+00e05130	00e052d0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e05130	00e07640	?SuspendableProcess@?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e0de50	00e0e700	?SuspendableProcess@?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e0e7b0	00e0afe0	??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00e1cac0	00e1c580	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@UAEXXZ	class table	not in retail		1
+00e1f5e0	00e1f780	?SuspendableProcess@?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e241b0	00ce0600	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00d04ae0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00d0b3e0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00d11930	??1CIsThingAlive@NScript@@UAE@XZ	same	not in retail		1
+00e241b0	00d1f610	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00d706e0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00d82640	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00d8bcd0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00d973d0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00da5490	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00dcdc50	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00dce230	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00dd4ad0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00dd6a60	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00de2610	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00de4cb0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00de6c20	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00de9690	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00dea3f0	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e241b0	00e17840	??1CIsThingAlive@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00e245a0	00e24760	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	same	not in retail		1
+00e245a0	00e247a0	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	same	not in retail		1
+00e245a0	00ef5b80	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00e245a0	00ef5c40	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	same	not in retail		1
+00e245a0	00ef6ea0	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00e247a0	00ef87d0	?IsTrue@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	class table	not in retail		1
+00e2ab30	00e299f0	??_GCQS_ScytheInfoScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00e2e8c0	00e2c100	?SuspendableProcess@?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e2e8c0	00e2ea60	?SuspendableProcess@?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e32310	00e2ab60	??1CV_AmbushScamScript@NScript@@UAE@XZ	same	not in retail		1
+00e32310	00e322f0	??1CV_AmbushScamScript@NScript@@UAE@XZ	same	not in retail		1
+00e36970	00e374c0	?SuspendableProcess@?$CSpawnedFunc1@VCV_ArcheryCompetitionScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e37680	00e32350	??1CV_ArcheryCompetitionScript@NScript@@UAE@XZ	-	not in retail		1
+00e377c0	00e39540	?SuspendableProcess@?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@UAEXXZ	class table	not in retail		1
+00e4a9d0	00e4a890	??_GCBanditLeader@CV_BanditTollScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00e54060	00e54200	?SuspendableProcess@?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e62780	00e5d140	??1CV_BodyGuardScript@NScript@@UAE@XZ	same	not in retail		1
+00e68e90	00e62830	??_GCV_ChickenKickingScript@NScript@@UAEPAXI@Z	same	not in retail		1
+00e6b200	00e6b3a0	?SuspendableProcess@?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e75760	00e76920	?SuspendableProcess@?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@UAEXXZ	class table	not in retail		1
+00e7c670	00e7bd60	?SuspendableProcess@?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@UAEXXZ	differs	not in retail		1
+00e7c670	00e7c830	?SuspendableProcess@?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e7dde0	00e7e020	?Clone@CIsVariableFalse@NScript@@UBEPAVCPredicateBase@2@XZ	-	form in retail elsewhere, call targets fit	004ab210?	1
+00e7e060	00e7e020	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@UBEPAVCPredicateBase@2@XZ	same	not in retail		1
+00e7e1e0	00e7f030	?SuspendableProcess@?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@UAEXXZ	class table	not in retail		1
+00e8d0a0	00e8cb40	?SuspendableProcess@?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@UAEXXZ	differs	not in retail		1
+00e8d0a0	00e8d240	?SuspendableProcess@?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00e93050	00e92f70	??_GCM_HiddenBooty@CV_HiddenBootyScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00e9def0	00e9e0b0	?SuspendableProcess@?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00ea86c0	00ea76e0	??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	00df5c60?	1
+00eb6310	00eb3c60	??_GCMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00eb6310	00eb3d00	??_GCMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	differs	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00ed7580	00ed5f50	?SuspendableProcess@?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00ed7580	00ed75c0	?SuspendableProcess@?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00edad10	00ed76e0	??1CV_TalentlessBardScript@NScript@@UAE@XZ	differs	not in retail		1
+00edce60	00edd000	?SuspendableProcess@?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@UAEXXZ	same	not in retail		1
+00ee6c30	00ee41f0	??_GCV_TourGuideScript@NScript@@UAEPAXI@Z	differs	not in retail		1
+00eeea60	00eeea90	?SuspendableProcess@?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@UAEXXZ	class table	not in retail		1
+00eeea60	00eeed20	?SuspendableProcess@?$CSpawnedFunc0@UCTestTheInventoryScript@@@@UAEXXZ	class table	not in retail		1
+00ef5b50	00ef5bc0	??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAE@XZ	same	not in retail		1
+00ef5b50	00ef5c40	??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAE@XZ	same	not in retail		1
+00ef5b80	00ef5bc0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail		1
+00ef5b80	00ef5c40	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail		1
+00ef5b80	00ef5ff0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef6d50	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail		1
+00ef5b80	00ef6d90	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef6de0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef6e40	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef6ea0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00ef5b80	00ef6ec0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef71e0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef7600	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef7be0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef80a0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef87d0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5b80	00ef8d30	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef5c40	00ef6d50	?Clone@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ	same	shape only, call targets differ	00742770,00742790	1
+00ef5c40	00ef6d90	?Clone@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ	same	shape only, call targets differ	00742770,00742790	1
+00ef5c40	00ef6de0	?Clone@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ	same	shape only, call targets differ	00742770,00742790	1
+00ef5c40	00ef87d0	?IsTrue@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBE_NXZ	class table	not in retail		1
+00ef6d50	00ef6f00	??1?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	same	not in retail		1
+00ef6d50	00ef70b0	??1?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	same	not in retail		1
+00ef6d90	00ef6fa0	??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	same	not in retail		1
+00ef6d90	00ef7100	??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	same	not in retail		1
+00ef6de0	00ef7020	??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	same	not in retail		1
+00ef6de0	00ef7160	??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	same	not in retail		1
+00ef6e40	00ef6ea0	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00ef6e40	00ef6f00	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6e40	00ef70b0	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6e40	00ef7100	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6e40	00ef7160	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6ea0	00ef6fa0	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6ea0	00ef7100	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6ea0	00ef7160	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6ec0	00ef7020	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail		1
+00ef6ec0	00ef7160	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef6fa0	00ef6ea0	??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z	same	not in retail		1
+00ef6fe0	00ef6ec0	??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z	same	not in retail		2
+00ef7100	00ef6de0	?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ	same	not in retail		1
+00ef7ab0	00d3e2e0	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7ab0	00d62480	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7ab0	00d9f270	??1CIsThingConscious@NScript@@UAE@XZ	same	not in retail		1
+00ef7ab0	00daf080	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7ab0	00db5330	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7ab0	00db97a0	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7ab0	00dbb310	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7ab0	00dc4d70	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7ab0	00dc5f80	??1CIsThingConscious@NScript@@UAE@XZ	same	shape only, call targets differ	00413470,00c2a2d0	1
+00ef7b10	00ef7b50	??_G?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef7b10	00ef7b90	??_G?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef8700	00ef8740	??_G?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@UAEPAXI@Z	same	not in retail		1
+00ef8700	00ef8780	??_G?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@UAEPAXI@Z	same	not in retail		1
+00f25b00	00f261a0	??$_Construct@VCArenaRoundDef@@V1@@std@@YIXPAVCArenaRoundDef@@ABV1@@Z	same	form in retail elsewhere, call targets fit	0040dd00?,0042a90c?,0042b60e?,0042b619?	2
+00f25b40	00f25b00	??_GCArenaRoundDef@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00f25b40	00f34f80	??_GCArenaRoundDef@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00f25f60	00f25f50	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z	-	not in retail		1
+00f26db0	00f27440	??$_Construct@VCHeroSoulsRoundDef@@V1@@std@@YIXPAVCHeroSoulsRoundDef@@ABV1@@Z	same	form in retail elsewhere, call targets fit	0040dd00?,0042a90c?,0042b60e?,0042b619?	2
+00f26df0	00f26db0	??_GCHeroSoulsRoundDef@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00f26df0	00f35780	??_GCHeroSoulsRoundDef@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00f26f40	00f26f00	??_GCHeroSoulsWaveDef@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00f26f40	00f28ba0	??_GCHeroSoulsWaveDef@@UAEPAXI@Z	same	form in retail elsewhere, call targets fit	0040ec50?,00412b00?,00413230?,004133a0?	1
+00f28550	00f27ea0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ@Z	same	form in retail elsewhere, call targets fit	0049c6f0?,005c2ded?,005c2df5?,006869d0?	1
+00f28d90	00f28610	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ@Z	same	form in retail elsewhere, call targets fit	0049c6f0?,005c2ded?,005c2df5?,006869d0?	1
+00f337a0	00f334e0	?erase@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEPAVCConversation@@PAV3@0@Z	same	not in retail		1
+00f33b90	00f2d6e0	??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z	same	form in retail elsewhere, call targets fit	00f274d0?	1
+00f33e50	00f2d6e0	?erase@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEPAVCFireHeartPatternDef@@PAV3@0@Z	not decided	form in retail elsewhere, call targets fit	00f27780?	1
+00f33e50	00f33d90	?erase@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEPAVCFireHeartPatternDef@@PAV3@0@Z	same	not in retail		1
+00f342b0	00f2d6e0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z	class table	form in retail elsewhere, call targets fit	00f27b60?	1
+00f342b0	00f33b90	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z	class table	form in retail elsewhere, call targets fit	0049c6f0?,005c2ded?,005c2df5?,006869d0?	1
+00f34330	00f2d6e0	??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z	not decided	not in retail		1
+00f349b0	00f2d6e0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z	same	not in retail		1
+00f349f0	00f2d6e0	??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z	same	form in retail elsewhere, call targets fit	00f26250?	1
+00f34cc0	00f2d6e0	?erase@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEPAVCArenaRoundDef@@PAV3@0@Z	not decided	form in retail elsewhere, call targets fit	00f26500?	1
+00f35170	00f2d6e0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z	same	form in retail elsewhere, call targets fit	00f268c0?	1
+00f35170	00f349f0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z	same	form in retail elsewhere, call targets fit	0049c6f0?,005c2ded?,005c2df5?,006869d0?	1
+00f351f0	00f2d6e0	??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z	same	form in retail elsewhere, call targets fit	00f26250?	1
+00f354c0	00f2d6e0	?erase@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEPAVCHeroSoulsRoundDef@@PAV3@0@Z	not decided	form in retail elsewhere, call targets fit	00f26500?	1
+00f35970	00f2d6e0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ@Z	same	form in retail elsewhere, call targets fit	00f268c0?	1
+00f35970	00f351f0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ@Z	same	form in retail elsewhere, call targets fit	0049c6f0?,005c2ded?,005c2df5?,006869d0?	1
+00f37ad0	00f381f0	??$__uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z	-	shape only, call targets differ	007816f0	2
+00f37cc0	00f381f0	??$__uninitialized_copy@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z	differs	shape only, call targets differ	007816c0	2
+00f37d30	00f381f0	??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z	-	not in retail		1
+00f38770	00f37660	?_M_insert_overflow@?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@IAEXPAUCResourcePage@CGPUScratchBufferTextureManager@@ABU34@ABU__false_type@2@I_N@Z	not decided	not in retail		1
+00f38770	00f386d0	?_M_insert_overflow@?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@IAEXPAUCResourcePage@CGPUScratchBufferTextureManager@@ABU34@ABU__false_type@2@I_N@Z	not decided	not in retail		2
+00f388d0	00f37520	??_GCGPUScratchBufferTextureManager@@UAEPAXI@Z	class table	form in retail elsewhere, call targets fit	004192b0?,0069eed0?,006a0730?,006b2ad0?	1
+00f39d10	00f38990	??_GCSurfaceCompositor@@UAEPAXI@Z	class table	not in retail		1
+00f3b760	00f3f960	??$__uninitialized_copy@PAV?$CArray@G@@PAV1@@std@@YIPAV?$CArray@G@@PAV1@00ABU__false_type@0@@Z	not decided	shape only, call targets differ	00518f30,00675820,006b6e10	2
+00f3b7d0	00f3f960	??$__uninitialized_fill_n@PAV?$CArray@G@@IV1@@std@@YIPAV?$CArray@G@@PAV1@IABV1@ABU__false_type@0@@Z	same	shape only, call targets differ	00517260,006b6e40,00709060	1
+00f3b8a0	00f3faf0	??$__copy@PAV?$CArray@G@@PAV1@H@std@@YIPAV?$CArray@G@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	not decided	form in retail elsewhere, call targets fit	0062fc20,00672eb0,00672f40,0074ca20	2
+00f3e120	00f3e6b0	?_M_insert_overflow@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXPAV?$CArray@G@@ABV3@ABU__false_type@2@I_N@Z	not decided	shape only, call targets differ	007dc9a0,00a75010,00afe6f0	1
+00f3f960	00f3b970	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3ba70	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3cf50	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3d200	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3d830	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3d980	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3e120	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	differs	not in retail		3
+00f3f960	00f3e6b0	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	same	shape only, call targets differ	00a750e0,00afe7c0,00f3f960	2
+00f3f960	00f3ea50	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3f3a0	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3f5a0	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3f820	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3f960	00f3f890	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	-	not in retail		3
+00f3faf0	00f3fb60	?resize@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXIABV?$CArray@G@@@Z	differs	not in retail		1

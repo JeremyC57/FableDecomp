@@ -1,0 +1,5 @@
+address_or_file	cause
+00/54/CMovie_SetMovie_00548510.cpp	no catalog row: older second version of landed row 0x00548510; not scanned, not in the counts
+00/59/CFrontEndManager_Action_0059a238_match.cpp	no catalog row: older second version of landed row 0x0059A238; not scanned, not in the counts
+00/9d/CDefStringTable_SetTablePath_009d4a40.cpp	no catalog row: older second version of landed row 0x009D4A40; not scanned, not in the counts
+01/29/CPixelFormat_Table_0129ba40.cpp	no catalog row: a data table; not scanned, not in the counts

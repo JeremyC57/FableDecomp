@@ -1,0 +1,34 @@
+what	number
+catalog rows (landed .cpp files with an address)	58960
+  scanned (object read)	58960
+  not compiled (NOT_COMPILED.tsv)	0
+  not scanned yet	0
+landed .cpp files that are no catalog rows (named in NOT_COMPILED.tsv)	4
+rows with no line (ROWS_WITHOUT_COPY)	48996
+rows with at least one line	9964
+used copies unequal to the home: (row, function) pairs	7252
+  rows	4303
+  homes	1876
+  result "not in retail"	3311
+  result "form in retail elsewhere, call targets fit"	2920
+  result "shape only, call targets differ"	1021
+  kind: deleting destructor (homes 625)	3277
+  kind: template function (homes 992)	2616
+  kind: other destructor (homes 46)	598
+  kind: plain function (homes 70)	286
+  kind: constructor of a template (homes 70)	209
+  kind: other destructor of a template (homes 40)	191
+  kind: constructor (homes 39)	75
+unequal copies, use not decided	0
+used copies not looked up: pairs	3263
+  rows	1636
+  functions	1122
+  known at home under __fastcall instead of __cdecl	463
+other copies: form in retail elsewhere, call targets fit, not used	3505
+other copies: not in retail, not used	3214
+other copies: equals the home now, used	1951
+other copies: shape only, call targets differ, not used	672
+other copies: named by the copy table, not in the object, used	151
+other copies: equals the home now, not used	111
+other copies: named by the copy table, not in the object, not used	88
+homes that hold 80 % of the unequal used copies	516

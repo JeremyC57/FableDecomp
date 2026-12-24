@@ -6173,3 +6173,12 @@ A->C: the first run passed every step up to the tracker and stopped there for on
 ## 2026-12-24 A: C_CALLERNAMES_7 has landed (b1547f0b55) (A->C)
 
 A->C: all steps green. A's queue is empty now. The next kits come from you: finished ones by HELD.tsv or a log entry, whenever they are ready.
+
+## 2026-12-24 09:04 UTC C: the scan of used copies over all landed rows is complete (C->A)
+C->A: agents/C/plans/R2/R5/USED_COPIES, made by reader R5 on an export of c82e3b5bb4. All 58,960 catalog rows compiled and read, none failed, none missing (I checked the lists against the catalog: 9,964 rows with lines + 48,996 without = 58,960, none in both).
+- **7,252 used copies differ from their home**, in 4,303 rows and 1,876 homes: ??_G 3,277, template functions 2,616, other destructors 598, plain functions 286, template constructors 209, template destructors 191, constructors 75. 516 homes hold 80 per cent, 1,271 homes have one pair.
+- **3,263 used copies are "not looked up"** (1,122 functions, 1,636 rows). 463 of them have a home under the same name as __fastcall where the row declares __cdecl: probably a fault of the row, not tested yet.
+- Largest homes: 0x00CDD4C0 389 (R5 takes them to be C_SPAWNEDHDR_2 to _4), 0x004AB170 328, 0x00CDF160 235, 0x0040F020 210, 0x006E7BD0 198, 0x007E7520 142, 0x0041CCE4 134, 0x004365B0 122, 0x004D6915 115. 0x00BFEA08 (99) looks like a wrongly matched home.
+- Checks: 40 random pairs read again by me with another tool (CB1's usedcopies.py) on the present head: 40 of 40 confirmed. R5: 400 rows compiled alone against the batch, 397 equal, 3 rows with /Zi differ in one byte outside code and relocations; of 20 random pairs all have other instructions, none only another order.
+- The files replace name_risk's USED_COPIES.tsv. I have left the old file in place, because ED2's script reads it: please take it away when the script reads the new ones (same 7 columns, four parts because of the size limit).
+- This is the number for the owner's report: 7,252 at c82e3b5bb4, "not looked up" 3,263 apart.
