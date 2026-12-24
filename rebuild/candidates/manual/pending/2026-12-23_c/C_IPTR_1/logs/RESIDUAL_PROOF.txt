@@ -1,0 +1,49 @@
+# residproof.py: the landed rows whose text names the old symbol, compiled as they stand; target 0x00419352
+0042bec0  not in the object
+009d47c0  not in the object
+007936c0  ['defines it']
+0070d510  ['defines it (own function of the row)']
+00591f62  ['defines it']
+00a3f470  ['defines it']
+0078df30  ['defines it']
+0073dec0  ['defines it']
+0073cf70  ['defines it']
+# _Forward, target 0x00F25F00
+00c564b0  not in the object
+00c554e0  not in the object
+00c56850  not in the object
+00c55540  not in the object
+00c555a0  not in the object
+00c568e0  not in the object
+00c55570  not in the object
+00c55510  not in the object
+00c555d0  not in the object
+006e0de0  not in the object
+005bd1ae  not in the object
+00cb2020  not in the object
+00ca85e0  not in the object
+00c3f7f0  ['defines it']
+00c3e330  not in the object
+00c3f680  ['defines it']
+00c3d0d0  not in the object
+00c33100  not in the object
+00c3f620  not in the object
+00c3d0e0  not in the object
+004ae990  not in the object
+00749c80  not in the object
+00749c90  not in the object
+008fda24  ['defines it']
+004bffc0  not in the object
+00a6c120  not in the object
+006590bf  not in the object
+0055b880  not in the object
+00f27180  not in the object
+00412f60  not in the object
+00c716c0  not in the object
+00c168a0  not in the object
+00c16890  not in the object
+00472033  not in the object
+008631a0  not in the object
+00616870  not in the object
+004df885  not in the object
+004df54f  not in the object
