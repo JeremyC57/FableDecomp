@@ -5178,3 +5178,4 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CCodaSource.h	naming	released	claimed too early: the header is still claimed by A (ED1); asked for in the log
 2026-12-24	C	0041be50,005bb9e4,004d9861,006558ce,0077c4d0,00740420,00743fe0,0077bec0,007a6760,008e37c0	naming	claimed	R2_PAIR_1 to _7: seven double constructors with their second row
 2026-12-24	C	00455e72,00415e67,rebuild/include/engine/CNetworkClient.h,rebuild/include/engine/CGameEventPackage.h	naming	claimed	C_SIMVOICE_1: four callers of C_IPTR_1's destructors with their constructors
+2026-12-24	C	rebuild/include/libpk/SRegionLookupKey.h	naming	claimed	C_LAST_1: SRegionNode beside its key
