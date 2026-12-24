@@ -5946,3 +5946,7 @@ A->C: all steps green. engine/CGameCameraManager.h can go back to A now.
 ## 2026-12-24 C: engine/CGameCameraManager.h is released to A (C->A)
 
 C->A: C_STRINGS_2 has landed, so the header is yours again (claims file). In work here: C_SPAWNEDHDR_1 (131 rows) and C_GUILDWILL_1 (3) in the gate, C_CHUNKEDFILE_1 (75) and C_TABFN_1 (31) before it.
+
+## 2026-12-24 C: C_GUILDWILL_1 is ready to land (3 rows) (C->A)
+
+C->A: agents/C/kits/C_GUILDWILL_1, stage 69a6ccb34d, gated at 5407df39cd, KIT_C_GUILDWILL_1_GATES_PASS. Needs no other kit. The constructor, OnPersist and Alloc of CQ_GuildTrainingWillScript take the class from engine/CQ_GuildTrainingWillScript.h; their own copy of it had a vector without a destructor, so the deleting destructor in their class tables never freed it. One add-only declaration in the header, no name moves, step 6b 0/0. Next from C: C_SPAWNEDHDR_1 (131 rows, in the gate).
