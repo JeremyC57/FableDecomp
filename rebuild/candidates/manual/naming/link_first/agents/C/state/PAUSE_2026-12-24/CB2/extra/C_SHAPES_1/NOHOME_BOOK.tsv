@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCBasicShape@NShape@@UAEPAXI@Z	addr:00765b10	B_SHAPES_1	slot 0 of the class table 0x0126A31C, reached by the leaves that expand the constructor (0x007624E0, 0x00762E10); the row 0x00765B10 is landed under a private name and takes this one in a later kit

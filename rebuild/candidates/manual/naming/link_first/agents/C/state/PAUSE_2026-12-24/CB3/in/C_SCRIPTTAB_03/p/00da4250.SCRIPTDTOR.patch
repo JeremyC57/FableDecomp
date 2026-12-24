@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMapKeeper_Alloc_00da4250.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMapKeeper_Alloc_00da4250.cpp
+@@ -51,7 +51,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CMapKeeper();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_MinionClifftopChaseScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

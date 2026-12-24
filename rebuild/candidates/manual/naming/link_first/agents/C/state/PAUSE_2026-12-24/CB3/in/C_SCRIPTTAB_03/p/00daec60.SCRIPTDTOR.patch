@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_Alloc_00daec60.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_Alloc_00daec60.cpp
+@@ -53,7 +53,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CNOVI_Bully();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

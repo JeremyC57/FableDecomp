@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishermanScriptCMFishermanWaspSpawn_GetParentScript_00e7b930.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishermanScriptCMFishermanWaspSpawn_GetParentScript_00e7b930.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CM_FishermanWaspSpawn();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_FishermanScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

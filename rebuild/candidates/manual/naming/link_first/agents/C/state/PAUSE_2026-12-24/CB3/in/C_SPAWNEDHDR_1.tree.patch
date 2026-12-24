@@ -1,0 +1,214 @@
+diff --git a/rebuild/include/engine/CSpawnedFuncBase.h b/rebuild/include/engine/CSpawnedFuncBase.h
+index 4e3054e7a8..2c3b8286a8 100644
+--- a/rebuild/include/engine/CSpawnedFuncBase.h
++++ b/rebuild/include/engine/CSpawnedFuncBase.h
+@@ -23,6 +23,9 @@
+ #include "rebuild_abi.h"
+ #include "engine/CSuspendableProcessMicrothread.h"
+ namespace NScript { class CPredicateBase; }
++// Retail's ~CSpawnedFuncBase 0x00CDD4C0 calls this destructor out of line. Declared only, so that the implicit ~CSpawnedFuncBase of every
++// file that includes this header is the landed one (it called an inlined copy before). Name: Ego_r.pdb and FableWin.pdb.
++template <> CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer();   // 0x00CDD4F0
+ class CSpawnedFuncBase : public CSuspendableProcessMicrothread {
+ public:
+     CSpawnedFuncBase(const CCharString&, unsigned long);                 // 0x00CDD450
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Main_00d00af0.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Main_00d00af0.cpp
+index 1fb52a992c..596aea7751 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Main_00d00af0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Main_00d00af0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Main@CQ_BanditCampScript@NScript@@UAEXXZ
+ // CQ_BanditCampScript::Main() -- the bandit camp quest's main: bind the two gate-guard entity scripts, finish adding scripted entities, on first run set the quest card and activate the Oakvale bandit raid, spawn the four watcher threads, wait for gate 1 to open (then autosave), and take the camp pass and the hostage key from the hero if he carries them
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_Main_00d255e0.cpp b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_Main_00d255e0.cpp
+index 81e4d246ca..19b2504b3e 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_Main_00d255e0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_Main_00d255e0.cpp
+@@ -1,5 +1,5 @@
+ // CQ_DragonBossFightScript::Main() -- the dragon boss fight quest's main: bind the "Dragon", "DBMinion" and "DBSummoner" entity scripts, finish adding scripted entities (locally and in the game), then spawn the DoMission thread
+-// Leaf: Main
++// Leaf: ?Main@CQ_DragonBossFightScript@NScript@@UAEXXZ
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00D255E0, 468 bytes (480 with padding), plain `ret` (vtable slot at 0x012CB714).
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CheckCompletion_00d3ad60.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CheckCompletion_00d3ad60.cpp
+index 5ddbac377d..1fbb8847cb 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CheckCompletion_00d3ad60.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CheckCompletion_00d3ad60.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?CheckCompletion@CQ_FireHeartScript@NScript@@QAEXXZ
+ // NScript::CQ_FireHeartScript::CheckCompletion() -- after a round: when every prophet has been freed or killed play the Fireheart outro and mark the mission succeeded, otherwise spawn the StartRound thread for the next round
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_DoMission_00d63dc0.cpp b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_DoMission_00d63dc0.cpp
+index 1e16915b05..fcd83ee334 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_DoMission_00d63dc0.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_DoMission_00d63dc0.cpp
+@@ -1,5 +1,5 @@
+ // CQ_GuildTrainingWoodsDepartureScript::DoMission() -- give the hero the first objective, wait until GuildWoods is loaded, spawn the WatchForLeaving and TeleportOutHero threads, then (unless the mission failed) wait for the mission to end and complete the active quest
+-// Leaf: DoMission
++// Leaf: ?DoMission@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00D63DC0, 569 bytes.
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_Main_00d61d20.cpp b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_Main_00d61d20.cpp
+index 7440f2e567..94e358c6e6 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_Main_00d61d20.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_Main_00d61d20.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Main@CQ_GuildTrainingWoodsDepartureScript@NScript@@UAEXXZ
+ // CQ_GuildTrainingWoodsDepartureScript::Main() -- the woods departure quest's main: reset the mission flags, wait for GuildWoods, bind the ArtifactThief / FinalMaze / ScorpionHome entity scripts, finish adding scripted entities, spawn the WatchForTermination and DoMission threads, set the quest-card objective and create the maze tutorial rival hero at the maze creation marker
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_DoMission_00d66ca0.cpp b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_DoMission_00d66ca0.cpp
+index 5f7808a15b..4525974458 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_DoMission_00d66ca0.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_DoMission_00d66ca0.cpp
+@@ -1,5 +1,5 @@
+ // CQ_GuildTrainingWoodsMeleeScript::DoMission() -- give the hero the first objective, wait until GuildWoods is loaded, spawn the WatchForLeaving and TeleportOutHero threads, take a frame and run EndMission unless the mission failed
+-// Leaf: DoMission
++// Leaf: ?DoMission@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00D66CA0, 487 bytes (496 with padding), plain `ret`.
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_Main_00d66620.cpp b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_Main_00d66620.cpp
+index 17d9b09394..0821a9e1e0 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_Main_00d66620.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_Main_00d66620.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Main@CQ_GuildTrainingWoodsMeleeScript@NScript@@UAEXXZ
+ // CQ_GuildTrainingWoodsMeleeScript::Main() -- the woods melee training quest's main: reset the mission flags, wait for GuildWoods, bind the "ScorpionHome" entity script, finish adding scripted entities, spawn the WatchForTermination and DoMission threads, then wait until the scorpions are dead and mark the mission succeeded
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_MonitorEnemies_00d6be20.cpp b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_MonitorEnemies_00d6be20.cpp
+index b5cbebd627..84ecd71438 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_MonitorEnemies_00d6be20.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_MonitorEnemies_00d6be20.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?MonitorEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+ // CQ_HangingTreeEvilScript::MonitorEnemies() -- script thread: wait until every current enemy is dead (then flag AllEnemiesDead); if the hero switches regions first, wait for the switch to finish, re-collect the HTE_AssaultGuard enemies and, if any still live, restart this monitor as a fresh thread
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D6BE20, length 369 bytes, plain `ret`.
+ // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940, AreAllThingsInVectorDead (__fastcall, 0x00CBED00),
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_SpawnParty_00d6c4a0.cpp b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_SpawnParty_00d6c4a0.cpp
+index a630aa7691..efc0e9a510 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_SpawnParty_00d6c4a0.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_SpawnParty_00d6c4a0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?SpawnParty@CQ_HangingTreeEvilScript@NScript@@QAEXJAAVCScriptThing@@@Z
+ // CQ_HangingTreeEvilScript::SpawnParty(long, const CScriptThing&) -- once the bandits have left the region, create the given number of friendly bandit grunts at the spawn point (allied both ways with the hero, in the friendly bandit faction, with a health bar and a green minimap orb), then start the exit, region and follow watcher threads
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D6C4A0, length 909 bytes (`ret 8`); called from 0x00D6C1F1.
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_Main_00d835d0.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_Main_00d835d0.cpp
+index 451645a79b..0cd1c3201c 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_Main_00d835d0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_Main_00d835d0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Main@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ
+ // CQ_HeroSoulsMotherScript::Main() -- the Hero Souls (mother) quest's main: bind the SummonerToKill / HS_Screamer entity scripts, wait for OakBay or the Oakvale memorial garden; in Oak Bay have Jack talk to the hero until he reaches the MotherJackChatMarker, then wait for the garden, play the mother start cutscene once, hand over the quest card, kick off the start screen, set the objective, spawn CreateScreamers, fade in, wait for the soul, and unless Briar is dead play the success cutscene, log the story entry, set the next objective, complete the quest and fade in
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0.cpp
+index b10e352bf3..17b4c41e4b 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0.cpp
+@@ -1,5 +1,5 @@
+ // CQ_HeroSoulsNostroScript::Main() -- Hero Souls (Nostro): bind the five entity scripts, wait for GraveyardCircle, play the start cut-scene, give the quest card and start screen, set the objective, spawn the creature-generation and hit-watch threads, wait for Nostro's defeat, then play the success cut-scene, log the story entry and complete the quest
+-// Leaf: Main
++// Leaf: ?Main@CQ_HeroSoulsNostroScript@NScript@@UAEXXZ
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00D87CB0, 1440 bytes (int3 padded).
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_Main_00d9e5e0.cpp b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_Main_00d9e5e0.cpp
+index 5b97de75b9..e51cc63d91 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_Main_00d9e5e0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_Main_00d9e5e0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Main@CQ_MinionCampScript@NScript@@UAEXXZ
+ // CQ_MinionCampScript::Main() -- the minion camp quest's main: switch off the Darkwood3 creature generators, bind the BriarRose, MC_MinionGuard, MC_SpawnPoint, MC_Minion and FadeinSummoner entity scripts, finish adding scripted entities and spawn the DoMission thread
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_PhaseOne_00da05d0.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_PhaseOne_00da05d0.cpp
+index 2846fb37eb..e89b8b92b2 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_PhaseOne_00da05d0.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_PhaseOne_00da05d0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?PhaseOne@CQ_MinionCampScript@NScript@@QAEXXZ
+ // CQ_MinionCampScript::PhaseOne() -- the minion camp's first phase: wait for the intro, start the first-wave control thread, wait for Briar to reach the altar and start the spawn-point control thread, then hold the minion cap at three while the chant runs until the portal is sealed
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+diff --git a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_DoMission_00dbde40.cpp b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_DoMission_00dbde40.cpp
+index 903bbd76b4..74f1a5bc2f 100644
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_DoMission_00dbde40.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_DoMission_00dbde40.cpp
+@@ -1,5 +1,5 @@
+ // CQ_NewOakValeIntroScript::DoMission() -- wait for StartOakVale; on first run fade out, turn the hero into a child, spawn the barrel/gold/marker threads, set up the intro (music, pre-attack quest, unkillable hero, stopped noon clock, no sleeping, money bag, hero's old house unlocked, start screen, intro music) and wait for the intro flag; then run the attack and post-attack phases, restore the hero, complete and deactivate the quest
+-// Leaf: DoMission
++// Leaf: ?DoMission@CQ_NewOakValeIntroScript@NScript@@QAEXXZ
+ // Naming wave 30 (family cst): the local non-virtual CScriptThing stand-in (??1CScriptThing@@QAE@XZ) is replaced by engine/CScriptThing.h's retail
+ //   class: ~CScriptThing 0x004AA840 is virtual (RTTI CScriptThing : CBaseClass; Ego_r.pdb / FableWin.pdb ??1CScriptThing@@UAE@XZ)
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+diff --git a/rebuild/src/compiled/00/db/NScriptCQOakValeBanditRaidScript_Main_00dbf2d0.cpp b/rebuild/src/compiled/00/db/NScriptCQOakValeBanditRaidScript_Main_00dbf2d0.cpp
+index d2d39656e6..6be14502df 100644
+--- a/rebuild/src/compiled/00/db/NScriptCQOakValeBanditRaidScript_Main_00dbf2d0.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQOakValeBanditRaidScript_Main_00dbf2d0.cpp
+@@ -1,5 +1,5 @@
+ // CQ_OakValeBanditRaidScript::Main() -- wait for the bandit-camp path, set the objective, make the raid gate persistent, play the gate-start cut-scene with the hero cast, show the start screen, bind the raid bandits and restart marker, add the raid rumours and music, populate the level, spawn the level/gate/whistling watchers, show the raid tutorial once and idle until the thread ends
+-// Leaf: Main
++// Leaf: ?Main@CQ_OakValeBanditRaidScript@NScript@@UAEXXZ
+ // Naming wave 30 (family cst): the local non-virtual CScriptThing stand-in (??1CScriptThing@@QAE@XZ) is replaced by engine/CScriptThing.h's retail
+ //   class: ~CScriptThing 0x004AA840 is virtual (RTTI CScriptThing : CBaseClass; Ego_r.pdb / FableWin.pdb ??1CScriptThing@@UAE@XZ)
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Main_00dcc770.cpp b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Main_00dcc770.cpp
+index 856f02f293..baab55715e 100644
+--- a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Main_00dcc770.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Main_00dcc770.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Main@CQ_OrchardFarmRaidScript@NScript@@UAEXXZ
+ // CQ_OrchardFarmRaidScript::Main() -- the Orchard Farm raid quest's main: bind the team-spawn / artefact / Whisper / team-member / rear-entrance / intro-marker entity scripts, make sure the barricade quest is active, wait for OrchardFarm, fetch both teams' crate drop points, then spawn the game-rules thread for the hero's team (evil or good), the cutscene thread and the external-deactivation watcher
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DCC770, length 1981 bytes. Catalog label "CQ_GuildTrainingScript::Main" is
+diff --git a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScript_DoMission_00deff60.cpp b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScript_DoMission_00deff60.cpp
+index 2617275a25..e236573244 100644
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScript_DoMission_00deff60.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScript_DoMission_00deff60.cpp
+@@ -1,5 +1,5 @@
+ // CQ_SecretPassageScript::DoMission() -- wait until KrakenChamber is loaded, show the quest start screen once, spawn the WatchForLeaving and BossBlockingPrisonPassage threads, turn teleporting off, run PhaseOne and end the mission unless it failed
+-// Leaf: DoMission
++// Leaf: ?DoMission@CQ_SecretPassageScript@NScript@@QAEXXZ
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00DEFF60, 531 bytes (544 with int3 padding).
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp
+index e27717c6f1..f27f813783 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp
+@@ -1,5 +1,5 @@
+ // CQ_SecretPassageScript::BossBlockingPrisonPassage() -- each time the hero reaches the passage entrance with the exterior loaded: start the door switcher once, make the entrance unusable, spawn an undead lieutenant at every boss spawn point (each targeting the hero), block the doors until all of them are dead, then unblock and make the entrance usable again
+-// Leaf: BossBlockingPrisonPassage
++// Leaf: ?BossBlockingPrisonPassage@CQ_SecretPassageScript@NScript@@QAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Main_00df13a0.cpp b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Main_00df13a0.cpp
+index 44acabf903..e162a1e413 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Main_00df13a0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Main_00df13a0.cpp
+@@ -1,5 +1,5 @@
+ // NScript::CQ_SummoningTheShipScript::Main() -- the summoning-the-ship quest's main: bind six entity scripts ("STS_BriarRose", "SummonerAttacker", "SummonerMinion", "FireHeartHolder", "FireHeart", "M_ActivateLighthouse"), finish adding scripted entities, then spawn the DoMission thread
+-// Leaf: Main
++// Leaf: ?Main@CQ_SummoningTheShipScript@NScript@@UAEXXZ
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00DF13A0, 768 bytes (vtable reference 0x012DE114).
+diff --git a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Main_00df4240.cpp b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Main_00df4240.cpp
+index c48748d1af..f83d5b89cb 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Main_00df4240.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Main_00df4240.cpp
+@@ -1,5 +1,5 @@
+ // NScript::CQ_TentacleKrakenBossFightScript::Main() -- the Kraken boss fight's main: bind the "KrakenMinion", "M_Experience" and "TheKraken" entity scripts, finish adding scripted entities, then spawn the WatchForTermination and DoMission threads
+-// Leaf: Main
++// Leaf: ?Main@CQ_TentacleKrakenBossFightScript@NScript@@UAEXXZ
+ // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
+ //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00DF4240, 588 bytes.

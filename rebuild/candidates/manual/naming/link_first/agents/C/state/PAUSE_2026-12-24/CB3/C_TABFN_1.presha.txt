@@ -1,0 +1,19 @@
+== neqold
+C_TABFN_1 0 unchanged differing copies
+== usedcol
+C_TABFN_1 0 copies 0 used
+== ovl
+OVERLAP_OK C_TABFN_1 44 files, 2843 overlaps elsewhere
+== fresh
+C_TABFN_1 fresh check done at 15df55c65b
+== local
+REVIEW rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_GetInterfaceType_004dce6f.cpp CTCSoundAtmosphere 
+LOCAL_MODELS C_TABFN_1 31 row sources, 1 new models, OK
+== thinof
+C_TABFN_1 extra: -
+== helpers
+{}
+== pdbsig
+names with another PDB signature: 0
+== sha
+67ae87215486ca3ad6e94a6b15b6d0ca5fbc380e  -

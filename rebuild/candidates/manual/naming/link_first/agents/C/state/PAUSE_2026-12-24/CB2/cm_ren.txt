@@ -1,0 +1,4 @@
+0081fb00=?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
+0081fcc0=?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+0081fec0=?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z
+00820080=?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z

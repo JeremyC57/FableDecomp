@@ -1,0 +1,9 @@
+no object / self not found 00af2360 ?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z
+no object / self not found 00b0f3a0 ?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z
+stand-in 00b4ac10 -> 004012bc _atexit | home self _atexit_impl
+no object / self not found 00b4b6c0 ?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z
+no object / self not found 00bb1df0 ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z
+no object / self not found 00bb6cc0 ?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEngineP
+no object / self not found 00bbd480 ?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z
+no object / self not found 00df0b70 ?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ
+CALLTARGETS C_OWNNAMES_1: 103 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 7 rows not read, 0 reviewed, 0 funclet rows left out

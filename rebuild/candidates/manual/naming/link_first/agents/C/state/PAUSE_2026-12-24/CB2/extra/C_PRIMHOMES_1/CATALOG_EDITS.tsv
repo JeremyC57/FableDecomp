@@ -1,0 +1,7 @@
+address	field	old	new	evidence
+005bb32e	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os	README
+005bb9e4	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os	README
+005bb32e	Module	CEnginePrimitiveHandle	std	STLport template instance (README)
+005bb9e4	Module	CEnginePrimitiveHandle	std	STLport template instance (README)
+00b32ff0	Module	GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript	CEnginePrimitiveRenderer	the class of the kit name, both PDBs (README)
+00bacdd0	Module	std	CEnginePrimitiveManager	the class of the kit name, both PDBs (README)

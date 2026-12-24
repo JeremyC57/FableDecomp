@@ -1,0 +1,8 @@
+# comdat_cmp of ?GFPackFloat@@YIKMKMMK@Z: every landed object with a copy against the object of 0x00AF8D50 as this kit has it
+00afbce0 IDENTICAL
+00b012e0 IDENTICAL
+00b103f0 IDENTICAL
+00b13530 IDENTICAL
+00b1dfd0 IDENTICAL
+00b1e380 IDENTICAL
+20 other rows that name GFPackFloat hold no copy

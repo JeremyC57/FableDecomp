@@ -1,0 +1,3 @@
+address	field	old	new
+00bc7ab0	Module	_unattributed	CEngineInternalPrimitiveText
+00bc7a00	Module	CEngineInternalPrimitive2DText	CEngineInternalPrimitiveText

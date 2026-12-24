@@ -1,0 +1,10 @@
+00b4a4a0=??_GCEngineLightingManager@@UAEPAXI@Z
+00b4a480=??_ECEngineLightingManager@@WM@AEPAXI@Z
+00bb18b0=??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z
+00bbf1a0=??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
+00bbf1c0=??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+00bc5400=??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z
+00beda90=??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z
+00baa4d0=?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+00bbddc0=?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+00bc34d0=??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z

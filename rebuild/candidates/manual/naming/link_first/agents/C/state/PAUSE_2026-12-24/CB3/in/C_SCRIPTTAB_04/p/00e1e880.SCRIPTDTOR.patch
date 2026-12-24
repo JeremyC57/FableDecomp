@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e1/NScriptCQREscortTraderScriptCMBanditTrigger_Alloc_00e1e880.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQREscortTraderScriptCMBanditTrigger_Alloc_00e1e880.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CM_BanditTrigger();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQR_EscortTraderScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

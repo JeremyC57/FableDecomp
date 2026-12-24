@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDW5Bandit_Alloc_00e046f0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDW5Bandit_Alloc_00e046f0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CDW5_Bandit();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

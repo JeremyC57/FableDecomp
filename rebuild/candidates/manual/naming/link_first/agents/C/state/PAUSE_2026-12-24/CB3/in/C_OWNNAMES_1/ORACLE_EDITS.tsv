@@ -1,0 +1,3 @@
+address	field	old	new
+00af2330	name	CParticleUpdateParamCallback::CParticleUpdateParamCallback	NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::CParticleUpdateParamCallback<unsigned long, unsigned long>
+00df0b70	name	CQ_SecretPassageScript::PrisonEscape	NScript::CQ_SecretPassageScript::PrisonEscape

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCMIInfoKeeper_OnPersist_00eb9950.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCMIInfoKeeper_OnPersist_00eb9950.cpp
+@@ -41,7 +41,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CMI_InfoKeeper();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_MayorsInvitationScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

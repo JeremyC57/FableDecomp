@@ -1,0 +1,3 @@
+address	field	old	new
+00cdb360	Module	CCrateTeamManager	NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager
+00cdb3c0	Module	CCrateTeamManager	NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager

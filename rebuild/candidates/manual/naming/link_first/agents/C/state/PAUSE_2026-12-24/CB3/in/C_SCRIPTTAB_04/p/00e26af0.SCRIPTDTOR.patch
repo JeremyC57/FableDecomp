@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfo2SisterInBanditCampScriptCMazeAtTavern_Alloc_00e26af0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfo2SisterInBanditCampScriptCMazeAtTavern_Alloc_00e26af0.cpp
+@@ -50,7 +50,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CMazeAtTavern();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQS_GuardianSisterInfo2_SisterInBanditCampScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

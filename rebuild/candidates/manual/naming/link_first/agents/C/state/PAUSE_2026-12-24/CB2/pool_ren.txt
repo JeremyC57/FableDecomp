@@ -1,0 +1,2 @@
+00a5c790=?Reset@CSimpleMemoryPool@@QAEXXZ
+00a5c850=?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ

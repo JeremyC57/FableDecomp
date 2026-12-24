@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ef/NScriptCGuildSealTriggerTestScriptCGuildSealTrigger_Alloc_00efbd40.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCGuildSealTriggerTestScriptCGuildSealTrigger_Alloc_00efbd40.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CDanyalTestScriptsData*)data;
+         }
+-        virtual ~CGuildSealTrigger();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CGuildSealTriggerTestScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

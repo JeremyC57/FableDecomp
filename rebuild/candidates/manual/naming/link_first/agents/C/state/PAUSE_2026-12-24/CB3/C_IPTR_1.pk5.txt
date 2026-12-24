@@ -1,0 +1,6 @@
+005ec8a0 booked EQ 005eda30 ??_GCTCTavernGame@@UAEPAXI@Z slot0 -
+007d09c0 booked EQ 007d2240 ??_GCTCTavernGameShoveHaPenny@@UAEPAXI@Z slot0 -
+007d49e0 booked EQ 007d4d90 ??_GCTCTavernGameCoinGolf@@UAEPAXI@Z slot0 -
+007d8da0 NOADDR reached new 30 ??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z slot0 -
+007d8da0 NOADDR reached new 30 ??1CTCTavernGameSpotTheAddition@@UAE@XZ slot0 -
+C_IPTR_1 26 rows, 5 findings, 0 with a slot-0 home

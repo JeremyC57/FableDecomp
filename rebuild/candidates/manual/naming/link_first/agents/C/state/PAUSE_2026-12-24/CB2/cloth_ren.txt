@@ -1,0 +1,1 @@
+00ac3e00=??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z

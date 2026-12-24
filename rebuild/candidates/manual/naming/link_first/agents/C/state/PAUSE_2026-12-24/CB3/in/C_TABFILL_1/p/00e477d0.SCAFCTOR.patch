@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_BanditCampPathScript {
+ public:
+-    CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00E46BD0
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // 0x00E46BD0
+     virtual ~CV_BanditCampPathScript();                 // 0x00E477F0 (??1CV_BanditCampPathScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_BanditCampPathScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z 0x00E46BD0) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }

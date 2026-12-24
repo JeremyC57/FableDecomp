@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameBossBattleScript_CQ_EndGameBossBattleScript_00d2f6b0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameBossBattleScript_CQ_EndGameBossBattleScript_00d2f6b0.cpp
+@@ -51,7 +51,6 @@
+     CScriptThing  m_thing;                         // +0x60
+     virtual void v00();
+     CQ_EndGameBossBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_EndGameBossBattleScript();    // ??1CQ_EndGameBossBattleScript@NScript@@UAE@XZ
+ };
+ }
+ using NScript::CQ_EndGameBossBattleScript;

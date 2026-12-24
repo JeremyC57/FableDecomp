@@ -1,0 +1,2 @@
+- 0x00CFA340 takes one more line, asked for by account B: `extern template void __fastcall std::__destroy_aux(TeleportData*, TeleportData*, const std::__false_type&);`. The row then only declares this function, and its differing copy of the landed
+  home 0x00CDC000 is gone, with ten further copies that only this one used. The row was rebuilt alone after that: own function, class table and behaviour test as before. B waits for this landing.

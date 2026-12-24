@@ -1,0 +1,4 @@
+00b05ad0=??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z
+00b1ffa0=??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z
+00afe5a0=??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z
+004de431=??_GCTCStockItem@@UAEPAXI@Z

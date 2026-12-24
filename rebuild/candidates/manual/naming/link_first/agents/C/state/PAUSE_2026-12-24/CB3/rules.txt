@@ -1,0 +1,757 @@
+## 2026-12-19 night owner decision: rule 3 home changes approved at scale (pilot closed at 19 homes)
+**Status (2026-12-20, CONFIRMED for two shapes):** verification at ee6c74d765 (lane_tools/link_first/coordinator/resume2/r3v_evidence/): 17 rule 3 homes, 51 copies all comdat_cmp IDENTICAL, 0 LNK2005 on home symbols in a link without /FORCE:MULTIPLE, helpers removed by /OPT:REF. CONFIRMED at scale: (a) inline + address-of scaffolding helper in the row (10 homes) and (b) the body in a guarded header opt-in + helper (4 homes). The in-class / registration-unit form with no helper (homes 1 and 19) and the Option S thin form (home 4) are allowed too, but each producer's first three kits of those forms go to main for a look before queueing. The shape list in point 1 below was written before this check and named the forms loosely; this paragraph replaces it. ship.sh stops a home-change kit unless step 6b reads every new-self definer as an identical pick-any copy and the README lists the homes. gthin stays on its five-home mini-pilot. Earlier text: **Status: PENDING coordinator verification** (owner, after this was written: "Just be sure before you apply the rule"). No home-change kit outside the granted pilot slots gates until main sends "RULE 3 CONFIRMED". Before confirming, main must:
+(i) land the 9 granted pilot homes (2, 7, 12-18) as ordinary kits and check each one's shape;
+(ii) re-grade every pilot home and every copy and caller row at HEAD after the census;
+(iii) classify each landed home's shape from its stage diff; homes 5-6 are explicit instantiations and are not evidence;
+(iv) link home, copy and caller objects without /FORCE:MULTIPLE (zero LNK2005, callers bound to the home).
+**Scope limit, binding even after confirmation:** a home change may retire only copies that comdat_cmp reads IDENTICAL to the home (selection, bytes, relocation names), as every pilot copy was. A copy that differs from the retail target is the owner's "different classes, differing -> each class's own version" case: find its own address and name, never collapse it into the home.
+**Unused copies (owner, 2026-12-23).** Asked "Do you want to allow B's opinion list kit to land with those three unused copies left in `0x00684610`?", with the limit "copies that nothing uses, that the
+kit doesn't change, and that do the same thing", the owner answered "Allow unused copies". So a rule 3 home change may leave a differing copy in a landed object when all of this holds: (a) nothing in that
+object refers to it, by the gate's own reading (step 6b lists it as a pre-existing outside copy); (b) it stands there at HEAD under exactly the home's new name and the kit leaves it unchanged; if the row includes a
+header the kit edits, the whole object is compared before and after; (c) it runs the same body as the home, shown per copy; (d) the home comes first in link order; (e) removing it was tried and breaks the row. The kit lists
+the copies in DIFFCOPY_OK.txt, main reads them and ships with SHIP_UNUSED_OK=1. A differing copy that code uses is not covered: it needs its own question.
+(B_REFPAIRS_1, landed 2026-12-23 as 6f23dbd018, left eleven differing copies that code does use beside homes that became pick-any. Main accepted them without asking the owner, who has been told. They go into the check of the differing copies.)
+Owner: "What if we consider it a 19 pilot instead of 20 and try it now", then "If you believe the 9 are enough to prove it, then approve".
+Evidence: 10 of the 19 pilot homes landed (1 0x004AB000, 3 0x00660848, 4 0x00658301, 5 0x00F06370, 6 0x00D9D8F0, 8 0x0056A860,
+9 0x0056A880, 10 0x00639B70, 11 0x0048DA30, 19 0x004AA8B0), every one through the full gate. No later fix or revert touched any of them.
+Slot 20 is dropped. Homes 2, 7 and 12-18 land as ordinary kits.
+1. **Approved shapes**, now allowed without a pilot slot:
+   - the inline + address-of scaffolding pick-any home (r16 / ET_1 form, homes 8-11 and 19);
+   - the Option S thin home (home 4);
+   - the PeekTC / selection-fix home forms (homes 1 and 3).
+   Rule 3 in the 2026-12-18 section ("pilot on 20 homes first") is closed.
+2. **Not yet approved: gthin**, a ??_G / vector deleting destructor home made thin (CX1's ~233 vftable-slot ??_G rows and the dtor survey).
+   No pilot home had that shape. It gets a mini-pilot of 5 homes in CX1d's lane, then main rules on the rest.
+   **Ruling of main (2026-12-23, written down here for the first time; account B's notes have it since 2026-12-22 14:51 UTC):** a hand-built thin row of a scalar deleting destructor (??_G) is allowed without a
+   question when all of this is shown in the kit's README: (1) the class name comes from two PDBs or is a landed descriptive one; (2) the row's address stands in the destructor slot of that class's table
+   and nowhere else in Fable.exe; (3) the function calls that class's destructor or has it expanded; (4) the row only includes a landed or kit row whose object stores the class table, and that
+   object emits the function with retail's bytes. The full gate and Option S (parent first) stay as they are. The mass conversion of the family (`--gthin`, about 230 rows) stays held.
+3. **Guardrails, unchanged by scale:**
+   - every home change passes the full gate on its own (leaf byte- and relocation-identical, 6b strongdef and reloc_identity clean, row
+     link without LNK2005), and stays plain portable C++ (no __asm / naked / _emit, no new volatile);
+   - every kit lists its home changes in README (address, class, form, copies retired);
+   - a shape that fails the gate on two homes in a row stops for that family and goes to main with the residue;
+   - explicit template instantiations from a shared header stay outside rule 3, as before.
+
+## 2026-12-19 night advisor ruling R4b: a differing pick-any caller copy against a pick-any home becomes a declaration (extends rule 4)
+Case (LF6, LF2_CPTRCTOR_1 / LF6_CPTRCTOR_2): a caller emits its own pick-any copy of a header-inline function (CCountedPointer ctor)
+whose bytes differ from the home (65 against 62 bytes). Retail calls the function out of line. Rule 4's "pick-any against pick-any stays as
+it is" was written for identical copies, which are harmless. A differing copy of the same spelling is a link breaker (the linker may keep
+either body). The caller may switch the copy off with a guarded opt-in before its header include (e.g. FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR),
+so the header declares instead of defines, in the same kit as the home. This is a declaration edit, not a rule 3 home change.
+Conditions, per caller (all must hold, else the row stays held):
+1. The caller's retail call target, from its census reference, is the home's address. This separates the case from "different classes, differing
+   -> each class's own version".
+2. The caller's leaf is byte- and relocation-identical before and after (leafeq).
+3. The object diff, HEAD against new: exactly that one COMDAT leaves, exactly that spelling becomes undefined, and every other section is equal.
+   The opt-in is class-wide, so this check guards the other instantiations.
+4. Gate step 6b afterwards shows every remaining definer of the spelling IDENTICAL to the home, and the row link shows 0 LNK2005.
+5. The README lists each caller edit (caller, spelling, home, copy size against retail size) and gives the cause of the size difference in one line.
+Tools: a private respell_batch copy may accept a no-pair caller edit, only for rows in an explicit kit list (caller, symbol, home); its patch goes
+back to main. land_check.sh stays unmodified. The home is never made a strong specialization only to satisfy --decl. Pilot: LF6's six rows
+(0x0065E1DB, 0x0065E29D, 0x0041956C, 0x0065E198, 0x0065E2E0, 0x0056C880); scale after the pilot lands.
+
+## 2026-12-20 rulings during the link-first resume (coordinator and advisor)
+- **Alignment debt, ruling A (coordinator, LF4_DELDATA_1).** leafeq.py --retail-addr (R1c) cannot accept HEAD align 1 -> new align 16
+  (every address is a multiple of 1). A row that only carries an inherited `#pragma optimize("s")` keeps it, with an Inline-budget line
+  "kept from HEAD (alignment debt, R1c cannot prove 1->16)", and the kit README lists it as alignment debt. Follow-up (a gate change, advisor
+  review first): accept 1 -> 16 only with evidence of the row's own alignment (retail start 16-aligned and >=1 byte of 0xCC padding before it).
+  Trailing 0xCC after the function proves only the next function's alignment.
+- **R4b amendment (coordinator, LF6_CPCALL_1).** Condition 3 reads "only the copy, plus pick-any COMDATs that nothing but the copy referenced,
+  leave". Each departed helper is listed (caller, symbol, size), must be selection 2, and gate 6b must still show every remaining definer of the
+  helper spellings IDENTICAL to their homes. A strong helper, or one referenced elsewhere in the object, stops the kit.
+- **R4b via (advisor, LF6_STRIKE_1).** Condition 1 may be met through one intermediate copy. The caller's census names the home H1. The
+  caller's copy of H1 is comdat_cmp IDENTICAL to H1, relocation names included. H1's own census pair for the target spelling names the home H2.
+  The copy of H2 may then become a declaration under R4b conditions 2-5. One hop only. The same rule covers copies reached only through another
+  copy (0x008DB030 pilot, low priority).
+- **Identical-copy edits (advisor, LF6_ISALIVE_1).** A caller opt-in that makes its pick-any copies identical to the home (leaf unchanged) is an
+  ordinary edit. The proof is the unmodified gate's step 6b reading IDENTICAL against the landed home object; reloc-masked equality or a byte
+  check against Fable.exe is supporting evidence only.
+- **Fitted text pilot (advisor, CX1_CPTR_2, 0x0067FC10).** A speed-form CCountedPointer<T>::Reset whose ReleaseData home is size-form
+  (0x0044F3B2): an explicit instantiation emits a differing 53-byte ReleaseData copy that the leaf does not use. Accepting that copy is
+  rejected, because a link-first kit must not add a differing definer of a proven spelling. Allowed as a one-row pilot: a guarded, default-off
+  opt-in that writes the release inline in Reset (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_OWN_RELEASE). The comment and README say the text is
+  fitted and that retail most likely wrote the plain call. No other includer's object may change. Before a second use, the count of Resets with
+  this shape goes to main. A same-TU form with ReleaseData in size mode and Reset at speed is tried first; if both grade EQ it replaces the
+  fitted text.
+- **Contested PKCTRList<CEvent> destructor (advisor, CX1_PKLIST_2).** Two addresses claim `??1?$PKCTRList@UCEvent@@@@UAE@XZ`.
+  - **0x00C15150 has the evidence.** The abstract vftable 0x012B2848 holds it: slot 4 is 0x00C15270, which calls it; slot 11 is the landed GetFirst 0x00C15220; and the ctor 0x00C15180 stores the table.
+  - **0x00C2CD90 is the weaker claim.** It landed 2026-12-08 under that spelling on the evidence of one unwind funclet (0x012139E3, in the CEventScript ctor 0x00C2CBD0). Its body is byte-identical to ~CTypedListBase.
+  - **Ruling (a): hold the CEvent instance until the libpk hierarchy pass.** No made-up derived-list name goes on 0x00C2CD90.
+  - **0x00C2CD90 is contested.** It joins the libpk hold family as the 41st destructor, gets a NAME_FIXES line leaving the spelling, and never counts as agree_pdb.
+  - **Check before the hierarchy pass.** Report which vftable 0x00C15150 and 0x00C2CD90 each store, and which ctor stores the same table. Look the spelling up in the PDB name sets and the symbol map.
+    - If 0x00C2CD90 stores a distinct table that has a ctor, the derived class is proven from evidence. The CEvent kit then lands with 0x00C2CD90, its funclet and the CEventScript ctor respelt in the same kit.
+  - **Sweep.** Every landed `??1?$PKCTRList@` row whose name rests only on a funclet (PKLIST_1/3/4/5 and the trimmed PKLIST_2) gets the same hold and contested mark, unless a vftable slot backs it.
+- **gthin pilot result (advisor, CX1_GTHIN_1).** The five-home pilot failed on homes the route was never built for: their grow selves are stand-ins and their ctor models declare no `virtual ~C()`.
+  - Four fail leafeq. Each home's ??_G calls ??1CParentDefClassBase where retail calls ~C, because the HEAD ctor rows model their vectors as local structs with no destructor.
+  - 0045728b gains a differing copy of ??0CDefString.
+  - **The five stay held**, with that reason on their hold lines.
+  - **No new route for an amended form, and no excuse for a differing home-debt copy.** A second object may not gain a differing copy of a proven spelling (the CPTR_2 ruling).
+  - **Before any ruling on the 230 slot-??_G holds:** count how many meet both preconditions of the unmodified `--gthin` route (the census self is already ??_G, and the home object equals HEAD except for its ??_G COMDAT). If enough do, re-pilot five of those. If few do, the family stays held, and the count is the reason.
+  - **The real finding is an ordinary model-port kit.** Four landed ctor rows model their vectors as destructor-less local structs. Fixing that goes through the normal gate, with a shared header first where one is missing (004570d3).
+  - A reached no-home ??_G copy is not solved by a thin row outside this ruling.
+- **Unreached no-home header copies (coordinator, LF5_HITEV_1).** When a header inline body emits a pick-any COMDAT that has no retail address and that the gate lists as no-home and unreached, the kit leaves it alone. It is not a rule 3 home. If a later row reaches that copy (it shows as booked or graded), it becomes a home question for main.
+- **Implicit-destructor harness homes (coordinator).** The owner's 2026-12-19 DEFDTOR harness form may serve as a rule 3 home's helper. A destructor's address cannot be taken, so its README names the harness as a scaffolding helper that references only the home. The first such kits are reviewed by main: LF6_SPLINE_1, 0x00B22EE0, kit 1 of 3; CX1_PPBASE_1, form (b), a header opt-in inline virtual dtor plus the harness. PPBASE_1 also needs:
+  - retail evidence that the dtor was inline (the ??1 uncalled, the vptr store expanded in each ??_G);
+  - every copy comdat_cmp IDENTICAL, selection aside;
+  - the 4b line "kit rows only".
+- **Stand-in families with many definers (coordinator, LF7 Compare_00411570).** Scale family by family. Each kit takes every definer and every declarer in its family, with an X_caller respell line per declarer, so no declarer is left unresolved.
+  - A row that does not grade stays on the stand-in.
+  - Only the kit that moves the stand-in's last definer writes "link items cleared". Earlier kits read "renamed / definers reduced".
+  - Rows with local CBasicString / CCharString models take fable_string.h, not a new local model.
+- **CSpawnedFuncBase ctor home (coordinator, LF7, 0x00CDD450 / 0x00CE1110 / 0x00CE1200).** One 3-row kit:
+  - the ctor body goes in a new guarded, off-by-default opt-in on the shared CSpawnedFuncBase header, not row text, so every copy compiles from one text (as with CHUNKSAVE_1's shared model);
+  - the two homes respell their callee to the PDB spelling ??0CSuspendableProcessMicrothread@@IAE@_NJM@Z;
+  - 0x00A44740 is listed as still unresolved;
+  - kit 1 of 3 of the no-helper shape for LF7, reviewed by main before queueing.
+- **CCharString compare layering, Compare family C (advisor, LF7).** Five rows (0x008D19A0 0x008D1FD0 0x008D2BB0 0x008D2D90 0x008D2F80) grade DIFFER by a two-load swap. The cause is the header's two-layer CCharString::operator== -> CBasicString<char>::operator==; one flat layer grades. A new fitted EQ_FLAT opt-in for five rows is not allowed yet.
+  - (1) The clean rows ship now as "definers reduced". The stand-in stays.
+  - (2) Read CCharString's operator== overloads in the PDB type records. If CCharString declares no operator==(const CCharString&) of its own, the header's wrapper layer is the invented part, and the fix goes there (a header correction through the normal includer gate), not into a fitted opt-in.
+  - (3) On one failing row, first try spellings that are not fitted: CBasicString<char> operands, the const char* overload, !(a != b). Say what differs in source between the bodied clean row 0x008D29C0 and the five.
+  - (4) No opt-ins per family. Send one table over all 34 definers: grades nested / needs flat / neither.
+  - (5) Only if (2) and (3) both fail may EQ_FLAT come, on the CPTR_2 terms: one row, off by default, marked fitted in header and README, and the count to main before a second use.
+- **Compare family C follow-up (coordinator, LF7).**
+  - Check (2) found that retail's nested layer is real. FableWin.pdb has ??8CCharString@@QBE_NABV0@@Z at 0x018D4500 calling the CBasicString operator==; Ego_r inlines it.
+  - Check (3) failed: the alternative spellings tried still DIFFER.
+  - So item (5) applies: EQ_FLAT is allowed as a one-row fitted pilot, after one non-fitted try on 0x008D19A0. That try is the out-of-line originator test, used only if retail's bytes show the out-of-line call.
+  - Count table over the 34 definers:
+    - 12 grade nested (COMPARE_1/2/3 take them, 34 -> 22 definers);
+    - 5 need flat;
+    - 17 neither: family A uses an inline operator< over Compare; family D's script rows DIFFER; B and E rows need hand ports.
+  - Family A: a guarded opt-in that makes CBasicString<char>::operator< an inline body may be proposed, with retail evidence (the out-of-line COMDAT 0x00429950 versus the inlined sites). That is ordinary inline-function behaviour, not fitted text.
+- **CScriptThing dtor text (coordinator, LF7 ctor kit).** The CSpawnedFuncBase ctor kit grows to 4 rows.
+  - 0x004AB170's row-text `inline ~CScriptThing() {}` moves into a guarded, off-by-default header opt-in, so every ??_GCScriptThing / ~CScriptThing copy compiles from one text.
+  - 0x004AB170's object stays objeq.
+  - If a 5th row or another new opt-in is needed, the kit is held rather than grown.
+- **Compare family A held (coordinator, LF7).** With the approved LESS_VIA_COMPARE opt-in, the 7 _Rb_tree rows grade RELOCATION_MATCH. But their `#pragma optimize("s")` TUs emit /Os pick-any copies of proven spellings that differ from the homes:
+  - Compare: 37 bytes against the home's 40;
+  - ??M?$CBasicString@D@@QBE_NABV0@@Z;
+  - ??MCCharString;
+  - less<CCharString>;
+  - _M_create_node.
+  Compare's copy is reached from the leaf, so this is R4b's differing-copy case and stops the family. The opt-in patch is not landed for them. HEAD avoided it only through made-up local names.
+- **Size-optimised TUs, the end-of-TU restore (advisor, LF8, 0x00CBF9DE).**
+  - **The problem.** In a `#pragma optimize("s")` TU, implicit template COMDATs compile at the TU's final optimize state. They then differ from their /O2 homes (Compare, ??8 PBD, operator<).
+  - **One-row pilot.** On 0x00CBF9DE only, a final `#pragma optimize("", on)` is allowed as commented scaffolding. Conditions:
+    - leafeq PASS, and the leaf's section alignment is unchanged from HEAD;
+    - every copy with a retail home reads comdat_cmp IDENTICAL;
+    - pk_all shows 0 NEQ gained;
+    - the README lists every COMDAT whose optimize state changed.
+  - **Compare family A does not follow.** Its leaves may be template instances moved by the restore. Test one row and report its leaf grade before any proposal.
+- **Booking a leaf-reached no-home ??_G (advisor, LF7_CTORHOME_1).** Allowed on the CX1_PPBASE_1 precedent, but a NOHOME_EQ grade alone is not enough, because it masks relocations.
+  - Each booked ??_G copy must name the same destructor as the row at its address binds.
+  - If a name differs, the kit stops. If both names match, it is not the gthin shape.
+- **A differing definer of a new self (coordinator, LF6_CPCALL_2).** The kit may land when the differing copy is pre-existing, unreferenced, outside the kit's include closure, and its bytes run the same body.
+  - Example: 0x00636E90's copy differs only in naming the deleter by a made-up spelling of the same retail address.
+  - The README names it, and a follow-up kit makes it identical (LF6_CPPLAYER_1).
+  - Main's ship check stops any kit whose 6b reads "N define the self: M identical" with M < N until main has read the copy.
+- **Mis-named ??_G rows with an RTTI slot (coordinator, LF8, the CEventBase rows).** Eleven landed rows hold the self ??_GCEventBase@@UAEPAXI@Z, but each is slot 0 of its own NEntityEvents::CEvent* derived vftable (rebuild/manifest/rtti-vtables-full.tsv). Only 0x0057A502 is CEventBase's own ??_G.
+  - **Never widen a self to more addresses.** Doing so breaks one address, one name.
+  - **Each row takes its own derived class's ??_G spelling**, from the RTTI type descriptor, on the shared headers. The existing scaffolding that constructs the class stays (the form at HEAD, renamed), so this is not the gthin shape.
+  - **Tracker:** the tracker reads such rows as agree_std, which is wrong. They move to agree_pdb only where a PDB set has the derived spelling, else to agree_descriptive with an RTTI basis.
+- **inline_depth construction scaffold (coordinator, LF7_CTORHOME_1, kit 1 of 3 of the unit / no-helper form).** A `#pragma inline_depth(0)` ... `#pragma inline_depth()` pair around a home's construction scaffold, which keeps the scaffold from inlining the home's ctor, counts as scaffolding on the terms of the address-of helper.
+  - It wraps the scaffold only, never the leaf.
+  - It carries a row comment.
+  - The row stays LEAFEQ / OBJEQ.
+  - Main is told before each further kit uses it.
+- **Header-only kits (coordinator, CX1e).** An edit to a header that already has includers lands only through the gate, as a header-only kit (4b "N includers, 0 differ"), never as a bare coordinator commit. A brand-new header with no includers may be committed alone (engine/CBaseList.h, ef067316bb).
+- **Differing pre-existing definer extension (coordinator, LF8_EVTGDEL_1).** The CPCALL_2 rule also covers this case: the differing copy was the only definer of the spelling at HEAD, it is unreferenced, and it sits outside the kit's include closure. The kit then adds the correct body beside it, so the link gets no worse, even though the copy's code differs. Example: 0x008643A0's ??_G calls an out-of-line ~D that retail inlines.
+  - The README names the copy.
+  - The follow-up that moves its row onto the shared model is listed.
+  - Main reads it before shipping (SHIP_DIFFCOPY_OK).
+- **Dropped stand-in definition without a respell pair (advisor, LF11_GSTMGR_1 pilot).** A row edit that only removes a strong stand-in
+  definition (here ??0CGameScriptThing@@AAE@AAVCWorld@@@Z in 0x008D4740), because another row of the same kit takes that symbol as its real self,
+  may pass respell_batch through an explicit `DROPDEF.tsv` (row, dropped symbol, new home), as a one-kit pilot. Conditions:
+  - The new home is in the same kit.
+  - 6b shows exactly one strong definer of the dropped symbol afterwards.
+  - The vtable is not exempted from comparison; it passes vtgate2 / vtcmp against its home.
+  - leafeq passes, and rest_equal holds except for the dropped definition and the pick-any copies that only the stand-in referenced.
+  - The tool patch comes back to the coordinator.
+  - The row counts toward the inline-dtor+harness first-3 review.
+- **Port that reaches a made-up ??_G home (advisor, LF11_MMSCALL_1).** If a port makes a ??_G copy match a retail slot whose landed row
+  still carries a made-up free-function name (0x007223B0 ?CTCHeroMorph_scalar_deleting_destructor@@...), hold the port. Its predecessor is a
+  separate kit that respells that slot to the derived ??_G / ??1 names under the mis-named-??_G ruling. Never book against the made-up name.
+- **Anonymous-namespace filter types (advisor, LF10_GETEVENT_1; corrected the same day).** The 2026-11-20 rule stands: per-TU `?A0x<hash>`
+  parts are one spelling, compared with the hash stripped. A filter type's class key comes from its PDB mangled letter (U = struct,
+  V = class), per type; a mismatch is a real misspelling. The six GetEvent rows (008d48f0 / 49b0 / 4a90 / 4b50 / 4c10 / 4e30; callers 0x008D1130 / 1330 / 1440 / 17B0)
+  do not land with caller retypes: a home and its caller get different per-unit hashes, so they would define different symbols in a real
+  link. They wait for the body-visible form and their own proposal.
+- **Body-visible member template (advisor, LF12_GETEVENT_2 one-kit pilot).** Where a caller's leaf matches retail only with the callee body
+  visible (escape analysis changes the frame), the body may live in one shared guarded `.inl` that the homes and the caller all include, so
+  the caller's pick-any copies are the homes' own text. Conditions:
+  - The `.inl` is inert without its opt-in (`#ifdef`, never `#error`) and is committed alone by main as a brand-new header.
+  - The kit adds no new class model.
+  - Every COMDAT the objects gain or change is identical to its home or has no home; 6b shows 0 clashes.
+  - Any CEventBase vtable / ??_G copy is vtcmp-identical to the home.
+  - The rows already share flags and pragma state at HEAD (no row-device pragma to force it).
+  - 4b: 0 includers differ outside the kit, `__LINE__` asserts are pinned.
+  - Names carry their PDB set.
+  - It counts as first of its form for the first-3 review.
+- **GSTMGR_1 four-row form (advisor, record only).** The DROPDEF pilot may cover four rows (adding 0x008D4720). Prefer porting
+  0x008CFF60's real body onto engine/CGameScriptThing.h, so one unit emits the ctor, ??_G and ??1, over a scaffold in the include-only row.
+  vtgate2 must read OK on the new object (HEAD reading BAD is not a pass), and any NEQ_AMBIG copy gained stops it.- **Event ctor units emit the derived deleting destructors (advisor, LF12_EVTCTOR_1).** 0x00811EC0 / 0x00811EF0 take ??_GCEventKilledCreature /
+  ??_GCEventPerformedSpecialAbility (mis-named-??_G ruling); their ctor rows 0x00811190 / 0x008111F0 move onto the shared headers. Same
+  form as EVTGDEL / EVTBASE. Conditions:
+  - The GetType slot selves equal the new declarations' spelling, or are retyped in the kit.
+  - No row still binds the global ??_GCEventBase@@UAEPAXI@Z once its last two definers leave.
+  - The MakeOne scaffold sits in an anonymous namespace (no strong ?MakeOne@@YAPAXXZ).
+  - The new header opt-in is mutually exclusive with PASS31 by #if order.
+  - Differing copies outside the kit fall under the differing-definer rule.
+  - Event-header kits are built one at a time.
+- **Last definers of a made-up global spelling (advisor, LF12_EVTCTOR_1 / LF12_EVTGDEL_2).** When a kit would remove the last retail
+  addresses of a made-up global spelling (here ??_GCEventBase@@UAEPAXI@Z) while landed rows outside it still define it through their own
+  vtables, those rows go first, in a precursor kit of the same form (mis-named-??_G ruling, EVTBASE form). The dependent kit stays held
+  until then, and gate step 3d is never waived in advance. Conditions:
+  - Size the precursor once, from the census cache and link_probe2: every definer and binder of the spelling and its ??_7 / ??1 companions.
+  - New class headers only where no definition exists under any filename. Members come from the PDB layouts, and main commits them alone.
+  - No row binds a CEventBase_Derived_<addr> spelling afterwards.
+  - A row whose retail ??_G is not the trivial shape gets its own kit or is held, with no fitting.
+  - Scope of "every definer and binder" (advisor, LF13 on EVTGDEL_2): it means every row tied to the retail address whose last home leaves
+    (here 0x0124F2C4), not every user of the same spelling at another address. Rows binding the spelling elsewhere (eight FireCDispatcher
+    rows at 0x01231710) become a named follow-up. The binder count uses current-sha census entries only, after FINAL_OK.
+- **CCodaSource unit (advisor, CX1g CODASRC_1).** Order: CX1_CODASRCHDR_1 (header-only), then CX1_CODASRC_1.
+  - The vtable's slot-0 ??_G 0x00C3CFC0 joins CODASRC_1 after a probe shows the header's ??_GCCodaSource equals retail (48 bytes, call to
+    0x00C3CF40, CodaFree relocation). If it differs, CODASRC_1 is held whole. The class is abstract, so the row shares a unit that already
+    emits the vtable (the include-row form). This is a one-row grant, not a reopening of gthin.
+  - Slots whose retype needs a port family (SetLPFilter / SetEQFilter / Release) may stay LEFT (b) with NAME_FIXES lines. The cap counts net
+    unresolved names, not slots: three slots named, no fourth. Release swaps an already-unresolved spelling (proven by the link_probe2 line).
+    Reinterpret-cast ports onto row-local classes are fitted text and are refused.
+    Header inline text comes from the SDK's shipped headers where they have it. A form chosen because it fits goes to main first.
+    Rename-only slots are retyped in the kit, and vtgate2 checks all nine slots, pure ones included.
+  - The SDK's pick-any slot bodies (Is3D / IsCreated) become inline under a default-off opt-in, with every copy identical in 6b. This is a
+    new home form and counts as first of its form.
+  - The 68-row CAudioObject -> CCodaSource family port is not started by default. Only the slice that closes the two LEFT spellings comes
+    next; the rest is a follow-up ranked against the open list.
+  - Amendment (advisor, LF13): no new `.inl` is needed for GetEvent. The landed opt-in FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY in
+    engine/CTCEntityEvents.h (NF67) already holds the shared body, used by six rows, so it is a landed form and needs no first-of-form review.
+    LF12_GETEVENT_2 is one kit of three rows (homes 0x008D47A0 / 0x008D4840 and caller 0x008D0FB0; the homes never ship alone). It adds three
+    default-off opt-ins:
+    - GETEVENT_BODY_TYPED: the README cites the PDB sets showing the filters instantiated on E*, and each instantiation is compiled under one
+      branch in every unit.
+    - HitBase.h CANONICAL_BASE, exclusive with PASS26 by #if order.
+    - EventFilters.h FRAME_FILTERS_INLINE, valid only if no landed object defines those operator() out of line (symbol map and census cache).
+    4b shows 0 includers differ, including the four GETEVENT_BODY users in B's band.
+- **Inline-dtor header opt-in + DEFDTOR harness home: confirmed (coordinator, after kit 3 of 3).** PPBASE_1, CODAQ_1 and CODASRC_1 each
+  passed with the five review items (retail evidence the destructor is inline, 6b all identical, comdat_cmp of every copy, 4b kit rows only,
+  Homes line). Later kits of this form still carry the five items in their README but no longer need main's first-3 review.
+- **Option S include rows for an abstract class's in-class slot bodies (first of its form, CX1_CODASRC_1).** Slot bodies and the ??_G
+  of an abstract class may be include rows of the unit that emits its vtable. The rows have no code of their own, take that unit's flags
+  through CATALOG_EDITS, and every copy is identical in 6b. The next two kits of this form get main's review.
+- **CCodaSource::Release slice (advisor, CX1g scope note).** Built leaf-first, one callee per kit, each gated at a HEAD that holds the one
+  before:
+  1. DecRefCount (0x00C3C5F0)
+  2. SetNotPlaying (0x00C436C0)
+  3. ReleaseVoice (0x00C4D070)
+  4. the Release port (0x00C44170), which closes the LEFT slot
+  For 0x00C3C5F0, the method name DecRefCount is best evidence (five call sites match the SDK's; one source, descriptive line saying the
+  body differs). The class scope is decided by three checks: the SDK Debug CodeView layouts, the retail increment counterpart's `this`,
+  and the landed buffer header's +0xC. No cast views; if the checks disagree, it comes back to main. Binders are recounted from
+  current-sha census entries after FINAL_OK. Net unresolved names never rise, and LEFT (b) is only for a binder that needs a full
+  CAudioObject port. The data aliases 0x0143BB5C / 0x0143BB70 stay out, and no kit adds a spelling for them.
+- **Differing-definer rule, referenced copies (advisor, LF14_FIRESPAWN_1).** Pre-existing outside copies that are referenced from their own
+  unit's .rdata (each unit's vtable copy names its own pick-any COMDAT) may stay when: they were the only definers of the spelling at HEAD;
+  the kit adds the correct home; main reads OUTSIDE_COPIES and a COMDAT_CMP first; the README names every copy; and the kit that makes them
+  identical is next in the producer's order. The linker keeps one pick-any copy either way, so the link is no worse.
+- **Data relocation with a changed addend (R-B2-1, tool landed 2026-12-20).** A kit may carry DATA_ADDEND.tsv (`old<TAB>new` data spellings).
+  Gate step 7d then lets leafeq accept a DIR32 / DIR32NB data relocation whose spelling and addend change together, when:
+  - each spelling resolves to one retail address in reloc_bindings (HEAD plus the kit's tree);
+  - retail(old) + addend(old) == retail(new) + addend(new);
+  - every other byte is equal;
+  - the row's step-4 grade is unchanged against HEAD.
+  The README cites the new symbol's PDB evidence. Data relocations only: a code target never qualifies.
+- **AllocateVoice split and CSalContext slot 2 (advisor, CX1h CODAVOICE_1).** AllocateVoice 0x00C4D240 leaves CODAVOICE_1 for its own kit
+  CX1_CODAALLOC_1. The made-up name is not taken before the full search: retail vftable 0x012B5B80 has a slot (2, 0x00C3E330, `jmp 0x00C4D440`)
+  that SDK 2.10 lacks.
+  - CODAVOICE_1 adds no virtual to CSalContext in engine/CSalPlatform.h; every slot arrives in one edit in CODAALLOC_1, so the header never
+    carries a partial vtable. Its README says which kit carries the 0x00C43EC0 retype and DATA_ADDEND.tsv. The LEFT lines for ?GetFree /
+    ?PushActive / ?PopFree@CNodePool name CODAALLOC_1 as the kit that retires them, and the net-unresolved cap is re-checked with 2 retired.
+  - CODAALLOC_1 first checks: RTTI at 0x012B5B80 (whose table, full slot count); all three PDB name sets for 0x00C3E330, 0x00C4D440,
+    0x00C4D4B0; the SDK debug build and any other SDK version on disk for a virtual between ReleaseBufferStream and Release. One address, one
+    name: 0x00C4D440 is named on evidence first, slot 2 from it and its `ret N`. Slot 1 (ReleaseBufferStream, SDK order + `ret 4`) and slot 2
+    take descriptive_names lines. Slots 1-2 at 0x00C3E320 / 0x00C3E330 sit outside the 0x00C4Dxxx unit (likely in-class inline virtuals):
+    expect pick-any homes under rule 3 and say so in the README. Order: after CODAVOICE_1; it holds up CODASNP / CODAREL only if they bind
+    0x00C4D240 or a slot.
+  - CODALIST_1's `static_cast<CListenerState*>(m_listenerPool.GetFree())` in 0x00C3DDE0 is accepted (landed 0x00C3DA60 precedent; not a
+    reinterpret port), provided the CListenerState -> CCodaObject base is already evidenced in the header (SDK text or PDB); if the kit adds it,
+    the README cites the SDK text.
+  - Slice order: CODAREF, CODALISTHDR, CODALIST, CODAVOICE, CODAALLOC, CODASNP, CODAREL.
+- **CSalContext slot 2 name (advisor, CX1i CODAALLOC_1 evidence).** Slot 2 of 0x012B5B80 (0x00C3E330, pure forward to AllocateHw2DVoice,
+  called only from the fork branch of CCodaSource::AllocateVoice 0x00C43B30 for remote streaming buffers) takes the made-up name
+  `?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z` (SDK Allocate<Kind>Voice style; Hw2D = forward target,
+  Stream = the IsStreaming test). Before building, the producer finishes the made-up-name search (retail strings near the fork branch, the FSE
+  manifest, any GameCODA SDK header text) and counts the definers / binders of the wrong vtable spellings ??_7CAudioPlatform@@6B@ and
+  ??_7CTeleportState_00c3e520@@6B@ (rows outside the kit -> last-definer rule, precursor first). 0x00C4D440 / 0x00C4D4B0 = AllocateHw2DVoice /
+  AllocateHw3DVoice and slot 1 = ReleaseBufferStream (SDK name + byte identity, descriptive lines basis sdk). Access letters copy the SDK's
+  mangled names (Release is M); slot 2 is U (called from outside the class). Slot 2's descriptive line states the call-site condition, no Win32
+  override and the tail-jump; format 0x40 is named from the SDK enum. Table identity rests on constructor vtable stores via VT_ACCEPT (no RTTI).
+  0x00C3E320 / 0x00C3E330 are pick-any homes; 6b must read every copy identical. 0x00C43B30 joins only if the net-unresolved cap needs it,
+  else a LEFT line names its kit.
+- **CSalContext / CSalPlatform vtable precursor (advisor, CX1i check 2).** The wrong ??_7CAudioPlatform@@6B@ / ??_7CTeleportState_00c3e520@@6B@
+  spellings have three outside definers (0x00C4D000, 0x00C3E2A0, 0x00C3E520), so CX1_CODASALVT_1 goes first and carries the full-vtable
+  header edit (superseding "every slot arrives in one edit in CODAALLOC_1"); CODAALLOC_1 then carries AllocateVoice + the two Hw binders.
+  Slice order: CODALIST, CODAVOICE, CODASALVT, CODAALLOC, CODASNP, CODAREL. The slot 2 name stands (check 1 found nothing).
+  Before SALVT_1 builds: (1) list the HEAD spelling at every one of the 16 slot addresses (the ported ctors emit both tables); each is
+  respelled in the kit or a LEFT line under the net-unresolved cap; (2) slot 2's body references AllocateHw2DVoice: report the counts for
+  moving 0x00C4D440's self-respell (with its callers) into SALVT_1 versus a LEFT line naming CODAALLOC_1, and main picks; (3) count callers of
+  every member spelled on CAudioPlatform / CTeleportState_00c3e520; each is in the kit or another precursor goes first. Inline slot bodies
+  (0x00C3E320, 0x00C3E330, 0x00C3E340..70) are rule-3 pick-any homes and kit rows, 6b identical. Slot 0 prefers the landed inline-dtor form
+  and drops the CLandscapeBackgroundPatch label; LEFT only within the cap. Main reads the README before shipping (Option S slot-body form).
+  The CListenerState -> CCodaEnvironment rename is a NAME_FIXES / follow-up item, not widened into CODALIST_1.
+- **CODASALVT_1 scope (advisor, CX1i counts) and the list ctor/dtor precursor.** Slot 2 takes (b): a LEFT line under the exact SDK-mangled
+  ?AllocateHw2DVoice@CSalContext@@QAEH... naming CODAALLOC_1. SALVT_1 (about 19 rows: ctor/dtor 0x00C4D000 / 0x00C3E2A0 / 0x00C3E520,
+  ??_G 0x00C3E380 / 0x00C3F360 as Option S include rows of the unit that emits each table in the same retail run (the dtor units), the six
+  inline slot homes, both Release rows, CSalPlatform's four Create*Voice, 0x00C3F380 + funclet 0x012151C0) is approved, with two blocking checks:
+  every row whose relocation targets 0x012B5B80 / 0x012B5BC0 under any spelling joins (one table, one name); and the COMDAT selection of both
+  dtors, slots 1 and 4-7 and both ??_G is read from the SDK objects (pick-any = rule-3 header home, else a strong row; the README cites it).
+  Access letters M (Release@CSalContext) / U (Release@CSalPlatform) are copied from SDK symbols. A fork port that fails is reported to main
+  before it goes LEFT. Net count is recounted at the HEAD holding CODAVOICE_1. 0x00C4D520 / 0x00C4D5F0 (SDK AllocateSw2D/Sw3DVoice, the last
+  rows spelled on CAudioPlatform) go into CODAALLOC_1 or a CODAALLOC_2, not an open follow-up. Main reads the README before shipping.
+  CX1_CODALISTCD_1 (advisor, option (i)) goes before SALVT_1: 0x00C3C8A0 / 0x00C3CAA0 become
+  ??0 / ??1CCodaObjectList, with ??_G 0x00C3CB00 as an include row if 6b reads identical; the CSalContext ctor/dtor and their funclets are
+  retyped as binders only (selves stay for SALVT_1); binders that need an unidentified GameCODA class model go LEFT with no new name.
+  Slice order: CODALIST, CODAVOICE, CODALISTCD, CODASALVT, CODAALLOC, CODASNP, CODAREL.
+  CODALISTCD_1 blocking checks: every row that references 0x0143BC00 by address (any binder outside the kit keeps 0x01224B80 / 0x0122AE10
+  LEFT and no global name lands; a CODA_Buffers name rests on the SDK alone and takes a descriptive line); every row that references the list
+  vtable 0x012B586C joins (one table, one name); the source of the name CCodaObjectBase (HEAD header or SDK text, else a made-up class name with
+  the full search and the note). The retyped CSalContext ctor/dtor may keep their row-local CAudioPlatform model for one kit: main reads the
+  diff before SHIP_LOCALMODEL_OK and the README names SALVT_1 as the kit that retires it.
+- **PDB-set names placed by neighbour order (advisor, LF15_RTREEDTOR_1).** A template-instance name present in a PDB name set (FableWin, Ego_r,
+  Ego_d carved) is one-PDB proven even when the retail address is chosen by neighbour order between byte-identical bodies: it takes no
+  descriptive_names line. The placement doubt lives on the twin's descriptive line (~_Rb_tree), whose basis names both addresses and the order
+  evidence. Existing lines of the old form (204 in descriptive_names.tsv, counted against FableWin + Ego_r + Ego_d carved without @std@@; B's
+  map rows are agree_descriptive) are removed through the tracker tools after B's batch has landed, never by hand.
+- **A self respell ships with every exact-spelling binder (advisor, CX1i CODALIST_1 step-8 stop).** Gate step 8 refuses an address that
+  keeps its old spelling because a LEFT binder still references it (two names on one address; an EXPECTED_MOVES line with no status move
+  reads MISSING). So a kit that respells a self carries every binder of that self's exact HEAD spelling, as a full row or a binder-only
+  retype. LEFT is only for binders on a different spelling that is already unresolved at HEAD. Before gating, the producer lists the binders
+  of every respelled self's exact HEAD spelling (curbind.py) and shows each is a kit row. RESIDUAL_OK lines written by the producer are read
+  by main at ship; any address still carrying two spellings is listed in the README with the kit that retires it.
+  Applied to the CODA slice (amends "one callee per kit"): CX1_CODALIST_1 absorbs CODAVOICE_1 (0x00C4D070, 0x00C3EB00, its hdr.patch and
+  LEFT lines; the name CODAVOICE_1 retires) and drops 0x00C3C930 Release + its binder 0x00C4D1F0; CX1_CODALISTCD_1 takes 0x00C3C930 and the
+  0x00C4D1F0 retype, and 0x00C3D7D0 (binds ??0CNodePool@@QAE@XZ, the exact old self of 0x00C3C8A0) becomes a binder-only retype there, not
+  LEFT. Order: CODALIST, CODALISTCD, CODASALVT, CODAALLOC, CODASNP, CODAREL.
+- **Neighbour order against a landed caller's ~_Rb_tree binding (advisor, LF15 note on 0x004AE200).** When neighbour order and a landed
+  caller's binding disagree on which byte-identical body is ~map and which ~_Rb_tree, the pair is held, not decided by lean. The producer
+  checks (i) both neighbour witnesses (the twin follows the tree ctor, the container dtor follows the container ctor); (ii) which kit landed the
+  caller's spelling and on what basis (no PDB set holds a ~_Rb_tree name, so it is never proven); (iii) a probe compiling the caller against the
+  STLport header without a declaration-only opt-in, reading which dtor symbol the object references. Order stands when both witnesses hold and
+  the probe does not contradict them; the caller is then retyped in the same kit (exact-spelling-binder rule) with a NAME_FIXES line. If the
+  probe sides with the caller, it comes back to main. Where order and binding agree (0x007ADB50), the pair builds with its caller.
+- **Differing-definer rule, pre-existing copy in a kit row (advisor, LF14_SPAWNCOPY_1).** A copy that already differed from an existing home at
+  HEAD, emitted by a row inside the kit, may stay when: comdat_cmp of that COMDAT, HEAD object against kit object, reads IDENTICAL (the kit
+  leaves it byte-unchanged); the kit carries a hand comdat_cmp table (home vs copy DIFFERENT pre-existing; HEAD copy vs kit copy IDENTICAL);
+  the README and FINDINGS name the copy, what it calls and whether the spelling has a home; and the fix kit is the producer's next kit (up to 6
+  attempts, the row's grade kept; on failure, evidence to main, FINDINGS_LOG, coord_followups). The kept-definer input is preferred over a
+  callee-line swap; main reads the table and the row diff at ship. Case: 0x00DE6C20's ??_G?$CSpawnedFunc1<CQ_RansomVictimScript,CScriptThing>
+  (30 bytes, calls an out-of-line ~CSpawnedFunc1 because its inline_depth(0) scaffolding covers the ctor specialization) vs home 0x00DE8340.
+- **Tree-dtor twin placed by the tree's own member run (advisor, LF15 RTREEDTOR_5 proposal).** Where the container dtor follows its container
+  ctor but the ~_Rb_tree twin does not follow the tree ctor, the twin may still be placed when a positive witness holds: at least one adjacent
+  neighbour is a non-stand-in name (not a stand-in or descriptive guess) of the same _Rb_tree instantiation as the callee (_M_copy, _M_insert,
+  insert_unique, equal_range...), listed by address and tracker status; and the PDB sets plus the census show no other container over the same
+  tree arguments (a ~multimap / ~set over that tree, or a class whose only member is the map, would inline the same body; a hit goes to main).
+  "Elimination" (same body, ~map side decided, no PDB ~_Rb_tree name) is not a basis by itself; such pairs stay held (0x004AD690 pair). The
+  basis token is the same as kits 1-4; the note names both addresses, the neighbour addresses and the same-body fact. A landed real-STLport
+  caller that binds the twin's ~_Rb_tree spelling (0x00CBFB7D -> 0x007ADB50) is a strong second witness; count it as a cleared link item.
+  Main reads the README of the first two kits of this form. Applies to account B's pairs too.
+- **split_unknown is not a member-run witness (coordinator, LF15 question; applies the member-run rule as written).** A neighbour whose tracker
+  status is split_unknown is neither a non-stand-in nor a proven name, so it does not witness a tree-dtor twin. 0x00792880 / 0x00797C20 stay held
+  unless another adjacent neighbour qualifies.
+- **Tree-dtor pairs over a stand-in _M_erase callee (advisor, LF16 request).** Where both classic witnesses hold (the twin follows the tree ctor,
+  the container dtor follows the PDB-named container ctor), the container ctor fixes the tree arguments, so the stand-in callee is ported as
+  STLport _M_erase<that tree> in the same kit as the pair (supersedes "leave the stand-in callees out" for such pairs; option (b) collapses into
+  this under the exact-binder rule). Blocking before build: every caller of the callee by address (xrefs, any spelling) with the container it
+  operates on (a caller whose member type a PDB layout proves to be a different tree returns the pair to main; the body alone cannot tell
+  same-size trivial trees apart); and an ownership check against CX1_owned.txt, reserved.py and B's list. The callee's name is one-pdb if
+  its spelling is in a PDB set, else a descriptive line naming the pair and both witnesses. Only binders on different, already-unresolved
+  spellings go LEFT; net unresolved never rises. Pilot LF16_RTREECALLEE_1 (0x0079EEC0 set<CThing*>, 0x00566110 map<enum,float>, 6 rows); main
+  reads its README. Pairs whose witness is the member run (not both classic witnesses) wait until the RTREEDTOR_5/_6 READMEs are reviewed and
+  the pilot has landed. A pair whose callee key type was held as unproven (0x00630D90) needs the PDB spelling that fixes it before it builds.
+- **CODASNP_1 scope (advisor, CX1j request).** CX1_CODASNP_1 takes option (a): SetNotPlaying 0x00C436C0, FlushQueue 0x00C437C0, ReleaseQueue
+  0x00C43810, the SetBuffer port 0x00C43E20 (it binds 0x00C436C0's exact HEAD spelling and SetNotPlaying is private, so the caller must be a
+  CCodaSource member), its callee 0x00C43D30, and the 0x00C43EC0 retype with DATA_ADDEND. Blocking before build: close the exact-binder set
+  (binders of 0x00C43E20's exact HEAD spelling, and theirs); any row beyond these goes to main first. 0x00C43D30 takes one name, the SDK symbol,
+  with SDK diff counts for it and SetBuffer and descriptive lines basis sdk. No casts; CODAREF_1's LEFT (b) lines on 0x00C43E20
+  (?Release@ / ?AddRef@CSoundBuffer) retire, else back to main. A CCodaSource.h opt-in reached by an include row goes in a header-only precursor.
+- **DATA_ADDEND evidence amendment (advisor).** For GameCODA data, where no PDB set names anything, the new data spelling's evidence may be the
+  SDK symbol plus the landed binding of the containing object (?CODA@@3VCCodaContext@@A at 0x0143BB58); main reads LEAFEQ_DATA_ADDEND.txt at ship.
+- **Sibling-class PDB proc in the retail run (coordinator, LF17 scope note; LF17_GETTARGETPOS_1).** A two-address byte-identical collision may
+  split when two PDB sets name the member on two related classes and each retail address sits inside the agree_pdb run of one class in that
+  class's Ego_r object proc order; the README lists both proc orders, the neighbour addresses with statuses, and the binders (exact-binder rule).
+  A copy without its own name evidence keeps its spelling.
+- **Home linkage follows where retail put the body (advisor, LF17_RFTRAITS_1).** Before choosing strong vs pick-any for a home, read the Ego_r
+  line records' source file for the proc: a .cpp body is strong; a header body is pick-any, and the producer probes header forms that are not
+  in-class inline (out-of-class template-member definition first; 6 attempts) before falling back. A strong home over a header body lands only
+  as a recorded divergence (forms tried in README, FINDINGS, coord_followups). Check the family first: if the member is user-declared
+  (compgen=0) for other T of the same template, it belongs to the primary template and the kit follows the family's form. A binding line
+  moves only when a relocation witnesses the new address, else it is deleted; references to the old spelling are listed by symbol, not only
+  by address. "0 callers" does not prove retail inlined a body (an expanded strong same-unit function looks the same without /OPT:REF):
+  without a header line record the inline-home form is marked scaffolding.
+- **CODAALLOC_1 merges into CODASALVT_1 (coordinator, CX1j gate-4 stop).** Slot 2's body calls the exact SDK ?AllocateHw2DVoice@CSalContext,
+  whose address 0x00C4D440 still carries another label, so strict leaf (reloc_identity RELOC_NAME) refuses it. Rather than relabel an address
+  ahead of its self respell, the five allocators (0x00C4D240, 0x00C4D440, 0x00C4D4B0, 0x00C4D520, 0x00C4D5F0) join CX1_CODASALVT_1 (23 rows);
+  the slot-2 LEFT line and the CODAALLOC_1 name retire. The exact-binder closure is rerun over every respelled self at the gate HEAD. Order:
+  CODASALVT (with ALLOC), CODASNP, CODAREL.
+- **DATA_ADDEND rows in the build step (coordinator, CX1j CODASALVT_1).** respell_batch has no DATA_ADDEND support, only gate step 7d does. A
+  row whose data relocations change spelling and addend together (0x00C4D440 / 0x00C4D4B0: made-up globals -> g_SalCaps +4 / +0x1C / +0x88) is
+  staged as a replace owner with hand self / table lines, so gate step 7d (leafeq --data-addend) proves it; no private respell_batch copy.
+  The kit carries DATA_ADDEND.tsv in its output.
+- **plan5 RESERVED "CODEX C10_unknown_unverified" rows (coordinator, LF17 RTREECALLEE_2).** A row held only by that stale catalog bucket, and
+  in no active list (cx1_list.tsv, CX1_owned.txt, any in-flight file but the producer's own), is released to link_first like the
+  plan5/assign/parked rows; the README cites this line and the reserved.py hit.
+- **Template-instance twins split by their element run (advisor, LF18 PTRAITS_1).** A byte-identical CPersistTraits<T> (or similar) twin may
+  take another instance's spelling when two PDB sets name that instance and the twin sits in that element type's run. Since equal layouts make
+  the bytes prove nothing, the producer first: runs label_trust.py on both addresses and lists every byte-identical retail body (a third body,
+  or no run of its own for the kept twin, goes to main); gives the statuses of the run neighbours and walks the caller chain to a member Ego_r
+  types with that element; finds or generates the element header (gen_class_headers.py, sizeof, mangling test; main commits it alone). Linkage
+  follows the line-record source file, within the landed family's form (family-wide divergence logged). No descriptive line for a PDB name. Each
+  further family of the form gets its own note. Parallel adjacency to another tree's members is not a witness. File statics needing internal
+  linkage (@ilog@4) hold with the anonymous-namespace six unless a landed file-static precedent is shown.
+- **B batch 3 rulings (advisor).** (1) The positive-witness rule covers tree clear() pairs: an order taken from one bound pair whose bodies
+  sit in different units is not a witness; member-run-decided pairs land with the neighbours in the basis, others hold. (2) Landed tree-dtor
+  kits placed by elimination are not reverted; their ~_Rb_tree basis is reworded, and a same-tree-container hit gets a fix kit. (3) CX1_owned
+  addresses inside B's band that CX1 has not in flight (0x00B95F60, 0x0098C2F0) may be carried by B. (4) Kits that edit widely included headers
+  land last as one batch, followed by one census refresh; A-side kits stay ahead of B's.
+
+## 2026-12-20 advisor ruling: an EH funclet row is graded on its parent's own $L block (CX1_CODASALVT_1, 0x012151C0)
+- Case: a TU that also emits an inline EH-framed function, here the SDK's inline ~CSalContext beside ~CSalPlatform 0x00C3F380. Then two `$L` blocks reproduce the funclet's masked 8 bytes. `funclet_extractor` took the first in section order (~CSalContext's) and step 4 read ??1CCodaObjectBase where retail jumps to ~CSalContext.
+- Ruling: fix the tool (option a). Do not change the source away from the SDK's inline destructor (option b).
+- Rule (verify_and_land.funclet_extractor, `parent` argument):
+  - When several blocks match, the row's block is the one whose `.text$x` section is associated with the parent's own function.
+  - The parent comes from its address, through the `// Leaf:` line of the parent source that the row #includes (`funclet_parent_leaf`), not from the row's own label.
+  - If no block's owner equals the leaf, a block whose owner starts with the leaf counts (a head-only Leaf line).
+  - If no owner matches, the first block is kept only when every match has the same in-slice relocation symbols. Otherwise the row fails with FUNCLET_AMBIGUOUS.
+  - A single match, or a parent source with no Leaf line (about 422 of the 1,366 funclet rows), keeps the old first-match behaviour.
+  - funclet_pairs, the census drv.py and pk_all/audit_run.py pass the same parent, so gate, audit and census pick the same block.
+- Never a tie-break that consults the binding table: it would stop step 4 from ever failing on these rows.
+- Proof: all 944 funclet rows whose parent has a Leaf line were compiled at 1fe1e5c776 and their old and new picks compared.
+  - 888 are unchanged.
+  - 56 change. All 56 now sit at exactly the "funclet block offset" their own source states; the old pick did for 19.
+  - 0 are ambiguous.
+  - The byte grade is unchanged (all RELOCATION_MATCH). Only the slice's relocation pairs change, so the census re-reads those 56 rows.
+
+## 2026-12-20 coordinator tool fix: HEAD grade for the R-B2-1 / R1c grade guard (CX1_CODASNP_1)
+- Steps 7d's data-addend (R-B2-1) and alignment (R1c) accepts need the row's step-4 grade to equal HEAD's.
+- HEAD's grade was read only from rebuild/oracles/reloc_audit.tsv, last regenerated 2026-12-09. A row landed since then has no line there, so the guard stopped with "HEAD none" (0x00C436C0, 0x00C43E20).
+- Fallback: the census cache entry for HEAD's exact source file, `cache/<addr>.<sha1 of HEAD's file>.tsv`, first-line grade.
+- Changed 2026-12-22: the order is reversed. The census entry of HEAD's exact source is read first, `reloc_audit.tsv` second (function `headgrade`, used by R-B2-1 and R1c). An old audit line had measured another function of the object (0x004E74F8).
+- If HEAD has no file at that path, or the census has not read that exact source, the guard still stops.
+- The guard is unchanged otherwise: no fresh compile, no table lookup.
+
+## 2026-12-20 advisor rulings (ratifications and B_OPTFACEVEC_1)
+- Ratified:
+  - the 7d grade-guard fallback (1f27558ec3), which stops in the safe direction when the census has no reading;
+  - LF18_KEYPRESSED_1, a same-class sibling PDB proc: two PDB sets, matching order and sizes, and the FableWin push 1 / push 2 constant.
+- B_OPTFACEVEC_1, a debt copy that changes but stays NEQ while the same row's other copies improve:
+  - No new gate rule. "A changed debt copy counts as gained" stands.
+  - The kit is held while B ports the CUniqueVertex family.
+  - Only if the port does not converge: an explicit kit line allows that one copy. The line names owner 0x00ACDB80, the symbol, home 0x00AD7E80, and the HEAD and kit copy sizes. Conditions:
+    - the copy is NEQ at HEAD and after (never EQ to NEQ);
+    - the 6b opt-in is the only source change behind it;
+    - the owner's NEQ count and LNK2005 do not rise;
+    - a follow-up line names the port, with the fix kit next (S2_SUBDEF-4 form).
+  - The step-5 reader for that line is built only when B reports the port failed.
+
+## 2026-12-21 owner decision: generated link-only stand-in names for addresses with no name evidence (RP1 tier B)
+- Owner, verbatim: "Allow generated names". This answers RP1's report (rebuild/candidates/manual/naming/link_first/research/pilot/REPORT.md, section 4, option iii).
+- Scope:
+  - Addresses in link-first groups 1-3 with no name evidence anywhere (RP1 recipe R9, about 2,159): no PDB set, symbol map, RTTI, string or SDK name.
+  - The R8b / R8c rows where callers agree on one made-up spelling of the same form (89).
+  - Each one breaks the link today only because several rows share one stand-in spelling.
+- Form: `<stem>_<addr>`.
+  - The stem says what the function does, in the class / module style of its family. With an evidenced class: `CTCHeroMorph_ReleaseBankIndex_007223d0`-style. With no evidenced class: a module or behaviour stem such as `BankLoader_ReleaseEntry_00c17910`. (These are illustrations of the form, not names to use.)
+  - If no class is evidenced, the stem names no class. It uses the module (the retail source run / neighbours' landed class, stated as such) or the behaviour alone.
+  - Constructor / destructor / operator selves (`??1T` and kin) can't take a name without renaming their class. The class rename follows the same stem rule, and must be a 1:1 rename of the HEAD struct with an identical body (no new local model).
+  - Each row source carries the owner's note that there was insufficient naming evidence, as well as the descriptive line.
+- Before the first kit:
+  - a probe of about 30 rows across every symbol shape must show the rename leaves the object identical (0x007E2A60 shows codegen can depend on a typedef name);
+  - R9 rows whose body calls a callee with a proven template name go to agents, not the generator.
+  - Stems come from one reviewed table, FAMILY_STEMS.tsv (one line per stand-in family or shape). Main reviews it before any kit, and it lives in the repo.
+  - A stem may name a class only when the class is evidenced (vftable owner, RTTI, a ctor/dtor table store, a typed caller member). Propagated catalog labels are not evidence for a class.
+  - No VirtualNN_<addr> / Unproven / bare-address placeholders.
+- Never over a proven name: tier A / C names (PDB, map, RTTI, SDK) always win, and a generated name never replaces a name with any evidence.
+- One address = one name: the same generated name everywhere for that address. A rename-only edit must not change bytes, and the gates check every kit as usual.
+- Visibility:
+  - Each generated name gets a descriptive_names.tsv line with basis `generated:link-only`.
+  - The tracker counts it apart from proven and from hand descriptive names, as its own status, so the real-name work stays visible.
+  - Later evidence replaces it like any other descriptive name.
+
+## 2026-12-21 owner decision: the symbol map outranks the old catalog labels
+- Owner, verbatim: "Yes, we want to use our symbol map since that is newer than the old catalog".
+- The symbol map is $S/codex_review/symbol_map/out_7eefa5473e (PDB-derived; never committed). Its generator is lane_tools/symbol_map/.
+- Where the symbol map and a catalog label (build_candidates.ps1 / manifest) disagree, the map wins.
+  - Catalog labels are propagated across byte-identical bodies and are often wrong (RP1); they are never evidence by themselves.
+- Names:
+  - A map name of tier P1-P3 is accepted as a source by itself (RP1 recipe R4: backtest 704 right / 28 wrong). This answers RP1's "needs a new ruling".
+  - If the exact spelling is also in a PDB name set, it is one-PDB proven as before. Otherwise it gets a descriptive_names.tsv line with basis `symbol-map:<tier>`.
+  - It goes before any generated name.
+- Limits:
+  - An address with a byte-identical twin body is never named from the map alone. The map cannot split twins (17 of R4's 28 misses); the element-run / caller-member rules decide those.
+  - Dinkumware-flavoured map names (`_List_val`, `_Buynode` and the like, from FableWin / Ego_d) are never used for retail's STLport code.
+  - CAND-tier map names (RP1 R6) are evidence for an agent to weigh, never applied by a tool.
+- Classes: a map name's class counts as class evidence for a generated stem, under the same twin limit.
+
+## 2026-12-21 amendment (advisor): generated names and template-member bodies
+- Found at the GEN_PILOT_1 review. Row 0x0040D850 (`?Release@CIVCP@@`) describes itself as `CIVCountedPointer<T>::Release`, and the PDB sets hold 30 `Release@?$CIVCountedPointer` instances. "No name evidence at this address" is not "no name evidence" when the body is a known template member and only the instance type is unknown.
+- Before a generated name, each row's body is checked against template members:
+  - mask-compare it against every donor function (many-to-many hits kept);
+  - for STLport shapes, compare it against the landed agree_std rows (the donors use Dinkumware).
+- If the body matches one template member X<T>::m:
+  - if a caller, binder, typed member or element run fixes T, the row is agent work (element-run rule), never generated;
+  - if nothing can fix T, a generated name is still allowed. Its stem is the real member name (`Release`, `clear`, ...), the row note says "instance of X<T>::m, T not determinable", and the descriptive basis is `generated:link-only:template=X::m` so these rows can be found later.
+- FAMILY_STEMS is keyed on spelling plus masked-body hash; the generator refuses a row whose body hash is not in the reviewed table (RP1: 95 body shapes under `Release@CIVCP` alone).
+- The class-rename path stays off until it has run on real rows.
+
+## 2026-12-21 advisor rulings: GEN2 template-member classes (Q1-Q4) and TU-flag copies
+- Q1, rows matching both CDefPointer<T> and CIVCountedPointer<T> (Release / destructor; Adopt rows on Reset):
+  - First, scan raw retail .text for E8/E9 rel32 references to each address, bucketed by call vs jmp and by whether the source is an unwind funclet.
+  - Referenced only from unwind funclets: the member is the destructor, and the funclet's parent may fix T. If it does, the row is agent work.
+  - Truly unreferenced or mixed: a generated name is allowed. The stem is class-less: Destructor where funclet-only, else Release, or Reset for the Adopt rows.
+  - The note and basis list every matching key (both templates, both members) and mark which keys are proven and which are descriptive-only. GEN2 reconciles its "descriptive-only" reading of CIVCountedPointer with the 30 PDB CIVCountedPointer<T>::Release instances.
+  - Before any kit, confirm `generated_ok` in naming_status.py accepts a multi-key `template=A::m|B::m` basis.
+- Q2, neighbour-run evidence:
+  - Rows sandwiched between two neighbours of the same instance go to agents. They must show both neighbours come from the same compiland. A name landed this way is descriptive one-source (layout predictor), never proven.
+  - Rows with a neighbour on one side only, or with neighbours of different instances, become iii generated rows with the neighbour named in the note. The B batch 3 ruling stands: parallel adjacency is not a witness.
+- Q3, scalar / vector deleting destructors (??_G / ??_E bodies shared by many classes): held, no generated stem. A deleting destructor is reached from a vtable slot whose RTTI gives the class, so emit vtable xref -> RTTI class per row and route the rows to the AP_GD_1 recipe.
+- Q4, stems for special members:
+  - Take the spelling already used by landed rows and descriptive_names.tsv for constructor, destructor and increment stand-ins; do not invent a second convention.
+  - Otherwise the stem is the member's own name.
+  - No stem may start with an underscore (`_M_clear_<addr>` is reserved at global scope): drop the leading `_M_`/`_`.
+- Before kitting tree-clear rows, check each against CX1_owned.txt, the other in-flight lists and B's RTREECLEAR claims.
+- TU-flag copies (LF21, CDefPointer vector family): a referenced pick-any copy that differs from its home only because its TU uses other flags (/Oy- frame pointers, 37 vs 35 bytes) still fails 6b. No new gate rule (same as B_OPTFACEVEC_1): the final link would depend on object order. A partial kit that leaves those callers untouched may ship if it passes 6b and clears the collision; otherwise the family is held.
+
+## 2026-12-21 clarification (GEN3): a callee can fix T
+- Applies the template-member amendment. If a candidate's callee carries the concrete instance with evidence stated in a landed row source, that callee fixes T. Examples: a named _Rb_tree<..>::_M_erase, _List_base<T>::clear, or __destroy_aux<T*>. The evidence counts even if the callee's tracker status is still split_unknown.
+  - Such rows are agent work, never generated names. Generating them would write "T not determinable" into a source whose callee names T.
+  - Pairs sharing one callee (the map::clear / _Rb_tree::clear pattern) are named by hand, as in B_RTREECLEAR_5.
+- Rows whose only shape hits conflict on their callees are held until an agent checks one of them. An example is Destroy@Pair: pair<..>::~pair with differing ~CWideString / ~CCharString / ~CBaseIntelligentPointer callees.
+- A stem-table line may be withdrawn (stem -> AGENT / HELD) without approval. Adding or changing a stem still needs main's approval.
+
+## 2026-12-21 advisor rulings (LF21): ~list / ~_List_base twins, vector::_M_clear access
+- ~list<T> and ~_List_base<T> compile to identical bytes (clear call, then free). For an unreferenced body of that shape whose T is fixed by its callee:
+  - a lone row takes ~_List_base<T>;
+  - a byte-twin pair over one callee in ONE unit: the lower address takes ~_List_base<T>, the higher ~list<T> (corrected 2026-12-23; it said the
+    reverse, after R-B1-4). VC7.1 writes a callee before its caller into the object, whatever the flags: the same holds for ~_Rb_tree (lower) and
+    ~map / ~set, for _Rb_tree::clear (lower) and map::clear / set::clear, and for erase. Measured on a trial unit with /O2, /Os, /Ob0, /Ob1 and /GX, and
+    in the landed table: 18 of 18 near ~_List_base / ~list pairs lie so. Two addresses in different units say nothing by their order: there the
+    unit decides (a unit that only destroys a map emits only _Rb_tree::clear). R-B1-4 is withdrawn; its 21 landed pairs, all descriptive, are
+    corrected in one kit of account B;
+  - all are descriptive (one-source:callee-list), and the note says the two members are byte-identical.
+  - Before each row, check the spelling is not already defined at another address for the same T. If it is, the row takes the other member.
+  - If a landed same-T pair whose order a caller fixed contradicts this order, flip it and report.
+- vector<T>::_M_clear is protected in STLport (stlport/fable_containers.h), so its self is the IAE spelling. Decide access from the header, never from binder counts. Respell binders spelt QAE (row-local) in the same kit where their leaf is unchanged, so no made-up binder keeps the row split_fixable.
+- A NAME_FIXES access respell (public QAE -> private AAE for an STLport _M_erase self) goes into the kit that needs it, covering the self and every binder, with rename equality.
+- A row is never held because its family is held for another reason. Build one row as a probe and hold only what 6b stops.
+- A set<K>::clear name found by elimination among a callee's clear bodies says in its note that a wrapper member inlining the clear has the same bytes.
+- Amendment, the same day (LF21 order check): the ~list / ~_List_base pair order is flipped. The lower address takes ~_List_base<T> and the higher ~list<T>.
+  - Evidence: CLevelLoader's scalar deleting destructor 0x006C2E90 destroys member +0x14, which Ego_r.pdb types as ObjectList, list<CCountedPointer<CLevelLoader::CObject> >. So the higher twin 0x006C2D20 is ~list, and the lower 0x006C2CE0 is ~_List_base.
+  - The landed 0x00742290 comment orders 0x00743250 / 0x00743B10 the same way.
+  - Every apparently lone row turned out to have a byte twin over its callee (twin scan with call displacements masked), so lone rows are re-checked for a twin first.
+
+## 2026-12-21 advisor ruling (LF21): R4b declarations need a census binding from the leaf
+- The R4b check stays as it is, with no exception and no flag. Its census-binding condition is the only retail evidence that the declaration points at the right home.
+- Where a differing pick-any copy is referenced only from another pick-any COMDAT in the caller's unit, not from the leaf:
+  - Find the holder: dump the caller object's relocations to see which COMDAT carries the reference.
+  - If the leaf calls the holder and the census binds that call to the holder's home, declare the holder instead. The unit then emits neither copy, and the stock rule passes.
+  - The leaf must be unchanged, and every other COMDAT in the object must be unchanged apart from the dropped ones. LEAFEQ alone misses a sibling that used to inline the member.
+  - If the holder's home has not landed yet, hold and retry after it lands.
+  - If the holder differs from its home because of TU flags, hold under the TU-flag ruling (35870614a5).
+  - A new shared-header declaration-only opt-in needs the same evidence; it is not a way round the check.
+- Held rows stay claimed (LF1.txt or a held list that owned.py reads), so GEN batches never generate a name for a row whose T is fixed.
+- A sandwich whose T contradicts itself is no evidence: the T already has that member at another address. Those rows go back to GEN as Q/iii, with the contradiction in the note.
+
+## 2026-12-21 owner decisions: vendor rows, B's band, CX1's claims (after the FZ1 feasibility review)
+- Vendor rows (GameCODA / libpk, DirectShow, vorbis and the like). Owner, verbatim: "You can generate, but double check that there isnt a name available in the sdk."
+  - Before a generated name, search the vendor SDK / source tree for that function: headers, sources, .def / .map / .lib exports, debug strings.
+  - Any SDK name found wins, as a one-source descriptive name (or proven if a PDB set agrees).
+  - Otherwise a generated <stem>_<addr> name under the generated-names rules, and the note says the SDK was searched.
+- Account B's band while B is paused. Owner: "Take it while paused". A's agents may work rows in B's band (B_LIST.tsv) except rows in a B kit that is shipped but not landed, or in B's own in-flight state. Each release is logged in the coordination log so B skips those rows when it resumes.
+- CX1's claims. Owner: release them. $S/p7_inflight/CX1_owned.txt (952 addresses; last CX1 kit 12-20 22:50) is released. CX1's saved state stays in the repo; a restarted CX1 takes a fresh claim list.
+- Plan (FZ1 feasibility, $S/fz1/FEASIBILITY.md):
+  - Run the full link probe once, after GEN_B03 lands and a FINAL_OK refresh, at a pinned sha. Until then the tracker is the proxy.
+  - No new caller-respell tool: the existing respell_batch / brebind path gets one counted dry run.
+  - Three agents: GEN (B03, then vendor and B-band stand-ins), STLport family ports (groups 1 and 2 together), and PDB-named self-side rows.
+
+## 2026-12-21 owner decisions after the FZ2 automation review (speed first)
+- Template-instance generator rows (FZ2 tinst.py) may carry their binder's row-local template or class model, marked for cleanup (owner: "Allow, mark for cleanup").
+  - This includes models of a class that has a shared header. That is an exception to the shared-header rule, so:
+    - every such row lists the class in its kit's LOCAL_MODEL_CLEANUP.tsv (address, class, header) and in its README;
+    - the line goes into rebuild/candidates/manual/naming/LOCAL_MODEL_CLEANUP.tsv at landing;
+    - ship.sh accepts the model only with SHIP_HDRMODEL_OK=1 and that file present.
+  - Bytes and link must still pass the full gate. The cleanup (porting the model onto the shared header) is later work, never skipped.
+- Self-only generated rename for collision rows (FZ2's 403; owner: "Allow, link-fix only"):
+  - A collision row whose self is a shared catalog label may take a generated <stem>_<addr> self while its callers keep their spelling. The caller spelling then has one target and the generated alias table maps it (group 4).
+  - The row note says "callers resolve through the alias table". The tracker may still count it open until the callers are respelt.
+  - Allowed only where the caller spelling has exactly one target after the rename (checked against the binder table). Never where evidence fixes the real name.
+- Weak hints (owner: "Yes to both"):
+  - An unproven hint (PDB object-order neighbour, an unproven callee name, a layout guess) no longer blocks a created name. The hint goes in the note.
+  - Where the fix direction is undecidable by rule (FZ1's "unify to self"), an agent takes the cheaper edit with a generated or best-guess descriptive name, and notes the other candidate.
+  - A proven name (two sources, or one PDB set) still always wins.
+
+## 2026-12-21 advisor ruling: deleting destructors with no RTTI class (amends Q3)
+Under the owner's standing instruction, the advisor answered this one. The AP_GD_1 route (vtable xref -> RTTI locator -> class) reached 0 of the 450 held deleting-destructor rows. 192 have no reference found by gtable.py. 258 sit only in RTTI-less vtables: 245 vendor (GameCODA / libpk is built without RTTI) and 13 game. The Q3 hold is released as follows:
+1. Rows with no reference found by gtable.py take a generated link-only name. The stem follows the body shape: `ScalarDeletingDestructor` for the ??_G shape, `VectorDeletingDestructor` for the ??_E shape. The name is `<stem>_<addr>` with basis `generated:link-only:dtor-shape`. Note: "deleting destructor; no reference found by gtable.py; class not determinable".
+2. A row held only in RTTI-less vtables takes the same treatment, judged per vtable, only if (a) no landed row or census symbol gives that vtable's class a name (a ctor or dtor that stores the vtable, or a `??_7` spelling) and (b) the SDK has no class name for it (owner rule for vendor rows). If either check finds a name, the class can be determined and the row goes to agents. Each note cites the holding vtable address.
+3. A new spelling must not keep a propagated real class token. If dropping it needs the class-rename path (off), the row stays held.
+4. Rename-only: the object is bit-identical apart from the symbol.
+5. Each stand-in family stays inside one kit, so the last-definer move is predicted in-kit. No family drops to zero definers while a landed row still references its spelling.
+Check before building: raw-scan the image for about 10 of the game rows in pool 1 (the address as a dword and as a rel32 target). Any hit stops the pool split.
+
+## 2026-12-21 owner decision: rows with a third caller spelling (AUTO1 question Q1, tier C, 92 rows)
+- Owner, verbatim: "Do whichever of the 92 can be done automatically, then do the remaining work by hand".
+- Automatic part (82 rows, link-fix only). The row takes the caller spelling X whose copy is byte-identical to retail. Another caller keeps its made-up spelling, and the generated alias table maps it (group 4).
+  - Allowed only where, after the change, that leftover spelling has exactly one target and is nobody's self, and is in no PDB name set.
+  - X must not be an invented name. The README lists each leftover caller (address, spelling), the row note says "other callers resolve through the alias table", and the tracker keeps the row open.
+- By hand, after the automatic part:
+  - the 10 rows whose X is itself an invented class name: 0081a650, 0086f090, 009922f0, 00a95a10, 00bbd7b0, 00c10730, 00c10760, 00c10770, 00c22790, 00c2abd0. They need a real name first. No tool lands them;
+    research result (GEN5, reviewed): 0081a650, 00a95a10, 00bbd7b0 and 0086f090 have proven element types (Ego_r layouts plus PDB-named callers). 009922f0 takes `CASoundManager::CRegisteredBank`
+    as a one-source descriptive name (Anniversary 360 publics; the TLC record layout agrees). The five 00c1/00c2 rows are libpk vendor code, so the 2026-11-04 vendor ruling covers them, not Q2:
+    a class name that is already landed on the same table (or in the landed caller), listed in descriptive_names.tsv;
+  - the leftover callers of the 82 rows, respelt to the row's name, and any row a gate stops.
+
+## 2026-12-21 rule: class-table slots are name evidence
+- A generated link-only name is not allowed for an address in an RTTI vftable when a PDB lists a method of that class and landed rows of the same class family fix which method the slot holds. The row takes that PDB name.
+- An anonymous-namespace class counts like any other: match by class name, because the `?A0x` hash differs between builds.
+- Found at the GEN_B05 review: 18 of its 24 rows had such a name (CCreatureAction_Kraken* / SummonerCharge* in FableWin.pdb). No other generated row, landed or queued, did.
+- `link_first/coordinator/slot_name_check.py KIT_DIR` checks it from the retail exe ($FABLE_EXE). ship.sh runs it on every kit with generated names, and force does not skip it. Generator lanes run it before their gate.
+
+## 2026-12-21 owner decision: the full landing gate runs once per kit
+- Owner, asked "Run the full check once per kit, at landing, instead of twice?": "Yes, once per kit". No check is dropped: a kit still lands only after `land_check.sh` prints GATES_PASS.
+- Builder (account A lanes): build as before (every row compiles and matches, copies compared), then run the pre-check on a clean tree and keep its log:
+  `LAND_PRE=1 bash <kit>/land_check.sh $OUT > <kit>/logs/precheck.log 2>&1`, which ends with `KIT_<kit>_PRECHECK_PASS`. It takes about a minute (steps 0 to 3 and the tracker). Reset the tree afterwards.
+  Do not run the full gate, and do not use a gate slot. The source-file check for helper rows (line records), slot_name_check and the pick-any variant screen stay the builder's work.
+- Coordinator: reviews the kit, then `ship.sh`, which marks it ONE_GATE. The landing runs the full gate, and land_followon also stops when step 6b finds a definer of a new self that is not identical, unless the coordinator put DIFFCOPY_OK.txt in the kit.
+- `landq4.sh` sets a refused kit aside ($S/landq.aside, reason included) and goes on. Two refusals in a row, a failed commit or an incomplete restore still stop the queue.
+- Account B builds on its own machine and keeps its own full gate.
+- The pre-check does not run the behaviour tests, so the builder runs `link_first/coordinator/kit_tests.py KIT` first (every row's test, compiled and linked as the gate does) and keeps the output
+  as `<kit>/logs/kit_tests.log`; its last line must say `0 not PASS`. (2026-12-22, NE2: a kit passed its pre-check while a test still defined a callee with its old parameters.)
+- Since 2026-12-22 the pre-check also runs step 3b (residual binders); that step had refused PB1_TINST_2 at landing.
+- Extended 2026-12-22 to class tables without RTTI (script and definition classes): NR6 found landed generated names on PDB methods there. slot_name_check now reports these too (SLOT_NORTTI); 28 landed rows
+  plus 00cdcc00 and 0085a680 are booked for repair (GEN5, GEN_VSLOT_2). A class name we made up ourselves is not name evidence: a row in such a table may keep a generated name.
+
+## 2026-12-22 owner decision: class-rename trial (AUTO1 question Q6)
+- Owner, asked "Should I start a small trial that renames invented classes to their real names?": "Start the class trial".
+- Covered: an invented (or wrongly propagated) class name is replaced by the real one, everywhere it is used, when evidence gives the real name (a PDB symbol or type record; the shipped SDK, which stays descriptive).
+- Not covered: giving a stand-in class such as `T` a created name. That is the larger part of AUTO1's 97 rows (29 rows whose self is `??1T@@` and kin), and it needs its own decision.
+- A rename is 1:1: same layout, same bases, same bodies. Every touched row's object must equal its landed object apart from the renamed symbols, and must still match retail. Where the real name already has a model, use that one model and delete the invented twin.
+- Coordinator ruling (2026-12-22, NE2_CLASS_1), for a class that gains its real virtual functions with its real name: the whole object cannot stay equal, because the stand-in had a dummy vftable. Such a row
+  passes when (a) its own function equals the landed one apart from the renamed symbols and still matches retail; (b) every function the new object adds or changes is EQ in pk_all (retail's own bytes at a known
+  address; NEQ or NEQ_AMBIG stops the kit, and so does a NOADDR copy that the row's function or vftable reaches; unreached NOADDR pick-any copies, such as inlined STLport helpers, are only listed); (c) every slot of an added or longer vftable goes to the function in retail's slot, and the table has retail's length; (d) the README lists per row
+  what was added, changed or removed. All other rows keep the whole-object rule. Report both counts: whole object equal, and own function equal only.
+  NE2_CLASS_1: 6 whole objects equal; 4 rows gain or lose parts (??_GCET is EQ at 0x00C08790, ??1CET EQ at 0x00C08780, the one slot of 0x012B1A54 is 0x00C08790).
+- An invented name that several unrelated classes share is not renamed as a whole: only the uses that belong to the class whose evidence is cited.
+- Trial (NE2, kits NE2_CLASS_1 to 3): `CVtable_012b1a54` -> `LHA::CET` (type record in Ego_r and FableWin); `CReverbPreDelay` -> `CFloatPitch` and `CDspGain` -> `CFloatFilter` (SDK 2.10);
+  and four destructors landed as `CTCInventoryItem::OnDie`: 00457b72, 00457e77, 00458504, 004de60a. Research found about 45 classes of this kind (NR NAME_FIXES). Whether to rename them all is decided after the trial.
+- What the trial decision holds back (coordinator, 2026-12-22): a kit whose purpose is to replace an invented class by its real one across its rows waits for the owner's decision after the trial, whoever builds it.
+  Waiting: GEN_SDK_1 (GameCODA CSalBuffer family and others, 36 selves; the coordinator had cleared it as a 1:1 rename, which went beyond the owner's answer), family 1 of GEN_HAND_2 (`CSoundBankRecord` -> `CASoundManager::CRegisteredBank`,
+  30 selves), the CCodaFrameStreamer mailbox (`CMailboxQueue` -> `PKCMailbox<CCodaFrame*>`) and 0x005C2086 (`NInventory::CCategory`). They may be built and pre-checked, not shipped.
+  Not held back: single functions from the NR2 and NR3 lists, whose edit the owner approved ("Yes"), even when the proven name puts the function in another class (NE3_CODA_1), and stand-in classes such as `T` or `Slot` that take a proven name.
+
+## 2026-12-22 owner decision: rename all remaining invented classes to their real names (after the class-rename trial)
+- Owner, asked "Should the agents rename all the remaining invented classes to their real names, starting with the 93 functions already researched?": "yes".
+- Trial result (pre-checks passed, kits read): NE2_CLASS_1 19 files / 5 moves, NE2_CLASS_2 29 / 12, NE2_CLASS_3A 74 / 8. Together 122 files, 25 names, 105 rows compared: 83 whole objects equal, 22 equal in their
+  own function. Cost per class: 20 to 30 minutes of an agent's time plus 5 to 15 minutes of building and testing.
+- The trial's rules stay in force: evidence for the real name, a 1:1 rename, one shared model, the comparison rule for classes that gain virtual functions, and no blanket rename of a name that unrelated classes share.
+- Order:
+  1. what was waiting, because it clears link items: GEN_SDK_1 (36), the CRegisteredBank family GEN_HAND_2C (30), GEN_HAND_1C (17), the CCodaFrameStreamer mailbox (7), 0x005C2086 (its companions 0x005C2929 / 0x005C2954 are in
+     account B's strong-copy plan; B decides whether it takes 0x005C2086 too), and the four rows of the libpk base PKCFailedAllocationHandler (0x00C21D80, 0x00C21DC0, 0x00C287E0, 0x00C28AE0);
+  2. the names that still block linking;
+  3. the other classes of the research lists (NR NAME_FIXES, about 45 in all).
+- Owner, right after: "if there any un researched, then do the research via the swarm first". Count at census 41: 2,319 invented class names with a row that is not settled (3,655 rows). About 440 have an automatic answer or a
+  name to check (RTTI, a `_Methods` / `_Retail` suffix on a PDB class, DirectShow, template functions that are no class). 134 of the others break the link: they are researched first (`link_first/agents/RC/`,
+  brief `prompts/2026-12-22_RC_class_research.md`). The rest, about 1,900, only affects names: the coordinator brings the first wave's yield to the owner before it starts.
+- Still not covered: a created name for a stand-in class without evidence (`T` and kin), and the 79 PKCTRList rows with a placeholder item type.
+
+## 2026-12-22 owner decision: factory-address helper for 0x00EE91E0 and its companion rows (kit B_SPEECH_1)
+- Owner, asked whether the kit may land with its helper (`TrophyFactoryAddress`, which takes the address of another class's factory): "land with helper if that is the correct decision". The coordinator checked and found it correct:
+  - FableWin.pdb and Ego_r.pdb (section contributions of the DBI stream) put CV_TrophyDealerScript, CGlobal_DebugCycleThroughSpeechScript and `CScriptInfoManager::RegisterScripts` in one object, `register_scripts.obj`.
+  - Retail's only references to the two factories (0x00EE80A0 at 0x00CD998B, 0x00EE9450 at 0x00CD9AE7) are inside RegisterScripts 0x00CD52D0. So the original source file itself takes both addresses in one function, and the helper stands in for it.
+- Scope: this function and its eight companions (as for the arena group of MC2_CF_1). The rule against helpers that take a different function's address stands for every other row; a new case goes to the owner with this same evidence
+  (`link_first/coordinator/pdb_module.py <pdb> <symbol regex>` prints the object that contributed each symbol).
+
+## 2026-12-22 coordinator: every kit runs the new-self scan before it is handed over
+- Step 6b (`kit/strongdef_check.py`) stops a kit whose new self a landed unit already defines strongly, or as a different copy that is used. The pre-check does not test this, so builders run the scan for the kit's new selves before they report the kit ready, and give the result line.
+- **A copy takes the optimize setting in force where the inline function is DEFINED** (TH1, compile table for 0x00457776; corrects this section's first version, which called such copies compiler output and booked them
+  as debt). VC7.1 compiles an inline function's out-of-line copy under the setting at its definition, and its inline expansion under the caller's setting. A local model or `#include` below `#pragma optimize("s", on)`
+  therefore gives a 6-byte `or [eax],-1` copy where retail has the 9-byte `mov [eax],-1`. Fix: move the definition above the pragma (or put the size pragma around the class when the home is size-optimised).
+  The unit's own function must stay equal, and every COMDAT of the object is compared before and after. Check this first for every differing copy in a unit with an optimize pragma.
+
+## 2026-12-22 advisor ruling (RC1): twin order of tree destructors from the compiler's own order
+Applies where nothing in retail refers to either twin. It amends the LF15 rule "Tree-dtor twin placed by the tree's own member run"; a real witness still outranks it.
+- Evidence:
+  - Compiler: in all 212 distinct object sets (70 tree types) that hold both twins with equal size, `~_Rb_tree` comes before the container's destructor.
+  - Retail: in the 31 landed pairs whose constructors on both sides fix the order, `~_Rb_tree` is always lower. 26 of them have an object of the exact type, and all 26 agree.
+- The lower twin takes `~_Rb_tree<...>` and the higher the container's destructor when:
+  1. no call, jump or address constant in the image refers to either twin;
+  2. both twins come from one object: they are adjacent, or the container's constructor stands directly before the higher twin;
+  3. the third-body check of LF15 passes.
+- The `~_Rb_tree` twin is descriptive. Its basis names both addresses and the two counts above.
+- Families that pass (20): 0047c6a0 004ae490 005286d0 00567980 00569a80 0056d440 005e1f30 006196d0 00696970 00738eb0 00792300 00797840 00869bb0 0098d120 009aa7c0 009aa880 009b40f0 009d3e80 009d8460 00bd8a10 (named by their `_M_erase`).
+- Held, because condition 2 fails (4): 006efc30 00824830 00824870 00b97580.
+- Lists are not covered. 0x0075F6C0 keeps its landed name, and 0x007193A0 / 0x007196B0 are not swapped on order alone.
+
+## 2026-12-22 owner decision: linking and building the game comes first, final naming waits
+- Owner, asked whether the about 1,750 unresearched invented classes should wait until the link-blocking names are done: "yes because i want to have the code at a point where linking and building the game is possible, the final naming
+  after that can wait". And: "the final naming past the link breaking work is basically just cosmetic so that it is easier to read and edit the code for modders in the future".
+- Order of work in every lane: rows that are open in `link_first/LINK_BREAKING_OPEN.part*.tsv` (groups 1 to 3) first. A row that only improves a name is taken only when a link-breaking row needs it in the same kit.
+- The naming rules do not change: a proven name is never replaced by a made-up one, and a needed new name is a created one marked descriptive or `generated:link-only`.
+- The class research of 2026-12-22 (RC1 to RC3) covered the 134 link-breaking classes. The others are not researched now.
+- The tracker's open count is an upper bound: `link-only` self renames (GEN_SO_P1, 53 rows; GEN_SO_2, 16 rows) and Q1 link-fix rows clear a link item and stay open in it. The measure for this goal is a new full-link probe
+  (`link_first/probe/README.md`); the last one is of 2026-12-19.
+
+
+## 2026-12-22 coordinator ruling: a row whose whole object changes on purpose (GEN_HAND_2, GEN_GDEL_1, GEN_GDEL_2)
+A rename kit proves an unrenamed row by its whole object (SAMEOBJ.tsv). VIRT.tsv, which compares only the row's own function, stays limited to classes
+that gain their real virtual functions. A row that fails SAMEOBJ is never moved to VIRT.tsv to get the build through. Two other kinds of row may change:
+- An include-only row of a parent unit: its own function equals HEAD's (bytes and relocations), and its whole object equals the parent unit's new
+  object, symbol by symbol, apart from anonymous-namespace hashes.
+- An emitter whose pick-any copies are repaired: its own function equals HEAD's, and a list DECLDIFF.tsv (address, symbol, `added` / `removed` / `changed`, reason) names
+  every symbol that differs. The build stops on a difference that is not declared and on a declared one that does not occur. Each `added` or
+  `changed` copy with a retail address must grade EQ there; one without an address is compared with every landed definer's copy.
+Both kinds are listed per row in the kit's README. The full gate runs unchanged.
+
+## 2026-12-22 coordinator: the vftable check belongs to the hand-over
+`LAND_PRE=1` does not run step 6 (vtgate2). A kit that gives a row's class its real virtual functions, or moves a row to a shared class header, runs
+`coordinator/vtgate2.py` on every row and owner object that defines a `??_7` symbol before it is handed over, and compares an owner's verdict with its HEAD
+object's. A slot the kit makes wrong is fixed in the kit. A slot that is wrong only because the landed row there still has a stand-in name goes
+into VT_ACCEPT.tsv with that address and the kit that renames it. Case: NE2_CLASS_2, 0x004DE623 (1 slot at HEAD, 31 in the kit, 3 of them BAD).
+
+## Three more checks belong to the hand-over (coordinator, 2026-12-22)
+
+The pre-check (`LAND_PRE=1`) skips gate steps 3d to 7b. On 2026-12-22 five kits were refused there. The builder runs these before a hand-over:
+- **Orphaned spellings (step 3d).** `link_first/coordinator/orphscan.py prep KIT`, then `report KIT`: reads the shared orphan cache, ten seconds. A listed row outside the kit
+  still defines or uses a name whose last address the kit removes. Harmless only when that row carries the name in its own `// Leaf:` line; else the row joins the kit, or the name stays.
+- **Strict leaf (step 4).** Grade every owner row once with `LANDVERIFY_STRICT_LEAF=1`: the `// Leaf:` line must be the symbol the object holds, character by character.
+- **A reached copy without a home (step 5).** A pick-any copy the row's leaf calls, or that sits in a class table it stores, needs a landed home of that name or a booking in
+  `nohome_copies.tsv`. If retail's address of the copy is a landed row under a stand-in name, that row is renamed in the same kit.
+- **A class table without RTTI needs its record (2026-12-22, NE2_HANDLER_1 was refused for it).** libpk, libcoda and the sound engine carry no RTTI, so vtgate2 says "retail vftable not found" for their
+  classes. That passes only while the verdict is HEAD's, line for line. A kit that renames such a class changes the line, and the gate stops at step 6. Before the hand-over run
+  `link_first/coordinator/nortti.sh KIT write` (or `vtscan.sh KIT OBJDIR` for a quick look at HEAD's name tables): it reads every slot against the retail table and writes VT_ACCEPT.tsv and logs/vt_<address>.expected.
+  A record is only for tables whose slots were read and agree; a slot that disagrees is fixed, never recorded.
+  This is about tables without RTTI. With RTTI one more record is allowed (GEN_GDEL_2 0x00B3ACD0; account B, 0x006CD890): the slot has the home's name and only the unit's own
+  pick-any copy of a base class's `??_G` differs from the home, that copy is IDENTICAL to the one in HEAD's object, it is the only BAD slot line, and a T3 line names it.
+
+## 2026-12-22 coordinator: EH funclet rows in LEAFEQ.tsv are compared with leafeq --eh (written by account B)
+An EH funclet row has no code of its own; its bytes stand in the `.text$x` tied to its parent, which the plain leafeq never read. Since this date step 7d compares such a row with
+`leafeq.py --eh` (`coordinator/kit/leafeq_eh.py`): the parent's section, its COMDAT selection, and every section tied to it. One rule for builder and gate, `funclet_row.py`: the
+parent has its own LEAFEQ.tsv line as a row of the kit, or it stands in the kit's OPTION_S.tsv (thin row or unit) and the kit moves a function into that unit. Any other funclet row
+stays in step 7c; in LEAFEQ.tsv it is a stop. The parent's map lines count for the funclet too; a renamed name that neither gives is a FAIL that names it.
+- `HOME_CHANGE.tsv` (address, from, to, rule) only states a change NODUPLICATES to ANY and is measured; it may hold the five reverb rows and the four libpk item destructors of the owner's decisions above and
+  0x00C09B70 ~CItemList (GEN_CTR_1, 2026-12-22, coordinator: a rule 3 home in the confirmed form "Inline-dtor header opt-in + DEFDTOR harness home"), nothing else. The next such parent takes a line in `home_change.py` after review.
+- `LEAFEQ_SITE.tsv` (address, section, offset, head_name, new_name): one relocation in a funclet of the row's parent whose old name stood for two retail functions; the target is decoded from Fable.exe.
+  (Coordinator, 2026-12-22: also in another funclet of the same parent, because all of them share one `.text$x` and each funclet row compares it whole. The proof is the same at that place: opcode, place and target read in the exe. Never in the handler.)
+Details: `rebuild/candidates/manual/naming/link_first/agents/B/tools/funclet_eh/README.md`; tests: `naming_batch/test_leafeq_eh.py`.
+
+## 2026-12-23 coordinator: filling the orphan cache after a restart
+Gate step 3d (orphan_check.py) compiles every candidate row once when `$S/orphan_cache` is empty: B_REFPAIRS_1 had 28,228 candidates, about 80 minutes. `link_first/coordinator/orphan_warm.py OBJDIR compare`,
+then `fill`, takes the names from the objects of a snapshot build (`link_first/probe/build_objs.py`) instead. Run it in the tree the objects were built from. The key is the gate's own, computed with
+orphan_check.py's own functions, so a row that differs in the gate's tree is still compiled there. `compare` must show 0 DIFF first (2026-12-23: 4,559 rows, 0).
+
+## 2026-12-23 coordinator: merged gate and builder tools (NE4, GEN6, account B)
+- **A typed-in address becomes a name: NUMBER_SYMBOL.tsv** (address, offset, number, symbol; `kit/number_symbol.py`). HEAD's object and Fable.exe hold the number at that place, the new object names a symbol there, and the
+  tables give that symbol this one address. Step 7d proves each line, and every line must be used. The row goes from MATCH to RELOCATION_MATCH. A class table (`??_7`) is refused until its own tool is in.
+- **`leafeq_eh.py --data-addend`**: DATA_ADDEND.tsv (R-B2-1) for EH funclet rows too; same rule, no new exception.
+- **`lmap.py`**: a code label that is only the target of a jump gets a stable key (account B, lmap_goto).
+- **`strongdef_check.py`** follows include rows through every step to the unit that is compiled (account B, strongdef_chain).
+- **`respell_batch.py`** (account B): a gained header warning in a test is a note, as in the gate; CATALOG_EDITS.tsv flags and OFFSETS.tsv beside the KIT.tsv; a funclet row without a self line; an unused copy under a name the kit takes away
+  is skipped under the conditions of `agents/B/tools/respell_retired_copy/README.md`.
+Whole gate with these tools: NE3_PLAIN_ADDR_1 (KIT_NE3_PLAIN_ADDR_1_GATES_PASS, 2026-12-23).

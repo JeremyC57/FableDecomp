@@ -1,0 +1,12 @@
+00d8ffa0 booked EQ 00d900b0 ??_GCJames@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z slot0 00d900b0
+00d90040 booked EQ 00d900b0 ??_GCJames@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z slot0 00d900b0
+00d90e90 booked EQ 00d91580 ??_GCBanditSacrifice@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z slot0 00d91580
+00d90f30 booked EQ 00d91580 ??_GCBanditSacrifice@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z slot0 00d91580
+00da4250 booked EQ 00da82f0 ??_GCMapKeeper@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z slot0 00da82f0
+00da42f0 booked EQ 00da82f0 ??_GCMapKeeper@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z slot0 00da82f0
+00dcde20 booked EQ 00dcf760 ??_GCCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z slot0 00dcf760
+00dcdec0 booked EQ 00dcf760 ??_GCCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z slot0 00dcf760
+00dd43d0 booked EQ 00dd92d0 ??_GCPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@UAEPAXI@Z slot0 00dd92d0
+00dd4470 booked EQ 00dd92d0 ??_GCPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@UAEPAXI@Z slot0 00dd92d0
+00dd44a0 booked EQ 00dd92d0 ??_GCPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@UAEPAXI@Z slot0 00dd92d0
+C_SCRIPTTAB_03 201 rows, 11 findings, 0 with a slot-0 home

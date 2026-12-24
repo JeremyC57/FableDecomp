@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCBordelloLady_OnPersist_00e3ba80.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCBordelloLady_OnPersist_00e3ba80.cpp
+@@ -51,7 +51,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CBordelloLady();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BordelloScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

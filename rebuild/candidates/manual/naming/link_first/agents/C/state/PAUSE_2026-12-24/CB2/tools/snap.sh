@@ -1,0 +1,2 @@
+# snap.sh LABEL : keep the trial tree as a git tree object and note it (coordinator 2026-12-23: work must survive a checkout)
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/n.sh; cp $L/t.index $L/t2.index; X=$(export GIT_INDEX_FILE=$L/t2.index; git add -A rebuild/src rebuild/include 2>/dev/null; git write-tree); echo "$(date +%T) $1 $X" | tee -a $L/snaps.txt; git diff --no-ext-diff --binary 374f25a109 $X -- rebuild/src rebuild/include > $L/trial_full.patch

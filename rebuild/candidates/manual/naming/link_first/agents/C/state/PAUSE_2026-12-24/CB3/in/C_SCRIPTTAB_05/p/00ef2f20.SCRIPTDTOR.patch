@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCDoor_Alloc_00ef2f20.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCDoor_Alloc_00ef2f20.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CEmptyData*)data;
+         }
+-        virtual ~CDoor();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

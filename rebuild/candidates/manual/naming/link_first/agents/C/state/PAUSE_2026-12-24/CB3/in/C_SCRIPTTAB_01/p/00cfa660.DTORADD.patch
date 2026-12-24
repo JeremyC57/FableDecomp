@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp
+@@ -86,6 +86,7 @@
+ namespace NScript {
+ class CQ_ArenaScript : public CScriptObject {
+ public:              // vtable 0x012C7798
++    virtual ~CQ_ArenaScript();
+     CCharString  CrowdLoopTags[4][5];                // +0x48
+     CRetailVector<CArenaRoundDef> Rounds;            // +0x98
+     long         ArenaState;                         // +0xa4

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e2/NScriptCVAmbushScamScriptCASAmbusher_Alloc_00e2bb60.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCVAmbushScamScriptCASAmbusher_Alloc_00e2bb60.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CAS_Ambusher();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_AmbushScamScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

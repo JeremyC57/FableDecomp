@@ -1,0 +1,1105 @@
+diff --git a/rebuild/include/engine/CSimpleMemoryPool.h b/rebuild/include/engine/CSimpleMemoryPool.h
+index 37dc989cfe..8d22489408 100644
+--- a/rebuild/include/engine/CSimpleMemoryPool.h
++++ b/rebuild/include/engine/CSimpleMemoryPool.h
+@@ -35,6 +35,9 @@ public:
+         unsigned long Size;                                              // +0x00
+         CArea*        NextFreeArea;                                      // +0x04
+         EAreaStatus   Status;                                            // +0x08
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++        unsigned char* GetDataPointer() { return reinterpret_cast<unsigned char*>(this) + GetHeaderSize(); }   // FableWin.pdb, inline in retail
++#endif
+     };
+ #ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
+     // Ego_r TPI 40C99 and FableWin TPI 4695C give the same public fields.
+@@ -42,12 +45,16 @@ public:
+     class CMemoryBlock : public CIVCountedPointeeBase {
+     public:
+         virtual ~CMemoryBlock();
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++        CMemoryBlock(unsigned long size);                                // 0x00A5C670
++        CMemoryBlock(unsigned char* data, unsigned long size);           // 0x00A5C6B0
++#endif
+         unsigned char* BlockData;
+         bool OwnsData;
+         unsigned long BlockSize;
+         CMemoryBlock* NextBlock;
+     };
+-    FABLE_STATIC_ASSERT(sizeof(CMemoryBlock) == 0x18);
++    FABLE_STATIC_ASSERT_AT(50, sizeof(CMemoryBlock) == 0x18);
+     // Ego_r 00BCF9A0, FableWin 032F46B0, and retail 00A5C5E0.
+     unsigned long CalculateMemoryAllocatedByPool() const;
+ #else
+@@ -79,6 +86,17 @@ public:
+     // retail: New<C3DAnimationSequence> 0x00A533F0, New<C3DAnimationSequenceData> 0x00A53440, both landed). Declaration only.
+     template<class T> T* New(unsigned long count);
+ #endif
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++    // Opt-in (unit 0x00A5C570): the other member functions, from Ego_r.pdb and FableWin.pdb. Free stands at 0x00A5C700 in retail; Align, GetHeaderSize, CreateArea and
++    // InsertFreeArea have no code of their own there (FableWin.pdb @@CIKK@Z / @@CIKXZ, both PDBs @@AAEPAVCArea@1@PAXK@Z / @@AAEXPAVCArea@1@@Z).
++    void Free(void* data);                                               // 0x00A5C700
++private:
++    static unsigned long FABLE_FASTCALL Align(unsigned long size) { return (size + 0xf) / 16 * 16; }
++    static unsigned long FABLE_FASTCALL GetHeaderSize() { return 0x10; }
++    void CreateNewMemoryBlock(unsigned long size);                       // 0x00A5C890
++    CArea* CreateArea(void* data, unsigned long size);
++    void InsertFreeArea(CArea* area);
++#endif
+ private:
+     void ClearMemoryBlocks();                                            // 0x00A5C600 ?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ
+ public:
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp
+index f5c755b497..d19b6e82b6 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp
+@@ -1,34 +1,4 @@
+-// CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long size) -- the CIVCountedPointeeBase base inline (reference count 1), this class's vtable (0x0129D568), the size stored (+0x10), the used count cleared (+0x14), the block allocated 16-aligned (0x009F2BE0, `__fastcall(size, 16)`) into +8 and marked owned (+0xc)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C670, length 53 bytes.
+-// Callees: AllocateAligned @ 0x009F2BE0. Shape: `this` in esi, the size moved to ecx and the alignment to edx before the stores, `ret 4`.
+-class CMemoryAllocator {
+-public:
+-    static void* __fastcall AllocateAligned(unsigned long, long);   // 0x009F2BE0
+-};   // 0x009F2BE0
+-void __fastcall DeallocateAligned_009f2b20(void* block);   // 0x009F2B20
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
+-    unsigned long IVRefCount;                      // +0x04
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-    ~CIVCountedPointeeBase() { }                   // inline: the vtable store
+-};
+-
+-namespace CSimpleMemoryPool {
+-struct CMemoryBlock : CIVCountedPointeeBase {      // vtable 0x0129D568
+-    void*         m_pData;                         // +0x08
+-    bool          m_owned;                         // +0x0c
+-    unsigned long m_size;                          // +0x10
+-    long          m_used;                          // +0x14
+-    CMemoryBlock(unsigned long size);
+-    
+-};
+-}
+-
+-CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long size)
+-    : CIVCountedPointeeBase(), m_size(size), m_used(0)
+-{
+-    m_pData = CMemoryAllocator::AllocateAligned(size, 16);
+-    m_owned = true;
+-}
+\ No newline at end of file
++// CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long) -- a block that owns new, 16-byte aligned memory
++// Leaf: ??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C670. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
+index 69d3a77e17..30f2823b30 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
+@@ -1,37 +1,4 @@
+-// CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock() -- this class's vtable (0x0129D568), the block at +8 released (0x009F2B20, `__fastcall`) when owned (+0xc), then the CIVCountedPointeeBase base's inline destructor stores its vtable (0x012354D0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C6E0, length 32 bytes.
++// CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock() -- frees the memory that the block owns
+ // Leaf: ??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ
+-// Shape: a non-virtual destructor in a polymorphic class, the owned byte tested before the vtable store, `ret`.
+-void* __fastcall AllocateAligned_009f2be0(unsigned long size, unsigned long alignment);   // 0x009F2BE0
+-class CMemoryAllocator { public:
+-    static void __fastcall DeallocateAligned(void*a0);   // 0x009F2B20 (Ego_r.pdb ?DeallocateAligned@CMemoryAllocator@@SIXPAX@Z)
+-};
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    
+-    void Destroy(int flags);
+-    virtual ~CIVCountedPointeeBase() { }
+-    virtual void Delete() const;
+-    
+-    unsigned long IVRefCount;                      // +0x04
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-    
+-};
+-
+-namespace CSimpleMemoryPool {
+-struct CMemoryBlock : CIVCountedPointeeBase {      // vtable 0x0129D568
+-    void*         m_pData;                         // +0x08
+-    bool          m_owned;                         // +0x0c
+-    unsigned long m_size;                          // +0x10
+-    long          m_used;                          // +0x14
+-    CMemoryBlock(unsigned long size);
+-    virtual ~CMemoryBlock();
+-
+-};
+-}
+-
+-CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock()
+-{
+-    if (m_owned)
+-        CMemoryAllocator::DeallocateAligned(m_pData);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C6E0. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp
+index 9b56280ba1..af9c420535 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp
+@@ -1,34 +1,4 @@
+-// CSimpleMemoryPool::CMemoryBlock::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x0129D568), the block at +8 released (0x009F2B20, `__fastcall`) when owned (+0xc), the CIVCountedPointeeBase base's inline destructor stores its vtable (0x012354D0), then free for flag bit 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C9B0, length 52 bytes.
++// CSimpleMemoryPool::CMemoryBlock::`scalar deleting destructor'(unsigned int) -- made by the compiler
+ // Leaf: ??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z
+-// Shape: the owned byte tested before the vtable store, the flag tested before the base vtable store, `ret 4`.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-void* __fastcall AllocateAligned_009f2be0(unsigned long size, unsigned long alignment);   // 0x009F2BE0
+-class CMemoryAllocator { public:
+-    static void __fastcall DeallocateAligned(void*a0);   // 0x009F2B20 (Ego_r.pdb ?DeallocateAligned@CMemoryAllocator@@SIXPAX@Z)
+-};
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
+-    unsigned long IVRefCount;                      // +0x04
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-    ~CIVCountedPointeeBase() { }                   // inline: the vtable store
+-};
+-
+-namespace CSimpleMemoryPool {
+-struct CMemoryBlock : CIVCountedPointeeBase {      // vtable 0x0129D568
+-    void*         m_pData;                         // +0x08
+-    bool          m_owned;                         // +0x0c
+-    unsigned long m_size;                          // +0x10
+-    long          m_used;                          // +0x14
+-    CMemoryBlock(unsigned long size) : CIVCountedPointeeBase(), m_size(size), m_used(0) { m_pData = AllocateAligned_009f2be0(size, 16); m_owned = true; }   // inline here so `new` pulls the vtable (and the ??_G) into this object
+-    FABLE_FORCEINLINE virtual ~CMemoryBlock() { if (m_owned) CMemoryAllocator::DeallocateAligned(m_pData); }
+-};
+-}
+-
+-void* MakeOne_00a5c9b0()                           // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+-{
+-    return new CSimpleMemoryPool::CMemoryBlock(16);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C9B0. Slot 0 of the class table 0x0129D568 and of no other table; the constructors in the file of 0x00A5C570 emit it.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Allocate_00a5c910.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Allocate_00a5c910.cpp
+index c8e1e995e7..bac6541039 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Allocate_00a5c910.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Allocate_00a5c910.cpp
+@@ -1,119 +1,4 @@
+-// CSimpleMemoryPool::Allocate(unsigned long size) -- first-fit allocation from the free-area list: round to 16, unlink the first area big enough, mark it used and split off a free tail when more than a header remains; with no fit grow the pool by a new block and retry
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C910, length 134 bytes.
+-// Callees: operator new @ 0x00BFEA1A, operator delete @ 0x00BFE9BC, AllocateAligned @ 0x009F2BE0 / FreeAligned @ 0x009F2B20 (`__fastcall`),
+-// Reset @ 0x00A5C790; the block deleting dtor 0x00A5C9B0 is slot 0 of CSimpleMemoryPool::CMemoryBlock (vtable 0x0129D568).
+-// Layout: Ego_r.pdb CSimpleMemoryPool (0x1c: FirstMemoryBlock +4, Capacity +8, GrowthGranularity +0xc, Root CArea +0x10) and
+-// CMemoryBlock (0x18: CIVCountedPointeeBase {vptr, count +4}, BlockData +8, OwnsData +0xc, BlockSize +0x10, NextBlock +0x14);
+-// the engine header carries Root as opaque bytes, so this local model spells out CArea {Size, NextFreeArea, Status}.
+-// Areas carry a 16-byte header; Status 0x61 = free, 0x67 = used. The free-list push is one inline AddFreeArea (Size, Status,
+-// Next, head) used by every row of the class.
+-// Shape: the retry is a tail call `return Allocate(size)` (VC turns it into the jump back to the rounding at the loop top, so the size is re-rounded); the growth size is `grow = Capacity; if (FirstMemoryBlock) grow = GrowthGranularity;` (the ternary gives an extra jmp) then max(grow, size).
+-// Leaf: Allocate
+-// Shared model for the CSimpleMemoryPool rows (Ego_r.pdb layouts; the engine header's Root is opaque, so a local model is used).
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);                     // 0x00BFEA1A
+-void __cdecl operator delete(void* block);                         // 0x00BFE9BC
+-void* __fastcall AllocateAligned(unsigned long size, unsigned long alignment);   // 0x009F2BE0
+-void __fastcall FreeAligned(void* block);                          // 0x009F2B20
+-
+-enum EAreaStatus { AREA_FREE = 0x61, AREA_USED = 0x67 };
+-
+-struct CArea {                                     // 12 bytes; each area has a 16-byte header in the block
+-    unsigned long Size;                            // +0x00
+-    CArea*        NextFreeArea;                    // +0x04
+-    EAreaStatus   Status;                          // +0x08
+-};
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    long m_references;                             // +0x04
+-    CIVCountedPointeeBase() : m_references(1) {}
+-    virtual ~CIVCountedPointeeBase() {}
+-};
+-
+-struct CMemoryBlock : CIVCountedPointeeBase {      // CSimpleMemoryPool::CMemoryBlock, vtable 0x0129D568, 0x18 bytes
+-    unsigned char* BlockData;                      // +0x08
+-    bool           OwnsData;                       // +0x0c
+-    unsigned long  BlockSize;                      // +0x10
+-    CMemoryBlock*  NextBlock;                      // +0x14
+-    CMemoryBlock(unsigned long size)
+-    {
+-        BlockSize = size + 0x10;
+-        NextBlock = 0;
+-        BlockData = (unsigned char*)AllocateAligned(BlockSize, 0x10);
+-        OwnsData = true;
+-    }
+-    CMemoryBlock(void* data, unsigned long size)
+-        : BlockData((unsigned char*)data)
+-    {
+-        BlockSize = size;
+-        NextBlock = 0;
+-        OwnsData = false;
+-    }
+-    virtual ~CMemoryBlock() { if (OwnsData) FreeAligned(BlockData); }   // 0x00A5C9B0 (deleting)
+-};
+-
+-class CSimpleMemoryPool { public:
+-    void*         __vftable;                       // +0x00
+-    CMemoryBlock* FirstMemoryBlock;                // +0x04
+-    unsigned long Capacity;                        // +0x08
+-    unsigned long GrowthGranularity;               // +0x0c
+-    CArea         Root;                            // +0x10 (Root.NextFreeArea = free list head, +0x14)
+-
+-    void AddFreeArea(CArea* area, unsigned long size)
+-    {
+-        area->Size = size;
+-        area->Status = AREA_FREE;
+-        area->NextFreeArea = Root.NextFreeArea;
+-        Root.NextFreeArea = area;
+-    }
+-    void AddBlockArea(CMemoryBlock* block)
+-    {
+-        AddFreeArea((CArea*)block->BlockData, block->BlockSize - 0x10);
+-    }
+-    FABLE_FORCEINLINE void DeleteBlocks()
+-    {
+-        CMemoryBlock* block = FirstMemoryBlock;
+-        if (block) {
+-            if (block->OwnsData) {
+-                do {
+-                    CMemoryBlock* next = block->NextBlock;
+-                    delete block;
+-                    block = next;
+-                } while (block);
+-            } else {
+-                delete block;
+-            }
+-            FirstMemoryBlock = 0;
+-        }
+-    }
+-    void Reset();                                  // 0x00A5C790
+-    void FreeAll();
+-    void SetMemoryPool(void* data, unsigned long size);
+-    private:
+-    void CreateNewMemoryBlock(unsigned long size);
+-    public:
+-    void* Allocate(unsigned long size);
+-};
+-void* CSimpleMemoryPool::Allocate(unsigned long size)
+-{
+-    size = (size + 15) / 16 * 16;
+-    CArea* prev = &Root;
+-    for (CArea* area = Root.NextFreeArea; area; area = area->NextFreeArea) {
+-        if (size <= area->Size) {
+-            prev->NextFreeArea = area->NextFreeArea;
+-            unsigned long remaining = area->Size - size;
+-            area->Status = AREA_USED;
+-            if (remaining > 0x10) {
+-                AddFreeArea((CArea*)((unsigned char*)area + size + 0x10), remaining - 0x10);
+-                area->Size = size;
+-            }
+-            return (unsigned char*)area + 0x10;
+-        }
+-        prev = area;
+-    }
+-    unsigned long grow = Capacity;
+-    if (FirstMemoryBlock)
+-        grow = GrowthGranularity;
+-    CreateNewMemoryBlock(grow > size ? grow : size);
+-    return Allocate(size);
+-}
+\ No newline at end of file
++// CSimpleMemoryPool::Allocate(unsigned long) -- the first free area that is large enough; else a new block and again
++// Leaf: ?Allocate@CSimpleMemoryPool@@QAEPAXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C910. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp
+index 0f471818e1..3f8cff09cf 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp
+@@ -1,44 +1,176 @@
+-// CSimpleMemoryPool::CSimpleMemoryPool(unsigned long capacity, unsigned long growthGranularity) -- CBaseClassNonCopyable base, the growth granularity rounded up to 16, this class's vtable, the free-area root cleared, no blocks, the default 0x400 capacity replaced by the rounded request when one is given
+-// Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- CArea without an inline constructor, the root's two words and FirstMemoryBlock/Capacity assigned in the body (GrowthGranularity in the initialiser list): the zero register is set before the GrowthGranularity store as in retail
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C570, length 74 bytes.
++// CSimpleMemoryPool -- a pool that hands out 16-byte aligned areas from large blocks and frees them together: all functions of its source file
+ // Leaf: ??0CSimpleMemoryPool@@QAE@KK@Z
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0.
+-// NF198 (2026-11-20, q11902): the local CBaseClassNonCopyable model replaced by engine/CBaseClassNonCopyable.h (Ego_r.pdb /
+-//   FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ, protected; was the public QAE stand-in). Leaf line written in full.
+-// Layout: engine/CSimpleMemoryPool.h (FirstMemoryBlock +4, Capacity +8, GrowthGranularity +0xc, Root (CArea) +0x10).
+-// The generated header is a flat record with no virtual functions or constructors, so a constructor that stores the
+-// vtable (0x0129A064 = CSimpleMemoryPool in rtti-vtables.tsv) cannot be expressed on it: local polymorphic model with
+-// the header's member names and offsets.
+-// Shape: the granularity is the only initialiser (stored before the vtable), Root is a member with an inline
+-// constructor (its two words after the vtable), FirstMemoryBlock and Capacity are body assignments sharing the ecx
+-// zero; the capacity request goes through the inline SetCapacity (0x00A5C5C0: `(n + 15) / 16 * 16`).
+-#include "engine/CBaseClassNonCopyable.h"     // vtable 0x0129A7C4; protected ctor 0x0099A2F0
+-
+-struct CMemoryBlock;
+-
+-struct CArea {
+-    unsigned long Size;                         // +0x00
+-    CArea*        NextFreeArea;                 // +0x04
+-    long          Status;                       // +0x08 (EAreaStatus, not initialised)
+-};
+-
+-class CSimpleMemoryPool : public CBaseClassNonCopyable { public:      // vtable 0x0129A064
+-    CMemoryBlock* FirstMemoryBlock;             // +0x04
+-    unsigned long Capacity;                     // +0x08
+-    unsigned long GrowthGranularity;            // +0x0c
+-    CArea         Root;                         // +0x10
+-    CSimpleMemoryPool(unsigned long capacity, unsigned long growthGranularity);
+-    virtual ~CSimpleMemoryPool();
+-    void SetCapacity(unsigned long n) { Capacity = ((n + 0xf) / 16) * 16; }   // 0x00A5C5C0
+-};
+-
+-CSimpleMemoryPool::CSimpleMemoryPool(unsigned long capacity, unsigned long growthGranularity)
+-    : GrowthGranularity(((growthGranularity + 0xf) / 16) * 16)
++// Retail: Fable.exe (TLC, VC7.1). The functions stand in the order of retail's file:
++//   0x00A5C570 CSimpleMemoryPool(unsigned long, unsigned long)
++//   0x00A5C5C0 SetCapacity                       0x00A5C5E0 CalculateMemoryAllocatedByPool
++//   0x00A5C600 ClearMemoryBlocks                 0x00A5C670 CMemoryBlock(unsigned long)
++//   0x00A5C6B0 CMemoryBlock(unsigned char*, unsigned long), no row yet
++//   0x00A5C6E0 ~CMemoryBlock                     0x00A5C700 Free, no row yet
++//   0x00A5C720 FreeAll                           0x00A5C790 Reset
++//   0x00A5C7E0 SetMemoryPool                     0x00A5C850 CalculateMemoryAllocatedByClient
++//   0x00A5C890 CreateNewMemoryBlock              0x00A5C910 Allocate
++//   0x00A5C9B0 the deleting destructor of CMemoryBlock, slot 0 of its class table 0x0129D568
++// Each of these addresses with a row has a file that only includes this one.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_ALIGNED
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE_ENUM_PASS23
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_RESET
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_FREEALL
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++#include "engine/CSimpleMemoryPool.h"
++#include "engine/CMemoryAllocator.h"
++
++CSimpleMemoryPool::CSimpleMemoryPool(unsigned long capacity, unsigned long growthGranularity)      // 0x00A5C570
+ {
+     Root.Size = 0;
+     Root.NextFreeArea = 0;
+     FirstMemoryBlock = 0;
+     Capacity = 0x400;
++    GrowthGranularity = Align(growthGranularity);
+     if (capacity != 0)
+-        SetCapacity(capacity);
+-}
+\ No newline at end of file
++        Capacity = Align(capacity);
++}
++
++void CSimpleMemoryPool::SetCapacity(unsigned long capacity)                                        // 0x00A5C5C0
++{
++    Capacity = Align(capacity);
++}
++
++unsigned long CSimpleMemoryPool::CalculateMemoryAllocatedByPool() const                            // 0x00A5C5E0
++{
++    unsigned long total = 0;
++    for (const CMemoryBlock* block = FirstMemoryBlock; block; block = block->NextBlock)
++        total += block->BlockSize;
++    return total;
++}
++
++void CSimpleMemoryPool::ClearMemoryBlocks()                                                        // 0x00A5C600
++{
++    if (FirstMemoryBlock) {
++        if (FirstMemoryBlock->OwnsData) {
++            CMemoryBlock* block = FirstMemoryBlock;
++            while (block) {
++                CMemoryBlock* next = block->NextBlock;
++                delete block;
++                block = next;
++            }
++        } else {
++            delete FirstMemoryBlock;
++        }
++        FirstMemoryBlock = 0;
++    }
++}
++
++inline CSimpleMemoryPool::CArea* CSimpleMemoryPool::CreateArea(void* data, unsigned long size)
++{
++    CArea* area = static_cast<CArea*>(data);
++    area->Size = size - GetHeaderSize();
++    area->Status = STATUS_FREE;
++    return area;
++}
++
++inline void CSimpleMemoryPool::InsertFreeArea(CArea* area)
++{
++    area->NextFreeArea = Root.NextFreeArea;
++    Root.NextFreeArea = area;
++}
++
++CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long size)                                  // 0x00A5C670
++    : BlockSize(size), NextBlock(0)
++{
++    BlockData = static_cast<unsigned char*>(CMemoryAllocator::AllocateAligned(size, 16));
++    OwnsData = true;
++}
++
++CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char* data, unsigned long size)             // 0x00A5C6B0
++    : BlockSize(size), NextBlock(0)
++{
++    BlockData = data;
++    OwnsData = false;
++}
++
++CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock()                                                   // 0x00A5C6E0
++{
++    if (OwnsData)
++        CMemoryAllocator::DeallocateAligned(BlockData);
++}
++
++void CSimpleMemoryPool::Free(void* data)                                                           // 0x00A5C700
++{
++    if (data) {
++        CArea* area = reinterpret_cast<CArea*>(static_cast<unsigned char*>(data) - GetHeaderSize());
++        area->Status = STATUS_FREE;
++        InsertFreeArea(area);
++    }
++}
++
++void CSimpleMemoryPool::FreeAll()                                                                  // 0x00A5C720
++{
++    Root.NextFreeArea = 0;
++    if (FirstMemoryBlock && !FirstMemoryBlock->NextBlock) {
++        CMemoryBlock* block = FirstMemoryBlock;
++        InsertFreeArea(CreateArea(block->BlockData, block->BlockSize));
++    } else {
++        ClearMemoryBlocks();
++    }
++}
++
++void CSimpleMemoryPool::Reset()                                                                    // 0x00A5C790
++{
++    ClearMemoryBlocks();
++    Root.NextFreeArea = 0;
++    Capacity = 0x400;
++}
++
++void CSimpleMemoryPool::SetMemoryPool(void* memory, unsigned long size)                            // 0x00A5C7E0
++{
++    Reset();
++    FirstMemoryBlock = new CMemoryBlock(static_cast<unsigned char*>(memory), size);
++    InsertFreeArea(CreateArea(FirstMemoryBlock->BlockData, FirstMemoryBlock->BlockSize));
++    Capacity = size - GetHeaderSize();
++}
++
++unsigned long CSimpleMemoryPool::CalculateMemoryAllocatedByClient() const                          // 0x00A5C850
++{
++    unsigned long total = CalculateMemoryAllocatedByPool();
++    for (const CArea* area = Root.NextFreeArea; area; area = area->NextFreeArea)
++        total -= area->Size + GetHeaderSize();
++    return total;
++}
++
++void CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long size)                                   // 0x00A5C890
++{
++    CMemoryBlock* block = new CMemoryBlock(size + GetHeaderSize());
++    InsertFreeArea(CreateArea(block->BlockData, block->BlockSize));
++    if (FirstMemoryBlock)
++        Capacity += size;
++    block->NextBlock = FirstMemoryBlock;
++    FirstMemoryBlock = block;
++}
++
++void* CSimpleMemoryPool::Allocate(unsigned long size)                                              // 0x00A5C910
++{
++    size = Align(size);
++    CArea* previous = &Root;
++    for (CArea* area = Root.NextFreeArea; area; area = area->NextFreeArea) {
++        if (size <= area->Size) {
++            previous->NextFreeArea = area->NextFreeArea;
++            unsigned long remaining = area->Size - size;
++            area->Status = STATUS_ALLOCATED;
++            if (remaining > GetHeaderSize()) {
++                InsertFreeArea(CreateArea(area->GetDataPointer() + size, remaining));
++                area->Size = size;
++            }
++            return area->GetDataPointer();
++        }
++        previous = area;
++    }
++    unsigned long grow = Capacity;
++    if (FirstMemoryBlock)
++        grow = GrowthGranularity;
++    CreateNewMemoryBlock(grow > size ? grow : size);
++    return Allocate(size);
++}
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByClient_00a5c850.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByClient_00a5c850.cpp
+index 7f3156a146..341b24079f 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByClient_00a5c850.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByClient_00a5c850.cpp
+@@ -1,41 +1,4 @@
+-// CSimpleMemoryPool::CalculateMemoryAllocatedByClient() -- bytes handed out: the total block size (CalculateMemoryAllocatedByPool inlined) minus every free area's size plus its 16-byte header
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C850, length 57 bytes.
+-// Leaf: CalculateMemoryAllocatedByClient
+-// Callees: none (the landed CalculateMemoryAllocatedByPool 0x00A5C5E0 is inlined).
+-// Layout: engine/CSimpleMemoryPool.h (FirstMemoryBlock +4, Root (CArea, opaque in the header) +0x10 with NextFreeArea at
+-// +0x14); CMemoryBlock BlockSize +0x10, NextBlock +0x14; CArea Size +0, NextFreeArea +4.
+-// Shape: the block walk with an aligned loop head (`lea ebx,[ebx]` filler), the total moved to eax for the free-list
+-// walk, each area subtracted as `eax += -16 - size` (`mov edx,-10h ; sub edx,esi ; add eax,edx`).
+-#include "engine/CSimpleMemoryPool.h"
+-
+-struct CMemoryBlock {                           // CSimpleMemoryPool::CMemoryBlock (vtable 0x0129D568)
+-    unsigned char  _head[0x10];                 // vptr, IVRefCount, BlockData, OwnsData
+-    unsigned long  BlockSize;                   // +0x10
+-    CMemoryBlock*  NextBlock;                   // +0x14
+-};
+-
+-struct CArea {                                  // CSimpleMemoryPool::Root and the free areas
+-    unsigned long Size;                         // +0x00
+-    CArea*        NextFreeArea;                 // +0x04
+-    long          Status;                       // +0x08 (EAreaStatus)
+-};
+-
+-struct CSimpleMemoryPool_Methods : CSimpleMemoryPool {
+-    CArea& RootArea() { return *reinterpret_cast<CArea*>(Root); }
+-    unsigned long CalculateMemoryAllocatedByPool()      // out of line at 0x00A5C5E0
+-    {
+-        unsigned long total = 0;
+-        for (CMemoryBlock* block = FirstMemoryBlock; block != 0; block = block->NextBlock)
+-            total += block->BlockSize;
+-        return total;
+-    }
+-    unsigned long CalculateMemoryAllocatedByClient();
+-};
+-
+-unsigned long CSimpleMemoryPool_Methods::CalculateMemoryAllocatedByClient()
+-{
+-    unsigned long total = CalculateMemoryAllocatedByPool();
+-    for (CArea* area = RootArea().NextFreeArea; area != 0; area = area->NextFreeArea)
+-        total -= area->Size + 16;
+-    return total;
+-}
+\ No newline at end of file
++// CSimpleMemoryPool::CalculateMemoryAllocatedByClient() const -- the size of the blocks without the free areas
++// Leaf: ?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C850. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByPool_00a5c5e0.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByPool_00a5c5e0.cpp
+index 20f64bcc60..02e22503be 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByPool_00a5c5e0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByPool_00a5c5e0.cpp
+@@ -1,14 +1,4 @@
++// CSimpleMemoryPool::CalculateMemoryAllocatedByPool() const -- the sum of the block sizes
+ // Leaf: ?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+-#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE_ENUM_PASS23
+-#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
+-#include "engine/CSimpleMemoryPool.h"
+-
+-unsigned long CSimpleMemoryPool::CalculateMemoryAllocatedByPool() const
+-{
+-    unsigned long total = 0;
+-    for (const CMemoryBlock* block = FirstMemoryBlock; block; block = block->NextBlock)
+-        total += block->BlockSize;
+-    return total;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C5E0. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_ClearMemoryBlocks_00a5c600.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_ClearMemoryBlocks_00a5c600.cpp
+index 9477546c1d..32e391da53 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_ClearMemoryBlocks_00a5c600.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_ClearMemoryBlocks_00a5c600.cpp
+@@ -1,54 +1,4 @@
+-// CSimpleMemoryPool::ClearMemoryBlocks() -- deletes the block chain: every block when the first one owns its data, only the first (external buffer) otherwise; then no blocks
++// CSimpleMemoryPool::ClearMemoryBlocks() -- deletes the list of blocks; a block given from outside is alone in the list
+ // Leaf: ?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C600, length 54 bytes.
+-// Identity (proven, chunk c673): called by the CSimpleMemoryPool scalar deleting dtor 0x00987F30 (vtable 0x0129A064 store, call,
+-//   ~CBaseClassNonCopyable) and inline in ~CEngine 0x00B261D0; Ego_r + FableWin list only the private
+-//   ?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ.
+-// Callees: CMemoryBlock's virtual scalar deleting destructor (slot 0, `push 1 ; call [eax]`; landed at 0x00A5C9B0).
+-// Layout: Ego_r.pdb CSimpleMemoryPool (FirstMemoryBlock +4, Capacity +8, GrowthGranularity +0xc, Root +0x10); CMemoryBlock as the
+-//   landed 0x00A5C670 / 0x00A5C6E0 bodies and the PDB (BlockData +8, OwnsData +0xc, BlockSize +0x10, NextBlock +0x14),
+-//   polymorphic, so modelled locally. engine/CSimpleMemoryPool.h is the flat layout and cannot carry the private member
+-//   (the landed CSimpleMemoryPool_Methods view derived from it named a class retail does not have), so the class is modelled
+-//   here with the header's members.
+-// Shape: one `FirstMemoryBlock = 0` written after the if/else; VC7.1 tail-duplicates it into both arms (the loop arm
+-// stores the null loop pointer from ecx, the else arm an immediate) -- inlined into Reset 0x00A5C790 the same source
+-// keeps one shared store. The loop is a do/while on a local with the successor read before the delete.
+-// Naming wave 16: landed as CSimpleMemoryPool_Methods::ClearMemoryBlocks (public, a view class derived from the header);
+-//   respelled on the PDB private member (name-only: the bytes are unchanged).
+-struct CMemoryBlock {                           // vtable 0x0129D568 (CSimpleMemoryPool::CMemoryBlock)
+-    virtual ~CMemoryBlock();
+-    unsigned long  IVRefCount;                  // +0x04
+-    unsigned char* BlockData;                   // +0x08
+-    bool           OwnsData;                    // +0x0c
+-    unsigned long  BlockSize;                   // +0x10
+-    CMemoryBlock*  NextBlock;                   // +0x14
+-};
+-struct CArea { unsigned long Size; CArea* NextFreeArea; long Status; };
+-
+-class CSimpleMemoryPool {
+-public:
+-    void*         __vftable;                    // +0x00 (the CBaseClassNonCopyable vptr; flat, as engine/CSimpleMemoryPool.h)
+-    CMemoryBlock* FirstMemoryBlock;             // +0x04
+-    unsigned long Capacity;                     // +0x08
+-    unsigned long GrowthGranularity;            // +0x0c
+-    CArea         Root;                         // +0x10
+-private:
+-    void ClearMemoryBlocks();
+-};
+-
+-void CSimpleMemoryPool::ClearMemoryBlocks()
+-{
+-    CMemoryBlock* block = FirstMemoryBlock;
+-    if (block) {
+-        if (block->OwnsData) {
+-            do {
+-                CMemoryBlock* next = block->NextBlock;
+-                delete block;
+-                block = next;
+-            } while (block);
+-        } else {
+-            delete block;
+-        }
+-        FirstMemoryBlock = 0;
+-    }
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C600. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CreateNewMemoryBlock_00a5c890.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CreateNewMemoryBlock_00a5c890.cpp
+index c09958df30..cbf30e34e7 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CreateNewMemoryBlock_00a5c890.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CreateNewMemoryBlock_00a5c890.cpp
+@@ -1,108 +1,4 @@
+-// CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long size) -- allocate a new owning memory block (size + 16-byte area header, 16-aligned), push its whole data as one free area, grow the capacity (when blocks already exist) and link it at the head of the block list
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C890, length 121 bytes.
+-// Callees: operator new @ 0x00BFEA1A, operator delete @ 0x00BFE9BC, AllocateAligned @ 0x009F2BE0 / FreeAligned @ 0x009F2B20 (`__fastcall`),
+-// Reset @ 0x00A5C790; the block deleting dtor 0x00A5C9B0 is slot 0 of CSimpleMemoryPool::CMemoryBlock (vtable 0x0129D568).
+-// Layout: Ego_r.pdb CSimpleMemoryPool (0x1c: FirstMemoryBlock +4, Capacity +8, GrowthGranularity +0xc, Root CArea +0x10) and
+-// CMemoryBlock (0x18: CIVCountedPointeeBase {vptr, count +4}, BlockData +8, OwnsData +0xc, BlockSize +0x10, NextBlock +0x14);
+-// the engine header carries Root as opaque bytes, so this local model spells out CArea {Size, NextFreeArea, Status}.
+-// Areas carry a 16-byte header; Status 0x61 = free, 0x67 = used. The free-list push is one inline AddFreeArea (Size, Status,
+-// Next, head) used by every row of the class.
+-// Shape: the block ctor body stores BlockSize = size + 0x10 first and passes that member to AllocateAligned (ecx reused), OwnsData last; the counted base's count store precedes the vtable store (its inline ctor), the base vptr store is dead and dropped.
++// CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long) -- a new block at the head of the list, all of it one free area
+ // Leaf: ?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z
+-// Shared model for the CSimpleMemoryPool rows (Ego_r.pdb layouts; the engine header's Root is opaque, so a local model is used).
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);                     // 0x00BFEA1A
+-void __cdecl operator delete(void* block);                         // 0x00BFE9BC
+-class CMemoryAllocator {
+-public:
+-    static void* __fastcall AllocateAligned(unsigned long, long);   // 0x009F2BE0
+-};   // 0x009F2BE0
+-void __fastcall FreeAligned(void* block);                          // 0x009F2B20
+-
+-enum EAreaStatus { AREA_FREE = 0x61, AREA_USED = 0x67 };
+-
+-struct CArea {                                     // 12 bytes; each area has a 16-byte header in the block
+-    unsigned long Size;                            // +0x00
+-    CArea*        NextFreeArea;                    // +0x04
+-    EAreaStatus   Status;                          // +0x08
+-};
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    long m_references;                             // +0x04
+-    CIVCountedPointeeBase() : m_references(1) {}
+-    virtual ~CIVCountedPointeeBase() {}
+-};
+-
+-struct CMemoryBlock : CIVCountedPointeeBase {      // CSimpleMemoryPool::CMemoryBlock, vtable 0x0129D568, 0x18 bytes
+-    unsigned char* BlockData;                      // +0x08
+-    bool           OwnsData;                       // +0x0c
+-    unsigned long  BlockSize;                      // +0x10
+-    CMemoryBlock*  NextBlock;                      // +0x14
+-    CMemoryBlock(unsigned long size)
+-    {
+-        BlockSize = size + 0x10;
+-        NextBlock = 0;
+-        BlockData = (unsigned char*)CMemoryAllocator::AllocateAligned(BlockSize, 0x10);
+-        OwnsData = true;
+-    }
+-    CMemoryBlock(void* data, unsigned long size)
+-        : BlockData((unsigned char*)data)
+-    {
+-        BlockSize = size;
+-        NextBlock = 0;
+-        OwnsData = false;
+-    }
+-    virtual ~CMemoryBlock() { if (OwnsData) FreeAligned(BlockData); }   // 0x00A5C9B0 (deleting)
+-};
+-
+-class CSimpleMemoryPool { public:
+-    void*         __vftable;                       // +0x00
+-    CMemoryBlock* FirstMemoryBlock;                // +0x04
+-    unsigned long Capacity;                        // +0x08
+-    unsigned long GrowthGranularity;               // +0x0c
+-    CArea         Root;                            // +0x10 (Root.NextFreeArea = free list head, +0x14)
+-
+-    void AddFreeArea(CArea* area, unsigned long size)
+-    {
+-        area->Size = size;
+-        area->Status = AREA_FREE;
+-        area->NextFreeArea = Root.NextFreeArea;
+-        Root.NextFreeArea = area;
+-    }
+-    void AddBlockArea(CMemoryBlock* block)
+-    {
+-        AddFreeArea((CArea*)block->BlockData, block->BlockSize - 0x10);
+-    }
+-    FABLE_FORCEINLINE void DeleteBlocks()
+-    {
+-        CMemoryBlock* block = FirstMemoryBlock;
+-        if (block) {
+-            if (block->OwnsData) {
+-                do {
+-                    CMemoryBlock* next = block->NextBlock;
+-                    delete block;
+-                    block = next;
+-                } while (block);
+-            } else {
+-                delete block;
+-            }
+-            FirstMemoryBlock = 0;
+-        }
+-    }
+-    void Reset();                                  // 0x00A5C790
+-    void FreeAll();
+-    void SetMemoryPool(void* data, unsigned long size);
+-    private:
+-    void CreateNewMemoryBlock(unsigned long size);
+-    public:
+-    void* Allocate(unsigned long size);
+-};
+-void CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long size)
+-{
+-    CMemoryBlock* block = new CMemoryBlock(size);
+-    AddBlockArea(block);
+-    if (FirstMemoryBlock)
+-        Capacity += size;
+-    block->NextBlock = FirstMemoryBlock;
+-    FirstMemoryBlock = block;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C890. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_FreeAll_00a5c720.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_FreeAll_00a5c720.cpp
+index 1a3e188643..036edf78e8 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_FreeAll_00a5c720.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_FreeAll_00a5c720.cpp
+@@ -1,103 +1,4 @@
+-// CSimpleMemoryPool::FreeAll() -- empty the free list; a pool with a single block gets its whole block back as one free area, otherwise every block is deleted (the whole chain when blocks own their data, else just the first)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C720, length 101 bytes.
+-// Callees: operator new @ 0x00BFEA1A, operator delete @ 0x00BFE9BC, AllocateAligned @ 0x009F2BE0 / FreeAligned @ 0x009F2B20 (`__fastcall`),
+-// Reset @ 0x00A5C790; the block deleting dtor 0x00A5C9B0 is slot 0 of CSimpleMemoryPool::CMemoryBlock (vtable 0x0129D568).
+-// Layout: Ego_r.pdb CSimpleMemoryPool (0x1c: FirstMemoryBlock +4, Capacity +8, GrowthGranularity +0xc, Root CArea +0x10) and
+-// CMemoryBlock (0x18: CIVCountedPointeeBase {vptr, count +4}, BlockData +8, OwnsData +0xc, BlockSize +0x10, NextBlock +0x14);
+-// the engine header carries Root as opaque bytes, so this local model spells out CArea {Size, NextFreeArea, Status}.
+-// Areas carry a 16-byte header; Status 0x61 = free, 0x67 = used. The free-list push is one inline AddFreeArea (Size, Status,
+-// Next, head) used by every row of the class.
+-// Shape: the multi-block part is an inline `__forceinline` DeleteBlocks() helper re-testing FirstMemoryBlock (retail's redundant `test ecx,ecx ; je`); the owning walk's final null cursor is what gets stored back (`mov [edi+4],ecx`).
+-// Leaf: FreeAll
+-// Shared model for the CSimpleMemoryPool rows (Ego_r.pdb layouts; the engine header's Root is opaque, so a local model is used).
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);                     // 0x00BFEA1A
+-void __cdecl operator delete(void* block);                         // 0x00BFE9BC
+-void* __fastcall AllocateAligned(unsigned long size, unsigned long alignment);   // 0x009F2BE0
+-void __fastcall FreeAligned(void* block);                          // 0x009F2B20
+-
+-enum EAreaStatus { AREA_FREE = 0x61, AREA_USED = 0x67 };
+-
+-struct CArea {                                     // 12 bytes; each area has a 16-byte header in the block
+-    unsigned long Size;                            // +0x00
+-    CArea*        NextFreeArea;                    // +0x04
+-    EAreaStatus   Status;                          // +0x08
+-};
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    long m_references;                             // +0x04
+-    CIVCountedPointeeBase() : m_references(1) {}
+-    virtual ~CIVCountedPointeeBase() {}
+-};
+-
+-struct CMemoryBlock : CIVCountedPointeeBase {      // CSimpleMemoryPool::CMemoryBlock, vtable 0x0129D568, 0x18 bytes
+-    unsigned char* BlockData;                      // +0x08
+-    bool           OwnsData;                       // +0x0c
+-    unsigned long  BlockSize;                      // +0x10
+-    CMemoryBlock*  NextBlock;                      // +0x14
+-    CMemoryBlock(unsigned long size)
+-    {
+-        BlockSize = size + 0x10;
+-        NextBlock = 0;
+-        BlockData = (unsigned char*)AllocateAligned(BlockSize, 0x10);
+-        OwnsData = true;
+-    }
+-    CMemoryBlock(void* data, unsigned long size)
+-        : BlockData((unsigned char*)data)
+-    {
+-        BlockSize = size;
+-        NextBlock = 0;
+-        OwnsData = false;
+-    }
+-    virtual ~CMemoryBlock() { if (OwnsData) FreeAligned(BlockData); }   // 0x00A5C9B0 (deleting)
+-};
+-
+-class CSimpleMemoryPool { public:
+-    void*         __vftable;                       // +0x00
+-    CMemoryBlock* FirstMemoryBlock;                // +0x04
+-    unsigned long Capacity;                        // +0x08
+-    unsigned long GrowthGranularity;               // +0x0c
+-    CArea         Root;                            // +0x10 (Root.NextFreeArea = free list head, +0x14)
+-
+-    void AddFreeArea(CArea* area, unsigned long size)
+-    {
+-        area->Size = size;
+-        area->Status = AREA_FREE;
+-        area->NextFreeArea = Root.NextFreeArea;
+-        Root.NextFreeArea = area;
+-    }
+-    void AddBlockArea(CMemoryBlock* block)
+-    {
+-        AddFreeArea((CArea*)block->BlockData, block->BlockSize - 0x10);
+-    }
+-    FABLE_FORCEINLINE void DeleteBlocks()
+-    {
+-        CMemoryBlock* block = FirstMemoryBlock;
+-        if (block) {
+-            if (block->OwnsData) {
+-                do {
+-                    CMemoryBlock* next = block->NextBlock;
+-                    delete block;
+-                    block = next;
+-                } while (block);
+-            } else {
+-                delete block;
+-            }
+-            FirstMemoryBlock = 0;
+-        }
+-    }
+-    void Reset();                                  // 0x00A5C790
+-    void FreeAll();
+-    void SetMemoryPool(void* data, unsigned long size);
+-    void CreateNewMemoryBlock(unsigned long size);
+-    void* Allocate(unsigned long size);
+-};
+-void CSimpleMemoryPool::FreeAll()
+-{
+-    Root.NextFreeArea = 0;
+-    if (FirstMemoryBlock && !FirstMemoryBlock->NextBlock) {
+-        AddBlockArea(FirstMemoryBlock);
+-        return;
+-    }
+-    DeleteBlocks();
+-}
+\ No newline at end of file
++// CSimpleMemoryPool::FreeAll() -- makes a single block one free area again, or deletes all blocks
++// Leaf: ?FreeAll@CSimpleMemoryPool@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C720. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Reset_00a5c790.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Reset_00a5c790.cpp
+index 33bc7d6b16..e9a29999cb 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Reset_00a5c790.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_Reset_00a5c790.cpp
+@@ -1,52 +1,4 @@
+-// CSimpleMemoryPool::Reset() -- deletes the block chain (ClearMemoryBlocks inlined), empties the free-area list and restores the default 0x400 capacity
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C790, length 65 bytes.
+-// Leaf: Reset
+-// Callees: CMemoryBlock's virtual scalar deleting destructor (slot 0, `push 1 ; call [eax]`; landed at 0x00A5C9B0).
+-// Layout: engine/CSimpleMemoryPool.h (FirstMemoryBlock +4, Capacity +8, Root (CArea, opaque in the header) +0x10: its
+-// NextFreeArea at +0x14 is reached through a CArea view of the member); CMemoryBlock modelled locally (polymorphic).
+-// Shape: the inlined ClearMemoryBlocks keeps ONE `FirstMemoryBlock = 0` store shared by both arms (the loop arm jumps
+-// to it; out of line, 0x00A5C600 tail-duplicates it), then `Root.NextFreeArea = 0` and `Capacity = 0x400`.
+-#include "engine/CSimpleMemoryPool.h"
+-
+-struct CMemoryBlock {                           // vtable 0x0129D568 (CSimpleMemoryPool::CMemoryBlock)
+-    virtual ~CMemoryBlock();
+-    unsigned long  IVRefCount;                  // +0x04
+-    unsigned char* BlockData;                   // +0x08
+-    bool           OwnsData;                    // +0x0c
+-    unsigned long  BlockSize;                   // +0x10
+-    CMemoryBlock*  NextBlock;                   // +0x14
+-};
+-
+-struct CArea {                                  // CSimpleMemoryPool::Root
+-    unsigned long Size;                         // +0x00
+-    CArea*        NextFreeArea;                 // +0x04
+-    long          Status;                       // +0x08 (EAreaStatus)
+-};
+-
+-struct CSimpleMemoryPool_Methods : CSimpleMemoryPool {
+-    CArea& RootArea() { return *reinterpret_cast<CArea*>(Root); }
+-    void ClearMemoryBlocks()                    // out of line at 0x00A5C600
+-    {
+-        CMemoryBlock* block = FirstMemoryBlock;
+-        if (block) {
+-            if (block->OwnsData) {
+-                do {
+-                    CMemoryBlock* next = block->NextBlock;
+-                    delete block;
+-                    block = next;
+-                } while (block);
+-            } else {
+-                delete block;
+-            }
+-            FirstMemoryBlock = 0;
+-        }
+-    }
+-    void Reset();
+-};
+-
+-void CSimpleMemoryPool_Methods::Reset()
+-{
+-    ClearMemoryBlocks();
+-    RootArea().NextFreeArea = 0;
+-    Capacity = 0x400;
+-}
+\ No newline at end of file
++// CSimpleMemoryPool::Reset() -- deletes the blocks and sets the capacity back to 0x400
++// Leaf: ?Reset@CSimpleMemoryPool@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C790. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetCapacity_00a5c5c0.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetCapacity_00a5c5c0.cpp
+index 9d8668c514..6c8486b615 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetCapacity_00a5c5c0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetCapacity_00a5c5c0.cpp
+@@ -1,28 +1,4 @@
+-#include "rebuild_abi.h"
++// CSimpleMemoryPool::SetCapacity(unsigned long) -- the capacity, rounded up to 16 bytes
+ // Leaf: ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+-// CSimpleMemoryPool::SetCapacity @ 0x00a5c5c0
+-// mov eax,[esp+4]; add eax,0xf; shr eax,4; shl eax,4; mov [ecx+8],eax; ret 4
+-// Round the requested size up to the next multiple of 16 and store as capacity.
+-// NF533 (2026-11-30): the row-local class ported onto engine/CSimpleMemoryPool.h's retail branch (FABLE_RETAIL_CSIMPLEMEMORYPOOL:
+-//   Capacity +0x08, the header's offset assert; Ego_r ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z).
+-// NF535 (2026-11-30; RHP5-9 EQ branch, NF531-3): retail auto-inlines SetCapacity into the constructor 0x00A5C570 (same TU, /Ob2) and
+-//   keeps this out-of-line copy; the rebuild's constructor row carries SetCapacity inline and emits it as a pick-any COMDAT (pk EQ at this
+-//   address). So this row defines SetCapacity `inline` (row-carried, the NF532-1 ~CShape form) and emits it as a pick-any COMDAT too, not
+-//   a strong copy: the two copies are one symbol at link (0 duplicates added).
+-#define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+-#include "engine/CSimpleMemoryPool.h"
+-inline void CSimpleMemoryPool::SetCapacity(unsigned long n)
+-{
+-    Capacity = ((n + 0xf) / 16) * 16;
+-}
+-
+-namespace {
+-// Fidelity: scaffolding, not retail: the smallest out-of-line use of the inline SetCapacity, compiled with inline expansion off, so this
+-//   object emits ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z as a pick-any COMDAT (an anonymous-namespace function; the HP1 0x00430370 inline_depth form without a local class). Internal to this TU.
+-#pragma inline_depth(0)
+-void UseSetCapacity(CSimpleMemoryPool& pool, unsigned long n)
+-{
+-    pool.SetCapacity(n);
+-}
+-#pragma inline_depth()
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C5C0. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetMemoryPool_00a5c7e0.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetMemoryPool_00a5c7e0.cpp
+index a59a5bcd14..564c376756 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetMemoryPool_00a5c7e0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetMemoryPool_00a5c7e0.cpp
+@@ -1,101 +1,4 @@
+-// CSimpleMemoryPool::SetMemoryPool(void* data, unsigned long size) -- reset the pool and adopt a caller-owned buffer as its single (non-owning) block: the whole buffer becomes one free area and the capacity is size minus one header
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C7E0, length 103 bytes.
+-// Callees: operator new @ 0x00BFEA1A, operator delete @ 0x00BFE9BC, AllocateAligned @ 0x009F2BE0 / FreeAligned @ 0x009F2B20 (`__fastcall`),
+-// Reset @ 0x00A5C790; the block deleting dtor 0x00A5C9B0 is slot 0 of CSimpleMemoryPool::CMemoryBlock (vtable 0x0129D568).
+-// Layout: Ego_r.pdb CSimpleMemoryPool (0x1c: FirstMemoryBlock +4, Capacity +8, GrowthGranularity +0xc, Root CArea +0x10) and
+-// CMemoryBlock (0x18: CIVCountedPointeeBase {vptr, count +4}, BlockData +8, OwnsData +0xc, BlockSize +0x10, NextBlock +0x14);
+-// the engine header carries Root as opaque bytes, so this local model spells out CArea {Size, NextFreeArea, Status}.
+-// Areas carry a 16-byte header; Status 0x61 = free, 0x67 = used. The free-list push is one inline AddFreeArea (Size, Status,
+-// Next, head) used by every row of the class.
+-// Shape: the non-owning block ctor puts BlockData in the initialiser list (stored before the count/vptr) and BlockSize, NextBlock, OwnsData in the body (retail store order); new's null result falls into the unconditional AddFreeArea.
+-// Leaf: SetMemoryPool
+-// Shared model for the CSimpleMemoryPool rows (Ego_r.pdb layouts; the engine header's Root is opaque, so a local model is used).
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);                     // 0x00BFEA1A
+-void __cdecl operator delete(void* block);                         // 0x00BFE9BC
+-void* __fastcall AllocateAligned(unsigned long size, unsigned long alignment);   // 0x009F2BE0
+-void __fastcall FreeAligned(void* block);                          // 0x009F2B20
+-
+-enum EAreaStatus { AREA_FREE = 0x61, AREA_USED = 0x67 };
+-
+-struct CArea {                                     // 12 bytes; each area has a 16-byte header in the block
+-    unsigned long Size;                            // +0x00
+-    CArea*        NextFreeArea;                    // +0x04
+-    EAreaStatus   Status;                          // +0x08
+-};
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    long m_references;                             // +0x04
+-    CIVCountedPointeeBase() : m_references(1) {}
+-    virtual ~CIVCountedPointeeBase() {}
+-};
+-
+-struct CMemoryBlock : CIVCountedPointeeBase {      // CSimpleMemoryPool::CMemoryBlock, vtable 0x0129D568, 0x18 bytes
+-    unsigned char* BlockData;                      // +0x08
+-    bool           OwnsData;                       // +0x0c
+-    unsigned long  BlockSize;                      // +0x10
+-    CMemoryBlock*  NextBlock;                      // +0x14
+-    CMemoryBlock(unsigned long size)
+-    {
+-        BlockSize = size + 0x10;
+-        NextBlock = 0;
+-        BlockData = (unsigned char*)AllocateAligned(BlockSize, 0x10);
+-        OwnsData = true;
+-    }
+-    CMemoryBlock(void* data, unsigned long size)
+-        : BlockData((unsigned char*)data)
+-    {
+-        BlockSize = size;
+-        NextBlock = 0;
+-        OwnsData = false;
+-    }
+-    virtual ~CMemoryBlock() { if (OwnsData) FreeAligned(BlockData); }   // 0x00A5C9B0 (deleting)
+-};
+-
+-class CSimpleMemoryPool { public:
+-    void*         __vftable;                       // +0x00
+-    CMemoryBlock* FirstMemoryBlock;                // +0x04
+-    unsigned long Capacity;                        // +0x08
+-    unsigned long GrowthGranularity;               // +0x0c
+-    CArea         Root;                            // +0x10 (Root.NextFreeArea = free list head, +0x14)
+-
+-    void AddFreeArea(CArea* area, unsigned long size)
+-    {
+-        area->Size = size;
+-        area->Status = AREA_FREE;
+-        area->NextFreeArea = Root.NextFreeArea;
+-        Root.NextFreeArea = area;
+-    }
+-    void AddBlockArea(CMemoryBlock* block)
+-    {
+-        AddFreeArea((CArea*)block->BlockData, block->BlockSize - 0x10);
+-    }
+-    FABLE_FORCEINLINE void DeleteBlocks()
+-    {
+-        CMemoryBlock* block = FirstMemoryBlock;
+-        if (block) {
+-            if (block->OwnsData) {
+-                do {
+-                    CMemoryBlock* next = block->NextBlock;
+-                    delete block;
+-                    block = next;
+-                } while (block);
+-            } else {
+-                delete block;
+-            }
+-            FirstMemoryBlock = 0;
+-        }
+-    }
+-    void Reset();                                  // 0x00A5C790
+-    void FreeAll();
+-    void SetMemoryPool(void* data, unsigned long size);
+-    void CreateNewMemoryBlock(unsigned long size);
+-    void* Allocate(unsigned long size);
+-};
+-void CSimpleMemoryPool::SetMemoryPool(void* data, unsigned long size)
+-{
+-    Reset();
+-    FirstMemoryBlock = new CMemoryBlock(data, size);
+-    AddBlockArea(FirstMemoryBlock);
+-    Capacity = size - 0x10;
+-}
+\ No newline at end of file
++// CSimpleMemoryPool::SetMemoryPool(void*, unsigned long) -- uses memory from outside as the only block
++// Leaf: ?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C7E0. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
++#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"

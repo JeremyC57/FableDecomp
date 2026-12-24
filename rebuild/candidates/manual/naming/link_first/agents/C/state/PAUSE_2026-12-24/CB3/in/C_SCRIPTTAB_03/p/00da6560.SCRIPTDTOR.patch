@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCGuardToLeadTheWay_Alloc_00da6560.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCGuardToLeadTheWay_Alloc_00da6560.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CGuardToLeadTheWay();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_MinionClifftopChaseScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

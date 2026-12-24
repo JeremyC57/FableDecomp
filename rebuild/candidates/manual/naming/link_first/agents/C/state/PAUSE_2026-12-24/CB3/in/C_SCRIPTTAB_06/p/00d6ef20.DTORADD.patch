@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeGoodScript_CQHangingTreeGoodScript_00d6ef20.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeGoodScript_CQHangingTreeGoodScript_00d6ef20.cpp
+@@ -75,6 +75,7 @@
+ namespace NScript {
+ class CQ_HangingTreeGoodScript : public CScriptObject {
+ public:    // vtable 0x012D260C
++    virtual ~CQ_HangingTreeGoodScript();
+     bool LeaderSpokenTo;                             // +0x48
+     bool PartySuccessfullySetUp;                     // +0x49
+     bool MissionSucceeded;                           // +0x4a

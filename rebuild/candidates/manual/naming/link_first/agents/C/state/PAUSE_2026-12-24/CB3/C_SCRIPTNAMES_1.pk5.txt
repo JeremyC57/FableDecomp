@@ -1,0 +1,6 @@
+00d73220 booked EQ 00d732c0 ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z slot0 00d732c0
+00e54310 booked EQ 00e57a80 ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z slot0 00e57a80
+00e5f240 booked EQ 00e5fcb0 ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z slot0 00e5fcb0
+00e5f640 booked EQ 00e5fce0 ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z slot0 00e5fce0
+00e5f880 booked EQ 00e5fd10 ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z slot0 00e5fd10
+C_SCRIPTNAMES_1 50 rows, 5 findings, 0 with a slot-0 home

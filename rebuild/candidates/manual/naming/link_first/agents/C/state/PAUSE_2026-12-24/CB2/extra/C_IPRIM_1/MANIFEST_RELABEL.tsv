@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00bc7ab0	CEngineInternalPrimitiveText	`scalar deleting destructor'	ScalarDeletingDestructor_CIVCountedPointeeBase_Derived_00bc7ab0	_unattributed
+00bc7a00	CEngineInternalPrimitiveText	~CEngineInternalPrimitiveText	~CEngineInternalPrimitive2DText	CEngineInternalPrimitive2DText

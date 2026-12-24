@@ -1,0 +1,1 @@
+00bb6710	00bb5040	??_GCEngineClothRenderer@@UAEPAXI@Z	-	thin row of 0x00BB5040 matches (30 bytes, test passes), but its object would add a pick-any copy beside two strong homes: ~CIndexBuffer 0x00B564E0 (pick-any with C_COMP_2) and ~CSimpleMemoryPool 0x00987F10. After both homes are pick-any

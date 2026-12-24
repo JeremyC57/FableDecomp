@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d25410.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d25410.cpp
+@@ -65,6 +65,7 @@
+ namespace NScript {
+ class CQ_DragonBossFightScript : public CQuestScriptObject {   // vtable 0x012CB70C (??_7CQ_DragonBossFightScript@NScript@@6B@)
+ public:
++    virtual ~CQ_DragonBossFightScript();
+     unsigned char    _pad48[4];                    // +0x48 (VictimShake)
+     CZeroWords       m_counters;                   // +0x4c..+0x63
+     unsigned char    _pad64[0x84 - 0x64];          // +0x64

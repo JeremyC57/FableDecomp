@@ -1,0 +1,55 @@
+diff --git a/rebuild/include/engine/CShaderResource.h b/rebuild/include/engine/CShaderResource.h
+index a1c7361882..663ef6d26f 100644
+--- a/rebuild/include/engine/CShaderResource.h
++++ b/rebuild/include/engine/CShaderResource.h
+@@ -27,11 +27,16 @@ public:
+     void SetVertexFormat(EVertexType type);                              // ?SetVertexFormat@CShaderResource@@QAEXW4EVertexType@@@Z
+     void SetVertexShaderDeclaration(const _D3DVERTEXELEMENT9* decl);     // ?SetVertexShaderDeclaration@CShaderResource@@QAEXPBU_D3DVERTEXELEMENT9@@@Z
+     void SetVertexShaderInput(const CVertexShaderInput& input);          // ?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z
+-    void Initialise(CShaderRenderManager& manager);                      // 0x00A5D4D0 ?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z (CShaderRenderManager::Initialise 0x0098ACF0)
++private: friend class CShaderRenderManager; void Initialise(CShaderRenderManager& manager);   // 0x00A5D4D0 ?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z; called by 0x0098ACF0 and 0x0098B860
+ private:
+     CShaderResource();                                                   // ??0CShaderResource@@AAE@XZ
+ public:
+     const CShaderDataBank* ShaderBank;                                   // +0x04
++#ifdef FABLE_RETAIL_CSHADERRESOURCE_MANAGER_MEMBER   // opt-in (row 0x00A5D4D0): the member at its retail offset; the bytes before it stay opaque
++private:
++    unsigned char         _pad_0x08[0xC];                                // +0x08 CArray<CShaderBase*> Shaders
++    CShaderRenderManager* ShaderRenderManager;                            // +0x14
++#endif
+ };
+ 
+ #endif // FABLE_ENGINE_CSHADERRESOURCE_H
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+index 61622002f6..8ed87be43e 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+@@ -1,5 +1,5 @@
+ // CEngineWeatherRenderer::CEngineWeatherRenderer() -- constructs the weather renderer: rain / snow / mist vertex and index buffers, shader members, settings and the three weather masks, looks up the mist / snow / rain shaders by name, builds the buffers and resets the rain / snow overrides
+-// Leaf: ??0CEngineWeatherRenderer
++// Leaf: ??0CEngineWeatherRenderer@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B52250, length 1472 bytes (plain `ret`, no EH frame).
+ // Label correction: catalogued "CEnginePrimitiveManagerParticleLineGroup" (propagated); the body calls the CEngineComponent ctor
+ //   @ 0x00B59710, stores vtable 0x012A2434 and its member offsets are exactly engine/CEngineWeatherRenderer.h (0x1328 bytes).
+diff --git a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
+index 5b59e8d277..f1769500fb 100644
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
+@@ -1,5 +1,5 @@
+ // CEngineOcclusionManager::CEngineOcclusionManager() -- constructs the occlusion manager: every occluder slot marked free (-1), both entry buffers zeroed and the frame's entry pointers aimed at them, then the flare-test vertex shader looked up, the occlusion buffers initialised and the occlusion-box vertex / pixel shaders looked up
+-// Leaf: ??0CEngineOcclusionManager
++// Leaf: ??0CEngineOcclusionManager@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B8D780, length 767 bytes (plain `ret`, no EH frame).
+ // Callees: CEngineComponent::CEngineComponent @ 0x00B59710 (manifest "CNavigationLayer", propagated), CVertexShader::CVertexShader
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
+index 00cffa42d5..af1f829d27 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
+@@ -1,5 +1,5 @@
+ // CEngineScreenEffectDisplacementRenderer::CEngineScreenEffectDisplacementRenderer(const CEngineInit& init) -- construct the screen displacement effect: the component base, the saved render target, the four shader wrappers and the capture block; the effect (and its 2D/3D switches) is supported only when the init flags carry both 0x80 and 8 (otherwise the component is disabled); when supported, create the textures, fill the three screen quads (back buffer -> texture, texture -> back buffer with a half-texel offset, displacement -> back buffer on the lower-left quarter) and look up the copy and displacement shaders; then the clear size 128 x 128 and displace amount 0.25
+-// Leaf: ??0CEngineScreenEffectDisplacementRenderer
++// Leaf: ??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B86C00, length 1184 bytes, `ret 4`, no EH frame.
+ // Label correction: catalogued "CEnginePrimitiveManager2DSprites::CEnginePrimitiveManager2DSprites" (propagated); the vtable
+ //   stored is 0x012A3A94 = CEngineScreenEffectDisplacementRenderer (rtti-vtables.tsv), InitialiseTextures 0x00B86A70 is that

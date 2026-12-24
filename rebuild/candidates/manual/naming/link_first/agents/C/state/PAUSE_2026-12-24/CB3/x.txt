@@ -1,0 +1,1 @@
+gate step 6b: with the PDB name of its parameter the row's own copy of ?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z is a new pick-any copy, and the landed home 0x004AAEE0 defines that name NODUPLICATES (LNK2005). The copy has the home's bytes, so the home has to become pick-any first; the row comes in a later kit

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp
+@@ -40,7 +40,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CHobbeTorrent();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

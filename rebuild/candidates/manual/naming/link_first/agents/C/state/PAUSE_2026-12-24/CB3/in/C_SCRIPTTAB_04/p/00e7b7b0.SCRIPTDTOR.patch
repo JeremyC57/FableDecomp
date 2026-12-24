@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishermanScriptCFisherman_Alloc_00e7b7b0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishermanScriptCFisherman_Alloc_00e7b7b0.cpp
+@@ -51,7 +51,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CFisherman();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_FishermanScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

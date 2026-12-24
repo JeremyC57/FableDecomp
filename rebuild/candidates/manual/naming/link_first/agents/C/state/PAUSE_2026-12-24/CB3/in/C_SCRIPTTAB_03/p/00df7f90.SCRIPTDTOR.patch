@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Alloc_00df7f90.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Alloc_00df7f90.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTC_BanditFollower();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_TraderConflictEvilScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

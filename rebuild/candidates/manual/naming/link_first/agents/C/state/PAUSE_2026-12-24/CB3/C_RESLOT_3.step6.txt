@@ -1,0 +1,5 @@
+004aaee0 OK
+00d2c810 OK
+00dd6440 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00ece460 OK
+00ef5200 OK

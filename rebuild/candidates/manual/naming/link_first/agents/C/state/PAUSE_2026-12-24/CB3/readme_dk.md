@@ -1,0 +1,74 @@
+# C_DISKFILE_1: the deleting destructor of CDiskFileWin32 gets its PDB name, and twelve differing copies of it go
+
+Account C kit (builder CB3). 14 rows: 0x004016B0 takes a new own name, twelve held a copy under that name that differs from it, and 0x00415C10 is the constructor of the base class, whose copies come with the shared header. One shared header gets two add-only switches, off by default. No compiler flag changes.
+The row was planned for C_OWNNAMES_1. It is a kit of its own because the name can only land together with the twelve cures.
+Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at BASESHA, gated at GATEDSHA.
+
+## 1. What changes, and why
+
+**Problem.** 0x004016B0 was landed as a free helper with a made-up name:
+
+| Row | Name at HEAD | Name now | PDB | Where the name stands in Fable.exe |
+|---|---|---|---|---|
+| 0x004016B0 | `?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z` | `??_GCDiskFileWin32@@UAEPAXI@Z` | Ego_r, FableWin | slot 0 of the class table 0x0122D06C, type descriptor `.?AVCDiskFileWin32@@` |
+
+The compiler puts a copy of this function into every object that has the class table. Twelve landed objects had a copy that is not Fable.exe's (51 bytes), in slot 0 of their table. With the name on 0x004016B0 a link could take one of them.
+
+**0x004016B0.** The compiler writes the function itself, beside the class table. The unit has one helper that is not retail's, in an anonymous namespace: it runs the inline destructor of `engine/CDiskFileWin32.h`, which stores the table. It is never called.
+
+**The twelve**
+
+| Row | Function | Copy at HEAD | Now |
+|---|---|---|---|
+| 0x0099AD80 | `CDiskFileWin32` constructor (path) | made from a local class without destructor | 51 bytes, equal |
+| 0x0099ADC0 | `CDiskFileWin32` copy constructor | the same | 51 bytes, equal |
+| 0x0099AE00 | `CDiskFileWin32::Clone` | the same | 51 bytes, equal |
+| 0x009CE8D0 | `CBankFile::BeginUpdateEntries` | the same | 51 bytes, equal |
+| 0x009D1090 | `CBankFile::OpenFileReadOnly` | the same | 51 bytes, equal |
+| 0x009D1160 | `CBankFile::OpenFileReadWrite` | the same | 51 bytes, equal |
+| 0x009F5BD0 | `CInputManager` constructor | calls the destructor, which its local class only declared | 51 bytes, equal |
+| 0x009F6FC0 | deleting destructor of `CInputManager` | the same (it includes the unit of 0x009F5BD0) | 51 bytes, equal |
+| 0x00416953 | `CMainGameComponent::PostInit` | 31 bytes, compiled for size | no copy |
+| 0x0047F58B | `CTCInGameMenu::AddRegionAndTimeInfo` | 28 bytes, compiled for size | no copy |
+| 0x00597228 | `NUISystem::CFrontEndManager::AddRegionAndTimeInfo` | 28 bytes, compiled for size | no copy |
+| 0x00598463 | `NUISystem::CFrontEndManager::RefreshAvailableSavedGamesForProfile` | 28 bytes, compiled for size | no copy |
+
+- The first eight take `engine/CDiskFileWin32.h` in place of local classes of `CDiskFileWin32`, its bases and `CWideString`. The class table in their objects has all 16 slots now, with retail's function in each. 0x009CE8D0 calls `SetPosition` where its local class said `Seek`. 0x009D1090, 0x009D1160 and 0x009CE8D0 pass the names of `FileAccessType` where numbers stood. 0x0099AE00 returns the new object without a cast.
+- 0x009F5BD0 had the header too, renamed to `DonorCDiskFileWin32` by a macro, only to compare the size. That goes; the header checks the size itself.
+- The last four are compiled for size (`/O1`), so the compiler would always write a short copy. Fable.exe calls `~CDiskFileWin32` 0x00401630 out of line in each of them. They set the header's existing switch `FABLE_RETAIL_CDISKFILEWIN32_DTOR_DECL_ONLY`, which declares the destructor and leaves its text out. Nothing in the object stores the class table then, so table and copy are gone. The calls stay.
+
+**0x00415C10**, `CAFile::CAFile()`. With the shared header the first eight objects hold a copy of this constructor, equal to it. Its home was a strong function, so a link would have found it defined twice. In Fable.exe it is an inline function: FableWin.pdb and Ego_d.pdb take it from main_game_component.obj, which has nothing to do with the class, and both constructors of `CDiskFileWin32` have it expanded (the calls of 0x0099A2F0 at 0x0099AD83 and 0x0099ADC3). The row takes the class from `engine/CAFile.h` now, where the compiler makes the constructor, in place of a local class. A helper that is not retail's, in an anonymous namespace, makes one `CDiskFileWin32`, so that the unit holds it; it is never called. The object's two class tables, `CAFile` 0x0122ECCC and `CDiskFileWin32` 0x0122D06C, have retail's function in every slot. The row was in account B's plan B_CALLERNAMES_5 (handed over to C); this text is new.
+
+**Header.** `engine/CDiskFileWin32.h`, two switches, off by default; HDRLINE
+- `FABLE_RETAIL_CDISKFILEWIN32_COPYCTOR_DECL`: declares the copy constructor 0x0099ADC0 (`??0CDiskFileWin32@@QAE@ABV0@@Z`, Ego_r and FableWin), for the row that defines it.
+- `FABLE_RETAIL_CDISKFILEWIN32_COPYCTOR`: the same constructor inline, for `Clone` 0x0099AE00, where Fable.exe has it expanded after `operator new`.
+
+**COMDAT selection.** The deleting destructor 0x004016B0 becomes pick-any, which is what the compiler gives it. 0x00415C10 becomes pick-any too (`HOME_CHANGE.tsv`; the row is on the list in `home_change.py`), for the reasons above.
+
+**Comments.** The `// Leaf:` line of 0x004016B0 has the new name. Those of 0x0099AD80, 0x0099ADC0 and 0x009F5BD0 had only the start of the name and have all of it now. 0x0099AE00 and 0x009CE8D0 had none and get one.
+
+**Records.** `SELF_SYMBOLS.tsv` and `RENAME.tsv` carry the new name of 0x004016B0. No line in the catalog, the oracle lists or `descriptive_names.tsv` had the old one. 0x009F6FC0 has no staged file: it includes the unit of 0x009F5BD0 and changes with it.
+
+## 2. Evidence
+
+- The slot, the type descriptor and the 51 bytes were read from Fable.exe. Callees of 0x004016B0: `CDiskFileWin32::Close` 0x0099A920, `~CWideString` 0x0099B510, `~CBaseClassNonCopyable` 0x0099A300, `operator delete` 0x00BFE9BC.
+- `pdb_sig_check.py` on `HAND.tsv`: 0 names with another PDB signature.
+- The rows' own functions: bytes equal to Fable.exe in all 14; bytes, relocation places and called names equal to HEAD in all but 0x004016B0.
+- **All landed copies of the name.** OTHERSLINE
+- Checks before the gate, with the kit applied at PREBASE: STEPS
+- Class tables, gate step 6: STEP6. `VT_GONE.tsv`: the class table of `CDiskFileWin32` leaves the objects of 00416953, 0047F58B, 00597228 and 00598463; 0x00401630 still emits it. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
+
+## 3. Counts by list entry
+
+- The open item of C_OWNNAMES_1, section 4: closed (1 name, 12 used copies).
+- Tracker: MOVESLINE (`EXPECTED_MOVES.tsv`).
+
+## 4. Not checked, and left out
+
+- Open: the objects of 0x009A3460 and 0x00401630 hold a copy of `??0CAFile@@QAE@XZ` of 12 bytes; the home 0x00415C10 has 18. Nothing in either object refers to it. The copies of the same kind in 0x009F5BD0 and 0x009F6FC0 are gone with this kit.
+OLDLINE
+- The order of functions in a linked image.
+
+## Landing
+- Queue subject: `land: the deleting destructor of CDiskFileWin32 gets its PDB name, with the cure of twelve differing copies (C_DISKFILE_1)`
+- Body: `0x004016B0 was landed as a free helper with a made-up name. It takes the name of both PDBs. Twelve landed objects held another copy under that name in their class table: eight take the class from its shared header and hold Fable.exe's 51 bytes now, four call the destructor out of line as retail does and hold no copy any more. The constructor of the base class, inline in retail, becomes pick-any with them. 14 rows, two add-only switches in one header.`

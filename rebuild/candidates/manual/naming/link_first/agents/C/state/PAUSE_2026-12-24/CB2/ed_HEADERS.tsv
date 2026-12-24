@@ -1,0 +1,224 @@
+header	editor	lists	claim	changed
+rebuild/include/engine/C2DVector.h	calls	RS6:H000		
+rebuild/include/engine/C3DVector.h	calls	RS6:H000		
+rebuild/include/engine/CAIStateGroupBase.h	tables	RS2 RS6:H000		
+rebuild/include/engine/CAIStateGroup_ApprenticeHero.h	calls	RS6:H000		
+rebuild/include/engine/CAIStateGroup_BalverineCornered.h	calls	RS6:H000		
+rebuild/include/engine/CAIStateGroup_BanditSitRoundCampfire.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_CreatureIdleUnderground.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_CreatureSeekEnemyUnderground.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_CreatureUseCoverBase.h	calls	RS6:H000		
+rebuild/include/engine/CAIStateGroup_GazeAtWork.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_GoToPub.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_Guildmaster.h	calls	RS6:H000		
+rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h	calls	RS6:H000		
+rebuild/include/engine/CAIStateGroup_HoverMovementBase.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_MeleeCombatNearby2.h	calls	RS6:H000		
+rebuild/include/engine/CAIStateGroup_MinionFindPersonalSpace.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h	tables	RS2		
+rebuild/include/engine/CAIStateGroup_TavernServer.h	calls	RS6:H000		
+rebuild/include/engine/CAbilityTrackLevelDef.h	calls	RS6:H000		
+rebuild/include/engine/CAnimFilterOf2Groups.h	calls	RS6:H000		
+rebuild/include/engine/CAnimationSet.h	calls	RS6:H000		
+rebuild/include/engine/CBankFile.h	calls	RS6:H000	B	
+rebuild/include/engine/CBlendedEnvironmentTheme.h	calls	RS6:H000		
+rebuild/include/engine/CBossDef.h	calls	RS6:H000		
+rebuild/include/engine/CCodaContext.h	calls	RS6:H000		
+rebuild/include/engine/CCodaSource.h	calls	RS6:H000		
+rebuild/include/engine/CCombatAbilityBlockingData.h	calls	RS6:H000		
+rebuild/include/engine/CCombatAbilityData.h	calls	RS6:H000		
+rebuild/include/engine/CCombatActionBase.h	tables	RS2		
+rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h	tables	RS2		
+rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h	tables	RS2		
+rebuild/include/engine/CCombatAction_Guildmaster_FollowersRelease.h	tables	RS2		
+rebuild/include/engine/CCombatAction_StrikeResponseScorpionKing.h	tables	RS2		
+rebuild/include/engine/CCombatAction_WillForcePushInto.h	tables	RS2		
+rebuild/include/engine/CCreatureActionBase.h	calls	RS6:H000		
+rebuild/include/engine/CCreatureAction_BanditKingGetHit.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_BanditKingLunge.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_BriarRoseShotFarInto.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_CastWillDrainLifeSpell.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_CombatBoast.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_CombatIdle.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_DragonBurninateInto.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_DropWeapon.h	calls	RS6:H000		
+rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_GenericStrafeLeft.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_GenericStrafeRight.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_GetUpFromSitting.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_IceTrollIcicleAssaultInto.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_InterruptableFarAttack.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_InterruptableMidAttack.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_LeapBack.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_NymphGetHit.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_NymphGetHitDie.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_NymphTeleportLimboBase.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_OnGenerate.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ReleaseStrengthBerserk.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ReloadMissileWeapon.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_RiseUp.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ScorpionKingDeath.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ScreamerAdvance.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ScreamerBackOff.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ScreamerDrainAttack.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ScreamerDrainOutOf.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ScreamerIdle.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_StrafeBackward.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_StrafeForward.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_SummonerDie.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_SummonerStrike.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_Tankard.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_ThrowShotObject.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_UndeadRiseUp.h	tables	RS2		
+rebuild/include/engine/CCreatureAction_UnsheatheWeapons.h	tables	RS2		
+rebuild/include/engine/CDefClassBase.h	calls	RS6:H000		
+rebuild/include/engine/CDefinitionManager.h	calls	RS6:H000	C	
+rebuild/include/engine/CDisplayViewManager.h	calls	RS6:H000		
+rebuild/include/engine/CEngine.h	calls	RS6:H000		
+rebuild/include/engine/CEngineLightingManager.h	tables	RS2	C	
+rebuild/include/engine/CEnginePrimitiveRenderer.h	tables	RS2	B	
+rebuild/include/engine/CEnvironment.h	calls	RS6:H000		
+rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h	calls	RS6:H000		
+rebuild/include/engine/CFadeInFadeOutBase.h	calls	RS6:H000		
+rebuild/include/engine/CFileFormatBrush.h	calls	RS6:H000		
+rebuild/include/engine/CFrameRateSmoother.h	calls	RS6:H000	B	
+rebuild/include/engine/CGameCameraManager.h	calls	RS6:H000		
+rebuild/include/engine/CGameJoystickManager.h	calls	RS6:H000		
+rebuild/include/engine/CGamePlayerInterface.h	calls	RS6:H000		
+rebuild/include/engine/CGameScriptThing.h	calls	RS6:H000		
+rebuild/include/engine/CHeroAbilityStatPackage.h	calls	RS6:H000		
+rebuild/include/engine/CHeroAbilityStatWeight.h	calls	RS6:H000		
+rebuild/include/engine/CInputProcessGameBase.h	calls	RS6:H000		
+rebuild/include/engine/CMainGameComponent.h	calls	RS6:H000		
+rebuild/include/engine/CModeStandBase.h	tables	RS2		
+rebuild/include/engine/CNetworkClient.h	calls	RS6:H000	B	
+rebuild/include/engine/COpinionReactionManager.h	calls	RS6:H000		
+rebuild/include/engine/CParentDefClassBase.h	calls	RS6:H000		
+rebuild/include/engine/CPlayer.h	calls	RS6:H000		
+rebuild/include/engine/CPlayerGui.h	calls	RS6:H000		
+rebuild/include/engine/CPlayerManager.h	calls	RS6:H000		
+rebuild/include/engine/CQuestManager.h	calls	RS6:H000		
+rebuild/include/engine/CRandomAppearanceMorph.h	calls	RS6:H000	B	
+rebuild/include/engine/CRegionMinimap.h	calls	RS6:H000		
+rebuild/include/engine/CSalOpenAL.h	calls	RS6:H000		
+rebuild/include/engine/CSalPlatform.h	calls	RS6:H000	B	
+rebuild/include/engine/CSalSw3DVoice.h	calls	RS6:H000		
+rebuild/include/engine/CScriptConversation.h	calls	RS6:H000		
+rebuild/include/engine/CScriptConversationManager.h	calls	RS6:H000		
+rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h	calls	RS6:H000	B	
+rebuild/include/engine/CScriptedMapBrush.h	calls	RS6:H000	B	
+rebuild/include/engine/CSimVoice.h	calls	RS6:H000		
+rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h	calls	RS6:H000		
+rebuild/include/engine/CString.h	calls	RS6:H000	NE4	
+rebuild/include/engine/CTCActionUseBase.h	tables	RS2		
+rebuild/include/engine/CTCAnimationBase.h	tables	RS2		
+rebuild/include/engine/CTCAnimationComplex.h	calls	RS6:H000		
+rebuild/include/engine/CTCAppearanceMorphBase.h	tables	RS2		
+rebuild/include/engine/CTCBerserk.h	tables	RS2 RS6:H000		
+rebuild/include/engine/CTCBetting.h	tables	RS2		
+rebuild/include/engine/CTCBulletTime.h	tables	RS2 RS6:H000		
+rebuild/include/engine/CTCBuyableHouse.h	calls	RS6:H000		
+rebuild/include/engine/CTCCameraPointGeneralCase.h	tables	RS2		
+rebuild/include/engine/CTCCarriedActionUseBase.h	tables	RS2		
+rebuild/include/engine/CTCCarriedActionUseFishingRod.h	tables	RS2		
+rebuild/include/engine/CTCCarriedActionUseGive.h	tables	RS2		
+rebuild/include/engine/CTCCarryable.h	calls	RS6:H000		
+rebuild/include/engine/CTCCarrying.h	calls	RS6:H000		
+rebuild/include/engine/CTCCombat.h	calls	RS6:H000		
+rebuild/include/engine/CTCContainer.h	tables	RS2		
+rebuild/include/engine/CTCContainerRewardHero.h	tables	RS2		
+rebuild/include/engine/CTCCoopSpirit.h	calls	RS6:H000		
+rebuild/include/engine/CTCCreatureItemLevitationBase.h	tables	RS2		
+rebuild/include/engine/CTCCreatureModeManager.h	copies	RS3	C	yes
+rebuild/include/engine/CTCDParticleEmitter.h	calls	RS6:H000		
+rebuild/include/engine/CTCDPhysicalObstruction.h	calls	RS6:H000		
+rebuild/include/engine/CTCDegradableBase.h	tables	RS2		
+rebuild/include/engine/CTCDiceGame.h	tables	RS2		
+rebuild/include/engine/CTCDoor.h	tables	RS2 RS6:H000		
+rebuild/include/engine/CTCDriverBase.h	tables	RS2		
+rebuild/include/engine/CTCGatherPointBase.h	tables	RS2		
+rebuild/include/engine/CTCHero.h	calls	RS6:H000		
+rebuild/include/engine/CTCHeroExperience.h	calls	RS6:H000		
+rebuild/include/engine/CTCHeroOpinionDeedLog.h	calls	RS6:H000		
+rebuild/include/engine/CTCHeroStats.h	calls	RS6:H000		
+rebuild/include/engine/CTCHitOnCollision.h	tables	RS2		
+rebuild/include/engine/CTCInventory.h	calls	RS6:H000		
+rebuild/include/engine/CTCInventoryExperience.h	calls	RS6:H000		
+rebuild/include/engine/CTCInventoryItem.h	calls	RS6:H000		
+rebuild/include/engine/CTCMultiStrike.h	tables	RS2 RS6:H000		
+rebuild/include/engine/CTCOpinionSource.h	tables	RS2		
+rebuild/include/engine/CTCPerceiveThing.h	calls	RS6:H000		
+rebuild/include/engine/CTCPhysicsBase.h	calls	RS6:H000		
+rebuild/include/engine/CTCPhysicsStandard.h	tables	RS2		
+rebuild/include/engine/CTCQuestCard.h	calls	RS6:H000		
+rebuild/include/engine/CTCSpotLight.h	calls	RS6:H000		
+rebuild/include/engine/CTCStockItem.h	calls	RS6:H000	B	
+rebuild/include/engine/CTCTargeted.h	calls	RS6:H000		
+rebuild/include/engine/CTCTargetingPlayer.h	calls	RS6:H000	B	
+rebuild/include/engine/CTCTavernGameCardBase.h	calls	RS6:H000		
+rebuild/include/engine/CTCTrophy.h	tables	RS2		
+rebuild/include/engine/CTCTurncoat.h	calls	RS6:H000		
+rebuild/include/engine/CTCTurncoatSpell.h	tables	RS2		
+rebuild/include/engine/CTCVillage.h	calls	RS6:H000		
+rebuild/include/engine/CTCWeapon.h	calls	RS6:H000		
+rebuild/include/engine/CTCWillLightning.h	calls	RS6:H000		
+rebuild/include/engine/CTCWillResponse.h	calls	RS6:H000		
+rebuild/include/engine/CText.h	tables	RS2		
+rebuild/include/engine/CThingAICreature.h	calls	RS6:H000		
+rebuild/include/engine/CThingBaseDef.h	calls	RS6:H000		
+rebuild/include/engine/CThingBuilding.h	calls	RS6:H000		
+rebuild/include/engine/CThingCreatureBase.h	calls	RS6:H000		
+rebuild/include/engine/CThingDeadCreature.h	calls	RS6:H000		
+rebuild/include/engine/CThingPlayerCreature.h	calls	RS6:H000		
+rebuild/include/engine/CUserProfileManager.h	calls	RS6:H000	B	
+rebuild/include/engine/CVirtualKeyboard.h	calls	RS6:H000		
+rebuild/include/engine/CWorld.h	calls	RS6:H000		
+rebuild/include/engine/NAnimationEvents_CManager.h	calls	RS6:H000	B	
+rebuild/include/engine/NCameraModes_CTools.h	calls	RS6:H000		
+rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	copies	RS3		
+rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h	calls	RS6:H000	B	
+rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h	calls	RS6:H000		
+rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h	calls	RS6:H000		
+rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h	tables	RS2 RS6:H000		
+rebuild/include/engine/NThingShot_CTCShotDefinitionProjectilePredictive.h	tables	RS2		
+rebuild/include/engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h	tables	RS2		
+rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h	tables	RS2 RS6:H000		
+rebuild/include/engine/NUISystem_CComponentContainer.h	tables	RS2		
+rebuild/include/engine/NUISystem_CDraggableInto.h	tables	RS2		
+rebuild/include/engine/NUISystem_CDynamicList.h	tables	RS2		
+rebuild/include/engine/NUISystem_CFrontEndButton.h	tables	RS2		
+rebuild/include/engine/NUISystem_CFrontEndScreen.h	tables	RS2		
+rebuild/include/engine/NUISystem_CIconText.h	tables	RS2		
+rebuild/include/engine/NUISystem_CKeyRedefiner.h	tables	RS2		
+rebuild/include/engine/NUISystem_CListArrow.h	tables	RS2		
+rebuild/include/engine/NUISystem_CMenuEntry.h	tables	RS2		
+rebuild/include/engine/NUISystem_CMouseCursor.h	tables	RS2		
+rebuild/include/engine/NUISystem_CParticleEffect.h	tables	RS2		
+rebuild/include/engine/NUISystem_CRedefinerList.h	tables	RS2		
+rebuild/include/engine/NUISystem_CScrollBar.h	tables	RS2		
+rebuild/include/engine/NUISystem_CScrollBarOutside.h	tables	RS2		
+rebuild/include/engine/NUISystem_CScrollableList.h	tables	RS2		
+rebuild/include/engine/NUISystem_CScrollingComponent.h	tables	RS2		
+rebuild/include/engine/NUISystem_CSpellContainer.h	tables	RS2		
+rebuild/include/engine/NUISystem_CSprite.h	tables	RS2		
+rebuild/include/engine/NUISystem_CSwappingStateComponent.h	tables	RS2		
+rebuild/include/engine/NUISystem_CTable.h	tables	RS2		
+rebuild/include/engine/NUISystem_CTextContainer.h	tables	RS2		
+rebuild/include/engine/NUISystem_CZoomingComponent.h	tables	RS2		
+rebuild/include/libpk/CAmbientSource.h	calls	RS6:H000		
+rebuild/include/libpk/CAudioFormat.h	calls	RS6:H000		
+rebuild/include/libpk/CAudioParamBlock.h	calls	RS6:H000		
+rebuild/include/libpk/CFader.h	calls	RS6:H000		yes
+rebuild/include/libpk/CFloatPair.h	calls	RS6:H000		
+rebuild/include/libpk/CGridCursorOwners.h	calls	RS6:H000		
+rebuild/include/libpk/CItem.h	calls	RS6:H000		yes
+rebuild/include/libpk/CItemList.h	calls	RS6:H000		
+rebuild/include/libpk/CPooledResource.h	calls	RS6:H000		
+rebuild/include/libpk/CSoundEventManager.h	calls	RS6:H000	NE4	
+rebuild/include/libpk/CSoundPosition.h	calls	RS6:H000		
+rebuild/include/libpk/CSoundSystemOwner.h	calls	RS6:H000		
+rebuild/include/libpk/PKCDefaultFileManager.h	calls	RS6:H000		
+rebuild/include/libpk/PKCThread.h	calls	RS6:H000		

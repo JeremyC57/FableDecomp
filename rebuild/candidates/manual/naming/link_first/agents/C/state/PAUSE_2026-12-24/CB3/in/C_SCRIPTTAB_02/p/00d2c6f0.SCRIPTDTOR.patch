@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameScythe_GetParentScript_00d2c6f0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameScythe_GetParentScript_00d2c6f0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CEndGameScythe();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

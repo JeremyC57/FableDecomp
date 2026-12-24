@@ -1,0 +1,64 @@
+004abe90 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+004abec0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+004abf00 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+004abf40 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+004abf80 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00704730 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00891610 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00891d50 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+008ac180 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00cffb60 OK
+00d16920 OK
+00d16d00 OK
+00d34470 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00d643a0 OK
+00d67270 OK
+00d7dd80 OK
+00d83dc0 OK
+00d88540 OK
+00d9f270 OK
+00dc8030 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00dc8890 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00dc8c80 OK
+00dcc140 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00dcf920 OK
+00dde940 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00de3f90 OK
+00def3b0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00df0200 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e04bd0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e1cfd0 OK
+00e1df60 OK
+00e245a0 OK
+00e38dd0 OK
+00e399d0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e503d0 OK
+00e566f0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e5f2b0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e5f6b0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e5f8f0 OK
+00e6f040 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e7f7f0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e82010 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e83a20 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00e9d800 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00ea8130 OK
+00ead800 OK
+00eae910 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00eb75f0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00ed41d0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00ed45a0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00ed54d0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00edc010 OK
+00ef5b80 OK
+00ef6ec0 OK
+00ef7b10 OK
+00ef8700 OK
+00ef87d0 BETTER
+00f05f30 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00f07b80 OK
+00f081e0 BETTER
+00f08e90 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00f09cd0 OK
+00f0b130 OK
+00f0ef60 OK

@@ -1,0 +1,1104 @@
+diff --git a/rebuild/include/engine/CBankFileAsync.h b/rebuild/include/engine/CBankFileAsync.h
+index c1ff132cd2..0016a04a5f 100644
+--- a/rebuild/include/engine/CBankFileAsync.h
++++ b/rebuild/include/engine/CBankFileAsync.h
+@@ -27,6 +27,11 @@ public:
+     CBankFileAsync();
+ #endif
+     virtual void Close();
++#ifdef FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
++    // Opt-in (kit C_SETNONCACHED_1): Ego_r.pdb 0x00B292A0 / FableWin.pdb 0x02FF6990 ?SetNonCached@CBankFileAsync@@QAEX_N@Z, retail 0x009D5230.
++    // The retail body is empty (`ret 4`): it ignores the flag. Declaration only.
++    void SetNonCached(bool non_cached);                                  // 0x009D5230
++#endif
+ #ifdef FABLE_RETAIL_CBANKFILEASYNC_SETENABLEFAILUREHANDLING
+     // b24c4 opt-in (row 0x00402510 GFMain): Ego_r.pdb ?SetEnableFailureHandling@CBankFileAsync@@SIX_N@Z, out of line
+     // in retail (0x009D5240, `mov cl,[..] ; call`). Declaration only.
+diff --git a/rebuild/include/engine/CGraphicDataBank.h b/rebuild/include/engine/CGraphicDataBank.h
+index d4c00a32e0..d9bcb8cb17 100644
+--- a/rebuild/include/engine/CGraphicDataBank.h
++++ b/rebuild/include/engine/CGraphicDataBank.h
+@@ -244,7 +244,13 @@ FABLE_STATIC_ASSERT_AT(95, sizeof(CGraphicDataBank::CGraphicHeader)==28);
+ #include "engine/CArray.h"
+ class CGraphicDataBankInit;
+ class CGraphicInfo;
++#ifdef FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
++// Opt-in (kit C_SETNONCACHED_1, row 0x00B2CB40): the first base typed as retail's CBankFileAsync (RTTI above, 0x164 bytes), so that the row reaches
++// ?SetNonCached@CBankFileAsync@@QAEX_N@Z 0x009D5230. Same size and offsets. Needs the retail engine/CBankFileAsync.h class first.
++class CGraphicDataBank : public CBankFileAsync {
++#else
+ class CGraphicDataBank : public CBankFile {
++#endif
+ public:
+     enum ETextureType {TEXTURE_TYPE_OPAQUE=0,TEXTURE_TYPE_ALPHA=1,TEXTURE_TYPE_BOOLEAN_ALPHA=2,TEXTURE_TYPE_INTERPOLATED_ALPHA=3,TEXTURE_TYPE_BUMP=4,TEXTURE_TYPE_BUMP_ALPHA=5,TEXTURE_TYPE_UNCOMPRESSED_OPAQUE=6,TEXTURE_TYPE_UNCOMPRESSED_ALPHA=7,TEXTURE_TYPE_UNCOMPRESSED_BUMP=8,TEXTURE_TYPE_UNCOMPRESSED_BUMP_ALPHA=9,TEXTURE_TYPE_SIGNED=10,TEXTURE_TYPE_COUNT=11};
+     // The nested PDB header record (28 bytes; the FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS model): TransparencyType +0x10.
+@@ -263,6 +269,12 @@ public:
+ #endif
+     };
+     CGraphicDataBank();                                      // 0x009FEA20
++#ifdef FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
++    virtual ~CGraphicDataBank();                             // both PDBs, declared only
++protected:
++    virtual unsigned long GetDataFormatVersion();            // both PDBs; the CBankFile pure virtual
++public:
++#endif
+     void Initialise(const CGraphicDataBankInit& init);       // 0x009FD4E0
+     void ChangeScene();                                      // 0x009FD0C0
+     void FrameEnd();                                         // 0x009FD660 ?FrameEnd@CGraphicDataBank@@QAEXXZ (calls CResourceBank::FrameEnd 0x009FC430 on +0x164)
+@@ -271,7 +283,11 @@ public:
+     // : 0` over the 0x2C-byte records at +0x1E0); defined in engine/CGraphicInfo.h (needs the complete CGraphicInfo).
+     const CGraphicInfo* PeekGraphic(unsigned long index) const;
+ private:
++#ifdef FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
++    unsigned char Unmodeled_0x164[0x1e0 - 0x164];            // CResourceBank +0x164 (not modelled)
++#else
+     unsigned char Unmodeled_0x110[0x1e0 - 0x110];            // CBankFileAsync +0x110.., CResourceBank +0x164 (not modelled)
++#endif
+     CArray<CGraphicInfo> GraphicList;                        // +0x1E0
+     unsigned char Unmodeled_0x1ec[0x288 - 0x1ec];            // GraphicFrameBuffer .. TextureManager (not modelled)
+     CPixelFormat  PixelFormats[11];                          // +0x288
+diff --git a/rebuild/include/engine/CGraphicFrame.h b/rebuild/include/engine/CGraphicFrame.h
+index 251b182af1..0f6d98dc17 100644
+--- a/rebuild/include/engine/CGraphicFrame.h
++++ b/rebuild/include/engine/CGraphicFrame.h
+@@ -47,6 +47,9 @@ public:
+ #else
+     CTexture* GetTexture() const { return PTexture.Data; }
+ #endif
++#ifdef FABLE_RETAIL_CGRAPHICFRAME_SIZEOF
++    unsigned long Sizeof() const;                            // 0x009FCBF0 (see CGraphicFrame::Sizeof below)
++#endif
+ #ifdef FABLE_RETAIL_CGRAPHICFRAMEDATA_TEXTUREQUADUVS
+     CTextureQuadUVs GetTextureQuadUVs() const;               // 0x009FC810
+     unsigned long GetWidth() const { return Width; }
+@@ -115,6 +118,11 @@ FABLE_STATIC_ASSERT_AT(60, sizeof(CGraphicFrameData)==0x1b);   // (60: the name
+ 
+ class CGraphicFrame {
+ public:
++#if defined(FABLE_RETAIL_CGRAPHICFRAME_SIZEOF) && defined(FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE)
++    // Opt-in (row 0x00B2B820): FableWin.pdb ?Sizeof@CGraphicFrame@@QBEKXZ (one PDB, inline in retail: 0x00B2B862..0x00B2B871) over
++    // Ego_r.pdb / FableWin.pdb ?Sizeof@CGraphicFrameData@@QBEKXZ (out of line at 0x009FCBF0). No layout change.
++    unsigned long Sizeof() const { return FrameData ? FrameData->Sizeof() + sizeof(CGraphicFrame) : sizeof(CGraphicFrame); }
++#endif
+ #ifdef FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+ #ifdef FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
+     bool IsAlpha() const { return FrameData->Alpha != 0; }
+diff --git a/rebuild/include/engine/CMeshDataBank.h b/rebuild/include/engine/CMeshDataBank.h
+index 20eeecffe0..225f82f79a 100644
+--- a/rebuild/include/engine/CMeshDataBank.h
++++ b/rebuild/include/engine/CMeshDataBank.h
+@@ -1,3 +1,18 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CMESHDATABANK
++#ifndef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#endif
++#ifndef FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#endif
++#ifndef FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#endif
++#ifndef FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CMESHDATABANK_H
+ #define FABLE_ENGINE_CMESHDATABANK_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py then hand-corrected to retail (RETAIL_MARK below).
+@@ -71,7 +86,32 @@ class C3DMeshInfo;
+ // ??0CMeshDataBank@@QAE@XZ (0x00A27030), ?SetTextureBank@CMeshDataBank@@QAEXPBVCGraphicDataBank@@@Z (0x00A23B50),
+ // ?SetAnimationMemoryPool@..@@QAEXV?$CCountedPointer@VCMovableResourceMemoryPool@@@@_N@Z (0x00A24050), ?SetClothMemoryPool@..@@QAEXV?$CCountedPointer@..@@@Z
+ // (0x00A240E0), ?SetMeshDataMemoryPool@..@@QAEXV?$CCountedPointer@..@@_N@Z (0x00A24150). Declarations only.
++#ifdef FABLE_RETAIL_VT_CMESHDATABANK
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++template<class> class CArray;
++template<class> class CCountedPointer;
++#endif
+ class CMeshDataBank : public CBankFileAsync {
++#ifdef FABLE_RETAIL_VT_CMESHDATABANK
++public:
++    virtual ~CMeshDataBank();                                                                                                // slot 0 0x00A2E370
++    virtual void Close();                                                                                                    // slot 5 0x00A26C50
++protected:
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);                                       // slot 10 0x00A26660
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);                                        // slot 12 0x00A26D40
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);                                      // slot 13 0x00A243B0
++    virtual void NotifyEntryRemoved(unsigned long);                                                                          // slot 14 0x00A24330
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&); // slot 16 0x00A24410
++    virtual CCharString GetEnumerationType(unsigned long) const;                                                             // slot 19 0x00A23D80
++public:
++    virtual unsigned long Sizeof() const;                                                                                    // slot 20 0x00A25420
++protected:
++    virtual void InitialiseEntry(unsigned long, unsigned long, const CArray<char>&);                                         // slot 21 0x00A276D0
++private:
++#endif
+ public:
+     CMeshDataBank();                                                     // 0x00A27030
+ protected:
+@@ -79,17 +119,25 @@ protected:
+ #ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+     // The original FableWin and Ego_r symbols name the typed CArray. This
+     // overrides the inherited CBankFile::NotifyBankSize virtual slot.
++#ifndef FABLE_RETAIL_VT_CMESHDATABANK
+     virtual void NotifyBankSize(unsigned long entryCount, const CArray<CBankFileDataTypeCount>& counts);
++#endif
++#ifndef FABLE_RETAIL_VT_CMESHDATABANK
+     virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);
++#endif
+     static bool FABLE_FASTCALL IsPhysicsMesh(unsigned long type) { return type == 3; }
+ #endif
+ #ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+ public:
+     // Ego_r 00B61550, FableWin 03130480, retail slot 20 at 0129CEE4.
++#ifndef FABLE_RETAIL_VT_CMESHDATABANK
+     virtual unsigned long Sizeof() const;
++#endif
+ protected:
+ #endif
++#ifndef FABLE_RETAIL_VT_CMESHDATABANK
+     virtual void InitialiseEntry(unsigned long datatype, unsigned long index, const CArray<char>& info_buffer);
++#endif
+ public:
+     static bool FABLE_FASTCALL IsRenderMesh(unsigned long type) { return type == 1 || type == 2 || type == 4 || type == 5; }
+     static bool FABLE_FASTCALL IsAnimation(unsigned long type) { return type == 6 || type == 10 || type == 7 || type == 8 || type == 9; }
+@@ -118,7 +166,9 @@ public:
+     // NF176 opt-in (round 10, q3886, row 0x00A26C50 CMeshDataBank::Close): Ego_r.pdb 0x00B64430 / FableWin.pdb 0x03130530
+     // ?Close@CMeshDataBank@@UAEXXZ (the CBankFileAsync::Close override; retail 0x00A26C50 calls CloseMeshes, then jumps to
+     // CBankFileAsync::Close 0x009D58A0) and Ego_r.pdb ?CloseMeshes@CMeshDataBank@@AAEXXZ (private, retail 0x00A26900). Declarations only.
++#ifndef FABLE_RETAIL_VT_CMESHDATABANK
+     virtual void Close();                                                // 0x00A26C50
++#endif
+ private:
+     void CloseMeshes();                                                  // 0x00A26900
+ public:
+diff --git a/rebuild/include/engine/CStaticMapBankFile.h b/rebuild/include/engine/CStaticMapBankFile.h
+index ae3351d6ba..af21dec143 100644
+--- a/rebuild/include/engine/CStaticMapBankFile.h
++++ b/rebuild/include/engine/CStaticMapBankFile.h
+@@ -14,9 +14,13 @@
+ // (retail sizeof 0x164 = engine/CBankFileAsync.h's). Needs the retail engine/CBankFileAsync.h class first.
+ class CStaticMapBankFile : public CBankFileAsync {
+ public:
++#ifdef FABLE_RETAIL_CSTATICMAPBANKFILE_CTOR
++    // Opt-in (kit C_SETNONCACHED_1, row 0x00B3ECC0): FableWin.pdb ??0CStaticMapBankFile@@QAE@XZ. Declaration only.
++    CStaticMapBankFile();                                                // 0x00B3ECC0
++#endif
+     virtual unsigned long GetDataFormatVersion();                        // FableWin.pdb ?GetDataFormatVersion@CStaticMapBankFile@@UAEKXZ
+ };
+-FABLE_STATIC_ASSERT(sizeof(CStaticMapBankFile) == 0x164);
++FABLE_STATIC_ASSERT_AT(19, sizeof(CStaticMapBankFile) == 0x164);
+ #else
+ #pragma pack(push, 1)
+ class CStaticMapBankFile {
+diff --git a/rebuild/include/engine/CTextureManager.h b/rebuild/include/engine/CTextureManager.h
+index 66cdfe1122..6bf56eab47 100644
+--- a/rebuild/include/engine/CTextureManager.h
++++ b/rebuild/include/engine/CTextureManager.h
+@@ -19,6 +19,10 @@ public:
+ #ifdef FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
+     bool ReduceMipmapLevel(class CGraphicFrame&, class CManagedTexture&, unsigned long);
+     bool AllocateTexture(class CManagedTexture&, unsigned long, unsigned long, long, const class CPixelFormat&, class CManagedTextureOwner*);
++#endif
++#ifdef FABLE_RETAIL_CTEXTUREMANAGER_FRAMEEND
++    // Opt-in (row 0x00B2B820): Ego_r.pdb / FableWin.pdb ?FrameEnd@CTextureManager@@QAEXXZ (landed 0x00A698B0). Declaration only.
++    void FrameEnd();                                         // 0x00A698B0
+ #endif
+     CTextureManager();                                       // 0x00A6A360
+     virtual ~CTextureManager();                              // 0x00A6A440
+diff --git a/rebuild/src/compiled/00/9d/E2_E2_009d5230.cpp b/rebuild/src/compiled/00/9d/E2_E2_009d5230.cpp
+index 1eec60cd66..594481a7ca 100644
+--- a/rebuild/src/compiled/00/9d/E2_E2_009d5230.cpp
++++ b/rebuild/src/compiled/00/9d/E2_E2_009d5230.cpp
+@@ -1,3 +1,13 @@
+-struct C009d5230 { int x; void M(int p0); };
+-// Leaf: ?M@C009d5230@@QAEXH@Z
+-void C009d5230::M(int p0){ }
+\ No newline at end of file
++// CBankFileAsync::SetNonCached(bool non_cached) -- does nothing in this build: `ret 4`, the flag is ignored (Ego_r stores nothing either: 3 bytes)
++// Leaf: ?SetNonCached@CBankFileAsync@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D5230, 3 bytes, thiscall, `ret 4`.
++// Identity: Ego_r.pdb 0x00B292A0 (3 bytes) and FableWin.pdb 0x02FF6990 ?SetNonCached@CBankFileAsync@@QAEX_N@Z, from lib_bank_file_async.obj in all three PDBs. In retail it
++//   stands between CBankFileAsync::OpenFileReadWrite 0x009D5200 and SetEnableFailureHandling 0x009D5240, and every caller passes one bool on a CBankFileAsync:
++//   0x009FD621, 0x00A27341, 0x00A42BBE, 0x00B2CF14, 0x00B2CF29, 0x00B2CF3E, 0x00B3ECD2, 0x00B4243C.
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
++#include "engine/CBankFileAsync.h"
++
++void CBankFileAsync::SetNonCached(bool)
++{
++}
+diff --git a/rebuild/src/compiled/00/9f/CGraphicDataBank_Initialise_009fd4e0.cpp b/rebuild/src/compiled/00/9f/CGraphicDataBank_Initialise_009fd4e0.cpp
+index 336c3458b3..879323fcbf 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicDataBank_Initialise_009fd4e0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicDataBank_Initialise_009fd4e0.cpp
+@@ -3,8 +3,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD4E0, length 341 bytes (`ret 4`).
+ // Callees: CTexture::Initialise(const C2DExtentsI*, long, const CPixelFormat*, ulong, ESurfacePool, bool, bool) @ 0x009FA280,
+ //   CTexture::GetSurfaceLevel(long) const @ 0x009F9E00 (CSurface by hidden pointer; labelled GetNoLevels), CSurface::Clear @ 0x009F40A0,
+-//   CSurface::Uninitialise @ 0x009F2E20 (the temporary's inline destructor after its vtable store, 0x0122F84C), and an empty
+-//   bank notification taking a bool @ 0x009D5230 (manifest "$E2"; descriptive name).
++//   CSurface::Uninitialise @ 0x009F2E20 (the temporary's inline destructor after its vtable store, 0x0122F84C), and
++//   CBankFileAsync::SetNonCached(bool) @ 0x009D5230 (its base class CBankFileAsync; the retail body is empty).
+ // Layout: Ego_r.pdb names (CGraphicDataBankInit; CGraphicDataBank TextureSizeWarningMaxWidth .. BlankTextures) at the retail
+ //   offsets, which sit 0x7C below the PDB (12-byte retail vectors in the bases): TextureSizeWarningMaxWidth +0x260,
+ //   UnloadFrameDelay +0x268, FreezeGraphics +0x27C, PixelFormats +0x288, BlankTextures +0x2B4, Initialised +0x1F8; the
+@@ -12,6 +12,9 @@
+ // Name fix (NF98, round 8, q11274): 0x009F9E00 is CTexture::GetSurfaceLevel(long) const (Ego_r.pdb / FableWin.pdb
+ //   ?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z; engine/CTexture.h), was a made-up non-const GetSurface: in-place respell of the
+ //   local CTexture declaration and its call sites, as the landed self row 0x009F9E00 (NF93).
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
++#include "engine/CBankFileAsync.h"               // the bank's first base, 0x164 bytes in retail
+ struct IDirect3DTexture9;
+ struct IDirect3DSurface9;
+ // Naming (NF160, 2026-11-20, q4297): CTexture::Initialise 0x009FA280 respelled in place on the row's existing CTexture declaration to
+@@ -24,8 +27,7 @@ class CSurface { public:                               // vtable 0x0122F84C
+     IDirect3DSurface9* PD3DSurface;             // +0x04
+     unsigned long      AllocationSource;        // +0x08
+     void*              PAllocatedMemory;        // +0x0c
+-    virtual void v00();
+-    ~CSurface() { Uninitialise(); }
++    virtual ~CSurface() { Uninitialise(); }     // slot 0
+     void Uninitialise();                        // 0x009F2E20
+     void Clear();                               // 0x009F40A0
+ };
+@@ -47,8 +49,8 @@ class CGraphicDataBankInit { public:
+     unsigned long MaxGraphicWidth;              // +0x20
+     unsigned long MaxGraphicHeight;             // +0x24
+ };
+-class CGraphicDataBank { public:
+-    unsigned char _pad000[0x19c];
++class CGraphicDataBank : public CBankFileAsync { public:
++    unsigned char _pad164[0x38];
+     unsigned long ResourceFrameDelay;           // +0x19C (resource bank base)
+     unsigned char _pad1a0[0x58];
+     bool          Initialised;                  // +0x1F8
+@@ -64,7 +66,6 @@ class CGraphicDataBank { public:
+     unsigned char _pad27d[0xb];
+     CPixelFormat  PixelFormats[11];             // +0x288
+     CTexture      BlankTextures[11];            // +0x2B4
+-    void NotifyInitialised(bool initialised);   // 0x009D5230
+     void Initialise(const CGraphicDataBankInit& init);
+ };
+ 
+@@ -100,6 +101,6 @@ void CGraphicDataBank::Initialise(const CGraphicDataBankInit& init)
+         }
+     }
+     AvailableMemory = 0;
+-    NotifyInitialised(true);
++    SetNonCached(true);
+     Initialised = true;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp b/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp
+index 923fc0de03..4aff24e4a2 100644
+--- a/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp
++++ b/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp
+@@ -1,22 +1,22 @@
+-// CMeshDataBank::CMeshDataBank() -- CBankFile base, then the members in order (null loaders, filename, four resource banks,
++// CMeshDataBank::CMeshDataBank() -- CBankFileAsync base, then the members in order (null loaders, filename, four resource banks,
+ //   null memory pools and info arrays, an empty lip-sync map), then the body: new X-file mesh/anim loaders, a new mesh optimiser
+ //   and stripifier, the LOD defaults (0, 0.025, 0.04, 0.065; 12.5%, 5 faces; anim match 0.2), no texture bank, group block size 18,
+ //   3 bones per vertex, DP3 bump off, a new animation manager observed by this bank, zero unload delays on the animation /
+-//   physics / mesh-stats banks, unloadable memory 0, unload delay 5 frames, 64 particle faces, and the static-map flag set
++//   physics / mesh-stats banks, unloadable memory 0, unload delay 5 frames, 64 particle faces, and SetNonCached(true)
+ // Leaf: ??0CMeshDataBank@@QAE@XZ
+ // Link-first (strong-copy rows, 2026-12-22): the growth path is STLport's own vector<unsigned long>::_M_insert_overflow 0x00464ACE from the shared
+ //   headers (called out of line), where the row had a stand-in.
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A27030, 800 bytes (plain `ret`). Vtable 0x0129CE94 = CMeshDataBank (rtti-vtables).
+-// Callees: CBankFile::CBankFile 0x009D5F80, CCharString() 0x0099E4B0, CResourceBank() 0x009FC5F0, malloc 0x00BFEA0E (the
++// Callees: CBankFileAsync::CBankFileAsync 0x009D5F80, CCharString() 0x0099E4B0, CResourceBank() 0x009FC5F0, malloc 0x00BFEA0E (the
+ //   STLport map header, 0x20 bytes), CMeshBankStateBlock() 0x00A2D650 (manifest "CMeshDataBank_Initialize"), operator new
+ //   0x00BFEA1A, C3DMeshFileXLoader() 0x00AA5C80 (0xC0), C3DAnimFileXLoader() 0x00AA4710 (0x5C), C3DQuadricBasedMeshOptimiser()
+ //   0x00AA41C0 (4; manifest "C3DAnimationUtil"), C3DMeshStripifier() 0x00A8DF70 (0x1C; manifest
+ //   "CAIStateGroup_HoverHornetQueen"), C3DAnimationManager() 0x00AA0F60 (0x4C), CCountedPointer<T>::Reset 0x00A29F50 /
+ //   0x00A29FC0 / 0x00A29800 (manifest "CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset", per-type twins),
+ //   vector<unsigned long>::_M_insert_overflow 0x00464ACE, CObservable::AddExclusiveObserver 0x00A9D730,
+-//   CBankFile::SetIsStaticMap(bool) 0x009D5230 (manifest "$E2").
+-// Layout (retail, 0x468 bytes): CBankFile is 0x164 (PDB 0x174) and the PDB's 0x64 bytes before MeshLoader are absent, so the
++//   CBankFileAsync::SetNonCached(bool) 0x009D5230.
++// Layout (retail, 0x468 bytes): CBankFileAsync is 0x164 (PDB 0x174) and the PDB's 0x64 bytes before MeshLoader are absent, so the
+ //   members start at +0x164 (PDB MeshLoader +0x1D8); 12-byte STLport CArrays and a 12-byte map shift the tail further
+ //   (Filename +0x16C, banks +0x170/+0x1EC/+0x268/+0x2E4, pools +0x360, arrays +0x380, AnimationManager +0x3C0, LipSync map
+ //   +0x3C8, TextureBank +0x3D4, GroupBlockSizes +0x3DC, MeshOptimiser +0x3F0, LOD floats +0x400, StateBlock +0x42C), so the
+@@ -33,17 +33,12 @@ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+ #define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+ #include "stlport/fable_containers.h"
+ 
+-namespace N_009d5f80 { struct CBankFile {
+-    virtual void v00();
+-    unsigned char _bankFile[0x160];                 // +0x004
+-    CBankFile();                                    // 0x009D5F80
+-    void SetIsStaticMap(bool isStaticMap);          // 0x009D5230
+-}; } using N_009d5f80::CBankFile;
+-
+-class CCharString { public:
+-    class CCharStringData* PStringData;
+-    CCharString();                                  // 0x0099E4B0
+-};
++// Types that the virtual functions below name (declarations only)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33          // CBankFileAsync() declared
++#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
++#include "engine/CBankFileAsync.h"
+ 
+ class CResourceList { public:
+     unsigned char _pad_0x00[0x34];
+@@ -64,21 +59,6 @@ template <class T> struct _STLP_alloc_proxy {
+     _STLP_alloc_proxy(T* p) : _M_data(p) { }
+ };
+ 
+-template <class T> class CArray { public:                  // retail 12 bytes: STLport _Vector_base layout
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T> _M_end_of_storage;
+-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-
+-
+-// Name fix (agentNF27, 2026-11-12, FAM10 NAME_FIXES): the three members are the shared CCountedPointer<T> and their out-of-line
+-//   Resets are FableWin.pdb ?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z 0x00A29F50,
+-//   ...@VC3DMeshStripifier@@... 0x00A29FC0 and ...@VC3DAnimationManager@@... 0x00A29800 (each stores its DeleteData 0x00A28510 /
+-//   0x00A28520 / 0x00A281B0), were the stand-in wrappers CMeshOptimiserPointer / CMeshStripifierPointer / CAnimationManagerPointer.
+-//   Reset is declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL): retail calls the COMDATs.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+-#include "engine/CCountedPointer.h"
+ 
+ class CMeshDataBank;
+ 
+@@ -110,9 +90,9 @@ class CXboxBufferMemoryPool;
+ class CPushBufferBuildInfo;
+ class CGraphicDataBank;
+ class CMeshDataBankEntry;
+-class C3DMeshInfo;
+-class CPhysicsMeshInfo;
+-class C3DAnimationInfo;
++#include "engine/C3DMeshInfo.h"
++#include "engine/CPhysicsMeshInfo.h"
++#include "engine/C3DAnimationInfo.h"
+ 
+ 
+ template <class T> struct scoped_ptr {
+@@ -159,7 +139,7 @@ class CMeshBankStateBlock { public:
+     CMeshBankStateBlock();                          // 0x00A2D650
+ };
+ 
+-class CMeshDataBank : public CBankFile { public:
++class CMeshDataBank : public CBankFileAsync { public:
+     scoped_ptr<C3DMeshFileXLoader>              MeshLoader;              // +0x164
+     scoped_ptr<C3DAnimFileXLoader>              AnimLoader;              // +0x168
+     CCharString                                 Filename;                // +0x16c
+@@ -194,8 +174,22 @@ class CMeshDataBank : public CBankFile { public:
+     long                                        UnloadableMeshMemory;    // +0x424
+     long                                        UnloadMeshFrameDelay;    // +0x428
+     CMeshBankStateBlock                         StateBlock;              // +0x42c
+-    virtual void v00();
+     CMeshDataBank();
++    // the class's own virtual functions, both PDBs; retail table 0x0129CE94, 22 slots
++    virtual ~CMeshDataBank();
++    virtual void Close();
++protected:
++    virtual unsigned long GetDataFormatVersion();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++    virtual unsigned long Sizeof() const;
++protected:
++    virtual void InitialiseEntry(unsigned long, unsigned long, const CArray<char>&);
+ };
+ 
+ CMeshDataBank::CMeshDataBank()
+@@ -223,5 +217,5 @@ CMeshDataBank::CMeshDataBank()
+     UnloadableMeshMemory = 0;
+     UnloadMeshFrameDelay = 5;
+     MaxParticleMeshFacesToRepeat = 64;
+-    SetIsStaticMap(true);
++    SetNonCached(true);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CMeshDataBank_PrepareDataForInclusion_00a24410.cpp b/rebuild/src/compiled/00/a2/CMeshDataBank_PrepareDataForInclusion_00a24410.cpp
+index b029b9bd49..30aa6ee638 100644
+--- a/rebuild/src/compiled/00/a2/CMeshDataBank_PrepareDataForInclusion_00a24410.cpp
++++ b/rebuild/src/compiled/00/a2/CMeshDataBank_PrepareDataForInclusion_00a24410.cpp
+@@ -1,49 +1,12 @@
+-// Byte-exact reconstruction of
+-// CMeshDataBank_Methods::PrepareDataForInclusion (retail 0x00a24410)
+-//
+-// Retail body = inlined destruction of a by-value
+-// CCountedPointer<CBankStateBlock> stack argument: decrement the shared
+-// refcount block; when it hits zero, invoke the block's virtual dtor
+-// (this in ecx, no args) and free the block. `this` (the CMeshDataBank)
+-// is never touched, so retail emits a frameless esi-based body.
+-
+-#include "engine/CMeshDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct RefBlock {
+-    long          count;   // +0x00
+-    void        (__fastcall *dtor)(void* bank); // +0x04 vfn slot (thiscall)
+-    void*         obj;      // +0x08
+-};
+-
+-void operator delete(void*);   // retail 0x00bfe9bc
+-
+-class CWorldMap;
+-struct CArrayStr;
+-struct CCountedPtr { RefBlock* blk; };
+-class CDataOutputStream;
+-
+-// Real member -> genuine __fastcall (this in ecx, homed only if used).
+-struct CMeshDataBank_Methods : CMeshDataBank {
+-    void PrepareDataForInclusion(
+-        CWorldMap*  a,           // +0x04
+-        long        b,           // +0x08
+-        CArrayStr*  c,           // +0x0c
+-        long        d,           // +0x10
+-        CCountedPtr sp,          // +0x14 by-value counted pointer
+-        CDataOutputStream* e,    // +0x18
+-        CDataOutputStream* f);
+-    // +0x1c (pads ret 0x1c);
+-};
+-
+-void CMeshDataBank_Methods::PrepareDataForInclusion(
+-    CWorldMap* a, long b, CArrayStr* c, long d,
+-    CCountedPtr sp, CDataOutputStream* e, CDataOutputStream* f)
++// CMeshDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&,
++//   CDataOutputStream&) -- this bank adds no data here; only the by-value counted pointer is released
++// Leaf: ?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A24410.
++// Identity: slot 16 of CMeshDataBank's vftable 0x0129CE94 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_VT_CMESHDATABANK
++#include "engine/CMeshDataBank.h"
++
++void CMeshDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&)
+ {
+-    (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
+-    RefBlock* blk = sp.blk;
+-    if (blk) {
+-        if (--blk->count == 0) {
+-            blk->dtor(blk->obj);
+-            operator delete(blk);
+-        }
+-    }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp b/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
+index 277d3ed4a1..cc246efe60 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
+@@ -1,11 +1,11 @@
+-// CLipSyncDataBank::CLipSyncDataBank() -- CBankFile base, empty Entries, null resource bank / phoneme bank, SkipUpdate false, clear the static-map flag, then ResourceBank takes a new CResourceBank
++// CLipSyncDataBank::CLipSyncDataBank() -- CBankFileAsync base, empty Entries, null resource bank / phoneme bank, SkipUpdate false, SetNonCached(false), then ResourceBank takes a new CResourceBank
+ // Leaf: ??0CLipSyncDataBank@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe 0x00A42B80, 118 bytes (plain `ret`). Vtable 0x0129D3D4 = CLipSyncDataBank (rtti-vtables); only
+ // caller 0x00991B17.
+ // Label correction: the catalog "CTCSkeletalMorph::CTCSkeletalMorph" is propagated; the vtable store names the class
+ // (audio/lip-sync layer: record for the later replacement work).
+-// Callees: CBankFile::CBankFile() @ 0x009D5F80, CBankFile::SetIsStaticMap(bool) @ 0x009D5230 (empty `ret 4`, called
++// Callees: CBankFileAsync::CBankFileAsync() @ 0x009D5F80, CBankFileAsync::SetNonCached(bool) @ 0x009D5230 (empty `ret 4`, called
+ // with false; as the landed CStaticMapBankFile ctor 0x00B3ECC0), operator new @ 0x00BFEA1A (0x7C bytes),
+ // CResourceBank::CResourceBank() @ 0x009FC5F0, CCountedPointer<CResourceBank>::Reset(CResourceBank*) @ 0x00992170
+ // (manifest "CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset", byte twin).
+@@ -17,42 +17,25 @@
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CResourceBank 0x00991E00): only declared here
+ #include <stddef.h>
+ void* __cdecl operator new(size_t size);            // 0x00BFEA1A
+-namespace N_009d5f80 { struct CBankFile {
+-    virtual void v00();
+-    unsigned char _bankFile[0x160];                 // +0x004
+-    CBankFile();                                    // 0x009D5F80
+-    void SetIsStaticMap(bool isStaticMap);          // 0x009D5230 (empty body: `ret 4`)
+-}; } using N_009d5f80::CBankFile;
+-class CResourceBank { public:
+-    unsigned char _bank[0x7c];
+-    CResourceBank();                                // 0x009FC5F0
+-};
+-template <class T> struct _STLP_alloc_proxy {
+-    T* _M_data;
+-    _STLP_alloc_proxy(T* p) : _M_data(p) { }
+-};
+-template <class T> class CArray { public:                  // retail 12 bytes: STLport _Vector_base layout
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T> _M_end_of_storage;
+-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-#include "engine/CCountedPointer.h"
+-class CLipSyncDataBankEntry;
+-class CPhonemeDataBank;
+-class CLipSyncDataBank : public CBankFile { public:               // vtable 0x0129D3D4
+-    CArray<CLipSyncDataBankEntry>  Entries;         // +0x164
+-    CCountedPointer<CResourceBank> ResourceBank;    // +0x170
+-    bool                           SkipUpdate;      // +0x178
+-    CPhonemeDataBank*              PhonemeBank;     // +0x17c
+-    virtual void v00();
+-    CLipSyncDataBank();
+-};
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33          // CBankFileAsync() declared
++#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
++#define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
++#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32      // CLipSyncDataBank() declared
++#define FABLE_RETAIL_LIPSYNC_BANK_CLOSE
++#define FABLE_RETAIL_LIPSYNC_BANK_DTOR               // the class's own virtual functions
++#define FABLE_RETAIL_CLIPSYNCDATABANK_UPDATE
++#define FABLE_RETAIL_CLIPSYNCDATABANK_RTTI_DECLS
++#include "engine/CLipSyncDataBank.h"
++#include "engine/CResourceBank.h"
+ 
+ CLipSyncDataBank::CLipSyncDataBank()
+     : SkipUpdate(false)
+     , PhonemeBank(0)
+ {
+-    SetIsStaticMap(false);
++    SetNonCached(false);
+     ResourceBank.Reset(new CResourceBank);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncDataBank_GetDataFormatVersion_00a42790.cpp b/rebuild/src/compiled/00/a4/CLipSyncDataBank_GetDataFormatVersion_00a42790.cpp
+index 672fa3ea2d..11b8a4c88f 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBank_GetDataFormatVersion_00a42790.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBank_GetDataFormatVersion_00a42790.cpp
+@@ -1,4 +1,17 @@
+-int __fastcall CLipSyncDataBank_GetDataFormatVersion()
++// CLipSyncDataBank::GetDataFormatVersion() -- the version number of the bank's data format, 112
++// Leaf: ?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A42790, 6 bytes.
++// Identity: slot 8 of CLipSyncDataBank's vftable 0x0129D3D4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++//   Was the free function CLipSyncDataBank_GetDataFormatVersion.
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
++#define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
++#define FABLE_RETAIL_LIPSYNC_BANK_CLOSE
++#define FABLE_RETAIL_LIPSYNC_BANK_DTOR               // the class's own virtual functions
++#include "engine/CLipSyncDataBank.h"
++
++unsigned long CLipSyncDataBank::GetDataFormatVersion()
+ {
+     return 112;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncDataBank_PrepareDataForInclusion_00a42940.cpp b/rebuild/src/compiled/00/a4/CLipSyncDataBank_PrepareDataForInclusion_00a42940.cpp
+index e8d9f16d15..70b213f382 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBank_PrepareDataForInclusion_00a42940.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBank_PrepareDataForInclusion_00a42940.cpp
+@@ -1,53 +1,17 @@
+-// Byte-exact reconstruction of
+-// CLipSyncDataBank::PrepareDataForInclusion @ 0x00a42940
+-//
+-// Disasm shows the interesting work is a CCountedPointer<CBankStateBlock>
+-// release: the pointer arrives by value on the stack (last param), and the
+-// body decrements its embedded refcount; on reaching zero it invokes the
+-// virtual destructor via [esi+4] (ecx=[esi+8]) then frees the block via a
+-// dedicated deallocator at 0x00bfe9bc. ret 0x1c pops 28 bytes of args.
++// CLipSyncDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&,
++//   CDataOutputStream&) -- this bank adds no data here; only the by-value counted pointer is released
++// Leaf: ?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A42940, `ret 1Ch`.
++// Identity: slot 16 of CLipSyncDataBank's vftable 0x0129D3D4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++//   Was the free function CLipSyncDataBank_PrepareDataForInclusion.
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
++#define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
++#define FABLE_RETAIL_LIPSYNC_BANK_CLOSE
++#define FABLE_RETAIL_LIPSYNC_BANK_DTOR               // the class's own virtual functions
++#include "engine/CLipSyncDataBank.h"
+ 
+-#include "engine/CLipSyncDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CWorldMap;
+-struct CArrayCCharString;
+-class CDataOutputStream;
+-
+-// The refcounted control block. Layout implied by the disasm:
+-//   +0x00 : long refCount           (dec [esi])
+-//   +0x04 : void (__fastcall *dtor)(void* this)   (call [esi+4])
+-//   +0x08 : void* object            (mov ecx,[esi+8])
+-struct CBankStateBlockRef {
+-    long  refCount;
+-    void  (__fastcall *dtor)(void* bank);
+-    void* object;
+-};
+-
+-// The dedicated deallocator (operator delete-ish) at 0x00bfe9bc.
+-void operator delete(void*);
+-
+-
+-// __fastcall member modelled as __fastcall(self, edxDummy, args...).
+-// Params (28 bytes = 7 dwords):
+-//   this(ecx) , dummy(edx) , map, key, /*counted ptr by value*/ ref,
+-//   dataOut, /*extra 3 dwords consumed by the CArray/CCountedPointer
+-//   pass-by-value ABI so ret 0x1c balances*/.
+-//
+-// Only the counted-pointer argument is touched: it sits at [esp+0x18] on
+-// entry (after the single push esi), i.e. the 5th dword argument.
+-void __fastcall CLipSyncDataBank_PrepareDataForInclusion(
+-        CLipSyncDataBank* bank, int edxDummy,
+-        CWorldMap* map, long key,
+-        CDataOutputStream* d3, int a4,
+-        CBankStateBlockRef* ref,
+-        int a6, int a7)
++void CLipSyncDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&)
+ {
+-    (void)bank; (void)edxDummy; (void)map; (void)key;
+-    (void)d3; (void)a4; (void)a6; (void)a7;
+-
+-    if (ref) {
+-        if (--ref->refCount == 0) {
+-            ref->dtor(ref->object);
+-            operator delete(ref);
+-        }
+-    }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
+index fc846c1324..39e0c054c8 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
+@@ -20,8 +20,7 @@
+ //   GetBestCompressedBooleanAlphaTextureFormat 0x009BE8B0 / GetBestSignedTextureFormat 0x009BE590 (all `CPixelFormat&`, Ego_r.pdb),
+ //   CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CShaderResource::GetVertexShader(const CCharString&) const
+ //   0x00A5D5F0, operator+(const CWideString&, const unsigned short*) 0x0099BF30, CWideString::operator= 0x0099B7D0, ~CWideString
+-//   0x0099B510, CGraphicDataBank::Initialise 0x009FD4E0, CBankFile::SetIsStaticMap 0x009D5230 (empty `ret 4`; established
+-//   descriptive name), CGPUScratchBufferTextureManager::AllocteMemoryPage 0x00F37660 / AllocateTexture 0x00F37440.
++//   0x0099B510, CGraphicDataBank::Initialise 0x009FD4E0, CBankFileAsync::SetNonCached 0x009D5230 (empty `ret 4`), CGPUScratchBufferTextureManager::AllocteMemoryPage 0x00F37660 / AllocateTexture 0x00F37440.
+ // Inline (expanded): the STLport list / map constructors, CPixelFormat() x4 (-1), the pair<long,long> array constructors (two
+ //   16-iteration loops), CEngineResourceManager::GetVShaderResource (bank 13 at +0x2A28) / PeekWriteableEngineCachePath (+0x2AD0) /
+ //   GetGPUScratchBufferTextureManager (+0x3190), CVertexShader::operator= and the temporary's ~CVertexShader, CGraphicDataBankInit()
+@@ -45,6 +44,14 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE
++#define FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
++#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS     // the retail CBankFile / CBankFileAsync classes; the other headers keep the forms this row had
++#include "engine/CBankFileAsync.h"
++#undef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE                  // the polymorphic retail CResource
++#define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CEngineSurfaceCompositionManager.h"
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CDisplayManager.h"
+@@ -88,11 +95,11 @@ CEngineSurfaceCompositionManager::CEngineSurfaceCompositionManager()
+     init.GenerateMipmaps = false;
+     init.AllowDither = false;
+     IntermediateBankFile.Initialise(init);
+-    IntermediateBankFile.SetIsStaticMap(true);
++    IntermediateBankFile.SetNonCached(true);
+     CompletedBankFile.Initialise(init);
+-    CompletedBankFile.SetIsStaticMap(true);
++    CompletedBankFile.SetNonCached(true);
+     CustomTextureBankFile.Initialise(init);
+-    CustomTextureBankFile.SetIsStaticMap(true);
++    CustomTextureBankFile.SetNonCached(true);
+     CompressedAlphaPixelFormat = CompletedBankFile.GetPixelFormat(CGraphicDataBank::TEXTURE_TYPE_ALPHA);
+     CompressedOpaquePixelFormat = CompletedBankFile.GetPixelFormat(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+     CGPUScratchBufferTextureManager& scratch = NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp
+index b30ac4516d..b89c4ff873 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp
+@@ -1,69 +1,40 @@
+ // CEngineSurfaceCompositionManager::FrameEnd -- retain shared surface caches, release unused caches and end banks.
+ // Retail00B2B820,233 bytes. Native method this is CEngineComponent subobject +0x7c into complete manager.
+-// Shared donor header is a flattened record; this local nonpolymorphic view adds no virtual methods.
++// A member of the shared retail class since 2026-12-23 (slot 2 of vftable 0x012A1200; Ego_r.pdb and FableWin.pdb); was a local class CSurfaceCompositionFrameEnd.
+ // Native list head full88, banks398/6a4, CurrentFrame9d0, TextureManager9d4, CacheSize10d8.
+ // Donor list88 but16-byte vectors/larger banks shift later members (banks41c/7a4, frameb50).
+ // Calls frame Sizeof009FCBF0, texture FrameEnd00A698B0, resource bank009FC430,
+ // graphic banks009FD660, operator delete00BFE9BC and free00BFEA14. CCPPointerInfo callback is void __fastcall(void*) at4, Data8.
++// Leaf: ?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z
+ #include "fable_compiler.h"
+-#ifdef _MSC_VER
++#define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_SIZEOF
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTEXTUREMANAGER_FRAMEEND
+ #include "engine/CEngineSurfaceCompositionManager.h"
+-#include "engine/CGraphicFrame.h"
+-#else
+-#define __forceinline inline
+-#define __fastcall
+-class CGraphicFrameData;
+-class CGraphicFrame { public: CGraphicFrameData* FrameData; };
+-#endif
+-extern "C" void free(void*); // 0x00BFEA14
+-void operator delete(void*) throw(); // 0x00BFE9BC
+-class CGraphicFrameData { public: public:
+-    unsigned long Sizeof() const;   // 0x009FCBF0
+-}; // 0x009FCBF0
+-struct CGraphicFrameMethods : CGraphicFrame {
+- unsigned long Sizeof() {return FrameData ? FrameData->Sizeof()+sizeof(CGraphicFrame) : sizeof(CGraphicFrame);}
+-};
+-class CCompositeSurfaceCache { public: unsigned char ResourceAndMorphs[0x4c]; CGraphicFrameMethods GraphicFrame; };
+-class CCPPointerInfo { public: unsigned long RefCount; void (__fastcall *DeleteFunc)(void*); void* Data; };
+-struct CCachePointer {
+- CCompositeSurfaceCache* Data; CCPPointerInfo* Info;
+- FABLE_FORCEINLINE unsigned long GetRefCount() const { return Info ? Info->RefCount : 0; }
+- FABLE_FORCEINLINE ~CCachePointer() {
+-  if(Info) {--Info->RefCount; if(Info->RefCount==0) { Info->DeleteFunc(Info->Data); delete Info; }}
+-  Data=0;Info=0;
+- }
+-};
+-struct CacheNode {CacheNode* Next;CacheNode* Prev;CCachePointer Value;};
+-class CResourceBank { public:unsigned char State[0x7c];void FrameEnd();}; // 0x009FC430
+-class CGraphicDataBank { public:unsigned char State[0x30c];void FrameEnd();}; // 0x009FD660
+-class CTextureManager { public:unsigned char State[0x5d4];void FrameEnd();}; // 0x00A698B0
+-class CEngineComponentParams;
+-struct CSurfaceCompositionFrameEnd {
+- unsigned char ComponentData[0xc];
+- CacheNode* CachedSurfaces;
+- unsigned char IntermediateBankAndRecords[0x30c];
+- CGraphicDataBank CompletedBankFile;
+- CGraphicDataBank CustomTextureBankFile;
+- unsigned char GeneratedMorphsAndNames[0x20];
+- unsigned long CurrentFrame;
+- CTextureManager TextureManager;
+- unsigned char PixelFormatsHandlesAndOptions[0x130];
+- unsigned long CacheSizeBytes;
+- CResourceBank* GetResourceBank() {return reinterpret_cast<CResourceBank*>(reinterpret_cast<unsigned char*>(this)-0x7c);}
+- void FrameEnd(const CEngineComponentParams&);
+-};
+-void CSurfaceCompositionFrameEnd::FrameEnd(const CEngineComponentParams&)
++#include "engine/CCompositeSurfaceCache.h"
++void CEngineSurfaceCompositionManager::FrameEnd(const CEngineComponentParams&)
+ {
+- CacheSizeBytes=0;
+- CacheNode* node=CachedSurfaces->Next;
+- while(node!=CachedSurfaces) {
+-  CacheNode* next=node->Next;
+-  if(node->Value.GetRefCount()>1) CacheSizeBytes+=node->Value.Data->GraphicFrame.Sizeof();
+-  else {
+-   CacheNode* previous=node->Prev;previous->Next=next;next->Prev=previous;
+-   node->Value.~CCachePointer();free(node);
+-  }
+-  node=next;
+- }
+- TextureManager.FrameEnd();GetResourceBank()->FrameEnd();CompletedBankFile.FrameEnd();CustomTextureBankFile.FrameEnd();++CurrentFrame;
++    CacheSizeBytes = 0;
++    std::list<CCountedPointer<CCompositeSurfaceCache> >::iterator itr = CachedSurfaces.begin();
++    while (itr != CachedSurfaces.end()) {
++        std::list<CCountedPointer<CCompositeSurfaceCache> >::iterator next = itr;
++        ++next;
++        if ((*itr).GetReferenceCount() > 1)
++            CacheSizeBytes += (*itr)->GraphicFrame.Sizeof();
++        else
++            CachedSurfaces.erase(itr);
++        itr = next;
++    }
++    TextureManager.FrameEnd();
++    CResourceBank::FrameEnd();
++    CompletedBankFile.FrameEnd();
++    CustomTextureBankFile.FrameEnd();
++    ++CurrentFrame;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp b/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp
+index e222efbf5b..139cd154ce 100644
+--- a/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp
++++ b/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp
+@@ -1,23 +1,11 @@
+-// CStaticMapBankFile::CStaticMapBankFile() -- base CBankFile constructor, own vtable, then the one-argument setter @ 0x009D5230 with true
++// CStaticMapBankFile::CStaticMapBankFile() -- base CBankFileAsync constructor, own vtable, then SetNonCached(true)
++// Leaf: ??0CStaticMapBankFile@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3ECC0, length 27 bytes (+ int3 padding).
+-// Callees: CBankFile::CBankFile @ 0x009D5F80 (stores vtable 0x0129B8D4 and zeroes +0x110/+0x114), the
+-// empty-bodied `ret 4` setter @ 0x009D5230 (manifest "$E2", a propagated label; one bool argument pushed as 1).
++// Callees: CBankFileAsync::CBankFileAsync @ 0x009D5F80 (stores vtable 0x0129B8D4 and zeroes +0x110/+0x114),
++// CBankFileAsync::SetNonCached(bool) @ 0x009D5230 (empty `ret 4`; one bool argument pushed as 1).
+ // Vtable 0x012A1EE4 is CStaticMapBankFile (rtti-vtables.tsv); the manifest module
+ // CCombatAbilityUseProjectileWeaponDef is a propagated label and wrong.
+ // Shape: `push esi ; mov esi,ecx ; call base ; push 1 ; mov ecx,esi ; mov [esi],vtable ; call setter ; mov eax,esi`.
+-struct CBankFile_Retail {              // engine/CBankFile.h exists but is not used: the retail base is 0x118 bytes; only its ctor and the empty setter are used
+-    virtual void v00();
+-    unsigned char _body[0x118 - 4];
+-    CBankFile_Retail();                                // 0x009D5F80
+-    void SetIsStaticMap(bool isStaticMap);      // 0x009D5230 (empty body: `ret 4`)
+-};
+-
+-class CStaticMapBankFile : public CBankFile_Retail { public:
+-    virtual void v00();                         // own vtable 0x012A1EE4
+-    CStaticMapBankFile();
+-};
+-
+-CStaticMapBankFile::CStaticMapBankFile()
+-{
+-    SetIsStaticMap(true);
+-}
+\ No newline at end of file
++// Unit: both PDBs with this function have it in engine_world_map.obj (Ego_d, FableWin), the object of CEngineWorldMap's constructor 0x00B423F0, which has it expanded.
++//   That row defines it as an ordinary function; it is included below with no code of its own (thin row).
++#include "../src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp b/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp
+index d8121d168c..e4c156faf0 100644
+--- a/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp
+@@ -1,32 +1,52 @@
+-// CEngineWorldMap::CEngineWorldMap(const CEngineWorldMapSettings&) -- the engine world map: CEngineComponent base, empty map list / visible list / bank name, the static-map bank file, and defaults (32-unit map offsets, quality clamped to 0..10, minimum-rebuild flag from the settings)
+-// Leaf: ??0CEngineWorldMap
++// CEngineWorldMap::CEngineWorldMap(const CEngineInit&) -- the engine world map: CEngineComponent base, empty map list / visible list / bank name, the static-map bank file, and defaults (32-unit map offsets, quality clamped to 0..10, minimum-rebuild flag from the settings)
++// Leaf: ??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B423F0, 223 bytes (+ int3 padding; `ret 4`, returns `this`).
+ // Label correction: catalogued as "CNavigationLayer::Initialise" (propagated). The vtable stored is 0x012A1F50 = CEngineWorldMap
+ //   (rtti-vtables.tsv) and the member stores follow Ego_r.pdb CEngineWorldMap.
+ // Callees: CEngineComponent::CEngineComponent 0x00B59710 (as the landed CEngineCamera ctor 0x00B31700), malloc 0x00BFEA0E (the
+ //   STLport list header node), CWideString::CWideString() 0x0099AED0, CBankFileAsync::CBankFileAsync 0x009D5F80 (landed) and the
+-//   empty `ret 4` setter 0x009D5230 called with true (as the landed CStaticMapBankFile ctor 0x00B3ECC0, vtable 0x012A1EE4).
++//   empty CBankFileAsync::SetNonCached 0x009D5230 called with true (as the landed CStaticMapBankFile ctor 0x00B3ECC0, vtable 0x012A1EE4).
+ // Layout (retail; Ego_r.pdb order, STLport 12-byte CArray / 4-byte list, a 0x164-byte bank file): Map +0x0c, MapArrayWidth +0x10,
+ //   MapArrayHeight +0x14, MapOffsetX +0x18, MapOffsetY +0x1c, MapList +0x20, VisibleMapList +0x2c, StaticMapBankName +0x30,
+ //   StaticMapFile +0x34, GameWorld +0x198, GameWorldMap +0x19c, StaticMapQuality +0x1a0, EnableMinimumStaticMapRebuild +0x1a4,
+ //   FirstWorldUpdate +0x1a5, StaticMapOpenState +0x1a8, DynamicUpdateEnabled +0x1ac, BuildRetailStaticMaps +0x1ad,
+ //   StaticMapBuildStatus +0x1b0, ChangedAreas +0x1b4. The retail class ends there (the PDB's second bank file and header
+-//   tables are not in this build). The settings record is modelled locally (quality +0x5c, flag word +0x60).
++//   tables are not in this build). The parameter is the shared engine/CEngineInit.h (StaticMapQuality +0x5c, InitFlags +0x60).
+ // Shape: member objects in declaration order (inline CArray/list/bank-file constructors), the scalars assigned in the body.
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
++#include "engine/CEngineInit.h"                       // CWideString (fable_string.h) with it
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33           // CBankFileAsync() declared
++#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
++#define FABLE_RETAIL_CSTATICMAPBANKFILE_CLASS
++#define FABLE_RETAIL_CSTATICMAPBANKFILE_CTOR
++#include "engine/CBankFileAsync.h"
++#include "engine/CStaticMapBankFile.h"                // vtable 0x012A1EE4
++CStaticMapBankFile::CStaticMapBankFile() { SetNonCached(true); }          // 0x00B3ECC0; expanded below, as in retail
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CEngineComponent { public:                          // vtable 0x012A2544
+-    virtual void v00();
++    virtual ~CEngineComponent();                          // slot 0
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();         // slot 12
+     long GlobalPointerAddress;                                      // +0x04
+     bool m_enabled;                                // +0x08
+     bool KeepAlive;                                      // +0x09
+     CEngineComponent();                            // 0x00B59710
+ };
+-template <class T> class CArray { public:                 // retail CArray (STLport vector): first / last / end
+-    T* m_first;
+-    T* m_last;
+-    T* m_end;
+-    CArray() : m_first(0), m_last(0), m_end(0) {}
+-};
+ template <class T> struct _List_node {
+     _List_node* _M_next;
+     _List_node* _M_prev;
+@@ -42,32 +62,8 @@ template <class T> struct list {                   // STLport list, 4 bytes
+         _M_node = node;
+     }
+ };
+-class CWideString { public:
+-    void* m_pData;
+-    CWideString();                                 // 0x0099AED0
+-};
+-struct RTL_CRITICAL_SECTION_ { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+-class CBankFileAsync {                             // retail 0x164 bytes
+-public:
+-    virtual void v00();
+-    unsigned char _body[0x14c - 4];
+-    RTL_CRITICAL_SECTION_ CriticalSection;         // +0x14c
+-    CBankFileAsync();                              // 0x009D5F80
+-    void SetIsStaticMap(bool isStaticMap);         // 0x009D5230 (empty body: `ret 4`)
+-};
+-class CStaticMapBankFile : public CBankFileAsync { // vtable 0x012A1EE4
+-public:
+-    virtual void v00();
+-    CStaticMapBankFile() { SetIsStaticMap(true); }
+-};
+-struct CEngineWorldMapSettings {                   // local model of the settings record passed in
+-    unsigned char _pad0[0x5c];
+-    long          StaticMapQuality;                // +0x5c
+-    unsigned long Flag0 : 1;                       // +0x60 bit 0
+-    unsigned long EnableMinimumStaticMapRebuild : 1;   // +0x60 bit 1
+-};
+ class CEngineMap;
+-class C2DBoxI;
++#include "engine/C2DBoxI.h"
+ class CIDrawWorld;
+ class CIDrawWorldMap;
+ class CEngineWorldMap : public CEngineComponent {  // vtable 0x012A1F50
+@@ -91,13 +87,15 @@ public:
+     bool                 BuildRetailStaticMaps;    // +0x1ad
+     long                 StaticMapBuildStatus;     // +0x1b0 STATIC_MAP_BUILD_STATUS
+     CArray<C2DBoxI>      ChangedAreas;             // +0x1b4
+-    virtual void v00();
+-    CEngineWorldMap(const CEngineWorldMapSettings& settings);
++    CEngineWorldMap(const CEngineInit& init);
++    virtual ~CEngineWorldMap();                    // 0x00B42E70, slot 0 with 0x00B44440
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
+ };
+ 
+-CEngineWorldMap::CEngineWorldMap(const CEngineWorldMapSettings& settings)
++CEngineWorldMap::CEngineWorldMap(const CEngineInit& init)
+ {
+-    StaticMapQuality = settings.StaticMapQuality;
++    StaticMapQuality = init.StaticMapQuality;
+     if (StaticMapQuality < 0)
+         StaticMapQuality = 0;
+     else if (StaticMapQuality > 10)
+@@ -111,7 +109,7 @@ CEngineWorldMap::CEngineWorldMap(const CEngineWorldMapSettings& settings)
+     Map = 0;
+     GameWorld = 0;
+     GameWorldMap = 0;
+-    EnableMinimumStaticMapRebuild = settings.EnableMinimumStaticMapRebuild;
++    EnableMinimumStaticMapRebuild = (init.InitFlags & 2) != 0;
+     StaticMapOpenState = 0;
+     StaticMapBuildStatus = 0;
+     FirstWorldUpdate = true;
+diff --git a/rebuild/src/compiled/00/b4/CEngineWorldMap_scalardeletingdestructor_00b44440.cpp b/rebuild/src/compiled/00/b4/CEngineWorldMap_scalardeletingdestructor_00b44440.cpp
+index 542685706e..436902d9cd 100644
+--- a/rebuild/src/compiled/00/b4/CEngineWorldMap_scalardeletingdestructor_00b44440.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineWorldMap_scalardeletingdestructor_00b44440.cpp
+@@ -1,8 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineWorldMap { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineWorldMap::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineWorldMap::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineWorldMap, then operator delete when
++//   bit 0 of flags is set; returns this
++// Leaf: ??_GCEngineWorldMap@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B44440, 30 bytes, thiscall, `ret 4`; vftable 0x012A1F50 slot 0 and nowhere else.
++// Identity: retail RTTI .?AVCEngineWorldMap@@ of the vftable; the class name is in Ego_r.pdb and FableWin.pdb. It calls ~CEngineWorldMap 0x00B42E70.
++//   Was ?ScalarDeletingDestructor@CEngineWorldMap@@QAEPAXI@Z.
++// TU: VC7.1 emits ??_GCEngineWorldMap@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. The class's constructor
++//   0x00B423F0 stores it, so this function is produced by that translation unit, included below with no code of its own (thin row).
++#include "../src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CStaticMapBankFile_scalardeletingdestructor_00b43320.cpp b/rebuild/src/compiled/00/b4/CStaticMapBankFile_scalardeletingdestructor_00b43320.cpp
+index f8533bf8c2..ef9e8e6527 100644
+--- a/rebuild/src/compiled/00/b4/CStaticMapBankFile_scalardeletingdestructor_00b43320.cpp
++++ b/rebuild/src/compiled/00/b4/CStaticMapBankFile_scalardeletingdestructor_00b43320.cpp
+@@ -1,8 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CStaticMapBankFile { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CStaticMapBankFile::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CStaticMapBankFile::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the base's destructor (CStaticMapBankFile
++//   has none of its own), then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCStaticMapBankFile@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B43320, 30 bytes, thiscall, `ret 4`; vftable 0x012A1EE4 slot 0 and nowhere else.
++// Identity: retail RTTI .?AVCStaticMapBankFile@@ of the vftable; the class is in Ego_r.pdb and FableWin.pdb, its destructor is compiler-made in both (compgen=1).
++//   It calls CBankFileAsync::~CBankFileAsync 0x009D6490. Was ?ScalarDeletingDestructor@CStaticMapBankFile@@QAEPAXI@Z.
++// TU: VC7.1 emits ??_GCStaticMapBankFile@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. The unit of CEngineWorldMap's
++//   constructor 0x00B423F0 defines the class's constructor 0x00B3ECC0, which stores it; it is included below with no code of its own (thin row).
++#include "../src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp"
+diff --git a/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40_test.cpp b/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40_test.cpp
+index 881ff80df5..ffbc5812b3 100644
+--- a/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40_test.cpp
++++ b/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40_test.cpp
+@@ -35,7 +35,7 @@ struct Bank {
+         Initialised = true; MaxW = init.MaxGraphicWidth;
+         PixelFormats[0] = init.NonAlphaFormat; PixelFormats[1] = init.AlphaFormat;
+     }
+-    void SetIsStaticMap(bool s) { StaticMap = s; }
++    void SetNonCached(bool s) { StaticMap = s; }
+     PixelFormat GetPixelFormat(int type) const { return PixelFormats[type]; }
+ };
+ // display manager: opaque 32-bit fails, everything else succeeds with a format id that encodes (kind, bit depth)
+@@ -94,9 +94,9 @@ struct Manager {
+         init.MaxGraphicHeight = MaxCompositeTextureSize;
+         init.GenerateMipmaps = false;
+         init.AllowDither = false;
+-        IntermediateBankFile.Initialise(init); IntermediateBankFile.SetIsStaticMap(true);
+-        CompletedBankFile.Initialise(init); CompletedBankFile.SetIsStaticMap(true);
+-        CustomTextureBankFile.Initialise(init); CustomTextureBankFile.SetIsStaticMap(true);
++        IntermediateBankFile.Initialise(init); IntermediateBankFile.SetNonCached(true);
++        CompletedBankFile.Initialise(init); CompletedBankFile.SetNonCached(true);
++        CustomTextureBankFile.Initialise(init); CustomTextureBankFile.SetNonCached(true);
+         CompressedAlphaPixelFormat = CompletedBankFile.GetPixelFormat(1);
+         CompressedOpaquePixelFormat = CompletedBankFile.GetPixelFormat(0);
+         Scratch& scratch = g_scratch;
+diff --git a/rebuild/tests/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0_test.cpp b/rebuild/tests/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0_test.cpp
+index ad485242c5..62064a9229 100644
+--- a/rebuild/tests/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0_test.cpp
++++ b/rebuild/tests/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0_test.cpp
+@@ -6,11 +6,11 @@ class CBankFile { public:
+     virtual void v00() {}
+     unsigned char _body[0x118 - 4];
+     CBankFile() { ++g_baseCalls; }
+-    void SetIsStaticMap(bool b) { g_setArg = b ? 1 : 0; }
++    void SetNonCached(bool b) { g_setArg = b ? 1 : 0; }
+ };
+ class CStaticMapBankFile : public CBankFile { public:
+     virtual void v00() {}
+-    CStaticMapBankFile() { SetIsStaticMap(true); }
++    CStaticMapBankFile() { SetNonCached(true); }
+ };
+ int main()
+ {
+diff --git a/rebuild/tests/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0_test.cpp b/rebuild/tests/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0_test.cpp
+index d116caf974..221bab3900 100644
+--- a/rebuild/tests/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0_test.cpp
++++ b/rebuild/tests/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0_test.cpp
+@@ -3,7 +3,7 @@
+ #include <cstring>
+ #include <new>
+ // Behaviour test for 00b423f0 CEngineWorldMap::CEngineWorldMap: base and member constructors run once each (the list header is
+-// self-linked, the bank file is flagged static), the quality is clamped to 0..10 and the flag bit and defaults are set.
++// self-linked, the bank file gets SetNonCached(true)), the quality is clamped to 0..10 and the flag bit and defaults are set.
+ static int g_component = 0, g_strings = 0, g_banks = 0, g_staticSet = 0;
+ class CEngineComponent { public:                          // vtable 0x012A2544
+     virtual void v00() {}
+@@ -44,12 +44,12 @@ public:
+     unsigned char _body[0x14c - 4];
+     RTL_CRITICAL_SECTION_ CriticalSection;         // +0x14c
+     CBankFileAsync() { ++g_banks; }
+-    void SetIsStaticMap(bool isStaticMap) { g_staticSet = isStaticMap ? 1 : 2; }
++    void SetNonCached(bool non_cached) { g_staticSet = non_cached ? 1 : 2; }
+ };
+ class CStaticMapBankFile : public CBankFileAsync { // vtable 0x012A1EE4
+ public:
+     virtual void v00() {}
+-    CStaticMapBankFile() { SetIsStaticMap(true); }
++    CStaticMapBankFile() { SetNonCached(true); }
+ };
+ struct CEngineWorldMapSettings {                   // local model of the settings record passed in
+     unsigned char _pad0[0x5c];

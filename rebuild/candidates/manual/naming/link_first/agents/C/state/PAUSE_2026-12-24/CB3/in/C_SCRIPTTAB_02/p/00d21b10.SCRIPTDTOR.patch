@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCDisplacedTrader_OnPersist_00d21b10.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCDisplacedTrader_OnPersist_00d21b10.cpp
+@@ -44,7 +44,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CDisplacedTrader();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

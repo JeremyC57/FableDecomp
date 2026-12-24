@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d34470.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d34470.cpp
+@@ -98,6 +98,7 @@
+ namespace NScript {
+ class CQ_FireHeartScript : public CScriptObject {
+ public:          // vtable 0x012CCB90, 0x1A4 bytes
++    virtual ~CQ_FireHeartScript();
+     bool  QuestStartScreenShown;                     // +0x48
+     bool  MissionSucceeded;                          // +0x49
+     bool  MissionFailed;                             // +0x4a

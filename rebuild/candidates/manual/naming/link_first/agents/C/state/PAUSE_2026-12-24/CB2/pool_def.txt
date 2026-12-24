@@ -1,0 +1,26 @@
+47827 rows
+?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z U 2 00a4fe60 00a50c20
+?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z D 1 00a5c7e0
+??0CSimpleMemoryPool@@QAE@KK@Z U 13 0098ab00 00a4ee10 00aa0f60 00aa4170 00b260b0 00bb5040 00bb6730 01224450 01224470 01224490 0122ab10 0122ab30 0122ab50
+??0CSimpleMemoryPool@@QAE@KK@Z D 1 00a5c570
+?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z U 1 00a5c910
+?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z D 1 00a5c890
+?Uninitialise@CInitBaseClass@@IAEXXZ U 8 00412f60 00487af0 0049ba20 004ae990 009a60d0 009f4950 00a6c120 00b25d80
+?Uninitialise@CInitBaseClass@@IAEXXZ D 2 0099a360 0099a410
+?Allocate@CSimpleMemoryPool@@QAEPAXK@Z U 22 0098b420 00a4c5e0 00a4efc0 00a4fe60 00a50510 00a50c20 00a533f0 00a53440 00a9eb90 00a9f540 00aa0090 00aa09f0 00aa0fa0 00aa2110 00ae04e0 00ae0540 00ae05a0 00b44fe0 00bb1e30 00bb1e90 00bd2d90 00beb540
+?Allocate@CSimpleMemoryPool@@QAEPAXK@Z D 1 00a5c910
+?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ U 1 00a50c20
+??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z D 2 00a5c670 00a5c9b0
+?SetCapacity@CSimpleMemoryPool@@QAEXK@Z D 2 00a5c570 00a5c5c0
+?SetCapacity@CSimpleMemoryPool@@QAEXK@Z U 2 00a4fe60 00a50c20
+?CalculateMemoryAllocatedByClient@CSimpleMemoryPool_Methods@@QAEKXZ D 1 00a5c850
+?FreeAll@CSimpleMemoryPool@@QAEXXZ U 12 0098b420 00a9f540 00aa0090 00aa09f0 00aa0fa0 00aa2110 00ae04e0 00ae0540 00ae05a0 00b25950 00bb1e30 00bb1e90
+?FreeAll@CSimpleMemoryPool@@QAEXXZ D 1 00a5c720
+?Reset@CSimpleMemoryPool_Methods@@QAEXXZ D 1 00a5c790
+?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ D 1 00a5c5e0
+?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ U 1 00a4c1c0
+??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z D 1 00a5c9b0
+??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z U 1 00a5c9b0
+?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ U 15 00987f10 00987f30 0098abf0 00aa4170 00b260b0 00b261d0 00b3b8e0 00bb5040 00bb6730 01224450 01224470 01224490 0122ab10 0122ab30 0122ab50
+?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ D 1 00a5c600
+?Reset@CSimpleMemoryPool@@QAEXXZ U 2 00a50c20 00a5c7e0

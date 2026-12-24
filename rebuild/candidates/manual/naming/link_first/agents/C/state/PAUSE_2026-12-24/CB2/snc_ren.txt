@@ -1,0 +1,10 @@
+009d5230=?SetNonCached@CBankFileAsync@@QAEX_N@Z
+00a42b80=??0CLipSyncDataBank@@QAE@XZ
+00b3ecc0=??0CStaticMapBankFile@@QAE@XZ
+00b423f0=??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z
+00b43320=??_GCStaticMapBankFile@@UAEPAXI@Z
+00b44440=??_GCEngineWorldMap@@UAEPAXI@Z
+00a42790=?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ
+00a42940=?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00b2b820=?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z
+00a24410=?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z

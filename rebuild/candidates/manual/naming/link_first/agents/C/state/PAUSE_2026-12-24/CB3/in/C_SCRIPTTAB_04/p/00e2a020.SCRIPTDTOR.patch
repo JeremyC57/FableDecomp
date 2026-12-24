@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_Alloc_00e2a020.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_Alloc_00e2a020.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CScytheNearOracle();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQS_ScytheInfoScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

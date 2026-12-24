@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_OnPersist_00e4b400.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_OnPersist_00e4b400.cpp
+@@ -44,7 +44,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTollBandit();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

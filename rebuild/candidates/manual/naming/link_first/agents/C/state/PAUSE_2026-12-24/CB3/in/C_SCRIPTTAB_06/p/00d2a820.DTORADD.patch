@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2a820.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2a820.cpp
+@@ -49,6 +49,7 @@
+ namespace NScript {
+ class CQ_EndGameFocalSitesScript : public CScriptObject {
+ public:  // vtable 0x012CBEB4
++    virtual ~CQ_EndGameFocalSitesScript();
+     long        CurrentFocalSiteRegion;              // +0x48
+     CCharString TeleportHSPs[5];                     // +0x4c
+     CCharString RegionDialogueNames[5];              // +0x60

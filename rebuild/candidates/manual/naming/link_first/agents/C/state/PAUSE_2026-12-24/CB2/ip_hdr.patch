@@ -1,0 +1,1124 @@
+diff --git a/rebuild/include/engine/CEngineInternalPrimitive2DAnimatedMesh.h b/rebuild/include/engine/CEngineInternalPrimitive2DAnimatedMesh.h
+index db6a8aa5ea..7199ef8723 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitive2DAnimatedMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitive2DAnimatedMesh.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH_H
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
+@@ -16,10 +25,30 @@ enum EEngine2DLayer;
+ #else
+ enum EEngine2DLayer { };
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++class C3DMesh2;
++class C3DMeshInfo;
++class CEngineCamera;
++class CEnginePrimitive;
++class CMatrix3x4;
++#endif
+ class CEngineInternalPrimitive2DAnimatedMesh : public CEngineInternalPrimitiveAnimatedMesh {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BD2BC0
++    virtual bool IsInsideFrustum(const CEngineCamera&, bool);                                                                // slot 20 0x00BCEA40
++    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00BCF760
++    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00BCF930
++    virtual void CalcInterpolatedObjectTransform(CMatrix3x4&, float, bool) const;                                            // slot 33 0x00BCF670
++    virtual void InitialiseSimulation(const C3DMeshInfo*, const C3DMesh2&);                                                  // slot 34 0x00BCFDE0
++    virtual unsigned long GetRenderLayerMask() const;                                                                        // slot 35 0x00BCEA30
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_MESH_2D_OBJECT_MATRIX_PASS30
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
+  virtual void CalcInterpolatedObjectTransform(CMatrix3x4& dest, float interp, bool use_scaling) const;
++#endif
+ #endif
+  void Initialise();                                                      // 0x00BCF4F0
+  bool Initialised;
+diff --git a/rebuild/include/engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h b/rebuild/include/engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h
+index 89fc3f4909..8908f86aa6 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h
+@@ -1,3 +1,24 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DMORPHEDANIMATEDMESH
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DMORPHEDANIMATEDMESH_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DMORPHEDANIMATEDMESH_H
++#include "rebuild_abi.h"
++class CEngineInternalPrimitiveMorphInfo;
++class CEnginePrimitive;
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#endif
++#include "engine/CEngineInternalPrimitive2DAnimatedMesh.h"
++class CEngineInternalPrimitive2DMorphedAnimatedMesh : public CEngineInternalPrimitive2DAnimatedMesh {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BD2D50
++    virtual CEngineInternalPrimitiveMorphInfo* GetMorphInfo();                                                               // slot 32 0x00BD9820
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: size only
++    unsigned char _body[0x58];
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DMORPHEDANIMATEDMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DMORPHEDANIMATEDMESH_H
+ #ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+diff --git a/rebuild/include/engine/CEngineInternalPrimitive2DParticleGroup.h b/rebuild/include/engine/CEngineInternalPrimitive2DParticleGroup.h
+index ffd54d5ebb..62699b8a8f 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitive2DParticleGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitive2DParticleGroup.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++#if !defined(FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_ORIGINAL_TYPES)
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP_H
+ // CEngineInternalPrimitive2DParticleGroup (new header, wfA4 row 0x00BE0EB0). Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) size 284 with the
+@@ -14,7 +23,20 @@
+ #include "engine/CMatrix3x4.h"
+ enum EEngine2DLayer;
+ class CGraphicDataBank;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitive2DParticleGroup : public CEngineInternalPrimitiveParticleGroup {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BE1A00): both PDBs ??0CEngineInternalPrimitive2DParticleGroup@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitive2DParticleGroup();
++#endif
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BE0DE0
++private:
++#endif
+ public:
+     EEngine2DLayer                    Layer;                             // +0xac
+     CMatrix3x4                        InverseTransform;                  // +0xb0
+diff --git a/rebuild/include/engine/CEngineInternalPrimitive2DStaticMesh.h b/rebuild/include/engine/CEngineInternalPrimitive2DStaticMesh.h
+index 76957db4e7..7910b48da8 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitive2DStaticMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitive2DStaticMesh.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DSTATICMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DSTATICMESH_H
+ #ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+@@ -128,7 +137,22 @@ enum EEngine2DLayer;
+ enum EEngine2DLayer { };
+ #endif
+ class CGraphicDataBank; class CEnginePrimitive; class CEngineCamera; class C3DBoundingBox;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++class C3DBoundingBox;
++class C3DBoundingSphere;
++class C3DVector;
++class CEngineCamera;
++class CEnginePrimitive;
++class CMatrix3x4;
++#endif
+ class CEngineInternalPrimitive2DStaticMesh : public CEngineInternalPrimitiveStaticMesh {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++public:
++    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00B9D0B0
++    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00B9D0D0
++    virtual void CalcInterpolatedObjectTransform(float, bool);                                                               // slot 33 0x00B9D220
++private:
++#endif
+ public:
+     CEngineInternalPrimitive2DStaticMesh();
+     virtual ~CEngineInternalPrimitive2DStaticMesh();
+@@ -140,9 +164,15 @@ public:
+     virtual bool IsInsideFrustum(const CEngineCamera& camera, bool flag);                                   // slot 20 0x00B9D060
+     virtual bool GetObjectTransform(CMatrix3x4& transform) const;                                           // slot 21 0x00B9D070
+     virtual bool SetObjectTransform(const CMatrix3x4& transform);                                           // slot 22 0x00B9D090
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+     virtual bool GetTransformFrameStart(CMatrix3x4& transform) const;                                       // slot 30 0x00B9D0B0
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+     virtual bool GetTransformFrameEnd(CMatrix3x4& transform) const;                                         // slot 31 0x00B9D0D0
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+     virtual void CalcInterpolatedObjectTransform(float interpolate, bool force);                            // slot 33 0x00B9D220
++#endif
+     void Initialise();                                                                                      // 0x00B9E120
+     bool              Initialised;                                                                          // +0xac
+     C2DBoxF           ClipBox;                                                                              // +0xb0
+diff --git a/rebuild/include/engine/CEngineInternalPrimitive2DViewport.h b/rebuild/include/engine/CEngineInternalPrimitive2DViewport.h
+index 6c9853e272..de9e10211a 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitive2DViewport.h
++++ b/rebuild/include/engine/CEngineInternalPrimitive2DViewport.h
+@@ -1,3 +1,21 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_MEMBERS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_MEMBERS
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DVIEWPORT_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DVIEWPORT_H
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_MEMBERS
+@@ -18,7 +36,22 @@ class CEnginePrimitiveHandle;
+ #include "engine/CEnginePrimitiveHandle.h"
+ #endif
+ enum EEngine2DLayer;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
++class CEnginePersistentPrimitiveBase;
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitive2DViewport : public CEngineInternalPrimitiveBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
++public:
++    virtual unsigned long AddChildPrimitive(const CEnginePrimitive&, unsigned long);                                         // slot 6 0x00BE2310
++    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);                                   // slot 8 0x00BE23F0
++    virtual void ClearChildPrimitive(unsigned long);                                                                         // slot 10 0x00BE2120
++    virtual void ClearAllChildPrimitives();                                                                                  // slot 11 0x00BE22C0
++    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);                                                // slot 12 0x00BE1DF0
++    virtual void PostRender();                                                                                               // slot 14 0x00BE1DB0
++    virtual unsigned long GetRenderLayerMask() const;                                                                        // slot 28 0x00BE1B80
++private:
++#endif
+ public:
+     virtual ~CEngineInternalPrimitive2DViewport();
+     virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);   // 0x00BE1C10
+@@ -33,7 +66,9 @@ public:
+     // hand2c opt-in (row 0x00BE2120): Ego_r.pdb / FableWin.pdb ?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXK@Z (virtual),
+     // FableWin.pdb ?HasChildPrimitive@...@@QBE_NK@Z (public const inline; body as CEngineInternalPrimitiveGroup's, whose landed twin
+     // 0x00BC62D0 is the same code with Primitives at +0x50) and ?UpdateRenderLayerMask@...@@QAEXXZ (0x00BE1D80). No layout change.
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
+     virtual void ClearChildPrimitive(unsigned long index);         // 0x00BE2120
++#endif
+     bool HasChildPrimitive(unsigned long index)const {return index<Primitives.size() && !Primitives[index].IsNull();}
+     void UpdateRenderLayerMask();                                  // 0x00BE1D80
+ #endif
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMesh.h b/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMesh.h
+index b0e2d0eb74..db39f758ce 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMesh.h
+@@ -1,3 +1,9 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESH_H
+ // Retail opt-in (Codex pass18): all original fields preserved with native complete sizes.
+@@ -19,7 +25,31 @@
+ #include "engine/C3DAnimationInterpolator.h"
+ #endif
+ class C3DMesh2;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++class C3DBoundingBox;
++class C3DMesh2;
++class C3DMeshInfo;
++class C3DVector;
++class CEngineCamera;
++class CEnginePrimitive;
++class CEnginePrimitiveAnimation;
++class CEngineRenderInfoMeshBase;
++class CMatrix3x4;
++#endif
+ class CEngineInternalPrimitiveAnimatedMesh:public CEngineInternalPrimitiveMeshBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BD2920
++    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15 0x00BCEB40
++    virtual bool GetBoundingBoxTransform(CMatrix3x4&);                                                                       // slot 16 0x00BCEBE0
++    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);                                                                  // slot 17 0x00BCEE20
++    virtual bool IsInsideFrustum(const CEngineCamera&, bool);                                                                // slot 20 0x00BCF040
++    virtual void SetAnimation(const CEnginePrimitiveAnimation&);                                                             // slot 23 0x00BCFC50
++    virtual const CEngineRenderInfoMeshBase* PeekRenderInfoMeshBase() const;                                                 // slot 29 0x00BD93C0
++    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00BCE9F0
++    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00BCEA10
++private:
++#endif
+ public:
+ 
+ #ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+@@ -48,13 +78,17 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_ANIMATED_MESH_WORLD_BOUNDS_PASS32
+  // Ego_r 00A83550 and FableWin 02E784F0. Overrides the inherited slot 17.
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+  virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox& bbox);
++#endif
+ #endif
+  virtual void CalcInterpolatedObjectTransform(CMatrix3x4&,float,bool)const;
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ISINSIDEFRUSTUM
+  // Opt-in (egod e07, row 0x00BCF040): Ego_r.pdb ?IsInsideFrustum@CEngineInternalPrimitiveAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z, the override
+  // of the CEngineInternalPrimitiveBase virtual (same slot). Declaration only; no layout change.
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+  virtual bool IsInsideFrustum(const CEngineCamera& frustum,bool distance_test_only);
++#endif
+ #endif
+  virtual void InitialiseSimulation(const C3DMeshInfo*,const C3DMesh2&);
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_SETUPMESH2D
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h b/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h
+index aa8bcab718..1c839ede21 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h
+@@ -1,3 +1,20 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESHFROMFILE
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESHFROMFILE_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESHFROMFILE_H
++#include "rebuild_abi.h"
++class CEnginePrimitive;
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#endif
++#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
++class CEngineInternalPrimitiveAnimatedMeshFromFile : public CEngineInternalPrimitiveAnimatedMesh {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BCEA50
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESHFROMFILE_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESHFROMFILE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveGroup.h b/rebuild/include/engine/CEngineInternalPrimitiveGroup.h
+index d1e303a44a..da57ae2117 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveGroup.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEGROUP_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -14,7 +23,30 @@
+ #include "engine/CEngineInternalPrimitiveOcclusionBase.h"
+ #include "engine/CEnginePrimitiveHandle.h"
+ #include "engine/CArray.h"
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
++class C3DBoundingBox;
++class C3DVector;
++class CEngineInternalPrimitiveOcclusionBase;
++class CEnginePersistentPrimitiveBase;
++class CEnginePrimitive;
++class CMatrix3x4;
++#include "engine/EEngineOcclusionLayer.h"
++#endif
+ class CEngineInternalPrimitiveGroup : public CEngineInternalPrimitiveOcclusionBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BC64D0
++    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);                                   // slot 8 0x00BC65D0
++    virtual void ClearAllChildPrimitives();                                                                                  // slot 11 0x00BC6580
++    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);                                                // slot 12 0x00BC61C0
++    virtual void PostRender();                                                                                               // slot 14 0x00BC6100
++    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15 0x00BC5FA0
++    virtual bool GetBoundingBoxTransform(CMatrix3x4&);                                                                       // slot 16 0x00BC5FC0
++    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);                                                                  // slot 17 0x00BC5FF0
++    virtual CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();                                                // slot 27 0x00BC5FB0
++    virtual void ResetOcclusionInfo(EEngineOcclusionLayer);                                                                  // slot 28 0x00BC6130
++private:
++#endif
+ public:
+     virtual void ClearChildPrimitive(unsigned long);
+     bool HasChildPrimitive(unsigned long index)const {return index<Primitives.size() && !Primitives[index].IsNull();}
+@@ -28,9 +60,13 @@ private:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x00BC5FA0: ?GetWorldPosition@CEngineInternalPrimitiveGroup@@UAE_NAAVC3DVector@@@Z (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
+     virtual bool GetWorldPosition(class C3DVector&);
++#endif
+     // 0x00BC5FB0: ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ (Ego_r.pdb + FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
+     virtual class CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();
++#endif
+ private:
+ #endif
+ #if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEGROUP_RESETOCCLUSIONINFO) && defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO)
+@@ -38,7 +74,9 @@ private:
+     // ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z, the override of the occlusion base's slot 28
+     // (0x00B90390), so it needs that base declaration (the _RESETOCCLUSIONINFO opt-in) and adds no slot.
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
+     virtual void ResetOcclusionInfo(EEngineOcclusionLayer layer);       // 0x00BC6130
++#endif
+ private:
+ #endif
+ };
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveMeshBase.h b/rebuild/include/engine/CEngineInternalPrimitiveMeshBase.h
+index 060127c23a..a3e31182d4 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveMeshBase.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveMeshBase.h
+@@ -1,3 +1,9 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMESHBASE_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMESHBASE_H
+ // Retail opt-in (Codex pass18): original full hierarchy, fields and native sizes, Ego_r/FableWin TPI.
+@@ -16,7 +22,26 @@ class C3DMeshInfo;
+ class CEngineRenderInfoMeshBase;
+ class CEngineInternalPrimitiveMorphInfo;
+ class CEnginePrimitiveSimulationInfo;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
++class CEngineFadeDistance;
++class CEngineInternalPrimitiveMorphInfo;
++class CEngineMeshEffect;
++class CEngineRenderInfoMeshBase;
++class CMatrix3x4;
++#include "engine/EEnginePrimitiveStatIndex.h"
++template<class> class CIVCountedPointer;
++namespace std { template<class, class, class, class> class map; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++#endif
+ class CEngineInternalPrimitiveMeshBase : public CEngineInternalPrimitiveOcclusionBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
++public:
++    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const; // slot 2 0x00BEC8B0
++    virtual CEngineFadeDistance GetFadeDistance() const;                                                                     // slot 13 0x00BEB5C0
++    virtual bool GetBoundingSphereRadiusWorldSpace(float&);                                                                  // slot 19 0x00BA8010
++    virtual void SetMeshEffect(const CIVCountedPointer<CEngineMeshEffect>&);                                                 // slot 25 0x00BA8030
++    virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&) const;                                                 // slot 26 0x00BA8070
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_MESH_2D_OBJECT_MATRIX_PASS30
+  static void FABLE_FASTCALL Calc2DObjectMatrix(CMatrix3x4& matrix, const C3DVector& offset, const C3DVector& world_pos, const CRightHandedSet& rhset, float scale);
+@@ -37,7 +62,9 @@ public:
+  #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETMESHEFFECT
+  // Opt-in (P4A_MIX1, row 0x00BA8070): the override of CEngineInternalPrimitiveBase's virtual, FableWin.pdb
+  // ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z. A declaration only: no layout change.
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+  virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&)const;
++#endif
+  #endif
+  #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_RADIUS_INLINE
+  // Opt-in (chunk 2032, row 0x00BA6FF0): FableWin.pdb ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@QBEMXZ
+@@ -52,8 +79,10 @@ public:
+  // Opt-in (PLAN5 agent A, E3, row 0x00BA8010): the virtual bool overload, the override of CEngineInternalPrimitiveBase's slot, Ego_r.pdb +
+  // FableWin.pdb ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z (SafeBoundingRadius +0x38 times Scale).
+  // A declaration only: no new slot, no layout change.
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+  virtual bool GetBoundingSphereRadiusWorldSpace(float&);
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETMAXDRAWDISTANCE
+  // Opt-in (egod e07, row 0x00BCF040): Ego_r.pdb / FableWin.pdb ?GetMaxDrawDistance@CEngineInternalPrimitiveMeshBase@@QBEMXZ (Ego_r 0x00AA38B0),
+  // out of line in retail at 0x00BEB660 (reads FadeDistance +0x18 and the mesh flags +0x34; the landed callers bind a descriptive
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h b/rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h
+index 386af3f5b6..b5ab1ceb9a 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h
+@@ -1,3 +1,24 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H
++#include "rebuild_abi.h"
++class CEngineInternalPrimitiveMorphInfo;
++class CEnginePrimitive;
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#endif
++#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
++class CEngineInternalPrimitiveMorphedAnimatedMesh : public CEngineInternalPrimitiveAnimatedMesh {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BD2B70
++    virtual CEngineInternalPrimitiveMorphInfo* GetMorphInfo();                                                               // slot 32 0x00BD9A30
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: size only
++    unsigned char _body[0x58];
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H
+ #ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveMorphedStaticMesh.h b/rebuild/include/engine/CEngineInternalPrimitiveMorphedStaticMesh.h
+index d7a562a24e..1a5754c42c 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveMorphedStaticMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveMorphedStaticMesh.h
+@@ -1,3 +1,24 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMORPHEDSTATICMESH
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDSTATICMESH_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDSTATICMESH_H
++#include "rebuild_abi.h"
++class CEngineInternalPrimitiveMorphInfo;
++class CEnginePrimitive;
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#endif
++#include "engine/CEngineInternalPrimitiveStaticMesh.h"
++class CEngineInternalPrimitiveMorphedStaticMesh : public CEngineInternalPrimitiveStaticMesh {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00B9E570
++    virtual CEngineInternalPrimitiveMorphInfo* GetMorphInfo();                                                               // slot 32 0x00BAA370
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: size only
++    unsigned char _body[0x58];
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDSTATICMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDSTATICMESH_H
+ #ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveOcclusionBase.h b/rebuild/include/engine/CEngineInternalPrimitiveOcclusionBase.h
+index 14b4b24959..d6649de967 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveOcclusionBase.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveOcclusionBase.h
+@@ -1,3 +1,27 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO
++#endif
++#ifndef FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -13,7 +37,14 @@
+ #include "engine/CEnginePrimitiveOcclusionInfo.h"
+ #include "engine/EEngineOcclusionLayer.h"
+ #include "engine/CIVCountedPointer.h"
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#endif
+ class CEngineInternalPrimitiveOcclusionBase:public CEngineInternalPrimitiveBase {public:
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++public:
++    virtual CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();                                                // slot 27 0x00B9C650
++public:
++#endif
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+  CEngineInternalPrimitiveOcclusionBase(long type,unsigned long mask):CEngineInternalPrimitiveBase(type,mask){}
+ #endif
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveOcclusionGroup.h b/rebuild/include/engine/CEngineInternalPrimitiveOcclusionGroup.h
+index e73de46072..628b949e5e 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveOcclusionGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveOcclusionGroup.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -13,7 +22,17 @@ class CEngineSceneGridCell;
+ 
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
+ #include "engine/CEngineInternalPrimitiveOcclusionBase.h"
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
++class C3DBoundingBox;
++class CMatrix3x4;
++#endif
+ class CEngineInternalPrimitiveOcclusionGroup:public CEngineInternalPrimitiveOcclusionBase {public:virtual ~CEngineInternalPrimitiveOcclusionGroup();CEngineInternalPrimitiveOcclusionGroup(CEngineSceneGridCell*,CEngineSceneGrid*,unsigned long,unsigned long);
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
++public:
++    virtual bool GetBoundingBoxTransform(CMatrix3x4&);                                                                       // slot 16 0x00BACBD0
++    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);                                                                  // slot 17 0x00BACBA0
++public:
++#endif
+ #ifdef FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
+     // FableWin methods inline at retail 0x00B92950.
+     CEngineSceneGridCell* GetGridCell() const { return GridCell; }
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveParticleDecal.h b/rebuild/include/engine/CEngineInternalPrimitiveParticleDecal.h
+index 4fa02195a6..5b1fa84c51 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleDecal.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleDecal.h
+@@ -1,3 +1,18 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEDECAL
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEDECAL_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEDECAL_H
+ // New header (chunk 2038): Ego_r.pdb CEngineInternalPrimitiveParticleDecal (sizeof 0x7C; no container member, so retail = Ego_r):
+@@ -13,7 +28,22 @@
+ #include "engine/CRGBColour.h"
+ #include "engine/CRightHandedSet.h"
+ class CEnginePrimitive;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEDECAL
++class C3DVector;
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitiveParticleDecal : public CEngineInternalPrimitiveBase {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BB8690): both PDBs ??0CEngineInternalPrimitiveParticleDecal@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitiveParticleDecal();
++#endif
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEDECAL
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BB6CE0
++    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15 0x00BB6D50
++private:
++#endif
+ public:
+     C3DVector       WorldPos;                   // +0x48
+     C2DVector       Size;                       // +0x54
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveParticleGroup.h b/rebuild/include/engine/CEngineInternalPrimitiveParticleGroup.h
+index 628de9beef..d1c2eb9719 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleGroup.h
+@@ -1,3 +1,59 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
++#include "rebuild_abi.h"
++class C3DBoundingSphere;
++class C3DVector;
++class CEnginePersistentPrimitiveBase;
++class CEnginePrimitive;
++class CEnginePrimitiveHandle;
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#endif
++#include "engine/CEngineInternalPrimitiveBase.h"
++class CEngineInternalPrimitiveParticleGroup : public CEngineInternalPrimitiveBase {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5
++    virtual unsigned long AddChildPrimitive(const CEnginePrimitive&, unsigned long);                                         // slot 6
++    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);                                   // slot 8
++    virtual void SetChildPrimitive(unsigned long, CEnginePrimitiveHandle&, const CEnginePrimitive&, unsigned long);          // slot 7
++    virtual void GetChildPrimitiveHandle(unsigned long, CEnginePrimitiveHandle&);                                            // slot 9
++    virtual void ClearChildPrimitive(unsigned long);                                                                         // slot 10
++    virtual void ClearAllChildPrimitives();                                                                                  // slot 11
++    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);                                                // slot 12
++    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15
++    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);                                                            // slot 18
++    virtual unsigned long GetRenderLayerMask() const;                                                                        // slot 28 (new)
++    virtual bool PrimTypeMatchesGroup(long);                                                                                 // slot 29 (new)
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: flat class of this header
++    unsigned char Primitives[0x4];                           // +0x48 list<CEnginePrimitiveHandle,std::allocator<CEnginePrimitiveHandle>_>
++    unsigned char PrimitiveIDToIterator[0xc];                // +0x4c CArray<CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator>
++    unsigned char FreePrimitiveIDs[0x4];                     // +0x58 list<long,std::allocator<long>_>
++    unsigned char BSphere[0x10];                             // +0x5c C3DBoundingSphere
++    float         DistanceFromCam;                           // +0x6c
++    unsigned char WorldMat[0x30];                            // +0x70 CMatrix3x4
++    bool          ScreenDisplacement;                        // +0xa0
++    bool          ReadZBuffer;                               // +0xa1
++    unsigned char _pad_0xa2[0x2];                            // +0xa2
++    unsigned char WaterStage[0x4];                           // +0xa4 EEngineEffectWaterStage
++    bool          ZBufferWritable;                           // +0xa8
++    bool          ClipEffectToWeatherMask;                   // +0xa9
++    bool          EnableDithering;                           // +0xaa
++    unsigned char _pad_0xab[0x1];                            // +0xab
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
+ #if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_NO_CONTAINERS)
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveParticleMeshGroup.h b/rebuild/include/engine/CEngineInternalPrimitiveParticleMeshGroup.h
+index cf8142b3ee..bcd14d80ce 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleMeshGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleMeshGroup.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++#if !defined(FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_ORIGINAL_TYPES)
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP_H
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
+@@ -11,7 +20,21 @@
+ #include "engine/CMatrix3x4.h"
+ #include "engine/CEngineRenderEnums.h"
+ class C3DMeshInfo;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitiveParticleMeshGroup : public CEngineInternalPrimitiveParticleGroup {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BC3410): both PDBs ??0CEngineInternalPrimitiveParticleMeshGroup@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitiveParticleMeshGroup();
++#endif
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BC2400
++    virtual bool PrimTypeMatchesGroup(long);                                                                                 // slot 29 0x00BC2460
++private:
++#endif
+ public:
+     C3DMeshInfo*              MeshInfo;                                  // +0xac
+     CMatrix3x4                WorldTransform;                            // +0xb0
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveParticleSprite.h b/rebuild/include/engine/CEngineInternalPrimitiveParticleSprite.h
+index 457f07371f..ebe3069a47 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleSprite.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleSprite.h
+@@ -1,3 +1,18 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLESPRITE
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITE_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITE_H
+ // New overlay header (row 0x00BBF4A0 CEnginePrimitiveManagerParticleSpriteGroup::RenderSubPrimitive): CEngineInternalPrimitiveParticleSprite
+@@ -9,7 +24,22 @@
+ #include "engine/C3DVector.h"
+ #include "engine/C2DVector.h"
+ #include "engine/CRGBColour.h"
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLESPRITE
++class C3DVector;
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitiveParticleSprite : public CEngineInternalPrimitiveBase {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BC1420): both PDBs ??0CEngineInternalPrimitiveParticleSprite@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitiveParticleSprite();
++#endif
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLESPRITE
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BBF2B0
++    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15 0x00BBF300
++private:
++#endif
+ public:
+     C3DVector     WorldPos;                                              // +0x48
+     C2DVector     Size;                                                  // +0x54
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteGroup.h b/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteGroup.h
+index 3cc265598a..3283125872 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteGroup.h
+@@ -1,3 +1,9 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLESPRITEGROUP
++#if !defined(FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_ORIGINAL_TYPES)
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITEGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITEGROUP_H
+ // New overlay header (row 0x00BBF4A0 CEnginePrimitiveManagerParticleSpriteGroup::RenderSubPrimitive): CEngineInternalPrimitiveParticleSpriteGroup
+@@ -10,7 +16,21 @@
+ #include "rebuild_abi.h"
+ #include "engine/CEngineInternalPrimitiveParticleGroup.h"
+ #include "engine/CEngineRenderEnums.h"
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLESPRITEGROUP
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitiveParticleSpriteGroup : public CEngineInternalPrimitiveParticleGroup {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BC1420): both PDBs ??0CEngineInternalPrimitiveParticleSpriteGroup@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitiveParticleSpriteGroup();
++#endif
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLESPRITEGROUP
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BBF320
++    virtual bool PrimTypeMatchesGroup(long);                                                                                 // slot 29 0x00BBF360
++private:
++#endif
+ public:
+     unsigned long             SpriteBankIndex;                           // +0xac
+     unsigned short            Flags;                                     // +0xb0
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteTrailGroup.h b/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteTrailGroup.h
+index ffd0236f47..bfe604156c 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteTrailGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteTrailGroup.h
+@@ -1,3 +1,21 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLESPRITETRAILGROUP
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITETRAILGROUP_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITETRAILGROUP_H
++#include "rebuild_abi.h"
++class CEnginePrimitive;
++#if !defined(FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_ORIGINAL_TYPES)
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#endif
++#include "engine/CEngineInternalPrimitiveParticleGroup.h"
++class CEngineInternalPrimitiveParticleSpriteTrailGroup : public CEngineInternalPrimitiveParticleGroup {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BBDD90
++    virtual bool PrimTypeMatchesGroup(long);                                                                                 // slot 29 0x00BBDDB0
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITETRAILGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLESPRITETRAILGROUP_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -18,6 +36,11 @@
+ class CEnginePrimitive;
+ #pragma pack(push, 1)
+ class CEngineInternalPrimitiveParticleSpriteTrailGroup : public CEngineInternalPrimitiveParticleGroup {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BBEA70): both PDBs ??0CEngineInternalPrimitiveParticleSpriteTrailGroup@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitiveParticleSpriteTrailGroup();
++#endif
+ public:
+     virtual void Update(const CEnginePrimitive&, unsigned long);          // slot 5 0x00BBDD90 ?Update@CEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEXABVCEnginePrimitive@@K@Z
+     virtual bool PrimTypeMatchesGroup(long);                              // slot 29 0x00BBDDB0 ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteTrailGroup@@UAE_NJ@Z
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveRepeatedZSprite.h b/rebuild/include/engine/CEngineInternalPrimitiveRepeatedZSprite.h
+index 887ad0d746..47c60a1bc1 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveRepeatedZSprite.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveRepeatedZSprite.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_TYPED_PASS26
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_TYPED_PASS26
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -23,18 +32,34 @@ struct CObjectEntry;
+ #include "engine/CEnginePrimitiveRenderer.h"
+ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
++class C3DBoundingBox;
++class CEngineCamera;
++class CMatrix3x4;
++#endif
+ class CEngineInternalPrimitiveRepeatedZSprite : public CEngineInternalPrimitiveOcclusionBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
++public:
++    virtual bool GetBoundingBoxTransform(CMatrix3x4&);                                                                       // slot 16 0x00BAA410
++    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);                                                                  // slot 17 0x00BAA430
++    virtual bool IsInsideFrustum(const CEngineCamera&, bool);                                                                // slot 20 0x00BAA4E0
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_REPEATED_SPRITE_FRUSTUM_PASS33
+     // Ego_r 00A60C80, FableWin 02ED26B0. Overrides slot 20 of 012A524C.
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
+     virtual bool IsInsideFrustum(const CEngineCamera& camera, bool ignoreFrustum);
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_BOUNDS
+     // Opt-in (PLAN5 agent A, E3, row 0x00BAA430): the override of CEngineInternalPrimitiveBase's virtual, Ego_r.pdb + FableWin.pdb
+     // ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBoundingBox@@@Z (retail RTTI vftable 0x012A524C).
+     // A declaration only: no new slot, no layout change.
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
+     virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_REPEATED_SPRITE_TRANSITION_PASS33
+     // Shared body for the original owner and the sort-list renderer.
+     CEngineFadeDistance GetTransitionFade() const
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveStaticMesh.h b/rebuild/include/engine/CEngineInternalPrimitiveStaticMesh.h
+index 0a9b0dfebe..eb58e56f58 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveStaticMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveStaticMesh.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESH_H
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+@@ -5,7 +14,24 @@
+ #include "engine/CEngineInternalPrimitiveMeshBase.h"
+ #include "engine/CEngineRenderInfoStaticMesh.h"
+ // Original full static-mesh owner; both PDBs and native constructor/field accesses.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++class C3DBoundingBox;
++class C3DBoundingSphere;
++class C3DVector;
++class CEngineCamera;
++class CEnginePrimitive;
++class CEnginePrimitivePosition;
++class CEngineRenderInfoMeshBase;
++class CMatrix3x4;
++#endif
+ class CEngineInternalPrimitiveStaticMesh:public CEngineInternalPrimitiveMeshBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++public:
++    virtual const CEngineRenderInfoMeshBase* PeekRenderInfoMeshBase() const;                                                 // slot 29 0x00BA80E0
++    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00B9D000
++    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00B9D020
++private:
++#endif
+ public:
+  CEngineInternalPrimitiveStaticMesh(const CEngineInternalPrimitiveStaticMesh&);
+  CEngineInternalPrimitiveStaticMesh():CEngineInternalPrimitiveMeshBase(ENGINE_PRIMITIVE_STATIC_MESH,10){}
+@@ -31,7 +57,9 @@ public:
+ #else
+  const CEngineRenderInfoStaticMesh* PeekRenderInfo()const;
+ #endif
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+  virtual const CEngineRenderInfoMeshBase* PeekRenderInfoMeshBase()const;
++#endif
+ #if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKMESH_RENDERINFO)
+  // Retail opt-in (agentC17, rows 0x00BA5260 / 0x00BA50A0; needs _PEEKRENDERINFO): PeekMesh through the inline PeekRenderInfo accessor.
+  // FableWin ?PeekMesh@CEngineInternalPrimitiveStaticMesh@@QBEABVC3DMesh2@@XZ is 10i/22b; this text gives 10i/22b at plain /Od (fwsize
+@@ -54,8 +82,12 @@ public:
+ #else
+  const CEngineLocalLightArray& PeekLights()const;
+ #endif
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+  virtual bool GetTransformFrameStart(CMatrix3x4&)const;
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+  virtual bool GetTransformFrameEnd(CMatrix3x4&)const;
++#endif
+  void InitialiseSimulation(const C3DMeshInfo*,const C3DMesh2&);
+  CMatrix3x4 ObjectTransform;
+  virtual ~CEngineInternalPrimitiveStaticMesh();
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveStaticMeshFromFile.h b/rebuild/include/engine/CEngineInternalPrimitiveStaticMeshFromFile.h
+index 7791456747..56d6eb5164 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveStaticMeshFromFile.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveStaticMeshFromFile.h
+@@ -1,3 +1,20 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE_H
++#include "rebuild_abi.h"
++class CEnginePrimitive;
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#endif
++#include "engine/CEngineInternalPrimitiveStaticMesh.h"
++class CEngineInternalPrimitiveStaticMeshFromFile : public CEngineInternalPrimitiveStaticMesh {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00B9D0F0
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveText.h b/rebuild/include/engine/CEngineInternalPrimitiveText.h
+index 7044311c74..31524eef3c 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveText.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveText.h
+@@ -1,3 +1,21 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVETEXT
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#endif
++#ifndef FABLE_RETAIL_PROJECT_TEXT_PASS27
++#define FABLE_RETAIL_PROJECT_TEXT_PASS27
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVETEXT_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVETEXT_H
+ #ifdef FABLE_RETAIL_PROJECT_TEXT_PASS27
+@@ -7,7 +25,15 @@
+ #include "fable_string.h"
+ class CFontBank;
+ // Ego_r original record and retail loads agree on Pos +0x48 through Font +0x64.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVETEXT
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitiveText : public CEngineInternalPrimitiveBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVETEXT
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BC6810
++private:
++#endif
+ public:
+     C3DVector Pos;
+     float Scale;
+diff --git a/rebuild/include/engine/_quarantine/CEngineInternalPrimitive2DText.h b/rebuild/include/engine/_quarantine/CEngineInternalPrimitive2DText.h
+index e3c752993c..bf6252c389 100644
+--- a/rebuild/include/engine/_quarantine/CEngineInternalPrimitive2DText.h
++++ b/rebuild/include/engine/_quarantine/CEngineInternalPrimitive2DText.h
+@@ -1,3 +1,20 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DTEXT
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DTEXT_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DTEXT_H
++#include "rebuild_abi.h"
++class CEnginePrimitive;
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVETEXT
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVETEXT
++#endif
++#include "engine/CEngineInternalPrimitiveText.h"
++class CEngineInternalPrimitive2DText : public CEngineInternalPrimitiveText {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BC6860
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DTEXT_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DTEXT_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+diff --git a/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLine.h b/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLine.h
+index 88f34a8d3e..a915ac2bf4 100644
+--- a/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLine.h
++++ b/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLine.h
+@@ -5,6 +5,11 @@
+ #include "engine/C3DVector.h"
+ #include "engine/CRGBColour.h"
+ class CEngineInternalPrimitiveParticleLine : public CEngineInternalPrimitiveBase {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BC4CD0): both PDBs ??0CEngineInternalPrimitiveParticleLine@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitiveParticleLine();
++#endif
+ public:
+ #ifndef FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+     virtual ~CEngineInternalPrimitiveParticleLine();
+diff --git a/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLineGroup.h b/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLineGroup.h
+index 12c152b7d4..f1c49dad1d 100644
+--- a/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLineGroup.h
++++ b/rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLineGroup.h
+@@ -1,9 +1,32 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLELINEGROUP
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLELINEGROUP_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLELINEGROUP_H
++#include "rebuild_abi.h"
++class CEnginePrimitive;
++#if !defined(FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_ORIGINAL_TYPES)
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#endif
++#include "engine/CEngineInternalPrimitiveParticleGroup.h"
++class CEngineInternalPrimitiveParticleLineGroup : public CEngineInternalPrimitiveParticleGroup {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BC3DB0
++    virtual bool PrimTypeMatchesGroup(long);                                                                                 // slot 29 0x00BC3DF0
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLELINEGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLELINEGROUP_H
+ #ifdef FABLE_RETAIL_PASS22_PARTICLE_LINE_RENDER
+ #include "engine/CEngineInternalPrimitiveParticleGroup.h"
+ #include "engine/CEngineRenderEnums.h"
+ class CEngineInternalPrimitiveParticleLineGroup : public CEngineInternalPrimitiveParticleGroup {
++#ifdef FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
++public:
++    // Opt-in (row 0x00BC4CD0): both PDBs ??0CEngineInternalPrimitiveParticleLineGroup@@QAE@XZ; expanded in retail. A declaration only, no layout change.
++    CEngineInternalPrimitiveParticleLineGroup();
++#endif
+ public:
+ #ifndef FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+     virtual ~CEngineInternalPrimitiveParticleLineGroup();

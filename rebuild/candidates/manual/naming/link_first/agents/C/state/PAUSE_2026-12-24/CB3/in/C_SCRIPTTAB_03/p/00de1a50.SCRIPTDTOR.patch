@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_Alloc_00de1a50.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_Alloc_00de1a50.cpp
+@@ -50,7 +50,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CVictim();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_RansomVictimScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

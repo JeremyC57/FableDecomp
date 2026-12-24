@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesBriarTrophy_OnPredicateFail_00e9d7d0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesBriarTrophy_OnPredicateFail_00e9d7d0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTrophiesBriarTrophy();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_IntroductionToTrophiesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

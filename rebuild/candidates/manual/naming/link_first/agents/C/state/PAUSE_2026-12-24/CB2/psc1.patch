@@ -1,0 +1,1142 @@
+diff --git a/rebuild/include/engine/CPSCEmitterGeneric.h b/rebuild/include/engine/CPSCEmitterGeneric.h
+index 1f10b3a964..74df2d435d 100644
+--- a/rebuild/include/engine/CPSCEmitterGeneric.h
++++ b/rebuild/include/engine/CPSCEmitterGeneric.h
+@@ -7,37 +7,41 @@ namespace NParticleEngine {
+ // Layout: both PDBs prove all private fields and bit widths; native00B13530,
+ // ReadBinary00B149D0 and WriteBinary00B12EF0 use the same offsets, size0x50.
+ class CPSCEmitterGeneric:public CPSCBase {
+-public: virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
+-#ifdef FABLE_RETAIL_CPSCEMITTERGENERIC_COLLECT_PARAMS_PASS30
+-    // Both original symbol images and retail slot 10 agree on this override.
+-    virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,
+-                                         const unsigned long&);
+-#endif
++public:
++ // Every virtual function of the class, in slot order of the retail vftable 0x012A002C; spellings and access from Ego_r.pdb and FableWin.pdb.
++ // The destructor is compiler-made.
++ virtual bool GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long);         // slot 1 0x00B11BD0
++ virtual CPSCBase* DatabaseClone() const;                                                                                                              // slot 2 0x00B15B00
++ virtual CCharString GetClassTypeName() const;                                                                                                         // slot 3 0x00B15A90
++ virtual EPSCType GetComponentType() const;                                                                                                            // slot 4 0x00B15AB0
++ virtual EPSCSubType GetComponentSubType() const;                                                                                                      // slot 5 0x00B15AC0
++ virtual CCharString GetGUIName() const;                                                                                                               // slot 6 0x00B15AD0
++ virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);                                            // slot 9 0x00B11C70
++ virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,const unsigned long&);                                   // slot 10 0x00B158A0
++ virtual void InterpolateTo(const CPSCBase&,const float);                                                                                              // slot 14 0x00B122C0
++ virtual void ReadBinary(CDataInputStream&);                                                                                                           // slot 15 0x00B149D0
++ virtual void WriteBinary(CDataOutputStream&) const;                                                                                                   // slot 16 0x00B12EF0
++ virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);                                                                // slot 17 0x00B13530
++ virtual void DatabaseCopy(const CPSCBase&);                                                                                                           // slot 18 0x00B131E0
++ virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);                                                   // slot 20 0x00B0FBE0
++ virtual bool GetNumberOfParticles(float&,const float);                                                                                                // slot 22 0x00B0FBF0
++ virtual bool GetNumberOfDecals(float&,const float);                                                                                                   // slot 24 0x00B0FFC0
++ virtual void EnterTimelineEnd();                                                                                                                      // slot 25 0x00B15AF0
++ virtual float GetApproximateSplineLength();                                                                                                           // slot 31 0x00B109B0
+ #ifdef FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR
+  // Opt-in (hand3c, row 0x00B103F0): Ego_r.pdb 0x00AD1150 / FableWin.pdb 0x02F47CE0 ??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ.
+  // Declaration only, no layout change.
+  CPSCEmitterGeneric();
+ #endif
+ #ifdef FABLE_RETAIL_CPSCEMITTERGENERIC_ALLOC
+- // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the class factory and the members a TU needs to `new`
+- // the class (the ctor comes from FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR above). Ego_r.pdb + FableWin.pdb
+- // ?Alloc@CPSCEmitterGeneric@NParticleEngine@@SIPAVCPSCBase@2@XZ (0x00AF7ED0, public static __fastcall; RegisterPSCs 0x00AF8170 binds it)
+- // and the ten overrides of CPSCBase's pure virtuals (DatabaseClone 0x00B15B00 = vtable 0x012A002C slot 2, its only retail reference).
+- // Declarations only: the virtuals override CPSCBase slots, no new slot, no layout change.
++ // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the class factory (the ctor comes from
++ // FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR above). Ego_r.pdb + FableWin.pdb
++ // ?Alloc@CPSCEmitterGeneric@NParticleEngine@@SIPAVCPSCBase@2@XZ (0x00AF7ED0, public static __fastcall; RegisterPSCs 0x00AF8170 binds it).
++ // Declaration only.
+ #ifndef FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR
+ #error "FABLE_RETAIL_CPSCEMITTERGENERIC_ALLOC needs FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR (the constructor declaration)"
+ #endif
+  static CPSCBase* FABLE_FASTCALL Alloc();
+- virtual CPSCBase* DatabaseClone() const;
+- virtual CCharString GetClassTypeName() const;
+- virtual EPSCType GetComponentType() const;
+- virtual EPSCSubType GetComponentSubType() const;
+- virtual CCharString GetGUIName() const;
+- virtual void InterpolateTo(const CPSCBase&,const float);
+- virtual void ReadBinary(CDataInputStream&);
+- virtual void WriteBinary(CDataOutputStream&) const;
+- virtual void DatabaseCopy(const CPSCBase&);
+- virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
+ #endif
+ private:
+     CParticleUpdateParamDesc<unsigned long,unsigned long> EmitterPosParamDesc;       // +0x0c
+@@ -88,22 +92,9 @@ private:
+     void GenerateParticle(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, float creationTime);
+ #endif
+ #ifdef FABLE_RETAIL_CPSCEMITTERGENERIC_UPDATE
+- // Opt-in (MC2, row 0x00B11C70): FableWin.pdb / Ego_r.pdb
+- // ?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z (the CPSCBase slot)
+- // and the private ?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ (out of line, 0x00B10220).
+- // Declarations only: no layout change.
+-public:
+-    virtual void Update(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, bool& alive);
+-private:
++ // Opt-in (MC2, row 0x00B11C70): the private ?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ of both PDBs
++ // (out of line, 0x00B10220). Declaration only: no layout change.
+     bool CalcIsFinishedGeneratingParticles() const;                                    // 0x00B10220
+-#endif
+-#ifdef FABLE_RETAIL_CPSCEMITTERGENERIC_GETUPDATEPARAM
+- // Opt-in (MC3, row 0x00B11BD0): Ego_r.pdb / FableWin.pdb
+- // ?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z, the CPSCBase slot
+- // (vtable 0x012A002C slot 1). Declaration only: no layout change.
+-public:
+-    virtual bool GetUpdateParam(C3DVector& dest, unsigned long index, float interp, bool tangent,
+-                                const CParticleUpdateParameters<unsigned long, unsigned long>& params, unsigned long nested);
+ #endif
+  };
+ }
+diff --git a/rebuild/include/engine/CPSCUpdateNormal.h b/rebuild/include/engine/CPSCUpdateNormal.h
+index ee6f4c7c6e..259ab9c3af 100644
+--- a/rebuild/include/engine/CPSCUpdateNormal.h
++++ b/rebuild/include/engine/CPSCUpdateNormal.h
+@@ -10,30 +10,42 @@ namespace NParticleEngine {
+ class CParticleEmitter;
+ class CPSCUpdateNormal:public CPSCBase {
+ public:
+-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_COLLECT_PARAMS_PASS30
+- // Ego_r psc_update_normal.cpp and retail slot 10 (0x00B0F210).
+- virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,const unsigned long&);
+-#endif
+-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_UPDATE_ADD
+- virtual void UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,C3DVector,C3DVector,float);
+-#endif
+- virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);
+-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_GETCOUNTS
+- // B2 opt-in (B_PEMITTER_1, rows 0x00B0C830 / 0x00B0C8A0): Ego_r.pdb + FableWin.pdb ?GetParticleCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ /
+- // ?GetDecalCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ, overrides of the CPSCBase virtuals (same slots: no vtable or layout change).
+- virtual long GetParticleCount();                                     // 0x00B0C830
+- virtual long GetDecalCount();                                        // 0x00B0C8A0
+-#endif
+-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_DATABASE_SERIALISE
+- // Retail opt-in (Codex pass 24): Ego_r and FableWin give the override in vtable slot 17, 0x00B0D360.
+- virtual void DatabaseSerialise(CPersistContext&, const CEmitterDatabaseSerialiseInfo&);
++ // Every virtual function of the class, in slot order of the retail vftable 0x0129FC1C; spellings and access from Ego_r.pdb and FableWin.pdb.
++ virtual bool GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long);         // slot 1 0x00B0A6D0
++ virtual CPSCBase* DatabaseClone() const;                                                                                                              // slot 2 0x00B0F970
++ virtual CCharString GetClassTypeName() const;                                                                                                         // slot 3 0x00B0F880
++ virtual EPSCType GetComponentType() const;                                                                                                            // slot 4 0x00B0F8A0
++ virtual EPSCSubType GetComponentSubType() const;                                                                                                      // slot 5 0x00B0F8B0
++ virtual CCharString GetGUIName() const;                                                                                                               // slot 6 0x00B0F8C0
++ virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);                                            // slot 9 0x00B0DC20
++ virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,const unsigned long&);                                   // slot 10 0x00B0F210
++ virtual void UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,C3DVector,C3DVector,float);             // slot 12 0x00B0CAD0
++ virtual void PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&); // slot 13 0x00B0C910
++ virtual void InterpolateTo(const CPSCBase&,const float);                                                                                              // slot 14 0x00B0A920
++ virtual void ReadBinary(CDataInputStream&);                                                                                                           // slot 15 0x00B0B860
++ virtual void WriteBinary(CDataOutputStream&) const;                                                                                                   // slot 16 0x00B0B5C0
++ virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);                                                                // slot 17 0x00B0D360
++ virtual void DatabaseCopy(const CPSCBase&);                                                                                                           // slot 18 0x00B0B370
++ virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);                                                   // slot 20 0x00B0C7B0
++ virtual bool GetParticleLifeSecs(float&);                                                                                                             // slot 21 0x00B0F8E0
++ virtual long GetParticleCount();                                                                                                                      // slot 26 0x00B0C830
++ virtual long GetDecalCount();                                                                                                                         // slot 27 0x00B0C8A0
++ virtual bool Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&);            // slot 28 0x00B0A710
++#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_CTOR
++ CPSCUpdateNormal();                                                  // 0x00B0C9C0 (Ego_r.pdb + FableWin.pdb ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ)
+ #endif
+ #ifdef FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE
+  // NF158 opt-in (row 0x00B0F990 ??_GCPSCUpdateNormal): the destructor body (Ego_r.pdb ??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ,
+  // retail 0x00B0CA90: store the vtable, KillAllDecalEmitters, then the members) visible, so the scalar deleting destructor expands it.
++#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_FORCEINLINE
++ // Opt-in (row 0x00B0C9C0): a unit that only constructs the class compiles the deleting destructor before this body is known; retail's expands it.
++ FABLE_FORCEINLINE
++#endif
+  virtual ~CPSCUpdateNormal() { KillAllDecalEmitters(); }
+ protected:
+  void KillAllDecalEmitters();   // 0x00B0C730 (Ego_r + FableWin ?KillAllDecalEmitters@CPSCUpdateNormal@NParticleEngine@@IAEXXZ)
++#else
++ virtual ~CPSCUpdateNormal();                                         // 0x00B0CA90, both PDBs (slot 0 is 0x00B0F990)
+ #endif
+ protected:
+  float GetCurrentFadeValue()const;
+@@ -92,8 +104,8 @@ FABLE_STATIC_ASSERT_AT(63, sizeof(NParticleEngine::CPSCUpdateNormal)==0xa0);
+ // the object's .drectve; retail's objects never had it, r450a) keeps its name and offset here as 4 opaque bytes (TLC STLport list); every
+ // other member is the typed view's, copied in its order. For TUs that only name or allocate the class (no member construction, destruction
+ // or list access). The typed view's declaration-only opt-ins are not carried; the inline-destructor opt-in destroys the list.
+-#if defined(FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE) || defined(FABLE_RETAIL_CPSCUPDATENORMAL_UPDATE_ADD) || defined(FABLE_RETAIL_CPSCUPDATENORMAL_DATABASE_SERIALISE)
+-#error "FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS cannot be combined with the typed view's _DTOR_INLINE / _UPDATE_ADD / _DATABASE_SERIALISE opt-ins"
++#if defined(FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE)
++#error "FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS cannot be combined with the typed view's _DTOR_INLINE opt-in"
+ #endif
+ #ifndef FABLE_ENGINE_CPSCUPDATENORMAL_H
+ #define FABLE_ENGINE_CPSCUPDATENORMAL_H
+@@ -104,24 +116,34 @@ namespace NParticleEngine {
+ class CParticleEmitter;
+ class CPSCUpdateNormal:public CPSCBase {
+ public:
+- virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);
++ // Every virtual function of the class, in slot order of the retail vftable 0x0129FC1C; spellings and access from Ego_r.pdb and FableWin.pdb.
++ virtual bool GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long);         // slot 1 0x00B0A6D0
++ virtual CPSCBase* DatabaseClone() const;                                                                                                              // slot 2 0x00B0F970
++ virtual CCharString GetClassTypeName() const;                                                                                                         // slot 3 0x00B0F880
++ virtual EPSCType GetComponentType() const;                                                                                                            // slot 4 0x00B0F8A0
++ virtual EPSCSubType GetComponentSubType() const;                                                                                                      // slot 5 0x00B0F8B0
++ virtual CCharString GetGUIName() const;                                                                                                               // slot 6 0x00B0F8C0
++ virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);                                            // slot 9 0x00B0DC20
++ virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,const unsigned long&);                                   // slot 10 0x00B0F210
++ virtual void UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,C3DVector,C3DVector,float);             // slot 12 0x00B0CAD0
++ virtual void PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&); // slot 13 0x00B0C910
++ virtual void InterpolateTo(const CPSCBase&,const float);                                                                                              // slot 14 0x00B0A920
++ virtual void ReadBinary(CDataInputStream&);                                                                                                           // slot 15 0x00B0B860
++ virtual void WriteBinary(CDataOutputStream&) const;                                                                                                   // slot 16 0x00B0B5C0
++ virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);                                                                // slot 17 0x00B0D360
++ virtual void DatabaseCopy(const CPSCBase&);                                                                                                           // slot 18 0x00B0B370
++ virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);                                                   // slot 20 0x00B0C7B0
++ virtual bool GetParticleLifeSecs(float&);                                                                                                             // slot 21 0x00B0F8E0
++ virtual long GetParticleCount();                                                                                                                      // slot 26 0x00B0C830
++ virtual long GetDecalCount();                                                                                                                         // slot 27 0x00B0C8A0
++ virtual bool Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&);            // slot 28 0x00B0A710
++ virtual ~CPSCUpdateNormal();                                         // 0x00B0CA90, both PDBs (slot 0 is 0x00B0F990)
+ #ifdef FABLE_RETAIL_CPSCUPDATENORMAL_ALLOC
+- // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the class factory and the members a TU needs to `new`
+- // the class. Ego_r.pdb + FableWin.pdb: ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ (0x00B0C9C0, out of line),
++ // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the constructor and the class factory. Ego_r.pdb + FableWin.pdb: ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ (0x00B0C9C0, out of line),
+  // ?Alloc@CPSCUpdateNormal@NParticleEngine@@SIPAVCPSCBase@2@XZ (0x00AF7E60, public static __fastcall; RegisterPSCs 0x00AF8170 binds it)
+- // and the ten overrides of CPSCBase's pure virtuals. Declarations only: the virtuals override CPSCBase slots, no new slot, no layout change.
++ // Declarations only.
+  CPSCUpdateNormal();
+  static CPSCBase* FABLE_FASTCALL Alloc();
+- virtual CPSCBase* DatabaseClone() const;
+- virtual CCharString GetClassTypeName() const;
+- virtual EPSCType GetComponentType() const;
+- virtual EPSCSubType GetComponentSubType() const;
+- virtual CCharString GetGUIName() const;
+- virtual void InterpolateTo(const CPSCBase&,const float);
+- virtual void ReadBinary(CDataInputStream&);
+- virtual void WriteBinary(CDataOutputStream&) const;
+- virtual void DatabaseCopy(const CPSCBase&);
+- virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
+ #endif
+ protected:
+  float GetCurrentFadeValue()const;
+diff --git a/rebuild/include/engine/NParticleEngine_CPSCOrbit.h b/rebuild/include/engine/NParticleEngine_CPSCOrbit.h
+index e46893c0b7..04fc093e35 100644
+--- a/rebuild/include/engine/NParticleEngine_CPSCOrbit.h
++++ b/rebuild/include/engine/NParticleEngine_CPSCOrbit.h
+@@ -14,7 +14,7 @@ public:
+  };
+  class COrbitState {
+  public:
+-  COrbitState();
++  COrbitState() { }                              // inline: FableWin 0x02F4F660, no body of its own in retail
+   void Initialise(const COrbitSettings&,unsigned long*);
+   void Update(const COrbitSettings&,CMatrix3x4&,float);
+   C3DVector GetSplinePosition(float)const;
+@@ -22,7 +22,7 @@ public:
+   C3DVector FromPosition,ToPosition,NextPosition,FromTangent,ToTangent;
+  };
+  CPSCOrbit();
+- virtual ~CPSCOrbit();
++ // The destructor is compiler-made: retail 0x00B17930 calls ~CBaseClassNonCopyable directly.
+  static CPSCBase* FABLE_FASTCALL Alloc();
+  static CCharString FABLE_FASTCALL StaticGetClassTypeName();
+  static EPSCType FABLE_FASTCALL StaticGetComponentType();
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_AddToBoundingSphere_00af2a30.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_AddToBoundingSphere_00af2a30.cpp
+index b904194ebb..3f012becb3 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_AddToBoundingSphere_00af2a30.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_AddToBoundingSphere_00af2a30.cpp
+@@ -1,3 +1,13 @@
+-// Constant-return member: returns false. __fastcall this=ecx.
+-struct CPSCBase { bool AddToBoundingSphere(int sphere, int a1, int a2, int parameters); };
+-bool CPSCBase::AddToBoundingSphere(int sphere, int a1, int a2, int parameters) { return false; }
+\ No newline at end of file
++// NParticleEngine::CPSCBase::AddToBoundingSphere(C3DBoundingSphere&, const float, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&)
++//   -- a component without an extent of its own adds nothing: false
++// Leaf: ?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2A30, `xor al,al ; ret 10h`. Slot 19 of CPSCBase's vftable 0x0129F3F4 and of the six component tables that
++//   do not override it; the spelling is in Ego_r.pdb (0x00AB5D10) and FableWin.pdb (0x02F10290).
++#include "engine/CPSCBase.h"
++
++namespace NParticleEngine {
++bool CPSCBase::AddToBoundingSphere(C3DBoundingSphere&, const float, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&)
++{
++    return false;
++}
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620.cpp
+index a978c46802..4d09165aa8 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620.cpp
+@@ -7,23 +7,12 @@
+ // byte at +8. Shape: both bit clears fold into `and byte ptr [esi+8],0FCh` ahead of the vtable store,
+ // the pointer initialiser is an immediate zero store after it (same constructor shape as
+ // CDefClassBase::CDefClassBase 0x0042D9E0).
+-namespace NParticleEngine { class CParticleSystem; }
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-};
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR                          // retail 0x00AF2AF0 calls ~CBaseClassNonCopyable directly
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#include "engine/CPSCBase.h"
+ 
+ namespace NParticleEngine {
+-class CPSCBase : public CBaseClassNonCopyable {             // vtable 0x0129F3F4
+-public:
+-    CParticleSystem* ParticleSystem;        // +0x04
+-    bool             UpdateStarted : 1;     // +0x08 bit 0
+-    bool             Initialised : 1;       // +0x08 bit 1
+-    CPSCBase();
+-};
+-
+ CPSCBase::CPSCBase()
+     : ParticleSystem(0)
+ {
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_ClearAllPrimitives_00af2ac0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_ClearAllPrimitives_00af2ac0.cpp
+index 95b282749a..22c35b8f5f 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_ClearAllPrimitives_00af2ac0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_ClearAllPrimitives_00af2ac0.cpp
+@@ -1,3 +1,9 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPSCBase { void ClearAllPrimitives(int engine, int handle); };
+-void CPSCBase::ClearAllPrimitives(int engine, int handle) {}
+\ No newline at end of file
++// NParticleEngine::CPSCBase::ClearAllPrimitives(CIEngine*, CEnginePrimitiveHandle&) -- a component without primitives has none to clear
++// Leaf: ?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2AC0, `ret 8`. Slot 29 of CPSCBase's vftable 0x0129F3F4 and of the seven component tables that do not
++//   override it; the spelling is in one PDB name set, FableWin.pdb (0x02F10390).
++#include "engine/CPSCBase.h"
++
++namespace NParticleEngine {
++void CPSCBase::ClearAllPrimitives(CIEngine*, CEnginePrimitiveHandle&) { }
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_scalardeletingdestructor_00af2af0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_scalardeletingdestructor_00af2af0.cpp
+index 859c05b88e..8e5a43ee96 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_scalardeletingdestructor_00af2af0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_scalardeletingdestructor_00af2af0.cpp
+@@ -1,8 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CPSCBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CPSCBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCBase::`scalar deleting destructor'(unsigned int) -- destroys the component, then deletes it when bit 0 of the flags is set
++// Leaf: ??_GCPSCBase@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF2AF0.
++// Identity: 0x00AF2AF0 is slot 0 of the vftable 0x0129F3F4, which RTTI gives to NParticleEngine::CPSCBase, and stands in no other table;
++//   the spelling is in one PDB name set, FableWin.pdb; the class is in Ego_r.pdb too.
++// Option S thin row: the landed unit 0x00AF2620 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620.cpp"
+diff --git a/rebuild/src/compiled/00/af/global_GFPackFloat_00af8d50.cpp b/rebuild/src/compiled/00/af/global_GFPackFloat_00af8d50.cpp
+index d6e1c79f1a..b43cd6f299 100644
+--- a/rebuild/src/compiled/00/af/global_GFPackFloat_00af8d50.cpp
++++ b/rebuild/src/compiled/00/af/global_GFPackFloat_00af8d50.cpp
+@@ -12,14 +12,11 @@
+ //   fistp dword ptr [esp+0Ch]` -- a float spilled and reloaded straight into a bare fistp, the TLC GFFloatToLong inline
+ //   asm (C++ conversions call _ftol2 / set the rounding mode).
+ // Label: catalog "Audio_CalculateFilterParameter" is a guess.
+-// the engine's inline-assembly float-to-long helper (round to nearest, the FPU default); expanded in place as a __forceinline
+-#include "engine/GFFloatToLongNear.h"
++// Home (kit C_PSC_1): an inline function of the shared engine/GFPackFloat.h (PDB function table: psc_render_sprite.obj). Nothing in Fable.exe calls this address;
++//   0x00B103F0 and 0x00B13530 (psc_emitter_generic.obj) have the body expanded. Every unit that uses it may hold the copy, so it is pick-any.
++#include "engine/GFPackFloat.h"
+ 
+-unsigned long __fastcall GFPackFloat(float value, unsigned long numBits, float minValue, float maxValue, unsigned long numDecimalPlaces)
+-{
+-    float scale = 1.0f;
+-    for (unsigned long i = numDecimalPlaces; i != 0; --i)
+-        scale *= 10.0f;
+-    float rounded = (float)GFFloatToLongNear(value * scale) / scale;
+-    return (unsigned long)GFFloatToLongNear((rounded - minValue) / (maxValue - minValue) * ((float)(long)(1 << numBits) - 1.0f));
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the inline function out of line. File-local; never called.
++unsigned long (__fastcall* EmitGFPackFloat())(float, unsigned long, float, float, unsigned long) { return &GFPackFloat; }
++}
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCEmitterGeneric_GetComponentCost_00b0fbe0.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCEmitterGeneric_GetComponentCost_00b0fbe0.cpp
+index a2414b847a..1b72b0cb22 100644
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCEmitterGeneric_GetComponentCost_00b0fbe0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCEmitterGeneric_GetComponentCost_00b0fbe0.cpp
+@@ -1,3 +1,9 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPSCEmitterGeneric { void GetComponentCost(int cost, int a1, int a2, int a3); };
+-void CPSCEmitterGeneric::GetComponentCost(int cost, int a1, int a2, int a3) {}
+\ No newline at end of file
++// NParticleEngine::CPSCEmitterGeneric::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) -- an emitter costs nothing
++// Leaf: ?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B0FBE0, `ret 10h`. Slot 20 of CPSCEmitterGeneric's vftable 0x012A002C and of no other table; the spelling
++//   is in Ego_r.pdb and FableWin.pdb.
++#include "engine/CPSCEmitterGeneric.h"
++
++namespace NParticleEngine {
++void CPSCEmitterGeneric::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) { }
++}
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp
+index 2b491c5923..8757a733c9 100644
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp
+@@ -19,7 +19,7 @@
+ //   store either); members in reverse: the two engine/CCountedPointer.h destructors (Data then Info zeroed, one shared zero
+ //   register), then the STLport 4.6 ~vector (_Destroy of trivially destroyed C3DVectors) + ~_Vector_base null-tested free
+ //   (chunk 662 text). The implicit ??1 is emitted the way retail's TU emits it: the PDB default constructor
+-//   ??0CPSCSplineBase@NParticleEngine@@QAE@XZ is defined here (its body is not modelled; only the destructor is graded).
++//   ??0CPSCSplineBase@NParticleEngine@@QAE@XZ is defined here, with the body of its own row 0x00B21530 (only the destructor is graded).
+ extern "C" void __cdecl free(void* block);                      // 0x00BFEA14
+ 
+ #include "engine/CArray.h"
+@@ -37,10 +37,26 @@ public:
+     CArray<C3DVector> ControlPoints;                    // +0x00
+     float             Tension;                          // +0x0c
+     bool              EndPointsConnected;               // +0x10
++    CCardinalSpline(const C3DVector& p0, const C3DVector& p1, float tension, bool endPointsConnected);   // 0x00A56AA0
+ };
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DBoundingSphere;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CIEngine;
++class CPersistContext;
++class CSymbolMap;
++
+ namespace NParticleEngine {
+ class CParticleSystem;
++class CEmitterDatabaseSerialiseInfo;
++class CParticleSystemCost;
++enum EPSCSubType;
++enum EPSCType;
+ template <class T1, class T2> class CParticleUpdateParameters;
+ template <class T1, class T2> class CParticleUpdateParamCallback : public CBaseClassNonCopyable {   // RTTI base of CPSCBase, no data
+ public:
+@@ -52,19 +68,60 @@ public:
+     CParticleSystem* ParticleSystem;                    // +0x04
+     bool             UpdateStarted : 1;                 // +0x08
+     bool             Initialised : 1;                   // +0x08
++    CPSCBase();                                         // 0x00AF2620, out of line
++    virtual CPSCBase* DatabaseClone() const = 0;
++    virtual CCharString GetClassTypeName() const = 0;
++    virtual EPSCType GetComponentType() const = 0;
++    virtual EPSCSubType GetComponentSubType() const = 0;
++    virtual CCharString GetGUIName() const = 0;
++    virtual void OnCreate();
++    virtual void StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&);
++    virtual void Update(CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, bool&);
++    virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long, unsigned long>&, const unsigned long&);
++    virtual void TransferUpdateParametersToDialog(const CSymbolMap&);
++    virtual void UpdateAddParticle(CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, C3DVector, C3DVector, float);
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void InterpolateTo(const CPSCBase&, const float) = 0;
++    virtual void ReadBinary(CDataInputStream&) = 0;
++    virtual void WriteBinary(CDataOutputStream&) const = 0;
++    virtual void DatabaseSerialise(CPersistContext&, const CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const CPSCBase&) = 0;
++    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&);
++    virtual void GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) = 0;
++    virtual bool GetParticleLifeSecs(float&);
++    virtual bool GetNumberOfParticles(float&, const float);
++    virtual bool GetDecalLifeSecs(float&);
++    virtual bool GetNumberOfDecals(float&, const float);
++    virtual void EnterTimelineEnd();
++    virtual long GetParticleCount();
++    virtual long GetDecalCount();
++    virtual bool Initialise(CIEngine*, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void ClearAllPrimitives(CIEngine*, CEnginePrimitiveHandle&);
++    virtual bool GetUserPoint(C3DVector&) const;
++    virtual float GetApproximateSplineLength();
+ };
+ class CPSCSplineBase : public CPSCBase {                // vtable 0x012A0B14
+ public:
+     class CSplineRandomOffsetData;
+     class CSplinePosParamData;
+     CPSCSplineBase();
++    virtual void StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&);
++    virtual void InterpolateTo(const CPSCBase&, const float);
++    virtual void ReadBinary(CDataInputStream&);
++    virtual void WriteBinary(CDataOutputStream&) const;
++    virtual void DatabaseSerialise(CPersistContext&, const CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const CPSCBase&);
++    virtual void GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float);
++    virtual bool Initialise(CIEngine*, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);
++    virtual float GetApproximateSplineLength();
+     float                                     SplineAnimSpeed;          // +0x0c
+     CCardinalSpline                           Spline;                   // +0x10
+     CCountedPointer<CSplineRandomOffsetData>  SplineRandomOffsetData;   // +0x24
+     CCountedPointer<CSplinePosParamData>      SplinePosParamData;       // +0x2c
+ };
+ 
+-CPSCSplineBase::CPSCSplineBase()
++CPSCSplineBase::CPSCSplineBase()                        // 0x00B21530, the text of that row
++    : Spline(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(0.0f, 0.0f, 0.0f), 0.5f, false)
+ {
+ }
+ } // namespace NParticleEngine
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0c9c0.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0c9c0.cpp
+index c84ac37751..4f5d6b4d9b 100644
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0c9c0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0c9c0.cpp
+@@ -1,5 +1,5 @@
+ // NParticleEngine::CPSCUpdateNormal::CPSCUpdateNormal() -- the particle "normal update" component: CPSCBase base, packed update flags (fade-out at 1000, particle life / system alpha fade / all attractors on), decal emitter name, the default lifetimes, unit scales, a Z rotation axis and the empty decal-emitter list
+-// Leaf: ??0CPSCUpdateNormal
++// Leaf: ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B0C9C0, 195 bytes. The catalog label "CHeroStatsDef" is propagated: the body stores
+@@ -13,94 +13,20 @@
+ // Shape: every member is an initialiser; VC folds the whole +0x0c word into one immediate, the +0x10 bits into one
+ //   read-modify-write, shares one zero register and one 1.0f register, and builds the list sentinel last
+ //   (`head = 0 ; node = malloc(16) ; node->next = node->prev = node ; head = node`).
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-
+-struct CBaseClassNonCopyable {
+-    protected:
+-    virtual ~CBaseClassNonCopyable();
+-    public:
+-    CBaseClassNonCopyable();                       // 0x0099A2F0
+-};
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                                 // 0x0099E4B0
+-};
+-
+-#include "engine/C3DVector.h"
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCUPDATENORMAL_CTOR
++#define FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_FORCEINLINE
++#define FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE                      // slot 0 is 0x00B0F990, which expands the destructor
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE                         // as 0x00B0F990: _List_base::clear is 0x00B0F630
++#define FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26                  // ~list with its clear and free expanded, as in 0x00B0F990
++#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
++#include "fable_compiler.h"
++#include "engine/CPSCUpdateNormal.h"
+ 
+ namespace NParticleEngine {
+-class CParticleSystem;
+-
+-class CPSCBase : public CBaseClassNonCopyable { public:          // vtable 0x0129F3F4
+-    CParticleSystem* ParticleSystem;               // +0x04
+-    bool             UpdateStarted : 1;            // +0x08 bit 0
+-    bool             Initialised : 1;              // +0x08 bit 1
+-    CPSCBase();                                    // 0x00AF2620
+-};
+-
+-struct SEmitterListNode { SEmitterListNode* m_pNext; SEmitterListNode* m_pPrev; unsigned char _value[8]; };  // 16 bytes
+-struct CEmitterList {                              // list<CIntelligentPointer<CParticleEmitter>> (retail: sentinel only)
+-    SEmitterListNode* m_pHead;
+-    CEmitterList()
+-    {
+-        m_pHead = 0;
+-        SEmitterListNode* node = (SEmitterListNode*)malloc(0x10);
+-        node->m_pNext = node;
+-        node->m_pPrev = node;
+-        m_pHead = node;
+-    }
+-};
+-
+-class CPSCUpdateNormal : public CPSCBase { public:               // vtable 0x0129FC1C
+-    unsigned long FadeInEndInteger : 10;           // +0x0c
+-    unsigned long FadeOutBeginInteger : 10;
+-    unsigned long UseParticleLifeSecs : 1;
+-    unsigned long UseRandomRotationAxis : 1;
+-    unsigned long UseRandomInitialRotation : 1;
+-    unsigned long UseAccelerationParam : 1;
+-    unsigned long StayWithEmitter : 1;
+-    unsigned long UseSystemLifeSecs : 1;
+-    unsigned long SystemAlphaFadeEnable : 1;
+-    unsigned long EmissionFadeEnable : 1;
+-    unsigned long ParticleCollideWithGround : 1;
+-    unsigned long ParticleDieOnCollision : 1;
+-    unsigned long UseAllAttractors : 1;
+-    unsigned long RandomisePosEnable : 1;
+-    bool RandomisePosDistVaryEnable : 1;           // +0x10
+-    bool SetOrientationFromDirection : 1;
+-    bool SetOrientationFromGame : 1;
+-    bool ParticleCreateDecal : 1;
+-    bool ParticleCreateDecalEmitter : 1;
+-    bool ParticleCollideWithAnything : 1;
+-    CCharString DecalEmitterName;                  // +0x14
+-    float SystemLifeSecs;                          // +0x18
+-    float ParticleLifeSecs;                        // +0x1c
+-    float WindFactor;                              // +0x20
+-    float GravityFactor;                           // +0x24
+-    float AirResistance;                           // +0x28
+-    float ParticleAccelerationScale;               // +0x2c
+-    float InitialRotationX;                        // +0x30
+-    float InitialRotationY;                        // +0x34
+-    float InitialRotationZ;                        // +0x38
+-    float RotationMinAngleSpeed;                   // +0x3c
+-    float RotationMaxAngleSpeed;                   // +0x40
+-    float ParticleBounce;                          // +0x44
+-    float SystemAlphaFadeMinimum;                  // +0x48
+-    float RandomisePosDistVaryScale;               // +0x4c
+-    float EmissionFadeMinimum;                     // +0x50
+-    C3DVector ParticleSystemOffset;                // +0x54
+-    C3DVector ParticleAcceleration;                // +0x60
+-    C3DVector RotationAxis;                        // +0x6c
+-    C3DVector RandomisePosSpeed;                   // +0x78
+-    C3DVector RandomisePosScale;                   // +0x84
+-    unsigned long AccelerationParam;               // +0x90
+-    unsigned long OrientFromGameParam;             // +0x94
+-    long LifeTimer;                                // +0x98
+-    CEmitterList DecalEmitterList;                 // +0x9c
+-    CPSCUpdateNormal();
+-};
+-
+ CPSCUpdateNormal::CPSCUpdateNormal()
+     : FadeInEndInteger(0)
+     , FadeOutBeginInteger(1000)
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseCopy_00b18060.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseCopy_00b18060.cpp
+index 972b5ede10..112c797898 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseCopy_00b18060.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseCopy_00b18060.cpp
+@@ -1,5 +1,5 @@
+-// NParticleEngine::CPSCAttractor::DatabaseCopy(const CPSCAttractor&) -- copy an attractor component's database settings: the two flag bits, the position parameter and its name, radius, force, fall-off and the user point list
+-// Leaf: DatabaseCopy
++// NParticleEngine::CPSCAttractor::DatabaseCopy(const CPSCBase&) -- copy an attractor component's database settings: the two flag bits, the position parameter and its name, radius, force, fall-off and the user point list
++// Leaf: ?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B18060, 170 bytes (+ int3 padding; `ret 4`).
+ // Callees: vector<C3DVector>::reserve(size_type) 0x00920FF0 (manifest "vector_reserve") and resize(size_type, const C3DVector&)
+@@ -8,43 +8,20 @@
+ //   AttractorUseParamPosition bits 0/1 of +0x0c, AttractorInfluenceFallOff +0x10, AttractorPositionParam +0x14,
+ //   AttractorPositionParamName +0x18, AttractorInfluenceRadius +0x1c, AttractorInfluenceForce +0x20,
+ //   AttractorUserPointsArray +0x24.
+-// Shape: the source is read through a `const CPSCAttractor* src = &other` local (with the reference itself VC7.1 re-reads
++// Shape: the source is read through a `const CPSCAttractor* src` local (with the reference itself VC7.1 re-reads
+ //   the destination flag byte instead of merging through bl); each flag is a bitfield assignment (`xor ; and mask ; xor`
+ //   read-modify-write); the scalars copy in retail order; the
+ //   point list is sized with reserve + resize to the source count, then copied element by element (implicit C3DVector
+ //   assignment) with both arrays re-read each pass.
+-#include "engine/C3DVector.h"
+-namespace std {
+-template <class T> class allocator { };
+-template <class T, class A = allocator<T> > class vector {      // STLport vector (12 bytes)
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    T& operator[](unsigned int n) const { return _M_start[n]; }
+-    void reserve(unsigned int count);                           // 0x00920FF0 ?reserve@?$vector@VC3DVector@@...@std@@QAEXI@Z
+-    void resize(unsigned int newSize, const T& value = T());    // 0x0075C040 ?resize@?$vector@VC3DVector@@...@std@@QAEXIABVC3DVector@@@Z
+-};
+-}
+-class CPSCAttractor {
+-public:
+-    void*         __vftable;                       // +0x00
+-    unsigned char _pad04[8];
+-    bool          AttractorEnabled : 1;            // +0x0c bit 0
+-    bool          AttractorUseParamPosition : 1;   // +0x0c bit 1
+-    long          AttractorInfluenceFallOff;       // +0x10
+-    unsigned long AttractorPositionParam;          // +0x14
+-    unsigned long AttractorPositionParamName;      // +0x18
+-    float         AttractorInfluenceRadius;        // +0x1c
+-    float         AttractorInfluenceForce;         // +0x20
+-    std::vector<C3DVector>     AttractorUserPointsArray;        // +0x24
+-    void DatabaseCopy(const CPSCAttractor& other);
+-};
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CPSCATTRACTOR_INTERPOLATE_PASS30          // the class of engine/CPSCAttractor.h
++#include "engine/CPSCAttractor.h"
+ 
+-void CPSCAttractor::DatabaseCopy(const CPSCAttractor& other)
++namespace NParticleEngine {
++void CPSCAttractor::DatabaseCopy(const CPSCBase& copy_from)
+ {
+-    const CPSCAttractor* src = &other;
++    const CPSCAttractor* src = static_cast<const CPSCAttractor*>(&copy_from);
+     AttractorEnabled = src->AttractorEnabled;
+     AttractorPositionParam = src->AttractorPositionParam;
+     AttractorUseParamPosition = src->AttractorUseParamPosition;
+@@ -57,4 +34,5 @@ void CPSCAttractor::DatabaseCopy(const CPSCAttractor& other)
+     AttractorUserPointsArray.resize(count);
+     for (unsigned int i = 0; i < count; ++i)
+         AttractorUserPointsArray[i] = src->AttractorUserPointsArray[i];
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetComponentCost_00b17990.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetComponentCost_00b17990.cpp
+index bc5b5c2635..76db2fef27 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetComponentCost_00b17990.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetComponentCost_00b17990.cpp
+@@ -1,3 +1,10 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPSCAttractor { void GetComponentCost(int cost, int a1, int a2, int a3); };
+-void CPSCAttractor::GetComponentCost(int cost, int a1, int a2, int a3) {}
+\ No newline at end of file
++// NParticleEngine::CPSCAttractor::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) -- an attractor costs nothing
++// Leaf: ?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B17990, `ret 10h`. Slot 20 of CPSCAttractor's vftable 0x012A04AC and of no other table; the spelling is in
++//   Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CPSCATTRACTOR_INTERPOLATE_PASS30          // the class of engine/CPSCAttractor.h
++#include "engine/CPSCAttractor.h"
++
++namespace NParticleEngine {
++void CPSCAttractor::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) { }
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_CPSCEmitterGeneric_00b103f0.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_CPSCEmitterGeneric_00b103f0.cpp
+index daa0cfa223..cec0070686 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_CPSCEmitterGeneric_00b103f0.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_CPSCEmitterGeneric_00b103f0.cpp
+@@ -20,8 +20,11 @@
+ //   15.0f 0x0124E640, 0.05f 0x0125A15C, 127.0f 0x0125A160, 1/30 0x012856DC, 2047.0f 0x01288BE4, 1023.0f 0x0129EF90, 4095.0f 0x0129F668,
+ //   16383.0f 0x0129F66C, 1/99.9 0x0129F670 (read from the binary).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR                            // no destructor of its own between here and ~CBaseClassNonCopyable
+ #define FABLE_RETAIL_CPSCBASE_CTOR
+ #define FABLE_RETAIL_CPARTICLEUPDATEPARAMDESC_CTOR
++#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30                      // the descriptor has no destructor of its own: retail 0x00B15B2E calls ~CBaseClass
+ #define FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR
+ #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
+ #include "engine/CPSCEmitterGeneric.h"
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_scalardeletingdestructor_00b15b20.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_scalardeletingdestructor_00b15b20.cpp
+index 4f8f173a11..e0b60870f4 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_scalardeletingdestructor_00b15b20.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_scalardeletingdestructor_00b15b20.cpp
+@@ -1,13 +1,8 @@
+-#pragma optimize("t", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-extern void __fastcall DestructFirstMember_0075f2b0(void* member);
+-extern void __fastcall CPSCEmitterGeneric_Destruct(void* emitter);
+-void* __fastcall CPSCEmitterGeneric_CompositeScalarDeletingDestructor(void* emitter, int, unsigned int flags)
+-{
+-    DestructFirstMember_0075f2b0(static_cast<unsigned char*>(emitter) + 24);
+-    ((CBaseClass*)(static_cast<unsigned char*>(emitter) + 12))->CBaseClass::~CBaseClass();
+-    CPSCEmitterGeneric_Destruct(emitter);
+-    if (flags & 1)
+-        operator delete(emitter);
+-    return emitter;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCEmitterGeneric::`scalar deleting destructor'(unsigned int) -- destroys the component, then deletes it when bit 0 of the flags is set
++// Leaf: ??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B15B20.
++// Identity: 0x00B15B20 is slot 0 of the vftable 0x012A002C, which RTTI gives to NParticleEngine::CPSCEmitterGeneric, and stands in no other table;
++//   the spelling is in one PDB name set, Ego_d (carved names); the class is in Ego_r.pdb and FableWin.pdb too.
++// Option S thin row: the landed unit 0x00B103F0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_CPSCEmitterGeneric_00b103f0.cpp"
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_CPSCOrbit_00b16eb0.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_CPSCOrbit_00b16eb0.cpp
+index e9885866ca..58bf088f6f 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_CPSCOrbit_00b16eb0.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_CPSCOrbit_00b16eb0.cpp
+@@ -1,35 +1,15 @@
+-// Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test hand-transcribed with renamed types)
+ // NParticleEngine::CPSCOrbit::CPSCOrbit() -- construct the particle-system component base, the three default orbit settings
+ //   (first one enabled), and zero the life timer
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B16EB0. Callee: NParticleEngine::CPSCBase::CPSCBase() 0x00AF2620 (manifest); vtable
++// Leaf: ??0CPSCOrbit@NParticleEngine@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B16EB0. Callee: NParticleEngine::CPSCBase::CPSCBase() 0x00AF2620; vftable
+ //   0x012A0374 = NParticleEngine::CPSCOrbit.
+-// Layout: PDB (Ego_r) names/types, retail offsets equal the PDB: CPSCBase (vptr, ParticleSystem +0x04, flag bits +0x08),
+-//   CentreParam +0x0c, Orbits (3 x COrbitSettings, 0x30 each) +0x10, OrbitStates (3 x 0x44, opaque here) +0xa0,
+-//   LifeTimer +0x16c, LifeTimeSecs +0x170. Local model: no engine/ header exists for these classes.
++// Layout: engine/NParticleEngine_CPSCOrbit.h (both PDBs; retail offsets equal the PDB): CentreParam +0x0c, Orbits (3 x 0x30) +0x10,
++//   OrbitStates (3 x 0x44, not initialised) +0xa0, LifeTimer +0x16c, LifeTimeSecs +0x170.
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR                          // no destructor of its own between here and ~CBaseClassNonCopyable
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#include "engine/NParticleEngine_CPSCOrbit.h"
++
+ namespace NParticleEngine {
+-class CParticleSystem;
+-class CPSCBase { public:
+-    virtual ~CPSCBase();
+-    CParticleSystem* ParticleSystem;                    // +0x04
+-    bool UpdateStarted : 1;                             // +0x08
+-    bool Initialised : 1;
+-    CPSCBase();                                         // 0x00AF2620
+-};
+-struct COrbitSettings {
+-    long Type; bool Enabled; float Radius; float Expand; bool CycleFlag; float CycleTime; float SqueezeScale; float SqueezeAngle;
+-    float RotateSpeed; float RotateStart; float RotateSpeedRandom; float RotateStartRandom;
+-    COrbitSettings();
+-};
+-inline COrbitSettings::COrbitSettings() : Type(0), Enabled(false), Radius(1.0f), Expand(0), CycleFlag(false), CycleTime(5.0f),
+-    SqueezeScale(1.0f), SqueezeAngle(0), RotateSpeed(.25f), RotateStart(0), RotateSpeedRandom(0), RotateStartRandom(0) {}
+-struct COrbitState { unsigned char _opaque[0x44]; };
+-class CPSCOrbit : public CPSCBase { public:
+-    unsigned long CentreParam;                          // +0x0c
+-    COrbitSettings Orbits[3];                           // +0x10
+-    COrbitState OrbitStates[3];                         // +0xa0
+-    long LifeTimer;                                     // +0x16c
+-    float LifeTimeSecs;                                 // +0x170
+-    CPSCOrbit();
+-};
+ CPSCOrbit::CPSCOrbit() { Orbits[0].Enabled = true; LifeTimer = 0; }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetComponentCost_00b16210.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetComponentCost_00b16210.cpp
+index 4381875101..08879963ff 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetComponentCost_00b16210.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetComponentCost_00b16210.cpp
+@@ -1,3 +1,9 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPSCOrbit { void GetComponentCost(int cost, int a1, int a2, int a3); };
+-void CPSCOrbit::GetComponentCost(int cost, int a1, int a2, int a3) {}
+\ No newline at end of file
++// NParticleEngine::CPSCOrbit::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) -- an orbit costs nothing
++// Leaf: ?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B16210, `ret 10h`. Slot 20 of CPSCOrbit's vftable 0x012A0374 and of no other table; the spelling is in
++//   Ego_r.pdb and FableWin.pdb.
++#include "engine/NParticleEngine_CPSCOrbit.h"
++
++namespace NParticleEngine {
++void CPSCOrbit::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) { }
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910.cpp
+index c664bd8f90..aac10adcae 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910.cpp
+@@ -1,27 +1,12 @@
+ // NParticleEngine::CPSCOrbit::GetGUIName() -- the component's editor name: "Orbit"
+-// Leaf: ?GetGUIName@CPSCOrbit@NParticleEngine@@
+-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/b1/CActionDoCreatureAction_GetActionName_00b17910.cpp: vtable slot 6 of NParticleEngine::CPSCOrbit; Ego_r.pdb lists GetGUIName / StaticGetGUIName on the particle component classes; literal "Orbit"
+-// (was: NParticleEngine::CPSCOrbit::GetGUIName)
+-// Retail 0x00b17910 - __fastcall, returns CCharString by value from a string literal.
+-// 'this' is unused; body constructs CCharString(literal, -1) into the hidden return buffer.
++// Leaf: ?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B17910; returns CCharString by value from the literal, length -1. Slot 6 of CPSCOrbit's vftable
++//   0x012A0374; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CCHARSTRING                     // fable_string.h: CCharString(const char*, long length = -1) 0x0099EBF0
++#include "fable_string.h"
++#include "engine/NParticleEngine_CPSCOrbit.h"
+ 
+-class CCharString {
+-public:
+-    // (const char*, long length = -1) constructor; out-of-line (matches call 0x99ebf0)
+-    CCharString(const char* s, long len);
+-    CCharString(const CCharString& o);
+-    ~CCharString();
+-private:
+-    char* m_data;
+-};
+-
+-namespace NParticleEngine {
+-class CPSCOrbit {
+-public:
+-    CCharString GetGUIName() const;
+-};
+-}
+-
+-CCharString NParticleEngine::CPSCOrbit::GetGUIName() const {
++CCharString NParticleEngine::CPSCOrbit::GetGUIName() const
++{
+     return CCharString("Orbit", -1);
+ }
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_scalardeletingdestructor_00b17930.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_scalardeletingdestructor_00b17930.cpp
+index 10a45f43f4..6df85b6ecb 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_scalardeletingdestructor_00b17930.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_scalardeletingdestructor_00b17930.cpp
+@@ -1,14 +1,8 @@
+-struct CPSCOrbit {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCOrbit_dtor(CPSCOrbit* orbit);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCOrbit_scalar_deleting_destructor(CPSCOrbit* orbit, int edx_unused, unsigned int flags)
+-{
+-    CPSCOrbit_dtor(orbit);
+-    if (flags & 1)
+-        operator delete(orbit);
+-    return orbit;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCOrbit::`scalar deleting destructor'(unsigned int) -- destroys the component, then deletes it when bit 0 of the flags is set
++// Leaf: ??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B17930.
++// Identity: 0x00B17930 is slot 0 of the vftable 0x012A0374, which RTTI gives to NParticleEngine::CPSCOrbit, and stands in no other table;
++//   the spelling is in one PDB name set, FableWin.pdb; the class is in Ego_r.pdb too.
++// Option S thin row: the landed unit 0x00B16EB0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/b1/NParticleEngineCPSCOrbit_CPSCOrbit_00b16eb0.cpp"
+diff --git a/rebuild/tests/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620_test.cpp b/rebuild/tests/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620_test.cpp
+index 37266327f9..5206989594 100644
+--- a/rebuild/tests/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620_test.cpp
++++ b/rebuild/tests/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620_test.cpp
+@@ -1,33 +1,66 @@
+ // behaviour test for 0x00AF2620 NParticleEngine::CPSCBase::CPSCBase(), linked against the built constructor: the CBase
+ // base constructor runs once, no particle system, both state bits clear (the rest of the flag byte kept), vtable set
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ #include <new>
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#include "engine/CPSCBase.h"
++#include "engine/C3DVector.h"
++#include "fable_string.h"
+ static int g_baseCtors = 0;
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();
+-};
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
+ CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_baseCtors; }
+ CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++// The class's virtual functions: only their addresses are taken here.
+ namespace NParticleEngine {
+-class CParticleSystem;
+-class CPSCBase : public CBaseClassNonCopyable {
++template<> bool CParticleUpdateParamCallback<unsigned long, unsigned long>::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { return false; }
++void CPSCBase::OnCreate() {  }
++void CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&) {  }
++void CPSCBase::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) {  }
++void CPSCBase::CollectUpdateParameters(CParticleUpdateParameters<unsigned long, unsigned long>&,const unsigned long&) {  }
++void CPSCBase::TransferUpdateParametersToDialog(const CSymbolMap&) {  }
++void CPSCBase::UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,C3DVector,C3DVector,float) {  }
++void CPSCBase::PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,CEnginePrimitiveHandle&) {  }
++void CPSCBase::DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&) {  }
++bool CPSCBase::AddToBoundingSphere(C3DBoundingSphere&,const float,CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&) { return false; }
++bool CPSCBase::GetParticleLifeSecs(float&) { return false; }
++bool CPSCBase::GetNumberOfParticles(float&,const float) { return false; }
++bool CPSCBase::GetDecalLifeSecs(float&) { return false; }
++bool CPSCBase::GetNumberOfDecals(float&,const float) { return false; }
++void CPSCBase::EnterTimelineEnd() {  }
++long CPSCBase::GetParticleCount() { return 0; }
++long CPSCBase::GetDecalCount() { return 0; }
++bool CPSCBase::Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,CEnginePrimitiveHandle&) { return false; }
++void CPSCBase::ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&) {  }
++bool CPSCBase::GetUserPoint(C3DVector&) const { return false; }
++float CPSCBase::GetApproximateSplineLength() { return 0; }
++}
++// CPSCBase is abstract: the probe only fills the pure slots.
++class CProbe : public NParticleEngine::CPSCBase {
+ public:
+-    CParticleSystem* ParticleSystem;
+-    bool             UpdateStarted : 1;
+-    bool             Initialised : 1;
+-    CPSCBase();
++    NParticleEngine::CPSCBase* DatabaseClone() const { return 0; }
++    CCharString GetClassTypeName() const { std::abort(); }
++    NParticleEngine::EPSCType GetComponentType() const { std::abort(); }
++    NParticleEngine::EPSCSubType GetComponentSubType() const { std::abort(); }
++    CCharString GetGUIName() const { std::abort(); }
++    void InterpolateTo(const NParticleEngine::CPSCBase&, const float) { }
++    void ReadBinary(CDataInputStream&) { }
++    void WriteBinary(CDataOutputStream&) const { }
++    void DatabaseCopy(const NParticleEngine::CPSCBase&) { }
++    void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float) { }
+ };
+-}
+ int main()
+ {
+     static unsigned char storage[sizeof(NParticleEngine::CPSCBase) + 16];
+     std::memset(storage, 0xFF, sizeof(storage));
+-    NParticleEngine::CPSCBase* p = new (storage) NParticleEngine::CPSCBase();
+-    bool ok = sizeof(NParticleEngine::CPSCBase) == 12 && g_baseCtors == 1 && p->ParticleSystem == 0 && !p->UpdateStarted
+-        && !p->Initialised && storage[8] == 0xFC && *(unsigned long*)storage != 0xFFFFFFFFu;
++    NParticleEngine::CPSCBase* p = new (storage) CProbe;
++    // ParticleSystem is the word at +4; UpdateStarted and Initialised are bits 0 and 1 of the byte at +8.
++    bool ok = sizeof(NParticleEngine::CPSCBase) == 12 && (void*)p == storage && g_baseCtors == 1 && *(unsigned long*)(storage + 4) == 0
++        && storage[8] == 0xFC && *(unsigned long*)storage != 0xFFFFFFFFu;
+     if (!ok) { std::printf("00af2620_TEST FAIL\n"); return 1; }
+     std::printf("00af2620_TEST PASS\n");
+     return 0;
+diff --git a/rebuild/tests/00/b0/CVectorMap_Insert_00b0fb40_test.cpp b/rebuild/tests/00/b0/CVectorMap_Insert_00b0fb40_test.cpp
+index e2ec9a3899..299143620a 100644
+--- a/rebuild/tests/00/b0/CVectorMap_Insert_00b0fb40_test.cpp
++++ b/rebuild/tests/00/b0/CVectorMap_Insert_00b0fb40_test.cpp
+@@ -72,9 +72,7 @@ CCharString::~CCharString() { }
+ namespace NParticleEngine {
+ template<class K, class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback() { }
+ template<class K, class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long) { return false; }
+-CPSCOrbit::COrbitState::COrbitState() { }
+ CPSCOrbit::CPSCOrbit() { }
+-CPSCOrbit::~CPSCOrbit() { }
+ CPSCBase::~CPSCBase() { }
+ static const CPSCOrbit* last_orbit;
+ bool CPSCOrbit::GetUpdateParam(C3DVector&,unsigned long index,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long)
+@@ -93,6 +91,13 @@ void CPSCOrbit::ReadBinary(CDataInputStream&) {  }
+ void CPSCOrbit::WriteBinary(CDataOutputStream&) const {  }
+ void CPSCOrbit::StartUpdate(const CParticleUpdateParameters<unsigned long,unsigned long>&) {  }
+ void CPSCOrbit::GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float) {  }
++// The emitter's other virtual functions: only their addresses are taken here.
++bool CPSCEmitterGeneric::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { return false; }
++void CPSCEmitterGeneric::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) { }
++bool CPSCEmitterGeneric::GetNumberOfParticles(float&,const float) { return false; }
++bool CPSCEmitterGeneric::GetNumberOfDecals(float&,const float) { return false; }
++void CPSCEmitterGeneric::EnterTimelineEnd() { }
++float CPSCEmitterGeneric::GetApproximateSplineLength() { return 0; }
+ void CPSCBase::OnCreate() {  }
+ void CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&) {  }
+ void CPSCBase::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) {  }
+diff --git a/rebuild/tests/00/b0/NParticleEngineCPSCUpdateNormal_CollectUpdateParameters_00b0f210_test.cpp b/rebuild/tests/00/b0/NParticleEngineCPSCUpdateNormal_CollectUpdateParameters_00b0f210_test.cpp
+index f765bfbb39..2e4b363777 100644
+--- a/rebuild/tests/00/b0/NParticleEngineCPSCUpdateNormal_CollectUpdateParameters_00b0f210_test.cpp
++++ b/rebuild/tests/00/b0/NParticleEngineCPSCUpdateNormal_CollectUpdateParameters_00b0f210_test.cpp
+@@ -36,6 +36,26 @@ template<class K, class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdatePa
+ template<class K, class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long) { return false; }
+ CPSCBase::~CPSCBase() { }
+ void CPSCUpdateNormal::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&) { }
++// The class's other virtual functions: only their addresses are taken here.
++CPSCUpdateNormal::~CPSCUpdateNormal() { }
++bool CPSCUpdateNormal::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { return false; }
++CPSCBase* CPSCUpdateNormal::DatabaseClone() const { return 0; }
++CCharString CPSCUpdateNormal::GetClassTypeName() const { return CCharString(); }
++EPSCType CPSCUpdateNormal::GetComponentType() const { return static_cast<EPSCType>(0); }
++EPSCSubType CPSCUpdateNormal::GetComponentSubType() const { return static_cast<EPSCSubType>(0); }
++CCharString CPSCUpdateNormal::GetGUIName() const { return CCharString(); }
++void CPSCUpdateNormal::UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,C3DVector,C3DVector,float) { }
++void CPSCUpdateNormal::PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,CEnginePrimitiveHandle&) { }
++void CPSCUpdateNormal::InterpolateTo(const CPSCBase&,const float) { }
++void CPSCUpdateNormal::ReadBinary(CDataInputStream&) { }
++void CPSCUpdateNormal::WriteBinary(CDataOutputStream&) const { }
++void CPSCUpdateNormal::DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&) { }
++void CPSCUpdateNormal::DatabaseCopy(const CPSCBase&) { }
++void CPSCUpdateNormal::GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float) { }
++bool CPSCUpdateNormal::GetParticleLifeSecs(float&) { return false; }
++long CPSCUpdateNormal::GetParticleCount() { return 0; }
++long CPSCUpdateNormal::GetDecalCount() { return 0; }
++bool CPSCUpdateNormal::Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,CEnginePrimitiveHandle&) { return false; }
+ class NormalProbe : public CPSCUpdateNormal {
+ public:
+  CCharString GetClassTypeName() const { return CCharString(); }
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_CollectUpdateParameters_00b158a0_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_CollectUpdateParameters_00b158a0_test.cpp
+index 9f6f7c4e2f..e83e5cd993 100644
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_CollectUpdateParameters_00b158a0_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_CollectUpdateParameters_00b158a0_test.cpp
+@@ -72,9 +72,7 @@ CCharString::~CCharString() { }
+ namespace NParticleEngine {
+ template<class K, class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback() { }
+ template<class K, class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long) { return false; }
+-CPSCOrbit::COrbitState::COrbitState() { }
+ CPSCOrbit::CPSCOrbit() { }
+-CPSCOrbit::~CPSCOrbit() { }
+ CPSCBase::~CPSCBase() { }
+ static const CPSCOrbit* last_orbit;
+ bool CPSCOrbit::GetUpdateParam(C3DVector&,unsigned long index,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long)
+@@ -93,6 +91,13 @@ void CPSCOrbit::ReadBinary(CDataInputStream&) {  }
+ void CPSCOrbit::WriteBinary(CDataOutputStream&) const {  }
+ void CPSCOrbit::StartUpdate(const CParticleUpdateParameters<unsigned long,unsigned long>&) {  }
+ void CPSCOrbit::GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float) {  }
++// The emitter's other virtual functions: only their addresses are taken here.
++bool CPSCEmitterGeneric::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { return false; }
++void CPSCEmitterGeneric::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) { }
++bool CPSCEmitterGeneric::GetNumberOfParticles(float&,const float) { return false; }
++bool CPSCEmitterGeneric::GetNumberOfDecals(float&,const float) { return false; }
++void CPSCEmitterGeneric::EnterTimelineEnd() { }
++float CPSCEmitterGeneric::GetApproximateSplineLength() { return 0; }
+ void CPSCBase::OnCreate() {  }
+ void CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&) {  }
+ void CPSCBase::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) {  }
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseCopy_00b131e0_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseCopy_00b131e0_test.cpp
+index 586a0dc1d8..6824a2c7f8 100644
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseCopy_00b131e0_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseCopy_00b131e0_test.cpp
+@@ -164,6 +164,13 @@ bool CPSCBase::Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParame
+ void CPSCBase::ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&) { std::abort(); }
+ bool CPSCBase::GetUserPoint(C3DVector&) const { std::abort(); }
+ float CPSCBase::GetApproximateSplineLength() { std::abort(); }
++bool CPSCEmitterGeneric::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { std::abort(); }
++void CPSCEmitterGeneric::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) { std::abort(); }
++void CPSCEmitterGeneric::CollectUpdateParameters(CParticleUpdateParameters<unsigned long, unsigned long>&,const unsigned long&) { std::abort(); }
++bool CPSCEmitterGeneric::GetNumberOfParticles(float&,const float) { std::abort(); }
++bool CPSCEmitterGeneric::GetNumberOfDecals(float&,const float) { std::abort(); }
++void CPSCEmitterGeneric::EnterTimelineEnd() { std::abort(); }
++float CPSCEmitterGeneric::GetApproximateSplineLength() { std::abort(); }
+ CPSCBase* CPSCEmitterGeneric::DatabaseClone() const { std::abort(); }
+ CCharString CPSCEmitterGeneric::GetClassTypeName() const { std::abort(); }
+ EPSCType CPSCEmitterGeneric::GetComponentType() const { std::abort(); }
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_CollectUpdateParameters_00b17410_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_CollectUpdateParameters_00b17410_test.cpp
+index c2307e7db8..18875d4cba 100644
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_CollectUpdateParameters_00b17410_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_CollectUpdateParameters_00b17410_test.cpp
+@@ -39,9 +39,7 @@ CBaseClassNonCopyable::CBaseClassNonCopyable(){}CBaseClassNonCopyable::~CBaseCla
+ NParticleEngine::CPSCBase::~CPSCBase(){}
+ namespace NParticleEngine {template<class K,class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback(){} }
+ namespace NParticleEngine {template<class K,class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long){abort();}}
+-NParticleEngine::CPSCOrbit::COrbitState::COrbitState(){}
+ NParticleEngine::CPSCOrbit::CPSCOrbit():CentreParam(0),LifeTimer(0),LifeTimeSecs(0){}
+-NParticleEngine::CPSCOrbit::~CPSCOrbit(){}
+ 
+ void NParticleEngine::CPSCBase::OnCreate(){abort();}
+ void NParticleEngine::CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&){abort();}
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030_test.cpp
+index 875de542c3..a4617332d2 100644
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030_test.cpp
+@@ -87,9 +87,7 @@ CBaseClassNonCopyable::CBaseClassNonCopyable(){}CBaseClassNonCopyable::~CBaseCla
+ NParticleEngine::CPSCBase::~CPSCBase(){}
+ namespace NParticleEngine {template<class K,class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback(){} }
+ namespace NParticleEngine {template<class K,class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long){abort();}}
+-NParticleEngine::CPSCOrbit::COrbitState::COrbitState(){}
+ NParticleEngine::CPSCOrbit::CPSCOrbit():CentreParam(0),LifeTimer(0),LifeTimeSecs(0){}
+-NParticleEngine::CPSCOrbit::~CPSCOrbit(){}
+ CSymbolMap::CSymbolMap():CheckForDuplicateSymbols(false){}CSymbolMap::~CSymbolMap(){}
+ CDataStream::~CDataStream(){}CDataOutputStream::~CDataOutputStream(){}
+ CDataInputStream::CDataInputStream():StreamPos(0),StreamSize(0),CurrentSourcePtr(0),SourceChunkStreamPos(0),SourceChunkBytesRemaining(0){}
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910_test.cpp
+index f4faac85dc..2ecb78493b 100644
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetGUIName_00b17910_test.cpp
+@@ -22,7 +22,7 @@ private:
+ namespace NParticleEngine {
+ class CPSCOrbit {
+ public:
+-    CCharString GetGUIName() const;
++    virtual CCharString GetGUIName() const;
+ };
+ }
+ 
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetUpdateParam_00b16aa0_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetUpdateParam_00b16aa0_test.cpp
+index 2086aa3f0d..d2239f3c9c 100644
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetUpdateParam_00b16aa0_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCOrbit_GetUpdateParam_00b16aa0_test.cpp
+@@ -110,8 +110,6 @@ void CPSCOrbit::DatabaseCopy(const CPSCBase&) {  }
+ void CPSCOrbit::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) {  }
+ 
+ CPSCOrbit::CPSCOrbit() {}
+-CPSCOrbit::~CPSCOrbit() {}
+-CPSCOrbit::COrbitState::COrbitState() {}
+ static unsigned startCount;
+ static const Params* lastParams;
+ void CPSCOrbit::StartUpdate(const Params& p) { ++startCount; lastParams=&p; UpdateStarted=true; }
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCSpline_CollectUpdateParameters_00b1b380_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCSpline_CollectUpdateParameters_00b1b380_test.cpp
+index fa80b940e1..b369bb10ef 100644
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCSpline_CollectUpdateParameters_00b1b380_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCSpline_CollectUpdateParameters_00b1b380_test.cpp
+@@ -72,9 +72,7 @@ CCharString::~CCharString() { }
+ namespace NParticleEngine {
+ template<class K, class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback() { }
+ template<class K, class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long) { return false; }
+-CPSCOrbit::COrbitState::COrbitState() { }
+ CPSCOrbit::CPSCOrbit() { }
+-CPSCOrbit::~CPSCOrbit() { }
+ CPSCBase::~CPSCBase() { }
+ static const CPSCOrbit* last_orbit;
+ bool CPSCOrbit::GetUpdateParam(C3DVector&,unsigned long index,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long)
+@@ -93,6 +91,13 @@ void CPSCOrbit::ReadBinary(CDataInputStream&) {  }
+ void CPSCOrbit::WriteBinary(CDataOutputStream&) const {  }
+ void CPSCOrbit::StartUpdate(const CParticleUpdateParameters<unsigned long,unsigned long>&) {  }
+ void CPSCOrbit::GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float) {  }
++// The emitter's other virtual functions: only their addresses are taken here.
++bool CPSCEmitterGeneric::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { return false; }
++void CPSCEmitterGeneric::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) { }
++bool CPSCEmitterGeneric::GetNumberOfParticles(float&,const float) { return false; }
++bool CPSCEmitterGeneric::GetNumberOfDecals(float&,const float) { return false; }
++void CPSCEmitterGeneric::EnterTimelineEnd() { }
++float CPSCEmitterGeneric::GetApproximateSplineLength() { return 0; }
+ void CPSCBase::OnCreate() {  }
+ void CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&) {  }
+ void CPSCBase::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) {  }

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e4/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e4f5b0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e4f5b0.cpp
+@@ -62,6 +62,7 @@
+ namespace NScript {
+ class CV_BeardyBaldyScript : public CQuestScriptObject {
+ public:   // vtable 0x012E5790
++    virtual ~CV_BeardyBaldyScript();
+     bool QuestFinished;                            // +0x48
+     bool QuestComplete;                            // +0x49
+     bool QuestActivated;                           // +0x4a

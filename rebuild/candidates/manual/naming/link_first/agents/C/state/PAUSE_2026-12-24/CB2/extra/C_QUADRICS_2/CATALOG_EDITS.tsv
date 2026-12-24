@@ -1,0 +1,4 @@
+address	field	old	new	evidence
+00ac7cb0	CompilerFlags	-	/O2 /Oy /W3 /Gr	one source file with 0x00ACA830, which has /Gr (README)
+00ac9a60	CompilerFlags	-	/O2 /Oy /W3 /Gr	one source file with 0x00ACA830, which has /Gr (README)
+00accbf0	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3	one source file with 0x00AC92C0, which has no /Gr (README)

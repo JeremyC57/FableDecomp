@@ -1,0 +1,2 @@
+# hashes.sh KIT : stage sha, and the list (sha path per file) kept in $L/stages/<KIT>.<sha10>.txt
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/n.sh; cd "${KITS:?}/${1:?}/stage" || exit 1; mkdir -p $L/stages; T=$(find . -type f | sort | xargs sha1sum); s=$(echo "$T" | sha1sum | cut -c1-40); echo "$T" > $L/stages/$1.${s:0:10}.txt; echo "$1 $s $(echo "$T" | wc -l) files -> $L/stages/$1.${s:0:10}.txt"

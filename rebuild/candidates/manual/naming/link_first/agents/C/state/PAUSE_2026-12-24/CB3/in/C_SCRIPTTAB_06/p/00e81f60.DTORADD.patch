@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp
+@@ -50,6 +50,7 @@
+ namespace NScript {
+ class CV_FisticuffsClubScript : public CQuestScriptObject {
+ public:
++    virtual ~CV_FisticuffsClubScript();
+     long RelevantRegion;                           // +0x48
+     bool FighterOneInRing, FighterTwoInRing, ChallengeAccepted, FightFinished, HeroInsideRing,
+          HeroOfferedFisticuffsClubEntry, HeroPaidEntryFee, HeroInFisticuffsClub, TylerInFight, HeroBeatTyler,

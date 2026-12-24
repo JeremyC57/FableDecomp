@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_GetParentScript_00e9da70.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_GetParentScript_00e9da70.cpp
+@@ -42,7 +42,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CBriarRose();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_IntroductionToTrophiesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

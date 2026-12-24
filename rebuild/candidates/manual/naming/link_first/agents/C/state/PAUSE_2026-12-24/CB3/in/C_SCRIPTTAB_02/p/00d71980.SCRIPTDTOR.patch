@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Alloc_00d71980.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Alloc_00d71980.cpp
+@@ -50,7 +50,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CHTG_Prisoner();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

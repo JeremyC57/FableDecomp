@@ -1,0 +1,2 @@
+00b66e70=??_GCEngineSkyRenderer@@UAEPAXI@Z
+00bbeaf0=??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z

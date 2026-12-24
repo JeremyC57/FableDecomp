@@ -1,0 +1,13 @@
+009cc9f0=?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a5ee90=?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ
+00a5f9c0=?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z
+00a5f9d0=?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+00a62000=?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a63340=?GetDataFormatVersion@CFontDataBank@@MAEKXZ
+00a63420=?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a63ac0=?IsDiskFile@CFontDataBank@@MAE_NKK@Z
+00af11e0=?GetDataFormatVersion@CParticleDataBank@NParticleEngine@@MAEKXZ
+00af11f0=?IsDiskFile@CParticleDataBank@NParticleEngine@@MAE_NKK@Z
+00af1200=?PrepareDataForInclusion@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCCharString@@@@KKAAVCDataOutputStream@@1@Z
+00af16e0=?NotifyBankSize@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+00af21e0=??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z

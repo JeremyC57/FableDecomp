@@ -1,0 +1,35 @@
+[step 0] 00:48:15 +3s
+[step 0b] 00:48:55 +43s
+[step 0e] 00:48:59 +47s
+header snapshot: 131 staged sources / tests (0 new); HDR_AS_HEAD 111 rows
+[step 1] 00:49:02 +50s
+include_gate: 131 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 263 file(s)
+placeholder_gate: 132 staged files, 0 new placeholder identifiers
+[step 1e] 00:50:59 +167s
+header policy: 131 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 00:51:00 +168s
+oracle edits 0
+rows: 0; owners: 131
+[step 2] 00:51:01 +169s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 00:51:13 +181s
+strict headers: 131 rows, 111 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 131 owners, 0 the regrade refuses
+[step 3] 00:51:20 +188s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 747, now 747; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 00:51:22 +190s
+# residual binders: 0
+[step 8] 00:51:23 +191s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 00:52:20 +248s
+KIT_C_SPAWNEDHDR_1_PRECHECK_PASS

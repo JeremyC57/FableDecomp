@@ -1,0 +1,5 @@
+**The first full gate of this kit stopped in step 5** (at 2155609e40). Row 0x00D03580 stores the class table of `CQ_BanditCampScript`; the deleting destructor in slot 0 of that table is a copy in the row's object, and the edit changed the function that this copy calls
+(before: the class's own destructor; now: `??1CScriptBase@@UAE@XZ`, as in Fable.exe). The copy became right, but no table gave its address, so the gate could not see that. Cure: one booking line. The landed row 0x00D035C0 carries the same true name, and the copy is equal to
+Fable.exe there. No source, name or claim changed.
+
+The builder's own search before that gate had missed it, because it compared size and bytes, and the bytes of a call are the same whatever it calls. The search now asks the gate's own comparison. It was then run again over this kit and over C_RESLOT_1, and it runs over every later kit of this series before its gate. Result: in this kit the one copy above, besides the copy at 0x00CE6C80 that was booked before; in C_RESLOT_1 none (its full gate has passed since).

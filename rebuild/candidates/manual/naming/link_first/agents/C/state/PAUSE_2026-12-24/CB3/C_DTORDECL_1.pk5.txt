@@ -1,0 +1,4 @@
+00d02b80 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00dc3fc0 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00e1b1f0 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+C_DTORDECL_1 6 rows, 3 findings, 0 with a slot-0 home

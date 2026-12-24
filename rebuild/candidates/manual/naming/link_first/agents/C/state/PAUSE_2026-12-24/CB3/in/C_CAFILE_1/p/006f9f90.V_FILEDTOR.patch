@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_LoadBinary_006f9f90.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_LoadBinary_006f9f90.cpp
+@@ -11,7 +11,6 @@
+ #define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+ #define FABLE_RETAIL_CDISKFILEWIN32
+ #define FABLE_RETAIL_CAFILE
+-#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE

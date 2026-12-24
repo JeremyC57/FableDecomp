@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCTyler_Alloc_00e83570.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCTyler_Alloc_00e83570.cpp
+@@ -61,7 +61,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTyler();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

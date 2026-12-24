@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCRandomAcceleration_scalardeletingdestructor_00b0f3a0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCRandomAcceleration_scalardeletingdestructor_00b0f3a0.cpp
+@@ -1,23 +1,15 @@
+-// CRandomAcceleration::`vector deleting destructor'
+-// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+-//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+-//
+-// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+-// Deallocator @0x4c73b0 is called thiscall (self in ecx).
+-// Both callees are declared but NOT defined in this TU so /O2 cannot
+-// inline them away -- the compiler must emit a real `call`.
+-
+-struct CRandomAcceleration
++// NParticleEngine::CRandomAcceleration::`scalar deleting destructor'(unsigned int flags) -- run the base destructor, then free the object when bit 0 of flags is set
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B0F3A0, slot 0 of the class table 0x0129FC08. Callees: ~CBaseClassNonCopyable 0x0099A300, the class's operator delete 0x00AF8620.
++#include "engine/CBaseClassNonCopyable.h"
++struct CRandomAcceleration : public CBaseClassNonCopyable
+ {
+-    void Destroy();                 // @0x838a00
+-    void FreeSelf();                // @0x4c73b0
++    void FreeSelf();                // 0x00AF8620
+     void *ScalarDeletingDestructor(unsigned int flags);
+ };
+ 
+ void *CRandomAcceleration::ScalarDeletingDestructor(unsigned int flags)
+ {
+-    Destroy();
++    CBaseClassNonCopyable::~CBaseClassNonCopyable();
+     if (flags & 1)
+         FreeSelf();
+     return this;

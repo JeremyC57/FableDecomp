@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCGraveyardDemon_Main_00dc3fc0.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCGraveyardDemon_Main_00dc3fc0.cpp
+@@ -101,6 +101,7 @@
+ struct CMovieStorage { void* Words[4]; };              // raw frame storage of one movie handle (0x10 bytes)
+ inline void* operator new(unsigned int, void* where) { return where; }   // placement form: the handle is destroyed by hand
+ class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
++    virtual ~CScriptGameResourceObjectMovieBase();      // 0x006E7B80
+     CMovieImpWords PImp;                                // +0x08
+     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+     FABLE_FORCEINLINE void DestroyInline()

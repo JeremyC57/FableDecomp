@@ -1,0 +1,5 @@
+00ce1a00 booked EQ 00ce6c80 ??_GCHeroBoastsScript@NScript@@UAEPAXI@Z slot0 00ce6c80
+00ce6c40 booked EQ 00ce6c80 ??_GCHeroBoastsScript@NScript@@UAEPAXI@Z slot0 00ce6c80
+00d006a0 booked EQ 00d035c0 ??_GCQ_BanditCampScript@NScript@@UAEPAXI@Z slot0 00d035c0
+00d03580 booked EQ 00d035c0 ??_GCQ_BanditCampScript@NScript@@UAEPAXI@Z slot0 00d035c0
+C_SCRIPTTAB_01 80 rows, 4 findings, 0 with a slot-0 home

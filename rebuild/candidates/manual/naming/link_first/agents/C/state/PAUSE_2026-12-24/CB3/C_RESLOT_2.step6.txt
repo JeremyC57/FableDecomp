@@ -1,0 +1,61 @@
+004bb600 OK
+00704a80 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00896120 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+0089a6e0 OK
+008a37b0 OK
+008a5ff0 OK
+008adf90 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00903810 OK
+00905330 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d496f0 BETTER
+00d49a20 BETTER
+00d49d50 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d50c60 RECORD 1 copies: ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d55e90 BETTER
+00d58080 OK
+00d6aea0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d6b240 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d701c0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d72200 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d72590 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d7f880 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d9bf60 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d9e930 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00da2ca0 RECORD 1 copies: ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00db8300 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00dbf2d0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00dd1af0 BETTER
+00dd84b0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00df0750 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00df0b70 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00df2380 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00dfba60 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e02470 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e0e2e0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e10bf0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e11dc0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e12330 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e12f20 BETTER
+00e1c580 BETTER
+00e1cd40 BETTER
+00e295e0 BETTER
+00e68b20 BETTER
+00e7bb30 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e7ef70 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e9aeb0 BETTER
+00e9bbc0 RECORD 1 copies: ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00ea76e0 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00eaed90 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00ec0ba0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00ee76f0 BETTER
+00ef45b0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00ef5200 OK
+00ef84d0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00efe700 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00eff4d0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00f01480 BETTER
+00f01c50 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00f02210 BETTER
+00f045e0 BETTER
+00f04cc0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00f0bb10 BETTER

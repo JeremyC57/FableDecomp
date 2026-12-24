@@ -1,0 +1,2 @@
+C_DTORDECL_1 6 rows: copies of the newly seen homes: equal 7 ; differing, unchanged by the kit 3 of 1 functions; differing and changed by the kit 0 []
+   00cdf160 ??_GCIsThingAlive@NScript@@UAEPAXI@Z 3 00d02b80 00dc3fc0 00e1b1f0

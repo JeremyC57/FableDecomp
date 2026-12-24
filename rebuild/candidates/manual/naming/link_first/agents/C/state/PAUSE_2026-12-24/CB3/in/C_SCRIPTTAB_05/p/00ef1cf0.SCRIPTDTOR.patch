@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLookAtMe1_GetParentScript_00ef1cf0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLookAtMe1_GetParentScript_00ef1cf0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CEmptyData*)data;
+         }
+-        virtual ~CLookAtMe1();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

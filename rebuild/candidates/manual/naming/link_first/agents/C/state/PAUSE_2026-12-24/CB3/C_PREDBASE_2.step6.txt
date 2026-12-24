@@ -1,0 +1,37 @@
+00d15510 OK
+00d15a40 OK
+00d1f610 RECORD 1 copies: ??_GCScriptThing@@UAEPAXI@Z
+00d79d50 OK
+00d7a360 OK
+00d7f460 RECORD 2 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_GCScriptThing@@UAEPAXI@Z
+00d81c50 OK
+00d83fa0 OK
+00da5f40 OK
+00daa260 OK
+00daa700 OK
+00e2a320 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e49980 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e6ea30 BETTER
+00e6f1c0 OK
+00e6f710 OK
+00e71450 OK
+00e71980 BETTER
+00e73410 OK
+00e73930 OK
+00e998f0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e9a5c0 OK
+00ec1ef0 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00ed7320 OK
+00ed9790 OK
+00edcb80 OK
+00edf3a0 BETTER
+00edfa00 BETTER
+00ee1500 OK
+00ee1e40 RECORD 1 copies: ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00ee3b20 OK
+00ee3ee0 OK
+00ee7a20 OK
+00ef2150 OK
+00ef2ba0 OK
+00ef34a0 OK
+00ef3aa0 OK

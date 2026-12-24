@@ -1,0 +1,6 @@
+symbol	shape	source	note
+??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z	addr:00d732c0	C_SCRIPTNAMES_1	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00D73220; gate step 5 grades the copy at 0x00D732C0
+??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z	addr:00e57a80	C_SCRIPTNAMES_1	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00E54310; gate step 5 grades the copy at 0x00E57A80
+??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	addr:00e5fcb0	C_SCRIPTNAMES_1	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00E5F240; gate step 5 grades the copy at 0x00E5FCB0
+??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	addr:00e5fce0	C_SCRIPTNAMES_1	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00E5F640; gate step 5 grades the copy at 0x00E5FCE0
+??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	addr:00e5fd10	C_SCRIPTNAMES_1	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00E5F880; gate step 5 grades the copy at 0x00E5FD10

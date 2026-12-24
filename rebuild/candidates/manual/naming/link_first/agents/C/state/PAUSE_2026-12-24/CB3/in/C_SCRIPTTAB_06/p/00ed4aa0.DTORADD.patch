@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_CVSwordInTheStoneScript_00ed4aa0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_CVSwordInTheStoneScript_00ed4aa0.cpp
+@@ -43,6 +43,7 @@
+ namespace NScript {
+ class CV_SwordInTheStoneScript : public CQuestScriptObject {   // vtable 0x012F301C
+ public:
++    virtual ~CV_SwordInTheStoneScript();
+     long         SwordRemovalAttemptCount;         // +0x48
+     bool         SwordCutscene;                    // +0x4c
+     bool         CrowdAttemptingToPullSword;       // +0x4d

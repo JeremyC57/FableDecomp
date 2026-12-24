@@ -1,0 +1,2 @@
+address	from	to	rule
+00b8b5e0	NODUPLICATES	ANY	inline function of a shared header; Fable.exe has it inline at 0x00B8B630 and 0x00BB5040 (home_change.py MAY list)

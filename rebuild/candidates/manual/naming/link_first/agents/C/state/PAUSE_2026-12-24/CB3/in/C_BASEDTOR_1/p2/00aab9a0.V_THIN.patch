@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/aa/CASoundEmitter_scalardeletingdestructor_00aab9a0.cpp
++++ b/rebuild/src/compiled/00/aa/CASoundEmitter_scalardeletingdestructor_00aab9a0.cpp
+@@ -1,8 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CASoundEmitter { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CASoundEmitter::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CASoundEmitter::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCASoundEmitter@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAB9A0, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x0129E684 (RTTI). Callees: ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC.
++// Name: the RTTI record of the class table gives the class (no PDB has it).
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the row 0x00AAB980, included below (Option S).
++#include "../src/compiled/00/aa/CASoundEmitter_CASoundEmitter_00aab980.cpp"

@@ -1,0 +1,18 @@
+stand-in 00daa260 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00daa700 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e2a320 -> 00e2a900 ?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z | home self ?PlayCutscene@CQS_ScytheInfoScript@@QAEXVCCharString@@_N@Z
+stand-in 00e2a320 -> 006e7ab0 ??1CResourcePImp@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e998f0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00e998f0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00e998f0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00e998f0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00edf3a0 -> 006e7ab0 ??1CResourcePImp@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00edf3a0 -> 006e7ab0 ??1CResourcePImp@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00edfa00 -> 006e7ab0 ??1CResourcePImp@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00edfa00 -> 006e7ab0 ??1CResourcePImp@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00ee1e40 -> 008ac970 ??1?$vector@VCScriptThing@@@@QAE@XZ | home self ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE
+stand-in 00ee1e40 -> 006e7ab0 ??1CResourcePImp@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00ee1e40 -> 008ac970 ??1?$vector@VCScriptThing@@@@QAE@XZ | home self ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE
+stand-in 00ee7a20 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00ef2150 -> 004abe90 ??0CScriptThing@@QAE@PAX@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+CALLTARGETS C_PREDBASE_2: 1985 references, 0 BAD, 0 BAD VALUE, 17 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

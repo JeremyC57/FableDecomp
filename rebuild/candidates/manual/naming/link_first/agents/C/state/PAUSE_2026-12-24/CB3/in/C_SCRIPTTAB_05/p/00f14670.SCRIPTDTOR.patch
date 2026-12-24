@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Alloc_00f14670.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Alloc_00f14670.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CCham();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_ArenaScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

@@ -1,0 +1,2 @@
+C_PREDBASE_1 39 rows: copies of the newly seen homes: equal 40 ; differing, unchanged by the kit 39 of 1 functions; differing and changed by the kit 0 []
+   00cdf160 ??_GCIsThingAlive@NScript@@UAEPAXI@Z 39 00cdfb00 00ce0600 00cfc990 00cfd6c0 00d08790 00d25d80 00d25f50 00d69f50 00d6a0d0 00d73f40 00d81820 00d86150 00d86680 00d

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCTortureDoorCourtyard_Alloc_00dd8ae0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCTortureDoorCourtyard_Alloc_00dd8ae0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTortureDoorCourtyard();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_PrisonEscapeRescueMotherScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

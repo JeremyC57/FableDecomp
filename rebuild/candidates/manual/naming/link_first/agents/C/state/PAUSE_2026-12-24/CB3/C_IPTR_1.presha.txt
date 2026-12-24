@@ -1,0 +1,22 @@
+== neqold
+005ec8a0 [('??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z', '004d6931', ['NEQ', '004d6931', 'c', 'pickany', '30', '28', 'n'])]
+007d09c0 [('??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ', '005ed330', ['NEQ', '005ed330', 'c', 'pickany', '21', '27', 'n'])]
+007d49e0 [('??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ', '005ed330', ['NEQ', '005ed330', 'c', 'pickany', '21', '27', 'n'])]
+C_IPTR_1 3 unchanged differing copies
+== usedcol
+C_IPTR_1 3 copies 1 used
+== ovl
+OVERLAP_OK C_IPTR_1 33 files, 2843 overlaps elsewhere
+== fresh
+C_IPTR_1 fresh check done at 803927ed01
+== local
+LOCAL_MODELS C_IPTR_1 26 row sources, 0 new models, OK
+== thinof
+C_IPTR_1 extra: -
+== helpers
+{'DestroyCNetworkClient': [('00419352', False)], 'DestroyCFrameRateSmoother': [('00419764', False)], 'DestroyCOpinionDeedReactionDef': [('0047955b', False)], 'DestroyCSimVoice': [('00455e59', False)]}
+== pdbsig
+names with another PDB signature: 0
+== sha
+57bf5b5dd4b12df6ae71bd719f23f0b46a08697b  -
+DONE

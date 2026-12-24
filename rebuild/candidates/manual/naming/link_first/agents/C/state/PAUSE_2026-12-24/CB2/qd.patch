@@ -1,0 +1,1916 @@
+diff --git a/rebuild/include/engine/COptimisedPrimitive.h b/rebuild/include/engine/COptimisedPrimitive.h
+index 0ab00475ac..e3fc277416 100644
+--- a/rebuild/include/engine/COptimisedPrimitive.h
++++ b/rebuild/include/engine/COptimisedPrimitive.h
+@@ -35,6 +35,15 @@ private:
+ #ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_SUBCOST
+  // Retail opt-in (Codex pass 17): exact original private nonconst method.
+  float ComputeSubContractionCost(const CSubContraction&,const C3DVector&);
++#endif
++#ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_REMAININGVERTICES
++ // Opt-in (row 0x00AC92C0): Ego_r.pdb / FableWin.pdb ?GetRemainingVertices@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVCIndexList@2@ABV32@@Z
++ // (private const). Needs the complete CIndexList (engine/QuadricOptimiserTypes.h first). Declaration only.
++ CIndexList GetRemainingVertices(const CIndexList& indices)const;                                    // 0x00AC8840
++#endif
++#ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS
++ // Opt-in (row 0x00AC96E0): Ego_r.pdb ?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z (private). Declaration only.
++ void UpdateContractions(const CSubContraction& sub);                                               // 0x00AC96E0
+ #endif
+  C3DVector MakeOrthogonal(const C3DVector& vect,const C3DVector& normal)const;
+ #ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+diff --git a/rebuild/src/compiled/00/ac/COptimisedFace_RemapIndex_00ac6f50.cpp b/rebuild/src/compiled/00/ac/COptimisedFace_RemapIndex_00ac6f50.cpp
+index 975b83803a..4df6fe47dc 100644
+--- a/rebuild/src/compiled/00/ac/COptimisedFace_RemapIndex_00ac6f50.cpp
++++ b/rebuild/src/compiled/00/ac/COptimisedFace_RemapIndex_00ac6f50.cpp
+@@ -8,17 +8,5 @@
+ //   overwritten with `to` independently.
+ // Model: the shared engine/QuadricOptimiserTypes.h COptimisedFace (FABLE_RETAIL_QUADRIC_COPTIMISEDFACE) with B's declaration opt-in
+ //   FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION.
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+-#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+-#include "engine/QuadricOptimiserTypes.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-void COptimisedFace::RemapIndex(unsigned long from, unsigned long to)
+-{
+-    if (VertexIndices[0] == from) VertexIndices[0] = to;
+-    if (VertexIndices[1] == from) VertexIndices[1] = to;
+-    if (VertexIndices[2] == from) VertexIndices[2] = to;
+-}
+-
+-}
++// Unit: the body is in the file of 0x00AC92C0, whose neighbour 0x00ACCBF0 calls it and needs it visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
+index ffe7e8539a..37a9cfc9f4 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
+@@ -55,6 +55,10 @@
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_CTOR
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_SET
+ #include "engine/CArray.h"
+ #include "stlport/fable_map.h"
+ #include "engine/CCountedPointer.h"
+@@ -67,6 +71,7 @@
+ #include "engine/QuadricOptimiserTypes.h"
+ #include "engine/COptimisedPrimitive.h"
+ 
++extern template void std::vector<QuadricOptimiserInternals::COptimisedVertex>::_M_fill_insert(QuadricOptimiserInternals::COptimisedVertex*, unsigned int, const QuadricOptimiserInternals::COptimisedVertex&);   // 0x00AD85D0
+ extern template void std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);   // 0x00AD54F0
+ extern template void std::vector<QuadricOptimiserInternals::CUniqueVertex>::_M_fill_insert(QuadricOptimiserInternals::CUniqueVertex*, unsigned int, const QuadricOptimiserInternals::CUniqueVertex&);   // 0x00AD7E80
+ namespace QuadricOptimiserInternals {
+@@ -136,4 +141,4 @@ COptimisedPrimitive::COptimisedPrimitive(C3DMeshFilePrimitiveChunk& chunk)
+     }
+ }
+ 
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp
+index 31f0b19869..4bafce17eb 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp
+@@ -1,6 +1,5 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction) -- compute a vertex-pair contraction's resulting position, interpolation weight and cost
+ // Leaf: ?ComputeContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCVertexPairContraction@2@@Z
+-// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC92C0, 1,045 bytes, thiscall `ret 4`, 0xD4-byte frame, no EH frame.
+ // Identity: Ego_r.pdb ?ComputeContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCVertexPairContraction@2@@Z
+ //   (private); retail reloc binding of the landed caller COptimisedPrimitive::UpdateContractions 0x00AC96E0 (call at
+@@ -9,45 +8,97 @@
+ //   ComputeOptimalVertexPlacement 0x00AC7750 (C3DVector by hidden pointer), set<unsigned long> copy 0x00AD3A10 (the inline
+ //   CUniqueVertex copy: Exists byte + two CIndexList sets), GetRemainingVertices 0x00AC8840 (CIndexList by value; the
+ //   temporary's ~set inline: _M_erase 0x004CF810 + free 0x00BFEA14), CVertexPairContraction::ContainsAllVertices 0x00AC7A90,
+-//   ComputeSubContractionCost 0x00AC82A0, ~CUniqueVertex 0x00AD4A70 (landed as CTwoLongSets::~CTwoLongSets; PDB ??1CUniqueVertex).
++//   ComputeSubContractionCost 0x00AC82A0, ~CUniqueVertex 0x00AD4A70.
+ //   Constants 0x0122DEDC 0.0f, 0x0122DED8 1.0f; Weight2's 0.5f is an immediate.
+-// Layout (retail, STLport 12-byte containers): COptimisedPrimitive UniqueVertices +0x04 (0x1C-byte CUniqueVertex), Vertices
+-//   +0x10 (0xB8-byte COptimisedVertex: Position +0, PositionError +0x28, UniqueIndex +0x94), Parameters.HighPenalty +0x7C
+-//   (shared engine/COptimisedPrimitive.h under an alias, as the landed UpdateCost 0x00AC8A60); CVertexPairContraction
+-//   Unsplit +1, SubContractions +4, Weight2 +0x10, Cost +0x14, ResultingPosition +0x18 (landed UpdateContractions model).
++// Layout: the shared engine/QuadricOptimiserTypes.h and engine/COptimisedPrimitive.h (Ego_r.pdb records with retail containers).
+ // Shape: both vertex indices and both UniqueIndex values are read before the Unsplit test. The declaration order
+ //   vertex1, unique1, vertex2, unique2 is what gives retail's register split (this in edi, unique1 in ebp, vertex2's
+ //   offset in ebx); the order vertex1, vertex2, unique1, unique2 swaps them (45 lines). The cost loop's max uses
+ //   `!(cost > sub_cost)` (retail `test ah,41h / je`; `cost <= sub_cost` emits `jp`).
+-// Same-TU bodies (retail keeps them in this TU): CQuadric::Clear / operator+= follow their retail code (landed 0x00AC6CE0 /
+-//   0x00AC6E80) and stay out of line; with them visible VC7.1 keeps vertex1's offset in edx across both calls and hoists the
+-//   quadric loop's count, as retail. ComputeSubContractionCost follows retail 0x00AC82A0 (quadric copy, EvaluateError * 0.5,
+-//   GetGroupDifference * GroupWeight, the larger vertex Cost, HighPenalty when the normals face apart) with EvaluateError's
+-//   landed body (0x00AC6D50) and a GetGroupDifference stand-in (0x00AC7FF0); declaration-only, VC7.1 treats the cost call as
+-//   writing the contraction -- it re-indexes SubContractions each pass and keeps the second flag in bl (frame 0xD8).
++// Unit: this file is also the source of the thin rows 0x00AC6CE0 (CQuadric::Clear), 0x00AC6D50 (EvaluateError), 0x00AC6E80 (operator+=), 0x00AC6F50
++//   (COptimisedFace::RemapIndex), 0x00AC70F0 (GetInverseMatrixPart), 0x00AC7750 (ComputeOptimalVertexPlacement), 0x00AC7FF0 (GetGroupDifference),
++//   0x00AC82A0 (ComputeSubContractionCost), 0x00AC8A60 (UpdateCost), 0x00AC96E0 (UpdateContractions), 0x00ACCBF0 (PerformSubContraction) and 0x00ACD960 (Optimise); all thirteen homes are strong. Retail keeps them in this unit: with Clear and operator+=
++//   visible VC7.1 keeps vertex1's offset in edx across both calls and hoists the quadric loop's count, and with the cost function only declared it
++//   indexes SubContractions again on each pass and keeps the second flag in bl (frame 0xD8). UpdateContractions keeps its counted pointer in
++//   registers only with ComputeContraction and UpdateCost visible (252 bytes without, 236 with); UpdateCost its pair with insert_equal visible.
++// CArray: the plain indexer of engine/CArray.h (no FABLE_RETAIL_CARRAY); with the one through begin() the first UniqueIndex load swaps base and index.
+ #define FABLE_RETAIL_STLP_SET_COPY
+-#include "stlport/fable_map.h"
+-#include "engine/CArray.h"
+-#include "engine/C3DVector.h"
+-#define COptimisedPrimitive COptimisedPrimitiveFields
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CQUADRIC_GETINVERSEMATRIXPART
++#define FABLE_RETAIL_CQUADRIC_DETERMINANT_PASS27
++#define FABLE_RETAIL_CQUADRIC_OPTIMALPLACEMENT
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE
++#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS
++#define FABLE_RETAIL_STLP_TREE_INSERT_EQUAL_BODY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_CARRAY_AT
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_TREE_POSTINC
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ORIGINAL_YXZ
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_QUADRIC_INDEX_LOOKUP_PASS32
++#define FABLE_RETAIL_STLP_MULTIMAP_BEGIN_END
++#define FABLE_RETAIL_STLP_MULTIMAP_EMPTY
++#define FABLE_RETAIL_STLP_SET_EMPTY
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_ISILLEGAL
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_DETECTFOLDOVER_SUB
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CQUADRIC_MEMBERS
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_HASVERTEX
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_SUBCOST
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_OPTIMALPLACEMENT
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_REMAININGVERTICES
++#include <math.h>
++#include "fable_compiler.h"
++#include "engine/QuadricOptimiserTypes.h"
+ #include "engine/COptimisedPrimitive.h"
+-#undef COptimisedPrimitive
+-
++extern const float DELTA_NOTIONAL_ZERO;
+ namespace QuadricOptimiserInternals {
+-
+-class CQuadric {
+-public:
+-    double AA, AB, AC, AD, BB, BC, BD, CC, CD, DD, Weight;
+-    void Clear();
+-    void operator+=(const CQuadric& other);
+-    double EvaluateError(const C3DVector& position) const;
+-};
+-
+ __declspec(noinline) void CQuadric::Clear()
+ {
+     AA = 0.0; AB = 0.0; AC = 0.0; AD = 0.0; BB = 0.0; BC = 0.0; BD = 0.0; CC = 0.0; CD = 0.0; DD = 0.0; Weight = 0.0;
+ }
+ 
++__declspec(noinline) double CQuadric::EvaluateError(const C3DVector& v) const
++{
++    float x = v.X, y = v.Y, z = v.Z;
++    return (z * z) * CC + (y * z * 2.0f) * BC + (y * y) * BB + (x * z * 2.0f) * AC + (x * y * 2.0f) * AB
++         + (z * 2.0f) * CD + (y * 2.0f) * BD + (x * 2.0f) * AD + (x * x) * AA + DD;
++}
++
++__declspec(noinline) CMatrix3x4 CQuadric::GetInverseMatrixPart() const
++{
++    CMatrix3x4 matrix;
++    double det = GetDeterminant();
++    double rec = 1.0 / det;
++    matrix.E11 = static_cast<float>((BB * CC - BC * BC) * rec);
++    matrix.E21 = static_cast<float>((AC * BC - AB * CC) * rec);
++    matrix.E31 = static_cast<float>((AB * BC - AC * BB) * rec);
++    matrix.E12 = static_cast<float>((BC * AC - AB * CC) * rec);
++    matrix.E22 = static_cast<float>((AA * CC - AC * AC) * rec);
++    matrix.E32 = static_cast<float>((AC * AB - AA * BC) * rec);
++    matrix.E13 = static_cast<float>((AB * BC - BB * AC) * rec);
++    matrix.E23 = static_cast<float>((AB * AC - AA * BC) * rec);
++    matrix.E33 = static_cast<float>((AA * BB - AB * AB) * rec);
++    return matrix;
++}
++
+ __declspec(noinline) void CQuadric::operator+=(const CQuadric& other)
+ {
+     AA += other.AA; AB += other.AB; AC += other.AC; AD += other.AD;
+@@ -57,94 +108,71 @@ __declspec(noinline) void CQuadric::operator+=(const CQuadric& other)
+     Weight += other.Weight;
+ }
+ 
+-__declspec(noinline) double CQuadric::EvaluateError(const C3DVector& v) const
++__declspec(noinline) C3DVector COptimisedPrimitive::ComputeOptimalVertexPlacement(const CQuadric& quadric, const C3DVector& position1, const C3DVector& position2)
+ {
+-    float x = v.X, y = v.Y, z = v.Z;
+-    return (z * z) * CC + (y * z * 2.0f) * BC + (y * y) * BB + (x * z * 2.0f) * AC + (x * y * 2.0f) * AB
+-         + (z * 2.0f) * CD + (y * 2.0f) * BD + (x * 2.0f) * AD + (x * x) * AA + DD;
++    C3DVector midpoint = (position1 + position2) * 0.5f;
++    float distance = (position2 - position1).GetMagnitude();
++    if (quadric.GetDeterminant() > DELTA_NOTIONAL_ZERO) {
++        CMatrix3x4 inverse = quadric.GetInverseMatrixPart();
++        C3DVector vect_part = -quadric.GetVectorPart();
++        C3DVector optimal;
++        optimal.X = vect_part.X * inverse.E11 + (vect_part.Y * inverse.E21 + vect_part.Z * inverse.E31);
++        optimal.Y = vect_part.X * inverse.E12 + (vect_part.Y * inverse.E22 + vect_part.Z * inverse.E32);
++        optimal.Z = vect_part.X * inverse.E13 + (vect_part.Y * inverse.E23 + vect_part.Z * inverse.E33);
++        float error_optimal = (float)quadric.EvaluateError(optimal);
++        float error_midpoint = (float)quadric.EvaluateError(midpoint);
++        if (error_optimal < error_midpoint) {
++            if ((optimal - midpoint).GetMagnitude() < distance * 2.0f)
++                return optimal;
++        }
++    }
++    return midpoint;
+ }
+ 
+-class CIndexList {                                      // Ego_r CIndexList: one STLport set (12 bytes)
+-public:
+-    std::set<unsigned long> Indices;                    // +0x00
+-};
+-
+-class CUniqueVertex {
+-public:
+-    bool       Exists;                                  // +0x00
+-    CIndexList VertexIndices;                           // +0x04
+-    CIndexList FaceList;                                // +0x10 (sizeof 0x1C)
+-    ~CUniqueVertex();                                   // 0x00AD4A70, out of line
+-};
+-
+-class CSubContraction {
+-public:
+-    unsigned long Vertex1;
+-    unsigned long Vertex2;
+-};
+-
+-class CVertexPairContraction {
+-public:
+-    bool                    Exists;
+-    bool                    Unsplit;
+-    CArray<CSubContraction> SubContractions;
+-    float                   Weight2;
+-    float                   Cost;
+-    C3DVector               ResultingPosition;
+-    void*                   ListIterator;               // +0x24 multimap<float, CCountedPointer<...> >::iterator
+-    bool ContainsAllVertices(const CIndexList& vertices);
+-};
+-
+-class COptimisedVertex {
+-public:
+-    C3DVector     Position;
+-    C3DVector     Normal;
+-    C3DVector     TextureCoord;
+-    CQuadric      PositionError;
+-    float         Cost;
+-    CIndexList    FaceList;
+-    bool          Exists;
+-    unsigned long UniqueIndex;
+-    unsigned long OutputIndex;
+-    unsigned char Groups[0x0C];
+-    unsigned char PairContractions[0x0C];
+-    float GetGroupDifference(const COptimisedVertex& other) const;   // 0x00AC7FF0
+-};
+-
+-// Stand-in for the retail group-map walk (landed 0x00AC7FF0); it writes no memory, like the original.
+ __declspec(noinline) float COptimisedVertex::GetGroupDifference(const COptimisedVertex& other) const
+ {
+-    return (float)fabs(Cost - other.Cost);
++    float difference = 0.0f;
++    std::map<unsigned long, float>::const_iterator i;
++    for (i = Groups.begin(); i != Groups.end(); ++i) {
++        float weight = i->second;
++        unsigned long group = i->first;
++        std::map<unsigned long, float>::const_iterator found = other.Groups.find(group);
++        if (found != other.Groups.end())
++            weight = (float)fabs(i->second - weight);      // retail subtracts the weight from itself here
++        difference += weight;
++    }
++    for (i = other.Groups.begin(); i != other.Groups.end(); ++i) {
++        float weight = i->second;
++        unsigned long group = i->first;
++        std::map<unsigned long, float>::const_iterator found = Groups.find(group);
++        if (found == Groups.end())
++            difference += weight;
++    }
++    return (float)pow((double)difference, 1.0);
+ }
+ 
+-class COptimisedPrimitive : public COptimisedPrimitiveFields {
+-    void ComputeSelfContraction(CVertexPairContraction& contraction);
+-    C3DVector ComputeOptimalVertexPlacement(const CQuadric& quadric, const C3DVector& position1, const C3DVector& position2);
+-    float ComputeSubContractionCost(const CSubContraction& sub, const C3DVector& position);
+-    CIndexList GetRemainingVertices(const CIndexList& indices) const;
+-    void ComputeContraction(CVertexPairContraction& contraction);
+-};
+-
+-__declspec(noinline) float COptimisedPrimitive::ComputeSubContractionCost(const CSubContraction& sub, const C3DVector& position)
++__declspec(noinline) float COptimisedPrimitive::ComputeSubContractionCost(const CSubContraction& sub_contraction, const C3DVector& position)
+ {
+-    COptimisedVertex& vertex1 = reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[sub.Vertex1];
+-    COptimisedVertex& vertex2 = reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[sub.Vertex2];
+-    CQuadric quadric = vertex1.PositionError;
++    CQuadric quadric;
++    float cost;
++    const COptimisedVertex& vertex1 = Vertices[sub_contraction.Index1];
++    const COptimisedVertex& vertex2 = Vertices[sub_contraction.Index2];
++    quadric = vertex1.PositionError;
+     quadric += vertex2.PositionError;
+-    float cost = (float)(quadric.EvaluateError(position) * 0.5);
+-    cost += vertex1.GetGroupDifference(vertex2) * Parameters_GroupWeight;
++    cost = (float)(quadric.EvaluateError(position) * 0.5);
++    cost = vertex1.GetGroupDifference(vertex2) * Parameters.GroupWeight + cost;
+     cost += (vertex1.Cost > vertex2.Cost) ? vertex1.Cost : vertex2.Cost;
+-    if (vertex2.Normal.Dot(vertex1.Normal) < 0.0f)
+-        cost += Parameters_HighPenalty;
++    if (vertex1.Normal.Dot(vertex2.Normal) < 0.0f)
++        cost += Parameters.HighPenalty;
+     return cost;
+ }
+ 
+-void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
++__declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
+ {
+-    unsigned long vertex1 = contraction.SubContractions[0].Vertex1;
+-    unsigned long unique1 = reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[vertex1].UniqueIndex;
+-    unsigned long vertex2 = contraction.SubContractions[0].Vertex2;
+-    unsigned long unique2 = reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[vertex2].UniqueIndex;
++    unsigned long vertex1 = contraction.SubContractions[0].Index1;
++    unsigned long unique1 = Vertices[vertex1].UniqueIndex;
++    unsigned long vertex2 = contraction.SubContractions[0].Index2;
++    unsigned long unique2 = Vertices[vertex2].UniqueIndex;
+     if (contraction.Unsplit) {
+         ComputeSelfContraction(contraction);
+         return;
+@@ -152,14 +180,14 @@ void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction
+     CQuadric quadric;
+     quadric.Clear();
+     for (unsigned long i = 0; i < contraction.SubContractions.size(); ++i) {
+-        quadric += reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[contraction.SubContractions[i].Vertex1].PositionError;
+-        quadric += reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[contraction.SubContractions[i].Vertex2].PositionError;
++        quadric += Vertices[contraction.SubContractions[i].Index1].PositionError;
++        quadric += Vertices[contraction.SubContractions[i].Index2].PositionError;
+     }
+-    C3DVector position1 = reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[vertex1].Position;
+-    C3DVector position2 = reinterpret_cast<CArray<COptimisedVertex>&>(Vertices)[vertex2].Position;
++    C3DVector position1 = Vertices[vertex1].Position;
++    C3DVector position2 = Vertices[vertex2].Position;
+     C3DVector position = ComputeOptimalVertexPlacement(quadric, position1, position2);
+-    CUniqueVertex unique_vertex1 = reinterpret_cast<CArray<CUniqueVertex>&>(UniqueVertices)[unique1];
+-    CUniqueVertex unique_vertex2 = reinterpret_cast<CArray<CUniqueVertex>&>(UniqueVertices)[unique2];
++    CUniqueVertex unique_vertex1 = UniqueVertices[unique1];
++    CUniqueVertex unique_vertex2 = UniqueVertices[unique2];
+     bool fixed1 = false;
+     if (!contraction.ContainsAllVertices(GetRemainingVertices(unique_vertex1.VertexIndices))) {
+         fixed1 = true;
+@@ -186,18 +214,145 @@ void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction
+     }
+     if (fixed1) {
+         if (fixed2)
+-            cost += Parameters_HighPenalty;
++            cost += Parameters.HighPenalty;
+     }
+     else if (fixed2) {
+         contraction.Weight2 = 1.0f - contraction.Weight2;
+         for (unsigned long k = 0; k < contraction.SubContractions.size(); ++k) {
+             CSubContraction& sub = contraction.SubContractions[k];
+-            unsigned long temp = sub.Vertex1;
+-            sub.Vertex1 = sub.Vertex2;
+-            sub.Vertex2 = temp;
++            unsigned long temp = sub.Index1;
++            sub.Index1 = sub.Index2;
++            sub.Index2 = temp;
+         }
+     }
+     contraction.Cost = cost;
+ }
+ 
+-}
+\ No newline at end of file
++__declspec(noinline) void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
++{
++    if (contraction->Exists) {
++        VertexPairContractions.erase(contraction->ListIterator);
++        contraction->ListIterator = VertexPairContractions.insert(std::pair<const float, CCountedPointer<CVertexPairContraction> >(contraction->Cost, contraction));
++    }
++}
++
++void COptimisedPrimitive::UpdateContractions(const CSubContraction& sub)
++{
++    COptimisedVertex& vertex = Vertices[sub.Index1];
++    for (std::map<unsigned long, CContractionReference>::iterator i = vertex.PairContractions.begin(); i != vertex.PairContractions.end(); ++i) {
++        CContractionReference reference = i->second;
++        CCountedPointer<CVertexPairContraction> contraction = reference.Contraction;
++        ComputeContraction(*contraction);
++        UpdateCost(contraction);
++    }
++}
++
++void COptimisedFace::RemapIndex(unsigned long from, unsigned long to)
++{
++    if (VertexIndices[0] == from) VertexIndices[0] = to;
++    if (VertexIndices[1] == from) VertexIndices[1] = to;
++    if (VertexIndices[2] == from) VertexIndices[2] = to;
++}
++
++void COptimisedPrimitive::PerformSubContraction(const CSubContraction& sub_contraction, const CVertexPairContraction& contraction)
++{
++    unsigned long index1 = sub_contraction.Index1;
++    unsigned long index2 = sub_contraction.Index2;
++    if (index1 == index2)
++        return;
++    COptimisedVertex& vertex1 = Vertices.At(index1);
++    COptimisedVertex& vertex2 = Vertices.At(index2);
++    if (!(vertex1.Exists && vertex2.Exists))
++        return;
++    if (!(vertex1.HasPairContraction(index2) && vertex2.HasPairContraction(index1)))
++        return;
++    const CIndexList& affected_faces = vertex2.FaceList;
++    std::set<unsigned long>::iterator face_itr;
++    if (false) {} else for (face_itr = affected_faces.Begin(); face_itr != affected_faces.End(); ++face_itr) {
++        unsigned long f = *face_itr;
++        COptimisedFace& face = Faces.At(f);
++        if (face.Exists) {
++            face.RemapIndex(index2, index1);
++            if (face.IsDegenerate())
++                face.Exists = false;
++        }
++    }
++    CIndexList facelist = vertex1.FaceList.GetUnion(vertex2.FaceList);
++    vertex1.FaceList.Clear();
++    if (false) {} else for (face_itr = facelist.Begin(); face_itr != facelist.End(); ++face_itr) {
++        unsigned long face_index = *face_itr;
++        if (Faces.At(face_index).Exists)
++            vertex1.FaceList.AddIndex(face_index);
++    }
++    vertex1.RemovePairContraction(index2);
++    vertex2.RemovePairContraction(index1);
++    std::map<unsigned long, CContractionReference>::iterator itr;
++    if (false) {} else for (itr = vertex2.PairContractions.begin(); itr != vertex2.PairContractions.end(); ) {
++        std::map<unsigned long, CContractionReference>::iterator next_itr = itr;
++        ++next_itr;
++        std::pair<const unsigned long, CContractionReference> contr_pair = *itr;
++        unsigned long other_index = contr_pair.first;
++        COptimisedVertex& other_vertex = Vertices.At(other_index);
++        CContractionReference& local_contraction = contr_pair.second;
++        CContractionReference& merged_contraction = vertex1.PairContractions[other_index];
++        if (merged_contraction.Contraction.IsNull()) {
++            local_contraction.Contraction->RemapIndex(index2, index1);
++            merged_contraction = local_contraction;
++        }
++        else if (local_contraction.Contraction->Exists) {
++            local_contraction.Contraction->Exists = false;
++            VertexPairContractions.erase(local_contraction.Contraction->ListIterator);
++        }
++        other_vertex.UpdatePairContractions(other_index, *this);
++        itr = next_itr;
++    }
++    float weight1 = 1.0f - contraction.Weight2;
++    float weight2 = contraction.Weight2;
++    vertex1.Position = contraction.ResultingPosition;
++    vertex1.TextureCoord = vertex1.TextureCoord * weight1 + vertex2.TextureCoord * weight2;
++    vertex1.Normal = vertex1.Normal * weight1 + vertex2.Normal * weight2;
++    if (vertex1.Normal.IsNonZero())
++        vertex1.Normal.Normalise();
++    vertex1.PositionError += vertex2.PositionError;
++    vertex1.PositionError *= 0.5;
++    vertex1.InterpolateGroups(vertex2, contraction.Weight2);
++    if (contraction.Unsplit)
++        ComputeVertexCost(vertex1);
++    else
++        vertex1.Cost = (vertex1.Cost > vertex2.Cost) ? vertex1.Cost : vertex2.Cost;
++    vertex2.Kill();
++}
++
++
++void COptimisedPrimitive::PopFrontContraction()
++{
++    std::multimap<float,CCountedPointer<CVertexPairContraction> >::iterator front = VertexPairContractions.begin();
++    front->second->Exists = false;
++    VertexPairContractions.erase(front);
++}
++
++void COptimisedPrimitive::Optimise(float max_error)
++{
++    while (!VertexPairContractions.empty()) {
++        std::multimap<float,CCountedPointer<CVertexPairContraction> >::iterator pair_itr = VertexPairContractions.begin();
++        CCountedPointer<CVertexPairContraction> contraction_ptr = pair_itr->second;
++        CVertexPairContraction& contraction = *contraction_ptr;
++        if (!contraction.Exists) {
++            PopFrontContraction();
++            continue;
++        }
++        if (contraction.Cost > max_error)
++            return;
++        if (contraction.IsIllegal()) {
++            if (DetectFoldOver(contraction)) {
++                contraction.Cost += Parameters.HighPenalty;
++                UpdateCost(contraction_ptr);
++                continue;
++            }
++        }
++        PerformContraction(contraction);
++        PopFrontContraction();
++    }
++}
++
++}
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeOptimalVertexPlacement_00ac7750.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeOptimalVertexPlacement_00ac7750.cpp
+index 537af17cac..72519a4a37 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeOptimalVertexPlacement_00ac7750.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeOptimalVertexPlacement_00ac7750.cpp
+@@ -1,77 +1,5 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::ComputeOptimalVertexPlacement(const CQuadric&, const C3DVector&, const C3DVector&) -- choose the contracted edge position that minimises the quadric error.
+ // Leaf: ?ComputeOptimalVertexPlacement@COptimisedPrimitive@QuadricOptimiserInternals@@AAE?AVC3DVector@@ABVCQuadric@2@ABV3@1@Z
+ // Retail: 0x00AC7750, 495 bytes, thiscall.
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE
+-#define FABLE_RETAIL_CQUADRIC_GETINVERSEMATRIXPART
+-#define FABLE_RETAIL_CQUADRIC_OPTIMALPLACEMENT
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_OPTIMALPLACEMENT
+-#include <math.h>
+-#include "engine/QuadricOptimiserTypes.h"
+-#include "engine/COptimisedPrimitive.h"
+-
+-#if defined(_MSC_VER)
+-#define FABLE_QUADRIC_BOUNDARY __declspec(noinline)
+-#else
+-#define FABLE_QUADRIC_BOUNDARY
+-#endif
+-
+-extern const float DELTA_NOTIONAL_ZERO;
+-
+-namespace QuadricOptimiserInternals {
+-
+-// The retail function calls these helpers in the same module. Keeping their
+-// bodies visible gives the compiler that call context.
+-FABLE_QUADRIC_BOUNDARY double CQuadric::EvaluateError(const C3DVector& v) const
+-{
+-    float x = v.X, y = v.Y, z = v.Z;
+-    return (z * z) * CC + (y * z * 2.0f) * BC + (y * y) * BB + (x * z * 2.0f) * AC + (x * y * 2.0f) * AB
+-         + (z * 2.0f) * CD + (y * 2.0f) * BD + (x * 2.0f) * AD + (x * x) * AA + DD;
+-}
+-FABLE_QUADRIC_BOUNDARY CMatrix3x4 CQuadric::GetInverseMatrixPart() const
+-{
+-    CMatrix3x4 m;
+-    double c13 = AC * BC - CC * AB;
+-    double c23 = BC * AB - AC * BB;
+-    double c33 = CC * BB - BC * BC;
+-    double det = c33 * AA;
+-    det += c23 * AC;
+-    det += c13 * AB;
+-    double inv = 1.0 / det;
+-    m.E11 = (float)(c33 * inv);
+-    m.E21 = (float)(c13 * inv);
+-    m.E31 = (float)(c23 * inv);
+-    m.E12 = m.E21;
+-    m.E13 = m.E31;
+-    m.E22 = (float)((CC * AA - AC * AC) * inv);
+-    m.E32 = (float)((AC * AB - AA * BC) * inv);
+-    m.E23 = m.E32;
+-    m.E33 = (float)((AA * BB - AB * AB) * inv);
+-    return m;
+-}
+-C3DVector COptimisedPrimitive::ComputeOptimalVertexPlacement(
+-    const CQuadric& quadric, const C3DVector& position1, const C3DVector& position2)
+-{
+-    C3DVector midpoint = (position1 + position2) * 0.5f;
+-    float distance = (position2 - position1).GetMagnitude();
+-    if (quadric.GetDeterminant() > DELTA_NOTIONAL_ZERO) {
+-        CMatrix3x4 inverse = quadric.GetInverseMatrixPart();
+-        C3DVector vect_part = -quadric.GetVectorPart();
+-        C3DVector optimal;
+-        optimal.X = vect_part.X * inverse.E11 + (vect_part.Y * inverse.E21 + vect_part.Z * inverse.E31);
+-        optimal.Y = vect_part.X * inverse.E12 + (vect_part.Y * inverse.E22 + vect_part.Z * inverse.E32);
+-        optimal.Z = vect_part.X * inverse.E13 + (vect_part.Y * inverse.E23 + vect_part.Z * inverse.E33);
+-        float error_optimal = (float)quadric.EvaluateError(optimal);
+-        float error_midpoint = (float)quadric.EvaluateError(midpoint);
+-        if (error_optimal < error_midpoint) {
+-            if ((optimal - midpoint).GetMagnitude() < distance * 2.0f)
+-                return optimal;
+-        }
+-    }
+-    return midpoint;
+-}
+-}
+\ No newline at end of file
++// Unit: the body is in the file of its caller 0x00AC92C0, with the two CQuadric members it needs visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeSubContractionCost_00ac82a0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeSubContractionCost_00ac82a0.cpp
+index 614205a93c..ba493c9830 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeSubContractionCost_00ac82a0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeSubContractionCost_00ac82a0.cpp
+@@ -1,26 +1,5 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::ComputeSubContractionCost(const CSubContraction&,const C3DVector&) -- evaluate vertex-pair contraction cost
+ // Leaf: ?ComputeSubContractionCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEMABVCSubContraction@2@ABVC3DVector@@@Z
+ // Retail: 0x00AC82A0,192 bytes,thiscall
+-#define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_SUBCOST
+-#include "engine/QuadricOptimiserTypes.h"
+-#include "engine/COptimisedPrimitive.h"
+-namespace QuadricOptimiserInternals {
+-void CQuadric::operator+=(const CQuadric& other){AA+=other.AA;AB+=other.AB;AC+=other.AC;AD+=other.AD;BB+=other.BB;BC+=other.BC;BD+=other.BD;CC+=other.CC;CD+=other.CD;DD+=other.DD;Weight+=other.Weight;}
+-
+-float COptimisedPrimitive::ComputeSubContractionCost(const CSubContraction& sub_contraction,const C3DVector& position){
+- CQuadric quadric;
+- float cost;
+- const COptimisedVertex& vertex1=Vertices[sub_contraction.Index1];
+- const COptimisedVertex& vertex2=Vertices[sub_contraction.Index2];
+- quadric=vertex1.PositionError;
+- quadric+=vertex2.PositionError;
+- cost=(float)(quadric.EvaluateError(position)*0.5);
+- cost=vertex1.GetGroupDifference(vertex2)*Parameters.GroupWeight+cost;
+- cost+=(vertex1.Cost>vertex2.Cost)?vertex1.Cost:vertex2.Cost;
+- if(vertex1.Normal.Dot(vertex2.Normal)<0.0f)cost+=Parameters.HighPenalty;
+- return cost;
+-}
+-}
+\ No newline at end of file
++// Unit: the body is in the file of its caller 0x00AC92C0, which needs it visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60.cpp
+index 4d92b5466b..c61e879fe7 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60.cpp
+@@ -1,74 +1,5 @@
+-// Flags: /O2 /Oy /W3
+-#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+-#define FABLE_RETAIL_C3DVECTOR_NORMALISE_NAMED_SQUARED
+-#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+-#define FABLE_RETAIL_C3DVECTOR_SUBTRACT_NAMED_RESULT
+-#define FABLE_RETAIL_C3DVECTOR_CROSS_XZ_GROUP
+ // QuadricOptimiserInternals::COptimisedPrimitive::FindAdjacentFaces() -- rebuild edges by pairing faces that share two unique vertices and have compatible normals.
+ // Leaf: ?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ
+ // Retail: 0x00AC9A60, 745 bytes, thiscall.
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_SET
+-#define FABLE_RETAIL_STLP_SET_COPY
+-#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+-#define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_CARRAY_ORIGINAL_AT_VECTOR_INDEX_PASS22
+-#define FABLE_RETAIL_QUADRIC_ADJACENT_FACE_PASS32
+-#define FABLE_RETAIL_QUADRIC_FACE_FOLD_PASS27
+-#define FABLE_RETAIL_C3DVECTOR_DOT_ORIGINAL_SCOPE_PASS23
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+-#define FABLE_RETAIL_QUADRIC_CINDEXLIST_INTERSECTION
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_JOINADJACENTFACES
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
+-#include "engine/QuadricOptimiserTypes.h"
+-#include "engine/COptimisedPrimitive.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-inline C3DVector COptimisedPrimitive::GetFaceNormal(const COptimisedFace& face) const
+-{
+-    const COptimisedVertex& vertex_a = Vertices[face.VertexIndices[0]];
+-    const COptimisedVertex& vertex_b = Vertices[face.VertexIndices[1]];
+-    const COptimisedVertex& vertex_c = Vertices[face.VertexIndices[2]];
+-    C3DVector normal = (vertex_c.Position - vertex_a.Position) ^ (vertex_b.Position - vertex_a.Position);
+-    if (normal.IsNonZero())
+-        normal.Normalise();
+-    return normal;
+-}
+-
+-}
+-namespace QuadricOptimiserInternals {
+-void COptimisedPrimitive::FindAdjacentFaces()
+-{
+-    Edges.clear();
+-    for (unsigned long c_face = 0; c_face < Faces.size(); ++c_face) {
+-        COptimisedFace& face = Faces[c_face];
+-        for (unsigned long c_side = 0; c_side < 3; ++c_side) {
+-            if (face.Edges[c_side] == -1) {
+-                unsigned long unique1 = face.GetUniqueVertexIndex(c_side);
+-                unsigned long unique2 = face.GetUniqueVertexIndex((c_side + 1) % 3);
+-                CIndexList facelist_1(UniqueVertices.At(unique1).FaceList);
+-                CIndexList facelist_2(UniqueVertices.At(unique2).FaceList);
+-                CIndexList facelist = facelist_1.GetIntersection(facelist_2);
+-                std::set<unsigned long>::iterator face_itr;
+-                for (face_itr = facelist.Begin();
+-                     face_itr != facelist.End(); ++face_itr) {
+-                    unsigned long face_index = *face_itr;
+-                    if (face_index != c_face) {
+-                        COptimisedFace& face2 = Faces[face_index];
+-                        if (GetFaceNormal(face).Dot(GetFaceNormal(face2)) > -0.99f)
+-                            JoinAdjacentFaces(c_face, face_index);
+-                    }
+-                }
+-            }
+-        }
+-    }
+-}
+-}
++// Unit: the body is in the file of 0x00ACA830. Both need GetFaceNormal 0x00AC7CB0 visible, and expand or call the one body. The row is that file.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetFaceNormal_00ac7cb0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetFaceNormal_00ac7cb0.cpp
+index 0072bccc9f..dda4a39841 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetFaceNormal_00ac7cb0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetFaceNormal_00ac7cb0.cpp
+@@ -6,29 +6,5 @@
+ // Shape: the TU's opt-in set of the landed sibling COptimisedPrimitive::Initialise 0x00ACA830 (NORMALISE_NAMED_SQUARED,
+ //   SUBTRACT_NAMED_RESULT, CROSS_XZ_GROUP, MAGNITUDE_SQRTF). The draft's two named edges were the residue (IsNonZero sum order).
+ // Globals (inside the shared C3DVector inlines): DELTA_NOTIONAL_ZERO 0x0129BA3C, GFFastOneOverSqrt table 0x013CE558, 3.0f, 0.5f.
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C3DVECTOR_NORMALISE_NAMED_SQUARED
+-#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+-#define FABLE_RETAIL_C3DVECTOR_SUBTRACT_NAMED_RESULT
+-#define FABLE_RETAIL_C3DVECTOR_CROSS_XZ_GROUP
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+-#include "engine/C3DVector.h"
+-#include "engine/QuadricOptimiserTypes.h"
+-#include "engine/COptimisedPrimitive.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-C3DVector COptimisedPrimitive::GetFaceNormal(const COptimisedFace& face) const
+-{
+-    const COptimisedVertex& vertex_a = Vertices[face.VertexIndices[0]];
+-    const COptimisedVertex& vertex_b = Vertices[face.VertexIndices[1]];
+-    const COptimisedVertex& vertex_c = Vertices[face.VertexIndices[2]];
+-    C3DVector normal = (vertex_c.Position - vertex_a.Position) ^ (vertex_b.Position - vertex_a.Position);
+-    if (normal.IsNonZero())
+-        normal.Normalise();
+-    return normal;
+-}
+-
+-}
+\ No newline at end of file
++// Unit: the body is in the file of 0x00ACA830, which needs it visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
+index e0e0a91c97..0b386ade63 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
+@@ -16,7 +16,18 @@
+ // Inferred: 6 dead release asserts (fable_assert.h, FABLE_RETAIL_ASSERT_DEAD_ARM) before the unique-vertex pair loop: device d, they
+ //   re-key the c2 symbol-numbered ties (pass-2 product order 0x00ACABD2, first length 0x00ACAAF9, SIB order 0x00ACBF3B); 7..12
+ //   identical asserts also match, 0..5 do not.
++// Unit: this file is also the source of the thin rows 0x00AC7CB0 (GetFaceNormal) and 0x00AC9A60 (FindAdjacentFaces). Initialise and FindAdjacentFaces need the body of GetFaceNormal 0x00AC7CB0 visible (7272 and 743 bytes with it only declared).
+ #define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_SET_COPY
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
++#define FABLE_RETAIL_CARRAY_ORIGINAL_AT_VECTOR_INDEX_PASS22
++#define FABLE_RETAIL_QUADRIC_ADJACENT_FACE_PASS32
++#define FABLE_RETAIL_QUADRIC_FACE_FOLD_PASS27
++#define FABLE_RETAIL_QUADRIC_CINDEXLIST_INTERSECTION
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_JOINADJACENTFACES
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_SET
+@@ -40,6 +51,7 @@
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
+ #define FABLE_RETAIL_ASSERT_DEAD_ARM
+ #include <new>
++#include "fable_compiler.h"
+ #include "fable_assert.h"
+ #include "stlport/fable_map.h"
+ #include "engine/CArray.h"
+@@ -49,56 +61,13 @@
+ #include "engine/COptimisedPrimitive.h"
+ 
+ // operator[] of the contraction map is the landed 0x00AD6740; with the shared header's body the row used a copy with other bytes (150 against 137). The declaration leaves the call and the frame as in retail.
++// operator[] of the vertices' contraction map is the landed 0x00AD64C0; built here the body has 169 bytes and is no copy of it.
++extern template QuadricOptimiserInternals::CContractionReference& std::map<unsigned long, QuadricOptimiserInternals::CContractionReference>::operator[](const unsigned long&);   // 0x00AD64C0
+ extern template CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>& std::map<std::pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const std::pair<long, long>&);
+ namespace QuadricOptimiserInternals {
+ 
+ typedef std::map<unsigned long,CContractionReference> CPairContractionMap;
+ 
+-void CQuadric::Clear()
+-{
+-    AA = 0.0;
+-    AB = 0.0;
+-    AC = 0.0;
+-    AD = 0.0;
+-    BB = 0.0;
+-    BC = 0.0;
+-    BD = 0.0;
+-    CC = 0.0;
+-    CD = 0.0;
+-    DD = 0.0;
+-    Weight = 0.0;
+-}
+-
+-void CQuadric::operator+=(const CQuadric& other)
+-{
+-    AA += other.AA;
+-    AB += other.AB;
+-    AC += other.AC;
+-    AD += other.AD;
+-    BB += other.BB;
+-    BC += other.BC;
+-    BD += other.BD;
+-    CC += other.CC;
+-    CD += other.CD;
+-    DD += other.DD;
+-    Weight += other.Weight;
+-}
+-
+-void CQuadric::operator*=(double scale)
+-{
+-    AA *= scale;
+-    AB *= scale;
+-    AC *= scale;
+-    AD *= scale;
+-    BB *= scale;
+-    BC *= scale;
+-    BD *= scale;
+-    CC *= scale;
+-    CD *= scale;
+-    DD *= scale;
+-    Weight *= scale;
+-}
+-
+ C3DVector COptimisedPrimitive::GetFaceNormal(const COptimisedFace& face) const
+ {
+     const COptimisedVertex& vertex0 = Vertices[face.VertexIndices[0]];
+@@ -110,6 +79,52 @@ C3DVector COptimisedPrimitive::GetFaceNormal(const COptimisedFace& face) const
+     return normal;
+ }
+ 
++namespace {
++// Fidelity: scaffolding, not retail. Clear, operator*= and operator+= (0x00AC6CE0, 0x00AC6EF0, 0x00AC6E80) are expanded at every use here, and called in 0x00AC92C0 of
++//   the same retail object. With their bodies in this file the homes stand twice; only declared, the row calls them (DIFFER 5737v7256). So the expansions are written as helpers.
++inline void ClearQuadric(CQuadric& quadric)
++{
++    quadric.AA = 0.0;
++    quadric.AB = 0.0;
++    quadric.AC = 0.0;
++    quadric.AD = 0.0;
++    quadric.BB = 0.0;
++    quadric.BC = 0.0;
++    quadric.BD = 0.0;
++    quadric.CC = 0.0;
++    quadric.CD = 0.0;
++    quadric.DD = 0.0;
++    quadric.Weight = 0.0;
++}
++inline void ScaleQuadric(CQuadric& quadric, double scale)
++{
++    quadric.AA *= scale;
++    quadric.AB *= scale;
++    quadric.AC *= scale;
++    quadric.AD *= scale;
++    quadric.BB *= scale;
++    quadric.BC *= scale;
++    quadric.BD *= scale;
++    quadric.CC *= scale;
++    quadric.CD *= scale;
++    quadric.DD *= scale;
++    quadric.Weight *= scale;
++}
++inline void AddQuadric(CQuadric& quadric, const CQuadric& other)
++{
++    quadric.AA += other.AA;
++    quadric.AB += other.AB;
++    quadric.AC += other.AC;
++    quadric.AD += other.AD;
++    quadric.BB += other.BB;
++    quadric.BC += other.BC;
++    quadric.BD += other.BD;
++    quadric.CC += other.CC;
++    quadric.CD += other.CD;
++    quadric.DD += other.DD;
++    quadric.Weight += other.Weight;
++}
++}
+ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
+ {
+     Parameters = parameters;
+@@ -118,7 +133,7 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
+ 
+     for (unsigned long i = 0; i < Vertices.size(); i++) {
+         COptimisedVertex& vertex = Vertices[i];
+-        vertex.PositionError.Clear();
++        ClearQuadric(vertex.PositionError);
+         vertex.Cost = 0.0f;
+     }
+ 
+@@ -153,17 +168,17 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
+         if (normal.IsNonZero()) {
+             normal.Normalise();
+             quadric.Initialise(normal, vertex2.Position, 1.0f);
+-            quadric *= longest * longest * 0.5f;
+-            vertex0.PositionError += quadric;
+-            vertex1.PositionError += quadric;
+-            vertex2.PositionError += quadric;
++            ScaleQuadric(quadric, longest * longest * 0.5f);
++            AddQuadric(vertex0.PositionError, quadric);
++            AddQuadric(vertex1.PositionError, quadric);
++            AddQuadric(vertex2.PositionError, quadric);
+         }
+     }
+ 
+     for (unsigned long i = 0; i < Vertices.size(); i++) {
+         COptimisedVertex& vertex = Vertices[i];
+         if (vertex.PositionError.Weight > 0.0)
+-            vertex.PositionError *= scaling_squared / vertex.PositionError.Weight;
++            ScaleQuadric(vertex.PositionError, scaling_squared / vertex.PositionError.Weight);
+     }
+ 
+     for (unsigned long i = 0; i < Faces.size(); i++) {
+@@ -184,9 +199,9 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
+                     unsigned long index_b = face.VertexIndices[(e + 1) % 3];
+                     quadric.Initialise(crease_normal, vertex_a.Position, 1.0f);
+                     float weight = -dot;    // FITTED: one more float IL tuple moves the post-call scheduling (0x00ACB22D..0x00ACB258)
+-                    quadric *= weight;
+-                    vertex_a.PositionError += quadric;
+-                    vertices[index_b].PositionError += quadric;
++                    ScaleQuadric(quadric, weight);
++                    AddQuadric(vertex_a.PositionError, quadric);
++                    AddQuadric(vertices[index_b].PositionError, quadric);
+                 }
+             }
+         }
+@@ -205,9 +220,9 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
+             if (edge_normal.IsNonZero())
+                 edge_normal.Normalise();
+             quadric.Initialise(edge_normal, vertex_a.Position, 0.0f);
+-            quadric *= edge.GetSquaredMagnitude() * parameters.EdgeWeight * scaling_squared;
+-            vertex_a.PositionError += quadric;
+-            vertex_b.PositionError += quadric;
++            ScaleQuadric(quadric, edge.GetSquaredMagnitude() * parameters.EdgeWeight * scaling_squared);
++            AddQuadric(vertex_a.PositionError, quadric);
++            AddQuadric(vertex_b.PositionError, quadric);
+             vertex_a.Cost += parameters.EdgeCost;
+             vertex_b.Cost += parameters.EdgeCost;
+         }
+@@ -304,4 +319,31 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
+     }
+ }
+ 
+-}
+\ No newline at end of file
++
++void COptimisedPrimitive::FindAdjacentFaces()
++{
++    Edges.clear();
++    for (unsigned long c_face = 0; c_face < Faces.size(); ++c_face) {
++        COptimisedFace& face = Faces[c_face];
++        for (unsigned long c_side = 0; c_side < 3; ++c_side) {
++            if (face.Edges[c_side] == -1) {
++                unsigned long unique1 = face.GetUniqueVertexIndex(c_side);
++                unsigned long unique2 = face.GetUniqueVertexIndex((c_side + 1) % 3);
++                CIndexList facelist_1(UniqueVertices.At(unique1).FaceList);
++                CIndexList facelist_2(UniqueVertices.At(unique2).FaceList);
++                CIndexList facelist = facelist_1.GetIntersection(facelist_2);
++                std::set<unsigned long>::iterator face_itr;
++                for (face_itr = facelist.Begin();
++                     face_itr != facelist.End(); ++face_itr) {
++                    unsigned long face_index = *face_itr;
++                    if (face_index != c_face) {
++                        COptimisedFace& face2 = Faces[face_index];
++                        if (GetFaceNormal(face).Dot(GetFaceNormal(face2)) > -0.99f)
++                            JoinAdjacentFaces(c_face, face_index);
++                    }
++                }
++            }
++        }
++    }
++}
++}
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp
+index ec797063ab..fdf6752747 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp
+@@ -1,71 +1,6 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::Optimise(float max_error) -- contract vertex pairs cheapest first until the cheapest costs more than max_error: pop stale (non-existing) contractions, re-cost illegal fold-overs with the high penalty, perform the rest
+ // Fidelity: test legality, then handle fold-over in the nested branch at 0x00ACDA3C.
+ // Leaf: ?Optimise@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+-// Flags: /Gr
+ // Retail: Fable.exe, 0x00ACD960, 383 bytes, thiscall, ret 4.
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_SET
+-#define FABLE_RETAIL_STLP_MULTIMAP_BEGIN_END
+-#define FABLE_RETAIL_STLP_MULTIMAP_EMPTY
+-#define FABLE_RETAIL_STLP_SET_EMPTY
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+-#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_ISILLEGAL
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_DETECTFOLDOVER_SUB
+-#include <new>
+-#include "stlport/fable_map.h"
+-#include "engine/CArray.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/C3DVector.h"
+-#include "engine/QuadricOptimiserTypes.h"
+-#include "engine/COptimisedPrimitive.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-void COptimisedPrimitive::Optimise(float max_error)
+-{
+-    while (!VertexPairContractions.empty()) {
+-        std::multimap<float,CCountedPointer<CVertexPairContraction> >::iterator pair_itr = VertexPairContractions.begin();
+-        CCountedPointer<CVertexPairContraction> contraction_ptr = pair_itr->second;
+-        CVertexPairContraction& contraction = *contraction_ptr;
+-        if (!contraction.Exists) {
+-            PopFrontContraction();
+-            continue;
+-        }
+-        if (contraction.Cost > max_error)
+-            return;
+-        if (contraction.IsIllegal()) {
+-            if (DetectFoldOver(contraction)) {
+-                contraction.Cost += Parameters.HighPenalty;
+-                UpdateCost(contraction_ptr);
+-                continue;
+-            }
+-        }
+-        PerformContraction(contraction);
+-        PopFrontContraction();
+-    }
+-}
+-
+-void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
+-{
+-    if (contraction->Exists) {
+-        VertexPairContractions.erase(contraction->ListIterator);
+-        contraction->ListIterator = VertexPairContractions.insert(std::pair<const float,CCountedPointer<CVertexPairContraction> >(contraction->Cost, contraction));
+-    }
+-}
+-
+-void COptimisedPrimitive::PopFrontContraction()
+-{
+-    std::multimap<float,CCountedPointer<CVertexPairContraction> >::iterator front = VertexPairContractions.begin();
+-    front->second->Exists = false;
+-    VertexPairContractions.erase(front);
+-}
+-
+-
+-}
+\ No newline at end of file
++// Unit: the body is in the file of 0x00AC92C0, whose neighbour UpdateCost it calls and needs visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0.cpp
+index 3af41b1ab9..2259fe4a51 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0.cpp
+@@ -1,6 +1,5 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::PerformSubContraction(const CSubContraction&, const CVertexPairContraction&) -- merge vertex Index2 into vertex Index1: remap and cull vertex2's faces, take the union face list, move vertex2's pair contractions onto vertex1, blend position / texture / normal / error / groups, recost, kill vertex2
+ // Leaf: ?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@ABVCVertexPairContraction@2@@Z
+-// Flags: /Gr (the same-TU Initialise 0x00ACA830 flag; this leaf grades RELOCATION_MATCH with stock flags too)
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ACCBF0, 1264 bytes, thiscall `ret 8`, lib_3d_quadric_optimiser_internals.cpp.
+ // Source forms: FableWin.pdb 0x034C9C80 (statement order, callees, `for` loops behind the VC6 for-scope idiom) and its local records
+ //   (index1 / index2, vertex1 / vertex2, affected_faces = vertex2.FaceList, face_itr and itr at function scope, f / face, facelist,
+@@ -18,137 +17,10 @@
+ //   0x00AD64C0 (the value_type temporary is only read: `dec [esi] ; jne` release, no reloads).
+ //   FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27 / _DECREMENT_SIZE_BODY (header scaffolding, as in 9 / 15 landed rows) make
+ //   the emitted _Rb_global<bool>::_M_increment / _M_decrement pick-any copies equal their /Os owners 0x004292C0 / 0x004294E2.
+-// Fidelity: same-TU strong definitions of 0x00AC6E80 (CQuadric::operator+=) and 0x00AC6F50 (COptimisedFace::RemapIndex) (retail
++// Unit: 0x00AC6E80 (CQuadric::operator+=) and 0x00AC6F50 (COptimisedFace::RemapIndex) stand in the same file (retail
+ //   TU-mates, GOTCHAS nf96a): retail calls IsDegenerate straight after RemapIndex with ecx left from it (0x00ACCCAB / 0x00ACCCB0) and
+ //   operator*= straight after operator+= (0x00ACD06A / 0x00ACD07B); VC7.1 knows a callee leaves ecx alone only from an already-compiled
+ //   same-TU definition (declaration only: `mov ecx,esi` / `lea ebp` + `mov ecx,ebp` reloads). Measured minimal set: without the +=
+-//   copy 8 masked differences, without the RemapIndex copy 4; a copy of operator*= (0x00AC6EF0) changes nothing and is left out.
+-// Debt (R3, EXTRA_RULES 2026-11-27 step 3; coordinator 2026-12-08): the two same-TU bodies below are strong second definitions of the
+-//   landed rows 0x00AC6E80 / 0x00AC6F50 (LNK2005 once object mode links them). Without them the row is DIFFER(1268v1264) (v/g1.cpp), so
+-//   they stay; fold them into one Option S unit with those rows once they move onto the shared Quadric headers.
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_CARRAY_AT
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+-#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+-#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+-#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+-#define FABLE_RETAIL_STLP_SET
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_POSTINC
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+-#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ORIGINAL_YXZ
+-#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+-#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+-#define FABLE_RETAIL_CQUADRIC_MEMBERS
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+-#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+-#include <new>
+-#include "stlport/fable_map.h"
+-#include "engine/CArray.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/C3DVector.h"
+-#include "engine/QuadricOptimiserTypes.h"
+-#include "engine/COptimisedPrimitive.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-// Fidelity: same-TU strong definition of 0x00AC6E80 (retail TU-mate)
+-void CQuadric::operator+=(const CQuadric& other)
+-{
+-    AA += other.AA;
+-    AB += other.AB;
+-    AC += other.AC;
+-    AD += other.AD;
+-    BB += other.BB;
+-    BC += other.BC;
+-    BD += other.BD;
+-    CC += other.CC;
+-    CD += other.CD;
+-    DD += other.DD;
+-    Weight += other.Weight;
+-}
+-
+-
+-// Fidelity: same-TU strong definition of 0x00AC6F50 (retail TU-mate)
+-void COptimisedFace::RemapIndex(unsigned long from, unsigned long to)
+-{
+-    if (VertexIndices[0] == from) VertexIndices[0] = to;
+-    if (VertexIndices[1] == from) VertexIndices[1] = to;
+-    if (VertexIndices[2] == from) VertexIndices[2] = to;
+-}
+-
+-void COptimisedPrimitive::PerformSubContraction(const CSubContraction& sub_contraction, const CVertexPairContraction& contraction)
+-{
+-    unsigned long index1 = sub_contraction.Index1;
+-    unsigned long index2 = sub_contraction.Index2;
+-    if (index1 == index2)
+-        return;
+-    COptimisedVertex& vertex1 = Vertices.At(index1);
+-    COptimisedVertex& vertex2 = Vertices.At(index2);
+-    if (!(vertex1.Exists && vertex2.Exists))
+-        return;
+-    if (!(vertex1.HasPairContraction(index2) && vertex2.HasPairContraction(index1)))
+-        return;
+-    const CIndexList& affected_faces = vertex2.FaceList;
+-    std::set<unsigned long>::iterator face_itr;
+-    if (false) {} else for (face_itr = affected_faces.Begin(); face_itr != affected_faces.End(); ++face_itr) {
+-        unsigned long f = *face_itr;
+-        COptimisedFace& face = Faces.At(f);
+-        if (face.Exists) {
+-            face.RemapIndex(index2, index1);
+-            if (face.IsDegenerate())
+-                face.Exists = false;
+-        }
+-    }
+-    CIndexList facelist = vertex1.FaceList.GetUnion(vertex2.FaceList);
+-    vertex1.FaceList.Clear();
+-    if (false) {} else for (face_itr = facelist.Begin(); face_itr != facelist.End(); ++face_itr) {
+-        unsigned long face_index = *face_itr;
+-        if (Faces.At(face_index).Exists)
+-            vertex1.FaceList.AddIndex(face_index);
+-    }
+-    vertex1.RemovePairContraction(index2);
+-    vertex2.RemovePairContraction(index1);
+-    std::map<unsigned long, CContractionReference>::iterator itr;
+-    if (false) {} else for (itr = vertex2.PairContractions.begin(); itr != vertex2.PairContractions.end(); ) {
+-        std::map<unsigned long, CContractionReference>::iterator next_itr = itr;
+-        ++next_itr;
+-        std::pair<const unsigned long, CContractionReference> contr_pair = *itr;
+-        unsigned long other_index = contr_pair.first;
+-        COptimisedVertex& other_vertex = Vertices.At(other_index);
+-        CContractionReference& local_contraction = contr_pair.second;
+-        CContractionReference& merged_contraction = vertex1.PairContractions[other_index];
+-        if (merged_contraction.Contraction.IsNull()) {
+-            local_contraction.Contraction->RemapIndex(index2, index1);
+-            merged_contraction = local_contraction;
+-        }
+-        else if (local_contraction.Contraction->Exists) {
+-            local_contraction.Contraction->Exists = false;
+-            VertexPairContractions.erase(local_contraction.Contraction->ListIterator);
+-        }
+-        other_vertex.UpdatePairContractions(other_index, *this);
+-        itr = next_itr;
+-    }
+-    float weight1 = 1.0f - contraction.Weight2;
+-    float weight2 = contraction.Weight2;
+-    vertex1.Position = contraction.ResultingPosition;
+-    vertex1.TextureCoord = vertex1.TextureCoord * weight1 + vertex2.TextureCoord * weight2;
+-    vertex1.Normal = vertex1.Normal * weight1 + vertex2.Normal * weight2;
+-    if (vertex1.Normal.IsNonZero())
+-        vertex1.Normal.Normalise();
+-    vertex1.PositionError += vertex2.PositionError;
+-    vertex1.PositionError *= 0.5;
+-    vertex1.InterpolateGroups(vertex2, contraction.Weight2);
+-    if (contraction.Unsplit)
+-        ComputeVertexCost(vertex1);
+-    else
+-        vertex1.Cost = (vertex1.Cost > vertex2.Cost) ? vertex1.Cost : vertex2.Cost;
+-    vertex2.Kill();
+-}
+-
+-}
+\ No newline at end of file
++//   body 8 masked differences, without RemapIndex 4; a body of operator*= (0x00AC6EF0) changes nothing and is left out.
++// Unit: the body is in the file of 0x00AC92C0, whose neighbours operator+= and RemapIndex it calls and needs visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+index 0cda6b70aa..4f9dbaebd9 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+@@ -1,7 +1,5 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::UpdateContractions(const CSubContraction& sub) -- after a sub-pair contraction, recompute every pair contraction that references the sub-pair's first vertex and re-key its cost
+ // Leaf: ?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC96E0, 236 bytes (+4 int3), thiscall `ret 4`.
+ // Identity: Ego_r.pdb `?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z`
+ //   (private); its only caller is the landed COptimisedPrimitive::PerformContraction 0x00ACD840 (third loop, declared
+@@ -18,295 +16,5 @@
+ //   carry same-TU `__declspec(noinline)` bodies (UpdateCost following its retail code, a ComputeContraction stand-in): with them
+ //   declaration-only, VC7.1 treats the frame local as escaped -- it re-reads Data for ComputeContraction and Info
+ //   after UpdateCost and in the release (252 bytes); with the bodies visible it keeps both in eax/esi as retail.
+-extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-namespace QuadricOptimiserInternals {
+-class CVertexPairContraction;
+-class CContractionReference {
+-public:
+-    CCountedPointer<CVertexPairContraction> Contraction;   // +0
+-    unsigned long                           SubIndex;      // +8
+-};
+-}
+-
+-namespace std {
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Tp _M_data;
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _T1, class _T2>
+-inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+-{
+-    return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+-}
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0C
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-
+-template <class _Dummy> class _Rb_global {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+-    static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+-                                                  _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+-    static _Base_ptr __cdecl _M_increment(_Base_ptr _M_node)
+-    {
+-        if (_M_node->_M_right != 0) {
+-            _M_node = _M_node->_M_right;
+-            while (_M_node->_M_left != 0)
+-                _M_node = _M_node->_M_left;
+-        }
+-        else {
+-            _Base_ptr __y = _M_node->_M_parent;
+-            while (_M_node == __y->_M_right) {
+-                _M_node = __y;
+-                __y = __y->_M_parent;
+-            }
+-            if (_M_node->_M_right != __y)
+-                _M_node = __y;
+-        }
+-        return _M_node;
+-    }
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-    bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+-    bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+-template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+-
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
+-    typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    typename _Traits::pointer operator->() const { return &(operator*()); }
+-    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-
+-    _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+-    unsigned int _M_node_count;                                    // +0x04
+-    _Compare     _M_key_compare;                                   // +0x08
+-
+-    _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+-    void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+-    _Link_type _M_create_node(const value_type& __x)
+-    {
+-        _Link_type __tmp = _M_allocate_node();
+-        new (&__tmp->_M_value_field) value_type(__x);
+-        return __tmp;
+-    }
+-    _Link_type _M_clone_node(_Link_type __x)
+-    {
+-        _Link_type __tmp = _M_create_node(__x->_M_value_field);
+-        __tmp->_M_color = __x->_M_color;
+-        __tmp->_M_left = 0;
+-        __tmp->_M_right = 0;
+-        return __tmp;
+-    }
+-    _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+-    static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+-    static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+-
+-    iterator begin() { return iterator(_M_leftmost()); }
+-    iterator end() { return iterator(_M_header._M_data); }
+-
+-    iterator insert_unique(iterator __position, const value_type& __x);
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);
+-    pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_equal(const value_type& __x);       // 0x00AD54B0 for the cost multimap
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;
+-    void erase(iterator __position)
+-    {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-            _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+-        __y->_M_value_field.~value_type();
+-        _M_deallocate_node(__y);
+-        --_M_node_count;
+-    }
+-};
+-
+-
+-template <class _Key, class _Tp, class _Compare, class _Alloc> class multimap {
+-public:
+-    typedef _Key key_type;
+-    typedef _Tp mapped_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;                                     // +0x00
+-    iterator insert(const value_type& __x) { return _M_t.insert_equal(__x); }
+-    void erase(iterator __position) { _M_t.erase(__position); }
+-};
+-
+-template <class _Key, class _Tp, class _Compare, class _Alloc> class map {
+-public:
+-    typedef _Key key_type;
+-    typedef _Tp mapped_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    typedef typename _Rep_type::const_iterator const_iterator;
+-    _Rep_type _M_t;                                     // +0x00
+-    iterator begin() { return _M_t.begin(); }
+-    iterator end() { return _M_t.end(); }
+-};
+-
+-}   // namespace std
+-
+-#include "engine/C3DVector.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-class CSubContraction {
+-public:
+-    unsigned long Vertex1;                              // +0x00
+-    unsigned long Vertex2;                              // +0x04
+-};
+-
+-template <class T> class CArray {                       // retail STLport vector, 12 bytes
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return _M_start[n]; }
+-};
+-
+-typedef std::multimap<float, CCountedPointer<CVertexPairContraction>, std::less<float>,
+-                       std::allocator<std::pair<const float, CCountedPointer<CVertexPairContraction> > > > TContractionQueue;
+-
+-class CVertexPairContraction {                          // retail layout (landed PerformContraction 0x00ACD840)
+-public:
+-    bool                      Exists;                   // +0x00
+-    bool                      Unsplit;                  // +0x01
+-    CArray<CSubContraction>   SubContractions;          // +0x04
+-    float                     Weight2;                  // +0x10
+-    float                     Cost;                     // +0x14
+-    C3DVector                 ResultingPosition;        // +0x18
+-    TContractionQueue::iterator ListIterator;           // +0x24
+-};
+-
+-class COptimisedVertex {                                // retail 0xB8 bytes
+-public:
+-    C3DVector     Position;                             // +0x00
+-    C3DVector     Normal;                               // +0x0C
+-    C3DVector     TextureCoord;                         // +0x18
+-    unsigned char _pad24[0xA8 - 0x24];                  // PositionError +0x28, Cost +0x80, FaceList +0x84, Exists +0x90,
+-                                                        // UniqueIndex +0x94, OutputIndex +0x98, Groups +0x9C
+-    std::map<unsigned long, CContractionReference, std::less<unsigned long>,
+-              std::allocator<std::pair<const unsigned long, CContractionReference> > > PairContractions;   // +0xA8
+-    unsigned char _padB4[4];
+-};
+-
+-class COptimisedPrimitive {
+-public:
+-    long                       MaterialIndex;           // +0x00
+-    unsigned char              UniqueVertices[0xC];     // +0x04
+-    CArray<COptimisedVertex>   Vertices;                // +0x10
+-    unsigned char              Faces[0xC];              // +0x1C
+-    unsigned char              Edges[0xC];              // +0x28
+-    TContractionQueue          VertexPairContractions;  // +0x34
+-private:
+-    void ComputeSelfContraction(CVertexPairContraction& contraction);                          // 0x00AC7EB0
+-    void ComputeContraction(CVertexPairContraction& contraction);                              // 0x00AC92C0
+-    void UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction);               // 0x00AC8A60
+-    void UpdateContractions(const CSubContraction& sub);
+-};
+-
+-// Same-TU callees (retail holds both bodies in this TU). UpdateCost follows its retail code (0x00AC8A60: erase the
+-// contraction's queue entry, re-insert it under its new cost); ComputeContraction is a stand-in that keeps only the
+-// opening Unsplit dispatch of the 0xD4-frame retail body 0x00AC92C0. Both stay out of line as in retail.
+-__declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
+-{
+-    if (contraction.Unsplit)
+-        ComputeSelfContraction(contraction);
+-}
+-
+-__declspec(noinline) void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
+-{
+-    if (contraction->Exists) {
+-        VertexPairContractions.erase(contraction->ListIterator);
+-        contraction->ListIterator = VertexPairContractions.insert(TContractionQueue::value_type(contraction->Cost, contraction));
+-    }
+-}
+-
+-void COptimisedPrimitive::UpdateContractions(const CSubContraction& sub)
+-{
+-    COptimisedVertex& vertex = Vertices[sub.Vertex1];
+-    for (std::map<unsigned long, CContractionReference, std::less<unsigned long>,
+-                   std::allocator<std::pair<const unsigned long, CContractionReference> > >::iterator i =
+-             vertex.PairContractions.begin();
+-         i != vertex.PairContractions.end(); ++i) {
+-        CContractionReference reference = i->second;
+-        CCountedPointer<CVertexPairContraction> contraction = reference.Contraction;
+-        ComputeContraction(*contraction);
+-        UpdateCost(contraction);
+-    }
+-}
+-
+-}
+\ No newline at end of file
++// Unit: the body is in the file of 0x00AC92C0, which it calls and needs visible; the row is that file, on the shared headers. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+index 513aec38af..93ddcd193e 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+@@ -1,59 +1,4 @@
+ // 00ac8a60 QuadricOptimiserInternals::COptimisedPrimitive::UpdateCost
+ // Leaf: ?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Flags:
+-#include <stddef.h>
+-#include <new>
+-extern "C" void*__cdecl malloc(size_t);
+-#include "engine/CCountedPointer.h"
+-#define COptimisedPrimitive COptimisedPrimitiveFields
+-#include "engine/COptimisedPrimitive.h"
+-#undef COptimisedPrimitive
+-namespace std{
+-template<class T>class allocator{public:T*allocate(size_t n){return static_cast<T*>(malloc(n*sizeof(T)));}};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A>class _Vector_base{protected:T*_M_start,*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;};
+-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{};
+-template<class A,class B>struct pair{typedef A first_type;typedef B second_type;A first;B second;pair(const A&a,const B&b):first(a),second(b){}};
+-template<class A,class R>struct unary_function{typedef A argument_type;typedef R result_type;};
+-template<class A,class B,class R>struct binary_function{typedef A first_argument_type;typedef B second_argument_type;typedef R result_type;};
+-template<class T>struct less:public binary_function<T,T,bool>{bool operator()(const T&a,const T&b)const{return a<b;}};
+-template<class P>struct _Select1st:public unary_function<P,typename P::first_type>{const typename P::first_type&operator()(const P&p)const{return p.first;}};
+-template<class T>struct _Nonconst_traits{typedef T*pointer;typedef T&reference;};
+-struct _Rb_tree_node_base{bool _M_color;_Rb_tree_node_base*_M_parent,*_M_left,*_M_right;};
+-template<class Dummy>class _Rb_global{public:static void __cdecl _Rebalance(_Rb_tree_node_base*,_Rb_tree_node_base*&);};
+-template<class T>struct _Rb_tree_node:public _Rb_tree_node_base{T _M_value_field;};
+-struct _Rb_tree_base_iterator{_Rb_tree_node_base*_M_node;};
+-template<class T,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iterator{_Rb_tree_iterator(){} _Rb_tree_iterator(_Rb_tree_node<T>*node){_M_node=node;} _Rb_tree_iterator(const _Rb_tree_iterator&x){_M_node=x._M_node;}};
+-template<class T,class A>struct _Rb_tree_base{protected:_STLP_alloc_proxy<_Rb_tree_node<T>*,_Rb_tree_node<T>,allocator<_Rb_tree_node<T> > >_M_header;};
+-template<class K,class V,class Select,class Compare,class A=allocator<V> >class _Rb_tree:public _Rb_tree_base<V,A>{protected:unsigned int _M_node_count;Compare _M_key_compare;public:typedef _Rb_tree_iterator<V,_Nonconst_traits<V> >iterator;void erase(iterator);__declspec(noinline) iterator insert_equal(const V&v){_Rb_tree_node<V>*y=this->_M_header._M_data;_Rb_tree_node<V>*x=static_cast<_Rb_tree_node<V>*>(y->_M_parent);while(x){y=x;x=static_cast<_Rb_tree_node<V>*>(_M_key_compare(Select()(v),Select()(x->_M_value_field))?x->_M_left:x->_M_right);}return _M_insert(x,y,v,0);}
+-private:
+- __declspec(noinline) iterator _M_insert(_Rb_tree_node_base*x,_Rb_tree_node_base*y,const V&v,_Rb_tree_node_base*w){
+-  _Rb_tree_node<V>*z;
+-  if(y==this->_M_header._M_data||(w==0&&(x!=0||_M_key_compare(Select()(v),Select()(static_cast<_Rb_tree_node<V>*>(y)->_M_value_field))))){
+-   z=_M_create_node(v);y->_M_left=z;
+-   if(y==this->_M_header._M_data){this->_M_header._M_data->_M_parent=z;this->_M_header._M_data->_M_right=z;}else if(y==this->_M_header._M_data->_M_left)this->_M_header._M_data->_M_left=z;
+-  }else{z=_M_create_node(v);y->_M_right=z;if(y==this->_M_header._M_data->_M_right)this->_M_header._M_data->_M_right=z;}
+-  z->_M_parent=y;z->_M_left=z->_M_right=0;_Rb_global<bool>::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;return iterator(z);
+- }
+-protected:
+- _Rb_tree_node<V>*_M_create_node(const V&v){_Rb_tree_node<V>*n=this->_M_header.allocate(1);new(&n->_M_value_field)V(v);return n;}
+-};
+-template<class K,class V,class C=less<K>,class A=allocator<pair<const K,V> > >class multimap{typedef pair<const K,V>value_type;typedef _Rb_tree<K,value_type,_Select1st<value_type>,C,A>_Rep_type;_Rep_type _M_t;public:typedef typename _Rep_type::iterator iterator;void erase(iterator p){_M_t.erase(p);}iterator insert(const value_type&v){return _M_t.insert_equal(v);}};
+-}
+-template<class T>class CArray:public std::vector<T>{};
+-#include "engine/C3DVector.h"
+-namespace QuadricOptimiserInternals{
+-class CSubContraction;class CVertexPairContraction;
+-typedef std::multimap<float,CCountedPointer<CVertexPairContraction> > ContractionMap;
+-// Layout: original fields; retail CArray is12 bytes, reducing donor offsets by4.
+-class CVertexPairContraction{public:bool Exists,Unsplit;CArray<CSubContraction>SubContractions;float Weight2,Cost;C3DVector ResultingPosition;ContractionMap::iterator ListIterator;};
+-// Layout: shared flattened fields; original class namespace and private method restored.
+-class COptimisedPrimitive:public COptimisedPrimitiveFields{void UpdateCost(const CCountedPointer<CVertexPairContraction>&);};
+-void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>&contraction){
+- if(contraction->Exists){
+-  reinterpret_cast<ContractionMap&>(VertexPairContractions).erase(contraction->ListIterator);
+-  contraction->ListIterator=reinterpret_cast<ContractionMap&>(VertexPairContractions).insert(std::pair<const float,CCountedPointer<CVertexPairContraction> >(contraction->Cost,contraction));
+- }
+-}
+-}
+\ No newline at end of file
++// Unit: the body is in the file of 0x00AC92C0, whose neighbour 0x00AC96E0 needs it visible; the row is that file, on the shared headers. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_GetGroupDifference_00ac7ff0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_GetGroupDifference_00ac7ff0.cpp
+index 339ea8fa79..c7e23b9188 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_GetGroupDifference_00ac7ff0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_GetGroupDifference_00ac7ff0.cpp
+@@ -1,23 +1,5 @@
+-// 00ac7ff0 QuadricOptimiserInternals::COptimisedVertex::GetGroupDifference
+-// Flags: /O2 /Oy /W3
+-// Leaf: GetGroupDifference
+-#include "fable_compiler.h"
+-#include <math.h>
+-namespace X_00ac7ff0 {
+-namespace std {
+-struct _Rb_tree_node{unsigned char Colour;unsigned char Pad[3];_Rb_tree_node*Parent,*Left,*Right;unsigned Key;float Weight;};
+-struct _Rb_tree_iterator{_Rb_tree_node*Node;FABLE_FORCEINLINE void increment(){if(Node->Right){Node=Node->Right;while(Node->Left)Node=Node->Left;}else{_Rb_tree_node*p=Node->Parent;while(Node==p->Right){Node=p;p=p->Parent;}if(Node->Right!=p)Node=p;}}};
+-template<class K,class V>struct map;template<>struct map<unsigned,float>{_Rb_tree_node*Header;unsigned Count;FABLE_FORCEINLINE _Rb_tree_node*find(unsigned key)const{_Rb_tree_node*y=Header,*x=Header->Parent;while(x){if(!(x->Key<key)){y=x;x=x->Left;}else x=x->Right;}if(y==Header||key<y->Key)y=Header;return y;}};
+-}
+-// Layout: retail group-map header at this+0x9c; tree node parent+4,left+8,right+12,key+16,weight+20. No active COptimisedVertex header exists.
+-// Fidelity: shared keys subtract this node weight from the previously copied same weight, as the retail instructions do.
+-namespace QuadricOptimiserInternals {
+-struct COptimisedVertex{char EarlierFields[0x9c];std::map<unsigned,float> Groups;float GetGroupDifference(const COptimisedVertex&)const;};
+-float COptimisedVertex::GetGroupDifference(const COptimisedVertex&other)const{
+- float difference=0.0f;std::_Rb_tree_iterator i;i.Node=Groups.Header->Left;
+- for(;i.Node!=Groups.Header;i.increment()){float weight=i.Node->Weight;if(other.Groups.find(i.Node->Key)!=other.Groups.Header)weight=(float)fabs(i.Node->Weight-weight);difference+=weight;}
+- i.Node=other.Groups.Header->Left;for(;i.Node!=other.Groups.Header;i.increment()){float weight=i.Node->Weight;if(Groups.find(i.Node->Key)==Groups.Header)difference+=weight;}
+- return(float)pow((double)difference,1.0);
+-}
+-}
+-}
+\ No newline at end of file
++// QuadricOptimiserInternals::COptimisedVertex::GetGroupDifference(const COptimisedVertex& other) const -- summed weight difference of two vertices' bone groups
++// Leaf: ?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@@QBEMABV12@@Z
++// Name: both PDBs; the caller 0x00AC82A0 binds it. The row-local namespace is gone, so the object has that name.
++// Unit: the body is in the file of its caller 0x00AC92C0, which needs it visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp
+index 385c6f345b..d8ec8c7b7a 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp
+@@ -88,6 +88,15 @@ public:
+     size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
+     void _M_clear() { this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start); }
+     void _M_set(_Tp* __s, _Tp* __f, _Tp* __e) { this->_M_start = __s; this->_M_finish = __f; this->_M_end_of_storage._M_data = __e; }
++protected:
++    template <class _ForwardIterator>
++    _Tp* _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last)   // 0x00AD04E0
++    {
++        _Tp* __result = this->_M_end_of_storage.allocate(__n);
++        __uninitialized_copy(__first, __last, __result, __false_type());
++        return __result;
++    }
++public:
+     void reserve(size_type __n);                                                                // 0x00AD4010 (same-TU body below)
+ protected:
+     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, size_type __fill_len, bool __atend = false);   // 0x00AD4E20
+@@ -110,11 +119,13 @@ __declspec(noinline) void vector<_Tp, _Alloc>::reserve(size_type __n)
+ {
+     if (capacity() < __n) {
+         const size_type __old_size = size();
+-        _Tp* __tmp = this->_M_end_of_storage.allocate(__n);
+-        _Tp* __d = __tmp;
+-        for (_Tp* __s = this->_M_start; __s != this->_M_finish; ++__s, ++__d)
+-            _Construct(__d, *__s);
+-        _M_clear();
++        _Tp* __tmp;
++        if (this->_M_start) {
++            __tmp = _M_allocate_and_copy(__n, this->_M_start, this->_M_finish);
++            _M_clear();
++        } else {
++            __tmp = this->_M_end_of_storage.allocate(__n);
++        }
+         _M_set(__tmp, __tmp + __old_size, __tmp + __n);
+     }
+ }
+@@ -304,4 +315,4 @@ void COptimisedVertex::LimitGroupCount(unsigned long maxGroups)
+     for (unsigned long i = 0; i < newCount; ++i)
+         Groups[first[i].BoneIndex] = first[i].BoneWeight;
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_Clear_00ac6ce0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_Clear_00ac6ce0.cpp
+index 0ace5b7f6c..97845d5e9d 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_Clear_00ac6ce0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_Clear_00ac6ce0.cpp
+@@ -7,31 +7,5 @@
+ //   The caller 0x00AC931F (COptimisedPrimitive::ContractVertexPair region) clears a frame quadric before accumulating.
+ // Shape: one `AA = 0.0;` per coefficient: VC7.1 loads the double literal from the shared `__real@0000000000000000` pool
+ //   entry 0x0122ED70 (`fld qword`, not `fldz`) and reloads it for every store.
+-namespace QuadricOptimiserInternals {
+-
+-class CQuadric {
+-public:
+-    double AA, AB, AC, AD;                              // +0x00 .. +0x18
+-    double BB, BC, BD;                                  // +0x20 .. +0x30
+-    double CC, CD;                                      // +0x38, +0x40
+-    double DD;                                          // +0x48
+-    double Weight;                                      // +0x50
+-    void Clear();
+-};
+-
+-void CQuadric::Clear()
+-{
+-    AA = 0.0;
+-    AB = 0.0;
+-    AC = 0.0;
+-    AD = 0.0;
+-    BB = 0.0;
+-    BC = 0.0;
+-    BD = 0.0;
+-    CC = 0.0;
+-    CD = 0.0;
+-    DD = 0.0;
+-    Weight = 0.0;
+-}
+-
+-}
+\ No newline at end of file
++// Unit: the body is in the file of its caller 0x00AC92C0, which needs it visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_EvaluateError_00ac6d50.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_EvaluateError_00ac6d50.cpp
+index 912a0cb9d5..bd42847202 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_EvaluateError_00ac6d50.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_EvaluateError_00ac6d50.cpp
+@@ -1,20 +1,5 @@
+-// 00ac6d50 QuadricOptimiserInternals::CQuadric::EvaluateError
+-// Flags:
++// QuadricOptimiserInternals::CQuadric::EvaluateError(const C3DVector& v) const -- the quadric error at a point
+ // Leaf: ?EvaluateError@CQuadric@QuadricOptimiserInternals@@QBENABVC3DVector@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-#pragma pack(push,1)
+-#include "engine/C3DVector.h"
+-#pragma pack(pop)
+-namespace QuadricOptimiserInternals{
+-// Layout: original donor88bytes, double AA0/AB8/AC16/AD24/BB32/BC40/BD48/
+-// CC56/CD64/DD72/Weight80. No engine header exists for this nested class.
+-class CQuadric{private:double AA,AB,AC,AD,BB,BC,BD,CC,CD,DD,Weight;
+-public:
+- double EvaluateError(const C3DVector&)const;
+-};
+-double CQuadric::EvaluateError(const C3DVector&v)const{
+- float x=v.X,y=v.Y,z=v.Z;
+- return (z*z)*CC+(y*z*2.0f)*BC+(y*y)*BB+(x*z*2.0f)*AC+(x*y*2.0f)*AB
+-       +(z*2.0f)*CD+(y*2.0f)*BD+(x*2.0f)*AD+(x*x)*AA+DD;
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00AC6D50, 104 bytes.
++// Unit: the body is in the file of its caller 0x00AC92C0, which needs it visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_GetInverseMatrixPart_00ac70f0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_GetInverseMatrixPart_00ac70f0.cpp
+index 212be9a6d6..d8c85732c4 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_GetInverseMatrixPart_00ac70f0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_GetInverseMatrixPart_00ac70f0.cpp
+@@ -1,27 +1,4 @@
+ // 00ac70f0 QuadricOptimiserInternals::CQuadric::GetInverseMatrixPart
+ // Leaf: ?GetInverseMatrixPart@CQuadric@QuadricOptimiserInternals@@QBE?AVCMatrix3x4@@XZ
+-// Flags:
+-#define FABLE_RETAIL_CQUADRIC_GETINVERSEMATRIXPART
+-#define FABLE_RETAIL_CQUADRIC_DETERMINANT_PASS27
+-#include "engine/QuadricOptimiserTypes.h"
+-#include "fable_assert.h"
+-
+-namespace QuadricOptimiserInternals {
+-CMatrix3x4 CQuadric::GetInverseMatrixPart() const
+-{
+-    CMatrix3x4 matrix;
+-    double det = GetDeterminant();
+-    FABLE_RETAIL_ASSERT(det != 0.0);
+-    double rec = 1.0 / det;
+-    matrix.E11 = static_cast<float>((BB * CC - BC * BC) * rec);
+-    matrix.E21 = static_cast<float>((AC * BC - AB * CC) * rec);
+-    matrix.E31 = static_cast<float>((AB * BC - AC * BB) * rec);
+-    matrix.E12 = static_cast<float>((BC * AC - AB * CC) * rec);
+-    matrix.E22 = static_cast<float>((AA * CC - AC * AC) * rec);
+-    matrix.E32 = static_cast<float>((AC * AB - AA * BC) * rec);
+-    matrix.E13 = static_cast<float>((AB * BC - BB * AC) * rec);
+-    matrix.E23 = static_cast<float>((AB * AC - AA * BC) * rec);
+-    matrix.E33 = static_cast<float>((AA * BB - AB * AB) * rec);
+-    return matrix;
+-}
+-}
+\ No newline at end of file
++// Unit: the body is in the file of 0x00AC92C0, whose neighbour 0x00AC7750 calls it; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_operator_00ac6e80.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_operator_00ac6e80.cpp
+index 664beec4f7..a07b4ef44c 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_operator_00ac6e80.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCQuadric_operator_00ac6e80.cpp
+@@ -6,26 +6,5 @@
+ // 0x58 bytes), as in the landed operator*= (0x00AC6EF0).
+ // Shape: each term is `fld qword [other] ; fadd qword [this] ; fstp qword [this]` in declaration order (VC7.1's `m += o.m`
+ // loads the right operand first and adds the member in memory).
+-// Model: NFB10 run quad (account B's acctB_b12ab8 R3 debt: B's 0x00ACCBF0 keeps a same-TU strong copy of this function until this row
+-//   is on the shared Quadric headers): the local CQuadric class is replaced by the shared engine/QuadricOptimiserTypes.h CQuadric
+-//   (eleven doubles; operator+= declared there unconditionally, no opt-in needed).
+-#include "engine/QuadricOptimiserTypes.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-void CQuadric::operator+=(const CQuadric& other)
+-{
+-    AA += other.AA;
+-    AB += other.AB;
+-    AC += other.AC;
+-    AD += other.AD;
+-    BB += other.BB;
+-    BC += other.BC;
+-    BD += other.BD;
+-    CC += other.CC;
+-    CD += other.CD;
+-    DD += other.DD;
+-    Weight += other.Weight;
+-}
+-
+-}
++// Unit: the body is in the file of its caller 0x00AC92C0, which needs it visible; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeContraction_00ac92c0.cpp"
+diff --git a/rebuild/src/compiled/00/ad/STLvector_Mallocateandcopy_00ad04e0.cpp b/rebuild/src/compiled/00/ad/STLvector_Mallocateandcopy_00ad04e0.cpp
+index 3f11cd9e50..2ef236449a 100644
+--- a/rebuild/src/compiled/00/ad/STLvector_Mallocateandcopy_00ad04e0.cpp
++++ b/rebuild/src/compiled/00/ad/STLvector_Mallocateandcopy_00ad04e0.cpp
+@@ -1,4 +1,4 @@
+-// std::vector::_M_allocate_and_copy(unsigned int n, const CGroup* first, const CGroup* last) -- (vector<COptimisedVertex::CGroup>) STLport growth helper: allocate n 8-byte bone-weight groups and copy-construct [first, last) into the block, return it
++// std::vector::_M_allocate_and_copy(unsigned int n, CGroup* first, CGroup* last) -- (vector<COptimisedVertex::CGroup>) STLport growth helper: allocate n 8-byte bone-weight groups and copy-construct [first, last) into the block, return it
+ // Leaf: ??$_M_allocate_and_copy@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD04E0, length 78 bytes, thiscall `ret 0Ch` (`this` is never
+ //   read: the allocator is empty).
+@@ -78,5 +78,5 @@ public:
+ 
+ }   // namespace std
+ 
+-template CGroup* std::vector<CGroup>::_M_allocate_and_copy<const CGroup*>(
+-    unsigned int n, const CGroup* first, const CGroup* last);
+\ No newline at end of file
++template CGroup* std::vector<CGroup>::_M_allocate_and_copy<CGroup*>(
++    unsigned int n, CGroup* first, CGroup* last);
+diff --git a/rebuild/src/compiled/00/ad/stdvector_reserve_00ad4010.cpp b/rebuild/src/compiled/00/ad/stdvector_reserve_00ad4010.cpp
+index 7600982b0f..c6437b662f 100644
+--- a/rebuild/src/compiled/00/ad/stdvector_reserve_00ad4010.cpp
++++ b/rebuild/src/compiled/00/ad/stdvector_reserve_00ad4010.cpp
+@@ -68,8 +68,10 @@ public:
+     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+     size_type size() const { return size_type(_M_finish - _M_start); }
+     size_type capacity() const { return size_type(_M_end_of_storage._M_data - _M_start); }
++protected:
+     template <class _ForwardIterator>
+     _Tp* _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last);   // 0x00AD04E0
++public:
+     void _M_clear() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+     void _M_set(_Tp* __s, _Tp* __f, _Tp* __e) { _M_start = __s; _M_finish = __f; _M_end_of_storage._M_data = __e; }
+     void reserve(size_type __n)
+@@ -89,4 +91,4 @@ public:
+ };
+ 
+ template void vector<QuadricOptimiserInternals::COptimisedVertex::CGroup >::reserve(unsigned int);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp b/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp
+index af5c143131..54de9825de 100644
+--- a/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp
++++ b/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp
+@@ -28,6 +28,8 @@
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_JOINADJACENTFACES
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
++#define FABLE_RETAIL_CQUADRIC_MEMBERS
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+ 
+ #include "engine/QuadricOptimiserTypes.h"
+ #include "engine/COptimisedPrimitive.h"
+@@ -162,6 +164,33 @@ template<class T> struct TestArrayStorage : public std::vector<T> {
+         }
+     }
+ };
++// The row's object is the unit of 0x00ACA830 and holds Initialise as well. This test never calls Initialise, so its callees only have to exist.
++static void notCalled() { assert(!"a callee of Initialise was called"); }
++void COptimisedPrimitive::ComputeContraction(CVertexPairContraction&) { notCalled(); }
++void COptimisedPrimitive::ComputeSelfContraction(CVertexPairContraction&) { notCalled(); }
++void COptimisedPrimitive::ComputeVertexCost(COptimisedVertex&) { notCalled(); }
++void COptimisedPrimitive::FindFaceTextureTangents(COptimisedFace&) { notCalled(); }
++void COptimisedPrimitive::MeasureSegments() { notCalled(); }
++void COptimisedPrimitive::PaintSegments() { notCalled(); }
++void CQuadric::Initialise(const C3DVector&, const C3DVector&, float) { notCalled(); }
++namespace std {
++template<> CCountedPointer<CVertexPairContraction>& map<pair<long,long>,CCountedPointer<CVertexPairContraction> >::operator[](const pair<long,long>&)
++{
++    notCalled();
++    static CCountedPointer<CVertexPairContraction> none;
++    return none;
++}
++template<> CContractionReference& map<unsigned long,CContractionReference>::operator[](const unsigned long&)
++{
++    notCalled();
++    static CContractionReference none;
++    return none;
++}
++}
++typedef std::map<std::pair<long,long>,CCountedPointer<CVertexPairContraction> > PairMap;
++typedef std::map<unsigned long,CContractionReference> ReferenceMap;
++CCountedPointer<CVertexPairContraction>& (PairMap::*emitPairMap)(const std::pair<long,long>&) = &PairMap::operator[];
++CContractionReference& (ReferenceMap::*emitReferenceMap)(const unsigned long&) = &ReferenceMap::operator[];
+ static unsigned scenario, accepted, rejected;
+ namespace {
+ typedef COptimisedPrimitive Mesh;

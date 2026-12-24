@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillDummy_Alloc_00d43360.cpp
++++ b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillDummy_Alloc_00d43360.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CWillDummy();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_GuildTrainingScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

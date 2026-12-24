@@ -1,0 +1,2 @@
+# fakelm.sh K.. : local_models on the unbuilt patch $L/K.patch (files from the trial tree)
+source $L/n.sh; for k in "$@"; do d=$L/fake/$k; mkdir -p $L/fake/old; [ -d $d ] && mv $d $L/fake/old/$k.$(date +%s); mkdir -p $d/stage; for f in $(grep "^+++" $L/$k.patch | sed 's#+++ b/##'); do mkdir -p $d/stage/$(dirname $f); cp $L/t/$f $d/stage/$f; done; (cd /home/user/FableDecomp && python3 $LT/coordinator/kit/local_models.py $d); done

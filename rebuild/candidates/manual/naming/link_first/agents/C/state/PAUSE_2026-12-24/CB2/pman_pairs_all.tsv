@@ -1,0 +1,10 @@
+00b4a480	?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ	??_ECEngineLightingManager@@UAEPAXI@Z	00b4a4a0
+00b4a4a0	?CEngineLightingManager_dtor@@YIXPAVCEngineLightingManager@@@Z	??1CEngineLightingManager@@UAE@XZ	00b47b50
+00bb18b0	?CEnginePrimitiveManagerSprites_dtor@@YIXPAVCEnginePrimitiveManagerSprites@@@Z	??1CBaseClassNonCopyable@@MAE@XZ	0099a300
+00bbf1a0	?CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleSpriteTrailGroup@@@Z	??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ	00bbf1c0
+#data 00bbf1c0	??_7CPixelShaderNativeView@@6B@	??_7CPixelShader@@6B@	0129a054
+#data 00bbf1c0	??_7CShaderBaseNativeView@@6B@	??_7CShaderBase@@6B@	0129a030
+#data 00bbf1c0	??_7CVertexShaderNativeView@@6B@	??_7CVertexShader@@6B@	0129b3d0
+00bc5400	?CEnginePrimitiveManagerParticleLineGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleLineGroup@@@Z	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	00bc5420
+00bce160	?Erase@CVertexBufferMap@@QAEXPAUSVertexBufferTreeNode@@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@Z	00bce4b0
+00beda90	?Dtor@CEnginePrimitiveManagerMeshBase@@QAEXXZ	??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ	00b38590

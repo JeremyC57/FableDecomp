@@ -1,0 +1,117 @@
+diff --git a/rebuild/include/engine/C3DMeshVolume.h b/rebuild/include/engine/C3DMeshVolume.h
+index e0830dbedd..0615ab0da8 100644
+--- a/rebuild/include/engine/C3DMeshVolume.h
++++ b/rebuild/include/engine/C3DMeshVolume.h
+@@ -26,6 +26,10 @@ public:
+     bool IsContainingPartOfSphere(const class C3DVector& centre, float radius) const;                // 0x00A2E730
+ #endif
+     const CContainmentVolume* GetConvexVolume() const { return ConvexVolume.Get(); }
++#ifdef FABLE_RETAIL_C3DMESHVOLUME_ASSIGN
++    // Opt-in (row 0x00A32960): the copy assignment, compiler-generated in both PDBs (compgen=1), written out so that the home emits it.
++    C3DMeshVolume& operator=(const C3DMeshVolume& other) { Name = other.Name; ConvexVolume = other.ConvexVolume; return *this; }
++#endif
+ private:
+     CCharString                         Name;           // +0x00
+     CCountedPointer<CContainmentVolume> ConvexVolume;   // +0x04
+diff --git a/rebuild/src/compiled/00/a3/C3DMeshVolume_operator_00a32960.cpp b/rebuild/src/compiled/00/a3/C3DMeshVolume_operator_00a32960.cpp
+index d25270a89d..7f40e04afa 100644
+--- a/rebuild/src/compiled/00/a3/C3DMeshVolume_operator_00a32960.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshVolume_operator_00a32960.cpp
+@@ -4,23 +4,16 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00a32960, 80 bytes, thiscall, `ret 4`.
+ // Identity (proven): Ego_r.pdb ??4C3DMeshVolume@@QAEAAV0@ABV0@@Z (bound in reloc_bindings); Ego_r.pdb members Name (CCharString) and ConvexVolume (CCountedPointer<CContainmentVolume>, +4); callers the pair<long, C3DMeshVolume> heap / insertion helpers 0x00A331B0 / 0x00A33250 / 0x00A333A0.
+ // Callees: CCharString::operator=(const CCharString&) 0x0099EFB0, operator delete 0x00BFE9BC (the old count block); CCountedPointer's operator= inline.
+-// Shape (family L088): the compiler-generated copy assignment, written out (same body) so the translation unit emits it.
+-#include "engine/CCountedPointer.h"
+-class CCharString {
+-public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-};
+-class CContainmentVolume;
+-class C3DMeshVolume {
+-public:
+-    CCharString                         Name;              // +0x00
+-    CCountedPointer<CContainmentVolume> ConvexVolume;      // +0x04
+-    C3DMeshVolume& operator=(const C3DMeshVolume& other);
+-};
+-C3DMeshVolume& C3DMeshVolume::operator=(const C3DMeshVolume& other)
++// Shape: both PDBs flag it compiler-generated (compgen=1). The body is written out in the class (engine/C3DMeshVolume.h, FABLE_RETAIL_C3DMESHVOLUME_ASSIGN);
++//   the function here is the compiler's out-of-line copy of it, a pick-any COMDAT, as in the objects that assign mesh volumes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C3DMESHVOLUME_ASSIGN
++#include "engine/C3DMeshVolume.h"
++
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's inline operator= out of line. File-local; never called.
++void EmitC3DMeshVolumeAssign(C3DMeshVolume& volume, const C3DMeshVolume& other)
+ {
+-    Name = other.Name;
+-    ConvexVolume = other.ConvexVolume;
+-    return *this;
+-}
+\ No newline at end of file
++    volume = other;
++}
++}
+diff --git a/rebuild/src/compiled/00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850.cpp b/rebuild/src/compiled/00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850.cpp
+index 0f9a7c8462..8d0f309b79 100644
+--- a/rebuild/src/compiled/00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850.cpp
++++ b/rebuild/src/compiled/00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850.cpp
+@@ -1,31 +1,14 @@
+-// N3DPrimitive::CTriangleList::~CTriangleList() -- free the buffers at +0x14 and +8 (each when held), then the CIVCountedPointeeBase base's vtable
++// N3DPrimitive::CTriangleList::~CTriangleList() -- free the storage of StripIndices (+0x14) and of Triangles (+0x08), each when held, then the
++//   CIVCountedPointeeBase base's table
+ // Leaf: ??1CTriangleList@N3DPrimitive@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A97850, length 43 bytes.
+-// Callees: free @ 0x00BFEA14 twice. Vtable 0x012354D0 = CIVCountedPointeeBase (rtti-vtables.tsv): the base's inline destructor stores it last; no vtable store of this
+-// class's own (`__declspec(novtable)`). Shape: members destroyed in reverse declaration order, each `test ; je ; push ; call ; add esp,4`.
++// Callees: free @ 0x00BFEA14 twice. It stores only the table of the base, 0x012354D0 CIVCountedPointeeBase, and none of its own class.
+ // Identity: the only caller is the scalar deleting destructor 0x00A97830, slot 0 of the class table 0x0129DF7C, whose type descriptor names
+-// N3DPrimitive::CTriangleList; FableWin.pdb lists the destructor under this name.
+-extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+-
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual void v00();
+-    unsigned char _pad[4];                         // +0x04
+-    ~CIVCountedPointeeBase() { }
+-};
+-
+-namespace N3DPrimitive {
+-struct __declspec(novtable) CTriangleList : CIVCountedPointeeBase {
+-    void*         m_bufferA;                       // +0x08
+-    unsigned char _pad0c[8];
+-    void*         m_bufferB;                       // +0x14
+-    virtual ~CTriangleList();
+-};
+-}
+-
+-N3DPrimitive::CTriangleList::~CTriangleList()
+-{
+-    if (m_bufferB)
+-        free(m_bufferB);
+-    if (m_bufferA)
+-        free(m_bufferA);
+-}
+\ No newline at end of file
++//   N3DPrimitive::CTriangleList; FableWin.pdb lists the destructor under this name. Both PDBs flag it compgen=1: the compiler wrote it.
++// Option S thin row: the unit is 0x00A90900, which creates the class, so the compiler makes this function there, a pick-any COMDAT with retail's bytes. It is included
++//   below with no code of its own.
++// Pick-any: ?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x005149F0 differs (EXTRA_RULES, pick-any debt)
++// Pick-any: ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x00A71550 differs (EXTRA_RULES, pick-any debt)
++// Pick-any: ?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x00A96F00 differs (EXTRA_RULES, pick-any debt)
++// Pick-any: ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x00A97BE0 differs (EXTRA_RULES, pick-any debt)
++#include "../src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp"
+diff --git a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
+index 9039abfd0c..66fe5136bf 100644
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
+@@ -48,7 +48,7 @@ namespace N3DPrimitive {
+ class CTriangleList : public CIVCountedPointeeBase {                 // vtable 0x0129DF7C, 0x20 bytes
+ public:
+     CTriangleList() { }
+-    virtual ~CTriangleList();              // 0x00A97850. Compiler-generated in both PDBs; declared only as an interim form, because retail's 0x00A97830 calls it out of line
++    // ~CTriangleList is compiler-generated in both PDBs (compgen=1), so the class declares none: the compiler writes row 0x00A97850, and 0x00A97830 calls it
+     void ResizeTriangleList(unsigned long count) { Triangles.resize(count); }
+     void SetTriangle(unsigned long index, const C3DTriangle2& triangle) { Triangles[index] = triangle; }
+     void ResizeStrip(unsigned long count) { StripIndices.resize(count); }

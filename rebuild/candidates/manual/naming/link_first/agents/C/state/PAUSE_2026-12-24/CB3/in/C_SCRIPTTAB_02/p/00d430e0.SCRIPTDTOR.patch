@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCKillBird_GetParentScript_00d430e0.cpp
++++ b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCKillBird_GetParentScript_00d430e0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CKillBird();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_GuildTrainingScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

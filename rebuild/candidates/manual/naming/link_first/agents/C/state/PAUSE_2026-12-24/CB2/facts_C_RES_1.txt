@@ -1,0 +1,51 @@
+base: == C_RES_1 at e7c6d304b7 00:51:20
+build: 69 rows proven, 83 renames, 62 leafeq, 69 self respells, 59 table lines, 36 predicted moves (tracker check: 1 mismatches, 0 agree->open (FINDINGS.tsv)), 0 lines left
+KIT_TESTS C_RES_1 69 rows, 0 not PASS
+PRE6 OK C_RES_1 01:21:21
+== now NEQ
+pkrow done 69
+== head NEQ
+00a8d700 home 00a89190 bytes 9 home bytes 110 used nn strong ??0C3DMesh2@@QAE@XZ
+00ae0600 home 00ae6070 bytes 30 home bytes 91 used nn pickany ??_GCParticleSimulation@@UAEPAXI@Z
+00ae0630 home 00ae0600 bytes 9 home bytes 36 used nn pickany ??0CParticleSimulation@@QAE@XZ
+00ae3550 home 00ae6070 bytes 30 home bytes 91 used nn pickany ??_GCParticleSimulation@@UAEPAXI@Z
+00ae6070 home 00ae0600 bytes 9 home bytes 36 used nn pickany ??0CParticleSimulation@@QAE@XZ
+00bdd3e0 home 00bf3a10 bytes 9 home bytes 48 used nn pickany ??0CEngineLandscapePatch@@QAE@XZ
+00bddda0 home 00bdf9b0 bytes 30 home bytes 38 used nn pickany ??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+00bf3a10 home 00bf5d30 bytes 30 home bytes 100 used nn pickany ??_GCEngineLandscapePatch@@UAEPAXI@Z
+00bf3a40 home 00bf5d30 bytes 91 home bytes 100 used nn pickany ??_GCEngineLandscapePatch@@UAEPAXI@Z
+00bf5d30 home 00bf3a10 bytes 9 home bytes 48 used nn pickany ??0CEngineLandscapePatch@@QAE@XZ
+00bf6e20 home 00bf8ce0 bytes 30 home bytes 38 used nn pickany ??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z
+== tables
+00bf3a10 GATE2 BAD
+00bf3a10.new.obj ??_7CEngineLandscapePatch@@6B@ retail 012a8200 slots 4 BAD notes 1
+  0 BAD 00bdd3e0 ??_ECEngineLandscapePatch@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (100; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00bf3a10.new.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+GATE2 BAD
+00bf3a40 GATE2 BAD
+00bf3a40.new.obj ??_7CEngineLandscapePatch@@6B@ retail 012a8200 slots 4 BAD notes 1
+  0 BAD 00bdd3e0 ??_ECEngineLandscapePatch@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (100; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00bf3a40.new.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+GATE2 BAD
+00bf5d30 GATE2 BAD
+00bf5d30.new.obj ??_7CEngineLandscapePatch@@6B@ retail 012a8200 slots 4 BAD notes 1
+  0 BAD 00bdd3e0 ??_ECEngineLandscapePatch@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (100; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00bf5d30.new.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+GATE2 BAD
+checked 50
+00bf8ce0 before 0 BAD now 0  ??_7CEngineLandscapeFreeableResource@@6B@=012a8228 ??_7CLandscapeBackgroundTreeNode@@6B@=012a8240 ??_7CMovableResource@@6B@=0129b860
+00bf8d10 before 1 BAD now 0  ??_7CLandscapeBackgroundSubNodeBase@@6B@=012a8014 ??_7CLandscapeBackgroundSubNodeSplitBranch@@6B@=012a8258 ??_7CMovableResource@@6B@=0129b860
+wrong before 62 now 3 | objects with tables 44 -> 50 ok now 47
+== outside
+== sigs
+009c8250
+??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z
+   PDB: ??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z  [egor_pdb,fablewin]
+   PDB: ??0CTextEntry@NGameText@@QAE@XZ  [fablewin]
+00abf100
+?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z
+   PDB: ?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z  [egor_pdb,fablewin]
+names with another PDB signature: 4
+== models
+LOCAL_MODELS C_RES_1 68 row sources, 0 new models, OK
+files 81 shared 0

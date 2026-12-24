@@ -1,0 +1,9 @@
+00994470=?Close@CFileDataOutputStream@@UAEXXZ
+00a76270=?GetLeafNodeAt@CNavBlockedQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+00a76530=?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ
+00a75be0=?GetRegionID@CNavSwitchableLeafNode@@UBEJXZ
+00a84e40=?IsSwitchableOn@CNavSwitchableLeafNode@@UBE_N_K@Z
+00a64530=?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ
+00a65690=??1CMemoryAllocatorVariableSize@@UAE@XZ
+00a65c60=??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z
+00a66750=??3CMemoryAllocatorBase@@SIXPAX@Z

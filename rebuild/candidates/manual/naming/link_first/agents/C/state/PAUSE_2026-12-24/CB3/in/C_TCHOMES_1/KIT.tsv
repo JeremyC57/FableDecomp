@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004d959d	NAMES	self	self	hand_port	?OnKill@CTCObstacle@@UAEXXZ	004d959d	
+0073b110	NAMES	self	self	hand_port	?OnCreate@CTCCreatureModeManager@@MAEXXZ	0073b110	
+0073b120	NAMES	self	self	hand_port	?InitialActivate@CTCCreatureModeManager@@MAEXXZ	0073b120	
+007b7a70	NAMES	self	self	hand_port	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ	007b7a70	
+004db03c	NAMES	self	self	hand_port	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ	004db03c	
+007710f0	NAMES	self	self	hand_port	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ	007710f0	
+008b8900	NAMES	self	self	hand_port	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	008b8900	

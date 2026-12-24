@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingMeleeScriptCMeleeOpponent_GetParentScript_00d56740.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingMeleeScriptCMeleeOpponent_GetParentScript_00d56740.cpp
+@@ -40,7 +40,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CMeleeOpponent();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_GuildTrainingMeleeScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

@@ -1,0 +1,4 @@
+- 0x00D2C810, 0x00DD6440 and 0x00ECE460 did not pass the builder in this form (`LEFT.tsv`): with the new table, a call in the row's own function gets another name too (`IsPerformingScriptTask` becomes virtual, as in both PDBs; in 0x00ECE460 an empty string becomes `CCharString::NullChar`). They come in a later kit with these two names listed.
+- 0x00DBF2D0 and 0x00E0E2E0 keep one more wrong table each, as before this kit (`LEFT.tsv` says which slots). The records in `VT_ACCEPT.tsv` do not cover those tables.
+- 0x00EF5200 was built and compared like the others and is out: its copy of `CScriptThing::MsgGetThingsKilled` would get the PDB name that the landed 0x004AAEE0 defines strongly (gate step 6b, two definitions at the link). The landed function has to become pick-any first (`LEFT.tsv`).
+- COMDAT selection (step 7d): 60 rows measured, none changes.

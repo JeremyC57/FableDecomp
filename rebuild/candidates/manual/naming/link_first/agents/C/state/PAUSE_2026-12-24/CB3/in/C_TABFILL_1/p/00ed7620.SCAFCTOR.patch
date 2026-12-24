@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_scalardeletingdestructor_00ed7620.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_scalardeletingdestructor_00ed7620.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_SwordInTheStoneScript {
+ public:
+-    CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_SwordInTheStoneScript();                // 0x00ED7640 (??1CV_SwordInTheStoneScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }

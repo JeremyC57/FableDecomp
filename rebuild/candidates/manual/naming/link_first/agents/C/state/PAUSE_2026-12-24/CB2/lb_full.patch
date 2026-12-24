@@ -1,0 +1,943 @@
+diff --git a/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b6e00.cpp b/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b6e00.cpp
+index b6f505dc27..b37e71043d 100644
+--- a/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b6e00.cpp
++++ b/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b6e00.cpp
+@@ -24,7 +24,7 @@ void insert(T* position,const T* first,const T* last){_M_range_insert(position,f
+ void swap(vector& other){std::swap(this->_M_start,other._M_start);std::swap(this->_M_finish,other._M_finish);std::swap(this->_M_end_of_storage._M_data,other._M_end_of_storage._M_data);}
+ };}
+ template<class T>class CArray:public std::vector<T>{public:
+-__declspec(noinline) void DeallocateMemory(){if(this->capacity()>0){for(T* p=this->begin();p!=this->end();++p)p->~T();this->_M_finish=this->_M_start;CArray<T>().swap(*this);}}
++void DeallocateMemory();   // landed row 0x009B4A90
+ void DeallocateUnusedMemory(){if(this->capacity()>this->size()){CArray<T> temp;temp.reserve(this->size());temp.insert(temp.begin(),this->begin(),this->end());DeallocateMemory();this->swap(temp);}}
+ };
+ typedef unsigned long Element;
+diff --git a/rebuild/src/compiled/00/9b/CArrayunsignedchar_DeallocateUnusedMemory_009b5db0.cpp b/rebuild/src/compiled/00/9b/CArrayunsignedchar_DeallocateUnusedMemory_009b5db0.cpp
+index 984fa11b44..5e1149edd3 100644
+--- a/rebuild/src/compiled/00/9b/CArrayunsignedchar_DeallocateUnusedMemory_009b5db0.cpp
++++ b/rebuild/src/compiled/00/9b/CArrayunsignedchar_DeallocateUnusedMemory_009b5db0.cpp
+@@ -103,19 +103,7 @@ public:
+ };
+ 
+ #pragma auto_inline(off)
+-// CArray::DeallocateMemory -- out of line in retail; same-TU noinline body (empty the array and free its block).
+-template <class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
+-{
+-    if (this->capacity() > 0) {
+-        this->_M_finish = this->_M_start;
+-        T* p = this->_M_start;
+-        this->_M_start = 0;
+-        this->_M_finish = 0;
+-        this->_M_end_of_storage._M_data = 0;
+-        if (p)
+-            free(p);
+-    }
+-}
++// CArray::DeallocateMemory: landed row 0x009B4AE0; not defined here.
+ #pragma auto_inline(on)
+ 
+ template <class T> void CArray<T>::DeallocateUnusedMemory()
+diff --git a/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp b/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp
+index 312d2db093..5c808c4e7c 100644
+--- a/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp
++++ b/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp
+@@ -64,6 +64,7 @@ CSystemManager* __fastcall GFGetSystemManager();            // 0x009A4EC0
+ void __fastcall GFABoxToVBox(const C2DBoxF& abox, C2DBoxF& vbox);   // 0x009E2020
+ 
+ class CFontBank;
++#define FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR_TYPE_LAST   // same body as the landed CSoundInit::CSoundInit 0x0041C930
+ #include "engine/CCountedPointer.h"
+ bool __fastcall FormatTextForVWindow(const C2DBoxF& box, const CFontBank& font, const CWideString& text,
+                                      CWideString& outText, C2DBoxF& outBox);   // 0x009BC9D0
+diff --git a/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp b/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp
+index 65ed874506..3d63ac2851 100644
+--- a/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp
++++ b/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_range_insert(pair* pos, const pair* first, const pair* last, const forward_iterator_tag&) -- (vector<pair<unsigned long, unsigned long> >) STLport vector insert(pos, first, last) of 8-byte pairs: shift the tail in place when capacity allows, else reallocate to size + max(size, n) and copy prefix, range and suffix
+-// Leaf: ??$_M_range_insert@
++// Leaf: ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009B54E0, 400 bytes, thiscall `ret 10h` (pos, first, last, the tag reference).
+ //   Callers: the inline insert(pos, first, last) wrapper 0x009B6828 (jmp), 0x009B72E4 and 0x009B7B63. The catalog label
+ //   "Vector_InsertRange_8byte_Pair" is descriptive.
+@@ -73,15 +73,7 @@ __declspec(noinline) _BidirectionalIter2 __fastcall __copy_backward_ptrs(_Bidire
+ }
+ 
+ template <class _InputIter, class _OutputIter>
+-__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+-{                                                                                 // 0x009B3A10
+-    for (int __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
++_OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result);   // landed row 0x009B3A10
+ #pragma auto_inline(on)
+ 
+ template <class _ForwardIterator>
+diff --git a/rebuild/src/compiled/00/9c/CFileInstaller_ProcessReads_009c53a0.cpp b/rebuild/src/compiled/00/9c/CFileInstaller_ProcessReads_009c53a0.cpp
+index 07a9392f71..45e2392165 100644
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_ProcessReads_009c53a0.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_ProcessReads_009c53a0.cpp
+@@ -1,5 +1,7 @@
++#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL   // only declared here: CTBaseSingleton::Get 0x00404440
+ #define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
+ // Leaf: ?ProcessReads@CFileInstaller@@IAEXXZ
++// Flags: /O2 /Oy /W3 /d2inlT120
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+diff --git a/rebuild/src/compiled/00/9c/STLvector_Minsertoverflow_009cb4e0.cpp b/rebuild/src/compiled/00/9c/STLvector_Minsertoverflow_009cb4e0.cpp
+index 34f3573e15..f00c6aa0c2 100644
+--- a/rebuild/src/compiled/00/9c/STLvector_Minsertoverflow_009cb4e0.cpp
++++ b/rebuild/src/compiled/00/9c/STLvector_Minsertoverflow_009cb4e0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(NGameText::CDataBankTextEntry* position, const NGameText::CDataBankTextEntry& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport reallocating insert of the text bank's 8-byte text entries: allocate old_size + max(old_size, n), copy the head, construct the n new entries, copy the tail unless appending, destroy and free the old block
+-// Leaf: ?_M_insert_overflow@
++// Leaf: ?_M_insert_overflow@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankTextEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CB4E0, 223 bytes (+ int3 padding), thiscall `ret 14h` (five arguments).
+ // Identity: called by push_back @ 0x009CB740 (this chunk) of NGameText::CDataBank's TextEntryBuffer (retail +0x1EC,
+ //   Ego_r.pdb CArray<NGameText::CDataBankTextEntry>; filled by the CDataBank virtual at 0x009C8C00). Byte twin (up to
+@@ -65,11 +65,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
+     return __cur;
+ }
+ template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x009CABC0
+ #pragma auto_inline(on)
+ 
+ template <class _Tp>
+diff --git a/rebuild/src/compiled/00/9c/stdvectorNGameTextCTextTag_Mfillinsert_009caf60.cpp b/rebuild/src/compiled/00/9c/stdvectorNGameTextCTextTag_Mfillinsert_009caf60.cpp
+index 17dcaf117b..ea14230f3f 100644
+--- a/rebuild/src/compiled/00/9c/stdvectorNGameTextCTextTag_Mfillinsert_009caf60.cpp
++++ b/rebuild/src/compiled/00/9c/stdvectorNGameTextCTextTag_Mfillinsert_009caf60.cpp
+@@ -72,10 +72,7 @@ inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, cons
+ }
+ 
+ template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                               // 0x009CA220
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
++_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);   // landed row 0x009CA220
+ 
+ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+ __declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+diff --git a/rebuild/src/compiled/00/9e/stdvector_Minsertoverflow_009e76f0.cpp b/rebuild/src/compiled/00/9e/stdvector_Minsertoverflow_009e76f0.cpp
+index e236d5343f..8883776c3a 100644
+--- a/rebuild/src/compiled/00/9e/stdvector_Minsertoverflow_009e76f0.cpp
++++ b/rebuild/src/compiled/00/9e/stdvector_Minsertoverflow_009e76f0.cpp
+@@ -16,7 +16,7 @@ template<class T>class allocator{};
+ template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
+ template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
+ template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
+-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
++template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first, Input last, Output result, const __false_type&) { Output current = result; for (; first != last; ++first, ++current) _Construct(current, *first); return current; }   // as the landed row 0x009E5FA0
+ template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
+ template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
+ template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
+diff --git a/rebuild/src/compiled/00/9e/stdvector_pushback_009e7a50.cpp b/rebuild/src/compiled/00/9e/stdvector_pushback_009e7a50.cpp
+index 2639d048a0..00d37c2fc6 100644
+--- a/rebuild/src/compiled/00/9e/stdvector_pushback_009e7a50.cpp
++++ b/rebuild/src/compiled/00/9e/stdvector_pushback_009e7a50.cpp
+@@ -16,7 +16,7 @@ template<class T>class allocator{};
+ template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
+ template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
+ template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
+-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
++template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first, Input last, Output result, const __false_type&) { Output current = result; for (; first != last; ++first, ++current) _Construct(current, *first); return current; }   // as the landed row 0x009E5FA0
+ template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
+ template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
+ template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
+diff --git a/rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromTo_00a187c0.cpp b/rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromTo_00a187c0.cpp
+index b3e2860c74..009af7f236 100644
+--- a/rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromTo_00a187c0.cpp
++++ b/rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromTo_00a187c0.cpp
+@@ -45,9 +45,8 @@ class CPhysicsMesh { public:
+     bool GetSphereIntersectionFromTo(float radius, const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const;
+ };
+ 
+-// Same-TU bodies of HasBoundingBoxIntersectedFromTo @ 0x00A17690 and GetPointIntersectionFromTo @ 0x00A18760 (retail's
+-// TU, compiled above this function; both reproduce retail byte for byte): neither touches edx, so VC7.1 keeps `this`
+-// there across the calls, as retail does.
++// Same-TU body of HasBoundingBoxIntersectedFromTo @ 0x00A17690 (retail's TU, compiled above this function; it reproduces
++// retail byte for byte): it does not touch edx, so VC7.1 keeps `this` there across the call, as retail does.
+ __declspec(noinline) bool CPhysicsMesh::HasBoundingBoxIntersectedFromTo(float tolerance, const C3DVector& from, const C3DVector& to) const
+ {
+     C3DVector centre = BoundingBox.GetCentre();
+@@ -63,17 +62,7 @@ __declspec(noinline) bool CPhysicsMesh::HasBoundingBoxIntersectedFromTo(float to
+     return false;
+ }
+ 
+-__declspec(noinline) bool CPhysicsMesh::GetPointIntersectionFromTo(const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const
+-{
+-    bool result = false;
+-    if (HasBoundingBoxIntersectedFromTo(0.0f, from, to)) {
+-        if (GUseSegmentationPhysics && RootSegment.Data)
+-            result = GetPointIntersectionFromToUsingSegmentation(from, to, data);
+-        else
+-            result = GetPointIntersectionFromToUsingFullCollision(from, to, data);
+-    }
+-    return result;
+-}
++// CPhysicsMesh::GetPointIntersectionFromTo: landed row 0x00A18760; not defined here.
+ 
+ bool CPhysicsMesh::GetSphereIntersectionFromTo(float radius, const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const
+ {
+diff --git a/rebuild/src/compiled/00/a3/STLpairunsignedlongC3DMeshVolume_pair_00a327e0.cpp b/rebuild/src/compiled/00/a3/STLpairunsignedlongC3DMeshVolume_pair_00a327e0.cpp
+index 2c3e92a082..3ec1f0d935 100644
+--- a/rebuild/src/compiled/00/a3/STLpairunsignedlongC3DMeshVolume_pair_00a327e0.cpp
++++ b/rebuild/src/compiled/00/a3/STLpairunsignedlongC3DMeshVolume_pair_00a327e0.cpp
+@@ -11,20 +11,11 @@
+ //   CCountedPointer<CContainmentVolume> ConvexVolume { Data +0x8, Info +0xC } } }.
+ // Shape: STLport `pair() : first(_T1()), second(_T2())`: the key zero store comes first, `&second` is formed once (edi) for
+ //   the name's constructor call and the counted pointer's two zero stores (C3DMeshVolume's implicit constructor inlined).
+-class CCharString {
+-public:
+-    void* PStringData;                                       // +0x0
+-    CCharString();                                           // 0x0099E4B0
+-};
+ 
+ #include "engine/CCountedPointer.h"
+ 
+ class CContainmentVolume;
+-class C3DMeshVolume {                                        // Ego_r.pdb, 0xc bytes
+-public:
+-    CCharString                         Name;                // +0x0
+-    CCountedPointer<CContainmentVolume> ConvexVolume;        // +0x4
+-};
++#include "engine/C3DMeshVolume.h"
+ 
+ namespace std {
+ template <class _T1, class _T2> struct pair {
+diff --git a/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp b/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
+index 459862665a..afb14ea019 100644
+--- a/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
++++ b/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
+@@ -12,7 +12,7 @@
+ // Shape: STLport 4.x `void resize(size_type n) { resize(n, _Tp()); }` with the two-argument resize out of line: the
+ //   20-byte temporary is built in the frame after the pushes (count 1, index -1, the derived vtable -- the base vtable
+ //   stores are dead and dropped -- then the 1.0f weight); the inline virtual destructor of the temporary leaves no
+-//   code (the two-argument resize carries a same-TU noinline stand-in body, as the retail TU holds the real one).
++//   code (the two-argument resize is only declared).
+ // Label correction: catalogued as `vector<EWeaponClass>::_Umove<EWeaponClass*>` (propagated); the body is
+ //   vector<C3DAnimationStateAlpha>::resize(n).
+ class CIVCountedPointeeBase {
+@@ -65,17 +65,6 @@ public:
+ };
+ }
+ 
+-// 0x00A3D500 resize(n, x) (out of line in retail): a same-TU noinline stand-in that, like the retail body, never
+-// writes through the value reference (not graded)
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::resize(unsigned int __new_size, const _Tp& __x)
+-{
+-    _Tp* __last = this->_M_start + __new_size;
+-    for (_Tp* __p = this->_M_finish; __p < __last; ++__p)
+-        __p->AlphaWeight = __x.AlphaWeight;
+-    this->_M_finish = __last;
+-}
+-#pragma auto_inline(on)
++// vector::resize: landed row 0x00A3D500; not defined here.
+ 
+ template void std::vector<C3DAnimationStateAlpha>::resize(unsigned int);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a37f40.cpp b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a37f40.cpp
+index e64f4e3efc..7b65d0fe63 100644
+--- a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a37f40.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a37f40.cpp
+@@ -94,11 +94,7 @@ __declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccess
+     return __result;
+ }
+ template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{                                                                                   // 0x00A37BE0
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
++void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val);   // landed row 0x00A37BE0
+ #pragma auto_inline(on)
+ template <class _InputIter, class _OutputIter>
+ inline _OutputIter __copy_backward_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+diff --git a/rebuild/src/compiled/00/a3/stdvectorstdpairunsignedlongC3DMeshVolume_pushback_00a35360.cpp b/rebuild/src/compiled/00/a3/stdvectorstdpairunsignedlongC3DMeshVolume_pushback_00a35360.cpp
+index 2658c88af0..ad0efdcf59 100644
+--- a/rebuild/src/compiled/00/a3/stdvectorstdpairunsignedlongC3DMeshVolume_pushback_00a35360.cpp
++++ b/rebuild/src/compiled/00/a3/stdvectorstdpairunsignedlongC3DMeshVolume_pushback_00a35360.cpp
+@@ -12,22 +12,8 @@
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    void* PStringData;
+-};
+-
+ #include "engine/CCountedPointer.h"
+-
+-
+-class CContainmentVolume;
+-
+-class C3DMeshVolume {
+-public:
+-    CCharString                         Name;           // +0x00
+-    CCountedPointer<CContainmentVolume> ConvexVolume;   // +0x04
+-};
++#include "engine/C3DMeshVolume.h"
+ 
+ namespace std {
+     struct __false_type { __false_type() { } };
+diff --git a/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp b/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
+index 5fe2ccdcd0..4fafc5332a 100644
+--- a/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
++++ b/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
+@@ -44,10 +44,7 @@ inline _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Siz
+     return __cur;
+ }
+ template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                                              // 0x00A4AA70
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
++_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);   // landed row 0x00A4AA70
+ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+ _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+                                               _BidirectionalIter __result, const random_access_iterator_tag&,
+diff --git a/rebuild/src/compiled/00/a6/STLRbtree_insertunique_00a61360.cpp b/rebuild/src/compiled/00/a6/STLRbtree_insertunique_00a61360.cpp
+index 7a997dd9d8..bf69e7a088 100644
+--- a/rebuild/src/compiled/00/a6/STLRbtree_insertunique_00a61360.cpp
++++ b/rebuild/src/compiled/00/a6/STLRbtree_insertunique_00a61360.cpp
+@@ -121,43 +121,12 @@ protected:
+     }
+ private:
+     __declspec(noinline) iterator _M_insert(_Rb_tree_node_base* x_, _Rb_tree_node_base* y_, const Value& v,
+-                                            _Rb_tree_node_base* w_ = 0);   // 0x00A61270 (same-TU body)
++                                            _Rb_tree_node_base* w_ = 0);   // 0x00A61270
+ public:
+     pair<iterator, bool> insert_unique(const Value& v);
+ };
+ 
+-template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+-typename _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::iterator
+-_Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_M_insert(_Rb_tree_node_base* x_, _Rb_tree_node_base* y_, const Value& v,
+-                                                           _Rb_tree_node_base* w_)
+-{
+-    _Node* w = (_Node*)w_;
+-    _Node* x = (_Node*)x_;
+-    _Node* y = (_Node*)y_;
+-    _Node* z;
+-    if (y == _M_header || (w == 0 && (x != 0 || _M_key_compare(KeyOfValue()(v), _S_key(y))))) {
+-        z = _M_create_node(v);
+-        y->_M_left = z;
+-        if (y == _M_header) {
+-            _M_header->_M_parent = z;
+-            _M_header->_M_right = z;
+-        }
+-        else if (y == _M_header->_M_left)
+-            _M_header->_M_left = z;
+-    }
+-    else {
+-        z = _M_create_node(v);
+-        y->_M_right = z;
+-        if (y == _M_header->_M_right)
+-            _M_header->_M_right = z;
+-    }
+-    z->_M_parent = y;
+-    z->_M_left = 0;
+-    z->_M_right = 0;
+-    _Rb_global::_Rebalance(z, _M_header->_M_parent);
+-    ++_M_node_count;
+-    return iterator(z);
+-}
++// _Rb_tree::_M_insert: landed row 0x00A61270; not defined here.
+ 
+ template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+ pair<typename _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::iterator, bool>
+diff --git a/rebuild/src/compiled/00/a6/global_UninitFillNSPairCharStringNamedCountedPointer00a_00a6ff40.cpp b/rebuild/src/compiled/00/a6/global_UninitFillNSPairCharStringNamedCountedPointer00a_00a6ff40.cpp
+index 3b2c110e9c..fa279b495f 100644
+--- a/rebuild/src/compiled/00/a6/global_UninitFillNSPairCharStringNamedCountedPointer00a_00a6ff40.cpp
++++ b/rebuild/src/compiled/00/a6/global_UninitFillNSPairCharStringNamedCountedPointer00a_00a6ff40.cpp
+@@ -11,18 +11,8 @@
+ inline void* operator new(unsigned int, void* p) { return p; }
+ extern "C" void* __cdecl malloc(unsigned int size);
+ extern "C" void __cdecl free(void* block);
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                  
+-};
+ #include "engine/CCountedPointer.h"
+-class CContainmentVolume;
+-class C3DMeshVolume {                                       
+-public:
+-    CCharString                         Name;               
+-    CCountedPointer<CContainmentVolume> ConvexVolume;       
+-};
++#include "engine/C3DMeshVolume.h"
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+diff --git a/rebuild/src/compiled/00/a7/CArray_DeallocateUnusedMemory_00a725d0.cpp b/rebuild/src/compiled/00/a7/CArray_DeallocateUnusedMemory_00a725d0.cpp
+index 7d63f0100d..a178622d80 100644
+--- a/rebuild/src/compiled/00/a7/CArray_DeallocateUnusedMemory_00a725d0.cpp
++++ b/rebuild/src/compiled/00/a7/CArray_DeallocateUnusedMemory_00a725d0.cpp
+@@ -107,19 +107,7 @@ public:
+ };
+ 
+ #pragma auto_inline(off)
+-// CArray::DeallocateMemory -- out of line in retail; same-TU noinline body (empty the array and free its block).
+-template <class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
+-{
+-    if (this->capacity() > 0) {
+-        this->_M_finish = this->_M_start;
+-        T* p = this->_M_start;
+-        this->_M_start = 0;
+-        this->_M_finish = 0;
+-        this->_M_end_of_storage._M_data = 0;
+-        if (p)
+-            free(p);
+-    }
+-}
++// CArray::DeallocateMemory: landed row 0x00A71F40; not defined here.
+ #pragma auto_inline(on)
+ 
+ template <class T> void CArray<T>::DeallocateUnusedMemory()
+diff --git a/rebuild/src/compiled/00/a8/std_introsortloop_00a83ab0.cpp b/rebuild/src/compiled/00/a8/std_introsortloop_00a83ab0.cpp
+index 3f685efbc6..eaf8564a2b 100644
+--- a/rebuild/src/compiled/00/a8/std_introsortloop_00a83ab0.cpp
++++ b/rebuild/src/compiled/00/a8/std_introsortloop_00a83ab0.cpp
+@@ -27,7 +27,7 @@ template<class Iter,class Compare> void __fastcall __insertion_sort(Iter first,I
+ template<class Iter,class Compare> void __fastcall __final_insertion_sort(Iter first,Iter last,Compare comp) { if(last-first>16) { __insertion_sort(first,first+16,comp); __unguarded_insertion_sort_aux(first+16,last,(Element*)0,comp); } else __insertion_sort(first,last,comp); }
+ template<class T,class Compare> inline const T& __fastcall __median(const T& a,const T& b,const T& c,Compare comp) { if(comp(a,b)) { if(comp(b,c)) return b; else if(comp(a,c)) return c; else return a; } else if(comp(a,c)) return a; else if(comp(b,c)) return c; else return b; }
+ template<class Iter,class T,class Compare> NOINLINE Iter __fastcall __unguarded_partition(Iter first,Iter last,T pivot,Compare comp) { while(true) { while(comp(*first,pivot)) ++first; --last; while(comp(pivot,*last)) --last; if(!(first<last)) return first; T value=*first; *first=*last; *last=value; ++first; } }
+-template<class Iter,class Compare> NOINLINE void __fastcall sort_heap(Iter first,Iter last,Compare comp) { while(last-first>1) { --last; Element value=*last; *last=*first; __adjust_heap(first,0,int(last-first),value,comp); } }
++template<class Iter,class Compare> NOINLINE void __fastcall sort_heap(Iter first,Iter last,Compare comp);   // landed row 0x00A81D90
+ template<class Iter,class T,class Compare> NOINLINE void __fastcall __partial_sort(Iter first,Iter middle,Iter last,T*,Compare comp) { __make_heap(first,middle,comp,(T*)0,(int*)0); for(Iter i=middle;i<last;++i) if(comp(*i,*first)) { T value=*i; *i=*first; __adjust_heap(first,0,int(middle-first),value,comp); } sort_heap(first,middle,comp); }
+ template<class Iter,class T,class Size,class Compare> void __fastcall __introsort_loop(Iter first,Iter last,T*,Size depth,Compare comp) { while(last-first>16) { if(depth==0) { __partial_sort(first,last,last,(T*)0,comp); return; } --depth; Iter cut=__unguarded_partition(first,last,T(__median(*first,*(first+(last-first)/2),*(last-1),comp)),comp); __introsort_loop(cut,last,(T*)0,depth,comp); last=cut; } }
+ }
+diff --git a/rebuild/src/compiled/00/a8/std_introsortloop_00a83bc0.cpp b/rebuild/src/compiled/00/a8/std_introsortloop_00a83bc0.cpp
+index a7d2657bbc..7a159254d8 100644
+--- a/rebuild/src/compiled/00/a8/std_introsortloop_00a83bc0.cpp
++++ b/rebuild/src/compiled/00/a8/std_introsortloop_00a83bc0.cpp
+@@ -27,7 +27,7 @@ template<class Iter,class Compare> void __fastcall __insertion_sort(Iter first,I
+ template<class Iter,class Compare> void __fastcall __final_insertion_sort(Iter first,Iter last,Compare comp) { if(last-first>16) { __insertion_sort(first,first+16,comp); __unguarded_insertion_sort_aux(first+16,last,(Element*)0,comp); } else __insertion_sort(first,last,comp); }
+ template<class T,class Compare> inline const T& __fastcall __median(const T& a,const T& b,const T& c,Compare comp) { if(comp(a,b)) { if(comp(b,c)) return b; else if(comp(a,c)) return c; else return a; } else if(comp(a,c)) return a; else if(comp(b,c)) return c; else return b; }
+ template<class Iter,class T,class Compare> NOINLINE Iter __fastcall __unguarded_partition(Iter first,Iter last,T pivot,Compare comp) { while(true) { while(comp(*first,pivot)) ++first; --last; while(comp(pivot,*last)) --last; if(!(first<last)) return first; T value=*first; *first=*last; *last=value; ++first; } }
+-template<class Iter,class Compare> NOINLINE void __fastcall sort_heap(Iter first,Iter last,Compare comp) { while(last-first>1) { --last; Element value=*last; *last=*first; __adjust_heap(first,0,int(last-first),value,comp); } }
++template<class Iter,class Compare> NOINLINE void __fastcall sort_heap(Iter first,Iter last,Compare comp);   // landed row 0x00A81E80
+ template<class Iter,class T,class Compare> NOINLINE void __fastcall __partial_sort(Iter first,Iter middle,Iter last,T*,Compare comp) { __make_heap(first,middle,comp,(T*)0,(int*)0); for(Iter i=middle;i<last;++i) if(comp(*i,*first)) { T value=*i; *i=*first; __adjust_heap(first,0,int(middle-first),value,comp); } sort_heap(first,middle,comp); }
+ template<class Iter,class T,class Size,class Compare> void __fastcall __introsort_loop(Iter first,Iter last,T*,Size depth,Compare comp) { while(last-first>16) { if(depth==0) { __partial_sort(first,last,last,(T*)0,comp); return; } --depth; Iter cut=__unguarded_partition(first,last,T(__median(*first,*(first+(last-first)/2),*(last-1),comp)),comp); __introsort_loop(cut,last,(T*)0,depth,comp); last=cut; } }
+ }
+diff --git a/rebuild/src/compiled/00/a8/stdvectorC2DBoxF_operator_00a81790.cpp b/rebuild/src/compiled/00/a8/stdvectorC2DBoxF_operator_00a81790.cpp
+index 13b438be5b..7d9a3cbe1b 100644
+--- a/rebuild/src/compiled/00/a8/stdvectorC2DBoxF_operator_00a81790.cpp
++++ b/rebuild/src/compiled/00/a8/stdvectorC2DBoxF_operator_00a81790.cpp
+@@ -30,11 +30,8 @@ inline _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _
+     return __result;
+ }
+ template <class _InputIter, class _OutputIter>
+-__declspec(noinline) _OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result,
+-                                                        const __false_type&)                     // 0x00A7EA30
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
++_OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result,
++                                                        const __false_type&);   // landed row 0x00A7EA30
+ template <class _InputIter, class _ForwardIter>
+ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+                                                                   _ForwardIter __result, const __false_type&)  // 0x00A7EA70
+diff --git a/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_Mfillinsert_00a84690.cpp b/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_Mfillinsert_00a84690.cpp
+index 722234532e..d8dc3bfc64 100644
+--- a/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_Mfillinsert_00a84690.cpp
++++ b/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_Mfillinsert_00a84690.cpp
+@@ -116,11 +116,7 @@ __declspec(noinline) _BidirectionalIter2 __fastcall __copy_backward_ptrs(_Bidire
+     return __result;
+ }
+ template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{   // stand-in for 0x00A82620
+-    for (; __first != __last; ++__first)
+-        __first->_M_node._M_data = __val._M_node._M_data;
+-}
++void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val);   // landed row 0x00A82620
+ #pragma auto_inline(on)
+ 
+ template <class _Tp, class _Alloc> class _Vector_base {
+diff --git a/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp b/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp
+index a3d4bb7809..c894d41108 100644
+--- a/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp
++++ b/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp
+@@ -44,11 +44,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
+     return __result;
+ }
+ template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{   // stand-in for 0x00A83420
+-    for (; __first != __last; ++__first)
+-        __first->second._M_node = 0;
+-}
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00A83420
+ template <class _RandomAccessIter, class _OutputIter, class _Distance>
+ __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+                                                    const random_access_iterator_tag&, _Distance*)
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_CreateNewInstance_00aa5c20.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_CreateNewInstance_00aa5c20.cpp
+index 25734b42da..d2aa332a20 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_CreateNewInstance_00aa5c20.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_CreateNewInstance_00aa5c20.cpp
+@@ -58,21 +58,7 @@ class CDataInputStream { public:
+ // creates its sibling and registers it through slot 10; both models give the same bytes.)
+ // ------------------------------------------------------------------------------------------------
+ 
+-class CVertexGroupBlock { public:               // 0x1c bytes: a CArray and an STL map, built out of line
+-    unsigned char _body[0x1c];
+-    CVertexGroupBlock();                 // 0x00AD9030
+-};
+-class C3DIndexedBoneWeight { public: long BoneIndex; float Weight; };
+-class C3DMeshFileXAnimatedPrimitiveBlockChunk : public CChunkedFileSuperChunk { public:
+-    CVertexGroupBlock             GroupBlock;    // +0x2c (PDB +0x34)
+-    CArray<unsigned long>         VertexList;    // +0x48 (PDB +0x58)
+-    CArray<C3DIndexedBoneWeight>  BoneWeights;   // +0x54 (PDB +0x68)   sizeof == 0x60
+-    C3DMeshFileXAnimatedPrimitiveBlockChunk() : CChunkedFileSuperChunk("XAPB") {}
+-    virtual const CCharString GetChunkDescription() const;                                  // slot 1 0x00AA73B0
+-    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7 0x00AA6C70
+-    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8 0x00AA5720
+-    virtual CChunkedFileChunk* CreateNewInstance() const;                                          // slot 9 0x00AA5C20
+-};
++#include "engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h"
+ 
+ CChunkedFileChunk* C3DMeshFileXAnimatedPrimitiveBlockChunk::CreateNewInstance() const
+ {
+diff --git a/rebuild/src/compiled/00/aa/CChunkedFileSaver_CChunkedFileSaver_00aa7550.cpp b/rebuild/src/compiled/00/aa/CChunkedFileSaver_CChunkedFileSaver_00aa7550.cpp
+index 3ed76a4cfb..f9ef4dea71 100644
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSaver_CChunkedFileSaver_00aa7550.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSaver_CChunkedFileSaver_00aa7550.cpp
+@@ -11,7 +11,7 @@ class CChunkedFileSaver {
+ public:
+     char SupportedFileType[5];                          // +0x04
+     CChunkedFileSaver(const char* type);
+-    virtual ~CChunkedFileSaver();
++    virtual ~CChunkedFileSaver() { }
+ };
+ 
+ CChunkedFileSaver::CChunkedFileSaver(const char* type)
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
+index 406bb8c1ca..f32a3d6cba 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
+@@ -10,7 +10,7 @@
+ // Shape: `for (p = FindFirstPrimitive(); p; p = FindNextPrimitive(p)) count += p->PeekVertices()->VertexList.size();`
+ // with the zeroing counted-pointer dtor (its zero stores scheduled into the next call's argument setup).
+ // Layout: Ego_r.pdb C3DMeshFileVerticesChunk VertexList +0x10 (CArray<C3DVertex2>, 32-byte elements, retail 12-byte vector).
+-// Leaf: CountVertices@C3DMeshFileSubMeshChunk
++// Leaf: ?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ struct SCountBlock { long references; void (__fastcall* destroy)(void*); void* object; };
+ template<class T> class CCountedPointer { public:
+@@ -67,10 +67,7 @@ CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindNe
+     CCountedPointer<CChunkedFileChunk> prev(current);
+     return CCountedPointer<const C3DMeshFilePrimitiveChunk>(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFilePrimitiveChunk>::CastTag());
+ }
+-CCountedPointer<const C3DMeshFileVerticesChunk> C3DMeshFilePrimitiveChunk::PeekVertices() const
+-{
+-    return CCountedPointer<const C3DMeshFileVerticesChunk>(FindFirstSubChunkOfType("VERT"), CCountedPointer<const C3DMeshFileVerticesChunk>::CastTag());
+-}
++// C3DMeshFilePrimitiveChunk::PeekVertices: landed row 0x00ABAFE0; not defined here.
+ #pragma auto_inline(on)
+ 
+ unsigned long C3DMeshFileSubMeshChunk::CountVertices() const
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+index 0cda6b70aa..a7f0bd4b57 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+@@ -14,10 +14,10 @@
+ //   Contraction {Data +0x14, Info +0x18}, SubIndex +0x1C.
+ // Shape: the map walk re-reads end() (the header) every pass and inlines `_Rb_global<bool>::_M_increment`; per entry
+ //   two add-refs: the CContractionReference copy (kept in registers, released last with its dead zeroing removed) and
+-//   the counted-pointer local handed to UpdateCost (in the frame, released first, Data/Info zeroed). The two callees
+-//   carry same-TU `__declspec(noinline)` bodies (UpdateCost following its retail code, a ComputeContraction stand-in): with them
++//   the counted-pointer local handed to UpdateCost (in the frame, released first, Data/Info zeroed). UpdateCost
++//   carries a same-TU `__declspec(noinline)` body that follows its retail code (ComputeContraction 0x00AC92C0 is only declared): with both
+ //   declaration-only, VC7.1 treats the frame local as escaped -- it re-reads Data for ComputeContraction and Info
+-//   after UpdateCost and in the release (252 bytes); with the bodies visible it keeps both in eax/esi as retail.
++//   after UpdateCost and in the release (252 bytes); with that body visible it keeps both in eax/esi as retail.
+ extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+@@ -176,19 +176,49 @@ public:
+     iterator end() { return iterator(_M_header._M_data); }
+ 
+     iterator insert_unique(iterator __position, const value_type& __x);
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
++private:
++    __declspec(noinline) iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0)
++    {
++        _Link_type __z;
++        if (__y == _M_header._M_data || (__w == 0 && (__x != 0 || _M_key_compare(_KeyOfValue()(__v), _KeyOfValue()(((_Link_type)__y)->_M_value_field))))) {
++            __z = _M_create_node(__v);
++            __y->_M_left = __z;
++            if (__y == _M_header._M_data) {
++                _M_header._M_data->_M_parent = __z;
++                _M_header._M_data->_M_right = __z;
++            }
++            else if (__y == _M_header._M_data->_M_left)
++                _M_header._M_data->_M_left = __z;
++        }
++        else {
++            __z = _M_create_node(__v);
++            __y->_M_right = __z;
++            if (__y == _M_header._M_data->_M_right)
++                _M_header._M_data->_M_right = __z;
++        }
++        __z->_M_parent = __y;
++        __z->_M_left = 0;       // this order: 0x00AD45EF stores +8, then +0xC
++        __z->_M_right = 0;
++        _Rb_global_inst::_Rebalance(__z, _M_header._M_data->_M_parent);
++        ++_M_node_count;
++        return iterator(__z);
++    }
++public:
+     _Link_type _M_copy(_Link_type __x, _Link_type __p);
+     pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_equal(const value_type& __x);       // 0x00AD54B0 for the cost multimap
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;
+-    void erase(iterator __position)
++    // Bodies visible as in the TU of 0x00AC8A60 (both stay out of line): UpdateCost's copy then gets retail's bytes.
++    __declspec(noinline) iterator insert_equal(const value_type& __v)       // 0x00AD54B0 for the cost multimap
+     {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-            _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+-        __y->_M_value_field.~value_type();
+-        _M_deallocate_node(__y);
+-        --_M_node_count;
++        _Link_type __y = _M_header._M_data;
++        _Link_type __x = (_Link_type)__y->_M_parent;
++        while (__x) {
++            __y = __x;
++            __x = (_Link_type)(_M_key_compare(_KeyOfValue()(__v), _KeyOfValue()(__x->_M_value_field)) ? __x->_M_left : __x->_M_right);
++        }
++        return _M_insert(__x, __y, __v, 0);
+     }
++    _Base_ptr _M_lower_bound(const key_type& __k) const;
++    void erase(iterator __position);
+ };
+ 
+ 
+@@ -278,16 +308,12 @@ private:
+     void UpdateContractions(const CSubContraction& sub);
+ };
+ 
+-// Same-TU callees (retail holds both bodies in this TU). UpdateCost follows its retail code (0x00AC8A60: erase the
+-// contraction's queue entry, re-insert it under its new cost); ComputeContraction is a stand-in that keeps only the
+-// opening Unsplit dispatch of the 0xD4-frame retail body 0x00AC92C0. Both stay out of line as in retail.
+-__declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
+-{
+-    if (contraction.Unsplit)
+-        ComputeSelfContraction(contraction);
+-}
++// Same-TU callee (retail holds both bodies in this TU). UpdateCost follows its retail code (0x00AC8A60: erase the
++// contraction's queue entry, re-insert it under its new cost). It stays out of line as in retail;
++// inline makes it a pick-any copy, equal to the landed row 0x00AC8A60 (with the bodies of insert_equal and _M_insert visible above).
++// COptimisedPrimitive::ComputeContraction: landed row 0x00AC92C0; not defined here.
+ 
+-__declspec(noinline) void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
++__declspec(noinline) inline void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
+ {
+     if (contraction->Exists) {
+         VertexPairContractions.erase(contraction->ListIterator);
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+index 513aec38af..006da45227 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+@@ -34,7 +34,8 @@ private:
+    z=_M_create_node(v);y->_M_left=z;
+    if(y==this->_M_header._M_data){this->_M_header._M_data->_M_parent=z;this->_M_header._M_data->_M_right=z;}else if(y==this->_M_header._M_data->_M_left)this->_M_header._M_data->_M_left=z;
+   }else{z=_M_create_node(v);y->_M_right=z;if(y==this->_M_header._M_data->_M_right)this->_M_header._M_data->_M_right=z;}
+-  z->_M_parent=y;z->_M_left=z->_M_right=0;_Rb_global<bool>::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;return iterator(z);
++  z->_M_parent=y;z->_M_left=0;z->_M_right=0;   // left first: 0x00AD45EF stores +8, then +0xC
++  _Rb_global<bool>::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;return iterator(z);
+  }
+ protected:
+  _Rb_tree_node<V>*_M_create_node(const V&v){_Rb_tree_node<V>*n=this->_M_header.allocate(1);new(&n->_M_value_field)V(v);return n;}
+diff --git a/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00adce60.cpp b/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00adce60.cpp
+index 4d4b1ef6b4..65ff429eeb 100644
+--- a/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00adce60.cpp
++++ b/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00adce60.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(CVertexGroupBlock* position, const CVertexGroupBlock& x, const __false_type&, unsigned int fill_len, bool atend) -- grow a vertex-group block vector into a size + max(size, n) block with x inserted fill_len times at position
+-// Leaf: ?_M_insert_overflow@?$vector@VCVertexGroupBlock@@
++// Leaf: ?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADCE60, 243 bytes, thiscall `ret 14h`.
+ // Identity: the 0x18-byte element is Ego_r.pdb CVertexGroupBlock { vector<unsigned long> Groups; map<unsigned long,
+ //   long> GroupToIndexMap; } -- the fill_len == 1 copy calls the vector<unsigned long> copy constructor 0x00535470 and
+@@ -50,11 +50,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
+     return __cur;
+ }
+ template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{                                                                                              // 0x00ADC190
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00ADC190
+ #pragma auto_inline(on)
+ 
+ template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+diff --git a/rebuild/src/compiled/00/af/stdvector_Minsertoverflow_00af1e90.cpp b/rebuild/src/compiled/00/af/stdvector_Minsertoverflow_00af1e90.cpp
+index dda4daf1f0..1a8863e86b 100644
+--- a/rebuild/src/compiled/00/af/stdvector_Minsertoverflow_00af1e90.cpp
++++ b/rebuild/src/compiled/00/af/stdvector_Minsertoverflow_00af1e90.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(NParticleEngine::CParticleEmitterInfo* position, const CParticleEmitterInfo& x, const __false_type&, unsigned int fill_len, bool atend) -- grow a particle data bank's emitter-info vector into a size + max(size, n) block with x inserted fill_len times at position
+-// Leaf: ?_M_insert_overflow@?$vector@VCParticleEmitterInfo@NParticleEngine@@
++// Leaf: ?_M_insert_overflow@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXPAVCParticleEmitterInfo@NParticleEngine@@ABV34@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF1E90, 241 bytes, thiscall `ret 14h`.
+ // Identity: the 12-byte element (`imul 2AAAAAABh ; sar edx,1`) is NParticleEngine::CParticleEmitterInfo
+ //   { CIVCountedPointer<CEmitterData> Data; CParticleDataBank* Bank; unsigned long Index; } (Ego_r.pdb): the helpers it
+@@ -73,11 +73,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
+     return __cur;
+ }
+ template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{                                                                                              // 0x00AF1D90
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00AF1D90
+ #pragma auto_inline(on)
+ 
+ template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp
+index 22044ca2fa..1fae34aa0e 100644
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp
+@@ -9,11 +9,7 @@ class CCharString { public:
+     CCharString(const char* s, long len);
+ };
+ 
+-// ctor @0x99ebf0
+-__declspec(noinline) CCharString::CCharString(const char* s, long len) {
+-    m_data = (char*)s;
+-    if (len) m_data = (char*)s + 1;
+-}
++// CCharString::CCharString: landed row 0x0099EBF0; not defined here.
+ 
+ namespace NParticleEngine {
+ class CPSCRenderMesh { public:
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_PreparePrimitives_00b19c60.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_PreparePrimitives_00b19c60.cpp
+index 4f070a5d05..f59a9b5c8d 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_PreparePrimitives_00b19c60.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_PreparePrimitives_00b19c60.cpp
+@@ -12,6 +12,7 @@
+ // Retail-asm: 0x00B1A4F4 `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
+ // Retail-asm: 0x00B1A512 `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
+ // Retail-asm: 0x00B1A52E `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR   // same body as the landed CRGBFloatColour::CRGBFloatColour 0x0043E470
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_BYTE_ASSIGN_PASS28
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_TO_CRGBCOLOUR
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_ORIGINAL_FLOAT_CTORS
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_WriteTextureToBank_00b2bd80.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_WriteTextureToBank_00b2bd80.cpp
+index 6c48ca21f3..4a171fce84 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_WriteTextureToBank_00b2bd80.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_WriteTextureToBank_00b2bd80.cpp
+@@ -6,6 +6,7 @@
+ // FITTED (chosen by grading, Ego_d gives names / scopes only): `data_size` declared before `no_levels` (retail zeroes ebp / edi before the
+ //        GetNoLevels call); `dimensions` built in one constructor from two GetDimensions(0) calls (retail calls it twice, .Y first);
+ //        `TransparencyType = is_alpha ? 1 : 0` (retail `setne`; the transparency enumerators are not known).
++#define FABLE_RETAIL_CARRAY   // same body as the landed CArray::CArray 0x00514E20
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddStaticMesh_00b32f20.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddStaticMesh_00b32f20.cpp
+index 3805a9748a..cecd763eb1 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddStaticMesh_00b32f20.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddStaticMesh_00b32f20.cpp
+@@ -9,6 +9,7 @@
+ //   reached through FableWin.pdb's inline GetStaticMeshManager() (the CCountedPointer Data word at +0x280, opt-in _STATICMESHMANAGER, as the
+ //   landed CEnginePrimitiveRenderUtil::AddGeneratedObjects 0x00BF18B0 does). Was local SHandle_00b32f20 / CEnginePrimitiveManagerStaticMeshesBase /
+ //   CEnginePrimitiveRenderer models with `long` parameters.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY   // only declared here: CEnginePrimitiveHandle deleting destructor 0x0041C500
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderSeaMidground_00b6fa40.cpp b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderSeaMidground_00b6fa40.cpp
+index 113b5d359e..99e8443026 100644
+--- a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderSeaMidground_00b6fa40.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderSeaMidground_00b6fa40.cpp
+@@ -158,28 +158,7 @@ FABLE_FORCEINLINE void CEngineWaterRenderer::SetupSeaMidgroundShaderConstantsAnd
+ #include "engine/CEngineOcclusionManager.h"
+ #include "engine/CMatrix3x4.h"
+ namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }
+-// Original same-module helper recovered from both PDBs and full donor; no local class model.
+-void CEngineWaterRenderer::RenderBackgroundList(CArray<CEngineWaterBackgroundSubPatch*>& patch_list,const float interpolate)
+-{
+-    for(CArray<CEngineWaterBackgroundSubPatch*>::iterator patch_it=patch_list.begin();patch_it!=patch_list.end();++patch_it) {
+-        if(Settings.EnableWaterOcclusion) {
+-            unsigned long occlusion_id=(*patch_it)->GetOcclusionID();
+-            if(occlusion_id>0 && !NEngineInternal::GPOcclusionManager->GetPrevFrameResult(occlusion_id)) {
+-                CMatrix3x4 matt((*patch_it)->PeekWidth(),0.0f,0.0f,
+-                    0.0f,(*patch_it)->PeekHeight(),0.0f,
+-                    0.0f,0.0f,(*patch_it)->PeekDepth(),
+-                    (*patch_it)->PeekWorldX(),(*patch_it)->PeekWorldY(),(*patch_it)->PeekWorldZ());
+-                occlusion_id=NEngineInternal::GPOcclusionManager->RenderOcclusionBox(matt);
+-            } else {
+-                NEngineInternal::GPOcclusionManager->StartOcclusionTest();
+-                RenderBackgroundPatch(*patch_it);
+-                occlusion_id=NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();
+-                NEngineInternal::GPOcclusionManager->EndOcclusionTest(occlusion_id);
+-            }
+-            (*patch_it)->SetOcclusionID(occlusion_id);
+-        } else RenderBackgroundPatch(*patch_it);
+-    }
+-}
++// CEngineWaterRenderer::RenderBackgroundList: landed row 0x00B6E260; not defined here.
+ 
+ void CEngineWaterRenderer::RenderSeaMidground(const float interpolate)
+ {
+diff --git a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaBackground_00b70230.cpp b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaBackground_00b70230.cpp
+index c3d6788f76..3aa4ce2e6a 100644
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaBackground_00b70230.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaBackground_00b70230.cpp
+@@ -167,28 +167,7 @@ FABLE_FORCEINLINE void CEngineWaterRenderer::SetupSeaBackgroundShaderConstantsAn
+ #include "engine/CEngineOcclusionManager.h"
+ #include "engine/CMatrix3x4.h"
+ namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }
+-// Original same-module helper recovered from both PDBs and full donor; no local class model.
+-void CEngineWaterRenderer::RenderBackgroundList(CArray<CEngineWaterBackgroundSubPatch*>& patch_list,const float interpolate)
+-{
+-    for(CArray<CEngineWaterBackgroundSubPatch*>::iterator patch_it=patch_list.begin();patch_it!=patch_list.end();++patch_it) {
+-        if(Settings.EnableWaterOcclusion) {
+-            unsigned long occlusion_id=(*patch_it)->GetOcclusionID();
+-            if(occlusion_id>0 && !NEngineInternal::GPOcclusionManager->GetPrevFrameResult(occlusion_id)) {
+-                CMatrix3x4 matt((*patch_it)->PeekWidth(),0.0f,0.0f,
+-                    0.0f,(*patch_it)->PeekHeight(),0.0f,
+-                    0.0f,0.0f,(*patch_it)->PeekDepth(),
+-                    (*patch_it)->PeekWorldX(),(*patch_it)->PeekWorldY(),(*patch_it)->PeekWorldZ());
+-                occlusion_id=NEngineInternal::GPOcclusionManager->RenderOcclusionBox(matt);
+-            } else {
+-                NEngineInternal::GPOcclusionManager->StartOcclusionTest();
+-                RenderBackgroundPatch(*patch_it);
+-                occlusion_id=NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();
+-                NEngineInternal::GPOcclusionManager->EndOcclusionTest(occlusion_id);
+-            }
+-            (*patch_it)->SetOcclusionID(occlusion_id);
+-        } else RenderBackgroundPatch(*patch_it);
+-    }
+-}
++// CEngineWaterRenderer::RenderBackgroundList: landed row 0x00B6E260; not defined here.
+ 
+ 
+ void CEngineWaterRenderer::RenderSeaBackground(const float interpolate)
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+index ccc0ff5afb..4f551ed4bf 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+@@ -186,39 +186,7 @@ FABLE_FORCEINLINE const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFram
+ {
+     return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
+ }
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+-    C3DTextureStages& stages, const C3DMeshMaterial* material, bool* already_set_up)
+-{
+-    const CGraphicDataBank* graphic_bank=prim.MeshInfo->PeekTextureBank();
+-    long frame=graphic_bank->GetCurrentFrame();
+-    if(frame==mesh_prim.GetRecordedFrame() && stages==mesh_prim.PeekRecordedTextureStages()) {
+-        *already_set_up=true;
+-        return true;
+-    }
+-    *already_set_up=false;
+-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
+-    if(stages.DiffuseTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_OPAQUE;
+-        unsigned long graphic_index=material->GetDiffuseMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.DiffuseTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    if(stages.BumpTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_BUMP;
+-        unsigned long graphic_index=material->GetBumpMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.BumpTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
+-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
+-        block_info.DiffuseTexture=first_block.DiffuseTexture;
+-        block_info.BumpTexture=first_block.BumpTexture;
+-    }
+-    mesh_prim.SetRecordedFrame(frame);
+-    mesh_prim.SetRecordedTextureStages(stages);
+-    return true;
+-}
++// CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures: landed row 0x00BA4A40; not defined here.
+ FABLE_FORCEINLINE bool CGraphicInfoFrame::GetTexture(const CTexture** texture,unsigned long mipmap_level,unsigned long flags) const
+ {
+     if(!Data.IsNull()) {
+@@ -284,28 +252,7 @@ const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetBumpTexture(c
+     return frame_info->GetBlankTexture();
+ }
+ 
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetReflectionTexture(const C3DMeshMaterial* material, unsigned long mipmap_level, bool& used_blank,
+-    const CGraphicDataBank* bank, bool block_on_load)
+-{
+-    long graphic_index=material->GetReflectionMapBankIndex();
+-    if(graphic_index==0) return bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=1;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    return frame_info->GetBlankTexture();
+-}
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::Get2DAlphaMaskTexture(unsigned long bank_index, unsigned long mipmap, bool& preloading,
+-    const CGraphicDataBank* bank, bool force)
+-{
+-    if(bank_index==0) return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(bank_index,0);
+-    unsigned long get_flags=(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || force) ? 0x11 : 0;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap,get_flags)) return texture;
+-    return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-}
++// CEnginePrimitiveManagerMeshBase::GetReflectionTexture: landed row 0x00BA9830; CEnginePrimitiveManagerMeshBase::Get2DAlphaMaskTexture: landed row 0x00BA9A70; not defined here.
+ 
+ bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocks(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+     C3DTextureStages& stages, const C3DMeshMaterial* material,
+diff --git a/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_CEngineParticleSimulationRenderData_00bb63a0.cpp b/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_CEngineParticleSimulationRenderData_00bb63a0.cpp
+index fdc1089256..37756c1ec4 100644
+--- a/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_CEngineParticleSimulationRenderData_00bb63a0.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_CEngineParticleSimulationRenderData_00bb63a0.cpp
+@@ -1,5 +1,5 @@
+ // CEngineParticleSimulationRenderData::CEngineParticleSimulationRenderData() -- the CBase shell, two default (empty) Win32 vertex buffers and CurrentVB = 0
+-// Leaf: ??0CEngineParticleSimulationRenderData
++// Leaf: ??0CEngineParticleSimulationRenderData@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB63A0, length 128 bytes.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (for the object and for each buffer). Vtables (rtti-vtables.tsv): 0x012A56BC =
+ // CEngineParticleSimulationRenderData, 0x0129BA20 = CVertexBufferWin32.
+@@ -33,7 +33,7 @@ struct CVertexBufferBase : CBaseClassNonCopyable {              // 0x34 bytes, P
+     long                     Type;              // +0x0c (EVertexType)
+     unsigned char            Stride;            // +0x10
+     CVertexCompressionParams CompressionParams; // +0x14
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
++    CVertexBufferBase() : CBaseClassNonCopyable(), PVertexBuffer(0), Length(0), Type(0), Stride(0), CompressionParams() { }   // as the landed row 0x009E27E0
+ };
+ 
+ class CVertexBufferWin32 : public CVertexBufferBase { public: // vtable 0x0129BA20
+diff --git a/rebuild/src/compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_CEngineDynamic3DResource_00bf3250.cpp b/rebuild/src/compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_CEngineDynamic3DResource_00bf3250.cpp
+index 5a01028980..36f52f8a70 100644
+--- a/rebuild/src/compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_CEngineDynamic3DResource_00bf3250.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_CEngineDynamic3DResource_00bf3250.cpp
+@@ -30,7 +30,7 @@ public:
+ 
+ class CVertexBufferBase : public CBaseClassNonCopyable {
+ public:
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
++    CVertexBufferBase() : CBaseClassNonCopyable(), PVertexBuffer(0), Length(0), Type(0), Stride(0), CompressionParams() { }   // as the landed row 0x009E27E0
+     IDirect3DVertexBuffer9*  PVertexBuffer;          // +0x04
+     unsigned long            Length;                 // +0x08
+     long                     Type;                   // +0x0C (EVertexType)

@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPUndeadTrigger_CSP_UndeadTrigger_00def6a0.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPUndeadTrigger_CSP_UndeadTrigger_00def6a0.cpp
+@@ -22,16 +22,17 @@
+ class CScriptDataBase;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+-// The two words of a CScriptThing are zeroed AFTER its vtable store: they are a member object (a counted
+-// reference: object + count block) with its own inline constructor.
+-struct CScriptThingRef {
+-    void* m_pObject;                       // +0x00
+-    void* m_pCount;                        // +0x04
+-    CScriptThingRef() : m_pObject(0), m_pCount(0) { }
+-};
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/fable_slot_types.h"
++struct CScriptThingImpl;
+ 
+ class CScriptThing : public CBaseClass { public:              // vtable 0x01238C8C, 0x0C bytes
+-    CScriptThingRef m_ref;                 // +0x04
++    virtual ~CScriptThing() { }            // 0x004AA840
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++    CCountedPointer<CScriptThingImpl> PImp;   // +0x04; zeroed after the vtable store
+     CScriptThing() { }
+     CScriptThing(const CScriptThing& other);   // 0x004ABE90
+ };

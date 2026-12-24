@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_ArenaScript {
+ public:
+-    CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_ArenaScript();                          // 0x00CFAC40 (??1CQ_ArenaScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_ArenaScript::CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_ArenaScript::CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }

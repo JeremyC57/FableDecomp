@@ -1,0 +1,19 @@
+== neqold
+C_CRATETEAM_1 0 unchanged differing copies
+== usedcol
+C_CRATETEAM_1 0 copies 0 used
+== ovl
+OVERLAP_OK C_CRATETEAM_1 4 files, 2843 overlaps elsewhere
+== fresh
+C_CRATETEAM_1 fresh check done at 803927ed01
+== local
+LOCAL_MODELS C_CRATETEAM_1 3 row sources, 0 new models, OK
+== thinof
+C_CRATETEAM_1 extra: -
+== helpers
+{'ExpandCrateTeamManager': [('00cdb3c0', False), ('00cdb360', False)], 'MakeCrateTeamManager': [('00cdb3c0', False), ('00cdb360', False)]}
+== pdbsig
+names with another PDB signature: 0
+== sha
+921ced1325e89a023a8f8e8f4b96a16b922bbbd4  -
+DONE

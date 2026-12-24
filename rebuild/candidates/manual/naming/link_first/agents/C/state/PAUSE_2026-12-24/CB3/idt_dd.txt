@@ -1,0 +1,3 @@
+00d02b80 own DIFF 1489 v 1521 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 12
+00dc3fc0 own DIFF 1111 v 1143 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 12
+00e1b1f0 own DIFF 1131 v 1163 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 12

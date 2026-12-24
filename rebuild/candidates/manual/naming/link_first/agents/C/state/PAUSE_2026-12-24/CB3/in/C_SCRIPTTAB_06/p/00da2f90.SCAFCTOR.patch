@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_CQMinionCampScript_00da2f90.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_CQMinionCampScript_00da2f90.cpp
+@@ -102,7 +102,8 @@
+ public:
+     enum MissionStage { };                                               // Ego_r type of CurrentStage (enumerators not in the dump)
+     enum BriarRoseState { };                                             // Ego_r type of BriarState
+-    CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool                    QuestStartScreenShown;                       // +0x48
+     bool                    IntroDone;                                   // +0x49
+     bool                    BriarRoseAtAltar;                            // +0x4a
+@@ -127,7 +128,7 @@
+     CScriptThing            SpawnPointToSpawn;                           // +0x9c
+     BriarRoseState          BriarState;                                  // +0xa8
+ };
+-CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D9E210
++CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D9E210
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }

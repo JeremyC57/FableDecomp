@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_FisticuffsClubScript {
+ public:
+-    CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_FisticuffsClubScript();                 // 0x00E8B750 (??1CV_FisticuffsClubScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_FisticuffsClubScript::CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_FisticuffsClubScript::CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }

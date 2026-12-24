@@ -1,0 +1,5 @@
+C_OWNNAMES_1	own names
+C_IPTR_1	smart pointer constructors
+C_DISKFILE_1	deleting destructor of the disk file
+C_CTCTAB_1	class tables of components
+C_TABFN_2	functions of class tables

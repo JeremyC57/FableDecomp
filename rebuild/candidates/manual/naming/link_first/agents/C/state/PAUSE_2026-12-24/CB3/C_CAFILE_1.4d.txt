@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb3/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/rowdata.py", line 37, in <module>
+    if __name__=='__main__': sys.exit(main())
+                                      ~~~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb3/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/rowdata.py", line 22, in main
+    a=ap.parse_args(); od=a.objs.rstrip('/'); R.PE=L.PE(a.exe); n=bad=unread=none=lib=things=0; rows=sorted({l.strip().lower() for l in open(os.path.join(a.kit,'rows.txt')) if l.strip()})
+                                                                                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_CAFILE_1/rows.txt'

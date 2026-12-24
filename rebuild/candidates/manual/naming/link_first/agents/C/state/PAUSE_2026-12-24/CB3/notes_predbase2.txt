@@ -1,0 +1,2 @@
+- 0x00D7F460 keeps three copies that differ in form from their landed functions (`DIFFCOPY_OK.txt`; section 2 has the runs). The kit does not change them.
+- 0x00DA5F40 was left out of C_PREDBASE_1 because its test did not link. Here the test gets stand-ins for `CIsThingAlive::operator()` and `Clone` in place of the one for the made-up `v00`; what it checks is the same.

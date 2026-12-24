@@ -1,0 +1,2 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/n.sh
+for x in "pmcmp pman_all.txt pman_ren.txt" "ipx iprim1_all.txt iprim1_ren.txt" "rescmp res_all.txt res_ren.txt" "ip2 ip2_all.txt ip2_kit_ren.txt" "c2 comp2_all.txt comp2_ren.txt" "psc psc1_all.txt psc_ren.txt" "bank bank_all.txt bank_kren.txt" "ip3 ip3_all.txt ip3_ren.txt"; do set -- $x; echo "## $1"; python3 $L/tools/pk5.py $L/$1 $L/$2 $L/$3; done; echo PK5DONE

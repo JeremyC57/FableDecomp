@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cf9350.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cf9350.cpp
+@@ -126,6 +126,7 @@
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_AmbushTradersScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
++    virtual ~CQ_AmbushTradersScript();
+     struct TeleportData {
+         CCharString   defName;                              // +0x00
+         unsigned long appearanceSeed;                       // +0x04

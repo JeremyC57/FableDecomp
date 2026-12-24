@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCStopDrawing_Alloc_00eed7d0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCStopDrawing_Alloc_00eed7d0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CalextestData*)data;
+         }
+-        virtual ~CStopDrawing();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_alextestScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

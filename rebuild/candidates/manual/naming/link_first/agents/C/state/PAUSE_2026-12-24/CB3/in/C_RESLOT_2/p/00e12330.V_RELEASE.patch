@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WatchForCutscene_00e12330.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WatchForCutscene_00e12330.cpp
+@@ -52,6 +52,8 @@
+                 delete Info;
+             }
+         }
++        Data = 0;
++        Info = 0;
+     }
+     CCountedPointer& operator=(const CCountedPointer& other)
+     {

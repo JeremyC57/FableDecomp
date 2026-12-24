@@ -1,0 +1,68 @@
+diff --git a/rebuild/include/engine/CVertexBufferBase.h b/rebuild/include/engine/CVertexBufferBase.h
+index bf18c32f2c..b5bafce5c3 100644
+--- a/rebuild/include/engine/CVertexBufferBase.h
++++ b/rebuild/include/engine/CVertexBufferBase.h
+@@ -13,12 +13,16 @@ struct IDirect3DVertexBuffer9;
+ enum EVertexType;                                                        // MS forward enum
+ class CVertexBufferBase : public CBaseClassNonCopyable {
+ protected:
++#ifdef FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_DECL_ONLY
++    CVertexBufferBase();                                                 // ??0CVertexBufferBase@@IAE@XZ, the out-of-line function 0x009E27E0
++#else
+     CVertexBufferBase()                                                  // ??0CVertexBufferBase@@IAE@XZ (inline, 0x00BC14E0)
+ #ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
+         : PVertexBuffer(0), Length(0), Type((EVertexType)0), Stride(0) {}
+ #else
+         : Length(0), Type((EVertexType)0) { }
+ #endif
++#endif
+ private:
+     virtual unsigned char* DoLock(unsigned long offset, unsigned long size, unsigned long flags) = 0;   // slot 1
+     virtual void DoUnlock() = 0;                                         // slot 2
+diff --git a/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp b/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp
+index 3ae23ee7ae..3ad7c7c5b4 100644
+--- a/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp
++++ b/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp
+@@ -10,38 +10,15 @@
+ // sink below the vtable store.
+ // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-struct IDirect3DVertexBuffer9;
+-
+-struct CBaseClassNonCopyable {
+-    virtual void v00();
+-    protected: CBaseClassNonCopyable(); public:                                    // 0x0099A2F0
+-};
+-
+-class CVertexCompressionParams { public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;           // +0x00..+0x0c
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;               // +0x10..+0x1c
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f)
+-        , PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f)
+-    {
+-    }
+-};
+-
+-struct CVertexBufferBase : CBaseClassNonCopyable {
+-    IDirect3DVertexBuffer9*  PVertexBuffer;                     // +0x04
+-    unsigned long            Length;                            // +0x08
+-    long                     Type;                              // +0x0c (EVertexType)
+-    unsigned char            Stride;                            // +0x10
+-    CVertexCompressionParams CompressionParams;                 // +0x14
+-    virtual void v00();                                         // own vtable 0x0129BA08
+-    CVertexBufferBase();
+-};
++// The class comes from engine/CVertexBufferBase.h (kit C_PMAN_1); it was a model of this row with one made-up virtual function in the table.
++#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_DECL_ONLY
++#include "engine/CVertexBufferBase.h"
+ 
+ CVertexBufferBase::CVertexBufferBase()
+     : CBaseClassNonCopyable()
+     , PVertexBuffer(0)
+     , Length(0)
+-    , Type(0)
++    , Type((EVertexType)0)
+     , Stride(0)
+     , CompressionParams()
+ {

@@ -1,0 +1,2068 @@
+diff --git a/rebuild/include/engine/C3DOrientationInterpolator.h b/rebuild/include/engine/C3DOrientationInterpolator.h
+index abf8d32243..2c9fd24500 100644
+--- a/rebuild/include/engine/C3DOrientationInterpolator.h
++++ b/rebuild/include/engine/C3DOrientationInterpolator.h
+@@ -9,7 +9,13 @@
+ #include "engine/CRightHandedSet.h"
+ class C3DOrientationInterpolator : public CBaseClass {
+ public:
++#ifdef FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
++    // Opt-in (row 0x00BD92E0): the empty default constructor (FableWin.pdb only, one PDB), expanded in retail: CBaseClass's constructor, then
++    // the table 0x01239824 (0x00BD9361..0x00BD9366); both orientations stay as they are.
++    C3DOrientationInterpolator() { }
++#else
+     C3DOrientationInterpolator();
++#endif
+ #ifdef FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
+     C3DOrientationInterpolator(const CRightHandedSet& start, const CRightHandedSet& end)
+         : StartOrientation(start), EndOrientation(end) { }
+diff --git a/rebuild/include/engine/C3DPositionInterpolator.h b/rebuild/include/engine/C3DPositionInterpolator.h
+index 33229a8ffb..f63ef9eb7b 100644
+--- a/rebuild/include/engine/C3DPositionInterpolator.h
++++ b/rebuild/include/engine/C3DPositionInterpolator.h
+@@ -14,7 +14,13 @@ class C3DPositionInterpolator:public CBaseClass {
+ class C3DPositionInterpolator {
+ #endif
+ public:
++#ifdef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_DEFAULT_CTOR_INLINE
++ // Opt-in (row 0x00BD92E0): the empty default constructor (FableWin.pdb only, one PDB), expanded in retail: CBaseClass's constructor, then the
++ // table 0x0123981C (0x00BD934E..0x00BD9353); both positions stay as they are.
++ C3DPositionInterpolator() { }
++#else
+  C3DPositionInterpolator();
++#endif
+  C3DPositionInterpolator(const C3DVector& startPosition,const C3DVector& endPosition);
+ #ifndef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
+  virtual ~C3DPositionInterpolator();
+diff --git a/rebuild/include/engine/CEngineRenderInfoAnimatedMesh.h b/rebuild/include/engine/CEngineRenderInfoAnimatedMesh.h
+index ac160606dc..1a110ad5c9 100644
+--- a/rebuild/include/engine/CEngineRenderInfoAnimatedMesh.h
++++ b/rebuild/include/engine/CEngineRenderInfoAnimatedMesh.h
+@@ -5,7 +5,12 @@
+ class CMatrix4x4;
+ // Layout: both original PDBs size72; native SetupMesh2D RenderFrame+124 and BoneTransforms+120 from owner+e0.
+ class CEngineRenderInfoAnimatedMesh:public CEngineRenderInfoMeshBase {
++#ifdef FABLE_RETAIL_CENGINERENDERINFOANIMATEDMESH_CTOR
++public:
++ // Opt-in (row 0x00BD92E0): the default constructor (FableWin.pdb only, one PDB), expanded in retail (0x00BD93A6: BoneTransforms 0, RenderFrame -1).
++ CEngineRenderInfoAnimatedMesh():BoneTransforms(0),RenderFrame(-1){}
++#endif
+ public:CMatrix3x4 ObjectTransform;float Distance;CMatrix4x4* BoneTransforms;long RenderFrame;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineRenderInfoAnimatedMesh)==72);
++FABLE_STATIC_ASSERT_AT(10, sizeof(CEngineRenderInfoAnimatedMesh)==72);
+ #endif
+diff --git a/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp b/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
+index daa24a54cf..a487275414 100644
+--- a/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
++++ b/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
+@@ -1,30 +1,22 @@
+-// C3DAnimationBlendState::C3DAnimationBlendState() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
++// C3DAnimationBlendState::C3DAnimationBlendState() -- base CBaseClass(), own vtable, then Data = 0
+ // Leaf: ??0C3DAnimationBlendState@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2DD0, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset C3DAnimationBlendState::`vftable' ; mov [esi+0x4],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x01239838, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x4..+0x4
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x01239838, named through rtti-vtables.tsv), then Data (+0x4, the counted pointer to the
++//   shared state) = 0. Ego_r and FableWin both mark it as written by the programmer (compgen=0).
++// Inline: the PDBs (Ego_r and FableWin) have it in tc_graphic_appearance.obj, and retail has it expanded in 0x00BD92E0, which belongs to other objects;
++//   so it is an inline function of its class, from the shared header, and a pick-any COMDAT here.
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_CTOR_BODY_PASS26
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_GENERATED_SPECIALS_PASS23
++#include "engine/C3DAnimationBlendState.h"
+ 
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x4
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class C3DAnimationBlendState : public CBaseClass { public:
+-    SZeroed m_data;                        // +0x4
+-    C3DAnimationBlendState();
+-};
+-
+-C3DAnimationBlendState::C3DAnimationBlendState()
+-    : CBaseClass()
+-    , m_data()
++// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
++namespace {
++void* MakeOne()
+ {
+-}
+\ No newline at end of file
++    return new C3DAnimationBlendState;
++}
++}
+diff --git a/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp b/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp
+index 48858eda5c..4485a99c6a 100644
+--- a/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp
++++ b/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp
+@@ -1,28 +1,21 @@
+ // C3DAnimationInterpolator::C3DAnimationInterpolator() -- CBaseClass base (@ 0x0099A2D0), own vtable (0x01239840), then the two C3DAnimationBlendState members (+4, +0xc) each built inline: CBaseClass, blend-state vtable (0x01239838), null data pointer
++// Leaf: ??0C3DAnimationInterpolator@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2E20, length 66 bytes.
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (stores vtable 0x01231710; rtti-vtables.tsv).
+ // PDB layout: C3DAnimationInterpolator = {vptr, StartState +4, EndState +0xc} (0x14 bytes);
+ // C3DAnimationBlendState = {vptr, CIVCountedPointer<CSharedData> Data +4} (8 bytes).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++// Inline: the PDBs (Ego_r and FableWin) have it in tc_graphic_appearance.obj, and retail has it expanded in 0x00BD92E0, which belongs to other objects;
++//   so it is an inline function of its class, from the shared header, and a pick-any COMDAT here.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
++#define FABLE_RETAIL_C3DANIMATIONINTERPOLATOR_IMPLICIT
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
++#include "engine/C3DAnimationInterpolator.h"
+ 
+-class CIVCountedPointeeBase;
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-
+-class C3DAnimationBlendState : public CBaseClass { public:   // vtable 0x01239838
+-    CIVCountedPointer Data;                // +4
+-    C3DAnimationBlendState() { }
+-};
+-
+-class C3DAnimationInterpolator : public CBaseClass { public:   // vtable 0x01239840
+-    C3DAnimationBlendState StartState;     // +4
+-    C3DAnimationBlendState EndState;       // +0xc
+-    C3DAnimationInterpolator();
+-};
+-
+-C3DAnimationInterpolator::C3DAnimationInterpolator()
++// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
++namespace {
++void* MakeOne()
+ {
+-}
+\ No newline at end of file
++    return new C3DAnimationInterpolator;
++}
++}
+diff --git a/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp b/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp
+index 0ba2dc4d53..7ee27eb41f 100644
+--- a/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp
++++ b/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp
+@@ -9,13 +9,17 @@
+ // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x01239824
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+ // bodies of this shape.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++// Inline: the PDBs (FableWin (one PDB)) have it in tc_graphic_appearance.obj, and retail has it expanded in 0x00BD92E0 and 0x00B9E8C0, which belongs to other objects;
++//   so it is an inline function of its class, from the shared header, and a pick-any COMDAT here.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
++#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
++#include "engine/C3DOrientationInterpolator.h"
+ 
+-class C3DOrientationInterpolator : public CBaseClass { public:
+-    C3DOrientationInterpolator();
+-};
+-
+-C3DOrientationInterpolator::C3DOrientationInterpolator()
+-    : CBaseClass()
++// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
++namespace {
++void* MakeOne()
+ {
+-}
+\ No newline at end of file
++    return new C3DOrientationInterpolator;
++}
++}
+diff --git a/rebuild/src/compiled/00/4c/C3DPositionInterpolator_C3DPositionInterpolator_004c20d0.cpp b/rebuild/src/compiled/00/4c/C3DPositionInterpolator_C3DPositionInterpolator_004c20d0.cpp
+index f6e455d0e9..370c11df9e 100644
+--- a/rebuild/src/compiled/00/4c/C3DPositionInterpolator_C3DPositionInterpolator_004c20d0.cpp
++++ b/rebuild/src/compiled/00/4c/C3DPositionInterpolator_C3DPositionInterpolator_004c20d0.cpp
+@@ -9,13 +9,19 @@
+ // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x0123981C
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+ // bodies of this shape.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++// Inline: the PDBs (FableWin (one PDB)) have it in tc_graphic_appearance.obj, and retail has it expanded in 0x00BD92E0, which belongs to other objects;
++//   so it is an inline function of its class, from the shared header, and a pick-any COMDAT here.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_DEFAULT_CTOR_INLINE
++#include "engine/C3DPositionInterpolator.h"
+ 
+-class C3DPositionInterpolator : public CBaseClass { public:
+-    C3DPositionInterpolator();
+-};
+-
+-C3DPositionInterpolator::C3DPositionInterpolator()
+-    : CBaseClass()
++// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
++namespace {
++void* MakeOne()
+ {
+-}
+\ No newline at end of file
++    return new C3DPositionInterpolator;
++}
++}
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_CreateInternalPrimitive_00b9e8c0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_CreateInternalPrimitive_00b9e8c0.cpp
+index bb48b419ff..655ff7ba7a 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_CreateInternalPrimitive_00b9e8c0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_CreateInternalPrimitive_00b9e8c0.cpp
+@@ -3,7 +3,7 @@
+ //   (declaration line 16, virtual, slot 1; FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb /
+ //   FableWin.pdb ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z, retail `ret 4`.
+ //   Second check (NF542-2): Ego_r's twin 0x00A5B220 makes the same calls at the same points (operator new, ??0CEngineInternalPrimitiveBase@@QAE@JK@Z,
+-//   ??0CBaseClass@@QAE@XZ; `ret 4` on all three exits). The primitive classes keep HEAD's row-local models (unchanged, NF557-3). Was the row-local
++//   ??0CBaseClass@@QAE@XZ; `ret 4` on all three exits). The primitive classes are the shared engine headers since C_IPRIM_3 (they were row-local models). Was the row-local
+ //   non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
+ // CEnginePrimitiveManager2DStaticMeshes::CreateInternalPrimitive(long type) -- only for type 0x24: allocates and constructs a 2D static mesh primitive (0x130 bytes); null otherwise or when the allocation fails
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B9E8C0, length 136 bytes (144 with padding).
+@@ -17,58 +17,18 @@
+ // zeroing constructor (stored after the vtable) and the orientation interpolator at +0xD4 (CBaseClass call + its vtable).
+ // The constructors are `__forceinline` (VC7.1 keeps a constructor of this size out of line). Member names are descriptive
+ // (no PDB layout for the 2D static mesh primitive).
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-
+-class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
+-    virtual void v00();
+-    unsigned char _pad04[0x44];                    // +0x04 .. +0x48
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class C3DOrientationInterpolator : public CBaseClass { public:   // vtable 0x01239824
+-    unsigned char _body[0x30];
+-    FABLE_FORCEINLINE C3DOrientationInterpolator() { }
+-};
+-
+-struct SFourWords {                                // four words cleared by an inline constructor
+-    long m_words[4];
+-    FABLE_FORCEINLINE SFourWords() { m_words[0] = 0; m_words[1] = 0; m_words[2] = 0; m_words[3] = 0; }
+-};
+-
+-struct __declspec(novtable) CEngineInternalPrimitiveStaticMeshBase : CEngineInternalPrimitiveBase {   // intermediate base
+-    long          m_mesh;                          // +0x48
+-    long          m_material;                      // +0x4C
+-    long          m_animation;                     // +0x50
+-    unsigned char _pad54[0x10];
+-    long          m_frame;                         // +0x64
+-    long          m_flags;                         // +0x68
+-    bool          m_visible;                       // +0x6C
+-    bool          m_lit;                           // +0x6D
+-    bool          m_dirty;                         // +0x6E
+-    unsigned char _pad6f[0x55];
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveStaticMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_mesh(0), m_material(0), m_animation(0), m_frame(0), m_flags(0),
+-          m_visible(false), m_lit(false), m_dirty(false) { }
+-};
+-
+-struct CEngineInternalPrimitive2DStaticMesh : CEngineInternalPrimitiveStaticMeshBase {   // vtable 0x012A42E4, 0x130 bytes
+-    SFourWords                 m_bounds;           // +0xC4
+-    C3DOrientationInterpolator m_orientation;      // +0xD4
+-    unsigned char              _rest[0x130 - 0xd4 - sizeof(C3DOrientationInterpolator)];
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitive2DStaticMesh() : CEngineInternalPrimitiveStaticMeshBase(0x24, 0x80000000) { }
+-};
+-
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#include "engine/EEnginePrimitiveType.h"
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#define FABLE_RETAIL_STATIC_2D_TRANSFORM_PASS30
++#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
++#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+ #include "engine/CEnginePrimitiveManager2DStaticMeshes.h"
++#include "engine/CEngineInternalPrimitive2DStaticMesh.h"
+ 
+ CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DStaticMeshes::CreateInternalPrimitive(EEnginePrimitiveType type)
+ {
+-    if (type != 0x24)
++    if (type != ENGINE_PRIMITIVE_2D_STATIC_MESH)
+         return 0;
+     return new CEngineInternalPrimitive2DStaticMesh;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_CEngineInternalPrimitiveOcclusionGroup_00bacc00.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_CEngineInternalPrimitiveOcclusionGroup_00bacc00.cpp
+index c5b13dfdd7..b1211ae988 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_CEngineInternalPrimitiveOcclusionGroup_00bacc00.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_CEngineInternalPrimitiveOcclusionGroup_00bacc00.cpp
+@@ -5,41 +5,12 @@
+ // zeroes its two counted pointers (+0x48, +0x4c) from the zero register; the group's init list stores the cell, the grid, the zero frame count and the
+ // coordinates with the vtable store scheduled between them; `mov eax,esi` returns `this`. Members from engine/CEngineInternalPrimitiveOcclusionGroup.h (PDB):
+ // GridCell +0x50, Grid +0x54, GridX +0x58, GridY +0x5c, FramesRendered +0x60.
+-class CEngineSceneGridCell;
+-class CEngineSceneGrid;
+-
+-class CIVCountedPointeeBase { public:
+-    virtual void v00();
+-    unsigned long IVRefCount;
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-
+-class CEngineInternalPrimitiveBase { public:               // engine/CEngineInternalPrimitiveBase.h: 0x48 bytes
+-    virtual void v00();
+-    unsigned char _pad04[0x44];
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-
+-struct __declspec(novtable) CEngineInternalPrimitiveOcclusionBase : CEngineInternalPrimitiveBase {
+-    CIVCountedPointer OcclusionInfo[2];            // +0x48
+-    CEngineInternalPrimitiveOcclusionBase(long type, unsigned long flags) : CEngineInternalPrimitiveBase(type, flags) { }
+-};
+-
+-class CEngineInternalPrimitiveOcclusionGroup : public CEngineInternalPrimitiveOcclusionBase { public:   // vtable 0x012A5364
+-    CEngineSceneGridCell* GridCell;                // +0x50
+-    CEngineSceneGrid*     Grid;                    // +0x54
+-    unsigned long         GridX;                   // +0x58
+-    unsigned long         GridY;                   // +0x5c
+-    unsigned long         FramesRendered;          // +0x60
+-    virtual void v00();
+-    CEngineInternalPrimitiveOcclusionGroup(CEngineSceneGridCell* cell, CEngineSceneGrid* grid, unsigned long x, unsigned long y);
+-};
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP_INLINE_DTOR
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
++#include "engine/CEngineInternalPrimitiveOcclusionGroup.h"
+ 
+ CEngineInternalPrimitiveOcclusionGroup::CEngineInternalPrimitiveOcclusionGroup(CEngineSceneGridCell* cell, CEngineSceneGrid* grid, unsigned long x, unsigned long y)
+     : CEngineInternalPrimitiveOcclusionBase(0x29, 8), GridCell(cell), Grid(grid), GridX(x), GridY(y), FramesRendered(0)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp
+index 26c109eb06..f2d55ca6a0 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp
+@@ -1,31 +1,7 @@
++// CEngineInternalPrimitiveOcclusionGroup::`scalar deleting destructor'(unsigned int) -- has the empty destructor of the class expanded (it stores the table), calls ~CEngineInternalPrimitiveOcclusionBase (0x00B9C660), then deletes when bit 0 of the flags is set
+ // Leaf: ??_GCEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z
+-// CEngineInternalPrimitiveOcclusionGroup::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over CEngineInternalPrimitiveOcclusionBase::~CEngineInternalPrimitiveOcclusionBase, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BACD50, oracle length 36 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov dword ptr [esi],offset CEngineInternalPrimitiveOcclusionGroup::`vftable' ; call CEngineInternalPrimitiveOcclusionBase::~CEngineInternalPrimitiveOcclusionBase ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Compiler-generated deleting destructor for an empty inline `virtual ~CEngineInternalPrimitiveOcclusionGroup() {}`: installs this
+-// class's vtable (0x012A5364, rtti-vtables.tsv), runs the base destructor @ 0x00B9C660 (its
+-// manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
+-// (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
+-// copy at this address. One of 12 bodies of this shape.
+-class CEngineInternalPrimitiveOcclusionBase { public:
+-    virtual void v00();
+-    ~CEngineInternalPrimitiveOcclusionBase();                          // 0x00B9C660
+-};
+-
+-class CEngineInternalPrimitiveOcclusionGroup : public CEngineInternalPrimitiveOcclusionBase { public:
+-    virtual ~CEngineInternalPrimitiveOcclusionGroup() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CEngineInternalPrimitiveOcclusionGroup;
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BACD50.
++// Identity: 0x00BACD50 is slot 0 of the vftable 0x012A5364, which RTTI gives to CEngineInternalPrimitiveOcclusionGroup, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BACC00 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_CEngineInternalPrimitiveOcclusionGroup_00bacc00.cpp"
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_scalardeletingdestructor_00bac6e0.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_scalardeletingdestructor_00bac6e0.cpp
+index a28b87ec42..0eb6e0ace9 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_scalardeletingdestructor_00bac6e0.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_scalardeletingdestructor_00bac6e0.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineInternalPrimitiveRepeatedZSprite { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineInternalPrimitiveRepeatedZSprite::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveRepeatedZSprite::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveOcclusionBase (0x00B9C660), the base whose destructor is the whole of this class's compiler-made one, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAC6E0.
++// Identity: 0x00BAC6E0 is slot 0 of the vftable 0x012A524C, which RTTI gives to CEngineInternalPrimitiveRepeatedZSprite, and stands nowhere else in the image; FableWin.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BAA820 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreateInternalPrimitive_00baa820.cpp"
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp
+index 2a9d12ef4c..ee6b734517 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEngineInternalPrimitiveStaticMeshFromFile { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineInternalPrimitiveStaticMeshFromFile::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveStaticMeshFromFile::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMeshBase (0x00BEBC50), the base whose destructor is the whole of this class's compiler-made one, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA8210.
++// Identity: 0x00BA8210 is slot 0 of the vftable 0x012A4374, which RTTI gives to CEngineInternalPrimitiveStaticMeshFromFile, and stands nowhere else in the image; Ego_r.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BA7820 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp"
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMesh_scalardeletingdestructor_00ba80f0.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMesh_scalardeletingdestructor_00ba80f0.cpp
+index f7fd651f86..49867381d4 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMesh_scalardeletingdestructor_00ba80f0.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMesh_scalardeletingdestructor_00ba80f0.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineInternalPrimitiveStaticMesh { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineInternalPrimitiveStaticMesh::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveStaticMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMeshBase (0x00BEBC50), the base whose destructor is the whole of this class's compiler-made one, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA80F0.
++// Identity: 0x00BA80F0 is slot 0 of the vftable 0x012A425C, which RTTI gives to CEngineInternalPrimitiveStaticMesh, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BA7820 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp"
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreateInternalPrimitive_00baa820.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreateInternalPrimitive_00baa820.cpp
+index 1d776021da..137638495c 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreateInternalPrimitive_00baa820.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreateInternalPrimitive_00baa820.cpp
+@@ -2,44 +2,23 @@
+ // NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerRepeatedZSprites.h (declaration line 56, virtual, slot 1) with the PDB
+ //   parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+ //   ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+-//   twin calls operator new then ??0CEngineInternalPrimitiveBase@@QAE@JK@Z at the same points. The primitive class keeps HEAD's row-local
+-//   model (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
++//   twin calls operator new then ??0CEngineInternalPrimitiveBase@@QAE@JK@Z at the same points. The primitive class is the shared
++//   engine header since C_IPRIM_3 (it was a row-local model). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
+ // CEnginePrimitiveManagerRepeatedZSprites::CreateInternalPrimitive(long type) -- allocate and construct a repeatedzsprite primitive (0x94 bytes: base type 0x2b, flags 0x10, the words at +0x48..+0x70 cleared); null when the allocation fails
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAA820.
+ // Callees: operator new @ 0x00BFEA1A (non-throwing), CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase @ 0x00B8FF00 (0x2b, 0x10). Vtable 0x012A524C =
+ // CEngineInternalPrimitiveRepeatedZSprite (rtti-vtables.tsv). Shape: no type test; the zero register edi clears the words after the base constructor; `this` is unused. The two words at +0x48/+0x4c are stored before the vtable, the four at +0x64..+0x70 after (VC7.1 schedules the vtable among the init-list stores).
+ void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+ 
+-class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
+-    virtual void v00();
+-    unsigned char _pad04[0x44];                    // +0x04 .. +0x48
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-
+-struct SZeroWords_64 {                           // 4 words cleared by its own inline constructor (after the vtable store)
+-    long m_0;
+-    long m_1;
+-    long m_2;
+-    long m_3;
+-    SZeroWords_64() : m_0(0), m_1(0), m_2(0), m_3(0) { }
+-};
+-
+-class CEngineInternalPrimitiveRepeatedZSprite : public CEngineInternalPrimitiveBase { public:   // vtable 0x012A524C; 0x94 bytes
+-    long m_48;                             // +0x48
+-    long m_4c;                             // +0x4c
+-    unsigned char _pad50[0x14];            // +0x50 .. +0x64 (not initialised here)
+-    SZeroWords_64 m_words64;               // +0x64 .. +0x74
+-    unsigned char _rest74[0x20];           // +0x74 .. +0x94 (not initialised here)
+-    virtual void v00();
+-    CEngineInternalPrimitiveRepeatedZSprite() : CEngineInternalPrimitiveBase(0x2b, 0x10), m_48(0), m_4c(0), m_words64() { }
+-};
+-
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_CLASS
+-#include "engine/EEnginePrimitiveType.h"
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_CTOR
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+ #include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
++#include "engine/CEngineInternalPrimitiveRepeatedZSprite.h"
+ 
+ CEngineInternalPrimitiveBase* CEnginePrimitiveManagerRepeatedZSprites::CreateInternalPrimitive(EEnginePrimitiveType type)
+ {
+     return new CEngineInternalPrimitiveRepeatedZSprite;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp
+index d06c53282b..5faf65968c 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp
+@@ -2,8 +2,8 @@
+ // NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerStaticMeshesBase.h (declaration line 18, virtual, slot 1;
+ //   FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+ //   ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+-//   twin 0x00A5F8B0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z three times and the morph-info ctor ??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ). The primitive classes keep HEAD's row-local models
+-//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
++//   twin 0x00A5F8B0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z three times and the morph-info ctor ??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ). The primitive classes are the shared
++//   engine headers since C_IPRIM_3 (they were row-local models). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
+ // CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for a static-mesh type: 8 = static mesh, 10 = morphed static mesh, 12 = static mesh from file; null for any other type or when the allocation fails
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA7820, length 262 bytes (`ret 4`, `this` unused).
+ // Callees: operator new @ 0x00BFEA1A, CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase(long type, unsigned long flags)
+@@ -18,74 +18,24 @@
+ // run and cross-jumps the three bodies into one tail; the member objects keep retail's order (zeros, `lea` of Morph, vtable,
+ // Morph constructor). Retail sizes: 0xac, 0xe4 (PDB 0xf4: retail containers are narrower), 0xac. The switch lowers to a
+ // `sub eax,8 / sub eax,2 / sub eax,2` chain with the case-12 body first.
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-
+-class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
+-    virtual void v00();
+-    unsigned char _pad04[0x44];                    // +0x04 .. +0x48
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-
+-template <class T> class CIVCountedPointer { public:     // intrusive counted pointer (one word)
+-    T* m_p;
+-    FABLE_FORCEINLINE CIVCountedPointer() : m_p(0) { }
+-};
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-
+-class CEnginePrimitiveThemeChannelDesc { public:          // three flag bytes
+-    bool m_a, m_b, m_c;
+-    FABLE_FORCEINLINE CEnginePrimitiveThemeChannelDesc() : m_a(false), m_b(false), m_c(false) { }
+-};
+-
+-struct __declspec(novtable) CEngineInternalPrimitiveStaticMeshBase : CEngineInternalPrimitiveBase {   // intermediate base
+-    long          m_mesh;                          // +0x48
+-    long          m_material;                      // +0x4C
+-    long          m_animation;                     // +0x50
+-    unsigned char _pad54[0x10];
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect>              MeshEffect;       // +0x68
+-    CEnginePrimitiveThemeChannelDesc                  ThemeChannelDesc; // +0x6C
+-    unsigned char _pad6f[0x3d];                    // +0x6F .. +0xAC
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveStaticMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_mesh(0), m_material(0), m_animation(0) { }
+-};
+-
+-class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveStaticMeshBase { public:   // vtable 0x012A425C, 0xac bytes
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveStaticMesh() : CEngineInternalPrimitiveStaticMeshBase(8, 0xa) { }
+-};
+-
+-class CEngineInternalPrimitiveMorphInfo { public:
+-    unsigned char _body[0x38];
+-    CEngineInternalPrimitiveMorphInfo();           // 0x00BAA250
+-};
+-
+-struct CEngineInternalPrimitiveMorphedStaticMesh : CEngineInternalPrimitiveStaticMeshBase {   // vtable 0x012A51B4, 0xe4 bytes
+-    CEngineInternalPrimitiveMorphInfo Morph;       // +0xAC
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveMorphedStaticMesh() : CEngineInternalPrimitiveStaticMeshBase(0xa, 8) { }
+-};
+-
+-struct CEngineInternalPrimitiveStaticMeshFromFile : CEngineInternalPrimitiveStaticMeshBase {   // vtable 0x012A4374, 0xac bytes
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveStaticMeshFromFile() : CEngineInternalPrimitiveStaticMeshBase(0xc, 8) { }
+-};
+-
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#include "engine/EEnginePrimitiveType.h"
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_CTOR_DECL
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMORPHEDSTATICMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE
+ #include "engine/CEnginePrimitiveManagerStaticMeshesBase.h"
++#include "engine/CEngineInternalPrimitiveMorphedStaticMesh.h"
++#include "engine/CEngineInternalPrimitiveStaticMeshFromFile.h"
+ 
+ CEngineInternalPrimitiveBase* CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(EEnginePrimitiveType type)
+ {
+     switch (type) {
+-    case 8:
++    case ENGINE_PRIMITIVE_STATIC_MESH:
+         return new CEngineInternalPrimitiveStaticMesh;
+-    case 10:
++    case ENGINE_PRIMITIVE_MORPHED_STATIC_MESH:
+         return new CEngineInternalPrimitiveMorphedStaticMesh;
+-    case 12:
++    case ENGINE_PRIMITIVE_STATIC_MESH_FROM_FILE:
+         return new CEngineInternalPrimitiveStaticMeshFromFile;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp b/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp
+index aa38ef2dd3..1fa634eb42 100644
+--- a/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp
+@@ -1,15 +1,7 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CEngineInternalPrimitiveMeshBase {
+-public:
+-    virtual ~CEngineInternalPrimitiveMeshBase();   // 0x00BEBC50
+-};
+-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    ((CBaseClass*)(static_cast<unsigned char*>(self) + 212))->CBaseClass::~CBaseClass();
+-    ((CEngineInternalPrimitiveMeshBase*)(self))->CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase();
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitive2DStaticMesh::`scalar deleting destructor'(unsigned int) -- destroys the member Orientation (~CBaseClass 0x0099A2E0), then calls ~CEngineInternalPrimitiveMeshBase (0x00BEBC50), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA81B0.
++// Identity: 0x00BA81B0 is slot 0 of the vftable 0x012A42E4, which RTTI gives to CEngineInternalPrimitive2DStaticMesh, and stands nowhere else in the image; Ego_r.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00B9E8C0 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_CreateInternalPrimitive_00b9e8c0.cpp"
+diff --git a/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp b/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp
+index 2219b4a16c..74f7b764fc 100644
+--- a/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp
++++ b/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp
+@@ -1,26 +1,7 @@
+-// Leaf: ??_GCMeshBaseWithStrip_00baa380@@QAEPAXI@Z
+-// CMeshBaseWithStrip_00baa380::`scalar deleting destructor'(unsigned int) -- destroy the member at +0xac out of line, the CEngineInternalPrimitiveMeshBase member at +0 destroyed out of line, then the flag-tested operator delete
++// CEngineInternalPrimitiveMorphedStaticMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMorphInfo (0x00BAA2B0) for the member Morph, then ~CEngineInternalPrimitiveMeshBase (0x00BEBC50), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAA380.
+-// Callees: the member destructor @ 0x00BAA2B0 (CEngineInternalPrimitiveMorphInfo::~CEngineInternalPrimitiveMorphInfo), the base destructor @ 0x00BEBC50 (CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase), operator delete @ 0x00BFE9BC. Shape: no vtable store (the class is
+-// non-polymorphic: the polymorphic object at +0 is a member, so VC7.1 emits the non-virtual deleting destructor); the member at +0xac is destroyed first. The chunk label
+-// "CEngineSubPrimitiveText `scalar deleting destructor'" is propagated; the class is named by address.
+-#define FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
+-#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+-#include "engine/CEngineInternalPrimitiveMorphInfo.h"
+-class CEngineInternalPrimitiveMeshBase { public:                                  // polymorphic base of 0xac bytes
+-    virtual void v00();
+-    unsigned char _pad[0xa8];
+-    virtual ~CEngineInternalPrimitiveMeshBase();                                   // 0x00BEBC50
+-};
+-
+-struct CMeshBaseWithStrip_00baa380 {                                   // non-polymorphic: the polymorphic CEngineInternalPrimitiveMeshBase is its FIRST MEMBER, not a base (no vtable store, members destroyed in reverse order)
+-    CEngineInternalPrimitiveMeshBase m_base;                                 // +0x00
+-    CEngineInternalPrimitiveMorphInfo m_member;                            // +0xac
+-    ~CMeshBaseWithStrip_00baa380() { }
+-};
+-
+-// The delete-expression that makes the compiler emit the (non-virtual) scalar deleting destructor.
+-void Destroy_00baa380(CMeshBaseWithStrip_00baa380* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// Identity: 0x00BAA380 is slot 0 of the vftable 0x012A51B4, which RTTI gives to CEngineInternalPrimitiveMorphedStaticMesh, and stands nowhere else in the image; Ego_r.pdb and FableWin.pdb give the name; Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BA7820 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_CEngineInternalPrimitive2DAnimatedMesh_00bd94e0.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_CEngineInternalPrimitive2DAnimatedMesh_00bd94e0.cpp
+index bb872b3f47..9f53325c95 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_CEngineInternalPrimitive2DAnimatedMesh_00bd94e0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_CEngineInternalPrimitive2DAnimatedMesh_00bd94e0.cpp
+@@ -1,6 +1,5 @@
+ // CEngineInternalPrimitive2DAnimatedMesh::CEngineInternalPrimitive2DAnimatedMesh() -- the 2D animated-mesh primitive: the animated-mesh primitive built as type 0x25 with flags 0x80000000, then this class's vtable and a zeroed object bounding sphere
+-// Leaf: ??0CEngineInternalPrimitive2DAnimatedMesh
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD94E0, 253 bytes (plain `ret`); vtable 0x012A7A44 (stored after the inlined
+ //   CEngineInternalPrimitiveAnimatedMesh constructor's 0x012A79B4; rtti-vtables.tsv slot 0 0x00BD96F0).
+ // Label: the catalog says CTCShotDefinitionBase::CTCShotDefinitionBase (propagated); the vtable is
+@@ -11,148 +10,9 @@
+ //   inline (type, flags) constructor; retail sits 4 below the PDB from the animated mesh's RenderInfo on (the 2D members at
+ //   +0x128); the bounding sphere's inline constructor zeroes its four words after the vtable store (integer zeroes through
+ //   the shared ebx).
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-extern "C" void* __cdecl malloc(size_t size);          // 0x00BFEA0E
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Right, Up; CRightHandedSet() { } };
+-class C3DAnimationBlendState : public CBaseClass { public:           // vtable 0x01239838
+-    class CSharedData;
+-    CIVCountedPointer<CSharedData> Data;                // +0x04
+-    virtual void v001();
+-    C3DAnimationBlendState() { }
+-};
+-class C3DAnimationInterpolator : public CBaseClass { public:         // vtable 0x01239840
+-    C3DAnimationBlendState StartState;                  // +0x04
+-    C3DAnimationBlendState EndState;                    // +0x0c
+-    virtual void v001();
+-    C3DAnimationInterpolator() { }
+-};
+-class C3DPositionInterpolator : public CBaseClass { public:          // vtable 0x0123981C
+-    C3DVector StartPosition;                            // +0x04
+-    C3DVector EndPosition;                              // +0x10
+-    virtual void v001();
+-    C3DPositionInterpolator() { }
+-};
+-class C3DOrientationInterpolator : public CBaseClass { public:       // vtable 0x01239824
+-    CRightHandedSet StartOrientation;                   // +0x04
+-    CRightHandedSet EndOrientation;                     // +0x1c
+-    virtual void v001();
+-    C3DOrientationInterpolator() { }
+-};
+-template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
+-    CAllocator() { }
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> { // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-struct SCacheNode {                                     // _Rb_tree_node<pair<const unsigned long, CArray<C3DVector> > >
+-    unsigned char _M_color;                             // +0x00
+-    SCacheNode* _M_parent;                              // +0x04
+-    SCacheNode* _M_left;                                // +0x08
+-    SCacheNode* _M_right;                               // +0x0c
+-    unsigned char _M_value_field[0x10];                 // +0x10
+-};
+-struct CCacheTreeBase {                                 // STLport _Rb_tree_base
+-    CAllocProxy<SCacheNode> _M_header;
+-    CCacheTreeBase(const CAllocator<SCacheNode>& alloc) : _M_header(alloc, 0)
+-    {
+-        _M_header.m_data = (SCacheNode*)malloc(sizeof(SCacheNode));
+-    }
+-};
+-struct CLessULong { CLessULong() { } };
+-struct CCacheTree : CCacheTreeBase {                    // STLport _Rb_tree (map<unsigned long, CArray<C3DVector> >)
+-    unsigned long _M_node_count;
+-    CLessULong _M_key_compare;
+-    CCacheTree() : CCacheTreeBase(CAllocator<SCacheNode>()), _M_node_count(0)
+-    {
+-        _M_header.m_data->_M_color = 0;                 // _S_rb_tree_red
+-        _M_header.m_data->_M_parent = 0;
+-        _M_header.m_data->_M_left = _M_header.m_data;
+-        _M_header.m_data->_M_right = _M_header.m_data;
+-    }
+-};
+-struct CCache {
+-    CCacheTree Cache;                                   // map<unsigned long, CArray<C3DVector> >
+-};
+-class CEngineRenderInfoMeshBase { public:
+-    class CEngineLocalLightArray* Lights;              // +0x00
+-    class C3DMesh2* Mesh;                              // +0x04
+-    unsigned long LOD;                                  // +0x08
+-};
+-class CMatrix3x4 { public: float M[12]; };
+-class CMatrix4x4;
+-class CEngineRenderInfoAnimatedMesh : public CEngineRenderInfoMeshBase { public:
+-    CMatrix3x4 ObjectTransform;                         // +0x0c
+-    float Distance;                                     // +0x3c
+-    CMatrix4x4* BoneTransforms;                         // +0x40
+-    long RenderFrame;                                   // +0x44
+-    CEngineRenderInfoAnimatedMesh() : BoneTransforms(0), RenderFrame(-1) { }
+-};
+-class CEngineInternalPrimitiveBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x44];                          // +0x04 (Ego_r.pdb: flags, fade, grid, alpha, render layer, links)
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-class C3DMeshInfo;
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-class CRGBColour { public: unsigned char B, G, R, A; CRGBColour() { } };
+-class CEnginePrimitiveThemeChannelDesc { public:
+-    unsigned char ChannelIndex0;                        // +0x00
+-    unsigned char ChannelIndex1;                        // +0x01
+-    unsigned char ChannelBlendFactor;                   // +0x02
+-    unsigned char Pad;                                  // +0x03
+-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
+-};
+-struct __declspec(novtable) CEngineInternalPrimitiveMeshBase : CEngineInternalPrimitiveBase {
+-    unsigned long m_unnamed48;                          // +0x48 (unnamed in Ego_r.pdb)
+-    unsigned long m_unnamed4c;                          // +0x4c (unnamed in Ego_r.pdb)
+-    C3DMeshInfo* MeshInfo;                              // +0x50
+-    C3DMeshInfo* ShadowMeshInfo;                        // +0x54
+-    float Scale;                                        // +0x58
+-    CRGBColour TintColour;                              // +0x5c
+-    bool BulletTimeAffectsCloth;                        // +0x60
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect> MeshEffect;    // +0x68
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;  // +0x6c
+-    CEngineInternalPrimitiveMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_unnamed48(0), m_unnamed4c(0), MeshInfo(0) { }
+-};
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { public:   // vtable 0x012A79B4
+-    C3DAnimationInterpolator Anim;                      // +0x70
+-    C3DPositionInterpolator WorldPos;                   // +0x84
+-    C3DOrientationInterpolator Orientation;             // +0xa0
+-    CCache Cache;                                       // +0xd4
+-    CEngineRenderInfoAnimatedMesh RenderInfo;           // +0xe0
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(long type, unsigned long flags) : CEngineInternalPrimitiveMeshBase(type, flags) { }
+-};
+-struct C2DVectorF { float X, Y; C2DVectorF() { } };
+-class C2DBoxF { public: C2DVectorF TopLeft, BottomRight; C2DBoxF() { } };
+-class C3DBoundingSphere { public:                              // 16 bytes, zeroed by its inline constructor
+-    long Centre[3];                                     // C3DVector (zero words)
+-    long Radius;
+-    C3DBoundingSphere() { Centre[0] = 0; Centre[1] = 0; Centre[2] = 0; Radius = 0; }
+-};
+-class CEngineInternalPrimitive2DAnimatedMesh : public CEngineInternalPrimitiveAnimatedMesh { public:   // vtable 0x012A7A44
+-    bool          Initialised;                          // +0x128 (PDB 0x12C)
+-    long          Layer;                                // +0x12c EEngine2DLayer
+-    C2DBoxF       ClipBox;                              // +0x130
+-    C3DBoundingSphere ObjectBoundingSphere;             // +0x140
+-    virtual void v00();
+-    CEngineInternalPrimitive2DAnimatedMesh();
+-    FABLE_FORCEINLINE CEngineInternalPrimitive2DAnimatedMesh(long type, unsigned long flags) : CEngineInternalPrimitiveAnimatedMesh(type, flags) { }
+-};
+-
+-CEngineInternalPrimitive2DAnimatedMesh::CEngineInternalPrimitive2DAnimatedMesh()
+-    : CEngineInternalPrimitiveAnimatedMesh(0x25, 0x80000000)
+-{
+-}
+\ No newline at end of file
++// Class table kit (C_IPRIM_3): the row-local models are replaced by the shared headers with the class's whole virtual table; the constructor's full PDB
++//   name stands in FableWin.pdb only (one PDB), and so does the protected (type, mask) constructor it expands.
++// Option S thin row: retail has this constructor and the factory 0x00BD6B90 in one object, engine_primitive_manager_animated_meshes.obj (FableWin.pdb), and expands it there;
++//   nothing in Fable.exe calls or names this address. The factory's unit defines it with the inline keyword and emits it as a pick-any COMDAT with retail's
++//   bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_scalardeletingdestructor_00bd96f0.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_scalardeletingdestructor_00bd96f0.cpp
+index 1ca6474b57..f59dadd3d0 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_scalardeletingdestructor_00bd96f0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_scalardeletingdestructor_00bd96f0.cpp
+@@ -1,14 +1,7 @@
+-class CEngineInternalPrimitive2DAnimatedMesh { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineInternalPrimitive2DAnimatedMesh_dtor(CEngineInternalPrimitive2DAnimatedMesh* mesh);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineInternalPrimitive2DAnimatedMesh_scalar_deleting_destructor(CEngineInternalPrimitive2DAnimatedMesh* mesh, int edx_unused, unsigned int flags)
+-{
+-    CEngineInternalPrimitive2DAnimatedMesh_dtor(mesh);
+-    if (flags & 1)
+-        operator delete(mesh);
+-    return mesh;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitive2DAnimatedMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveAnimatedMesh (0x00BD9250), the base whose destructor is the whole of this class's compiler-made one, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD96F0.
++// Identity: 0x00BD96F0 is slot 0 of the vftable 0x012A7A44, which RTTI gives to CEngineInternalPrimitive2DAnimatedMesh, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BD94E0 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_CEngineInternalPrimitive2DAnimatedMesh_00bd94e0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_CEngineInternalPrimitive2DMorphedAnimatedMesh_00bd9710.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_CEngineInternalPrimitive2DMorphedAnimatedMesh_00bd9710.cpp
+index fce16a3503..5644ae42ff 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_CEngineInternalPrimitive2DMorphedAnimatedMesh_00bd9710.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_CEngineInternalPrimitive2DMorphedAnimatedMesh_00bd9710.cpp
+@@ -1,6 +1,5 @@
+ // CEngineInternalPrimitive2DMorphedAnimatedMesh::CEngineInternalPrimitive2DMorphedAnimatedMesh() -- the morphed 2D animated-mesh primitive: the 2D animated mesh built as type 0x26 with flags 0x80000000, then this class's vtable and the morph info member
+-// Leaf: ??0CEngineInternalPrimitive2DMorphedAnimatedMesh
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CEngineInternalPrimitive2DMorphedAnimatedMesh@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9710, 264 bytes (plain `ret`); vtable 0x012A7ADC (rtti-vtables.tsv: slot 32
+ //   0x00BD9820); the inlined 2D base's own vtable store is dead and dropped.
+ // Label: the catalog says CTCShotDefinitionBase::CTCShotDefinitionBase (propagated); the vtable is
+@@ -9,157 +8,9 @@
+ //   @ 0x0099A2D0 (x5), malloc @ 0x00BFEA0E, CEngineInternalPrimitiveMorphInfo ctor @ 0x00BAA250 (out of line, +0x150).
+ // Layout and shape: the 2D animated mesh ctor 0x00BD94E0 (same TU model) through its inline (type, flags) constructor, as
+ //   chunk 211's CEngineInternalPrimitiveMorphedAnimatedMesh (0x00BD9940) adds its out-of-line MorphInfo member.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-extern "C" void* __cdecl malloc(size_t size);          // 0x00BFEA0E
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Right, Up; CRightHandedSet() { } };
+-class C3DAnimationBlendState : public CBaseClass { public:           // vtable 0x01239838
+-    class CSharedData;
+-    CIVCountedPointer<CSharedData> Data;                // +0x04
+-    virtual void v001();
+-    C3DAnimationBlendState() { }
+-};
+-class C3DAnimationInterpolator : public CBaseClass { public:         // vtable 0x01239840
+-    C3DAnimationBlendState StartState;                  // +0x04
+-    C3DAnimationBlendState EndState;                    // +0x0c
+-    virtual void v001();
+-    C3DAnimationInterpolator() { }
+-};
+-class C3DPositionInterpolator : public CBaseClass { public:          // vtable 0x0123981C
+-    C3DVector StartPosition;                            // +0x04
+-    C3DVector EndPosition;                              // +0x10
+-    virtual void v001();
+-    C3DPositionInterpolator() { }
+-};
+-class C3DOrientationInterpolator : public CBaseClass { public:       // vtable 0x01239824
+-    CRightHandedSet StartOrientation;                   // +0x04
+-    CRightHandedSet EndOrientation;                     // +0x1c
+-    virtual void v001();
+-    C3DOrientationInterpolator() { }
+-};
+-template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
+-    CAllocator() { }
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> { // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-struct SCacheNode {                                     // _Rb_tree_node<pair<const unsigned long, CArray<C3DVector> > >
+-    unsigned char _M_color;                             // +0x00
+-    SCacheNode* _M_parent;                              // +0x04
+-    SCacheNode* _M_left;                                // +0x08
+-    SCacheNode* _M_right;                               // +0x0c
+-    unsigned char _M_value_field[0x10];                 // +0x10
+-};
+-struct CCacheTreeBase {                                 // STLport _Rb_tree_base
+-    CAllocProxy<SCacheNode> _M_header;
+-    CCacheTreeBase(const CAllocator<SCacheNode>& alloc) : _M_header(alloc, 0)
+-    {
+-        _M_header.m_data = (SCacheNode*)malloc(sizeof(SCacheNode));
+-    }
+-};
+-struct CLessULong { CLessULong() { } };
+-struct CCacheTree : CCacheTreeBase {                    // STLport _Rb_tree (map<unsigned long, CArray<C3DVector> >)
+-    unsigned long _M_node_count;
+-    CLessULong _M_key_compare;
+-    CCacheTree() : CCacheTreeBase(CAllocator<SCacheNode>()), _M_node_count(0)
+-    {
+-        _M_header.m_data->_M_color = 0;                 // _S_rb_tree_red
+-        _M_header.m_data->_M_parent = 0;
+-        _M_header.m_data->_M_left = _M_header.m_data;
+-        _M_header.m_data->_M_right = _M_header.m_data;
+-    }
+-};
+-struct CCache {
+-    CCacheTree Cache;                                   // map<unsigned long, CArray<C3DVector> >
+-};
+-class CEngineRenderInfoMeshBase { public:
+-    class CEngineLocalLightArray* Lights;              // +0x00
+-    class C3DMesh2* Mesh;                              // +0x04
+-    unsigned long LOD;                                  // +0x08
+-};
+-class CMatrix3x4 { public: float M[12]; };
+-class CMatrix4x4;
+-class CEngineRenderInfoAnimatedMesh : public CEngineRenderInfoMeshBase { public:
+-    CMatrix3x4 ObjectTransform;                         // +0x0c
+-    float Distance;                                     // +0x3c
+-    CMatrix4x4* BoneTransforms;                         // +0x40
+-    long RenderFrame;                                   // +0x44
+-    CEngineRenderInfoAnimatedMesh() : BoneTransforms(0), RenderFrame(-1) { }
+-};
+-class CEngineInternalPrimitiveBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x44];                          // +0x04 (Ego_r.pdb: flags, fade, grid, alpha, render layer, links)
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-class C3DMeshInfo;
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-class CRGBColour { public: unsigned char B, G, R, A; CRGBColour() { } };
+-class CEnginePrimitiveThemeChannelDesc { public:
+-    unsigned char ChannelIndex0;                        // +0x00
+-    unsigned char ChannelIndex1;                        // +0x01
+-    unsigned char ChannelBlendFactor;                   // +0x02
+-    unsigned char Pad;                                  // +0x03
+-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
+-};
+-struct __declspec(novtable) CEngineInternalPrimitiveMeshBase : CEngineInternalPrimitiveBase {
+-    unsigned long m_unnamed48;                          // +0x48 (unnamed in Ego_r.pdb)
+-    unsigned long m_unnamed4c;                          // +0x4c (unnamed in Ego_r.pdb)
+-    C3DMeshInfo* MeshInfo;                              // +0x50
+-    C3DMeshInfo* ShadowMeshInfo;                        // +0x54
+-    float Scale;                                        // +0x58
+-    CRGBColour TintColour;                              // +0x5c
+-    bool BulletTimeAffectsCloth;                        // +0x60
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect> MeshEffect;    // +0x68
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;  // +0x6c
+-    CEngineInternalPrimitiveMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_unnamed48(0), m_unnamed4c(0), MeshInfo(0) { }
+-};
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { public:   // vtable 0x012A79B4
+-    C3DAnimationInterpolator Anim;                      // +0x70
+-    C3DPositionInterpolator WorldPos;                   // +0x84
+-    C3DOrientationInterpolator Orientation;             // +0xa0
+-    CCache Cache;                                       // +0xd4
+-    CEngineRenderInfoAnimatedMesh RenderInfo;           // +0xe0
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(long type, unsigned long flags) : CEngineInternalPrimitiveMeshBase(type, flags) { }
+-};
+-struct C2DVectorF { float X, Y; C2DVectorF() { } };
+-class C2DBoxF { public: C2DVectorF TopLeft, BottomRight; C2DBoxF() { } };
+-class C3DBoundingSphere { public:                              // 16 bytes, zeroed by its inline constructor
+-    long Centre[3];                                     // C3DVector (zero words)
+-    long Radius;
+-    C3DBoundingSphere() { Centre[0] = 0; Centre[1] = 0; Centre[2] = 0; Radius = 0; }
+-};
+-class CEngineInternalPrimitive2DAnimatedMesh : public CEngineInternalPrimitiveAnimatedMesh { public:   // vtable 0x012A7A44
+-    bool          Initialised;                          // +0x128 (PDB 0x12C)
+-    long          Layer;                                // +0x12c EEngine2DLayer
+-    C2DBoxF       ClipBox;                              // +0x130
+-    C3DBoundingSphere ObjectBoundingSphere;             // +0x140
+-    virtual void v00();
+-    CEngineInternalPrimitive2DAnimatedMesh();
+-    FABLE_FORCEINLINE CEngineInternalPrimitive2DAnimatedMesh(long type, unsigned long flags) : CEngineInternalPrimitiveAnimatedMesh(type, flags) { }
+-};
+-class CEngineInternalPrimitiveMorphInfo { public:
+-    unsigned char _body[0x48];
+-    CEngineInternalPrimitiveMorphInfo();                // 0x00BAA250
+-};
+-struct CEngineInternalPrimitive2DMorphedAnimatedMesh : CEngineInternalPrimitive2DAnimatedMesh {   // vtable 0x012A7ADC
+-    CEngineInternalPrimitiveMorphInfo Morph;            // +0x150
+-    virtual void v00();
+-    CEngineInternalPrimitive2DMorphedAnimatedMesh();
+-};
+-
+-CEngineInternalPrimitive2DMorphedAnimatedMesh::CEngineInternalPrimitive2DMorphedAnimatedMesh()
+-    : CEngineInternalPrimitive2DAnimatedMesh(0x26, 0x80000000)
+-{
+-}
+\ No newline at end of file
++// Class table kit (C_IPRIM_3): the row-local models are replaced by the shared headers with the class's whole virtual table; the constructor's full PDB
++//   name stands in FableWin.pdb only (one PDB), and so does the protected (type, mask) constructor it expands.
++// Option S thin row: retail has this constructor and the factory 0x00BD6B90 in one object, engine_primitive_manager_animated_meshes.obj (FableWin.pdb), and expands it there;
++//   nothing in Fable.exe calls or names this address. The factory's unit defines it with the inline keyword and emits it as a pick-any COMDAT with retail's
++//   bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_CEngineInternalPrimitiveAnimatedMeshFromFile_00bd9830.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_CEngineInternalPrimitiveAnimatedMeshFromFile_00bd9830.cpp
+index a66a8db7f3..dfb53bf8c6 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_CEngineInternalPrimitiveAnimatedMeshFromFile_00bd9830.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_CEngineInternalPrimitiveAnimatedMeshFromFile_00bd9830.cpp
+@@ -1,6 +1,5 @@
+ // CEngineInternalPrimitiveAnimatedMeshFromFile::CEngineInternalPrimitiveAnimatedMeshFromFile() -- the animated-mesh primitive built as type 0xd with flags 8, then this class's vtable
+-// Leaf: ??0CEngineInternalPrimitiveAnimatedMeshFromFile
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CEngineInternalPrimitiveAnimatedMeshFromFile@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9830, 234 bytes (plain `ret`); vtable 0x012A7B74 (stored last, after the
+ // inlined CEngineInternalPrimitiveAnimatedMesh constructor's 0x012A79B4).
+ // Label: the catalog says CTCShotDefinitionBase::CTCShotDefinitionBase (propagated); the final vtable store is
+@@ -9,137 +8,9 @@
+ // @ 0x0099A2D0 (x5), malloc @ 0x00BFEA0E (the cache map's header node).
+ // Layout and shape: as CEngineInternalPrimitiveAnimatedMesh's own constructor 0x00BD92E0 (same TU model), here through its
+ // inline (type, flags) constructor.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-extern "C" void* __cdecl malloc(size_t size);          // 0x00BFEA0E
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Right, Up; CRightHandedSet() { } };
+-class C3DAnimationBlendState : public CBaseClass { public:           // vtable 0x01239838
+-    class CSharedData;
+-    CIVCountedPointer<CSharedData> Data;                // +0x04
+-    virtual void v001();
+-    C3DAnimationBlendState() { }
+-};
+-class C3DAnimationInterpolator : public CBaseClass { public:         // vtable 0x01239840
+-    C3DAnimationBlendState StartState;                  // +0x04
+-    C3DAnimationBlendState EndState;                    // +0x0c
+-    virtual void v001();
+-    C3DAnimationInterpolator() { }
+-};
+-class C3DPositionInterpolator : public CBaseClass { public:          // vtable 0x0123981C
+-    C3DVector StartPosition;                            // +0x04
+-    C3DVector EndPosition;                              // +0x10
+-    virtual void v001();
+-    C3DPositionInterpolator() { }
+-};
+-class C3DOrientationInterpolator : public CBaseClass { public:       // vtable 0x01239824
+-    CRightHandedSet StartOrientation;                   // +0x04
+-    CRightHandedSet EndOrientation;                     // +0x1c
+-    virtual void v001();
+-    C3DOrientationInterpolator() { }
+-};
+-template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
+-    CAllocator() { }
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> { // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-struct SCacheNode {                                     // _Rb_tree_node<pair<const unsigned long, CArray<C3DVector> > >
+-    unsigned char _M_color;                             // +0x00
+-    SCacheNode* _M_parent;                              // +0x04
+-    SCacheNode* _M_left;                                // +0x08
+-    SCacheNode* _M_right;                               // +0x0c
+-    unsigned char _M_value_field[0x10];                 // +0x10
+-};
+-struct CCacheTreeBase {                                 // STLport _Rb_tree_base
+-    CAllocProxy<SCacheNode> _M_header;
+-    CCacheTreeBase(const CAllocator<SCacheNode>& alloc) : _M_header(alloc, 0)
+-    {
+-        _M_header.m_data = (SCacheNode*)malloc(sizeof(SCacheNode));
+-    }
+-};
+-struct CLessULong { CLessULong() { } };
+-struct CCacheTree : CCacheTreeBase {                    // STLport _Rb_tree (map<unsigned long, CArray<C3DVector> >)
+-    unsigned long _M_node_count;
+-    CLessULong _M_key_compare;
+-    CCacheTree() : CCacheTreeBase(CAllocator<SCacheNode>()), _M_node_count(0)
+-    {
+-        _M_header.m_data->_M_color = 0;                 // _S_rb_tree_red
+-        _M_header.m_data->_M_parent = 0;
+-        _M_header.m_data->_M_left = _M_header.m_data;
+-        _M_header.m_data->_M_right = _M_header.m_data;
+-    }
+-};
+-struct CCache {
+-    CCacheTree Cache;                                   // map<unsigned long, CArray<C3DVector> >
+-};
+-class CEngineRenderInfoMeshBase { public:
+-    class CEngineLocalLightArray* Lights;              // +0x00
+-    class C3DMesh2* Mesh;                              // +0x04
+-    unsigned long LOD;                                  // +0x08
+-};
+-class CMatrix3x4 { public: float M[12]; };
+-class CMatrix4x4;
+-class CEngineRenderInfoAnimatedMesh : public CEngineRenderInfoMeshBase { public:
+-    CMatrix3x4 ObjectTransform;                         // +0x0c
+-    float Distance;                                     // +0x3c
+-    CMatrix4x4* BoneTransforms;                         // +0x40
+-    long RenderFrame;                                   // +0x44
+-    CEngineRenderInfoAnimatedMesh() : BoneTransforms(0), RenderFrame(-1) { }
+-};
+-class CEngineInternalPrimitiveBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x44];                          // +0x04 (Ego_r.pdb: flags, fade, grid, alpha, render layer, links)
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-class C3DMeshInfo;
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-class CRGBColour { public: unsigned char B, G, R, A; CRGBColour() { } };
+-class CEnginePrimitiveThemeChannelDesc { public:
+-    unsigned char ChannelIndex0;                        // +0x00
+-    unsigned char ChannelIndex1;                        // +0x01
+-    unsigned char ChannelBlendFactor;                   // +0x02
+-    unsigned char Pad;                                  // +0x03
+-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
+-};
+-struct __declspec(novtable) CEngineInternalPrimitiveMeshBase : CEngineInternalPrimitiveBase {
+-    unsigned long m_unnamed48;                          // +0x48 (unnamed in Ego_r.pdb)
+-    unsigned long m_unnamed4c;                          // +0x4c (unnamed in Ego_r.pdb)
+-    C3DMeshInfo* MeshInfo;                              // +0x50
+-    C3DMeshInfo* ShadowMeshInfo;                        // +0x54
+-    float Scale;                                        // +0x58
+-    CRGBColour TintColour;                              // +0x5c
+-    bool BulletTimeAffectsCloth;                        // +0x60
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect> MeshEffect;    // +0x68
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;  // +0x6c
+-    CEngineInternalPrimitiveMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_unnamed48(0), m_unnamed4c(0), MeshInfo(0) { }
+-};
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { public:   // vtable 0x012A79B4
+-    C3DAnimationInterpolator Anim;                      // +0x70
+-    C3DPositionInterpolator WorldPos;                   // +0x84
+-    C3DOrientationInterpolator Orientation;             // +0xa0
+-    CCache Cache;                                       // +0xd4
+-    CEngineRenderInfoAnimatedMesh RenderInfo;           // +0xe0
+-    virtual void v00();
+-    CEngineInternalPrimitiveAnimatedMesh();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(long type, unsigned long flags) : CEngineInternalPrimitiveMeshBase(type, flags) { }
+-};
+-struct CEngineInternalPrimitiveAnimatedMeshFromFile : CEngineInternalPrimitiveAnimatedMesh {   // vtable 0x012A7B74
+-    virtual void v00();
+-    CEngineInternalPrimitiveAnimatedMeshFromFile();
+-};
+-
+-CEngineInternalPrimitiveAnimatedMeshFromFile::CEngineInternalPrimitiveAnimatedMeshFromFile()
+-    : CEngineInternalPrimitiveAnimatedMesh(0xd, 8)
+-{
+-}
+\ No newline at end of file
++// Class table kit (C_IPRIM_3): the row-local models are replaced by the shared headers with the class's whole virtual table; the constructor's full PDB
++//   name stands in FableWin.pdb only (one PDB), and so does the protected (type, mask) constructor it expands.
++// Option S thin row: retail has this constructor and the factory 0x00BD6DF0 in one object, engine_primitive_manager_animated_meshes.obj (FableWin.pdb), and expands it there;
++//   nothing in Fable.exe calls or names this address. The factory's unit defines it with the inline keyword and emits it as a pick-any COMDAT with retail's
++//   bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_scalardeletingdestructor_00bd9920.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_scalardeletingdestructor_00bd9920.cpp
+index 78db1d87a1..ee92dbcd0e 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_scalardeletingdestructor_00bd9920.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_scalardeletingdestructor_00bd9920.cpp
+@@ -1,14 +1,7 @@
+-struct CEngineInternalPrimitiveAnimatedMeshFromFile {
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineInternalPrimitiveAnimatedMeshFromFile_dtor(CEngineInternalPrimitiveAnimatedMeshFromFile* file);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineInternalPrimitiveAnimatedMeshFromFile_scalar_deleting_destructor(CEngineInternalPrimitiveAnimatedMeshFromFile* file, int edx_unused, unsigned int flags)
+-{
+-    CEngineInternalPrimitiveAnimatedMeshFromFile_dtor(file);
+-    if (flags & 1)
+-        operator delete(file);
+-    return file;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveAnimatedMeshFromFile::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveAnimatedMesh (0x00BD9250), the base whose destructor is the whole of this class's compiler-made one, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9920.
++// Identity: 0x00BD9920 is slot 0 of the vftable 0x012A7B74, which RTTI gives to CEngineInternalPrimitiveAnimatedMeshFromFile, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BD9830 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_CEngineInternalPrimitiveAnimatedMeshFromFile_00bd9830.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd9250.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd9250.cpp
+index 46ffdcef87..3398e4464c 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd9250.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd9250.cpp
+@@ -4,81 +4,17 @@
+ // Identity: NOT LTextSymbol::~LTextSymbol (propagated label). It is called by the scalar deleting destructors 0x00BD94C0
+ // (slot 0 of CEngineInternalPrimitiveAnimatedMesh's vtable 0x012A79B4), 0x00BD96F0 (CEngineInternalPrimitive2DAnimatedMesh,
+ // 0x012A7A44) and 0x00BD9920 (CEngineInternalPrimitiveAnimatedMeshFromFile, 0x012A7B74) -- the derived classes add no
+-// destructible members, so their generated destructors fold into this one (/OPT:ICF). It is the class's own.
+-// Callees: CRetailTree_erase00bd8a10::Erase @ 0x00BD8A10 (map<unsigned long, CArray<C3DVector>>::_M_erase), free @ 0x00BFEA14,
++// destructible members, so their generated destructors are empty and VC7.1 calls this one from their ??_G. It is the class's own.
++// Callees: the _Rb_tree::_M_erase of map<unsigned long, CArray<C3DVector>> @ 0x00BD8A10, free @ 0x00BFEA14,
+ // CBaseClass::~CBaseClass @ 0x0099A2E0 (the two novtable interpolators), C3DAnimationInterpolator::~C3DAnimationInterpolator
+ // @ 0x004C2E90, CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase @ 0x00BEBC50 (tail jump).
+ // Layout: Ego_r.pdb CEngineInternalPrimitiveAnimatedMesh: base CEngineInternalPrimitiveMeshBase 0x70, Anim +0x70
+ // (C3DAnimationInterpolator), WorldPos +0x84 (C3DPositionInterpolator), Orientation +0xA0 (C3DOrientationInterpolator),
+ // Cache +0xD4 (CCache: map BoneScalings, 12-byte STLport map in retail), RenderInfo after it (nothing to destroy).
+-// engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h is a flattened opaque layout (no members to use); local model.
++// Compiler-generated destructor (EXTRA_RULES 2026-12-19), four conditions: (1) Ego_r.pdb and FableWin.pdb both flag ~CEngineInternalPrimitiveAnimatedMesh compgen=1; (2) the body stores no table;
++//   (3) the class declares no destructor and the compiler's own equals retail; (4) the PDB spelling, called by slot 0 of the class's table 0x012A79B4 (0x00BD94C0).
++// Option S thin row: the landed unit 0x00BD92E0 constructs the class of engine/CEngineInternalPrimitiveAnimatedMesh.h and emits this destructor
++//   as a pick-any COMDAT with retail's bytes (113); it is included below with no code of its own.
+ // Shape: no vtable store -- the destructor is compiler-generated (declared by no class in the chain below the base), emitted
+ // out of line for the deleting destructor that the inline-constructor factory pulls in; members destroyed in reverse order.
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-class CEngineInternalPrimitiveMeshBase {           // 0x70 bytes, polymorphic
+-public:
+-    CEngineInternalPrimitiveMeshBase();            // out of line
+-    virtual ~CEngineInternalPrimitiveMeshBase();   // 0x00BEBC50
+-    unsigned char _body[0x6C];
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class C3DAnimationInterpolator {
+-public:
+-    C3DAnimationInterpolator() { }
+-    ~C3DAnimationInterpolator();                   // 0x004C2E90
+-    unsigned char _body[0x14];
+-};
+-
+-class C3DPositionInterpolator : public CBaseClass {        // 0x1C bytes
+-public:
+-    unsigned char _body[0x18];
+-};
+-
+-class C3DOrientationInterpolator : public CBaseClass {     // 0x34 bytes
+-public:
+-    unsigned char _body[0x30];
+-};
+-
+-struct CRetailTree_erase00bd8a10 {                 // STLport map<unsigned long, CArray<C3DVector> >
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node*         head;                            // +0x00
+-    unsigned long size;                            // +0x04
+-    unsigned long _comp;                           // +0x08
+-    CRetailTree_erase00bd8a10() { }
+-    void Erase(node* root);                        // 0x00BD8A10
+-    ~CRetailTree_erase00bd8a10()
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-};
+-
+-class CCache {
+-public:
+-    CRetailTree_erase00bd8a10 BoneScalings;        // +0x00
+-};
+-
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase {
+-public:
+-    CEngineInternalPrimitiveAnimatedMesh() { }
+-    C3DAnimationInterpolator   Anim;               // +0x70
+-    C3DPositionInterpolator    WorldPos;           // +0x84
+-    C3DOrientationInterpolator Orientation;        // +0xA0
+-    CCache                     Cache;              // +0xD4
+-    unsigned char              RenderInfo[0x48];   // +0xE0 CEngineRenderInfoAnimatedMesh (trivially destroyed)
+-};
+-
+-CEngineInternalPrimitiveAnimatedMesh* NewAnimatedMesh()     // pulls the vtable / deleting destructor into the TU
+-{
+-    return new CEngineInternalPrimitiveAnimatedMesh;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp
+index ed874256d3..a71cb8305b 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp
+@@ -1,6 +1,5 @@
+ // CEngineInternalPrimitiveAnimatedMesh::CEngineInternalPrimitiveAnimatedMesh() -- primitive base (type 9, flags 0xa), the mesh base's cleared pointers and theme channel, the animation / position / orientation interpolators, an empty cache map and a render info with no bone transforms and frame -1
+-// Leaf: ??0CEngineInternalPrimitiveAnimatedMesh
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD92E0, 220 bytes (plain `ret`); vtable 0x012A79B4.
+ // Label: the catalog says CTCShotDefinitionBase::CTCShotDefinitionBase (propagated); the vtable store is
+ // CEngineInternalPrimitiveAnimatedMesh's (rtti-vtables.tsv) and the members are its Ego_r.pdb members.
+@@ -12,133 +11,9 @@
+ // Shape: the mesh base's stores precede the derived vtable store (an inline __declspec(novtable) intermediate base); each
+ // interpolator is CBaseClass + vtable + members; the map is the STLport _Rb_tree_base header allocation then
+ // _M_empty_initialize re-reading the header after each store; the render info's two words come last.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-extern "C" void* __cdecl malloc(size_t size);          // 0x00BFEA0E
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Right, Up; CRightHandedSet() { } };
+-class C3DAnimationBlendState : public CBaseClass { public:           // vtable 0x01239838
+-    class CSharedData;
+-    CIVCountedPointer<CSharedData> Data;                // +0x04
+-    virtual void v001();
+-    C3DAnimationBlendState() { }
+-};
+-class C3DAnimationInterpolator : public CBaseClass { public:         // vtable 0x01239840
+-    C3DAnimationBlendState StartState;                  // +0x04
+-    C3DAnimationBlendState EndState;                    // +0x0c
+-    virtual void v001();
+-    C3DAnimationInterpolator() { }
+-};
+-class C3DPositionInterpolator : public CBaseClass { public:          // vtable 0x0123981C
+-    C3DVector StartPosition;                            // +0x04
+-    C3DVector EndPosition;                              // +0x10
+-    virtual void v001();
+-    C3DPositionInterpolator() { }
+-};
+-class C3DOrientationInterpolator : public CBaseClass { public:       // vtable 0x01239824
+-    CRightHandedSet StartOrientation;                   // +0x04
+-    CRightHandedSet EndOrientation;                     // +0x1c
+-    virtual void v001();
+-    C3DOrientationInterpolator() { }
+-};
+-template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
+-    CAllocator() { }
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> { // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-struct SCacheNode {                                     // _Rb_tree_node<pair<const unsigned long, CArray<C3DVector> > >
+-    unsigned char _M_color;                             // +0x00
+-    SCacheNode* _M_parent;                              // +0x04
+-    SCacheNode* _M_left;                                // +0x08
+-    SCacheNode* _M_right;                               // +0x0c
+-    unsigned char _M_value_field[0x10];                 // +0x10
+-};
+-struct CCacheTreeBase {                                 // STLport _Rb_tree_base
+-    CAllocProxy<SCacheNode> _M_header;
+-    CCacheTreeBase(const CAllocator<SCacheNode>& alloc) : _M_header(alloc, 0)
+-    {
+-        _M_header.m_data = (SCacheNode*)malloc(sizeof(SCacheNode));
+-    }
+-};
+-struct CLessULong { CLessULong() { } };
+-struct CCacheTree : CCacheTreeBase {                    // STLport _Rb_tree (map<unsigned long, CArray<C3DVector> >)
+-    unsigned long _M_node_count;
+-    CLessULong _M_key_compare;
+-    CCacheTree() : CCacheTreeBase(CAllocator<SCacheNode>()), _M_node_count(0)
+-    {
+-        _M_header.m_data->_M_color = 0;                 // _S_rb_tree_red
+-        _M_header.m_data->_M_parent = 0;
+-        _M_header.m_data->_M_left = _M_header.m_data;
+-        _M_header.m_data->_M_right = _M_header.m_data;
+-    }
+-};
+-struct CCache {
+-    CCacheTree Cache;                                   // map<unsigned long, CArray<C3DVector> >
+-};
+-class CEngineRenderInfoMeshBase { public:
+-    class CEngineLocalLightArray* Lights;              // +0x00
+-    class C3DMesh2* Mesh;                              // +0x04
+-    unsigned long LOD;                                  // +0x08
+-};
+-class CMatrix3x4 { public: float M[12]; };
+-class CMatrix4x4;
+-class CEngineRenderInfoAnimatedMesh : public CEngineRenderInfoMeshBase { public:
+-    CMatrix3x4 ObjectTransform;                         // +0x0c
+-    float Distance;                                     // +0x3c
+-    CMatrix4x4* BoneTransforms;                         // +0x40
+-    long RenderFrame;                                   // +0x44
+-    CEngineRenderInfoAnimatedMesh() : BoneTransforms(0), RenderFrame(-1) { }
+-};
+-class CEngineInternalPrimitiveBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x44];                          // +0x04 (Ego_r.pdb: flags, fade, grid, alpha, render layer, links)
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-class C3DMeshInfo;
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-class CRGBColour { public: unsigned char B, G, R, A; CRGBColour() { } };
+-class CEnginePrimitiveThemeChannelDesc { public:
+-    unsigned char ChannelIndex0;                        // +0x00
+-    unsigned char ChannelIndex1;                        // +0x01
+-    unsigned char ChannelBlendFactor;                   // +0x02
+-    unsigned char Pad;                                  // +0x03
+-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
+-};
+-struct __declspec(novtable) CEngineInternalPrimitiveMeshBase : CEngineInternalPrimitiveBase {
+-    unsigned long m_unnamed48;                          // +0x48 (unnamed in Ego_r.pdb)
+-    unsigned long m_unnamed4c;                          // +0x4c (unnamed in Ego_r.pdb)
+-    C3DMeshInfo* MeshInfo;                              // +0x50
+-    C3DMeshInfo* ShadowMeshInfo;                        // +0x54
+-    float Scale;                                        // +0x58
+-    CRGBColour TintColour;                              // +0x5c
+-    bool BulletTimeAffectsCloth;                        // +0x60
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect> MeshEffect;    // +0x68
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;  // +0x6c
+-    CEngineInternalPrimitiveMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_unnamed48(0), m_unnamed4c(0), MeshInfo(0) { }
+-};
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { public:   // vtable 0x012A79B4
+-    C3DAnimationInterpolator Anim;                      // +0x70
+-    C3DPositionInterpolator WorldPos;                   // +0x84
+-    C3DOrientationInterpolator Orientation;             // +0xa0
+-    CCache Cache;                                       // +0xd4
+-    CEngineRenderInfoAnimatedMesh RenderInfo;           // +0xe0
+-    virtual void v00();
+-    CEngineInternalPrimitiveAnimatedMesh();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(long type, unsigned long flags) : CEngineInternalPrimitiveMeshBase(type, flags) { }
+-};
+-
+-CEngineInternalPrimitiveAnimatedMesh::CEngineInternalPrimitiveAnimatedMesh()
+-    : CEngineInternalPrimitiveMeshBase(9, 0xa)
+-{
+-}
+\ No newline at end of file
++// Class table kit (C_IPRIM_3): the row-local models are replaced by the shared headers with the class's whole virtual table; the constructor's full PDB
++//   name stands in FableWin.pdb only (one PDB).
++// Option S thin row: retail has this constructor and the factory 0x00BD6DF0 in one object, engine_primitive_manager_animated_meshes.obj (FableWin.pdb), and expands it there;
++//   nothing in Fable.exe calls or names this address. The factory's unit defines it with the inline keyword and emits it as a pick-any COMDAT with retail's
++//   bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp
+index 5a5e681014..976f33e696 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp
+@@ -1,14 +1,7 @@
+-class CEngineInternalPrimitiveAnimatedMesh { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineInternalPrimitiveAnimatedMesh_dtor(CEngineInternalPrimitiveAnimatedMesh* mesh);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineInternalPrimitiveAnimatedMesh_scalar_deleting_destructor(CEngineInternalPrimitiveAnimatedMesh* mesh, int edx_unused, unsigned int flags)
+-{
+-    CEngineInternalPrimitiveAnimatedMesh_dtor(mesh);
+-    if (flags & 1)
+-        operator delete(mesh);
+-    return mesh;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveAnimatedMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveAnimatedMesh (0x00BD9250), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD94C0.
++// Identity: 0x00BD94C0 is slot 0 of the vftable 0x012A79B4, which RTTI gives to CEngineInternalPrimitiveAnimatedMesh, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BD92E0 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_CEngineInternalPrimitiveMorphedAnimatedMesh_00bd9940.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_CEngineInternalPrimitiveMorphedAnimatedMesh_00bd9940.cpp
+index b34b1d03d5..f3dab67cad 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_CEngineInternalPrimitiveMorphedAnimatedMesh_00bd9940.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_CEngineInternalPrimitiveMorphedAnimatedMesh_00bd9940.cpp
+@@ -1,6 +1,5 @@
+ // CEngineInternalPrimitiveMorphedAnimatedMesh::CEngineInternalPrimitiveMorphedAnimatedMesh() -- the animated-mesh primitive built as type 0xb with flags 0xa, then this class's vtable and its morph info
+-// Leaf: ??0CEngineInternalPrimitiveMorphedAnimatedMesh
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CEngineInternalPrimitiveMorphedAnimatedMesh@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9940, 237 bytes (plain `ret`); vtable 0x012A7C04 (after the inlined
+ // CEngineInternalPrimitiveAnimatedMesh constructor's 0x012A79B4).
+ // Label: the catalog says CTCShotDefinitionBase::CTCShotDefinitionBase (propagated); the vtable store is
+@@ -10,142 +9,9 @@
+ // Layout: Morph (CEngineInternalPrimitiveMorphInfo) +0x128 (PDB +0x12c less the map's 4 bytes); the rest as 0x00BD92E0.
+ // Shape: as CEngineInternalPrimitiveAnimatedMesh's own constructor 0x00BD92E0 (same TU model) through its inline (type, flags)
+ // constructor; the derived vtable store and the out-of-line member constructor follow.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-extern "C" void* __cdecl malloc(size_t size);          // 0x00BFEA0E
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Right, Up; CRightHandedSet() { } };
+-class C3DAnimationBlendState : public CBaseClass { public:           // vtable 0x01239838
+-    class CSharedData;
+-    CIVCountedPointer<CSharedData> Data;                // +0x04
+-    virtual void v001();
+-    C3DAnimationBlendState() { }
+-};
+-class C3DAnimationInterpolator : public CBaseClass { public:         // vtable 0x01239840
+-    C3DAnimationBlendState StartState;                  // +0x04
+-    C3DAnimationBlendState EndState;                    // +0x0c
+-    virtual void v001();
+-    C3DAnimationInterpolator() { }
+-};
+-class C3DPositionInterpolator : public CBaseClass { public:          // vtable 0x0123981C
+-    C3DVector StartPosition;                            // +0x04
+-    C3DVector EndPosition;                              // +0x10
+-    virtual void v001();
+-    C3DPositionInterpolator() { }
+-};
+-class C3DOrientationInterpolator : public CBaseClass { public:       // vtable 0x01239824
+-    CRightHandedSet StartOrientation;                   // +0x04
+-    CRightHandedSet EndOrientation;                     // +0x1c
+-    virtual void v001();
+-    C3DOrientationInterpolator() { }
+-};
+-template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
+-    CAllocator() { }
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> { // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-struct SCacheNode {                                     // _Rb_tree_node<pair<const unsigned long, CArray<C3DVector> > >
+-    unsigned char _M_color;                             // +0x00
+-    SCacheNode* _M_parent;                              // +0x04
+-    SCacheNode* _M_left;                                // +0x08
+-    SCacheNode* _M_right;                               // +0x0c
+-    unsigned char _M_value_field[0x10];                 // +0x10
+-};
+-struct CCacheTreeBase {                                 // STLport _Rb_tree_base
+-    CAllocProxy<SCacheNode> _M_header;
+-    CCacheTreeBase(const CAllocator<SCacheNode>& alloc) : _M_header(alloc, 0)
+-    {
+-        _M_header.m_data = (SCacheNode*)malloc(sizeof(SCacheNode));
+-    }
+-};
+-struct CLessULong { CLessULong() { } };
+-struct CCacheTree : CCacheTreeBase {                    // STLport _Rb_tree (map<unsigned long, CArray<C3DVector> >)
+-    unsigned long _M_node_count;
+-    CLessULong _M_key_compare;
+-    CCacheTree() : CCacheTreeBase(CAllocator<SCacheNode>()), _M_node_count(0)
+-    {
+-        _M_header.m_data->_M_color = 0;                 // _S_rb_tree_red
+-        _M_header.m_data->_M_parent = 0;
+-        _M_header.m_data->_M_left = _M_header.m_data;
+-        _M_header.m_data->_M_right = _M_header.m_data;
+-    }
+-};
+-struct CCache {
+-    CCacheTree Cache;                                   // map<unsigned long, CArray<C3DVector> >
+-};
+-class CEngineRenderInfoMeshBase { public:
+-    class CEngineLocalLightArray* Lights;              // +0x00
+-    class C3DMesh2* Mesh;                              // +0x04
+-    unsigned long LOD;                                  // +0x08
+-};
+-class CMatrix3x4 { public: float M[12]; };
+-class CMatrix4x4;
+-class CEngineRenderInfoAnimatedMesh : public CEngineRenderInfoMeshBase { public:
+-    CMatrix3x4 ObjectTransform;                         // +0x0c
+-    float Distance;                                     // +0x3c
+-    CMatrix4x4* BoneTransforms;                         // +0x40
+-    long RenderFrame;                                   // +0x44
+-    CEngineRenderInfoAnimatedMesh() : BoneTransforms(0), RenderFrame(-1) { }
+-};
+-class CEngineInternalPrimitiveBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x44];                          // +0x04 (Ego_r.pdb: flags, fade, grid, alpha, render layer, links)
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-class C3DMeshInfo;
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-class CRGBColour { public: unsigned char B, G, R, A; CRGBColour() { } };
+-class CEnginePrimitiveThemeChannelDesc { public:
+-    unsigned char ChannelIndex0;                        // +0x00
+-    unsigned char ChannelIndex1;                        // +0x01
+-    unsigned char ChannelBlendFactor;                   // +0x02
+-    unsigned char Pad;                                  // +0x03
+-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
+-};
+-struct __declspec(novtable) CEngineInternalPrimitiveMeshBase : CEngineInternalPrimitiveBase {
+-    unsigned long m_unnamed48;                          // +0x48 (unnamed in Ego_r.pdb)
+-    unsigned long m_unnamed4c;                          // +0x4c (unnamed in Ego_r.pdb)
+-    C3DMeshInfo* MeshInfo;                              // +0x50
+-    C3DMeshInfo* ShadowMeshInfo;                        // +0x54
+-    float Scale;                                        // +0x58
+-    CRGBColour TintColour;                              // +0x5c
+-    bool BulletTimeAffectsCloth;                        // +0x60
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect> MeshEffect;    // +0x68
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;  // +0x6c
+-    CEngineInternalPrimitiveMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_unnamed48(0), m_unnamed4c(0), MeshInfo(0) { }
+-};
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { public:   // vtable 0x012A79B4
+-    C3DAnimationInterpolator Anim;                      // +0x70
+-    C3DPositionInterpolator WorldPos;                   // +0x84
+-    C3DOrientationInterpolator Orientation;             // +0xa0
+-    CCache Cache;                                       // +0xd4
+-    CEngineRenderInfoAnimatedMesh RenderInfo;           // +0xe0
+-    virtual void v00();
+-    CEngineInternalPrimitiveAnimatedMesh();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(long type, unsigned long flags) : CEngineInternalPrimitiveMeshBase(type, flags) { }
+-};
+-class CEngineInternalPrimitiveMorphInfo { public:
+-    unsigned char _body[0x40];                          // decal / composite-surface vector maps, hidden material set and array
+-    CEngineInternalPrimitiveMorphInfo();                // 0x00BAA250
+-};
+-struct CEngineInternalPrimitiveMorphedAnimatedMesh : CEngineInternalPrimitiveAnimatedMesh {   // vtable 0x012A7C04
+-    CEngineInternalPrimitiveMorphInfo Morph;            // +0x128
+-    virtual void v00();
+-    CEngineInternalPrimitiveMorphedAnimatedMesh();
+-};
+-
+-CEngineInternalPrimitiveMorphedAnimatedMesh::CEngineInternalPrimitiveMorphedAnimatedMesh()
+-    : CEngineInternalPrimitiveAnimatedMesh(0xb, 0xa)
+-{
+-}
+\ No newline at end of file
++// Class table kit (C_IPRIM_3): the row-local models are replaced by the shared headers with the class's whole virtual table; the constructor's full PDB
++//   name stands in FableWin.pdb only (one PDB), and so does the protected (type, mask) constructor it expands.
++// Option S thin row: retail has this constructor and the factory 0x00BD6DF0 in one object, engine_primitive_manager_animated_meshes.obj (FableWin.pdb), and expands it there;
++//   nothing in Fable.exe calls or names this address. The factory's unit defines it with the inline keyword and emits it as a pick-any COMDAT with retail's
++//   bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp b/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp
+index 6110e60be0..ecfdcd7724 100644
+--- a/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp
++++ b/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp
+@@ -2,8 +2,8 @@
+ // NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManager2DAnimatedMeshes.h (declaration line 16, virtual, slot 1;
+ //   FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+ //   ?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+-//   twin 0x00A8CEA0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z / five ??0CBaseClass@@QAE@XZ per mesh and the morph-info ctor). The primitive classes keep HEAD's row-local models
+-//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
++//   twin 0x00A8CEA0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z / five ??0CBaseClass@@QAE@XZ per mesh and the morph-info ctor). The primitive classes are the shared
++//   engine headers since C_IPRIM_3 (they were row-local models). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
+ // CEnginePrimitiveManager2DAnimatedMeshes::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for a 2D animated-mesh type: 0x25 = 2D animated mesh, 0x26 = 2D morphed animated mesh; null for any other type or when the allocation fails
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD6B90, length 601 bytes (`ret 4`, `this` unused).
+@@ -19,136 +19,32 @@
+ // (CBase root + two blend states, each vptr + counted pointer), WorldPos +0x84, Orientation +0xa0, Cache +0xd4 (a
+ // 12-byte STLport map: header node from malloc(0x20), count), RenderInfo from +0xe0 (two words initialised: +0x120 = 0,
+ // +0x124 = -1), then the 2D part: bounding sphere +0x140; sizes 0x150 / 0x188 (PDB 0x154 / 0x19c: retail is narrower).
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+-
+-class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
+-    virtual void v00();
+-    unsigned char _pad04[0x44];                    // +0x04 .. +0x48
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-
+-template <class T> class CIVCountedPointer { public:     // intrusive counted pointer (one word)
+-    T* m_p;
+-    FABLE_FORCEINLINE CIVCountedPointer() : m_p(0) { }
+-};
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-
+-class CEnginePrimitiveThemeChannelDesc { public:          // three flag bytes
+-    bool m_a, m_b, m_c;
+-    FABLE_FORCEINLINE CEnginePrimitiveThemeChannelDesc() : m_a(false), m_b(false), m_c(false) { }
+-};
+-
+-struct __declspec(novtable) CEngineInternalPrimitiveMeshBase : CEngineInternalPrimitiveBase {   // intermediate base
+-    long          m_mesh;                          // +0x48
+-    long          m_material;                      // +0x4C
+-    long          m_animation;                     // +0x50
+-    unsigned char _pad54[0x10];
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect>              MeshEffect;       // +0x68
+-    CEnginePrimitiveThemeChannelDesc                  ThemeChannelDesc; // +0x6C
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_mesh(0), m_material(0), m_animation(0) { }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class C3DAnimationBlendState : public CBaseClass { public:            // vtable 0x01239838, 8 bytes
+-    class CSharedData;
+-    CIVCountedPointer<CSharedData> Data;           // +0x04
+-    virtual ~C3DAnimationBlendState();
+-};
+-
+-class C3DAnimationInterpolator : public CBaseClass { public:          // vtable 0x01239840, 0x14 bytes
+-    C3DAnimationBlendState StartState;             // +0x04
+-    C3DAnimationBlendState EndState;               // +0x0C
+-    virtual ~C3DAnimationInterpolator();
+-};
+-
+-#include "engine/C3DVector.h"
+-class C3DPositionInterpolator : public CBaseClass { public:           // vtable 0x0123981C, 0x1c bytes
+-    C3DVector StartPosition;                       // +0x04
+-    C3DVector EndPosition;                         // +0x10
+-    virtual ~C3DPositionInterpolator();
+-};
+-
+-class CRightHandedSet { public: float m[6]; };
+-class C3DOrientationInterpolator : public CBaseClass { public:        // vtable 0x01239824, 0x34 bytes
+-    CRightHandedSet StartOrientation;              // +0x04
+-    CRightHandedSet EndOrientation;                // +0x1C
+-    virtual ~C3DOrientationInterpolator();
+-};
+-
+-struct CRetailMap {                                // STLport map: header node pointer, node count, empty compare
+-    struct SNode { unsigned char m_color; SNode* m_parent; SNode* m_left; SNode* m_right; long m_value[4]; };
+-    SNode*        m_header;
+-    unsigned long m_count;
+-    unsigned char m_compare;
+-    FABLE_FORCEINLINE CRetailMap() : m_header(0)
+-    {
+-        m_header = (SNode*)malloc(sizeof(SNode));
+-        m_count = 0;
+-        m_header->m_color = 0;
+-        m_header->m_parent = 0;
+-        m_header->m_left = m_header;
+-        m_header->m_right = m_header;
+-    }
+-};
+-
+-class CEngineRenderInfoAnimatedMesh { public:             // +0xe0 in the mesh; only two words initialised
+-    unsigned char _pad00[0x40];
+-    long          m_count;                         // +0x40 (+0x120)
+-    long          m_index;                         // +0x44 (+0x124)
+-    FABLE_FORCEINLINE CEngineRenderInfoAnimatedMesh() : m_count(0), m_index(-1) { }
+-};
+-
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { public:   // vtable 0x012A79B4
+-    C3DAnimationInterpolator      Anim;            // +0x70
+-    C3DPositionInterpolator       WorldPos;        // +0x84
+-    C3DOrientationInterpolator    Orientation;     // +0xA0
+-    CRetailMap                    Cache;           // +0xD4
+-    CEngineRenderInfoAnimatedMesh RenderInfo;      // +0xE0
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveMeshBase(type, flags) { }
+-};
+-
+-class C3DBoundingSphere { public:
+-    long m_centreX, m_centreY, m_centreZ, m_radius;
+-    FABLE_FORCEINLINE C3DBoundingSphere() : m_centreX(0), m_centreY(0), m_centreZ(0), m_radius(0) { }
+-};
+-
+-class CEngineInternalPrimitive2DAnimatedMesh : public CEngineInternalPrimitiveAnimatedMesh { public:   // vtable 0x012A7A44, 0x150 bytes
+-    unsigned char     _pad128[0x18];
+-    C3DBoundingSphere ObjectBoundingSphere;        // +0x140
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitive2DAnimatedMesh(long type)
+-        : CEngineInternalPrimitiveAnimatedMesh(type, 0x80000000) { }
+-};
+-
+-class CEngineInternalPrimitiveMorphInfo { public:
+-    unsigned char _body[0x38];
+-    CEngineInternalPrimitiveMorphInfo();           // 0x00BAA250
+-};
+-
+-struct CEngineInternalPrimitive2DMorphedAnimatedMesh : CEngineInternalPrimitive2DAnimatedMesh {   // vtable 0x012A7ADC, 0x188 bytes
+-    CEngineInternalPrimitiveMorphInfo Morph;       // +0x150
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitive2DMorphedAnimatedMesh() : CEngineInternalPrimitive2DAnimatedMesh(0x26) { }
+-};
+-
++// Inline-budget: FABLE_FORCEINLINE on the constructors defined below, which retail expands at the factory's `new` expressions. As ordinary functions they are called
++//   (/d2inlS257 expands them, but it also expands ~CEngineInternalPrimitiveAnimatedMesh in the deleting destructors of this object, where retail calls it).
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTORS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_CTOR_DECL
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DMORPHEDANIMATEDMESH
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#include "engine/EEnginePrimitiveType.h"
+ #include "engine/CEnginePrimitiveManager2DAnimatedMeshes.h"
++#include "engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h"
++
++FABLE_FORCEINLINE CEngineInternalPrimitive2DAnimatedMesh::CEngineInternalPrimitive2DAnimatedMesh()        // 0x00BD94E0
++    : CEngineInternalPrimitiveAnimatedMesh(ENGINE_PRIMITIVE_2D_ANIMATING_MESH, 0x80000000)
++{
++}
++
++FABLE_FORCEINLINE CEngineInternalPrimitive2DMorphedAnimatedMesh::CEngineInternalPrimitive2DMorphedAnimatedMesh()        // 0x00BD9710
++    : CEngineInternalPrimitive2DAnimatedMesh(ENGINE_PRIMITIVE_2D_MORPHED_ANIMATING_MESH, 0x80000000)
++{
++}
+ 
+ CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DAnimatedMeshes::CreateInternalPrimitive(EEnginePrimitiveType type)
+ {
+     switch (type) {
+-    case 0x25:
+-        return new CEngineInternalPrimitive2DAnimatedMesh(0x25);
+-    case 0x26:
++    case ENGINE_PRIMITIVE_2D_ANIMATING_MESH:
++        return new CEngineInternalPrimitive2DAnimatedMesh;
++    case ENGINE_PRIMITIVE_2D_MORPHED_ANIMATING_MESH:
+         return new CEngineInternalPrimitive2DMorphedAnimatedMesh;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp
+index 9ef2a029e1..8e91625fe6 100644
+--- a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp
++++ b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp
+@@ -2,8 +2,8 @@
+ // NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerAnimatedMeshesBase.h (declaration line 25, virtual, slot 1;
+ //   FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+ //   ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+-//   twin 0x00A8CAD0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z / five ??0CBaseClass@@QAE@XZ per mesh and the morph-info ctor). The primitive classes keep HEAD's row-local models
+-//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
++//   twin 0x00A8CAD0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z / five ??0CBaseClass@@QAE@XZ per mesh and the morph-info ctor). The primitive classes are the shared
++//   engine headers since C_IPRIM_3 (they were row-local models). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
+ // CEnginePrimitiveManagerAnimatedMeshesBase::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for an animated-mesh type: 9 = animated mesh, 0xb = morphed animated mesh, 0xd = animated mesh from file; null for any other type or when the allocation fails
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD6DF0, length 795 bytes (`ret 4`, `this` unused).
+@@ -19,130 +19,41 @@
+ // +0xa0, Cache +0xd4 (STLport map, header node from malloc(0x20)), RenderInfo from +0xe0 (+0x120 = 0, +0x124 = -1);
+ // retail sizes 0x128 / 0x160 / 0x128 (PDB 0x12c for the plain mesh). The switch lowers to `sub 9 / sub 2 / sub 2` with
+ // the case-0xd body first and the case-9 body last.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+-
+-class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
+-    virtual void v00();
+-    unsigned char _pad04[0x44];                    // +0x04 .. +0x48
+-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
+-};
+-
+-template <class T> class CIVCountedPointer { public:     // intrusive counted pointer (one word)
+-    T* m_p;
+-    FABLE_FORCEINLINE CIVCountedPointer() : m_p(0) { }
+-};
+-class CEnginePrimitiveSimulationInfo;
+-class CEngineMeshEffect;
+-
+-class CEnginePrimitiveThemeChannelDesc { public:          // three flag bytes
+-    bool m_a, m_b, m_c;
+-    FABLE_FORCEINLINE CEnginePrimitiveThemeChannelDesc() : m_a(false), m_b(false), m_c(false) { }
+-};
+-
+-struct __declspec(novtable) CEngineInternalPrimitiveMeshBase : CEngineInternalPrimitiveBase {   // intermediate base
+-    long          m_mesh;                          // +0x48
+-    long          m_material;                      // +0x4C
+-    long          m_animation;                     // +0x50
+-    unsigned char _pad54[0x10];
+-    CIVCountedPointer<CEnginePrimitiveSimulationInfo> SimulationInfo;   // +0x64
+-    CIVCountedPointer<CEngineMeshEffect>              MeshEffect;       // +0x68
+-    CEnginePrimitiveThemeChannelDesc                  ThemeChannelDesc; // +0x6C
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveMeshBase(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveBase(type, flags), m_mesh(0), m_material(0), m_animation(0) { }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class C3DAnimationBlendState : public CBaseClass { public:            // vtable 0x01239838, 8 bytes
+-    class CSharedData;
+-    CIVCountedPointer<CSharedData> Data;           // +0x04
+-    virtual ~C3DAnimationBlendState();
+-};
+-
+-class C3DAnimationInterpolator : public CBaseClass { public:          // vtable 0x01239840, 0x14 bytes
+-    C3DAnimationBlendState StartState;             // +0x04
+-    C3DAnimationBlendState EndState;               // +0x0C
+-    virtual ~C3DAnimationInterpolator();
+-};
+-
+-#include "engine/C3DVector.h"
+-class C3DPositionInterpolator : public CBaseClass { public:           // vtable 0x0123981C, 0x1c bytes
+-    C3DVector StartPosition;                       // +0x04
+-    C3DVector EndPosition;                         // +0x10
+-    virtual ~C3DPositionInterpolator();
+-};
+-
+-class CRightHandedSet { public: float m[6]; };
+-class C3DOrientationInterpolator : public CBaseClass { public:        // vtable 0x01239824, 0x34 bytes
+-    CRightHandedSet StartOrientation;              // +0x04
+-    CRightHandedSet EndOrientation;                // +0x1C
+-    virtual ~C3DOrientationInterpolator();
+-};
+-
+-struct CRetailMap {                                // STLport map: header node pointer, node count, empty compare
+-    struct SNode { unsigned char m_color; SNode* m_parent; SNode* m_left; SNode* m_right; long m_value[4]; };
+-    SNode*        m_header;
+-    unsigned long m_count;
+-    unsigned char m_compare;
+-    FABLE_FORCEINLINE CRetailMap() : m_header(0)
+-    {
+-        m_header = (SNode*)malloc(sizeof(SNode));
+-        m_count = 0;
+-        m_header->m_color = 0;
+-        m_header->m_parent = 0;
+-        m_header->m_left = m_header;
+-        m_header->m_right = m_header;
+-    }
+-};
+-
+-class CEngineRenderInfoAnimatedMesh { public:             // +0xe0 in the mesh; only two words initialised
+-    unsigned char _pad00[0x40];
+-    long          m_count;                         // +0x40 (+0x120)
+-    long          m_index;                         // +0x44 (+0x124)
+-    FABLE_FORCEINLINE CEngineRenderInfoAnimatedMesh() : m_count(0), m_index(-1) { }
+-};
+-
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { public:   // vtable 0x012A79B4
+-    C3DAnimationInterpolator      Anim;            // +0x70
+-    C3DPositionInterpolator       WorldPos;        // +0x84
+-    C3DOrientationInterpolator    Orientation;     // +0xA0
+-    CRetailMap                    Cache;           // +0xD4
+-    CEngineRenderInfoAnimatedMesh RenderInfo;      // +0xE0
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(long type, unsigned long flags)
+-        : CEngineInternalPrimitiveMeshBase(type, flags) { }
+-};
+-
+-class CEngineInternalPrimitiveMorphInfo { public:
+-    unsigned char _body[0x38];
+-    CEngineInternalPrimitiveMorphInfo();           // 0x00BAA250
+-};
++// Inline-budget: FABLE_FORCEINLINE on the constructors defined below, which retail expands at the factory's `new` expressions. As ordinary functions they are called
++//   (/d2inlS230 expands them, but it also expands ~CEngineInternalPrimitiveAnimatedMesh in the deleting destructors of this object, where retail calls it).
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTORS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_CTOR_DECL
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESHFROMFILE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerAnimatedMeshesBase.h"
++#include "engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h"
++#include "engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h"
+ 
+-struct CEngineInternalPrimitiveMorphedAnimatedMesh : CEngineInternalPrimitiveAnimatedMesh {   // vtable 0x012A7C04, 0x160 bytes
+-    CEngineInternalPrimitiveMorphInfo Morph;       // +0x128
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveMorphedAnimatedMesh() : CEngineInternalPrimitiveAnimatedMesh(0xb, 0xa) { }
+-};
++FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh::CEngineInternalPrimitiveAnimatedMesh()        // 0x00BD92E0
++    : CEngineInternalPrimitiveMeshBase(ENGINE_PRIMITIVE_ANIMATING_MESH, 10)
++{
++}
+ 
+-struct CEngineInternalPrimitiveAnimatedMeshFromFile : CEngineInternalPrimitiveAnimatedMesh {   // vtable 0x012A7B74, 0x128 bytes
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMeshFromFile() : CEngineInternalPrimitiveAnimatedMesh(0xd, 8) { }
+-};
++FABLE_FORCEINLINE CEngineInternalPrimitiveMorphedAnimatedMesh::CEngineInternalPrimitiveMorphedAnimatedMesh()        // 0x00BD9940
++    : CEngineInternalPrimitiveAnimatedMesh(ENGINE_PRIMITIVE_MORPHED_ANIMATING_MESH, 10)
++{
++}
+ 
+-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#include "engine/EEnginePrimitiveType.h"
+-#include "engine/CEnginePrimitiveManagerAnimatedMeshesBase.h"
++FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMeshFromFile::CEngineInternalPrimitiveAnimatedMeshFromFile()        // 0x00BD9830
++    : CEngineInternalPrimitiveAnimatedMesh(ENGINE_PRIMITIVE_ANIMATING_MESH_FROM_FILE, 8)
++{
++}
+ 
+ CEngineInternalPrimitiveBase* CEnginePrimitiveManagerAnimatedMeshesBase::CreateInternalPrimitive(EEnginePrimitiveType type)
+ {
+     switch (type) {
+-    case 9:
+-        return new CEngineInternalPrimitiveAnimatedMesh(9, 0xa);
+-    case 0xb:
++    case ENGINE_PRIMITIVE_ANIMATING_MESH:
++        return new CEngineInternalPrimitiveAnimatedMesh;
++    case ENGINE_PRIMITIVE_MORPHED_ANIMATING_MESH:
+         return new CEngineInternalPrimitiveMorphedAnimatedMesh;
+-    case 0xd:
++    case ENGINE_PRIMITIVE_ANIMATING_MESH_FROM_FILE:
+         return new CEngineInternalPrimitiveAnimatedMeshFromFile;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a40.cpp b/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a40.cpp
+index e9a33b2f91..39961504bb 100644
+--- a/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a40.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a40.cpp
+@@ -1,12 +1,7 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-extern void __fastcall AutoTinyMemberDestructor_00baa2b0(void* member);
+-extern void __fastcall AutoTinyCompositeDestructor_00bd9250(void* self);
+-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    AutoTinyMemberDestructor_00baa2b0(static_cast<unsigned char*>(self) + 296);
+-    AutoTinyCompositeDestructor_00bd9250(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveMorphedAnimatedMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMorphInfo (0x00BAA2B0) for the member Morph, then ~CEngineInternalPrimitiveAnimatedMesh (0x00BD9250), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9A40.
++// Identity: 0x00BD9A40 is slot 0 of the vftable 0x012A7C04, which RTTI gives to CEngineInternalPrimitiveMorphedAnimatedMesh, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BD9940 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_CEngineInternalPrimitiveMorphedAnimatedMesh_00bd9940.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp b/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp
+index cec2337091..cdb94c50ae 100644
+--- a/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp
+@@ -1,12 +1,7 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-extern void __fastcall AutoTinyMemberDestructor_00baa2b0(void* member);
+-extern void __fastcall AutoTinyCompositeDestructor_00bd9250(void* self);
+-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    AutoTinyMemberDestructor_00baa2b0(static_cast<unsigned char*>(self) + 336);
+-    AutoTinyCompositeDestructor_00bd9250(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitive2DMorphedAnimatedMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMorphInfo (0x00BAA2B0) for the member Morph, then ~CEngineInternalPrimitiveAnimatedMesh (0x00BD9250), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9A70.
++// Identity: 0x00BD9A70 is slot 0 of the vftable 0x012A7ADC, which RTTI gives to CEngineInternalPrimitive2DMorphedAnimatedMesh, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BD9710 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_CEngineInternalPrimitive2DMorphedAnimatedMesh_00bd9710.cpp"

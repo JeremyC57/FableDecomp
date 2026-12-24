@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_GetParentScript_00d073e0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_GetParentScript_00d073e0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CGate3Guard();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

@@ -1,0 +1,29 @@
+base: == C_CHUNKEDFILE_2 at 246123ec6f 01:50:41
+build: 13 rows proven, 18 renames, 13 leafeq, 13 self respells, 16 table lines, 12 predicted moves (tracker check: matches (12 moves)), 0 lines left
+KIT_TESTS C_CHUNKEDFILE_2 13 rows, 0 not PASS
+PRE6 OK C_CHUNKEDFILE_2 02:01:36
+== now NEQ
+pkrow done 13
+== head NEQ
+00abc780 home 00abee10 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z
+00abc800 home 00abee10 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z
+00abec70 home 0099ebf0 bytes 22 home bytes 61 used yy strong ??0CCharString@@QAE@PBDJ@Z
+00abee10 home 00abc780 bytes 29 home bytes 34 used nn pickany ??0C3DMeshFileVerticesChunk@@QAE@XZ
+== tables
+checked 7
+00ac2970 before 0  now 0  
+00ac29c0 before 8 BAD now 0  ??_7C3DMeshFilePartitionChunk@@6B@=0129ef4c
+wrong before 38 now 0 | objects with tables 7 -> 7 ok now 7
+== outside
+== sigs
+== C_CHUNKEDFILE_2 18 names
+00a96a90
+?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z
+   PDB: ?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@VC3DVertex2@@V?$allocator@VC3DVertex2@@@
+0075c040
+?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z
+   PDB: ?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z  [egor_pdb,fablewin]
+names with another PDB signature: 2
+== models
+LOCAL_MODELS C_CHUNKEDFILE_2 13 row sources, 0 new models, OK
+files 15 shared 0

@@ -1,0 +1,4 @@
+address	field	old	new
+00af2330	Module	CParticleUpdateParamCallback	NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>
+00df0b70	Module	CQ_SecretPassageScript	NScript::CQ_SecretPassageScript
+00e00660	Module	CVtable_012deac8	NScript::CQ_TraderConflictGoodScript

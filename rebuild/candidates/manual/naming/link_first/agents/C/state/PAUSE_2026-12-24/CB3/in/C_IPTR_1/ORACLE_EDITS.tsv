@@ -1,0 +1,2 @@
+address	field	old	new
+007d7b80	name	CTCTavernGame::EndCutFade	CTCTavernGameSpotTheAddition::NewRound
