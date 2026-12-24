@@ -1,0 +1,1766 @@
+diff -ruN a/rebuild/src/compiled/00/40/Global_GFGetBuildNumber2_00401f30.cpp b/rebuild/src/compiled/00/40/Global_GFGetBuildNumber2_00401f30.cpp
+--- a/rebuild/src/compiled/00/40/Global_GFGetBuildNumber2_00401f30.cpp	2026-12-24 02:35:38.544665174 +0000
++++ b/rebuild/src/compiled/00/40/Global_GFGetBuildNumber2_00401f30.cpp	2026-12-24 02:35:38.544883913 +0000
+@@ -42,16 +42,36 @@
+     void* PStringData;
+ };
+ 
++class CAFile;
++class CASuspendableProcess;
++class CFileInformation;
++class CWideString;
++enum FileAccessType;
+ class CBaseClassNonCopyable
+ {
+ protected:
+-    virtual ~CBaseClassNonCopyable();               // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ
++    virtual ~CBaseClassNonCopyable();
+ };
+ 
+ class CAFile : public CBaseClassNonCopyable
+ {
+ public:
+-    virtual void Close() = 0;
++    // slot 0: the implicit destructor, 0x004192B0
++    virtual void Open(const CWideString &, FileAccessType, unsigned long) = 0;                 // slot 1
++    virtual void Close() = 0;                                                                  // slot 2
++    virtual void Read(void *, long, CASuspendableProcess *) = 0;                               // slot 3
++    virtual void Write(const void *, long, CASuspendableProcess *) = 0;                        // slot 4
++    virtual void SetPosition(long) = 0;                                                        // slot 5
++    virtual void MovePosition(long) = 0;                                                       // slot 6
++    virtual long GetPosition() const = 0;                                                      // slot 7
++    virtual void SetLength(long) = 0;                                                          // slot 8
++    virtual long GetLength() const = 0;                                                        // slot 9
++    virtual bool IsOpen() const = 0;                                                           // slot 10
++    virtual CWideString GetPathname() const = 0;                                               // slot 11
++    virtual bool IsIOFinished() const;                                                         // slot 12  0x00401650
++    virtual long GetAlignment() const;                                                         // slot 13  0x00401660
++    virtual CAFile *Clone() const = 0;                                                         // slot 14
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x00412090
+     static bool __fastcall PathExists(const CWideString& path);   // 0x00999230 (Ego_r + FableWin ?PathExists@CAFile@@SI_NABVCWideString@@@Z)
+ };
+ 
+@@ -61,11 +81,24 @@
+ {
+ public:
+     CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode);   // 0x0099AD80
++    virtual // 0x0099AD80
+     ~CDiskFileWin32()
+     {
+         Close();
+     }
+-    virtual void Close();                           // 0x0099A920 ?Close@CDiskFileWin32@@UAEXXZ
++    virtual void Open(const CWideString &, FileAccessType, unsigned long);                     // slot 1  0x0099A6A0
++    virtual void Close();                                                                      // slot 2  0x0099A920
++    virtual void Read(void *, long, CASuspendableProcess *);                                   // slot 3  0x0099A960
++    virtual void Write(const void *, long, CASuspendableProcess *);                            // slot 4  0x0099AA90
++    virtual void SetPosition(long);                                                            // slot 5  0x0099ABF0
++    virtual void MovePosition(long);                                                           // slot 6  0x0099AC90
++    virtual long GetPosition() const;                                                          // slot 7  0x0099ABD0
++    virtual void SetLength(long);                                                              // slot 8  0x0099A560
++    virtual long GetLength() const;                                                            // slot 9  0x00401670
++    virtual bool IsOpen() const;                                                               // slot 10  0x00401680
++    virtual CWideString GetPathname() const;                                                   // slot 11  0x00401690
++    virtual CAFile *Clone() const;                                                             // slot 14  0x0099AE00
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x0099A5A0
+     long        AccessType;                         // +0x04
+     long        Position;                           // +0x08
+     long        Length;                             // +0x0c
+diff -ruN a/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp b/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp
+--- a/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp	2026-12-24 02:35:38.611237967 +0000
++++ b/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp	2026-12-24 02:35:38.611325681 +0000
+@@ -11,17 +11,18 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 15
+ // byte-identical copies exist; this file is the copy at this address.
++class CAnimFilterBase;
++class CAnimationEntry;
+ class CAnimFilterBase { public:
++    virtual bool operator()(const CAnimationEntry &) const = 0;                                // slot 0
++    virtual CAnimFilterBase *Clone() const = 0;                                                // slot 1
+     virtual ~CAnimFilterBase() { }
++public:
++    CAnimFilterBase();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CAnimFilterBase;
+-}
+-}
+\ No newline at end of file
++CAnimFilterBase::CAnimFilterBase() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/43/CControlsDef_CControlsDef_004304a0.cpp b/rebuild/src/compiled/00/43/CControlsDef_CControlsDef_004304a0.cpp
+--- a/rebuild/src/compiled/00/43/CControlsDef_CControlsDef_004304a0.cpp	2026-12-24 02:35:38.680096313 +0000
++++ b/rebuild/src/compiled/00/43/CControlsDef_CControlsDef_004304a0.cpp	2026-12-24 02:35:38.680184001 +0000
+@@ -12,16 +12,9 @@
+ // Shape: /O2; every destructor below CDefPointeeBase is implicit; DestroyCControlsDef's qualified call emits it out of line.
+ #include <stdlib.h>
+ class CResourceList;
+-class CResource {
+-public:
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0c
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-    virtual ~CResource();                                // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++
+ class CDefPointeeBase : public CResource {
+ public:
+     virtual ~CDefPointeeBase() {}
+diff -ruN a/rebuild/src/compiled/00/43/CEngineDef_Alloc_004343f0.cpp b/rebuild/src/compiled/00/43/CEngineDef_Alloc_004343f0.cpp
+--- a/rebuild/src/compiled/00/43/CEngineDef_Alloc_004343f0.cpp	2026-12-24 02:35:38.815175777 +0000
++++ b/rebuild/src/compiled/00/43/CEngineDef_Alloc_004343f0.cpp	2026-12-24 02:35:38.815276532 +0000
+@@ -12,25 +12,43 @@
+ // CParentDefClassBase.h flatten the vptr, so the polymorphic bases are written out locally; NOTES.md "Header debt").
+ void* __cdecl operator new(unsigned int size);           // 0x00BFEA1A
+ class CResourceList;
+-class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
+-public:
+-    CResource();                                         // 0x009FBEC0
+-    virtual ~CResource();                                // 0x009FC550
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0C
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+ public:
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo;            // vtable 0x01230BCC
+ public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+     class CSubDefInfo { public:
+         long DefIndex;
+         long OriginalParentDefIndex;
+@@ -65,12 +83,27 @@
+ #pragma pack(push, 1)
+ class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+ public:
++    // slot 0: the implicit destructor, 0x004303F0
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x004303B0
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x004303C0
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x009B00D0
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x009B0170
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x009AD4A0
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x009AD510
++    virtual bool IsParentDef() const;                                                          // slot 16  0x004303D0
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009B0200
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009AED70
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x004303E0
+     CDefString InstantiationName;                        // +0x25
+     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+ };
+ #pragma pack(pop)
+ class CEngineDef : public CParentDefClassBase {               // vtable 0x0123118C
+ public:
++    // slot 0: the implicit destructor, 0x004340B0
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00433FE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00434360
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00433FD0
+     CEngineDef() { }
+     static CDefClassBase* __fastcall Alloc();
+     float          LODErrorTolerance;                       // +0x3C (Ego_r +0x40)
+diff -ruN a/rebuild/src/compiled/00/43/CEngineDef_CEngineDef_00433f90.cpp b/rebuild/src/compiled/00/43/CEngineDef_CEngineDef_00433f90.cpp
+--- a/rebuild/src/compiled/00/43/CEngineDef_CEngineDef_00433f90.cpp	2026-12-24 02:35:38.748085556 +0000
++++ b/rebuild/src/compiled/00/43/CEngineDef_CEngineDef_00433f90.cpp	2026-12-24 02:35:38.748188934 +0000
+@@ -13,25 +13,43 @@
+ //   one register and the most-derived vtable is stored last.
+ // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only), so the polymorphic bases are written out here.
+ class CResourceList;
+-class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
+-public:
+-    CResource();                                         // 0x009FBEC0
+-    virtual ~CResource();                                // 0x009FC550
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0C
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+ public:
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo;            // vtable 0x01230BCC
+ public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+     class CSubDefInfo { public:
+         long DefIndex;
+         long OriginalParentDefIndex;
+@@ -66,12 +84,27 @@
+ #pragma pack(push, 1)
+ class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+ public:
++    // slot 0: the implicit destructor, 0x004303F0
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x004303B0
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x004303C0
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x009B00D0
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x009B0170
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x009AD4A0
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x009AD510
++    virtual bool IsParentDef() const;                                                          // slot 16  0x004303D0
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009B0200
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009AED70
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x004303E0
+     CDefString InstantiationName;                        // +0x25
+     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+ };
+ #pragma pack(pop)
+ class CEngineDef : public CParentDefClassBase {               // vtable 0x0123118C
+ public:
++    // slot 0: the implicit destructor, 0x004340B0
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00433FE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00434360
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00433FD0
+     CEngineDef();
+     float          LODErrorTolerance;                       // +0x3C (Ego_r +0x40)
+     float          CharacterLODErrorTolerance;              // +0x40 (Ego_r +0x44)
+diff -ruN a/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp b/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp
+--- a/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp	2026-12-24 02:35:39.012792500 +0000
++++ b/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp	2026-12-24 02:35:39.012891994 +0000
+@@ -13,16 +13,20 @@
+     long TablePos;
+     CDefString() : TablePos(-1) { }
+ };
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
+ #pragma optimize("s", on)
+-class CSubDefClassBase {                                            // retail 0x28 bytes (members not touched here)
+-public:
+-    CSubDefClassBase();                                             // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _body[0x28 - 4];
+-};
++class CDefClassBase;
++class CPersistContext;
++
+ class CCarrySlotDef : public CSubDefClassBase {
+ public:
++    // slot 0: the implicit destructor, 0x0044F753
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00452256
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00453810
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0044C1F6
+     CCarrySlotDef();
++    unsigned char _pad_0x25[0x3];   // the base ends at 0x25
+     CDefString DummyPosName;                            // +0x28
+     long       DummyPosIndex;                           // +0x2C
+     bool       PrimarySlot;                             // +0x30
+diff -ruN a/rebuild/src/compiled/00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d.cpp b/rebuild/src/compiled/00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d.cpp
+--- a/rebuild/src/compiled/00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d.cpp	2026-12-24 02:35:39.149803063 +0000
++++ b/rebuild/src/compiled/00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d.cpp	2026-12-24 02:35:39.149898712 +0000
+@@ -11,18 +11,16 @@
+     ~CCharString();                             // 0x0099EAE0
+ };
+ 
+-class CResource { public:
+-    virtual void v00();
+-    virtual ~CResource();                          // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ 
+ class CDefPointeeBase : public CResource { public:       // vtable 0x01230BA0
+-    virtual void v00();
+-    ~CDefPointeeBase() { }                      // inline: inlined into every derived destructor
++public:
++    virtual ~CDefPointeeBase() { }
+ };
+ 
+ struct __declspec(novtable) CDefPointeeBase_Derived_0044fa6d : CDefPointeeBase {
+-    unsigned char _pad0[0x24];                  // +0x04..+0x27
++    unsigned char _pad0[0xc];                  // +0x04..+0x27
+     CCharString   m_string0;                    // +0x28
+     unsigned char _pad1[0x20];                  // +0x2c..+0x4b
+     CCharString   m_string1;                    // +0x4c
+diff -ruN a/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044f81a.cpp b/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044f81a.cpp
+--- a/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044f81a.cpp	2026-12-24 02:35:39.079640946 +0000
++++ b/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044f81a.cpp	2026-12-24 02:35:39.079734175 +0000
+@@ -6,17 +6,16 @@
+     void* m_pStringData;
+     ~CCharString();                                // 0x0099EAE0
+ };
+-class CResource { public:
+-    virtual void v00();
+-    virtual ~CResource();                             // 0x009FC550 (labelled "~CMemoryBlock")
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++
+ class CDefPointeeBase : public CResource { public:          // vtable 0x01230BA0
+-    virtual void v00();
+-    ~CDefPointeeBase() { }                         // inlined into every derived destructor: the vtable store then the base tail jump
++public:
++    virtual ~CDefPointeeBase() { }
+ };
+ 
+ struct __declspec(novtable) CHeroMarriageDef : CDefPointeeBase {
+-    unsigned char _pad04[0x78];
++    unsigned char _pad04[0x60];
+     CCharString   m_string7c;                      // +0x7c
+     unsigned char _pad80[0x24];
+     CCharString   m_stringa4;                      // +0xa4
+diff -ruN a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp
+--- a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp	2026-12-24 02:35:38.870102253 +0000
++++ b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp	2026-12-24 02:35:38.870189387 +0000
+@@ -10,17 +10,28 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
++class C2DVector;
++class CInputEvent;
++class CInputTypeBase;
++enum EInputButtonEventType;
++enum EMouseButtonControl;
++enum EXboxControllerButton;
++namespace NControlSystem { enum EInputType; }
+ class CInputTypeBase { public:
+     virtual ~CInputTypeBase() { }
++    virtual NControlSystem::EInputType GetType() const = 0;                                    // slot 1
++    virtual bool operator==(const CInputTypeBase &) const = 0;                                 // slot 2
++    virtual bool IsEventOfThisType(const CInputEvent &) const = 0;                             // slot 3
++    virtual C2DVector GetControlDirection(const CInputEvent &) const = 0;                      // slot 4
++    virtual bool IsEventOfThisTypeInQueue(EInputButtonEventType, long, float &) const = 0;     // slot 5
++    virtual bool IsInputTypeWithButton(EXboxControllerButton) const = 0;                       // slot 6
++    virtual bool IsInputTypeWithMouseButton(EMouseButtonControl) const = 0;                    // slot 7
++public:
++    CInputTypeBase();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CInputTypeBase;
+-}
+-}
+\ No newline at end of file
++CInputTypeBase::CInputTypeBase() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp
+--- a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp	2026-12-24 02:35:38.936713681 +0000
++++ b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp	2026-12-24 02:35:38.936799960 +0000
+@@ -10,17 +10,28 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 94
+ // byte-identical copies exist; this file is the copy at this address.
++class C2DVector;
++class CInputEvent;
++class CInputTypeBase;
++enum EInputButtonEventType;
++enum EMouseButtonControl;
++enum EXboxControllerButton;
++namespace NControlSystem { enum EInputType; }
+ class CInputTypeBase { public:
+     virtual ~CInputTypeBase() { }
++    virtual NControlSystem::EInputType GetType() const = 0;                                    // slot 1
++    virtual bool operator==(const CInputTypeBase &) const = 0;                                 // slot 2
++    virtual bool IsEventOfThisType(const CInputEvent &) const = 0;                             // slot 3
++    virtual C2DVector GetControlDirection(const CInputEvent &) const = 0;                      // slot 4
++    virtual bool IsEventOfThisTypeInQueue(EInputButtonEventType, long, float &) const = 0;     // slot 5
++    virtual bool IsInputTypeWithButton(EXboxControllerButton) const = 0;                       // slot 6
++    virtual bool IsInputTypeWithMouseButton(EMouseButtonControl) const = 0;                    // slot 7
++public:
++    CInputTypeBase();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CInputTypeBase;
+-}
+-}
+\ No newline at end of file
++CInputTypeBase::CInputTypeBase() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp b/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp
+--- a/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp	2026-12-24 02:35:39.214626311 +0000
++++ b/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp	2026-12-24 02:35:39.214731409 +0000
+@@ -12,6 +12,7 @@
+ // byte-identical copies exist; this file is the copy at this address.
+ class CIVCountedPointeeBase { public:
+     virtual ~CIVCountedPointeeBase() { }
++    virtual void Delete() const;                                                               // slot 1  0x0042D930
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+diff -ruN a/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_scalardeletingdestructor_00477460.cpp b/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_scalardeletingdestructor_00477460.cpp
+--- a/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_scalardeletingdestructor_00477460.cpp	2026-12-24 02:35:39.294415946 +0000
++++ b/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_scalardeletingdestructor_00477460.cpp	2026-12-24 02:35:39.294519312 +0000
+@@ -38,11 +38,17 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CEngineLocalDetailLayerDef : public CParentDefClassBase {
+ public:
+     CFloatVector     SpacingFromLayer;           // +0x3c
+     CObjectDefVector Objects;                    // +0x48
++    // +0x48
+     virtual ~CEngineLocalDetailLayerDef();
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00477CB1
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00477C65
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00477424
+ };
+ 
+ CEngineLocalDetailLayerDef::~CEngineLocalDetailLayerDef()
+diff -ruN a/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp b/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp
+--- a/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp	2026-12-24 02:35:39.443239971 +0000
++++ b/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp	2026-12-24 02:35:39.443342565 +0000
+@@ -28,19 +28,37 @@
+ };
+ }
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++class CEnginePrimitivePrepareInfo;
++class CInputEvent;
++class CInputProcessManager;
++class CProcessedInput;
+ class CBaseClassNonCopyable : public CBaseClass { // vtable 0x0129A7C4
+ protected:
+     CBaseClassNonCopyable();                      // 0x0099A2F0 (FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
+-    virtual ~CBaseClassNonCopyable();             // 0x0099A300 (FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
++    // 0x0099A2F0 (FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
++    virtual ~CBaseClassNonCopyable();
+ };
+ class CAInputProcess : public CBaseClassNonCopyable {   // Ego_r.pdb 20 bytes; CInputProcessGameBase adds World .. PGamePlayerInterface
+ public:
+     CAInputProcess();
+-    virtual ~CAInputProcess();                    // 0x00A0D3D0
++    virtual ~CAInputProcess();
++    virtual bool AddToInterface(CInputProcessManager &);                                       // slot 1  0x00A0D2B0
++    virtual void Init();                                                                       // slot 2  0x00486360
++    virtual void Cleanup();                                                                    // slot 3  0x00486370
++    virtual void ProcessInput(const CInputEvent &, CProcessedInput &) = 0;                     // slot 4
++    virtual void PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo &) const;        // slot 5  0x00486380
++    virtual void Update(CProcessedInput &);                                                    // slot 6  0x00486390
++    virtual bool ProcessWhilePaused() const;                                                   // slot 7  0x004863F0
++    virtual bool IsInputEventToBeSentToThisInputProcess(const CInputEvent &) const;            // slot 8  0x00A0D400
+     unsigned char _base[0x10];
+ };
+ class CInputProcessGameBase : public CAInputProcess {
+ public:
++    // slot 0: the implicit destructor, 0x00687DF0
++    virtual bool AddToInterface(CInputProcessManager &);                                       // slot 1  0x00687A70
++protected:
++    virtual bool IsInputEventToBeSentToThisInputProcess(const CInputEvent &) const;            // slot 8  0x00687DB0
++public:
+     void* World;                                  // +0x14
+     void* MyPlayer;                               // +0x18
+     void* DefinitionManager;                      // +0x1c
+@@ -49,6 +67,10 @@
+ };
+ class CInputProcessJumpingAndRolling : public CInputProcessGameBase {
+ public:
++    // slot 0: the implicit destructor, 0x0048D390
++    virtual void Init();                                                                       // slot 2  0x006A4010
++    virtual void ProcessInput(const CInputEvent &, CProcessedInput &);                         // slot 4  0x006A4700
++    virtual void Update(CProcessedInput &);                                                    // slot 6  0x006A40B0
+     C2DVector PulseVector;                                          // +0x28
+     long PulseStartTimer;                                           // +0x30
+     long PulseEndTimer;                                             // +0x34
+diff -ruN a/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp b/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp
+--- a/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp	2026-12-24 02:35:39.353681498 +0000
++++ b/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp	2026-12-24 02:35:39.353823690 +0000
+@@ -16,7 +16,9 @@
+ void operator delete(void* p);                  // 0x00BFE9BC
+ 
+ class CInitBaseClass { public:
+-    virtual ~CInitBaseClass();                  // 0x0099A410
++    virtual ~CInitBaseClass();
++    virtual void Validate() const;                                                             // slot 1  0x0099A340
++public:
+     bool m_flag04;                              // +0x04
+ };
+ #define FABLE_RETAIL_STLP_LIST
+@@ -252,6 +254,8 @@
+     bool ControllingFreeCamera;
+     bool KeepAbilitiesDuringCutscenes;
+     long JoystickDeviceNumber;                  // +0x224
++public:
++    virtual // +0x224
+     ~CPlayer();
+ };
+ 
+diff -ruN a/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp b/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp
+--- a/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp	2026-12-24 02:35:39.536459456 +0000
++++ b/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp	2026-12-24 02:35:39.536550446 +0000
+@@ -10,17 +10,20 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
++class CIDrawEnvironment;
++class CIDrawWorldMap;
++class CProceduralTexture;
+ class CIDrawWorld { public:
++    virtual const CProceduralTexture *DrawGetProceduralTexture() const = 0;                    // slot 0
++    virtual const CIDrawEnvironment *DrawGetEnvironment() const = 0;                           // slot 1
++    virtual const CIDrawWorldMap *DrawGetWorldMap() const = 0;                                 // slot 2
+     virtual ~CIDrawWorld() { }
++public:
++    CIDrawWorld();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CIDrawWorld;
+-}
+-}
+\ No newline at end of file
++CIDrawWorld::CIDrawWorld() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/4c/CThing_SetInLimbo_004c8cf0.cpp b/rebuild/src/compiled/00/4c/CThing_SetInLimbo_004c8cf0.cpp
+--- a/rebuild/src/compiled/00/4c/CThing_SetInLimbo_004c8cf0.cpp	2026-12-24 02:35:39.614013718 +0000
++++ b/rebuild/src/compiled/00/4c/CThing_SetInLimbo_004c8cf0.cpp	2026-12-24 02:35:39.614157218 +0000
+@@ -24,7 +24,11 @@
+ };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ namespace NTCMessages {
+-class CMessageClearPrimitives : public CBaseClass { public:             // vtable 0x01239A8C
++class CMessageClearPrimitives : public CBaseClass {
++public:
++    // slot 0: the implicit destructor, 0x004CB780
++    virtual unsigned long GetType() const;                                                     // slot 1  0x004CB770
++private: public:             // vtable 0x01239A8C
+     CMessageClearPrimitives() { }
+ };
+ }
+diff -ruN a/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp b/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp
+--- a/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp	2026-12-24 02:35:39.762160375 +0000
++++ b/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp	2026-12-24 02:35:39.762278922 +0000
+@@ -11,17 +11,44 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 15
+ // byte-identical copies exist; this file is the copy at this address.
++class C2DVector;
++class C3DVector;
++class CNavigatorExternalInterface;
++class CSteeringAgent;
++namespace std { template<class,class> class vector; }
++namespace std { template<class> class allocator; }
+ class CNavigatorExternalInterface { public:
++    virtual bool IsMovementBlockedAt(const C3DVector &, const C3DVector &, bool &, bool &) const = 0; // slot 0
++    virtual float GetTerrainDesirabilityAt(const C3DVector &) const = 0;                       // slot 1
++    virtual float GetTerrainHeightAt(const C3DVector &) const = 0;                             // slot 2
++    virtual float GetThemeHeightAt(const C3DVector &) const = 0;                               // slot 3
++    virtual float FindPosZAt(const C3DVector &, bool) const = 0;                               // slot 4
++    virtual float FindPosZAtIncludingThemes(const C3DVector &, bool) const = 0;                // slot 5
++    virtual float PeekNavigatorRadius(bool) const = 0;                                         // slot 6
++    virtual C2DVector PeekNavigatorOrientation() const = 0;                                    // slot 7
++    virtual C2DVector PeekNavigatorPosition2D() const = 0;                                     // slot 8
++    virtual C3DVector PeekNavigatorPosition3D() const = 0;                                     // slot 9
++    virtual float PeekNavigatorMaxSpeed(const C3DVector &) const = 0;                          // slot 10
++    virtual const std::vector<CSteeringAgent const *,std::allocator<CSteeringAgent const *> > &GetNavigatorObstacles() const = 0; // slot 12
++    virtual std::vector<CSteeringAgent const *,std::allocator<CSteeringAgent const *> > &GetNavigatorObstacles() = 0; // slot 11
++    virtual std::vector<CSteeringAgent const *,std::allocator<CSteeringAgent const *> > *GetPNavigatorObstacles() = 0; // slot 13
++    virtual const CSteeringAgent *GetPThingToNotAvoid() const = 0;                             // slot 14
++    virtual float GetProximityForDirectApproach() const = 0;                                   // slot 15
++    virtual long GetNavigationLevelAt(const C3DVector &) const = 0;                            // slot 16
++    virtual long GetConstantFPS() const = 0;                                                   // slot 17
++    virtual float GetMinPathCost() const = 0;                                                  // slot 18
++    virtual float GetMaxPathCost() const = 0;                                                  // slot 19
++    virtual bool IsPlayer() const = 0;                                                         // slot 20
++    virtual bool IsDead() const = 0;                                                           // slot 21
++    virtual float GetForwardNavigationWidthExtension() const = 0;                              // slot 22
+     virtual ~CNavigatorExternalInterface() { }
++    virtual CNavigatorExternalInterface *Clone() const = 0;                                    // slot 24
++public:
++    CNavigatorExternalInterface();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CNavigatorExternalInterface;
+-}
+-}
+\ No newline at end of file
++CNavigatorExternalInterface::CNavigatorExternalInterface() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d7fad.cpp b/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d7fad.cpp
+--- a/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d7fad.cpp	2026-12-24 02:35:39.692471992 +0000
++++ b/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d7fad.cpp	2026-12-24 02:35:39.692561634 +0000
+@@ -15,18 +15,16 @@
+     ~CCharString();                                // 0x0099EAE0
+ };
+ 
+-class CResource { public:                           // the root base
+-    virtual void v00();
+-    virtual ~CResource();                            // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ 
+ class CDefPointeeBase : public CResource { public:         // vtable 0x01230BA0
+-    virtual void v00();
+-    ~CDefPointeeBase() { }
++public:
++    virtual ~CDefPointeeBase() { }
+ };
+ 
+ struct __declspec(novtable) CSubDefClassBase : CDefPointeeBase {
+-    unsigned char _body[0x24];                     // +0x04 .. +0x28
++    unsigned char _body[0xc];                     // +0x04 .. +0x28
+     ~CSubDefClassBase() { }
+ };
+ 
+diff -ruN a/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e26f1_CDefPointeeBaseDerived004e26f1_004e26f1.cpp b/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e26f1_CDefPointeeBaseDerived004e26f1_004e26f1.cpp
+--- a/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e26f1_CDefPointeeBaseDerived004e26f1_004e26f1.cpp	2026-12-24 02:35:39.820202292 +0000
++++ b/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e26f1_CDefPointeeBaseDerived004e26f1_004e26f1.cpp	2026-12-24 02:35:39.823080753 +0000
+@@ -6,13 +6,12 @@
+     void* m_pStringData;
+     ~CCharString();                                // 0x0099EAE0
+ };
+-class CResource { public:
+-    virtual void v00();
+-    virtual ~CResource();                             // 0x009FC550 (labelled "~CMemoryBlock")
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++
+ class CDefPointeeBase : public CResource { public:          // vtable 0x01230BA0
+-    virtual void v00();
+-    ~CDefPointeeBase() { }                         // inlined into every derived destructor: the vtable store then the base tail jump
++public:
++    virtual ~CDefPointeeBase() { }
+ };
+ struct CMember16_004dd3ee {
+     unsigned char _body[0x10];
+@@ -23,7 +22,7 @@
+ class CShopItemDef;
+ 
+ struct __declspec(novtable) CDefPointeeBase_Derived_004e26f1 : CDefPointeeBase {
+-    unsigned char       _pad04[0x38];
++    unsigned char       _pad04[0x20];
+     CCharString         m_string3c;                // +0x3c
+     std::vector<CShopItemDef> m_member40;                // +0x40
+     std::vector<CShopItemDef> m_member4c;                // +0x4c
+diff -ruN a/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp b/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp
+--- a/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp	2026-12-24 02:35:39.884174419 +0000
++++ b/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp	2026-12-24 02:35:39.884252535 +0000
+@@ -15,18 +15,16 @@
+ #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+ #include "stlport/fable_map.h"
+ 
+-class CResource { public:
+-    virtual void v00();
+-    virtual ~CResource();                          // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ 
+ class CDefPointeeBase : public CResource { public:       // vtable 0x01230BA0
+-    virtual void v00();
+-    ~CDefPointeeBase() { }                      // inline: inlined into every derived destructor
++public:
++    virtual ~CDefPointeeBase() { }
+ };
+ 
+ struct __declspec(novtable) CDefPointeeBase_Derived_004e27e0 : CDefPointeeBase {
+-    unsigned char        _pad0[0x28];           // +0x04..+0x2b
++    unsigned char        _pad0[0x10];           // +0x04..+0x2b
+     std::map<long, float> m_items0;             // +0x2c
+     std::map<long, long> m_items1;              // +0x38
+     std::map<long, float> m_items2;             // +0x44
+diff -ruN a/rebuild/src/compiled/00/4e/CWeaponDef_CWeaponDef_004e3d4a.cpp b/rebuild/src/compiled/00/4e/CWeaponDef_CWeaponDef_004e3d4a.cpp
+--- a/rebuild/src/compiled/00/4e/CWeaponDef_CWeaponDef_004e3d4a.cpp	2026-12-24 02:35:40.007106700 +0000
++++ b/rebuild/src/compiled/00/4e/CWeaponDef_CWeaponDef_004e3d4a.cpp	2026-12-24 02:35:40.007211840 +0000
+@@ -21,13 +21,12 @@
+     void* m_pStringData;
+     ~CCharString();                                // 0x0099EAE0
+ };
+-class CResource { public:
+-    virtual void v00();
+-    virtual ~CResource();                             // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++
+ class CDefPointeeBase : public CResource { public:          // vtable 0x01230BA0
+-    virtual void v00();
+-    ~CDefPointeeBase() { }
++public:
++    virtual ~CDefPointeeBase() { }
+ };
+ class CObjectAugmentationParticleSet { public:            // 0x2c bytes in retail
+     unsigned char _body[0x2c];
+@@ -39,7 +38,7 @@
+ typedef std::map<EObjectAugmentationType, long> CArrowTrailMap;
+ 
+ struct __declspec(novtable) CWeaponDef : CDefPointeeBase {
+-    unsigned char                  _pad04[0x24];   // +0x04 (CDefClassBase part)
++    unsigned char                  _pad04[0xc];   // +0x04 (CDefClassBase part)
+     long                           Type;           // +0x28
+     long                           Class;          // +0x2c
+     unsigned long                  Property;       // +0x30
+diff -ruN a/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp b/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp
+--- a/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp	2026-12-24 02:35:40.104490370 +0000
++++ b/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp	2026-12-24 02:35:40.104605300 +0000
+@@ -10,17 +10,28 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
++class C2DBoxI;
++class C3DVector;
++class CDrawMapInfo;
+ class CIDrawWorldMap { public:
++    virtual long DrawGetNoMaps() const = 0;                                                    // slot 0
++    virtual CDrawMapInfo DrawGetMapInfo(long) const = 0;                                       // slot 1
++    virtual C2DBoxI DrawGetDimensions() const = 0;                                             // slot 2
++    virtual long DrawGetGranularity() const = 0;                                               // slot 3
++    virtual bool DrawIsPosInMap(const C3DVector &) const = 0;                                  // slot 4
++    virtual float DrawGetSizeZAt(const C3DVector &, float) const = 0;                          // slot 5
++    virtual C3DVector DrawConvertWorldMapCoordsToLocalCoords(long, const C3DVector &) const = 0; // slot 6
++    virtual long DrawGetMyPlayerMapNumber() const = 0;                                         // slot 7
++    virtual bool DrawFindLastUnblockedGroundPositionAndReportCollision(const C3DVector &, const C3DVector &, C3DVector &) const = 0; // slot 8
++    virtual bool DrawFindLastUnblockedThemePositionAndReportCollision(const C3DVector &, const C3DVector &, C3DVector &) const = 0; // slot 9
++    virtual long DrawGetFrame() const = 0;                                                     // slot 10
+     virtual ~CIDrawWorldMap() { }
++public:
++    CIDrawWorldMap();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CIDrawWorldMap;
+-}
+-}
+\ No newline at end of file
++CIDrawWorldMap::CIDrawWorldMap() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523440.cpp b/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523440.cpp
+--- a/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523440.cpp	2026-12-24 02:35:40.186285459 +0000
++++ b/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523440.cpp	2026-12-24 02:35:40.186430596 +0000
+@@ -124,9 +124,14 @@
+ 
+ class CClass;
+ class CClassTypeInfo;
++class CClass;
++class CClassTypeInit;
+ class CClassFactory : public CBaseClassNonCopyable {
+ protected:
+-    virtual ~CClassFactory();                                            // 0x00A37360
++    virtual ~CClassFactory();
++    virtual void AddNewClassType(const CClassTypeInit &);                                      // slot 1  0x00A36F90
++    virtual void OnCreateClass(CClass &);                                                      // slot 2  0x0051DA20
++    virtual void OnDeleteClass(CClass &);                                                      // slot 3  0x0051DA30
+ public:
+     unsigned char ClassTypeInfo[0xc];                                    // +0x04 vector<CClassTypeInfo> (opaque: destroyed by ~CClassFactory)
+     unsigned long MaxClassTypeID;                                        // +0x10
+@@ -159,6 +164,10 @@
+ class CThingManager : public CClassFactory {
+ public:
+     virtual ~CThingManager();
++protected:
++    virtual void OnCreateClass(CClass &);                                                      // slot 2  0x005202F0
++    virtual void OnDeleteClass(CClass &);                                                      // slot 3  0x005215F0
++public:
+     void DeleteAllThings();                                              // 0x0051FBA0
+     CMainGameComponent* Component;                                       // +0x1c
+     CGameDefinitionManager* DefinitionManager;                           // +0x20
+diff -ruN a/rebuild/src/compiled/00/5e/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_005e35f0.cpp b/rebuild/src/compiled/00/5e/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_005e35f0.cpp
+--- a/rebuild/src/compiled/00/5e/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_005e35f0.cpp	2026-12-24 02:35:40.268769214 +0000
++++ b/rebuild/src/compiled/00/5e/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_005e35f0.cpp	2026-12-24 02:35:40.268868233 +0000
+@@ -16,6 +16,8 @@
+ 
+ class CIVCountedPointeeBase { public:
+     virtual ~CIVCountedPointeeBase() { }
++    virtual void Delete() const;                                                               // slot 1  0x0042D930
++public:
+     unsigned char _body[0x4];
+ };
+ 
+diff -ruN a/rebuild/src/compiled/00/63/stdvector_Mfillinsert_00632ff0.cpp b/rebuild/src/compiled/00/63/stdvector_Mfillinsert_00632ff0.cpp
+--- a/rebuild/src/compiled/00/63/stdvector_Mfillinsert_00632ff0.cpp	2026-12-24 02:35:40.345558324 +0000
++++ b/rebuild/src/compiled/00/63/stdvector_Mfillinsert_00632ff0.cpp	2026-12-24 02:35:40.345729310 +0000
+@@ -88,11 +88,12 @@
+ };
+ } // namespace std
+ 
+-class CResource { public:                                  // retail 0x1C bytes (with CIVCountedPointeeBase)
+-    unsigned char _body[0x1C - 4];
+-    virtual ~CResource();                                  // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++
+ class CDefPointeeBase : public CResource { public:          // vtable 0x01230BA0
++public:
++    virtual // vtable 0x01230BA0
+     ~CDefPointeeBase() { }
+ };
+ #pragma pack(push, 1)                                      // def classes are byte packed in retail
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCDrawBettingHUD_CDrawBettingHUD_0064e92c.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawBettingHUD_CDrawBettingHUD_0064e92c.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawBettingHUD_CDrawBettingHUD_0064e92c.cpp	2026-12-24 02:35:40.751335313 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawBettingHUD_CDrawBettingHUD_0064e92c.cpp	2026-12-24 02:35:40.751410479 +0000
+@@ -30,7 +30,8 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +43,7 @@
+ class CDrawBettingHUD : public CDrawBase {                            // vtable 0x0125A658
+ public:
+     CDrawBettingHUD(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawBettingHUD::CDrawBettingHUD(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_CDrawCombatMultiplier_0064e2a6.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_CDrawCombatMultiplier_0064e2a6.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_CDrawCombatMultiplier_0064e2a6.cpp	2026-12-24 02:35:40.579752163 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_CDrawCombatMultiplier_0064e2a6.cpp	2026-12-24 02:35:40.579825516 +0000
+@@ -30,7 +30,8 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +43,7 @@
+ class CDrawCombatMultiplier : public CDrawBase {                            // vtable 0x0125A624
+ public:
+     CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawCombatMultiplier::CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCDrawExperience_CDrawExperience_0064e952.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawExperience_CDrawExperience_0064e952.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawExperience_CDrawExperience_0064e952.cpp	2026-12-24 02:35:40.808089258 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawExperience_CDrawExperience_0064e952.cpp	2026-12-24 02:35:40.808177335 +0000
+@@ -30,7 +30,8 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +43,7 @@
+ class CDrawExperience : public CDrawBase {                            // vtable 0x0125A664
+ public:
+     CDrawExperience(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawExperience::CDrawExperience(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCDrawLetterBoxBlackBars_CDrawLetterBoxBlackBars_0064e906.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawLetterBoxBlackBars_CDrawLetterBoxBlackBars_0064e906.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawLetterBoxBlackBars_CDrawLetterBoxBlackBars_0064e906.cpp	2026-12-24 02:35:40.687642854 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawLetterBoxBlackBars_CDrawLetterBoxBlackBars_0064e906.cpp	2026-12-24 02:35:40.687730047 +0000
+@@ -30,7 +30,8 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +43,7 @@
+ class CDrawLetterBoxBlackBars : public CDrawBase {                            // vtable 0x0125A64C
+ public:
+     CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawLetterBoxBlackBars::CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCDrawPerceivers_CDrawPerceivers_0064ed06.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawPerceivers_CDrawPerceivers_0064ed06.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawPerceivers_CDrawPerceivers_0064ed06.cpp	2026-12-24 02:35:40.844980095 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawPerceivers_CDrawPerceivers_0064ed06.cpp	2026-12-24 02:35:40.845048288 +0000
+@@ -29,14 +29,17 @@
+ namespace NPlayerGui {
+ 
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+ };
+ 
+ class CDrawPerceivers : public CDrawBase { public:               // vtable 0x0125A670
+-    virtual void v00();
++
++public:
+     long  m_counterA;                              // +0x28
+     long  m_counterB;                              // +0x2c
+     float m_progress;                              // +0x30
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCDrawProjectileTargetingCentre_CDrawProjectileTargetingCentre_0064e1be.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawProjectileTargetingCentre_CDrawProjectileTargetingCentre_0064e1be.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawProjectileTargetingCentre_CDrawProjectileTargetingCentre_0064e1be.cpp	2026-12-24 02:35:40.503633274 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawProjectileTargetingCentre_CDrawProjectileTargetingCentre_0064e1be.cpp	2026-12-24 02:35:40.503737897 +0000
+@@ -30,7 +30,8 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +43,7 @@
+ class CDrawProjectileTargetingCentre : public CDrawBase {                            // vtable 0x0125A600
+ public:
+     CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawProjectileTargetingCentre::CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCDrawScreenFade_CDrawScreenFade_0064e8dc.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawScreenFade_CDrawScreenFade_0064e8dc.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawScreenFade_CDrawScreenFade_0064e8dc.cpp	2026-12-24 02:35:40.635486102 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawScreenFade_CDrawScreenFade_0064e8dc.cpp	2026-12-24 02:35:40.635564629 +0000
+@@ -18,16 +18,18 @@
+ 
+ namespace NPlayerGui {
+ 
+-
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+ };
+ 
+ class CDrawScreenFade : public CDrawBase { public:               // vtable 0x0125A640
+-    virtual void v00();
++
++public:
+     bool DrawnFullFadeOut;                         // +0x28
+     CDrawScreenFade(CPlayerGui* gui, void* drawList);
+ };
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCStatBase_CStatBase_0064cc11.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCStatBase_CStatBase_0064cc11.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCStatBase_CStatBase_0064cc11.cpp	2026-12-24 02:35:40.430480272 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCStatBase_CStatBase_0064cc11.cpp	2026-12-24 02:35:40.430601719 +0000
+@@ -19,14 +19,19 @@
+     CRetailVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
+ };
+ 
++class C2DVector;
++class CEnginePrimitivePrepareInfo;
++class CGraphicDataBank;
++class CRGBColour;
+ namespace NPlayerGui {
+ 
+ class CStatBase {
+ public:
+     CStatBase(CPlayerGuiDef* guiDef);
+-    virtual ~CStatBase();
++    virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo &, const CGraphicDataBank &, const C2DVector &, const C2DVector &, const CRGBColour &, unsigned char, bool) = 0; // slot 0
++    virtual void ClearPrimitiveHandles() = 0;                                                  // slot 1
+ 
+-    CPlayerGuiDef*                          GuiDef;                      // +0x04
++CPlayerGuiDef*                          GuiDef;                      // +0x04
+     bool                                    ValueInitialised;            // +0x08
+     float                                   CurrentValue;                // +0x0C
+     float                                   OldValue;                    // +0x10
+diff -ruN a/rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp	2026-12-24 02:35:40.885200496 +0000
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp	2026-12-24 02:35:40.885292986 +0000
+@@ -39,7 +39,6 @@
+ 
+ namespace NPlayerGui {
+ 
+-
+ struct CRetailVectorVector {                       // VC6 Dinkumware vector<C2DVector>: three words
+     void* m_pFirst;
+     void* m_pLast;
+@@ -47,21 +46,23 @@
+     CRetailVectorVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+ };
+ 
+-
+ struct CFadeInFadeOutBase {
+     unsigned char _body[0x1c];
+     CFadeInFadeOutBase();                          // 0x00436560
+ };
+ 
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+ };
+ 
+ class CDrawGuildSeal : public CDrawBase { public:                // vtable 0x0125A6BC
+-    virtual void v00();
++
++public:
+     bool                Enabled;                   // +0x28
+     bool                ReadyToLevelUp;            // +0x29
+     unsigned char       FlashAlpha;                // +0x2a
+diff -ruN a/rebuild/src/compiled/00/65/NPlayerGuiCDrawMouseCursor_CDrawMouseCursor_00658240.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawMouseCursor_CDrawMouseCursor_00658240.cpp
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawMouseCursor_CDrawMouseCursor_00658240.cpp	2026-12-24 02:35:40.959489331 +0000
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawMouseCursor_CDrawMouseCursor_00658240.cpp	2026-12-24 02:35:40.959567352 +0000
+@@ -19,9 +19,10 @@
+ 
+ namespace NPlayerGui {
+ 
+-
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c: the cached GUI pointers and the drawing flag
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+@@ -34,7 +35,8 @@
+ };
+ 
+ class CDrawMouseCursor : public CDrawBase { public:              // vtable 0x0125A814
+-    virtual void v00();
++
++public:
+     C2DCoordI Pos;                                 // +0x28
+     CDrawMouseCursor(CPlayerGui* gui, void* drawList);
+ };
+diff -ruN a/rebuild/src/compiled/00/65/NPlayerGuiCDrawWorldTime_CDrawWorldTime_006542f7.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawWorldTime_CDrawWorldTime_006542f7.cpp
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawWorldTime_CDrawWorldTime_006542f7.cpp	2026-12-24 02:35:40.922282493 +0000
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawWorldTime_CDrawWorldTime_006542f7.cpp	2026-12-24 02:35:40.922371749 +0000
+@@ -30,7 +30,8 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +43,7 @@
+ class CDrawWorldTime : public CDrawBase {                            // vtable 0x0125A72C
+ public:
+     CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawWorldTime::CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+diff -ruN a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp
+--- a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp	2026-12-24 02:35:40.996686893 +0000
++++ b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp	2026-12-24 02:35:40.996771292 +0000
+@@ -10,17 +10,22 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 94
+ // byte-identical copies exist; this file is the copy at this address.
++class CDataOutputStream;
++class CMemoryDataInputStream;
++class COpinionSet;
++enum EReactionMatchType;
+ class CReactionMatch { public:
+     virtual ~CReactionMatch() { }
++    virtual float Match(const COpinionSet &) = 0;                                              // slot 1
++    virtual EReactionMatchType GetMatchType() const = 0;                                       // slot 2
++    virtual void TransferBinaryIn(CMemoryDataInputStream &) = 0;                               // slot 3
++    virtual void TransferBinaryOut(CDataOutputStream &) const = 0;                             // slot 4
++public:
++    CReactionMatch();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CReactionMatch;
+-}
+-}
+\ No newline at end of file
++CReactionMatch::CReactionMatch() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp b/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp
+--- a/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp	2026-12-24 02:35:41.044813364 +0000
++++ b/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp	2026-12-24 02:35:41.044909530 +0000
+@@ -10,17 +10,43 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
++class C3DVector;
++class CCamera;
++class CEnginePrimitivePrepareInfo;
++class CGameCameraManager;
++class CThingGameObject;
+ class CAIGameCameraBase { public:
++    virtual void Update() = 0;                                                                 // slot 0
++    virtual CCamera GetRenderCamera(float) const = 0;                                          // slot 1
++    virtual void PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &) const;     // slot 2  0x00697030
++    virtual bool IsPosInViewingFrustrum(const C3DVector &) const;                              // slot 3  0x00697040
++    virtual bool Is2DAreaInViewingFrustrum(const C3DVector &, float) const;                    // slot 4  0x00697050
++    virtual bool IsVolumeInViewingFrustrum(const C3DVector &, float) const;                    // slot 5  0x00697060
++    virtual bool IsLineOfSightToPos(const C3DVector &) const;                                  // slot 6  0x00697070
++    virtual float GetControlAngleXY() const;                                                   // slot 7  0x00697080
++    virtual void SetChangeInControlDirection();                                                // slot 8  0x006970A0
++    virtual bool GetCameraManager(const CGameCameraManager **) const;                          // slot 10  0x006970B0
++    virtual bool GetCameraManager(CGameCameraManager **);                                      // slot 9  0x006970C0
++    virtual const C3DVector PeekCurrentPos() const;                                            // slot 11  0x0069C1B0
++    virtual bool IsFreeLookMode() const;                                                       // slot 12  0x006970D0
++    virtual bool IsOverridingMainAngleXY() const;                                              // slot 13  0x006970E0
++    virtual void ScriptEnd();                                                                  // slot 14  0x006970F0
++    virtual void ScriptStart();                                                                // slot 15  0x00697100
++    virtual void ScriptMoveToPosAndLookAtPos(const C3DVector &, const C3DVector &, float);     // slot 16  0x00697110
++    virtual void ScriptMoveToPosAndLookAtThing(const CThingGameObject &, const C3DVector &, float); // slot 17  0x00697120
++    virtual void ScriptMoveToThingAndLookAtPos(const CThingGameObject &, const C3DVector &, const C3DVector &, float, bool); // slot 18  0x00697130
++    virtual void ScriptMoveToThingAndLookAtThing(const CThingGameObject &, const CThingGameObject &, const C3DVector &, float, bool); // slot 19  0x00697140
++    virtual void ScriptSetRotationSpeed(float);                                                // slot 20  0x00697150
++    virtual void SetDebugCameraType(long);                                                     // slot 21  0x00697160
++    virtual void SetLookaroundVector(const C3DVector &);                                       // slot 22  0x00697170
++    virtual void CyclePlayerViewType();                                                        // slot 23  0x00697180
+     virtual ~CAIGameCameraBase() { }
++public:
++    CAIGameCameraBase();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CAIGameCameraBase;
+-}
+-}
+\ No newline at end of file
++CAIGameCameraBase::CAIGameCameraBase() { }   // the definition writes the table
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp	2026-12-24 02:35:41.116555228 +0000
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp	2026-12-24 02:35:41.116691669 +0000
+@@ -75,7 +75,6 @@
+ 
+ #include "engine/CCountedPointer.h"
+ 
+-
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+@@ -184,13 +183,8 @@
+     _Compare _M_key_compare;
+     protected:
+     _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+     _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+     _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    public:
+ private:
+     void _M_erase(_Link_type __x);                     // 0x0069D3D0
+ public:
+@@ -245,8 +239,38 @@
+     float CameraThemeOffsetDistance;                   // +0x1c
+ };
+ 
++class C3DVector;
++class CCamera;
++class CEnginePrimitivePrepareInfo;
++class CGameCameraManager;
++class CThingCreatureBase;
++class CThingGameObject;
+ class CAIGameCameraBase {                              // vtable 0x0125C1F4
+ public:
++    virtual void Update() = 0;                                                                 // slot 0
++    virtual CCamera GetRenderCamera(float) const = 0;                                          // slot 1
++    virtual void PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &) const;     // slot 2  0x00697030
++    virtual bool IsPosInViewingFrustrum(const C3DVector &) const;                              // slot 3  0x00697040
++    virtual bool Is2DAreaInViewingFrustrum(const C3DVector &, float) const;                    // slot 4  0x00697050
++    virtual bool IsVolumeInViewingFrustrum(const C3DVector &, float) const;                    // slot 5  0x00697060
++    virtual bool IsLineOfSightToPos(const C3DVector &) const;                                  // slot 6  0x00697070
++    virtual float GetControlAngleXY() const;                                                   // slot 7  0x00697080
++    virtual void SetChangeInControlDirection();                                                // slot 8  0x006970A0
++    virtual bool GetCameraManager(const CGameCameraManager **) const;                          // slot 10  0x006970B0
++    virtual bool GetCameraManager(CGameCameraManager **);                                      // slot 9  0x006970C0
++    virtual const C3DVector PeekCurrentPos() const;                                            // slot 11  0x0069C1B0
++    virtual bool IsFreeLookMode() const;                                                       // slot 12  0x006970D0
++    virtual bool IsOverridingMainAngleXY() const;                                              // slot 13  0x006970E0
++    virtual void ScriptEnd();                                                                  // slot 14  0x006970F0
++    virtual void ScriptStart();                                                                // slot 15  0x00697100
++    virtual void ScriptMoveToPosAndLookAtPos(const C3DVector &, const C3DVector &, float);     // slot 16  0x00697110
++    virtual void ScriptMoveToPosAndLookAtThing(const CThingGameObject &, const C3DVector &, float); // slot 17  0x00697120
++    virtual void ScriptMoveToThingAndLookAtPos(const CThingGameObject &, const C3DVector &, const C3DVector &, float, bool); // slot 18  0x00697130
++    virtual void ScriptMoveToThingAndLookAtThing(const CThingGameObject &, const CThingGameObject &, const C3DVector &, float, bool); // slot 19  0x00697140
++    virtual void ScriptSetRotationSpeed(float);                                                // slot 20  0x00697150
++    virtual void SetDebugCameraType(long);                                                     // slot 21  0x00697160
++    virtual void SetLookaroundVector(const C3DVector &);                                       // slot 22  0x00697170
++    virtual void CyclePlayerViewType();                                                        // slot 23  0x00697180
+     virtual ~CAIGameCameraBase() { }
+ };
+ 
+@@ -305,7 +329,24 @@
+     long DrawDebugGraphics;                            // +0x154
+     unsigned long DebugPersistFrame;                   // +0x158
+     std::list<std::pair<C3DVector, CRGBColour> > DebugPoints;     // +0x15c
++    virtual void Update();                                                                     // slot 0  0x0069B790
++    virtual CCamera GetRenderCamera(float) const;                                              // slot 1  0x00697F30
++    virtual void PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &) const;     // slot 2  0x006992A0
++    virtual bool IsPosInViewingFrustrum(const C3DVector &) const;                              // slot 3  0x00697F50
++    virtual bool Is2DAreaInViewingFrustrum(const C3DVector &, float) const;                    // slot 4  0x00697F80
++    virtual bool IsVolumeInViewingFrustrum(const C3DVector &, float) const;                    // slot 5  0x00698170
++    virtual bool IsLineOfSightToPos(const C3DVector &) const;                                  // slot 6  0x00698430
++    virtual float GetControlAngleXY() const;                                                   // slot 7  0x00697700
++    virtual void SetChangeInControlDirection();                                                // slot 8  0x00697750
++    virtual bool GetCameraManager(CGameCameraManager **);                                      // slot 9  0x0069E1E0
++    virtual bool GetCameraManager(const CGameCameraManager **) const;                          // slot 10  0x0069E1D0
++    virtual const C3DVector PeekCurrentPos() const;                                            // slot 11  0x0069E1F0
++    // +0x15c
+     virtual ~CGameCameraManager();
++    virtual float GetAngleXY() const;                                                          // slot 25  0x0069E1B0
++    virtual float GetAngleYZ() const;                                                          // slot 26  0x0069E1C0
++    virtual void SetMainThing(const CThingCreatureBase *);                                     // slot 27  0x00697C10
++    virtual void SetViewThing(const CThingGameObject *);                                       // slot 28  0x006976F0
+ };
+ 
+ CGameCameraManager::~CGameCameraManager()
+diff -ruN a/rebuild/src/compiled/00/6b/CIDrawEnvironment_CIDrawEnvironment_006b2a70.cpp b/rebuild/src/compiled/00/6b/CIDrawEnvironment_CIDrawEnvironment_006b2a70.cpp
+--- a/rebuild/src/compiled/00/6b/CIDrawEnvironment_CIDrawEnvironment_006b2a70.cpp	2026-12-24 02:35:41.183431093 +0000
++++ b/rebuild/src/compiled/00/6b/CIDrawEnvironment_CIDrawEnvironment_006b2a70.cpp	2026-12-24 02:35:41.183524068 +0000
+@@ -9,13 +9,18 @@
+ // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x0125D4E4
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
++struct CIDrawEnvironmentParams;
+ class CBaseClassNonCopyable {
+ protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
++    virtual ~CBaseClassNonCopyable();
+     CBaseClassNonCopyable();                           // 0x0099A2F0
+ };
+ 
+-class CIDrawEnvironment : public CBaseClassNonCopyable { public:
++class CIDrawEnvironment : public CBaseClassNonCopyable {
++public:
++    // slot 0: the implicit destructor, 0x006B2AD0
++    virtual const CIDrawEnvironmentParams &PeekInterpolatedParams() const = 0;                 // slot 1
++private: public:
+     CIDrawEnvironment();
+ };
+ 
+diff -ruN a/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp b/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp
+--- a/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp	2026-12-24 02:35:41.300202380 +0000
++++ b/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp	2026-12-24 02:35:41.303085865 +0000
+@@ -20,14 +20,18 @@
+ class CDataOutputStream;
+ enum EReactionFrequencyType { REACTION_FREQUENCY_LINEAR_TIME = 1, REACTION_FREQUENCY_PERIODIC = 2, REACTION_FREQUENCY_CONTROLLED_COUNT = 3 };
+ 
++class CDataOutputStream;
++class CMemoryDataInputStream;
++class CThingAICreature;
++enum EReactionFrequencyType;
+ class CReactionFrequencyTraits {                          // polymorphic base (vptr only)
+ public:
+     CReactionFrequencyTraits() {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream) = 0;
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const = 0;
+-    virtual EReactionFrequencyType GetType() const = 0;
+-    virtual float CalculateWeight(const CThingAICreature* creature) = 0;
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened) = 0;
++    virtual float CalculateWeight(const CThingAICreature *) = 0;                               // slot 0
++    virtual void LogReaction(const CThingAICreature &, bool) = 0;                              // slot 1
++    virtual EReactionFrequencyType GetType() const = 0;                                        // slot 2
++    virtual void TransferBinaryIn(CMemoryDataInputStream &) = 0;                               // slot 3
++    virtual void TransferBinaryOut(CDataOutputStream &) const = 0;                             // slot 4
+ };
+ 
+ class CReactionFrequencyTraits_PeriodicFrequency : public CReactionFrequencyTraits {   // vtable 0x01264B7C, 0x20 bytes
+@@ -40,11 +44,11 @@
+     unsigned long CutoffIntervalFrames;                   // +0x18
+     unsigned long LastHappenedFrame;                      // +0x1c
+     CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FFB10
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FEDB0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A30
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFC30
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FEDD0
+ };
+ 
+ CReactionFrequencyTraits_PeriodicFrequency::CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval,
+diff -ruN a/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp b/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp
+--- a/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp	2026-12-24 02:35:41.361905322 +0000
++++ b/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp	2026-12-24 02:35:41.362041772 +0000
+@@ -12,15 +12,19 @@
+ class CDataOutputStream;
+ enum EReactionFrequencyType { REACTION_FREQUENCY_LINEAR_TIME = 1, REACTION_FREQUENCY_PERIODIC = 2, REACTION_FREQUENCY_CONTROLLED_COUNT = 3 };
+ 
++class CDataOutputStream;
++class CMemoryDataInputStream;
++class CThingAICreature;
++enum EReactionFrequencyType;
+ class CReactionFrequencyTraits {                          // polymorphic base (vptr only)
+ public:
+     CReactionFrequencyTraits() {}
+     static CReactionFrequencyTraits* __fastcall CreateFromType(EReactionFrequencyType type);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream) = 0;
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const = 0;
+-    virtual EReactionFrequencyType GetType() const = 0;
+-    virtual float CalculateWeight(const CThingAICreature* creature) = 0;
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened) = 0;
++    virtual float CalculateWeight(const CThingAICreature *) = 0;                               // slot 0
++    virtual void LogReaction(const CThingAICreature &, bool) = 0;                              // slot 1
++    virtual EReactionFrequencyType GetType() const = 0;                                        // slot 2
++    virtual void TransferBinaryIn(CMemoryDataInputStream &) = 0;                               // slot 3
++    virtual void TransferBinaryOut(CDataOutputStream &) const = 0;                             // slot 4
+ };
+ 
+ class CReactionFrequencyTraits_LinearTime : public CReactionFrequencyTraits {   // vtable 0x01264B64, 0x10 bytes
+@@ -29,11 +33,11 @@
+     float WaitRange;                                      // +0x08
+     unsigned long FrameHappened;                          // +0x0c
+     CReactionFrequencyTraits_LinearTime() : FrameHappened(0) {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FF9C0
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FECF0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A20
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFA40
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FED00
+ };
+ 
+ class CReactionFrequencyTraits_PeriodicFrequency : public CReactionFrequencyTraits {   // vtable 0x01264B7C, 0x20 bytes
+@@ -47,11 +51,11 @@
+     unsigned long LastHappenedFrame;                      // +0x1c
+     CReactionFrequencyTraits_PeriodicFrequency() : LastCutoffFrame(0), LastHappenedFrame(0) {}
+     CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FFB10
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FEDB0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A30
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFC30
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FEDD0
+ };
+ 
+ class CReactionFrequencyTraits_ControlledCount : public CReactionFrequencyTraits {   // vtable 0x01264B94, 0x2c bytes
+@@ -67,11 +71,11 @@
+     unsigned long FrameLastStarted;                       // +0x24
+     unsigned long FrameLastRecharged;                     // +0x28
+     CReactionFrequencyTraits_ControlledCount() : PLastReactionCreature(0), InRisingPhase(false), FrameLastStarted(0), FrameLastRecharged(0) {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FFE10
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FEED0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A40
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFF00
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FEF30
+ };
+ 
+ CReactionFrequencyTraits* __fastcall CReactionFrequencyTraits::CreateFromType(EReactionFrequencyType type)
+diff -ruN a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Save_006f9be0.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Save_006f9be0.cpp
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Save_006f9be0.cpp	2026-12-24 02:35:41.248681008 +0000
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Save_006f9be0.cpp	2026-12-24 02:35:41.248791910 +0000
+@@ -28,24 +28,61 @@
+ };
+ CWideString __fastcall operator+(const CWideString& a, const unsigned short* b);   // 0x0099BF30
+ namespace NBankFileManager { CWideString __fastcall GetHeaderDir(); }   // 0x009A76A0 (Ego_r; naming wave 24, was GetDataDirectory)
++class CAFile;
++class CASuspendableProcess;
++class CFileInformation;
++class CWideString;
++enum FileAccessType;
+ class CBaseClassNonCopyable {
+ protected:
+-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
++    virtual ~CBaseClassNonCopyable();
+ };
+ enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+-class CAFile : public CBaseClassNonCopyable { public:
++class CAFile : public CBaseClassNonCopyable {
++public:
++    // slot 0: the implicit destructor, 0x004192B0
++    virtual void Open(const CWideString &, FileAccessType, unsigned long) = 0;                 // slot 1
++    virtual void Close() = 0;                                                                  // slot 2
++    virtual void Read(void *, long, CASuspendableProcess *) = 0;                               // slot 3
++    virtual void Write(const void *, long, CASuspendableProcess *) = 0;                        // slot 4
++    virtual void SetPosition(long) = 0;                                                        // slot 5
++    virtual void MovePosition(long) = 0;                                                       // slot 6
++    virtual long GetPosition() const = 0;                                                      // slot 7
++    virtual void SetLength(long) = 0;                                                          // slot 8
++    virtual long GetLength() const = 0;                                                        // slot 9
++    virtual bool IsOpen() const = 0;                                                           // slot 10
++    virtual CWideString GetPathname() const = 0;                                               // slot 11
++    virtual bool IsIOFinished() const;                                                         // slot 12  0x00401650
++    virtual long GetAlignment() const;                                                         // slot 13  0x00401660
++    virtual CAFile *Clone() const = 0;                                                         // slot 14
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x00412090
++private: public:
+ };
+ class CDiskFileWin32 : public CAFile { public:                    // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
+-    virtual void Close();                           // 0x0099A920 (slot 2)
+-    long        AccessType;                         // +0x04
++public:
++    virtual // 0x0099AD80
++    ~CDiskFileWin32() { Close(); }
++    virtual void Open(const CWideString &, FileAccessType, unsigned long);                     // slot 1  0x0099A6A0
++    virtual void Close();                                                                      // slot 2  0x0099A920
++    virtual void Read(void *, long, CASuspendableProcess *);                                   // slot 3  0x0099A960
++    virtual void Write(const void *, long, CASuspendableProcess *);                            // slot 4  0x0099AA90
++    virtual void SetPosition(long);                                                            // slot 5  0x0099ABF0
++    virtual void MovePosition(long);                                                           // slot 6  0x0099AC90
++    virtual long GetPosition() const;                                                          // slot 7  0x0099ABD0
++    virtual void SetLength(long);                                                              // slot 8  0x0099A560
++    virtual long GetLength() const;                                                            // slot 9  0x00401670
++    virtual bool IsOpen() const;                                                               // slot 10  0x00401680
++    virtual CWideString GetPathname() const;                                                   // slot 11  0x00401690
++    virtual CAFile *Clone() const;                                                             // slot 14  0x0099AE00
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x0099A5A0
++
++long        AccessType;                         // +0x04
+     long        Position;                           // +0x08
+     long        Length;                             // +0x0c
+     void*       WinFileHandle;                      // +0x10
+     bool        Opened;                             // +0x14
+     CWideString Pathname;                           // +0x18
+     CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+ };
+ class CCharString { public:
+     void* PStringData;
+diff -ruN a/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp	2026-12-24 02:35:41.505231312 +0000
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp	2026-12-24 02:35:41.505326896 +0000
+@@ -43,27 +43,60 @@
+ #include "stlport/fable_map.h"
+ #include "engine/CTCHeroMorph.h"
+ 
++class CAFile;
++class CASuspendableProcess;
++class CFileInformation;
++class CWideString;
++enum FileAccessType;
+ class CAFile : public CBaseClassNonCopyable {
+ public:
++    // slot 0: the implicit destructor, 0x004192B0
++    virtual void Open(const CWideString &, FileAccessType, unsigned long) = 0;                 // slot 1
++    virtual void Close() = 0;                                                                  // slot 2
++    virtual void Read(void *, long, CASuspendableProcess *) = 0;                               // slot 3
++    virtual void Write(const void *, long, CASuspendableProcess *) = 0;                        // slot 4
++    virtual void SetPosition(long) = 0;                                                        // slot 5
++    virtual void MovePosition(long) = 0;                                                       // slot 6
++    virtual long GetPosition() const = 0;                                                      // slot 7
++    virtual void SetLength(long) = 0;                                                          // slot 8
++    virtual long GetLength() const = 0;                                                        // slot 9
++    virtual bool IsOpen() const = 0;                                                           // slot 10
++    virtual CWideString GetPathname() const = 0;                                               // slot 11
++    virtual bool IsIOFinished() const;                                                         // slot 12  0x00401650
++    virtual long GetAlignment() const;                                                         // slot 13  0x00401660
++    virtual CAFile *Clone() const = 0;                                                         // slot 14
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x00412090
+     static bool __fastcall PathExists(const CWideString&);                 // 0x00999230
+     static bool __fastcall IsRoomForFile(long size, const CWideString& path);   // 0x00999AB0 (Ego_r CAFile static)
+     static void __fastcall CopyFileW(CAFile& from, CAFile& to);            // 0x00998E70 (Ego_r CAFile static)
+ };
+ enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+ class CDiskFileWin32 : public CAFile { public:                             // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
+-    virtual void Close();                                   // 0x0099A920 (slot 2)
+-    long        AccessType;                                 // +0x04
++public:
++    virtual ~CDiskFileWin32() { Close(); }                                                                 // slot 0  0x004016B0
++    virtual void Open(const CWideString &, FileAccessType, unsigned long);                     // slot 1  0x0099A6A0
++    virtual void Close();                                                                      // slot 2  0x0099A920
++    virtual void Read(void *, long, CASuspendableProcess *);                                   // slot 3  0x0099A960
++    virtual void Write(const void *, long, CASuspendableProcess *);                            // slot 4  0x0099AA90
++    virtual void SetPosition(long);                                                            // slot 5  0x0099ABF0
++    virtual void MovePosition(long);                                                           // slot 6  0x0099AC90
++    virtual long GetPosition() const;                                                          // slot 7  0x0099ABD0
++    virtual void SetLength(long);                                                              // slot 8  0x0099A560
++    virtual long GetLength() const;                                                            // slot 9  0x00401670
++    virtual bool IsOpen() const;                                                               // slot 10  0x00401680
++    virtual CWideString GetPathname() const;                                                   // slot 11  0x00401690
++    virtual CAFile *Clone() const;                                                             // slot 14  0x0099AE00
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x0099A5A0
++
++long        AccessType;                                 // +0x04
+     long        Position;                                   // +0x08
+     long        Length;                                     // +0x0c
+     void*       WinFileHandle;                              // +0x10
+     bool        Opened;                                     // +0x14
+     CWideString Pathname;                                   // +0x18
+     CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+ };
+ 
+-
+ void CTCHeroMorph::InitialiseCustomTattoos() const
+ {
+     CDefPointer<const CThingBaseDef> face = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_FACE_CUSTOM_01");
+diff -ruN a/rebuild/src/compiled/00/71/CTattooDef_CopyCustomTattooToUserDir_0071b840.cpp b/rebuild/src/compiled/00/71/CTattooDef_CopyCustomTattooToUserDir_0071b840.cpp
+--- a/rebuild/src/compiled/00/71/CTattooDef_CopyCustomTattooToUserDir_0071b840.cpp	2026-12-24 02:35:41.445065692 +0000
++++ b/rebuild/src/compiled/00/71/CTattooDef_CopyCustomTattooToUserDir_0071b840.cpp	2026-12-24 02:35:41.445167328 +0000
+@@ -20,12 +20,33 @@
+ };
+ CWideString __fastcall operator+(const CWideString& a, const CWideString& b);        // 0x0099BE70
+ CWideString __fastcall operator+(const CWideString& a, const unsigned short* b);     // 0x0099BF30
++class CAFile;
++class CASuspendableProcess;
++class CFileInformation;
++class CWideString;
++enum FileAccessType;
+ class CBaseClassNonCopyable {
+ protected:
+-    virtual ~CBaseClassNonCopyable();                                               // 0x0099A300
++    virtual ~CBaseClassNonCopyable();
+ };
+ class CAFile : public CBaseClassNonCopyable {          // Ego_r.pdb base of CDiskFileWin32 (row-local view: its statics)
+ public:
++    // slot 0: the implicit destructor, 0x004192B0
++    virtual void Open(const CWideString &, FileAccessType, unsigned long) = 0;                 // slot 1
++    virtual void Close() = 0;                                                                  // slot 2
++    virtual void Read(void *, long, CASuspendableProcess *) = 0;                               // slot 3
++    virtual void Write(const void *, long, CASuspendableProcess *) = 0;                        // slot 4
++    virtual void SetPosition(long) = 0;                                                        // slot 5
++    virtual void MovePosition(long) = 0;                                                       // slot 6
++    virtual long GetPosition() const = 0;                                                      // slot 7
++    virtual void SetLength(long) = 0;                                                          // slot 8
++    virtual long GetLength() const = 0;                                                        // slot 9
++    virtual bool IsOpen() const = 0;                                                           // slot 10
++    virtual CWideString GetPathname() const = 0;                                               // slot 11
++    virtual bool IsIOFinished() const;                                                         // slot 12  0x00401650
++    virtual long GetAlignment() const;                                                         // slot 13  0x00401660
++    virtual CAFile *Clone() const = 0;                                                         // slot 14
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x00412090
+     static bool __fastcall PathExists(const CWideString&);   // 0x00999230
+     static bool __fastcall IsRoomForFile(long size, const CWideString& path);   // 0x00999AB0 Ego_r.pdb / FableWin.pdb (was a free function)
+     static void __fastcall CopyFileW(CAFile& from, CAFile& to);                 // 0x00998E70 Ego_r.pdb / FableWin.pdb (was a free function on CDiskFileWin32&)
+@@ -47,16 +68,30 @@
+ };
+ enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+ class CDiskFileWin32 : public CAFile { public:                             // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
+-    virtual void Close();                                   // 0x0099A920 (slot 2)
+-    long        AccessType;                                 // +0x04
++public:
++    virtual // 0x0099AD80
++    ~CDiskFileWin32() { Close(); }
++    virtual void Open(const CWideString &, FileAccessType, unsigned long);                     // slot 1  0x0099A6A0
++    virtual void Close();                                                                      // slot 2  0x0099A920
++    virtual void Read(void *, long, CASuspendableProcess *);                                   // slot 3  0x0099A960
++    virtual void Write(const void *, long, CASuspendableProcess *);                            // slot 4  0x0099AA90
++    virtual void SetPosition(long);                                                            // slot 5  0x0099ABF0
++    virtual void MovePosition(long);                                                           // slot 6  0x0099AC90
++    virtual long GetPosition() const;                                                          // slot 7  0x0099ABD0
++    virtual void SetLength(long);                                                              // slot 8  0x0099A560
++    virtual long GetLength() const;                                                            // slot 9  0x00401670
++    virtual bool IsOpen() const;                                                               // slot 10  0x00401680
++    virtual CWideString GetPathname() const;                                                   // slot 11  0x00401690
++    virtual CAFile *Clone() const;                                                             // slot 14  0x0099AE00
++    virtual CFileInformation GetFileInformation();                                             // slot 15  0x0099A5A0
++
++long        AccessType;                                 // +0x04
+     long        Position;                                   // +0x08
+     long        Length;                                     // +0x0c
+     void*       WinFileHandle;                              // +0x10
+     bool        Opened;                                     // +0x14
+     CWideString Pathname;                                   // +0x18
+     CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+ };
+ class CTattooDef { public:
+     void* __vftable;
+diff -ruN a/rebuild/src/compiled/00/73/CCombatAbilityMeleeAttackData_CCombatAbilityMeleeAttackData_00737370.cpp b/rebuild/src/compiled/00/73/CCombatAbilityMeleeAttackData_CCombatAbilityMeleeAttackData_00737370.cpp
+--- a/rebuild/src/compiled/00/73/CCombatAbilityMeleeAttackData_CCombatAbilityMeleeAttackData_00737370.cpp	2026-12-24 02:35:41.557891998 +0000
++++ b/rebuild/src/compiled/00/73/CCombatAbilityMeleeAttackData_CCombatAbilityMeleeAttackData_00737370.cpp	2026-12-24 02:35:41.557979326 +0000
+@@ -15,8 +15,17 @@
+ //   has these copies size-optimized (0x0044FC80 / 0x0044FC9D / 0x0044FCBA, 29 bytes); this unit's own function stays under /O2.
+ // Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CCombatAbilityMeleeAttackData prove; the pick-any copies this unit emits now equal their homes.
+ #pragma optimize("s", on)
++class CCombatAbilityData;
++class CDataOutputStream;
++class CMemoryDataInputStream;
++enum ECombatAbilityDataType;
+ class CCombatAbilityData { public:                  // vtable 0x01232484
++public:
++    // vtable 0x01232484
+     virtual ~CCombatAbilityData() { }
++    virtual void TransferBinaryIn(CMemoryDataInputStream &, CCombatAbilityData &);             // slot 1  0x0044FADC
++    virtual void TransferBinaryOut(CDataOutputStream &, const CCombatAbilityData &) const;     // slot 2  0x0044C41E
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C45B
+     long  PercentageChance;                  // +0x04
+     float SecondsDuration;                   // +0x08
+     float SecondsToWaitBeforeRepeat;         // +0x0C
+@@ -28,7 +37,10 @@
+     bool  Blockable;                         // +0x18
+     bool  Knockdown;                         // +0x19
+     float Damage;                            // +0x1C
++public:
++    // +0x1C
+     virtual ~CCombatAbilityMeleeAttackData() { }
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C4A0
+ };
+ 
+ #pragma optimize("", on)
+diff -ruN a/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp b/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp
+--- a/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp	2026-12-24 02:35:41.624134964 +0000
++++ b/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp	2026-12-24 02:35:41.624215339 +0000
+@@ -10,17 +10,25 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
++class C2DExtentsI;
++class C3DVector;
+ class CIDrawMap { public:
+     virtual ~CIDrawMap() { }
++    virtual long DrawGetHeightMapSizeX() const = 0;                                            // slot 1
++    virtual long DrawGetHeightMapSizeY() const = 0;                                            // slot 2
++    virtual C2DExtentsI DrawGetHeightMapExtents() const = 0;                                   // slot 3
++    virtual float DrawGetSizeZAt(const C3DVector *, float) const = 0;                          // slot 4
++    virtual float DrawBlockGetSizeZAt(unsigned long, unsigned long, float) const = 0;          // slot 5
++    virtual long DrawGetEngineThemeAt(long, long, long) const;                                 // slot 6  0x0081E220
++    virtual unsigned char DrawGetEngineBlendAt(long, long, long) const;                        // slot 7  0x0081E230
++    virtual float DrawGetSeaLevel(float) const = 0;                                            // slot 8
++    virtual bool DrawFindLastUnblockedPosition(const C3DVector *, const C3DVector *, C3DVector *) const; // slot 9  0x0081E240
++public:
++    CIDrawMap();
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CIDrawMap;
+-}
+-}
+\ No newline at end of file
++CIDrawMap::CIDrawMap() { }   // the definition writes the table
+\ No newline at end of file

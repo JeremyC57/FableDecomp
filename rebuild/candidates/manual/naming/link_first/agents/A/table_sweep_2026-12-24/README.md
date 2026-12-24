@@ -2,8 +2,12 @@
 
 Every landed row whose object holds a class table was compiled (11,246 files, 10,981 with a readable table that is not a local stand-in's only) and every slot was compared with Fable.exe.
 
+**Correction, 20:10 UTC (gap found by account C):** the first files compared only the slots that our table has, so tables that are too short were missing. `ALL_FAULTY.tsv` is the full list now: 4,573 tables compared, 2,368 without a fault, 1,273 where every object that holds the table is wrong (class A), 932 where another object is right (class B); 3,047 rows. The compiler marks class tables pick-any, so the linker may keep a short copy although a right one exists.
+
 | File | What |
 |---|---|
+| `ALL_FAULTY.tsv` | one line a table with a wrong slot, a wrong length or both; the rows that are right and those that are wrong. Start here |
+| `LENGTH.tsv` | tables that are shorter or longer than in Fable.exe. The table in Fable.exe ends before the next word that is no address in .text, the next known table and the next address that anything refers to; 188 lengths differ from the slot count of rtti-vtables-full.tsv, which runs on into following data in some tables (CGameScriptInterface: 918 there, 695 here) |
 | `TABLES.tsv` | tables with a slot that leads to another function than in Fable.exe. Class A (209): every object that holds the table is wrong. Class B (338): another object has a copy without this error, but the linker may pick the wrong one |
 | `SLOTS.tsv` | the wrong slots of those tables: slot, function in Fable.exe, its landed name, the name in our object, rows |
 | `SHARED_NAMES.tsv` | 10 made-up class names whose table name stands for several different tables of Fable.exe |
@@ -12,4 +16,4 @@ Every landed row whose object holds a class table was compiled (11,246 files, 10
 
 Kinds in `SLOTS.tsv`: OTHER = another landed function; PURE = our slot is __purecall, Fable.exe has a function; STUB = our slot has a function, Fable.exe has __purecall (mostly abstract bases; least urgent).
 A deleting destructor counts as right under the ??_G or the ??_E name. Limits: thin rows are not compiled apart (their object is that of the row they include), 4 files gave no result (0x00C28DC0, 0x00C28E50, 0x00C298D0 not compiled; 0x0076A990 read separately, right), and a row whose symbol cache was missing is not in the sweep.
-`tabsweep.py` compiles and compares, `tabfinal.py` writes these files; both need the retail exe.
+`tabsweep.py` compiles and compares, `tabfinal.py`, `tablen.py` and `taball.py` write these files; they need the retail exe.

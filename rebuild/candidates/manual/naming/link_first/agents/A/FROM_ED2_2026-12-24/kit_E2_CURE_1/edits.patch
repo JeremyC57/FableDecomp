@@ -1,0 +1,973 @@
+diff -ruN a/rebuild/include/stlport/fable_container_instances.h b/rebuild/include/stlport/fable_container_instances.h
+--- a/rebuild/include/stlport/fable_container_instances.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/stlport/fable_container_instances.h	2026-12-24 02:35:28.860934929 +0000
+@@ -0,0 +1,38 @@
++#ifndef FABLE_STLPORT_CONTAINER_INSTANCES_H
++#define FABLE_STLPORT_CONTAINER_INSTANCES_H
++// Single template instances that Fable.exe calls at their landed homes. Each switch (off by default) declares the instance, so that the
++// object of a row that expands the template with another optimize setting keeps no copy of it and calls the home. Declarations only.
++// Include this header after the containers and the element types, before the first use of the instance.
++#ifdef FABLE_RETAIL_INSTANCE_DECL_COMPONENTMAP_LOWERBOUND
++// 0x0040F020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z (Ego_r.pdb, FableWin.pdb name the member; the iterator types are STLport 4.6's)
++template <> std::pair<ETCInterfaceType, CTCBase *> * CVectorMap<ETCInterfaceType, CTCBase *, CKeyPairCompareLess<ETCInterfaceType, CTCBase *> >::LowerBound(ETCInterfaceType const &);
++#endif
++#ifdef FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT
++// 0x004294E2 ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z (STLport 4.6 member that no PDB names)
++template <> std::_Rb_tree_node_base * std::_Rb_global<bool>::_M_decrement(std::_Rb_tree_node_base *);
++#endif
++#ifdef FABLE_RETAIL_INSTANCE_DECL_VECTOR_CCHARSTRING_PUSH_BACK
++// 0x0044BFF0 ?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z (Ego_r.pdb, FableWin.pdb)
++template <> void std::vector<CCharString, std::allocator<CCharString> >::push_back(CCharString const &);
++#endif
++#ifdef FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW
++// 0x004AC940 ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z (STLport 4.6 member that no PDB names; element type from the callers)
++template <> void std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::_M_insert_overflow(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> const &, std::__false_type const &, unsigned int, bool);
++#endif
++#ifdef FABLE_RETAIL_INSTANCE_DECL_VECTOR_CWIDESTRING_INSERT_OVERFLOW
++// 0x00412330 ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z (STLport 4.6 member that no PDB names; element type from the callers)
++template <> void std::vector<CWideString, std::allocator<CWideString> >::_M_insert_overflow(CWideString *, CWideString const &, std::__false_type const &, unsigned int, bool);
++#endif
++#ifdef FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_ERASE
++// 0x00440590 ?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z (FableWin.pdb names the member; the iterator types are STLport 4.6's)
++template <> long * std::vector<long, std::allocator<long> >::erase(long *, long *);
++#endif
++#ifdef FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_FILL_INSERT
++// 0x00440F00 ?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z (STLport 4.6 member that no PDB names; element type from the callers)
++template <> void std::vector<long, std::allocator<long> >::_M_fill_insert(long *, unsigned int, long const &);
++#endif
++#ifdef FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_INSERT_OVERFLOW
++// 0x00440990 ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z (STLport 4.6 member that no PDB names; element type from the callers)
++template <> void std::vector<long, std::allocator<long> >::_M_insert_overflow(long *, long const &, std::__true_type const &, unsigned int, bool);
++#endif
++#endif
+diff -ruN a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042ba13.cpp b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042ba13.cpp
+--- a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042ba13.cpp	2026-12-24 02:35:23.360850660 +0000
++++ b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042ba13.cpp	2026-12-24 02:35:23.360930955 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace NUISystem { class CComponent; }
+ namespace std {
+ template pair<_Rb_tree<NUISystem::CComponent*, pair<NUISystem::CComponent* const, long>, _Select1st<pair<NUISystem::CComponent* const, long> >, less<NUISystem::CComponent*>, allocator<pair<NUISystem::CComponent* const, long> > >::iterator, bool> _Rb_tree<NUISystem::CComponent*, pair<NUISystem::CComponent* const, long>, _Select1st<pair<NUISystem::CComponent* const, long> >, less<NUISystem::CComponent*>, allocator<pair<NUISystem::CComponent* const, long> > >::insert_unique(const pair<NUISystem::CComponent* const, long>&);
+diff -ruN a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bb21.cpp b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bb21.cpp
+--- a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bb21.cpp	2026-12-24 02:35:23.451988794 +0000
++++ b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bb21.cpp	2026-12-24 02:35:23.452047655 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/NUISystem_CManager.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<NUISystem::CManager::EUsedKeys, pair<NUISystem::CManager::EUsedKeys const, long>, _Select1st<pair<NUISystem::CManager::EUsedKeys const, long> >, less<NUISystem::CManager::EUsedKeys >, allocator<pair<NUISystem::CManager::EUsedKeys const, long> > >::iterator, bool> _Rb_tree<NUISystem::CManager::EUsedKeys, pair<NUISystem::CManager::EUsedKeys const, long>, _Select1st<pair<NUISystem::CManager::EUsedKeys const, long> >, less<NUISystem::CManager::EUsedKeys >, allocator<pair<NUISystem::CManager::EUsedKeys const, long> > >::insert_unique(const pair<NUISystem::CManager::EUsedKeys const, long>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bc2f.cpp b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bc2f.cpp
+--- a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bc2f.cpp	2026-12-24 02:35:23.573439307 +0000
++++ b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042bc2f.cpp	2026-12-24 02:35:23.573497930 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/NUISystem_CManager.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<long, pair<long const, EEngine2DLayer>, _Select1st<pair<long const, EEngine2DLayer> >, less<long >, allocator<pair<long const, EEngine2DLayer> > >::iterator, bool> _Rb_tree<long, pair<long const, EEngine2DLayer>, _Select1st<pair<long const, EEngine2DLayer> >, less<long >, allocator<pair<long const, EEngine2DLayer> > >::insert_unique(const pair<long const, EEngine2DLayer>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042cee3.cpp b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042cee3.cpp
+--- a/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042cee3.cpp	2026-12-24 02:35:23.736428826 +0000
++++ b/rebuild/src/compiled/00/42/stdRbtree_insertunique_0042cee3.cpp	2026-12-24 02:35:23.736497983 +0000
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<unsigned long, pair<const unsigned long, NUISystem::CUIState>, _Select1st<pair<const unsigned long, NUISystem::CUIState> >, less<unsigned long>, allocator<pair<const unsigned long, NUISystem::CUIState> > >::iterator, bool> _Rb_tree<unsigned long, pair<const unsigned long, NUISystem::CUIState>, _Select1st<pair<const unsigned long, NUISystem::CUIState> >, less<unsigned long>, allocator<pair<const unsigned long, NUISystem::CUIState> > >::insert_unique(const pair<const unsigned long, NUISystem::CUIState>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/43/stdRbtree_insertunique_00431363.cpp b/rebuild/src/compiled/00/43/stdRbtree_insertunique_00431363.cpp
+--- a/rebuild/src/compiled/00/43/stdRbtree_insertunique_00431363.cpp	2026-12-24 02:35:23.925307240 +0000
++++ b/rebuild/src/compiled/00/43/stdRbtree_insertunique_00431363.cpp	2026-12-24 02:35:23.925379214 +0000
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ 
+ namespace std {
+ template pair<_Rb_tree<unsigned long, pair<unsigned long const, unsigned long>, _Select1st<pair<unsigned long const, unsigned long> >, less<unsigned long >, allocator<pair<unsigned long const, unsigned long> > >::iterator, bool> _Rb_tree<unsigned long, pair<unsigned long const, unsigned long>, _Select1st<pair<unsigned long const, unsigned long> >, less<unsigned long >, allocator<pair<unsigned long const, unsigned long> > >::insert_unique(const pair<unsigned long const, unsigned long>&);
+diff -ruN a/rebuild/src/compiled/00/45/stdRbtreeETargetingTypestdpairETargetingTypeconstfloatstdSelect1ststdpairETarget_insertunique_0045dbf2.cpp b/rebuild/src/compiled/00/45/stdRbtreeETargetingTypestdpairETargetingTypeconstfloatstdSelect1ststdpairETarget_insertunique_0045dbf2.cpp
+--- a/rebuild/src/compiled/00/45/stdRbtreeETargetingTypestdpairETargetingTypeconstfloatstdSelect1ststdpairETarget_insertunique_0045dbf2.cpp	2026-12-24 02:35:24.192728708 +0000
++++ b/rebuild/src/compiled/00/45/stdRbtreeETargetingTypestdpairETargetingTypeconstfloatstdSelect1ststdpairETarget_insertunique_0045dbf2.cpp	2026-12-24 02:35:24.192820543 +0000
+@@ -406,6 +406,8 @@
+     multimap() : _M_t(_Compare(), allocator_type()) { }
+     explicit multimap(const _Compare& __comp, const allocator_type& __a = allocator_type()) : _M_t(__comp, __a) { }
+ };
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+ pair<typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator, bool>
+ _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(const _Value& __v)
+diff -ruN a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ca09.cpp b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ca09.cpp
+--- a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ca09.cpp	2026-12-24 02:35:24.089731733 +0000
++++ b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ca09.cpp	2026-12-24 02:35:24.089805068 +0000
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ 
+ namespace std {
+ template pair<_Rb_tree<unsigned long, pair<unsigned long const, long>, _Select1st<pair<unsigned long const, long> >, less<unsigned long >, allocator<pair<unsigned long const, long> > >::iterator, bool> _Rb_tree<unsigned long, pair<unsigned long const, long>, _Select1st<pair<unsigned long const, long> >, less<unsigned long >, allocator<pair<unsigned long const, long> > >::insert_unique(const pair<unsigned long const, long>&);
+diff -ruN a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e074.cpp b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e074.cpp
+--- a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e074.cpp	2026-12-24 02:35:24.317161830 +0000
++++ b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e074.cpp	2026-12-24 02:35:24.317224079 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ enum EOpinionReactionType;
+ namespace std {
+ template pair<_Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, bool>, _Select1st<pair<EOpinionReactionType const, bool> >, less<EOpinionReactionType >, allocator<pair<EOpinionReactionType const, bool> > >::iterator, bool> _Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, bool>, _Select1st<pair<EOpinionReactionType const, bool> >, less<EOpinionReactionType >, allocator<pair<EOpinionReactionType const, bool> > >::insert_unique(const pair<EOpinionReactionType const, bool>&);
+diff -ruN a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e42e.cpp b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e42e.cpp
+--- a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e42e.cpp	2026-12-24 02:35:24.488102527 +0000
++++ b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045e42e.cpp	2026-12-24 02:35:24.488163477 +0000
+@@ -12,6 +12,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EOpinionDeedType.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EOpinionDeedType, pair<EOpinionDeedType const, bool>, _Select1st<pair<EOpinionDeedType const, bool> >, less<EOpinionDeedType >, allocator<pair<EOpinionDeedType const, bool> > >::iterator, bool> _Rb_tree<EOpinionDeedType, pair<EOpinionDeedType const, bool>, _Select1st<pair<EOpinionDeedType const, bool> >, less<EOpinionDeedType >, allocator<pair<EOpinionDeedType const, bool> > >::insert_unique(const pair<EOpinionDeedType const, bool>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ed88.cpp b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ed88.cpp
+--- a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ed88.cpp	2026-12-24 02:35:24.637414070 +0000
++++ b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045ed88.cpp	2026-12-24 02:35:24.637483786 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EOpinionAttitudeType.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EOpinionAttitudeType, pair<EOpinionAttitudeType const, bool>, _Select1st<pair<EOpinionAttitudeType const, bool> >, less<EOpinionAttitudeType >, allocator<pair<EOpinionAttitudeType const, bool> > >::iterator, bool> _Rb_tree<EOpinionAttitudeType, pair<EOpinionAttitudeType const, bool>, _Select1st<pair<EOpinionAttitudeType const, bool> >, less<EOpinionAttitudeType >, allocator<pair<EOpinionAttitudeType const, bool> > >::insert_unique(const pair<EOpinionAttitudeType const, bool>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045f477.cpp b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045f477.cpp
+--- a/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045f477.cpp	2026-12-24 02:35:24.767545298 +0000
++++ b/rebuild/src/compiled/00/45/stdRbtree_insertunique_0045f477.cpp	2026-12-24 02:35:24.767642615 +0000
+@@ -12,6 +12,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EOpinion.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EOpinion, pair<EOpinion const, float>, _Select1st<pair<EOpinion const, float> >, less<EOpinion >, allocator<pair<EOpinion const, float> > >::iterator, bool> _Rb_tree<EOpinion, pair<EOpinion const, float>, _Select1st<pair<EOpinion const, float> >, less<EOpinion >, allocator<pair<EOpinion const, float> > >::insert_unique(const pair<EOpinion const, float>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00461786.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00461786.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00461786.cpp	2026-12-24 02:35:24.878077598 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00461786.cpp	2026-12-24 02:35:24.878151513 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EObjectAugmentationType.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EObjectAugmentationType, pair<EObjectAugmentationType const, float>, _Select1st<pair<EObjectAugmentationType const, float> >, less<EObjectAugmentationType >, allocator<pair<EObjectAugmentationType const, float> > >::iterator, bool> _Rb_tree<EObjectAugmentationType, pair<EObjectAugmentationType const, float>, _Select1st<pair<EObjectAugmentationType const, float> >, less<EObjectAugmentationType >, allocator<pair<EObjectAugmentationType const, float> > >::insert_unique(const pair<EObjectAugmentationType const, float>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_004619ba.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_004619ba.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_004619ba.cpp	2026-12-24 02:35:25.010021985 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_004619ba.cpp	2026-12-24 02:35:25.010088473 +0000
+@@ -14,6 +14,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EDamageAttribute.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EDamageAttribute, pair<EDamageAttribute const, float>, _Select1st<pair<EDamageAttribute const, float> >, less<EDamageAttribute >, allocator<pair<EDamageAttribute const, float> > >::iterator, bool> _Rb_tree<EDamageAttribute, pair<EDamageAttribute const, float>, _Select1st<pair<EDamageAttribute const, float> >, less<EDamageAttribute >, allocator<pair<EDamageAttribute const, float> > >::insert_unique(const pair<EDamageAttribute const, float>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00463e2e.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00463e2e.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00463e2e.cpp	2026-12-24 02:35:25.136184703 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00463e2e.cpp	2026-12-24 02:35:25.136250822 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EHeroTrainableStatType.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, long>, _Select1st<pair<EHeroTrainableStatType const, long> >, less<EHeroTrainableStatType >, allocator<pair<EHeroTrainableStatType const, long> > >::iterator, bool> _Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, long>, _Select1st<pair<EHeroTrainableStatType const, long> >, less<EHeroTrainableStatType >, allocator<pair<EHeroTrainableStatType const, long> > >::insert_unique(const pair<EHeroTrainableStatType const, long>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00464733.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00464733.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00464733.cpp	2026-12-24 02:35:25.251509540 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00464733.cpp	2026-12-24 02:35:25.251605424 +0000
+@@ -12,6 +12,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ enum EWorldMapNameGraphic;
+ namespace std {
+ template pair<_Rb_tree<EWorldMapNameGraphic, pair<EWorldMapNameGraphic const, unsigned long>, _Select1st<pair<EWorldMapNameGraphic const, unsigned long> >, less<EWorldMapNameGraphic >, allocator<pair<EWorldMapNameGraphic const, unsigned long> > >::iterator, bool> _Rb_tree<EWorldMapNameGraphic, pair<EWorldMapNameGraphic const, unsigned long>, _Select1st<pair<EWorldMapNameGraphic const, unsigned long> >, less<EWorldMapNameGraphic >, allocator<pair<EWorldMapNameGraphic const, unsigned long> > >::insert_unique(const pair<EWorldMapNameGraphic const, unsigned long>&);
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00465d36.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00465d36.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00465d36.cpp	2026-12-24 02:35:25.364206527 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00465d36.cpp	2026-12-24 02:35:25.364284498 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EWeaponClass.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EWeaponClass, EWeaponClass, _Identity<EWeaponClass >, less<EWeaponClass >, allocator<EWeaponClass > >::iterator, bool> _Rb_tree<EWeaponClass, EWeaponClass, _Identity<EWeaponClass >, less<EWeaponClass >, allocator<EWeaponClass > >::insert_unique(const EWeaponClass&);
+ }
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00466939.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00466939.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_00466939.cpp	2026-12-24 02:35:25.475989194 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_00466939.cpp	2026-12-24 02:35:25.476054294 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EHeroTrainableStatType.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, float>, _Select1st<pair<EHeroTrainableStatType const, float> >, less<EHeroTrainableStatType >, allocator<pair<EHeroTrainableStatType const, float> > >::iterator, bool> _Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, float>, _Select1st<pair<EHeroTrainableStatType const, float> >, less<EHeroTrainableStatType >, allocator<pair<EHeroTrainableStatType const, float> > >::insert_unique(const pair<EHeroTrainableStatType const, float>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_004695b3.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_004695b3.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_004695b3.cpp	2026-12-24 02:35:25.584464714 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_004695b3.cpp	2026-12-24 02:35:25.584528968 +0000
+@@ -11,6 +11,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ class CBlendedParticleEffectSet {   // Ego_r.pdb, 16 bytes; no shared header defines it (engine/CMaterialDef.h only forward-declares it)
+ public:
+     long Particle1Index;    // +0x0
+diff -ruN a/rebuild/src/compiled/00/46/stdRbtree_insertunique_0046fb43.cpp b/rebuild/src/compiled/00/46/stdRbtree_insertunique_0046fb43.cpp
+--- a/rebuild/src/compiled/00/46/stdRbtree_insertunique_0046fb43.cpp	2026-12-24 02:35:25.696306784 +0000
++++ b/rebuild/src/compiled/00/46/stdRbtree_insertunique_0046fb43.cpp	2026-12-24 02:35:25.696369128 +0000
+@@ -12,6 +12,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/ECombatCreatureType.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<ECombatCreatureType, pair<ECombatCreatureType const, long>, _Select1st<pair<ECombatCreatureType const, long> >, less<ECombatCreatureType >, allocator<pair<ECombatCreatureType const, long> > >::iterator, bool> _Rb_tree<ECombatCreatureType, pair<ECombatCreatureType const, long>, _Select1st<pair<ECombatCreatureType const, long> >, less<ECombatCreatureType >, allocator<pair<ECombatCreatureType const, long> > >::insert_unique(const pair<ECombatCreatureType const, long>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailL_004798ab.cpp b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailL_004798ab.cpp
+--- a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailL_004798ab.cpp	2026-12-24 02:35:20.408107421 +0000
++++ b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailL_004798ab.cpp	2026-12-24 02:35:20.408277351 +0000
+@@ -30,5 +30,7 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CEngineLocalDetailLayerDef.h"
+ #include "engine/CPersistContext.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<CEngineLocalDetailLayerDef, std::allocator<CEngineLocalDetailLayerDef> >::resize(unsigned int, CEngineLocalDetailLayerDef const &);   // 0x004799C6
+ 
+ template void CPersistContext::TransferVectorOfSubComponents<CEngineLocalDetailLayerDef>(std::vector<CEngineLocalDetailLayerDef>& value);
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEnvironmentThemeDe_00476e3e.cpp b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEnvironmentThemeDe_00476e3e.cpp
+--- a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEnvironmentThemeDe_00476e3e.cpp	2026-12-24 02:35:20.959246365 +0000
++++ b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEnvironmentThemeDe_00476e3e.cpp	2026-12-24 02:35:20.959320102 +0000
+@@ -30,5 +30,7 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CEnvironmentThemeDef.h"
+ #include "engine/CPersistContext.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> CEnvironmentThemeDef * std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef> >::erase(CEnvironmentThemeDef *, CEnvironmentThemeDef *);   // 0x00476F9B
+ 
+ template void CPersistContext::TransferVectorOfSubComponents<CEnvironmentThemeDef>(std::vector<CEnvironmentThemeDef>& value);
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp	2026-12-24 02:35:21.120885612 +0000
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp	2026-12-24 02:35:21.120977326 +0000
+@@ -30,6 +30,7 @@
+ //   out-of-line copy in Ego_r.pdb or retail) and written with the `||` range test (the `bool valid` form changes the register
+ //   allocation around the movsd of the header-size read).
+ // Layout: engine/CTCInGameMenu.h retail branch (FileRegionNames +0x78, FileRegionMiniMapNames +0x84, FilePlayTimes +0x90).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // for the home 0x00485B18
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+@@ -61,6 +62,9 @@
+ #include "engine/CArray.h"
+ #include "engine/C3DVector.h"
+ #include <string.h>
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CCHARSTRING_PUSH_BACK   // called at its home 0x0044BFF0
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_INSERT_OVERFLOW   // called at its home 0x00440990
++#include "stlport/fable_container_instances.h"
+ 
+ // The inline two-argument Transfer and GetDefaultVal<T>() (declared in engine/CPersistContext.h; FableWin.pdb
+ // ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z / ??$GetDefaultVal@J@CPersistContext@@KIJXZ and the other instances).
+diff -ruN a/rebuild/src/compiled/00/47/CTCInGameMenu_ConfirmedVideoOptionsNotAccepted_0047da50.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_ConfirmedVideoOptionsNotAccepted_0047da50.cpp
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_ConfirmedVideoOptionsNotAccepted_0047da50.cpp	2026-12-24 02:35:25.853104740 +0000
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_ConfirmedVideoOptionsNotAccepted_0047da50.cpp	2026-12-24 02:35:25.853169341 +0000
+@@ -16,13 +16,15 @@
+ // DisplayDialogOnOptionsChanged +0x34; retail CThing bitset +0x20, interface map +0x44.
+ // Shape: the landed ConfirmedVideoOptionsChanged body with the not-accepted dialog, then the inventory revert through the
+ // out-parameter GetInterface (null-tested component) and the profile manager fetched afresh for every statement.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // for the home 0x0040F020
+ 
+ class CCharStringData;
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#include "engine/CVectorMap.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ #include "engine/CThing.h"
+ 
+ namespace NUISystem {
+diff -ruN a/rebuild/src/compiled/00/47/CTCInGameMenu_GetFileNameList_0047fe83.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_GetFileNameList_0047fe83.cpp
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_GetFileNameList_0047fe83.cpp	2026-12-24 02:35:21.353230452 +0000
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_GetFileNameList_0047fe83.cpp	2026-12-24 02:35:21.353325318 +0000
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // for the home 0x00412B20, 0x00412B70
++#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27   // for the home 0x00414E00
+ #define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI
+ // CTCInGameMenu::GetFileNameList() -- rebuild the in-game menu's save list: clear the names, times, region names, minimap names and play times, fetch the sorted names and times from the profile manager, then for a debug profile fill each listed save's region / time (empty slots get the empty-slot name) and append an empty slot; otherwise (load or main menu screen) look for the autosave, size the list to the save slots (+1 for the autosave) and fill the autosave and every slot's name, region and time
+ // Inline-budget: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI (shared header contract) -- retail expands CCharString::EqualsCaseInsensitive in the autosave search (both GetAsCharArray ternaries, `call _stricmp`, neg/sbb/inc) as the twin 0x00597DF7 does; plain inline: DIFFER(1580v1627).
+@@ -41,6 +43,15 @@
+ #include "engine/CTCInGameMenu.h"
+ #include "engine/CAFile.h"
+ #include "engine/CUserProfileManager.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> CDateAndTime * std::vector<CDateAndTime, std::allocator<CDateAndTime> >::erase(CDateAndTime *, CDateAndTime *);   // 0x00411B00
++template <> void std::vector<CDateAndTime, std::allocator<CDateAndTime> >::push_back(CDateAndTime const &);   // 0x00412970
++template <> CWideString * std::vector<CWideString, std::allocator<CWideString> >::erase(CWideString *, CWideString *);   // 0x00412450
++template <> void std::vector<CWideString, std::allocator<CWideString> >::push_back(CWideString const &);   // 0x004128A0
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_ERASE   // called at its home 0x00440590
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_INSERT_OVERFLOW   // called at its home 0x00440990
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CCHARSTRING_PUSH_BACK   // called at its home 0x0044BFF0
++#include "stlport/fable_container_instances.h"
+ 
+ namespace std {
+ template<> inline void __fastcall _Destroy(CCharString* first, CCharString* last)
+diff -ruN a/rebuild/src/compiled/00/47/global_PCLoad_0047dc69.cpp b/rebuild/src/compiled/00/47/global_PCLoad_0047dc69.cpp
+--- a/rebuild/src/compiled/00/47/global_PCLoad_0047dc69.cpp	2026-12-24 02:35:25.959688064 +0000
++++ b/rebuild/src/compiled/00/47/global_PCLoad_0047dc69.cpp	2026-12-24 02:35:25.959764409 +0000
+@@ -87,6 +87,8 @@
+ //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+ //   GetMainPlayerNumber 0x00449700).
+ #include "engine/CPlayerManager.h"
++#define FABLE_RETAIL_INSTANCE_DECL_COMPONENTMAP_LOWERBOUND   // called at its home 0x0040F020
++#include "stlport/fable_container_instances.h"
+ class CMainGameComponent {
+ protected:
+     static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+diff -ruN a/rebuild/src/compiled/00/47/stdRbtree_insertunique_0047297f.cpp b/rebuild/src/compiled/00/47/stdRbtree_insertunique_0047297f.cpp
+--- a/rebuild/src/compiled/00/47/stdRbtree_insertunique_0047297f.cpp	2026-12-24 02:35:25.803304411 +0000
++++ b/rebuild/src/compiled/00/47/stdRbtree_insertunique_0047297f.cpp	2026-12-24 02:35:25.803371301 +0000
+@@ -14,6 +14,8 @@
+ #include "stlport/fable_map.h"
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "fable_string.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<long, pair<long const, CCharString>, _Select1st<pair<long const, CCharString> >, less<long >, allocator<pair<long const, CCharString> > >::iterator, bool> _Rb_tree<long, pair<long const, CCharString>, _Select1st<pair<long const, CCharString> >, less<long >, allocator<pair<long const, CCharString> > >::insert_unique(const pair<long const, CCharString>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/48/stdvector_resize_004861df.cpp b/rebuild/src/compiled/00/48/stdvector_resize_004861df.cpp
+--- a/rebuild/src/compiled/00/48/stdvector_resize_004861df.cpp	2026-12-24 02:35:21.424691759 +0000
++++ b/rebuild/src/compiled/00/48/stdvector_resize_004861df.cpp	2026-12-24 02:35:21.424767139 +0000
+@@ -11,4 +11,6 @@
+ #pragma optimize("y", off)
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #include "stlport/fable_containers.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ template void std::vector<unsigned char>::resize(std::vector<unsigned char>::size_type);
+diff -ruN a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetProfileNames_004959e0.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetProfileNames_004959e0.cpp
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetProfileNames_004959e0.cpp	2026-12-24 02:35:26.218433059 +0000
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetProfileNames_004959e0.cpp	2026-12-24 02:35:26.218488921 +0000
+@@ -52,6 +52,8 @@
+ 
+ #define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_GETPROFILENAMES
+ #include "engine/CFrontendGameComponent.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CWIDESTRING_INSERT_OVERFLOW   // called at its home 0x00412330
++#include "stlport/fable_container_instances.h"
+ 
+ template<class T> inline T FABLE_FASTCALL CPersistContext::GetDefaultVal() { T value = T(); return value; }
+ 
+diff -ruN a/rebuild/src/compiled/00/49/CTCInterface_GetInterface0xcb_00493e5f.cpp b/rebuild/src/compiled/00/49/CTCInterface_GetInterface0xcb_00493e5f.cpp
+--- a/rebuild/src/compiled/00/49/CTCInterface_GetInterface0xcb_00493e5f.cpp	2026-12-24 02:35:26.067421433 +0000
++++ b/rebuild/src/compiled/00/49/CTCInterface_GetInterface0xcb_00493e5f.cpp	2026-12-24 02:35:26.067495175 +0000
+@@ -30,6 +30,8 @@
+     bool GetInterface_0xcb(CTCBase** out);
+ };
+ 
++#define FABLE_RETAIL_INSTANCE_DECL_COMPONENTMAP_LOWERBOUND   // called at its home 0x0040F020
++#include "stlport/fable_container_instances.h"
+ bool CTCInterface::GetInterface_0xcb(CTCBase** out)
+ {
+     if (m_present.test(0xcb)) {
+diff -ruN a/rebuild/src/compiled/00/49/stdvectorCTexture_Mfillinsert_0049b5a0.cpp b/rebuild/src/compiled/00/49/stdvectorCTexture_Mfillinsert_0049b5a0.cpp
+--- a/rebuild/src/compiled/00/49/stdvectorCTexture_Mfillinsert_0049b5a0.cpp	2026-12-24 02:35:26.261838136 +0000
++++ b/rebuild/src/compiled/00/49/stdvectorCTexture_Mfillinsert_0049b5a0.cpp	2026-12-24 02:35:26.261903355 +0000
+@@ -170,6 +170,8 @@
+     _M_set(__new_start, __new_finish, __new_start + __len);
+ }
+ 
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<CTexture, std::allocator<CTexture> >::_M_insert_overflow(CTexture *, CTexture const &, std::__false_type const &, unsigned int, bool);   // 0x0049B480
+ template <class _Tp, class _Alloc>
+ void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, const _Tp& __x)
+ {
+diff -ruN a/rebuild/src/compiled/00/49/stdvector_pushback_0049b6b0.cpp b/rebuild/src/compiled/00/49/stdvector_pushback_0049b6b0.cpp
+--- a/rebuild/src/compiled/00/49/stdvector_pushback_0049b6b0.cpp	2026-12-24 02:35:26.308367686 +0000
++++ b/rebuild/src/compiled/00/49/stdvector_pushback_0049b6b0.cpp	2026-12-24 02:35:26.308418915 +0000
+@@ -12,5 +12,7 @@
+ #define FABLE_RETAIL_CTEXTURE
+ #include "engine/CTexture.h"
+ #include "stlport/fable_containers.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<CTexture, std::allocator<CTexture> >::_M_insert_overflow(CTexture *, CTexture const &, std::__false_type const &, unsigned int, bool);   // 0x0049B480
+ 
+ template void std::vector<CTexture>::push_back(const CTexture& x);
+diff -ruN a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5170.cpp b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5170.cpp
+--- a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5170.cpp	2026-12-24 02:35:26.452660809 +0000
++++ b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5170.cpp	2026-12-24 02:35:26.452732156 +0000
+@@ -12,6 +12,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ 
+ namespace std {
+ template pair<_Rb_tree<long, pair<long const, float>, _Select1st<pair<long const, float> >, less<long >, allocator<pair<long const, float> > >::iterator, bool> _Rb_tree<long, pair<long const, float>, _Select1st<pair<long const, float> >, less<long >, allocator<pair<long const, float> > >::insert_unique(const pair<long const, float>&);
+diff -ruN a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e539f.cpp b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e539f.cpp
+--- a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e539f.cpp	2026-12-24 02:35:26.601263745 +0000
++++ b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e539f.cpp	2026-12-24 02:35:26.601361235 +0000
+@@ -14,6 +14,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ 
+ namespace std {
+ template pair<_Rb_tree<long, pair<long const, long>, _Select1st<pair<long const, long> >, less<long >, allocator<pair<long const, long> > >::iterator, bool> _Rb_tree<long, pair<long const, long>, _Select1st<pair<long const, long> >, less<long >, allocator<pair<long const, long> > >::insert_unique(const pair<long const, long>&);
+diff -ruN a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5726.cpp b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5726.cpp
+--- a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5726.cpp	2026-12-24 02:35:26.755391743 +0000
++++ b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5726.cpp	2026-12-24 02:35:26.755451777 +0000
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
+ #include "engine/EClothingSuitPart.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template pair<_Rb_tree<EClothingSuitPart, pair<EClothingSuitPart const, long>, _Select1st<pair<EClothingSuitPart const, long> >, less<EClothingSuitPart >, allocator<pair<EClothingSuitPart const, long> > >::iterator, bool> _Rb_tree<EClothingSuitPart, pair<EClothingSuitPart const, long>, _Select1st<pair<EClothingSuitPart const, long> >, less<EClothingSuitPart >, allocator<pair<EClothingSuitPart const, long> > >::insert_unique(const pair<EClothingSuitPart const, long>&);
+ }
+diff -ruN a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5b21.cpp b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5b21.cpp
+--- a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5b21.cpp	2026-12-24 02:35:26.893694796 +0000
++++ b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e5b21.cpp	2026-12-24 02:35:26.893756795 +0000
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
+ #include "engine/CDefString.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ template<class T> class CCompareDefString {   // Ego_r.pdb / FableWin.pdb ??R?$CCompareDefString@J@@QBE_NABVCDefString@@0@Z; no shared header
+ public:
+     bool operator()(const CDefString& a, const CDefString& b) const { return a.TablePos < b.TablePos; }
+diff -ruN a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e63e0.cpp b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e63e0.cpp
+--- a/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e63e0.cpp	2026-12-24 02:35:27.004895076 +0000
++++ b/rebuild/src/compiled/00/4e/stdRbtree_insertunique_004e63e0.cpp	2026-12-24 02:35:27.004968906 +0000
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+ #include "stlport/fable_map.h"
++#define FABLE_RETAIL_INSTANCE_DECL_RB_GLOBAL_DECREMENT   // called at its home 0x004294E2
++#include "stlport/fable_container_instances.h"
+ enum EIdleStateGroup;
+ namespace std {
+ template pair<_Rb_tree<EIdleStateGroup, pair<EIdleStateGroup const, long>, _Select1st<pair<EIdleStateGroup const, long> >, less<EIdleStateGroup >, allocator<pair<EIdleStateGroup const, long> > >::iterator, bool> _Rb_tree<EIdleStateGroup, pair<EIdleStateGroup const, long>, _Select1st<pair<EIdleStateGroup const, long> >, less<EIdleStateGroup >, allocator<pair<EIdleStateGroup const, long> > >::insert_unique(const pair<EIdleStateGroup const, long>&);
+diff -ruN a/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp b/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp
+--- a/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp	2026-12-24 02:35:20.491658108 +0000
++++ b/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp	2026-12-24 02:35:20.491738083 +0000
+@@ -48,6 +48,8 @@
+ #include "engine/CRegion.h"
+ #include "engine/CWorldMap.h"
+ #include "engine/CEngineManager.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<CRegion, std::allocator<CRegion> >::_M_fill_insert(CRegion *, unsigned int, CRegion const &);   // 0x0051D0A0
+ 
+ void CWorldMap::LoadWorldFromBinaryFile(CWideString& filename)
+ {
+diff -ruN a/rebuild/src/compiled/00/51/CThingManager_LoadSingleThing_0051fd80.cpp b/rebuild/src/compiled/00/51/CThingManager_LoadSingleThing_0051fd80.cpp
+--- a/rebuild/src/compiled/00/51/CThingManager_LoadSingleThing_0051fd80.cpp	2026-12-24 02:35:21.504522604 +0000
++++ b/rebuild/src/compiled/00/51/CThingManager_LoadSingleThing_0051fd80.cpp	2026-12-24 02:35:21.504658690 +0000
+@@ -23,6 +23,7 @@
+ //   manager and level are read through the inline Ego_r accessors PeekDefinitionManager / GetLevelBeingLoaded (direct member reads
+ //   load the this-based operands in a different order), and the landed GetDef<CThingBaseDef> body sits in the TU under
+ //   auto_inline(off) (declared only, the frame is 20 bytes smaller and the strings move).
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // for the home 0x00528760
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+diff -ruN a/rebuild/src/compiled/00/53/NUISystemCList_RemoveChild_0053b321.cpp b/rebuild/src/compiled/00/53/NUISystemCList_RemoveChild_0053b321.cpp
+--- a/rebuild/src/compiled/00/53/NUISystemCList_RemoveChild_0053b321.cpp	2026-12-24 02:35:21.595507277 +0000
++++ b/rebuild/src/compiled/00/53/NUISystemCList_RemoveChild_0053b321.cpp	2026-12-24 02:35:21.595628905 +0000
+@@ -61,6 +61,10 @@
+ #include "engine/NUISystem_CDeletion.h"
+ #include "engine/NUISystem_CListArrow.h"
+ #include "stlport/fable_algorithm.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> CCountedPointer<NUISystem::CComponent>::CCountedPointer<NUISystem::CComponent>(CCountedPointer<NUISystem::CComponent> const &);   // 0x00428928
++template <> std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > * std::vector<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > >, std::allocator<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > > >::erase(std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > *);   // 0x0053CD05
++template <> void std::list<NUISystem::CList *, std::allocator<NUISystem::CList *> >::pop_front(void);   // 0x0053C7D9
+ 
+ extern template bool* std::vector<bool>::erase(bool*);                                                   // 0x0053C7EF
+ extern template NUISystem::CComponent** std::vector<NUISystem::CComponent*>::erase(NUISystem::CComponent**);   // 0x00485468
+@@ -130,3 +134,6 @@
+     }
+ }
+ }
++// The template copies of this object take the state at the end of the file: size, as at 0x00535FE4.
++#pragma optimize("", on)
++#pragma optimize("s", on)
+diff -ruN a/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp b/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp
+--- a/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp	2026-12-24 02:35:21.673214623 +0000
++++ b/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp	2026-12-24 02:35:21.673283883 +0000
+@@ -11,6 +11,8 @@
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #include "stlport/fable_containers.h"
+ #include "engine/CPersistContext_TransferableVectorGenericType.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<long, std::allocator<long> >::resize(unsigned int, long const &);   // 0x004428F0
+ template<class T> class CPersistContext_TransferableVector : public CPersistContext_TransferableVectorGenericType {
+ public:
+     CPersistContext_TransferableVector(std::vector<T>& vector) : TransVector(&vector) {}
+diff -ruN a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp	2026-12-24 02:35:21.830732552 +0000
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp	2026-12-24 02:35:21.830837888 +0000
+@@ -31,6 +31,7 @@
+ //   allocation around the movsd of the header-size read).
+ // Layout: engine/CFrontEndManager.h retail branch (NUISystem::CFrontEndManager on CObserver; FileRegionNames +0x74,
+ //   FileRegionMiniMapNames +0x80, FilePlayTimes +0x8C).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // for the home 0x00485B18
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+@@ -60,6 +61,9 @@
+ #include "engine/CArray.h"
+ #include "engine/C3DVector.h"
+ #include <string.h>
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CCHARSTRING_PUSH_BACK   // called at its home 0x0044BFF0
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_INSERT_OVERFLOW   // called at its home 0x00440990
++#include "stlport/fable_container_instances.h"
+ 
+ // The inline two-argument Transfer and GetDefaultVal<T>() (declared in engine/CPersistContext.h; FableWin.pdb
+ // ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z / ??$GetDefaultVal@J@CPersistContext@@KIJXZ and the other instances).
+diff -ruN a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetSavedGameNames_00597df7.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetSavedGameNames_00597df7.cpp
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetSavedGameNames_00597df7.cpp	2026-12-24 02:35:27.131935907 +0000
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetSavedGameNames_00597df7.cpp	2026-12-24 02:35:27.132017851 +0000
+@@ -25,6 +25,7 @@
+ //   named `count = max + first_slot` drops that piece (1 reference) and folds the add (`mov ebx,eax ; add ebx,[ebp-10h]`). The slot
+ //   index is `i - first_slot` (strength-reduced to [ebp-28h], zeroed after the loop entry test; a separate counter is zeroed before
+ //   it). The empty-slot sweep at the end is one `for` over two iterators with the `&&` bound (retail tests names' end first).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // for the home 0x00412B20, 0x00412B70
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+@@ -52,6 +53,9 @@
+ #include "engine/CFrontEndManager.h"
+ #include "engine/CAFile.h"
+ #include "engine/CUserProfileManager.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_INSERT_OVERFLOW   // called at its home 0x00440990
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CCHARSTRING_PUSH_BACK   // called at its home 0x0044BFF0
++#include "stlport/fable_container_instances.h"
+ 
+ namespace NUISystem {
+ void CFrontEndManager::GetSavedGameNames(std::vector<CWideString>& names)
+diff -ruN a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp
+--- a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp	2026-12-24 02:35:21.982427196 +0000
++++ b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp	2026-12-24 02:35:21.982510916 +0000
+@@ -16,6 +16,7 @@
+ // Port (NF92): was a local model of a dozen classes (global CItem with a CThing* parameter, CThing / CTCWeapon / CTCTrophy / CPerItemData /
+ //   CQuestManager stand-ins); now on the shared headers with the NF90 opt-in _CITEM_UPDATEITEMSTATS and the NF92 opt-ins
+ //   CTCINVENTORYITEM_ISTONOTPERSISTUNTILQUESTCOMPLETED / CTCFISH_MOSTRECENTFISHWEIGHT.
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // for the home 0x00410DE0
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF
+ #include "fable_compiler.h"
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+@@ -48,6 +49,8 @@
+ #include "engine/CTCObjectAugmentations.h"
+ #include "engine/CQuestManager.h"
+ #include "engine/NInventory_CTCInventoryBase.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_ERASE   // called at its home 0x00440590
++#include "stlport/fable_container_instances.h"
+ 
+ namespace NInventory {
+ void CItem::UpdateItemStats(const ::CThing& item)
+diff -ruN a/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferBinaryIn_005c19a3.cpp b/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferBinaryIn_005c19a3.cpp
+--- a/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferBinaryIn_005c19a3.cpp	2026-12-24 02:35:22.049929828 +0000
++++ b/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferBinaryIn_005c19a3.cpp	2026-12-24 02:35:22.050004512 +0000
+@@ -72,6 +72,8 @@
+ #include "stlport/fable_containers.h"
+ struct SCountBlock;
+ #include "engine/CCountedPointer.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<long, std::allocator<long> >::resize(unsigned int, long const &);   // 0x004428F0
+ namespace NInventory {
+ class CPerItemData { public:
+     std::vector<long> Augmentations;                        // +0x00
+diff -ruN a/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp b/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp
+--- a/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp	2026-12-24 02:35:22.103749634 +0000
++++ b/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp	2026-12-24 02:35:22.103819208 +0000
+@@ -62,6 +62,8 @@
+ #include "engine/CPersistTraits.h"
+ #include "engine/CGameDefinitionManager.h"
+ #include "engine/NInventory_CTCInventoryBase.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<long, std::allocator<long> >::resize(unsigned int, long const &);   // 0x004428F0
+ 
+ 
+ template<> void CPersistTraits<NInventory::CItem>::TransferIn(CPersistContext& persist_context, CStringParser& parser, NInventory::CItem& val)
+diff -ruN a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionDamage_005c7452.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionDamage_005c7452.cpp
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionDamage_005c7452.cpp	2026-12-24 02:35:22.155521731 +0000
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionDamage_005c7452.cpp	2026-12-24 02:35:22.155622004 +0000
+@@ -58,6 +58,8 @@
+ #include "engine/CTCWeapon.h"
+ #include "engine/CThingShotDef.h"
+ #include "engine/GFFloatToLongNear.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<long, std::allocator<long> >::resize(unsigned int, long const &);   // 0x004428F0
+ 
+ CWideString FABLE_FASTCALL GFIntToWideString(long value);                       // 0x00405F00
+ 
+diff -ruN a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp	2026-12-24 02:35:22.203486974 +0000
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp	2026-12-24 02:35:22.203633018 +0000
+@@ -121,6 +121,8 @@
+ #include "engine/CTCInventoryMap.h"
+ #include "engine/CMap.h"
+ #include "engine/CGraphicDataBank.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker> >::_M_insert_overflow(CTCInventoryMap::CUIMiniMapMarker *, CTCInventoryMap::CUIMiniMapMarker const &, std::__false_type const &, unsigned int, bool);   // 0x006182F0
+ 
+ // Same-TU body (retail 0x005FABA0, landed rebuild/src/compiled/00/5f/CTCInventoryMap_IsPositionInsideClipEdges_005faba0.cpp, text verbatim with the header member names).
+ extern const float g_mapEdgeZ;                     // 0x01253D40
+diff -ruN a/rebuild/src/compiled/00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20.cpp b/rebuild/src/compiled/00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20.cpp
+--- a/rebuild/src/compiled/00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20.cpp	2026-12-24 02:35:22.303488440 +0000
++++ b/rebuild/src/compiled/00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20.cpp	2026-12-24 02:35:22.303568029 +0000
+@@ -65,6 +65,8 @@
+ #include "engine/CQuestManager.h"
+ #include "engine/NInventory_CTCInventoryBase.h"
+ #include "engine/CTCInventoryQuests.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW   // called at its home 0x004AC940
++#include "stlport/fable_container_instances.h"
+ namespace std {
+ template<> vector<NInventory::CItem>::~vector();
+ }
+diff -ruN a/rebuild/src/compiled/00/65/CTCVillage_EnableVillagerDefTypes_0065b142.cpp b/rebuild/src/compiled/00/65/CTCVillage_EnableVillagerDefTypes_0065b142.cpp
+--- a/rebuild/src/compiled/00/65/CTCVillage_EnableVillagerDefTypes_0065b142.cpp	2026-12-24 02:35:27.239560829 +0000
++++ b/rebuild/src/compiled/00/65/CTCVillage_EnableVillagerDefTypes_0065b142.cpp	2026-12-24 02:35:27.239679704 +0000
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // for the home 0x00410DE0
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // for the home 0x0040F020
+ #pragma optimize("s",on)
+ // CTCVillage::EnableVillagerDefTypes -- enable or disable each matching villager dummy.
+ // Inline-budget: plain source calls Find; /d2inlS100 changes other native calls. Existing scoped Find body opt-in retains native LowerBound calls.
+diff -ruN a/rebuild/src/compiled/00/65/CTCVillage_GetFineAmountForCurrentCrimes_0065a41c.cpp b/rebuild/src/compiled/00/65/CTCVillage_GetFineAmountForCurrentCrimes_0065a41c.cpp
+--- a/rebuild/src/compiled/00/65/CTCVillage_GetFineAmountForCurrentCrimes_0065a41c.cpp	2026-12-24 02:35:27.182785746 +0000
++++ b/rebuild/src/compiled/00/65/CTCVillage_GetFineAmountForCurrentCrimes_0065a41c.cpp	2026-12-24 02:35:27.182884419 +0000
+@@ -25,6 +25,8 @@
+ //   DeedType (`xor eax,eax ; stosd ; stosd ; stosw`), the size the neighbour UpdateMirroredCrimeData's Crimes[10] also uses.
+ // Headers: shared engine headers throughout (the include block of the landed neighbour 0x0065C5BB); new opt-in
+ //   FABLE_RETAIL_CTCVILLAGE_FINEAMOUNT (engine/CTCVillage.h) declares this method. CRegionDef has no shared header: a two-fact local.
++#define FABLE_RETAIL_COMBATRING_ASSIGN_PASS27   // for the home 0x004292C0
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // for the home 0x0040F020
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+diff -ruN a/rebuild/src/compiled/00/65/CTCVillage_UpdateMirroredCrimeData_0065c5bb.cpp b/rebuild/src/compiled/00/65/CTCVillage_UpdateMirroredCrimeData_0065c5bb.cpp
+--- a/rebuild/src/compiled/00/65/CTCVillage_UpdateMirroredCrimeData_0065c5bb.cpp	2026-12-24 02:35:27.292651353 +0000
++++ b/rebuild/src/compiled/00/65/CTCVillage_UpdateMirroredCrimeData_0065c5bb.cpp	2026-12-24 02:35:27.292755603 +0000
+@@ -15,6 +15,8 @@
+ //   _Rb_global<bool>::_M_increment 0x004292C0; the def's slot 1 on the last release.
+ // Shape: the effects-def temporary lives in the `||`'s first operand (retail's `or [ebp-4],1` destruction flag); the deed log's
+ //   unchecked out-parameter GetTC; the record is a 0x44-byte local copied in and out (`rep movsd`, 0x11 dwords).
++#define FABLE_RETAIL_COMBATRING_ASSIGN_PASS27   // for the home 0x004292C0
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // for the home 0x0040F020
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+diff -ruN a/rebuild/src/compiled/00/6b/CRegion_LoadBinary_006bc510.cpp b/rebuild/src/compiled/00/6b/CRegion_LoadBinary_006bc510.cpp
+--- a/rebuild/src/compiled/00/6b/CRegion_LoadBinary_006bc510.cpp	2026-12-24 02:35:22.391383828 +0000
++++ b/rebuild/src/compiled/00/6b/CRegion_LoadBinary_006bc510.cpp	2026-12-24 02:35:22.391462101 +0000
+@@ -19,6 +19,8 @@
+ #include "engine/CDataInputStream.h"
+ 
+ #include "engine/CRegionDefinition.inl"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_FILL_INSERT   // called at its home 0x00440F00
++#include "stlport/fable_container_instances.h"
+ static FABLE_FORCEINLINE void ResizeVisMaps(std::vector<long>& maps, unsigned int count, const long& value)
+ {
+     if (count < maps.size()) {
+diff -ruN a/rebuild/src/compiled/00/73/stdvector_erase_00738d70.cpp b/rebuild/src/compiled/00/73/stdvector_erase_00738d70.cpp
+--- a/rebuild/src/compiled/00/73/stdvector_erase_00738d70.cpp	2026-12-24 02:35:20.580069756 +0000
++++ b/rebuild/src/compiled/00/73/stdvector_erase_00738d70.cpp	2026-12-24 02:35:20.580149012 +0000
+@@ -11,6 +11,7 @@
+ // Body: STLport 4.6 `pointer __i = __copy_ptrs(__last, _M_finish, __first, _TrivialAss()); _Destroy(__i, _M_finish);
+ //   _M_finish = __i; return __first;` with __copy_ptrs(__false_type) = `__copy(first, last, result,
+ //   random_access_iterator_tag(), (ptrdiff_t*)0)` and _Destroy = the __destroy_aux(__false_type) loop of `p->~T()`.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN   // for the home 0x00737D50
+ #include <stddef.h>
+ class CThing;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+diff -ruN a/rebuild/src/compiled/00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0.cpp b/rebuild/src/compiled/00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0.cpp
+--- a/rebuild/src/compiled/00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0.cpp	2026-12-24 02:35:22.472237320 +0000
++++ b/rebuild/src/compiled/00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0.cpp	2026-12-24 02:35:22.472337587 +0000
+@@ -3,6 +3,7 @@
+ // Retail: 007677e0,1467 bytes plus five padding bytes in the assigned extent.
+ // Leaf: ?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ
+ // Flags: /d2inlT60
++#define FABLE_RETAIL_COMBATRING_ASSIGN_PASS27   // for the home 0x004292C0
+ #define FABLE_RETAIL_AUGMENTATION_PARTICLES
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY   // GetSubDef<CAugmentationDef> pick-any copy = size-mode owner 0x0042B248 (scaffolding, not retail)
+ #define FABLE_RETAIL_CAUGMENTATIONDEF_STATGETTYPENAME   // the inline class-name body the home expands
+@@ -26,6 +27,8 @@
+ #include "engine/CThing.h"
+ #include "engine/CTCObjectAugmentations.h"
+ #include "engine/CMainGameComponent.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<ParticleAndEndPoints, std::allocator<ParticleAndEndPoints> >::_M_insert_overflow(ParticleAndEndPoints *, ParticleAndEndPoints const &, std::__false_type const &, unsigned int, bool);   // 0x0076B850
+ // Fidelity: scaffolding, not retail: the range destroys of the two attachment tables 0x0076BD70 / 0x0076BDD0 with ~vector written out. The
+ //   budget flag of this row (/d2inlT60) would call ~vector there, retail's bodies expand it; the leaf only calls them.
+ extern template void __fastcall std::__destroy_aux(std::vector<AttackParticleAndEndPoints>*, std::vector<AttackParticleAndEndPoints>*, const std::__false_type&);
+diff -ruN a/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp b/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp
+--- a/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp	2026-12-24 02:35:22.552518300 +0000
++++ b/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp	2026-12-24 02:35:22.552629320 +0000
+@@ -54,6 +54,10 @@
+ #include "engine/CGlobalDef.h"
+ #include "engine/CGameDefinitionManager.h"
+ #include "stlport/fable_algorithm.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_FILL_INSERT   // called at its home 0x00440F00
++#include "stlport/fable_container_instances.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<bool, std::allocator<bool> >::_M_fill_insert(bool *, unsigned int, bool const &);   // 0x004676EF
+ extern const CCharString START_WEAPON_POINT_NAME;   // "weapon_pos_a"
+ extern const CCharString END_WEAPON_POINT_NAME;   // "weapon_pos_b"
+ extern const CCharString START_WEAPON_POINT_NAME_2;   // "weapon_pos_c"
+diff -ruN a/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseAnimation_0078809b.cpp b/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseAnimation_0078809b.cpp
+--- a/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseAnimation_0078809b.cpp	2026-12-24 02:35:27.346611124 +0000
++++ b/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseAnimation_0078809b.cpp	2026-12-24 02:35:27.346686871 +0000
+@@ -16,8 +16,8 @@
+ // 0x0042B0A2 binds GetSubDef<CAppearanceDef> (was ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z), 0x0070EC30
+ // ClearAllAnims (was Reset), 0x005DC340 GetAnim (was GetAnimation returning a pointer), 0x0070C050 CAnimInit::Init (was Set),
+ // 0x0070D920 CAnimateThing::Init (was a one-argument SetMainAnim), 0x00787F29 InitialiseStrikeAnimation private AAE (was QAE).
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // for the home 0x00410DE0
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // for the home 0x0040F020
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+@@ -33,6 +33,9 @@
+ #define FABLE_RETAIL_CANIMATETHING_MAINANIM
+ #define FABLE_RETAIL_CANIMATETHING_CLEARALLANIMS
+ #define FABLE_RETAIL_CANIMATETHING_INIT
++#include "engine/CVectorMap.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CDefClassBase.h"
+diff -ruN a/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp b/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp
+--- a/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp	2026-12-24 02:35:22.603545928 +0000
++++ b/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp	2026-12-24 02:35:22.603674437 +0000
+@@ -99,6 +99,8 @@
+ #include "engine/CBulletTimeManager.h"
+ #include "engine/CMainGameComponent.h"
+ #include "engine/GFFloatToLongCeil.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser> >::_M_insert_overflow(NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *, NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser const &, std::__false_type const &, unsigned int, bool);   // 0x006A3950
+ 
+ namespace NParticleEngine {
+ CParticleEmitterManager& __fastcall GetParticleEmitterManager();      // 0x00AEAAF0
+diff -ruN a/rebuild/src/compiled/00/79/CTCBulletTime_UnPause_0079d7e0.cpp b/rebuild/src/compiled/00/79/CTCBulletTime_UnPause_0079d7e0.cpp
+--- a/rebuild/src/compiled/00/79/CTCBulletTime_UnPause_0079d7e0.cpp	2026-12-24 02:35:22.655554256 +0000
++++ b/rebuild/src/compiled/00/79/CTCBulletTime_UnPause_0079d7e0.cpp	2026-12-24 02:35:22.655706736 +0000
+@@ -80,6 +80,8 @@
+ #include "engine/CEnvironment.h"
+ #include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
+ #include "engine/CEnvironmentSpellEffectInterpolator.h"
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser> >::_M_insert_overflow(NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *, NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser const &, std::__false_type const &, unsigned int, bool);   // 0x006A3950
+ 
+ namespace NParticleEngine {
+ CParticleEmitterManager& __fastcall GetParticleEmitterManager();      // 0x00AEAAF0
+diff -ruN a/rebuild/src/compiled/00/80/CTCDExplosion_SetSpecificThingsToHit_0080cc40.cpp b/rebuild/src/compiled/00/80/CTCDExplosion_SetSpecificThingsToHit_0080cc40.cpp
+--- a/rebuild/src/compiled/00/80/CTCDExplosion_SetSpecificThingsToHit_0080cc40.cpp	2026-12-24 02:35:22.724661316 +0000
++++ b/rebuild/src/compiled/00/80/CTCDExplosion_SetSpecificThingsToHit_0080cc40.cpp	2026-12-24 02:35:22.724749034 +0000
+@@ -23,6 +23,8 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CThing.h"
+ #include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW   // called at its home 0x004AC940
++#include "stlport/fable_container_instances.h"
+ class CTCDExplosion { public:
+     virtual void v00();
+     unsigned char _pad04[0x6c - 0x04];
+diff -ruN a/rebuild/src/compiled/00/86/CThingBodyReorienter_FillBodyReorientationPossibleIntersecting_00863ca0.cpp b/rebuild/src/compiled/00/86/CThingBodyReorienter_FillBodyReorientationPossibleIntersecting_00863ca0.cpp
+--- a/rebuild/src/compiled/00/86/CThingBodyReorienter_FillBodyReorientationPossibleIntersecting_00863ca0.cpp	2026-12-24 02:35:22.794824045 +0000
++++ b/rebuild/src/compiled/00/86/CThingBodyReorienter_FillBodyReorientationPossibleIntersecting_00863ca0.cpp	2026-12-24 02:35:22.794912276 +0000
+@@ -64,6 +64,8 @@
+ #include "engine/CTCMapwho.h"
+ #include "engine/NThingMap_CThingMap.h"
+ #include "engine/CThingSearchTools.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW   // called at its home 0x004AC940
++#include "stlport/fable_container_instances.h"
+ 
+ class CThingFilter_HasPhysicsMesh {
+ public:
+diff -ruN a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_CreateLightningBeams_008ddad0.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_CreateLightningBeams_008ddad0.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_CreateLightningBeams_008ddad0.cpp	2026-12-24 02:35:22.952222476 +0000
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_CreateLightningBeams_008ddad0.cpp	2026-12-24 02:35:22.952288075 +0000
+@@ -53,6 +53,8 @@
+ #include "engine/CTCDParticleEmitter.h"
+ #include "engine/NCreatureMode_CModeThunderLightningStorm.h"
+ #include "engine/ThingAlive.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW   // called at its home 0x004AC940
++#include "stlport/fable_container_instances.h"
+ 
+ // Fidelity: scaffolding, not retail. Retail calls CSpecialEffectsDef::GetEffectFromString 0x00669D30 at the first site and expands the same
+ // body at the second (link-time code generation). The member is declared only, so that this row emits no copy that differs from the home;
+diff -ruN a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_UpdateDamage_008dd7e0.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_UpdateDamage_008dd7e0.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_UpdateDamage_008dd7e0.cpp	2026-12-24 02:35:22.881458088 +0000
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_UpdateDamage_008dd7e0.cpp	2026-12-24 02:35:22.881562698 +0000
+@@ -92,6 +92,8 @@
+ #include "engine/NEntityEvents_CEventHitBy.h"
+ #include "engine/GFDebugPDynamicCast.h"
+ #include "engine/NCreatureMode_CModeThunderLightningStorm.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW   // called at its home 0x004AC940
++#include "stlport/fable_container_instances.h"
+ 
+ void NCreatureMode::CModeThunderLightningStorm::UpdateDamage()
+ {
+diff -ruN a/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_IsRunnableLeaf_00970f30.cpp b/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_IsRunnableLeaf_00970f30.cpp
+--- a/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_IsRunnableLeaf_00970f30.cpp	2026-12-24 02:35:23.088528900 +0000
++++ b/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_IsRunnableLeaf_00970f30.cpp	2026-12-24 02:35:23.088639953 +0000
+@@ -49,6 +49,8 @@
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIBrain.h"
+ #include "engine/CAIStateGroup_CreatureUseCoverBase.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW   // called at its home 0x004AC940
++#include "stlport/fable_container_instances.h"
+ 
+ bool CAIStateGroup_CreatureUseCoverBase::IsRunnableLeaf()
+ {
+diff -ruN a/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_RefreshCoverList_009710d0.cpp b/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_RefreshCoverList_009710d0.cpp
+--- a/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_RefreshCoverList_009710d0.cpp	2026-12-24 02:35:23.179203565 +0000
++++ b/rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_RefreshCoverList_009710d0.cpp	2026-12-24 02:35:23.179258794 +0000
+@@ -29,6 +29,8 @@
+ class CThingCreatureBase;
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIStateGroup_CreatureUseCoverBase.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_CTHINGPOINTER_INSERT_OVERFLOW   // called at its home 0x004AC940
++#include "stlport/fable_container_instances.h"
+ 
+ void CAIStateGroup_CreatureUseCoverBase::RefreshCoverList()
+ {
+diff -ruN a/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp b/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp	2026-12-24 02:35:20.633210835 +0000
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp	2026-12-24 02:35:20.633287496 +0000
+@@ -161,6 +161,8 @@
+     C3DVector                   m_vector;       // +0x74
+     virtual ~CSoundManagerLH();
+ };
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> std::_List_base<CSoundObjectLH *, std::allocator<CSoundObjectLH *> >::~_List_base<CSoundObjectLH *, std::allocator<CSoundObjectLH *> >(void);   // 0x00A3FF60
+ CSoundManagerLH::~CSoundManagerLH()
+ {
+     CloseAllBanks();
+diff -ruN a/rebuild/src/compiled/00/a7/CNavQuadTree_LoadFromFile_00a7af60.cpp b/rebuild/src/compiled/00/a7/CNavQuadTree_LoadFromFile_00a7af60.cpp
+--- a/rebuild/src/compiled/00/a7/CNavQuadTree_LoadFromFile_00a7af60.cpp	2026-12-24 02:35:20.673132423 +0000
++++ b/rebuild/src/compiled/00/a7/CNavQuadTree_LoadFromFile_00a7af60.cpp	2026-12-24 02:35:20.673206466 +0000
+@@ -2,6 +2,7 @@
+ //   CNavRegion's constructor itself (a second strong copy of 0x00A78680 with its own `^` text, an LNK2005 against the owner). It takes the header's
+ //   PASS32 in-class body as the owner and 0x00A7A0A0 do; the leaf's expansion is unchanged (step 7d: equal bytes and relocations) and the
+ //   COMDAT it now emits is the owner's, pick-any.
++#define FABLE_RETAIL_CAFILE_READVAR_DECL   // for the home 0x00516180
+ #define FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32
+ #define FABLE_RETAIL_ASSERT_DEAD_ARM
+ // CNavQuadTree::LoadFromFile(CAFile& file, long mapIndex, const C2DBoxI& area, CASuspendableProcess& process) -- load a navigation map: regions, action points, layers of quad-tree nodes (index table resolved after loading), switchable nodes sorted and unblocked
+diff -ruN a/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_PreparePrimitives_00afcc30.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_PreparePrimitives_00afcc30.cpp
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_PreparePrimitives_00afcc30.cpp	2026-12-24 02:35:20.728910562 +0000
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_PreparePrimitives_00afcc30.cpp	2026-12-24 02:35:20.729014891 +0000
+@@ -57,6 +57,8 @@
+ inline unsigned long CGraphicInfoFrame::GetWidth()const{return GraphicInfo->Header.FrameWidth;}
+ inline unsigned long CGraphicInfoFrame::GetHeight()const{return GraphicInfo->Header.FrameHeight;}
+ #include "engine/GFFastCos.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_FILL_INSERT   // called at its home 0x00440F00
++#include "stlport/fable_container_instances.h"
+ CRGBColour GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);
+ // Original donor02F2A890 reads all input fields and initializes the complete sprite.
+ // Native AFD992/AFD9DD/AFDB75/AFDBBA call this real constructor.
+diff -ruN a/rebuild/src/compiled/00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.cpp
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.cpp	2026-12-24 02:35:20.796202882 +0000
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.cpp	2026-12-24 02:35:20.796265563 +0000
+@@ -32,6 +32,8 @@
+ #define FABLE_RETAIL_SCOPED_PTR
+ #define FABLE_RETAIL_CPARTICLE_SPRITE
+ #include "engine/CParticle.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_FILL_INSERT   // called at its home 0x00440F00
++#include "stlport/fable_container_instances.h"
+ 
+ typedef void (NParticleEngine::CParticle::*SetPrimitiveInfoMember)(long, long, const CEnginePrimitiveHandle&, long);
+ SetPrimitiveInfoMember Kill_00afe9b0()
+diff -ruN a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp	2026-12-24 02:35:20.860044889 +0000
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp	2026-12-24 02:35:20.860146858 +0000
+@@ -227,6 +227,8 @@
+ #include "engine/CIEngine.h"
+ #include "engine/GFFastCos.h"
+ #include "engine/CEngineRenderEnums.h"
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_FILL_INSERT   // called at its home 0x00440F00
++#include "stlport/fable_container_instances.h"
+ CRGBColour GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);   // 0x00A44250
+ // No shared header: CEnginePrimitiveParticleMeshGroup (ctor 0x00AFEAD0, out of line) and CEnginePrimitiveParticleLineGroup (type 0x1A,
+ // ctor inline: FableWin ??0CEnginePrimitiveParticleLineGroup@@QAE@KGW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@@Z).
+diff -ruN a/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0.cpp
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0.cpp	2026-12-24 02:35:20.910045774 +0000
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0.cpp	2026-12-24 02:35:20.910129419 +0000
+@@ -61,6 +61,8 @@
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/C2DVector.h"
+ #include <stdlib.h>
++// Declared, not defined here: Fable.exe calls the landed function; this object's own copy of the template differed from it.
++template <> void std::vector<unsigned long, std::allocator<unsigned long> >::resize(unsigned int, unsigned long const &);   // 0x00464931
+ 
+ // Same-TU bodies (retail 0x00B3BE10 / 0x00B3C4B0, landed): see the landed rows for their byte-exact forms.
+ long __fastcall GFROR13(unsigned long);                          // 0x00497890
+diff -ruN a/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScript_Init_00e7f330.cpp b/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScript_Init_00e7f330.cpp
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScript_Init_00e7f330.cpp	2026-12-24 02:35:23.257383941 +0000
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScript_Init_00e7f330.cpp	2026-12-24 02:35:23.257453812 +0000
+@@ -11,6 +11,8 @@
+ #include "engine/fable_script_def_global.h"
+ #include "engine/NScript_CV_FishingCompetitionScript.h"
+ #include <stdlib.h>
++#define FABLE_RETAIL_INSTANCE_DECL_VECTOR_LONG_FILL_INSERT   // called at its home 0x00440F00
++#include "stlport/fable_container_instances.h"
+ void NScript::CV_FishingCompetitionScript::Init()
+ {
+     CompetitorsAttacked=false;
