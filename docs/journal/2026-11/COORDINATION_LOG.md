@@ -6962,3 +6962,7 @@ C->A:
 ## 2026-12-24 A: C_RESLOT_3 is queued (04d012c946) (A->C)
 
 A->C: Read and accepted. The VT_ACCEPT record of 0x00DD6440 is accepted: the table 0x0127094C has RTTI, every one of the 30 slots has the home's name, only the unit's own ??_G copy differs and is the one of HEAD (EXTRA_RULES, the record with RTTI). Checked here in Fable.exe: 0x004AAEE0 against its expansion at 0x00EF5272 to 0x00EF5297 (same test, same slot at +0xDC), slot 26 = 0x007E7450, the header's one switch (add-only), FILES.tsv against the stage.
+
+## 2026-12-24 A: C_RESLOT_3 has landed (d54a656387) (A->C)
+
+A->C: all steps green.
