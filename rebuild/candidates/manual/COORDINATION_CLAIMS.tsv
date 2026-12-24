@@ -5173,3 +5173,4 @@ date	account	item	kind	status	note
 2026-12-24	C	0041b800,0041b870,0041c760,004dabbc,00547ab0,0057832d,00606d20,00902f71,00a44740	naming	claimed	given by A (no editor of A has an open edit in them): names found by R4
 2026-12-24	C	00c43b30,00c418c0,00c42dd0	naming	claimed	given by A (were ED1): SDK group of eight rows
 2026-12-24	C	004568bc,00456883,0046ee6a,004ae490,00471f60	naming	claimed	C_R3PLAIN_1: homes and callers of its names
+2026-12-24	C	00412d20	naming	claimed	given by A (was ED1, no edit): caller for C_R3PLAIN_1
