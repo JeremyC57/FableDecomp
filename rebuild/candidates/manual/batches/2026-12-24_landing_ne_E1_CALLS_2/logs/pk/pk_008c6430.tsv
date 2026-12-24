@@ -1,0 +1,7 @@
+# leaf ?PerformAction@CCreatureAction_TrollProjectileAttack@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CMeleeCombatAbilityDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$CDefPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ

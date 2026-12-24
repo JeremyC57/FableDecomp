@@ -1,3 +1,4 @@
+// Leaf: ?PerformAction@CCreatureAction_TrollProjectileAttack@@UAEXXZ
 // CCreatureAction_TrollProjectileAttack::PerformAction() -- whack the ground, then create a SHOT_TROLL_CRACK_IN_GROUND shot from the troll at its target with the troll's shot accuracy
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C6430, length 187 bytes (+ int3 padding), plain `ret` (virtual).
 // Callees: CCreatureAction_TrollWhackGroundBase::WhackGround @ 0x008C61C0, CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
@@ -63,8 +64,7 @@ class CThingCreatureBase : public CThing { public:
     long GetShotAccuracyPercentage() const;            // 0x00663B10 ?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ (Ego_r.pdb + FableWin.pdb, const; name-fix 2026-11-12)
 };
 
-CThing* __fastcall CreateShot(long defIndex, CThing* shooter, CThing* origin, CThing* target, float accuracy, float a, float b,
-                              CDefPointer<CMeleeCombatAbilityDef>* ability, C3DVector* position, CRightHandedSet* frame);   // 0x007C0AD0
+namespace NThingShot { CThing* __fastcall CreateShot(long, CThing*, CThing*, CThing const*, float, float, float, CDefPointer<CMeleeCombatAbilityDef const> const&, C3DVector const*, CRightHandedSet const*); }   // 0x007C0AD0
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -117,6 +117,6 @@ void CCreatureAction_TrollProjectileAttack::PerformAction()
     {
         CDefPointer<CMeleeCombatAbilityDef> ability;
         CThing* troll = PCreature.GetPItem();
-        CreateShot(shotIndex, troll, 0, PTarget.GetPItem(), (float)accuracy, 1.0f, 1.0f, &ability, 0, 0);
+        NThingShot::CreateShot(shotIndex, troll, 0, (CThing const*)(PTarget.GetPItem()), (float)accuracy, 1.0f, 1.0f, *(CDefPointer<CMeleeCombatAbilityDef const> const*)(&ability), (C3DVector const*)0, (CRightHandedSet const*)0);
     }
 }

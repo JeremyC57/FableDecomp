@@ -1,3 +1,4 @@
+// Leaf: ?SheatheAllWeapons@CThingCreatureBase@@QAEXXZ
 // CThingCreatureBase::SheatheAllWeapons() -- for an AI creature carrying a weapon: collect the carrying component's weapon things and kill each live one that is no longer held
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006647F0, length 215 bytes, `ret`.
@@ -29,8 +30,7 @@ struct CThingVector {                           // STLport vector<CThing*> (12 b
     CThing** end() { return _M_finish; }
 };
 
-class CTCCarrying { public:
-    void GetWeapons_006a22d0(CThingVector* things, bool flag);   // 0x006A22D0
+class CTCCarrying { public: void RemoveAllThingsInPrimarySlot(std::vector<CThing*,std::allocator<CThing*> >&, bool); public:
     bool IsCarryingThing(const CThing& thing) const;   // 0x006A1060 (Ego_r/FableWin ?IsCarryingThing@CTCCarrying@@QBE_NABVCThing@@@Z)
     static bool __fastcall IsThingCarryingWeapon(const CThing& thing);   // 0x006A1540 (Ego_r/FableWin ?IsThingCarryingWeapon@CTCCarrying@@SI_NABVCThing@@@Z)
 };
@@ -87,7 +87,7 @@ void CThingCreatureBase::SheatheAllWeapons()
         return;
     CTCCarrying* carrying = GetTC<CTCCarrying>(0x46);
     CThingVector weapons;
-    carrying->GetWeapons_006a22d0(&weapons, false);
+    ((CTCCarrying*)carrying)->RemoveAllThingsInPrimarySlot(*(std::vector<CThing*,std::allocator<CThing*> >*)(&weapons), false);
     for (CThing** it = weapons.begin(); it != weapons.end(); ++it) {
         CThing* weapon = *it;
         if (IS_THING_ALIVE(weapon) && !carrying->IsCarryingThing(*weapon))

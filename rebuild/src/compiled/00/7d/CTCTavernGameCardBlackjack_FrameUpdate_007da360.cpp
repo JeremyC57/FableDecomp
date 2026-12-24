@@ -23,7 +23,7 @@ struct CTCTavernGameCardBase {
     virtual void UpdateGameState();                     // slot 56 (+0xe0)
     unsigned char     _pad_0x04[0xc0 - 0x04];
     ETavernGameStates TavernGameState;                  // +0xc0
-    void FrameUpdate();                                 // 0x008F1D40
+    virtual void FrameUpdate();                                 // 0x008F1D40
 };
 
 struct CTCTavernGameCardBlackjack : CTCTavernGameCardBase {

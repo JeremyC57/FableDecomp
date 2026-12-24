@@ -1,3 +1,4 @@
+// Leaf: ?AddPossibleWoundGivenStrikePoint@CTCWound@@QAE_NABVC3DVector@@@Z
 // CTCWound::AddPossibleWoundGivenStrikePoint(const C3DVector&) -- a 5% roll adds a wound at the body location the strike height picks
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00757F90, 111 bytes. __fastcall, `ret 4`, returns bool.
@@ -29,9 +30,9 @@ protected:
     CWorld& GetWorld() const;   // 0x00686A70
 };
 
-class CTCWound : public CTCBase { public:
+enum EBodyLocation { EBodyLocation_Force32 = 0x7fffffff };
+class CTCWound : public CTCBase { public: void AddWound(EBodyLocation); public:
     void* ParentThing;                           // +0x04
-    void AddWound(long location);                // 0x00757B30
     bool AddPossibleWoundGivenStrikePoint(const C3DVector& point);
 };
 bool CTCWound::AddPossibleWoundGivenStrikePoint(const C3DVector& point)
@@ -42,7 +43,7 @@ bool CTCWound::AddPossibleWoundGivenStrikePoint(const C3DVector& point)
     else
         location = 6;
     if (GetRandomBelow((&GetWorld()), 100) >= 95) {
-        AddWound(location);
+        this->AddWound((EBodyLocation)location);
         return true;
     }
     return false;

@@ -29,7 +29,6 @@ protected:
 class CCreatureAction_DragonHoverInto : public CCombatActionBase {
 public:
     CCreatureAction_DragonHoverInto(CThingCreatureBase& owner);
-    virtual ~CCreatureAction_DragonHoverInto();
 };
 CCreatureAction_DragonHoverInto::CCreatureAction_DragonHoverInto(CThingCreatureBase& owner)
     : CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING"))

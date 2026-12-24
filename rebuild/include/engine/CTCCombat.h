@@ -259,6 +259,26 @@ public:
 public:
     void SetStartingToBlock(bool);   // 0x00733230 Ego_r.pdb / FableWin.pdb
 #endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL
+public:
+    void SetNextComboChainPos(CCombatActionBase const&);
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_HASAPPROPRIATEFOLLOWINGCOMBO_DECL
+public:
+    bool HasAppropriateFollowingCombo(CAnimationEntry const*);
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL
+public:
+    bool IsBlocking() const;
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_ADDTHINGTOALWAYSBLOCK_DECL
+public:
+    void AddThingToAlwaysBlock(CThing const*);
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_REMOVETHINGTOALWAYSBLOCK_DECL
+public:
+    void RemoveThingToAlwaysBlock(CThing const*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(116, sizeof(CTCCombat)==0x98);
 #ifdef FABLE_RETAIL_CTCCOMBAT_RESETBLOCKPERCENTAGECHANCE_BODY
@@ -352,6 +372,26 @@ public:
     static void __fastcall StatRegisterClass();   // 0x007330F0 Ego_r.pdb / FableWin.pdb
 public:
     void SetStartingToBlock(bool);   // 0x00733230 Ego_r.pdb / FableWin.pdb
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL
+public:
+    void SetNextComboChainPos(CCombatActionBase const&);
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_HASAPPROPRIATEFOLLOWINGCOMBO_DECL
+public:
+    bool HasAppropriateFollowingCombo(CAnimationEntry const*);
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL
+public:
+    bool IsBlocking() const;
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_ADDTHINGTOALWAYSBLOCK_DECL
+public:
+    void AddThingToAlwaysBlock(CThing const*);
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_REMOVETHINGTOALWAYSBLOCK_DECL
+public:
+    void RemoveThingToAlwaysBlock(CThing const*);
 #endif
 };
 #pragma pack(pop)

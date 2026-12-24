@@ -1,5 +1,5 @@
 // std::__unguarded_partition(pair<unsigned long, CCountedPointer<CFaction> >* first, pair<..>* last, pair<..> pivot, CKeyPairCompareLess comp) -- STLport quicksort partition of the faction vector map by key; returns the split point
-// Leaf: ??$__unguarded_partition@
+// Leaf: ??$__unguarded_partition@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BA100, 103 bytes, `ret 10h`.
 // Callers: one site, 0x006BB0E6 (__introsort_loop of the CFactionManager map sort).
@@ -37,8 +37,7 @@ class CKeyPairCompareLess { public:                            // empty, passed 
 };
 
 namespace std {
-template <class ForwardIter1, class ForwardIter2>
-void __fastcall iter_swap(ForwardIter1 a, ForwardIter2 b);     // 0x006B8E70
+template <class T1> void __fastcall swap(T1 &, T1 &);     // 0x006B8E70
 
 template <class RandomAccessIter, class T, class Compare>
 RandomAccessIter __fastcall __unguarded_partition(RandomAccessIter first, RandomAccessIter last, T pivot, Compare comp)
@@ -51,7 +50,7 @@ RandomAccessIter __fastcall __unguarded_partition(RandomAccessIter first, Random
             --last;
         if (!(first < last))
             return first;
-        iter_swap(first, last);
+        std::swap< std::pair<unsigned long,CCountedPointer<CFaction> > >(*(std::pair<unsigned long,CCountedPointer<CFaction> >*)first, *(std::pair<unsigned long,CCountedPointer<CFaction> >*)last);
         ++first;
     }
 }

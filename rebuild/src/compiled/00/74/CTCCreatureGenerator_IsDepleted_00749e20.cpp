@@ -1,11 +1,11 @@
 // Byte-exact reconstruction of CTCCreatureGenerator::IsDepleted @ 0x00749e20
-// Leaf: ?CTCCreatureGenerator_IsDepleted@@YI_NPAVCTCCreatureGenerator@@@Z
+// Leaf: ?IsDepleted@CTCCreatureGenerator@@QBE_NXZ
 
 struct ListNode {
     ListNode* next; // +0x00
 };
 
-class CTCCreatureGenerator { public:
+class CTCCreatureGenerator { public: bool IsDepleted() const; public:
     char pad00[0x18];
     ListNode* list;   // +0x18  (intrusive list head; empty when head->next == head)
     char pad1c[0x40 - 0x1c];
@@ -16,14 +16,14 @@ class CTCCreatureGenerator { public:
     int   f84;        // +0x84
 };
 
-bool __fastcall CTCCreatureGenerator_IsDepleted(CTCCreatureGenerator* self)
+bool CTCCreatureGenerator::IsDepleted() const
 {
-    ListNode* head = self->list;
+    ListNode* head = this->list;
     if (head->next == head)          // list empty
     {
-        if (self->f84 >= self->f40)  // count reached cap -> depleted
+        if (this->f84 >= this->f40)  // count reached cap -> depleted
             return true;
-        if (self->f54 == 0)          // no active generator -> depleted
+        if (this->f54 == 0)          // no active generator -> depleted
             return true;
     }
     return false;

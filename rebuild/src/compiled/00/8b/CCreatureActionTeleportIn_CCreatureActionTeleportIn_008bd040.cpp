@@ -25,7 +25,6 @@ public:
 class CCreatureAction_TeleportIn : public CCombatActionBase {
 public:
     CCreatureAction_TeleportIn(CThingCreatureBase& creature, bool value);
-    virtual ~CCreatureAction_TeleportIn();
     bool CreateEffects;                                          // +0x114
 };
 CCreatureAction_TeleportIn::CCreatureAction_TeleportIn(CThingCreatureBase& creature, bool value)

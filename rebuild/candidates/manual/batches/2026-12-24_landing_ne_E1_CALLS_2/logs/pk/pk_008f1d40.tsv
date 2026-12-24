@@ -1,0 +1,3 @@
+# leaf ?FrameUpdate@CTCTavernGameCardBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CCardVector@@QAEPAPAVCCard@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CCardVector@@QAEPAPAVCCard@@XZ

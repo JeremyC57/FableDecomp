@@ -36,7 +36,7 @@ class CTCTavernGame { public:
     unsigned char _pad_0x21[0x9f];
     long          TavernGameState;              // +0xc0 ETavernGameStates
     unsigned char _pad_0xc4[0x2c];
-    void FrameUpdate();                         // 0x005EB9E0
+    virtual void FrameUpdate();                         // 0x005EB9E0
 };
 
 struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294

@@ -30,6 +30,8 @@ public:
 #define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS                 // Open(float, float, CRGBColour) 0x00434840, declaration only
 #include "engine/CFadeInFadeOutBase.h"
 class CWorld;
+namespace std { template <class T1, class T2> class vector; }
+namespace std { template <class T1> class allocator; }
 namespace NHeroInformationScreens {
 class CBase;
 template <class T> class CVector {                       // STLport vector, 12 bytes
@@ -38,7 +40,7 @@ public:
     T* _M_finish;
     T* _M_end_of_storage;
 };
-class CManager {
+class CManager { private: void GetAllRegisteredInventoryScreens(std::vector<NHeroInformationScreens::CBase const*,std::allocator<NHeroInformationScreens::CBase const*> >&) const; private:
 public:
     CWorld*                       World;                 // +0x00
     CVector<const CBase*>         Screens;               // +0x04
@@ -52,7 +54,6 @@ public:
     CFadeInFadeOutBase            ScreenEffectFade;      // +0x38
     void Open();
 private:
-    void GetAllRegisteredInventoryScreens(CVector<const CBase*>& screens) const;   // 0x0066E9E9
     friend struct CManager_Test;                         // behaviour-test hook
 };
 void CManager::Open()
@@ -60,6 +61,6 @@ void CManager::Open()
     if (!OpenFlag)
         ScreenEffectFade.Open(1.0f, 0.0f, CRGBColour(0, 0, 0, 255));
     OpenFlag = true;
-    GetAllRegisteredInventoryScreens(InventoryScreens);
+    this->GetAllRegisteredInventoryScreens((std::vector<NHeroInformationScreens::CBase const*,std::allocator<NHeroInformationScreens::CBase const*> >&)InventoryScreens);
 }
 }

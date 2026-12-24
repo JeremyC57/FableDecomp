@@ -1,0 +1,5 @@
+009534d0.obj ??_7CCreatureAction_DragonHoverInto@@6B@ retail 01293bc4 slots 1 BAD notes 0
+  0 OK 00953980 ??_ECCreatureAction_DragonHoverInto@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD

@@ -106,6 +106,10 @@ public:
     virtual unsigned long GetProperties() const;  // slot 48, 0x0082D0B0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGBUILDING_SETISAVAILABLEFORRESIDENCY_DECL
+public:
+    void SetIsAvailableForResidency(bool);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(95, sizeof(CThingBuilding)==0xd8);
 #endif

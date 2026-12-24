@@ -3,7 +3,7 @@
 // NF479 (Codex pass 29 name fixes): the creature is a non-const reference (Ego_r / FableWin / Ego_d ?SetCreatureAsAttemptedToPerformedAction
 //   @CCombatManager@@QAEXAAVCThingCreatureBase@@_N@Z; was ABV). Body unchanged.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006EA540, 169 bytes (176 with padding), `ret 8`.
-// Callees: the creature test 0x00662410, the combatant map's find 0x006F0250, CCombatSequenceBase::OnActionPerformed
+// Callees: the creature test 0x00662410, the combatant map's find 0x006F0250, CCombatSequenceBase::IncrementActionIndex
 //   0x008B0600, CCombatManager 0x006EA2C0 (thiscall, the creature; resets the attacker's sequence), the sequence's virtual
 //   CanContinue (slot 14, +0x38) and OnFinish (slot 17, +0x44).
 // Layout: as the landed 0x006E9E40 (Combatants +0x10; AttackerInfo.CurrentSequence +0x20, CombatSequences +0x24 of
@@ -46,7 +46,7 @@ class CCombatSequenceBase { public:
             OnFinish();
         }
     }
-    void OnActionPerformed();                   // 0x008B0600
+    void IncrementActionIndex();                // 0x008B0600
 };
 
 struct CSequencePointer {                       // CCountedPointer<CCombatSequenceBase>
@@ -96,7 +96,7 @@ void CCombatManager::SetCreatureAsAttemptedToPerformedAction(CThingCreatureBase&
     CCombatSequenceBase* sequence = info.AttackerInfo.CombatSequences[info.AttackerInfo.CurrentSequence].Object;
     if (performed) {
         sequence->Finish();
-        sequence->OnActionPerformed();
+        sequence->IncrementActionIndex();
     }
     else if (!sequence->CanContinue())
         sequence->Finish();

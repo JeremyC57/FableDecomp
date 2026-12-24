@@ -54,6 +54,11 @@ protected:
 public:
 #endif
     bool IsZoneValid() const;
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_INCREMENTACTIONINDEX
+    // Opt-in (E1_CALLS_2, row 0x008B0600): declaration only, no layout change. Ego_r.pdb 0x008EBAF0 (4 bytes, right before IsZoneValid, as in retail) +
+    // FableWin.pdb ?IncrementActionIndex@CCombatSequenceBase@@QAEXXZ.
+    void IncrementActionIndex();                                           // 0x008B0600
+#endif
 #ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
     // HP33 opt-in (2026-12-01, F560-1): declarations and inline bodies only, no layout change. FableWin.pdb (access `I`, protected):
     // ?GetCreature@CCombatSequenceBase@@IAEAAVCThingCreatureBase@@XZ / ?GetCreature@..@@IBEABVCThingCreatureBase@@XZ and

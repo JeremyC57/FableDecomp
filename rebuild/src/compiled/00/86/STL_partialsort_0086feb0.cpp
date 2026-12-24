@@ -1,5 +1,5 @@
 // std::__partial_sort(pair<EExpressionType, CExpressionSet::CEntry>* first, pair<EExpressionType, CEntry>* middle, pair<EExpressionType, CEntry>* last, pair<EExpressionType, CEntry>*, CKeyPairCompareLess<EExpressionType, CEntry> comp) -- STLport partial_sort core over a creature expression set's vector map: heapify [first, middle), pop every smaller later entry into the heap, then sort the heap
-// Leaf: ??$__partial_sort@
+// Leaf: ??$__partial_sort@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@000V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086FEB0, length 160 bytes, `ret 0Ch`.
 // Callers: the map's __introsort_loop 0x008700A0 (landed; 0x00870186, the depth-limit fallback) and 0x0086FFAC.
 // Callees: __make_heap(first, last, comp, T*, int*) @ 0x0086F930, __adjust_heap(first, holeIndex, len, T value, comp)
@@ -28,8 +28,7 @@ template <class _T1, class _T2> struct pair {
     pair(const pair& __o) : first(__o.first), second(__o.second) { }   // STLport's explicit pair copy constructor
 };
 
-template <class _RandomAccessIter, class _Compare, class _Tp, class _Distance>
-void __fastcall __make_heap(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp, _Tp*, _Distance*);   // 0x0086F930
+template <class T1, class T2, class T3, class T4> void __fastcall __make_heap(T1, T1, T2, T3 *, T1);   // 0x0086F930
 template <class _RandomAccessIter, class _Distance, class _Tp, class _Compare>
 void __fastcall __adjust_heap(_RandomAccessIter __first, _Distance __holeIndex, _Distance __len, _Tp __val, _Compare __comp);   // 0x0086F450
 template <class _RandomAccessIter, class _Compare>
@@ -41,7 +40,7 @@ template <class _Tp> inline int* __distance_type(const _Tp*) { return (int*)0; }
 template <class _RandomAccessIter, class _Compare>
 inline void make_heap(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
 {
-    __make_heap(__first, __last, __comp, __value_type(__first), __distance_type(__first));
+    std::__make_heap< std::pair<EExpressionType,CExpressionSet::CEntry>*,CKeyPairCompareLess<EExpressionType,CExpressionSet::CEntry>,int,std::pair<EExpressionType,CExpressionSet::CEntry> >(__first, __last, __comp, (int*)(__value_type(__first)), (std::pair<EExpressionType,CExpressionSet::CEntry>*)(__distance_type(__first)));
 }
 
 template <class _RandomAccessIter, class _Tp, class _Compare, class _Distance>

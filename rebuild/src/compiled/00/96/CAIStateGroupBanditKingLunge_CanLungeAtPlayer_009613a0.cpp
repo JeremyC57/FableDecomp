@@ -153,7 +153,7 @@ class CTCBoss { public:
     unsigned char _pad[0x0c];
     CTCBossDef* Def;                            // +0x0c
     long GetBossPhase() const;                  // 0x007AED10
-    long GetHitsThisPhase() const;              // 0x007AED40
+    long GetStrikesSinceHitHero();              // 0x007AED40
 };
 
 namespace std {
@@ -190,7 +190,7 @@ bool CAIStateGroup_BanditKingLunge::CanLungeAtPlayer(CThing* player)
                 TimeOfLastLunge = ((CWorld*)(&GetWorld()))->GetFrame();
         }
         else
-            return boss->GetHitsThisPhase() >= hits;
+            return boss->GetStrikesSinceHitHero() >= hits;
     }
     return false;
 }

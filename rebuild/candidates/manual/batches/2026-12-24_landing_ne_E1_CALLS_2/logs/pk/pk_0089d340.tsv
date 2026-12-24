@@ -1,0 +1,4 @@
+# leaf ?EntityGetHearingRadius@CGameScriptInterface@@UBEMABVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPAUCTCBase_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing_Retail@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTCConst@@YAPAUCTCBase_Retail@@PBUCThing_Retail@@J@Z

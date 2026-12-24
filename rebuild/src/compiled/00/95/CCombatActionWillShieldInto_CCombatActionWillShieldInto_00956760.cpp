@@ -40,7 +40,6 @@ protected:
 class CCombatAction_WillShieldInto : public CCombatActionBase {   // vtable 0x0129461C
 public:
     CCombatAction_WillShieldInto(CThingCreatureBase& owner, float shieldUpTime, float shieldHealth);
-    virtual ~CCombatAction_WillShieldInto();
     float ShieldUpTime;                                 // +0x114
     float ShieldHealth;                                 // +0x118
 };

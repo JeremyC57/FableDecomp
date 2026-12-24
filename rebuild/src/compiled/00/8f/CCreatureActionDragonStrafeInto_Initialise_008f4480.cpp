@@ -43,11 +43,13 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligent
 
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CCountedPointer.h"
+namespace NCreatureMode {
 struct CModeDragonStrafe : CTCCreatureModeManager::CModeBase {
     unsigned char _pad[0x58 - 0x1c];
-    CModeDragonStrafe(CThing* owner, float timer, float speed, float rampUp, float rampDown);   // 0x008DDFB0
+    CModeDragonStrafe(CThing& owner, float timer, float speed, float rampUp, float rampDown);   // 0x008DDFB0
     virtual unsigned long GetType() const;
 };
+}
 
 class CCombatActionBase {
 public:
@@ -78,6 +80,6 @@ void CCreatureAction_DragonStrafeInto::Initialise()
     if (((CThing*)PCreature.GetPItem())->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager)) {
         float rampUp = Timer * 0.125f;
         float rampDown = Timer * 0.75f;
-        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeDragonStrafe(PCreature, Timer, Speed, rampUp, rampDown)));
+        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeDragonStrafe(*(CThing*)PCreature, Timer, Speed, rampUp, rampDown)));
     }
 }

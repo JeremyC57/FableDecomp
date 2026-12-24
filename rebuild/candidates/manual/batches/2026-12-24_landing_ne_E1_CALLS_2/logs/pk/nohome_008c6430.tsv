@@ -1,0 +1,6 @@
+??0?$CDefPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ
+??1?$CDefPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CMeleeCombatAbilityDef@@QAEXXZ

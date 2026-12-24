@@ -82,10 +82,10 @@ public:
     }
 };
 class CThingPlayerCreature : public CThing { };
-class CTCFireheartMinigame { public:
+enum EFireheartMinigameInput { EFireheartMinigameInput_Force32 = 0x7fffffff };
+class CTCFireheartMinigame { public: void ProcessInput(EFireheartMinigameInput); public:
     unsigned char _pad00[0x88];
     bool          Quitting;                        // +0x88 (descriptive)
-    void ProcessInput(long input);                 // 0x007E79C0 (EFireheartMinigameInput)
     void DelayedQuit();                            // 0x007E7AC0
     void Answer(bool yes);                         // 0x007E7C00
 };
@@ -103,16 +103,16 @@ void CInputProcessFireheartMinigame::ProcessInput(const CInputEvent& event, CPro
         C2DVector stick;
         if (GetControlMovementFromGameActionEvent(GAME_ACTION_MOVEMENT, event, stick)) {
             if (stick.Y > 0.5) {
-                minigame->ProcessInput(0);
+                ((CTCFireheartMinigame*)minigame)->ProcessInput((EFireheartMinigameInput)0);
                 processed.SetAsPerformedEvent();
             } else if (stick.Y < -0.5) {
-                minigame->ProcessInput(2);
+                ((CTCFireheartMinigame*)minigame)->ProcessInput((EFireheartMinigameInput)2);
                 processed.SetAsPerformedEvent();
             } else if (stick.X > 0.5) {
-                minigame->ProcessInput(1);
+                ((CTCFireheartMinigame*)minigame)->ProcessInput((EFireheartMinigameInput)1);
                 processed.SetAsPerformedEvent();
             } else if (stick.X < -0.5) {
-                minigame->ProcessInput(3);
+                ((CTCFireheartMinigame*)minigame)->ProcessInput((EFireheartMinigameInput)3);
                 processed.SetAsPerformedEvent();
             }
         }

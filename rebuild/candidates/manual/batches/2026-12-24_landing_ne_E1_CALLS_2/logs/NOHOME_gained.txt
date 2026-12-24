@@ -1,0 +1,2 @@
+007f6150	?empty@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE_NXZ	listed: unbooked, unreached
+00911a00	??$PeekTC@$$CBVCTCTargetingAI@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCTargetingAI@@@Z	listed: unbooked, unreached

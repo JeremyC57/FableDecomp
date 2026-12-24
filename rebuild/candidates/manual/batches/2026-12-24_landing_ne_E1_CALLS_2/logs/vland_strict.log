@@ -1,0 +1,59 @@
+addr       parity           behav  name
+0065d8f6   MATCH            PASS   CCountedPointer<CVillageTaskCarryCrate>
+006ba100   RELOCATION_MATCH PASS   __unguarded_partition
+007b9dc0   RELOCATION_MATCH PASS   Resize_CRetailVector_007b9dc0
+0081c700   RELOCATION_MATCH PASS   _Sort_heap
+00826180   RELOCATION_MATCH PASS   pair<long, CCountedPointer<CContainmentVolume>>, CKeyPairCompareLess<long, CCountedPointer<CContainmentVolume>>>
+00883360   WARN STANDIN_LEAF ??1list_T_00883360@std@@QAE@XZ (catalog std::list<T_00883360>::~list; address-only name)
+00883360   RELOCATION_MATCH PASS   ~list
+008f6e30   RELOCATION_MATCH PASS   resize
+
+WINS: 7
+  0065d8f6 MATCH CCountedPointer<CVillageTaskCarryCrate>::??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z
+  006ba100 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
+  007b9dc0 RELOCATION_MATCH _global::?Resize_CRetailVector_007b9dc0@CRetailVector_007b9dc0@@QAEXKABJ@Z
+  0081c700 RELOCATION_MATCH std::?_Sort_heap@@YIXPAUSKeyedBlock40@@0UCKeyPairCompareLess@@@Z
+  00826180 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z
+  00883360 RELOCATION_MATCH std::??1list_T_00883360@std@@QAE@XZ
+  008f6e30 RELOCATION_MATCH std::vector::?resize@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXIABVCHeightMapCell@@@Z
+addr       parity           behav  name
+00660213   RELOCATION_MATCH PASS   _M_allocate_and_copy<long*>
+00704790   MATCH            PASS   HasScriptThing
+007cbc80   WARN STANDIN_LEAF ??1list_T_007cbc80@std@@QAE@XZ (catalog std::list<T_007cbc80>::~list; address-only name)
+007cbc80   RELOCATION_MATCH PASS   ~list
+00824b60   WARN STANDIN_LEAF ??1list_T_00824b60@std@@QAE@XZ (catalog std::list<T_00824b60>::~list; address-only name)
+00824b60   RELOCATION_MATCH PASS   ~list
+00828f60   RELOCATION_MATCH PASS   pair<long, CCountedPointer<CRegionConnectionNode>>, CKeyPairCompareLess<long, CCountedPointer<CRegionConnectionNode>>>
+00883cc0   WARN STANDIN_LEAF ??1list_T_00883cc0@std@@QAE@XZ (catalog std::list<T_00883cc0>::~list; address-only name)
+00883cc0   RELOCATION_MATCH PASS   ~list
+008fbd80   WARN STANDIN_LEAF ??1list_T_008fbd80@std@@QAE@XZ (catalog std::list<T_008fbd80>::~list; address-only name)
+008fbd80   RELOCATION_MATCH PASS   ~list
+
+WINS: 7
+  00660213 RELOCATION_MATCH std::vector<long>::??$_M_allocate_and_copy@PAJ@?$vector@JV?$allocator@J@std@@@std@@IAEPAJIPAJ0@Z
+  00704790 MATCH CGameScriptThingManager::?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z
+  007cbc80 RELOCATION_MATCH std::??1list_T_007cbc80@std@@QAE@XZ
+  00824b60 RELOCATION_MATCH std::??1list_T_00824b60@std@@QAE@XZ
+  00828f60 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z
+  00883cc0 RELOCATION_MATCH std::??1list_T_00883cc0@std@@QAE@XZ
+  008fbd80 RELOCATION_MATCH std::??1list_T_008fbd80@std@@QAE@XZ
+addr       parity           behav  name
+006af1a0   MATCH            PASS   operator()
+007781b0   RELOCATION_MATCH PASS   __partial_sort
+0080e480   RELOCATION_MATCH PASS   operator()
+008254c0   WARN STANDIN_LEAF ??1list_T_008254c0@std@@QAE@XZ (catalog std::list<T_008254c0>::~list; address-only name)
+008254c0   RELOCATION_MATCH PASS   ~list
+008502f0   WARN STANDIN_LEAF ??1list_T_008502f0@std@@QAE@XZ (catalog std::list<T_008502f0>::~list; address-only name)
+008502f0   RELOCATION_MATCH PASS   ~list
+00891510   RELOCATION_MATCH PASS   RemoveAllAvailableQuestCardsFromGuild
+008fbea0   WARN STANDIN_LEAF ??1list_T_008fbea0@std@@QAE@XZ (catalog std::list<T_008fbea0>::~list; address-only name)
+008fbea0   RELOCATION_MATCH PASS   ~list
+
+WINS: 7
+  006af1a0 MATCH CMessageEventFilter_HasExtraData::??RCMessageEventFilter_HasExtraData@@QBE_NABVCMessageEvent@@@Z
+  007781b0 RELOCATION_MATCH std::??$__partial_sort@PAJJU?$less@J@std@@@std@@YIXPAJ000U?$less@J@0@@Z
+  0080e480 RELOCATION_MATCH CThingFilter_IsAffectedByObstructions::??RCThingFilter_IsAffectedByObstructions@@QBE_NPAVCThing@@@Z
+  008254c0 RELOCATION_MATCH std::??1list_T_008254c0@std@@QAE@XZ
+  008502f0 RELOCATION_MATCH std::??1list_T_008502f0@std@@QAE@XZ
+  00891510 RELOCATION_MATCH CGameScriptInterface::?RemoveAllAvailableQuestCardsFromGuild@CGameScriptInterface@@UBEXXZ
+  008fbea0 RELOCATION_MATCH std::??1list_T_008fbea0@std@@QAE@XZ

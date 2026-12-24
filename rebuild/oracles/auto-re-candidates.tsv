@@ -4827,7 +4827,7 @@ address	name	length	bytes
 007e7480	CScriptGameResourceObjectScriptedThingBase::Wait	15	8b490885c974058b01ff6074c20400
 007e7450	CScriptGameResourceObjectScriptedThingBase::IsPerformingScriptTask	15	8b490885c9750332c0c38b01ff6068
 007e7460	CScriptGameResourceObjectScriptedThingBase::IsFollowingThing	15	8b490885c9750332c0c38b01ff606c
-007f6150	CTCUserActionPointBase::IsActionPointFree	15	8b41488b1033c93bd00f95c18ac1c3
+007f6150	CTCTargetingAI::HasThingsToNotAttack	15	8b41488b1033c93bd00f95c18ac1c3
 00810f60	NEntityEvents::CIsHitEventHitByExplosion::operator	15	8b4424048b4808e884790500c20400
 00810f70	NEntityEvents::CIsHitEventHitByShot::operator	15	8b4424048b4808e844790500c20400
 00810f80	NEntityEvents::CIsHitEventHitByMelee::operator()	15	8b4424048b4808e8d4780500c20400
@@ -5727,7 +5727,7 @@ address	name	length	bytes
 004aafe0	CScriptThing::IsBeingCarriedBy	20	8b490485c9750532c0c204008b01ffa0fc000000
 00e566d0	CSpawnedFunc1<NScript::CV_BookCollectingScript,long>::SuspendableProcess	19	568bf18b463c8b4e3850ff5634c64605015ec3
 00e76c80	CSpawnedFunc1<NScript::CV_ExposeMayorScript,long>::SuspendableProcess	19	568bf18b463c8b4e3850ff5634c64605015ec3
-004afdb0	CEngine::ChangeCameraAngle	20	568bf18d4e58e8f58d0000c6868f000000015ec3
+004afdb0	CQuestManager::RemoveAllAvailableQuestCards	20	568bf18d4e58e8f58d0000c6868f000000015ec3
 0065ed7a	CVillageTaskTorch::IsCreatureAssignedToTask	20	83c110e8ce2d3a002b442404f7d81bc040c20400
 0065ee2d	CVillageTaskHorn::IsCreatureAssignedToTask	20	83c110e81b2d3a002b442404f7d81bc040c20400
 0065eedd	CVillageTaskPatrol::IsCreatureAssignedToTask	20	83c110e86b2c3a002b442404f7d81bc040c20400
@@ -13918,7 +13918,7 @@ address	name	length	bytes
 0065d87f	_global::CCountedPointer_CopyCtor_0065d87f	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
 0065d89b	CCountedPointer<CVillageTaskHorn>::CCountedPointer	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
 0065d8d0	_global::CCountedPointer_CopyCtor_0065d8d0	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
-0065d8f6	_global::CCountedPointer_CopyCtor_0065d8f6	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
+0065d8f6	CCountedPointer<CVillageTaskCarryCrate>::CCountedPointer<CVillageTaskCarryCrate>	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
 0065da52	CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskTorch>	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
 0065db2a	CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskHorn>	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
 0065db43	CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPatrol>	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
@@ -18103,7 +18103,7 @@ address	name	length	bytes
 00caa6e0	QzCComPtr<IPinConnection>::~QzCComPtr<IPinConnection>	13	8b0185c074068b0850ff5108c3
 00cacd60	CBaseDispatch::~CBaseDispatch	13	8b0185c074068b0850ff5108c3
 009f2010	CMemoryAllocator::LeaveSynchronisation	12	6870aa3c01ff1510fe4301c3
-007a5420	_Dest_val_std::allocator_NCreatureHitNotification::CFlash_,NCreatureHitNotification::CFlash_	14	8b49046896000000e81344d2ffc3
+007a5420	CTCForcePushPower::CancelMove	14	8b49046896000000e81344d2ffc3
 007cbee0	_Dest_val_std::allocator_NCreatureHitNotification::CFlash_,NCreatureHitNotification::CFlash_	14	8b49046888000000e853d9cfffc3
 0084f1b0	NCameraModes::CBase::GetObservedThing	14	8b494081c100010000e992291b00
 00cd2790	operator--	14	8b018b48088b4424048908c20400
@@ -26220,7 +26220,7 @@ address	name	length	bytes
 00724ce0	CTCPhysicsStandard::IsPhysicsMeshImpassable	10	8a8185000000c0e807c3
 0076e260	CTCWeaponTrail::OnSetInLimbo	16	8a44240484c07405e8e3feffffc20400
 0077cdd0	CTCHighlightItem::OnSetInLimbo	16	8a44240484c07405e8c3feffffc20400
-008b0600	CGameScriptThing::DecrementScriptCounter	4	ff410cc3
+008b0600	CCombatSequenceBase::IncrementActionIndex	4	ff410cc3
 008d4670	CGameScriptThing::IncrementScriptCounter	4	ff4114c3
 008eac30	NCreatureMode::CModeHoverBase::AnimUpdate	8	e8bbfdffffc20400
 00c213b0	CSoundEvent::GetPlaybackKind	8	e82bf3ffffc20400

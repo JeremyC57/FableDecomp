@@ -26,7 +26,6 @@ public:
 class CCreatureAction_CastWillHarvestSoulSpell : public CCombatActionBase {
 public:
     CCreatureAction_CastWillHarvestSoulSpell(CThingCreatureBase& creature, CThing& target);
-    virtual ~CCreatureAction_CastWillHarvestSoulSpell();
 };
 CCreatureAction_CastWillHarvestSoulSpell::CCreatureAction_CastWillHarvestSoulSpell(CThingCreatureBase& creature, CThing& target)
     : CCombatActionBase(creature, target, 150, CSoundPair())

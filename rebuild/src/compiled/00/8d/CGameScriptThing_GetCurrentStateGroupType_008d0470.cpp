@@ -5,6 +5,9 @@
 // Leaf: ?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ
 // Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CGameScriptThing); the local model
 //   declares it public virtual const, returning EAIStateGroupType (MS forward enum; the callee 0x006D5AE0 keeps its HEAD spelling), with the vptr word taking the first 4 bytes of the old leading pad (same layout).
+enum EAIStateGroupType { EAIStateGroupType_Force32 = 0x7fffffff };
+#define FABLE_RETAIL_CTHINGAICREATURE_GETCURRENTSTATEGROUPTYPE_DECL
+#include "engine/CThingAICreature.h"
 struct CTCGraphicAppearance_Retail;
 class CCharString { public:
     void* m_pData;
@@ -25,7 +28,6 @@ class CThing_Retail { public:
     unsigned char  m_dead : 1;                     // +0x91 bit 0
     unsigned char  m_91_1 : 7;
     void SetToKillOnLevelUnload(long kill);        // 0x004C9C40
-    long GetCurrentStateGroupType();               // 0x006D5AE0 (the label "_Cons_val<...>" is propagated)
 };
 class CBaseObject;
 class CBaseObjectPointer;
@@ -56,7 +58,7 @@ EAIStateGroupType CGameScriptThing::GetCurrentStateGroupType() const
     if (m_thing.GetPItem()) {
         if (!m_thing.GetPItem()->m_dead) {
             if (m_thing.GetPItem()->m_type == 1)
-                return (EAIStateGroupType)m_thing.GetPItem()->GetCurrentStateGroupType();
+                return (EAIStateGroupType)((CThingAICreature*)(m_thing.GetPItem()))->GetCurrentStateGroupType();
         }
     }
     return (EAIStateGroupType)0;

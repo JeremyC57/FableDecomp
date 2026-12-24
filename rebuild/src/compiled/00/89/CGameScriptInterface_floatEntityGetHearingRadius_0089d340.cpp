@@ -5,6 +5,7 @@
 // Leaf: ?EntityGetHearingRadius@CGameScriptInterface@@UBEMABVCScriptThing@@@Z
 // P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+#define FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL
 #include "fable_compiler.h"
 struct CTCBase_Retail;
 struct CTCBase_Retail;
@@ -52,7 +53,6 @@ class CThingPlayerCreature : public CThing_Retail { };
 FABLE_FORCEINLINE CTCBase_Retail* GetTC(CThing_Retail* thing, long kind) { return thing->m_tcs.Find(kind); }          // free inline: the pointer comes back in eax
 FABLE_FORCEINLINE CTCBase_Retail* GetTCConst(const CThing_Retail* thing, long kind) { return thing->m_tcs.Find(kind); }
 struct CTCHearing_Retail {                           // the component (no vtable modelled: the bytes before the first used member are padding)
-    float GetHearingRadius();                      // 0x00744440 (labelled "CMap::DrawGetSeaLevel", propagated)
 };
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
@@ -66,6 +66,7 @@ class CPlayer { public:
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
+#include "engine/CTCPerceiveThing.h"
 struct CDisplayEngine_Retail; class CWorld;
 class CGameScriptInterface { public:
     virtual void v000();
@@ -85,7 +86,7 @@ float CGameScriptInterface::EntityGetHearingRadius(const CScriptThing& thing) co
         CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
         if (t->HasTC(0x34)) {
             CTCHearing_Retail* tc = (CTCHearing_Retail*)GetTCConst(t, 0x34);
-            return tc->GetHearingRadius();
+            return ((CTCPerceiveThing*)tc)->GetSoundRadius();
         }
     }
     return 0.0f;

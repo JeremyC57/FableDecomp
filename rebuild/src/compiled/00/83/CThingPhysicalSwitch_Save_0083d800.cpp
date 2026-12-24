@@ -50,7 +50,7 @@ CCharString __fastcall operator+(const CCharString& left, const CCharString& rig
 
 class CThingPhysical { public:
     unsigned char _pad04[0xd0 - 4];
-    virtual void Save(CCharString& out);                                        // 0x006A4BA0
+    protected: virtual void Save(CCharString&); public:                                        // 0x006A4BA0
 };
 class CThingPhysicalSwitch : public CThingPhysical { public:
     bool          Triggered;                             // +0xd0

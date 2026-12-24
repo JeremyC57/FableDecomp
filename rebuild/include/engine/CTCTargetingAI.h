@@ -57,6 +57,10 @@ class CThing;
 class CTCTargetingAI : public CTCTargetingBase {
 public:
     void ClearAllThingsToNotAttack();                                    // 0x007F6160
+#ifdef FABLE_RETAIL_CTCTARGETINGAI_HASTHINGSTONOTATTACK
+    // Opt-in (E1_CALLS_2, row 0x00911A00): declaration only. Both PDBs ?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ (in the _ATTACK branch above).
+    bool HasThingsToNotAttack() const;                                   // 0x007F6150
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGAI_SETSCRIPTTARGETOVERRIDE
     // Opt-in (chunk 2017, row 0x00974110 CAIStateGroup_JackOfBladesBase::Summon): Ego_r.pdb / FableWin.pdb
     // ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z, expanded in retail (0x00974564..0x009745A3: the

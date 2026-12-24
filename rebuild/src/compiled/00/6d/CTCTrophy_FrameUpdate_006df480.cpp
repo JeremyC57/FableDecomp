@@ -46,9 +46,11 @@ private: public:
     unsigned char        _pad_0x00[0x14];
     NGameText::CDataBank* PTextBank;            // +0x14
 };
+namespace NPlayerGui {
 struct CDrawQuestInfo {
     void UpdateMiniGame(float timeFraction, long gained, long total);   // 0x00644EFD
 };
+}
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
     static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
@@ -57,7 +59,7 @@ public:
 };
 class CPlayerGui { public:
     unsigned char   _pad_0x00[0x1c8];
-    CDrawQuestInfo* PDrawQuestInfo;             // +0x1c8
+    NPlayerGui::CDrawQuestInfo* PDrawQuestInfo;             // +0x1c8
 };
 
 class CThingManager { public:

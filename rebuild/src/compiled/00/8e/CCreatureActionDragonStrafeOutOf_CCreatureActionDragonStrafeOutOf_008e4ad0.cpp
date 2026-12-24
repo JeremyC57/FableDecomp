@@ -29,7 +29,6 @@ protected:
 class CCreatureAction_DragonStrafeOutOf : public CCombatActionBase {
 public:
     CCreatureAction_DragonStrafeOutOf(CThingCreatureBase& owner);
-    virtual ~CCreatureAction_DragonStrafeOutOf();
 };
 CCreatureAction_DragonStrafeOutOf::CCreatureAction_DragonStrafeOutOf(CThingCreatureBase& owner)
     : CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING"))

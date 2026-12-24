@@ -1,0 +1,2 @@
+SAME	0x0065D8F6 new self (pickany) v 0x0065FDCD (pickany): ??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z [comdat_cmp IDENTICAL]
+SAME	0x0065D8F6 new self (pickany) v 0x006605A1 (pickany): ??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z [comdat_cmp IDENTICAL]

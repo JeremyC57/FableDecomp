@@ -40,7 +40,7 @@ class CPlayer { public:
 #include "engine/CPlayerManager.h"
 class CTCEnemy { public:
     void AddEnemyThing(const CThing* enemy);    // 0x0076D1B0
-    void RemoveEnemyThing(CThing* enemy);       // 0x0076CC00
+    void RemoveEnemyThing(CThing const*);       // 0x0076CC00
 };
 
 class CTCBase

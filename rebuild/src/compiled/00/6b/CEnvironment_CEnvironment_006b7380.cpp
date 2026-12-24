@@ -144,10 +144,12 @@ public:
     CArray<NEnvironmentInternal::CEnvironmentThemeSetDay> DaySets;   // +0x00
 };
 
+namespace NScreenEffect {
 class CScreenEffectPriorityStack {
 public:
-    ~CScreenEffectPriorityStack();                          // 0x008814C0
+    virtual ~CScreenEffectPriorityStack();                          // 0x008814C0
 };
+}
 
 class CEnvironmentSpellEffectInterface {                    // trivially destructible
 public:
@@ -157,7 +159,7 @@ public:
 class CEnvironmentSpellEffectInterpolator {
 public:
     unsigned char _pad00[0x90];
-    CScreenEffectPriorityStack ScreenEffectPriorityStack;   // +0x90
+    NScreenEffect::CScreenEffectPriorityStack ScreenEffectPriorityStack;   // +0x90
 };
 
 class CGameDefinitionManager;

@@ -26,7 +26,6 @@ public:
 class CCreatureAction_BuildUpBattleCharge : public CCombatActionBase {
 public:
     CCreatureAction_BuildUpBattleCharge(CThingCreatureBase& creature, CThing& target);
-    virtual ~CCreatureAction_BuildUpBattleCharge();
 };
 CCreatureAction_BuildUpBattleCharge::CCreatureAction_BuildUpBattleCharge(CThingCreatureBase& creature, CThing& target)
     : CCombatActionBase(creature, target, 140, CSoundPair())

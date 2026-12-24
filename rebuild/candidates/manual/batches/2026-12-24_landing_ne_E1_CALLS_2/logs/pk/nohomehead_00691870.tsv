@@ -1,0 +1,7 @@
+??$GetInterface@VCTCFireheartMinigame@@@CThing@@QAEPAVCTCFireheartMinigame@@J@Z
+??$GetInterface@VCTCFireheartMinigame@@@CThing@@QAEXPAPAVCTCFireheartMinigame@@J@Z
+?AddBool@CGameEvent@@QAEX_N@Z
+?AddLong@CGameEvent@@QAEXJ@Z
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

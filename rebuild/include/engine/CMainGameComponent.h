@@ -505,6 +505,10 @@ protected:
 public:
     virtual bool IsEditorActive() const;                // slot 9 0x004197B0
 #endif
+#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTSECONDSTOWF_DECL
+public:
+    static long __fastcall ConvertSecondsToWF(float);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(343, sizeof(CMainGameComponent)==0x161E8);
 #endif

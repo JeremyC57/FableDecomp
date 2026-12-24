@@ -1,0 +1,5 @@
+0094e5f0.obj ??_7CCreatureAction_TrollGroundPound@@6B@ retail 012931cc slots 1 BAD notes 0
+  0 OK 0094e660 ??_ECCreatureAction_TrollGroundPound@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD

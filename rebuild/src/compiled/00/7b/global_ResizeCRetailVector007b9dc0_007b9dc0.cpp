@@ -1,3 +1,4 @@
+// Leaf: ?Resize_CRetailVector_007b9dc0@CRetailVector_007b9dc0@@QAEXKABJ@Z
 // CRetailVector_007b9dc0::resize(unsigned long, const T&) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `last`, growing calls InsertN @ 0x007B98C0 at the end
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B9DC0, oracle length 87 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,13 +11,15 @@
 // is the destination plus the byte count -- followed by the store of `last`; otherwise
 // InsertN @ 0x007B98C0 appends `n - size()` copies of the value at the end. The manifest label
 // is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
+#include "stlport/fable_containers.h"
+class CThingAICreature;
+namespace std { template <class T1> class allocator; }
 extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
 
 struct CRetailVector_007b9dc0 {
     long* first;                      // +0
     long* last;                       // +4
     long* end;                        // +8
-    void InsertN(long* where, unsigned long count, const long& value);   // 0x007B98C0
     static long* CopyDown(long* src, long* srcEnd, long* dest)
     {
         if (src == srcEnd)
@@ -32,5 +35,5 @@ void CRetailVector_007b9dc0::Resize_CRetailVector_007b9dc0(unsigned long n, cons
     if (n < (unsigned long)(last - first))
         last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
     else
-        InsertN(last, n - (last - first), value);
+        ((std::vector<CThingAICreature*,std::allocator<CThingAICreature*> >*)this)->_M_fill_insert((CThingAICreature**)last, (unsigned int)(n - (last - first)), (CThingAICreature* const const&)value);
 }

@@ -53,7 +53,6 @@ class CThing { public:
         return false;
     }
 };
-CThing* __fastcall CreateThing(long defIndex, const C3DVector& position);   // 0x0080C460
 
 class CCharString { public:
     void* m_pData;
@@ -96,7 +95,7 @@ class CCreatureAction_SummonerLightningOrbOutOfGroundSmash : public CCombatActio
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z (was ?AddExcludedThing@CExplosionDriver@@QAEXPAVCThing@@@Z)
-class CTCDExplosion { public: void SetThingAsImmune(CThing&); };
+class CTCDExplosion { public: static CThing* __fastcall Create(long, C3DVector const&); public: void SetThingAsImmune(CThing&); };
 void CCreatureAction_SummonerLightningOrbOutOfGroundSmash::PerformAction()
 {
     CTCCreatureModeManager* modeManager;
@@ -107,7 +106,7 @@ void CCreatureAction_SummonerLightningOrbOutOfGroundSmash::PerformAction()
         CCharString name("THING_EXPLOSION_SUMMONER_LIGHTNING_GROUND_SMASH", -1);
         explosionIndex = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(name);
     }
-    CThing* explosion = CreateThing(explosionIndex, PCreature.GetPItem()->GetPos());
+    CThing* explosion = CTCDExplosion::Create(explosionIndex, PCreature.GetPItem()->GetPos());
     CExplosionDriver* driver;
     explosion->GetTCDriver(&driver);
     reinterpret_cast<CTCDExplosion*>(driver)->SetThingAsImmune(*(PCreature.GetPItem()));

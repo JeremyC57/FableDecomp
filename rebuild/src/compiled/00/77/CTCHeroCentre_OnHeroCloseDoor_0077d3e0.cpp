@@ -1,3 +1,4 @@
+// Leaf: ?OnHeroCloseDoor@CTCHeroCentre@@QAEXXZ
 class CPlayerGui {
 public:
     void Open();   // 0x004374B0
@@ -5,16 +6,16 @@ public:
 struct CSingletonTarget;
 extern CSingletonTarget* g_singleton_13b8790;
 
-class CTCHeroCentre { public:
+class CTCHeroCentre { public: void OnHeroCloseDoor(); public:
     char pad[0x10];
     int CurrentGUIMode;
 };
 
-void __fastcall CTCHeroCentre__OnHeroCloseDoor(CTCHeroCentre* self)
+void CTCHeroCentre::OnHeroCloseDoor()
 {
-    switch (self->CurrentGUIMode) {
+    switch (this->CurrentGUIMode) {
     case 1:
-        self->CurrentGUIMode = 0;
+        this->CurrentGUIMode = 0;
         ((CPlayerGui*)(g_singleton_13b8790))->Open();
         break;
     }

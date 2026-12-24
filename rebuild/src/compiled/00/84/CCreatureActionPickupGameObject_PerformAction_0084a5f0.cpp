@@ -6,6 +6,8 @@
 //   local CDefLookup::GetCarryable stand-in with a hand-built DefPointer/NativeCountedDef model), now from engine/CDefClassBase_GetSubDef.h
 //   (per-TU no-inline opt-in), engine/CDefPointer.h and engine/CCarryableDef.h; 0x006A1230 is CTCCarrying::IsCarrySlotFree(long) const.
 // Retail0084A5F0,293bytes. Native baseA8 versus donorB4; PObject nativeA8.
+class CTCCarrying;
+#define FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_DROPWEAPON_DECL
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -60,6 +62,7 @@ class CTCPhysicsBase;
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
+#include "engine/CCreatureAction_DropWeapon.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing:public CBaseObject { public:
     unsigned char BaseState[0x18];
@@ -207,7 +210,6 @@ class CTCCarrying { public:
 public:
     CThing* GetThingInCarrySlot(long) const;   // 0x006A11F0
 };
-void __fastcall DropWeapon(CThing*,CTCCarrying*,CThingCreatureBase*); //00845CE0
 class CCreatureAction_PickupGameObject:public CCreatureActionBase { public:
     virtual ~CCreatureAction_PickupGameObject();
     virtual void PerformAction();
@@ -227,7 +229,7 @@ void CCreatureAction_PickupGameObject::PerformAction(){
     CThing* existing;
     if(carrying->IsCarrySlotFree(slot))existing=carrying->GetThingInCarrySlot(carryable->PassiveCarrySlot);
     else existing=carrying->GetThingInCarrySlot(slot);
-    if(existing)DropWeapon(existing,carrying,PCreature);
+    if(existing)CCreatureAction_DropWeapon::DropWeapon(*(CThing*)existing, *(CTCCarrying*)carrying, *(CThing*)PCreature);
     carrying->PutThingInCarrySlot(*static_cast<CThing*>(PObject),slot,true);
    }else carrying->PutThingInCarrySlot(*static_cast<CThing*>(PObject),slot,true);
   }

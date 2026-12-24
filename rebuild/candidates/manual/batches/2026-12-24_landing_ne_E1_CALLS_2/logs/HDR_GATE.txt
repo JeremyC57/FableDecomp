@@ -1,0 +1,10 @@
+NOTE	rebuild/tests/00/4a/CEngine_ChangeCameraAngle_004afdb0_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_Update_0065196c.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header
+NOTE	rebuild/src/compiled/00/6a/CMessageEventFilterHasExtraData_operator_006af1a0.cpp: new local class CMessageEventFilter_HasExtraData (no shared header)
+NOTE	rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnDie_006e0fa0.cpp: 1 declarations added to the local model of CTCDParticleEmitter, which has a shared header
+NOTE	rebuild/src/compiled/00/74/CTCCreatureGenerator_IsDepleted_00749e20.cpp: 1 declarations added to the local model of CTCCreatureGenerator, which has a shared header
+NOTE	rebuild/src/compiled/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0.cpp: 1 declarations added to the local model of CTCHeroCentre, which has a shared header
+NOTE	rebuild/tests/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0_test.cpp: 1 declarations added to the local model of CTCHeroCentre, which has a shared header
+NOTE	rebuild/src/compiled/00/7a/CBaseObjectPropertyForwarder_NotifyOwnerProperty150_007a5420.cpp: new local class CTCForcePushPower (no shared header)
+NOTE	rebuild/tests/00/85/CActiveFile_OnReadFinished_00850310_test.cpp: new local class _List_base (no shared header)
+NOTE	rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbOutOfGroundSmash_PerformAction_008cb500.cpp: 1 declarations added to the local model of CTCDExplosion, which has a shared header

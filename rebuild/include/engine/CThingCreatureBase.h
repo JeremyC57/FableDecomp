@@ -780,6 +780,34 @@ protected:
     void UpdateAnimationBulletTime();                                    // 0x00665DE0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX_DECL
+public:
+    ESex GetSex() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISTHINGINFOV_DECL
+public:
+    bool IsThingInFOV(CThing const&, bool) const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL
+public:
+    bool SetCurrentAction(CCreatureActionBase const&);
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETCOMBATTYPEDEF_DECL
+public:
+    CCombatTypeDef const& GetCombatTypeDef() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMANIMFROMNAMEWITHFILTER_DECL
+public:
+    CAnimationEntry const& GetRandomAnimFromNameWithFilter(CCharString const&, CAnimFilterBase const&) const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR_DECL
+public:
+    bool AutoPlaceNear(C3DVector const&, float);
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL
+public:
+    CAnimationEntry const* GetRandomLoadedAnimFromName(CCharString const&, bool) const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(434, sizeof(CThingCreatureBase)==0x160);
 #ifdef FABLE_ENGINE_CTHINGCREATUREDEF_H
@@ -924,6 +952,34 @@ public:
     unsigned char           HeadPosCached[0x1];              // +0x15c bitfield group: bool:1
     unsigned char           HiddenOnMiniMap[0x1];            // +0x15d bitfield group: bool:1
     unsigned char           IsShowingDebugInfo[0x2];         // +0x15e bitfield group: bool:1
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX_DECL
+public:
+    ESex GetSex() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISTHINGINFOV_DECL
+public:
+    bool IsThingInFOV(CThing const&, bool) const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL
+public:
+    bool SetCurrentAction(CCreatureActionBase const&);
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETCOMBATTYPEDEF_DECL
+public:
+    CCombatTypeDef const& GetCombatTypeDef() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMANIMFROMNAMEWITHFILTER_DECL
+public:
+    CAnimationEntry const& GetRandomAnimFromNameWithFilter(CCharString const&, CAnimFilterBase const&) const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR_DECL
+public:
+    bool AutoPlaceNear(C3DVector const&, float);
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL
+public:
+    CAnimationEntry const* GetRandomLoadedAnimFromName(CCharString const&, bool) const;
+#endif
 };
 #pragma pack(pop)
 

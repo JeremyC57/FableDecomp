@@ -4755,7 +4755,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004afc60	IsCreatureGenerationEnabled	CQuestManager	__thiscall	bool	2	COptimisedPrimitive *,CVertexPairContraction *	1	yes	accepted									
 004afca0	ResetPositionOfAllQuestCards	CQuestManager	__thiscall	void	1	CQuestManager *	1	yes	accepted									
 004afd80	ContainsRegion	CQuestManager::CActiveQuest	__thiscall	bool	1	CHitParameters *	1	yes	accepted									
-004afdb0	ChangeCameraAngle	CEngine	__thiscall	void	1	CEngine *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CEngine_ChangeCameraAngle_004afdb0.cpp
+004afdb0	RemoveAllAvailableQuestCards	CQuestManager	__thiscall	void	1	CEngine *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CEngine_ChangeCameraAngle_004afdb0.cpp
 004afdd0	IsActiveQuestInRegion	CQuestManager	__thiscall	CMessageEvent *	2	CMessageEventManager *,CMessageEventFilter_IsOfType *	1	yes	accepted									
 004afe20	RemoveBoast	CQuestManager	__thiscall	void	3	CQuestManager *,long,CCharString	1	yes	accepted									
 004aff80	RemoveAllBoasts	CQuestManager	__thiscall	void	1	CQuestManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CQuestManager_RemoveAllBoasts_004aff80.cpp
@@ -14298,7 +14298,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0065d87f	CCountedPointer_CopyCtor_0065d87f	_global	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065d87f.cpp
 0065d89b	CCountedPointer	CCountedPointer<CVillageTaskHorn>	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065d89b.cpp
 0065d8d0	CCountedPointer_CopyCtor_0065d8d0	_global	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065d8d0.cpp
-0065d8f6	CCountedPointer_CopyCtor_0065d8f6	_global	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065d8f6.cpp
+0065d8f6	CCountedPointer<CVillageTaskCarryCrate>	CCountedPointer<CVillageTaskCarryCrate>	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065d8f6.cpp
 0065d966	AddChildPrimitive	CEngineInternalPrimitiveBase	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CEngineInternalPrimitiveBase_AddChildPrimitive_0065d966.cpp
 0065d9ee	__find<EVillageTaskType const *, EVillageTaskType>	std	unknown	undefined	0		0	yes	accepted									
 0065da52	CCountedPointer<CVillageTaskTorch>	CCountedPointer<CVillageTaskBase>	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065da52.cpp
@@ -21918,7 +21918,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007a5080	GetDef<CSpecialAbilitiesEnflameDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
 007a50f0	`scalar_deleting_destructor'	CTCWillEnflame	__thiscall	void *	2	CTCActionUseBuyOrSteal *,uint	1	yes	accepted									
 007a5190	GetAllThingsInRoughArea	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature> *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
-007a5420	CFlash_	_Dest_val_std::allocator_NCreatureHitNotification::CFlash_,NCreatureHitNotification	__fastcall	void	2	allocator<NCreatureHitNotification::CFlash> *,CFlash *	1	yes	accepted									
+007a5420	CancelMove	CTCForcePushPower	__fastcall	void	2	allocator<NCreatureHitNotification::CFlash> *,CFlash *	1	yes	accepted									
 007a5440	vfunc_14	CTCForcePushPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007a5450	OnRemove	CTCForcePushPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007a5460	~CTCForcePushPower	CTCForcePushPower	__thiscall	void	1	CTCCreatureTintEffect *	1	yes	accepted									
@@ -23558,7 +23558,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f5ae0	UpdateNearestInterestingThing	CTCTargetingBase	__thiscall	void	1	CTCTargetingBase *	1	yes	accepted									
 007f5d00	`scalar_deleting_destructor'	CTCTargetingBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CLandscapeBackgroundPatch_vectordeletingdestructor_007f5d00.cpp
 007f5d20	GetPBestThingInRoughArea	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CFilter_Bind3<CThingFilter_IsAICreatureAwareOf,CThingFilter_IsUnconscious,CThingFilter_IsAnAlly> *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
-007f6150	IsActionPointFree	CTCUserActionPointBase	__thiscall	bool	1	CTCUserActionPointBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CTCUserActionPointBase_IsActionPointFree_007f6150.cpp
+007f6150	HasThingsToNotAttack	CTCTargetingAI	__thiscall	bool	1	CTCUserActionPointBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CTCUserActionPointBase_IsActionPointFree_007f6150.cpp
 007f6160	ClearAllThingsToNotAttack	CTCTargetingAI	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
 007f6170	IsThingValidTarget	CTCTargetingAI	__thiscall	bool	2	CTCFollowed *,CThingAICreature *	1	yes	accepted									
 007f61b0	AddThingToNotAttack	CTCTargetingAI	__thiscall	void	2	CTCSolidToThing *,CThing *	1	yes	accepted									
@@ -27639,7 +27639,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008b0020	StatGetName	CCombatSequence_FodderMainAttack	unknown	undefined	0		0			discovered	gapscan							
 008b0440	StatGetName	CCombatSequenceWhisperSortYourselfOut	unknown	undefined	0		0			discovered	gapscan							
 008b04c0	StatGetName	CCombatSequence2StrikeCombo	unknown	undefined	0		0			discovered	gapscan							
-008b0600	DecrementScriptCounter	CGameScriptThing	__thiscall	void	1	CGameScriptThing *	1	yes	accepted									
+008b0600	IncrementActionIndex	CCombatSequenceBase	__thiscall	void	1	CGameScriptThing *	1	yes	accepted									
 008b0610	IsZoneValid	CCombatSequenceBase	__thiscall	bool	1	CCombatSequenceBase *	1	yes	accepted									
 008b0640	Stop	CCombatSequenceBase	__thiscall	void	1	CCombatSequenceBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CCombatSequenceBase_Stop_008b0640.cpp
 008b0650	OnCreate	CCombatSequenceBase	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CXMVPlaybackInfo_CXMVPlaybackInfo_008b0650.cpp

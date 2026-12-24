@@ -1,6 +1,7 @@
 // Leaf: ?IsPlayerCreatureBlocking@CGameScriptInterface@@UBE_NXZ
 // CGameScriptInterface::IsPlayerCreatureBlocking @ 00899ba0
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL
 #include "engine/CGameScriptInterface.h"
 
 class CThingPlayerCreature;
@@ -16,8 +17,9 @@ class CTCBase;
 //   so the call binds the established ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...@@QBE spelling at 0x004365B0.
 #include "engine/ETCInterfaceType.h"
 #include "engine/CVectorMap.h"
+#include "engine/CTCCombat.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-extern char  __fastcall CheckBlocking(void* obj);
+
 
 bool CGameScriptInterface::IsPlayerCreatureBlocking() const
 {
@@ -33,7 +35,7 @@ bool CGameScriptInterface::IsPlayerCreatureBlocking() const
         const CInterfaceMap::value_type* end = map->end();
         if (found == end || found->first > 0x30)
             found = end;
-        if (CheckBlocking(found->second))
+        if (((char)((CTCCombat*)found->second)->IsBlocking()))
             return true;
     }
     return false;

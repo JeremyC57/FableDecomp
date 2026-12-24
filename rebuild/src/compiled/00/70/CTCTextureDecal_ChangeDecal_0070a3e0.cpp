@@ -1,3 +1,4 @@
+// Leaf: ?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z
 // CTCTextureDecal::ChangeDecal(long id, const SDecalData& data) -- overwrites the 16-byte data of every decal entry with the given allocation id and marks the component dirty
 // Retail: Fable.exe @ 0x0070A3E0, 69 bytes (`ret 8`), no callees.
 // Layout (retail, as the landed constructor 0x0070A520): Decals +0x0C is a 4-byte STLport list (the
@@ -23,6 +24,7 @@ struct SDecalNode {                     // STLport _List_node<CTCTextureDecal::C
     CDecalEntry Entry;                  // +0x08
 };
 
+class CCompositeBlendDesc;
 class CTCTextureDecal { public:
     void* __vftable;                    // +0x00
     unsigned char _pad_0x04[0x8];       // +0x04 CTCBase
@@ -30,14 +32,14 @@ class CTCTextureDecal { public:
     unsigned char EngineDecals[0xc];    // +0x10 vector<CEngineTextureDecal>
     long CurrentAllocEntryID;           // +0x1c
     bool Dirty;                         // +0x20
-    void ChangeDecal(long id, const SDecalData& data);
+    void ChangeDecal(long, CCompositeBlendDesc&);
 };
 
-void CTCTextureDecal::ChangeDecal(long id, const SDecalData& data)
+void CTCTextureDecal::ChangeDecal(long id, CCompositeBlendDesc& data)
 {
     for (SDecalNode* node = Decals->Next; node != Decals; node = node->Next) {
         if (node->Entry.m_allocEntryID == id) {
-            node->Entry.m_data = data;
+            node->Entry.m_data = ((SDecalData const&)data);
             Dirty = true;
         }
     }

@@ -34204,7 +34204,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f6150'
-        Module = 'CTCUserActionPointBase'
+        Module = 'CTCTargetingAI'
         Source = '00/7f/CTCUserActionPointBase_IsActionPointFree_007f6150.cpp'
         TestSource = '00/7f/CTCUserActionPointBase_IsActionPointFree_007f6150_test.cpp'
         PassPattern = '007f6150_TEST PASS'
@@ -40504,7 +40504,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004afdb0'
-        Module = 'CEngine'
+        Module = 'CQuestManager'
         Source = '00/4a/CEngine_ChangeCameraAngle_004afdb0.cpp'
         TestSource = '00/4a/CEngine_ChangeCameraAngle_004afdb0_test.cpp'
         PassPattern = 'CAMANGLE_OK'
@@ -123047,7 +123047,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065d8f6'
-        Module = '_global'
+        Module = 'CCountedPointer<CVillageTaskCarryCrate>'
         Source = '00/65/CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065d8f6.cpp'
         TestSource = '00/65/CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_0065d8f6_test.cpp'
         PassPattern = 'PASS_0065d8f6'
@@ -127219,7 +127219,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007a5420'
-        Module = 'CBaseObjectPropertyForwarder'
+        Module = 'CTCForcePushPower'
         Source = '00/7a/CBaseObjectPropertyForwarder_NotifyOwnerProperty150_007a5420.cpp'
         TestSource = '00/7a/CBaseObjectPropertyForwarder_NotifyOwnerProperty150_007a5420_test.cpp'
         PassPattern = 'NOTIFY_PROPERTY_150 PASS'
@@ -184868,7 +184868,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008b0600'
-        Module = 'CGameScriptThing'
+        Module = 'CCombatSequenceBase'
         Source = '00/8b/CGameScriptThing_DecrementScriptCounter_008b0600.cpp'
         TestSource = '00/8b/CGameScriptThing_DecrementScriptCounter_008b0600_test.cpp'
         PassPattern = '008b0600_TEST PASS'

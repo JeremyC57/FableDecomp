@@ -1,3 +1,4 @@
+// Leaf: ?CancelMove@CTCForcePushPower@@QAEXXZ
 // Retail 0x007A5420. Manifest/BSim labels this row `_Dest_val<...>`; the body is a
 // property-change notification forwarded to the owner object held at +4.
 // 0x004C9840 is CBaseObject::OnPropertyChanged.
@@ -8,12 +9,12 @@ class CBaseObject { public:
     void OnPropertyChanged(int propertyId);
 };
 
-struct CFlashPropertySender150 {
+struct CTCForcePushPower {
     void* m_pUnknown0;
     CBaseObject* m_pOwner;
-    void NotifyOwnerProperty150();
+    void CancelMove();
 };
 
-void CFlashPropertySender150::NotifyOwnerProperty150() {
+void CTCForcePushPower::CancelMove() {
     reinterpret_cast<CThing*>(m_pOwner)->RemoveTC((ETCInterfaceType)(150));
 }

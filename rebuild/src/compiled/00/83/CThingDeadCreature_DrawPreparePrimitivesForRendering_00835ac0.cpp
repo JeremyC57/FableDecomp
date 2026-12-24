@@ -10,13 +10,15 @@
 // Shape: the info reference kept in edi across the base call; the success path is the `if` body with `mov al,1`.
 class CEnginePrimitivePrepareInfo;
 
+namespace NGraphicAppearance {
 struct CTCGraphicAppearance {
-    void PrepareForDraw(const CEnginePrimitivePrepareInfo& info);   // 0x004BE4E0
+    void Draw(CEnginePrimitivePrepareInfo const&);   // 0x004BE4E0
 };
+}
 
 class CThingPhysical { public:
     unsigned char         _pad04[0x60];             // +0x04 (NF311: the vptr is +0x00; the member below is virtual)
-    CTCGraphicAppearance* m_pGraphicAppearance; // +0x64
+    NGraphicAppearance::CTCGraphicAppearance* m_pGraphicAppearance; // +0x64
     virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x006A64D0 (UAE, both PDBs)
 };
 
@@ -27,7 +29,7 @@ class CThingDeadCreature : public CThingPhysical { protected:   // NF311: MAE (E
 bool CThingDeadCreature::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     if (CThingPhysical::DrawPreparePrimitivesForRendering(info)) {
-        m_pGraphicAppearance->PrepareForDraw(info);
+        m_pGraphicAppearance->Draw(info);
         return true;
     }
     return false;

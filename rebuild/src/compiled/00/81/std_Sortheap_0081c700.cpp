@@ -1,5 +1,5 @@
 // std::_Sort_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess pred) -- Dinkumware _Sort_heap over a (long key, 36-byte POD) vector: pop the root to the back until one element remains
-// Leaf: _Sort_heap
+// Leaf: ?_Sort_heap@@YIXPAUSKeyedBlock40@@0UCKeyPairCompareLess@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081C700, length 201 bytes (+ int3 padding), `ret 4`.
 // Identity: the catalog label `_Sort_heap<pair<unsigned long,C3DDummyObject>*,...>` is propagated over the
 // byte-identical skeleton (stride 0x28: the 0x66666667 / sar 4 divide by 40; Ego_r.pdb C3DDummyObject is 52
@@ -25,14 +25,13 @@ struct CKeyPairCompareLess {                // empty, passed by value
     bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
 };
 
-void __fastcall _Adjust_heap(SKeyedBlock40* first, int hole, int bottom, SKeyedBlock40 value,
-                             CKeyPairCompareLess pred);   // 0x0081AB40
+namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __adjust_heap(T1, T2, T2, T3, T4); }   // 0x0081AB40
 
 inline void _Pop_heap(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40* dest, SKeyedBlock40 value,
                       CKeyPairCompareLess pred, int*)
 {
     *dest = *first;
-    _Adjust_heap(first, 0, int(last - first), value, pred);
+    std::__adjust_heap< SKeyedBlock40*,int,SKeyedBlock40,CKeyPairCompareLess >(first, 0, int(last - first), value, pred);
 }
 
 inline void _Pop_heap_0(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess pred, SKeyedBlock40*)

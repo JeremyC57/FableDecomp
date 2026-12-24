@@ -1,17 +1,17 @@
-#include "rebuild_abi.h"
-// CEngine::ChangeCameraAngle @ 0x004afdb0
-// push esi; mov esi,ecx; lea ecx,[esi+0x58]; call sub; mov byte[esi+0x8f],1; pop esi; ret
-// Invoke a member on the embedded camera subobject at +0x58, then flag the change.
-struct CCameraSub;
-extern "C" void FABLE_FASTCALL FableCameraSubTick_4afdb0(CCameraSub *sub);
-class CEngine { public:
-    char pad00[0x58];
-    char m_cameraSub[0x8f-0x58];  // subobject region starting at +0x58
-    unsigned char m_changed;      // +0x8f
-    void ChangeCameraAngle();
-};
-void CEngine::ChangeCameraAngle()
+// CQuestManager::RemoveAllAvailableQuestCards() -- empty the list of quest cards on offer and mark the cards for an update
+// Leaf: ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004AFDB0, 20 bytes.
+// Name: Ego_r.pdb (0x004B6380, 20 bytes) and FableWin.pdb. The callee 0x004B8BB0 clears a list of CQuestManager::CQuestCard; +0x58 is AvailableQuestCardTypes and
+//   +0x8F QuestCardsNeedUpdating; the only caller is CGameScriptInterface::RemoveAllAvailableQuestCardsFromGuild 0x00891510, on the quest manager.
+//   The old name CEngine::ChangeCameraAngle came from another function with the same bytes.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CQUESTMANAGER_REMOVEALLAVAILABLEQUESTCARDS
+#include "engine/CQuestManager.h"
+
+void CQuestManager::RemoveAllAvailableQuestCards()
 {
-    FableCameraSubTick_4afdb0((CCameraSub*)&m_cameraSub[0]);
-    m_changed = 1;
+    ((std::_List_base<CQuestCard, std::allocator<CQuestCard> >*)AvailableQuestCardTypes)->clear();   // 0x004B8BB0
+    QuestCardsNeedUpdating = true;
 }

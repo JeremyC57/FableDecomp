@@ -20,12 +20,14 @@ class C2DVector { public:
     C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) { }
 };
 float __fastcall GFGet2DDistance(const C2DVector& a, const C2DVector& b);   // 0x009E2460 (NF34: Ego_r + FableWin ?GFGet2DDistance@@YIMABVC2DVector@@0@Z)
+namespace NGraphicAppearance {
 struct CTCGraphicAppearance {
     bool WasRenderedLastFrame() const;               // 0x004BD200
 };
+}
 class CThing { public:
     unsigned char _pad00[0x64];
-    CTCGraphicAppearance* PTCGraphicAppearance;      // +0x64 (PDB +0x74)
+    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;      // +0x64 (PDB +0x74)
     const C3DVector& GetPos() const;            // 0x004C73D0
 };
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:

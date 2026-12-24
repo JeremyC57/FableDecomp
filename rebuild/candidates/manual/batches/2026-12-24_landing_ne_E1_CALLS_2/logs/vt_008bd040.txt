@@ -1,0 +1,5 @@
+008bd040.obj ??_7CCreatureAction_TeleportIn@@6B@ retail 0127e4ac slots 1 BAD notes 0
+  0 OK 008be150 ??_ECCreatureAction_TeleportIn@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 45, 1 emitted (our table is short)
+GATE2 BAD

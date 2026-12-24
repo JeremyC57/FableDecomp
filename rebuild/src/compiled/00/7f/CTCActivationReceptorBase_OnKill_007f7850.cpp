@@ -17,8 +17,8 @@ class CInformTriggerOfReceptorDeath { public:         // 4-byte functor
     void operator()(CThing* trigger);
 };
 
-CInformTriggerOfReceptorDeath __fastcall _For_each(CThing** first, CThing** last, CInformTriggerOfReceptorDeath func);   // 0x007F7B70
-template<class It, class Fn> inline Fn for_each(It first, It last, Fn func) { return _For_each(first, last, func); }
+namespace std { template <class T1, class T2> T2 __fastcall _For_each(T1, T1, T2); }   // 0x007F7B70
+template<class It, class Fn> inline Fn for_each(It first, It last, Fn func) { return std::_For_each< CThing**,CInformTriggerOfReceptorDeath >(first, last, func); }
 
 struct CThingPtrVector {                       // retail std::vector<CThing*> (12 bytes)
     CThing** m_first;

@@ -20,8 +20,12 @@ class CCreatureAction_DropWeapon : public CCreatureActionBase {
 public:
     virtual void PerformAction();
     virtual CCreatureActionBase * Clone() const;
+#ifdef FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_DROPWEAPON_DECL
+public:
+    static void __fastcall DropWeapon(CThing&, CTCCarrying&, CThing&);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DropWeapon) == 0xa8);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CCreatureAction_DropWeapon) == 0xa8);
 #else
 
 #pragma pack(push, 1)
@@ -30,6 +34,10 @@ public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
     unsigned char _pad_0x84[0x24];                           // +0x84
+#ifdef FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_DROPWEAPON_DECL
+public:
+    static void __fastcall DropWeapon(CThing&, CTCCarrying&, CThing&);
+#endif
 };
 #pragma pack(pop)
 

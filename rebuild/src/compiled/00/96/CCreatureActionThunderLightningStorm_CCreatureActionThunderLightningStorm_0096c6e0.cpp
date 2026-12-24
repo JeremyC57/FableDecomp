@@ -29,7 +29,6 @@ protected:
 class CCreatureAction_ThunderLightningStorm : public CCombatActionBase {
 public:
     CCreatureAction_ThunderLightningStorm(CThingCreatureBase& owner);
-    virtual ~CCreatureAction_ThunderLightningStorm();
 };
 CCreatureAction_ThunderLightningStorm::CCreatureAction_ThunderLightningStorm(CThingCreatureBase& owner)
     : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING"))

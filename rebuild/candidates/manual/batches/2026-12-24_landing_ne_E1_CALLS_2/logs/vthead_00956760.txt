@@ -1,0 +1,5 @@
+00956760.obj ??_7CCombatAction_WillShieldInto@@6B@ retail 0129461c slots 1 BAD notes 0
+  0 OK 00956900 ??_ECCombatAction_WillShieldInto@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 73, 1 emitted (our table is short)
+GATE2 BAD

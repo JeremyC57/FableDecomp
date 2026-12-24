@@ -1,3 +1,4 @@
+// Leaf: ?Initialise@CCreatureAction_ScreamerDrainAttack@@UAEXXZ
 // CCreatureAction_ScreamerDrainAttack::Initialise() -- pick the drain-life cast animation: ST_CAST_DRAIN_LIFE_ADVANCE when the live target is farther (in the ground plane) than the creature's combat-type front-near limit, else ST_CAST_DRAIN_LIFE; then the combat-action Initialise
 // Retry 10b (chain-split sweep, FIXES B-16): the creature is a named local (`CThing* creature = PCreature.GetPItem();`) before its position is taken: retail keeps `this` in ebp and the target in ebx (the chained call swaps them).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B8BC0, length 240 bytes (plain `ret`, virtual).
@@ -10,6 +11,9 @@
 // Shape: the XY delta (target - creature) is a two-float local; the limit is read before the squared length, which is
 // evaluated right operand first (Y*Y, then X*X); `limit * limit < lengthSquared` is the `test ah,5 ; jp` ordered
 // less-than; the two animation names are if/else blocks whose SetAnimationName call and string destructor tail-merge.
+class CCombatTypeDef;
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETCOMBATTYPEDEF_DECL
+#include "engine/CThingCreatureBase.h"
 class C3DVector { public:
     float X, Y, Z;
     float GetMagnitudeSquared2D() const { return X * X + Y * Y; }
@@ -30,7 +34,6 @@ class CThing { public:
     unsigned char _pad0[0x91];
     unsigned char m_deleteFlags;                // +0x91 bit 0: being deleted
     const C3DVector& GetPos() const;       // 0x004C73D0
-    CCombatTypeDef* GetCombatTypeDef();         // 0x00666D10 (CThingCreatureBase)
 };
 
 class CBaseObject;
@@ -77,7 +80,7 @@ void CCreatureAction_ScreamerDrainAttack::Initialise()
         const C3DVector& to = target->GetPos();
         delta.X = to.X - from.X;
         delta.Y = to.Y - from.Y;
-        float limit = PCreature.GetPItem()->GetCombatTypeDef()->FrontNearLimit;
+        float limit = ((CCombatTypeDef*)&((CThingCreatureBase*)(PCreature.GetPItem()))->GetCombatTypeDef())->FrontNearLimit;
         if (delta.GetMagnitudeSquared2D() > limit * limit)
             advance = true;
     }

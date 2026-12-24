@@ -26,7 +26,6 @@ public:
 class CCreatureAction_TrollGroundPound : public CCombatActionBase {
 public:
     CCreatureAction_TrollGroundPound(CThingCreatureBase& creature, CThingCreatureBase& target);
-    virtual ~CCreatureAction_TrollGroundPound();
 };
 CCreatureAction_TrollGroundPound::CCreatureAction_TrollGroundPound(CThingCreatureBase& creature, CThingCreatureBase& target)
     : CCombatActionBase(creature, target, 150, CSoundPair())

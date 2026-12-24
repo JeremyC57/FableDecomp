@@ -13,6 +13,7 @@
 //   resident list (STLport list of CIntelligentPointer<CThing>) at +0x2C.
 // Shape: the member pointers are reached through inline accessors (`lea ecx,[eax+N]`); a null or dead resident `continue`s without advancing (as retail: the iterator is only advanced on the
 //   non-matching path, and reset to begin() after each kill).
+#define FABLE_RETAIL_CTHINGBUILDING_SETISAVAILABLEFORRESIDENCY_DECL
 #include "fable_compiler.h"
 class CThing;
 class CBaseObject;
@@ -78,7 +79,6 @@ class CThing { public:
     }
     CIntelligentPointer<CThing>& GetHomeBuilding() { return HomeBuilding; }
     CIntelligentPointer<CThing>& GetOtherResidence() { return OtherResidence; }
-    void SetIsAvailableForResidency(bool available);    // 0x0082E090
     void Kill(bool flag);                               // 0x004C9B80
     CScriptThing GetScriptThing() const;                      // 0x004C7E50
 };
@@ -104,6 +104,7 @@ public:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+#include "engine/CThingBuilding.h"
 
 CScriptThing CGameScriptInterface::SetResidency(const CScriptThing& building, bool resident)
 {
@@ -112,7 +113,7 @@ CScriptThing CGameScriptInterface::SetResidency(const CScriptThing& building, bo
         CThing* house = ((CThing*)building.GetPThing());
         if (house->m_flags & 0x40) {
             OverrideAutomaticHouseLocking(building, !resident);
-            house->SetIsAvailableForResidency(resident);
+            ((CThingBuilding*)house)->SetIsAvailableForResidency(resident);
             if (!resident && house->HasInterface(0x23)) {
                 CResidentList& residents = ((CVillage_Retail*)((CTCVillageMember*)(((CTCVillageMember_Retail*)house->GetInterface(0x23))))->GetPVillage())->Residents;
                 SResidentNode* it = residents._M_node->_M_next;
@@ -122,7 +123,7 @@ CScriptThing CGameScriptInterface::SetResidency(const CScriptThing& building, bo
                         continue;
                     if (resident.GetPItem()->GetHomeBuilding().GetPItem() == house) {
                         if (resident.GetPItem()->GetOtherResidence().GetPItem()) {
-                            resident.GetPItem()->GetOtherResidence().GetPItem()->SetIsAvailableForResidency(false);
+                            ((CThingBuilding*)(resident.GetPItem()->GetOtherResidence().GetPItem()))->SetIsAvailableForResidency(false);
                             evictedTo = resident.GetPItem()->GetOtherResidence().GetPItem();
                         }
                         resident.GetPItem()->Kill(true);

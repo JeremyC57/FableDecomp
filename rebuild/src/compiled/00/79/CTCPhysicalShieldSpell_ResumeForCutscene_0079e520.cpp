@@ -10,7 +10,7 @@
 // Shape: the owner is a named local taken first (edi, read before the GetString call); the string is a named local; the
 //   flag is cleared after the level/def/owner loads; the player test is `sete cl`
 //   pushed as the bool; the sound handle is stored before the string's destructor runs.
-// Leaf: ResumeForCutscene
+// Leaf: ?ResumeForCutscene@CTCPhysicalShieldSpell@@QAEXXZ
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
 
@@ -45,7 +45,7 @@ class CTCPhysicalShieldSpell { public:
     bool                                      Pausable;            // +0x44
     bool                                      Paused;              // +0x45
     bool                                      CutSceneCancelled;   // +0x46
-    unsigned long PlaySound(const CCharString& sound, bool player);   // 0x0079DE00
+    protected: unsigned long PlaySoundW(CCharString const&, bool); public:   // 0x0079DE00
     void ResumeForCutscene();
 };
 
@@ -55,6 +55,6 @@ void CTCPhysicalShieldSpell::ResumeForCutscene()
         CThing* owner = ParentThing;
         CutSceneCancelled = false;
         CCharString sound = GDefStringTable.GetString(PDef->LoopingSound[SpellLevel]);
-        LoopingSound = PlaySound(sound, owner->GetType() == 2);
+        LoopingSound = PlaySoundW(sound, owner->GetType() == 2);
     }
 }

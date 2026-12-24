@@ -1,5 +1,5 @@
 // CAnimateThing::GetMeshAnims(CIVCountedPointer<C3DAnimation>& first, CIVCountedPointer<C3DAnimation>& second) -- refresh the cached animation pointers, then hand out the two current ones through counted-pointer assignment
-// Leaf: ?GetMeshAnims@CAnimateThing@@QAEXAAV?$CIVCountedPointer@VC3DAnimation@@@@0@Z
+// Leaf: ?GetMeshAnims@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0070E6A0, 106 bytes (+6 int3), __fastcall, ret 8.
 // Callee: CAnimateThing::UpdateCachedAnims 0x0070E520 (on `this`); the release is the pointee's virtual
 // slot 1 (`call [eax+4]`).
@@ -38,18 +38,19 @@ public:
     }
 };
 
+class C3DAnimationBlendState;
 class CAnimateThing {
 public:
     unsigned char _pad_0x00[0x68];
     CIVCountedPointer<C3DAnimation> m_cachedFirst;  // +0x68
     CIVCountedPointer<C3DAnimation> m_cachedSecond; // +0x70
     private: void UpdateCachedAnims() const; public:                       // 0x0070E520   // naming step 3: ?UpdateCachedAnims@CAnimateThing@@ABEXXZ (PDB access/const)
-    void GetMeshAnims(CIVCountedPointer<C3DAnimation>& first, CIVCountedPointer<C3DAnimation>& second);
+    void GetMeshAnims(C3DAnimationBlendState&, C3DAnimationBlendState&) const;
 };
 
-void CAnimateThing::GetMeshAnims(CIVCountedPointer<C3DAnimation>& first, CIVCountedPointer<C3DAnimation>& second)
+void CAnimateThing::GetMeshAnims(C3DAnimationBlendState& first, C3DAnimationBlendState& second) const
 {
     UpdateCachedAnims();
-    first = m_cachedFirst;
-    second = m_cachedSecond;
+    ((CIVCountedPointer<C3DAnimation>&)first) = m_cachedFirst;
+    ((CIVCountedPointer<C3DAnimation>&)second) = m_cachedSecond;
 }

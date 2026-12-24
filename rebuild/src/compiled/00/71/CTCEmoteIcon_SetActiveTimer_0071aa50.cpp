@@ -1,3 +1,4 @@
+// Leaf: ?SetActiveTimer@CTCEmoteIcon@@QAEXM@Z
 // CTCEmoteIcon::SetActiveTimer(float seconds) -- -1 seconds means "forever" (ActiveTimer = -1), 0 means "off" (ActiveTimer = 0), anything else is converted to a frame count through the world's static seconds-to-frames helper
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071AA50, length 85 bytes.
 // Callees: CTCBase::PeekComponent() const @ 0x00686D60 (Ego_r.pdb) (out of line: returns [g_pMainGameComponent 0x013B8A1C]+0x1c, `this` unused; the object is not identified -- the manifest's CViewBase::GetDisplayEngine is propagated, landed 0x007E1F70 calls it GetSubsystem),
@@ -14,7 +15,7 @@
 #include "engine/CTCBase.h"
 
 class CMainGameComponent { public:
-    static long __stdcall SecondsToFrames(float seconds);   // 0x00415FC1
+    static long __fastcall ConvertSecondsToWF(float);   // 0x00415FC1
 };
 
 class CTCEmoteIcon : public CTCBase { public:
@@ -37,5 +38,5 @@ void CTCEmoteIcon::SetActiveTimer(float seconds)
     else if (seconds == 0.0f)
         ActiveTimer = 0;
     else
-        ActiveTimer = PeekComponent().SecondsToFrames(seconds);
+        ActiveTimer = PeekComponent().ConvertSecondsToWF(seconds);
 }

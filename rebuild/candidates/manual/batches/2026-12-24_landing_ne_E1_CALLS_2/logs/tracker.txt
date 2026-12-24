@@ -1,0 +1,47 @@
+moves 44 expected 44
+
+MOVE	00415fc1	split_fixable	->	agree_pdb	1	?ConvertSecondsToWF@CMainGameComponent@@SIJM@Z
+MOVE	004afdb0	split_unknown	->	agree_pdb	1	?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ
+MOVE	004b8bb0	split_unknown	->	agree_std	1	?clear@?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXXZ
+MOVE	004bd200	split_fixable	->	agree_pdb	1	?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+MOVE	005eb9e0	split_fixable	->	agree_pdb	1	?FrameUpdate@CTCTavernGame@@UAEXXZ
+MOVE	0065d8f6	split_unknown	->	split_fixable	2	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z
+MOVE	0066e9e9	split_fixable	->	agree_pdb	1	?GetAllRegisteredInventoryScreens@CManager@NHeroInformationScreens@@ABEXAAV?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@@Z
+MOVE	006a22d0	split_fixable	->	agree_pdb	1	?RemoveAllThingsInPrimarySlot@CTCCarrying@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z
+MOVE	006a4ba0	split_fixable	->	agree_pdb	1	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z
+MOVE	006af1a0	split_fixable	->	agree_pdb	1	??RCMessageEventFilter_HasExtraData@@QBE_NABVCMessageEvent@@@Z
+MOVE	006b8e70	split_fixable	->	agree_std	1	??$swap@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YIXAAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0@Z
+MOVE	006d5ae0	split_fixable	->	agree_pdb	1	?GetCurrentStateGroupType@CThingAICreature@@QBE?AW4EAIStateGroupType@@XZ
+MOVE	006e0f10	split_fixable	->	agree_pdb	1	?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z
+MOVE	00700780	split_fixable	->	agree_pdb	1	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
+MOVE	00704790	split_fixable	->	agree_pdb	1	?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z
+MOVE	00706800	split_fixable	->	agree_pdb	1	?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z
+MOVE	0070a3e0	split_fixable	->	agree_pdb	1	?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z
+MOVE	0070e6a0	split_fixable	->	agree_pdb	1	?GetMeshAnims@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@0@Z
+MOVE	007331e0	split_fixable	->	agree_pdb	1	?IsBlocking@CTCCombat@@QBE_NXZ
+MOVE	00744440	split_fixable	->	agree_pdb	1	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+MOVE	00749e20	split_fixable	->	agree_pdb	1	?IsDepleted@CTCCreatureGenerator@@QBE_NXZ
+MOVE	00757b30	split_fixable	->	agree_pdb	1	?AddWound@CTCWound@@QAEXW4EBodyLocation@@@Z
+MOVE	0076b950	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IABV3@@Z
+MOVE	00777ee0	split_unknown	->	agree_std	1	??$_Sort_heap@PAJU?$less@J@std@@@std@@YIXPAJ0U?$less@J@0@@Z
+MOVE	0077d3e0	split_fixable	->	agree_pdb	1	?OnHeroCloseDoor@CTCHeroCentre@@QAEXXZ
+MOVE	00789085	split_unknown	->	agree_std	1	?erase@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@PAU32@@Z
+MOVE	0079de00	split_fixable	->	agree_pdb	1	?PlaySoundW@CTCPhysicalShieldSpell@@IAEKABVCCharString@@_N@Z
+MOVE	007a5420	split_fixable	->	agree_pdb	1	?CancelMove@CTCForcePushPower@@QAEXXZ
+MOVE	007b98c0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXPAPAVCThingAICreature@@IABQAV3@@Z
+MOVE	007e79c0	split_fixable	->	agree_pdb	1	?ProcessInput@CTCFireheartMinigame@@QAEXW4EFireheartMinigameInput@@@Z
+MOVE	007f6150	split_unknown	->	agree_pdb	1	?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ
+MOVE	007f7b70	split_fixable	->	agree_pdb	1	??$_For_each@PAPAVCThing@@VCInformTriggerOfReceptorDeath@@@std@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z
+MOVE	008250e0	split_fixable	->	agree_std	1	??$swap@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YIXAAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0@Z
+MOVE	00827fd0	split_fixable	->	agree_std	1	??$swap@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@std@@YIXAAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0@Z
+MOVE	0082b750	split_unknown	->	agree_unverified	1	?UpdateMarkersNow@CMiniMapDisplay@@QAEXXZ
+MOVE	0082e090	split_fixable	->	agree_pdb	1	?SetIsAvailableForResidency@CThingBuilding@@QAEX_N@Z
+MOVE	00845ce0	split_fixable	->	agree_pdb	1	?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z
+MOVE	00850280	split_unknown	->	agree_descriptive	1	?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ
+MOVE	0086f930	split_unknown	->	agree_std	1	??$__make_heap@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@HU12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@PAH0@Z
+MOVE	00882c40	split_unknown	->	agree_std	1	?clear@?$_List_base@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ
+MOVE	008b0600	split_unknown	->	agree_pdb	1	?IncrementActionIndex@CCombatSequenceBase@@QAEXXZ
+MOVE	008f1d40	split_fixable	->	agree_pdb	1	?FrameUpdate@CTCTavernGameCardBase@@UAEXXZ
+MOVE	008f6c90	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXPAVCHeightMapCell@@IABV3@@Z
+MOVE	008fbab0	split_unknown	->	agree_std	1	?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

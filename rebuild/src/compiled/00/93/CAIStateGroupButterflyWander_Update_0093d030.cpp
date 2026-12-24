@@ -66,13 +66,12 @@ class CAIStateGroupBase { public:
     void Terminate();                              // 0x008FCF40
 };
 
-struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
+struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase { protected: EAIActionReturn AIAction_RandomFlyToPos(C3DVector const&); public:
     unsigned char _pad14[0x10];
     C3DVector StartPos;                            // +0x24
 protected:
     bool GetRandomFlightPos(const C3DVector& centre, float radius, C3DVector& out, bool flag) const;   // 0x00912700 ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z (Ego_r: protected const)
 public:
-    long ExecuteFlyingPath(const C3DVector* target);   // 0x009130D0
 };
 
 struct CAIStateGroup_ButterflyWander : CAIStateGroup_FlyingThingBase {
@@ -86,7 +85,7 @@ void CAIStateGroup_ButterflyWander::Update()
         Terminate();
         return;
     }
-    if (ExecuteFlyingPath(&target) == 2) {
+    if (((long)this->AIAction_RandomFlyToPos(*(C3DVector const*)(&target))) == 2) {
         unsigned long* seed = GetPWorldSeed();
         *seed = *seed * 0x24a1 + 0x24df;
         *seed = GFROR13(*seed);

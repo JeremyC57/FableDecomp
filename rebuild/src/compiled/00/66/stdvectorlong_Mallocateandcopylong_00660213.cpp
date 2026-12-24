@@ -1,5 +1,5 @@
 // std::vector<long>::_M_allocate_and_copy<long*>(unsigned int n, long* first, long* last) -- STLport growth helper: allocate n longs and copy [first, last) into the block (memmove), return the block
-// Leaf: ??$_M_allocate_and_copy@
+// Leaf: ??$_M_allocate_and_copy@PAJ@?$vector@JV?$allocator@J@std@@@std@@IAEPAJIPAJ0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00660213, 45 bytes, thiscall `ret 0Ch` (n, first, last; `this` never read -- the
 // allocator is empty). Only caller: vector<long>::reserve @ 0x00660684 (call at 0x006606AF), whose first caller is the
 // CTCVillage serialiser at 0x0065CED5 reserving PlayersCrimes.size() longs (crime handles), so the element is `long`
@@ -14,7 +14,7 @@
 #pragma optimize("s", on)
 
 extern "C" void* __cdecl malloc(unsigned int size);                                    // 0x00BFEA0E
-void* __fastcall __copy_trivial(const void* __first, const void* __last, void* __result);   // 0x00405BA0
+namespace std { void* __fastcall __copy_trivial(void const*, void const*, void*); }   // 0x00405BA0
 
 namespace std {
 
@@ -33,7 +33,7 @@ template <class V, class A> struct _STLP_alloc_proxy : public A {
 template <class _Tp>
 FABLE_FORCEINLINE _Tp* __uninitialized_copy(const _Tp* __first, const _Tp* __last, _Tp* __result, const __true_type&)
 {
-    return (_Tp*)__copy_trivial(__first, __last, __result);
+    return (_Tp*)std::__copy_trivial(__first, __last, __result);
 }
 
 template <class T, class A> class _Vector_base {

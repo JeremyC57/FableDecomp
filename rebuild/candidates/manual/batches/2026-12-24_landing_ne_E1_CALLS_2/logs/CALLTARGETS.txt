@@ -1,0 +1,11 @@
+stand-in 006b7380 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 006b7380 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 006b7380 -> 006b6f50 ??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInterna | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@USRecord30@FableDestroy_006b
+stand-in 006ba100 -> 006b8e70 ??$swap@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YIXAAU?$p | home self ??$iter_swap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@PAU12@@s
+stand-in 00826180 -> 008250e0 ??$swap@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@ | home self ??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std
+stand-in 00828f60 -> 00827fd0 ??$swap@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@s | home self ??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@
+stand-in 00855c40 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bc0c0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008ce3f0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 0094e5f0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+CALLTARGETS E1_CALLS_2: 433 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

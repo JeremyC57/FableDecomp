@@ -38,9 +38,8 @@ class CTCHeroOpinionDeedLog { public:                  // interface 0x51
     void RemoveDeedStillSearchingForWitnesses(long deed);   // 0x006C5920
 };
 class CTCOpinionSource;
-class COpinionReactionManager { public:
+class COpinionReactionManager { public: bool AttachOpinionSource(CThing&, CCharString const&, CTCOpinionSource**) const; public:
     void ClearOpinionSource(CThing& thing, bool flag);                                      // 0x007008C0
-    bool AttachOpinionSource(CThing* thing, const CCharString& name, CTCOpinionSource** source);   // 0x00700780
 };
 class CWorld { public:
     unsigned char _pad00[0x74];
@@ -111,7 +110,7 @@ void CTCCreatureGroupBoastingCrowd::OnHeroAttackCrowdMember()
         if (name != "") {
             CTCOpinionSource* source;
             COpinionReactionManager* manager = GetWorld().OpinionReactionManager;
-            if (manager->AttachOpinionSource(PHero.Get(), name, &source))
+            if (((COpinionReactionManager*)manager)->AttachOpinionSource(*(CThing*)(PHero.Get()), name, &source))
                 ++HeroOpinionSourcesPushed;
         }
         CrowdState = 10;

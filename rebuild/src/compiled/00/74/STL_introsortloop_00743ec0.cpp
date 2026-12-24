@@ -1,5 +1,5 @@
 // std::__introsort_loop(pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* first, pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* last, pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>*, int depth_limit, CKeyPairCompareLess comp) -- quicksort the mode-registry entries around a median-of-three pivot until the runs are 16 or shorter, falling back to a heap sort at the depth limit
-// Leaf: __introsort_loop
+// Leaf: ?__introsort_loop@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@00HV?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00743EC0, 196 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, last in edx,
 //   then the value-type tag pointer, the depth limit and the empty comparator on the stack).
 // Callees: __unguarded_partition(first, last, pivot, comp) @ 0x0073DE50 (__fastcall, `ret 0Ch`), itself (the right
@@ -56,7 +56,7 @@ inline const T& __median(const T& a, const T& b, const T& c, Compare comp)
         return b;
 }
 
-TModePair* __fastcall __unguarded_partition(TModePair* first, TModePair* last, TModePair pivot, TModeLess comp);       // 0x0073DE50
+template <class T1, class T2, class T3> T1 __fastcall __unguarded_partition(T1, T1, T2, T3);       // 0x0073DE50
 void __fastcall __partial_sort(TModePair* first, TModePair* middle, TModePair* last, TModePair*, TModeLess comp);      // 0x00743470
 
 inline void partial_sort(TModePair* first, TModePair* middle, TModePair* last, TModeLess comp)
@@ -72,9 +72,7 @@ void __fastcall __introsort_loop(TModePair* first, TModePair* last, TModePair*, 
             return;
         }
         --depth_limit;
-        TModePair* cut = __unguarded_partition(first, last,
-                                               TModePair(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)),
-                                               comp);
+        TModePair* cut = std::__unguarded_partition< std::pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>*,std::pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>,CKeyPairCompareLess<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo> >(first, last, TModePair(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)), comp);
         __introsort_loop(cut, last, (TModePair*)0, depth_limit, comp);
         last = cut;
     }

@@ -865,6 +865,12 @@ public:
     unsigned char            QuestsWithResourcesLoadedThatAreNotActivated[0xc];  // +0x9c set<CCharString,std::less<CCharString>,std::allocator<CCharString>_>
     unsigned char            PMostRecentValidUsedTarget[0x8]; // +0xa8 CIntelligentPointer<CThing>
     CCharStringData*         PMostRecentValidUsedTargetName_PStringData; // +0xb0 CCharString::PStringData
+#ifdef FABLE_RETAIL_CQUESTMANAGER_REMOVEALLAVAILABLEQUESTCARDS
+    // Opt-in (E1_CALLS_2, rows 0x004AFDB0 / 0x00891510): declarations only, no layout change. Ego_r.pdb 0x004B6380 (20 bytes) + FableWin.pdb
+    // ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ.
+    class CQuestCard;
+    void RemoveAllAvailableQuestCards();                     // 0x004AFDB0
+#endif
 };
 #pragma pack(pop)
 

@@ -22,6 +22,11 @@ class CWorld;
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+namespace std { template <class T1, class T2> struct pair; }
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
+#include "stlport/fable_containers.h"
+namespace std { template <class T1> class allocator; }
 template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // 0x004CC340
 namespace { float __fastcall GetUpdateTimeForThing(const CThing& thing, const CWorld& world); }   // 0x00787C62 (file-local in the PDB)
 
@@ -35,7 +40,6 @@ struct CHitThingVector {
     SHitThing* _M_end_of_storage;
     SHitThing* begin() { return _M_start; }
     SHitThing* end() { return _M_finish; }
-    SHitThing* erase(SHitThing* position);              // 0x00789085
 };
 
 class CFadeInFadeOutBase { public:
@@ -79,7 +83,7 @@ void CTCTrapBase::FrameUpdate()
             --it->second;
             ++it;
         } else {
-            it = HitThings.erase(it);
+            it = ((SHitThing*)((std::vector<std::pair<CIntelligentPointer<CThing>,long>,std::allocator<std::pair<CIntelligentPointer<CThing>,long> > >*)&HitThings)->erase((std::pair<CIntelligentPointer<CThing>,long>*)it));
         }
     }
     UpdateTriggerThings();

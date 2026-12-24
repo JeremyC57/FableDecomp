@@ -1,8 +1,6 @@
 #include "fable_compiler.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 // NPlayerGui::CDrawGuildSeal::Update() -- track the hero's ready-to-level-up state (an adult hero with an experience component; a rising edge queues the guild-seal message) and, once the current message has run out, show the next queued message unless the GUI or the display blocks it
-// Leaf: Update
+// Leaf: ?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065196C, length 274 bytes (frame pointer, `push ecx` frame).
@@ -20,11 +18,12 @@
 // success); IS_THING_ALIVE binds a converted base-pointer temporary in the frame slot, which the interface key then reuses; the
 // message text is a named CCharString local built before the argument pushes; the component lookup returns through ONE ternary
 // (`end-or-miss ? last : it`), which loads the component straight into ecx for the call (the if/assign form goes through eax).
-class CTCBase;
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27          // the called LowerBound 0x004365B0 is compiled as its owner is (/O2), not with this file's size flags
 #include "engine/CVectorMap.h"
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing { public:
     unsigned char _pad0[0x20];
@@ -66,7 +65,6 @@ struct CGuiDef {
     unsigned char _pad[0x1bc];
     long          GuildSealMessageSound;           // +0x1bc
 };
-extern CGuiDef* __fastcall PeekGuiDef();           // 0x00438570
 
 class CWorld { public:
     unsigned char _pad[0xd5];
@@ -75,7 +73,8 @@ class CWorld { public:
 public:
     static long __fastcall GetFrame();   // 0x0049D870
 };
-class CPlayerGui { public:
+class CPlayerGuiDef;
+class CPlayerGui { public: static CPlayerGuiDef const& __fastcall PeekGuiDef(); public:
     unsigned char _pad[0xf6];
     bool          BlockMessages;                   // +0xf6
 };
@@ -194,7 +193,7 @@ void CDrawGuildSeal::Update()
                 if (ready != ReadyToLevelUp) {
                     ReadyToLevelUp = ready;
                     if (ready) {
-                        CGuiDef* def = PeekGuiDef();
+                        CGuiDef* def = ((CGuiDef*)&CPlayerGui::PeekGuiDef());
                         CCharString text("", -1);
                         AddMessage(text, def->GuildSealMessageSound, false);
                     }

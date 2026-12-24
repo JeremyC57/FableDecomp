@@ -1,0 +1,9 @@
+??0SListIterator@@QAE@PAUSLongListNode@@@Z
+??A?$CRetailVector@U?$CRetailVector@UCModifierEntry@@@@@@QBEAAU?$CRetailVector@UCModifierEntry@@@@I@Z
+?_M_create_node@CLongList@@QAEPAUSLongListNode@@ABJ@Z
+?begin@?$CRetailVector@U?$CRetailVector@UCModifierEntry@@@@@@QBEPAU?$CRetailVector@UCModifierEntry@@@@XZ
+?begin@?$CRetailVector@UCModifierEntry@@@@QBEPAUCModifierEntry@@XZ
+?end@?$CRetailVector@UCModifierEntry@@@@QBEPAUCModifierEntry@@XZ
+?end@CLongList@@QAE?AUSListIterator@@XZ
+?insert@CLongList@@QAE?AUSListIterator@@U2@ABJ@Z
+?push_back@CLongList@@QAEXABJ@Z

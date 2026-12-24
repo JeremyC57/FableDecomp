@@ -454,6 +454,26 @@ public:
     void ForceAIReset();                                                 // 0x006D5AB0
     bool IsRegionFollowingOverriddenFromScript() const { return RegionFollowingOverriddenFromScript; }
 #endif // FABLE_RETAIL_CTHINGAICREATURE_REGIONLOAD
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETHASINFORMATION_DECL
+public:
+    bool GetHasInformation() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_FORCEAIRESET_DECL
+public:
+    void ForceAIReset();
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWANDERWITHINFORMATION_DECL
+public:
+    bool GetWanderWithInformation() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWAVEWITHINFORMATION_DECL
+public:
+    bool GetWaveWithInformation() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETCURRENTSTATEGROUPTYPE_DECL
+public:
+    EAIStateGroupType GetCurrentStateGroupType() const;
+#endif
 };
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_WIFE_QUERIES
 inline bool CThingAICreature::IsCourtable() const { return CanBeCourted; }
@@ -587,6 +607,26 @@ public:
     // Opt-in (CX1, rows 0x00911630 / 0x00933AA0 on this flat form): the declaration of the FABLE_RETAIL_CTHINGAICREATURE form above (Ego_r.pdb /
     // FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ, retail 0x0082FEC0). Declaration only.
     const class CThingGameObject* PeekPLoudestDetectableSound() const;   // 0x0082FEC0
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETHASINFORMATION_DECL
+public:
+    bool GetHasInformation() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_FORCEAIRESET_DECL
+public:
+    void ForceAIReset();
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWANDERWITHINFORMATION_DECL
+public:
+    bool GetWanderWithInformation() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWAVEWITHINFORMATION_DECL
+public:
+    bool GetWaveWithInformation() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETCURRENTSTATEGROUPTYPE_DECL
+public:
+    EAIStateGroupType GetCurrentStateGroupType() const;
 #endif
 };
 #pragma pack(pop)

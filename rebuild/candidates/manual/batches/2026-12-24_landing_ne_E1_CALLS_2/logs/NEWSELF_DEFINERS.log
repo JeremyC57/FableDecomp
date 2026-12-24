@@ -1,0 +1,17 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: operator ??RCMessageEventFilter_HasExtraData@@QBE_NABVCMessageEvent@@@Z: 53 class-token rows, 8 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 33953 landed candidate objects
+orphan check: preprocessor cache 35625 hits, 7 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33948 hits (1634 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??RCMessageEventFilter_HasExtraData@@QBE_NABVCMessageEvent@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?CancelMove@CTCForcePushPower@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z: 13 landed objects define or reference it, 13 not cleared
+  ?GetMeshAnims@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IncrementActionIndex@CCombatSequenceBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsDepleted@CTCCreatureGenerator@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnHeroCloseDoor@CTCHeroCentre@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

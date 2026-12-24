@@ -168,6 +168,18 @@ private:
 public:
  virtual ~CTCPerceiveThing();
  CTCPerceiveThing & operator=(const CTCPerceiveThing & p0);
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
+public:
+    bool IsThingPerceived() const;
+#endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SETASINDIRECTLYAWAREOFPERCEIVEDTHING_DECL
+public:
+    void SetAsIndirectlyAwareOfPerceivedThing();
+#endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL
+public:
+    float GetSoundRadius() const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(123, sizeof(CTCPerceiveThing)==0x58);
 #ifdef FABLE_RETAIL_CTCPERCEIVETHING_TIMEVISIBILITY_INLINE
@@ -360,6 +372,18 @@ protected:
     bool PerceptionCombat;
     long FrameHitByPerceivedThing;
 #endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
+public:
+    bool IsThingPerceived() const;
+#endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SETASINDIRECTLYAWAREOFPERCEIVEDTHING_DECL
+public:
+    void SetAsIndirectlyAwareOfPerceivedThing();
+#endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL
+public:
+    float GetSoundRadius() const;
+#endif
 };
 #ifdef FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
 FABLE_STATIC_ASSERT_AT(242, sizeof(CTCPerceiveThing)==0x58);
@@ -442,6 +466,18 @@ public:
     bool             PerceptionCombat;                       // +0x50
     unsigned char    _pad_0x51[0x3];                         // +0x51
     long             FrameHitByPerceivedThing;               // +0x54
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
+public:
+    bool IsThingPerceived() const;
+#endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SETASINDIRECTLYAWAREOFPERCEIVEDTHING_DECL
+public:
+    void SetAsIndirectlyAwareOfPerceivedThing();
+#endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL
+public:
+    float GetSoundRadius() const;
+#endif
 };
 #pragma pack(pop)
 

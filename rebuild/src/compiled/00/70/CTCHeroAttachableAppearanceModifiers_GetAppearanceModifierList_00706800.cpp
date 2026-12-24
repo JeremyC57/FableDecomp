@@ -1,5 +1,5 @@
 // CTCHeroAttachableAppearanceModifiers::GetAppearanceModifierList(list<long>& out, EHeroAttachableAppearanceModifierType type) const -- append the def index of every worn modifier of one appearance type to a caller list
-// Leaf: GetAppearanceModifierList
+// Leaf: ?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00706800, length 86 bytes (+ int3 padding). __fastcall, `ret 8`.
 //         Ego_r.pdb: `?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z`.
 // Callees: malloc (CRT import thunk) @ 0x00BFEA0E -- the STLport list node allocator.
@@ -67,6 +67,9 @@ template <class T> struct CRetailVector {                       // STLport vecto
     T& operator[](unsigned int n) const { return *(begin() + n); }
 };
 
+namespace std { template <class T1, class T2> class list; }
+namespace std { template <class T1> class allocator; }
+enum EHeroAttachableAppearanceModifierType { EHeroAttachableAppearanceModifierType_Force32 = 0x7fffffff };
 class CTCHeroAttachableAppearanceModifiers {
 public:
     virtual void v00();
@@ -76,12 +79,12 @@ public:
     unsigned char Changed : 1;                                  // +0x14 bit 0
     unsigned char _pad15[0x30 - 0x15];
     CRetailVector< CRetailVector<CModifierEntry> > AppearanceModifiers;   // +0x30
-    void GetAppearanceModifierList(CLongList& out, long type) const;
+    void GetAppearanceModifierList(std::list<long,std::allocator<long> >&, EHeroAttachableAppearanceModifierType) const;
 };
 
-void CTCHeroAttachableAppearanceModifiers::GetAppearanceModifierList(CLongList& out, long type) const
+void CTCHeroAttachableAppearanceModifiers::GetAppearanceModifierList(std::list<long,std::allocator<long> >& out, EHeroAttachableAppearanceModifierType type) const
 {
-    const CRetailVector<CModifierEntry>& modifiers = AppearanceModifiers[type];
+    const CRetailVector<CModifierEntry>& modifiers = AppearanceModifiers[((long)type)];
     for (const CModifierEntry* it = modifiers.begin(); it != modifiers.end(); ++it)
-        out.push_back(it->DefIndex);
+        ((CLongList&)out).push_back(it->DefIndex);
 }

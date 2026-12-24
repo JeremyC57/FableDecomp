@@ -26,7 +26,6 @@ public:
 class CCreatureAction_BlockCounter : public CCombatActionBase {
 public:
     CCreatureAction_BlockCounter(CThingCreatureBase& creature, CThingCreatureBase& target);
-    virtual ~CCreatureAction_BlockCounter();
 };
 CCreatureAction_BlockCounter::CCreatureAction_BlockCounter(CThingCreatureBase& creature, CThingCreatureBase& target)
     : CCombatActionBase(creature, target, 150, CSoundPair())

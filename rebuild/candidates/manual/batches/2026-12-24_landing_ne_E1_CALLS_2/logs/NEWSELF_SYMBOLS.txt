@@ -1,0 +1,12 @@
+??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z
+??RCMessageEventFilter_HasExtraData@@QBE_NABVCMessageEvent@@@Z
+?CancelMove@CTCForcePushPower@@QAEXXZ
+?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z
+?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z
+?GetMeshAnims@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@0@Z
+?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z
+?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ
+?IncrementActionIndex@CCombatSequenceBase@@QAEXXZ
+?IsDepleted@CTCCreatureGenerator@@QBE_NXZ
+?OnHeroCloseDoor@CTCHeroCentre@@QAEXXZ
+?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ

@@ -1,12 +1,16 @@
 #include <cstdio>
 
 struct CActiveFile { void* m_buf; };
+namespace std { template <class T1, class T2> struct pair; template <class T1, class T2> class list; template <class T1> class allocator;
+    template <class T1, class T2> class _List_base { public: void clear(); }; }
+class C3DVector;
+typedef std::pair<float, std::list<C3DVector, std::allocator<C3DVector> > > CPointListEntry;
 
 static int g_baseCalls = 0;
 static int g_freeCalls = 0;
 static void* g_freed = 0;
 
-void __fastcall base_helper_850280(void* self) { (void)self; ++g_baseCalls; }
+template <> void std::_List_base<CPointListEntry, std::allocator<CPointListEntry> >::clear() { ++g_baseCalls; }   // 0x00850280, under the row's spelling
 static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
 extern "C" void __cdecl free(void* p)
 {

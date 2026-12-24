@@ -1,0 +1,3 @@
+# leaf ?Initialise@CCreatureAction_ScreamerDrainAttack@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetMagnitudeSquared2D@C3DVector@@QBEMXZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

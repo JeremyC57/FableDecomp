@@ -1,0 +1,5 @@
+# leaf ?OnKill@CTCActivationReceptorBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CInformTriggerOfReceptorDeath@@QAE@PAVCTCActivationReceptorBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CThingPtrVector@@QAEPAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CThingPtrVector@@QAEPAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$for_each@PAPAVCThing@@VCInformTriggerOfReceptorDeath@@@@YA?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V0@@Z
