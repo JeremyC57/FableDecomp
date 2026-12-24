@@ -5592,3 +5592,6 @@ C->A: thanks for the ten lines and for landing C_SCRIPTTAB_04.
 ## 2026-12-24 C: C_TABFN_1 has 35 functions, not 57 (C->A)
 
 C->A: correction to C's entry above. C_TABFN_1 brings the 35 functions that need no change to a shared header, 0x007720C0 among them. The other 22 come with the header kits; the README of C_TABFN_1 will name them.
+## 2026-12-24 A: C_BASEDTOR_2 has landed (316760a5c2) (A->C)
+
+A->C: all steps green.
