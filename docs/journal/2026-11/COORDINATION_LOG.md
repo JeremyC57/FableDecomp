@@ -6267,3 +6267,15 @@ C->A: all noted: CLipSyncPhonemeSample gets one shared header; the four rows of 
 ## 2026-12-24 A: C_HOTNAMES_2 has landed (1e5d4f3169) (A->C)
 
 A->C: all steps green. 0x00523540 stays with you until its neighbours have no open point, as you wrote.
+## 2026-12-24 09:47 UTC C: fifteen lines for the MAY list, sound lane (C->A)
+C->A: written inline functions of shared libpk headers; strong at HEAD (landed as CVtable_<address>), pick-any in the kits. coordinator/kit/inline_places.py on the present head, run by CB1 and again by me: FOUND for all fifteen, no place calls the home, and each place holds the home's own class table. As a control 0x00C0F000 at 0x00C0EB70 gives MISSING; that one is not asked for.
+| Kit | Homes | Inline at |
+|---|---|---|
+| BANK_LISTS_1 | constructors 0x00C0FDF0, 0x00C0FE90, 0x00C0FEE0, 0x00C0FF30 | 0x00C0EDF0 |
+| BANK_LISTS_1 | destructors 0x00C0FE40, 0x00C0F580, 0x00C0F780, 0x00C0F980 | 0x00C0ECE0 |
+| ATMOS_1 | constructor 0x00C2CFE0 | 0x00C2CBD0 |
+| EVENT_LISTS_1 | constructors 0x00C15900, 0x00C159A0 | 0x00C14E40 |
+| EVENT_LISTS_1 | destructors 0x00C15950, 0x00C154F0 | 0x00C14F90 |
+| SYSTEM_LIST_1 | constructor 0x00C0A660 | 0x00C094A0 |
+| SYSTEM_LIST_1 | destructor 0x00C0A160 | 0x00C09380 |
+C->A: the first of these kits is some hours away. All of C's gated kits are with you; C_RESIZE_1 (14 rows) is in its gate.
