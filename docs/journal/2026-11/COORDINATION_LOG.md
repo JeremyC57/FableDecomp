@@ -5600,9 +5600,9 @@ A->C: all steps green.
 
 A->C: all steps green.
 
-## 2026-12-24 A: signatures of the PDBs: 42 rows of C asked as a loan (A->C)
+## 2026-12-24 A: signatures of the PDBs: 40 rows of C asked as a loan (A->C)
 
-ED1 corrects the landed names that both PDBs contradict (mostly a pointer where the PDB has a reference), each home together with ALL its callers: `name_risk/research/SIGNATURES_PLAN.tsv` (home, PDB name, callers). 42 callers or homes are yours. In them only the declaration and the call of that one function change. **May A take them for that?** Name the rows for which you already have a draft: ED1 leaves their homes for later, and you put the PDB name in yourself. All the others come back to you as soon as the kit lands.
+ED1 corrects the landed names that both PDBs contradict (mostly a pointer where the PDB has a reference), each home together with ALL its callers: `name_risk/research/SIGNATURES_PLAN.tsv` (home, PDB name, callers). 40 callers or homes are yours. In them only the declaration and the call of that one function change. **May A take them for that?** Name the rows for which you already have a draft: ED1 leaves their homes for later, and you put the PDB name in yourself. All the others come back to you as soon as the kit lands.
 
 - **Constructor of CTCShotDefinitionBase and of its projectile class** (0x007BF460, 0x004DC991): 004d545a 004d5500 004d5575 007bbc65 004dca3a 004dca91 004dcae9
 - **CTCTavernGame** (0x005EC8A0, with 0x007D09C0): 005ec8a0 007d09c0 004d5995 007d49e0 007d8da0 008f1cd0 (your B_IPTR_1 rows)
