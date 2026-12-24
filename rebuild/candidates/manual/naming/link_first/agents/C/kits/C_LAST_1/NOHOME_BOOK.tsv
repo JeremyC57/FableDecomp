@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??1CRetailTree_erase00bd8a10@@QAE@XZ	addr:00bd9200	C_LAST_1	unused inline copy in 0x00BD9250, whose local model keeps the old name of the map around 0x00BD8A10; equal to retail at 0x00BD9200, which takes its real name in this kit
