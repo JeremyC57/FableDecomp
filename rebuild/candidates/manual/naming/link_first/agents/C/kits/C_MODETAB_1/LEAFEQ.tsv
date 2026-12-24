@@ -1,0 +1,42 @@
+address	head_leaf	new_leaf	map_old	map_new
+0073ec70	??0CModeStandHappy@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStandHappy@NCreatureMode@@QAE@AAVCThing@@@Z
+0073ed50	??0CModeStandBored@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStandBored@NCreatureMode@@QAE@AAVCThing@@@Z
+0073ee30	??0CModeScripted@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScripted@NCreatureMode@@QAE@AAVCThing@@@Z
+0073ef00	??0CModeScared@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScared@NCreatureMode@@QAE@AAVCThing@@@Z
+0073efd0	??0CModeOutraged@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeOutraged@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f0a0	??0CModeSad@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSad@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f240	??0CModeCreeping@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCreeping@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f3e0	??0CModeHeckling@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeHeckling@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f4b0	??0CModeHeroImitation@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeHeroImitation@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f580	??0CModeCurious@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCurious@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f650	??0CModeBully@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeBully@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f7f0	??0CModeHandsBound@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeHandsBound@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f8c0	??0CModeJackOfBladesVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeJackOfBladesVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+0073f990	??0CModeVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+0073fb30	??0CModeCarryingGenericBox@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCarryingGenericBox@NCreatureMode@@QAE@AAVCThing@@@Z
+0073ff70	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z
+00740570	??0CModeJackOfBladesDeath@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeJackOfBladesDeath@NCreatureMode@@QAE@AAVCThing@@@Z
+00740750	??0CModeUnderground@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeUnderground@NCreatureMode@@QAE@AAVCThing@@@Z
+007408f0	??0CModeForcePushed@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeForcePushed@NCreatureMode@@QAE@AAVCThing@@@Z
+00740a90	??0CModeWading@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeWading@NCreatureMode@@QAE@AAVCThing@@@Z
+00740b60	??0CModeBattleCharge@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeBattleCharge@NCreatureMode@@QAE@AAVCThing@@@Z
+00740c30	??0CModeAssassinRush@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeAssassinRush@NCreatureMode@@QAE@AAVCThing@@@Z
+00740d00	??0CModeDrinkingFromTankard@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDrinkingFromTankard@NCreatureMode@@QAE@AAVCThing@@@Z
+00740ea0	??0CModeHoldJug@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeHoldJug@NCreatureMode@@QAE@AAVCThing@@@Z
+00740f70	??0CModeServeCustomer@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeServeCustomer@NCreatureMode@@QAE@AAVCThing@@@Z
+00741040	??0CModeFillJug@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeFillJug@NCreatureMode@@QAE@AAVCThing@@@Z
+007411e0	??0CModeArmsOffTable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeArmsOffTable@NCreatureMode@@QAE@AAVCThing@@@Z
+007413c0	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z
+00741590	??0CModeCaged@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCaged@NCreatureMode@@QAE@AAVCThing@@@Z
+00741730	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@@Z
+00741800	??0CModeGuildmasterConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeGuildmasterConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z
+00741c40	??0CModeHitByEpicSpell@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeHitByEpicSpell@NCreatureMode@@QAE@AAVCThing@@@Z
+008664f0	?Initialise@CCombatAction_GenericStrikeResponseKnockdown@@UAEXXZ	?Initialise@CCombatAction_GenericStrikeResponseKnockdown@@UAEXXZ
+00868220	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00868220	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008a1a10	?AddCreatureScriptedMode@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	?AddCreatureScriptedMode@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+008ac3c0	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+008bd7f0	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z	??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+008bd7f0	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d6a80	?OnActivate@CModeHitByEpicSpell@@QAEXXZ	?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
+0093b1d0	?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ	?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ

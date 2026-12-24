@@ -1,0 +1,6 @@
+old_symbol	target
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@@QAE_NXZ	0073fbd0
+?IsAllowingPlayerSpecialMovementMoves@CModeDrained@@QAE_NXZ	00741480
+?OnActivate@CModeJackOfBladesDeath@@UAEXXZ	008d6860
+?vfunc_6@CClass_008d6890@@QAEXXZ	008d6890
+?OnActivate@CModeHitByEpicSpell@@QAEXXZ	008d6a80
