@@ -5280,3 +5280,7 @@ date	account	item	kind	status	note
 2026-12-24	C	00bf3160,00bf3140,00bf29e0	naming	claimed	C_TREEFILER_1 (CB3): CEngineTreeFilerBase; nobody had them
 2026-12-24	C	0097fa00	naming	claimed	C_SIG_3 (CB4): given by A 15:54 UTC, both calls (00842570, 00662fa0)
 2026-12-24	C	006922e0,00812eb0,00813860,008138a0,00812e20,00812f70,00813100	naming	claimed	C_GROUP_1 (CB3): given by A 15:54 UTC (agents/A/WIP/ED1/GROUP_1)
+2026-12-24	C	004d5414,004d54b2,004d8e50,004dea93,004deacf,004deb0b,007bcf67	naming	claimed	C_SIG_3 (CB4): the shot family; nobody had them
+2026-12-24	C	004d8d9c,004d8dd8,004d8e14,004deb83	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_SIG_3 (CB4), callers of the shot constructors
+2026-12-24	C	00467062	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_SIG_2 (CB4)
+2026-12-24	C	00619710,rebuild/include/engine/CThingMapManager.h,rebuild/include/engine/CAIBrain.h	naming	claimed	C_SIG_2 (CB4): one add-only switch in each header; ED1 only mentions CAIBrain.h
