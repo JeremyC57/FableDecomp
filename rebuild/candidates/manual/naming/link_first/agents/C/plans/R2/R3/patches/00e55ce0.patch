@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_AskForBook_00e55ce0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_AskForBook_00e55ce0.cpp
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_AskForBook_00e55ce0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_AskForBook_00e55ce0.cpp
+@@ -44,6 +44,11 @@
+ #include "engine/fable_script_cutscene.h"
+ #include "engine/CSpawnedFuncBase.h"
+ #include "engine/CSpawnedFunc1.h"
++class CCharString;
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map; }
+ template<> std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>::map();      // 0x00CDBF70
+ template<> std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>::~map();     // 0x00CDBFB0
+ template<> std::map<CCharString,CCharString>::map();                                     // 0x009AC2D0

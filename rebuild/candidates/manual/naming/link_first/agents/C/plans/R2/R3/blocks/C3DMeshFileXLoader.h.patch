@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/C3DMeshFileXLoader.h b/rebuild/include/engine/C3DMeshFileXLoader.h
+--- a/rebuild/include/engine/C3DMeshFileXLoader.h
++++ b/rebuild/include/engine/C3DMeshFileXLoader.h
+@@ -8,7 +8,9 @@
+ class C3DMeshFileXLoader : public C3DMeshFileLoader {
+ public:
+     C3DMeshFileXLoader();
++#ifndef FABLE_RETAIL_C3DMESHFILEXLOADER_IMPLICIT_DTOR   // opt-out: the destructor is the implicit one, inline in retail
+     virtual ~C3DMeshFileXLoader();
++#endif
+ };
+ FABLE_STATIC_ASSERT(sizeof(C3DMeshFileXLoader) == 0xC0);
+ #endif

@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BodgeSideStrike.h b/rebuild/include/engine/CCreatureAction_BodgeSideStrike.h
+--- a/rebuild/include/engine/CCreatureAction_BodgeSideStrike.h
++++ b/rebuild/include/engine/CCreatureAction_BodgeSideStrike.h
+@@ -40,6 +40,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_BodgeSideStrike : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_BODGESIDESTRIKE_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008BFE00): ??0CCreatureAction_BodgeSideStrike@@QAE@XZ.
++    CCreatureAction_BodgeSideStrike();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0340 ?Clone@CCreatureAction_BodgeSideStrike@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BF0F0 ?Initialise@CCreatureAction_BodgeSideStrike@@UAEXXZ
+     virtual float GetActionSpeedParameter() const;                        // slot 63 0x008BFFB0 ?GetActionSpeedParameter@CCreatureAction_BodgeSideStrike@@UBEMXZ

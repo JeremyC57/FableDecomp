@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp b/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp
+--- a/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp
++++ b/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp
+@@ -7,13 +7,12 @@
+ // Tiny-body shape `ForwardArgResult` synthesised from the instruction pattern (the class comes from the
+ // manifest label when it is a plain class name, else the method is landed under a descriptive
+ // placeholder); member names are descriptive. 
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (MSVCR71)
+-
+-struct CBBBSoundAllocator {
+-    void* vfunc_1(void* argument);            // the result is returned: that is what makes VC clean the slot with `add esp, 4` rather than `pop ecx`
++extern "C" void* __cdecl malloc(unsigned int size);
++class CBBBSoundAllocator {
++public:
++    virtual void* Malloc(unsigned int size);
+ };
+-
+-void* CBBBSoundAllocator::vfunc_1(void* argument)
++void* CBBBSoundAllocator::Malloc(unsigned int size)
+ {
+-    return malloc((unsigned int)argument);
+-}
+\ No newline at end of file
++    return malloc(size);
++}

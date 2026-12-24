@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityFlourishCounterAttackDef_GetSizeofClass_0044c561.cpp b/rebuild/src/compiled/00/44/CCombatAbilityFlourishCounterAttackDef_GetSizeofClass_0044c561.cpp
+--- a/rebuild/src/compiled/00/44/CCombatAbilityFlourishCounterAttackDef_GetSizeofClass_0044c561.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityFlourishCounterAttackDef_GetSizeofClass_0044c561.cpp
+@@ -1,8 +1,20 @@
++// public: virtual unsigned long __thiscall CCombatAbilityFlourishCounterAttackDef::GetSizeofClass(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C561.
+ #pragma optimize("s",on)
+-typedef unsigned long ulong;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA
++#define FABLE_RETAIL_CCOMBATABILITYATTACKBASE
++#define FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER
++#define FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF
++#define FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF_ALLOC
++#define FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CCombatAbilityFlourishCounterAttackDef.h"
+ 
+-ulong __fastcall CCombatAbilityFlourishCounterAttackDef_GetSizeofClass(void* self)
++unsigned long CCombatAbilityFlourishCounterAttackDef::GetSizeofClass()
+ {
+-    (void)self;
+-    return 0x48;
+-}
+\ No newline at end of file
++    return 72;
++}

@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCCameraPointDead_scalardeletingdestructor_004d82ff.cpp b/rebuild/src/compiled/00/4d/CTCCameraPointDead_scalardeletingdestructor_004d82ff.cpp
+--- a/rebuild/src/compiled/00/4d/CTCCameraPointDead_scalardeletingdestructor_004d82ff.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCameraPointDead_scalardeletingdestructor_004d82ff.cpp
+@@ -1,20 +1,12 @@
++// public: virtual void * __thiscall CTCCameraPointShapeActivationBase::`scalar deleting dtor'(unsigned int)
+ // Leaf: ?CTCCameraPointDead_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointDead@@HI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D82FF.
+ #pragma optimize("s", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-struct CTCCameraPointDead
+-{
+-    void* vftable;
+-};
+-extern void* const g_CTCCameraPointDead_vftable;
+-void operator delete(void*);
+-void* __fastcall CTCCameraPointDead_scalar_deleting_destructor(CTCCameraPointDead* dead, int, unsigned int flags)
+-{
+-    dead->vftable = (void*)&g_CTCCameraPointDead_vftable;
+-    ((CTCBase*)(dead))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(dead);
+-    return dead;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_DRIVER_CTOR
++#define FABLE_RETAIL_CTCCAMERAPOINTSHAPEACTIVATIONBASE_DRIVER_CTOR
++#define FABLE_RETAIL_CTCCAMERAPOINTDEAD_DRIVER_CTOR
++#include "engine/CTCCameraPointDead.h"
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne(CThing& thing) { return new CTCCameraPointDead(thing); }
++}

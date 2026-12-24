@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall NUISystem::CFrontEndManager::Action(class CCountedPointer<class NUISystem::CAction> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059A238.
+ // NUISystem::CFrontEndManager::Action(const CCountedPointer<CAction>&) -- the front-end action dispatcher
+ // Retail 0x0059A238, 1486 bytes, `ret 4` (Ego_r.pdb ?Action@CFrontEndManager@NUISystem). Every action first stamps
+ // InstallationPauseStartTime (GFGetTime 0x009E1BC0) and, unless already paused / never to pause, pauses a running file
+@@ -45,6 +47,13 @@
+     ~CCharString();                                       // 0x0099EAE0
+ };
+ 
++namespace std {
++template <class T> class allocator;
++template <class C> class char_traits;
++template <class C, class R, class A> class basic_string { };
++template <class C, class R, class A> bool __cdecl operator==(const basic_string<C, R, A>& a, const basic_string<C, R, A>& b);
++}
++typedef std::basic_string<unsigned short, std::char_traits<unsigned short>, std::allocator<unsigned short> > TWideText;
+ class CWideString
+ {
+ public:
+@@ -57,9 +66,8 @@
+             return true;
+         if (PStringData == 0 || other.PStringData == 0)
+             return false;
+-        return Compare_Unsigned16Array(PStringData, other.PStringData);
++        return *static_cast<const TWideText*>(PStringData) == *static_cast<const TWideText*>(other.PStringData);
+     }
+-    static bool __cdecl Compare_Unsigned16Array(const void* a, const void* b);   // 0x0040F0A0
+ };
+ CWideString __fastcall operator+(const CWideString& text, const unsigned short* suffix);   // 0x0099BF30
+ CWideString __fastcall operator+(const CWideString& text, const CWideString& suffix);  // 0x0099BE70

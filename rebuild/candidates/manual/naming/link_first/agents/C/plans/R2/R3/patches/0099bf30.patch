@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/99/global_operator_0099bf30.cpp b/rebuild/src/compiled/00/99/global_operator_0099bf30.cpp
+--- a/rebuild/src/compiled/00/99/global_operator_0099bf30.cpp
++++ b/rebuild/src/compiled/00/99/global_operator_0099bf30.cpp
+@@ -94,7 +94,7 @@
+     void MakeOwnCopyOfData();
+     public:
+                            // 0x0099B560
+-    CWideStringData* AllocStringData(const wchar16* text, long length);   // 0x0099B3C0
++    protected: CWideStringData* AllocStringData(unsigned short const*, long); public:   // 0x0099B3C0
+ protected:
+     static long NoStrings;                              // 0x013BCA20 ?NoStrings@CWideString@@1JA (protected static instance counter)
+ };

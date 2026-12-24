@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_FindBestStartingBlock_00ad94f0.cpp b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_FindBestStartingBlock_00ad94f0.cpp
+--- a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_FindBestStartingBlock_00ad94f0.cpp
++++ b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_FindBestStartingBlock_00ad94f0.cpp
+@@ -1,3 +1,5 @@
++// private: unsigned long __thiscall CVertexGroupBlockOptimiser::FindBestStartingBlock(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD94F0.
+ // 00ad94f0 CVertexGroupBlockOptimiser::FindBestStartingBlock
+ // Leaf: ?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ
+ // Flags:
+@@ -27,7 +29,7 @@
+ #endif
+ };
+ }
+-namespace std{template<class P>struct _Select1st{const typename P::first_type&operator()(const P&value)const{return value.first;}};template<class K,class T,class Compare=less<K>,class A=allocator<pair<const K,T> > >class map{public:typedef pair<const K,T>value_type;private:typedef _Rb_tree<K,value_type,_Select1st<value_type>,Compare,A>_Rep_type;_Rep_type _M_t;public:typedef typename _Rep_type::iterator iterator;typedef typename _Rep_type::const_iterator const_iterator;map():_M_t(Compare(),A()){}map(const map&other):_M_t(other._M_t){}map&operator=(const map&);iterator begin(){return _M_t.begin();}iterator end(){return _M_t.end();}const_iterator begin()const{return _M_t.begin();}const_iterator end()const{return _M_t.end();}const_iterator find(const K&key)const{return _M_t.find(key);}pair<iterator,bool>insert(const value_type&v){return _M_t.insert_unique(v);}T&operator[](const K&);bool empty()const{return _M_t.size()==0;}
++namespace std{template<class P>struct _Select1st{const typename P::first_type&operator()(const P&value)const{return value.first;}};template<class K,class T,class Compare=less<K>,class A=allocator<pair<const K,T> > >class map{public:typedef pair<const K,T>value_type;private:typedef _Rb_tree<K,value_type,_Select1st<value_type>,Compare,A>_Rep_type;_Rep_type _M_t;public:typedef typename _Rep_type::iterator iterator;typedef typename _Rep_type::const_iterator const_iterator;map():_M_t(Compare(),A()){}map(const map&other);map&operator=(const map&);iterator begin(){return _M_t.begin();}iterator end(){return _M_t.end();}const_iterator begin()const{return _M_t.begin();}const_iterator end()const{return _M_t.end();}const_iterator find(const K&key)const{return _M_t.find(key);}pair<iterator,bool>insert(const value_type&v){return _M_t.insert_unique(v);}T&operator[](const K&);bool empty()const{return _M_t.size()==0;}
+ #ifdef PASS9_TEST
+ friend int ::main();
+ #endif

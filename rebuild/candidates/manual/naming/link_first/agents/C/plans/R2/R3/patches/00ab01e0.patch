@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_GetChunkInfo_00ab01e0.cpp b/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_GetChunkInfo_00ab01e0.cpp
+--- a/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_GetChunkInfo_00ab01e0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_GetChunkInfo_00ab01e0.cpp
+@@ -1,3 +1,5 @@
++// public: virtual class CCharString const __thiscall C3DAnimFileObjectChunk::GetChunkInfo(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB01E0.
+ // C3DAnimFileObjectChunk::GetChunkInfo() const -- Format the named chunk hierarchy into a returned string.
+ // Leaf: ?GetChunkInfo@C3DAnimFileObjectChunk@@UBE?BVCCharString@@XZ
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+@@ -14,7 +16,8 @@
+ #ifndef _MSC_VER
+ #define _snprintf snprintf
+ #endif
+-class CCharStringData{public:char* PData;};class CCharString{public:CCharStringData* PStringData;CCharString():PStringData(0){}CCharString(const char*,long=-1);CCharString(const CCharString&);~CCharString();const char* GetAsCharArray()const{return PStringData==0?"":PStringData->PData;}};
++class CCharStringData{public:char* PData;};// The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++class CCharString{protected:static const char NullChar;public:CCharStringData* PStringData;CCharString():PStringData(0){}CCharString(const char*,long=-1);CCharString(const CCharString&);~CCharString();const char* GetAsCharArray()const{return PStringData==0?&NullChar:PStringData->PData;}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CBaseClassNonCopyable:public CBaseClass{};class CChunkedFileSuperChunk;
+ class CChunkedFileChunk:public CBaseClassNonCopyable{public:char ChunkType[5];CChunkedFileSuperChunk* Parent;};

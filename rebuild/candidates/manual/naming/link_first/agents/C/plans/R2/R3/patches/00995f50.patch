@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp
+--- a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp
++++ b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp
+@@ -12,11 +12,12 @@
+     const char*   m_pChars;                        // +0x00
+     unsigned long m_length;                        // +0x04
+ };
+-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: ""
+ class CCharString { public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* m_pStringData;
+     unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
+-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
++    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
+ };
+ 
+ struct SMemoryStreamState_00995f50 {              // a second, non-polymorphic base

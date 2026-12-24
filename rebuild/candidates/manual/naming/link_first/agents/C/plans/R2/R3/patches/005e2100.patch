@@ -1,0 +1,60 @@
+diff --git a/rebuild/src/compiled/00/5e/STL_unguardedpartition_005e2100.cpp b/rebuild/src/compiled/00/5e/STL_unguardedpartition_005e2100.cpp
+--- a/rebuild/src/compiled/00/5e/STL_unguardedpartition_005e2100.cpp
++++ b/rebuild/src/compiled/00/5e/STL_unguardedpartition_005e2100.cpp
+@@ -1,4 +1,4 @@
+-// std::__unguarded_partition(pair<unsigned long, CAnimationEntry>* first, pair<unsigned long, CAnimationEntry>* last, pair<unsigned long, CAnimationEntry> pivot, CKeyPairCompareLess<unsigned long, CAnimationEntry> comp) -- STLport quicksort partition of the CRC-keyed animation entries around a by-value pivot (unsigned key order); returns the cut
++// std::__unguarded_partition(std::pair<unsigned long, CAnimationEntry>* first, std::pair<unsigned long, CAnimationEntry>* last, std::pair<unsigned long, CAnimationEntry> pivot, CKeyPairCompareLess<unsigned long, CAnimationEntry> comp) -- STLport quicksort partition of the CRC-keyed animation entries around a by-value pivot (unsigned key order); returns the cut
+ // Leaf: __unguarded_partition
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E2100, 94 bytes, `ret 18h` (__fastcall /Gr algorithm TU: first in ecx ->
+ //   esi, last in edx -> edi, the 20-byte pivot by value and the empty comparator on the stack).
+@@ -9,6 +9,7 @@
+ //   unsigned CRC compare), rotated loops, and the by-value pivot's counted pointer released before the return.
+ // Label correction: catalogued as `QuickSort_Partition_20Byte`; the body is STLport `__unguarded_partition`.
+ #include "fable_compiler.h"
++namespace std { template <class A, class B> struct pair; }
+ class CAnimComponentMap { public:                                 // intrusively counted (CIVCountedPointeeBase): vptr, count at +4
+     virtual void v00();
+     virtual void Delete();                                 // slot 1 (+0x04): destroy on the last reference
+@@ -55,15 +56,18 @@
+     CIVCountedPointer<CAnimComponentMap> Components;       // +0x0c
+ };
+ 
+-template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
++namespace std {
++template <class T1, class T2>
++struct pair {                // STLport pair: explicit memberwise copy constructor
+     T1 first;
+     T2 second;
+     pair(const pair& other) : first(other.first), second(other.second) { }
+ };
+-typedef pair<unsigned long, CAnimationEntry> SAnimationEntryPair;   // 0x14 bytes: CRC key + entry
++}
++typedef std::pair<unsigned long, CAnimationEntry> SAnimationEntryPair;   // 0x14 bytes: CRC key + entry
+ 
+ template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+ typedef CKeyPairCompareLess<unsigned long, CAnimationEntry> TAnimationEntryLess;
+ 
+@@ -74,7 +78,12 @@
+     swap(*a, *b);
+ }
+ 
+-SAnimationEntryPair* __fastcall __unguarded_partition(SAnimationEntryPair* first, SAnimationEntryPair* last, SAnimationEntryPair pivot, TAnimationEntryLess comp)
++namespace std {
++template <class _T0, class _T1, class _T2> _T0 __fastcall __unguarded_partition(_T0, _T0, _T1, _T2);
++}
++// Scaffolding: explicit specialisation with the text of the shared container function.
++template <>
++std::pair<unsigned long, CAnimationEntry>* __fastcall std::__unguarded_partition<std::pair<unsigned long, CAnimationEntry>*, std::pair<unsigned long, CAnimationEntry>, CKeyPairCompareLess<unsigned long, CAnimationEntry> >(std::pair<unsigned long, CAnimationEntry>* first, std::pair<unsigned long, CAnimationEntry>* last, std::pair<unsigned long, CAnimationEntry> pivot, CKeyPairCompareLess<unsigned long, CAnimationEntry> comp)
+ {
+     for (;;) {
+         while (comp(*first, pivot))
+@@ -87,4 +96,4 @@
+         iter_swap(first, last);
+         ++first;
+     }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_CanScroll_0054ecb0.cpp b/rebuild/src/compiled/00/54/NUISystemCText_CanScroll_0054ecb0.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCText_CanScroll_0054ecb0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_CanScroll_0054ecb0.cpp
+@@ -50,10 +50,10 @@
+     float         m_textHeight;                            // +0xD0 (descriptive)
+     unsigned char _padd4[0x148 - 0xd4];
+     void*         m_pScrollContext;                        // +0x148 (descriptive)
+-    float CanScroll(bool down, const C2DBoxF& bounds);
++    virtual float CanScroll(bool, C2DBoxF&);
+ };
+ }
+-float NUISystem::CText::CanScroll(bool down, const C2DBoxF& bounds)
++float NUISystem::CText::CanScroll(bool down, C2DBoxF& bounds)
+ {
+     vslot135(m_pScrollContext);
+     if (down) {

@@ -1,0 +1,77 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimationSet_TransferBinaryIn_005dd440.cpp b/rebuild/src/compiled/00/5d/CAnimationSet_TransferBinaryIn_005dd440.cpp
+--- a/rebuild/src/compiled/00/5d/CAnimationSet_TransferBinaryIn_005dd440.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimationSet_TransferBinaryIn_005dd440.cpp
+@@ -10,6 +10,9 @@
+ //         GroupName, Components} 16 bytes (CDefString default -1, CIVCountedPointer default 0, BankIndex uninitialised).
+ // Naming (NF491 sr491): self ?TransferBinaryIn@CAnimationSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+ #include "fable_compiler.h"
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -85,19 +88,27 @@
+     CIVCountedPointerAnimComponentMap Components;   // +0x0c
+     void TransferBinaryIn(CMemoryDataInputStream& stream);   // 0x005DD090
+ };
+-struct CAnimPair {                         // pair<unsigned long, CAnimationEntry>, 20 bytes
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct pair<unsigned long, CAnimationEntry> {                         // pair<unsigned long, CAnimationEntry>, 20 bytes
+     unsigned long first;
+     CAnimationEntry second;
+-    CAnimPair() : first(0), second() { }
++    pair() : first(0), second() { }
+ };
+-struct CAnimVector {                       // STLport vector, 12 bytes
+-    CAnimPair* _M_start;
+-    CAnimPair* _M_finish;
+-    CAnimPair* _M_end_of_storage;
+-    void resize(unsigned int n, const CAnimPair& x);   // 0x005E39E0
++}
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<std::pair<unsigned long, CAnimationEntry> > {
++public:                       // STLport vector, 12 bytes
++    std::pair<unsigned long, CAnimationEntry>* _M_start;
++    std::pair<unsigned long, CAnimationEntry>* _M_finish;
++    std::pair<unsigned long, CAnimationEntry>* _M_end_of_storage;void resize(unsigned int, std::pair<unsigned long, CAnimationEntry> const&);   // 0x005E39E0
+ };
++}
+ class CAnimationSet { public:
+-    CAnimVector Anims;                     // +0x00 (CVectorMap data)
++    std::vector<std::pair<unsigned long, CAnimationEntry> > Anims;                     // +0x00 (CVectorMap data)
+     long _vectorMapTail;                   // +0x0c
+     long DefaultFlags;                     // +0x10
+     long DefaultTransitionTime;            // +0x14
+@@ -108,14 +119,14 @@
+ 
+ // vector::resize stand-in: truncate, or fill the new tail with bitwise copies of x (storage assumed reserved).
+ #pragma auto_inline(off)
+-void CAnimVector::resize(unsigned int n, const CAnimPair& x)
++void std::vector<std::pair<unsigned long, CAnimationEntry> >::resize(unsigned int n, const std::pair<unsigned long, CAnimationEntry>& x)
+ {
+-    CAnimPair* end = _M_start + n;
+-    for (CAnimPair* p = _M_finish; p < end; ++p)
++    std::pair<unsigned long, CAnimationEntry>* end = _M_start + n;
++    for (std::pair<unsigned long, CAnimationEntry>* p = _M_finish; p < end; ++p)
+         {
+         const unsigned char* s = (const unsigned char*)&x;
+         unsigned char* d = (unsigned char*)p;
+-        for (unsigned int i = 0; i < sizeof(CAnimPair); ++i)
++        for (unsigned int i = 0; i < sizeof(std::pair<unsigned long, CAnimationEntry>); ++i)
+             d[i] = s[i];
+     }
+     _M_finish = end;
+@@ -125,7 +136,7 @@
+ void CAnimationSet::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+     unsigned long count = PersistRead<unsigned long>((&stream));
+-    Anims.resize(count, CAnimPair());
++    Anims.resize(count, std::pair<unsigned long, CAnimationEntry>());
+     for (unsigned long i = 0; i < count; ++i) {
+         Anims._M_start[i].first = PersistRead<unsigned long>((&stream));
+         Anims._M_start[i].second.TransferBinaryIn(stream);

@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseSerialise_00b18110.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseSerialise_00b18110.cpp
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseSerialise_00b18110.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseSerialise_00b18110.cpp
+@@ -17,6 +17,7 @@
+ //   `if (i < count) { C3DVector zero(0,0,0); do ... while (++i < count); }` so the zero default is stored once inside
+ //   the guard, in the frame word of the resize default; the point names are the literal advanced by the index (as retail).
+ #include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ class CCharStringData { public:
+     const char* Data;                                   // +0
+     long Length;                                        // +4
+@@ -54,14 +55,6 @@
+     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
+     //   instances here: bool 0x004045C0; unsigned long 0x004106F0; CCharString 0x004109A0; float 0x00410620; long 0x00410BE0; C3DVector 0x004859AD
+ };
+-struct CVector3D {                                      // STLport vector<C3DVector> (12 bytes)
+-    C3DVector* _M_start;
+-    C3DVector* _M_finish;
+-    C3DVector* _M_end_of_storage;
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    C3DVector& operator[](unsigned long n) { return _M_start[n]; }
+-    void resize(unsigned int newSize, const C3DVector& value = C3DVector());   // 0x0075C040
+-};
+ namespace NParticleEngine {
+ class CParticleSystem;
+ class CEmitterDatabaseSerialiseInfo;
+@@ -79,7 +72,7 @@
+     unsigned long AttractorPositionParamName;           // +0x18
+     float AttractorInfluenceRadius;                     // +0x1c
+     float AttractorInfluenceForce;                      // +0x20
+-    CVector3D AttractorUserPointsArray;                 // +0x24
++    std::vector<C3DVector> AttractorUserPointsArray;                 // +0x24
+     virtual void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);
+ };
+ void CPSCAttractor::DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo&)

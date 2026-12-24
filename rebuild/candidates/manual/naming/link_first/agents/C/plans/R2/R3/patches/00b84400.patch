@@ -1,0 +1,77 @@
+diff --git a/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_DeleteList_00b84400.cpp b/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_DeleteList_00b84400.cpp
+--- a/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_DeleteList_00b84400.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_DeleteList_00b84400.cpp
+@@ -8,49 +8,36 @@
+ // SGI `erase(begin(), end())`: `copy(end, end, begin)` as a signed `for (n = last - first; n > 0; --n)` loop moving
+ // 8-byte entries (two dword moves), then `m_pLast = result`.
+ // `this` is not used, so the engine header (engine/CEngineSubPrimitiveRenderer.h) is not needed.
+-struct CEngineSubPrimitive_00b84400 {
+-    virtual void Destroy(unsigned int flags);      // slot 0: scalar deleting destructor
+-    unsigned char                 _pad4[0xc];
+-    CEngineSubPrimitive_00b84400* m_pNext;         // +0x10
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++class CEngineSubPrimitiveBase;
++enum ERenderPassType { };
++class CEnginePrimitiveManager { public:
++    virtual ~CEnginePrimitiveManager();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass);
+ };
+-
+-struct SRenderEntry_00b84400 { long m_key; CEngineSubPrimitive_00b84400* m_pFirst; };   // 8 bytes
+-
+-struct CRetailEntryVector_00b84400 {
+-    SRenderEntry_00b84400* m_pFirst;
+-    SRenderEntry_00b84400* m_pLast;
+-    SRenderEntry_00b84400* m_pEnd;
+-    unsigned long GetCount() const { return m_pLast - m_pFirst; }
+-    static SRenderEntry_00b84400* Copy(SRenderEntry_00b84400* first, SRenderEntry_00b84400* last, SRenderEntry_00b84400* result)
+-    {
+-        for (long n = last - first; n > 0; --n) {
+-            *result = *first;
+-            ++first;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    void Erase(SRenderEntry_00b84400* first, SRenderEntry_00b84400* last)
+-    {
+-        SRenderEntry_00b84400* kept = Copy(last, m_pLast, first);
+-        m_pLast = kept;
+-    }
++class CEngineSubPrimitiveBase { public:
++    virtual ~CEngineSubPrimitiveBase();
++    unsigned char            RenderFlags;                                     // +0x04
++    unsigned char            _pad05[0xb];
++    CEngineSubPrimitiveBase* Next;                                            // +0x10
++    CEnginePrimitiveManager* Manager;                                         // +0x14
+ };
+-
+ class CEngineSubPrimitiveRenderer { public:
+-    static void __stdcall DeleteList(CRetailEntryVector_00b84400* list);
++    class CSortElement { public: unsigned long SortValue; CEngineSubPrimitiveBase* Primitive; };
++private:
++    void DeleteList(CArray<CSortElement>& list);
+ };
+-
+-void __stdcall CEngineSubPrimitiveRenderer::DeleteList(CRetailEntryVector_00b84400* list)
++void CEngineSubPrimitiveRenderer::DeleteList(CArray<CSortElement>& list)
+ {
+-    unsigned long count = list->GetCount();
++    unsigned long count = list.size();
+     for (unsigned long i = 0; i < count; ++i) {
+-        CEngineSubPrimitive_00b84400* sub = list->m_pFirst[i].m_pFirst;   // never null: do/while
++        CEngineSubPrimitiveBase* sub = list[i].Primitive;
+         do {
+-            CEngineSubPrimitive_00b84400* next = sub->m_pNext;
+-            sub->Destroy(1);
++            CEngineSubPrimitiveBase* next = sub->Next;
++            delete sub;
+             sub = next;
+         } while (sub);
+     }
+-    list->Erase(list->m_pFirst, list->m_pLast);
+-}
+\ No newline at end of file
++    list.clear();
++}

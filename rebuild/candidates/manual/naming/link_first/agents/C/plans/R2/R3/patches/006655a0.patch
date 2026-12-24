@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_GetAnimationSpeedMultiplier_006655a0.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_GetAnimationSpeedMultiplier_006655a0.cpp
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_GetAnimationSpeedMultiplier_006655a0.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_GetAnimationSpeedMultiplier_006655a0.cpp
+@@ -87,7 +87,7 @@
+ class CTCCarrying { public: public:
+     CThing* GetThingInPrimarySlot() const;   // 0x006A1440
+ };        // 0x006A1440
+-class CTCWeapon { public: float GetAnimationSpeedValue(); };           // 0x005DA850
++class CTCWeapon { public: float GetAnimationSpeedValue() const; };           // 0x005DA850
+ class CThingCreatureBase : public CThing {
+ public:
+     unsigned char        _pad94[0x100 - 0x94];

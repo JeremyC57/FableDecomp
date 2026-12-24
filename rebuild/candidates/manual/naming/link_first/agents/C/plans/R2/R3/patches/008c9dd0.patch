@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionNymphGetHit_OnAnimationLoaded_008c9dd0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionNymphGetHit_OnAnimationLoaded_008c9dd0.cpp
+--- a/rebuild/src/compiled/00/8c/CCreatureActionNymphGetHit_OnAnimationLoaded_008c9dd0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionNymphGetHit_OnAnimationLoaded_008c9dd0.cpp
+@@ -1,13 +1,47 @@
++// public: virtual void __thiscall CCreatureAction_NymphGetHit::OnAnimationLoaded(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008C9DD0.
++#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_DEFAULTCTOR
++#define FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_PROTOTYPE
++#define FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_ONANIMATIONLOADED_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_KRAKEN_ROAR
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
+ #include "engine/CCreatureAction_NymphGetHit.h"
+-
+-extern "C" void FABLE_FASTCALL FableBase_8c9dd0(CCreatureAction_NymphGetHit* action);
+-
+-struct CCreatureAction_NymphGetHit_Methods : CCreatureAction_NymphGetHit {
+-    void OnAnimationLoaded();
+-};
+-
+-void CCreatureAction_NymphGetHit_Methods::OnAnimationLoaded()
++void CCreatureAction_NymphGetHit::OnAnimationLoaded()
+ {
+-    FableBase_8c9dd0(this);
+-    this->m_b = this->m_a / 2;
++    CCombatActionBase::OnAnimationLoaded();
++    ActionTime = TotalTime / 2;
+ }

@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp b/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp
+--- a/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp
++++ b/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp
+@@ -9,20 +9,13 @@
+ // so the loop condition is invariant: VC7.1 evaluates it once (the bit, spilled to a dead frame byte) and the
+ // "true" arm becomes an unconditional backward copy loop (no exit, so esi is used without being saved); the
+ // "false" arm stores value at last.
+-struct CMeshInfo {                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
+-    long Index;                           // +0x00
+-    float SizeX;                          // +0x04
+-    unsigned char PrimaryMesh : 1;        // +0x08 bit 0
+-};
+-
+-class CSortPrimaryMeshesFirst { public:          // 4-byte comparator slot passed by value
+-    void* m_context;
+-    bool operator()(const CMeshInfo& a, const CMeshInfo& b) const { return a.PrimaryMesh; }
+-};
+-
+-void __fastcall __unguarded_linear_insert(CMeshInfo* last, CMeshInfo value, CSortPrimaryMeshesFirst comp)
++#include "engine/NGraphicAppearance_CMeshInfo.h"
++using NGraphicAppearance::CMeshInfo;
++namespace std {
++template <class _RAI, class _Tp, class _Compare>
++void __fastcall __unguarded_linear_insert(_RAI last, _Tp value, _Compare comp)
+ {
+-    CMeshInfo* next = last;
++    _RAI next = last;
+     --next;
+     while (comp(value, *next)) {
+         *last = *next;
+@@ -30,4 +23,6 @@
+         --next;
+     }
+     *last = value;
+-}
+\ No newline at end of file
++}
++template void __fastcall __unguarded_linear_insert<CMeshInfo*, CMeshInfo, CSortPrimaryMeshesFirst>(CMeshInfo*, CMeshInfo, CSortPrimaryMeshesFirst);
++}

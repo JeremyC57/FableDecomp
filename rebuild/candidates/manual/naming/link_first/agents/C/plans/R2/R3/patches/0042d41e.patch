@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/42/CTCInventoryClothing_SetClothingMappingToMenuEntry_0042d41e.cpp b/rebuild/src/compiled/00/42/CTCInventoryClothing_SetClothingMappingToMenuEntry_0042d41e.cpp
+--- a/rebuild/src/compiled/00/42/CTCInventoryClothing_SetClothingMappingToMenuEntry_0042d41e.cpp
++++ b/rebuild/src/compiled/00/42/CTCInventoryClothing_SetClothingMappingToMenuEntry_0042d41e.cpp
+@@ -7,7 +7,10 @@
+ // Layout: retail ClothingItemMap +0x160 (Ego_r.pdb +0x184; the STLport containers before it are smaller).
+ namespace NUISystem { class CComponent; }
+ namespace std {
+-template <class K, class V> class map {
++template <class T> class allocator;
++template <class T> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C_ = less<K>, class A_ = allocator<pair<const K, V> > > class map {
+ public:
+     void*         _M_header;
+     unsigned long _M_node_count;

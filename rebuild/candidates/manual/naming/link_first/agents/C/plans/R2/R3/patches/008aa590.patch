@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CGameScriptInterface::AddGossipFactions(class CCharString)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008AA590.
+ // Byte-exact reconstruction of CGameScriptInterface::AddGossipFactions @ 0x008AA590
+ // Leaf: ?AddGossipFactions@CGameScriptInterface@@UAEXVCCharString@@@Z
+ //
+@@ -19,10 +21,12 @@
+ #include "engine/CGameScriptInterface.h"
+ 
+ // Inner gossip routine @ 0x8ae660: takes the string BY VALUE (owns/destroys the copy).
+-void __fastcall Inner_008aeac0(CCharString byval);
++class CTCAIScratchpad { public:
++    static void __fastcall AddGossipFactions(CCharString category);    // 0x008AEAC0
++};
+ 
+ void CGameScriptInterface::AddGossipFactions(class CCharString category)
+ {
+-    Inner_008aeac0(category);
++    CTCAIScratchpad::AddGossipFactions(category);
+ }
+ // Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_AddGossipFactions -> CGameScriptInterface::AddGossipFactions, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

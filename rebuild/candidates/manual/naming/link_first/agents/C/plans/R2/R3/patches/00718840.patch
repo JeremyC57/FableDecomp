@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCScriptConversation_scalardeletingdestructor_00718840.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCScriptConversation_scalardeletingdestructor_00718840.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCScriptConversation_scalardeletingdestructor_00718840.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCScriptConversation_scalardeletingdestructor_00718840.cpp
+@@ -1,14 +1,9 @@
+-class CScriptConversation { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CScriptConversation_dtor(CScriptConversation* conversation);
+-void operator delete(void*);
+-
+-void* __fastcall CScriptConversation_scalar_deleting_destructor(CScriptConversation* conversation, int edx_unused, unsigned int flags)
+-{
+-    CScriptConversation_dtor(conversation);
+-    if (flags & 1)
+-        operator delete(conversation);
+-    return conversation;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall NTCScriptedControl::CScriptConversation::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00718840.
++#define FABLE_RETAIL_NTCSCRIPTEDCONTROL_CSCRIPTCONVERSATION_IMPLICIT_DTOR
++#define FABLE_RETAIL_NTCSCRIPTEDCONTROL_CSCRIPTCONVERSATION_DRIVER_CTOR
++#include "engine/NTCScriptedControl_CScriptConversation.h"
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new NTCScriptedControl::CScriptConversation; }
++}

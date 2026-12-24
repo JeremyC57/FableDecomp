@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_ReadFromDataStream_009c8470.cpp b/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_ReadFromDataStream_009c8470.cpp
+--- a/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_ReadFromDataStream_009c8470.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_ReadFromDataStream_009c8470.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall NGameText::CGroupEntry::ReadFromDataStream(class CDataInputStream &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C8470.
+ // NGameText::CGroupEntry::ReadFromDataStream -- PDB00B15EF0
+ // Leaf: ReadFromDataStream
+ // NF64 (round 7, q10639): the local LongArray stand-in replaced by the shared engine/CArray.h (CArray<T> : std::vector<T>); the inherited
+@@ -27,14 +29,16 @@
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR_C   // STLport 4.6 _vector.h includes _vector.c; the repo header declares capacity() in that branch
+ #include "engine/CArray.h"   // Ego_r.pdb CGroupEntry::Entries is CArray<long> (NF64: was a local LongArray stand-in)
++namespace NGameText {
+ struct CDataBankGroupEntry;
+-struct CGroupEntry:ResourceMethods {CGroupEntry(CountedFile&,const CDataBankGroupEntry*); //actual PDB00B15D40
+- CArray<long> Entries;CountedFile PFileData;const CDataBankGroupEntry*Owner;
+- void ReadFromDataStream(InputReader&);
+-}; //native52 vs donor56, Entries vector12 vs donor16
+-void CGroupEntry::ReadFromDataStream(InputReader& stream){
+- NativeLong count=stream.ReadLong();Entries.resize(count,0);
+- for(long i=0;i<count;++i)Entries[i]=stream.ReadLong();
+- unsigned long size=sizeof(CGroupEntry)+Entries.capacity()*sizeof(NativeLong);
+- size+=PFileData.Sizeof()-sizeof(CountedFile);SetResourceSize(size);
+-}
+\ No newline at end of file
++class CGroupEntry:public ResourceMethods {public:CGroupEntry(CountedFile&,const CDataBankGroupEntry*);
++CArray<long> Entries;CountedFile PFileData;const CDataBankGroupEntry*Owner;
++void ReadFromDataStream(CDataInputStream&);
++};
++void CGroupEntry::ReadFromDataStream(CDataInputStream& stream){
++NativeLong count=static_cast<InputReader&>(stream).ReadLong();Entries.resize(count,0);
++for(long i=0;i<count;++i)Entries[i]=static_cast<InputReader&>(stream).ReadLong();
++unsigned long size=sizeof(CGroupEntry)+Entries.capacity()*sizeof(NativeLong);
++size+=PFileData.Sizeof()-sizeof(CountedFile);SetResourceSize(size);
++}
++}

@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
+@@ -60,6 +60,7 @@
+ #include "engine/CEnginePrimitiveManagerSprites.h"
+ #include "engine/CEnginePrimitiveManagerFlareSprites.h"
+ #include "engine/CEnginePrimitiveManagerSpriteTrails.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_IMPLICIT_DTOR
+ #include "engine/CEnginePrimitiveOcclusionGroupManager.h"
+ #include "engine/CEnginePrimitiveManagerParticleLineGroup.h"
+ #include "engine/CEnginePrimitiveManagerParticleMeshGroup.h"

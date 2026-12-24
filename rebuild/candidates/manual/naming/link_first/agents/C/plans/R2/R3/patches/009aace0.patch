@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp b/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp
+--- a/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp
++++ b/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp
+@@ -11,7 +11,8 @@
+ // Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a group-1 collision with 37 other bodies of this shape).
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#include <new>
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+-
+ template void std::map<CCharString, CCharString>::clear();

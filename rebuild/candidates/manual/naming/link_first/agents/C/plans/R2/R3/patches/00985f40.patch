@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WifeClothingUpdate_00985f40.cpp b/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WifeClothingUpdate_00985f40.cpp
+--- a/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WifeClothingUpdate_00985f40.cpp
++++ b/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WifeClothingUpdate_00985f40.cpp
+@@ -1,3 +1,4 @@
++#define FABLE_RETAIL_CTCWIFE_DIALOGUESTEMS
+ // CAIStateGroup_OpinionReactionRoot::WifeClothingUpdate(EOpinionAttitudeType attitude) -- when the wife has noticed an appearance change, say the
+ // Leaf: ?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+@@ -79,7 +80,6 @@
+     FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+ 
+-extern CCharString g_WifeAppearanceLinePrefix[];    // 0x013BAB40 (indexed by EWifeAppearanceCategories)
+ 
+ #define FABLE_RETAIL_CTCWIFE
+ #define FABLE_RETAIL_CTCWIFE_NOTICEQUERIES
+@@ -94,7 +94,7 @@
+     if (PBrain->PCreature->GetTC(TCI_WIFE, &wife)) {
+         EWifeAppearanceCategories category;
+         if (wife->GetAppearanceChangedNoticed(category)) {
+-            CCharString line(g_WifeAppearanceLinePrefix[category]);
++            CCharString line(wife->GetWifeAppearanceDialogueStem(category));
+             line += GetWorld().GetOpinionReactionManager().GetAttitudeString(attitude);
+             if (SayToThingReactingTo(line) == AI_ACTION_FINISHED) {
+                 wife->ClearAppearanceChangedNoticed(category);

@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
+@@ -1,9 +1,12 @@
++// private: enum CTCHeroOnlineScoreboard::ENetworkSuccess __thiscall CTCHeroOnlineScoreboard::LogOnToRegistrationServer(class CCharString &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00560D00.
+ // 00560d00 CTCHeroOnlineScoreboard::LogOnToRegistrationServer
+ // Leaf: ?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
+ // Flags: /Gr
+ // B_LHSTRING_1 (2026-12-22): the file also holds ReplaceDoubleApostrophes (0x0055ECB0), UploadPlayerScores (0x00561450), DownloadListOfMyClans (0x005615C0), DownloadMyClansLogos (0x00561980), DownloadLogosForThisClansMembers (0x005621B0),
+ // DownloadScoreboardForSelectedClan (0x00563480), ResetAndOpenHTTPAndPrepareRequest (0x0055F710) and Close (0x00562E70), functions of the same object in Ego_r.pdb and FableWin.pdb; their rows include it.
+ // FableWin and Ego_r name the private member. FableWin's original local scopes put the transaction result after both response branches.
++#define FABLE_RETAIL_LHHTTP2_HELPERGETDOCUMENT
+ #define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -551,7 +554,7 @@
+     PHttp.reset(new LHNetworkLib::LHHttp2);
+     PHttp->SetProxySettings(CUserProfileManager::Get().GetScoreboardProxyIp().ToCharString().GetAsCharArray(),
+                             (unsigned short)CUserProfileManager::Get().GetScoreboardProxyPort());
+-    if (PHttp->SetConnectionDetails(ConsoleVarScoreboardServerIPAddress.GetAsCharArray(), (unsigned short)CUserProfileManager::Get().GetScoreboardServerPort()) != LHNetworkLib::LH_OK)
++    if (PHttp->Open(ConsoleVarScoreboardServerIPAddress.GetAsCharArray(), (unsigned short)CUserProfileManager::Get().GetScoreboardServerPort()) != LHNetworkLib::LH_OK)
+     {
+         return ENS_FAILURE;
+     }

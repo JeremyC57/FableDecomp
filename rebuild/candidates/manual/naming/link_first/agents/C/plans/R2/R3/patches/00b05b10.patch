@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCParticleSystem_GetSystemEndTransform_00b05b10.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCParticleSystem_GetSystemEndTransform_00b05b10.cpp
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCParticleSystem_GetSystemEndTransform_00b05b10.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCParticleSystem_GetSystemEndTransform_00b05b10.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall NParticleEngine::CParticleSystem::GetSystemEndTransform(class CMatrix3x4 &) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B05B10.
+ // NParticleEngine::CParticleSystem::GetSystemEndTransform(CMatrix3x4& out) const -- copy the emitter transform and scale its three basis rows.
+ // Leaf: ?GetSystemEndTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+@@ -13,8 +15,8 @@
+ #include "engine/CArray.h"
+ template<class K,class V>class CKeyPairCompareLess{};template<class K,class V,class CompareType=CKeyPairCompareLess<K,V> >class CVectorMap{public:CArray<std::pair<K,V> > Data;CompareType Compare;bool Dirty;};
+ namespace NParticleEngine{class CParticleEmitter;class CComponentInstance;class CParticle;class CDecal;enum EPSCType{PSC_UNNAMED=0};template<class K,class V>class CParticleUpdateParamDesc;template<class K,class V>class CParticleUpdateParameters:public CBaseClass{public:template<class T>class CParticleUpdateCCompareVector{};template<class T>class CParticleUpdateCCompareParamDesc{};CVectorMap<K,C3DVector,CParticleUpdateCCompareVector<K> > VectorParams;CVectorMap<K,CParticleUpdateParamDesc<K,V>,CParticleUpdateCCompareParamDesc<K> > UpdateParams;};
+-class CParticleSystem:public CBaseClass{public:CParticleEmitter* PParentEmitter;CIEngine* PEngine;CVectorMap<EPSCType,CComponentInstance> Components;std::list<CParticle*> Particles;std::list<CDecal*> Decals;CParticleUpdateParameters<unsigned long,unsigned long> UpdateParameters;long NoActiveParticles,NoActiveDecals;bool Initialised:1;bool Enabled:1;bool Dead:1;bool NormalisedTimeEnabled:1;bool UseAllAttractors:1;bool Visible:1;bool StayWithEmitter:1;bool ScaleParticles:1;float GlobalAlpha,FadeAlpha,NormalisedTime;C3DVector Scale;CCharString Name;const CMatrix3x4* PeekEmitterEndTransform_00AF3D90()const;void GetSystemEndTransform(CMatrix3x4&)const;};
++class CParticleSystem:public CBaseClass{public:CParticleEmitter* PParentEmitter;CIEngine* PEngine;CVectorMap<EPSCType,CComponentInstance> Components;std::list<CParticle*> Particles;std::list<CDecal*> Decals;CParticleUpdateParameters<unsigned long,unsigned long> UpdateParameters;long NoActiveParticles,NoActiveDecals;bool Initialised:1;bool Enabled:1;bool Dead:1;bool NormalisedTimeEnabled:1;bool UseAllAttractors:1;bool Visible:1;bool StayWithEmitter:1;bool ScaleParticles:1;float GlobalAlpha,FadeAlpha,NormalisedTime;C3DVector Scale;CCharString Name;const CMatrix3x4* PeekEmitterEndTransform()const;void GetSystemEndTransform(CMatrix3x4&)const;};
+ #ifdef _MSC_VER
+ typedef char ParticleSystemSize[(sizeof(CParticleSystem)==0x70)?1:-1];
+ #endif
+-void CParticleSystem::GetSystemEndTransform(CMatrix3x4& out)const{out=*PeekEmitterEndTransform_00AF3D90();out.Rows[0].X*=Scale.X;out.Rows[0].Y*=Scale.Y;out.Rows[0].Z*=Scale.Z;out.Rows[1].X*=Scale.X;out.Rows[1].Y*=Scale.Y;out.Rows[1].Z*=Scale.Z;out.Rows[2].X*=Scale.X;out.Rows[2].Y*=Scale.Y;out.Rows[2].Z*=Scale.Z;}}
+\ No newline at end of file
++void CParticleSystem::GetSystemEndTransform(CMatrix3x4& out)const{out=*PeekEmitterEndTransform();out.Rows[0].X*=Scale.X;out.Rows[0].Y*=Scale.Y;out.Rows[0].Z*=Scale.Z;out.Rows[1].X*=Scale.X;out.Rows[1].Y*=Scale.Y;out.Rows[1].Z*=Scale.Z;out.Rows[2].X*=Scale.X;out.Rows[2].Y*=Scale.Y;out.Rows[2].Z*=Scale.Z;}}
+\ No newline at end of file

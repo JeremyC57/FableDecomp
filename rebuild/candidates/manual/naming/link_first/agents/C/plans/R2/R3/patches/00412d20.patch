@@ -1,0 +1,78 @@
+diff --git a/rebuild/src/compiled/00/41/global_GFSerialiseVectorBinaryInunsignedlong_00412d20.cpp b/rebuild/src/compiled/00/41/global_GFSerialiseVectorBinaryInunsignedlong_00412d20.cpp
+--- a/rebuild/src/compiled/00/41/global_GFSerialiseVectorBinaryInunsignedlong_00412d20.cpp
++++ b/rebuild/src/compiled/00/41/global_GFSerialiseVectorBinaryInunsignedlong_00412d20.cpp
+@@ -22,14 +22,18 @@
+ // (the landed 0x006194A0 ReadCount helper), the resize(n) default temporary `T()` (stored 0 from the
+ // zero edi), and the block-scoped traits object whose `this` is the same word.
+ #include "fable_compiler.h"
++// The shared header's layout; the inline read below is the text that this function was compiled from.
++#define CMemoryDataInputStream CMemoryDataInputStreamLayout
+ #include "engine/CMemoryDataInputStream.h"
++#undef CMemoryDataInputStream
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
++class CDataInputStream { friend class CMemoryDataInputStream;
+     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+ };
+-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
++class CMemoryDataInputStream : public CMemoryDataInputStreamLayout {
++public:
+     static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
+     FABLE_FORCEINLINE void Read(void* buffer, long size)
+     {
+@@ -47,23 +51,27 @@
+     }
+ };
+ 
+-template <class T>
+-class CRetailVector {
++enum ETutorialCategory { };
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> >
++class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+     T* begin() { return _M_start; }
+     T& operator[](unsigned int n) { return *(begin() + n); }
+-    void resize(unsigned int newSize, const T& value);   // 0x00412A50 / 0x004129F0 (out of line per T)
++    void resize(unsigned int newSize, const T& value);   // 0x00619000 (out of line)
+     void resize(unsigned int newSize) { resize(newSize, T()); }
+ };
++}
+ 
+ template <class T> struct CPersistTraits {
+-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, T* out) const;   // 0x0040FEF0 (CPersistTraits<unsigned long>)
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& out);   // 0x006148A0
+ };
+ 
+-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
++FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStream& stream, long* out)
+ {
+     long value;
+     stream.Read(&value, sizeof(value));
+@@ -71,7 +79,7 @@
+ }
+ 
+ template <class T>
+-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, CRetailVector<T>& out)
++void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& out)
+ {
+     long count;
+     ReadCount(stream, &count);
+@@ -79,7 +87,7 @@
+     {
+         CPersistTraits<T> traits;
+         for (long i = 0; i < count; ++i)
+-            traits.TransferBinaryIn(stream, &out[i]);
++            traits.TransferBinaryIn(stream, out[i]);
+     }
+ }
+-template void __fastcall GFSerialiseVectorBinaryIn<unsigned long>(CMemoryDataInputStreamReader& stream, CRetailVector<unsigned long>& out);
+\ No newline at end of file
++template void __fastcall GFSerialiseVectorBinaryIn<ETutorialCategory>(CMemoryDataInputStream& stream, std::vector<ETutorialCategory>& out);
+\ No newline at end of file

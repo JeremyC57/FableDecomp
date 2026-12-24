@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/5e/unattributed_vfunc5_005ed260.cpp b/rebuild/src/compiled/00/5e/unattributed_vfunc5_005ed260.cpp
+--- a/rebuild/src/compiled/00/5e/unattributed_vfunc5_005ed260.cpp
++++ b/rebuild/src/compiled/00/5e/unattributed_vfunc5_005ed260.cpp
+@@ -8,12 +8,14 @@
+ // Tiny-body shape `GetConstantOut` synthesised from the instruction pattern (the class comes from the
+ // manifest label when it is a plain class name, else the method is landed under a descriptive
+ // placeholder); member names are descriptive. 
+-struct CClass_005ed260 {
+-    bool vfunc_5(long* out);                  // the constant may be a float's bits; it is stored as a dword
++namespace NCameraModes {
++class CScriptModuleTavernGame {
++public:
++    virtual bool GetModuleFOV(float& fov) const;
+ };
+-
+-bool CClass_005ed260::vfunc_5(long* out)
++bool CScriptModuleTavernGame::GetModuleFOV(float& fov) const
+ {
+-    *out = 0x3e4ccccd;
++    fov = 0.2f;
+     return true;
+-}
+\ No newline at end of file
++}
++}

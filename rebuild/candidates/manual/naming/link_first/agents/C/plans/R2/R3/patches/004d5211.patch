@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/4d/CTavernDef_GetSizeofClass_004d5211.cpp b/rebuild/src/compiled/00/4d/CTavernDef_GetSizeofClass_004d5211.cpp
+--- a/rebuild/src/compiled/00/4d/CTavernDef_GetSizeofClass_004d5211.cpp
++++ b/rebuild/src/compiled/00/4d/CTavernDef_GetSizeofClass_004d5211.cpp
+@@ -1,5 +1,15 @@
+-#pragma optimize("s",on)
+-int __fastcall CTavernDef_GetSizeofClass()
++// public: virtual unsigned long __thiscall CTavernDef::GetSizeofClass(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D5211.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BED_USE_PASS28
++#define FABLE_RETAIL_CTAVERNDEF_ALLOC
++#include "fable_string.h"
++#include "engine/CTavernDef.h"
++
++unsigned long CTavernDef::GetSizeofClass()
+ {
+     return 44;
+-}
+\ No newline at end of file
++}

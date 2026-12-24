@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp b/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
+--- a/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
++++ b/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
+@@ -1,5 +1,9 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_00593b3f(unsigned long variant);
+-struct ListNodeOwner_00593b3f { ListNodeEntry* node; unsigned long count; ListNodeOwner_00593b3f* HashBucket_Init(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_00593b3f* ListNodeOwner_00593b3f::HashBucket_Init(unsigned long,unsigned long variant){ListNode_AllocateNode_00593b3f(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree<class CDateAndTime, struct std::pair<class CDateAndTime const, class CWideString>, struct std::_Select1st<struct std::pair<class CDateAndTime const, class CWideString>>, struct std::less<class CDateAndTime>, class std::allocator<struct std::pair<class CDateAndTime const, class CWideString>>>::_Rb_tree<class CDateAndTime, struct std::pair<class CDateAndTime const, class CWideString>, struct std::_Select1st<struct std::pair<class CDateAndTime const, class CWideString>>, struct std::less<class CDateAndTime>, class std::allocator<struct std::pair<class CDateAndTime const, class CWideString>>>(struct std::less<class CDateAndTime> const &, class std::allocator<struct std::pair<class CDateAndTime const, class CWideString>> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593B3F.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDATEANDTIME_LESS
++#include "fable_string.h"
++#include "engine/CDateAndTime.h"
++#pragma optimize("s", on)
++template std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString> >, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString> > >::_Rb_tree(std::less<CDateAndTime> const &, std::allocator<std::pair<CDateAndTime const, CWideString> > const &);

@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp
+@@ -12,6 +12,7 @@
+ //   temporaries with the inline release); a CCountedPointer<CText> local zero-initialised up front and released at the end; the new
+ //   child is addressed as `Children[Children.size() - 1]`.
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ namespace NUISystem {
+ 
+ struct C2DVector {
+@@ -179,17 +180,9 @@
+ class CText : public CComponent { public:
+ };
+ typedef CCountedPointer<CText> CTextPointer;
+-struct CChildVector {                                   // STLport vector<CCountedPointer<CComponent> >
+-    CCountedPointer<CComponent>* _M_start;
+-    CCountedPointer<CComponent>* _M_finish;
+-    CCountedPointer<CComponent>* _M_end_of_storage;
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    CCountedPointer<CComponent>& operator[](unsigned long n) { return *(_M_start + n); }
+-    void push_back(const CCountedPointer<CComponent>& value);   // 0x00535AD0
+-};
+ class CClickable : public CComponent { public:
+     unsigned char _pad004[0xac];
+-    CChildVector  Children;                             // +0xb0
++    std::vector<CCountedPointer<NUISystem::CComponent> >  Children;                             // +0xb0
+     unsigned char _pad0bc[0x194 - 0xbc];
+     void Initialise();                                  // 0x0055AC90
+ };

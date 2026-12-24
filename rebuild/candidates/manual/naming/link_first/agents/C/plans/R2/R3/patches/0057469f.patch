@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessButtonXHeld_0057469f.cpp b/rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessButtonXHeld_0057469f.cpp
+--- a/rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessButtonXHeld_0057469f.cpp
++++ b/rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessButtonXHeld_0057469f.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CTCInventoryExperience::ProcessButtonXHeld(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057469F.
+ // CTCInventoryExperience::ProcessButtonXHeld() -- base handler, then drive the held "remove" spend event
+ // Retail 0x0057469F, 88 bytes (vtable 0x0124F108 slot 56; the manifest label ProcessButtonAHeld is
+ // propagated from slot 54 = 0x00574647, the "add" twin -- named here after the slot order, see 0x0056E60F).
+@@ -66,7 +68,7 @@
+     unsigned char _pad_06c[0x15C];
+     ExperienceSpendEvent ExperienceSpendAdd;       // +0x1C8
+     ExperienceSpendEvent ExperienceSpendRemove;    // +0x1D0
+-    void RemoveExperienceSpend();                  // 0x0057463B
++    void ProcessExperienceActionRemove();                  // 0x0057463B
+     virtual void ProcessButtonXHeld();
+ };
+ 
+@@ -75,7 +77,7 @@
+     reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::ProcessButtonXHeld();
+     if (InventorySelectionState == 1) {
+         if (ExperienceSpendRemove.enable) {
+-            RemoveExperienceSpend();
++            ProcessExperienceActionRemove();
+         } else if (!ExperienceSpendRemove.initiate) {
+             ExperienceSpendRemove.initiate = true;
+             long scale = CMainGameComponent::GetConstantFPS();

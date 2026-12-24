@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/82/CMarkerInfo_IsRotatedOnMap_0082a230.cpp b/rebuild/src/compiled/00/82/CMarkerInfo_IsRotatedOnMap_0082a230.cpp
+--- a/rebuild/src/compiled/00/82/CMarkerInfo_IsRotatedOnMap_0082a230.cpp
++++ b/rebuild/src/compiled/00/82/CMarkerInfo_IsRotatedOnMap_0082a230.cpp
+@@ -19,13 +19,17 @@
+     static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
+ };   // 0x00438570
+ 
+-struct CMarkerInfo {
++class CMiniMapDisplay {
++public:
++class CMarkerInfo {
++public:
+     unsigned char _pad00[8];
+     long          m_icon;                          // +0x08
+-    bool IsRotatedOnMap();
++    bool IsRotatedOnMap() const;
++};
+ };
+ 
+-bool CMarkerInfo::IsRotatedOnMap()
++bool CMiniMapDisplay::CMarkerInfo::IsRotatedOnMap() const
+ {
+     SGuiMarkerIcons_0082a230* icons = CPlayerGui::PeekGuiDef().m_pMarkerIcons;
+     if (m_icon == icons->m_iconE || m_icon == icons->m_iconA || m_icon == icons->m_iconB || m_icon == icons->m_iconC || m_icon == icons->m_iconD)

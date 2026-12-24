@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCTextContainer_AddChild_00546c90.cpp b/rebuild/src/compiled/00/54/NUISystemCTextContainer_AddChild_00546c90.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCTextContainer_AddChild_00546c90.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCTextContainer_AddChild_00546c90.cpp
+@@ -14,11 +14,12 @@
+     float TLX, TLY, BRX, BRY;
+ };
+ 
++namespace NUISystem { class CComponent; }
++#include "engine/CCountedPointer.h"
+ namespace NUISystem {
+ enum EType { TYPE_TEXT = 6 };
+ class CComponent;
+ 
+-#include "engine/CCountedPointer.h"
+ 
+ class CComponent {
+ public:

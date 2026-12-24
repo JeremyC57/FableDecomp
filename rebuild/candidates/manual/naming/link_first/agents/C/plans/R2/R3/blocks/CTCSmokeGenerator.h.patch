@@ -1,0 +1,22 @@
+diff --git a/rebuild/include/engine/CTCSmokeGenerator.h b/rebuild/include/engine/CTCSmokeGenerator.h
+--- a/rebuild/include/engine/CTCSmokeGenerator.h
++++ b/rebuild/include/engine/CTCSmokeGenerator.h
+@@ -24,6 +24,18 @@
+     float GenerationDistance;                                            // +0x0c
+     std::vector<CGenerationPos> GenerationPositions;                     // +0x10
+     bool PositionsCreated;                                               // +0x1c
++#ifdef FABLE_RETAIL_CTCSMOKEGENERATOR_PURE_OVERRIDE_DECLS
++    // Opt-in: declarations only, no layout change; each overrides a pure virtual of the base chain
++    public: virtual ETCInterfaceType GetInterfaceType() const;
++    public: virtual CCharString GetClassTypeName() const;
++public:
++#endif
++#ifdef FABLE_RETAIL_CTCSMOKEGENERATOR_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x00723240) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CTCSmokeGenerator(CThing& arg0) : CTCBase(arg0) { }
++#endif
+ };
+ FABLE_STATIC_ASSERT(sizeof(CTCSmokeGenerator::CGenerationPos) == 0x14);
+ FABLE_STATIC_ASSERT(sizeof(CTCSmokeGenerator) == 0x20);

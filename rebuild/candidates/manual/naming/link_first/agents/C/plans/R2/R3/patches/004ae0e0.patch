@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/4a/SHandleAndTextLists_SHandleAndTextLists_004ae0e0.cpp b/rebuild/src/compiled/00/4a/SHandleAndTextLists_SHandleAndTextLists_004ae0e0.cpp
+--- a/rebuild/src/compiled/00/4a/SHandleAndTextLists_SHandleAndTextLists_004ae0e0.cpp
++++ b/rebuild/src/compiled/00/4a/SHandleAndTextLists_SHandleAndTextLists_004ae0e0.cpp
+@@ -46,14 +46,15 @@
+     }
+ };
+ 
+-struct SHandleAndTextLists {
++class CScriptConversation {
++public:
+     long                 m_owner;                   // +0x00
+     long                 m_id;                      // +0x04
+     CVector<CPolyHandle> m_handles;                 // +0x08
+     CVector<STextEntry>  m_texts;                   // +0x14
+-    ~SHandleAndTextLists();
++    ~CScriptConversation();
+ };
+ 
+-SHandleAndTextLists::~SHandleAndTextLists()
++CScriptConversation::~CScriptConversation()
+ {
+ }
+\ No newline at end of file

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_precomputedcouplepoint_00c942b0.cpp b/rebuild/src/compiled/00/c9/libvorbis_precomputedcouplepoint_00c942b0.cpp
+--- a/rebuild/src/compiled/00/c9/libvorbis_precomputedcouplepoint_00c942b0.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_precomputedcouplepoint_00c942b0.cpp
+@@ -4,7 +4,7 @@
+ // The body is the shipped libvorbis 1.0.1 source; the register convention is VC7.1's own private one for the same-TU static.
+ // Leaf: _precomputed_couple_point
+ extern const float hypot_lookup[32];                 // 0x013A3D48
+-extern const float FLOOR1_fromdB_INV_LOOKUP[256];    // 0x013A3948
++extern "C" const float FLOOR1_fromdB_INV_LOOKUP[256];    // 0x013A3948
+ extern "C" int __cdecl abs(int x);
+ #pragma intrinsic(abs)
+ extern "C" {

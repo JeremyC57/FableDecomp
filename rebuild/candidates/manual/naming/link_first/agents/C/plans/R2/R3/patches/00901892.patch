@@ -1,0 +1,59 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWhisperRetreat_scalardeletingdestructor_00901892.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWhisperRetreat_scalardeletingdestructor_00901892.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWhisperRetreat_scalardeletingdestructor_00901892.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWhisperRetreat_scalardeletingdestructor_00901892.cpp
+@@ -1,18 +1,40 @@
++// public: virtual void * __thiscall CAIStateGroup_WhisperRetreat::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00901892.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
++#define FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT
++#define FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_UPDATE
++#define FABLE_RETAIL_CCREATUREACTION_CASTASSASSINRUSH
++#define FABLE_RETAIL_CCREATUREACTION_CASTASSASSINRUSH_TARGETCTOR
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
+-class CAIStateGroup_EnemyCreatureBase {
+-public:
+-    virtual ~CAIStateGroup_EnemyCreatureBase();   // 0x008FD769
+-};
+-void* __fastcall CAIStateGroup_WhisperRetreat_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 28))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroup_EnemyCreatureBase*)(stateGroup))->CAIStateGroup_EnemyCreatureBase::~CAIStateGroup_EnemyCreatureBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_CastAssassinRush.h"
++#include "engine/CAIStateGroup_WhisperRetreat.h"
++namespace {
++void* MakeOne() { return new CAIStateGroup_WhisperRetreat; }
++}

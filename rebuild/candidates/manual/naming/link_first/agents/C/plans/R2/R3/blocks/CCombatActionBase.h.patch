@@ -1,0 +1,45 @@
+diff --git a/rebuild/include/engine/CCombatActionBase.h b/rebuild/include/engine/CCombatActionBase.h
+--- a/rebuild/include/engine/CCombatActionBase.h
++++ b/rebuild/include/engine/CCombatActionBase.h
+@@ -121,7 +121,13 @@
+ #else
+  CDefPointer<CMeleeCombatAbilityDef const > GetPMeleeAbility() const;
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED_ACCESS
++protected:    // opt-in: the access the PDBs give
++#endif
+  virtual void OnAnimationLoaded();
++#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED_ACCESS
++public:
++#endif
+  CIntelligentPointer<CThing> PTarget;
+  CIntelligentPointer<CThing const > PCameraPoint;
+  CDefPointer<CMeleeCombatAbilityDef const > PMeleeAbilityDef;
+@@ -323,7 +329,13 @@
+     void SetUpCombatAnimationNotes();                                    // 0x00859EC0
+     void SetupCombatStrikeEvents();                                      // 0x00859A70
+     void SetupCombatInterrupts();                                        // 0x00858A20
++#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED_ACCESS
++protected:    // opt-in: the access the PDBs give
++#endif
+     virtual void OnAnimationLoaded();                                    // 0x00859EF0
++#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED_ACCESS
++public:
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_COMBAT_NEXT_POS_PASS27
+ protected:
+@@ -431,7 +443,13 @@
+     virtual bool IsMovementUsingPhysics() const;
+     virtual void UpdateActionMoveToPos();
+     virtual void InitialiseActionMovement();
++#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED_ACCESS
++protected:    // opt-in: the access the PDBs give
++#endif
+     virtual void OnAnimationLoaded();
++#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED_ACCESS
++public:
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+     // NF75 opt-in (round 7, land1117fu q10916, rows 0x0085BAD0 / 0x008E6390): Ego_r.pdb 0x0083A360 / FableWin.pdb 0x0282A4B0

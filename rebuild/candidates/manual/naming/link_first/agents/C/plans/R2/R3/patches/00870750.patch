@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/87/CThingComponentSet_Add_00870750.cpp b/rebuild/src/compiled/00/87/CThingComponentSet_Add_00870750.cpp
+--- a/rebuild/src/compiled/00/87/CThingComponentSet_Add_00870750.cpp
++++ b/rebuild/src/compiled/00/87/CThingComponentSet_Add_00870750.cpp
+@@ -26,23 +26,23 @@
+     CDefString(const CCharString& name);       // 0x009D5060
+ };
+ 
+-#pragma pack(push, 1)
+-struct CEntry {                                // CThingComponentSet::CEntry, 9 bytes
+-    CDefString    Name;                        // +0
+-    unsigned long Type;                        // +4
+-    bool          Flag;                        // +8
+-    CEntry(const CCharString& name, unsigned long type, bool flag) : Name(name), Type(type), Flag(flag) { }
+-};
+-#pragma pack(pop)
+ 
+-struct CSmallVector_CEntry {                   // CSmallVector<CThingComponentSet::CEntry, 8>
+-    CEntry*     Start;                         // +0
++template<class T, long N> class CSmallVector { public:
++    T*         Start;                         // +0
+     signed char Size;                          // +4
+-    void push_back(const CEntry& entry);       // 0x00870480
++    void push_back(const T& entry);       // 0x00870480
+ };
+ 
+ class CThingComponentSet { public:
+-    CSmallVector_CEntry Entries;               // +0
++#pragma pack(push, 1)
++    class CEntry { public:                     // 9 bytes
++        CDefString    Name;                        // +0
++        unsigned long Type;                        // +4
++        bool          Flag;                        // +8
++        CEntry(const CCharString& name, unsigned long type, bool flag) : Name(name), Type(type), Flag(flag) { }
++    };
++#pragma pack(pop)
++    CSmallVector<CEntry, 8> Entries;               // +0
+     void Add(const CCharString& name, bool flag);
+ };
+ 

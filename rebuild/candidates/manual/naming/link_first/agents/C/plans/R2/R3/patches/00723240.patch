@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/72/CTCSmokeGenerator_scalardeletingdestructor_00723240.cpp b/rebuild/src/compiled/00/72/CTCSmokeGenerator_scalardeletingdestructor_00723240.cpp
+--- a/rebuild/src/compiled/00/72/CTCSmokeGenerator_scalardeletingdestructor_00723240.cpp
++++ b/rebuild/src/compiled/00/72/CTCSmokeGenerator_scalardeletingdestructor_00723240.cpp
+@@ -1,22 +1,38 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CTCSmokeGenerator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// wfr3 C01 (u17): the +0x10 member is the STLport std::vector<CTCSmokeGenerator::CGenerationPos> (FableWin.pdb
+-//   ??1?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ, the landed
+-//   0x00722EB0 self); its destructor is called out of line (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE, declaration only), where a free
+-//   __fastcall stand-in DestructMember_00722eb0 named it before. The base destructor is engine/CTCBase.h's ~CTCBase (0x00686830).
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#include "stlport/fable_containers.h"
++// public: virtual void * __thiscall CTCSmokeGenerator::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00723240.
++#define FABLE_RETAIL_CTCSMOKEGENERATOR_PURE_OVERRIDE_DECLS
++#define FABLE_RETAIL_CTCSMOKEGENERATOR_DRIVER_CTOR
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
+ #include "engine/CTCBase.h"
+-class CTCSmokeGenerator {                  // no engine header: only the nested element class the vector names
+-public:
+-    class CGenerationPos;
+-};
+-void* __fastcall CTCSmokeGenerator_CompositeScalarDeletingDestructor(void* generator, int, unsigned int flags)
+-{
+-    reinterpret_cast<std::vector<CTCSmokeGenerator::CGenerationPos>*>(static_cast<unsigned char*>(generator) + 16)->std::vector<CTCSmokeGenerator::CGenerationPos>::~vector();
+-    ((CTCBase*)(generator))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(generator);
+-    return generator;
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefinitionManager.h"                         // GetPDefFromGlobalIndex 0x009ADA10 (protected; CDefClassBase a friend)
++#include "engine/CThingBaseDef.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CWorld.h"
++#include "engine/CAIGameCameraBase.h"
++#include "engine/CTCDParticleEmitter.h"
++#include "engine/_quarantine/CSmokeGeneratorDef.h"
++#include "engine/CTCSmokeGenerator.h"
++namespace {
++void* MakeOne(CThing& arg0) { return new CTCSmokeGenerator(arg0); }
+ }

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp b/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp
+@@ -1,4 +1,4 @@
+-// dynamic initializer for static CCharString SeaStaticMapBankFileName @ 0x01436EC4 -- constructs it from the literal, then registers its destructor with atexit
++// dynamic initializer for CCharString SeaStaticMapBankFileName @ 0x01436EC4 -- constructs it from the literal, then registers its destructor with atexit
+ // Leaf: _$E1
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01224680, oracle length 29 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -17,4 +17,4 @@
+ //   both PDBs run SeaStaticMapBankFileName, WaterStaticMapBankFileName, CommonStaticMapHeaderEntryName = retail 0x01224680 ..
+ //   0x012246C0 (__ENGINE_SEA_STATIC_MAP_BANK_FILE__ ..); Anniv360 Test PDB (third source): S_LDATA32 CCharString (internal
+ //   linkage: file statics). Was g_CCharString_01436ec4.
+-static CCharString SeaStaticMapBankFileName("__ENGINE_SEA_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC4 (internal linkage)
++CCharString SeaStaticMapBankFileName("__ENGINE_SEA_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC4

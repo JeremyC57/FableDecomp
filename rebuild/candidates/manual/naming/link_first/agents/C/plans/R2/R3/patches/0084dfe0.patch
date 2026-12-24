@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/84/NCameraModesCBase_OnDie_0084dfe0.cpp b/rebuild/src/compiled/00/84/NCameraModesCBase_OnDie_0084dfe0.cpp
+--- a/rebuild/src/compiled/00/84/NCameraModesCBase_OnDie_0084dfe0.cpp
++++ b/rebuild/src/compiled/00/84/NCameraModesCBase_OnDie_0084dfe0.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall NCameraModes::CBase::Reset(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084DFE0.
+ // NCameraModes::CBase::Reset() -- restore default camera dynamics and reset subcomponents.
+ // Leaf: Reset
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+@@ -22,8 +24,10 @@
+ };
+ struct CSubComponentBase;
+ struct CCountedSubComponent {CSubComponentBase* Data;void* Info;};
+-struct CCallResetMFInSubComponent {};
+-CCallResetMFInSubComponent __fastcall ForEachReset(CCountedSubComponent*,CCountedSubComponent*,CCallResetMFInSubComponent); //0x0084F280
++namespace NShape {
++struct CCallShapeSlot1 {};
++}
++NShape::CCallShapeSlot1 __fastcall ForEachReset(CCountedSubComponent*,CCountedSubComponent*,NShape::CCallShapeSlot1); //0x0084F280
+ namespace NCameraModes {
+ class CBase { public:
+  void* VTable;float DefaultFOV,DefaultRollAngle,DefaultObservedPositionZOffset;
+@@ -42,6 +46,6 @@
+  DefaultFOV=0.2f;CameraFOV=0.2f;
+  GoTo.CullPhysics=true;LookAt.CullPhysics=true;
+  DefaultRollAngle=0;RollAngle=0;DefaultObservedPositionZOffset=0;ObservedPositionZOffset=0;
+- ForEachReset(SubStart,SubFinish,CCallResetMFInSubComponent());
++ ForEachReset(SubStart,SubFinish,NShape::CCallShapeSlot1());
+ }
+ }
+\ No newline at end of file

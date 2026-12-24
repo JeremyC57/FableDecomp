@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/81/CIsHitEventBlocked_operator_00810f50.cpp b/rebuild/src/compiled/00/81/CIsHitEventBlocked_operator_00810f50.cpp
+--- a/rebuild/src/compiled/00/81/CIsHitEventBlocked_operator_00810f50.cpp
++++ b/rebuild/src/compiled/00/81/CIsHitEventBlocked_operator_00810f50.cpp
+@@ -1,7 +1,12 @@
+-struct Y { char pad[0x26]; unsigned char flag; };
+-struct X { char pad[8]; Y* y; };
+-unsigned char __fastcall IsHitBlockedCall(void* self, void* edx, X* arg)
++// public: bool __thiscall NEntityEvents::CIsHitEventBlocked::operator()(class NEntityEvents::CEventHitBase const *) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00810F50.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#include "engine/CThing.h"
++#include "engine/NEntityEvents_EventFilters.h"
++#include "engine/NEntityEvents_CEventHitBase.h"
++bool NEntityEvents::CIsHitEventBlocked::operator()(const CEventHitBase* event) const
+ {
+-    (void)self; (void)edx;
+-    return arg->y->flag;
+-}
+\ No newline at end of file
++    return event->PHitParams->IsBlocked();
++}

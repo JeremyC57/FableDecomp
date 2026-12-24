@@ -1,0 +1,77 @@
+diff --git a/rebuild/src/compiled/00/45/CTargetingDef_Transfer_0045d923.cpp b/rebuild/src/compiled/00/45/CTargetingDef_Transfer_0045d923.cpp
+--- a/rebuild/src/compiled/00/45/CTargetingDef_Transfer_0045d923.cpp
++++ b/rebuild/src/compiled/00/45/CTargetingDef_Transfer_0045d923.cpp
+@@ -10,54 +10,13 @@
+ // Shape: `this` in esi, the context in edi, one `lea eax ; push eax ; mov ecx,edi ; call` per field; the last one
+ //   folds the address into esi (`add esi,8Ch`).
+ // Leaf: ?Transfer@CTargetingDef@@UAEXAAVCPersistContext@@@Z
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CTARGETINGDEF_DEF_OVERRIDES
++#include "engine/CTargetingDef.h"
++
+ #pragma optimize("s", on)
+-struct CTargetingRangeMap {                                               // retail map<ETargetingType,float> (12 bytes)
+-    void*         head;                                                   // +0x00
+-    unsigned long size;                                                   // +0x04
+-    unsigned long _alloc;                                                 // +0x08 (allocator proxy word)
+-};
+-
+-class CPersistContext { public:
+-    template <class T> void Transfer(T& value);                                  // 0x00431020
+-    void Transfer(CTargetingRangeMap& value);                             // 0x0045DA65
+-};
+-
+-class CDefClassBase { public:
+-    virtual void Transfer(CPersistContext& context);
+-    unsigned char _body[0x24];                                            // +0x04..+0x28
+-};
+-
+-class CTargetingDef : public CDefClassBase { public:                                    // vtable 0x01232D84
+-    unsigned long Type;                                                   // +0x28
+-    bool  UseGlowTargeting;                                               // +0x2c
+-    float TargetArc;                                                      // +0x30
+-    float TargetArcPCThirdPersonAimingMode;                               // +0x34
+-    bool  TargetingBasePosFromCamera;                                     // +0x38
+-    bool  TargetingFacingDirFromCamera;                                   // +0x39
+-    bool  TargetingPCFacingDirFromCamera;                                 // +0x3a
+-    bool  RejectTargetsBehindIfRunning;                                   // +0x3b
+-    bool  AcceptOnlyEnemiesBehind;                                        // +0x3c
+-    float EnemyBehindTargetingRange;                                      // +0x40
+-    float FirstPersonTargetingAngleFalloff;                               // +0x44
+-    float FirstPersonTargetingDistanceFalloff;                            // +0x48
+-    float ThirdPersonTargetingAngleFalloff;                               // +0x4c
+-    float ThirdPersonTargetingDistanceFalloff;                            // +0x50
+-    float ZLockTargetSelectAngleFalloff;                                  // +0x54
+-    float ZLockTargetSelectDistanceFalloff;                               // +0x58
+-    float FirstPersonTargetingOverrideShortRangeFactor;                   // +0x5c
+-    float FirstPersonTargetingOverrideShortRangeFalloff;                  // +0x60
+-    float ThirdPersonTargetingOverrideShortRangeFactor;                   // +0x64
+-    float ThirdPersonTargetingOverrideShortRangeFalloff;                  // +0x68
+-    float FirstPersonTargetingEnemyPreferenceFactor;                      // +0x6c
+-    float ThirdPersonTargetingEnemyPreferenceFactor;                      // +0x70
+-    CTargetingRangeMap TargetingRanges;                                   // +0x74
+-    float PreferPlayerWeight;                                             // +0x80
+-    float PreferNonCombatantsWeight;                                      // +0x84
+-    float PreferLastAttackerWeight;                                       // +0x88
+-    float PreferCurrentBestEnemyWeight;                                   // +0x8c
+-    virtual void Transfer(CPersistContext& context);
+-};
+-
++#include "engine/CPersistContext.h"
+ void CTargetingDef::Transfer(CPersistContext& context)
+ {
+     context.Transfer(Type);
+@@ -82,9 +41,9 @@
+     context.Transfer(ThirdPersonTargetingOverrideShortRangeFalloff);
+     context.Transfer(FirstPersonTargetingEnemyPreferenceFactor);
+     context.Transfer(ThirdPersonTargetingEnemyPreferenceFactor);
+-    context.Transfer(TargetingRanges);
++    context.TransferMap(TargetingRanges);
+     context.Transfer(PreferPlayerWeight);
+     context.Transfer(PreferNonCombatantsWeight);
+     context.Transfer(PreferLastAttackerWeight);
+     context.Transfer(PreferCurrentBestEnemyWeight);
+-}
+\ No newline at end of file
++}

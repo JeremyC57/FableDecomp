@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/65/stddequestdpairCCharStringlong_pushback_00656e0c.cpp b/rebuild/src/compiled/00/65/stddequestdpairCCharStringlong_pushback_00656e0c.cpp
+--- a/rebuild/src/compiled/00/65/stddequestdpairCCharStringlong_pushback_00656e0c.cpp
++++ b/rebuild/src/compiled/00/65/stddequestdpairCCharStringlong_pushback_00656e0c.cpp
+@@ -35,7 +35,7 @@
+ 
+ template <class _T1, class _T2> FABLE_FORCEINLINE void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+ 
+-template <class _Tp> struct allocator {
++template <class _Tp> class allocator { public:
+     FABLE_FORCEINLINE _Tp* allocate(size_t __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+ };
+ 
+@@ -57,7 +57,7 @@
+     }
+ };
+ 
+-template <class _Tp> struct _Deque_base {
++template <class _Tp, class _Alloc> struct _Deque_base {
+     static size_t buffer_size() { return __deque_buf_size(sizeof(_Tp)); }
+     _Deque_iterator<_Tp>                                 _M_start;      // +0x00
+     _Deque_iterator<_Tp>                                 _M_finish;     // +0x10
+@@ -65,7 +65,7 @@
+     _STLP_alloc_proxy<size_t, _Tp, allocator<_Tp> >      _M_map_size;   // +0x24
+ };
+ 
+-template <class _Tp> struct deque : public _Deque_base<_Tp> {
++template <class _Tp, class _Alloc = allocator<_Tp> > class deque : public _Deque_base<_Tp, _Alloc> { public:
+     typedef _Tp value_type;
+     protected:
+     void _M_reserve_map_at_back(size_t __nodes_to_add = 1);            // 0x0065676F (out of line in retail)

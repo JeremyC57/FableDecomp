@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtPos_00b20fd0.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtPos_00b20fd0.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtPos_00b20fd0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtPos_00b20fd0.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtPos(class C3DVector &, float, float)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B20FD0.
+ // NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtPos(out,position,time) -- evaluate current point or previous-frame point, synchronizing changed spline counts
+ // Naming wave 35c (queue land0411j 0x00A567A0): calls 0x00A567A0 as CCardinalSpline::GetSplinePosition(C3DVector&, float) const (Ego_r.pdb ?GetSplinePosition@CCardinalSpline@@QBEXAAVC3DVector@@M@Z; the out vector by reference).
+ // Leaf: ?GetPointAtPos@CSplineRandomOffsetData@@QAEXPAVC3DVector@@MM@Z
+@@ -24,7 +26,12 @@
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CCARDINALSPLINE_GETSPLINEPOSITION
+ #include "engine/CCardinalSpline.h"
+-struct CSplineRandomOffsetData {
++class C3DVector;
++namespace NParticleEngine {
++class CPSCSplineBase {
++public:
++class CSplineRandomOffsetData {
++public:
+     CCardinalSpline* InitialSpline;
+     CCardinalSpline ThisSpline;
+     CCardinalSpline PreviousSpline;
+@@ -32,11 +39,13 @@
+     bool ResetEachFrame;
+     CArray<C3DVector> SplinePosOffsetLimits;
+     CArray<C3DVector> SplinePosOffsetSpeed;
+-    void GetPointAtPos(C3DVector* out,float position,float time);
++    void GetPointAtPos(C3DVector&, float, float);
+ };
+-void CSplineRandomOffsetData::GetPointAtPos(C3DVector* out,float position,float time) {
+-    if(OffsetOnlyAtStartup) {ThisSpline.GetSplinePosition(*out,position);return;}
++};
++}
++void NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtPos(C3DVector& out, float position, float time) {
++    if(OffsetOnlyAtStartup) {ThisSpline.GetSplinePosition(out,position);return;}
+     long prevCount=PreviousSpline.GetControlPointCount();
+-    if(prevCount!=ThisSpline.GetControlPointCount()) {PreviousSpline=ThisSpline;ThisSpline.GetSplinePosition(*out,position);}
+-    else {C3DVector current;ThisSpline.GetSplinePosition(current,position);PreviousSpline.GetSplinePosition(*out,position);}
++    if(prevCount!=ThisSpline.GetControlPointCount()) {PreviousSpline=ThisSpline;ThisSpline.GetSplinePosition(out,position);}
++    else {C3DVector current;ThisSpline.GetSplinePosition(current,position);PreviousSpline.GetSplinePosition(out,position);}
+ }
+\ No newline at end of file

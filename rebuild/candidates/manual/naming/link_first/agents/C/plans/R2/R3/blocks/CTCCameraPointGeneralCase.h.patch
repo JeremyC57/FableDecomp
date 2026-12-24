@@ -1,0 +1,48 @@
+diff --git a/rebuild/include/engine/CTCCameraPointGeneralCase.h b/rebuild/include/engine/CTCCameraPointGeneralCase.h
+--- a/rebuild/include/engine/CTCCameraPointGeneralCase.h
++++ b/rebuild/include/engine/CTCCameraPointGeneralCase.h
+@@ -60,6 +60,12 @@
+  bool UsingRelativeCoords,UsingRelativeOrientation;
+ private:
+  bool Activated;
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_DRIVER_CTOR
++ // Opt-in for the row of a derived class's deleting destructor only. The initial values of the members are not modelled here.
++public:
++ CTCCameraPointDefinitionBase(CThing& arg0):CTCBase(arg0){}
++private:
++#endif
+ #ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VSLOTS
+  // agentFAM03 fix14 (2026-11-11): retail virtuals of CTCCameraPointDefinitionBase, declaration only (needs the polymorphic
+  // FABLE_RETAIL_CTCBASE; no layout change). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order
+@@ -143,7 +149,12 @@
+  }
+ #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
+ };
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_DRIVER_CTOR
++// Opt-in (row 0x004D82C0): the destructor is inline in retail and stores its own table 0x0123AEDC.
++class CTCCameraPointShapeActivationBase:public CTCCameraPointDefinitionBase{public:CTCCameraPointShapeActivationBase(CThing& arg0):CTCCameraPointDefinitionBase(arg0){} virtual ~CTCCameraPointShapeActivationBase(){}};
++#else
+ class CTCCameraPointShapeActivationBase:public CTCCameraPointDefinitionBase{};
++#endif
+ class CTCCameraPointGeneralCase:public CTCCameraPointShapeActivationBase {
+ public:
+  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return (ETCInterfaceType)63;}
+@@ -160,6 +171,18 @@
+  float CameraStringLength,CameraCageRadius,CameraHeightOffset;
+  bool AllowRightStickZoom,AllowRightStickRotation,AllowZTarget,AutoGoBehind;
+  float AutoGoBehindTime;
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_PURE_OVERRIDE_DECLS
++    // Opt-in: declarations only, no layout change; each overrides a pure virtual of the base chain
++    public: virtual ETCInterfaceType GetInterfaceType() const;
++    public: virtual CCharString GetClassTypeName() const;
++public:
++#endif
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x004D82C0) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CTCCameraPointGeneralCase(CThing& arg0) : CTCCameraPointShapeActivationBase(arg0) { }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(93, sizeof(CTCCameraPointDefinitionBase)==64);
+ FABLE_STATIC_ASSERT_AT(94, sizeof(CTCCameraPointGeneralCase)==84);

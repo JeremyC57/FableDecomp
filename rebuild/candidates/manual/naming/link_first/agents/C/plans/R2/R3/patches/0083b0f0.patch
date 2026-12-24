@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp b/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp
+--- a/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp
++++ b/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp
+@@ -1,8 +1,18 @@
++// public: virtual void * __thiscall NEntityEvents::CEventBase::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083B0F0.
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEventHitBy { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEventHitBy::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REVERSE
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBY_TYPE
++#define FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBYEXPLOSION
++#include "engine/CThing.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/NEntityEvents_CEventHitBy.h"
++#include "engine/NEntityEvents_EventFilters.h"
++#include "engine/CFilter_Bind2.h"
++namespace {
++void* MakeOne(const NEntityEvents::CEventHitBy& other) { return new NEntityEvents::CEventHitBy(other); }
++}

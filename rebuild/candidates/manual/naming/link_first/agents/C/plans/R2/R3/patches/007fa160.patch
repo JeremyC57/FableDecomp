@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/7f/std_pushheap_007fa160.cpp b/rebuild/src/compiled/00/7f/std_pushheap_007fa160.cpp
+--- a/rebuild/src/compiled/00/7f/std_pushheap_007fa160.cpp
++++ b/rebuild/src/compiled/00/7f/std_pushheap_007fa160.cpp
+@@ -14,11 +14,28 @@
+ //   CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) const 0x007F9660 (reloc_bindings.tsv).
+ // Layout: Ego_r.pdb CThingCompare_BestForTargeting2 { CThing* Hero; CVectorCompare_BestForTargeting VectorCompare; float
+ //   EnemyPreferenceFactor; } (52 bytes; no shared header yet, the landed siblings' model).
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+ #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+ #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
++#include <new>
++#include "stlport/fable_containers.h"
+ #include "engine/CThing.h"
+ #include "engine/CVectorCompare_BestForTargeting.h"
+-
+ class CThingCompare_BestForTargeting2 {                         // Ego_r.pdb, 52 bytes
+ public:
+     CThing* Hero;                                               // +0x00
+@@ -39,20 +56,4 @@
+ private:
+     float GetThingCompareMultiplier(const CThing* thing) const;  // 0x007F9E70
+ };
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __push_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __topIndex, _Tp __val,
+-                            _Compare __comp)
+-{
+-    _Distance __parent = (__holeIndex - 1) / 2;
+-    while (__holeIndex > __topIndex && __comp(*(__first + __parent), __val)) {
+-        *(__first + __holeIndex) = *(__first + __parent);
+-        __holeIndex = __parent;
+-        __parent = (__holeIndex - 1) / 2;
+-    }
+-    *(__first + __holeIndex) = __val;
+-}
+-
+-template void __fastcall __push_heap<CThing**, int, CThing*, CThingCompare_BestForTargeting2>(CThing**, int, int, CThing*, CThingCompare_BestForTargeting2);
+-}
++template void __fastcall std::__push_heap<CThing**, int, CThing*, CThingCompare_BestForTargeting2>(CThing**, int, int, CThing*, CThingCompare_BestForTargeting2);

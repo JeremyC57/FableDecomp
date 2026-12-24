@@ -1,0 +1,59 @@
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCZTargetNew_scalardeletingdestructor_00873490.cpp b/rebuild/src/compiled/00/87/NCameraModesCZTargetNew_scalardeletingdestructor_00873490.cpp
+--- a/rebuild/src/compiled/00/87/NCameraModesCZTargetNew_scalardeletingdestructor_00873490.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCZTargetNew_scalardeletingdestructor_00873490.cpp
+@@ -1,19 +1,38 @@
++// public: virtual void * __thiscall NCameraModes::CZTargetNew::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00873490.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CZTARGETNEW_PURE_OVERRIDE_DECLS
++#define FABLE_RETAIL_NCAMERAMODES_CZTARGETNEW_DRIVER_CTOR
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NCameraModes {
+-struct CBase {                                         // RTTI base of every camera mode
+-    virtual ~CBase();                                  // 0x0056E0E0 (Ego_r ??1CBase@NCameraModes@@UAE@XZ)
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_GETPOSITION_INLINE
++#define FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER
++#include "engine/C3DVector.h"
++#include "engine/CThingGameObject.h"
++#include "engine/NCameraModes_CZTargetNew.h"
++#include "engine/CCameraModeDef.h"
++#include "engine/ThingAlive.h"
++#define FABLE_RETAIL_MATH_TRIG_TWO_PI
++#include "engine/GFSin.h"
++#include "engine/GFCos.h"
++#include "engine/GFAngles.h"
++namespace {
++void* MakeOne(const NCameraModes::CBase & p0) { return new NCameraModes::CZTargetNew(p0); }
+ }
+-void* __fastcall CZTargetNew_CompositeScalarDeletingDestructor(void* targetNew, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(targetNew) + 164))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((NCameraModes::CBase*)targetNew)->NCameraModes::CBase::~CBase();   // the base destructor (namepass CAM2)
+-    if (flags & 1)
+-        operator delete(targetNew);
+-    return targetNew;
+-}
+\ No newline at end of file

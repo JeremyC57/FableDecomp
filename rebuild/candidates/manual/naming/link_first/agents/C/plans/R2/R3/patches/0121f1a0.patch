@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/01/21/staticinit_gtree013bae50_0121f1a0.cpp b/rebuild/src/compiled/01/21/staticinit_gtree013bae50_0121f1a0.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gtree013bae50_0121f1a0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gtree013bae50_0121f1a0.cpp
+@@ -9,22 +9,14 @@
+ // clears the node's colour byte and parent and points left/right at the node itself (head is
+ // re-read through the global between the stores), then the destructor thunk @ 0x01229D00 is
+ // registered with _atexit @ 0x004012BC. Named by its address. One of 15 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCAIScratchpad.h"
+ 
+-struct CRetailTree_node0x20 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x20 - 16]; };
+-    node* head;
+-    unsigned long size;
+-    CRetailTree_node0x20()
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left = head;
+-        head->right = head;
+-    }
+-    ~CRetailTree_node0x20();
+-};
+-
+-CRetailTree_node0x20 g_tree_013bae50;
+\ No newline at end of file
++std::map<CCharString, std::vector<CCharString> > CTCAIScratchpad::GossipVillages;   // 0x013BAE50

@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/5c/CPersistTraitslong_TransferOut_005cc6c0.cpp b/rebuild/src/compiled/00/5c/CPersistTraitslong_TransferOut_005cc6c0.cpp
+--- a/rebuild/src/compiled/00/5c/CPersistTraitslong_TransferOut_005cc6c0.cpp
++++ b/rebuild/src/compiled/00/5c/CPersistTraitslong_TransferOut_005cc6c0.cpp
+@@ -6,21 +6,15 @@
+ // value-argument slot (`mov [esp+0Ch],ecx ; lea edx,[esp+0Ch]`), then context/string are loaded into ecx/edx.
+ // The only caller (0x005D8C44, a map text writer) passes a traits object built in a dead argument slot and the
+ // context's PStringToSaveTo (+0x20), the same pattern as its sibling TransferIn 0x005CC6A0.
+-class CPersistContext;
+-class CCharString;
+-// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+-//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+-#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#include "fable_string.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
+ #include "engine/CPersistTraits.h"
+ 
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const T* value) const;
+-};
+-
+-template <> void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long* value) const
++template <> void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)
+ {
+-    long copy = *value;
++    long copy = value;
+     CPersistTraitsSLONG::TransferOut(context, out, copy);
+-}
+\ No newline at end of file
++}

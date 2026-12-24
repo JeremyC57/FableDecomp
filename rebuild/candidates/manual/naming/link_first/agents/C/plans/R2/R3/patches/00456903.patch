@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/45/CEngineLightingManager_UpdateShadowScene_00456903.cpp b/rebuild/src/compiled/00/45/CEngineLightingManager_UpdateShadowScene_00456903.cpp
+--- a/rebuild/src/compiled/00/45/CEngineLightingManager_UpdateShadowScene_00456903.cpp
++++ b/rebuild/src/compiled/00/45/CEngineLightingManager_UpdateShadowScene_00456903.cpp
+@@ -1,33 +1,26 @@
++// public: void __thiscall CPersistContext::Transfer<class C3DVector>(class C3DVector &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00456903.
+ #pragma optimize("s", on)
+-// Leaf: ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z
+ #pragma optimize("y", off)
+-// NF571 (2026-12-01; one-binder closure): the case-3 callee 0x00993FD0 is CDataOutputStream::Write3DVector(const C3DVector&)
+-//   (Ego_r.pdb / FableWin.pdb ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z, the target's self, declared by the shared
+-//   engine/CDataOutputStream.h), called on the stream pointer at +0x28 with the vector's address pushed (thiscall: ecx = stream, the
+-//   reference on the stack; the free __fastcall LM_Handle3(void*, PBox) pushed the same pointer). Was ?LM_Handle3@@YIXPAXUPBox@@@Z.
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ2DVECTOR
++#define FABLE_RETAIL_CDATAINPUTSTREAM_TEXT
++#include "engine/C2DVector.h"
++#include "engine/C3DVector.h"
++#include "engine/CMemoryDataInputStream.h"
+ #include "engine/CDataOutputStream.h"
+-struct Vec12 { int a, b, c; };
+-
+-class CEngineLightingManager { public:
+-    char pad[0x18];
+-    int mode;        // +0x18
+-    char pad2[0x24-0x18-4];
+-    void* obj24;     // +0x24
+-    void* obj28;     // +0x28
+-};
+-
+-extern void __stdcall Prof_Enter(const char* tag);
+-extern Vec12 __fastcall LM_Handle2(void* self24);          // __fastcall(ecx=obj24), returns Vec12 by value
+-
+-void __fastcall CEngineLightingManager_UpdateShadowScene(CEngineLightingManager* self, void* edx, Vec12* param)
++#include "engine/CPersistContext.h"
++template <> void CPersistContext::Transfer<C3DVector>(C3DVector& value)
+ {
+-    Prof_Enter("");
+-    switch (self->mode) {
+-    case 2:
+-        *param = LM_Handle2(self->obj24);
++    CheckCRC("");
++    switch (Mode) {
++    case MODE_LOAD_BINARY:
++        value = PLoadStream->Read3DVector();
+         break;
+-    case 3:
+-        ((CDataOutputStream*)self->obj28)->Write3DVector(*(const C3DVector*)param);
++    case MODE_SAVE_BINARY:
++        PSaveStream->Write3DVector(value);
+         break;
+     }
+ }

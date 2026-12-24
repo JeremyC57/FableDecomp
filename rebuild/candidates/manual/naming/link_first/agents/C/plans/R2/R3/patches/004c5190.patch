@@ -1,0 +1,74 @@
+diff --git a/rebuild/src/compiled/00/4c/STL_insertionsort_004c5190.cpp b/rebuild/src/compiled/00/4c/STL_insertionsort_004c5190.cpp
+--- a/rebuild/src/compiled/00/4c/STL_insertionsort_004c5190.cpp
++++ b/rebuild/src/compiled/00/4c/STL_insertionsort_004c5190.cpp
+@@ -14,40 +14,26 @@
+ // stores; copy_backward's empty iterator tag is a const-reference temporary that VC7.1 homes over the LIVE comparator
+ // slot (`lea eax,[esp+20h]`) -- only when the real __copy_backward body is defined out of line in the TU (GOTCHAS
+ // "empty tag over a LIVE argument slot"; an extern declaration gives the tag its own frame dword).
+-struct random_access_iterator_tag {
+-    random_access_iterator_tag() { }
+-};
+-
+-struct CMeshInfo {                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
+-    long Index;                           // +0x00
+-    float SizeX;                          // +0x04
+-    unsigned char PrimaryMesh : 1;        // +0x08 bit 0
+-};
+-
+-class CSortPrimaryMeshesLast { public:           // 4-byte comparator slot passed by value
+-    void* m_context;
+-    bool operator()(const CMeshInfo& a, const CMeshInfo& b) const { return !a.PrimaryMesh; }
+-};
+-
+-// The real __copy_backward body (0x004C2070), out of line in the TU.
+-#pragma auto_inline(off)
+-__declspec(noinline) CMeshInfo* __fastcall __copy_backward(CMeshInfo* first, CMeshInfo* last, CMeshInfo* result,
+-                                                           const random_access_iterator_tag&, int*)
++#include "engine/NGraphicAppearance_CMeshInfo.h"
++using NGraphicAppearance::CMeshInfo;
++namespace std {
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++#pragma auto_inline(off)   // the __copy_backward body is out of line in this TU
++template <class R, class B, class D>
++__declspec(noinline) B __fastcall __copy_backward(R first, R last, B result, const random_access_iterator_tag&, D*)
+ {
+-    for (int n = last - first; n > 0; --n)
++    for (D n = last - first; n > 0; --n)
+         *--result = *--last;
+     return result;
+ }
+ #pragma auto_inline(on)
+-
+-void __fastcall __unguarded_linear_insert(CMeshInfo* last, CMeshInfo value, CSortPrimaryMeshesLast comp);   // 0x004C1F10
+-
+-inline CMeshInfo* copy_backward(CMeshInfo* first, CMeshInfo* last, CMeshInfo* result)
++template <class _RAI, class _Tp, class _Compare>
++void __fastcall __unguarded_linear_insert(_RAI last, _Tp value, _Compare comp);   // 0x004C1F10
++template <class R, class B> inline B copy_backward(R first, R last, B result)
+ {
+     return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+ }
+-
+-inline void __linear_insert(CMeshInfo* first, CMeshInfo* last, CMeshInfo value, CSortPrimaryMeshesLast comp)
++template <class _RAI, class _Tp, class _Compare> inline void __linear_insert(_RAI first, _RAI last, _Tp value, _Compare comp)
+ {
+     if (comp(value, *first)) {
+         copy_backward(first, last, last + 1);
+@@ -56,11 +42,12 @@
+     else
+         __unguarded_linear_insert(last, value, comp);
+ }
+-
+-void __fastcall __insertion_sort(CMeshInfo* first, CMeshInfo* last, CSortPrimaryMeshesLast comp)
++template <class _RAI, class _Compare> void __fastcall __insertion_sort(_RAI first, _RAI last, _Compare comp)
+ {
+     if (first == last)
+         return;
+-    for (CMeshInfo* i = first + 1; i != last; ++i)
++    for (_RAI i = first + 1; i != last; ++i)
+         __linear_insert(first, i, *i, comp);
+-}
+\ No newline at end of file
++}
++template void __fastcall __insertion_sort<CMeshInfo*, CSortPrimaryMeshesLast>(CMeshInfo*, CMeshInfo*, CSortPrimaryMeshesLast);
++}

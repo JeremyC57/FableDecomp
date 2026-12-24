@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/46/CInventoryDef_Transfer_004678e2.cpp b/rebuild/src/compiled/00/46/CInventoryDef_Transfer_004678e2.cpp
+--- a/rebuild/src/compiled/00/46/CInventoryDef_Transfer_004678e2.cpp
++++ b/rebuild/src/compiled/00/46/CInventoryDef_Transfer_004678e2.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CInventoryDef::Transfer(class CPersistContext &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004678E2.
+ // CInventoryDef::Transfer -- serialise every CInventoryDef field through the CPersistContext.
+ // Grade: RELOCATION_MATCH (pragma optimize("s"), overlay hdr/engine/CInventoryDef.h FABLE_RETAIL_CINVENTORYDEF_TRANSFER)
+ // Retail 0x004678E2, 5422 bytes, __fastcall, ret 4; slot 18 of CInventoryDef's vtable 0x01233404.
+@@ -15,6 +17,7 @@
+ #define FABLE_RETAIL_CINVENTORYDEF_TRANSFER
+ #include "engine/CPersistContext.h"
+ #include "engine/CInventoryDef.h"
++class C2DVector;
+ 
+ void CInventoryDef::Transfer(CPersistContext& context)
+ {

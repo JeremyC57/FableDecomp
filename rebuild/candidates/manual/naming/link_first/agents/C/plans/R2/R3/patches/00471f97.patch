@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/47/stdvectorEOpinionAttitudeType_vector_00471f97.cpp b/rebuild/src/compiled/00/47/stdvectorEOpinionAttitudeType_vector_00471f97.cpp
+--- a/rebuild/src/compiled/00/47/stdvectorEOpinionAttitudeType_vector_00471f97.cpp
++++ b/rebuild/src/compiled/00/47/stdvectorEOpinionAttitudeType_vector_00471f97.cpp
+@@ -37,7 +37,7 @@
+     return cur;
+ }
+ 
+-template <class T> struct allocator {
++template <class T> class allocator { public:
+     allocator() { }
+     allocator(const allocator<T>&) { }
+ };

@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/77/CTCDExperienceOrb_Construct_00779d20.cpp b/rebuild/src/compiled/00/77/CTCDExperienceOrb_Construct_00779d20.cpp
+--- a/rebuild/src/compiled/00/77/CTCDExperienceOrb_Construct_00779d20.cpp
++++ b/rebuild/src/compiled/00/77/CTCDExperienceOrb_Construct_00779d20.cpp
+@@ -38,25 +38,12 @@
+ #include "engine/CThingBaseDef.h"
+ #include "engine/CAppearanceDef.h"
+ #include "engine/CDefinitionManager.h"
++#define FABLE_RETAIL_C3DVECTOR
+ #include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;
+-    C3DVector Forward;
+-    CRightHandedSet() : Up(0.0f, 0.0f, 1.0f), Forward(0.0f, 1.0f, 0.0f) { }
+-};
+-struct CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-public:
+-    protected: CBaseClassNonCopyable(); public:                            // 0x0099A2F0
+-};
+-class CTCParamsBase : public CBaseClassNonCopyable { public: };
+-class CTCParamsPhysicsBase : public CTCParamsBase { public:           // vtable 0x0125C818
+-    C3DVector       Position;                           // +0x04
+-    CRightHandedSet Rhs;                                // +0x10
+-    CTCParamsPhysicsBase(const C3DVector& position) : Position(position) { }
+-    virtual void v00();
+-};
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
++#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_INLINE_CTOR
++#include "engine/CTCParamsPhysicsBase.h"
+ class CTCPhysicsBase { public:
+     virtual void v00(); virtual void v01(); virtual void v02();
+     virtual void ConstructFromParams(CTCParamsBase* params);   // slot 3 (+0x0c)
+@@ -86,7 +73,7 @@
+ 
+ void CTCDExperienceOrb::Construct(const C3DVector& position)
+ {
+-    ParentThing->GetPhysicsTC()->ConstructFromParams(&CTCParamsPhysicsBase(position));
++    ParentThing->GetPhysicsTC()->ConstructFromParams(&CTCParamsPhysicsBase(position, CRightHandedSet()));
+     CThing* thing = ParentThing;
+     CTCGraphicAppearance* appearance = thing->PTCGraphicAppearance;
+     CDefPointer<const CAppearanceDef> def;

@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp b/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp
+--- a/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp
++++ b/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp
+@@ -1,16 +1,21 @@
++// public: __thiscall std::pair<struct std::pair<class CCharString, class CCharString>, class CSoundAtmosChannelLH *>::~pair<struct std::pair<class CCharString, class CCharString>, class CSoundAtmosChannelLH *>(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F470.
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
++class CCharString { public:
++    void* PStringData;
++    CCharString(const CCharString& other);
++    ~CCharString();
+ };
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++class CSoundAtmosChannelLH;
++namespace std {
++template <class T1, class T2> struct pair {
++    T1 first;
++    T2 second;
++};
++}
++typedef std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*> CChannelPair;
++#pragma inline_depth(1)
++void CChannelPair_DestroyOne(CChannelPair* p) { p->CChannelPair::~CChannelPair(); }
++#pragma inline_depth()

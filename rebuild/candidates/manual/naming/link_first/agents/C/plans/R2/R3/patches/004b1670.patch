@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp b/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp
+--- a/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp
++++ b/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp
+@@ -1,8 +1,9 @@
+-// CManager::AddQuestCardEntry(const CCharString& name, const CCharString& value, bool flag) -- append {name, value,
++// CQuestManager::AddAvailableQuestCardType(const CCharString& name, const CCharString& value, bool flag) -- append {name, value,
+ // flag, -1} to the entry list at +0x58 unless an entry with that name is already there, and mark the list changed
+-// Leaf: AddQuestCardEntry
++// Leaf: ?AddAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@0_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B1670, length 176 bytes, `ret 0Ch`.
+-// Identity: the catalog files the row under CGameScriptInterface, but `this` holds the 16-byte-entry list at +0x58
++// Identity: the caller CGameScriptInterface::AddQuestCard 0x008913F0 calls it on CTBaseSingletonNoDefaultAlloc<CQuestManager>; Ego_r.pdb and
++//   FableWin.pdb have one CQuestManager method with these arguments. The entry list at +0x58 holds CQuestManager::CQuestCard.
+ // and the changed flag at +0x8F of the class of the adjacent landed 0x004B14F0 (same TU); the class name is kept as
+ // that row's descriptive CManager.
+ // Callees: STLport `__find_if(first, last, pred, const input_iterator_tag&)` over list<entry> @ 0x004B91F0 (`__fastcall`,
+@@ -93,15 +94,15 @@
+     return SEntryIterator(node);
+ }
+ #pragma auto_inline(on)
+-struct CManager {
++class CQuestManager { public:
+     unsigned char _pad00[0x58];
+     CEntryList    m_entries;                       // +0x58
+     unsigned char _pad5c[0x8f - 0x5c];
+     bool          m_entriesChanged;                // +0x8f
+-    void AddQuestCardEntry(const CCharString& name, const CCharString& value, bool flag);
++    void AddAvailableQuestCardType(const CCharString& name, const CCharString& value, bool flag);
+ };
+ 
+-void CManager::AddQuestCardEntry(const CCharString& name, const CCharString& value, bool flag)
++void CQuestManager::AddAvailableQuestCardType(const CCharString& name, const CCharString& value, bool flag)
+ {
+     if (!m_entries.Contains(name)) {
+         SEntry entry;

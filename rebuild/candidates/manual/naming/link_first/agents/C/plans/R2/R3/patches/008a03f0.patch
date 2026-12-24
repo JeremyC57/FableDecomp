@@ -1,0 +1,58 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_ClearThingBestEnemyTarget_008a03f0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_ClearThingBestEnemyTarget_008a03f0.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_ClearThingBestEnemyTarget_008a03f0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_ClearThingBestEnemyTarget_008a03f0.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall CGameScriptInterfaceMethods::ClearThingBestEnemyTarget(struct ScriptMethods const &) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008A03F0.
+ // CGameScriptInterface::ClearThingBestEnemyTarget(const CScriptThing&) -- clear an AI targeting script override
+ // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+@@ -23,7 +25,8 @@
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //0040F020
+ struct ScriptMethods;
+ class CThing { public: const C3DVector& GetPos() const; };
+-struct CThingNative : public CThing { public: void* VTable; unsigned char Base[0x1c]; unsigned int UsingComponents[9]; ComponentMap Components; unsigned char AfterComponents[0x45]; unsigned char Dead:1; unsigned char OtherLifeFlags:7; ScriptMethods GetScriptThing()const; }; //004C73D0,004C7E50
++class CThingCreatureBase : public CThing {
++public: public: void* VTable; unsigned char Base[0x1c]; unsigned int UsingComponents[9]; ComponentMap Components; unsigned char AfterComponents[0x45]; unsigned char Dead:1; unsigned char OtherLifeFlags:7; ScriptMethods GetScriptThing()const; }; //004C73D0,004C7E50
+ // Complete native CScriptThing virtual interface: all slots0..78, PDB signatures mapped to actual retail RTTI table1238C8C.
+ // Generated engine header flattens vptr; this projection restores its real virtual ABI, with member layout checked against that header.
+ typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;typedef long EHeroAbilityABI; // enum ABI declarations only
+@@ -45,7 +48,7 @@
+ virtual CCharString GetCurrentMapName() const; //slot8 0x004AA9E0
+ virtual CCharString GetHomeMapName() const; //slot9 0x004AAA10
+ virtual float GetAngleXY() const; //slot10 0x004AAA40
+-virtual CThingNative* GetPThing() const; //slot11 0x004AAA60
++virtual CThingCreatureBase* GetPThing() const; //slot11 0x004AAA60
+ virtual unsigned __int64 GetPThingUniqueID() const; //slot12 0x004AAA70
+ virtual EAIStateGroupTypeABI GetCurrentStateGroupType() const; //slot13 0x004AAA90
+ virtual EScriptAIPriorityABI GetCurrentScriptPriority() const; //slot14 0x004AAAA0
+@@ -119,8 +122,9 @@
+ FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)+offsetof(CountedScriptImp,Info)==offsetof(CScriptThing,PImp_Info));
+ #include "engine/CTCBase.h"
+ class CPersistContext;class CTCParamsBase;class CEnginePrimitivePrepareInfo;
+-struct TargetingMethods{ //CTCBase virtual prefix, native CTCTargetingAI table012411FC slots0..22
+- virtual ~TargetingMethods();
++class CTCTargetingAI {
++public: //CTCBase virtual prefix, native CTCTargetingAI table012411FC slots0..22
++ virtual ~CTCTargetingAI();
+  virtual void OnSerialise(CPersistContext&,bool); //1 native00686960
+  virtual void OnRemove(); //2 native006867F0
+  virtual void ConstructFromParams(const CTCParamsBase&); //3 00686840
+@@ -144,12 +148,12 @@
+  virtual long GetInterfaceType()const; //21 004DDA7F override
+  virtual CCharString GetClassTypeName()const; //22 004DDA94 override
+  CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;
+- void SetScriptTargetOverride(CThingNative*); //008ABBA0
++ void SetScriptTargetOverride(CThingCreatureBase*); //008ABBA0
+ };
+-FABLE_STATIC_ASSERT(offsetof(TargetingMethods,ParentThing)==offsetof(CTCBase,ParentThing));
+-FABLE_STATIC_ASSERT(sizeof(TargetingMethods)==sizeof(CTCBase));
++FABLE_STATIC_ASSERT(offsetof(CTCTargetingAI,ParentThing)==offsetof(CTCBase,ParentThing));
++FABLE_STATIC_ASSERT(sizeof(CTCTargetingAI)==sizeof(CTCBase));
+ struct CGameScriptInterfaceMethods:CGameScriptInterface{void ClearThingBestEnemyTarget(const ScriptMethods&)const;};
+ void CGameScriptInterfaceMethods::ClearThingBestEnemyTarget(const ScriptMethods& thing)const{
+- if(thing.IsAlive()){CThingNative* owner=thing.GetPThing();if(owner->UsingComponents[0]&0x100){ComponentMap* map=&owner->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)8);ComponentEntry* end=map->Finish;TargetingMethods* targeting=static_cast<TargetingMethods*>(((void*)(it==end||it->first>8?end:it)->second));
++ if(thing.IsAlive()){CThingCreatureBase* owner=thing.GetPThing();if(owner->UsingComponents[0]&0x100){ComponentMap* map=&owner->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)8);ComponentEntry* end=map->Finish;CTCTargetingAI* targeting=static_cast<CTCTargetingAI*>(((void*)(it==end||it->first>8?end:it)->second));
+  bool matches;{CCharString name("CTCTargetingAI",-1);matches=targeting->GetClassTypeName()==name;}if(matches)targeting->SetScriptTargetOverride(0);
+  }}}
+\ No newline at end of file

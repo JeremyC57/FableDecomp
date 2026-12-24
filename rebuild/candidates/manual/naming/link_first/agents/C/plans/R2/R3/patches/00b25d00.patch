@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/b2/CEngine_OnPostDeviceReset_00b25d00.cpp b/rebuild/src/compiled/00/b2/CEngine_OnPostDeviceReset_00b25d00.cpp
+--- a/rebuild/src/compiled/00/b2/CEngine_OnPostDeviceReset_00b25d00.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_OnPostDeviceReset_00b25d00.cpp
+@@ -1,28 +1,28 @@
++// private: virtual bool __thiscall CEngine::OnPostDeviceReset(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B25D00.
+ // Byte-exact reconstruction of CEngine::OnPostDeviceReset @ 0x00b25d00
+ // Leaf: ?OnPostDeviceReset@CEngine@@EAE_NXZ
+ // this (ecx) = CEngine*; callee receives (this - 0xc).
+ // [ecx+0xb1] is a bool flag; if clear, return true immediately.
+ // else call B::DoReset() (0xb24500) on (this-0xc) and return result != 2.
+-
+-struct B {
+-    int DoReset(); // __fastcall member @ 0xb24500, returns int
++class CEngineBase0C { public:
++    virtual ~CEngineBase0C();
++    unsigned char _pad[0x8];
+ };
+-
+-// __fastcall on B: model as __fastcall free fn (this in ecx).
+-int __fastcall B_DoReset(B* self);
+-
+-class CEngine { public:
+-    char pad1[0xad];
+-    unsigned char flag_b1; // at +0xb1
+-    private: virtual bool OnPostDeviceReset();
++class CDeviceResetNotify { public:
++    virtual bool OnPostDeviceReset();
+ };
+-
++class CEngine : public CEngineBase0C, public CDeviceResetNotify { public:
++    enum ESmartRestoreComponentVideoMemoryResult { SMART_RESTORE_FAILED = 2 };
++    unsigned char _pad10[0xad];
++    unsigned char RestoreRequired;                                   // +0xBD of the engine, +0xB1 of this base
++private:
++    ESmartRestoreComponentVideoMemoryResult SmartRestoreComponentVideoMemory();   // 0x00B24500
++    virtual bool OnPostDeviceReset();
++};
+ bool CEngine::OnPostDeviceReset()
+ {
+-    CEngine* self = this;
+-    if (self->flag_b1) {
+-        B* base = (B*)((char*)self - 0xc);
+-        return B_DoReset(base) != 2;
+-    }
++    if (RestoreRequired)
++        return SmartRestoreComponentVideoMemory() != 2;
+     return true;
+-}
+\ No newline at end of file
++}

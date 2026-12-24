@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_scalardeletingdestructor_007e0b00.cpp b/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_scalardeletingdestructor_007e0b00.cpp
+--- a/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_scalardeletingdestructor_007e0b00.cpp
++++ b/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_scalardeletingdestructor_007e0b00.cpp
+@@ -1,14 +1,11 @@
+-class CTCHeroSpecialMovement { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CTCHeroSpecialMovement_dtor(CTCHeroSpecialMovement* movement);
+-void operator delete(void*);
+-
+-void* __fastcall CTCHeroSpecialMovement_scalar_deleting_destructor(CTCHeroSpecialMovement* movement, int edx_unused, unsigned int flags)
+-{
+-    CTCHeroSpecialMovement_dtor(movement);
+-    if (flags & 1)
+-        operator delete(movement);
+-    return movement;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CTCHeroSpecialMovement::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0B00.
++#define FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_PURE_OVERRIDE_DECLS
++#define FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_DRIVER_CTOR
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_SETSPRINTING
++#include "engine/CTCHeroSpecialMovement.h"
++namespace {
++void* MakeOne(CThing& arg0) { return new CTCHeroSpecialMovement(arg0); }
++}

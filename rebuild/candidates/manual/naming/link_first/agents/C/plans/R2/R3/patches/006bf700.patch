@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bf700.cpp b/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bf700.cpp
+--- a/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bf700.cpp
++++ b/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bf700.cpp
+@@ -1,3 +1,5 @@
++// void __fastcall TransferToGui(class CGuiVarTransferBool *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF700.
+ // CGuiVarTransferBool::TransferToGui @ 0x006bf700
+ // Leaf: TransferToGui
+ 
+@@ -11,10 +13,10 @@
+ };
+ 
+ // helper @ 0x6bf6a0, __fastcall(ecx=field0, edx=field4, stack: bool value)
+-extern void __fastcall guivar_bool_helper_006bf6a0(void* self, void* edx, bool value);
++extern void __fastcall Sort_SElement24_006bf6a0(void* self, void* edx, bool value);
+ 
+ void __fastcall TransferToGui(CGuiVarTransferBool* self)
+ {
+-    guivar_bool_helper_006bf6a0(self->field0, self->field4, self->valueC);
++    Sort_SElement24_006bf6a0(self->field0, self->field4, self->valueC);
+     self->valueD = 0;
+ }
+\ No newline at end of file

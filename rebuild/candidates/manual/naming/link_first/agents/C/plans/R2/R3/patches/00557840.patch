@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp b/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp
+--- a/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp
++++ b/rebuild/src/compiled/00/55/global_ResetButtonCounts_00557840.cpp
+@@ -1,8 +1,16 @@
+-extern int g_buttonCountA;
+-extern int g_buttonCountB;
+-
+-void ResetButtonCounts(void)
++// public: static void __fastcall NUISystem::CKeyRedefiner::ResetButtonCounts(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00557840.
++namespace NUISystem {
++class CKeyRedefiner {
++private:
++    static long ContextButtonCount;                    // 0x013B8ACC
++    static long QuickAccessButtonCount;                // 0x013B8AD0
++public:
++    static void __fastcall ResetButtonCounts();
++};
++}
++void NUISystem::CKeyRedefiner::ResetButtonCounts()
+ {
+-    g_buttonCountA = 0;
+-    g_buttonCountB = 0;
+-}
+\ No newline at end of file
++    ContextButtonCount = 0;
++    QuickAccessButtonCount = 0;
++}

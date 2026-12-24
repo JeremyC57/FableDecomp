@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp b/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp
+--- a/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp
++++ b/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp
+@@ -44,12 +44,16 @@
+     virtual void SetLength(long length);                                                // slot 8
+     virtual long GetLength() throw();                                                   // slot 9 (+0x24)
+ };
++class CInputEvent { public:
++    unsigned char Data[0x34];
++    ~CInputEvent();
++};
++template <> std::vector<CInputEvent>::~vector();   // 0x009F6A70
+ class CInputEventPackage { public:                        // 48 bytes: one frame's worth of recorded input
+-    unsigned char _events[0x0c];                   // +0x00 Events (vector<CInputEvent>)
++    std::vector<CInputEvent> Events;               // +0x00 Events (vector<CInputEvent>)
+     long          TimeStamp;                       // +0x0c
+     unsigned char _rest[0x20];                     // +0x10 Checksum, MousePos, JoystickPos
+     CInputEventPackage(CAFile& file);              // 0x009F5690 ??0CInputEventPackage@@QAE@AAVCAFile@@@Z (Ego_r + FableWin; agentNF187 q5031: was CAFile*)
+-    ~CInputEventPackage();                         // 0x009F6A70
+ };
+ class CInputManager { public:
+     virtual void v00();

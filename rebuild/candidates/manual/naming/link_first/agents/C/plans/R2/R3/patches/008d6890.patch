@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/8d/unattributed_vfunc6_008d6890.cpp b/rebuild/src/compiled/00/8d/unattributed_vfunc6_008d6890.cpp
+--- a/rebuild/src/compiled/00/8d/unattributed_vfunc6_008d6890.cpp
++++ b/rebuild/src/compiled/00/8d/unattributed_vfunc6_008d6890.cpp
+@@ -9,14 +9,15 @@
+ // manifest label when it is a plain class name, else the method is landed under a descriptive
+ // placeholder); member names are descriptive. 
+ #include "engine/CThing.h"
+-
+-struct CClass_008d6890 {
+-    unsigned char _pad[0x4];
+-    CThing* m_pObject;                    // +0x4
+-    void vfunc_6();
++namespace NCreatureMode {
++class CModeJackOfBladesDeath {
++public:
++    virtual void OnDeactivate();
++protected:
++    CThing* ParentThing;
+ };
+-
+-void CClass_008d6890::vfunc_6()
++void CModeJackOfBladesDeath::OnDeactivate()
+ {
+-    m_pObject->Kill(1);
+-}
+\ No newline at end of file
++    ParentThing->Kill(true);
++}
++}

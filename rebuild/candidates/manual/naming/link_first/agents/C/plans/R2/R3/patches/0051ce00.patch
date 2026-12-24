@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/51/CWorldMap_IsMapUsed_0051ce00.cpp b/rebuild/src/compiled/00/51/CWorldMap_IsMapUsed_0051ce00.cpp
+--- a/rebuild/src/compiled/00/51/CWorldMap_IsMapUsed_0051ce00.cpp
++++ b/rebuild/src/compiled/00/51/CWorldMap_IsMapUsed_0051ce00.cpp
+@@ -1,3 +1,5 @@
++// public: virtual bool __thiscall CWorldMap::IsMapUsed(long) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0051CE00.
+ // CWorldMap::IsMapUsed @ 0x0051ce00
+ // Leaf: ?CWorldMap_IsMapUsed@@YIEPAVCWorldMap@@HH@Z
+ // Retail: mov eax,[esp+4]; mov ecx,[ecx+0x20]; lea eax,[eax+eax*8]; mov al,[ecx+eax*8+0x24]; ret 4
+@@ -7,9 +9,11 @@
+ // byte sits at entry+0x24. Returns that byte (a bool). Authored as an
+ // explicit __fastcall with a dummy edx slot so the index stays a STACK arg
+ // (matching __fastcall's ABI: this in ecx, first real arg on the stack).
+-struct MapEntry { char pad[0x24]; unsigned char used; char pad2[0x48-0x25]; };
+-class CWorldMap { public: char pad[0x20]; MapEntry* maps; };
+-unsigned char __fastcall CWorldMap_IsMapUsed(CWorldMap* self, int /*edx*/, int index)
++#define FABLE_RETAIL_CWORLDMAP
++#include "engine/CWorldMap.h"
++#include "engine/CMapInfo.h"
++
++bool CWorldMap::IsMapUsed(long index) const
+ {
+-    return self->maps[index].used;
+-}
+\ No newline at end of file
++    return Maps[index].Used;
++}

@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_WorkHammerAnvil.h b/rebuild/include/engine/CAIStateGroup_WorkHammerAnvil.h
+--- a/rebuild/include/engine/CAIStateGroup_WorkHammerAnvil.h
++++ b/rebuild/include/engine/CAIStateGroup_WorkHammerAnvil.h
+@@ -47,6 +47,11 @@
+     CAIStateGroup_WorkHammerAnvil();                                      // 0x008FFDCE
+     protected: virtual void Update();
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_INITSTATEGROUP_DECL
++    // Opt-in (row 0x00944CD0): PDB name, override of the base's virtual. Declaration only, no layout change.
++protected:
++    virtual void InitStateGroup(const class CWorld& world, class CThingAICreature& creature);
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(41, sizeof(CAIStateGroup_WorkHammerAnvil) == 0x4c);

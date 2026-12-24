@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointScripted_scalardeletingdestructor_0075f290.cpp b/rebuild/src/compiled/00/75/CTCCameraPointScripted_scalardeletingdestructor_0075f290.cpp
+--- a/rebuild/src/compiled/00/75/CTCCameraPointScripted_scalardeletingdestructor_0075f290.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointScripted_scalardeletingdestructor_0075f290.cpp
+@@ -1,17 +1,14 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
++// public: virtual void * __thiscall CTCCameraPointScripted::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0075F290.
++#pragma optimize("", on)
++class CTCBase { public:
++    virtual ~CTCBase();
+ };
+-class CTCCameraPointScripted { public:
+-    void* vftable;
++class CTCCameraPointScripted : public CTCBase { public:
++    CTCCameraPointScripted() { }
+ };
+ 
+-void operator delete(void*);
+-
+-void* __fastcall CTCCameraPointScripted_scalar_deleting_destructor(CTCCameraPointScripted* scripted, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(scripted))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(scripted);
+-    return scripted;
+-}
+\ No newline at end of file
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new CTCCameraPointScripted; }
++}

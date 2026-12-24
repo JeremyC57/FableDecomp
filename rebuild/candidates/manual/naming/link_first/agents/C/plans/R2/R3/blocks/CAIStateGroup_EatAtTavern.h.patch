@@ -1,0 +1,20 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_EatAtTavern.h b/rebuild/include/engine/CAIStateGroup_EatAtTavern.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_EatAtTavern.h
+@@ -0,0 +1,15 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_EATATTAVERN_H
++#define FABLE_ENGINE_CAISTATEGROUP_EATATTAVERN_H
++// The state group in which a creature eats at a table of the tavern. RTTI .?AVCAIStateGroup_EatAtTavern@@ : CAIStateGroup_EatAtTable. Names,
++// access and const: Ego_r.pdb + FableWin.pdb ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ (slot 14),
++// ?IsTime@CAIStateGroup_EatAtTavern@@MBE_NXZ (slot 15, 0x0096D380) and ?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ (0x0096D2D0). No members of
++// its own (Ego_r.pdb sizeof 0x4C). Needs what engine/CAIStateGroup_EatAtTable.h needs.
++#include "engine/CAIStateGroup_EatAtTable.h"
++class CAIStateGroup_EatAtTavern : public CAIStateGroup_EatAtTable {
++protected:
++    virtual CThingBuilding* GetBuilding() const;                         // slot 14
++    virtual bool IsTime() const;                                         // slot 15 0x0096D380
++    bool IsStaffed() const;                                              // 0x0096D2D0
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_EatAtTavern) == 0x4c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_EATATTAVERN_H

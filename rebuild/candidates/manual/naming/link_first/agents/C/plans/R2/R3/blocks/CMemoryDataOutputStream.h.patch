@@ -1,0 +1,21 @@
+diff --git a/rebuild/include/engine/CMemoryDataOutputStream.h b/rebuild/include/engine/CMemoryDataOutputStream.h
+--- a/rebuild/include/engine/CMemoryDataOutputStream.h
++++ b/rebuild/include/engine/CMemoryDataOutputStream.h
+@@ -48,10 +48,17 @@
+ #pragma pack(push, 1)
+ class CMemoryDataOutputStream {
+ public:
++#ifndef FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM_CTOR_DECL
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char _pad_0x04[0x4];                            // +0x04
+     unsigned char Data[0x0c];                                // +0x08 CArray<char>
+     unsigned long CurrentPosition;                           // +0x14
++#ifdef FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM_CTOR_DECL
++    // Opt-in: rows 0x00A99840 / 0x00A9BA70, the two members out of line in retail. Declarations only, no layout change.
++    CMemoryDataOutputStream();                               // 0x00996AF0
++    virtual ~CMemoryDataOutputStream();                      // 0x00996B30 (the virtual destructor makes the vptr at +0x00)
++#endif
+ #ifdef FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM_FLAT_GETLENGTH_PEEKDATA
+     // Add-only opt-in (naming agent NF292, 2026-11-23, binders 0x00A99840 / 0x00A9BA70, the C3DAnimFileSaver / C3DMeshFileSaver
+     // SaveFileCompressed pair): Ego_r.pdb / FableWin.pdb ?GetLength@CMemoryDataOutputStream@@QBEKXZ (retail 0x00994B40) and

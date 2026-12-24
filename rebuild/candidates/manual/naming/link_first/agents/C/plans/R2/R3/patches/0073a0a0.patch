@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingWeaponStand_Alloc_0073a0a0.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingWeaponStand_Alloc_0073a0a0.cpp
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingWeaponStand_Alloc_0073a0a0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingWeaponStand_Alloc_0073a0a0.cpp
+@@ -9,13 +9,20 @@
+ // argument, returning the new object (or null). One of 18 bodies of this shape; the class
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+-
+-struct CModeCarryingWeaponStand {
+-    unsigned char _body[0x74];       // sizeof(CModeCarryingWeaponStand) = 0x74
+-    CModeCarryingWeaponStand(CThing* owner);                   // 0x008D7C20
++class CTCCreatureModeManager { public:
++    class CModeBase { public:
++        virtual ~CModeBase();
++    };
+ };
+-
+-CModeCarryingWeaponStand* __fastcall CModeCarryingWeaponStand_Alloc(CThing* owner)
++namespace NCreatureMode {
++class CModeCarryingWeaponStand : public CTCCreatureModeManager::CModeBase { public:
++    unsigned char _body[0x70];
++    CModeCarryingWeaponStand(CThing& owner);
++    virtual ~CModeCarryingWeaponStand();
++    static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& owner);
++};
++}
++CTCCreatureModeManager::CModeBase* __fastcall NCreatureMode::CModeCarryingWeaponStand::Alloc(CThing& owner)
+ {
+     return new CModeCarryingWeaponStand(owner);
+-}
+\ No newline at end of file
++}

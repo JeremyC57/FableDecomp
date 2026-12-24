@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/47/std_Construct_0047b5c0.cpp b/rebuild/src/compiled/00/47/std_Construct_0047b5c0.cpp
+--- a/rebuild/src/compiled/00/47/std_Construct_0047b5c0.cpp
++++ b/rebuild/src/compiled/00/47/std_Construct_0047b5c0.cpp
+@@ -2,12 +2,9 @@
+ // Retail: Fable.exe @ 0x0047B5C0, 43 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+ // Callees: CWideString copy ctor @ 0x0099B720 (x3).
+ // Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N0047b5c0 {
+-struct CWideString {
+-    void* m_pData;                               // ref-counted wide string body
+-    CWideString(const CWideString& other);       // 0x0099B720
+-};
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#include <new>
+ struct CHeroLogBookEntry {                       // PDB sizeof 0xC
+     CWideString Name;                            // +0x00
+     CWideString AbbreviatedName;                 // +0x04
+@@ -20,4 +17,3 @@
+     if (p != 0)
+         new (p) CHeroLogBookEntry(value);
+ }
+-}
+\ No newline at end of file

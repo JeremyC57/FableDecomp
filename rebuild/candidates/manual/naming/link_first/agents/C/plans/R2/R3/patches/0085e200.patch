@@ -1,0 +1,46 @@
+diff --git a/rebuild/src/compiled/00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200.cpp b/rebuild/src/compiled/00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200.cpp
+--- a/rebuild/src/compiled/00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200.cpp
++++ b/rebuild/src/compiled/00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200.cpp
+@@ -1,8 +1,8 @@
+-// std::vector<CTextureManagerPoolInfo>::_M_insert_overflow(pointer position, const CTextureManagerPoolInfo& x, const __false_type&, size_type fill_len, bool atend) -- STLport regrowth: allocate max(2*size, size+fill_len) 20-byte pool records, copy the head, fill_len copies of x and (unless at the end) the tail, free the old block
++// std::vector<CMapwhoLevelInfo>::_M_insert_overflow(pointer position, const CMapwhoLevelInfo& x, const __false_type&, size_type fill_len, bool atend) -- STLport regrowth: allocate max(2*size, size+fill_len) 20-byte pool records, copy the head, fill_len copies of x and (unless at the end) the tail, free the old block
+ // Leaf: ?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085E200, 227 bytes (+13 int3 padding), thiscall, `ret 14h`, no EH frame.
+ // Identity: the manifest's "std::vector::Reallocate_element" is descriptive. The 20-byte element is the
+-//   CTextureManagerPoolInfo of the landed __uninitialized_fill_n 0x0085D7A0 (Ego_r.pdb: Width, Height, PixelFormat,
++//   CMapwhoLevelInfo of the landed __uninitialized_fill_n 0x0085D7A0 (Ego_r.pdb: Width, Height, PixelFormat,
+ //   UseMipmaps, Count; the retail memberwise copy moves UseMipmaps as a whole word); __uninitialized_copy 0x0085DB50 is
+ //   its landed placement copy; the only caller 0x0085E6A6 is the landed _M_fill_insert 0x0085E570 of the same vector.
+ // Callees: malloc 0x00BFEA0E, __uninitialized_copy(first, last, result, const __false_type&) 0x0085DB50,
+@@ -20,17 +20,19 @@
+ 
+ #include "engine/CPixelFormat.h"
+ 
+-class CTextureManagerPoolInfo {                             // Ego_r.pdb, 20 bytes
++namespace NThingMap {
++class CMapwhoLevelInfo {                             // Ego_r.pdb, 20 bytes
+ public:
+     unsigned long Width;                                    // +0x00
+     unsigned long Height;                                   // +0x04
+     CPixelFormat  PixelFormat;                              // +0x08
+     unsigned long UseMipmaps;                               // +0x0C (bool in Ego_r.pdb; the retail copy moves the whole word)
+     unsigned long Count;                                    // +0x10
+-    CTextureManagerPoolInfo(const CTextureManagerPoolInfo& other)
++    CMapwhoLevelInfo(const CMapwhoLevelInfo& other)
+         : Width(other.Width), Height(other.Height), PixelFormat(other.PixelFormat), UseMipmaps(other.UseMipmaps),
+           Count(other.Count) { }
+ };
++}
+ 
+ namespace std {
+ 
+@@ -144,7 +146,7 @@
+     _M_set(__new_start, __new_finish, __new_start + __len);
+ }
+ 
+-template void vector<CTextureManagerPoolInfo>::_M_insert_overflow(CTextureManagerPoolInfo*, const CTextureManagerPoolInfo&,
++template void vector<NThingMap::CMapwhoLevelInfo>::_M_insert_overflow(NThingMap::CMapwhoLevelInfo*, const NThingMap::CMapwhoLevelInfo&,
+                                                                   const __false_type&, unsigned int, bool);
+ 
+ } // namespace std
+\ No newline at end of file

@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp
+--- a/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp
+@@ -1,10 +1,15 @@
++// public: virtual class CAnimComponentBase * __thiscall CAnimComponentFlags::Clone(void) const
+ // Leaf: ?CAnimComponentFlags_Clone@@YIPAVCAnimComponentFlags@@PAV1@@Z
+-#include "engine/CAnimComponentFlags.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentFlags* (__fastcall* CloneFlagsFn)(CAnimComponentFlags*);
+-CAnimComponentFlags* __fastcall CAnimComponentFlags_Clone(CAnimComponentFlags* component)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DB1D0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentFlags.h"
++
++CAnimComponentBase* CAnimComponentFlags::Clone() const
+ {
+-    CloneFlagsFn* vtable = (CloneFlagsFn*)component->__vftable;
+-    CAnimComponentFlags* copy = vtable[0x10 / 4](component);
+-    copy->Flags = component->Flags;
++    CAnimComponentFlags* copy = static_cast<CAnimComponentFlags*>(Alloc());
++    copy->Flags = Flags;
+     return copy;
+ }

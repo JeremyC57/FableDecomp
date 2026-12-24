@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_pushback_005fa3a5.cpp b/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_pushback_005fa3a5.cpp
+--- a/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_pushback_005fa3a5.cpp
++++ b/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_pushback_005fa3a5.cpp
+@@ -42,14 +42,14 @@
+ 
+ template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+ 
+-template <class _Tp> struct allocator { };
++template <class _Tp> class allocator { public: };
+ 
+ template <class _Value, class _Tp, class _MaybeReboundAlloc>
+ struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+     _Value _M_data;
+ };
+ 
+-template <class _Tp> class vector {
++template <class _Tp, class A_ = allocator<_Tp> > class vector {
+ public:
+     typedef _Tp* pointer;
+     _Tp*                                                _M_start;             // +0x00
+@@ -60,8 +60,8 @@
+     void push_back(const _Tp& __x);
+ };
+ 
+-template <class _Tp>
+-void vector<_Tp>::push_back(const _Tp& __x)
++template <class _Tp, class A_>
++void vector<_Tp, A_>::push_back(const _Tp& __x)
+ {
+     if (_M_finish != _M_end_of_storage._M_data) {
+         _Construct(_M_finish, __x);

@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/bd/CObjectCacheGroupOwner00bdd930_RenderUpdateGroups_00bdd930.cpp b/rebuild/src/compiled/00/bd/CObjectCacheGroupOwner00bdd930_RenderUpdateGroups_00bdd930.cpp
+--- a/rebuild/src/compiled/00/bd/CObjectCacheGroupOwner00bdd930_RenderUpdateGroups_00bdd930.cpp
++++ b/rebuild/src/compiled/00/bd/CObjectCacheGroupOwner00bdd930_RenderUpdateGroups_00bdd930.cpp
+@@ -5,28 +5,24 @@
+ // slots each iteration (the floats are forwarded as dwords); `ret 14h` pops the five arguments. The chunk label (CEngineLandscapePatch::DeleteForegroundVertexBuffers)
+ // is propagated; the owner is modelled locally.
+ class CEngineCamera;
+-
+-struct CObjectCacheGroupCollection {
+-    unsigned char                _pad[0xc];
+-    CObjectCacheGroupCollection* m_pNext;          // +0x0c
++class CLocalDetailCacheMap { public:
++    class CObjectTypeCollection { public:
++        unsigned char          _pad[0xc];
++        CObjectTypeCollection* PNext;                      // +0x0c
++        void RenderUpdate(const CEngineCamera& camera, float a, float b, unsigned long c, float d);   // 0x00BDD860
++    };
++    class CObjectCacheGroupCollection { public:
++        unsigned char          _pad[0x20];
++        CObjectTypeCollection* PTypeCollections;           // +0x20
++        unsigned char          _pad24[0x12];
++        unsigned char          RenderEnabled : 1;          // +0x36
++        void RenderUpdate(const CEngineCamera& camera, float a, float b, unsigned long c, float d);
++    };
+ };
+-
+-struct CObjectCacheGroupOwner_00bdd930 {
+-    unsigned char                _pad[0x20];
+-    CObjectCacheGroupCollection* m_pGroups;        // +0x20
+-    unsigned char                _pad24[0x12];
+-    unsigned char                m_renderEnabled : 1;   // +0x36 bit 0
+-    void RenderUpdateGroups(CEngineCamera* camera, float a, float b, unsigned long c, float d);
+-};
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x00BDD860 ?RenderUpdate@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z (was ?RenderUpdate@CObjectCacheGroupCollection@@QAEXPAVCEngineCamera@@MMKM@Z)
+-namespace CLocalDetailCacheMap { class CObjectTypeCollection { public: void RenderUpdate(CEngineCamera const&, float, float, unsigned long, float); }; }
+-void CObjectCacheGroupOwner_00bdd930::RenderUpdateGroups(CEngineCamera* camera, float a, float b, unsigned long c, float d)
++void CLocalDetailCacheMap::CObjectCacheGroupCollection::RenderUpdate(const CEngineCamera& camera, float a, float b, unsigned long c, float d)
+ {
+-    if (m_renderEnabled) {
+-        for (CObjectCacheGroupCollection* group = m_pGroups; group; group = group->m_pNext)
+-            reinterpret_cast<CLocalDetailCacheMap::CObjectTypeCollection*>(group)->RenderUpdate(*(camera), a, b, c, d);
++    if (RenderEnabled) {
++        for (CObjectTypeCollection* collection = PTypeCollections; collection; collection = collection->PNext)
++            collection->RenderUpdate(camera, a, b, c, d);
+     }
+-}
+\ No newline at end of file
++}

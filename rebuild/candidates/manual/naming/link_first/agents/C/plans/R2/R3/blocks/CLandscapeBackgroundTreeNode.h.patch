@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/engine/CLandscapeBackgroundTreeNode.h b/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
+--- a/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
++++ b/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
+@@ -33,6 +33,12 @@
+ #endif
+ class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource {
+ public:
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_NEW_DECL
++    // Opt-in (row 0x00BDC180): the class allocator 0x00BF62E0, Ego_r.pdb / FableWin.pdb ??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z.
++    // Declaration only.
++    static void* FABLE_FASTCALL operator new(unsigned int size, CMovableResource* owner);
++#endif
++
+ #ifdef FABLE_RETAIL_BACKGROUND_VERTEX_HELPERS_PASS28
+     CEngineLandscapeMap* PeekMap() const { return Map; }
+ #endif

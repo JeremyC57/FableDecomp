@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/49/CWorld_OpenHeroInformationScreen_0049f3f0.cpp b/rebuild/src/compiled/00/49/CWorld_OpenHeroInformationScreen_0049f3f0.cpp
+--- a/rebuild/src/compiled/00/49/CWorld_OpenHeroInformationScreen_0049f3f0.cpp
++++ b/rebuild/src/compiled/00/49/CWorld_OpenHeroInformationScreen_0049f3f0.cpp
+@@ -24,12 +24,15 @@
+     virtual EPlayerMode GetPlayerMode() const;     // slot 1 (+4)
+ };
+ }
+-template <class T> struct CRetailVector {          // STLport vector (12 bytes in retail)
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:          // STLport vector (12 bytes in retail)
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CRetailVector()
++    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
++    ~vector()
+     {
+         if (_M_start)
+             free(_M_start);
+@@ -37,9 +40,10 @@
+     unsigned long size() const { return _M_finish - _M_start; }
+     T& operator[](unsigned long n) { return *(_M_start + n); }
+ };
++}
+ namespace NHeroInformationScreens {
+ class CManager { public:
+-    void GetAllRegisteredScreens(CRetailVector<const CBase*>* screens);   // 0x0066E941
++    void GetAllRegisteredScreens(std::vector<const CBase*>* screens);   // 0x0066E941
+     void Open();                                   // 0x0066EA46
+ };
+ }
+@@ -81,7 +85,7 @@
+ {
+     CPlayer* player = &PlayerManager->GetMainPlayer();
+     NHeroInformationScreens::CManager* manager = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager();
+-    CRetailVector<const NHeroInformationScreens::CBase*> screens;
++    std::vector<const NHeroInformationScreens::CBase*> screens;
+     manager->GetAllRegisteredScreens(&screens);
+     for (unsigned long i = 0; i < screens.size(); ++i)
+         player->RemoveMode(screens[i]->GetPlayerMode());

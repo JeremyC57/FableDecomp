@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp b/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
+--- a/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
++++ b/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
+@@ -10,9 +10,12 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
+-struct CFile {
++namespace LHA {
++class CFile {
++public:
+     virtual ~CFile() { }
+ };
++}
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+@@ -21,6 +24,6 @@
+ namespace {
+ void* MakeOne()
+ {
+-    return new CFile;
++    return new LHA::CFile;
+ }
+ }
+\ No newline at end of file

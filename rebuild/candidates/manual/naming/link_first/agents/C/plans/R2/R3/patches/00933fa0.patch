@@ -1,0 +1,58 @@
+diff --git a/rebuild/src/compiled/00/93/CCreatureActionKickCreature_scalardeletingdestructor_00933fa0.cpp b/rebuild/src/compiled/00/93/CCreatureActionKickCreature_scalardeletingdestructor_00933fa0.cpp
+--- a/rebuild/src/compiled/00/93/CCreatureActionKickCreature_scalardeletingdestructor_00933fa0.cpp
++++ b/rebuild/src/compiled/00/93/CCreatureActionKickCreature_scalardeletingdestructor_00933fa0.cpp
+@@ -1,18 +1,38 @@
++// public: virtual void * __thiscall CCreatureAction_KickCreature::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00933FA0.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_ISVULNERABLETOMELEE
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_GETDAMAGEEFFECT
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE_RADIUS_ACCESS
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_GETMAGNITUDEANDNORMALISE
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CREATE_SHOT_PASS32
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CIntelligentPointer.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-void* __fastcall CCreatureAction_KickCreature_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/NThingShotHelpers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_KickCreature.h"
++namespace {
++void* MakeOne(const CCreatureAction_KickCreature& other) { return new CCreatureAction_KickCreature(other); }
++}

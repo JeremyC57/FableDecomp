@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoyMember_Init_00f08c30.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoyMember_Init_00f08c30.cpp
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoyMember_Init_00f08c30.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoyMember_Init_00f08c30.cpp
+@@ -21,15 +21,13 @@
+ // Naming (NF464, queue nf458 line 0x00F08590): the script callback takes the retail CScriptThing by value (engine/CScriptThing.h, which this row already includes), as Ego_r.pdb + FableWin.pdb spell ?WatchForEnemyDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z and the landed self
+ //   0x00F08590 defines; was the local CScriptThingRuntime view (UCScriptThingRuntime). Only the member-pointer parameter type changes: the functor
+ //   stays the row's local model and keeps its CScriptThingStored copy (Revisit marker above unchanged).
++#define FABLE_RETAIL_CCHARSTRING_NOTEQUAL_TEXT_DECL
+ #include <new>
+ #include "fable_string.h"
+ #include "engine/CScriptThing.h"
+ 
+ namespace NScript { class CPredicateBase; }
+ #include "engine/CCountedPointer.h"
+-struct CCharStringCmp : CCharString {
+-    bool operator!=(const char* text) const;          // 0x0099E960
+-};
+ #include "engine/C3DVector.h"
+ 
+ struct CScriptThingRuntime {
+@@ -39,7 +37,7 @@
+         CCounted(const CCounted& other) { Data = other.Data; Info = other.Info; if (Info) ++Info->RefCount; } } PImp;
+ 
+     virtual const CCharString& GetName() const;       // slot 1, 0x004AA8B0
+-    virtual CCharStringCmp GetDefName() const;        // slot 2, 0x004AA8D0
++    virtual CCharString GetDefName() const;        // slot 2, 0x004AA8D0
+     virtual CCharString GetDataString() const;        // slot 3, 0x004AA900
+     virtual void SetDataString(const CCharString&);   // slot 4, 0x004AA930
+     virtual C3DVector GetFocalPos() const;            // slot 5, 0x004AA940
+@@ -863,7 +861,7 @@
+ 
+ void NScript::CQ_AmbushTradersScript::CAT_ConvoyMember::Init()
+ {
+-    CCharStringCmp defName = Thing.GetDefName();
++    CCharString defName = Thing.GetDefName();
+     if (defName != "CREATURE_TRADER_01") {
+         if (IsActiveThreadTerminating())
+             return;

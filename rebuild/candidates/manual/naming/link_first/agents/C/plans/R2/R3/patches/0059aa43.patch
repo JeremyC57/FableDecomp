@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/59/stdDequebaseNUISystemCComponent_Mcreatenodes_0059aa43.cpp b/rebuild/src/compiled/00/59/stdDequebaseNUISystemCComponent_Mcreatenodes_0059aa43.cpp
+--- a/rebuild/src/compiled/00/59/stdDequebaseNUISystemCComponent_Mcreatenodes_0059aa43.cpp
++++ b/rebuild/src/compiled/00/59/stdDequebaseNUISystemCComponent_Mcreatenodes_0059aa43.cpp
+@@ -9,19 +9,19 @@
+ #include <stdlib.h>
+ namespace NUISystem { class CComponent; }
+ namespace std {
+-template <class T> class __malloc_node_allocator {      // STLport allocator over malloc/free (0x00BFEA0E / 0x00BFEA14)
++template <class T> class allocator {      // STLport allocator over malloc/free (0x00BFEA0E / 0x00BFEA14)
+ public:
+     T* allocate(size_t n) { return (T*)malloc(n * sizeof(T)); }
+     void deallocate(T* p, size_t) { if (p) free(p); }
+ };
+ inline size_t __deque_buf_size(size_t n) { return n < 128 ? (128 / n) : 1; }
+-template <class T> class _Deque_base {
++template <class T, class A = allocator<T> > class _Deque_base {
+ public:
+     static size_t buffer_size() { return __deque_buf_size(sizeof(T)); }
+     unsigned char             _M_start[0x10];          // +0x00 iterator
+     unsigned char             _M_finish[0x10];         // +0x10 iterator
+     T**                       _M_map;                  // +0x20
+-    __malloc_node_allocator<T> _M_node_alloc;
++    A                         _M_node_alloc;
+     size_t                    _M_map_size;             // +0x24
+     void _M_create_nodes(T** nstart, T** nfinish)
+     {

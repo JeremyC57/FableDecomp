@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/6a/CCreatureActionUnsheatheItemFromInventoryWithHasteAction_scalardeletingdestructor_006a08d0.cpp b/rebuild/src/compiled/00/6a/CCreatureActionUnsheatheItemFromInventoryWithHasteAction_scalardeletingdestructor_006a08d0.cpp
+--- a/rebuild/src/compiled/00/6a/CCreatureActionUnsheatheItemFromInventoryWithHasteAction_scalardeletingdestructor_006a08d0.cpp
++++ b/rebuild/src/compiled/00/6a/CCreatureActionUnsheatheItemFromInventoryWithHasteAction_scalardeletingdestructor_006a08d0.cpp
+@@ -1,14 +1,9 @@
+-class CCreatureAction_UnsheatheItemFromInventoryWithHasteAction { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor(CCreatureAction_UnsheatheItemFromInventoryWithHasteAction* action);
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_scalar_deleting_destructor(CCreatureAction_UnsheatheItemFromInventoryWithHasteAction* action, int edx_unused, unsigned int flags)
+-{
+-    CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CCreatureActionBase::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A08D0.
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEHASTE
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h"
++namespace {
++void* MakeOne(const CCreatureAction_UnsheatheItemFromInventoryWithHasteAction& other) { return new CCreatureAction_UnsheatheItemFromInventoryWithHasteAction(other); }
++}

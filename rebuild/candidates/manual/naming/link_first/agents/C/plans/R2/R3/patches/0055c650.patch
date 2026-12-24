@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c650.cpp b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c650.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c650.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c650.cpp
+@@ -7,9 +7,9 @@
+     unsigned char _pad04[0x10];
+     void ObserveEvent(long event);                 // 0x0052DA20
+ };
+-struct ISecondaryB_0055c650 { virtual void b00(); };
++namespace NUISystem { struct CActionParam { virtual void b00(); }; }
+ namespace NUISystem {
+-struct CSprite : IPrimary_0055c650, CObserver, ISecondaryB_0055c650 {   // 0x18 + ...
++struct CSprite : IPrimary_0055c650, CObserver, NUISystem::CActionParam {   // 0x18 + ...
+     CSprite(long def);                             // 0x0041B800
+     virtual ~CSprite();                            // 0x0041AB40
+ };

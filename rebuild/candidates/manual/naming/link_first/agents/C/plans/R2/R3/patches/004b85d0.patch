@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp b/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp
+--- a/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp
++++ b/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp
+@@ -45,9 +45,13 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_004b85d0(CMemoryDataInputStream* stream, long* out)
++template <class T> class CPersistTraits {
++public:
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);
++};
++template <> void CPersistTraits<int>::TransferBinaryIn(CMemoryDataInputStream& stream, int& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
+-}
+\ No newline at end of file
++    long read;
++    stream.Read(&read, sizeof(read));
++    value = read;
++}

@@ -1,0 +1,103 @@
+diff --git a/rebuild/src/compiled/00/4e/CShopDef_Transfer_004ecb4d.cpp b/rebuild/src/compiled/00/4e/CShopDef_Transfer_004ecb4d.cpp
+--- a/rebuild/src/compiled/00/4e/CShopDef_Transfer_004ecb4d.cpp
++++ b/rebuild/src/compiled/00/4e/CShopDef_Transfer_004ecb4d.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CShopDef::Transfer(class CPersistContext &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004ECB4D.
+ // CShopDef::Transfer(CPersistContext&) -- serialise every CShopDef field through the persist context
+ // Leaf: ?Transfer@CShopDef@@UAEXAAVCPersistContext@@@Z
+ // Retail 0x004ECB4D, 489 bytes, `ret 4`. One CPersistContext::Transfer overload per member, in declared
+@@ -11,69 +13,12 @@
+ // so DefaultStock..AttitudeSellPriceMultiplier sit 4..16 bytes below their PDB offsets (retail size 0xD0).
+ // The containers are opaque three-word views here; no engine header exists.
+ // Size-optimised TU: `#pragma optimize("s", on)` (every address goes through eax, as in retail).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#include "engine/CShopDef.h"
++
+ #pragma optimize("s", on)
+-class CCharString { public: void* Data; };
+-namespace std {                                            // STLport 4.6 vector (12 bytes; the transfer takes it by reference)
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-};
+-}
+-class CShopItemDef;
+-struct COpinionAttitudeFloatMap { void* _M_header; unsigned long _M_node_count; unsigned long _M_compare; };
+-
+-class CPersistContext { public:
+-    template <class T> void Transfer(T& value);            // 0x00431020
+-    template <class T> void TransferVectorOfSubComponents(std::vector<T>& value);   // TLC release persist macro form (Ego_r/FableWin ??$TransferVectorOfSubComponents@V..@@@CPersistContext@@)
+-    // TransferVectorOfSubComponents<CShopItemDef> 0x004ECF6E
+-    void Transfer(COpinionAttitudeFloatMap& value); // 0x004ECD36
+-};
+-
+-class CShopDef { public:
+-    unsigned char _defBase[0x24];                   // +0x04 after the vptr
+-    unsigned long Name;                             // +0x28
+-    unsigned long InitialHawkingPhrase;             // +0x2C
+-    unsigned long ReplyToRequestPhrase;             // +0x30
+-    unsigned long CustomerFollowPhrase;             // +0x34
+-    unsigned long ThankingPhrase;                   // +0x38
+-    CCharString ShopkeeperMeshType;                 // +0x3C
+-    std::vector<CShopItemDef> DefaultStock;                // +0x40
+-    std::vector<CShopItemDef> StockCategoryDefaults;       // +0x4C
+-    float BuyPriceMultiplier;                       // +0x58
+-    float SellPriceMultiplier;                      // +0x5C
+-    float AttitudeBuyPriceMultiplierDefault;        // +0x60
+-    COpinionAttitudeFloatMap AttitudeBuyPriceMultiplier;  // +0x64
+-    float AttitudeSellPriceMultiplierDefault;       // +0x70
+-    COpinionAttitudeFloatMap AttitudeSellPriceMultiplier; // +0x74
+-    float MaxStockChangePerSell;                    // +0x80
+-    float MaxStockChangePerBuy;                     // +0x84
+-    float MaxStockRevertPerDay;                     // +0x88
+-    float PriceReductionFractionPerItem;            // +0x8C
+-    float MaxPriceReductionFractionDueToStockCount; // +0x90
+-    unsigned long PreferredShopkeeper;              // +0x94
+-    bool IsStockDisplayPermanent;                   // +0x98
+-    bool IsBarberShop;                              // +0x99
+-    bool IsTattooShop;                              // +0x9A
+-    bool IsTitleShop;                               // +0x9B
+-    bool AlwaysOpen;                                // +0x9C
+-    float MinPriceMultiplierForItemToBeWanted;      // +0xA0
+-    float MaxPriceToDisplay;                        // +0xA4
+-    float MinTimeToSteal;                           // +0xA8
+-    float MaxTimeToSteal;                           // +0xAC
+-    long MinGoldForDonation;                        // +0xB0
+-    long MaxGoldForDonation;                        // +0xB4
+-    float MaxMoralityForDonation;                   // +0xB8
+-    float LogarithmicPower;                         // +0xBC
+-    long NumDaysToKeepSpecialItem;                  // +0xC0
+-    long MinAmountBeforeSpecialItem;                // +0xC4
+-    float ProbabilityOfSpecialItemPerDay;           // +0xC8
+-    float SpecialItemPriceMult;                     // +0xCC
+-    virtual void Transfer(CPersistContext& context);
+-};
+-
++#include "engine/CPersistContext.h"
+ void CShopDef::Transfer(CPersistContext& context)
+ {
+     context.Transfer(Name);
+@@ -87,9 +32,9 @@
+     context.Transfer(BuyPriceMultiplier);
+     context.Transfer(SellPriceMultiplier);
+     context.Transfer(AttitudeBuyPriceMultiplierDefault);
+-    context.Transfer(AttitudeBuyPriceMultiplier);
++    context.TransferMap(AttitudeBuyPriceMultiplier);
+     context.Transfer(AttitudeSellPriceMultiplierDefault);
+-    context.Transfer(AttitudeSellPriceMultiplier);
++    context.TransferMap(AttitudeSellPriceMultiplier);
+     context.Transfer(MaxStockChangePerSell);
+     context.Transfer(MaxStockChangePerBuy);
+     context.Transfer(MaxStockRevertPerDay);
+@@ -113,4 +58,4 @@
+     context.Transfer(MinAmountBeforeSpecialItem);
+     context.Transfer(ProbabilityOfSpecialItemPerDay);
+     context.Transfer(SpecialItemPriceMult);
+-}
+\ No newline at end of file
++}

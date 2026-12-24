@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/9f/CInputManager_AddEventToStore_009f5600.cpp b/rebuild/src/compiled/00/9f/CInputManager_AddEventToStore_009f5600.cpp
+--- a/rebuild/src/compiled/00/9f/CInputManager_AddEventToStore_009f5600.cpp
++++ b/rebuild/src/compiled/00/9f/CInputManager_AddEventToStore_009f5600.cpp
+@@ -18,7 +18,9 @@
+ 
+ struct __false_type { __false_type() {} };
+ 
+-template <class T> class CRetailVector {             // STLport vector: _M_start / _M_finish / _M_end_of_storage
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {             // STLport vector: _M_start / _M_finish / _M_end_of_storage
+ public:
+     T* _M_start;
+     T* _M_finish;
+@@ -34,12 +36,13 @@
+             _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+     }
+ };
++}
+ 
+ class CInputManager {
+ public:
+     virtual void v00();
+-    CRetailVector<CInputEvent> ProcessedEvents;      // +0x04
+-    CRetailVector<CInputEvent> EventStore;           // +0x10
++    std::vector<CInputEvent> ProcessedEvents;      // +0x04
++    std::vector<CInputEvent> EventStore;           // +0x10
+     long                       NoStoredEvents;       // +0x1c
+ protected:
+     bool AddEventToStore(const CInputEvent& event);

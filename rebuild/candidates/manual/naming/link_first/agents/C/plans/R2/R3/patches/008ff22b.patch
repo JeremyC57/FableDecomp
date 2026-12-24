@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_scalardeletingdestructor_008ff22b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_scalardeletingdestructor_008ff22b.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_scalardeletingdestructor_008ff22b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_scalardeletingdestructor_008ff22b.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void * __thiscall CIntelligentPointer<class CThingObject>::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FF22B.
+ // CAIStateGroup_UsesSeat::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_UsesSeat, then
+ //   operator delete when bit 0 of flags is set; returns this.
+ // Leaf: ?CAIStateGroup_UsesSeat_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+@@ -5,22 +7,5 @@
+ //   destructor ??1CAIStateGroup_UsesSeat@@UAE@XZ on the shared retail class (engine/CAIStateGroup_UsesSeat.h; Ego_r / FableWin type records flag
+ //   ~CAIStateGroup_UsesSeat compiler-generated), not the free stand-in CAIStateGroup_UsesSeat_Destruct. VC7.1 emits that destructor here as a
+ //   pick-any COMDAT byte- and relocation-equal to retail 0x008FD544 (PSeat +0x14, then ~CAIStateGroupBase 0x008FD288).
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-class CThing; class CWorld; class CThingAICreature;
+-#include "engine/CAIStateGroupBase.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIStateGroup_UsesSeat.h"
+-void* __fastcall CAIStateGroup_UsesSeat_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    static_cast<CAIStateGroup_UsesSeat*>(stateGroup)->CAIStateGroup_UsesSeat::~CAIStateGroup_UsesSeat();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_DTOR_DECL_ONLY
++#include "../src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp"

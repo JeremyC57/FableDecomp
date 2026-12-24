@@ -1,0 +1,99 @@
+diff --git a/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_scalardeletingdestructor_006df970.cpp b/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_scalardeletingdestructor_006df970.cpp
+--- a/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_scalardeletingdestructor_006df970.cpp
++++ b/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_scalardeletingdestructor_006df970.cpp
+@@ -13,26 +13,72 @@
+ // argument selects the flag-tested operator delete @ 0x00BFE9BC. The manifest label (`vector
+ // deleting destructor`) is propagated; names come from the destructor labels when unique.
+ // One of 15 bodies of this shape.
+-class CCharString { public:
+-    unsigned char _body[0x4];
+-    ~CCharString();                            // 0x0099EAE0
+-};
+-
++#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHETOSHOWTOSHEATHETROPHY_DRIVER_CTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-struct CBase_005cc091 {
+-    unsigned char _body[0xb8];
+-    ~CBase_005cc091();                             // 0x005CC091
+-};
+-
+-struct CBase_005cc091_Derived_006df970 : CBase_005cc091 {
+-    CCharString m_b8;            // +0xb8
+-    CBaseIntelligentPointer m_bc;            // +0xbc
+-};
+-
+-// The delete-expression that makes the compiler emit CBase_005cc091_Derived_006df970::`scalar deleting destructor'.
+-void Destroy_CBase_005cc091_Derived_006df970(CBase_005cc091_Derived_006df970* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_INTERRUPTION
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_INVENTORYACCESS
++#define FABLE_RETAIL_CTCCARRYABLE_NONCONST_CARRIER
++#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_FACTIONMANAGER
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CFACTIONMANAGER_BYCRC
++#define FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING_LONGS
++#define FABLE_RETAIL_CTROPHYDEF
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/EMessageEventType.h"
++#include "engine/EOpinionDeedType.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_UnsheatheItemFromInventory.h"
++#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHETOSHOWTOSHEATHETROPHY_IMPLICIT_DTOR
++#include "engine/CCreatureAction_UnsheatheToShowToSheatheTrophy.h"
++#include "engine/CTCCarryable.h"
++#include "engine/CTCInventoryItem.h"
++#include "engine/CTCHeroOpinionDeedLog.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFactionManager.h"
++#include "engine/CWorld.h"
++#include "fable_game.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CTrophyDef.h"
++#include "engine/CTCTrophy.h"
++namespace {
++void* MakeOne(CThingCreatureBase& creature, CThing& item, CCreatureActionBase* followUp, long priority) { return new CCreatureAction_UnsheatheToShowToSheatheTrophy(creature, item, followUp, priority); }
++}

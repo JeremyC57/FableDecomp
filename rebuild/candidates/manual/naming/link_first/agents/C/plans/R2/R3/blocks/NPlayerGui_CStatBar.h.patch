@@ -1,0 +1,29 @@
+diff --git a/rebuild/include/engine/NPlayerGui_CStatBar.h b/rebuild/include/engine/NPlayerGui_CStatBar.h
+--- a/rebuild/include/engine/NPlayerGui_CStatBar.h
++++ b/rebuild/include/engine/NPlayerGui_CStatBar.h
+@@ -54,6 +54,9 @@
+ #endif
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
+  // Both original nested class records; native size36, needed for normal list lifetimes.
++#ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGETEXT_CTOR_DECL
++public:   // for the instantiation of its list members (row 0x006567EC)
++#endif
+  class CChangeText {public:
+   C2DVector OldOffset,Offset;
+   CWideString Text;
+@@ -61,7 +64,15 @@
+   CRGBColour Colour;
+   bool StartToEnd;
+   float PercentageThrough;
++#ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGETEXT_CTOR_DECL
++  // Opt-in (rows 0x0064DAE0 / 0x006567EC): the landed constructors 0x00654F80 and 0x0065564B. Declarations only.
++  CChangeText(const C2DVector& offset,const CRGBColour& colour,const CWideString& text,long value,bool startToEnd);
++  CChangeText(const CChangeText& other);
++#endif
+  };
++#ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGETEXT_CTOR_DECL
++protected:
++#endif
+ #else
+  class CChangeText;
+ #endif

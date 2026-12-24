@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddRumourCategory_008a9db0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddRumourCategory_008a9db0.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddRumourCategory_008a9db0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddRumourCategory_008a9db0.cpp
+@@ -1,4 +1,6 @@
++// public: virtual void __thiscall CGameScriptInterface::AddRumourCategory(class CCharString const &) const
+ // Leaf: ?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008A9DB0.
+ #define FABLE_RETAIL_NSCRIPT   // alias route: engine/CGameScriptInterface.h declares AddRumourCategory under this class-model switch
+ #include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+ class CCharString { public:
+@@ -6,10 +8,12 @@
+     CCharString(const CCharString& other);
+ };
+ 
+-extern void __stdcall CGameScriptInterface_FindOrCreateRumourCategory(CCharString category);
++class CTCAIScratchpad { public:
++    static void __fastcall AddGossip(CCharString category);            // 0x008AE660
++};
+ 
+ 
+ void CGameScriptInterface::AddRumourCategory(const CCharString& category) const
+ {
+-    CGameScriptInterface_FindOrCreateRumourCategory(category);
++    CTCAIScratchpad::AddGossip(category);
+ }
+\ No newline at end of file

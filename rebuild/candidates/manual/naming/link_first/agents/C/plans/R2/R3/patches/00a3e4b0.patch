@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/a3/CSoundManagerLH_PlayMusic_00a3e4b0.cpp b/rebuild/src/compiled/00/a3/CSoundManagerLH_PlayMusic_00a3e4b0.cpp
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_PlayMusic_00a3e4b0.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_PlayMusic_00a3e4b0.cpp
+@@ -1,16 +1,17 @@
+ // CSoundManagerLH::PlayMusic() -- start a music stream with fade-out / fade-in times, gain, offset and loop count
+ // Name (agentSND, 2026-11-10): vtable slot 17 (+0x44); spelling from the Fable Anniversary 360 PDB publics (CSoundManagerUN / CASoundManager at the same vtable position) with the TLC slot evidence in SLOTS.tsv; was vfunc_17.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3E4B0, length 107 bytes (`ret 18h`). Slot 17 of vtable 0x0129D2C4 (CSoundManagerLH).
+-// Callees: CCharString::operator const char* @ 0x0099AF10, system virtual slot 5 (+0x14), player virtual slot 1 (+0x04).
++// Callees: CWideString::operator const char* @ 0x0099AF10, system virtual slot 5 (+0x14), player virtual slot 1 (+0x04).
+ // Layout: local model as the landed CSoundManagerLH slots (enabled byte +0x25, system pointer +0x40); the request words'
+ // meaning is not recovered, so the parameters are named by their slot in the request.
+ // Shape: the request is filled by six assignments in retail store order (b, d, e, c, the constant 4, a); member order or
+ // a constructor schedules the loads differently. The system pointer is re-read for the call.
+ // Leaf: PlayMusic
+-namespace N_0099af10 { struct CCharString {
++ struct CWideString {
+     void* PStringData;
+     operator const char*() const;                   // 0x0099AF10
+-}; } using N_0099af10::CCharString;
++}; 
++
+ 
+ struct SSoundParams {                               // 24-byte request block
+     long m_a;                                       // +0x00 = arg 5
+@@ -36,10 +37,10 @@
+     bool          m_enabled;                        // +0x25
+     unsigned char _26[0x1a];
+     CSoundSystem* m_pSystem;                        // +0x40
+-    void PlayMusic(const CCharString& name, long e, long d, long b, long a, long c);
++    void PlayMusic(const CWideString& name, long e, long d, long b, long a, long c);
+ };
+ 
+-void CSoundManagerLH::PlayMusic(const CCharString& name, long e, long d, long b, long a, long c)
++void CSoundManagerLH::PlayMusic(const CWideString& name, long e, long d, long b, long a, long c)
+ {
+     if (m_pSystem && m_enabled) {
+         SSoundParams p;

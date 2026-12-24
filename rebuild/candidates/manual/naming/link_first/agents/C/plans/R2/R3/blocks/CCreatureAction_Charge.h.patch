@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_Charge.h b/rebuild/include/engine/CCreatureAction_Charge.h
+--- a/rebuild/include/engine/CCreatureAction_Charge.h
++++ b/rebuild/include/engine/CCreatureAction_Charge.h
+@@ -32,6 +32,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_Charge : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_CHARGE_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008B84E0): ??0CCreatureAction_Charge@@QAE@XZ.
++    CCreatureAction_Charge();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008B8A60 ?Clone@CCreatureAction_Charge@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008B6910 ?Initialise@CCreatureAction_Charge@@UAEXXZ
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008B86F0 ?IsToFaceTargetAtStart@CCreatureAction_Charge@@UBE_NXZ

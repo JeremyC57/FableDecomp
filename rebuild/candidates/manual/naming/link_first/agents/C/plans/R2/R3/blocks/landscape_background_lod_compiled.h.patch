@@ -1,0 +1,23 @@
+diff --git a/rebuild/include/candidates/landscape_background_lod_compiled.h b/rebuild/include/candidates/landscape_background_lod_compiled.h
+--- a/rebuild/include/candidates/landscape_background_lod_compiled.h
++++ b/rebuild/include/candidates/landscape_background_lod_compiled.h
+@@ -142,10 +142,19 @@
+ };
+ #endif // FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
+ 
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_MAP_BASE
++// Opt-in (row 0x00BDC180): the RTTI base CMovableResource at +0, so that the class can own the tree nodes it allocates
++// (Ego_r.pdb ??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z). Needs FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES.
++class CEngineLandscapeMap : public CMovableResource
++{
++public:
++    virtual void RelocateData(long, void*, void*, long);
++#else
+ class CEngineLandscapeMap
+ {
+ public:
+     fable_u8 pad_00[4];
++#endif
+     CLandscapeBackgroundTreeNode* BackgroundTree;
+     fable_u8 pad_08[0x0C];
+     CEngineMap* OwnerMap;

@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseMultiMapBinaryIn_00463732.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseMultiMapBinaryIn_00463732.cpp
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseMultiMapBinaryIn_00463732.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseMultiMapBinaryIn_00463732.cpp
+@@ -1,8 +1,8 @@
+-// GFSerialiseMultiMapBinaryIn(CMemoryDataInputStream& stream, multimap<CCharString, long>& out) -- clear the multimap, read the count, then read each string key and long value and insert the pair
+-// Leaf: ??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z
++// GFSerialiseMultiMapBinaryIn(CMemoryDataInputStream& stream, std::_Rb_tree<CCharString, long>& out) -- clear the std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > >, read the count, then read each string key and long value and insert the pair
++// Leaf: ??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > >@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00463732, length 233 bytes (__fastcall stream, out).
+ // Identity: the catalog label GFSerialiseMapBinaryIn<pair<long,long>, CCharString> is propagated; this is the MULTIMAP reader.
+-// Callees: multimap::clear 0x0043027A, multimap::insert 0x004636CF (returns a 4-byte iterator with user ctors).
++// Callees: std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > >::clear 0x0043027A, std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > >::insert 0x004636CF (returns a 4-byte iterator with user ctors).
+ // Shape (family recipe): `#pragma optimize("y", off)` + `("s", on)` gives retail's frame-pointer size TU; the key and value traits are
+ //   empty objects declared at function scope; an out-of-line traits call gets a same-TU noinline stand-in under auto_inline(off)
+ //   (it only reads the stream and writes through `out`) so VC7.1 homes the empty traits object in a live slot as retail does.
+@@ -15,6 +15,11 @@
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #include "engine/CMemoryDataInputStream.h"
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class K, class V, class S, class C = less<K>, class A = allocator<V> > class _Rb_tree; }
++namespace std { template <class T> struct _Select1st; }
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -68,13 +73,13 @@
+     _Rb_tree_iterator() { }
+     _Rb_tree_iterator(const _Rb_tree_iterator& other) : _M_node(other._M_node) { }
+ };
+-template <class K, class V, class C> class multimap {
++template <class K, class V, class C, class _A0, class _A1>
++class _Rb_tree {
+ public:
+     typedef pair<const K, V> value_type;
+     void*         _M_header;
+     unsigned long _M_node_count;
+-    C             _M_key_compare;
+-    void clear();                                           // 0x0043027A
++    C             _M_key_compare;void clear();                                           // 0x0043027A
+     _Rb_tree_iterator insert(const value_type& value);   // 0x004636CF
+ };
+ }
+@@ -109,7 +114,7 @@
+     *out = value;
+ }
+ template <class V, class K, class C>
+-void __fastcall GFSerialiseMultiMapBinaryIn(CMemoryDataInputStreamReader& stream, std::multimap<K, V, C>& out)
++void __fastcall GFSerialiseMultiMapBinaryIn(CMemoryDataInputStreamReader& stream, std::_Rb_tree<K, V, C>& out)
+ {
+     CPersistTraits<K> keyTraits;
+     CPersistTraits<V> valueTraits;
+@@ -120,8 +125,8 @@
+         std::pair<K, V> value;
+         keyTraits.TransferBinaryIn(stream, &value.first);
+         valueTraits.TransferBinaryIn(stream, value.second);
+-        out.insert(typename std::multimap<K, V, C>::value_type(value.first, value.second));
++        out.insert(typename std::_Rb_tree<K, V, C>::value_type(value.first, value.second));
+     }
+ }
+ template void __fastcall GFSerialiseMultiMapBinaryIn<long, CCharString, std::less<CCharString> >(
+-    CMemoryDataInputStreamReader& stream, std::multimap<CCharString, long, std::less<CCharString> >& out);
+\ No newline at end of file
++    CMemoryDataInputStreamReader& stream, std::_Rb_tree<CCharString, long, std::less<CCharString> >& out);
+\ No newline at end of file

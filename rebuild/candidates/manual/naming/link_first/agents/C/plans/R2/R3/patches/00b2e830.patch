@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/b2/STLRbtree_Mlowerbound_00b2e830.cpp b/rebuild/src/compiled/00/b2/STLRbtree_Mlowerbound_00b2e830.cpp
+--- a/rebuild/src/compiled/00/b2/STLRbtree_Mlowerbound_00b2e830.cpp
++++ b/rebuild/src/compiled/00/b2/STLRbtree_Mlowerbound_00b2e830.cpp
+@@ -62,6 +62,7 @@
+     static const Key& _S_key(_Rb_tree_node_base* x) { return KeyOfValue()(_S_value(x)); }
+     _Node* _M_root() const { return (_Node*)_M_header->_M_parent; }
+ 
++private:
+     _Node* _M_lower_bound(const Key& k) const;
+ };
+ 

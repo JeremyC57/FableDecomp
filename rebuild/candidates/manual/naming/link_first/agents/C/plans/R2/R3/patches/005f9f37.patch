@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f9f37.cpp b/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f9f37.cpp
+--- a/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f9f37.cpp
++++ b/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f9f37.cpp
+@@ -1,19 +1,11 @@
++// protected: void __thiscall std::vector<class CDefPointer<class CHeroAbilityDef const>, class std::allocator<class CDefPointer<class CHeroAbilityDef const>>>::_M_clear(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F9F37.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CHeroAbilityDef;
+ #pragma optimize("s", on)
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+-#include "stlport/fable_containers.h"
+-class CHeroAbilityDef;
+-template <class T> class CDefPointer;
+-typedef CDefPointer<const CHeroAbilityDef>* CIterator;
+-// Leaf: ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    std::__destroy_aux((CIterator)self->resource, (CIterator)self->reader, *(const std::__false_type*)&status);   // 0x005F939F
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template void std::vector<CDefPointer<CHeroAbilityDef const>, std::allocator<CDefPointer<CHeroAbilityDef const> > >::_M_clear();

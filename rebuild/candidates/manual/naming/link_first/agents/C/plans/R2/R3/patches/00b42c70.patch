@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42c70.cpp b/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42c70.cpp
+--- a/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42c70.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42c70.cpp
+@@ -5,12 +5,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B42C70, 154 bytes (+ int3 padding).
+ // Label: the manifest calls this "DeleteMap" too (the one-argument DeleteMap(long) is 0x00B42B10, which this body calls
+ //   for each index); renamed after what it does.
+-// Callees: CEngineWorldMap::DeleteMap(long) @ 0x00B42B10, memmove @ 0x00BFEAE6, the map list's InsertN(where, count,
++// Callees: CEngineWorldMap::DeleteMap(long) @ 0x00B42B10, memmove @ 0x00BFEAE6, the map list's _M_fill_insert(where, count,
+ //   const value&) @ 0x00B43F80 (manifest "std_vector_insert_ENavigatorType", propagated), operator delete @ 0x00BFE9BC.
+ // Layout (retail): Map (the short* grid) +0x0c, MapList (CArray<CEngineMap*>: begin, end, capacity) +0x20.
+ // Shape: the map count is re-derived every pass (unsigned compare); then `MapList.resize(0)` -- Dinkumware resize with
+ //   the default value `T()` materialised in the `push ecx` frame word, `if (n < size()) erase(begin() + n, end()); else
+-//   InsertN(end(), n - size(), value)` with the copy-down helper as an early-out (`cmp ecx,ecx ; jne`, GOTCHAS wave 17,
++//   _M_fill_insert(end(), n - size(), value)` with the copy-down helper as an early-out (`cmp ecx,ecx ; jne`, GOTCHAS wave 17,
+ //   as the landed 0x005697C0); last `if (Map) { delete Map; Map = 0; }`.
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+ 
+@@ -28,13 +28,13 @@
+         unsigned long bytes = (unsigned long)((char*)srcEnd - (char*)src);
+         return (T*)((char*)memmove(dest, src, bytes) + bytes);
+     }
+-    void InsertN(T* where, unsigned long count, const T& value);   // 0x00B43F80
++    void _M_fill_insert(T* where, unsigned long count, const T& value);   // 0x00B43F80
+     void Resize(unsigned long n, const T& value = T())
+     {
+         if (n < Size())
+             m_pEnd = CopyDown(m_pEnd, m_pEnd, m_pBegin + n);   // erase(begin() + n, end())
+         else
+-            InsertN(m_pEnd, n - Size(), value);
++            _M_fill_insert(m_pEnd, n - Size(), value);
+     }
+ };
+ 

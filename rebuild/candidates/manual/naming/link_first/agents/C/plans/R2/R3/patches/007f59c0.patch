@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/7f/CTCTargetingAI_OnInitialActivate_007f59c0.cpp b/rebuild/src/compiled/00/7f/CTCTargetingAI_OnInitialActivate_007f59c0.cpp
+--- a/rebuild/src/compiled/00/7f/CTCTargetingAI_OnInitialActivate_007f59c0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingAI_OnInitialActivate_007f59c0.cpp
+@@ -1,4 +1,6 @@
+-// CTCTargetingAI::OnInitialActivate() -- resolve the owner def's sub-def into the component's def pointer
++// public: virtual void __thiscall CTCTargetingBase::OnInitialActivate(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F59C0.
++// CTCTargetingBase::OnInitialActivate() -- resolve the owner def's sub-def into the component's def pointer
+ // Retail 0x007F59C0, 44 bytes (+4 int3). CTCTargetingAI vtable 0x012411FC slot 6 (16 of the CTC* slot-6
+ // entries are OnInitialActivate; the manifest label "CTCInventoryItem::OnCreate" is propagated).
+ // Shape: the owner thing's def pointer (CThing +0x70) is copied into a local CDefPointer (add-ref under
+@@ -40,13 +42,13 @@
+     bool    IsInGlobalUpdateTCs;                   // +0x09
+ };
+ 
+-class CTCTargetingAI : public CTCBase { public:
++class CTCTargetingBase : public CTCBase { public:
+     unsigned char _pad_0c[0x24];
+     CSubDef* PSubDef;                              // +0x30
+-    void OnInitialActivate();
++    virtual void OnInitialActivate();
+ };
+ 
+-void CTCTargetingAI::OnInitialActivate()
++void CTCTargetingBase::OnInitialActivate()
+ {
+     CDefClassPointer def(ParentThing->PDef);
+     def->GetSubDef(&PSubDef);

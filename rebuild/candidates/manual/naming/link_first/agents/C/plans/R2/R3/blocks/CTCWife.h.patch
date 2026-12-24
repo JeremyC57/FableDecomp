@@ -1,0 +1,18 @@
+diff --git a/rebuild/include/engine/CTCWife.h b/rebuild/include/engine/CTCWife.h
+--- a/rebuild/include/engine/CTCWife.h
++++ b/rebuild/include/engine/CTCWife.h
+@@ -199,6 +199,14 @@
+     // CTCWife::AppearanceChangePriorities at 0003:0x20B8D8 (VA 0x042208D8, read by FableWin's GetAppearanceChangedNoticed 0x02489F60),
+     // the same 16 longs retail holds at 0x0125ED00; Ego_d carved names agree. Private static const: no layout change.
+     static const long AppearanceChangePriorities[16];                    // 0x0125ED00
++#ifdef FABLE_RETAIL_CTCWIFE_DIALOGUESTEMS
++public:
++    // Opt-in (row 0x00985F40): Ego_r.pdb / FableWin.pdb ?GetWifeAppearanceDialogueStem@CTCWife@@QBEABVCCharString@@W4EWifeAppearanceCategories@@@Z,
++    // inline in retail, over the private table ?WifeAppearanceDialogueGroupStemNames@CTCWife@@0QBVCCharString@@B. Static member: no layout change.
++    const CCharString& GetWifeAppearanceDialogueStem(EWifeAppearanceCategories category) const { return WifeAppearanceDialogueGroupStemNames[category]; }
++private:
++    static const CCharString WifeAppearanceDialogueGroupStemNames[16];   // 0x013BAB40
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CTCWIFE_MALEVOICE
+     // agentFAM09 opt-in (row 0x0121E1F0, its dynamic initializer): Ego_r.pdb / FableWin.pdb `dynamic initializer for

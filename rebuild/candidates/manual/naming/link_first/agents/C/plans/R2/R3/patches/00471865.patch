@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/47/std_vector_00471865.cpp b/rebuild/src/compiled/00/47/std_vector_00471865.cpp
+--- a/rebuild/src/compiled/00/47/std_vector_00471865.cpp
++++ b/rebuild/src/compiled/00/47/std_vector_00471865.cpp
+@@ -14,41 +14,49 @@
+     CAnimationEntry(const CAnimationEntry& other);              // 0x00471954
+     CAnimationEntry& operator=(const CAnimationEntry& other);
+ };
+-struct SPair {
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct pair<unsigned long, CAnimationEntry> {
+     unsigned long first; CAnimationEntry second;
+-    FABLE_FORCEINLINE SPair(const SPair& other) : first(other.first), second(other.second) {}
++    FABLE_FORCEINLINE pair(const pair& other) : first(other.first), second(other.second) {}
+ };
++}
+ struct STag { };
+-SPair* __fastcall CopyRange(SPair* first, SPair* last, SPair* dest, const STag& tag);   // 0x004719CE
++std::pair<unsigned long, CAnimationEntry>* __fastcall CopyRange(std::pair<unsigned long, CAnimationEntry>* first, std::pair<unsigned long, CAnimationEntry>* last, std::pair<unsigned long, CAnimationEntry>* dest, const STag& tag);   // 0x004719CE
+ typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;
+-FABLE_FORCEINLINE void Construct(SPair* p, const SPair& value) { new ((void*)p) SPair(value); }
+-FABLE_FORCEINLINE SPair* UninitCopy(SPair* first, SPair* last, SPair* dest)
++FABLE_FORCEINLINE void Construct(std::pair<unsigned long, CAnimationEntry>* p, const std::pair<unsigned long, CAnimationEntry>& value) { new ((void*)p) std::pair<unsigned long, CAnimationEntry>(value); }
++FABLE_FORCEINLINE std::pair<unsigned long, CAnimationEntry>* UninitCopy(std::pair<unsigned long, CAnimationEntry>* first, std::pair<unsigned long, CAnimationEntry>* last, std::pair<unsigned long, CAnimationEntry>* dest)
+ {
+-    SPair* ptr = dest;
++    std::pair<unsigned long, CAnimationEntry>* ptr = dest;
+     for (; first != last; ++first, ++ptr)
+         Construct(ptr, *first);
+     return ptr;
+ }
+-struct CAnimationVector {
+-    SPair* _Myfirst; SPair* _Mylast; SPair* _Myend;
+-    SPair* AllocCopy(unsigned long count, SPair* first, SPair* last);   // 0x0047197A
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry> > > {
++public:
++    std::pair<unsigned long, CAnimationEntry>* _Myfirst; std::pair<unsigned long, CAnimationEntry>* _Mylast; std::pair<unsigned long, CAnimationEntry>* _Myend;std::pair<unsigned long, CAnimationEntry>* _M_allocate_and_copy(unsigned int, std::pair<unsigned long, CAnimationEntry> const*, std::pair<unsigned long, CAnimationEntry> const*);   // 0x0047197A
+     void _Tidy();                                                // 0x00471A4F
+     unsigned long size() const { return _Mylast - _Myfirst; }
+     unsigned long capacity() const { return _Myend - _Myfirst; }
+-    CAnimationVector& operator=(const CAnimationVector& right);
++    vector& operator=(const vector& right);
+ };
+-CAnimationVector& CAnimationVector::operator=(const CAnimationVector& right)
++}
++std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry> > >& std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry> > >::operator=(const std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry> > >& right)
+ {
+     if (&right != this) {
+         unsigned long count = right.size();
+         if (count > capacity()) {
+-            SPair* p = AllocCopy(count, right._Myfirst, right._Mylast);
++            std::pair<unsigned long, CAnimationEntry>* p = _M_allocate_and_copy(count, right._Myfirst, right._Mylast);
+             _Tidy();
+             _Myfirst = p;
+             _Myend = p + count;
+         } else {
+             if (size() >= count) {
+-                SPair* p = CopyRange(right._Myfirst, right._Mylast, _Myfirst, STag());
++                std::pair<unsigned long, CAnimationEntry>* p = CopyRange(right._Myfirst, right._Mylast, _Myfirst, STag());
+                 std::__destroy_aux((CEntryPair*)p, (CEntryPair*)_Mylast, std::__false_type());
+             } else {
+                 CopyRange(right._Myfirst, right._Myfirst + size(), _Myfirst, STag());

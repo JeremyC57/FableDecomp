@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/94/ReturnTrue0094b730_ReturnTrue0094b730_0094b730.cpp b/rebuild/src/compiled/00/94/ReturnTrue0094b730_ReturnTrue0094b730_0094b730.cpp
+--- a/rebuild/src/compiled/00/94/ReturnTrue0094b730_ReturnTrue0094b730_0094b730.cpp
++++ b/rebuild/src/compiled/00/94/ReturnTrue0094b730_ReturnTrue0094b730_0094b730.cpp
+@@ -1,2 +1,13 @@
+-struct C0094b730 { int x; bool M(); };
+-bool C0094b730::M(){ return true; }
+\ No newline at end of file
++// private: bool __thiscall CAIStateGroup_SitInPub::IsPubTime(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0094B730.
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_SITINPUB
++#include "engine/CAIStateGroup_SitInPub.h"
++
++bool CAIStateGroup_SitInPub::IsPubTime() const
++{
++    return true;
++}

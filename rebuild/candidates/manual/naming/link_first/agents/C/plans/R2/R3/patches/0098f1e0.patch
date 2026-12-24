@@ -1,0 +1,83 @@
+diff --git a/rebuild/src/compiled/00/98/CThreadedFileManager_WaitForObjectToFinish_0098f1e0.cpp b/rebuild/src/compiled/00/98/CThreadedFileManager_WaitForObjectToFinish_0098f1e0.cpp
+--- a/rebuild/src/compiled/00/98/CThreadedFileManager_WaitForObjectToFinish_0098f1e0.cpp
++++ b/rebuild/src/compiled/00/98/CThreadedFileManager_WaitForObjectToFinish_0098f1e0.cpp
+@@ -21,36 +21,45 @@
+ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);                   // IAT 0x0143FDE0
+ extern "C" __declspec(dllimport) unsigned long __stdcall SleepEx(unsigned long ms, int alertable);   // IAT 0x0143FDDC
+ struct _RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+-struct CFileObject {                               // CThreadedFileManager::CFileObject (0x40 bytes)
+-    unsigned char _pad00[0x1c];
+-    long          LoadingStatus;                   // +0x1c EFileLoadingStatus (4 = finished)
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class T> struct less;
++template <class T> class allocator;
++template <class P> struct _Select1st;
++template <class T> struct _Nonconst_traits;
++template <class V> struct _Rb_tree_node {
++    unsigned char _color[4];
++    _Rb_tree_node* parent;
++    _Rb_tree_node* left;
++    _Rb_tree_node* right;
++    V              _M_value_field;
+ };
+-struct CObjectNode {                               // map<unsigned long, CFileObject*> node
+-    unsigned char _color[4];
+-    CObjectNode*  parent;
+-    CObjectNode*  left;
+-    CObjectNode*  right;
+-    unsigned long first;                           // +0x10
+-    CFileObject*  second;                          // +0x14
++template <class V, class Tr> struct _Rb_tree_iterator {
++    _Rb_tree_node<V>* _M_node;
++    _Rb_tree_iterator(_Rb_tree_node<V>* n) : _M_node(n) { }
++    _Rb_tree_iterator(const _Rb_tree_iterator& o) : _M_node(o._M_node) { }
++    bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
++    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
++    V* operator->() const { return &_M_node->_M_value_field; }
+ };
+-struct CObjectIterator {
+-    CObjectNode* current;
+-    CObjectIterator(CObjectNode* n) : current(n) { }
+-    CObjectIterator(const CObjectIterator& o) : current(o.current) { }
+-    bool operator!=(const CObjectIterator& o) const { return current != o.current; }
+-    bool operator==(const CObjectIterator& o) const { return current == o.current; }
+-    CObjectNode* operator->() const { return current; }
++template <class K, class V, class S, class C, class A> class _Rb_tree { public:
++    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> > iterator;
++    _Rb_tree_node<V>* _M_header;
++    unsigned long     _M_node_count;
++    unsigned long     _M_key_compare;
++    iterator find(const K& key);                        // 0x009902D0 for <unsigned long, CFileObject*>
++    iterator end() { return iterator(_M_header); }
+ };
+-struct CObjectMap {                                // Objects: map<unsigned long, CFileObject*> (12 bytes in retail)
+-    CObjectNode*  head;                            // +0x00
+-    unsigned long size;                            // +0x04
+-    unsigned long _compare;                        // +0x08
+-    CObjectIterator find(const unsigned long& key);   // 0x009902D0
+-    CObjectIterator end() { return CObjectIterator(head); }
+-};
++}
+ class CThreadedFileManager { public:
++    class CFileObject { public:
++        unsigned char _pad00[0x1c];
++        long          LoadingStatus;                // +0x1C
++    };
++    typedef std::pair<const unsigned long, CFileObject*> CObjectPair;
++    typedef std::_Rb_tree<unsigned long, CObjectPair, std::_Select1st<CObjectPair>, std::less<unsigned long>, std::allocator<CObjectPair> > CObjectTree;
+     unsigned char _pad00[0x13c];                   // vtable, DeviceQueue, device levels, time slices, current object
+-    CObjectMap Objects;                            // +0x13c
++    CObjectTree Objects;                            // +0x13c
+     bool  Initialised;                             // +0x148
+     bool  ExitThread;                              // +0x149
+     bool  ThreadFinished;                          // +0x14a
+@@ -60,7 +69,7 @@
+     void WaitForObjectToFinish(unsigned long uid);
+     FABLE_FORCEINLINE bool IsObjectUnfinished(const unsigned long& uid)
+     {
+-        CObjectIterator it = Objects.find(uid);
++        CObjectTree::iterator it = Objects.find(uid);
+         return it != Objects.end() && it->second->LoadingStatus != 4;
+     }
+ };

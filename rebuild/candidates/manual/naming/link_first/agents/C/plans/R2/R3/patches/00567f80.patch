@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567f80.cpp b/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567f80.cpp
+--- a/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567f80.cpp
++++ b/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567f80.cpp
+@@ -1,18 +1,12 @@
+-// CActiveFile::OnReadFinished @ 0x00567f80
+-// Leaf: ?dtor_00567f80@@YIXPAUCActiveFile@@@Z
+-// Name: dtor_00567f80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+-struct CActiveFile { void* m0; };
+-
+-extern void __fastcall CActiveFile_FrameUpdate_566dc0(CActiveFile* self); // thiscall this->ecx, void
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall dtor_00567f80(CActiveFile* self)
+-{
+-    CActiveFile_FrameUpdate_566dc0(self);
+-    void* p = self->m0;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// public: __thiscall std::_List_base<class CTCHeroOnlineScoreboard::CClanInfo, class std::allocator<class CTCHeroOnlineScoreboard::CClanInfo>>::~_List_base<class CTCHeroOnlineScoreboard::CClanInfo, class std::allocator<class CTCHeroOnlineScoreboard::CClanInfo>>(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00567F80.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "fable_compiler.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<CTCHeroOnlineScoreboard::CClanInfo, std::allocator<CTCHeroOnlineScoreboard::CClanInfo> >::~_List_base();

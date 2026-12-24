@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_UpdateChangeTexts_00646b12.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_UpdateChangeTexts_00646b12.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_UpdateChangeTexts_00646b12.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_UpdateChangeTexts_00646b12.cpp
+@@ -16,6 +16,9 @@
+ //   frame step +0x4DC; state +0x28. CChangeText: OldOffset +0, Offset +8, Text +0x10, Value +0x14, Colour +0x18
+ //   (alpha byte +0x1B), StartToEnd +0x1C, PercentageThrough +0x20.
+ extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL
++#include "stlport/fable_containers.h"
+ class C2DVector { public:
+     float X, Y;
+     C2DVector() { }
+@@ -44,31 +47,12 @@
+         bool        StartToEnd;                 // +0x1c
+         float       PercentageThrough;          // +0x20
+     };
+-    struct SNode {
+-        SNode*      _M_next;
+-        SNode*      _M_prev;
+-        CChangeText _M_data;
+-    };
+-    struct iterator {
+-        SNode* _M_node;
+-        iterator() { }
+-        iterator(const iterator& o) : _M_node(o._M_node) { }
+-        CChangeText* operator->() const { return &_M_node->_M_data; }
+-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
+-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    };
+-    struct CChangeTextList {
+-        SNode* _M_node;
+-        iterator begin() { iterator it; it._M_node = _M_node->_M_next; return it; }
+-        iterator end() { iterator it; it._M_node = _M_node; return it; }
+-        iterator erase(iterator position);      // 0x00655A52
+-    };
+     void*          __vftable;                   // +0x00
+     CStatBarOwner* Owner;                       // +0x04
+     unsigned char  _pad08[0x28 - 0x08];
+     long           State;                       // +0x28
+     unsigned char  _pad2c[0x64 - 0x2c];
+-    CChangeTextList ChangeTexts;                // +0x64
++    std::list<CChangeText> ChangeTexts;                // +0x64
+     void UpdateChangeTexts();
+ };
+ }
+@@ -77,7 +61,7 @@
+ {
+     if (State != 0 && State != 3)
+         return;
+-    iterator it = ChangeTexts.begin();
++    std::list<CChangeText>::iterator it = ChangeTexts.begin();
+     while (it != ChangeTexts.end()) {
+         C2DVector start, end;
+         if (it->StartToEnd) {

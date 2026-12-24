@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/9f/CInputManager_IsJoystickEventInQueue_009f4c60.cpp b/rebuild/src/compiled/00/9f/CInputManager_IsJoystickEventInQueue_009f4c60.cpp
+--- a/rebuild/src/compiled/00/9f/CInputManager_IsJoystickEventInQueue_009f4c60.cpp
++++ b/rebuild/src/compiled/00/9f/CInputManager_IsJoystickEventInQueue_009f4c60.cpp
+@@ -25,8 +25,8 @@
+ };
+ template <class T> struct CRetailVector {          // STLport vector: first / last / end
+     T* m_first; T* m_last; T* m_end;
+-    T* begin() { return m_first; }
+-    T& operator[](long n) { return *(begin() + n); }
++    T* begin() const { return m_first; }
++    const T& operator[](long n) const { return *(begin() + n); }
+ };
+ class CInputManager {
+ public:
+@@ -34,15 +34,15 @@
+     CRetailVector<CInputEvent> ProcessedEvents;    // +0x04
+     CRetailVector<CInputEvent> EventStore;         // +0x10
+     long                       NoStoredEvents;     // +0x1c
+-    bool IsJoystickEventInQueue(long type, long button, CInputEvent* event, long device);
++    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;
+ };
+ 
+-bool CInputManager::IsJoystickEventInQueue(long type, long button, CInputEvent* event, long device)
++bool CInputManager::IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const
+ {
+     for (long i = 0; i < NoStoredEvents; ++i) {
+         if (EventStore[i].GetType() == type && EventStore[i].GetDeviceNumber() == device) {
+             if ((type != 0x13 && type != 0x14 && type != 0x15) || EventStore[i].GetJoystickButton() == button) {
+-                *event = EventStore[i];
++                event = EventStore[i];
+                 return true;
+             }
+         }

@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
+@@ -26,7 +26,6 @@
+ class CCreatureAction_KrakenRoarLoop : public CCombatActionBase {
+ public:
+     CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long value);
+-    virtual ~CCreatureAction_KrakenRoarLoop();
+     long LoopNum;                                          // +0x114
+ };
+ CCreatureAction_KrakenRoarLoop::CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long value)

@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/5b/std_destroyaux_005bc29e.cpp b/rebuild/src/compiled/00/5b/std_destroyaux_005bc29e.cpp
+--- a/rebuild/src/compiled/00/5b/std_destroyaux_005bc29e.cpp
++++ b/rebuild/src/compiled/00/5b/std_destroyaux_005bc29e.cpp
+@@ -14,10 +14,20 @@
+     unsigned char PrimaryMesh;
+ };
+ }
+-class CEngineTextureMorphSet {                            // Ego_r.pdb: CArray<CEngineTextureMorph> Morphs
++class CEngineTextureMorph;
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+ public:
+-    ~CEngineTextureMorphSet();                            // 0x005BC0D3
+-    unsigned long Members[3];
++    ~vector();                                           // 0x005BC0D3 for CEngineTextureMorph
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++};
++}
++class CEngineTextureMorphSet {                              // its destructor is the implicit one
++public:
++    std::vector<CEngineTextureMorph> Morphs;
+ };
+ namespace std { template <class _T1, class _T2> struct pair { _T1 first; _T2 second; }; }
+ namespace std {

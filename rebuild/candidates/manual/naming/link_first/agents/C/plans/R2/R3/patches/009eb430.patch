@@ -1,0 +1,63 @@
+diff --git a/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp b/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp
+--- a/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp
+@@ -72,29 +72,29 @@
+     virtual void v00();
+     virtual void Execute(const CCharString& commandLine, CConsole* console);  // slot 1 (+0x04)
+ };
+-struct CInputPointer {                      // CCountedPointer<CConsoleInputBase>
+-    CConsoleInputBase* Object;
+-    void*              Info;
+-    CConsoleInputBase* operator->() const { return Object; }
++#include "engine/CCountedPointer.h"
++namespace std {
++template <class T> struct less;
++template <class P> struct _Select1st;
++template <class V> struct _Rb_tree_node {
++    unsigned char  _M_color;                        // +0x00
++    _Rb_tree_node* _M_parent;                       // +0x04
++    _Rb_tree_node* _M_left;                         // +0x08
++    _Rb_tree_node* _M_right;                        // +0x0C
++    V              _M_value_field;                  // +0x10
+ };
+-struct SInputNode {                         // STLport _Rb_tree_node<pair<const CCharString, CCountedPointer<..>>>
+-    unsigned char  _M_color;
+-    SInputNode*    _M_parent;
+-    SInputNode*    _M_left;
+-    SInputNode*    _M_right;
+-    CCharString    first;                   // +0x10
+-    CInputPointer  second;                  // +0x14
++template <class K, class V, class S, class C, class A> class _Rb_tree {
++    _Rb_tree_node<V>* _M_find(const K& key) const;  // 0x009EED20 for <CCharString, CCountedPointer<CConsoleInputBase> >
++public:
++    _Rb_tree_node<V>* _M_header;
++    unsigned long     _M_node_count;
++    unsigned char     _M_compare;
++    FABLE_FORCEINLINE _Rb_tree_node<V>* find(const K& key) { return _M_find(key); }
+ };
+-struct CInputIterator {
+-    SInputNode* _M_node;
+-    SInputNode* operator->() const { return _M_node; }
+-};
+-struct CInputMap {                          // map<CCharString, CCountedPointer<CConsoleInputBase>> (12 bytes)
+-    SInputNode*   _M_header;
+-    unsigned long _M_node_count;
+-    unsigned char _M_compare;
+-    SInputNode* find(const CCharString& key);       // 0x009EED20 (labelled CStringMap::FindLowerBound; the iterator in eax)
+-};
++}
++typedef std::pair<const CCharString, CCountedPointer<CConsoleInputBase> > CInputPair;
++typedef std::_Rb_tree_node<CInputPair> SInputNode;
++typedef std::_Rb_tree<CCharString, CInputPair, std::_Select1st<CInputPair>, std::less<CCharString>, std::allocator<CInputPair> > CInputMap;
+ struct CBaseClassLine : CBaseClass {        // CConsoleCommandLine, vtable 0x0129C400 (16 bytes)
+     CCharString CurrentEntry;               // +0x04
+     bool        UserEntry;                  // +0x08
+@@ -125,7 +125,7 @@
+         if (item.Type == 2) {
+             CCharString name = item.GetString();
+             SInputNode* it = FindInput(name.GetAsLowerCase());
+-            CConsoleInputBase* input = it != RegisteredConsoleInputs._M_header ? it->second.Object : 0;
++            CConsoleInputBase* input = it != RegisteredConsoleInputs._M_header ? it->_M_value_field.second.Data : 0;
+             if (!input)
+                 SendMessageToUser("unknown input - " + name);
+             else

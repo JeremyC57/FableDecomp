@@ -1,0 +1,20 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_MinionBehaviourGreetCreature.h b/rebuild/include/engine/CAIStateGroup_MinionBehaviourGreetCreature.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionBehaviourGreetCreature.h
+@@ -0,0 +1,15 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURGREETCREATURE_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURGREETCREATURE_H
++// New shared header. Fable.exe RTTI of class table 0x0128C404: CAIStateGroup_MinionBehaviourGreetCreature : CAIStateGroupBase, CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x01288C60); names from the PDB sets; members and size from Ego_r.pdb.
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++class CAIStateGroup_MinionBehaviourGreetCreature : public CAIStateGroupBase {
++public:
++    virtual bool IsRunnable();                                             // slot 11 0x009575C0
++    virtual void Update();                                                 // slot 12 0x009574D0
++    CIntelligentPointer<const CThing> PTarget; // +0x14
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionBehaviourGreetCreature) == 0x1c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURGREETCREATURE_H

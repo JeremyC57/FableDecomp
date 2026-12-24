@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp
+--- a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp
+@@ -25,7 +25,6 @@
+ class CCreatureAction_SummonerChargeSuccess : public CCombatActionBase {
+ public:
+     CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& owner, CThing& target);
+-    virtual ~CCreatureAction_SummonerChargeSuccess();
+ };
+ CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& owner, CThing& target)
+     : CCombatActionBase(owner, target, 150, CSoundPair())

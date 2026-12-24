@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp b/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp
+--- a/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp
++++ b/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp
+@@ -1,5 +1,9 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_0059b06e(unsigned long variant);
+-struct ListNodeOwner_0059b06e { ListNodeEntry* node; unsigned long count; ListNodeOwner_0059b06e* Render_InitializeNode_24Byte(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_0059b06e* ListNodeOwner_0059b06e::Render_InitializeNode_24Byte(unsigned long,unsigned long variant){ListNode_AllocateNode_0059b06e(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree<enum FRONTEND_SCREEN, struct std::pair<enum FRONTEND_SCREEN const, class NUISystem::CComponent *>, struct std::_Select1st<struct std::pair<enum FRONTEND_SCREEN const, class NUISystem::CComponent *>>, struct std::less<enum FRONTEND_SCREEN>, class std::allocator<struct std::pair<enum FRONTEND_SCREEN const, class NUISystem::CComponent *>>>::_Rb_tree<enum FRONTEND_SCREEN, struct std::pair<enum FRONTEND_SCREEN const, class NUISystem::CComponent *>, struct std::_Select1st<struct std::pair<enum FRONTEND_SCREEN const, class NUISystem::CComponent *>>, struct std::less<enum FRONTEND_SCREEN>, class std::allocator<struct std::pair<enum FRONTEND_SCREEN const, class NUISystem::CComponent *>>>(struct std::less<enum FRONTEND_SCREEN> const &, class std::allocator<struct std::pair<enum FRONTEND_SCREEN const, class NUISystem::CComponent *>> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B06E.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++enum FRONTEND_SCREEN { FRONTEND_SCREEN_NONE };
++namespace NUISystem { class CComponent; }
++#include "stlport/fable_map.h"
++#pragma optimize("s", on)
++template std::_Rb_tree<FRONTEND_SCREEN, std::pair<FRONTEND_SCREEN const, NUISystem::CComponent*>, std::_Select1st<std::pair<FRONTEND_SCREEN const, NUISystem::CComponent*> >, std::less<FRONTEND_SCREEN>, std::allocator<std::pair<FRONTEND_SCREEN const, NUISystem::CComponent*> > >::_Rb_tree(const std::less<FRONTEND_SCREEN>&, const std::allocator<std::pair<FRONTEND_SCREEN const, NUISystem::CComponent*> >&);

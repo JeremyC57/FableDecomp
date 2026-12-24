@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp
+@@ -1,10 +1,11 @@
++// public: virtual void * __thiscall NCreatureAction::CActionEventShot::`scalar deleting dtor'(unsigned int)
+ // Leaf: ?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006955B0.
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CActionEventShot : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CActionEventShot::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_NCREATUREACTION_CACTIONEVENTSHOT_DRIVER_CTOR
++#include "fable_string.h"
++#include "engine/NCreatureAction_CActionEventShot.h"
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new NCreatureAction::CActionEventShot; }
++}

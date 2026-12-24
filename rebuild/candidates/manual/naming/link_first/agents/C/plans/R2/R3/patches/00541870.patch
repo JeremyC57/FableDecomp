@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCDynamicList_scalardeletingdestructor_00541870.cpp b/rebuild/src/compiled/00/54/NUISystemCDynamicList_scalardeletingdestructor_00541870.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCDynamicList_scalardeletingdestructor_00541870.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCDynamicList_scalardeletingdestructor_00541870.cpp
+@@ -23,7 +23,7 @@
+     unsigned char _state[0x10];
+ };
+ 
+-struct IComponentB {                                                      // the interface base at +0x18 (vtable only)
++struct CActionParam {                                                      // the interface base at +0x18 (vtable only)
+     virtual void vb00();
+ };
+ 
+@@ -31,7 +31,7 @@
+     virtual ~CComponentRoot();
+ };
+ 
+-class CChangingStateComponent : public CComponentRoot, public IComponentA, public IComponentB { public:
++class CChangingStateComponent : public CComponentRoot, public IComponentA, public CActionParam { public:
+     unsigned char _body[0x15c - 0x1c];                                    // +0x1c .. +0x15c: the base's state
+     CChangingStateComponent(long owner);                                  // 0x0052CC50
+     virtual ~CChangingStateComponent();                                   // 0x0052CCF0

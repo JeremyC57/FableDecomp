@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/7a/global_GFSerialiseMapBinaryOut_007ad270.cpp b/rebuild/src/compiled/00/7a/global_GFSerialiseMapBinaryOut_007ad270.cpp
+--- a/rebuild/src/compiled/00/7a/global_GFSerialiseMapBinaryOut_007ad270.cpp
++++ b/rebuild/src/compiled/00/7a/global_GFSerialiseMapBinaryOut_007ad270.cpp
+@@ -19,12 +19,12 @@
+ //   Ego_r.pdb ?WriteSLONG@CDataOutputStream@@QAEXJ@Z 0x00993EB0 / ?WriteEBOOL@ 0x00993E30 / ?WriteNullTerminatedString@ 0x00995AE0).
+ 
+ namespace std {
+-template <class T1, class T2> class pair {
+-public:
++template <class T1, class T2> struct pair {
+     T1 first;
+     T2 second;
+ };
+-template <class T> class less { };
++template <class T> struct less { };
++template <class T> class allocator;
+ struct _Rb_tree_node_base {
+     bool                _M_color;                           // +0x00
+     _Rb_tree_node_base* _M_parent;                          // +0x04
+@@ -62,7 +62,7 @@
+     _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
+     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+ };
+-template <class K, class V, class C> class map {
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map {
+ public:
+     typedef pair<const K, V> value_type;
+     typedef _Rb_tree_iterator<value_type> const_iterator;

@@ -1,0 +1,29 @@
+diff --git a/rebuild/include/engine/CThingBaseDef.h b/rebuild/include/engine/CThingBaseDef.h
+--- a/rebuild/include/engine/CThingBaseDef.h
++++ b/rebuild/include/engine/CThingBaseDef.h
+@@ -48,6 +48,12 @@
+     float MeshHeight;                                            // +0x5C
+     float MeshRadius;                                            // +0x60
+     float ApproxMaxMeshHeight;                                   // +0x64
++#ifdef FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
++    // Opt-in (rows of deleting destructors of derived classes): the out-of-line destructor 0x00454B4C, which overrides CDefClassBase's.
++    // Declaration only, no layout change.
++public:
++    virtual ~CThingBaseDef();                                            // 0x00454B4C
++#endif
+ #ifdef FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
+     // NF355 opt-in (2026-11-24, row 0x0045C5F6): declaration only, no layout change. ??0CThingBaseDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb)
+     // is 0x006772D0, which the CThingNoiseDef constructor 0x00455EF0 calls out of line (landed table line ??0CThingBaseDef@@QAE@XZ).
+@@ -90,6 +96,12 @@
+ #else
+ class CThingBaseDef : public CParentDefClassBase {
+     unsigned char _pad_0x39[0x37];
++#ifdef FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
++    // Opt-in (rows of deleting destructors of derived classes): the out-of-line destructor 0x00454B4C, which overrides CDefClassBase's.
++    // Declaration only, no layout change.
++public:
++    virtual ~CThingBaseDef();                                            // 0x00454B4C
++#endif
+ #ifdef FABLE_RETAIL_CTHINGBASEDEF_ALLOC
+ // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
+ // ?Alloc@CThingBaseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.

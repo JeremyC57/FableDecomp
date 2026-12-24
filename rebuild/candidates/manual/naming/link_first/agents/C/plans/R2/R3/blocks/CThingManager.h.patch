@@ -1,0 +1,17 @@
+diff --git a/rebuild/include/engine/CThingManager.h b/rebuild/include/engine/CThingManager.h
+--- a/rebuild/include/engine/CThingManager.h
++++ b/rebuild/include/engine/CThingManager.h
+@@ -368,6 +368,13 @@
+     long SerialiseVersionNumber;
+     long LevelBeingLoaded;
+     CCharString CurrentSectionName;
++#ifdef FABLE_RETAIL_CTHINGMANAGER_CLASSLIST_STUBS
++    // Opt-in (rows 0x0051DF60 / 0x0051DF70 / 0x0051DFF0): Ego_r.pdb + FableWin.pdb. Declarations only, no layout change.
++public:
++    void AddToPhysicalList(class CThingPhysical& thing);
++    void AddToGameObjectList(class CThingGameObject& thing);
++    void RemoveFromGameObjectList(class CThingGameObject& thing);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(216, sizeof(CThingManager)==0xe8);
+ #endif

@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/47/CPlayerGuiDef_TransferCPlayerGuiDefUAEXAAVCPersistContextZ_004736c4.cpp b/rebuild/src/compiled/00/47/CPlayerGuiDef_TransferCPlayerGuiDefUAEXAAVCPersistContextZ_004736c4.cpp
+--- a/rebuild/src/compiled/00/47/CPlayerGuiDef_TransferCPlayerGuiDefUAEXAAVCPersistContextZ_004736c4.cpp
++++ b/rebuild/src/compiled/00/47/CPlayerGuiDef_TransferCPlayerGuiDefUAEXAAVCPersistContextZ_004736c4.cpp
+@@ -26,6 +26,7 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CPlayerGuiDef.h"
+ #include "engine/CPersistContext.h"
++class C2DVector;
+ 
+ void CPlayerGuiDef::Transfer(CPersistContext& context)
+ {

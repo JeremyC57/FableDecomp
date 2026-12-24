@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/57/FillstdpairunsignedlongCSoundPairstd_pairunsignedlongclassCSoundPair_00578c0f.cpp b/rebuild/src/compiled/00/57/FillstdpairunsignedlongCSoundPairstd_pairunsignedlongclassCSoundPair_00578c0f.cpp
+--- a/rebuild/src/compiled/00/57/FillstdpairunsignedlongCSoundPairstd_pairunsignedlongclassCSoundPair_00578c0f.cpp
++++ b/rebuild/src/compiled/00/57/FillstdpairunsignedlongCSoundPairstd_pairunsignedlongclassCSoundPair_00578c0f.cpp
+@@ -1,3 +1,5 @@
++// void __fastcall std::fill<struct CTCInventoryExperience::ExperienceSpendInfo *, struct CTCInventoryExperience::ExperienceSpendInfo>(struct CTCInventoryExperience::ExperienceSpendInfo *, struct CTCInventoryExperience::ExperienceSpendInfo *, struct CTCInventoryExperience::ExperienceSpendInfo const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00578C0F.
+ #pragma optimize("s",on)
+ // std::_Fill<pair<unsigned long, CSoundPair>*, pair<...> > @ 0x00578c0f
+ // Fills [_First, _Last) with _Val. _Ty is a 12-byte POD.
+@@ -7,15 +9,23 @@
+     unsigned long b;
+ };
+ 
+-struct SoundEntry {
++class CTCInventoryExperience {
++public:
++struct ExperienceSpendInfo {
+     unsigned long first;
+     CSoundPair second;
++};
+ };
+ 
+ // MSVC STL _Fill: for (; _First != _Last; ++_First) *_First = _Val;
+ // ecx = _First, edx = _Last, stack = &_Val (const ref).
+-void __fastcall _Fill_SoundEntry(SoundEntry* _First, SoundEntry* _Last, const SoundEntry& _Val)
++namespace std {
++template <class _T0, class _T1> void __fastcall fill(_T0, _T0, _T1 const&);
++}
++// Scaffolding: explicit specialisation with the text of the shared container function.
++template <>
++void __fastcall std::fill<CTCInventoryExperience::ExperienceSpendInfo*, CTCInventoryExperience::ExperienceSpendInfo>(CTCInventoryExperience::ExperienceSpendInfo* _First, CTCInventoryExperience::ExperienceSpendInfo* _Last, CTCInventoryExperience::ExperienceSpendInfo const& _Val)
+ {
+     for (; _First != _Last; ++_First)
+         *_First = _Val;
+-}
+\ No newline at end of file
++}

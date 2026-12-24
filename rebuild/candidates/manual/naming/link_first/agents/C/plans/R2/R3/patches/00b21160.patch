@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Update_00b21160.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Update_00b21160.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Update_00b21160.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Update_00b21160.cpp
+@@ -25,7 +25,13 @@
+ #include "engine/CCardinalSpline.h"
+ 
+ 
+-struct CSplineRandomOffsetData {
++namespace NParticleEngine {
++class CPSCSplineBase {
++public:
++    class CSplineRandomOffsetData;
++};
++class CPSCSplineBase::CSplineRandomOffsetData {
++public:
+     CCardinalSpline*   InitialSpline;                    // +0x00
+     CCardinalSpline    ThisSpline;                       // +0x04
+     CCardinalSpline    PreviousSpline;                   // +0x18
+@@ -36,8 +42,9 @@
+     void OffsetSplinePositions();                        // 0x00B206B0
+     void Update();
+ };
++}
+ 
+-void CSplineRandomOffsetData::Update()
++void NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::Update()
+ {
+     if (OffsetOnlyAtStartup)
+         return;

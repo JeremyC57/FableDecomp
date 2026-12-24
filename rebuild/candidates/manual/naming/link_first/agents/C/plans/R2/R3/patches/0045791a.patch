@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDef_scalardeletingdestructor_0045791a.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDef_scalardeletingdestructor_0045791a.cpp
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDef_scalardeletingdestructor_0045791a.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDef_scalardeletingdestructor_0045791a.cpp
+@@ -1,13 +1,14 @@
++// public: void * __thiscall CCharString::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0045791A.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DTOR_DECL
++#define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DEF_OVERRIDES
+ #pragma optimize("s",on)
+-class CSpecialAbilitiesDrainLifeDef;
+-
+-extern void __fastcall CSpecialAbilitiesDrainLifeDef_dtor(CSpecialAbilitiesDrainLifeDef* def);
+-
+-void* __fastcall CSpecialAbilitiesDrainLifeDef_scalar_deleting_destructor(CSpecialAbilitiesDrainLifeDef* def, int edx, unsigned int flags)
+-{
+-    (void)edx;
+-    CSpecialAbilitiesDrainLifeDef_dtor(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDRAINLIFEDEF_PASS22
++#define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_TRANSFER
++#include "engine/CSpecialAbilitiesDrainLifeDef.h"
++#include "engine/CPersistContext.h"
++namespace {
++void* MakeOne(const CSpecialAbilitiesDrainLifeDef& other) { return new CSpecialAbilitiesDrainLifeDef(other); }
++}

@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/45/CHeroAbilityDef_operator_0045cb1c.cpp b/rebuild/src/compiled/00/45/CHeroAbilityDef_operator_0045cb1c.cpp
+--- a/rebuild/src/compiled/00/45/CHeroAbilityDef_operator_0045cb1c.cpp
++++ b/rebuild/src/compiled/00/45/CHeroAbilityDef_operator_0045cb1c.cpp
+@@ -1,5 +1,7 @@
+ // CHeroAbilityDef::operator=(const CHeroAbilityDef&) -- memberwise copy: CParentDefClassBase part, the ability/stat/icon indices and offset, the text ids, the three per-level vectors, the priority/morality/aggressive fields and the dummy object; returns *this
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
++#include "stlport/fable_containers.h"
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045CB1C, length 177 bytes.
+ // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (every copy goes through eax/al).
+ // Callees: CParentDefClassBase::operator= @ 0x00431ED0, vector<long>::operator= @ 0x00454886 (three times).
+@@ -16,12 +18,6 @@
+ #include "engine/CParentDefClassBase.h"
+ #pragma pack(pop)
+ 
+-struct CLongVector {                    // retail std::vector<long> (12 bytes)
+-    long* m_first;
+-    long* m_last;
+-    long* m_end;
+-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
+-};
+ 
+ class C2DVector { public: float X; float Y; };
+ 
+@@ -34,11 +30,11 @@
+     C2DVector   IconEffectOffset;            // +0x50
+     long        Name;                        // +0x58
+     long        Description;                 // +0x5c
+-    CLongVector LevDescription;              // +0x60
++    std::vector<long> LevDescription;              // +0x60
+     long        MaxedOutDescription;         // +0x6c
+-    CLongVector StaminaCost;                 // +0x70
++    std::vector<long> StaminaCost;                 // +0x70
+     long        StatExperienceGainedOnUse;   // +0x7c
+-    CLongVector ExperienceCostsToUpgrade;    // +0x80
++    std::vector<long> ExperienceCostsToUpgrade;    // +0x80
+     long        ABXYPriority;                // +0x8c
+     float       MoralityCostFactor;          // +0x90
+     bool        Aggressive;                  // +0x94

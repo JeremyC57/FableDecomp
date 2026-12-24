@@ -1,0 +1,24 @@
+diff --git a/rebuild/include/engine/NCameraModes_CZTargetNew.h b/rebuild/include/engine/NCameraModes_CZTargetNew.h
+--- a/rebuild/include/engine/NCameraModes_CZTargetNew.h
++++ b/rebuild/include/engine/NCameraModes_CZTargetNew.h
+@@ -13,6 +13,20 @@
+     C3DVector XAxis, YAxis;
+     long FramesForTransition;
+     C3DVector GetCameraPosition();
++#ifdef FABLE_RETAIL_CZTARGETNEW_PURE_OVERRIDE_DECLS
++    // Opt-in: declarations only, no layout change; each overrides a pure virtual of the base chain
++    public: virtual void Update();
++    public: virtual NCameraModes::EMode GetModeType() const;
++    public: virtual void OnInit();
++    public: virtual void OnDie();
++public:
++#endif
++#ifdef FABLE_RETAIL_NCAMERAMODES_CZTARGETNEW_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x00873490) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CZTargetNew(const NCameraModes::CBase & p0) : CBase(p0) { }
++#endif
+ };
+ }
+ #endif

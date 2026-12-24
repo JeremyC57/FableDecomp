@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/8e/NCreatureMode_GetStrafingAnimationName_008e8ff0.cpp b/rebuild/src/compiled/00/8e/NCreatureMode_GetStrafingAnimationName_008e8ff0.cpp
+--- a/rebuild/src/compiled/00/8e/NCreatureMode_GetStrafingAnimationName_008e8ff0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureMode_GetStrafingAnimationName_008e8ff0.cpp
+@@ -1,3 +1,5 @@
++// class CCharString __fastcall NCreatureMode::GetStrafingAnimationName(class CThing const &, enum EMovementType)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008E8FF0.
+ // NCreatureMode::GetStrafingAnimationName(const CThing&, EMovementType) -- strafe animation name for the thing's current movement and facing ("STRAFE_IDLE" in player mode 0x19)
+ // Leaf: ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVCThing@@W4EMovementType@@@Z
+ // Retail 0x008E8FF0, 0x87 bytes, __fastcall (hidden CCharString result in ecx, thing in edx, movement type on the stack,
+@@ -125,7 +127,7 @@
+ // flattened direction lies within 45 degrees of the flattened facing, left / right otherwise. Retail's own logic, out of
+ // line (auto_inline off) as in retail.
+ #pragma auto_inline(off)
+-CCharString FABLE_FASTCALL GetStrafingAnimationName(const C3DVector& movement, const C3DVector& facing,
++inline __declspec(noinline) CCharString FABLE_FASTCALL GetStrafingAnimationName(const C3DVector& movement, const C3DVector& facing,
+                                                 EMovementType movementType)
+ {
+     float speed = movement.GetMagnitude();

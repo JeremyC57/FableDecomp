@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/aa/STL_uninitializedcopy_00aacb10.cpp b/rebuild/src/compiled/00/aa/STL_uninitializedcopy_00aacb10.cpp
+--- a/rebuild/src/compiled/00/aa/STL_uninitializedcopy_00aacb10.cpp
++++ b/rebuild/src/compiled/00/aa/STL_uninitializedcopy_00aacb10.cpp
+@@ -16,7 +16,6 @@
+     void* m_pSound;                                // +0x04
+     void* m_pOwner;                                // +0x08
+     void* m_pInfo;                                 // +0x0c
+-    virtual ~CActiveSoundInfo();
+ };
+ 
+ namespace std {

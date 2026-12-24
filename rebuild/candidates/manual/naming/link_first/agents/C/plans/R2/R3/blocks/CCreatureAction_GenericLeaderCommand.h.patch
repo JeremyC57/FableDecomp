@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_GenericLeaderCommand.h b/rebuild/include/engine/CCreatureAction_GenericLeaderCommand.h
+--- a/rebuild/include/engine/CCreatureAction_GenericLeaderCommand.h
++++ b/rebuild/include/engine/CCreatureAction_GenericLeaderCommand.h
+@@ -47,6 +47,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_GenericLeaderCommand : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICLEADERCOMMAND_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008BFB60): ??0CCreatureAction_GenericLeaderCommand@@QAE@XZ.
++    CCreatureAction_GenericLeaderCommand();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C01B0 ?Clone@CCreatureAction_GenericLeaderCommand@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BF800 ?Initialise@CCreatureAction_GenericLeaderCommand@@UAEXXZ
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008BFF10 ?IsToFaceTargetAtStart@CCreatureAction_GenericLeaderCommand@@UBE_NXZ

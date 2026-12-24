@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_UnblockableMidAttack.h b/rebuild/include/engine/CCreatureAction_UnblockableMidAttack.h
+--- a/rebuild/include/engine/CCreatureAction_UnblockableMidAttack.h
++++ b/rebuild/include/engine/CCreatureAction_UnblockableMidAttack.h
+@@ -42,6 +42,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_UnblockableMidAttack : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_UNBLOCKABLEMIDATTACK_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008BFBC0): ??0CCreatureAction_UnblockableMidAttack@@QAE@XZ.
++    CCreatureAction_UnblockableMidAttack();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C01E0 ?Clone@CCreatureAction_UnblockableMidAttack@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BF1C0 ?Initialise@CCreatureAction_UnblockableMidAttack@@UAEXXZ
+     virtual bool IsKnockdownStrike() const;                               // slot 19 0x008BFF30 ?IsKnockdownStrike@CCreatureAction_UnblockableMidAttack@@UBE_NXZ

@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/6d/global_IsFacingCorrectDirectionForMovementToPos_006d5af0.cpp b/rebuild/src/compiled/00/6d/global_IsFacingCorrectDirectionForMovementToPos_006d5af0.cpp
+--- a/rebuild/src/compiled/00/6d/global_IsFacingCorrectDirectionForMovementToPos_006d5af0.cpp
++++ b/rebuild/src/compiled/00/6d/global_IsFacingCorrectDirectionForMovementToPos_006d5af0.cpp
+@@ -39,13 +39,13 @@
+     }
+ };
+ 
+-struct CTurnState {                                 // the state object handed out by the interface-90 component
++class CAnimateThing { public:                                 // the state object handed out by the interface-90 component
+     unsigned char _pad_0x00[0x50];
+     unsigned char m_kind;                           // +0x50
+ };
+ 
+-struct CTCTurnSource {                              // interface 90
+-    CTurnState* GetState();                         // 0x0070B470
++struct CTCAnimationComplex {                              // interface 90
++    const CAnimateThing& PeekAnimation() const;                         // 0x0070B470
+ };
+ 
+ class CBrainOutput;
+@@ -58,9 +58,9 @@
+ bool __fastcall IsFacingCorrectDirectionForMovementToPos(const CThingAICreature& creature, const CBrainOutput& output,
+                                                          const CTCLook& look, const C3DVector& pos)
+ {
+-    CTCTurnSource* source;
++    CTCAnimationComplex* source;
+     creature.GetInterface(TC_INTERFACE_90, &source);
+-    return source->GetState()->m_kind != 7 ? true : false;
++    return source->PeekAnimation().m_kind != 7 ? true : false;
+ }
+ }
+ 

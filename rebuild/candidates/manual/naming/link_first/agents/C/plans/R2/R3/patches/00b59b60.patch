@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
+--- a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
+@@ -8,14 +8,9 @@
+ // Shape: the argument member is the only initialiser (stored right after the array zeros); the constants are body assignments
+ // (VC groups the two `true` bytes through cl), the table an element loop that VC unrolls into eight zero then eight 1.0f stores.
+ // Leaf: ??0CEngineLocalDetailGenerator
+-struct CEngineBaseGenerator {                       // 0xc bytes, ctor 0x00B59710 (vtable 0x012A2544)
+-    virtual void v00();
+-    long m_04;
+-    bool m_08;
+-    bool m_09;
+-    CEngineBaseGenerator();                         // 0x00B59710
+-};
+ 
++#define FABLE_RETAIL_CENGINECOMPONENT
++#include "engine/CEngineComponent.h"
+ struct CRuntimeFadeDistanceModiferTableEntry {
+     float DistanceClampMin;
+     float DistanceFactor;
+@@ -27,7 +22,7 @@
+ };
+ class CLocalDetailObjectCollectionType;
+ 
+-class CEngineLocalDetailGenerator : public CEngineBaseGenerator { public:   // vtable 0x012A2588
++class CEngineLocalDetailGenerator : public CEngineComponent { public:   // vtable 0x012A2588
+     CRetailArray<CLocalDetailObjectCollectionType*> ObjectCollectionTypes;   // +0x0c
+     unsigned char _pad18[0xc];                       // +0x18 (retail layout differs from the PDB here)
+     bool          ZSpriteGenerationEnabled;          // +0x24

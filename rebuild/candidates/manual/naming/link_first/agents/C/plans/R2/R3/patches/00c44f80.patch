@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
+@@ -47,9 +47,9 @@
+     ~CContainerB_00c44f80() { }
+ };
+ 
+-struct CLast_00c44f80 {                    // +0x80
++struct CPKArray {                    // +0x80
+     unsigned char _body[0x10];
+-    ~CLast_00c44f80();                     // 0x00C61BD0
++    ~CPKArray();                     // 0x00C61BD0
+ };
+ 
+ class CAmbientEmitter { public:
+@@ -58,7 +58,7 @@
+     PKCFrallocStatic<PKCTRRedblackNode> m_first;   // +8 (destructor 0x00C22A00, throw(): no state change precedes the call)
+     CContainerA_00c44f80 m_streams;        // +0x20
+     CContainerB_00c44f80 m_filters;        // +0x50
+-    CLast_00c44f80 m_last;                 // +0x80
++    CPKArray m_last;                 // +0x80
+     void ReleaseSounds();                  // 0x00C44B80 (landed ?ReleaseSounds@CAmbientEmitter@@QAEXXZ)
+     void ClearEvents();                    // 0x00C44D30 (landed ?ClearEvents@CAmbientEmitter@@QAEXXZ)
+     ~CAmbientEmitter();

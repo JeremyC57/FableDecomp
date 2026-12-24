@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_0045087c.cpp b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_0045087c.cpp
+--- a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_0045087c.cpp
++++ b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_0045087c.cpp
+@@ -1,20 +1,6 @@
++// private: void __thiscall std::_Rb_tree<enum EOpinionAttitudeType, struct std::pair<enum EOpinionAttitudeType const, bool>, struct std::_Select1st<struct std::pair<enum EOpinionAttitudeType const, bool>>, struct std::less<enum EOpinionAttitudeType>, class std::allocator<struct std::pair<enum EOpinionAttitudeType const, bool>>>::_M_erase(struct std::_Rb_tree_node<struct std::pair<enum EOpinionAttitudeType const, bool>> *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0045087C.
++#include "stlport/fable_map.h"
++#include "engine/EOpinionAttitudeType.h"
+ #pragma optimize("s",on)
+-class TreeNode;
+-struct NodePtr { TreeNode* p; };
+-class TreeNode { public:
+-    char pad0[8];
+-    NodePtr sib;   /* +0x8 */
+-    NodePtr child; /* +0xc */
+-};
+-struct LTextTree { char dummy; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-/* __fastcall: this in ecx, node pushed on stack (ret 0x4). NodePtr-by-value keeps edx free. */
+-void __fastcall LTextTree_BuildTreeArray(LTextTree* self, NodePtr node)
+-{
+-    while (node.p) {
+-        LTextTree_BuildTreeArray(self, node.p->child);
+-        NodePtr next = node.p->sib;
+-        free(node.p);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >::_M_erase(std::_Rb_tree_node<std::pair<EOpinionAttitudeType const, bool> > *);

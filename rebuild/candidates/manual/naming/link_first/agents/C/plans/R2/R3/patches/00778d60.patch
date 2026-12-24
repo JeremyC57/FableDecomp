@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/77/CTCDCameraPoint_Construct_00778d60.cpp b/rebuild/src/compiled/00/77/CTCDCameraPoint_Construct_00778d60.cpp
+--- a/rebuild/src/compiled/00/77/CTCDCameraPoint_Construct_00778d60.cpp
++++ b/rebuild/src/compiled/00/77/CTCDCameraPoint_Construct_00778d60.cpp
+@@ -29,7 +29,6 @@
+     C3DVector Position;                         // +0x04
+     CRightHandedSet Rhs;                        // +0x10
+     CTCParamsPhysicsBase(const C3DVector& position) : Position(position) {}
+-    virtual void v00();
+ };
+ class CTCPhysicsBase { public:
+     virtual void v00(); virtual void v01(); virtual void v02();

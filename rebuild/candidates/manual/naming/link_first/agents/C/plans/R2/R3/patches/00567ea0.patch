@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/56/global_StdVectorConstruct_00567ea0.cpp b/rebuild/src/compiled/00/56/global_StdVectorConstruct_00567ea0.cpp
+--- a/rebuild/src/compiled/00/56/global_StdVectorConstruct_00567ea0.cpp
++++ b/rebuild/src/compiled/00/56/global_StdVectorConstruct_00567ea0.cpp
+@@ -1,7 +1,12 @@
+-struct StdVector { void* first; void* last; void* end; };
+-void __fastcall StdVector_Construct(StdVector* self)
++// public: void __thiscall std::vector<struct std::pair<float, class CWideString>, class std::allocator<struct std::pair<float, class CWideString>>>::`default ctor closure'(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00567EA0.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++namespace {
++typedef std::vector<std::pair<float, CWideString> > CRowVector;
++void* MakeSome(unsigned int count)
+ {
+-    self->first = 0;
+-    self->last  = 0;
+-    self->end   = 0;
+-}
+\ No newline at end of file
++    return new CRowVector[count];
++}
++}

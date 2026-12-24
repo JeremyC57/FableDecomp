@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/CActionUseDef.h b/rebuild/include/engine/CActionUseDef.h
+--- a/rebuild/include/engine/CActionUseDef.h
++++ b/rebuild/include/engine/CActionUseDef.h
+@@ -31,6 +31,9 @@
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x006773F0 ?Transfer@CActionUseDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x00453899 ?Copy@CActionUseDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x0044C269 ?GetSizeofClass@CActionUseDef@@UAEKXZ
++#ifdef FABLE_RETAIL_CACTIONUSEDEF_ASSIGN_DECL
++    CActionUseDef& operator=(const CActionUseDef&);                       // 0x0045389E, out of line in retail
++#endif
+ public:
+     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
+     long          AnimationGroup_TablePos;                   // +0x28 CDefString::TablePos

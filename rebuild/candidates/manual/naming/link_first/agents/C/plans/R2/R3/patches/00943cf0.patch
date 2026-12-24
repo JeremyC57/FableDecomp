@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_MoveCrates_00943cf0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_MoveCrates_00943cf0.cpp
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_MoveCrates_00943cf0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_MoveCrates_00943cf0.cpp
+@@ -1,3 +1,5 @@
++// private: bool __thiscall CAIStateGroup_WorkInWarehouse::MoveCrates(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00943CF0.
+ // 00943cf0 CAIStateGroup_WorkInWarehouse::MoveCrates
+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+ #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+@@ -83,6 +85,9 @@
+ #include "engine/CAIStateGroup_WorkInWarehouse.h"
+ 
+ #include "engine/CAIFilter_ShouldStillBeWorkingInWarehouse.h"
++class CVillageTaskCarryCrate;
++class CThingAICreature;
++class CTCVillage;
+ 
+ #ifdef _MSC_VER
+ // Native size-built default constructors select the two 28-byte deleting destructors.

@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/74/CTCNoise_scalardeletingdestructor_00749a50.cpp b/rebuild/src/compiled/00/74/CTCNoise_scalardeletingdestructor_00749a50.cpp
+--- a/rebuild/src/compiled/00/74/CTCNoise_scalardeletingdestructor_00749a50.cpp
++++ b/rebuild/src/compiled/00/74/CTCNoise_scalardeletingdestructor_00749a50.cpp
+@@ -1,14 +1,15 @@
++// public: virtual void * __thiscall CTCNoise::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00749A50.
++#pragma optimize("", on)
++#define CTCNoise CTCNoiseLayout
++#include "engine/CTCNoise.h"
++#undef CTCNoise
+ class CTCNoise { public:
+-    void* vftable;
++    CTCNoise() { }
++    virtual ~CTCNoise();
+ };
+ 
+-void __fastcall CTCNoise_dtor(CTCNoise* noise);
+-void operator delete(void*);
+-
+-void* __fastcall CTCNoise_scalar_deleting_destructor(CTCNoise* noise, int edx_unused, unsigned int flags)
+-{
+-    CTCNoise_dtor(noise);
+-    if (flags & 1)
+-        operator delete(noise);
+-    return noise;
+-}
+\ No newline at end of file
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new CTCNoise; }
++}

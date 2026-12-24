@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMesh_Update_00b9d8e0.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMesh_Update_00b9d8e0.cpp
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMesh_Update_00b9d8e0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMesh_Update_00b9d8e0.cpp
+@@ -88,7 +88,7 @@
+     bool              BulletTimeAffectsCloth;      // +0x4a
+ };
+ 
+-class CEngineInternalPrimitiveStaticMesh {         // PDB: CEngineInternalPrimitiveBase (0x48) + MeshBase (to 0x70) + StaticMesh (0xac)
++class CEngineInternalPrimitiveBase {
+ public:
+     virtual void v000();
+     unsigned char     _pad04[8];
+@@ -100,7 +100,13 @@
+     unsigned char     NonPersistent : 1;
+     unsigned char     OverrideFadeDistance : 1;
+     unsigned char     PostRenderEnable : 1;
+-    unsigned char     _pad35[0x1b];
++    unsigned char     _pad35[0x13];
++protected:
++    void SetFadeDistanceWithGamePrimitiveDefaults(float fadeStart);   // 0x00B8FD40
++};
++class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveBase {         // PDB: CEngineInternalPrimitiveBase (0x48) + MeshBase (to 0x70) + StaticMesh (0xac)
++public:
++    unsigned char     _pad48[8];
+     C3DMeshInfo*      MeshInfo;                    // +0x50
+     C3DMeshInfo*      ShadowMeshInfo;              // +0x54
+     float             Scale;                       // +0x58
+@@ -110,7 +116,6 @@
+     CIVCountedPointer MeshEffect;                  // +0x68
+     unsigned long     ThemeChannelDesc;            // +0x6c
+     CMatrix3x4        ObjectTransform;             // +0x70
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float fadeStart);   // 0x00B8FD40
+     virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);
+ };
+ 

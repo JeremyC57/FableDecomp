@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/b8/CEngineEnvironment_CEngineEnvironment_00b8cee0.cpp b/rebuild/src/compiled/00/b8/CEngineEnvironment_CEngineEnvironment_00b8cee0.cpp
+--- a/rebuild/src/compiled/00/b8/CEngineEnvironment_CEngineEnvironment_00b8cee0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineEnvironment_CEngineEnvironment_00b8cee0.cpp
+@@ -13,14 +13,14 @@
+ //          pointer register (`lea ebx,[eax-300h]`); the two zero temporaries are hoisted to the frame and re-read.
+ #include "engine/C3DVector.h"
+ 
+-struct CEnvironmentBase {                       // 12-byte base: vptr + two words
++struct CEngineComponent {                       // 12-byte base: vptr + two words
+     virtual void v00();
+     long m_base04;                              // +0x04
+     long m_base08;                              // +0x08
+-    CEnvironmentBase();                         // 0x00B59710
++    CEngineComponent();                         // 0x00B59710
+ };
+ 
+-class CEngineEnvironment : public CEnvironmentBase { public:
++class CEngineEnvironment : public CEngineComponent { public:
+     float     CurrentInterpolation;             // +0x0C
+     float     BulletTimeInterpolation;          // +0x10
+     float     PausedInterpolation;              // +0x14

@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/9f/CInputManager_IsEventInQueue_009f4d40.cpp b/rebuild/src/compiled/00/9f/CInputManager_IsEventInQueue_009f4d40.cpp
+--- a/rebuild/src/compiled/00/9f/CInputManager_IsEventInQueue_009f4d40.cpp
++++ b/rebuild/src/compiled/00/9f/CInputManager_IsEventInQueue_009f4d40.cpp
+@@ -1,4 +1,4 @@
+-// CInputManager::IsEventInQueue(const CInputEvent& event) -- true when a stored event has the same type and device number as `event` and, for keyboard events, the same character (char kinds 0x0f/0x10) or key
++// CInputManager::IsEventInQueue(const CInputEvent& event) const -- true when a stored event has the same type and device number as `event` and, for keyboard events, the same character (char kinds 0x0f/0x10) or key
+ // Leaf: IsEventInQueue
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009F4D40, 213 bytes, `ret 4`.
+ // Callees: CInputEvent::GetType @ 0x00A03B40, GetDeviceType @ 0x00A03B50, GetDeviceNumber @ 0x00A03B60, GetKey @
+@@ -32,8 +32,8 @@
+ };
+ template <class T> struct CRetailVector {          // STLport vector: first / last / end
+     T* m_first; T* m_last; T* m_end;
+-    T* begin() { return m_first; }
+-    T& operator[](long n) { return *(begin() + n); }
++    T* begin() const { return m_first; }
++    const T& operator[](long n) const { return *(begin() + n); }
+ };
+ class CInputManager {
+ public:
+@@ -41,10 +41,12 @@
+     CRetailVector<CInputEvent> ProcessedEvents;    // +0x04
+     CRetailVector<CInputEvent> EventStore;         // +0x10
+     long                       NoStoredEvents;     // +0x1c
+-    bool IsEventInQueue(const CInputEvent& event);
++protected:
++    bool IsEventInQueue(const CInputEvent& event) const;
++public:
+ };
+ 
+-bool CInputManager::IsEventInQueue(const CInputEvent& event)
++bool CInputManager::IsEventInQueue(const CInputEvent& event) const
+ {
+     for (long i = 0; i < NoStoredEvents; ++i) {
+         if (EventStore[i].GetType() == event.GetType() && EventStore[i].GetDeviceNumber() == event.GetDeviceNumber()) {

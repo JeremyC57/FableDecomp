@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderPrimitive_00babf70.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderPrimitive_00babf70.cpp
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderPrimitive_00babf70.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderPrimitive_00babf70.cpp
+@@ -77,10 +77,10 @@
+ public:
+     static void* __fastcall operator new(size_t size);   // 0x00BEB540 (sub-primitive pool)
+ };
+-class CEngineSubPrimitiveOcclusionTest : public CEngineSubPrimitiveBase {
++class CEngineSubPrimitiveBoundingBox : public CEngineSubPrimitiveBase {
+ public:
+     unsigned char _body[0x18];
+-    CEngineSubPrimitiveOcclusionTest(CEngineInternalPrimitiveBase& parent);   // 0x00B98B10
++    CEngineSubPrimitiveBoundingBox(class CEngineInternalPrimitiveOcclusionBase* parent);   // 0x00B98B10
+ };
+ class CEngineSubPrimitiveRenderer {
+ public:
+@@ -143,7 +143,7 @@
+                         goto queue;
+                 }
+             }
+-            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)7, new CEngineSubPrimitiveOcclusionTest(primitive), distance,
++            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)7, new CEngineSubPrimitiveBoundingBox((CEngineInternalPrimitiveOcclusionBase*)&primitive), distance,
+                                                            (CEnginePrimitiveManager*)this);
+             return RENDERED_OCCLUSION;
+         }

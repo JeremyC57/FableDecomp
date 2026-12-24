@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_SecondFleeCutscene_00e9aeb0.cpp b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_SecondFleeCutscene_00e9aeb0.cpp
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_SecondFleeCutscene_00e9aeb0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_SecondFleeCutscene_00e9aeb0.cpp
+@@ -16,6 +16,7 @@
+ // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+ //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+ //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
++#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31   // ~CCountedPointer<MovieBase> declared only: 0x006E7AB0, called out of line
+ #include "fable_compiler.h"
+ class CCharString { public:
+     void* PStringData;
+@@ -62,15 +63,10 @@
+ #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ 
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    CMovieImpPointer() : Data(0), Info(0) {}
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ 
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x01260EF4
+-    CMovieImpPointer PImp;                              // +0x08
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;                              // +0x08
+     CScriptGameResourceObjectMovieBase() {}
+     // implicit destructor
+ };

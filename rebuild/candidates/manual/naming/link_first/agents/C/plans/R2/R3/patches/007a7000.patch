@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/7a/CTCBattleCharge_UpdateDirectionOverride_007a7000.cpp b/rebuild/src/compiled/00/7a/CTCBattleCharge_UpdateDirectionOverride_007a7000.cpp
+--- a/rebuild/src/compiled/00/7a/CTCBattleCharge_UpdateDirectionOverride_007a7000.cpp
++++ b/rebuild/src/compiled/00/7a/CTCBattleCharge_UpdateDirectionOverride_007a7000.cpp
+@@ -1,3 +1,5 @@
++// private: void __thiscall CTCBattleCharge::UpdateDirectionOverride(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007A7000.
+ // CTCBattleCharge::UpdateDirectionOverride() -- while the player pushes the analogue stick (input event 0x11) past 0.05, take the stick as the charge's override direction (Y flipped), normalised and rotated by the hero's relative movement angle
+ // Leaf: ?UpdateDirectionOverride@CTCBattleCharge@@AAEXXZ
+ // Naming wave 18: g_InvSqrtMantissaTable is GFastOneOverSqrtTable (?GFastOneOverSqrtTable@@3PAKA); ChatGPT pass 10 audit, raw Ego_r public.
+@@ -53,8 +55,9 @@
+ public:
+     C2DVector GetJoystickPosition() const;   // 0x00A043A0
+ };
++enum EInputEventType { };                                   // Ego_r.pdb enum (values unused here)
+ class CInputManager { public:
+-    bool IsJoystickEventInQueue(long type, long a, CInputEvent* event, long player);   // 0x009F4C60
++    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;   // 0x009F4C60
+ };
+ class CSystemManager { public:
+     unsigned char  _pad00[0x58];
+@@ -89,7 +92,7 @@
+     CInputEvent event;
+     CThingPlayerCreature* thing = ParentThing;
+     CInputManager* input = GFGetSystemManager()->InputManager;
+-    if (input->IsJoystickEventInQueue(0x11, 0, &event, thing->GetPlayer().GetJoystickDeviceNumber())) {
++    if (input->IsJoystickEventInQueue((EInputEventType)0x11, 0, event, thing->GetPlayer().GetJoystickDeviceNumber())) {
+         C2DVector stick = event.GetJoystickPosition();
+         if (stick.GetLength() > 0.05f) {
+             DirectionOverrideVector.X = stick.X;

@@ -1,0 +1,46 @@
+diff --git a/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp b/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp
+--- a/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp
++++ b/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp
+@@ -11,31 +11,26 @@
+ //   pointer (`lea esi,[eax+0Ch]`).
+ inline void* operator new(unsigned int, void* where) { return where; }
+ 
++#include "engine/C3DVector.h"
++class C3DHelperPoint { public:
++    C3DVector Position;
++    long      BoneIndex;
++};
+ namespace std {
+-
+-struct SRecordInfo {                                   // C3DHelperPoint as words (16 bytes)
+-    unsigned long m_a, m_b, m_c, m_d;
+-    SRecordInfo(const SRecordInfo& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c), m_d(o.m_d) { }
+-};
+-
+ template <class T1, class T2> struct pair {
+     T1 first;
+     T2 second;
+     pair(const pair& p) : first(p.first), second(p.second) { }
+ };
+-
+-typedef pair<unsigned long, SRecordInfo> TEntry;       // 20 bytes
+-
+ struct __false_type { __false_type() { } };
+-
+ template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-TEntry* __fastcall __uninitialized_fill_n(TEntry* first, unsigned int n, const TEntry& x, const __false_type&)
++template <class ForwardIter, class Size, class T>
++ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+ {
+-    TEntry* cur = first;
++    ForwardIter cur = first;
+     for (; n > 0; --n, ++cur)
+         _Construct(&*cur, x);
+     return cur;
+ }
+-
+-}
+\ No newline at end of file
++}
++template std::pair<unsigned long, C3DHelperPoint>* __fastcall std::__uninitialized_fill_n(std::pair<unsigned long, C3DHelperPoint>*, unsigned int, const std::pair<unsigned long, C3DHelperPoint>&, const std::__false_type&);

@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BlockBase.h b/rebuild/include/engine/CCreatureAction_BlockBase.h
+--- a/rebuild/include/engine/CCreatureAction_BlockBase.h
++++ b/rebuild/include/engine/CCreatureAction_BlockBase.h
+@@ -21,6 +21,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_BlockBase : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CTOR
++    // Opt-in, declaration only: Ego_r.pdb 0x00852460, retail 0x00855AF0.
++    CCreatureAction_BlockBase(CThingCreatureBase& creature, CThingCreatureBase& target, long priority, long blow_strength);
++#endif
+     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x00855D10 ?GetAnimationTransitionInTime@CCreatureAction_BlockBase@@UBEJXZ
+     virtual void Initialise();                                            // slot 12 0x00855430 ?Initialise@CCreatureAction_BlockBase@@UAEXXZ
+     virtual bool IsOverrideableByActionOfSamePriority() const;            // slot 24 0x00855CF0 ?IsOverrideableByActionOfSamePriority@CCreatureAction_BlockBase@@UBE_NXZ

@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_UndeadIdleUnderground.h b/rebuild/include/engine/CCreatureAction_UndeadIdleUnderground.h
+--- a/rebuild/include/engine/CCreatureAction_UndeadIdleUnderground.h
++++ b/rebuild/include/engine/CCreatureAction_UndeadIdleUnderground.h
+@@ -24,5 +24,10 @@
+ public:
+     virtual long GetAnimationTransitionInTime() const;
+ #endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_FINISHACTION_DECL
++    // Opt-in: declaration only, no layout change (an override of the base's virtual).
++protected:
++    virtual void FinishAction();
++#endif
+ };
+ #endif // FABLE_ENGINE_CCREATUREACTION_UNDEADIDLEUNDERGROUND_H

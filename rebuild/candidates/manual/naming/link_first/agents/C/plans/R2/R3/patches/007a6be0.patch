@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/7a/NTCMessagesCMessageOnMeshReplaced_scalardeletingdestructor_007a6be0.cpp b/rebuild/src/compiled/00/7a/NTCMessagesCMessageOnMeshReplaced_scalardeletingdestructor_007a6be0.cpp
+--- a/rebuild/src/compiled/00/7a/NTCMessagesCMessageOnMeshReplaced_scalardeletingdestructor_007a6be0.cpp
++++ b/rebuild/src/compiled/00/7a/NTCMessagesCMessageOnMeshReplaced_scalardeletingdestructor_007a6be0.cpp
+@@ -1,10 +1,9 @@
++// public: virtual void * __thiscall NTCMessages::CMessageOnMeshReplaced::`scalar deleting dtor'(unsigned int)
+ // Leaf: ?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007A6BE0.
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CMessageOnMeshReplaced : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CMessageOnMeshReplaced::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_NTCMESSAGES_CMESSAGEONMESHREPLACED_DRIVER_CTOR
++#include "engine/NTCMessages_CMessageOnMeshReplaced.h"
++namespace {
++void* MakeOne() { return new NTCMessages::CMessageOnMeshReplaced(); }
++}

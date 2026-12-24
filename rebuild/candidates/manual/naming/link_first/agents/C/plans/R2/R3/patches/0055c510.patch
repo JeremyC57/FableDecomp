@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c510.cpp b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c510.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c510.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_CMouseCursor_0055c510.cpp
+@@ -9,10 +9,13 @@
+     virtual void a00();
+     unsigned char _pad04[0x10];
+ };
+-struct ISpriteSecondaryB_0055c510 {                // the secondary base at +0x18
++namespace NUISystem {
++class CActionParam {
++public:                // the secondary base at +0x18
+     virtual void b00();
+ };
+-struct CSprite : ISpritePrimary_0055c510, ISpriteListener_0055c510, ISpriteSecondaryB_0055c510 {
++}
++struct CSprite : ISpritePrimary_0055c510, ISpriteListener_0055c510, NUISystem::CActionParam {
+     unsigned char _pad1c[0x18];                    // +0x1c .. +0x34
+     ~CSprite();                                    // 0x0041AB40
+ };

@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/80/CTCNymph_OnInitialActivate_0080fd90.cpp b/rebuild/src/compiled/00/80/CTCNymph_OnInitialActivate_0080fd90.cpp
+--- a/rebuild/src/compiled/00/80/CTCNymph_OnInitialActivate_0080fd90.cpp
++++ b/rebuild/src/compiled/00/80/CTCNymph_OnInitialActivate_0080fd90.cpp
+@@ -30,14 +30,9 @@
+     template <class T1> bool GetSubDef(CDefPointer<T1 const>*) const;   // 0x0080FE60
+ };
+ #include "engine/C3DVector.h"
+-struct CVector3D {                              // STLport vector<C3DVector> (12 bytes)
+-    C3DVector* _M_start;
+-    C3DVector* _M_finish;
+-    C3DVector* _M_end_of_storage;
+-    void resize(unsigned int newSize, const C3DVector& value = C3DVector());   // 0x0075C040
+-};
++#include "stlport/fable_containers.h"
+ class CCardinalSpline { public:                        // retail 0x14 bytes
+-    CVector3D ControlPoints;                    // +0x00
++    std::vector<C3DVector> ControlPoints;                    // +0x00
+     float     Tension;                          // +0x0c
+     bool      EndPointsConnected;               // +0x10
+ };

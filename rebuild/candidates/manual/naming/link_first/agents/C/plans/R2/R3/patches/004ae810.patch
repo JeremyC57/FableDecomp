@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/4a/boost_checkeddeleteCScriptConversationManager_004ae810.cpp b/rebuild/src/compiled/00/4a/boost_checkeddeleteCScriptConversationManager_004ae810.cpp
+--- a/rebuild/src/compiled/00/4a/boost_checkeddeleteCScriptConversationManager_004ae810.cpp
++++ b/rebuild/src/compiled/00/4a/boost_checkeddeleteCScriptConversationManager_004ae810.cpp
+@@ -12,36 +12,8 @@
+ // long NextConversationIndex +0x0C, bool AlwaysShowText +0x10} = 0x14 bytes, matching the retail allocation.
+ // Shape: `delete x` = null test + the inline member destructor (STLport clear: when the count is non-zero erase the root,
+ // relink the header re-read per store, zero the count; free the header) + operator delete.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-struct CRetailTree_erase004ae490 {                 // STLport map<long, CScriptConversation>
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node*         head;                            // +0x00
+-    unsigned long size;                            // +0x04
+-    unsigned long _comp;                           // +0x08 (empty less<long> + padding)
+-    void Erase(node* root);                        // 0x004AE490
+-    ~CRetailTree_erase004ae490()
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-};
+-
+-class CScriptConversationManager {
+-public:
+-    CRetailTree_erase004ae490 Conversations;       // +0x00
+-    long                      NextConversationIndex;   // +0x0C
+-    bool                      AlwaysShowText;      // +0x10
+-};
+-
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CScriptConversationManager.h"
+ namespace boost {
+ template <class T> void __fastcall checked_delete(T* x)
+ {
+@@ -49,4 +21,4 @@
+     delete x;
+ }
+ template void __fastcall checked_delete<CScriptConversationManager>(CScriptConversationManager* x);
+-}
+\ No newline at end of file
++}

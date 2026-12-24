@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtIndex_00b21090.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtIndex_00b21090.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtIndex_00b21090.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtIndex_00b21090.cpp
+@@ -23,7 +23,13 @@
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CCARDINALSPLINE_CONTROLPOINT
+ #include "engine/CCardinalSpline.h"
+-struct CSplineRandomOffsetData {
++namespace NParticleEngine {
++class CPSCSplineBase {
++public:
++    class CSplineRandomOffsetData;
++};
++class CPSCSplineBase::CSplineRandomOffsetData {
++public:
+     CCardinalSpline* InitialSpline;
+     CCardinalSpline ThisSpline;
+     CCardinalSpline PreviousSpline;
+@@ -33,7 +39,8 @@
+     CArray<C3DVector> SplinePosOffsetSpeed;
+     void GetPointAtIndex(C3DVector& out, long index, float time);
+ };
+-void CSplineRandomOffsetData::GetPointAtIndex(C3DVector& out, long index, float time)
++}
++void NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtIndex(C3DVector& out, long index, float time)
+ {
+     if (OffsetOnlyAtStartup) { out = ThisSpline.GetControlPoint(index); return; }
+     if (PreviousSpline.GetControlPointCount() != ThisSpline.GetControlPointCount()) {

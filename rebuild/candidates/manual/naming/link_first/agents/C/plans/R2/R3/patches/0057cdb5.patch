@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp
+@@ -41,13 +41,6 @@
+ };
+ namespace { extern CCharString DEFAULT_DEATH_RECOVERY_MARKER_NAME; }        // 0x013B8B0C ("HERO_GUILD_RECOVERY_MARKER")
+ 
+-struct CLongVector {                                 // STLport vector<long> (retail 12 bytes)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    CLongVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    void resize(unsigned long size, const long& value);   // 0x004428F0
+-};
+ struct SHousePosition;
+ struct CHousePositionVector {
+     SHousePosition* _M_start;
+@@ -99,7 +92,7 @@
+     ~CTCHeroStats();                                // 0x005814E5, a function of its own
+     struct MirroredCriminalStatus { unsigned char _body[0x44]; };        // Ego_r.pdb: 68 bytes
+     std::map<CCharString, MirroredCriminalStatus> OutstandingCrimes;   // +0xc
+-    CLongVector              ExperienceSpentOn;             // +0x18
++    std::vector<long>              ExperienceSpentOn;             // +0x18
+     long                     NumberOfDecapitations;
+     long                     Morality;
+     bool                     MoralityChangingEnabled;       // +0x2c
+@@ -161,9 +154,9 @@
+     long                     NumTeleports;
+     float                    MaxChickenThrow;               // +0x110
+     long                     TrainingStatus;                // +0x114
+-    CLongVector              HeroStatsExperience;           // +0x118
+-    CLongVector              RegionTime;                    // +0x124
+-    CLongVector              NumberOfTimesUsedAbility;      // +0x130
++    std::vector<long>              HeroStatsExperience;           // +0x118
++    std::vector<long>              RegionTime;                    // +0x124
++    std::vector<long>              NumberOfTimesUsedAbility;      // +0x130
+     long                     TotalSpentExperience;
+     long                     NumLoversAcquired;
+     long                     NumWeddings;

@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp b/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp
+@@ -8,10 +8,10 @@
+     float x, y, z;
+ };
+ 
+-struct CMeshPart_00c2d2f0 {                // 0x180 bytes
++struct CActivationReceptor_00c38b20 {                // 0x180 bytes
+     unsigned char _body[0x180];
+-    CMeshPart_00c2d2f0();                  // 0x00C39130
+-    ~CMeshPart_00c2d2f0();                 // 0x00C38B20
++    CActivationReceptor_00c38b20();                  // 0x00C39130
++    ~CActivationReceptor_00c38b20();                 // 0x00C38B20
+     void Bind(void* owner);                // 0x00C38850
+ };
+ 
+@@ -26,7 +26,7 @@
+     void* m_c;
+     void* m_10;
+     void* m_14;
+-    CMeshPart_00c2d2f0 m_parts[2];         // +0x18
++    CActivationReceptor_00c38b20 m_parts[2];         // +0x18
+     long m_318;
+     void* m_pOwner;                        // +0x31c
+     SPKVoiceSettings m_data;           // +0x320

@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/4e/std_Construct_004ebdf1.cpp b/rebuild/src/compiled/00/4e/std_Construct_004ebdf1.cpp
+--- a/rebuild/src/compiled/00/4e/std_Construct_004ebdf1.cpp
++++ b/rebuild/src/compiled/00/4e/std_Construct_004ebdf1.cpp
+@@ -10,27 +10,26 @@
+ //   into a packed 0x3D-byte body, so the polymorphic base is modelled locally.
+ // Shape: the implicit copy constructor -- base copy (ecx = slot, push source), vtable store, member copy at +0x3C.
+ inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N004ebdf1 {
+-struct CParentDefClassBase {
++class C2DVector { public: float X, Y; };
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:
++    T* _M_start; T* _M_finish; T* _M_end_of_storage;
++    vector(const vector& other);                  // 0x004EBE1A for C2DVector
++};
++template <class T1, class T2> void __fastcall _Construct(T1* p, const T2& value)
++{
++    if (p != 0)
++        new (p) T1(value);
++}
++}
++class CParentDefClassBase { public:
+     virtual void v00();
+     unsigned char _body[0x38];                   // +0x04 def-class base body
+     CParentDefClassBase(const CParentDefClassBase& other);   // 0x0046EE98
+ };
+-struct C2DVector { float X, Y; };
+-struct C2DVectorVector {                         // STLport vector<C2DVector>, 12 bytes
+-    C2DVector* _M_start;
+-    C2DVector* _M_finish;
+-    C2DVector* _M_end_of_storage;
+-    C2DVectorVector(const C2DVectorVector& other);   // 0x004EBE1A
+-};
+-struct CCardPositionsDef : CParentDefClassBase { // vtable 0x012439DC
+-    C2DVectorVector Offset;                      // +0x3C
++class CCardPositionsDef : public CParentDefClassBase { public: // vtable 0x012439DC
++    std::vector<C2DVector> Offset;               // +0x3C
+     virtual void v00();
+ };
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CCardPositionsDef* p, const CCardPositionsDef& value)
+-{
+-    if (p != 0)
+-        new (p) CCardPositionsDef(value);
+-}
+-}
+\ No newline at end of file
++template void __fastcall std::_Construct(CCardPositionsDef*, const CCardPositionsDef&);

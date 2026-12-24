@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/b2/CEngineStateBlocks_CEngineStateBlocks_00b28bc0.cpp b/rebuild/src/compiled/00/b2/CEngineStateBlocks_CEngineStateBlocks_00b28bc0.cpp
+--- a/rebuild/src/compiled/00/b2/CEngineStateBlocks_CEngineStateBlocks_00b28bc0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineStateBlocks_CEngineStateBlocks_00b28bc0.cpp
+@@ -3,12 +3,9 @@
+ // Callees: the base constructor @ 0x00B59710 (the manifest label "CNavigationLayer" is propagated; the same 12-byte base as CEnginePrimitiveTypeInfo). Vtables:
+ // 0x012A0ECC = CEngineStateBlocks and the ten block vtables 0x012A0E7C.. (rtti-vtables.tsv: Solid, Solid2X, Alpha, Alpha2X, AdditiveAlpha, AddSmoothAlpha,
+ // Alpha2XTFactor, DiffuseOnly, Diffuse2X, DiffuseEnv2X). Shape: eleven vtable stores in order, `this` returned.
+-struct CStateBlocksBase_00b59710 {                // 0xc bytes
+-    virtual void v00();
+-    unsigned char _pad[8];                         // +0x04 .. +0x0c
+-    CStateBlocksBase_00b59710();                   // 0x00B59710
+-};
+ 
++#define FABLE_RETAIL_CENGINECOMPONENT
++#include "engine/CEngineComponent.h"
+ struct CEngineStateBlock { virtual void v00(); };  // the shared block interface (no data)
+ struct CEngineStateBlockSolid : CEngineStateBlock { virtual void v00(); CEngineStateBlockSolid() { } };   // vtable 0x012A0E7C
+ struct CEngineStateBlockSolid2X : CEngineStateBlock { virtual void v00(); CEngineStateBlockSolid2X() { } };   // vtable 0x012A0E84
+@@ -21,7 +18,7 @@
+ struct CEngineStateBlockDiffuse2X : CEngineStateBlock { virtual void v00(); CEngineStateBlockDiffuse2X() { } };   // vtable 0x012A0EBC
+ struct CEngineStateBlockDiffuseEnv2X : CEngineStateBlock { virtual void v00(); CEngineStateBlockDiffuseEnv2X() { } };   // vtable 0x012A0EC4
+ 
+-class CEngineStateBlocks : public CStateBlocksBase_00b59710 { public:   // vtable 0x012A0ECC
++class CEngineStateBlocks : public CEngineComponent { public:   // vtable 0x012A0ECC
+     CEngineStateBlockSolid             m_00;    // +0x0c
+     CEngineStateBlockSolid2X           m_01;    // +0x10
+     CEngineStateBlockAlpha             m_02;    // +0x14
+@@ -37,7 +34,7 @@
+ };
+ 
+ CEngineStateBlocks::CEngineStateBlocks()
+-    : CStateBlocksBase_00b59710()
++    : CEngineComponent()
+     , m_00()
+     , m_01()
+     , m_02()

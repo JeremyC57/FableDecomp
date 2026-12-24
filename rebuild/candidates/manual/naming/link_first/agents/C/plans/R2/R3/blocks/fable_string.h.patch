@@ -1,0 +1,17 @@
+diff --git a/rebuild/include/fable_string.h b/rebuild/include/fable_string.h
+--- a/rebuild/include/fable_string.h
++++ b/rebuild/include/fable_string.h
+@@ -709,6 +709,13 @@
+ class CCharString
+ {
+ public:
++#if defined(FABLE_RETAIL_CCHARSTRING_NOTEQUAL_TEXT_DECL) && !defined(FABLE_RETAIL_CCHARSTRING)
++    // Opt-in (rows 0x00897630 / 0x00F08C30): the comparison with a C string, out of line at 0x0099E960 in retail, for the rows that do
++    // not take the FABLE_RETAIL_CCHARSTRING members below. Declaration only.
++public:
++    bool operator!=(const char*) const;
++public:
++#endif
+ #ifdef FABLE_RETAIL_SCRIPT_LITERAL_EQUALITY_PASS33
+     friend bool ScriptTextEquals(const CCharString& value, const char* text);
+ #ifdef FABLE_RETAIL_SCRIPT_NAMED_COMPARISON_PASS33

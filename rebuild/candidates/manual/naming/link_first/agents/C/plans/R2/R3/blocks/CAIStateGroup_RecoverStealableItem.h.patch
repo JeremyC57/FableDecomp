@@ -1,0 +1,20 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h b/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
+--- a/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
++++ b/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
+@@ -37,7 +37,16 @@
+     long ActionPointIndex;                                               // +0x30
+     bool ReachedDestination;                                             // +0x34
+     long PickUpActionID;                                                 // +0x38
++#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_ISSTILLVALID
++    // Opt-in (row 0x00965520): Ego_r.pdb / FableWin.pdb ?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ (public virtual const, slot 5 of
++    // table 0x012C?): it writes NeedsCleanup, so the member is mutable here.
++    mutable bool NeedsCleanup;                                           // +0x3c
++public:
++    virtual bool IsStillValid() const;                                   // 0x00965520
++protected:
++#else
+     bool NeedsCleanup;                                                   // +0x3c
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
+     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
+     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

@@ -1,0 +1,71 @@
+diff --git a/rebuild/src/compiled/00/65/global_stdlistinsertnodebefore2_00655b84.cpp b/rebuild/src/compiled/00/65/global_stdlistinsertnodebefore2_00655b84.cpp
+--- a/rebuild/src/compiled/00/65/global_stdlistinsertnodebefore2_00655b84.cpp
++++ b/rebuild/src/compiled/00/65/global_stdlistinsertnodebefore2_00655b84.cpp
+@@ -1,4 +1,62 @@
+-#pragma optimize("s",on)
+-struct InsertNode_00655b84{InsertNode_00655b84* next;InsertNode_00655b84* prev;unsigned long value;};
+-InsertNode_00655b84* __stdcall AllocateInsertNode_00655b84(unsigned long value);
+-InsertNode_00655b84** __stdcall std_list_insert_node_before_2(InsertNode_00655b84** output,InsertNode_00655b84* before,unsigned long value){InsertNode_00655b84* inserted=AllocateInsertNode_00655b84(value);InsertNode_00655b84* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// public: struct std::_List_iterator<class NPlayerGui::CMultiStatBar::CStatUpdate, struct std::_Nonconst_traits<class NPlayerGui::CMultiStatBar::CStatUpdate>> __thiscall std::list<class NPlayerGui::CMultiStatBar::CStatUpdate, class std::allocator<class NPlayerGui::CMultiStatBar::CStatUpdate>>::insert(struct std::_List_iterator<class NPlayerGui::CMultiStatBar::CStatUpdate, struct std::_Nonconst_traits<class NPlayerGui::CMultiStatBar::CStatUpdate>>, class NPlayerGui::CMultiStatBar::CStatUpdate const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00655B84.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_INCLUDE_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWEXPERIENCE_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXF_CORNERS
++#define FABLE_RETAIL_C2DBOXF_EXTENTS
++#define FABLE_RETAIL_C2DBOXF_COPY
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
++#define FABLE_RETAIL_CPLAYERGUI_DRAWTEXT
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_CPLAYERGUI_EXPERIENCE_PASS23
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_MAINFONT
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
++#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
++#define FABLE_RETAIL_CFONTBANK
++#define FABLE_RETAIL_CFONTBANK_BASE
++#define FABLE_RETAIL_NPLAYERGUI_GFTOSCREEN_BOX_PASS23
++#define FABLE_RETAIL_CFONTBANK_STRING_HELPERS
++#include "fable_string.h"
++#include "engine/C2DVector.h"
++#include "engine/C2DExtentsF.h"
++#include "engine/C2DBoxF.h"
++#include "engine/CRGBColour.h"
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/CEnginePrimitivePrepareInfo.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CIEngine.h"
++#include "engine/CGraphicDataBank.h"
++#include "engine/CFontBank.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/NPlayerGui_CMultiStatBar.h"
++#pragma optimize("s", on)
++template std::list<NPlayerGui::CMultiStatBar::CStatUpdate>::iterator std::list<NPlayerGui::CMultiStatBar::CStatUpdate>::insert(std::list<NPlayerGui::CMultiStatBar::CStatUpdate>::iterator, const NPlayerGui::CMultiStatBar::CStatUpdate&);

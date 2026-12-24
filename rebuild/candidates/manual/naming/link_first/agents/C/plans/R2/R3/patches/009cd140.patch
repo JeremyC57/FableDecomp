@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_FindIndexByPathname_009cd140.cpp b/rebuild/src/compiled/00/9c/CBankFile_FindIndexByPathname_009cd140.cpp
+--- a/rebuild/src/compiled/00/9c/CBankFile_FindIndexByPathname_009cd140.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_FindIndexByPathname_009cd140.cpp
+@@ -17,11 +17,13 @@
+ 
+ class CCharStringData { public: char* PData; };
+ class CCharString { public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* PStringData;
+     CCharString();                             // 0x0099E4B0
+     ~CCharString();                            // 0x0099EAE0
+     const CCharString& operator+=(const CCharString& other);   // 0x0099F0A0
+-    operator const char*() const { return PStringData == 0 ? "" : PStringData->PData; }
++    operator const char*() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+ };
+ class CAFile {
+ public:

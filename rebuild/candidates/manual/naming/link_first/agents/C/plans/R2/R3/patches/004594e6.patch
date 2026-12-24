@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/45/CThingVillageDef_scalardeletingdestructor_004594e6.cpp b/rebuild/src/compiled/00/45/CThingVillageDef_scalardeletingdestructor_004594e6.cpp
+--- a/rebuild/src/compiled/00/45/CThingVillageDef_scalardeletingdestructor_004594e6.cpp
++++ b/rebuild/src/compiled/00/45/CThingVillageDef_scalardeletingdestructor_004594e6.cpp
+@@ -1,10 +1,16 @@
+-#pragma optimize("s",on)
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-class CThingVillageDef { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CThingVillageDef::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CThingBaseDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004594E6.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
++#define FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS
++#define FABLE_RETAIL_CTHINGVILLAGEDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingVillageDef.h"
++namespace {
++void* MakeOne(const CThingVillageDef& other) { return new CThingVillageDef(other); }
++}

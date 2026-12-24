@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/47/CAnimationEntry_CAnimationEntry_00471954.cpp b/rebuild/src/compiled/00/47/CAnimationEntry_CAnimationEntry_00471954.cpp
+--- a/rebuild/src/compiled/00/47/CAnimationEntry_CAnimationEntry_00471954.cpp
++++ b/rebuild/src/compiled/00/47/CAnimationEntry_CAnimationEntry_00471954.cpp
+@@ -1,20 +1,17 @@
++// public: __thiscall CAnimationEntry::CAnimationEntry(class CAnimationEntry const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00471954.
++#pragma optimize("s", on)
+ struct RefCounted { int vt; int refcount; };
+-
+-struct CAnimationEntryData {
+-    int a;
+-    int b;
+-    int c;
+-    RefCounted* p;
++class CAnimationEntry { public:
++    int BankIndex;
++    int AnimName;
++    int GroupName;
++    RefCounted* Components;
++    CAnimationEntry(const CAnimationEntry& other);
+ };
+-
+-CAnimationEntryData* __fastcall CAnimationEntry(CAnimationEntryData* self, void* edx_, CAnimationEntryData* src)
++CAnimationEntry::CAnimationEntry(const CAnimationEntry& other)
++    : BankIndex(other.BankIndex), AnimName(other.AnimName), GroupName(other.GroupName), Components(other.Components)
+ {
+-    self->a = src->a;
+-    self->b = src->b;
+-    self->c = src->c;
+-    RefCounted* p = src->p;
+-    self->p = p;
+-    if (p)
+-        p->refcount++;
+-    return self;
+-}
+\ No newline at end of file
++    if (Components)
++        Components->refcount++;
++}

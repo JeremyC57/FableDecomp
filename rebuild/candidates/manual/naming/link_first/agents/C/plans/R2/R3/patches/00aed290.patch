@@ -1,0 +1,72 @@
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_GetParticleStats_00aed290.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_GetParticleStats_00aed290.cpp
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetParticleStats_00aed290.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetParticleStats_00aed290.cpp
+@@ -15,7 +15,9 @@
+ // Sleeping; }`): that keeps the whole-word `xor edx,edx ; mov dx,[edi+40h] ; shr edx,0Ah ; test dl,1`
+ // (testing the bit-field or `(word >> 10) & 1` directly folds to `test byte ptr [edi+41h],4`).
+ 
+-struct CParticleStats {
++namespace NParticleEngine {
++class CParticleStats {
++public:
+     long EmittersVisible;                                                 // +0x00
+     long EmittersActive;                                                  // +0x04
+     long EmittersSleeping;                                                // +0x08
+@@ -23,8 +25,11 @@
+     long SystemsActive;                                                   // +0x10
+     long SystemsSleeping;                                                 // +0x14
+ };
++}
+ 
+-struct CParticleSystem {
++namespace NParticleEngine {
++class CParticleSystem {
++public:
+     unsigned char _state[0x50];
+     bool          Initialised           : 1;                              // +0x50 bit 0
+     bool          Enabled               : 1;                              // +0x50 bit 1
+@@ -34,15 +39,16 @@
+     bool          Visible               : 1;                              // +0x50 bit 5
+     bool          StayWithEmitter       : 1;                              // +0x50 bit 6
+     bool          ScaleParticles        : 1;                              // +0x50 bit 7
+-    void GetParticleStats(CParticleStats* stats);                         // 0x00AF43B0
++    void GetParticleStats(NParticleEngine::CParticleStats&);                         // 0x00AF43B0
+ };
++}
+ 
+-struct CParticleSystemPtr {                                               // CCountedPointer<CParticleSystem> (8 bytes)
+-    CParticleSystem* m_pObject;
++struct CParticleSystemPtr {                                               // CCountedPointer<NParticleEngine::CParticleSystem> (8 bytes)
++    NParticleEngine::CParticleSystem* m_pObject;
+     void*            m_pCount;
+ };
+ 
+-struct CParticleSystemPtrVector {                                         // retail vector<CCountedPointer<CParticleSystem> > (12 bytes)
++struct CParticleSystemPtrVector {                                         // retail vector<CCountedPointer<NParticleEngine::CParticleSystem> > (12 bytes)
+     CParticleSystemPtr* m_first;
+     CParticleSystemPtr* m_last;
+     CParticleSystemPtr* m_end;
+@@ -66,18 +72,18 @@
+     unsigned short           Sleeping                 : 1;                //       bit 10
+     unsigned short           Emitter2D                : 1;                //       bit 11
+     bool IsSleeping() const { return Sleeping; }
+-    void GetParticleStats(CParticleStats* stats);
++    void GetParticleStats(NParticleEngine::CParticleStats* stats);
+ };
+ 
+-void CParticleEmitter::GetParticleStats(CParticleStats* stats)
++void CParticleEmitter::GetParticleStats(NParticleEngine::CParticleStats* stats)
+ {
+     stats->SystemsActive += ParticleSystems.size();
+     for (CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it) {
+-        CParticleSystem* system = it->m_pObject;
++        NParticleEngine::CParticleSystem* system = it->m_pObject;
+         if (system->Visible)
+             ++stats->SystemsVisible;
+         else if (IsSleeping())
+             ++stats->SystemsSleeping;
+-        system->GetParticleStats(stats);
++        system->GetParticleStats(*stats);
+     }
+ }
+\ No newline at end of file

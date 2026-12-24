@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCText_scalardeletingdestructor_00550030.cpp b/rebuild/src/compiled/00/55/NUISystemCText_scalardeletingdestructor_00550030.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCText_scalardeletingdestructor_00550030.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCText_scalardeletingdestructor_00550030.cpp
+@@ -1,8 +1,9 @@
++// public: virtual void * __thiscall NUISystem::CText::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00550030.
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CText { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CText::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_NUISYSTEM_CTEXT_DTOR_DECL
++#define FABLE_RETAIL_CTEXT_VSLOTS
++#include "engine/NUISystem_CText.h"
++namespace {
++void* MakeOne(const NUISystem::CText& other) { return new NUISystem::CText(other); }
++}

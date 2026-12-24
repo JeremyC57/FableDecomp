@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_HandleMessage_00705fe0.cpp b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_HandleMessage_00705fe0.cpp
+--- a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_HandleMessage_00705fe0.cpp
++++ b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_HandleMessage_00705fe0.cpp
+@@ -1,24 +1,20 @@
++// public: virtual void __thiscall CTCHeroAttachableAppearanceModifiers::HandleMessage(class NTCMessages::CMessageBase const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00705FE0.
+ // CTCHeroAttachableAppearanceModifiers::HandleMessage @ 00705fe0
+ // Leaf: ?CTCHeroAttachableAppearanceModifiers_HandleMessage@@YIXPAVCTCHeroAttachableAppearanceModifiers@@HPAUMsg@@@Z
+-
+-struct Msg;
+-
+-struct MsgVtbl {
+-    int (__fastcall *slot0)(Msg* self);
+-    int (__fastcall *slot1)(Msg* self);
++namespace NTCMessages {
++class CMessageBase { public:
++    virtual ~CMessageBase();
++    virtual int GetType() const;
+ };
+-
+-struct Msg {
+-    MsgVtbl* vtbl;
+-};
+-
++}
+ class CTCHeroAttachableAppearanceModifiers { public:
+-    char pad[0x14];
++    virtual void HandleMessage(const NTCMessages::CMessageBase& message);
++    char pad[0x10];
+     unsigned char f14;
+ };
+-
+-void __fastcall CTCHeroAttachableAppearanceModifiers_HandleMessage(CTCHeroAttachableAppearanceModifiers* self, int /*edx*/, Msg* msg)
++void CTCHeroAttachableAppearanceModifiers::HandleMessage(const NTCMessages::CMessageBase& message)
+ {
+-    if (msg->vtbl->slot1(msg) == 3)
+-        self->f14 |= 1;
+-}
+\ No newline at end of file
++    if (message.GetType() == 3)
++        f14 |= 1;
++}

@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/ab/CJoystickDX_AddRumble_00ab7930.cpp b/rebuild/src/compiled/00/ab/CJoystickDX_AddRumble_00ab7930.cpp
+--- a/rebuild/src/compiled/00/ab/CJoystickDX_AddRumble_00ab7930.cpp
++++ b/rebuild/src/compiled/00/ab/CJoystickDX_AddRumble_00ab7930.cpp
+@@ -1 +1,11 @@
+-void __stdcall CJoystickDX_AddRumble(int arg0, int rumble, int arg2) {}
+\ No newline at end of file
++// public: virtual void __thiscall CJoystickDX::AddRumble(long, class CJoystick::CInitRumble const &, bool)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB7930.
++#define FABLE_RETAIL_CJOYSTICKDX_CTOR
++#define FABLE_RETAIL_CJOYSTICK_VIRTUALS
++#define FABLE_RETAIL_CJOYSTICKDX
++#define FABLE_RETAIL_CJOYSTICKDX_RTTI_DECLS
++#include "engine/CJoystickDX.h"
++
++void CJoystickDX::AddRumble(long, const CInitRumble&, bool)
++{
++}

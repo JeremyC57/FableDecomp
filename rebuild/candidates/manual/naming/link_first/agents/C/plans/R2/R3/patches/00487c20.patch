@@ -1,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/48/CPlayer_LoadPlayerCharacterFromGameState_00487c20.cpp b/rebuild/src/compiled/00/48/CPlayer_LoadPlayerCharacterFromGameState_00487c20.cpp
+--- a/rebuild/src/compiled/00/48/CPlayer_LoadPlayerCharacterFromGameState_00487c20.cpp
++++ b/rebuild/src/compiled/00/48/CPlayer_LoadPlayerCharacterFromGameState_00487c20.cpp
+@@ -14,15 +14,19 @@
+ //   0x01231C4C) built in the frame, copied with the inline operator= (`SetPItem(other.GetPItem())`) and destroyed. The
+ //   world is held in ebx for the SetPlayerPos call: VC reads `World` before evaluating the GetPos argument.
+ //   Members (World +0x1C, Number +0x28, PlayerCharacter +0x34) from engine/CPlayer.h.
++#define FABLE_RETAIL_CPLAYER_LOADPLAYERCHARACTERFROMGAMESTATE_DECL
++namespace NPlayerManager { class CPlayerSave; }
+ #include "engine/CPlayer.h"
+ 
+ class CCharStringData;
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CThing.h"
+-struct CPlayerSave {
++namespace NPlayerManager {
++class CPlayerSave { public:
+     unsigned __int64 CharacterUID;                          // +0x00
+     CCharString      RegionName;                            // +0x08
+ };
++}
+ 
+ class C3DVector;
+ class CBaseObject;
+@@ -66,21 +70,16 @@
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+ 
+-struct CPlayer_Methods : CPlayer {
+-    CWorldCalls* GetWorld() { return reinterpret_cast<CWorldCalls*>(World); }
+-    CIntelligentPointer<CThingPlayerCreature>& PlayerCharacterPointer() { return *reinterpret_cast<CIntelligentPointer<CThingPlayerCreature>*>(this->PlayerCharacter); }
+-    bool LoadPlayerCharacterFromGameState(const CPlayerSave& save);
+-};
+ 
+-bool CPlayer_Methods::LoadPlayerCharacterFromGameState(const CPlayerSave& save)
++bool CPlayer::LoadPlayerCharacterFromGameState(const NPlayerManager::CPlayerSave& save)
+ {
+-    long region = GetWorld()->GetWorldMap()->GetRegionNumberFromName(save.RegionName);
++    long region = reinterpret_cast<CWorldCalls*>(World)->GetWorldMap()->GetRegionNumberFromName(save.RegionName);
+     if (region != 0) {
+-        GetWorld()->GetWorldMap()->LoadRegion(region, CWorldMap::WAIT_FOR_LOAD, true);
+-        CThing* thing = GetWorld()->GetThingManager()->GetPThingWithUID(save.CharacterUID);
++        reinterpret_cast<CWorldCalls*>(World)->GetWorldMap()->LoadRegion(region, CWorldMap::WAIT_FOR_LOAD, true);
++        CThing* thing = reinterpret_cast<CWorldCalls*>(World)->GetThingManager()->GetPThingWithUID(save.CharacterUID);
+         if (thing != 0) {
+-            GetWorld()->GetWorldMap()->SetPlayerPos(Number, thing->GetPos(), CWorldMap::WAIT_FOR_LOAD);
+-            PlayerCharacterPointer() = CIntelligentPointer<CThingPlayerCreature>((CThingPlayerCreature*)thing);
++            reinterpret_cast<CWorldCalls*>(World)->GetWorldMap()->SetPlayerPos(Number, thing->GetPos(), CWorldMap::WAIT_FOR_LOAD);
++            reinterpret_cast<CIntelligentPointer<CThingPlayerCreature>*>(this->PlayerCharacter)[0] = CIntelligentPointer<CThingPlayerCreature>((CThingPlayerCreature*)thing);
+             return true;
+         }
+     }

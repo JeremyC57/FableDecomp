@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_WaitForAnimLoop_00950950.cpp b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_WaitForAnimLoop_00950950.cpp
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_WaitForAnimLoop_00950950.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_WaitForAnimLoop_00950950.cpp
+@@ -248,12 +248,12 @@
+     void WaitForAnimLoop(float seconds);        // NF35: private (AAE)
+ };
+ 
+-struct CAnimInstance {
++class CAnimateThing { public:
+     unsigned char _pad[0x1c];
+     float m_fraction;                           // +0x1c played fraction
+ };
+-struct CTCAnim {                                // interface 0x5a
+-    CAnimInstance* GetPCurrentAnim();           // 0x0070B460
++struct CTCAnimationComplex {                                // interface 0x5a
++    CAnimateThing& GetAnimation();           // 0x0070B460
+ };
+ 
+ class CMainGameComponent {
+@@ -268,9 +268,9 @@
+ 
+ void CAIStateGroup_JackDragon::WaitForAnimLoop(float seconds)
+ {
+-    CTCAnim* anim = 0;
++    CTCAnimationComplex* anim = 0;
+     PBrain->PCreature->GetInterfaceT(&anim, 0x5a);
+-    CAnimInstance* current = anim->GetPCurrentAnim();
++    CAnimateThing* current = &anim->GetAnimation();
+     long start = ((CWorldFrame*)&GetWorld())->GetCurrentFrame();
+     float wait = (float)CMainGameComponent::GetConstantFPS() * seconds;
+     long elapsed;

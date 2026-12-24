@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp b/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
+--- a/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
++++ b/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
+@@ -29,14 +29,15 @@
+     char*         PData;                           // characters
+     unsigned long Length;                          // character count
+ };
+-extern char g_emptyLiteral_0129aaf4[];             // "" sentinel returned for an empty string
+ 
+ class CCharString {
+ public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* PStringData;                  // null means empty
+     CCharString();                                 // 0x0099E4B0
+     CCharString const& operator=(CCharString const&a0);   // 0x0099EFB0: share the other string's block
+-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
++    char* GetString() const { return PStringData == 0 ? (char*)&NullChar : PStringData->PData; }
+ };
+ 
+ struct SCommentNode {                              // list node: links first, the CStringParserCommentBoundaries payload after

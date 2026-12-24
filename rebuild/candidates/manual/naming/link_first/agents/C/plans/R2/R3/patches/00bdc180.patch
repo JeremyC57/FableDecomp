@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180.cpp
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180.cpp
+@@ -1,3 +1,5 @@
++// public: enum LS_LOADING_STATUS __thiscall CEngineLandscapeMap::UpdateBackgroundLOD(class CLandscapeGPUUpdateQueue &, double, bool)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDC180.
+ // NF131 (2026-11-20, q6182): the header block's stream is an ordinary local built from GetBlockData(id) and the block size, as
+ //   retail does (`push [esi+34h]` size ; `push [esi+30h]` id ; call 0x00BE04C0 ; `push eax` ; call 0x00994930, `ret 8` popping both).
+ //   The old form (a two-argument GetBlockData, a one-argument ctor placed at +4 into a byte buffer and an explicit dtor call) gave the
+@@ -10,7 +12,6 @@
+ #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_GETBLOCKDATA
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_LOD_CTOR
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_LOD_SHARED
+-#include <new>
+ // Callee respelled (NF177, PRIORITY q12088): 0x00BE0480 was ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QAE_NJ@Z; now the Ego_r.pdb
+ //   0x00A41DE0 / FableWin.pdb 0x02DF7220 const ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z (the self row's spelling).
+ #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ISBLOCKLOADED_CONST
+@@ -22,6 +23,8 @@
+ //   ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z (was KKKK) and 0x00BF7400
+ //   ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z (was the CMemoryDataInputStream reference).
+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_MAP_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_NEW_DECL
+ #include "candidates/landscape_background_lod_compiled.h"
+ 
+ LS_LOADING_STATUS CEngineLandscapeMap::UpdateBackgroundLOD(
+@@ -44,9 +47,8 @@
+             }
+             if (StaticMapFileBlockManager->IsBlockLoaded(BackgroundHeaderBlockId))
+             {
+-                void* storage = AllocateLandscapeBackgroundTreeNode(0xE8, this);
+-                BackgroundTree = storage != 0 ?
+-                    new(storage) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex) : 0;
++                BackgroundTree = new(this)
++                    CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex);
+                 if (BackgroundTree != 0)
+                 {
+                     CMemoryDataInputStream stream(StaticMapFileBlockManager->GetBlockData(BackgroundHeaderBlockId),
+@@ -62,9 +64,8 @@
+         }
+         else if (OwnerMap->EdgeHeightFile == 0)
+         {
+-            void* storage = AllocateLandscapeBackgroundTreeNode(0xE8, this);
+-            BackgroundTree = storage != 0 ?
+-                new(storage) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex) : 0;
++            BackgroundTree = new(this)
++                CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex);
+             BackgroundTree->BuildDefaultSection(
+                 0, 0, OwnerMap->BackgroundWidth, OwnerMap->BackgroundHeight);
+         }

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005545d0.cpp b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005545d0.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005545d0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005545d0.cpp
+@@ -17,9 +17,9 @@
+     virtual void a00();
+     unsigned char _pad04[0x10];
+ };
+-struct ISecondaryB_005545d0 { virtual void b00(); };
++namespace NUISystem { struct CActionParam { virtual void b00(); }; }
+ namespace NUISystem {
+-struct CSprite : IPrimary_005545d0, CObserver, ISecondaryB_005545d0 {   // retail 0x184 bytes
++struct CSprite : IPrimary_005545d0, CObserver, CActionParam {   // retail 0x184 bytes
+     unsigned char _body[0x184 - 0x1c];
+     CSprite(long def);                             // 0x0041B800
+ };

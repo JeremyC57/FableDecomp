@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_Main_00ee76f0.cpp b/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_Main_00ee76f0.cpp
+--- a/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_Main_00ee76f0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_Main_00ee76f0.cpp
+@@ -1,3 +1,5 @@
++// private: virtual void __thiscall NScript::CV_TrophyDealerScript::CTrophyDealerInCave::Main(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00EE76F0.
+ // CTrophyDealerInCave::Main() -- entity script: holds an alive filter on the trophy dealer, makes it unkillable and undamageable, takes the hero and the dealer under scripted control and plays CS_TROPHY_DEALER in a paused movie sequence, then re-enables the Witchwood2 creature generators and completes and retires the active quest
+ // Leaf: ?Main@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@EAEXXZ
+ // Naming wave 27 (family main, DECISIONS_W26 D1): Ego_r.pdb / FableWin.pdb nest the entity in its script class and spell
+@@ -8,6 +10,7 @@
+ //   ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ 0x00F35B30; the predicate parameter is an NScript::CPredicateBase.
+ //   Was: NScript::CEntityScriptBase with SetPredicate on the local CIsThingAlive and a non-const
+ //   IsActiveThreadTerminating.
++#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31   // ~CCountedPointer<MovieBase> declared only: 0x006E7AB0, called out of line
+ #include "fable_compiler.h"
+ class CCharString { public:
+     void* PStringData;
+@@ -62,15 +65,10 @@
+ #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ 
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    CMovieImpPointer() : Data(0), Info(0) {}
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ 
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x01260EF4
+-    CMovieImpPointer PImp;                              // +0x08
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;                              // +0x08
+     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() {}
+ };
+ 

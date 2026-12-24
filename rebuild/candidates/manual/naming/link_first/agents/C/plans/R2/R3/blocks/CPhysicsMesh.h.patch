@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CPhysicsMesh.h b/rebuild/include/engine/CPhysicsMesh.h
+--- a/rebuild/include/engine/CPhysicsMesh.h
++++ b/rebuild/include/engine/CPhysicsMesh.h
+@@ -238,6 +238,11 @@
+     unsigned char RootSegment[8];                     //0xb4 CCountedPointer<const CIPhysicsFacesSegmentBase>
+ #endif
+     class CMovableResourceMemoryPool* MemoryPool;       //0xbc
++#ifdef FABLE_RETAIL_CPHYSICSMESH_HASNAVIGATIONLINELISTINFO_DECL
++    // Opt-in (row 0x00A73CE0): PDB name. Declaration only, no layout change.
++public:
++    bool HasNavigationLineListInfo() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(77, sizeof(CPhysicsMesh)==0xc0);
+ #ifdef FABLE_RETAIL_CPHYSICSMESH_FULL_SPHERE_PASS30

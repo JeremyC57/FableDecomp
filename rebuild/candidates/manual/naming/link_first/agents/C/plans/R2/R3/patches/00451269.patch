@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp
+@@ -1,11 +1,7 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_N(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree_base<struct std::pair<enum EObjectAugmentationType const, float>, class std::allocator<struct std::pair<enum EObjectAugmentationType const, float>>>::_Rb_tree_base<struct std::pair<enum EObjectAugmentationType const, float>, class std::allocator<struct std::pair<enum EObjectAugmentationType const, float>>>(class std::allocator<struct std::pair<enum EObjectAugmentationType const, float>> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00451269.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EObjectAugmentationType;
++template std::_Rb_tree_base<std::pair<const EObjectAugmentationType, float>, std::allocator<std::pair<const EObjectAugmentationType, float> > >::_Rb_tree_base(const std::allocator<std::pair<const EObjectAugmentationType, float> >&);

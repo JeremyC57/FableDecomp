@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/59/global_ListPushFrontWrapper00593f00_00593f00.cpp b/rebuild/src/compiled/00/59/global_ListPushFrontWrapper00593f00_00593f00.cpp
+--- a/rebuild/src/compiled/00/59/global_ListPushFrontWrapper00593f00_00593f00.cpp
++++ b/rebuild/src/compiled/00/59/global_ListPushFrontWrapper00593f00_00593f00.cpp
+@@ -1,6 +1,8 @@
++// public: void __thiscall ListWrapper_00593f00::ListPushFrontWrapper_00593f00(unsigned long)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593F00.
+ #include "fable_compiler.h"
+ #pragma optimize("s",on)
+-struct ListIterator_00593f00{unsigned long node;FABLE_FORCEINLINE ListIterator_00593f00(const ListIterator_00593f00& other):node(other.node){}};class ListWrapper_00593f00{public:ListIterator_00593f00 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00593f00 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00593f00(unsigned long value);};
++struct ListIterator_00593f00{unsigned long node;FABLE_FORCEINLINE ListIterator_00593f00(const ListIterator_00593f00& other):node(other.node){}};class ListWrapper_00593f00{public:ListIterator_00593f00 first;void insert(unsigned long* valueAddress,ListIterator_00593f00 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00593f00(unsigned long value);};
+ #pragma optimize("y",off)
+-void ListWrapper_00593f00::ListPushFrontWrapper_00593f00(unsigned long value){InsertBefore(&value,first,value);}
++void ListWrapper_00593f00::ListPushFrontWrapper_00593f00(unsigned long value){insert(&value,first,value);}
+ #pragma optimize("y",on)
+\ No newline at end of file

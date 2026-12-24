@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentTransitionInTime_Clone_005db200.cpp b/rebuild/src/compiled/00/5d/CAnimComponentTransitionInTime_Clone_005db200.cpp
+--- a/rebuild/src/compiled/00/5d/CAnimComponentTransitionInTime_Clone_005db200.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentTransitionInTime_Clone_005db200.cpp
+@@ -1,10 +1,15 @@
++// public: virtual class CAnimComponentBase * __thiscall CAnimComponentTransitionInTime::Clone(void) const
+ // Leaf: ?CAnimComponentTransitionInTime_Clone@@YIPAVCAnimComponentTransitionInTime@@PAV1@@Z
+-#include "engine/CAnimComponentTransitionInTime.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentTransitionInTime* (__fastcall* CloneTransitionFn)(CAnimComponentTransitionInTime*);
+-CAnimComponentTransitionInTime* __fastcall CAnimComponentTransitionInTime_Clone(CAnimComponentTransitionInTime* component)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DB200.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentTransitionInTime.h"
++
++CAnimComponentBase* CAnimComponentTransitionInTime::Clone() const
+ {
+-    CloneTransitionFn* vtable = (CloneTransitionFn*)component->__vftable;
+-    CAnimComponentTransitionInTime* copy = vtable[0x10 / 4](component);
+-    copy->TransitionInTime = component->TransitionInTime;
++    CAnimComponentTransitionInTime* copy = static_cast<CAnimComponentTransitionInTime*>(Alloc());
++    copy->TransitionInTime = TransitionInTime;
+     return copy;
+ }

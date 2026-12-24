@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/47/CTCInGameMenu_CloseInGameMenu_0047d78b.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_CloseInGameMenu_0047d78b.cpp
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_CloseInGameMenu_0047d78b.cpp
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_CloseInGameMenu_0047d78b.cpp
+@@ -177,17 +177,6 @@
+ };
+ class CPlayerGui { public: void Open(); };                  // 0x004374B0 (Ego_r.pdb CPlayerGui::Open)
+ 
+-struct CComponentVector {                            // retail 12-byte STLport vector<NUISystem::CComponent*>
+-    NUISystem::CComponent** _M_start;
+-    NUISystem::CComponent** _M_finish;
+-    NUISystem::CComponent** _M_end_of_storage;
+-    NUISystem::CComponent** begin() { return _M_start; }
+-    NUISystem::CComponent** end() { return _M_finish; }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
+-    NUISystem::CComponent** erase(NUISystem::CComponent** first, NUISystem::CComponent** last);   // 0x00485AA7
+-    void clear() { erase(begin(), end()); }
+-};
+ struct CYesNo;
+ enum { GAME_EVENT_OPEN_INVENTORY = 0x1A };
+ class CTCBase
+@@ -203,7 +192,7 @@
+     unsigned char    _pad_0x08[0x04];
+     bool             InGameMenuOpen;                 // +0x0C
+     unsigned char    _pad_0x0d[0x4B];
+-    CComponentVector Components;                     // +0x58 (PDB +0x68)
++    std::vector<NUISystem::CComponent*> Components;                     // +0x58 (PDB +0x68)
+     long             LoadGameIndex;                  // +0x64
+     double           CurStartPauseTime;              // +0x68
+     double           AccumulativePausedTime;         // +0x70

@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_Create_00833800.cpp b/rebuild/src/compiled/00/83/CThingAICreature_Create_00833800.cpp
+--- a/rebuild/src/compiled/00/83/CThingAICreature_Create_00833800.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_Create_00833800.cpp
+@@ -1,3 +1,4 @@
++#define FABLE_RETAIL_C3DVECTOR
+ // CThingAICreature::Create(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init) -- static factory: allocate and construct an AI creature, remember its initial position, construct it from the parameters, place its physics with the default facing and run the activation sequence; null on any failure
+ // Leaf: ?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+@@ -19,30 +20,14 @@
+ //   protected static operator new (null-tested before the constructor, no placement delete so no EH frame); the zero
+ //   result in ebp; the params constructor a same-TU noinline stand-in (the header-inline body VC7.1 did not inline).
+ #include "engine/C3DVector.h"
+-class CRightHandedSet {
+-public:
+-    C3DVector Up;
+-    C3DVector Forward;
+-    CRightHandedSet() { Up.X = 0.0f; Up.Y = 0.0f; Up.Z = 1.0f; Forward.X = 0.0f; Forward.Y = 1.0f; Forward.Z = 0.0f; }
+-};
+ class CCharString {
+ public:
+     void* PStringData;
+ };
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-    CBaseClassNonCopyable();                            // 0x0099A2F0 (protected, Ego_r / FableWin ??0CBaseClassNonCopyable@@IAE@XZ; kit N1_TCP, was public)
+-};
+-class CTCParamsBase : public CBaseClassNonCopyable { };
+-class CTCParamsPhysicsBase : public CTCParamsBase {     // vtable 0x0125C818
+-public:
+-    C3DVector       Position;                           // +0x04
+-    CRightHandedSet Rhs;                                // +0x10
+-    __declspec(noinline) CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs)   // 0x006A06E0
+-        : Position(position), Rhs(rhs) { }
+-    virtual void v00();
+-};
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
++#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_CTOR_BODY
++#include "engine/CTCParamsPhysicsBase.h"
+ class CTCPhysicsBase {
+ public:
+     virtual void v00(); virtual void v01(); virtual void v02();

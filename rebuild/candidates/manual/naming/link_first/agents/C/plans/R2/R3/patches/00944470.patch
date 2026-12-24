@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_00944470.cpp b/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_00944470.cpp
+--- a/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_00944470.cpp
++++ b/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_00944470.cpp
+@@ -1,5 +1,5 @@
+-// CAIFilter_ShouldStillBeWorkingInWarehouse::CAIFilter_ShouldStillBeWorkingInWarehouse(CIntelligentPointer<CThing> crate, CIntelligentPointer<CThing> warehouse, CTCVillage* village) -- builds the warehouse-work filter from two by-value intelligent pointers and the village
+-// Leaf: ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z
++// CAIFilter_ShouldStillBeWorkingInWarehouse::CAIFilter_ShouldStillBeWorkingInWarehouse(CIntelligentPointer<CThing> crate, CIntelligentPointer<CThing> warehouse, const CTCVillage* village) -- builds the warehouse-work filter from two by-value intelligent pointers and the village
++// Leaf: ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointer<CVillageTaskCarryCrate>@@UCIntelligentPointer<CThingAICreature>@@PAVCTCVillage@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00944470, length 108 bytes (+ int3 padding), `ret 14h`.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, ::GetPItem @ 0x00A01B50,
+@@ -16,25 +16,35 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCrate : CBaseIntelligentPointer {      // vtable 0x0128B0B0
++class CVillageTaskCarryCrate;
++class CThingAICreature;
++template <class T> class CIntelligentPointer;
++#pragma optimize("s", on)
++// The two instantiations' copy: a fresh pointer set from the other's item.
++template <> class CIntelligentPointer<CVillageTaskCarryCrate> : public CBaseIntelligentPointer { public:
+     virtual void v00();
+-    CIntelligentPointerCrate(const CIntelligentPointerCrate& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++};
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:
++    virtual void v00();
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++// The pointer classes' tables and deleting destructors are the size-optimised copies in retail (0x008FEAE9, 0x004D6931).
++namespace {
++void* MakeOne(const CIntelligentPointer<CVillageTaskCarryCrate>& other) { return new CIntelligentPointer<CVillageTaskCarryCrate>(other); }
++void* MakeOne(const CIntelligentPointer<CThingAICreature>& other) { return new CIntelligentPointer<CThingAICreature>(other); }
++}
++#pragma optimize("", on)
++struct CAIFilter_ShouldStillBeWorkingInWarehouse {
++    const CTCVillage*              m_pVillage;                // +0x04
++    CIntelligentPointer<CVillageTaskCarryCrate> m_pCrate;                  // +0x08
++    CIntelligentPointer<CThingAICreature> m_pWarehouse;              // +0x10
++    virtual bool operator()() const;                // 0x009444E0, vftable slot 0 (Ego_r + FableWin ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ)
++    CAIFilter_ShouldStillBeWorkingInWarehouse(CIntelligentPointer<CVillageTaskCarryCrate> crate, CIntelligentPointer<CThingAICreature> warehouse, const CTCVillage* village);
+ };
+ 
+-struct CAIFilter_ShouldStillBeWorkingInWarehouse {
+-    CTCVillage*              m_pVillage;                // +0x04
+-    CIntelligentPointerCrate m_pCrate;                  // +0x08
+-    CIntelligentPointerThing m_pWarehouse;              // +0x10
+-    virtual bool operator()() const;                // 0x009444E0, vftable slot 0 (Ego_r + FableWin ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ)
+-    CAIFilter_ShouldStillBeWorkingInWarehouse(CIntelligentPointerCrate crate, CIntelligentPointerThing warehouse, CTCVillage* village);
+-};
+-
+-CAIFilter_ShouldStillBeWorkingInWarehouse::CAIFilter_ShouldStillBeWorkingInWarehouse(CIntelligentPointerCrate crate, CIntelligentPointerThing warehouse, CTCVillage* village)
++CAIFilter_ShouldStillBeWorkingInWarehouse::CAIFilter_ShouldStillBeWorkingInWarehouse(CIntelligentPointer<CVillageTaskCarryCrate> crate, CIntelligentPointer<CThingAICreature> warehouse, const CTCVillage* village)
+     : m_pVillage(village)
+     , m_pCrate(crate)
+     , m_pWarehouse(warehouse)

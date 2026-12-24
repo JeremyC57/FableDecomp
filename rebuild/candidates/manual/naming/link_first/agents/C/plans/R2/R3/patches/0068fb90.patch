@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/68/CInputProcessCombat_ProcessInput_0068fb90.cpp b/rebuild/src/compiled/00/68/CInputProcessCombat_ProcessInput_0068fb90.cpp
+--- a/rebuild/src/compiled/00/68/CInputProcessCombat_ProcessInput_0068fb90.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessCombat_ProcessInput_0068fb90.cpp
+@@ -15,9 +15,10 @@
+ };
+ class CProcessedInput;
+ class CWorld { public: static long __fastcall GetFrame(); };                  // 0x0049D870
++enum EInputEventType { };
+ class CInputManager {
+ public:
+-    bool IsJoystickEventInQueue(long type, long device, CInputEvent* event, long player);   // 0x009F4C60
++    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;   // 0x009F4C60
+ };
+ extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
+ class CPlayer {
+@@ -52,7 +53,7 @@
+     if (m_lastJoystickFrame != CWorld::GetFrame()) {
+         m_lastJoystickFrame = CWorld::GetFrame();
+         CInputEvent joystickEvent;
+-        if (GPInputManager->IsJoystickEventInQueue(0x11, 0, &joystickEvent, MyPlayer->GetJoystickDeviceNumber()))
++        if (GPInputManager->IsJoystickEventInQueue((EInputEventType)0x11, 0, joystickEvent, MyPlayer->GetJoystickDeviceNumber()))
+             m_joystickEvents.Push(joystickEvent);
+     }
+     ProcessCombatInput(event, processed);

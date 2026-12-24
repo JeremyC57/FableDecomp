@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/4e/CDrunkennessDef_Copy_004e0f1b.cpp b/rebuild/src/compiled/00/4e/CDrunkennessDef_Copy_004e0f1b.cpp
+--- a/rebuild/src/compiled/00/4e/CDrunkennessDef_Copy_004e0f1b.cpp
++++ b/rebuild/src/compiled/00/4e/CDrunkennessDef_Copy_004e0f1b.cpp
+@@ -1,17 +1,9 @@
+-class CDefClassBase { public:
+-    char pad[0x28];
+-    unsigned long field28;
+-
+-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+-};
+-
+-class CDrunkennessDef : public CDefClassBase { public:
+-};
+-
+-// Base-class copy — real target of the rel32 call. this in ECX, src on stack.
+-
+-void __fastcall CDrunkennessDef_Copy(CDrunkennessDef* self, int edx, CDefClassBase const* src)
++// public: virtual void __thiscall CDrunkennessDef::Copy(class CDefClassBase const *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0F1B.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDRUNKENNESSDEF_COPY_DECL
++#include "engine/CDrunkennessDef.h"
++void CDrunkennessDef::Copy(const CDefClassBase* source)
+ {
+-    ((CDefClassBase*)(self))->operator=(*(const CDefClassBase*)(src));
+-    self->field28 = src->field28;
+-}
+\ No newline at end of file
++    *this = *static_cast<const CDrunkennessDef*>(source);
++}

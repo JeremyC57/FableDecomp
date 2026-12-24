@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionFlirt_scalardeletingdestructor_0062df10.cpp b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionFlirt_scalardeletingdestructor_0062df10.cpp
+--- a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionFlirt_scalardeletingdestructor_0062df10.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionFlirt_scalardeletingdestructor_0062df10.cpp
+@@ -1,18 +1,11 @@
++// public: virtual void * __thiscall CCreatureAction_PlayerInteractionFlirt::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0062DF10.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-void* __fastcall CCreatureAction_PlayerInteractionFlirt_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_CTOR
++#define FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_VIRTUAL_MODEL
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#include "engine/CCreatureAction_PlayerInteractionFlirt.h"
++namespace {
++void* MakeOne(const CCreatureAction_PlayerInteractionFlirt& other) { return new CCreatureAction_PlayerInteractionFlirt(other); }
++}

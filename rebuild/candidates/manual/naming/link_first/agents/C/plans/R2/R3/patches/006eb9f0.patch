@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/6e/CCombatManager_HasSequenceAgainstAttacked_006eb9f0.cpp b/rebuild/src/compiled/00/6e/CCombatManager_HasSequenceAgainstAttacked_006eb9f0.cpp
+--- a/rebuild/src/compiled/00/6e/CCombatManager_HasSequenceAgainstAttacked_006eb9f0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_HasSequenceAgainstAttacked_006eb9f0.cpp
+@@ -16,25 +16,25 @@
+ #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+ #define FABLE_RETAIL_STLP_TREE_CONSTFIND
+ #include "stlport/fable_map.h"
+-struct CThingCreatureBase_Retail {
++class CThingCreatureBase { public:
+     unsigned char _pad[0x18];
+     unsigned __int64 UniqueID;                  // +0x18
+     unsigned __int64 GetUID() const { return UniqueID; }
+ };
+ 
+ class CAttackingCombatantInfo { public:                // retail 0x30 bytes
+-    CThingCreatureBase_Retail* Attacked;        // +0x00
++    CThingCreatureBase* Attacked;        // +0x00
+     unsigned char _rest[0x30 - 4];
+ };
+ 
+ struct CCombatantInfo {                         // retail layout (Ego_r.pdb names; 12-byte vectors/maps)
+-    CThingCreatureBase_Retail* Parent;          // +0x00
++    CThingCreatureBase* Parent;          // +0x00
+     CAttackingCombatantInfo AttackerInfo;       // +0x04
+     unsigned char _defenderInfo[0x70 - 0x34];   // +0x34 DefenderInfo
+ };
+ 
+ 
+-struct CCombatManager_Retail {
++class CCombatManager { public:
+     virtual void v00();
+     unsigned char _sequences[0xc];              // +0x04 RegisteredCombatSequences
+     std::map<unsigned __int64, CCombatantInfo> Combatants;  // +0x10
+@@ -42,11 +42,11 @@
+     {
+         return Combatants.find(uid)->second;
+     }
+-    long GetBestSequenceIndexAttackerOnDefender(CCombatantInfo& attacker, CCombatantInfo& defender);   // 0x006EAE20
+-    bool HasSequenceAgainstAttacked(const CThingCreatureBase_Retail& creature);
++    private: long GetBestSequenceIndexAttackerOnDefender(const CCombatantInfo& attacker, const CCombatantInfo& defender) const; public:   // 0x006EAE20
++    bool HasSequenceAgainstAttacked(const CThingCreatureBase& creature);
+ };
+ 
+-bool CCombatManager_Retail::HasSequenceAgainstAttacked(const CThingCreatureBase_Retail& creature)
++bool CCombatManager::HasSequenceAgainstAttacked(const CThingCreatureBase& creature)
+ {
+     CCombatantInfo& attacker = GetCombatantInfo(creature.GetUID());
+     CCombatantInfo& defender = GetCombatantInfo(attacker.AttackerInfo.Attacked->GetUID());

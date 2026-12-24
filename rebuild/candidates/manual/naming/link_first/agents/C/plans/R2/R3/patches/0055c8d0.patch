@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_scalardeletingdestructor_0055c8d0.cpp b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_scalardeletingdestructor_0055c8d0.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_scalardeletingdestructor_0055c8d0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_scalardeletingdestructor_0055c8d0.cpp
+@@ -10,8 +10,8 @@
+     unsigned char _pad04[0x10];
+     void ObserveEvent(long event);                 // 0x0052DA20
+ };
+-struct ISecondaryB_0055c8d0 { virtual void b00(); };
+-struct CSprite : IPrimary_0055c8d0, CObserver, ISecondaryB_0055c8d0 {   // 0x18 + ...
++namespace NUISystem { struct CActionParam { virtual void b00(); }; }
++struct CSprite : IPrimary_0055c8d0, CObserver, NUISystem::CActionParam {   // 0x18 + ...
+     CSprite(void* def);                            // 0x0041B800
+     ~CSprite();                                    // 0x0041AB40
+ };

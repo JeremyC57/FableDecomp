@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/4b/stdvectorCCharString_Mallocateandcopy_004b83e0.cpp b/rebuild/src/compiled/00/4b/stdvectorCCharString_Mallocateandcopy_004b83e0.cpp
+--- a/rebuild/src/compiled/00/4b/stdvectorCCharString_Mallocateandcopy_004b83e0.cpp
++++ b/rebuild/src/compiled/00/4b/stdvectorCCharString_Mallocateandcopy_004b83e0.cpp
+@@ -1,22 +1,16 @@
++// protected: class CCharString * __thiscall std::vector<class CCharString, class std::allocator<class CCharString>>::_M_allocate_and_copy<class CCharString *>(unsigned int, class CCharString *, class CCharString *)
+ // Leaf: ??$_M_allocate_and_copy@PAVCCharString@@@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEPAVCCharString@@IPAV2@0@Z
+-#include "fable_compiler.h"
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B83E0.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+-#define FABLE_RETAIL_STLP_VECTOR_C
+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+ #define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#include <new>
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+-
+-
+-namespace std {
+-template<> template<> CCharString* vector<CCharString>::_M_allocate_and_copy<CCharString*>(size_type n,CCharString* first,CCharString* last)
+-{
+-    CCharString* dest=this->_M_end_of_storage.allocate(n);
+-    const CCharString* source=first;
+-    CCharString* out=dest;
+-    for(;source!=last;++source,++out) new(out) CCharString(*source);
+-    return dest;
+-}
+-}
++#include "fable_compiler.h"
++template CCharString* std::vector<CCharString>::_M_allocate_and_copy<CCharString*>(unsigned int, CCharString*, CCharString*);

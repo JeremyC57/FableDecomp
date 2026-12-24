@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CTCWeapon.h b/rebuild/include/engine/CTCWeapon.h
+--- a/rebuild/include/engine/CTCWeapon.h
++++ b/rebuild/include/engine/CTCWeapon.h
+@@ -26,6 +26,11 @@
+ public:
+     EWeaponType GetWeaponType() const;                                   // 0x005DA7D0
+ private:
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL
++// Opt-in: ?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ, both PDBs, public and out of line (0x005DA7F0). Declaration only.
++public:
++EWeaponClass GetWeaponClass() const;
+ #endif
+ #ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
+ public:

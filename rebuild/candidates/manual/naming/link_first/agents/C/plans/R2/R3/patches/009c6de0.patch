@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/9c/CFileInstallerCActiveFile_CActiveFile_009c6de0.cpp b/rebuild/src/compiled/00/9c/CFileInstallerCActiveFile_CActiveFile_009c6de0.cpp
+--- a/rebuild/src/compiled/00/9c/CFileInstallerCActiveFile_CActiveFile_009c6de0.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstallerCActiveFile_CActiveFile_009c6de0.cpp
+@@ -16,10 +16,12 @@
+ };
+ namespace std {
+ template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
++template <class _Tp, class _Alloc> class _List_base {
+ public:
+-    ~list();                                              // out of line
++    ~_List_base();                                        // out of line
+     void* _M_node;
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+ };
+ }
+ class CFileInstaller {

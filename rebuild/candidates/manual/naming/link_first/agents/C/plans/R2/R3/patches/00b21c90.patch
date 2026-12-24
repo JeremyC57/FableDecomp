@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp
+@@ -54,15 +54,21 @@
+ struct CParticleSystem;
+ class CCardinalSpline;
+ 
+-struct CSplinePosParamData {
++namespace NParticleEngine {
++class CPSCSplineBase {
++public:
++class CSplinePosParamData {
++public:
+     CParticleSystem*      PParentParticleSystem;         // +0x00
+     CCardinalSpline*      Spline;                        // +0x04
+     bool                  MaintainSplineShape;           // +0x08
+     CArray<unsigned long> SplinePosParam;                // +0x0C
+-    void ReadBinary(CDataInputStream& in);
++    void ReadBinary(CDataInputStream&);
+ };
++};
++}
+ 
+-void CSplinePosParamData::ReadBinary(CDataInputStream& in)
++void NParticleEngine::CPSCSplineBase::CSplinePosParamData::ReadBinary(CDataInputStream& in)
+ {
+     MaintainSplineShape = in.ReadBool();
+     unsigned long count = in.ReadULong();

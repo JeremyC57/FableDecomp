@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/ae/CGuiVarTransferStruct_Add_00aeef40.cpp b/rebuild/src/compiled/00/ae/CGuiVarTransferStruct_Add_00aeef40.cpp
+--- a/rebuild/src/compiled/00/ae/CGuiVarTransferStruct_Add_00aeef40.cpp
++++ b/rebuild/src/compiled/00/ae/CGuiVarTransferStruct_Add_00aeef40.cpp
+@@ -1,35 +1,36 @@
+-// CGuiVarTransferStruct::Add(CGuiVarTransferBase* var) -- takes ownership of a transfer variable: wraps it in a counted pointer and appends that to the member list (+8)
++// NParticleEngine::CParticleEmitter::AddParticleSystem(CParticleSystem* system) -- takes ownership of a particle system: wraps it in a counted pointer and appends that to the member vector (+8)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEEF40, length 146 bytes (padded to 160).
+ // Callees: operator new @ 0x00BFEA1A (the 12-byte count block, null-checked), the per-type deleter @ 0x00AF0710 stored in
+ //          the block, the counted-pointer vector's reallocating insert @ 0x00AF0FA0 (position, value by reference, the
+ //          empty tag, count 1, true), operator delete @ 0x00BFE9BC.
+-// Shape: `Members.push_back(CCountedPointer<T>(var))` -- the temporary sits in the 8-byte frame (object word stored before
++// Shape: `ParticleSystems.push_back(CCountedPointer<T>(system))` -- the temporary sits in the 8-byte frame (object word stored before
+ // the block is made, `Info = var ? new SCountBlock(var) : 0`); the retail push_back is inlined (in-place null-checked copy
+ // construction with the reference bump, `add [ecx+4],8`, else the insert with the tag in the dead argument slot); the
+ // temporary's destructor releases the block from the registers.
+-// Model: local (the member vector at +8; the variable type is opaque).
+-// Leaf: ?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z
++// Name: Ego_r.pdb and FableWin.pdb; the caller CParticleEmitter::DatabaseCopy 0x00AEEFE0 names it so, and the deleter 0x00AF0710 is
++//   CCountedPointer<CParticleSystem>::DeleteData. Model: local (the member vector at +8).
++// Leaf: ?AddParticleSystem@CParticleEmitter@NParticleEngine@@QAEXPAVCParticleSystem@2@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets). Spellings unified: 00af0710: ?DestroyGuiVarTransfer@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z
+ #include <new>
+ void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+ void __cdecl operator delete(void* p);             // 0x00BFE9BC
+-class CGuiVarTransferBase { public:
+-    virtual ~CGuiVarTransferBase();   // slot 0: DeleteData 0x00AF0710 calls [vtable+0] with 1
+-};
++namespace NParticleEngine { class CParticleSystem { public:
++    virtual ~CParticleSystem();   // slot 0: DeleteData 0x00AF0710 calls [vtable+0] with 1
++}; }
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+ #include "engine/CCountedPointer.h"
+ #include "stlport/fable_containers.h"
+-class CGuiVarTransferStruct { public:
++namespace NParticleEngine { class CParticleEmitter { public:
+     virtual void v00();
+     long                                                m_04;
+-    std::vector<CCountedPointer<CGuiVarTransferBase> > Members;   // +0x08
+-    void Add(CGuiVarTransferBase* var);
+-};
++    std::vector<CCountedPointer<CParticleSystem> > ParticleSystems;   // +0x08
++    void AddParticleSystem(CParticleSystem* system);
++}; }
+ 
+-void CGuiVarTransferStruct::Add(CGuiVarTransferBase* var)
++void NParticleEngine::CParticleEmitter::AddParticleSystem(CParticleSystem* system)
+ {
+-    Members.push_back(CCountedPointer<CGuiVarTransferBase>(var));
++    ParticleSystems.push_back(CCountedPointer<CParticleSystem>(system));
+ }
+\ No newline at end of file

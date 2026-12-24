@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h b/rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h
+--- a/rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h
+@@ -10,7 +10,9 @@
+ class CEnginePrimitiveOcclusionGroupManager : public CEnginePrimitiveManagerOcclusionBase {
+ public:
+     CEnginePrimitiveOcclusionGroupManager(CArray<CEngineScene*>& scenes) : CEnginePrimitiveManagerOcclusionBase(scenes) { }   // inline in retail (0x00B33F5B: base ctor 0x00B90270, then vtable 0x012A1308)
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_IMPLICIT_DTOR   // opt-out: the destructor is the implicit one, inline in retail
+     virtual ~CEnginePrimitiveOcclusionGroupManager();
++#endif
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);

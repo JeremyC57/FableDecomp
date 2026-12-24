@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp b/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp
+--- a/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp
++++ b/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp
+@@ -1,4 +1,4 @@
+-// CModeStandNamed_008cc280::~CModeStandNamed_008cc280() -- three pointer members, a named anim filter, then the stand base
++// CModeSummonerLightningOrb::~CModeSummonerLightningOrb() -- three pointer members, a named anim filter, then the stand base
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CC280, length 53 bytes.
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 on +0x84, +0x7c,
+ // +0x74; CCharString::~CCharString @ 0x0099EAE0 on +0x6c followed by the CAnimFilterBase
+@@ -37,14 +37,17 @@
+     unsigned char _pad[0x64];               // +0x4..+0x67
+ };
+ 
+-struct __declspec(novtable) CModeStandNamed_008cc280 : CModeStandBase {
++namespace NCreatureMode {
++class __declspec(novtable) CModeSummonerLightningOrb : public CModeStandBase {
++public:
+     CAnimFilterOfGroup  m_filter;           // +0x68
+     CIntelligentPointer m_pThing0;          // +0x74
+     CIntelligentPointer m_pThing1;          // +0x7c
+     CIntelligentPointer m_pThing2;          // +0x84
+-    ~CModeStandNamed_008cc280();
++    ~CModeSummonerLightningOrb();
+ };
+ 
+-CModeStandNamed_008cc280::~CModeStandNamed_008cc280()
++CModeSummonerLightningOrb::~CModeSummonerLightningOrb()
+ {
+-}
+\ No newline at end of file
++}
++}

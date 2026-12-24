@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp b/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp
+--- a/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp
+@@ -1,7 +1,14 @@
++// public: virtual bool __thiscall CAIStateGroup_RecoverStealableItem::IsStillValid(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00965520.
+ // CAIStateGroup_RecoverStealableItem::IsStillValid() -- invalidate recovery when disabled or interrupted by hostile events
+ // Leaf: ?IsStillValid@CAIStateGroup_RecoverStealableItem_Adapter@@QAE_NXZ
+ // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members first/last are the header CArray base's begin() / end() (STLport vector start +0 / finish +4); map pointer made const (the row grades the const LowerBound).
+ // Retail0x00965520,279 bytes including embedded switch tables. LowerBound0x4365b0.
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_ISSTILLVALID
+ #include "engine/CAIStateGroup_RecoverStealableItem.h"
+ #include "engine/CAIBrain.h"
+ // No shared CTCAIScratchpad header; PDB flags at104/105.
+@@ -16,12 +23,8 @@
+ struct CEventBase { virtual ~CEventBase(); virtual long GetType() const; long WorldFrame; };
+ struct CEventHitBySpecialAbility : CEventBase { unsigned char Source[8]; long Ability; bool Aggressive; };
+ struct EventNode { EventNode *next,*previous; CEventBase *data; void *info; };
+-struct CAIStateGroup_RecoverStealableItem_Adapter : CAIStateGroup_RecoverStealableItem {
+- CAIBrain* Brain() const { return *(CAIBrain* const*)&_pad_0x04[0]; }
+- bool IsStillValid();
+-};
+-bool CAIStateGroup_RecoverStealableItem_Adapter::IsStillValid() {
+- CThing* creature=(CThing*)Brain()->Creature;
++bool CAIStateGroup_RecoverStealableItem::IsStillValid() const {
++ CThing* creature=(CThing*)PBrain->Creature;
+  const CTCAIScratchpad* scratch;
+  creature->PeekTC(TCI_AI_SCRATCHPAD, &scratch);
+  if(!scratch->RecoverStealableItems) { NeedsCleanup=true; return false; }

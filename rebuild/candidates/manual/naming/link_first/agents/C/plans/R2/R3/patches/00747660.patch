@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/74/CTCStealth_GetVisibilityMultiplier_00747660.cpp b/rebuild/src/compiled/00/74/CTCStealth_GetVisibilityMultiplier_00747660.cpp
+--- a/rebuild/src/compiled/00/74/CTCStealth_GetVisibilityMultiplier_00747660.cpp
++++ b/rebuild/src/compiled/00/74/CTCStealth_GetVisibilityMultiplier_00747660.cpp
+@@ -63,7 +63,8 @@
+     unsigned char _pad00[0x1c];
+     bool          AffectsVisibility;                    // +0x1c
+ };
+-struct CTCVisibility68 {                                // interface 0x68
++class CTCHeroExperience {
++public:                                // interface 0x68
+     float GetVisibilityMultiplier() const;              // 0x006D6620
+ };
+ struct CTCVisibility4 {                                 // interface 4
+@@ -101,7 +102,7 @@
+     if (ParentThing->GetInterface(0x27, &modifier) && modifier->AffectsVisibility)
+         multiplier = GetTimeOfDayVisibilityMultiplier();
+     if (ParentThing->HasTC(0x68))
+-        multiplier *= ParentThing->GetTC<CTCVisibility68>(0x68)->GetVisibilityMultiplier();
++        multiplier *= ParentThing->GetTC<CTCHeroExperience>(0x68)->GetVisibilityMultiplier();
+     CTCVisibility4* visibility;
+     if (ParentThing->GetInterface(4, &visibility))
+         return multiplier * visibility->VisibilityFactor;

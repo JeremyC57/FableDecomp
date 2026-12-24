@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp b/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp
+--- a/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp
++++ b/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp
+@@ -27,7 +27,7 @@
+ };
+ 
+ namespace std {
+-class __false_type { public: __false_type() { } };
++struct __false_type { __false_type() { } };
+ 
+ template <class _Tp> class allocator {
+ public:

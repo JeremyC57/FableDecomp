@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/51/std_copy_005190b0.cpp b/rebuild/src/compiled/00/51/std_copy_005190b0.cpp
+--- a/rebuild/src/compiled/00/51/std_copy_005190b0.cpp
++++ b/rebuild/src/compiled/00/51/std_copy_005190b0.cpp
+@@ -27,4 +27,4 @@
+     return __copy_ptrs(__first, __last, __result, __false_type());
+ }
+ }
+-template CMapInfo* __fastcall std::copy(const CMapInfo*, const CMapInfo*, CMapInfo*);
+\ No newline at end of file
++template CMapInfo* __fastcall std::copy(CMapInfo*, CMapInfo*, CMapInfo*);
+\ No newline at end of file

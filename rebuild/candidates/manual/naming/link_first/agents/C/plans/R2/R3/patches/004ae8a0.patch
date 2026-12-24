@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/4a/CWorld_vectordeletingdestructor_004ae8a0.cpp b/rebuild/src/compiled/00/4a/CWorld_vectordeletingdestructor_004ae8a0.cpp
+--- a/rebuild/src/compiled/00/4a/CWorld_vectordeletingdestructor_004ae8a0.cpp
++++ b/rebuild/src/compiled/00/4a/CWorld_vectordeletingdestructor_004ae8a0.cpp
+@@ -85,7 +85,7 @@
+     CWideString();
+     ~CWideString(); // 0x0099B510
+ };
+-struct CAllocator { };
++struct __false_type { };
+ 
+ template<class T> class CCountedPointer { public:
+     T* Data; CCPPointerInfo* Info;
+@@ -148,12 +148,12 @@
+     CCharString OutiFile;
+     CCharString QuestCardDefName;
+ };
+-void __fastcall DestroyCTestQuestRange(CTestQuest*,CTestQuest*,CAllocator&);
++void __fastcall DestroyCTestQuestRange(CTestQuest*,CTestQuest*,__false_type&);
+ struct CTestQuestVector {
+     CTestQuest* Start; CTestQuest* Finish; CTestQuest* Limit;
+     CTestQuestVector() : Start(0), Finish(0), Limit(0) { }
+     ~CTestQuestVector() {
+-        CAllocator allocator;
++        __false_type allocator;
+         DestroyCTestQuestRange(Start,Finish,allocator); // std::_Destroy_range at 0x004ABD90
+         if(Start) free(Start);
+     }

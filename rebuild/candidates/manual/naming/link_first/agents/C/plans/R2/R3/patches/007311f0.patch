@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/73/CTCDoor_FrameUpdate_007311f0.cpp b/rebuild/src/compiled/00/73/CTCDoor_FrameUpdate_007311f0.cpp
+--- a/rebuild/src/compiled/00/73/CTCDoor_FrameUpdate_007311f0.cpp
++++ b/rebuild/src/compiled/00/73/CTCDoor_FrameUpdate_007311f0.cpp
+@@ -1,3 +1,4 @@
++#define FABLE_RETAIL_CTCDOOR_UPDATEANIMATION_DECL
+ // CTCDoor::FrameUpdate()
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007311F0, oracle length 41 bytes.
+ // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+@@ -15,14 +16,7 @@
+     long          TriggerType;           // +0x28 EDoorTriggerType (name inferred)
+ };
+ 
+-struct CTCDoor_Methods : CTCDoor {
+-    void UpdateAnimation();                       // 0x007308F0
+-    void UpdateOpenStatusTriggerTypePerson();     // 0x00730F90
+-    // UpdateOpenStatusTriggerTypeScript 0x007310C0: the CTCDoor.h member (protected; NF292, was declared on this stand-in)
+-    void FrameUpdate();
+-};
+-
+-void CTCDoor_Methods::FrameUpdate()
++void CTCDoor::FrameUpdate()
+ {
+     UpdateAnimation();
+     long triggerType = reinterpret_cast<CDoorDefCalls*>(this->PDef_Object)->TriggerType;

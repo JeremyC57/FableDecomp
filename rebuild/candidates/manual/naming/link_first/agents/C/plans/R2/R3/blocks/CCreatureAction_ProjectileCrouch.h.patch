@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h b/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h
+--- a/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h
++++ b/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h
+@@ -28,6 +28,11 @@
+     bool      TurnToFaceTarget;                                          // +0x114
+     C3DVector FacePos;                                                   // +0x115
+     friend struct CCreatureAction_ProjectileCrouchLayout;
++#ifdef FABLE_RETAIL_CCREATUREACTION_PROJECTILECROUCH_INITIALISE_DECL
++    // Opt-in: declaration only, no layout change (an override of the base's virtual).
++public:
++    virtual void Initialise();
++#endif
+ };
+ #pragma pack(pop)
+ struct CCreatureAction_ProjectileCrouchLayout {

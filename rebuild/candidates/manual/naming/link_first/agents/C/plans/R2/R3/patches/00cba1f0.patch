@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
+--- a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
+@@ -19,8 +19,10 @@
+     CBasicString<char>* PData;
+     bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+-struct CScriptBindingPtr {
+-    unsigned char _payload[8];                      // opaque value
++class CEntityScriptBindingBase;
++template <class T> class CCountedPointer { public:
++    T*    Data;
++    void* Info;
+ };
+ namespace std {
+ template <class A, class B> struct pair {
+@@ -37,18 +39,18 @@
+     value_type* First;                                   // +0x00
+     value_type* Last;                                    // +0x04
+     value_type* EndOfStorage;                            // +0x08
+-    value_type* LowerBound(const K& key);
++    const value_type* LowerBound(const K& key) const;
+ };
+ template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key)
++const typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key) const
+ {
+     int count = Last - First;
+-    value_type* first = First;
++    const value_type* first = First;
+     C comp;
+     while (count > 0)
+     {
+         int half = count / 2;
+-        value_type* middle = first + half;
++        const value_type* middle = first + half;
+         if (comp(*middle, key))
+         {
+             first = middle + 1;
+@@ -59,4 +61,4 @@
+     }
+     return first;
+ }
+-template class CVectorMap<CCharString, CScriptBindingPtr, CCompareString<CScriptBindingPtr> >;
+\ No newline at end of file
++template class CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >;
+\ No newline at end of file

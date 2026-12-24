@@ -1,0 +1,59 @@
+diff --git a/rebuild/src/compiled/00/81/CSkeletalMorphs_GetAllMorphsOfType_0081ae50.cpp b/rebuild/src/compiled/00/81/CSkeletalMorphs_GetAllMorphsOfType_0081ae50.cpp
+--- a/rebuild/src/compiled/00/81/CSkeletalMorphs_GetAllMorphsOfType_0081ae50.cpp
++++ b/rebuild/src/compiled/00/81/CSkeletalMorphs_GetAllMorphsOfType_0081ae50.cpp
+@@ -7,43 +7,22 @@
+ // post-incremented pointer `(first++)->second` (puts `add ecx,0Ch` between the two dword copies); the false exit is the
+ // fall-out `return false` after the `if (first != last) {...}` block.
+ // Leaf: GetAllMorphsOfType
+-namespace NSkeletalMorphs {
+-struct CEntry {
+-    long           Morph;                           // +0x0
+-    unsigned short Index;                           // +0x4
+-    bool           Enabled;                         // +0x6
+-};
+-}
+-struct SMorphPair { unsigned long first; NSkeletalMorphs::CEntry second; };   // 12 bytes
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CSkeletalMorphs.h"
+ 
+-struct CEntryVector {                               // vector<CSkeletalMorphs::CEntry>
+-    NSkeletalMorphs::CEntry* _M_start;
+-    NSkeletalMorphs::CEntry* _M_finish;
+-    NSkeletalMorphs::CEntry* _M_end_of_storage;
+-    NSkeletalMorphs::CEntry* begin() { return _M_start; }
+-    NSkeletalMorphs::CEntry& operator[](unsigned long n) { return *(begin() + n); }
+-    void resize(unsigned long n);                   // 0x0081DF50
+-};
+-
+-class CSkeletalMorphs { public:
+-    SMorphPair* _M_start;                           // Morphs (CVectorMap<unsigned long, CEntry>) at +0
+-    SMorphPair* _M_finish;
+-    SMorphPair* _M_end_of_storage;
+-    SMorphPair* LowerBound(const unsigned long& key);   // 0x00819F70
+-    SMorphPair* UpperBound(const unsigned long& key);   // 0x00819FD0
+-    bool GetAllMorphsOfType(unsigned long type, CEntryVector* out);
+-};
+-
+-bool CSkeletalMorphs::GetAllMorphsOfType(unsigned long type, CEntryVector* out)
++bool CSkeletalMorphs::GetAllMorphsOfType(unsigned long type, std::vector<CEntry>& entries) const
+ {
+-    SMorphPair* first = LowerBound(type);
+-    SMorphPair* last = UpperBound(type);
++    const std::pair<unsigned long, CEntry>* first = Morphs.LowerBound(type);
++    const std::pair<unsigned long, CEntry>* last = Morphs.UpperBound(type);
+     if (first != last) {
+         long count = last - first;
+-        out->resize(count);
++        entries.resize(count);
+         for (long i = 0; i < count; ++i)
+-            (*out)[i] = (first++)->second;
++            entries[i] = (first++)->second;
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}

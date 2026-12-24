@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_scalardeletingdestructor_004e3c97.cpp b/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_scalardeletingdestructor_004e3c97.cpp
+--- a/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_scalardeletingdestructor_004e3c97.cpp
++++ b/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_scalardeletingdestructor_004e3c97.cpp
+@@ -1,11 +1,15 @@
++// public: virtual void * __thiscall CContainerRewardHeroDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E3C97.
+ #pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004E3CB3 now binds its PDB spelling ??1CContainerRewardHeroDef@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CContainerRewardHeroDef_Destruct@@YIXPAX@Z.
+-class CContainerRewardHeroDef { public: virtual ~CContainerRewardHeroDef(); };
+-void* __fastcall CContainerRewardHeroDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    reinterpret_cast<CContainerRewardHeroDef*>(def)->CContainerRewardHeroDef::~CContainerRewardHeroDef();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_REWARD_PICKUP_PASS27
++#define FABLE_RETAIL_CCONTAINERREWARDHERODEF_ALLOC
++#define FABLE_RETAIL_CCONTAINERREWARDHERODEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CContainerRewardHeroDef.h"
++namespace {
++void* MakeOne(const CContainerRewardHeroDef& other) { return new CContainerRewardHeroDef(other); }
++}

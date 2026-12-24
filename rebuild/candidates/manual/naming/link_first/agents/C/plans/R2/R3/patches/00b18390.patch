@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_ReadBinary_00b18390.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_ReadBinary_00b18390.cpp
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_ReadBinary_00b18390.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_ReadBinary_00b18390.cpp
+@@ -17,6 +17,7 @@
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ #include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ class CDataInputStream { public:
+     void* __vftable;
+     unsigned long StreamPos;                            // +0x04
+@@ -40,14 +41,6 @@
+ private:
+     void ReadWithSrcChunkOverflow(unsigned char*, long);   // 0x00993CA0
+ };
+-struct CVector3D {                                      // STLport vector<C3DVector> (12 bytes)
+-    C3DVector* _M_start;
+-    C3DVector* _M_finish;
+-    C3DVector* _M_end_of_storage;
+-    C3DVector* begin() { return _M_start; }
+-    C3DVector& operator[](unsigned long n) { return begin()[n]; }
+-    void resize(unsigned int newSize, const C3DVector& value = C3DVector());   // 0x0075C040
+-};
+ namespace NParticleEngine {
+ class CParticleSystem;
+ class CPSCBase { public:                                // vptr +0 (slot 15 = ReadBinary; the other slots are not modelled)
+@@ -64,7 +57,7 @@
+     unsigned long AttractorPositionParamName;           // +0x18
+     float AttractorInfluenceRadius;                     // +0x1c
+     float AttractorInfluenceForce;                      // +0x20
+-    CVector3D AttractorUserPointsArray;                 // +0x24
++    std::vector<C3DVector> AttractorUserPointsArray;                 // +0x24
+     virtual void ReadBinary(CDataInputStream& in);
+ };
+ void CPSCAttractor::ReadBinary(CDataInputStream& in)

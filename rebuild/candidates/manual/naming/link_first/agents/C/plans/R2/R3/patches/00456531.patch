@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00456531.cpp b/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00456531.cpp
+--- a/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00456531.cpp
++++ b/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00456531.cpp
+@@ -1,5 +1,6 @@
+-
++// void __fastcall _Dest_val(struct Owner *)
+ // Leaf: ?_Dest_val@@YIXPAUOwner@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00456531.
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+@@ -8,11 +9,19 @@
+ struct Sub { char pad[32]; };
+ struct Owner { char pad[0x50]; };
+ 
+-extern "C" void __fastcall Sub_dtor_00414ea0(Sub* s);
++class CCharString;
++namespace std {
++template <class T> class allocator;
++template <class T, class A> class vector { public:
++    ~vector();
++};
++template <> vector<CCharString, allocator<CCharString> >::~vector();     // 0x00414EA0
++}
++typedef std::vector<CCharString, std::allocator<CCharString> > CCharStringVector;
+ 
+ void __fastcall _Dest_val(Owner* self)
+ {
+-    Sub_dtor_00414ea0((Sub*)((char*)self + 0x48));
+-    Sub_dtor_00414ea0((Sub*)((char*)self + 0x3c));
++    ((CCharStringVector*)((char*)self + 0x48))->~vector();
++    ((CCharStringVector*)((char*)self + 0x3c))->~vector();
+     ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+ }
+\ No newline at end of file

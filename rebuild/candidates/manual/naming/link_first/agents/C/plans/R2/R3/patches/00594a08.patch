@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/59/map_operator_00594a08.cpp b/rebuild/src/compiled/00/59/map_operator_00594a08.cpp
+--- a/rebuild/src/compiled/00/59/map_operator_00594a08.cpp
++++ b/rebuild/src/compiled/00/59/map_operator_00594a08.cpp
+@@ -56,7 +56,8 @@
+     _Value& operator*() const { return static_cast<_Rb_tree_node<_Value>*>(_M_node)->_M_value_field; }
+     bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
+ };
+-template <class _Key, class _Tp, class _Compare = less<_Key> > class map {
++template <class T> class allocator;
++template <class _Key, class _Tp, class _Compare = less<_Key>, class A_ = allocator<pair<const _Key, _Tp> > > class map {
+ public:
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Rb_tree_iterator<value_type> iterator;

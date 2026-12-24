@@ -1,0 +1,22 @@
+diff --git a/rebuild/include/engine/CTCHeroSpecialMovement.h b/rebuild/include/engine/CTCHeroSpecialMovement.h
+--- a/rebuild/include/engine/CTCHeroSpecialMovement.h
++++ b/rebuild/include/engine/CTCHeroSpecialMovement.h
+@@ -36,6 +36,18 @@
+     virtual bool HasFrameUpdate() const;  // slot 8, 0x007E0A30
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_PURE_OVERRIDE_DECLS
++    // Opt-in: declarations only, no layout change; each overrides a pure virtual of the base chain
++    public: virtual ETCInterfaceType GetInterfaceType() const;
++    public: virtual CCharString GetClassTypeName() const;
++public:
++#endif
++#ifdef FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x007E0B00) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CTCHeroSpecialMovement(CThing& arg0) : CTCBase(arg0) { }
++#endif
+ };
+ FABLE_STATIC_ASSERT(sizeof(CTCHeroSpecialMovement) == 0x1c);
+ #endif

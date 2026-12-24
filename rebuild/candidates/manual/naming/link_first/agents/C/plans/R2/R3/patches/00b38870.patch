@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveOcclusionGroupManager_scalardeletingdestructor_00b38870.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveOcclusionGroupManager_scalardeletingdestructor_00b38870.cpp
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveOcclusionGroupManager_scalardeletingdestructor_00b38870.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveOcclusionGroupManager_scalardeletingdestructor_00b38870.cpp
+@@ -1,14 +1,10 @@
+-class CEnginePrimitiveOcclusionGroupManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveOcclusionGroupManager_dtor(CEnginePrimitiveOcclusionGroupManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveOcclusionGroupManager_scalar_deleting_destructor(CEnginePrimitiveOcclusionGroupManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveOcclusionGroupManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CEnginePrimitiveOcclusionGroupManager::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B38870.
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_IMPLICIT_DTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_RTTI_DECLS
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_CLASS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveOcclusionGroupManager.h"
++namespace {
++void* MakeOne(const CEnginePrimitiveOcclusionGroupManager& other) { return new CEnginePrimitiveOcclusionGroupManager(other); }
++}

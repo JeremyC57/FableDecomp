@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp
+@@ -1,5 +1,9 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_N(unsigned long variant);
+-struct ListNodeOwner_00451a5b { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451a5b* ListNode_Init_N(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451a5b* ListNodeOwner_00451a5b::ListNode_Init_N(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_N(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree<enum EObjectAugmentationType, struct std::pair<enum EObjectAugmentationType const, float>, struct std::_Select1st<struct std::pair<enum EObjectAugmentationType const, float>>, struct std::less<enum EObjectAugmentationType>, class std::allocator<struct std::pair<enum EObjectAugmentationType const, float>>>::_Rb_tree<enum EObjectAugmentationType, struct std::pair<enum EObjectAugmentationType const, float>, struct std::_Select1st<struct std::pair<enum EObjectAugmentationType const, float>>, struct std::less<enum EObjectAugmentationType>, class std::allocator<struct std::pair<enum EObjectAugmentationType const, float>>>(struct std::less<enum EObjectAugmentationType> const &, class std::allocator<struct std::pair<enum EObjectAugmentationType const, float>> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00451A5B.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++enum EObjectAugmentationType;
++template std::_Rb_tree<EObjectAugmentationType, std::pair<const EObjectAugmentationType, float>, std::_Select1st<std::pair<const EObjectAugmentationType, float> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<const EObjectAugmentationType, float> > >::_Rb_tree(const std::less<EObjectAugmentationType>&, const std::allocator<std::pair<const EObjectAugmentationType, float> >&);

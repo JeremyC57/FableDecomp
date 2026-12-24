@@ -1,0 +1,101 @@
+diff --git a/rebuild/src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp b/rebuild/src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp
+--- a/rebuild/src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp
++++ b/rebuild/src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp
+@@ -1,77 +1,25 @@
+-#include "fable_texture_lifecycle.h"
++// private: void __thiscall CTexture::CalcByteLength(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F9EE0.
++#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT_INIT
++#define FABLE_RETAIL_CPIXELFORMAT_COLOURDEPTH
++#define FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_CALC_BYTE_LENGTH_PASS32
++#define FABLE_RETAIL_CTEXTURE_GETNOLEVELS
++#define FABLE_RETAIL_CTEXTURE_LEVELBYTELENGTH
++#include "fable_compiler.h"
++#include "engine/Direct3DTexture9.h"
++#include "engine/CTexture.h"
+ 
+-struct FableTextureSurfaceDescription
++void CTexture::CalcByteLength()
+ {
+-    fable_u32 format00;
+-    fable_u32 resourceType04;
+-    fable_u32 usage08;
+-    fable_u32 pool0C;
+-    fable_u32 multisampleType10;
+-    fable_u32 multisampleQuality14;
+-    fable_u32 width18;
+-    fable_u32 height1C;
+-};
+-
+-struct FableByteLengthTexture
+-{
+-    virtual void Slot00() = 0;
+-    virtual void Slot04() = 0;
+-    virtual void Slot08() = 0;
+-    virtual void Slot0C() = 0;
+-    virtual void Slot10() = 0;
+-    virtual void Slot14() = 0;
+-    virtual void Slot18() = 0;
+-    virtual void Slot1C() = 0;
+-    virtual void Slot20() = 0;
+-    virtual void Slot24() = 0;
+-    virtual void Slot28() = 0;
+-    virtual void Slot2C() = 0;
+-    virtual void Slot30() = 0;
+-    virtual fable_u32 FABLE_STDCALL GetLevelCount() = 0;
+-    virtual void Slot38() = 0;
+-    virtual void Slot3C() = 0;
+-    virtual void Slot40() = 0;
+-    virtual fable_i32 FABLE_STDCALL GetLevelDescription(
+-        fable_u32 level,
+-        FableTextureSurfaceDescription* description) = 0;
+-};
+-
+-FABLE_STATIC_ASSERT(sizeof(FableTextureSurfaceDescription) == 0x20);
+-
+-void CTexturePreallocatedView::CalcByteLength()
+-{
+-    flags04 &= 0xF0000000;
+-    if (texture00 == 0)
++    ByteLength = 0;
++    if (PD3DTexture)
+     {
+-        return;
+-    }
+-
+-    const fable_i32 levelCount =
+-        static_cast<fable_i32>(
+-            reinterpret_cast<FableByteLengthTexture*>(texture00)
+-                ->GetLevelCount());
+-    for (fable_i32 level = 0; level < levelCount; ++level)
+-    {
+-        FableTextureSurfaceDescription levelDescription;
+-        FableTextureSurfaceDescription baseDescription;
+-        reinterpret_cast<FableByteLengthTexture*>(texture00)
+-            ->GetLevelDescription(
+-            static_cast<fable_u32>(level),
+-            &levelDescription);
+-        reinterpret_cast<FableByteLengthTexture*>(texture00)
+-            ->GetLevelDescription(
+-            0,
+-            &baseDescription);
+-
+-        CPixelFormatByteLengthView pixelFormat;
+-        pixelFormat.Initialise(baseDescription.format00);
+-        const fable_u32 previousFlags = flags04;
+-        const fable_u32 byteCount =
+-            pixelFormat.GetColourDepth() *
+-            levelDescription.width18 *
+-            levelDescription.height1C >>
+-            3;
+-        flags04 = previousFlags ^
+-            ((previousFlags ^ (previousFlags + byteCount)) & 0x0FFFFFFF);
++        const long levels = GetNoLevels();
++        for (long level = 0; level < levels; ++level)
++            ByteLength += GetLevelByteLength(level);
+     }
+ }

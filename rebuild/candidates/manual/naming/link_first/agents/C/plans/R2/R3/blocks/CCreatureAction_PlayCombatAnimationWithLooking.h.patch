@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_PlayCombatAnimationWithLooking.h b/rebuild/include/engine/CCreatureAction_PlayCombatAnimationWithLooking.h
+--- a/rebuild/include/engine/CCreatureAction_PlayCombatAnimationWithLooking.h
++++ b/rebuild/include/engine/CCreatureAction_PlayCombatAnimationWithLooking.h
+@@ -12,6 +12,10 @@
+     // 0x008B8690: ?IsPreventingLookTurning@CCreatureAction_PlayCombatAnimationWithLooking@@UBE_NXZ (FableWin.pdb)
+ public:
+     virtual bool IsPreventingLookTurning() const;
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATIONWITHLOOKING_CLONE
++    // Opt-in, declaration only: slot 11 of the class table 0x0127A74C is 0x008B88A0.
++    virtual CCreatureActionBase* Clone() const;
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(9, sizeof(CCreatureAction_PlayCombatAnimationWithLooking)==0x118);

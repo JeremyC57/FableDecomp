@@ -1,0 +1,87 @@
+diff --git a/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855b90.cpp b/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855b90.cpp
+--- a/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855b90.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855b90.cpp
+@@ -16,35 +16,54 @@
+ // local model of the base (retail CCreatureAction_BlockBase is 0x124 bytes). Header debt (NOTES.md).
+ // Shape: the creature is passed twice and the action code 150 (0x96) between them and the blow strength; then the vtable
+ // store, UseHitPos = true, the member-wise C3DVector copy (user copy constructor, pack(1) in retail), FaceTargetAtStart = false.
+-class CThingCreatureBase;
++// Base constructor 0x00855AF0: ??0CCreatureAction_BlockBase@@QAE@AAVCThingCreatureBase@@0JJ@Z (Ego_r.pdb 0x00852460). The class and its base are the shared
++//   headers' polymorphic ones, so the class table (0x01276084) is the full one and the implicit destructor calls ~CCombatActionBase 0x0062E900 as Fable.exe does.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CTOR
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_CTORS
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CCreatureAction_BlockRespond.h"
+ 
+-#pragma pack(push, 1)
+-#include "engine/C3DVector.h"
+-#pragma pack(pop)
+-
+-class CCreatureAction_BlockBase {
+-public:
+-    CCreatureAction_BlockBase(CThingCreatureBase& owner, CThingCreatureBase& target, long actionCode, long blowStrength);   // 0x00855AF0
+-    virtual ~CCreatureAction_BlockBase();
+-    unsigned char _body[0x124 - 4];                         // CCombatActionBase (0x114) + BlowStrength + MovementDirection
+-};
+-
+-#pragma pack(push, 1)
+-class CCreatureAction_BlockRespond : public CCreatureAction_BlockBase {
+-public:
+-    CCreatureAction_BlockRespond(CThingCreatureBase& creature, const C3DVector& hitPos, long blowStrength);
+-    virtual ~CCreatureAction_BlockRespond();
+-
+-    bool      UseHitPos;                                    // +0x124
+-    C3DVector HitPos;                                       // +0x125
+-    bool      FaceTargetAtStart;                            // +0x131
+-};
+-#pragma pack(pop)
+-
+-CCreatureAction_BlockRespond::CCreatureAction_BlockRespond(CThingCreatureBase& creature, const C3DVector& hitPos, long blowStrength)
+-    : CCreatureAction_BlockBase(creature, creature, 150, blowStrength)
++CCreatureAction_BlockRespond::CCreatureAction_BlockRespond(CThingCreatureBase& creature, const C3DVector& hit_pos, long blow_strength)
++    : CCreatureAction_BlockBase(creature, creature, 150, blow_strength)
+     , UseHitPos(true)
+-    , HitPos(hitPos)
++    , HitPos(hit_pos)
+     , FaceTargetAtStart(false)
+ {
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,165 @@
+009d4330	00630d90	
+0042b52b	-	nearest 63 bytes differ, first +3 of 4b from 0042ad10
+00472033	-	nearest 10 bytes differ, first +0 of e from 00472038
+005d8218	-	
+005f891f	005d8626	
+0045087c	0045e797	
+00430345	-	errors: 2x C3190: 'std::map<K,V,Compare,A>::map(void)' with the provided template arguments is not the explicit instantiation of any member function of 'std::map<K,V,Compa || 2x C2039: 'map' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00430345.gen.cpp(4) : error C2143: syntax error : missing ';' before || 1x C2039: 'map' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00430345.gen.cpp(3) : error C2143: syntax error : missing ';' before
+00430345	-	errors: 2x C3190: 'std::map<K,V,Compare,A>::map(void)' with the provided template arguments is not the explicit instantiation of any member function of 'std::map<K,V,Compa || 2x other name: ??2@YAPAXIPAX@Z ; ??0?$allocator@U?$pair@$$CBVCCharString@@J@std@@@std@@QAE@XZ ; ??1?$allocator@U?$pair@$$CBVCCharString@@J@std@@@std@@QAE@XZ ; ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$ || 2x C2039: 'map' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00430345.gen.cpp(4) : error C2143: syntax error : missing ';' before
+0043019f	00630d90	
+0098d120	-	anonymous or not readable
+0098d910	-	anonymous or not readable
+0098dbe0	-	anonymous or not readable
+009d4710	-	errors: 2x other name:  || 2x C2039: 'map' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\009d4710.gen.cpp(4) : error C2143: syntax error : missing ';' before || 1x C2039: 'map' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\009d4710.gen.cpp(3) : error C2143: syntax error : missing ';' before
+009e6270	009e7ec0	
+00a6fb40	00a73790	
+00cba190	-	errors: 14x C2676: binary '<' : 'CCharString' does not define this operator or a conversion to a type acceptable to the predefined operator         Z:\tmp\claude-0\s\912842
+00cba1f0	-	errors: 14x C3190: 'const std::pair<_T1,_T2> *CVectorMap<K,V,C>::LowerBound(const CCharString &) const' with the provided template arguments is not the explicit instantiati
+00cbfb7d	-	errors: 15x other name:  || 1x C2244: 'std::map<K,V>::__ctor' : unable to match function definition to an existing declaration         with         [             K=CCharString,             V=
+009aad20	00485aef	
+00af0a60	00af0d80	
+00af0fa0	00af0d80	
+00817540	-	anonymous or not readable
+008175d0	-	anonymous or not readable
+00818240	-	anonymous or not readable
+00818b00	-	anonymous or not readable
+00579ef5	00578bde	
+00579f8a	00578bde	
+005c135e	-	errors: 3x C2039: '__copy_backward' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\005c135e.gen.cpp(6) : error C2143: syntax error : missin || 2x C2039: '__copy_backward' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\005c135e.gen.cpp(5) : error C2143: syntax error : missin || 2x C2039: '__copy_backward' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\005c135e.gen.cpp(9) : error C2143: syntax error : missin
+005f83d7	005f9a3c	
+005f847f	005f9132	
+005f9f37	005fa018	
+00515020	-	errors: 10x C2039: '_M_allocate_and_copy' : is not a member of 'std::vector<_Tp,_Alloc>'         with         [             _Tp=CMapInfo,             _Alloc=std::allocator< || 2x C2977: 'std::vector' : too many template arguments         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00515020.gen.cpp(77) : see declaration of 'std::v || 1x C2039: 'vector' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00515020.gen.cpp(23) : error C2143: syntax error : missing ';' be
+005150e0	00514db0	
+00519cd0	-	errors: 10x C2039: '_M_range_insert' : is not a member of 'std::vector<_Tp,_Alloc>'         with         [             _Tp=CMapInfo,             _Alloc=std::allocator<CMapI || 2x C2977: 'std::vector' : too many template arguments         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00519cd0.gen.cpp(77) : see declaration of 'std::v || 1x C2039: 'vector' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00519cd0.gen.cpp(23) : error C2143: syntax error : missing ';' be
+009d8460	-	no landed text has the types CProfilingInfo NProfileTimer
+009d84e0	-	no landed text has the types CProfilingInfo NProfileTimer
+0070b240	0070af90	
+00bef9c0	0070af90	
+0059266b	005924d0	
+00b2e830	-	errors: 6x C2039: '_Rb_tree_node' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00b2e830.gen.cpp(4) : error C2143: syntax error : missing  || 5x C2039: '_Rb_tree_node' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00b2e830.gen.cpp(6) : error C2143: syntax error : missing  || 4x C2039: '_Rb_tree_node' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00b2e830.gen.cpp(3) : error C2143: syntax error : missing 
+00619620	-	errors: 1x C2143: syntax error : missing ';' before '<' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00619620.gen.cpp(48) : error C2653: 'std' : is not a class or n || 1x C2143: syntax error : missing ';' before '<' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00619620.gen.cpp(49) : error C2653: 'std' : is not a class or n
+009c67d0	009c6730	
+009b46b0	-	nearest 55 bytes differ, first +0 of 42 from 009b5990
+009b5920	-	nearest 55 bytes differ, first +0 of 42 from 009b5990
+00a82ac0	-	errors: 8x other name: ??0forward_iterator_tag@std@@QAE@XZ ; ??0bidirectional_iterator_tag@std@@QAE@XZ ; ??$__copy@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@H@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC
+0085e200	-	nearest 65 bytes differ, first +4 of e8 from 0085d6e0
+00a32020	-	errors: 8x C2065: 'C3DHelperPoint' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a32020.gen.cpp(5) : error C2955: 'std::pair' : use of clas || 8x C2065: 'C3DHelperPoint' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a32020.gen.cpp(7) : error C2955: 'std::pair' : use of clas || 7x C2065: 'C3DHelperPoint' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a32020.gen.cpp(6) : error C2955: 'std::pair' : use of clas
+0099a020	-	
+0042d45d	-	nearest 79 bytes differ, first +b of 7a from 0042ad10
+0043f560	-	errors: 3x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0043f560.gen.cpp(4) : error C2143: syntax error : missing '; || 2x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0043f560.gen.cpp(3) : error C2143: syntax error : missing '; || 1x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0043f560.gen.cpp(5) : error C2143: syntax error : missing ';
+00472841	-	errors: 16x C2143: syntax error : missing ';' before '<' || 1x C2143: syntax error : missing ';' before '<' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00472841.gen.cpp(17) : error C2039: 'map' : is not a member of 
+004ba100	004babf0	
+004d0590	00cb68c0	
+004d24f0	00cb7780	
+004e823b	-	nearest 86 bytes differ, first +17 of 8b from 004e3686
+00580407	0057fefb	
+0059330e	00630d90	
+005e1f30	005e1fc0	
+00632af0	-	errors: 15x other name:  || 2x C2027: use of undefined type 'CPersistContext'         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00632af0.gen.cpp(2) : see declaration of 'CPersistCon
+00655516	-	errors: 3x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00655516.gen.cpp(5) : error C2143: syntax error : missing '; || 3x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00655516.gen.cpp(4) : error C2143: syntax error : missing '; || 2x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00655516.gen.cpp(3) : error C2143: syntax error : missing ';
+006d3a30	-	nearest 64 bytes differ, first +2 of 56 from 00433227
+006d4b40	-	errors: 17x C2143: syntax error : missing ';' before '<'
+0071fac0	0071f890	
+00756540	-	errors: 16x C2143: syntax error : missing ';' before '<' || 1x C2143: syntax error : missing ';' before '<' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00756540.gen.cpp(17) : error C2039: 'map' : is not a member of 
+007ad270	-	errors: 16x C2143: syntax error : missing ';' before '<' || 1x C2143: syntax error : missing ';' before '<' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\007ad270.gen.cpp(17) : error C2039: 'map' : is not a member of 
+007adb50	00630d90	
+00858e00	-	anonymous or not readable
+009ab2f0	004abc70	
+009d34e0	-	errors: 5x C2976: 'std::_Rb_tree_iterator' : too few template arguments         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_map.h(31 || 3x C2039: '_Rb_tree_iterator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\009d34e0.gen.cpp(6) : error C2143: syntax error : miss || 2x C2039: '_Rb_tree_iterator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\009d34e0.gen.cpp(5) : error C2143: syntax error : miss
+00af2d60	00aec8a0	
+00af3000	00af3430	
+00cb62f0	00cb6e20	
+00cb6b00	004babf0	
+00cb6ea0	00cb77e0	
+00cb6f10	004bb570	
+00cbb4d0	-	errors: 5x C2039: '__adjust_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbb4d0.gen.cpp(211) : error C2143: syntax error : missin || 3x C2039: '__adjust_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbb4d0.gen.cpp(212) : error C2143: syntax error : missin || 2x C2039: '__adjust_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbb4d0.gen.cpp(210) : error C2143: syntax error : missin
+00cbbad0	-	errors: 2x C2039: '__pop_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbbad0.gen.cpp(210) : error C2143: syntax error : missing ' || 2x C2039: '__pop_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbbad0.gen.cpp(211) : error C2143: syntax error : missing ' || 2x C2039: '__pop_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbbad0.gen.cpp(213) : error C2143: syntax error : missing '
+00cbc580	-	errors: 4x C2039: 'sort_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbc580.gen.cpp(212) : error C2143: syntax error : missing '; || 3x C2039: 'sort_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbc580.gen.cpp(211) : error C2143: syntax error : missing '; || 2x C2039: 'sort_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00cbc580.gen.cpp(210) : error C2143: syntax error : missing ';
+00497160	-	no landed text has the types CCaseInsensitiveStringCompare CWideString NGameComponentHelpers
+005654b0	00412130	
+00567ea0	-	no landed text has the types CWideString closure ctor default
+00af5090	-	errors: 2x C2039: 'CParticleSystem' : is not a member of 'NParticleEngine' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00af5090.gen.cpp(4) : error C2039: '_List_va || 1x C2039: 'CParticleSystem' : is not a member of 'NParticleEngine' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00af5090.gen.cpp(3) : error C2039: '_List_va || 1x C2039: 'CParticleSystem' : is not a member of 'NParticleEngine' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00af5090.gen.cpp(5) : error C2039: '_List_va
+0042adb6	005cc0cb	
+00592ccd	0042a18f	
+0059332f	0042b5a8	
+0059aa64	-	errors: 3x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0059aa64.gen.cpp(4) : error C2143: syntax error : missing '; || 2x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0059aa64.gen.cpp(3) : error C2143: syntax error : missing '; || 1x C2653: 'std' : is not a class or namespace name Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0059aa64.gen.cpp(3) : error C2143: syntax error : missing ';
+0059ac9f	-	errors: 3x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0059ac9f.gen.cpp(4) : error C2143: syntax error : missing '; || 2x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0059ac9f.gen.cpp(3) : error C2143: syntax error : missing '; || 2x C2039: '_Deque_base' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0059ac9f.gen.cpp(5) : error C2143: syntax error : missing ';
+0059b32a	-	errors: 10x other name: ??2@YAPAXIPAX@Z ; ??0?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ ; ??1?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ  || 7x C3190: 'std::map<K,V>::map(void)' with the provided template arguments is not the explicit instantiation of any member function of 'std::map<K,V>'         with  || 3x other name: ??0?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ ; ??1?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ ; ?_M_empty_initia
+005b155a	005b2029	
+005b1d09	005cc0cb	
+005b1d71	005b2029	
+005cbe5d	0042b5a8	
+00817070	-	anonymous or not readable
+008170d0	-	anonymous or not readable
+008174b0	-	anonymous or not readable
+008174f0	-	anonymous or not readable
+00817840	-	anonymous or not readable
+00817e30	-	anonymous or not readable
+00578c0f	-	errors: 2x other name: ??$fill@PAUExperienceSpendInfo@CTCInventoryExperience@@U12@@std@@YAXPAUExperienceSpendInfo@CTCInventoryExperience@@0ABU12@@Z || 1x C2039: 'fill' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00578c0f.gen.cpp(54) : error C2143: syntax error : missing ';' befo || 1x C2039: 'fill' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00578c0f.gen.cpp(52) : error C2143: syntax error : missing ';' befo
+00471a4f	00451c83	
+005e1310	005e1cb0	
+005e2100	-	nearest 38 bytes differ, first +35 of 5f from 005e3cd0
+00754d80	-	anonymous or not readable
+00863030	005e3cd0	
+004ebdf1	-	errors: 9x other name: ??2@YAPAXIPAX@Z ; ??0__false_type@std@@QAE@XZ ; ??0C2DVector@@QAE@ABV0@@Z ; ?size@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ ; ??1?$allocator@VC2DVector@@@std@@QAE@XZ ; ??1?$_STL || 1x C2039: '_Construct' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\004ebdf1.gen.cpp(57) : error C2143: syntax error : missing '; || 1x C2039: '_Construct' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\004ebdf1.gen.cpp(56) : error C2143: syntax error : missing ';
+004f9fa3	-	nearest 123 bytes differ, first +1d of bb from 004dfa12
+0065fd83	0065f294	
+0065fecb	0065f294	
+0066056d	0065f294	
+007646c0	00763eb0	
+00412970	0040e350	
+00593b3f	0059271d	
+00593ce4	0059271d	
+00593d76	0059271d	
+00594a08	-	nearest 71 bytes differ, first +b of 6f from 005940d5
+00471f97	-	nearest 26 bytes differ, first +1c of 3a from 00472038
+0047232b	-	errors: 6x other name: ??2@YAPAXIPAX@Z ; ??0__false_type@std@@QAE@XZ ; ??$_Construct@W4EOpinionAttitudeType@@W41@@std@@YAXPAW4EOpinionAttitudeType@@ABW41@@Z ; ??$__uninitialized_fill_n@PAW4EOpinionAttitudeType@@IW41@@std@@Y
+007588a0	00759820	
+00758910	00759820	
+00758b70	00759820	
+00758fc0	-	nearest 77 bytes differ, first +0 of 54 from 00759820
+00759420	00759820	
+007597c0	00759820	
+00a96e40	-	nearest 18 bytes differ, first +0 of 13 from -
+009f66a0	009f65e0	
+00655c34	00655b33	
+00655fb0	00655b33	
+00615820	-	errors: 14x C2143: syntax error : missing ';' before '<'
+0065f3dd	0065f2af	
+0065fda8	0065f2af	
+0065fefc	0065f2af	
+0040fca0	-	errors: 4x C2143: syntax error : missing ';' before '<' || 1x C2039: 'allocator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0040fca0.gen.cpp(45) : error C2065: 'allocator' : undeclared i || 1x C2039: 'allocator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0040fca0.gen.cpp(44) : error C2065: 'allocator' : undeclared i
+00412c70	-	errors: 1x C2039: 'allocator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00412c70.gen.cpp(45) : error C2065: 'allocator' : undeclared i || 1x C2039: 'allocator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00412c70.gen.cpp(44) : error C2065: 'allocator' : undeclared i
+0049b7f0	0049ad70	
+0065f37a	0065f25e	
+0065fd39	0065f25e	
+004ae490	-	nearest 18 bytes differ, first +b of 33 from 006e6650
+00aa8f40	00aa8e80	
+006f25a0	006f3f00	
+00950c30	-	errors: 2x C2039: 'GetType' : is not a member of 'NEntityEvents::CEventBase'         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\engine\NEntityEve || 1x C2653: 'CAIStateGroup_JackDragon' : is not a class or namespace name         with         [             _Tp=C3DVector,             _Alloc=std::allocator<C3DVect
+00469309	-	errors: 3x C2143: syntax error : missing ';' before '<'
+00566dc0	00567790	
+0067e650	-	errors: 2x other name:  || 2x C2039: '__push_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0067e650.gen.cpp(47) : error C2143: syntax error : missing ' || 1x C2039: '__push_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0067e650.gen.cpp(46) : error C2143: syntax error : missing '
+0067f040	-	errors: 2x C2039: 'sort_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0067f040.gen.cpp(47) : error C2143: syntax error : missing ';' || 2x other name:  || 1x C2039: 'sort_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0067f040.gen.cpp(46) : error C2143: syntax error : missing ';'
+005f9c88	-	errors: 9x C2976: 'std::_Rb_tree_iterator' : too few template arguments         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_map.h(31
+00655eb4	-	nearest 16 bytes differ, first +8 of 1c from 0043fcf0
+009ca660	009cabc0	
+00462f50	-	errors: 2x C2039: '_M_allocate_and_copy' : is not a member of 'std::vector<_Tp,_Alloc>'         with         [             _Tp=bool,             _Alloc=std::allocator<bool
+005f7dd4	00a7d6f0	
+0076deb0	-	anonymous or not readable
+006f2de0	-	anonymous or not readable
+00bbd580	-	errors: 2x other name: ??2@YAPAXIPAX@Z ; ??0__false_type@std@@QAE@XZ ; ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z ; ??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std || 2x other name: ??2@YAPAXIPAX@Z ; ??0__false_type@std@@QAE@XZ ; ??$_Construct@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V12@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@ABV12 || 2x other name: ??2@YAPAXIPAX@Z ; ??0__false_type@std@@QAE@XZ ; ??0CPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@QAE@ABV01@@Z ; ??$_Construct@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V12
+006253d0	-	errors: 16x C2039: 'resize' : is not a member of 'std::vector<T,A>'         with         [             T=CQuestCardItem,             A=std::allocator<CQuestCardItem>        || 8x C2039: 'resize' : is not a member of 'std::vector<_Tp,_Alloc>'         with         [             _Tp=CQuestCardItem,             _Alloc=std::allocator<CQuestCa || 4x C2039: 'vector' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\006253d0.gen.cpp(31) : error C2143: syntax error : missing ';' be
+0067cff0	-	errors: 16x other name: ??2@YAPAXIPAX@Z ; ??0__false_type@std@@QAE@XZ ; ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z ; ?_M_incr@_List_iterator_base@std@@QAEXXZ ; ??9_List_iterator_base@std@@QBE_NABU01@@Z ; ??0?$_L || 16x C2039: 'insert' : is not a member of 'std::list<_Tp,_Alloc>'         with         [             _Tp=CReactionMatch *,             _Alloc=std::allocator<CReactio || 8x other name: 
+0043fe40	-	no landed text has the types CScreenMessage NPlayerGui
+0081ae50	-	errors: 3x C2653: 'CSkeletalMorphs' : is not a class or namespace name Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0081ae50.gen.cpp(4) : error C2653: 'CSkeletalMor || 3x C2653: 'CSkeletalMorphs' : is not a class or namespace name Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0081ae50.gen.cpp(5) : error C2653: 'CSkeletalMor || 3x C2653: 'CSkeletalMorphs' : is not a class or namespace name Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0081ae50.gen.cpp(6) : error C2653: 'CSkeletalMor
+00578f1a	00578fce	
+004b91f0	-	no landed text has the types CEntryNameIs SEntryIterator
+00a46680	-	errors: 6x C2039: '__insertion_sort' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a46680.gen.cpp(8) : error C2143: syntax error : missi || 3x C2039: '__insertion_sort' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a46680.gen.cpp(7) : error C2143: syntax error : missi || 2x C2039: '__insertion_sort' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a46680.gen.cpp(6) : error C2143: syntax error : missi
+009ef320	009aace0	
+00a3f470	-	errors: 14x other name: 
+00a70ee0	00a73530	
+008b2860	008b1d80	
+00a206f0	-	errors: 4x other name:  || 2x other name: ?GetTotalCost@CAStarState@CNavigatorAStar@@QBEMXZ ; ??RCAStarStateTotalGreaterThan@@QBE_NPBVCAStarState@CNavigatorAStar@@0@Z ; ??$__push_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotal || 1x C2039: '__push_heap' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a206f0.gen.cpp(8) : error C2143: syntax error : missing ';
+00558de0	-	errors: 7x C2039: 'CDraggableInto' : is not a member of 'NUISystem'         with         [             _Tp=CCountedPointer<NUISystem::CAction>,             _Alloc=std::all || 2x C2039: 'CDraggableInto' : is not a member of 'NUISystem' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00558de0.gen.cpp(5) : error C2653: 'std' : is not a || 2x C2039: 'CDraggableInto' : is not a member of 'NUISystem' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00558de0.gen.cpp(4) : error C2653: 'std' : is not a

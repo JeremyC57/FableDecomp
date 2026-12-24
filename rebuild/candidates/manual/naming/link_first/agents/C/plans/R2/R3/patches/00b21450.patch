@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b21450.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b21450.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b21450.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b21450.cpp
+@@ -5,13 +5,11 @@
+ // retail model of 0x00B20B10 / 0x00B21940 (CCardinalSpline = 12-byte CArray<C3DVector> + tension + flag).
+ // Shape: `index - 1 > 0 ? index - 1 : 0` is VC's branchless `setle ; dec ; and`; the upper clamp a signed compare and branch.
+ // Leaf: GetClosestParameterisedControlPoints
++#include "engine/C3DVector.h"
+ namespace NParticleEngine {
+ class CParticleSystem;
+ struct CParticleUpdateParameters;           // CParticleUpdateParameters<unsigned long, unsigned long>
+ 
+-struct C3DVector {
+-    float X, Y, Z;
+-};
+ 
+ template<class T> struct CArray {           // retail CArray<T>: three pointers
+     T* m_pData;

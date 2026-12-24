@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/4e/CTCNamedUserActionPoints_CTCNamedUserActionPoints_004e0398.cpp b/rebuild/src/compiled/00/4e/CTCNamedUserActionPoints_CTCNamedUserActionPoints_004e0398.cpp
+--- a/rebuild/src/compiled/00/4e/CTCNamedUserActionPoints_CTCNamedUserActionPoints_004e0398.cpp
++++ b/rebuild/src/compiled/00/4e/CTCNamedUserActionPoints_CTCNamedUserActionPoints_004e0398.cpp
+@@ -33,12 +33,18 @@
+ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+ public:
+     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
++#ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_DTOR_ROW
++    ~vector();                                           // 0x00414EA0
++#endif
+ };
+ }
+ class CCharString;
+ class CTCUserActionPointBase : public CTCBase {
+ public:
+     CTCUserActionPointBase(CThing& thing); // 0x007FEC60
++#ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_DTOR_ROW   // for the row of the deleting destructor 0x004E241C, which includes this file
++    virtual ~CTCUserActionPointBase();                   // 0x004DDF6F
++#endif
+     unsigned char _base[0x28];                        // +0x0C .. retail size 0x34
+ };
+ class CTCNamedUserActionPoints : public CTCUserActionPointBase {

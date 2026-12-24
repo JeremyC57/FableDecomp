@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
+@@ -34,15 +34,14 @@
+     virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
+ };
+ 
+-struct CResourceOwner_00bf3160 {                   // the resource manager's member at +0x10 of it
+-    unsigned char _body[4];
+-    ~CResourceOwner_00bf3160();                    // 0x00BF3160
++struct CEngineTreeFilerBase {                   // the resource manager's member at +0x10 of it
++    unsigned char _body[4];~CEngineTreeFilerBase();                    // 0x00BF3160
+ };
+ 
+ struct CEngineDynamic3DResourceManager {           // vtable 0x012A69DC: 0x14 bytes
+     virtual void v00();
+     unsigned char           _pad[0xc];             // +0x04 .. +0x10
+-    CResourceOwner_00bf3160 m_owner;               // +0x10
++    CEngineTreeFilerBase m_owner;               // +0x10
+     ~CEngineDynamic3DResourceManager() { }
+ };
+ 

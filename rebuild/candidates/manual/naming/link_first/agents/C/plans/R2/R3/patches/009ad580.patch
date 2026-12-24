@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad580.cpp b/rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad580.cpp
+--- a/rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad580.cpp
++++ b/rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad580.cpp
+@@ -18,9 +18,11 @@
+ };
+ class CCharString {
+ public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* PStringData;               // +0x00
+     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
+-    const char* GetPString() const { return PStringData == 0 ? "" : PStringData->PData; }
++    const char* GetPString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+     unsigned long GetCRC() const;
+ };
+ struct CCRC {

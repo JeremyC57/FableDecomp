@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/40/Global_GFHandleSystemInitError_00401c00.cpp b/rebuild/src/compiled/00/40/Global_GFHandleSystemInitError_00401c00.cpp
+--- a/rebuild/src/compiled/00/40/Global_GFHandleSystemInitError_00401c00.cpp
++++ b/rebuild/src/compiled/00/40/Global_GFHandleSystemInitError_00401c00.cpp
+@@ -1,13 +1,12 @@
++// void __stdcall GFHandleSystemInitError(unsigned long)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00401C00.
+ #include "fable_gfuninitialise.h"
+ 
+ #include <new>
+ 
+-extern "C" CCharString* __fastcall
+-FableCharStringAppendCString_0099F600(
+-    CCharString* result,
+-    const CCharString* left,
+-    const char* right);
+-
++CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
++// The left operand is a slot of the storage array below, so the call names its result object: the calling form of the operator.
++typedef CCharString* (__fastcall *AppendCString)(CCharString*, const CCharString*, const char*);
+ struct FableSystemInitErrorStorage
+ {
+     CCharStringData* slots[11];
+@@ -20,7 +19,7 @@
+     { \
+         GFGetSystemManager()->DisplayCriticalMessage( \
+             static_cast<const char*>( \
+-                *FableCharStringAppendCString_0099F600( \
++                *((AppendCString)(CCharString (__fastcall *)(const CCharString&, const char*))&operator+)( \
+                     result_pointer, \
+                     reinterpret_cast<const CCharString*>( \
+                         &storage.slots[0]), \

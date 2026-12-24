@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/85/NThingMapCThingMap_DebugDraw_0085cbd0.cpp b/rebuild/src/compiled/00/85/NThingMapCThingMap_DebugDraw_0085cbd0.cpp
+--- a/rebuild/src/compiled/00/85/NThingMapCThingMap_DebugDraw_0085cbd0.cpp
++++ b/rebuild/src/compiled/00/85/NThingMapCThingMap_DebugDraw_0085cbd0.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall NThingMap::CThingMap::DebugDraw(class C2DVector const &, long)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085CBD0.
+ // Original named locals and box-from-vector/extents helper; full shared owner.
+ // Leaf: ?DebugDraw@CThingMap@NThingMap@@QAEXABVC2DVector@@J@Z
+ // Flags: (none)
+@@ -15,14 +17,14 @@
+ #include "engine/CRenderManager.h"
+ extern double VIRTUAL_SCREEN_WIDTH;
+ extern CRenderManager* GPRenderManager;
+-float FABLE_FASTCALL GFXToY(float x);
++float FABLE_FASTCALL GFXScaleByWidth_009e23a0(float x);
+ void NThingMap::CThingMap::DebugDraw(const C2DVector& win_tl,long layer)
+ {
+  float map_draw_size=VIRTUAL_SCREEN_WIDTH*0.4;
+  long c1=layer;
+  if(layer<0||layer>=MaxLayers)return;
+  float pix_stepsizex=map_draw_size/MapwhoLevelInfo[c1].Extents.X;
+- float pix_stepsizey=GFXToY(pix_stepsizex);
++ float pix_stepsizey=GFXScaleByWidth_009e23a0(pix_stepsizex);
+  C2DVector tlpos=win_tl;
+  if(MapwhoLevelInfo[c1].Size==-1) {
+   if(PeekCell((unsigned char)c1,0,0).GetPFirstNode())

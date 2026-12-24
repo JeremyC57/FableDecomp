@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/9c/CFileInstaller_ProcessAlways_009c4f20.cpp b/rebuild/src/compiled/00/9c/CFileInstaller_ProcessAlways_009c4f20.cpp
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_ProcessAlways_009c4f20.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_ProcessAlways_009c4f20.cpp
+@@ -16,6 +16,8 @@
+ //   debt: no engine/CFileInstaller.h; engine/CActiveFile.h flattens its lists and decompressor, so CActiveFile is local).
+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ #include "engine/CCountedPointer.h"
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A> class _List_base; }
+ struct _RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+ class CCriticalSectionLock { public:
+     _RTL_CRITICAL_SECTION* CriticalSection;

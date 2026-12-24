@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/99/CDataOutputStream_WritePresizedString_00995a80.cpp b/rebuild/src/compiled/00/99/CDataOutputStream_WritePresizedString_00995a80.cpp
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WritePresizedString_00995a80.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WritePresizedString_00995a80.cpp
+@@ -25,8 +25,10 @@
+ };
+ class CCharString {
+ public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* PStringData;                       // +0x00
+-    const char* GetAsCharArray() const { return PStringData == 0 ? "" : PStringData->Data.PData; }
++    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
+     long GetLength() const { return PStringData == 0 ? 0 : PStringData->Data.StringLength; }
+ };
+ 

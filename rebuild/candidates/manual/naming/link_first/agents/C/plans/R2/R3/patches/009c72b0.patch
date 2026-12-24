@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/9c/CActiveFile_CActiveFile_009c72b0.cpp b/rebuild/src/compiled/00/9c/CActiveFile_CActiveFile_009c72b0.cpp
+--- a/rebuild/src/compiled/00/9c/CActiveFile_CActiveFile_009c72b0.cpp
++++ b/rebuild/src/compiled/00/9c/CActiveFile_CActiveFile_009c72b0.cpp
+@@ -1,4 +1,4 @@
+-// CActiveFile::CActiveFile(const CActiveFile& other) -- memberwise copy of a file-installer active file: handles, offsets and sizes, the counted file-info pointer (AddRef), the start time, the zlib decompressor, both STLport lists (fresh sentinel + range insert) and the decompression state
++// CFileInstaller::CActiveFile::CActiveFile(const CActiveFile& other) -- memberwise copy of a file-installer active file: handles, offsets and sizes, the counted file-info pointer (AddRef), the start time, the zlib decompressor, both STLport lists (fresh sentinel + range insert) and the decompression state
+ // Leaf: ??0CActiveFile
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C72B0, length 304 bytes (`ret 4`).
+ // Callees: CCompressorZlib::CCompressorZlib(const CCompressorZlib&) @ 0x009C7060 (landed), malloc @ 0x00BFEA0E,
+@@ -88,7 +88,8 @@
+ struct CPendingWrite { unsigned long Offset; void* PBuffer; unsigned long Size; };   // CFileInstaller::CPendingWrite (12 bytes)
+ struct CActiveRead;
+ 
+-struct CActiveFile {
++class CFileInstaller { public: class CActiveFile; };
++class CFileInstaller::CActiveFile { public:
+     void*           SrcFileHandle;          // +0x00
+     void*           DstFileHandle;          // +0x04
+     unsigned long   CurrentSrcOffset;       // +0x08
+@@ -115,7 +116,7 @@
+ void list<CPendingWrite>::_M_insert_dispatch(iterator, const_iterator, const_iterator, const __false_type&);   // 0x009C69C0
+ void list<CActiveRead*>::_M_insert_dispatch(iterator, const_iterator, const_iterator, const __false_type&);    // 0x009C6A10
+ 
+-CActiveFile::CActiveFile(const CActiveFile& other)
++CFileInstaller::CActiveFile::CActiveFile(const CActiveFile& other)
+     : SrcFileHandle(other.SrcFileHandle), DstFileHandle(other.DstFileHandle), CurrentSrcOffset(other.CurrentSrcOffset),
+       NoBytesRead(other.NoBytesRead), NoBytesWritten(other.NoBytesWritten), InputSize(other.InputSize),
+       OutputSize(other.OutputSize), PFileInfo(other.PFileInfo), MinWriteSize(other.MinWriteSize),

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/4e/STLvectorCCardPositionsDef_operator_004ebca9.cpp b/rebuild/src/compiled/00/4e/STLvectorCCardPositionsDef_operator_004ebca9.cpp
+--- a/rebuild/src/compiled/00/4e/STLvectorCCardPositionsDef_operator_004ebca9.cpp
++++ b/rebuild/src/compiled/00/4e/STLvectorCCardPositionsDef_operator_004ebca9.cpp
+@@ -46,7 +46,7 @@
+     typedef __false_type is_POD_type;
+ };
+ template <class T> CCardPositionsDef* __fastcall __copy_ptrs(const T* first, const T* last, T* result, const __false_type&);   // 0x004EBDB0
+-template <class T> void __fastcall __destroy_aux(T* first, T* last, const __false_type&);                                // 0x004DA61A
++template <class ForwardIter> void __fastcall __destroy_aux(ForwardIter first, ForwardIter last, const __false_type&);                                // 0x004DA61A
+ template <class T> void __fastcall _Construct(T* p, const T& val);                                                         // 0x004EBDF1
+ template <class T> FABLE_FORCEINLINE void __destroy(T* first, T* last, T*)
+ {

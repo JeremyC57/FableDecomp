@@ -1,0 +1,30 @@
+diff --git a/rebuild/include/engine/CTCCameraPointShapeActivationBase.h b/rebuild/include/engine/CTCCameraPointShapeActivationBase.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CTCCameraPointShapeActivationBase.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CTCCAMERAPOINTSHAPEACTIVATIONBASE_H
++#define FABLE_ENGINE_CTCCAMERAPOINTSHAPEACTIVATIONBASE_H
++// New shared header. Fable.exe RTTI of class table 0x0123AEDC: CTCCameraPointShapeActivationBase : CTCCameraPointDefinitionBase, CTCBase, CBaseClassNonCopyable, CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x01269B04); names from the PDB sets; members and size from Ego_r.pdb.
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CTCCameraPointDefinitionBase.h"
++class CTCCameraPointShapeActivationBase : public CTCCameraPointDefinitionBase {
++public:
++    virtual ~CTCCameraPointShapeActivationBase() { }                       // inline in retail: the derived classes' deleting destructors store this table
++    virtual bool IsLeafCriteriaMet();                                      // slot 29 0x0075D8F0
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTSHAPEACTIVATIONBASE_DRIVER_CTOR
++    // Opt-in for rows of deleting destructors of derived classes only. The initial values of the members are not modelled here.
++public:
++    CTCCameraPointShapeActivationBase(CThing& arg0) : CTCCameraPointDefinitionBase(arg0) { }
++#endif
++};
++#endif // FABLE_ENGINE_CTCCAMERAPOINTSHAPEACTIVATIONBASE_H

@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp
+@@ -17,6 +17,7 @@
+ //   girl handle is reached through ParentClass (virtual calls), its scripted-control reset is an inline helper taking it by
+ //   reference. Twin: CTH_ThunderBoy::Main 0x00EDF3A0 (seh_Boy +0x68).
+ // Identity: slot 1 of the class table 0x012F4208, which the class's own Alloc 0x00EDF910 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31   // ~CCountedPointer<MovieBase> declared only: 0x006E7AB0, called out of line
+ #include "fable_compiler.h"
+ namespace NScript { class CPredicateBase; }
+ class CCharString { public:
+@@ -71,12 +72,7 @@
+     CScriptGameResourceObjectBase() { }
+     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+ };
+-struct CResourcePImp {                                 // the handles' counted implementation pointer
+-    void* Data;
+-    void* Info;
+-    CResourcePImp() : Data(0), Info(0) { }
+-    ~CResourcePImp();                                  // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+     virtual void h001(); virtual void h002(); virtual void h003(); virtual void h004();
+     virtual void MoveToThing(const CScriptThing& thing, float speed, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d);   // slot 5 (+0x14)
+@@ -86,12 +82,12 @@
+     virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
+     virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
+     virtual bool IsPerformingScriptTask() const;   // slot 26 (+0x68)
+-    CResourcePImp PImp;                                // +0x08
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;                                // +0x08
+     bool IsValid() const;                                // 0x00CD23B9
+     void Release();                                    // 0x00CD2770
+ };
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
+-    CResourcePImp PImp;                                // +0x08
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;                                // +0x08
+     CScriptGameResourceObjectMovieBase() { }
+     // implicit destructor; out-of-line copy 0x006E7B80
+ };

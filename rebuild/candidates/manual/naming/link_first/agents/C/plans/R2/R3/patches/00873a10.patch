@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp b/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp
+--- a/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp
+@@ -24,7 +24,7 @@
+ class CBase { public:
+     virtual void v00();
+     unsigned char _body[0xa0];                     // +0x04..+0xa3 (retail)
+-    CBase(CGameCameraManager* manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
++    CBase(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
+ };
+ struct CSimplePointBase : CBase {                  // vtable 0x01277644
+     C3DVector StartPos;                            // +0xa4
+@@ -38,7 +38,7 @@
+ 
+ inline CSimplePointBase::CSimplePointBase(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def,
+                                    const C3DVector& position, const C3DVector& lookAt, bool allowLookAround)
+-    : CBase(&manager, def), Position(position), LookAtPos(lookAt), AllowLookAround(allowLookAround)
++    : CBase(manager, def), Position(position), LookAtPos(lookAt), AllowLookAround(allowLookAround)
+ {
+ }
+ }

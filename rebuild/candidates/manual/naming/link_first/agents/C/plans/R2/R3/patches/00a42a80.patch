@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_UnloadResource_00a42a80.cpp b/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_UnloadResource_00a42a80.cpp
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_UnloadResource_00a42a80.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_UnloadResource_00a42a80.cpp
+@@ -58,19 +58,21 @@
+ class CLipSyncDataBank;
+ 
+ class CLipSyncDataBankEntry { public:
++    class CData;
+     CIVCountedPointer Data;                        // +0x00 CIVCountedPointer<CData>
+ };
+ 
+-struct CLipSyncDataBankEntry_CData {
+-    unsigned char                       _resource[0x1c];   // CResource base (vptr .. LastUsedFrame)
++class CLipSyncDataBankEntry::CData { public:
++    virtual ~CData();
++    virtual bool UnloadResource();
++    unsigned char                       _resource[0x18];   // CResource base (vptr .. LastUsedFrame)
+     CCountedPointer<CLipSyncSampleData> LipSyncData;       // +0x1c
+     CCountedPointer<CBankFileAsyncData> FileData;          // +0x24
+     CLipSyncDataBankEntry*              Owner;             // +0x2c
+     CLipSyncDataBank*                   Bank;              // +0x30
+-    bool UnloadResource();
+ };
+ 
+-bool CLipSyncDataBankEntry_CData::UnloadResource()
++bool CLipSyncDataBankEntry::CData::UnloadResource()
+ {
+     if (LipSyncData.IsValid() && LipSyncData.GetRefCount() == 1) {
+         Owner->Data = 0;

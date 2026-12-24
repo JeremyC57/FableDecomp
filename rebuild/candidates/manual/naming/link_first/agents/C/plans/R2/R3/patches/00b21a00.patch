@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp
+@@ -25,19 +25,22 @@
+     bool              EndPointsConnected;                // +0x10
+ };
+ 
+-struct CParticleSystem;
++namespace NParticleEngine {
++class CParticleSystem;
++class CPSCSplineBase { public:
++class CSplinePosParamData { public:
++    CParticleSystem*      PParentParticleSystem;     // +0x00
++    const CCardinalSpline*      Spline;                    // +0x04
++    bool                  MaintainSplineShape;       // +0x08
++    CArray<unsigned long> SplinePosParam;            // +0x0C
++    CSplinePosParamData(const CCardinalSpline& spline);
++};
++};
++}
+ 
+-struct CSplinePosParamData {
+-    CParticleSystem*      PParentParticleSystem;         // +0x00
+-    CCardinalSpline*      Spline;                        // +0x04
+-    bool                  MaintainSplineShape;           // +0x08
+-    CArray<unsigned long> SplinePosParam;                // +0x0C
+-    CSplinePosParamData(CCardinalSpline* spline);
+-};
+-
+-CSplinePosParamData::CSplinePosParamData(CCardinalSpline* spline)
+-    : Spline(spline)
++NParticleEngine::CPSCSplineBase::CSplinePosParamData::CSplinePosParamData(const CCardinalSpline& spline)
++: Spline(&spline)
+ {
+-    unsigned long count = Spline->ControlPoints.size();
+-    SplinePosParam.resize(count, 0);
+-}
+\ No newline at end of file
++unsigned long count = Spline->ControlPoints.size();
++SplinePosParam.resize(count, 0);
++}

@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_scalardeletingdestructor_008cc260.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_scalardeletingdestructor_008cc260.cpp
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_scalardeletingdestructor_008cc260.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_scalardeletingdestructor_008cc260.cpp
+@@ -1,14 +1,14 @@
+-struct CModeSummonerLightningOrb {
+-    void* vftable;
++// public: virtual void * __thiscall NCreatureMode::CModeSummonerLightningOrb::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008CC260.
++#pragma optimize("", on)
++namespace NCreatureMode {
++class CModeSummonerLightningOrb { public:
++    CModeSummonerLightningOrb() { }
++    virtual ~CModeSummonerLightningOrb();
+ };
++}
+ 
+-void __fastcall CModeSummonerLightningOrb_dtor(CModeSummonerLightningOrb* mode);
+-void operator delete(void*);
+-
+-void* __fastcall CModeSummonerLightningOrb_scalar_deleting_destructor(CModeSummonerLightningOrb* mode, int edx_unused, unsigned int flags)
+-{
+-    CModeSummonerLightningOrb_dtor(mode);
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new NCreatureMode::CModeSummonerLightningOrb; }
++}

@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp
+@@ -16,19 +16,23 @@
+ #include "engine/CIVCountedPointeeBase.h"
+ #include "engine/C3DMeshInfo.h"
+ #include "engine/CEngineSimulationManager.h"
++#include "engine/CCountedPointer.h"
+ class CEngineSimulationBase;
+ struct SimulationCountInfo {int References;void(__fastcall* Destroy)(CEngineSimulationBase*);CEngineSimulationBase* Object;};
+-struct SimulationPointer {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class CCountedPointer<CEngineSimulationBase> {
++public:
+  CEngineSimulationBase* Data;SimulationCountInfo* Info;
+- SimulationPointer(CEngineSimulationBase*); //00BA7CF0
+- ~SimulationPointer(){if(Info){--Info->References;if(Info->References==0){Info->Destroy(Info->Object);delete Info;}}Data=0;Info=0;}
++ CCountedPointer(CEngineSimulationBase*); //00BA7CF0
++ ~CCountedPointer(){if(Info){--Info->References;if(Info->References==0){Info->Destroy(Info->Object);delete Info;}}Data=0;Info=0;}
+ };
+-struct SimulationArray {SimulationPointer* Start;SimulationPointer* Finish;SimulationPointer* Limit;bool Empty()const{return Start==Finish;}};
++struct SimulationArray {CCountedPointer<CEngineSimulationBase>* Start;CCountedPointer<CEngineSimulationBase>* Finish;CCountedPointer<CEngineSimulationBase>* Limit;bool Empty()const{return Start==Finish;}};
+ // Native CIVCountedPointer pointee: actual unsigned IVRefCount and const Delete slot1 (0042D930).
+ class CEnginePrimitiveSimulationInfo:public CIVCountedPointeeBase { public:
+  SimulationArray Simulations;
+  CEnginePrimitiveSimulationInfo(); //00B81E00
+- void AddSimulation(unsigned int,const SimulationPointer&); //00B82330
++ void AddSimulation(unsigned long, CCountedPointer<CEngineSimulationBase> const&); //00B82330
+  void Release(){if(--IVRefCount==0)Delete();}   // CIVCountedPointeeBase::Delete, slot 1 (0x0042D930), as a virtual call
+ };
+ struct SimulationInfoPointer {
+@@ -56,7 +60,7 @@
+   Simulation(this).Set(new CEnginePrimitiveSimulationInfo);
+   for(unsigned int i=0;i<mesh.PrimitiveCount;++i){
+    if(!mesh.Primitives[i].ClothPrimitives.Empty()){
+-    SimulationPointer simulation(new CEngineClothSimulation2DAnimatedMesh(info,i,this));Simulation(this).Data->AddSimulation(i,simulation);
++    CCountedPointer<CEngineSimulationBase> simulation(new CEngineClothSimulation2DAnimatedMesh(info,i,this));Simulation(this).Data->AddSimulation(i,simulation);
+    }
+   }
+   g_SimulationManager->AddSimulationInfo(Simulation(this),true,true);

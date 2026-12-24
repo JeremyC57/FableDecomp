@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/74/std_finalinsertionsort_00743b70.cpp b/rebuild/src/compiled/00/74/std_finalinsertionsort_00743b70.cpp
+--- a/rebuild/src/compiled/00/74/std_finalinsertionsort_00743b70.cpp
++++ b/rebuild/src/compiled/00/74/std_finalinsertionsort_00743b70.cpp
+@@ -10,6 +10,9 @@
+ //   passes the null value-type tag (`push 0`).
+ // Element: the CTCCreatureModeManager mode registry (CVectorMap<unsigned long, CRegisteredModeInfo>), as landed
+ //   __partial_sort 0x00743470 / __unguarded_insertion_sort_aux 0x0073D720.
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#include <new>
++#include "stlport/fable_containers.h"
+ class CThing;
+ class CTCCreatureModeManager {
+ public:
+@@ -18,41 +21,10 @@
+         CModeBase* (__cdecl* AllocFunc)(CThing*);
+     };
+ };
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                             // +0x00
+-    B second;                                            // +0x04
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-}
+-
+ template <class K, class V> class CKeyPairCompareLess {  // empty, passed by value
+ public:
+     bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+-
+ typedef std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModePair;
+ typedef CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModeLess;
+-
+-namespace std {
+-void __fastcall __insertion_sort(TModePair* first, TModePair* last, TModeLess comp);                          // 0x00743430
+-void __fastcall __unguarded_insertion_sort_aux(TModePair* first, TModePair* last, TModePair*, TModeLess comp); // 0x0073D720
+-
+-inline void __unguarded_insertion_sort(TModePair* first, TModePair* last, TModeLess comp)
+-{
+-    __unguarded_insertion_sort_aux(first, last, (TModePair*)0, comp);
+-}
+-
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__last - __first > 16) {
+-        __insertion_sort(__first, __first + 16, __comp);
+-        __unguarded_insertion_sort(__first + 16, __last, __comp);
+-    }
+-    else
+-        __insertion_sort(__first, __last, __comp);
+-}
+-template void __fastcall __final_insertion_sort(TModePair*, TModePair*, TModeLess);
+-}
+\ No newline at end of file
++template void __fastcall std::__final_insertion_sort<std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> >(std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>);

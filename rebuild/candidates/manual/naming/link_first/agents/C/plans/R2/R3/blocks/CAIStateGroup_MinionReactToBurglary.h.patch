@@ -1,0 +1,20 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_MinionReactToBurglary.h b/rebuild/include/engine/CAIStateGroup_MinionReactToBurglary.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionReactToBurglary.h
+@@ -0,0 +1,15 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOBURGLARY_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOBURGLARY_H
++// New shared header. Fable.exe RTTI of class table 0x0128C4E0: CAIStateGroup_MinionReactToBurglary : CAIStateGroupBase, CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x01288C60); names from the PDB sets; members and size from Ego_r.pdb.
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++class CAIStateGroup_MinionReactToBurglary : public CAIStateGroupBase {
++public:
++    virtual bool IsRunnable();                                             // slot 11 0x00957F20
++    virtual void Update();                                                 // slot 12 0x00958000
++    CIntelligentPointer<const CThing> PBurglar; // +0x14
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToBurglary) == 0x1c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOBURGLARY_H

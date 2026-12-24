@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/44/CPlayerManager_CPlayerManager_0044a3b0.cpp b/rebuild/src/compiled/00/44/CPlayerManager_CPlayerManager_0044a3b0.cpp
+--- a/rebuild/src/compiled/00/44/CPlayerManager_CPlayerManager_0044a3b0.cpp
++++ b/rebuild/src/compiled/00/44/CPlayerManager_CPlayerManager_0044a3b0.cpp
+@@ -57,7 +57,7 @@
+ };
+ // Same-TU stand-in for the out-of-line overflow (the real body is 0x00433530 in another TU): it never reads the tag.
+ #pragma auto_inline(off)
+-template <> __declspec(noinline) void vector<CCharString, allocator<CCharString> >::_M_insert_overflow(CCharString* pos,
++template <> inline __declspec(noinline) void vector<CCharString, allocator<CCharString> >::_M_insert_overflow(CCharString* pos,
+     const CCharString& x, const __false_type&, unsigned int fillLen, bool atEnd)
+ {
+     for (; fillLen != 0; --fillLen)

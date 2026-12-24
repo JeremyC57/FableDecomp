@@ -1,0 +1,79 @@
+diff --git a/rebuild/src/compiled/00/9d/CRetailTree009d2d00_operator_009d3420.cpp b/rebuild/src/compiled/00/9d/CRetailTree009d2d00_operator_009d3420.cpp
+--- a/rebuild/src/compiled/00/9d/CRetailTree009d2d00_operator_009d3420.cpp
++++ b/rebuild/src/compiled/00/9d/CRetailTree009d2d00_operator_009d3420.cpp
+@@ -1,4 +1,4 @@
+-// CRetailTree_009d2d00::operator=(const CRetailTree_009d2d00&) -- inlined clear (Erase @ 0x00579435, head reset, size zeroed), Copy @ 0x009D2D00 under the head, leftmost/rightmost walks, size copied
++// std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long> > >::operator=(const std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long> > >&) -- inlined clear (Erase @ 0x00579435, head reset, size zeroed), Copy @ 0x009D2D00 under the head, leftmost/rightmost walks, size copied
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D3420, oracle length 178 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -10,18 +10,31 @@
+ // either the head is reset for an empty source or the source's root is cloned under the head
+ // (Copy @ 0x009D2D00, with a named head local across the call), the leftmost/rightmost links
+ // re-derived and the count copied. The manifest label is propagated. One of 14 bodies.
+-struct CRetailTree_009d2d00 {
+-    struct node {
+-        unsigned char color;               // +0
+-        unsigned char _pad[3];
+-        node* parent;                      // +4
+-        node* left;                        // +8
+-        node* right;                       // +0xC
+-    };
+-    node* head;                            // +0
++class CCharString;
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T> struct _Rb_tree_node; }
++namespace std { template <class K, class V, class S, class C = less<K>, class A = allocator<V> > class _Rb_tree; }
++namespace std { template <class T> struct _Select1st; }
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct _Rb_tree_node<std::pair<CCharString const, unsigned long> > {
++    unsigned char color;               // +0
++    unsigned char _pad[3];
++    _Rb_tree_node* parent;                      // +4
++    _Rb_tree_node* left;                        // +8
++    _Rb_tree_node* right;                       // +0xC
++};
++template <>
++class _Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long> > > {
++public:
++    std::_Rb_tree_node<std::pair<CCharString const, unsigned long> >* head;                            // +0
+     unsigned long size;                    // +4
+-    void Erase(node* root);                // 0x00579435
+-    node* Copy(node* src, node* parent);   // 0x009D2D00
++    void Erase(std::_Rb_tree_node<std::pair<CCharString const, unsigned long> >* root);                // 0x00579435
++    std::_Rb_tree_node<std::pair<CCharString const, unsigned long> >* _M_copy(std::_Rb_tree_node<std::pair<CCharString const, unsigned long> >* src, std::_Rb_tree_node<std::pair<CCharString const, unsigned long> >* parent);   // 0x009D2D00
+     void Clear()
+     {
+         if (size) {
+@@ -32,10 +45,11 @@
+             size = 0;
+         }
+     }
+-    CRetailTree_009d2d00& operator=(const CRetailTree_009d2d00& other);
++    _Rb_tree& operator=(const _Rb_tree& other);
+ };
++}
+ 
+-CRetailTree_009d2d00& CRetailTree_009d2d00::operator=(const CRetailTree_009d2d00& other)
++std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long> > >& std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long> > >::operator=(const std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long> > >& other)
+ {
+     if (this != &other) {
+         Clear();
+@@ -46,9 +60,9 @@
+             head->right = head;
+         }
+         else {
+-            node* h = head;                // named: retail keeps the head in edi across the Copy call
+-            h->parent = Copy(other.head->parent, h);
+-            node* n = head->parent;
++            std::_Rb_tree_node<std::pair<CCharString const, unsigned long> >* h = head;                // named: retail keeps the head in edi across the Copy call
++            h->parent = _M_copy(other.head->parent, h);
++            std::_Rb_tree_node<std::pair<CCharString const, unsigned long> >* n = head->parent;
+             while (n->left)
+                 n = n->left;
+             head->left = n;

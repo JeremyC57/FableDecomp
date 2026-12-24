@@ -1,0 +1,56 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCSpellContainer_AddChildDynamically_00545f00.cpp b/rebuild/src/compiled/00/54/NUISystemCSpellContainer_AddChildDynamically_00545f00.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCSpellContainer_AddChildDynamically_00545f00.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCSpellContainer_AddChildDynamically_00545f00.cpp
+@@ -1,3 +1,4 @@
++#define FABLE_RETAIL_STLP_VECTOR_INSERT_OUTOFLINE
+ // NUISystem::CSpellContainer::AddChildDynamically(CCountedPointer<CComponent>& child, unsigned long index) -- give the new child the per-state position and colour of the child currently in slot index, then, when index is a valid slot, insert the child there, parent it to the container, initialise it and re-apply the state of the component now in that slot (the new child itself)
+ // Leaf: ?AddChildDynamically@CSpellContainer@NUISystem@@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00545F00, 332 bytes (+ int3 padding), `ret 8`. Slot 142 of the CSpellContainer
+@@ -23,25 +24,14 @@
+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+ #include "stlport/fable_map.h"
+ 
++namespace NUISystem { class CComponent; }
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ namespace NUISystem {
+ 
+ typedef std::map<unsigned long, CUIState> CStateMap;          // STLport, 12 bytes
+ typedef CStateMap::iterator CStateMapIterator;
+ class CComponent;
+-struct CCountedComponentPointer {           // CCountedPointer<NUISystem::CComponent>
+-    CComponent* Object;
+-    void*       Info;
+-    CComponent* operator->() const { return Object; }
+-};
+-struct CComponentPointerVector {            // STLport vector<CCountedPointer<CComponent>>
+-    CCountedComponentPointer* _M_start;
+-    CCountedComponentPointer* _M_finish;
+-    CCountedComponentPointer* _M_end_of_storage;
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    CCountedComponentPointer* begin() { return _M_start; }
+-    CCountedComponentPointer& operator[](unsigned int i) { return _M_start[i]; }
+-    CCountedComponentPointer* insert(CCountedComponentPointer* position, const CCountedComponentPointer& x);   // 0x00535B10
+-};
+ class CComponent {
+ public:
+     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+@@ -63,15 +53,15 @@
+     virtual void v083(); virtual void v084(); virtual void v085();
+     virtual long GetState();                                        // slot 86 (+0x158)
+     unsigned char _pad04[0xb0 - 4];
+-    CComponentPointerVector Children;       // +0xb0
++    std::vector<CCountedPointer<CComponent> > Children;       // +0xb0
+     unsigned char _padbc[0x15c - 0xbc];
+ };
+ class CSpellContainer : public CComponent {
+ public:
+-    virtual void AddChildDynamically(CCountedComponentPointer& child, unsigned long index);
++    virtual void AddChildDynamically(CCountedPointer<CComponent>& child, unsigned long index);
+ };
+ 
+-void CSpellContainer::AddChildDynamically(CCountedComponentPointer& child, unsigned long index)
++void CSpellContainer::AddChildDynamically(CCountedPointer<CComponent>& child, unsigned long index)
+ {
+     CStateMap& states = child->GetStates();
+     for (CStateMapIterator it = states.begin(); it != states.end(); ++it) {

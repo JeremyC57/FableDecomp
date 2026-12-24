@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp b/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp
+--- a/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp
++++ b/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp
+@@ -46,11 +46,16 @@
+     virtual void* GetHead() = 0;            // slot 11
+ };
+ 
+-template <class T>
+-class PKCTRList : public CPKList {          // vtable 0x012B7DF8 for the region nodes
++struct SRegionNode {                        // 16 bytes (MarkRegion 0x00C465F0)
++    long  m_visited;                        // +0x00
++    long  m_x;                              // +0x04
++    long  m_y;                              // +0x08
++    float m_length;                         // +0x0c
++};
++class CVtable_012b7df8 : public CPKList {          // vtable 0x012B7DF8 for the region nodes
+ public:
+-    PKCTRList(CNodeAllocator* allocator);   // 0x00C46CE0
+-    virtual ~PKCTRList() { }                // out of line at 0x00C46D30
++    CVtable_012b7df8(CNodeAllocator* allocator);   // 0x00C46CE0
++    ~CVtable_012b7df8() { }                // out of line at 0x00C46D30
+     virtual long Compare(const void* a, const void* b) const;
+     virtual void v01();
+     virtual void v02();
+@@ -62,10 +67,10 @@
+     virtual void Add(void* item);
+     virtual void v10();
+     virtual void* GetHead();
+-    T* GetFirst() { return (T*)GetHead(); }
+-    T* PopFirst()
++    SRegionNode* GetFirst() { return (SRegionNode*)GetHead(); }
++    SRegionNode* PopFirst()
+     {
+-        T* item = GetFirst();
++        SRegionNode* item = GetFirst();
+         if (item)
+             Remove(item);
+         return item;
+@@ -74,17 +79,11 @@
+     PKCTRRedblackTree  m_impl;                    // +0x08
+ };
+ 
+-struct SRegionNode {                        // 16 bytes (MarkRegion 0x00C465F0)
+-    long  m_visited;                        // +0x00
+-    long  m_x;                              // +0x04
+-    long  m_y;                              // +0x08
+-    float m_length;                         // +0x0c
+-};
+ 
+ class CVarState_00c37050 {
+ public:
+     CNodeAllocator         m_allocator;     // +0x00
+-    PKCTRList<SRegionNode> m_regions;       // +0x04
++    CVtable_012b7df8 m_regions;       // +0x04
+     float                  m_cellSize;      // +0x34
+     float                  m_radius;        // +0x38
+     ~CVarState_00c37050();

@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/4a/CPersistTraitsESaveType_TransferBinaryIn_004aa270.cpp b/rebuild/src/compiled/00/4a/CPersistTraitsESaveType_TransferBinaryIn_004aa270.cpp
+--- a/rebuild/src/compiled/00/4a/CPersistTraitsESaveType_TransferBinaryIn_004aa270.cpp
++++ b/rebuild/src/compiled/00/4a/CPersistTraitsESaveType_TransferBinaryIn_004aa270.cpp
+@@ -36,7 +36,7 @@
+             ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+     }
+ };
+-enum ESaveType { };                                     // enumerators not needed here
++class CWorld { public: enum ESaveType { }; };                                     // enumerators not needed here
+ template <class T> class CPersistTraits {
+ public:
+     T DefaultVal;                                      // Ego_r.pdb (not touched here)
+@@ -47,4 +47,4 @@
+         value = number;
+     }
+ };
+-template void CPersistTraits<ESaveType>::TransferBinaryIn(CMemoryDataInputStream&, ESaveType&);
+\ No newline at end of file
++template void CPersistTraits<CWorld::ESaveType>::TransferBinaryIn(CMemoryDataInputStream&, CWorld::ESaveType&);
+\ No newline at end of file

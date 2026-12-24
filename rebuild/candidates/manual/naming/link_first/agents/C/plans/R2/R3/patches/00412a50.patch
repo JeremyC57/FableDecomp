@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/41/stdvectorENavigatorType_resize_00412a50.cpp b/rebuild/src/compiled/00/41/stdvectorENavigatorType_resize_00412a50.cpp
+--- a/rebuild/src/compiled/00/41/stdvectorENavigatorType_resize_00412a50.cpp
++++ b/rebuild/src/compiled/00/41/stdvectorENavigatorType_resize_00412a50.cpp
+@@ -8,7 +8,7 @@
+ // end() - end() elements, then _M_finish = the copy's end); else the out-of-line fill insert 0x00411F10 at end() with
+ // new_size - size() copies of x (x passed by value).
+ // Shape: /O2 (16-aligned entry).
+-enum ENavigatorType { NAVIGATOR_TYPE_NONE };
++enum ETutorialCategory { TUTORIAL_CATEGORY_NONE };
+ namespace std {
+ template <class T> class allocator {};
+ template <class InputIter, class OutputIter>
+@@ -37,9 +37,9 @@
+         _M_finish = i;
+         return first;
+     }
+-    void _M_fill_insert(iterator pos, unsigned int n, T x);   // 0x00411F10
+-    void insert(iterator pos, unsigned int n, T x) { _M_fill_insert(pos, n, x); }
+-    void resize(unsigned int new_size, T x)
++    void _M_fill_insert(iterator pos, unsigned int n, const T& x);   // 0x00411F10
++    void insert(iterator pos, unsigned int n, const T& x) { _M_fill_insert(pos, n, x); }
++    void resize(unsigned int new_size, const T& x)
+     {
+         if (new_size < size())
+             erase(begin() + new_size, end());
+@@ -47,5 +47,5 @@
+             insert(end(), new_size - size(), x);
+     }
+ };
+-template void vector<ENavigatorType>::resize(unsigned int, ENavigatorType);
++template void vector<ETutorialCategory>::resize(unsigned int, const ETutorialCategory&);
+ }
+\ No newline at end of file

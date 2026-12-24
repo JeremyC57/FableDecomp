@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_operator_005f9f5a.cpp b/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_operator_005f9f5a.cpp
+--- a/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_operator_005f9f5a.cpp
++++ b/rebuild/src/compiled/00/5f/stdvectorCDefPointerconstCHeroAbilityDef_operator_005f9f5a.cpp
+@@ -55,7 +55,8 @@
+     __destroy_aux(first, last, __false_type());
+ }
+ 
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
+ public:
+     typedef T* pointer;
+     typedef const T* const_pointer;
+@@ -65,12 +66,16 @@
+ 
+     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+     unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
+-    pointer _M_allocate_and_copy(unsigned int n, const_pointer first, const_pointer last);   // 0x005F83D7
++protected:
++    template <class ForwardIter> pointer _M_allocate_and_copy(unsigned int n, ForwardIter first, ForwardIter last);
++public:   // 0x005F83D7
++protected:
+     void _M_clear();                                                                        // 0x005F9F37
++public:
+     vector& operator=(const vector& x);
+ };
+ 
+-template <class T> vector<T>& vector<T>::operator=(const vector<T>& x)
++template <class T, class A> vector<T, A>& vector<T, A>::operator=(const vector<T, A>& x)
+ {
+     if (&x != this) {
+         const unsigned int xlen = x.size();

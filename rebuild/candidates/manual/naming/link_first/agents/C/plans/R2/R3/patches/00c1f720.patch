@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp b/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
+--- a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
+@@ -8,10 +8,10 @@
+ // but EH state 0 once it is constructed); this class installs its vtable (0x012B3498), stores the
+ // argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C35170.
+ // One of 8 bodies of this shape.
+-struct CVtable_012b3498_Base {
++struct CItem {
+     virtual void v00();
+-    CVtable_012b3498_Base() { }
+-    ~CVtable_012b3498_Base() { }
++    CItem() { }
++    virtual ~CItem() { }
+ };
+ 
+ struct CMember_00c35170 {
+@@ -20,7 +20,7 @@
+     ~CMember_00c35170();
+ };
+ 
+-struct CVtable_012b3498 : CVtable_012b3498_Base {
++struct CVtable_012b3498 : CItem {
+     void* m_pValue;                        // +0x4
+     CMember_00c35170 m_member;                       // +0x8
+     virtual void v00();
+@@ -28,7 +28,7 @@
+ };
+ 
+ CVtable_012b3498::CVtable_012b3498(void* value)
+-    : CVtable_012b3498_Base()
++    : CItem()
+     , m_pValue(value)
+     , m_member()
+ {

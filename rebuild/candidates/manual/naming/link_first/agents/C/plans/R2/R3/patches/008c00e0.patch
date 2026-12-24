@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionAmbush_scalardeletingdestructor_008c00e0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionAmbush_scalardeletingdestructor_008c00e0.cpp
+--- a/rebuild/src/compiled/00/8c/CCreatureActionAmbush_scalardeletingdestructor_008c00e0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionAmbush_scalardeletingdestructor_008c00e0.cpp
+@@ -1,17 +1,11 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCreatureAction_Ambush { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_Ambush_scalar_deleting_destructor(CCreatureAction_Ambush* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CCreatureAction_Ambush::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008C00E0.
++#define FABLE_RETAIL_CCREATUREACTION_AMBUSH_VIRTUAL_MODEL
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_KRAKEN_ROAR
++#include "engine/CCreatureAction_Ambush.h"
++namespace {
++void* MakeOne(const CCreatureAction_Ambush& other) { return new CCreatureAction_Ambush(other); }
++}

@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/53/NUISystemCViewport_AddFakeChild_0053fcd0.cpp b/rebuild/src/compiled/00/53/NUISystemCViewport_AddFakeChild_0053fcd0.cpp
+--- a/rebuild/src/compiled/00/53/NUISystemCViewport_AddFakeChild_0053fcd0.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCViewport_AddFakeChild_0053fcd0.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?AddFakeChild@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
++// Leaf: ?AddFakeChild@CViewport@NUISystemUAEXPAVCComponent@2Z
+ // NUISystem::CViewport::AddFakeChild(CComponent* child) -- append the component to the fake-child vector at +0x164 and make this viewport its parent
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0053FCD0, length 48 bytes.
+ // Callees: vector<CComponent*>::push_back(const CComponent*&) @ 0x00486024 (manifest "Vector_PushBack"; the
+@@ -6,16 +6,15 @@
+ // (+0x168: SetParent(CComponent*)) with `this` pushed. The child is re-read from its slot for the call.
+ // Layout: CViewport's fake-child vector sits at +0x164 (the constructor at 0x0054EA00 clears it); the
+ // component vtable slot count is modelled with fillers.
++namespace std { template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:
++    T* _M_start; T* _M_finish; T* _M_end_of_storage;
++    void push_back(T const& x);                     // 0x00486024 for CComponent*
++}; }
+ namespace NUISystem {
+ 
+ class CComponent;
+ 
+-struct CComponentVector {                      // 12-byte retail vector {first, last, end}
+-    CComponent* m_pFirst;
+-    CComponent* m_pLast;
+-    CComponent* m_pEnd;
+-    void push_back(CComponent* const& child);  // 0x00486024
+-};
+ 
+ class CComponent { public:
+     virtual void v00();
+@@ -42,7 +41,7 @@
+ 
+ class CViewport : public CComponent { public:
+     unsigned char    _pad04[0x160];            // +0x004..+0x163
+-    CComponentVector m_fakeChildren;           // +0x164
++    std::vector<CComponent*> m_fakeChildren;           // +0x164
+     virtual void AddFakeChild(CComponent* child);
+ };
+ 

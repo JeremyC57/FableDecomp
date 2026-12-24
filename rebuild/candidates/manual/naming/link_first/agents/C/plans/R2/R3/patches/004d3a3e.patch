@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCCameraPointShapeActivationBase_scalardeletingdestructor_004d3a3e.cpp b/rebuild/src/compiled/00/4d/CTCCameraPointShapeActivationBase_scalardeletingdestructor_004d3a3e.cpp
+--- a/rebuild/src/compiled/00/4d/CTCCameraPointShapeActivationBase_scalardeletingdestructor_004d3a3e.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCameraPointShapeActivationBase_scalardeletingdestructor_004d3a3e.cpp
+@@ -1,20 +1,9 @@
++// public: virtual void * __thiscall CTCCameraPointShapeActivationBase::`scalar deleting dtor'(unsigned int)
+ // Leaf: ?CTCCameraPointShapeActivationBase_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointShapeActivationBase@@HI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3A3E.
+ #pragma optimize("s", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-struct CTCCameraPointShapeActivationBase
+-{
+-    void* vftable;
+-};
+-extern void* const g_CTCCameraPointShapeActivationBase_vftable;
+-void operator delete(void*);
+-void* __fastcall CTCCameraPointShapeActivationBase_scalar_deleting_destructor(CTCCameraPointShapeActivationBase* activation, int, unsigned int flags)
+-{
+-    activation->vftable = (void*)&g_CTCCameraPointShapeActivationBase_vftable;
+-    ((CTCBase*)(activation))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(activation);
+-    return activation;
+-}
+\ No newline at end of file
++#include "engine/CTCCameraPointShapeActivationBase.h"
++// The destructor call emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void DestroyOne(CTCCameraPointShapeActivationBase* point) { point->CTCCameraPointShapeActivationBase::~CTCCameraPointShapeActivationBase(); }
++}

@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/43/CFrontEndDef_operator_00432e60.cpp b/rebuild/src/compiled/00/43/CFrontEndDef_operator_00432e60.cpp
+--- a/rebuild/src/compiled/00/43/CFrontEndDef_operator_00432e60.cpp
++++ b/rebuild/src/compiled/00/43/CFrontEndDef_operator_00432e60.cpp
+@@ -46,15 +46,19 @@
+ };
+ #pragma pack(pop)
+ 
+-template<class T> struct CRetailVector {                // begin/end/capacity
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:                // begin/end/capacity
+     T* m_first; T* m_last; T* m_end;
+-    CRetailVector& operator=(const CRetailVector& other);
++    vector& operator=(const vector& other);
+ };
++}
+ 
+ struct CKeyPairCompareLess {};
+ 
+ template<class K, class V> class CVectorMap { public:          // retail: 14 bytes
+-    CRetailVector<V>    m_vector;                       // +0x00
++    std::vector<V>    m_vector;                       // +0x00
+     CKeyPairCompareLess m_compare;                      // +0x0c (empty)
+     bool                m_sorted;                       // +0x0d
+     FABLE_FORCEINLINE CVectorMap& operator=(const CVectorMap& other)
+@@ -85,7 +89,7 @@
+ #pragma pack(pop)
+ 
+ class CFrontEndDef : public CParentDefClassBase { public:
+-    CRetailVector<CCharString> vAttractModeMovie;       // +0x3c
++    std::vector<CCharString> vAttractModeMovie;       // +0x3c
+     long ErrorMessageBackgroundGraphic;                 // +0x48
+     long ButtonABigGraphic;                             // +0x4c
+     long ButtonBBigGraphic;                             // +0x50

@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/63/CPlayer_InitModeClickPastText_006359c0.cpp b/rebuild/src/compiled/00/63/CPlayer_InitModeClickPastText_006359c0.cpp
+--- a/rebuild/src/compiled/00/63/CPlayer_InitModeClickPastText_006359c0.cpp
++++ b/rebuild/src/compiled/00/63/CPlayer_InitModeClickPastText_006359c0.cpp
+@@ -12,9 +12,10 @@
+ // Shape: the character is fetched three times (null test, dead test, then the component lookup); the inlined map
+ // `find` takes the key by value, so its copy lands in the dead mode-argument slot.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CPLAYER_INITMODECLICKPASTTEXT_DECL
+ #include "engine/CPlayer.h"
+ 
+-typedef long EPlayerMode;
++enum EPlayerMode { };
+ class CProcessedInput;
+ 
+ struct CInputProcessVirtuals {
+@@ -68,18 +69,14 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CPlayer_Methods : CPlayer {
+-    CThing_Retail* GetPlayerCharacter() { return (CThing_Retail*)reinterpret_cast<CBaseIntelligentPointer*>(this->PlayerCharacter)->GetPItem(); }
+-    void InitModeClickPastText(EPlayerMode mode, CProcessedInput* input);
+-};
+ 
+-void CPlayer_Methods::InitModeClickPastText(EPlayerMode mode, CProcessedInput* input)
++void CPlayer::InitModeClickPastText(EPlayerMode mode, CProcessedInput* input)
+ {
+     reinterpret_cast<CInputProcessYesNoQuestionRetail*>(this->InputProcessYesNoQuestion_ptr)->Mode = mode;
+     reinterpret_cast<CInputProcessVirtuals*>(this->InputProcessYesNoQuestion_ptr)->AddToInterface(this->PlayerInterface);
+     reinterpret_cast<CInputProcessVirtuals*>(this->InputProcessRightStickLookAround_ptr)->AddToInterface(this->PlayerInterface);
+-    if (GetPlayerCharacter() && !GetPlayerCharacter()->m_dead) {
+-        CThing_Retail* character = GetPlayerCharacter();
++    if (((CThing_Retail*)reinterpret_cast<CBaseIntelligentPointer*>(this->PlayerCharacter)->GetPItem()) && !((CThing_Retail*)reinterpret_cast<CBaseIntelligentPointer*>(this->PlayerCharacter)->GetPItem())->m_dead) {
++        CThing_Retail* character = ((CThing_Retail*)reinterpret_cast<CBaseIntelligentPointer*>(this->PlayerCharacter)->GetPItem());
+         if (character->HasTC(0xa7))
+             ((CTCSpecialAbilities*)character->m_tcs.Find(0xa7))->CancelCurrentMutexAbility();
+     }

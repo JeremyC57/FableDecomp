@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/8e/CIconText_HasEnoughIcons_008e7e10.cpp b/rebuild/src/compiled/00/8e/CIconText_HasEnoughIcons_008e7e10.cpp
+--- a/rebuild/src/compiled/00/8e/CIconText_HasEnoughIcons_008e7e10.cpp
++++ b/rebuild/src/compiled/00/8e/CIconText_HasEnoughIcons_008e7e10.cpp
+@@ -14,16 +14,19 @@
+     unsigned char _pad[0x34];
+     long          m_required;                      // +0x34
+ };
+-struct CIconText {
++namespace NCreatureMode {
++class CModeBriarRoseConcentrate {
++public:
+     unsigned char         _pad[0x80];
+     CIntelligentPointer<CThing>*  m_pIconsFirst;           // +0x80
+     CIntelligentPointer<CThing>*  m_pIconsLast;            // +0x84
+     unsigned char         _pad88[8];
+     SIconLimit_008e7e10*  m_pLimit;                // +0x90
+-    bool HasEnoughIcons();
++    long IsAllowedToHitBriarRose() const;
+ };
+ 
+-bool CIconText::HasEnoughIcons()
++}
++long NCreatureMode::CModeBriarRoseConcentrate::IsAllowedToHitBriarRose() const
+ {
+     long required = 2;
+     if (m_pLimit)

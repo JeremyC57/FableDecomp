@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNode_00450e6e.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNode_00450e6e.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNode_00450e6e.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNode_00450e6e.cpp
+@@ -1,8 +1,8 @@
+-#pragma optimize("s",on)
+-#include <stdlib.h>
+-void** __fastcall ListNode_AllocateNode(void** output, void*, const void*)
+-{
+-    *output = 0;
+-    *output = malloc(0x18);
+-    return output;
+-}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree_base<struct std::pair<long const, class CCharString>, class std::allocator<struct std::pair<long const, class CCharString>>>::_Rb_tree_base<struct std::pair<long const, class CCharString>, class std::allocator<struct std::pair<long const, class CCharString>>>(class std::allocator<struct std::pair<long const, class CCharString>> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450E6E.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++template std::_Rb_tree_base<std::pair<const long, CCharString>, std::allocator<std::pair<const long, CCharString> > >::_Rb_tree_base(const std::allocator<std::pair<const long, CCharString> >&);

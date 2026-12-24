@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/82/CMiniMapDisplay_AddAutoMarker_0082a500.cpp b/rebuild/src/compiled/00/82/CMiniMapDisplay_AddAutoMarker_0082a500.cpp
+--- a/rebuild/src/compiled/00/82/CMiniMapDisplay_AddAutoMarker_0082a500.cpp
++++ b/rebuild/src/compiled/00/82/CMiniMapDisplay_AddAutoMarker_0082a500.cpp
+@@ -46,7 +46,8 @@
+ template <class T> struct _List_node : public _List_node_base {
+     T _M_data;                                          // +0x08
+ };
+-template <class T> struct _List_iterator {
++template <class T> struct _Nonconst_traits;
++template <class T, class Tr> struct _List_iterator {
+     _List_node_base* _M_node;
+     _List_iterator(_List_node_base* n) : _M_node(n) {}
+     _List_iterator(const _List_iterator& o) : _M_node(o._M_node) {}
+@@ -56,7 +57,7 @@
+ template <class T, class A = allocator<T> > class list {
+ public:
+     typedef _List_node<T> _Node;
+-    typedef _List_iterator<T> iterator;
++    typedef _List_iterator<T, _Nonconst_traits<T> > iterator;
+     _List_node_base* _M_node;                           // +0x00 sentinel (retail 4-byte list)
+     iterator end() { return iterator(_M_node); }
+     _Node* _M_create_node(const T& x)

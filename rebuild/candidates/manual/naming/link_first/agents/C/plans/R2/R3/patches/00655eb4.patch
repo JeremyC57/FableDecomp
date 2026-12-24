@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/65/global_ListPushFrontWrapper00655eb4_00655eb4.cpp b/rebuild/src/compiled/00/65/global_ListPushFrontWrapper00655eb4_00655eb4.cpp
+--- a/rebuild/src/compiled/00/65/global_ListPushFrontWrapper00655eb4_00655eb4.cpp
++++ b/rebuild/src/compiled/00/65/global_ListPushFrontWrapper00655eb4_00655eb4.cpp
+@@ -1,6 +1,6 @@
+-#include "fable_compiler.h"
+-#pragma optimize("s",on)
+-struct ListIterator_00655eb4{unsigned long node;FABLE_FORCEINLINE ListIterator_00655eb4(const ListIterator_00655eb4& other):node(other.node){}};class ListWrapper_00655eb4{public:ListIterator_00655eb4 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00655eb4 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00655eb4(unsigned long value);};
+-#pragma optimize("y",off)
+-void ListWrapper_00655eb4::ListPushFrontWrapper_00655eb4(unsigned long value){InsertBefore(&value,first,value);}
+-#pragma optimize("y",on)
+\ No newline at end of file
++// public: void __thiscall std::list<class NPlayerGui::CDrawDamage::SDamageValue, class std::allocator<class NPlayerGui::CDrawDamage::SDamageValue>>::push_back(class NPlayerGui::CDrawDamage::SDamageValue const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00655EB4.
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/NPlayerGui_CDrawDamage.h"
++#pragma optimize("s", on)
++template void std::list<NPlayerGui::CDrawDamage::SDamageValue>::push_back(const NPlayerGui::CDrawDamage::SDamageValue&);

@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_AddSimulation_00b82330.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_AddSimulation_00b82330.cpp
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_AddSimulation_00b82330.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_AddSimulation_00b82330.cpp
+@@ -17,14 +17,14 @@
+     void* m_pObject;                                     // +8
+ };
+ class CEngineSimulationBase;
+-struct CCountedPointer {                                 // CCountedPointer<CEngineSimulationBase>
+-    CEngineSimulationBase* m_pObject;                    // +0
++template <class T> class CCountedPointer { public:                                 // CCountedPointer<CEngineSimulationBase>
++    T* m_pObject;                    // +0
+     SCountBlock*           m_pCount;                     // +4
+     CCountedPointer() : m_pObject(0), m_pCount(0) { }
+     CCountedPointer& operator=(const CCountedPointer& other)
+     {
+         SCountBlock* count = other.m_pCount;
+-        CEngineSimulationBase* object = other.m_pObject;
++        T* object = other.m_pObject;
+         if (m_pCount != count) {
+             if (m_pCount) {
+                 --m_pCount->m_references;
+@@ -43,11 +43,11 @@
+ };
+ 
+ struct CSimulationArray {                                // retail 12-byte vector: first, last, end
+-    CCountedPointer* m_pFirst;
+-    CCountedPointer* m_pLast;
+-    CCountedPointer* m_pEnd;
++    CCountedPointer<CEngineSimulationBase>* m_pFirst;
++    CCountedPointer<CEngineSimulationBase>* m_pLast;
++    CCountedPointer<CEngineSimulationBase>* m_pEnd;
+     unsigned long size() const { return m_pLast - m_pFirst; }
+-    void resize(unsigned long newSize, const CCountedPointer& value);   // 0x00B840C0
++    void resize(unsigned long newSize, const CCountedPointer<CEngineSimulationBase>& value);   // 0x00B840C0
+ };
+ 
+ class CEnginePrimitiveSimulationInfo {
+@@ -55,11 +55,11 @@
+     void*            vptr;                               // +0x00
+     long             m_refCount;                         // +0x04
+     CSimulationArray Simulations;                        // +0x08
+-    void AddSimulation(unsigned long index, const CCountedPointer& simulation);
++    void AddSimulation(unsigned long index, const CCountedPointer<CEngineSimulationBase>& simulation);
+ };
+ 
+-void CEnginePrimitiveSimulationInfo::AddSimulation(unsigned long index, const CCountedPointer& simulation)
++void CEnginePrimitiveSimulationInfo::AddSimulation(unsigned long index, const CCountedPointer<CEngineSimulationBase>& simulation)
+ {
+-    Simulations.resize(Simulations.size() > index + 1 ? Simulations.size() : index + 1, CCountedPointer());
++    Simulations.resize(Simulations.size() > index + 1 ? Simulations.size() : index + 1, CCountedPointer<CEngineSimulationBase>());
+     Simulations.m_pFirst[index] = simulation;
+ }
+\ No newline at end of file

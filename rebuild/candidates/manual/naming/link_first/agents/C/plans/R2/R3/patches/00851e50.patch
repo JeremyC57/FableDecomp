@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/85/CScriptModuleSelfTerminateBase_IsFinished_00851e50.cpp b/rebuild/src/compiled/00/85/CScriptModuleSelfTerminateBase_IsFinished_00851e50.cpp
+--- a/rebuild/src/compiled/00/85/CScriptModuleSelfTerminateBase_IsFinished_00851e50.cpp
++++ b/rebuild/src/compiled/00/85/CScriptModuleSelfTerminateBase_IsFinished_00851e50.cpp
+@@ -1,12 +1,47 @@
++// public: virtual bool __thiscall NCameraModes::CScriptModuleSelfTerminateBase::IsFinished(void) const
+ // Leaf: ?CScriptModuleSelfTerminateBase_IsFinished@@YI_NPAUCScriptModuleSelfTerminateBase@@@Z
+-struct CScriptModuleSelfTerminateBase {
+-    char pad[0x50];
+-    int m_threshold; /* +0x50 */
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00851E50.
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_SCRIPTEDCONTROL
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHZTARGETMODE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
++#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
++#define FABLE_RETAIL_CCAMERA_CTORS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTCBASE
++#include "fable_string.h"
++#include "engine/CThingGameObject.h"
++#include "engine/CWorld.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CGameCameraManager.h"
++#include "engine/CCameraManagerDef.h"
++#include "engine/NCameraModes_CScriptModuleBase.h"
+ 
+-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
+-
+-bool __fastcall CScriptModuleSelfTerminateBase_IsFinished(CScriptModuleSelfTerminateBase* self)
++bool NCameraModes::CScriptModuleSelfTerminateBase::IsFinished() const
+ {
+-    return CWorld::GetFrame() > self->m_threshold;
+-}
+\ No newline at end of file
++    return CWorld::GetFrame() > EndFrame;
++}

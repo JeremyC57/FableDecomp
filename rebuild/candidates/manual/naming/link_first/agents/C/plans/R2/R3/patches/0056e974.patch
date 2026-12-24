@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp b/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp
+--- a/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp
++++ b/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp
+@@ -20,7 +20,7 @@
+ #include "engine/NUISystem_CYesNo.h"
+ #pragma optimize("s",on)
+ // (the size pragma follows the includes, so the shared headers' inline COMDATs keep the command-line /O2)
+-extern NUISystem::CYesNo* g_pUndoYesNoDialog;
++extern NUISystem::CComponent* g_pUndoYesNoDialog;
+ extern NUISystem::CComponent* g_pUndoMousePointer;
+ 
+ void __fastcall CancelUndoStat()

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/51/stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp b/rebuild/src/compiled/00/51/stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp
+--- a/rebuild/src/compiled/00/51/stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp
++++ b/rebuild/src/compiled/00/51/stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp
+@@ -196,6 +196,6 @@
+     }
+ };
+ 
+-template void vector<CMapInfo>::_M_range_insert<const CMapInfo*>(CMapInfo*, const CMapInfo*, const CMapInfo*,
++template void vector<CMapInfo>::_M_range_insert<CMapInfo*>(CMapInfo*, CMapInfo*, CMapInfo*,
+                                                                  const forward_iterator_tag&);
+ }
+\ No newline at end of file

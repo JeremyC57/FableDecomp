@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/ab/CJoystickDX_GetJoystickDeviceNumber_00ab7900.cpp b/rebuild/src/compiled/00/ab/CJoystickDX_GetJoystickDeviceNumber_00ab7900.cpp
+--- a/rebuild/src/compiled/00/ab/CJoystickDX_GetJoystickDeviceNumber_00ab7900.cpp
++++ b/rebuild/src/compiled/00/ab/CJoystickDX_GetJoystickDeviceNumber_00ab7900.cpp
+@@ -1,4 +1,12 @@
+-int __fastcall CJoystickDX_GetJoystickDeviceNumber()
++// public: virtual long __thiscall CJoystickDX::GetJoystickDeviceNumber(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB7900.
++#define FABLE_RETAIL_CJOYSTICKDX_CTOR
++#define FABLE_RETAIL_CJOYSTICK_VIRTUALS
++#define FABLE_RETAIL_CJOYSTICKDX
++#define FABLE_RETAIL_CJOYSTICKDX_RTTI_DECLS
++#include "engine/CJoystickDX.h"
++
++long CJoystickDX::GetJoystickDeviceNumber() const
+ {
+     return 0;
+-}
+\ No newline at end of file
++}

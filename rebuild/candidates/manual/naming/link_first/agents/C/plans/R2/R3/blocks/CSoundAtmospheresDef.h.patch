@@ -1,0 +1,35 @@
+diff --git a/rebuild/include/engine/CSoundAtmospheresDef.h b/rebuild/include/engine/CSoundAtmospheresDef.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CSoundAtmospheresDef.h
+@@ -0,0 +1,30 @@
++#ifndef FABLE_ENGINE_CSOUNDATMOSPHERESDEF_H
++#define FABLE_ENGINE_CSOUNDATMOSPHERESDEF_H
++// New shared header. Fable.exe RTTI of class table 0x012427A4: CSoundAtmospheresDef : CSubDefClassBase, CDefClassBase, CDefPointeeBase, CResource, CIVCountedPointeeBase.
++// The virtual functions are the slots that differ from the table of the base (0x01231D54); names from the PDB sets; members and size from Ego_r.pdb.
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#ifndef FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#endif
++#ifndef FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CWIDESTRING
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "fable_string.h"
++#include "engine/CSubDefClassBase.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++class CPersistContext;
++class CDefClassBase;
++class CSoundAtmospheresDef : public CSubDefClassBase {
++public:
++    virtual void Transfer(CPersistContext&);                               // slot 18 0x004EC153
++    virtual void Copy(CDefClassBase const*);                               // slot 19 0x004E3FD0
++    virtual unsigned long GetSizeofClass();                                // slot 20 0x004E1765
++    std::vector<CCharString> SoundAtmospheres; // +0x28
++};
++#endif // FABLE_ENGINE_CSOUNDATMOSPHERESDEF_H

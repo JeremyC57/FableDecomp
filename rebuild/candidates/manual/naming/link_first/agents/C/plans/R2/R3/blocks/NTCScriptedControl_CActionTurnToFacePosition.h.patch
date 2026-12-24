@@ -1,0 +1,24 @@
+diff --git a/rebuild/include/engine/NTCScriptedControl_CActionTurnToFacePosition.h b/rebuild/include/engine/NTCScriptedControl_CActionTurnToFacePosition.h
+--- a/rebuild/include/engine/NTCScriptedControl_CActionTurnToFacePosition.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionTurnToFacePosition.h
+@@ -12,12 +12,20 @@
+ #ifdef FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+     CActionTurnToFacePosition(const C3DVector& position, float required_fov);
+ #endif
++#ifndef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CACTIONTURNTOFACEPOSITION_IMPLICIT_DTOR   // opt-out: the destructor is the implicit one, inline in retail
+     virtual ~CActionTurnToFacePosition();
++#endif
+     virtual void Update();                                               //  1 0x00714CC0
+     virtual CCharString GetActionName() const;                           //  4 0x00718610
+ private:
+     C3DVector Position;                                                  // +0x0c
+     float RequiredFOV;                                                   // +0x18
++#ifdef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CACTIONTURNTOFACEPOSITION_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x00718630) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CActionTurnToFacePosition() : CActionBase() { }
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionTurnToFacePosition) == 0x1c);

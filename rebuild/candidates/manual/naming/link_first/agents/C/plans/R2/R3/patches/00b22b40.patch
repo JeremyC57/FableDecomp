@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp
+@@ -101,7 +101,7 @@
+ class CPSCSplineBase : public CPSCBase { public:
+     class CSplineRandomOffsetData { public:                   // 0x48 bytes
+         unsigned char _body[0x48];
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);   // 0x00B21DD0
+         void ReadBinary(CDataInputStream& in);                     // 0x00B22100
+     };
+     class CSplinePosParamData { public:                       // 0x18 bytes
+@@ -109,8 +109,8 @@
+         CCardinalSpline*      Spline;                  // +0x04
+         bool                  MaintainSplineShape;     // +0x08
+         CArray<unsigned long> SplinePosParam;          // +0x0c
+-        CSplinePosParamData(CCardinalSpline* spline)   // the landed 0x00B21A00 body
+-            : Spline(spline)
++        CSplinePosParamData(const CCardinalSpline& spline)   // the landed 0x00B21A00 body
++            : Spline(const_cast<CCardinalSpline*>(&spline))
+         {
+             unsigned long count = Spline->ControlPoints.size();
+             SplinePosParam.resize(count, 0);
+@@ -138,14 +138,14 @@
+     SplineRandomOffsetData.Clear();
+     unsigned char hasRandomOffset = in.ReadUByte();
+     if (hasRandomOffset) {
+-        SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
++        SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(Spline));
+         SplineRandomOffsetData->ReadBinary(in);
+     }
+ 
+     SplinePosParamData.Clear();
+     unsigned char hasPosParam = in.ReadUByte();
+     if (hasPosParam) {
+-        SplinePosParamData.Reset(new CSplinePosParamData(&Spline));
++        SplinePosParamData.Reset(new CSplinePosParamData(Spline));
+         SplinePosParamData->ReadBinary(in);
+     }
+ }

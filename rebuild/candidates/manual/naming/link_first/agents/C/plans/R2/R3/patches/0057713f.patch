@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp b/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp
+--- a/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp
++++ b/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp
+@@ -50,6 +50,7 @@
+ };
+ }
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
+     static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
+ public:
+@@ -62,12 +63,6 @@
+     long currentSpend;      // +0x0
+     long initialSpend;      // +0x4
+     long levelUpSpend;      // +0x8
+-};
+-struct SSpendInfoVector {
+-    ExperienceSpendInfo* _M_start;
+-    ExperienceSpendInfo* _M_finish;
+-    ExperienceSpendInfo* _M_end_of_storage;
+-    void resize(unsigned long count);           // 0x00579F8A
+ };
+ struct ExperienceSpendEvent {                   // 8 bytes
+     bool enable;                                // +0
+@@ -92,9 +87,9 @@
+     ExperienceSpendEvent ExperienceSpendAdd;        // +0x1C8
+     ExperienceSpendEvent ExperienceSpendRemove;     // +0x1D0
+     unsigned char _pad_0x1d8[0x1E0 - 0x1D8];
+-    SSpendInfoVector ExperienceSpendValuesPool;     // +0x1E0
+-    SSpendInfoVector ExperienceSpendValuesStats;    // +0x1EC
+-    SSpendInfoVector ExperienceSpendValuesAbility;  // +0x1F8
++    std::vector<CTCInventoryExperience::ExperienceSpendInfo> ExperienceSpendValuesPool;     // +0x1E0
++    std::vector<CTCInventoryExperience::ExperienceSpendInfo> ExperienceSpendValuesStats;    // +0x1EC
++    std::vector<CTCInventoryExperience::ExperienceSpendInfo> ExperienceSpendValuesAbility;  // +0x1F8
+     long ExperienceSpendMagnitude;                  // +0x204
+     void ResetStatIndicatorValues();                // 0x0056E5AB
+     virtual void OnCreate();

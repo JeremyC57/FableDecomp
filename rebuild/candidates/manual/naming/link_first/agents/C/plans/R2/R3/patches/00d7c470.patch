@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsThunderScript_PlayCutscene_00d7c470.cpp b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsThunderScript_PlayCutscene_00d7c470.cpp
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsThunderScript_PlayCutscene_00d7c470.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsThunderScript_PlayCutscene_00d7c470.cpp
+@@ -37,6 +37,10 @@
+ #include "engine/CScriptGameResourceObjectBase.h"
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map; }
+ template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0 (out of line in retail)
+ 
+ namespace std {

@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/73/CTCDoor_IsLockableByOwner_00730610.cpp b/rebuild/src/compiled/00/73/CTCDoor_IsLockableByOwner_00730610.cpp
+--- a/rebuild/src/compiled/00/73/CTCDoor_IsLockableByOwner_00730610.cpp
++++ b/rebuild/src/compiled/00/73/CTCDoor_IsLockableByOwner_00730610.cpp
+@@ -1,11 +1,24 @@
+-#include "engine/CTCDoor.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CDefPointeeBase { public:
+-    char pad[0x3a];
+-    unsigned char lockedFlag;
++// public: bool __thiscall CTCDoor::IsLockableByOwner(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00730610.
++#define FABLE_RETAIL_CTCDOOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCDOOR_ISLOCKABLEBYOWNER_DECL
++#include "engine/CTCDoor.h"
++#include "engine/CDefClassBase.h"
++
++class CDoorDef : public CDefClassBase {
++public:
++    EDoorTriggerType TriggerType;
++    float            TriggerRadius;
++    long             OpenCollisionMesh;
++    long             ClosedCollisionMesh;
++    bool             PostVandalismCrimeIfDestroyed;
++    bool             LockPickable;
++    bool             PreventLockingByOwner;
+ };
+-bool __fastcall CTCDoor_IsLockableByOwner(CTCDoor* door) {
+-    CDefPointeeBase* o = door->PDef_Object;
+-    if (o != 0)
+-        return o->lockedFlag == 0;
++bool CTCDoor::IsLockableByOwner() const
++{
++    if (PDef.Get() != 0)
++        return !PDef->PreventLockingByOwner;
+     return true;
+-}
+\ No newline at end of file
++}

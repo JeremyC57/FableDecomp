@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/6c/CPersistContext_TransferCIntelligentPointerCThing_006c9a10.cpp b/rebuild/src/compiled/00/6c/CPersistContext_TransferCIntelligentPointerCThing_006c9a10.cpp
+--- a/rebuild/src/compiled/00/6c/CPersistContext_TransferCIntelligentPointerCThing_006c9a10.cpp
++++ b/rebuild/src/compiled/00/6c/CPersistContext_TransferCIntelligentPointerCThing_006c9a10.cpp
+@@ -32,7 +32,7 @@
+ 
+ template <class T> struct CPersistTraits {
+     T DefaultVal;
+-    void TransferBinaryOut(CDataOutputStream* stream, const T& value);      // 0x006C52D0 for this T
++    void TransferBinaryOut(CDataOutputStream*, CIntelligentPointer<CThing> const*);      // 0x006C52D0 for this T
+     void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);        // 0x006C8780 for this T
+ };
+ 
+@@ -71,7 +71,7 @@
+         break;
+     }
+     case 3:
+-        traits.TransferBinaryOut(PSaveStream, value);
++        traits.TransferBinaryOut(PSaveStream, &value);
+         break;
+     case 2:
+         traits.TransferBinaryIn(*PLoadStream, value);

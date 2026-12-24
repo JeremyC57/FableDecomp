@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00adc3b0.cpp b/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00adc3b0.cpp
+--- a/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00adc3b0.cpp
++++ b/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00adc3b0.cpp
+@@ -83,21 +83,11 @@
+     T1 first;
+     T2 second;
+ };
+-struct _Rb_tree_node_base;
+-
+-template <class K, class V, class Compare> class _Rb_tree {
++template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
++class map {
+ public:
+-    _Rb_tree_node_base* _M_header;                          // +0x00 (alloc proxy)
+-    unsigned int        _M_node_count;                      // +0x04
+-    Compare             _M_key_compare;                     // +0x08
+-    _Rb_tree(const _Rb_tree& __x);                          // 0x00A96E40
+-};
+-
+-template <class K, class T, class Compare = less<K> > class map {
+-public:
+-    typedef pair<const K, T> value_type;
+-    _Rb_tree<K, value_type, Compare> _M_t;
+-    map(const map& __x) : _M_t(__x._M_t) { }
++    void* _M_t[3];
++    map(const map<_Key, _Tp, _Compare, _Alloc>& __x);               // 0x00A96E40 for <unsigned long, long>
+ };
+ 
+ } // namespace std

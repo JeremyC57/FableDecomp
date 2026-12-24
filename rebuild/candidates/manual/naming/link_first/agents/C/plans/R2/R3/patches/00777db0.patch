@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/77/stdbasicstringchar_reserve_00777db0.cpp b/rebuild/src/compiled/00/77/stdbasicstringchar_reserve_00777db0.cpp
+--- a/rebuild/src/compiled/00/77/stdbasicstringchar_reserve_00777db0.cpp
++++ b/rebuild/src/compiled/00/77/stdbasicstringchar_reserve_00777db0.cpp
+@@ -15,7 +15,8 @@
+ //   new_start + n;` -- `max` by reference (the size spilled to the `push ecx` frame word, n stored back over res_arg),
+ //   the trivial copy is `last == first ? result : memmove(result, first, n) + n`.
+ #define FABLE_RETAIL_STLP_STRING_RESERVE_RETAIL
++#include <new>
+ #include "stlport/fable_string.h"
+ #include "stlport/fable_string_bodies.h"
+-
+-template void std::basic_string<char>::reserve(unsigned int);
++#include "stlport/fable_containers.h"
++template void std::basic_string<char, std::char_traits<char> >::reserve(unsigned int);

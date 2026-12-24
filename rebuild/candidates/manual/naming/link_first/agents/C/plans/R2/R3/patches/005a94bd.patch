@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CTCInventoryTrade::OpenInventory(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005A94BD.
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_POINTEE_PASS33
+ #define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+@@ -371,6 +373,8 @@
+ 
+ #include "engine/CThingPlayerCreature.h"   // PeekPControlledCreature()->PeekTC: CThingPlayerCreature -> CThingCreatureBase -> ... -> CThing
+ #include "engine/NUISystem_CUIMiscThingsDef.h"
++namespace NUISystem { class CComponent; }
++class CWideString;
+ using namespace NUISystem;
+ using NGameText::CDataBank;
+ 

@@ -1,0 +1,58 @@
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEmbeddedEventsBetweenTimes_006f9820.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEmbeddedEventsBetweenTimes_006f9820.cpp
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEmbeddedEventsBetweenTimes_006f9820.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEmbeddedEventsBetweenTimes_006f9820.cpp
+@@ -25,7 +25,9 @@
+     for (; first != last; ++first)
+         first->~T();
+ }
+-template <class T> struct vector {                 // STLport vector, 12 bytes
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:                 // STLport vector, 12 bytes
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+@@ -37,11 +39,12 @@
+             free(_M_start);
+     }
+ };
++}   // namespace std
+ class C3DAnimationStats { public:
+     unsigned char _pad00[0x0c];
+     float         Duration;                        // +0x0c
+     float GetDuration() const { return Duration; }
+-    void GetTimingEventNames(vector<CCharString>& names) const;   // 0x00A4EF90
++    void GetAllEventNames(std::vector<CCharString>& names) const;   // 0x00A4EF90
+ public:
+     float GetEventTime(const CCharString&) const;   // 0x00A4EAE0
+ };
+@@ -65,7 +68,7 @@
+     float         Time;
+     CEvent() { }
+ };
+-template <class T, int N> struct CSmallVector {
++template <class T, int N> class CSmallVector { public:
+     T*   Start;                                    // +0x00
+     long Size;                                     // +0x04
+     void resize(long size, const T& fill);         // 0x006FADE0
+@@ -74,14 +77,16 @@
+     void*           __vftable;                     // +0x00
+     CMeshDataBank* Bank;                          // +0x04
+     CSymbolMap      Symbols;                       // +0x08
+-    bool GetEmbeddedEventsBetweenTimes(long animation, CSmallVector<CEvent, 32>& events, float start, float end);
++private:
++    bool GetEmbeddedEventsBetweenTimes(unsigned long animation, CSmallVector<CEvent, 32>& events, float start, float end) const;
++public:
+ };
+ 
+-bool CManager::GetEmbeddedEventsBetweenTimes(long animation, CSmallVector<CEvent, 32>& events, float start, float end)
++bool CManager::GetEmbeddedEventsBetweenTimes(unsigned long animation, CSmallVector<CEvent, 32>& events, float start, float end) const
+ {
+     CCountedPointer<const C3DAnimationStats> stats = Bank->PeekAnimation(animation)->GetAnimationStats();
+-    vector<CCharString> names;
+-    stats->GetTimingEventNames(names);
++    std::vector<CCharString> names;
++    stats->GetAllEventNames(names);
+     bool found = false;
+     for (CCharString* name = names._M_start; name != names._M_finish; ++name) {
+         unsigned long index = Symbols.GetSymbolSLONG(*name);

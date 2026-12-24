@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_DiagonalStrafeBR.h b/rebuild/include/engine/CCreatureAction_DiagonalStrafeBR.h
+--- a/rebuild/include/engine/CCreatureAction_DiagonalStrafeBR.h
++++ b/rebuild/include/engine/CCreatureAction_DiagonalStrafeBR.h
+@@ -32,6 +32,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_DiagonalStrafeBR : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_DIAGONALSTRAFEBR_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008BFC80): ??0CCreatureAction_DiagonalStrafeBR@@QAE@XZ.
++    CCreatureAction_DiagonalStrafeBR();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0240 ?Clone@CCreatureAction_DiagonalStrafeBR@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BEE20 ?Initialise@CCreatureAction_DiagonalStrafeBR@@UAEXXZ
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x008BFF60 ?IsToFaceTarget@CCreatureAction_DiagonalStrafeBR@@UBE_NXZ

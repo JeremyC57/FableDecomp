@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/46/CThingHolySiteDef_Copy_00464498.cpp b/rebuild/src/compiled/00/46/CThingHolySiteDef_Copy_00464498.cpp
+--- a/rebuild/src/compiled/00/46/CThingHolySiteDef_Copy_00464498.cpp
++++ b/rebuild/src/compiled/00/46/CThingHolySiteDef_Copy_00464498.cpp
+@@ -23,7 +23,7 @@
+ };
+ class CThingBaseDef : public CDefClassBase {
+ public:
+-    void CopyBase(const CDefClassBase* src);        // 0x00463950
++    CThingBaseDef& operator=(const CThingBaseDef& other);        // 0x00463950
+     unsigned char _pad04[0x6c];
+ };
+ class CThingHolySiteDef : public CThingBaseDef {
+@@ -36,7 +36,7 @@
+ void CThingHolySiteDef::Copy(const CDefClassBase* src)
+ {
+     const CThingHolySiteDef* s = static_cast<const CThingHolySiteDef*>(src);
+-    CThingBaseDef::CopyBase(src);
++    CThingBaseDef::operator=(*s);
+     Graphic = s->Graphic;
+     PlayerStart = s->PlayerStart;
+ }
+\ No newline at end of file

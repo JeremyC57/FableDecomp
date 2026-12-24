@@ -1,0 +1,26 @@
+diff --git a/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h b/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h
+--- a/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h
+@@ -5,6 +5,10 @@
+ #include "stlport/fable_containers.h"
+ #include "fable_string.h"
+ class CSpecialAbilitiesDrainLifeDef:public CParentDefClassBase {
++#ifdef FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DTOR_DECL   // opt-in: the destructor is out of line in retail
++public:
++    virtual ~CSpecialAbilitiesDrainLifeDef();   // 0x00457936
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_TRANSFER
+ // Opt-in (NF40, 2026-11-16, row 0x004724C2 CSpecialAbilitiesDrainLifeDef::Transfer): Ego_r.pdb / FableWin.pdb ?Transfer@CSpecialAbilitiesDrainLifeDef@@UAEXAAVCPersistContext@@@Z, the def's
+@@ -37,6 +41,11 @@
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_ASSIGN_DECL
++    // Opt-in (row 0x004600C6): operator= is a function of its own at 0x004600CB. Declaration only, no layout change.
++public:
++    CSpecialAbilitiesDrainLifeDef& operator=(const CSpecialAbilitiesDrainLifeDef& other);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(15, offsetof(CSpecialAbilitiesDrainLifeDef,SpellRange)==0x54);
+ FABLE_STATIC_ASSERT_AT(16, sizeof(CSpecialAbilitiesDrainLifeDef)==0x70);

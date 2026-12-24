@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFollowCreature_OnCleanup_007158f0.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFollowCreature_OnCleanup_007158f0.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFollowCreature_OnCleanup_007158f0.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFollowCreature_OnCleanup_007158f0.cpp
+@@ -23,23 +23,14 @@
+ #include "fable_compiler.h"
+ class CTCBase;
+ class CThing;
++#define FABLE_RETAIL_C3DVECTOR
+ #include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_INLINE_CTOR
++#include "engine/CTCParamsPhysicsBase.h"
+ class CCharString { public:
+     void* PStringData;
+     ~CCharString();                                   // 0x0099EAE0
+-};
+-struct CBaseClassNonCopyable {
+-protected:
+-    CBaseClassNonCopyable();                          // 0x0099A2F0 ??0CBaseClassNonCopyable@@IAE@XZ
+-    virtual ~CBaseClassNonCopyable();                 // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ
+-};
+-class CTCParamsBase : public CBaseClassNonCopyable { public: };
+-class CTCParamsPhysicsBase : public CTCParamsBase { public:         // vtable 0x0125C818, 0x28 bytes
+-    C3DVector       Position;                         // +0x04
+-    CRightHandedSet Rhs;                              // +0x10
+-    CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs) : Position(position), Rhs(rhs) { }
+-    virtual void v00();
+ };
+ #define V10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); virtual void v##n##4(); \
+     virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); virtual void v##n##8(); virtual void v##n##9();

@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/b8/CEngineEnvironment_scalardeletingdestructor_00b8cfd0.cpp b/rebuild/src/compiled/00/b8/CEngineEnvironment_scalardeletingdestructor_00b8cfd0.cpp
+--- a/rebuild/src/compiled/00/b8/CEngineEnvironment_scalardeletingdestructor_00b8cfd0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineEnvironment_scalardeletingdestructor_00b8cfd0.cpp
+@@ -1,8 +1,8 @@
++// public: virtual void * __thiscall CEngineComponent::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B8CFD0.
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineEnvironment { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineEnvironment::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CENGINEENVIRONMENT
++#include "engine/CEngineEnvironment.h"
++namespace {
++void* MakeOne(const CEngineEnvironment& other) { return new CEngineEnvironment(other); }
++}

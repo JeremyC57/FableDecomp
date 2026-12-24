@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/6c/CCountedPointerC3DSkeletalMorphTarget_Reset_006c3ac0.cpp b/rebuild/src/compiled/00/6c/CCountedPointerC3DSkeletalMorphTarget_Reset_006c3ac0.cpp
+--- a/rebuild/src/compiled/00/6c/CCountedPointerC3DSkeletalMorphTarget_Reset_006c3ac0.cpp
++++ b/rebuild/src/compiled/00/6c/CCountedPointerC3DSkeletalMorphTarget_Reset_006c3ac0.cpp
+@@ -11,6 +11,8 @@
+ // allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+ // instantiation is named from the manifest label when unique, else from the destroy function.
+ // One of 74 bodies of this shape.
++#include "engine/CCountedPointer.h"
++class C3DSkeletalMorphTarget;
+ void __fastcall Destroy_006c3a70(void* object);   // 0x006C3A70: the per-type deleter stored in the block
+ 
+ struct SCountBlock {
+@@ -20,13 +22,16 @@
+     SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_006c3a70), m_pObject(object) { }
+ };
+ 
+-struct CCountedPointer_006c3a70 {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class CCountedPointer<C3DSkeletalMorphTarget> {
++public:
+     void* m_pObject;                       // +0
+     SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
++    void Reset(C3DSkeletalMorphTarget*);
+ };
+ 
+-void CCountedPointer_006c3a70::Reset(void* object)
++void CCountedPointer<C3DSkeletalMorphTarget>::Reset(C3DSkeletalMorphTarget* object)
+ {
+     if (m_pCount) {
+         --m_pCount->m_references;

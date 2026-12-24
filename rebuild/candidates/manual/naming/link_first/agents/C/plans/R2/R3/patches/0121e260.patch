@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp b/rebuild/src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp
+--- a/rebuild/src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp
++++ b/rebuild/src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp
+@@ -32,11 +32,11 @@
+     WIFE_APPEARANCE_NAKED, WIFE_APPEARANCE_BARETORSO, NUM_WIFE_APPEARANCE_CATEGORIES
+ };
+ 
+-class CTCWife { public:
+-    static CCharString WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES];   // 0x013BAB40
++class CTCWife {
++    static const CCharString WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES];   // 0x013BAB40
+ };
+ 
+-CCharString CTCWife::WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES] = {
++const CCharString CTCWife::WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES] = {
+     "TEXT_AI_WIFE_OPINION_ACT_CLOTHING_GENERAL_",      // 0x0125F608
+     "TEXT_AI_WIFE_OPINION_ACT_CLOTHING_HEAD_",         // 0x0125F5E0
+     "TEXT_AI_WIFE_OPINION_ACT_CLOTHING_BODY_",         // 0x0125F5B8

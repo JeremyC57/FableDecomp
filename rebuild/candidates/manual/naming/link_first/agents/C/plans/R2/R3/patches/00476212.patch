@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp b/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp
+--- a/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp
++++ b/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp
+@@ -56,7 +56,7 @@
+ template <class _ForwardIter, class _Size, class _Tp>
+ _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);           // 0x00476505
+ 
+-template <class _Tp> _Tp* __fastcall __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result,
++template <class _BI1, class _BI2> _BI2 __fastcall __copy_backward_ptrs(_BI1 __first, _BI1 __last, _BI2 __result,
+                                                          const __false_type&);                             // 0x00476497
+ 
+ template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val)

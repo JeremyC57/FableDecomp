@@ -1,0 +1,64 @@
+diff --git a/rebuild/src/compiled/00/77/CVectorMapTargetPoints_Add_0077f270.cpp b/rebuild/src/compiled/00/77/CVectorMapTargetPoints_Add_0077f270.cpp
+--- a/rebuild/src/compiled/00/77/CVectorMapTargetPoints_Add_0077f270.cpp
++++ b/rebuild/src/compiled/00/77/CVectorMapTargetPoints_Add_0077f270.cpp
+@@ -9,6 +9,10 @@
+ // interleaved with the push_back set-up) -- that colouring needs a memberwise USER copy constructor over dword members
+ // (a POD value copies through ecx as the base and edx/eax/ecx); inner scope so the string destructor precedes the Dirty store. CCharString is modelled locally
+ // (fable_string.h inlines its copy constructor, retail calls 0x0099EC30).
++class C3DVector;
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);   // 0x0099EC30
+@@ -20,21 +24,29 @@
+     STargetPoint(const STargetPoint& other) : m_word0(other.m_word0), m_word4(other.m_word4), m_word8(other.m_word8) { }
+ };
+ 
+-struct STargetPointPair {
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct pair<CCharString, C3DVector> {
+     CCharString first;
+     STargetPoint   second;
+-    STargetPointPair(const CCharString& key, const STargetPoint& value) : first(key), second(value) { }
++    pair(const CCharString& key, const STargetPoint& value) : first(key), second(value) { }
+ };
++}
+ 
+-struct CTargetPointPairVector {
+-    STargetPointPair* m_pFirst;
+-    STargetPointPair* m_pLast;
+-    STargetPointPair* m_pEnd;
+-    void PushBack(const STargetPointPair& pair);     // 0x0077F130
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<std::pair<CCharString, C3DVector> > {
++public:
++    std::pair<CCharString, C3DVector>* m_pFirst;
++    std::pair<CCharString, C3DVector>* m_pLast;
++    std::pair<CCharString, C3DVector>* m_pEnd;void push_back(std::pair<CCharString, C3DVector> const&);     // 0x0077F130
+ };
++}
+ 
+ struct CVectorMap_TargetPoints {
+-    CTargetPointPairVector m_vector;         // +0x00
++    std::vector<std::pair<CCharString, C3DVector> > m_vector;         // +0x00
+     unsigned char          Compare;          // +0x0c (empty CKeyPairCompareLess)
+     bool                   Dirty;            // +0x0d
+     void Add(const CCharString& key, const STargetPoint& value);
+@@ -43,8 +55,8 @@
+ void CVectorMap_TargetPoints::Add(const CCharString& key, const STargetPoint& value)
+ {
+     {
+-        STargetPointPair pair(key, value);
+-        m_vector.PushBack(pair);
++        std::pair<CCharString, C3DVector> pair(key, value);
++        m_vector.push_back(pair);
+     }
+     Dirty = true;
+ }
+\ No newline at end of file

@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp b/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp
+--- a/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp
++++ b/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp
+@@ -6,7 +6,7 @@
+     SMessageNode*  m_pNext;
+     SMessageNode*  m_pPrev;
+     unsigned char  m_value[0x58];                  // +0x08 CMessageEvent
+-    CMessageEvent* GetEvent() { return (CMessageEvent*)m_value; }
++    const CMessageEvent* GetEvent() const { return (const CMessageEvent*)m_value; }
+ };
+ struct CMessageList {                              // list<CMessageEvent>: one sentinel pointer, no size word (size() walks)
+     SMessageNode* m_pHead;
+@@ -21,10 +21,10 @@
+ class CMessageEventManager { public:
+     CWorld*      World;                            // +0x00
+     CMessageList Messages;                         // +0x04
+-    template<class TFilter> CMessageEvent* FindMostRecentMessage(const TFilter& filter)
++    template<class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const
+     {
+-        for (SMessageNode* node = Messages.m_pHead->m_pNext; node != Messages.m_pHead; node = node->m_pNext) {
+-            CMessageEvent* event = node->GetEvent();   // a local: retail keeps node + 8 in a register and returns it
++        for (const SMessageNode* node = Messages.m_pHead->m_pNext; node != Messages.m_pHead; node = node->m_pNext) {
++            const CMessageEvent* event = node->GetEvent();   // a local: retail keeps node + 8 in a register and returns it
+             if (filter(*event))
+                 return event;
+         }
+@@ -32,4 +32,4 @@
+     }
+ };
+ 
+-template CMessageEvent* CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(const CMessageEventFilter_IsOfType& filter);
+\ No newline at end of file
++template const CMessageEvent* CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(const CMessageEventFilter_IsOfType& filter) const;
+\ No newline at end of file

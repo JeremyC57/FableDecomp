@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90.cpp b/rebuild/src/compiled/00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90.cpp
+--- a/rebuild/src/compiled/00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90.cpp
++++ b/rebuild/src/compiled/00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90.cpp
+@@ -219,11 +219,11 @@
+     }
+ }
+ 
+-template <class K, class T, class Compare = less<K> > class map {
++template <class K, class T, class Compare = less<K>, class A = allocator<pair<const K, T> > > class map {
+ public:
+     typedef pair<const K, T> value_type;
+     _Rb_tree<K, value_type, Compare> _M_t;
+-    map(const map& __x) : _M_t(__x._M_t) { }
++    map(const map& __x);                                    // 0x00A96E40 for <unsigned long, long>
+ };
+ 
+ } // namespace std

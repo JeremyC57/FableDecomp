@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/5c/std_findif_005c1153.cpp b/rebuild/src/compiled/00/5c/std_findif_005c1153.cpp
+--- a/rebuild/src/compiled/00/5c/std_findif_005c1153.cpp
++++ b/rebuild/src/compiled/00/5c/std_findif_005c1153.cpp
+@@ -10,7 +10,16 @@
+ // (the bound value and the member pointer are re-read from the by-value predicate's own argument slots).
+ // Shape: size TU (`push 14h ; pop ebx` stride, `idiv`); the ebp frame is the /O1 choice for the slot-relative calls.
+ #pragma optimize("s", on)
+-#include "engine/CItem.h"
++namespace NInventory {
++class CItem {                                           // Ego_r.pdb: 20 bytes
++public:
++    long  ItemType;
++    long  NumberOfItems;
++    void* PPerItemData[2];
++    long  AverageBoughtPrice;
++    bool IsSameItemTypeAsDefIndex(long defIndex) const;  // 0x005BC450
++};
++}
+ namespace std {
+ struct input_iterator_tag {};
+ struct forward_iterator_tag : public input_iterator_tag {};
+@@ -68,4 +77,4 @@
+     typename Op::result_type operator()(const typename Op::first_argument_type& x) const { return op(x, value); }
+ };
+ }
+-template const CItem* __fastcall std::__find_if(const CItem*, const CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, CItem, long> >, const std::random_access_iterator_tag&);
+\ No newline at end of file
++template const NInventory::CItem* __fastcall std::__find_if(const NInventory::CItem*, const NInventory::CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, NInventory::CItem, long> >, const std::random_access_iterator_tag&);
+\ No newline at end of file

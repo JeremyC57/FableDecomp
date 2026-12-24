@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/45/CCombatTypeDef_Copy_0045c2e8.cpp b/rebuild/src/compiled/00/45/CCombatTypeDef_Copy_0045c2e8.cpp
+--- a/rebuild/src/compiled/00/45/CCombatTypeDef_Copy_0045c2e8.cpp
++++ b/rebuild/src/compiled/00/45/CCombatTypeDef_Copy_0045c2e8.cpp
+@@ -20,6 +20,7 @@
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
++class CCharString;
+ #pragma pack(pop)
+ 
+ struct CLongVector {                    // retail std::vector<long> (12 bytes)
+@@ -29,19 +30,23 @@
+     CLongVector& operator=(const CLongVector& other);   // 0x00454886
+ };
+ 
+-struct CStringVector {                  // retail std::vector<CCharString> (12 bytes)
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<CCharString, std::allocator<CCharString> > {
++public:                  // retail std::vector<CCharString> (12 bytes)
+     void* m_first;
+     void* m_last;
+-    void* m_end;
+-    CStringVector& operator=(const CStringVector& other);   // 0x00432EE9
++    void* m_end;std::vector<CCharString, std::allocator<CCharString> >& operator=(std::vector<CCharString, std::allocator<CCharString> > const&);   // 0x00432EE9
+ };
++}
+ 
+ 
+ class CCombatTypeDef : public CParentDefClassBase { public:   // vtable 0x01233744
+     CLongVector          DefenderCombatRingOccupationNumbers;  // +0x3c
+     long                 DefenderWheelOuterRingStartIndex;     // +0x48
+     bool                 DefenderWheelAllowAttackerStrafing;   // +0x4c
+-    CStringVector        CombatSequence;                       // +0x50
++    std::vector<CCharString, std::allocator<CCharString> >        CombatSequence;                       // +0x50
+     CLongVector          CombatSequenceDef;                    // +0x5c
+     bool                 PreferOuterRing;                      // +0x68
+     float                FrontFarLimit;                        // +0x6c

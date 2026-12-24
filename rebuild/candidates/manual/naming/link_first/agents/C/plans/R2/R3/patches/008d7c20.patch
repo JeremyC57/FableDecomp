@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeCarryingWeaponStand_CModeCarryingWeaponStand_008d7c20.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeCarryingWeaponStand_CModeCarryingWeaponStand_008d7c20.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeCarryingWeaponStand_CModeCarryingWeaponStand_008d7c20.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeCarryingWeaponStand_CModeCarryingWeaponStand_008d7c20.cpp
+@@ -60,14 +60,16 @@
+     CBase_00861e00(CThing* thing);              // 0x00861E00
+ };
+ 
+-struct CModeCarryingWeaponStand : CBase_00861e00 {
++namespace NCreatureMode {
++class CModeCarryingWeaponStand : public CBase_00861e00 { public:
+     CAnimFilterOfGroup m_name;                         // +0x68
+     virtual void v00();
+-    CModeCarryingWeaponStand(CThing* thing);
++    CModeCarryingWeaponStand(CThing& thing);
+ };
++}
+ 
+-CModeCarryingWeaponStand::CModeCarryingWeaponStand(CThing* thing)
+-    : CBase_00861e00(thing)
++NCreatureMode::CModeCarryingWeaponStand::CModeCarryingWeaponStand(CThing& thing)
++    : CBase_00861e00(&thing)
+     , m_name("")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file

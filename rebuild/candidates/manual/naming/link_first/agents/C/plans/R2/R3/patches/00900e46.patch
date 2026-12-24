@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_scalardeletingdestructor_00900e46.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_scalardeletingdestructor_00900e46.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_scalardeletingdestructor_00900e46.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_scalardeletingdestructor_00900e46.cpp
+@@ -1,18 +1,14 @@
++// public: virtual void * __thiscall CAIStateGroup_CreatureRangedCombat2::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00900E46.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_CreatureRangedCombat2_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CREATURE_RANGED_COMBAT2_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBAT2_ALLOC_DECLS
++#include "engine/CAIStateGroup_CreatureRangedCombat2.h"
++namespace {
++void* MakeOne(const CAIStateGroup_CreatureRangedCombat2& other) { return new CAIStateGroup_CreatureRangedCombat2(other); }
++}

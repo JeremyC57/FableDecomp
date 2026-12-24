@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/6d/global_GetSoundCriteriaStringFromMap_006d75c0.cpp b/rebuild/src/compiled/00/6d/global_GetSoundCriteriaStringFromMap_006d75c0.cpp
+--- a/rebuild/src/compiled/00/6d/global_GetSoundCriteriaStringFromMap_006d75c0.cpp
++++ b/rebuild/src/compiled/00/6d/global_GetSoundCriteriaStringFromMap_006d75c0.cpp
+@@ -45,21 +45,22 @@
+     _Rb_tree_node_base* _M_right;                           // +0x0C
+ };
+ 
+-template <class K, class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    K first;                                                // +0x10
+-    V second;                                               // +0x14
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class T> struct _Const_traits { };
++template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
++    V _M_value_field;                                       // +0x10
+ };
+ 
+-template <class K, class V> struct _Rb_tree_iterator {
++template <class V, class Tr> struct _Rb_tree_iterator {
+     _Rb_tree_node_base* _M_node;
+     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
+     _Rb_tree_iterator& operator--();                        // 0x006DA140
+     bool operator==(const _Rb_tree_iterator& x) const { return _M_node == x._M_node; }
+-    _Rb_tree_node<K, V>* operator->() const { return (_Rb_tree_node<K, V>*)_M_node; }
++    const V* operator->() const { return &((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
+ };
+ 
+ #pragma auto_inline(off)
+-template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::operator--()
++template <class V, class Tr> _Rb_tree_iterator<V, Tr>& _Rb_tree_iterator<V, Tr>::operator--()
+ {
+     _Rb_tree_node_base* x = _M_node;
+     if (x->_M_color == 0 && x->_M_parent->_M_parent == x)
+@@ -85,7 +86,8 @@
+ 
+ template <class K, class V> class map {
+ public:
+-    typedef _Rb_tree_iterator<K, V> const_iterator;
++    typedef pair<const K, V> value_type;
++    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+     _Rb_tree_node_base* _M_header;                          // +0x00
+     unsigned long       _M_node_count;                      // +0x04
+     unsigned char       _M_key_compare[4];                  // +0x08
+@@ -96,7 +98,7 @@
+         _Rb_tree_node_base* y = _M_header;
+         _Rb_tree_node_base* x = _M_header->_M_parent;
+         while (x != 0)
+-            if (!(((_Rb_tree_node<K, V>*)x)->first < k))
++            if (!(((_Rb_tree_node<value_type>*)x)->_M_value_field.first < k))
+                 y = x, x = x->_M_left;
+             else
+                 x = x->_M_right;

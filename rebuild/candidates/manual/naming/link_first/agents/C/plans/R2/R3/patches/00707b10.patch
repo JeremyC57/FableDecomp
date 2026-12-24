@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_GetMeshesAndMorphSets_00707b10.cpp b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_GetMeshesAndMorphSets_00707b10.cpp
+--- a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_GetMeshesAndMorphSets_00707b10.cpp
++++ b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_GetMeshesAndMorphSets_00707b10.cpp
+@@ -77,13 +77,13 @@
+ 
+ #pragma auto_inline(off)
+ // Same-TU template bodies (the linker kept 0x005BBC93 for the morph records, 0x00709C90 / 0x00709CE0 for the pairs).
+-template <class _Tp> __declspec(noinline) _Tp* __fastcall __uninitialized_copy(const _Tp* __first, const _Tp* __last, _Tp* __result, const __false_type&)
++template <class _InputIter, class _ForwardIter> __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+ {
+     for ( ; __first != __last; ++__first, ++__result)
+         _Construct(__result, *__first);
+     return __result;
+ }
+-template <class _Tp> __declspec(noinline) _Tp* __fastcall __uninitialized_fill_n(_Tp* __first, unsigned int __n, const _Tp& __x, const __false_type&)
++template <class _ForwardIter, class _Size, class _Tp> __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+ {
+     for ( ; __n > 0; --__n, ++__first)
+         _Construct(__first, __x);

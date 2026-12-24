@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/75/SGI_InsertionSortKeyPayload1000758fc0_00758fc0.cpp b/rebuild/src/compiled/00/75/SGI_InsertionSortKeyPayload1000758fc0_00758fc0.cpp
+--- a/rebuild/src/compiled/00/75/SGI_InsertionSortKeyPayload1000758fc0_00758fc0.cpp
++++ b/rebuild/src/compiled/00/75/SGI_InsertionSortKeyPayload1000758fc0_00758fc0.cpp
+@@ -1,14 +1,27 @@
++// void __fastcall std::__insertion_sort<struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry> *, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>>(struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry> *, struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry> *, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00758FC0.
+ // 00758fc0 SGI::InsertionSort_KeyPayload10_00758fc0
+ // Flags: /O2 /Oy /Gr
+ // Leaf: InsertionSort
+ // Layout: retail stride 44; first dword key, remaining 10 dwords copied by rep movsd.
+ #include "fable_compiler.h"
+-template<int N> struct Payload_00758fc0 { int data[N]; };
+-template<class K, class V> struct Pair_00758fc0 {
+- K first; V second;
+- Pair_00758fc0() {} Pair_00758fc0(const Pair_00758fc0& p):first(p.first),second(p.second) {}
++enum EBodyLocation { BODY_LOCATION_NONE = 0 };
++class CWoundMorphs { public:
++    class CEntry { public:
++        long Words[10];
++    };
+ };
+-struct Compare_00758fc0 { int state; template<class P> bool operator()(const P& a,const P& b)const {return a.first<b.first;} };
++namespace std {
++template <class A, class B> struct pair {
++    A first;
++    B second;
++    pair(const pair& other) : first(other.first), second(other.second) {}
++};
++}
++template <class K, class V> class CKeyPairCompareLess { public:
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
++};
++namespace std {
+ template<class T, class C> inline void Unguarded(T* last,T value,C comp) {
+  T* next=last; --next;
+  while(comp(value,*next)) { *last=*next; last=next; --next; }
+@@ -18,12 +31,13 @@
+  for(int count=last-first; count>0; --count) *--result=*--last;
+  return result;
+ }
+-template<class T,class C> void InsertionSort(T* first,T* last,C comp) {
++template <class RandomIter, class Compare> void __fastcall __insertion_sort(RandomIter first, RandomIter last, Compare comp) {
+  if(first==last)return;
+- for(T* i=first+1;i!=last;++i) {
+-  T value=*i;
++ for(RandomIter i=first+1;i!=last;++i) {
++  std::pair<EBodyLocation, CWoundMorphs::CEntry> value=*i;
+   if(comp(value,*first)) {CopyBackward(first,i,i+1); *first=value;}
+   else Unguarded(i,value,comp);
+  }
+ }
+-template void InsertionSort<Pair_00758fc0<int,Payload_00758fc0<10> >,Compare_00758fc0>(Pair_00758fc0<int,Payload_00758fc0<10> >*,Pair_00758fc0<int,Payload_00758fc0<10> >*,Compare_00758fc0);
+\ No newline at end of file
++}
++template void __fastcall std::__insertion_sort(std::pair<EBodyLocation, CWoundMorphs::CEntry>*, std::pair<EBodyLocation, CWoundMorphs::CEntry>*, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry>);

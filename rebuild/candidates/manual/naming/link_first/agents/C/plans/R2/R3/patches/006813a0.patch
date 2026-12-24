@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/68/global_SortSElement8006813a0_006813a0.cpp b/rebuild/src/compiled/00/68/global_SortSElement8006813a0_006813a0.cpp
+--- a/rebuild/src/compiled/00/68/global_SortSElement8006813a0_006813a0.cpp
++++ b/rebuild/src/compiled/00/68/global_SortSElement8006813a0_006813a0.cpp
+@@ -10,39 +10,12 @@
+ // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_00681270(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x00681270
+-void __fastcall InsertionSort_00680dc0(SElement8* first, SElement8* last, SCompare comp);   // 0x00680DC0
+-void __fastcall UnguardedInsertionSortAux_00680700(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x00680700
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_00680dc0(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00680700(first + 16, last, (SElement8*)0, comp);
+-    }
+-    else
+-        InsertionSort_00680dc0(first, last, comp);
+-}
+-void __fastcall Sort_SElement8_006813a0(SElement8* first, SElement8* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_00681270(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/EReactionSpeechType.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<EReactionSpeechType, long > TEntry;
++typedef CKeyPairCompareLess<EReactionSpeechType, long > TLess;
++template void __fastcall std::sort<TEntry*, TLess>(TEntry*, TEntry*, TLess);

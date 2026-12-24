@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_scalardeletingdestructor_00bc99e0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_scalardeletingdestructor_00bc99e0.cpp
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_scalardeletingdestructor_00bc99e0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_scalardeletingdestructor_00bc99e0.cpp
+@@ -1,14 +1,15 @@
++// public: virtual void * __thiscall CEnginePrimitiveManagerLines::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC99E0.
++#pragma optimize("", on)
++#define CEnginePrimitiveManagerLines CEnginePrimitiveManagerLinesLayout
++#include "engine/CEnginePrimitiveManagerLines.h"
++#undef CEnginePrimitiveManagerLines
+ class CEnginePrimitiveManagerLines { public:
+-    void* vftable;
++    CEnginePrimitiveManagerLines() { }
++    virtual ~CEnginePrimitiveManagerLines();
+ };
+ 
+-void __fastcall CEnginePrimitiveManagerLines_dtor(CEnginePrimitiveManagerLines* lines);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveManagerLines_scalar_deleting_destructor(CEnginePrimitiveManagerLines* lines, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveManagerLines_dtor(lines);
+-    if (flags & 1)
+-        operator delete(lines);
+-    return lines;
+-}
+\ No newline at end of file
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new CEnginePrimitiveManagerLines; }
++}

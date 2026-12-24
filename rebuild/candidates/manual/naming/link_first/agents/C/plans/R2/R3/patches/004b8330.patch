@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_004b8330.cpp b/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_004b8330.cpp
+--- a/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_004b8330.cpp
++++ b/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_004b8330.cpp
+@@ -1,19 +1,20 @@
++// void __fastcall pair_long_long_____Cons_val(struct MyPair *, struct MyPair *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B8330.
+ // Byte-exact reconstruction of _Cons_val at 0x004b8330
+-// std::allocator<std::pair<CCharString const, std::pair<long,long> > >::_Cons_val
+-// Copy-constructs pair<CCharString const, pair<long,long> > at *dst from *src.
++// std::allocator<std::pair<CWideString const, std::pair<long,long> > >::_Cons_val
++// Copy-constructs pair<CWideString const, pair<long,long> > at *dst from *src.
+ 
+-inline void* operator new(unsigned int, void* p) { return p; }
+ 
+-namespace N_0099b720 { struct CCharString {
+-    char* p;                       // +0
+-    CCharString(const CCharString&); // copy ctor -> retail 0x0099b720 (external)
+-}; } using N_0099b720::CCharString;
+ 
++
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#include <new>
+ struct LongPair { long first; long second; };
+ 
+-// pair<CCharString const, pair<long,long> >
++// pair<CWideString const, pair<long,long> >
+ struct MyPair {
+-    CCharString first;   // +0
++    CWideString first;   // +0
+     LongPair    second;  // +4, +8
+ };
+ 
+@@ -22,8 +23,8 @@
+ void __fastcall pair_long_long_____Cons_val(MyPair* dst, MyPair* src)
+ {
+     if (dst) {
+-        // placement copy-construct the CCharString member (thiscall: ecx=dst, push src)
+-        new (dst) CCharString(src->first);
++        // placement copy-construct the CWideString member (thiscall: ecx=dst, push src)
++        new (dst) CWideString(src->first);
+         dst->second.first  = src->second.first;
+         dst->second.second = src->second.second;
+     }

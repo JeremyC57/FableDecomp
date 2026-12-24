@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/66/CManager_RemoveAllPlayerModes_0066e985.cpp b/rebuild/src/compiled/00/66/CManager_RemoveAllPlayerModes_0066e985.cpp
+--- a/rebuild/src/compiled/00/66/CManager_RemoveAllPlayerModes_0066e985.cpp
++++ b/rebuild/src/compiled/00/66/CManager_RemoveAllPlayerModes_0066e985.cpp
+@@ -64,7 +64,7 @@
+ // address, so the local vector stays unaliased across the loop's calls and its _M_start stays in ebx for the destructor.
+ const CBase* const* RegisteredScreens_0066E941(const CManager* manager, unsigned int* count);
+ #pragma auto_inline(off)
+-__declspec(noinline) void CManager::GetAllRegisteredScreens(CVector<const CBase*>& screens) const
++inline __declspec(noinline) void CManager::GetAllRegisteredScreens(CVector<const CBase*>& screens) const
+ {
+     unsigned int count;
+     const CBase* const* source = RegisteredScreens_0066E941(this, &count);

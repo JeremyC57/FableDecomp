@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/7b/CBankFileAsyncData_FreeBuffer_007b3fa0.cpp b/rebuild/src/compiled/00/7b/CBankFileAsyncData_FreeBuffer_007b3fa0.cpp
+--- a/rebuild/src/compiled/00/7b/CBankFileAsyncData_FreeBuffer_007b3fa0.cpp
++++ b/rebuild/src/compiled/00/7b/CBankFileAsyncData_FreeBuffer_007b3fa0.cpp
+@@ -1,4 +1,6 @@
++// public: __thiscall std::_Deque_base<class CCrimeWaitingForBribe, class std::allocator<class CCrimeWaitingForBribe>>::~_Deque_base<class CCrimeWaitingForBribe, class std::allocator<class CCrimeWaitingForBribe>>(void)
+ // Leaf: ?dtor_007b3fa0@T@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007B3FA0.
+ // Name: dtor_007b3fa0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Deque_base::~_Deque_base; later evidence replaces it.
+@@ -7,19 +9,10 @@
+ // FreeBuffer — hand the buffer back to the owner, then release it through the engine
+ // free helper (0xbfea14). __fastcall this=ecx, no args. The second `this->m20` read is
+ // faithful: the member call may clear it.
+-struct T {
+-    char pad00[0x0c];
+-    void* mC;
+-    char pad10[0x0c];
+-    char* m1C;
+-    void* m20;
+-    void dtor_007b3fa0();
+-    void Release_007b3b50(void* a, void* b);
+-};
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void T::dtor_007b3fa0() {
+-    if (this->m20) {
+-        this->Release_007b3b50(this->mC, this->m1C + 4);
+-        if (this->m20) free(this->m20);
+-    }
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_C
++#include "engine/CCrimeWaitingForBribe.h"
++#include "stlport/fable_deque.h"
++namespace std {
++template <> void _Deque_base<CCrimeWaitingForBribe, allocator<CCrimeWaitingForBribe> >::_M_destroy_nodes(CCrimeWaitingForBribe**, CCrimeWaitingForBribe**);   // 0x007B3B50
++template _Deque_base<CCrimeWaitingForBribe, allocator<CCrimeWaitingForBribe> >::~_Deque_base();
++}

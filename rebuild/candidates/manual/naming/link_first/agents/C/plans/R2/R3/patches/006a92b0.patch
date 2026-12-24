@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/6a/CRecord006a92b0_CRecord006a92b0_006a92b0.cpp b/rebuild/src/compiled/00/6a/CRecord006a92b0_CRecord006a92b0_006a92b0.cpp
+--- a/rebuild/src/compiled/00/6a/CRecord006a92b0_CRecord006a92b0_006a92b0.cpp
++++ b/rebuild/src/compiled/00/6a/CRecord006a92b0_CRecord006a92b0_006a92b0.cpp
+@@ -4,16 +4,16 @@
+ // the loads alternate between ecx and edx (the scheduler pipelines the copy). The manifest label
+ // "CDateAndTime::CDateAndTime" is propagated from a same-length body (CDateAndTime has seven dwords and
+ // no byte), so the class is named by address.
+-struct CRecord_006a92b0 {
+-    long          m_first;         // +0x00
+-    long          m_second;        // +0x04
+-    long          m_third;         // +0x08
+-    long          m_fourth;        // +0x0c
+-    unsigned char m_flag;          // +0x10
+-    CRecord_006a92b0(long first, long second, long third, long fourth, unsigned char flag);
++class CJoystick {
++public:
++    class CInitRumble {
++    public:
++        CInitRumble(float a, float b, float c, float d, bool e);
++        float m_first, m_second, m_third, m_fourth;
++        bool  m_flag;
++    };
+ };
+-
+-CRecord_006a92b0::CRecord_006a92b0(long first, long second, long third, long fourth, unsigned char flag)
+-    : m_first(first), m_second(second), m_third(third), m_fourth(fourth), m_flag(flag)
++CJoystick::CInitRumble::CInitRumble(float a, float b, float c, float d, bool e)
++    : m_first(a), m_second(b), m_third(c), m_fourth(d), m_flag(e)
+ {
+-}
+\ No newline at end of file
++}

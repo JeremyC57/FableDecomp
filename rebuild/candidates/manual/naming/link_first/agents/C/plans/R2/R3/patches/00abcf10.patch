@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_SetMaterialIndex_00abcf10.cpp b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_SetMaterialIndex_00abcf10.cpp
+--- a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_SetMaterialIndex_00abcf10.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_SetMaterialIndex_00abcf10.cpp
+@@ -10,26 +10,22 @@
+ // 16-byte vectors and +0x34), as the landed ReadFromFile / constructor 0x00ABD080 / WriteToFile 0x00ABC390.
+ // Shape: the `Resize(1, 0)` zero temporary in the `push ecx` frame slot (stored after the pushes), then the first
+ // element written through the reloaded array begin -- the else arm of the landed ReadFromFile.
++#include "stlport/fable_containers.h"
+ #include "engine/CChunkedFileChunk.h"
+ 
+-template<class T> class CArray { public:
+-    T* Begin; T* End; T* EndOfStorage;
+-    void Resize(unsigned long, const T&);     // material-index specialization 0x004428F0
+-    T& operator[](long i) { return Begin[i]; }
+-};
+ struct CCountedChunk { void* Object; void* Count; };
+ class CChunkedFileSuperChunk : public CChunkedFileChunk { public:
+-    CArray<CCountedChunk> SubChunks;
+-    CArray<CCountedChunk> RegisteredSubChunkTypes;
++    std::vector<CCountedChunk> SubChunks;
++    std::vector<CCountedChunk> RegisteredSubChunkTypes;
+     unsigned long CurrentChunkIndex;
+ };
+ class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk { public:
+-    CArray<int> MaterialIndices;              // +0x2c
++    std::vector<long> MaterialIndices;              // +0x2c
+     void SetMaterialIndex(long materialIndex);
+ };
+ 
+ void C3DMeshFilePrimitiveChunk::SetMaterialIndex(long materialIndex)
+ {
+-    MaterialIndices.Resize(1, 0);
++    MaterialIndices.resize(1, 0);
+     MaterialIndices[0] = materialIndex;
+ }
+\ No newline at end of file

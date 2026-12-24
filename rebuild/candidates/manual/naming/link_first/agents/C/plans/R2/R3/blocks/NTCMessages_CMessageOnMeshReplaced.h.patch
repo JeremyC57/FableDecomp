@@ -1,0 +1,23 @@
+diff --git a/rebuild/include/engine/NTCMessages_CMessageOnMeshReplaced.h b/rebuild/include/engine/NTCMessages_CMessageOnMeshReplaced.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/NTCMessages_CMessageOnMeshReplaced.h
+@@ -0,0 +1,18 @@
++#ifndef FABLE_ENGINE_NTCMESSAGES_CMESSAGEONMESHREPLACED_H
++#define FABLE_ENGINE_NTCMESSAGES_CMESSAGEONMESHREPLACED_H
++// New shared header. Fable.exe RTTI of class table 0x0126CB54: NTCMessages::CMessageOnMeshReplaced : NTCMessages::CMessageBase, CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x012398F8); names from the PDB sets; members and size from Ego_r.pdb.
++#include "engine/NTCMessages_CMessageBase.h"
++namespace NTCMessages {
++class CMessageOnMeshReplaced : public CMessageBase {
++public:
++    virtual unsigned long GetType() const;                                 // slot 1 0x007A6670
++#ifdef FABLE_RETAIL_NTCMESSAGES_CMESSAGEONMESHREPLACED_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x007A6BE0) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CMessageOnMeshReplaced() : CMessageBase() { }
++#endif
++};
++}
++#endif // FABLE_ENGINE_NTCMESSAGES_CMESSAGEONMESHREPLACED_H

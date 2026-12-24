@@ -1,0 +1,78 @@
+diff --git a/rebuild/src/compiled/00/98/CNamedShaderTable_CNamedShaderTable_0098d9f0.cpp b/rebuild/src/compiled/00/98/CNamedShaderTable_CNamedShaderTable_0098d9f0.cpp
+--- a/rebuild/src/compiled/00/98/CNamedShaderTable_CNamedShaderTable_0098d9f0.cpp
++++ b/rebuild/src/compiled/00/98/CNamedShaderTable_CNamedShaderTable_0098d9f0.cpp
+@@ -9,6 +9,12 @@
+ // Shape: members die in reverse order (tree, then vector); STLport `clear()` re-reads the header for every store; the
+ // vector's `_Destroy(first, last)` is inlined as a pointer loop (first in esi, last in edi, 4-byte stride) calling the
+ // out-of-line string destructor; the storage pointer is re-read for the null-tested free.
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T> struct _Rb_tree_node; }
++namespace std { template <class K, class V, class S, class C = less<K>, class A = allocator<V> > class _Rb_tree; }
++namespace std { template <class T> struct _Select1st; }
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+ 
+ class CCharString { public:
+@@ -16,34 +22,43 @@
+     ~CCharString();                                // 0x0099EAE0
+ };
+ 
+-struct SRbNodeBase {
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct _Rb_tree_node<std::pair<CCharString const, long> > {
+     long         m_color;                          // +0x00
+-    SRbNodeBase* m_pParent;                        // +0x04 (the header's parent is the root)
+-    SRbNodeBase* m_pLeft;                          // +0x08 (the header's left is the leftmost)
+-    SRbNodeBase* m_pRight;                         // +0x0c (the header's right is the rightmost)
++    _Rb_tree_node* m_pParent;                        // +0x04 (the header's parent is the root)
++    _Rb_tree_node* m_pLeft;                          // +0x08 (the header's left is the leftmost)
++    _Rb_tree_node* m_pRight;                         // +0x0c (the header's right is the rightmost)
+ };
++}
+ 
+-struct CRbTree_0098d9f0 {
+-    SRbNodeBase*  m_pHeader;                       // +0x00
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class _Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > > {
++public:
++    std::_Rb_tree_node<std::pair<CCharString const, long> >*  m_pHeader;                       // +0x00
+     unsigned long m_nodeCount;                     // +0x04
+-    void Erase(SRbNodeBase* root);                 // 0x0043020A
++    private: void _M_erase(std::_Rb_tree_node<std::pair<CCharString const, long> >*); public:                 // 0x0043020A
+     void clear()
+     {
+         if (m_nodeCount != 0) {
+-            Erase(m_pHeader->m_pParent);
++            _M_erase(m_pHeader->m_pParent);
+             m_pHeader->m_pLeft = m_pHeader;
+             m_pHeader->m_pParent = 0;
+             m_pHeader->m_pRight = m_pHeader;
+             m_nodeCount = 0;
+         }
+     }
+-    ~CRbTree_0098d9f0()
++    ~_Rb_tree()
+     {
+         clear();
+         if (m_pHeader)
+             free(m_pHeader);
+     }
+ };
++}
+ 
+ namespace std {
+ template <class _Tp> class allocator;
+@@ -68,7 +83,7 @@
+ 
+ struct CNamedShaderTable {
+     std::vector<CCharString> m_names;                     // +0x00
+-    CRbTree_0098d9f0  m_index;                     // +0x0c
++    std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > >  m_index;                     // +0x0c
+     ~CNamedShaderTable();
+ };
+ 

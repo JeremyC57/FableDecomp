@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOakValeBanditRaidScript_DepopulateLevel_00dc0830.cpp b/rebuild/src/compiled/00/dc/NScriptCQOakValeBanditRaidScript_DepopulateLevel_00dc0830.cpp
+--- a/rebuild/src/compiled/00/dc/NScriptCQOakValeBanditRaidScript_DepopulateLevel_00dc0830.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOakValeBanditRaidScript_DepopulateLevel_00dc0830.cpp
+@@ -51,7 +51,7 @@
+     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+     ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, (unsigned int)(_M_end_of_storage._M_data - _M_start)); }
+ };
+-template <class T> class vector : public _Vector_base<T> {
++template <class T, class A_ = allocator<T> > class vector : public _Vector_base<T> {
+ public:
+     vector() : _Vector_base<T>(allocator<T>()) { }
+     ~vector() { _Destroy(this->_M_start, this->_M_finish); }

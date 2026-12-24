@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp b/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp
+--- a/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp
+@@ -1,4 +1,11 @@
++// public: virtual void __thiscall CEngine::Release(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B23990.
++#define FABLE_RETAIL_CIENGINE_RENDER
++#define FABLE_RETAIL_CENGINE
++#define FABLE_RETAIL_CENGINE_OVERRIDES
+ #include "engine/CEngine.h"
+ 
+-struct CEngine_Deletable : CEngine { virtual ~CEngine_Deletable(); };
+-void __fastcall CEngine_Release(CEngine_Deletable* engine) { delete engine; }
++void CEngine::Release()
++{
++    delete this;
++}

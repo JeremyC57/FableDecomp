@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/45/CArmourDef_scalardeletingdestructor_004585a1.cpp b/rebuild/src/compiled/00/45/CArmourDef_scalardeletingdestructor_004585a1.cpp
+--- a/rebuild/src/compiled/00/45/CArmourDef_scalardeletingdestructor_004585a1.cpp
++++ b/rebuild/src/compiled/00/45/CArmourDef_scalardeletingdestructor_004585a1.cpp
+@@ -1,11 +1,5 @@
++// public: virtual void * __thiscall CArmourDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004585A1.
+ #pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004585BD now binds its PDB spelling ??1CArmourDef@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CArmourDef_Destruct@@YIXPAX@Z.
+-class CArmourDef { public: virtual ~CArmourDef(); };
+-void* __fastcall CArmourDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    reinterpret_cast<CArmourDef*>(def)->CArmourDef::~CArmourDef();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CARMOURDEF_DTOR_DECL
++#include "../src/compiled/00/45/CArmourDef_CArmourDef_00458573.cpp"

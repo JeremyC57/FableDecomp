@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/b6/STLvector_resize_00b6cc90.cpp b/rebuild/src/compiled/00/b6/STLvector_resize_00b6cc90.cpp
+--- a/rebuild/src/compiled/00/b6/STLvector_resize_00b6cc90.cpp
++++ b/rebuild/src/compiled/00/b6/STLvector_resize_00b6cc90.cpp
+@@ -18,11 +18,13 @@
+ //   end()); else insert(end(), n - size(), x); }` and `insert(pos, n, x)` forwarding to the out-of-line _M_fill_insert: the
+ //   default temporary lives in the `sub esp,8` frame, size() is recomputed after the erase/insert test.
+ class CLandscapeBackgroundPatch;
++class CEngineLandscapeRenderer { public:
+ struct CSubPatchSorterEntry {                               // Ego_r.pdb CEngineLandscapeRenderer::CSubPatchSorterEntry, 8 bytes, POD
+     CLandscapeBackgroundPatch* Patch;                       // +0x00
+     long AddedThisFrame : 1;                                // +0x04 bit 0
+     long IsOcclusionBox : 1;                                // +0x04 bit 1
+     long OcclusionID    : 30;                               // +0x04 bits 2..31
++};
+ };
+ 
+ namespace std {
+@@ -64,5 +66,5 @@
+     void resize(unsigned int __new_size) { resize(__new_size, _Tp()); }
+ };
+ 
+-template void vector<CSubPatchSorterEntry>::resize(unsigned int);
++template void vector<CEngineLandscapeRenderer::CSubPatchSorterEntry>::resize(unsigned int);
+ }
+\ No newline at end of file

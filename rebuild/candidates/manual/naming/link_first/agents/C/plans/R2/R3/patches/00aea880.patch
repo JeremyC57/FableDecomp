@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/ae/global_SortSElement1200aea880_00aea880.cpp b/rebuild/src/compiled/00/ae/global_SortSElement1200aea880_00aea880.cpp
+--- a/rebuild/src/compiled/00/ae/global_SortSElement1200aea880_00aea880.cpp
++++ b/rebuild/src/compiled/00/ae/global_SortSElement1200aea880_00aea880.cpp
+@@ -29,12 +29,12 @@
+ void __fastcall IntrosortLoop_00aea780(SElement12* first, SElement12* last, SElement12* valueType, long depthLimit, SCompare comp);   // 0x00AEA780
+ 
+ 
+-void __fastcall FinalInsertionSort_00aea680(SElement12* first, SElement12* last, SCompare comp);   // 0x00AEA680
++extern void __fastcall FinalInsertionSort_SElement12_00aea680(SElement12*, SElement12*, SCompare);   // 0x00AEA680
+ 
+ void __fastcall Sort_SElement12_00aea880(SElement12* first, SElement12* last, SCompare comp)
+ {
+     if (first != last) {
+         IntrosortLoop_00aea780(first, last, (SElement12*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_00aea680(first, last, comp);
++        FinalInsertionSort_SElement12_00aea680(first, last, comp);
+     }
+ }
+\ No newline at end of file

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/6d/global_GFSerialiseVectorBinaryOut_006d3a30.cpp b/rebuild/src/compiled/00/6d/global_GFSerialiseVectorBinaryOut_006d3a30.cpp
+--- a/rebuild/src/compiled/00/6d/global_GFSerialiseVectorBinaryOut_006d3a30.cpp
++++ b/rebuild/src/compiled/00/6d/global_GFSerialiseVectorBinaryOut_006d3a30.cpp
+@@ -20,7 +20,8 @@
+     T2 second;
+     pair(const T1& a, const T2& b) : first(a), second(b) { }
+ };
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A_ = allocator<T> > class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;

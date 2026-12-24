@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42b10.cpp b/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42b10.cpp
+--- a/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42b10.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineWorldMap_DeleteMap_00b42b10.cpp
+@@ -12,11 +12,13 @@
+ // Header: engine/CEngineWorldMap.h flattens MapList/VisibleMapList/StaticMapFile to byte arrays and carries the PDB offsets
+ //   (StaticMapFile +0x40, GameWorld +0x218) where retail has +0x34/+0x198, so the class is modelled locally.
+ // Layout: CEngineWorldMap as the landed CloseStaticMap 0x00B40000 (Map +0x0c, MapList +0x20, VisibleMapList's node
+-//   pointer +0x2c: retail 12-byte CArray, STLport list); CEngineMap = Ego_r.pdb less 4 after +0x3c (LandscapeMap +0,
++//   pointer +0x2c: retail 12-byte std::vector<CEngineMap*>, STLport list); CEngineMap = Ego_r.pdb less 4 after +0x3c (LandscapeMap +0,
+ //   LocalDetailCacheMap +4, GameMap +8, VisibleMapListIterator +0x58, IsInVisibleMapList +0x64).
+-// Shape: every MapList[index] access re-reads the CArray; the visible-list erase is the inlined STLport list erase
++// Shape: every MapList[index] access re-reads the std::vector<CEngineMap*>; the visible-list erase is the inlined STLport list erase
+ //   (unlink, free the node) and the iterator is reset to end(); the trailing trim is `while (size && back() == 0)
+ //   resize(size() - 1)` with the STLport resize/erase/__copy_trivial inlines and a zero temporary in the dead index slot.
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+ extern "C" void __cdecl free(void* block);                                         // 0x00BFEA14
+ void __cdecl operator delete(void* block);                                          // 0x00BFE9BC
+@@ -65,14 +67,15 @@
+     }
+ };
+ 
+-template <class T> class CArray { public:                  // retail CArray (STLport vector): begin, end, capacity
++namespace std {
++template <class T, class _A0>
++class vector { public:                  // retail vector (STLport vector): begin, end, capacity
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+     unsigned long size() const { return _M_finish - _M_start; }
+     bool empty() const { return size() == 0; }
+-    T& operator[](unsigned long i) { return _M_start[i]; }
+-    void _M_fill_insert(T* pos, unsigned long n, const T& x);   // 0x00B43F80
++    T& operator[](unsigned long i) { return _M_start[i]; }void _M_fill_insert(CEngineMap**, unsigned int, CEngineMap*const&);   // 0x00B43F80
+     static T* __copy_trivial(const T* first, const T* last, T* result)
+     {
+         if (first == last)
+@@ -92,6 +95,7 @@
+             _M_fill_insert(_M_finish, n - size(), x);
+     }
+ };
++}
+ 
+ class CEngineWorldMap { public:
+     void*               _vptr;                      // +0x00
+@@ -101,7 +105,7 @@
+     long                MapArrayHeight;             // +0x14
+     long                MapOffsetX;                 // +0x18
+     long                MapOffsetY;                 // +0x1c
+-    CArray<CEngineMap*> MapList;                    // +0x20
++    std::vector<CEngineMap*> MapList;                    // +0x20
+     _List_node*         VisibleMapList;             // +0x2c (STLport list node pointer)
+     private:
+     void UnlinkMapFromWorld(CEngineMap* map, long index);

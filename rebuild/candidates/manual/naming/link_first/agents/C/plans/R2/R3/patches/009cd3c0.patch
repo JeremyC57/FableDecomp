@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_DeleteEntry_009cd3c0.cpp b/rebuild/src/compiled/00/9c/CBankFile_DeleteEntry_009cd3c0.cpp
+--- a/rebuild/src/compiled/00/9c/CBankFile_DeleteEntry_009cd3c0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_DeleteEntry_009cd3c0.cpp
+@@ -22,17 +22,21 @@
+     bool          Valid;                           // +0x09
+     CRuntimeData() : DataOffset(0), DataSize(0), DataType(0), Valid(false) {}
+ };
+-struct CFilenameVector {                           // CSmallVector<CCharString,8>
++#include "engine/CSmallVector.h"
++class CCharString;
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class CSmallVector<CCharString, 8> {
++public:                           // CSmallVector<CCharString,8>
+     void* m_first;
+-    void* m_last;
+-    void Clear();                                  // 0x009D2110
+-    ~CFilenameVector() { Clear(); }
++    void* m_last;protected: void Clear(); public:                                  // 0x009D2110
++    ~CSmallVector() { Clear(); }
+ };
+ class CBankFileEntryUpdateData { public:
+     unsigned long StateBlockCRC;                   // +0x00
+     unsigned long InfoSize;                        // +0x04
+     char* InfoBuffer;                              // +0x08
+-    CFilenameVector Filenames;                     // +0x0c
++    CSmallVector<CCharString, 8> Filenames;                     // +0x0c
+     bool RequiresUpdate;                           // +0x14
+     bool Exists;                                   // +0x15
+     ~CBankFileEntryUpdateData()

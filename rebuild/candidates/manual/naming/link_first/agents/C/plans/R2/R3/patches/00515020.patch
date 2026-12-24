@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/51/stdvectorCMapInfo_Mallocateandcopy_00515020.cpp b/rebuild/src/compiled/00/51/stdvectorCMapInfo_Mallocateandcopy_00515020.cpp
+--- a/rebuild/src/compiled/00/51/stdvectorCMapInfo_Mallocateandcopy_00515020.cpp
++++ b/rebuild/src/compiled/00/51/stdvectorCMapInfo_Mallocateandcopy_00515020.cpp
+@@ -24,7 +24,7 @@
+         _Construct(&*__cur, *__first);
+     return __cur;
+ }
+-template <class _Tp> class vector {
++template <class _Tp, class A_ = allocator<_Tp> > class vector {
+ public:
+     typedef _Tp* pointer;
+     pointer _M_start;                                       // +0x00

@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_00655c34.cpp b/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_00655c34.cpp
+--- a/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_00655c34.cpp
++++ b/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_00655c34.cpp
+@@ -1,28 +1,9 @@
++// protected: struct std::_List_node<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>> * __thiscall std::list<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, class std::allocator<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>>::_M_create_node(class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00655C34.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
+ #pragma optimize("s",on)
+-// Leaf: Buynode
+-// CRetailList_node0x10::Buynode(const T&) -- malloc a 0x10-byte node and copy-construct the 8-byte value at +0x8 in place
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00655C34, oracle length 33 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x10 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x8] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
+-// Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
+-// copy-constructed in place with placement new (hence the null test on the value address) by the
+-// out-of-line copy constructor @ 0x00654DFD; the node is returned. `this` (the list) is unused.
+-// The element type is not recoverable beyond its 8-byte size. One of 28 bodies.
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailList_node0x10 {
+-    struct value_type_00654dfd { unsigned char _body[0x8]; value_type_00654dfd(const value_type_00654dfd& other); };   // copy ctor 0x00654DFD
+-    struct node { node* next; node* prev; value_type_00654dfd value; };
+-    node* head;
+-    node* Buynode(const value_type_00654dfd& value);
+-};
+-
+-CRetailList_node0x10::node* CRetailList_node0x10::Buynode(const value_type_00654dfd& value)
+-{
+-    node* n = (node*)malloc(sizeof(node));
+-    new (&n->value) value_type_00654dfd(value);
+-    return n;
+-}
+\ No newline at end of file
++template std::_List_node<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > * std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > >::_M_create_node(CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> const &);

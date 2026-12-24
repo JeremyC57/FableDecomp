@@ -1,0 +1,18 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h b/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
+--- a/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
++++ b/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
+@@ -27,8 +27,14 @@
+     virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008CEC90 ?IsToCauseRecoil@CCreatureAction_BattleChargeMiss@@UBE_NXZ
+     virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x008CEC80 ?IsAbleToBeAttacked@CCreatureAction_BattleChargeMiss@@UBE_NXZ
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_POINTERS
++    // Opt-in, same offsets (rows that destroy or copy the members): the two pointers as Ego_r.pdb types them.
++    CIntelligentPointer<CThing> Left;
++    CIntelligentPointer<CThing> Right;
++#else
+     unsigned char Left[0x8];                                 // +0x114 CIntelligentPointer<CThing>
+     unsigned char Right[0x8];                                // +0x11c CIntelligentPointer<CThing>
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BattleChargeMiss) == 0x124);

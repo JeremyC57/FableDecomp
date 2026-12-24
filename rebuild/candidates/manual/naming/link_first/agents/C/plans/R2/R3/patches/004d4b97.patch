@@ -1,0 +1,76 @@
+diff --git a/rebuild/src/compiled/00/4d/CExpressionSubDef_GetSizeofClass_004d4b97.cpp b/rebuild/src/compiled/00/4d/CExpressionSubDef_GetSizeofClass_004d4b97.cpp
+--- a/rebuild/src/compiled/00/4d/CExpressionSubDef_GetSizeofClass_004d4b97.cpp
++++ b/rebuild/src/compiled/00/4d/CExpressionSubDef_GetSizeofClass_004d4b97.cpp
+@@ -1,5 +1,68 @@
+-#pragma optimize("s",on)
+-int __fastcall CExpressionSubDef_GetSizeofClass()
++// public: virtual unsigned long __thiscall CExpressionSubDef::GetSizeofClass(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4B97.
++#define FABLE_RETAIL_CEXPRESSIONSUBDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CTCINVENTORYABILITIES_ITEMLISTS
++#define FABLE_RETAIL_CDELETION
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
++#define FABLE_RETAIL_CTCINVENTORYABILITIES_SCREEN
++#define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CEXPRESSIONSUBDEF
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_EXPRESSIONDEF
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE_COMPONENT
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_QUICKACCESS
++#define FABLE_RETAIL_CTCINVENTORYABILITIES
++#define FABLE_RETAIL_CTCINVENTORYABILITIES_EXPRESSIONS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
++#define FABLE_RETAIL_CACTIONPARAMSLONG
++#define FABLE_RETAIL_CACTIONPARAMULONG
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventoryAbilities.h"
++#include "engine/CTCInventory.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CExpressionSubDef.h"
++#include "engine/CExpressionDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CList.h"
++#include "engine/NUISystem_CSprite.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CActionParamSLONG.h"
++#include "engine/NUISystem_CActionParamULONG.h"
++#include "engine/fable_script_text.h"
++#include "engine/CCountedPointer.h"
++#include "engine/NUISystem_CText.h"
++#include "engine/NUISystem_CViewport.h"
++#include "engine/NUISystem_CDeletion.h"
++#include "engine/CTCInventoryStats.h"
++
++unsigned long CExpressionSubDef::GetSizeofClass()
+ {
+     return 44;
+-}
+\ No newline at end of file
++}

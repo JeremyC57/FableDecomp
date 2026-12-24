@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_scalardeletingdestructor_00903249.cpp b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_scalardeletingdestructor_00903249.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_scalardeletingdestructor_00903249.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_scalardeletingdestructor_00903249.cpp
+@@ -1,9 +1,20 @@
++// public: virtual void * __thiscall CBaseIntelligentPointer::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00903249.
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_JackOfBladesStage1_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_JackOfBladesStage1_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_JackOfBladesStage1_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE1_DTOR_DECL
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE
++#define FABLE_RETAIL_JACK_STAGE1_UPDATE
++#define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
++#define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE1_ALLOC_DECLS
++#include "rebuild_abi.h"
++#include "engine/C3DVector.h"      // the JackOfBladesBase update block names C3DVector before the class header declares it
++#include "engine/CAIStateGroup_JackOfBladesStage1.h"
++namespace {
++void* MakeOne(const CAIStateGroup_JackOfBladesStage1& other) { return new CAIStateGroup_JackOfBladesStage1(other); }
++}

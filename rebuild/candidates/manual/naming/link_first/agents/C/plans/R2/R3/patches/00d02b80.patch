@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp
+@@ -82,18 +82,16 @@
+ 
+ public:
+ };
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ struct CMovieStorage { void* Words[4]; };              // raw frame storage of one movie handle (0x10 bytes)
+ inline void* operator new(unsigned int, void* where) { return where; }   // placement form: the handle is destroyed by hand
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+ FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+ {
+-    reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
++#pragma inline_depth(0)   // retail calls ~CCountedPointer 0x006E7AB0 here instead of expanding it
++    movie.PImp.CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
++#pragma inline_depth()
+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+ }
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:

@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionPlayCombatAnimationWithLooking_CCreatureActionPlayCombatAnimationWithLooking_008b80e0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionPlayCombatAnimationWithLooking_CCreatureActionPlayCombatAnimationWithLooking_008b80e0.cpp
+--- a/rebuild/src/compiled/00/8b/CCreatureActionPlayCombatAnimationWithLooking_CCreatureActionPlayCombatAnimationWithLooking_008b80e0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionPlayCombatAnimationWithLooking_CCreatureActionPlayCombatAnimationWithLooking_008b80e0.cpp
+@@ -3,18 +3,50 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008b80e0, 37 bytes, thiscall, `ret 0Ch`.
+ // Identity (proven): it stores vtable 0x0127A74C (RTTI .?AVCCreatureAction_PlayCombatAnimationWithLooking@@, base CCreatureAction_PlayCombatAnimation) after the base constructor 0x008B7FF0 (bound ??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z); Ego_r.pdb ??0CCreatureAction_PlayCombatAnimationWithLooking@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z; caller CActionPlayCombatAnimation::Update 0x00712A80.
+ // Callees: the base constructor 0x008B7FF0; vtable 0x0127A74C.
+-class CThingCreatureBase;
+-class CCharString;
+-class CCreatureAction_PlayCombatAnimation {
+-public:
+-    CCreatureAction_PlayCombatAnimation(CThingCreatureBase& creature, const CCharString& animation, bool flag);   // 0x008B7FF0
+-    virtual ~CCreatureAction_PlayCombatAnimation();
+-};
+-class CCreatureAction_PlayCombatAnimationWithLooking : public CCreatureAction_PlayCombatAnimation {
+-public:
+-    CCreatureAction_PlayCombatAnimationWithLooking(CThingCreatureBase& creature, const CCharString& animation, bool flag);
+-    virtual ~CCreatureAction_PlayCombatAnimationWithLooking();
+-};
++// The class and its bases are the shared headers' polymorphic ones, so the class table (0x0127A74C) is the full one and the implicit
++//   destructor calls ~CCombatActionBase 0x0062E900 as Fable.exe does.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATION
++#define FABLE_RETAIL_PLAY_COMBAT_ANIMATION_ENTRY
++#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATIONWITHLOOKING_RTTI_DECLS
++#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATIONWITHLOOKING_CLONE
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CCreatureAction_PlayCombatAnimationWithLooking.h"
++
+ CCreatureAction_PlayCombatAnimationWithLooking::CCreatureAction_PlayCombatAnimationWithLooking(CThingCreatureBase& creature, const CCharString& animation, bool flag)
+     : CCreatureAction_PlayCombatAnimation(creature, animation, flag)
+ {

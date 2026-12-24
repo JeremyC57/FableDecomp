@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/46/CMaterialDef_Transfer_0046923d.cpp b/rebuild/src/compiled/00/46/CMaterialDef_Transfer_0046923d.cpp
+--- a/rebuild/src/compiled/00/46/CMaterialDef_Transfer_0046923d.cpp
++++ b/rebuild/src/compiled/00/46/CMaterialDef_Transfer_0046923d.cpp
+@@ -58,5 +58,5 @@
+     context.TransferVector(KnockdownHitFloorParticleEffect);
+     context.TransferVector(WindBlowDustEffect);
+     context.TransferVector(BerserkedSwordHitParticleEffect);
+-    context.Transfer(BlendedSwordHitEffects);
++    context.TransferMap(BlendedSwordHitEffects);
+ }
+\ No newline at end of file

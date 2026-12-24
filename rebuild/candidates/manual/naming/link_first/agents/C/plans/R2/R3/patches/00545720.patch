@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCSpellContainer_CSpellContainer_00545720.cpp b/rebuild/src/compiled/00/54/NUISystemCSpellContainer_CSpellContainer_00545720.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCSpellContainer_CSpellContainer_00545720.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCSpellContainer_CSpellContainer_00545720.cpp
+@@ -14,9 +14,9 @@
+ 
+ struct CComponentInterface { virtual void v000(); };
+ struct CObserver_Retail { virtual void ProcessEvent(); unsigned char _body[0x10]; };
+-struct CEventSinkInterface { virtual void v0(); };
++struct CActionParam { virtual void v0(); };
+ 
+-class CChangingStateComponent : public CComponentInterface, public CObserver_Retail, public CEventSinkInterface { public:   // retail 0x15C bytes
++class CChangingStateComponent : public CComponentInterface, public CObserver_Retail, public CActionParam { public:   // retail 0x15C bytes
+     unsigned char _body[0x15c - 0x1c];
+     CChangingStateComponent(long owner);         // 0x0052CC50
+ };

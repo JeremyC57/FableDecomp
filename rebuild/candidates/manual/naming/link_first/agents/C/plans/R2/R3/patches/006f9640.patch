@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_AnimHasExtraEvent_006f9640.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_AnimHasExtraEvent_006f9640.cpp
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_AnimHasExtraEvent_006f9640.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_AnimHasExtraEvent_006f9640.cpp
+@@ -132,7 +132,9 @@
+             result = &it->second;
+         return result;
+     }
++private:
+     bool AnimHasExtraEvent(unsigned long anim, const CCharString& name) const;
++public:
+     float GetExtraEventTime(unsigned long anim, const CCharString& name) const;
+     void GetExtraEventNames(unsigned long anim, std::vector<CCharString>& names) const;
+     void GetExtraEvents(unsigned long anim, std::vector<std::pair<CCharString, float> >& events) const;

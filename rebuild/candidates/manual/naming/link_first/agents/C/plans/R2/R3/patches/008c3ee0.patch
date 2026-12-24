@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_Initialise_008c3ee0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_Initialise_008c3ee0.cpp
+--- a/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_Initialise_008c3ee0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_Initialise_008c3ee0.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CCreatureAction_ScorpionRecover_Methods::Initialise(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008C3EE0.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ #include "engine/CCreatureAction_ScorpionRecover.h"
+ 
+@@ -15,13 +17,15 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ struct CreaturePointerStorage {  };
+-struct CCreatureAction_ScorpionRecover_Methods : CCreatureAction_ScorpionRecover {
+-    void BaseInit();
++class CCombatActionBase : public CCreatureAction_ScorpionRecover { public:
++    virtual void Initialise();                                        // 0x00857520
++};
++struct CCreatureAction_ScorpionRecover_Methods : CCombatActionBase {
+     virtual void Initialise();
+ };
+ 
+ void CCreatureAction_ScorpionRecover_Methods::Initialise() {
+-    BaseInit();
++    CCombatActionBase::Initialise();
+     CCreatureAction_ScorpionRecover* action =
+         reinterpret_cast<CCreatureAction_ScorpionRecover*>(this);
+     CreaturePointerStorage* creature =

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/43/global_VectorFreeElementPointers_0043f560.cpp b/rebuild/src/compiled/00/43/global_VectorFreeElementPointers_0043f560.cpp
+--- a/rebuild/src/compiled/00/43/global_VectorFreeElementPointers_0043f560.cpp
++++ b/rebuild/src/compiled/00/43/global_VectorFreeElementPointers_0043f560.cpp
+@@ -1,2 +1,6 @@
+-#include <cstdlib>
+-void __stdcall Vector_FreeElementPointers(void** begin,void** end){for(;begin<end;++begin){if(*begin!=0)std::free(*begin);}}
+\ No newline at end of file
++// protected: void __thiscall std::_Deque_base<struct std::pair<class CCharString, long>, class std::allocator<struct std::pair<class CCharString, long>>>::_M_destroy_nodes(struct std::pair<class CCharString, long> **, struct std::pair<class CCharString, long> **)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0043F560.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_deque.h"
++template void std::_Deque_base<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long> > >::_M_destroy_nodes(std::pair<CCharString, long>**, std::pair<CCharString, long>**);

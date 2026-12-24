@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/5f/global_ListNodeInsertBefore005f891f_005f891f.cpp b/rebuild/src/compiled/00/5f/global_ListNodeInsertBefore005f891f_005f891f.cpp
+--- a/rebuild/src/compiled/00/5f/global_ListNodeInsertBefore005f891f_005f891f.cpp
++++ b/rebuild/src/compiled/00/5f/global_ListNodeInsertBefore005f891f_005f891f.cpp
+@@ -1,5 +1,6 @@
++// public: struct std::_List_iterator<class CWideString, struct std::_Nonconst_traits<class CWideString>> __thiscall std::list<class CWideString, class std::allocator<class CWideString>>::insert(struct std::_List_iterator<class CWideString, struct std::_Nonconst_traits<class CWideString>>, class CWideString const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F891F.
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_005f891f@@YGPAPAUInsertNode_005f891f@@PAPAU1@PAU1@K@Z
+-struct InsertNode_005f891f{InsertNode_005f891f* next;InsertNode_005f891f* prev;unsigned long value;};
+-InsertNode_005f891f* __stdcall AllocateInsertNode_005f891f(unsigned long value);
+-InsertNode_005f891f** __stdcall ListNode_InsertBefore_005f891f(InsertNode_005f891f** output,InsertNode_005f891f* before,unsigned long value){InsertNode_005f891f* inserted=AllocateInsertNode_005f891f(value);InsertNode_005f891f* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++template std::_List_iterator<CWideString, std::_Nonconst_traits<CWideString> > std::list<CWideString, std::allocator<CWideString> >::insert(std::_List_iterator<CWideString, std::_Nonconst_traits<CWideString> >, CWideString const &);

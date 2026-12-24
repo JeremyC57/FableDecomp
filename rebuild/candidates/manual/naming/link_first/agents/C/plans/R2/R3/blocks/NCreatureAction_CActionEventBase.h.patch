@@ -1,0 +1,27 @@
+diff --git a/rebuild/include/engine/NCreatureAction_CActionEventBase.h b/rebuild/include/engine/NCreatureAction_CActionEventBase.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureAction_CActionEventBase.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_NCREATUREACTION_CACTIONEVENTBASE_H
++#define FABLE_ENGINE_NCREATUREACTION_CACTIONEVENTBASE_H
++// New shared header. Fable.exe RTTI of class table 0x0125C0C0: NCreatureAction::CActionEventBase : CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x01231710); names from the PDB sets; members and size from Ego_r.pdb.
++#include "engine/CBaseClass.h"
++class CThingCreatureBase;
++class CGameCameraManager;
++namespace NCreatureAction {
++class CActionEventBase : public CBaseClass {
++public:
++    // slot 1 0x00BFEA08: no proven name
++    // slot 2 0x00BFEA08: no proven name
++    // slot 3 0x00BFEA08: no proven name
++    // slot 4 0x00BFEA08: no proven name
++    bool Finished; // +0x4
++    long ActivationFrame; // +0x8
++    CThingCreatureBase * PThing; // +0xc
++    CGameCameraManager * PCameraManager; // +0x10
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureAction::CActionEventBase) == 0x14);
++#endif // FABLE_ENGINE_NCREATUREACTION_CACTIONEVENTBASE_H

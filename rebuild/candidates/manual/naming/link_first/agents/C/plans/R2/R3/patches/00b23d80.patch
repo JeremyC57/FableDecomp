@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp b/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp
+--- a/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp
+@@ -1 +1,10 @@
+-void __stdcall CEngine_StartStaticMapUpdatePass(int text, int arg1, int info, int array) {}
+\ No newline at end of file
++// public: virtual void __thiscall CEngine::StartStaticMapUpdatePass(class CWideString const &, long, class CStaticMapGenerationVisibiilityInfo const &, class CArray<class CCharString> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B23D80.
++#define FABLE_RETAIL_CIENGINE_RENDER
++#define FABLE_RETAIL_CENGINE
++#define FABLE_RETAIL_CENGINE_OVERRIDES
++#include "engine/CEngine.h"
++
++void CEngine::StartStaticMapUpdatePass(const CWideString&, long, const CStaticMapGenerationVisibiilityInfo&, const CArray<CCharString>&)
++{
++}

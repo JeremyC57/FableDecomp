@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_FrameUpdate_008d77a0.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_FrameUpdate_008d77a0.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_FrameUpdate_008d77a0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_FrameUpdate_008d77a0.cpp
+@@ -58,8 +58,10 @@
+     }
+     return false;
+ }
+-struct CModeJackOfBladesScream {
+-    unsigned char           _pad00[0x74];
++namespace NCreatureMode {
++class CModeJackOfBladesScream {
++public:
++    unsigned char           _pad00[0x70];             // behind the vtable pointer
+     CIntelligentPointer<CThing> PSword;                // +0x74
+     CRightHandedSet         InitialSwordRHS;       // +0x7c
+     bool                    SwordFalling;          // +0x94
+@@ -67,10 +69,11 @@
+     CIntelligentPointer<CThing> PEmitter;              // +0x9c
+     C3DVector               SwordFallPos;          // +0xa4
+     C3DVector               InitialSwordPos;       // +0xb0
+-    void FrameUpdate();
++    virtual void FrameUpdate();
+ };
++}
+ 
+-void CModeJackOfBladesScream::FrameUpdate()
++void NCreatureMode::CModeJackOfBladesScream::FrameUpdate()
+ {
+     if (IS_THING_ALIVE(PSword) && SwordFalling) {
+         CRightHandedSet target(0.0f, 1.0f, 0.0f, 0.0f, 0.0f, -1.0f);

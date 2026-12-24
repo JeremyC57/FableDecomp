@@ -1,0 +1,17 @@
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveBase.h b/rebuild/include/engine/CEngineInternalPrimitiveBase.h
+--- a/rebuild/include/engine/CEngineInternalPrimitiveBase.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveBase.h
+@@ -220,7 +220,13 @@
+     // Nested opt-in (chunk 899, row 0x01224900): the static data member Ego_r.pdb / FableWin.pdb name through
+     // `dynamic initializer for 'CEngineInternalPrimitiveBase::CurrentInterpolationInfo'' (the 112-byte CEngineInterpolationInfo
+     // @ 0x0143B8E0 that CEnginePrimitiveRenderer::FrameStart 0x00B32660 refreshes each frame). Access is not recorded (public).
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATIONINFO_PRIVATE
++private:    // opt-in: the access the PDBs give
++#endif
+     static CEngineInterpolationInfo CurrentInterpolationInfo;   // 0x0143B8E0
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATIONINFO_PRIVATE
++public:
++#endif
+ #endif
+     unsigned long                  EnginePrimitiveFlags;           // +0x0c
+     float                          AlphaMipBias;                   // +0x10

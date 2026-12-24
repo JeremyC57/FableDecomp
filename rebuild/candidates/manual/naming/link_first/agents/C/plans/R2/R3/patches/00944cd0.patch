@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_InitStateGroup_00944cd0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_InitStateGroup_00944cd0.cpp
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_InitStateGroup_00944cd0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_InitStateGroup_00944cd0.cpp
+@@ -1,8 +1,19 @@
++// protected: virtual void __thiscall CAIStateGroup_WorkHammerAnvil::InitStateGroup(class CWorld const &, class CThingAICreature &)
+ // Leaf: ?InitStateGroup@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z
+-#include "engine/CAIStateGroup_WorkHammerAnvil.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CWorld; class CThingAICreature;
+-struct CAIStateGroup_WorkHammerAnvil_Methods : CAIStateGroup_WorkHammerAnvil {
+-    void InitStateGroup(const CWorld&, CThingAICreature&);
+-};
+-void CAIStateGroup_WorkHammerAnvil_Methods::InitStateGroup(const CWorld&, CThingAICreature&){ ActionPointIndex=0; TookActionPoint=0; NextFrameHammer=0; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreature@@@Z); evidence: RTTI vtable slot + PDB name set.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00944CD0.
++#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_INITSTATEGROUP_DECL
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_CLASS
++#define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
++#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_ALLOC_DECLS
++#include "engine/CAIStateGroup_WorkHammerAnvil.h"
++
++void CAIStateGroup_WorkHammerAnvil::InitStateGroup(const CWorld&, CThingAICreature&)
++{
++    ActionPointIndex = 0;
++    TookActionPoint = false;
++    NextFrameHammer = 0;
++}

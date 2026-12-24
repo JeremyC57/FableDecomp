@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/51/STLmap_operator_00519230.cpp b/rebuild/src/compiled/00/51/STLmap_operator_00519230.cpp
+--- a/rebuild/src/compiled/00/51/STLmap_operator_00519230.cpp
++++ b/rebuild/src/compiled/00/51/STLmap_operator_00519230.cpp
+@@ -8,8 +8,8 @@
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#include <new>
++#include "fable_string.h"
+ #include "stlport/fable_containers.h"
+-#include "fable_string.h"
+ #include "stlport/fable_map.h"
+-
+-template long& std::map<CCharString, long>::operator[](const CCharString&);
++template long& std::map<CCharString, long>::operator[](CCharString const&);

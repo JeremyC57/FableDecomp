@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/9e/CVectorMapCCharStringCSymbolInfoCCompareString_Add_009e7c00.cpp b/rebuild/src/compiled/00/9e/CVectorMapCCharStringCSymbolInfoCCompareString_Add_009e7c00.cpp
+--- a/rebuild/src/compiled/00/9e/CVectorMapCCharStringCSymbolInfoCCompareString_Add_009e7c00.cpp
++++ b/rebuild/src/compiled/00/9e/CVectorMapCCharStringCSymbolInfoCCompareString_Add_009e7c00.cpp
+@@ -27,7 +27,8 @@
+     T2 second;
+     pair(const T1& a, const T2& b) : first(a), second(b) {}
+ };
+-template <class T> struct vector {                 // retail STLport vector: 12 bytes
++template <class T> class allocator;
++template <class T, class A_ = allocator<T> > class vector { public:                 // retail STLport vector: 12 bytes
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;

@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/80/CTCDExplosion_Construct_0080c250.cpp b/rebuild/src/compiled/00/80/CTCDExplosion_Construct_0080c250.cpp
+--- a/rebuild/src/compiled/00/80/CTCDExplosion_Construct_0080c250.cpp
++++ b/rebuild/src/compiled/00/80/CTCDExplosion_Construct_0080c250.cpp
+@@ -16,26 +16,12 @@
+ // as three dwords, then the vtable store, then the set's six constant floats); its implicit dtor calls the base dtor only.
+ // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
++#define FABLE_RETAIL_C3DVECTOR
+ #include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                               // +0x00
+-    C3DVector Forward;                          // +0x0c
+-    CRightHandedSet() : Up(0.0f, 0.0f, 1.0f), Forward(0.0f, 1.0f, 0.0f) {}
+-};
+-struct CBaseClassNonCopyable {                  // polymorphic: its out-of-line ctor/dtor store vtables 0x0129A7C4 / 0x01231710
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-public:
+-    protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
+-};
+-class CTCParamsBase : public CBaseClassNonCopyable { public:
+-};
+-class CTCParamsPhysicsBase : public CTCParamsBase { public:   // vtable 0x0125C818, 0x28 bytes
+-    C3DVector Position;                         // +0x04
+-    CRightHandedSet Rhs;                        // +0x10
+-    CTCParamsPhysicsBase(const C3DVector& position) : Position(position) {}
+-    virtual void v00();
+-};
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
++#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_INLINE_CTOR
++#include "engine/CTCParamsPhysicsBase.h"
+ class CTCPhysicsBase { public:
+     virtual void v00(); virtual void v01(); virtual void v02();
+     virtual void ConstructFromParams(CTCParamsBase* params);    // slot 3 (+0xc)
+@@ -52,6 +38,6 @@
+ void CTCDExplosion::Construct(const C3DVector& position)
+ {
+     CTCPhysicsBase* physics = Owner->GetPhysicsTC();
+-    CTCParamsPhysicsBase params(position);
++    CTCParamsPhysicsBase params(position, CRightHandedSet());
+     physics->ConstructFromParams(&params);
+ }
+\ No newline at end of file

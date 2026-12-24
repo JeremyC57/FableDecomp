@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/48/stdRbtreeCWideStringpairconstCWideStringboolSelect1stlessCWideString_Minsert_00485bf0.cpp b/rebuild/src/compiled/00/48/stdRbtreeCWideStringpairconstCWideStringboolSelect1stlessCWideString_Minsert_00485bf0.cpp
+--- a/rebuild/src/compiled/00/48/stdRbtreeCWideStringpairconstCWideStringboolSelect1stlessCWideString_Minsert_00485bf0.cpp
++++ b/rebuild/src/compiled/00/48/stdRbtreeCWideStringpairconstCWideStringboolSelect1stlessCWideString_Minsert_00485bf0.cpp
+@@ -2,7 +2,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00485BF0, 160 bytes (+ int3 padding), `ret 14h`.
+ // Callers: insert_unique(const value_type&) @ 0x00485E5C (both of its insert paths), the map<CWideString, bool>
+ // signature caches (CTCInGameMenu / NUISystem::CFrontEndManager::Signatures).
+-// Callees: CWideString::operator< @ 0x0099AF70, _M_create_node(const value_type&) @ 0x00485A46 (out of line in this TU),
++// Callees: CWideString::operator< @ 0x0099AF70, Buynode(const value_type&) @ 0x00485A46 (out of line in this TU),
+ // _Rb_global<bool>::_Rebalance @ 0x0042971D (__cdecl (node, root&)).
+ // Shape: STLport 4.x `_M_insert` (same source as the CHeroLogBook instantiation 0x0047C500) in a size TU with a frame
+ // pointer: the node stays out of line, `__w`/`__x` are tested in their argument slots, the zero links are `and
+@@ -65,7 +65,7 @@
+ 
+     static const _Key& _S_key(_Rb_tree_node_base* __x) { return ((_Link_type)__x)->_M_value_field.first; }
+ protected:
+-    _Link_type _M_create_node(const _Value& __x);                       // 0x00485A46
++    _Link_type Buynode(const _Value& __x);                       // 0x00485A46
+ private:
+     iterator _M_insert(_Rb_tree_node_base* __x, _Rb_tree_node_base* __y, const _Value& __v,
+                        _Rb_tree_node_base* __w = 0);
+@@ -83,7 +83,7 @@
+ 
+     if (__y == this->_M_header._M_data ||
+         (__w == 0 && (__x != 0 || _M_key_compare(__v.first, _S_key(__y))))) {
+-        __z = _M_create_node(__v);
++        __z = Buynode(__v);
+         __y->_M_left = __z;
+         if (__y == this->_M_header._M_data) {
+             this->_M_header._M_data->_M_parent = __z;
+@@ -93,7 +93,7 @@
+             this->_M_header._M_data->_M_left = __z;
+     }
+     else {
+-        __z = _M_create_node(__v);
++        __z = Buynode(__v);
+         __y->_M_right = __z;
+         if (__y == this->_M_header._M_data->_M_right)
+             this->_M_header._M_data->_M_right = __z;

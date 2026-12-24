@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/5b/CItem_CItem_005bec40.cpp b/rebuild/src/compiled/00/5b/CItem_CItem_005bec40.cpp
+--- a/rebuild/src/compiled/00/5b/CItem_CItem_005bec40.cpp
++++ b/rebuild/src/compiled/00/5b/CItem_CItem_005bec40.cpp
+@@ -5,7 +5,8 @@
+ //   leaf's frame; T3 nf416 audit).
+ #pragma optimize("s", on)
+ void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-struct CPerItemData {                              // 0x24 bytes
++namespace NInventory {
++class CPerItemData { public:                              // 0x24 bytes
+     unsigned char _body[0x24];
+     CPerItemData(const CPerItemData& other);       // 0x005C14C4
+ };
+@@ -15,7 +16,7 @@
+     CCountedPointer_PerItemData() : m_pObject(0), m_pCount(0) { }
+     void Reset(CPerItemData* object);              // 0x005C1946
+ };
+-struct CItem {
++class CItem { public:
+     long                        ItemType;          // +0x00
+     long                        NumberOfItems;     // +0x04
+     CCountedPointer_PerItemData PPerItemData;      // +0x08
+@@ -28,4 +29,5 @@
+ {
+     if (data)
+         PPerItemData.Reset(new CPerItemData(*data));
+-}
+\ No newline at end of file
++}
++}

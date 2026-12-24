@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/engine/CThingPhysicalSwitchDef.h b/rebuild/include/engine/CThingPhysicalSwitchDef.h
+--- a/rebuild/include/engine/CThingPhysicalSwitchDef.h
++++ b/rebuild/include/engine/CThingPhysicalSwitchDef.h
+@@ -42,6 +42,12 @@
+     virtual void Transfer(CPersistContext&);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_PURE_OVERRIDE_DECLS
++    // Opt-in: declarations only, no layout change; each overrides a pure virtual of the base chain
++    public: virtual void Transfer(CPersistContext &);
++    public: virtual unsigned long GetSizeofClass();
++public:
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTHINGBASEDEF
+ FABLE_STATIC_ASSERT_AT(18, sizeof(CThingPhysicalSwitchDef)==0x94);

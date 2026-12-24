@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/46/CPlayerInventoryDef_operator_00462e2d.cpp b/rebuild/src/compiled/00/46/CPlayerInventoryDef_operator_00462e2d.cpp
+--- a/rebuild/src/compiled/00/46/CPlayerInventoryDef_operator_00462e2d.cpp
++++ b/rebuild/src/compiled/00/46/CPlayerInventoryDef_operator_00462e2d.cpp
+@@ -13,6 +13,8 @@
+ // Shape: compiler-generated memberwise assignment in declaration order. The PDB header
+ // (engine/CParentDefClassBase.h) describes the Ego layout, so the retail base is modelled locally.
+ #pragma optimize("s", on)   // the def module is size-optimised
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
++#include "stlport/fable_containers.h"
+ 
+ class CParentDefClassBase { public:
+     virtual void v00();
+@@ -20,12 +22,6 @@
+     CParentDefClassBase& operator=(const CParentDefClassBase& other);     // 0x00431ED0
+ };
+ 
+-struct CLongVector {                                                      // retail std::vector<long> (12 bytes)
+-    long* m_first;
+-    long* m_last;
+-    long* m_end;
+-    CLongVector& operator=(const CLongVector& other);                     // 0x00454886
+-};
+ 
+ struct CBoolVector {                                                      // retail std::vector<bool> (12 bytes)
+     unsigned long* m_words;
+@@ -35,9 +31,9 @@
+ };
+ 
+ class CPlayerInventoryDef : public CParentDefClassBase { public:                        // vtable 0x01235274
+-    CLongVector Slot;                                                     // +0x3c
+-    CLongVector MaxInSlot;                                                // +0x48
+-    CLongVector InitialAmount;                                            // +0x54
++    std::vector<long> Slot;                                                     // +0x3c
++    std::vector<long> MaxInSlot;                                                // +0x48
++    std::vector<long> InitialAmount;                                            // +0x54
+     CBoolVector IsUsable;                                                 // +0x60
+     long        InitialSelectedSlot;                                      // +0x6c
+     virtual void v00();

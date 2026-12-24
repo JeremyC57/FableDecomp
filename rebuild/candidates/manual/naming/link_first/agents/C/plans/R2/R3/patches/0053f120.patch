@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/53/NUISystemCScrollingViewport_CScrollingViewport_0053f120.cpp b/rebuild/src/compiled/00/53/NUISystemCScrollingViewport_CScrollingViewport_0053f120.cpp
+--- a/rebuild/src/compiled/00/53/NUISystemCScrollingViewport_CScrollingViewport_0053f120.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCScrollingViewport_CScrollingViewport_0053f120.cpp
+@@ -8,11 +8,14 @@
+     virtual void a00();
+     unsigned char _pad04[0x10];
+ };
+-struct IViewportSecondaryB_0053f120 {                 // the secondary base at +0x18
++namespace NUISystem {
++class CActionParam {
++public:                 // the secondary base at +0x18
+     virtual void b00();
+ };
++}
+ namespace NUISystem {
+-struct CViewport : IViewportPrimary_0053f120, IViewportSecondaryA_0053f120, IViewportSecondaryB_0053f120 {   // 0x188 bytes
++struct CViewport : IViewportPrimary_0053f120, IViewportSecondaryA_0053f120, CActionParam {   // 0x188 bytes
+     unsigned char _pad1c[0x188 - 0x1c];
+     CViewport(long def);                           // 0x0054EA00
+ };

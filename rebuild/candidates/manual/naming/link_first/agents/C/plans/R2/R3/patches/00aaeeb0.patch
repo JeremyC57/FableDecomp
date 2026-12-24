@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp
+@@ -1,17 +1,13 @@
+-class CChunkedFileSuperChunk {
+-public:
++// public: virtual void * __thiscall C3DAnimFileMovementVectorChunk::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAEEB0.
++class CChunkedFileSuperChunk { public:
+     virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+ };
+-class C3DAnimFileMovementVectorChunk { public:
+-    void* vftable;
++class C3DAnimFileMovementVectorChunk : public CChunkedFileSuperChunk { public:
++    C3DAnimFileMovementVectorChunk() { }
+ };
+ 
+-void operator delete(void*);
+-
+-void* __fastcall C3DAnimFileMovementVectorChunk_scalar_deleting_destructor(C3DAnimFileMovementVectorChunk* chunk, int edx_unused, unsigned int flags)
+-{
+-    ((CChunkedFileSuperChunk*)(chunk))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-    if (flags & 1)
+-        operator delete(chunk);
+-    return chunk;
+-}
+\ No newline at end of file
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new C3DAnimFileMovementVectorChunk; }
++}

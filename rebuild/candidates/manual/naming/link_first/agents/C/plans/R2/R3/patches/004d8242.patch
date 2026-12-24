@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCCameraPointFixedDolly_scalardeletingdestructor_004d8242.cpp b/rebuild/src/compiled/00/4d/CTCCameraPointFixedDolly_scalardeletingdestructor_004d8242.cpp
+--- a/rebuild/src/compiled/00/4d/CTCCameraPointFixedDolly_scalardeletingdestructor_004d8242.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCameraPointFixedDolly_scalardeletingdestructor_004d8242.cpp
+@@ -1,20 +1,12 @@
++// public: virtual void * __thiscall CTCCameraPointShapeActivationBase::`scalar deleting dtor'(unsigned int)
+ // Leaf: ?CTCCameraPointFixedDolly_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointFixedDolly@@HI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8242.
+ #pragma optimize("s", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-class CTCCameraPointFixedDolly
+-{ public:
+-    void* vftable;
+-};
+-extern void* const g_CTCCameraPointFixedDolly_vftable;
+-void operator delete(void*);
+-void* __fastcall CTCCameraPointFixedDolly_scalar_deleting_destructor(CTCCameraPointFixedDolly* dolly, int, unsigned int flags)
+-{
+-    dolly->vftable = (void*)&g_CTCCameraPointFixedDolly_vftable;
+-    ((CTCBase*)(dolly))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(dolly);
+-    return dolly;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_DRIVER_CTOR
++#define FABLE_RETAIL_CTCCAMERAPOINTSHAPEACTIVATIONBASE_DRIVER_CTOR
++#define FABLE_RETAIL_CTCCAMERAPOINTFIXEDDOLLY_DRIVER_CTOR
++#include "engine/CTCCameraPointFixedDolly.h"
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne(CThing& thing) { return new CTCCameraPointFixedDolly(thing); }
++}

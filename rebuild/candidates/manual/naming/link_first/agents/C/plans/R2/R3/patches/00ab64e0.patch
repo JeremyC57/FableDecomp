@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab64e0.cpp b/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab64e0.cpp
+--- a/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab64e0.cpp
++++ b/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab64e0.cpp
+@@ -59,8 +59,7 @@
+ class CKeyboardDX : public CKeyboard {
+ public:
+     CKeyboardDX(CInputManagerDX& manager, bool exclusive);
+-    virtual ~CKeyboardDX();
+-    bool SetExclusiveMode(bool exclusive);         // 0x00AB6450
++    virtual ~CKeyboardDX();virtual bool SetExclusiveMode(bool);         // 0x00AB6450
+     CInputManagerDX*            InputManagerDX;    // +0x3414
+     IDirectInputDevice8_Retail* DKeyboard;         // +0x3418
+     unsigned char               KeyStates[0x100];  // +0x341c

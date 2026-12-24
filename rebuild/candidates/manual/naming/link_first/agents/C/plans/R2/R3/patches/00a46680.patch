@@ -1,0 +1,45 @@
+diff --git a/rebuild/src/compiled/00/a4/global_InsertionSortSNamedRecord1400a46680_00a46680.cpp b/rebuild/src/compiled/00/a4/global_InsertionSortSNamedRecord1400a46680_00a46680.cpp
+--- a/rebuild/src/compiled/00/a4/global_InsertionSortSNamedRecord1400a46680_00a46680.cpp
++++ b/rebuild/src/compiled/00/a4/global_InsertionSortSNamedRecord1400a46680_00a46680.cpp
+@@ -11,30 +11,13 @@
+ // copy through the strength-reduced i+0x10 pointer); the callee destroys it. The same element layout as this chunk's
+ // __uninitialized_copy 0x00A458B0 (same TU).
+ // Label correction: the catalog's `_Copy_impl<NPlayerTargeting::CTargetPoint*,...>` is propagated.
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-
+-struct SValue0C {                                // 12-byte value with a memberwise user copy constructor
+-    long m_word0, m_word4, m_word8;
+-    SValue0C(const SValue0C& other) : m_word0(other.m_word0), m_word4(other.m_word4), m_word8(other.m_word8) { }
+-};
+-
+-struct SNamedRecord14 {                          // 20 bytes
+-    CCharString m_name;                          // +0x00
+-    long        m_value;                         // +0x04
+-    SValue0C    m_record;                        // +0x08
+-};
+-
+-typedef bool (__fastcall* SNamedRecordCompare)(const SNamedRecord14& a, const SNamedRecord14& b);
+-
+-void __fastcall __linear_insert(SNamedRecord14* first, SNamedRecord14* last, SNamedRecord14 value, SNamedRecordCompare comp);   // 0x00A46530
+-
+-void __fastcall InsertionSort_SNamedRecord14_00a46680(SNamedRecord14* first, SNamedRecord14* last, SNamedRecordCompare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SNamedRecord14* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#include <new>
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DSkeletalMorph.h"
++template void __fastcall std::__insertion_sort<C3DSkeletalBoneMorph*, bool (__fastcall*)(C3DSkeletalBoneMorph const&, C3DSkeletalBoneMorph const&)>(C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph*, bool (__fastcall*)(C3DSkeletalBoneMorph const&, C3DSkeletalBoneMorph const&));

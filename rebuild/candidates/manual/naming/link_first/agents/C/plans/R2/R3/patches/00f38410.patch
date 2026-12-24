@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/f3/std_Construct_00f38410.cpp b/rebuild/src/compiled/00/f3/std_Construct_00f38410.cpp
+--- a/rebuild/src/compiled/00/f3/std_Construct_00f38410.cpp
++++ b/rebuild/src/compiled/00/f3/std_Construct_00f38410.cpp
+@@ -2,17 +2,10 @@
+ // Retail: Fable.exe @ 0x00F38410, 47 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+ // Callees: CArray<long> copy ctor @ 0x00514160.
+ // Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00f38410 {
+-struct CArrayLong {                                 // retail 12-byte STLport-vector body (long)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    CArrayLong(const CArrayLong& other);                  // 0x00514160
+-};
++#include "stlport/fable_containers.h"
+ struct CResourcePage {                           // CGPUScratchBufferTextureManager::CResourcePage (retail sizeof 0x1C; PDB 0x20 with a 16-byte CArray)
+     long           ScratchPool;                  // +0x00
+-    CArrayLong     ResourceList;                 // +0x04 CArray<long>
++    std::vector<long>     ResourceList;                 // +0x04 CArray<long>
+     unsigned char* NextFreeBufferAddress;        // +0x10
+     long           FreeSpaceSize;                // +0x14
+     bool           EnableAutoRestore;            // +0x18
+@@ -24,4 +17,3 @@
+     if (p != 0)
+         new (p) CResourcePage(value);
+ }
+-}
+\ No newline at end of file

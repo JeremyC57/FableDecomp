@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_Update_0055c580.cpp b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_Update_0055c580.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_Update_0055c580.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_Update_0055c580.cpp
+@@ -22,14 +22,15 @@
+ };
+ 
+ class CMouseCursor : public CChangingStateComponent {
++protected:
++    static C2DVector GPosition;             // 0x013B8AD8
+ public:
+-    static C2DVector GCursorPosition;             // 0x013B8AD8
+     virtual void Update(float deltaTime);
+ };
+ 
+ void CMouseCursor::Update(float deltaTime)
+ {
+     CChangingStateComponent::Update(deltaTime);
+-    GCursorPosition = Position;
++    GPosition = Position;
+ }
+ }
+\ No newline at end of file

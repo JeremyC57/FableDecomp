@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/79/CountReferences_CountReferences_0079a610.cpp b/rebuild/src/compiled/00/79/CountReferences_CountReferences_0079a610.cpp
+--- a/rebuild/src/compiled/00/79/CountReferences_CountReferences_0079a610.cpp
++++ b/rebuild/src/compiled/00/79/CountReferences_CountReferences_0079a610.cpp
+@@ -1,4 +1,6 @@
+-struct I_0079a610 { char pad[0x54]; unsigned long f; };
+-// Leaf: ?M@C_0079a610@@QAEKXZ
+-struct C_0079a610 { char pad[0xc]; I_0079a610* p; unsigned long M(); };
+-unsigned long C_0079a610::M(){ return this->p->f; }
+\ No newline at end of file
++// public: long __thiscall CTCSummonSpell::GetResetCreatureManaCost(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0079A610.
++#define FABLE_RETAIL_CTCSUMMONSPELL
++#include "engine/CTCSummonSpell.h"
++struct SMinionLevel { unsigned char _pad00[0x54]; long ResetCreatureManaCost; };
++long CTCSummonSpell::GetResetCreatureManaCost() const { return (*reinterpret_cast<SMinionLevel* const*>(reinterpret_cast<const char*>(this) + 0xc))->ResetCreatureManaCost; }

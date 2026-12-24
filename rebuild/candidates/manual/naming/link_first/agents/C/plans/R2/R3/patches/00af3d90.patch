@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/af/DoSizeof_DoSizeof_00af3d90.cpp b/rebuild/src/compiled/00/af/DoSizeof_DoSizeof_00af3d90.cpp
+--- a/rebuild/src/compiled/00/af/DoSizeof_DoSizeof_00af3d90.cpp
++++ b/rebuild/src/compiled/00/af/DoSizeof_DoSizeof_00af3d90.cpp
+@@ -1,2 +1,15 @@
+-struct C00af3d90 { char pad[0x4]; long f; long M(); };
+-long C00af3d90::M(){ return this->f + 272; }
+\ No newline at end of file
++// private: class CMatrix3x4 const & __thiscall NParticleEngine::CParticleSystem::PeekEmitterEndTransform(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF3D90.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CPARTICLESYSTEM_PEEKEMITTERTRANSFORM
++#define FABLE_RETAIL_CPARTICLESYSTEM_PEEKEMITTERTRANSFORMS_DECL
++#include "engine/CParticleEmitter.h"
++#include "engine/CParticleSystem.h"
++
++const CMatrix3x4& NParticleEngine::CParticleSystem::PeekEmitterEndTransform() const
++{
++    return *(const CMatrix3x4*)PParentEmitter->EndTransform;
++}

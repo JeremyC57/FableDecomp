@@ -1,0 +1,60 @@
+diff --git a/rebuild/src/compiled/00/cb/CStringKeyedRecordMap00cb72a0_Add_00cb72a0.cpp b/rebuild/src/compiled/00/cb/CStringKeyedRecordMap00cb72a0_Add_00cb72a0.cpp
+--- a/rebuild/src/compiled/00/cb/CStringKeyedRecordMap00cb72a0_Add_00cb72a0.cpp
++++ b/rebuild/src/compiled/00/cb/CStringKeyedRecordMap00cb72a0_Add_00cb72a0.cpp
+@@ -10,6 +10,10 @@
+ // "CParticleSkeletalMorphMap::EmplaceOrAppend" is synthetic), ~CCharString @ 0x0099EAE0 (x2).
+ // Shape: the 24-byte pair temporary is built by the pair ctor (key copy, then the value's memberwise copy with its
+ // string copy out of line), pushed by address and destroyed.
++class CScriptInfo;
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);          // 0x0099EC30
+@@ -22,19 +26,28 @@
+     long        m_0c;                               // +0x0c
+     bool        m_10;                               // +0x10
+ };
+-struct SKeyedRecord {                               // 24 bytes (the 0x00CB7210 element)
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct pair<CCharString, CScriptInfo> {                               // 24 bytes (the 0x00CB7210 element)
+     CCharString       Key;                          // +0x00
+     SKeyedRecordValue Value;                        // +0x04
+-    SKeyedRecord(const CCharString& key, const SKeyedRecordValue& value) : Key(key), Value(value) { }
++    pair(const CCharString& key, const SKeyedRecordValue& value) : Key(key), Value(value) { }
+ };
+-struct CKeyedRecordVector {
+-    SKeyedRecord* m_pFirst;                         // +0x00
+-    SKeyedRecord* m_pLast;                          // +0x04
+-    SKeyedRecord* m_pEnd;                           // +0x08
+-    void push_back(const SKeyedRecord& record);     // 0x00CB7210
++}
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<std::pair<CCharString, CScriptInfo> > {
++public:
++    std::pair<CCharString, CScriptInfo>* m_pFirst;                         // +0x00
++    std::pair<CCharString, CScriptInfo>* m_pLast;                          // +0x04
++    std::pair<CCharString, CScriptInfo>* m_pEnd;                           // +0x08
++    void push_back(const std::pair<CCharString, CScriptInfo>& record);     // 0x00CB7210
+ };
++}
+ struct CStringKeyedRecordMap00cb72a0 {
+-    CKeyedRecordVector m_Pairs;                     // +0x00
++    std::vector<std::pair<CCharString, CScriptInfo> > m_Pairs;                     // +0x00
+     unsigned char      m_flag0C;                    // +0x0c
+     bool               m_NeedsSort;                 // +0x0d
+     void Add(const CCharString& key, const SKeyedRecordValue& value);
+@@ -42,6 +55,6 @@
+ 
+ void CStringKeyedRecordMap00cb72a0::Add(const CCharString& key, const SKeyedRecordValue& value)
+ {
+-    m_Pairs.push_back(SKeyedRecord(key, value));
++    m_Pairs.push_back(std::pair<CCharString, CScriptInfo>(key, value));
+     m_NeedsSort = true;
+ }
+\ No newline at end of file

@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/6e/CProng_GetRotatedPosition_006e7fd0.cpp b/rebuild/src/compiled/00/6e/CProng_GetRotatedPosition_006e7fd0.cpp
+--- a/rebuild/src/compiled/00/6e/CProng_GetRotatedPosition_006e7fd0.cpp
++++ b/rebuild/src/compiled/00/6e/CProng_GetRotatedPosition_006e7fd0.cpp
+@@ -11,20 +11,19 @@
+ // the user copy constructor the copy is a block copy (`inc ecx` base, 97 v 95).
+ // Layout: Ego_r.pdb CDefendingCombatantInfo::CProng (0x1c, packed): Blocked +0, Prong (C3DVector) +1, ProngBlockageTimer +0x10,
+ // POccupier +0x14. No engine header; modelled locally (the nested class is written at namespace scope).
+-#include "engine/C3DVector.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
++#include "stlport/fable_containers.h"
++#include "engine/CDefendingCombatantInfo.h"
+ 
+-#pragma pack(push, 1)
+-struct CProng {                                    // CDefendingCombatantInfo::CProng
+-    bool      Blocked;                             // +0x00
+-    C3DVector Prong;                               // +0x01
+-    long      ProngBlockageTimer;                  // +0x0d
+-    C3DVector GetRotatedPosition(float angle);
+-};
+-#pragma pack(pop)
+-
+-C3DVector CProng::GetRotatedPosition(float angle)
++C3DVector CDefendingCombatantInfo::CProng::GetProngVector(float rotationAngle) const
+ {
+     C3DVector v = Prong;
+-    v.Rotate(C3DVector(0.0f, 0.0f, 1.0f), angle);
++    v.Rotate(C3DVector(0.0f, 0.0f, 1.0f), rotationAngle);
+     return v;
+-}
+\ No newline at end of file
++}

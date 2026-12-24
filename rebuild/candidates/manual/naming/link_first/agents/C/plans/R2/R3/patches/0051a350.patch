@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/51/CArrayCMapInfo_DeallocateMemory_0051a350.cpp b/rebuild/src/compiled/00/51/CArrayCMapInfo_DeallocateMemory_0051a350.cpp
+--- a/rebuild/src/compiled/00/51/CArrayCMapInfo_DeallocateMemory_0051a350.cpp
++++ b/rebuild/src/compiled/00/51/CArrayCMapInfo_DeallocateMemory_0051a350.cpp
+@@ -14,6 +14,7 @@
+ //   the three pointers and the temporary's destructor destroys the detached range and frees the block (`if (_M_start) free`). The landed form spelled
+ //   the swap as an `Exchange(slot, 0)` helper.
+ //   Namespace `std` as the landed 0x00B83D30 model (owner decision on std vs std pending).
++namespace std { struct random_access_iterator_tag; }
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ 
+ struct __true_type { __true_type() {} };

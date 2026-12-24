@@ -1,0 +1,46 @@
+diff --git a/rebuild/src/compiled/00/4e/CSummonableCreatureDef_Copy_004e0cc0.cpp b/rebuild/src/compiled/00/4e/CSummonableCreatureDef_Copy_004e0cc0.cpp
+--- a/rebuild/src/compiled/00/4e/CSummonableCreatureDef_Copy_004e0cc0.cpp
++++ b/rebuild/src/compiled/00/4e/CSummonableCreatureDef_Copy_004e0cc0.cpp
+@@ -1,19 +1,24 @@
+-#pragma optimize("s",on)
+-
+-class CDefClassBase { public:
+-    char pad[0x28];
+-    CDefClassBase& operator=(const CDefClassBase& other);  // __fastcall -> ecx=this, [esp]=src
++// public: virtual void __thiscall CSummonableCreatureDef::Copy(class CDefClassBase const *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0CC0.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "fable_string.h"
++#include "engine/CDefString.h"
++class CSummonableCreatureDef : public CSubDefClassBase {
++public:
++    virtual void Transfer(CPersistContext& context);
++    virtual void Copy(const CDefClassBase* source);
++private:
++    float      Rank;
++    CDefString SummonedBrain;
+ };
+-
+-class CSummonableCreatureDef : public CDefClassBase { public:
+-    unsigned int f28;  // at offset 0x28
+-    unsigned int f2c;  // at offset 0x2c
+-};
+-
+-void __fastcall CSummonableCreatureDef_Copy(CSummonableCreatureDef* self, void* /*edx*/, const CDefClassBase* src)
++void CSummonableCreatureDef::Copy(const CDefClassBase* source)
+ {
+-    self->CDefClassBase::operator=(*(const CDefClassBase*)(src));
+-    const CSummonableCreatureDef* s = (const CSummonableCreatureDef*)src;
+-    self->f28 = s->f28;
+-    self->f2c = s->f2c;
+-}
+\ No newline at end of file
++    const CSummonableCreatureDef& other = *static_cast<const CSummonableCreatureDef*>(source);
++    CDefClassBase::operator=(other);
++    Rank = other.Rank;
++    SummonedBrain = other.SummonedBrain;
++}

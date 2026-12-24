@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCLightningOrb_CTCLightningOrb_004dcedd.cpp b/rebuild/src/compiled/00/4d/CTCLightningOrb_CTCLightningOrb_004dcedd.cpp
+--- a/rebuild/src/compiled/00/4d/CTCLightningOrb_CTCLightningOrb_004dcedd.cpp
++++ b/rebuild/src/compiled/00/4d/CTCLightningOrb_CTCLightningOrb_004dcedd.cpp
+@@ -26,6 +26,8 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++class CUnprovenPointee_004d76b8;
+ 
+ 
+ struct CDefBase {                                  // counted def: vptr, count at +4
+@@ -51,11 +53,13 @@
+     }
+ };
+ 
+-struct CSplinePointer {                            // CCountedPointer<NBBBMaths::CLinearSpline>
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class CCountedPointer<CUnprovenPointee_004d76b8> {
++public:                            // CCountedPointer<NBBBMaths::CLinearSpline>
+     CLinearSpline* m_pObject;
+     void*          m_pBlock;
+-    CSplinePointer() : m_pObject(0), m_pBlock(0) { }
+-    ~CSplinePointer();                             // 0x004D76B8
++    CCountedPointer() : m_pObject(0), m_pBlock(0) { }~CCountedPointer();                             // 0x004D76B8
+ };
+ 
+ class CTCLightningOrb : public CTCBase { public:
+@@ -65,7 +69,7 @@
+     long                        Timer;                         // +0x20
+     long                        LifeTime;                      // +0x24
+     long                        NumFramesForSplineTraversal;   // +0x28
+-    CSplinePointer              PSpline;                       // +0x2c
++    CCountedPointer<CUnprovenPointee_004d76b8>              PSpline;                       // +0x2c
+     CTCLightningOrb(CThing* owner) : CTCBase(owner), Timer(-1), LifeTime(-1), NumFramesForSplineTraversal(1) { }
+     virtual void v01();
+ };

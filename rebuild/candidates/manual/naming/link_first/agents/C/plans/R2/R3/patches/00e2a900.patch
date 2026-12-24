@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp b/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp
+--- a/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp
++++ b/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp
+@@ -53,16 +53,30 @@
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+-struct CCutsceneArgMap {                                    // map<CCharString, CCharString> (retail 12 bytes)
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map; }
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class map<CCharString, CCharString> {
++public:                                    // map<CCharString, CCharString> (retail 12 bytes)
+     void* _body[3];
+     void clear();                                           // 0x009AACE0
+ };
+-struct CCutsceneCastMap {                                   // map<CCharString, CScriptGameResourceObjectScriptedThingBase>
++}
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class map<CCharString, CScriptGameResourceObjectScriptedThingBase> {
++public:                                   // map<CCharString, CScriptGameResourceObjectScriptedThingBase>
+     void* _body[3];
+     CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+     void clear();                                           // 0x00CD3699
+ };
+-bool __fastcall RunScriptedCutscene(const CCharString& name, CCutsceneCastMap& cast, void* a3, CCutsceneArgMap& args, void* a5, bool a6);   // 0x00CBFB7D (descriptive)
++}
++void __fastcall RunCutsceneMacro(CCharString const&, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>&, std::map<CCharString, bool>*, std::map<CCharString, CCharString>*, bool, bool);
+ 
+ class CQS_ScytheInfoScript {
+ public:
+@@ -70,8 +84,8 @@
+     CGameScriptInterface* Game;                             // +0x40
+     unsigned char         _pad44[0x48 - 0x44];
+     bool                  MissionSucceeded;                 // +0x48 (PDB +0x5c)
+-    CCutsceneArgMap       cs_args;                          // +0x4c (PDB +0x60)
+-    CCutsceneCastMap      cs_chars;                         // +0x58 (PDB +0x70)
++    std::map<CCharString, CCharString>       cs_args;                          // +0x4c (PDB +0x60)
++    std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>      cs_chars;                         // +0x58 (PDB +0x70)
+     void PlayCutscene(CCharString name, bool inMovieSequence);
+ };
+ 
+@@ -89,10 +103,10 @@
+         }
+         CGameScriptInterface* game = Game;
+         game->PauseAllNonScriptedEntities(true);
+-        RunScriptedCutscene(name, cs_chars, 0, cs_args, 0, true);
++        RunCutsceneMacro(name, cs_chars, 0, &cs_args, 0, true);
+         game->PauseAllNonScriptedEntities(false);
+     } else
+-        RunScriptedCutscene(name, cs_chars, 0, cs_args, 0, true);
++        RunCutsceneMacro(name, cs_chars, 0, &cs_args, 0, true);
+     Game->FixMovieSequenceCamera(false);
+     cs_args.clear();
+     cs_chars.clear();

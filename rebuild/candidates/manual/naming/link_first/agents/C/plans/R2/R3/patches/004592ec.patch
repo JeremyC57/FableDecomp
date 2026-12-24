@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/45/CThingObjectDef_scalardeletingdestructor_004592ec.cpp b/rebuild/src/compiled/00/45/CThingObjectDef_scalardeletingdestructor_004592ec.cpp
+--- a/rebuild/src/compiled/00/45/CThingObjectDef_scalardeletingdestructor_004592ec.cpp
++++ b/rebuild/src/compiled/00/45/CThingObjectDef_scalardeletingdestructor_004592ec.cpp
+@@ -1,10 +1,19 @@
+-#pragma optimize("s",on)
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-class CThingObjectDef { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CThingObjectDef::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CThingBaseDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004592EC.
++#pragma optimize("s", on)
++#define CThingBaseDef CThingBaseDefLayout
++#define CThingObjectDef CThingObjectDefLayout
++#include "engine/CThingObjectDef.h"
++#undef CThingObjectDef
++#undef CThingBaseDef
++class CThingBaseDef { public:
++    virtual ~CThingBaseDef();             // 0x00454B4C
++};
++class CThingObjectDef : public CThingBaseDef { public:
++    CThingObjectDef() { }
++};
++
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new CThingObjectDef; }
++}

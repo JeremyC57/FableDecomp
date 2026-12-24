@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_MotherTortureThread_00df0750.cpp b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_MotherTortureThread_00df0750.cpp
+--- a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_MotherTortureThread_00df0750.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_MotherTortureThread_00df0750.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall NScript::CQ_SecretPassageScript::MotherTortureThread(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00DF0750.
+ // CQ_SecretPassageScript::MotherTortureThread() -- waits for the torture chamber level and for the hero to reach the cut-scene kick-off marker, then casts the hero and the tortured mother and plays CS_MOTHER_RESCUE_TORTURE in a movie sequence
+ // Leaf: ?MotherTortureThread@CQ_SecretPassageScript@NScript@@QAEXXZ
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members); the local's flattened PImpData / PImpInfo reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
+@@ -5,6 +7,7 @@
+ // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+ //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+ //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
++#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31   // ~CCountedPointer<MovieBase> declared only: 0x006E7AB0, called out of line
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ class CCharString { public:
+@@ -97,12 +100,7 @@
+ 
+ struct CHandlePImp { void* Data; void* Info; CHandlePImp() : Data(0), Info(0) {} };
+ 
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    CMovieImpPointer() : Data(0), Info(0) {}
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ 
+ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
+     virtual FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() {}
+@@ -122,7 +120,7 @@
+ };
+ 
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x01260EF4
+-    CMovieImpPointer PImp;                              // +0x08
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;                              // +0x08
+     CScriptGameResourceObjectMovieBase() {}             // out of line: 0x006E7B60
+     // implicit destructor; out of line: 0x006E7B80
+ };

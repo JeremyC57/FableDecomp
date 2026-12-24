@@ -1,0 +1,89 @@
+diff --git a/rebuild/src/compiled/00/9c/global_CopyDataBankTextEntry009ca660_009ca660.cpp b/rebuild/src/compiled/00/9c/global_CopyDataBankTextEntry009ca660_009ca660.cpp
+--- a/rebuild/src/compiled/00/9c/global_CopyDataBankTextEntry009ca660_009ca660.cpp
++++ b/rebuild/src/compiled/00/9c/global_CopyDataBankTextEntry009ca660_009ca660.cpp
+@@ -1,61 +1,23 @@
+-// _global::Copy_DataBankTextEntry_009ca660(const CDataBankTextEntry* first, const CDataBankTextEntry* last, CDataBankTextEntry* result, const random_access_iterator_tag&, int*) -- assign [first, last) of text-bank entries onto result (counted text pointer + narrator index), return the advanced result
+-// Leaf: Copy_DataBankTextEntry_009ca660
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CA660, length 88 bytes (`ret 0Ch`).
+-// Identity: `__copy<NGameText::CDataBankTextEntry*>` (Ego_r.pdb, 8 bytes: CIVCountedPointer<CTextEntry> PText, NarratorIndex);
+-//   the landed NGameText::CDataBank::CloseTextAndGroups 0x009C8660 calls it from the inlined vector erase. The catalog
+-//   `_Move` is the Dinkumware spelling.
+-// Shape: SGI `__copy(first, last, result, random_access_iterator_tag, Distance*)` (the counted form), `__fastcall`: first in
+-//   ecx, last in edx, result + the tag reference + the distance pointer on the stack (`ret 0Ch`); the signed count is
+-//   (last - first) / sizeof(T) (reciprocal multiply), counted down; an empty range returns the untouched result.
+-//   The implicit operator= runs the inlined intrusive pointer assignment (same-object skip; release through virtual
+-//   slot 1 when the count reaches zero and clear the slot; adopt + add a reference) and then the plain words.
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };   // empty tag, passed by const reference
+-
+-class CIVCountedPointeeBase { public:                  // intrusive pointee: vtable +0 (slot 1 deletes), reference count +4
+-    virtual void Destroy(int flags);            // slot 0
+-    virtual void Delete();                      // slot 1 (+0x04)
+-    unsigned long IVRefCount;                   // +0x04
+-    void Release()
+-    {
+-        if (--IVRefCount == 0)
+-            Delete();
+-    }
+-};
+-
+-template <class T>
+-class CIVCountedPointer { public:                      // 4 bytes; operator= as the landed 0x00A43720 / 0x0083CE60
+-    CIVCountedPointeeBase* Object;              // +0x00
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old != other.Object) {
+-            if (old) {
+-                old->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->IVRefCount;
+-        }
+-        return *this;
+-    }
+-};
+-
+-namespace NGameText {
+-class CTextEntry;
+-class CDataBankTextEntry { public:                     // Ego_r.pdb, 8 bytes
+-    CIVCountedPointer<CTextEntry> PText;        // +0x00
+-    long                          NarratorIndex;// +0x04
+-};
+-}
+-using NGameText::CDataBankTextEntry;
+-
+-CDataBankTextEntry* __fastcall Copy_DataBankTextEntry_009ca660(const CDataBankTextEntry* first, const CDataBankTextEntry* last, CDataBankTextEntry* result, const random_access_iterator_tag&, int*)
+-{
+-    for (int n = last - first; n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// class NGameText::CDataBankTextEntry * __fastcall std::__copy<class NGameText::CDataBankTextEntry *, class NGameText::CDataBankTextEntry *, int>(class NGameText::CDataBankTextEntry *, class NGameText::CDataBankTextEntry *, class NGameText::CDataBankTextEntry *, struct std::random_access_iterator_tag const &, int *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CA660.
++#include "fable_compiler.h"
++#define CIVCountedPointeeBase CIVCountedPointeeBase_HeaderEvidence
++#include "engine/CIVCountedPointeeBase.h"
++#undef CIVCountedPointeeBase
++#ifndef _MSC_VER
++#define __fastcall
++#define __cdecl
++#define __forceinline inline
++#define NOINLINE __attribute__((noinline))
++typedef __SIZE_TYPE__ PlacementSize;
++#else
++#define NOINLINE __declspec(noinline)
++typedef unsigned int PlacementSize;
++#endif
++inline void* operator new(PlacementSize,void* p){return p;}
++class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
++template<class T>class CIVCountedPointer{public:CIVCountedPointeeBase* Object;CIVCountedPointer():Object(0){}CIVCountedPointer(const CIVCountedPointer& other):Object(other.Object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CIVCountedPointer(){if(Object){Object->Release();Object=0;}}CIVCountedPointer& operator=(const CIVCountedPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
++namespace std{struct __false_type{__false_type(){}};struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{};template<class T>FABLE_FORCEINLINE void _Destroy(T* p){p->~T();}template<class Iter>void __fastcall __destroy_aux(Iter first,Iter last,const __false_type&){for(;first!=last;++first)_Destroy(&*first);}template<class Input,class Output,class Distance>Output __fastcall __copy(Input first,Input last,Output result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n){*result=*first;++first;++result;}return result;}template<class T,class V>FABLE_FORCEINLINE void _Construct(T* p,const V& value){new(p)T(value);}template<class Input,class Output>inline Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){Output current=result;for(;first!=last;++first,++current)_Construct(&*current,*first);return current;}}
++namespace NGameText{class CTextEntry;class CDataBankTextEntry{public:CIVCountedPointer<CTextEntry> PText;long NarratorIndex;};}
++typedef NGameText::CDataBankTextEntry Element;
++template NGameText::CDataBankTextEntry * __fastcall std::__copy<NGameText::CDataBankTextEntry *, NGameText::CDataBankTextEntry *, int>(NGameText::CDataBankTextEntry *, NGameText::CDataBankTextEntry *, NGameText::CDataBankTextEntry *, std::random_access_iterator_tag const &, int *);

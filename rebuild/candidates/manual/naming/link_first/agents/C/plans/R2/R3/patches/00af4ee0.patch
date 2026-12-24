@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
+@@ -63,24 +63,28 @@
+     CComponentInstance second;
+ };
+ 
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* begin() const { return _M_start; }
+-    T* end() const { return _M_finish; }
++} // namespace NParticleEngine
++using NParticleEngine::SComponentEntry;
++class CComponentInstanceVector {                   // retail vector<pair<EPSCType, CComponentInstance> >
++public:
++    SComponentEntry* _M_start;
++    SComponentEntry* _M_finish;
++    SComponentEntry* _M_end_of_storage;
++    SComponentEntry* begin() const { return _M_start; }
++    SComponentEntry* end() const { return _M_finish; }
+     unsigned long size() const { return _M_finish - _M_start; }
+-    T& operator[](unsigned long n) { return *(begin() + n); }
+-    const T& operator[](unsigned long n) const { return *(begin() + n); }
+-    void resize(unsigned long n);                  // 0x00AF7A10 for this T
++    SComponentEntry& operator[](unsigned long n) { return *(begin() + n); }
++    const SComponentEntry& operator[](unsigned long n) const { return *(begin() + n); }
++    void resize(unsigned int n);                   // 0x00AF7A10
+ };
++namespace NParticleEngine {
+ 
+ class CParticleSystem {
+ public:
+     virtual ~CParticleSystem();
+     void*                    PParentEmitter;       // +0x04
+     void*                    PEngine;              // +0x08
+-    vector<SComponentEntry>  Components;           // +0x0c CVectorMap<EPSCType, CComponentInstance>
++    CComponentInstanceVector Components;           // +0x0c CVectorMap<EPSCType, CComponentInstance>
+     bool                     ComponentsDirty;      // +0x18
+     void*                    Particles;            // +0x1c STLport list
+     void*                    Decals;               // +0x20 STLport list

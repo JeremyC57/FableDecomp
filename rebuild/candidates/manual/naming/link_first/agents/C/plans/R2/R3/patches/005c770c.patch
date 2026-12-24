@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp
+@@ -41,7 +41,8 @@
+ public:
+     static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+ private: public: unsigned char _pad[0x14]; CDataBank* TextBank; };   // +0x14
+-template <class T> struct vector {
++template <class T> class allocator;
++template <class T, class A_ = allocator<T> > class vector { public:
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;

@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0.cpp b/rebuild/src/compiled/00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0.cpp
+--- a/rebuild/src/compiled/00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0.cpp
++++ b/rebuild/src/compiled/00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0.cpp
+@@ -49,7 +49,7 @@
+ struct CContainerA_00c0edf0 : CRootA_00c0edf0 { PKCTRMorphable m_node; CContainerA_00c0edf0() : CRootA_00c0edf0(&m_node), m_node(1) { } ~CContainerA_00c0edf0(); };   // vtable 0x012B2560, +0x38; dtor 0x00C0FE40
+ struct CContainerB_00c0edf0 : CRootB_00c0edf0 { PKCTRMorphable m_node; CContainerB_00c0edf0() : CRootB_00c0edf0(&m_node), m_node(1) { } ~CContainerB_00c0edf0(); };   // vtable 0x012B2350, +0x50; dtor 0x00C0F580
+ struct CContainerC_00c0edf0 : CRootC_00c0edf0 { PKCTRMorphable m_node; CContainerC_00c0edf0() : CRootC_00c0edf0(&m_node), m_node(1) { } ~CContainerC_00c0edf0(); };   // vtable 0x012B23A0, +0x60; dtor 0x00C0F780
+-struct CContainerD_00c0edf0 : CRootD_00c0edf0 { CNode_00c0edf0 m_node; CContainerD_00c0edf0() : CRootD_00c0edf0(&m_node), m_node(0) { } ~CContainerD_00c0edf0(); };                  // vtable 0x012B23F0, +0x74; dtor 0x00C0F980
++struct CVtable_012b23f0 : CRootD_00c0edf0 { CNode_00c0edf0 m_node; CVtable_012b23f0() : CRootD_00c0edf0(&m_node), m_node(0) { } ~CVtable_012b23f0(); };                  // vtable 0x012B23F0, +0x74; dtor 0x00C0F980
+ 
+ struct CCombatAbilityStrafeDef_00c0edf0 : CDefBase_00c0edf0 {
+     long m_4;
+@@ -62,7 +62,7 @@
+     CContainerB_00c0edf0 m_50;
+     CContainerC_00c0edf0 m_60;
+     long m_70;
+-    CContainerD_00c0edf0 m_74;
++    CVtable_012b23f0 m_74;
+     CCombatAbilityStrafeDef_00c0edf0(COwner_00c0edf0* owner);
+ };
+ 

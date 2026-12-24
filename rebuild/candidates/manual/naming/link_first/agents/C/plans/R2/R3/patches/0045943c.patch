@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/45/CThingHolySiteDef_scalardeletingdestructor_0045943c.cpp b/rebuild/src/compiled/00/45/CThingHolySiteDef_scalardeletingdestructor_0045943c.cpp
+--- a/rebuild/src/compiled/00/45/CThingHolySiteDef_scalardeletingdestructor_0045943c.cpp
++++ b/rebuild/src/compiled/00/45/CThingHolySiteDef_scalardeletingdestructor_0045943c.cpp
+@@ -1,10 +1,16 @@
+-#pragma optimize("s",on)
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-class CThingHolySiteDef { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CThingHolySiteDef::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CThingHolySiteDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0045943C.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGHOLYSITEDEF_ALLOC
++#define FABLE_RETAIL_CTHINGHOLYSITEDEF_RTTI_DECLS
++#define FABLE_RETAIL_CTHINGHOLYSITEDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CThingHolySiteDef.h"
++namespace {
++void* MakeOne(const CThingHolySiteDef& other) { return new CThingHolySiteDef(other); }
++}

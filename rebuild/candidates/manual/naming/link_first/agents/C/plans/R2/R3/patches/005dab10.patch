@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_IsUsableBy_005dab10.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_IsUsableBy_005dab10.cpp
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_IsUsableBy_005dab10.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_IsUsableBy_005dab10.cpp
+@@ -27,6 +27,8 @@
+ #define FABLE_RETAIL_CTCWEAPON
+ #define FABLE_RETAIL_CTCBASE_COMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
++enum EWeaponClass { WEAPON_CLASS_NONE = 0, WEAPON_CLASS_1 = 1, WEAPON_CLASS_2 = 2, WEAPON_CLASS_3 = 3 };
++#define FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL
+ #include "engine/CTCWeapon.h"
+ #include "engine/CMainGameComponent.h"
+ 
+@@ -49,13 +51,9 @@
+     const CCreatureRecord1E8* GetRecord1E8() const;   // 0x006A98D0
+ };
+ 
+-enum EWeaponClass { WEAPON_CLASS_NONE = 0, WEAPON_CLASS_1 = 1, WEAPON_CLASS_2 = 2, WEAPON_CLASS_3 = 3 };
+ 
+ // 0x005DA7F0 keeps its landed stand-in spelling here (it is bound under three spellings by landed rows; PDB
+ // ?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ is proposed in the NF177 hand-back NAME_FIXES.tsv), reached by a downcast.
+-struct CTCWeapon_Getters : CTCWeapon {
+-    EWeaponClass GetWeaponClass() const;        // 0x005DA7F0
+-};
+ 
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+@@ -70,7 +68,7 @@
+         const const CTCHeroExperience* experience;
+         if (!thing.PeekTC(TCI_HERO_EXPERIENCE, &experience))
+             return true;
+-        switch (static_cast<const CTCWeapon_Getters*>(this)->GetWeaponClass()) {
++        switch (GetWeaponClass()) {
+         case WEAPON_CLASS_NONE:
+         case WEAPON_CLASS_1:
+         case WEAPON_CLASS_3:

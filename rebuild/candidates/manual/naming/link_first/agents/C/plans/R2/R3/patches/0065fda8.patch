@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fda8_0065fda8.cpp b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fda8_0065fda8.cpp
+--- a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fda8_0065fda8.cpp
++++ b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fda8_0065fda8.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_0065fda8@@YGPAPAUInsertNode_0065fda8@@PAPAU1@PAU1@K@Z
+-struct InsertNode_0065fda8{InsertNode_0065fda8* next;InsertNode_0065fda8* prev;unsigned long value;};
+-InsertNode_0065fda8* __stdcall AllocateInsertNode_0065fda8(unsigned long value);
+-InsertNode_0065fda8** __stdcall ListNode_InsertBefore_0065fda8(InsertNode_0065fda8** output,InsertNode_0065fda8* before,unsigned long value){InsertNode_0065fda8* inserted=AllocateInsertNode_0065fda8(value);InsertNode_0065fda8* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// public: struct std::_List_iterator<class CCountedPointer<class CVillageTaskSecuritySweep>, struct std::_Nonconst_traits<class CCountedPointer<class CVillageTaskSecuritySweep>>> __thiscall std::list<class CCountedPointer<class CVillageTaskSecuritySweep>, class std::allocator<class CCountedPointer<class CVillageTaskSecuritySweep>>>::insert(struct std::_List_iterator<class CCountedPointer<class CVillageTaskSecuritySweep>, struct std::_Nonconst_traits<class CCountedPointer<class CVillageTaskSecuritySweep>>>, class CCountedPointer<class CVillageTaskSecuritySweep> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065FDA8.
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++class CVillageTaskSecuritySweep;
++#pragma optimize("s", on)
++template std::_List_iterator<CCountedPointer<CVillageTaskSecuritySweep>, std::_Nonconst_traits<CCountedPointer<CVillageTaskSecuritySweep> > > std::list<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep> > >::insert(std::_List_iterator<CCountedPointer<CVillageTaskSecuritySweep>, std::_Nonconst_traits<CCountedPointer<CVillageTaskSecuritySweep> > >, CCountedPointer<CVillageTaskSecuritySweep> const &);

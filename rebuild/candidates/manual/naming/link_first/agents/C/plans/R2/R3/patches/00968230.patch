@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_WalkToPoint_00968230.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_WalkToPoint_00968230.cpp
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_WalkToPoint_00968230.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_WalkToPoint_00968230.cpp
+@@ -10,7 +10,9 @@
+ // Layout: engine/CAIStateGroup_TavernKeeper.h (PBar +0x1c, PPub +0x24); the
+ //          CRightHandedSet's forward axis at +0x0c (descriptive).
+ #include "fable_compiler.h"
++#define CAIStateGroup_TavernKeeper CAIStateGroup_TavernKeeperLayout
+ #include "engine/CAIStateGroup_TavernKeeper.h"
++#undef CAIStateGroup_TavernKeeper
+ 
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public:
+@@ -65,9 +67,9 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_FLAT_AIACTION_MOVETOPOS   // NF295: the protected base member 0x0097EC00 (declaration only)
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/fable_ai_action_enums.h"
+-struct CAIStateGroupTavernKeeperMethods : CAIStateGroupBase {
+-    CAIStateGroup_TavernKeeper* Group() { return reinterpret_cast<CAIStateGroup_TavernKeeper*>(this); }
+-    const CAIStateGroup_TavernKeeper* Group() const { return reinterpret_cast<const CAIStateGroup_TavernKeeper*>(this); }
++class CAIStateGroup_TavernKeeper : public CAIStateGroupBase { public:
++    CAIStateGroup_TavernKeeperLayout* Group() { return reinterpret_cast<CAIStateGroup_TavernKeeperLayout*>(this); }
++    const CAIStateGroup_TavernKeeperLayout* Group() const { return reinterpret_cast<const CAIStateGroup_TavernKeeperLayout*>(this); }
+     CAIBrain* Brain() const { return *(CAIBrain* const*)Group()->_pad_0x04; }
+     CThing* GetCreature() const { return Brain()->PCreature; }
+     CIntelligentPointer<CThing>& Bar() { return *(CIntelligentPointer<CThing>*)Group()->PBar; }
+@@ -75,7 +77,7 @@
+     bool WalkToPoint(const C3DVector& point, const CRightHandedSet& orientation);
+ };
+ 
+-bool CAIStateGroupTavernKeeperMethods::WalkToPoint(const C3DVector& point, const CRightHandedSet& orientation)
++bool CAIStateGroup_TavernKeeper::WalkToPoint(const C3DVector& point, const CRightHandedSet& orientation)
+ {
+     EAIActionReturn result;
+     do {

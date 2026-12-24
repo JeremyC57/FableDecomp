@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/9b/global_linearinsert_009b58b0.cpp b/rebuild/src/compiled/00/9b/global_linearinsert_009b58b0.cpp
+--- a/rebuild/src/compiled/00/9b/global_linearinsert_009b58b0.cpp
++++ b/rebuild/src/compiled/00/9b/global_linearinsert_009b58b0.cpp
+@@ -10,6 +10,7 @@
+ // CWideString::~CWideString @ 0x0099B510 (the by-value parameter, destroyed on both paths).
+ // Shape: the landed 0x00A70FF0 template with a 4-byte class element: the else branch pushes the comparator and rebuilds the value in
+ // the argument area with the copy constructor.
++#include "stlport/fable_containers.h"
+ class CWideString { public:
+     void* PStringData;
+     CWideString(const CWideString& other);              // 0x0099B720
+@@ -17,13 +18,10 @@
+     const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+     bool operator<(const CWideString& other) const;     // 0x0099AF70
+ };
+-struct CWideStringLess {                                // std::less<CWideString>
+-    bool operator()(const CWideString& a, const CWideString& b) const { return a < b; }
+-};
+ CWideString* __fastcall copy_backward(CWideString* first, CWideString* last, CWideString* result);   // 0x00497460
+-void __fastcall __unguarded_linear_insert(CWideString* last, CWideString value, CWideStringLess comp);   // 0x009B1870
++void __fastcall __unguarded_linear_insert(CWideString* last, CWideString value, std::less<CWideString> comp);   // 0x009B1870
+ 
+-void __fastcall __linear_insert(CWideString* first, CWideString* last, CWideString value, CWideStringLess comp)
++void __fastcall __linear_insert(CWideString* first, CWideString* last, CWideString value, std::less<CWideString> comp)
+ {
+     if (comp(value, *first)) {
+         copy_backward(first, last, last + 1);

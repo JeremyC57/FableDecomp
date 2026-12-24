@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp
+--- a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void * __thiscall CLocalDetailPrimitiveMesh::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDFD60.
+ // vector deleting destructor for CLocalDetailPrimitiveMesh @ 0x00bdfd60
+ // Leaf: ?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z
+ // NF263: the deallocator 0x00BF9920 is the class's placement operator delete(void*, CMovableResource*), `__fastcall`
+@@ -8,17 +10,15 @@
+ //   was the free stand-in CLocalDetailPrimitiveMesh_dtor. The self stays the free stand-in: retail's ??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z (FableWin
+ //   name set) is compiler-generated and only emitted beside the vftable (the ctor-owned thin-row route), which is not this row's object.
+ class CMovableResource;
+-struct CLocalDetailPrimitiveMesh {
++class CLocalDetailPrimitiveMesh { public:
++    CLocalDetailPrimitiveMesh() { }
+     virtual ~CLocalDetailPrimitiveMesh();                                            // 0x00BDFD80
+     static void __fastcall operator delete(void* block, CMovableResource* owner);   // 0x00BF9920
++    static void __fastcall operator delete(void* block) { operator delete(block, 0); }
++    static void* __fastcall operator new(unsigned int size, CMovableResource* owner);
+ };
+ 
+-void* __fastcall CLocalDetailPrimitiveMesh_scalar_deleting_destructor(CLocalDetailPrimitiveMesh* mesh, int edx, unsigned int flags)
+-{
+-    (void)edx;
+-    mesh->CLocalDetailPrimitiveMesh::~CLocalDetailPrimitiveMesh();
+-    if (flags & 1) {
+-        CLocalDetailPrimitiveMesh::operator delete(mesh, 0);
+-    }
+-    return mesh;
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new (static_cast<CMovableResource*>(0)) CLocalDetailPrimitiveMesh; }
+ }

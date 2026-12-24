@@ -1,0 +1,22 @@
+diff --git a/rebuild/include/engine/CParticleSystem.h b/rebuild/include/engine/CParticleSystem.h
+--- a/rebuild/include/engine/CParticleSystem.h
++++ b/rebuild/include/engine/CParticleSystem.h
+@@ -259,6 +259,18 @@
+  unsigned char Scale[12];
+ #endif
+  CCharString Name;
++#ifdef FABLE_RETAIL_CPARTICLESYSTEM_PEEKEMITTERTRANSFORMS_DECL
++    // Opt-in (rows 0x00AF3D90 / 0x00AF3DA0): PDB names, private const. Declarations only, no layout change.
++private:
++    const CMatrix3x4& PeekEmitterEndTransform() const;
++    const CMatrix3x4& PeekEmitterInverseTransform() const;
++#endif
++#ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEAR_KILL_DECL
++    // Opt-in (rows 0x00AF5870 / 0x00AF5890): PDB names. Declarations only, no layout change.
++public:
++    void Kill();
++    void Clear();
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(126, sizeof(NParticleEngine::CParticleSystem)==0x70);

@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/b8/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b847b0.cpp b/rebuild/src/compiled/00/b8/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b847b0.cpp
+--- a/rebuild/src/compiled/00/b8/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b847b0.cpp
++++ b/rebuild/src/compiled/00/b8/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b847b0.cpp
+@@ -1,12 +1,19 @@
+-#include "rebuild_abi.h"
+-// _Cons_val<...> @ 0x00b847b0
+-// ecx=this; eax=[esp+4]=n; lea eax,[eax*3+3]; edx=this+eax*8; [esp+4]=edx; jmp helper
+-struct Pair24 { char raw[24]; };
+-struct ConsAlloc {
+-    void Helper(Pair24 *last);   // __fastcall(this, last)
+-    void ConsVal(unsigned n);    // __fastcall(this, n)
++// public: void __thiscall CEngineSubPrimitiveRenderer::ClearType(enum ESubPrimitiveType)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B847B0.
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++class CEngineSubPrimitiveBase;
++enum ESubPrimitiveType { };
++class CEngineSubPrimitiveRenderer { public:
++    struct CSortElement { unsigned long SortValue; CEngineSubPrimitiveBase* Primitive; };
++    struct CSubPrimitiveList { CArray<CSortElement> Elements; unsigned char _rest[0xc]; };
++    void ClearType(ESubPrimitiveType type);
++private:
++    void DeleteList(CArray<CSortElement>& list);          // 0x00B84400
++    unsigned char     _pad00[0x18];
++    CSubPrimitiveList SubPrimitiveLists[15];              // +0x18
+ };
+-void ConsAlloc::ConsVal(unsigned n)
++void CEngineSubPrimitiveRenderer::ClearType(ESubPrimitiveType type)
+ {
+-    Helper((Pair24*)this + (n + 1));
+-}
+\ No newline at end of file
++    DeleteList(SubPrimitiveLists[type].Elements);
++}

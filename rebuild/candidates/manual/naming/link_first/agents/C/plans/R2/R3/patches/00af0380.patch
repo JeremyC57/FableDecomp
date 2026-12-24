@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp
+@@ -54,7 +54,9 @@
+ class CParticleSystem;
+ struct CParticleSystemPtr { CParticleSystem* Data; void* Info; };
+ struct CParticleUpdateParamDesc { unsigned long a, b; };
+-struct CParticleUpdateParameters : CBaseClass {             // vtable 0x0125FFDC, retail 0x24 bytes
++template <class A, class B> class CParticleUpdateParameters : public CBaseClass { public:
++    CParticleUpdateParameters() { }
++    virtual ~CParticleUpdateParameters();          // 0x006E2500 for <unsigned long, unsigned long>
+     CVectorMap<unsigned long, C3DVector>                VectorParams;   // +0x04
+     CVectorMap<unsigned long, CParticleUpdateParamDesc> UpdateParams;   // +0x14
+ };
+@@ -84,7 +86,7 @@
+ class CParticleEmitter : public CBaseObject {
+ public:
+     CVector<CParticleSystemPtr> ParticleSystems;       // +0x08
+-    CParticleUpdateParameters   UpdateParameters;      // +0x14
++    CParticleUpdateParameters<unsigned long, unsigned long> UpdateParameters;      // +0x14
+     CEnginePrimitiveHandle      PrimitiveGroupHandle;  // +0x38
+     unsigned short Priority : 3;                       // +0x40
+     unsigned short IsScreenDisplacement : 1;

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/48/stdvectorCDateAndTime_Mfillinsert_0048608c.cpp b/rebuild/src/compiled/00/48/stdvectorCDateAndTime_Mfillinsert_0048608c.cpp
+--- a/rebuild/src/compiled/00/48/stdvectorCDateAndTime_Mfillinsert_0048608c.cpp
++++ b/rebuild/src/compiled/00/48/stdvectorCDateAndTime_Mfillinsert_0048608c.cpp
+@@ -70,7 +70,7 @@
+     return __result;
+ }
+ template <>
+-CDateAndTime* __fastcall __uninitialized_fill_n<CDateAndTime*, unsigned int, CDateAndTime>(CDateAndTime* __first,
++inline __declspec(noinline) CDateAndTime* __fastcall __uninitialized_fill_n<CDateAndTime*, unsigned int, CDateAndTime>(CDateAndTime* __first,
+                                                      unsigned int __n, const CDateAndTime& __x, const __false_type&)    // 0x0040DF00
+ {
+     for (; __n > 0; --__n, ++__first)

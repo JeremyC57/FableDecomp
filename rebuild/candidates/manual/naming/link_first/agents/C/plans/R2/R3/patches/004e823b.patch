@@ -1,0 +1,89 @@
+diff --git a/rebuild/src/compiled/00/4e/STL_introsortloop_004e823b.cpp b/rebuild/src/compiled/00/4e/STL_introsortloop_004e823b.cpp
+--- a/rebuild/src/compiled/00/4e/STL_introsortloop_004e823b.cpp
++++ b/rebuild/src/compiled/00/4e/STL_introsortloop_004e823b.cpp
+@@ -16,45 +16,44 @@
+ //   the depth test, depth_limit is decremented in its argument slot, the pivot is built in the argument area by the
+ //   out-of-line pair copy constructor from __median's reference; `(last - first) > 16` folds to `and ; cmp 100h`.
+ #pragma optimize("s", on)
+-namespace std {
+-
+-} // (hoisted to global scope: naming wave 22, the PDB CCharString)
++ 
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+ };
++class CThing;
++class CTCBase { public:
++    class CRegisteredTCInfo { public:                                 // CTCBase::CRegisteredTCInfo (12 bytes, Ego_r.pdb)
++    CTCBase* (__cdecl* AllocFunc)(CThing&);                // +0x00
++    unsigned long DriverType;                              // +0x04
++    CCharString   Name;                                    // +0x08
++    };
++};
++template <class K, class V> class CKeyPairCompareLess { };
+ namespace std {
+ 
+-struct CThing;
+-struct CTCBase;
+-
+-struct CRegisteredTCInfo {                                 // CTCBase::CRegisteredTCInfo (12 bytes, Ego_r.pdb)
+-    CTCBase* (__cdecl* AllocFunc)(CThing*);                // +0x00
+-    unsigned long DriverType;                              // +0x04
+-    CCharString   Name;                                    // +0x08
+-};
+ 
+ template <class T1, class T2> struct pair {                // STLport pair
+     T1 first;
+     T2 second;
+     pair(const pair& p);                                   // 0x004D788D (out of line in this TU)
+ };
+-typedef pair<CCharString, CRegisteredTCInfo> SRegisteredTCEntry;   // 16 bytes
++typedef pair<CCharString, CTCBase::CRegisteredTCInfo> SRegisteredTCEntry;   // 16 bytes
+ 
+-struct CKeyPairCompareLess { };                            // CKeyPairCompareLess<CCharString, CRegisteredTCInfo>
++typedef CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo> SCompare;
+ 
+ enum { __stl_threshold = 16 };
+ 
+-void __fastcall partial_sort(SRegisteredTCEntry* first, SRegisteredTCEntry* middle, SRegisteredTCEntry* last,
+-                             CKeyPairCompareLess comp);   // 0x004E77B6
+-const SRegisteredTCEntry& __fastcall __median(const SRegisteredTCEntry& a, const SRegisteredTCEntry& b,
+-                                              const SRegisteredTCEntry& c, CKeyPairCompareLess comp);   // 0x004DFC42
+-SRegisteredTCEntry* __fastcall __unguarded_partition(SRegisteredTCEntry* first, SRegisteredTCEntry* last,
+-                                                     SRegisteredTCEntry pivot, CKeyPairCompareLess comp);   // 0x004DFCEA
++template <class _Iter, class _Compare> void __fastcall partial_sort(_Iter first, _Iter middle, _Iter last,
++                             _Compare comp);   // 0x004E77B6
++template <class _Tp, class _Compare> const _Tp& __fastcall __median(const _Tp& a, const _Tp& b,
++                                              const _Tp& c, _Compare comp);   // 0x004DFC42
++template <class _Iter, class _Tp, class _Compare> _Iter __fastcall __unguarded_partition(_Iter first, _Iter last,
++                                                     _Tp pivot, _Compare comp);   // 0x004DFCEA
+ 
+-void __fastcall __introsort_loop(SRegisteredTCEntry* first, SRegisteredTCEntry* last, SRegisteredTCEntry*,
+-                                 int depth_limit, CKeyPairCompareLess comp)
++template <class _Iter, class _Tp, class _Size, class _Compare> void __fastcall __introsort_loop(_Iter first, _Iter last, _Tp*,
++                                 _Size depth_limit, _Compare comp)
+ {
+     while (last - first > __stl_threshold) {
+         if (depth_limit == 0) {
+@@ -62,13 +61,14 @@
+             return;
+         }
+         --depth_limit;
+-        SRegisteredTCEntry* cut =
++        _Iter cut =
+             __unguarded_partition(first, last,
+-                                  SRegisteredTCEntry(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)),
++                                  _Tp(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)),
+                                   comp);
+-        __introsort_loop(cut, last, (SRegisteredTCEntry*)0, depth_limit, comp);
++        __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp);
+         last = cut;
+     }
+ }
+ 
+-}
+\ No newline at end of file
++template void __fastcall __introsort_loop(SRegisteredTCEntry*, SRegisteredTCEntry*, SRegisteredTCEntry*, int, SCompare);
++}

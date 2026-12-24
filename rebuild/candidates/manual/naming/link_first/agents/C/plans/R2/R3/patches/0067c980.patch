@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/67/CBlurredAttitudesDef_Copy_0067c980.cpp b/rebuild/src/compiled/00/67/CBlurredAttitudesDef_Copy_0067c980.cpp
+--- a/rebuild/src/compiled/00/67/CBlurredAttitudesDef_Copy_0067c980.cpp
++++ b/rebuild/src/compiled/00/67/CBlurredAttitudesDef_Copy_0067c980.cpp
+@@ -10,17 +10,24 @@
+ // assignment gives retail's `lea ebx/ebp` addressing, +0x3c a sub-object with its own operator=.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
+ #pragma pack(push, 1)
+ 
+-struct CRetailVector_long {                     // VC6-era Dinkumware vector: first / last / end
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<std::pair<unsigned long, CDefClassBase::CSubDefInfo> > {
++public:                     // VC6-era Dinkumware vector: first / last / end
+     long* first;
+     long* last;
+-    long* end;
+-    CRetailVector_long& operator=(const CRetailVector_long& other);   // 0x00431F90
++    long* end;std::vector<std::pair<unsigned long, CDefClassBase::CSubDefInfo> >& operator=(std::vector<std::pair<unsigned long, CDefClassBase::CSubDefInfo> > const&);   // 0x00431F90
+ };
++}
+ 
+ struct SAttitudeBlock {                        // +0x29..+0x36: the vector and its flag share one sub-object
+-    CRetailVector_long m_attitudes;             // +0x00 (this+0x29)
++    std::vector<std::pair<unsigned long, CDefClassBase::CSubDefInfo> > m_attitudes;             // +0x00 (this+0x29)
+     unsigned char      m_pad0c;                 // +0x0c (not copied)
+     unsigned char      m_flag;                  // +0x0d (this+0x36)
+     SAttitudeBlock& operator=(const SAttitudeBlock& other)

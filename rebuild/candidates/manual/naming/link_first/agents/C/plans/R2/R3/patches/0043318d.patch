@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/43/CPersistContext_TransferVectorBinaryCActionInputControl_0043318d.cpp b/rebuild/src/compiled/00/43/CPersistContext_TransferVectorBinaryCActionInputControl_0043318d.cpp
+--- a/rebuild/src/compiled/00/43/CPersistContext_TransferVectorBinaryCActionInputControl_0043318d.cpp
++++ b/rebuild/src/compiled/00/43/CPersistContext_TransferVectorBinaryCActionInputControl_0043318d.cpp
+@@ -16,7 +16,8 @@
+ class CDataOutputStream;
+ class CActionInputControl;
+ namespace std {
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A_ = allocator<T> > class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;

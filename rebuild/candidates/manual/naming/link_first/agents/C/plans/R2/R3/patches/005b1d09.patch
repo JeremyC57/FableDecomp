@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/5b/global_ContainerEraseOneAndFree_005b1d09.cpp b/rebuild/src/compiled/00/5b/global_ContainerEraseOneAndFree_005b1d09.cpp
+--- a/rebuild/src/compiled/00/5b/global_ContainerEraseOneAndFree_005b1d09.cpp
++++ b/rebuild/src/compiled/00/5b/global_ContainerEraseOneAndFree_005b1d09.cpp
+@@ -1,24 +1,8 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-struct MapEraseState
+-{
+-    unsigned char* allocatorBase;
+-    long count;
+-    void Container_EraseOne_And_Free(unsigned long node);
+-};
+-
+-extern "C" void* __cdecl EraseTreeNode(
+-    unsigned long node,
+-    unsigned char* linkA,
+-    unsigned char* linkB,
+-    unsigned char* linkC);
+-
+-void MapEraseState::Container_EraseOne_And_Free(unsigned long node)
+-{
+-    unsigned char* base = allocatorBase;
+-    void* memory = EraseTreeNode(node, base + 4, base + 8, base + 12);
+-    if (memory != 0)
+-        std::free(memory);
+-    --count;
+-}
+\ No newline at end of file
++// public: void __thiscall std::_Rb_tree<class NUISystem::CComponent *, struct std::pair<class NUISystem::CComponent *const, struct std::pair<long, long>>, struct std::_Select1st<struct std::pair<class NUISystem::CComponent *const, struct std::pair<long, long>>>, struct std::less<class NUISystem::CComponent *>, class std::allocator<struct std::pair<class NUISystem::CComponent *const, struct std::pair<long, long>>>>::erase(struct std::_Rb_tree_iterator<struct std::pair<class NUISystem::CComponent *const, struct std::pair<long, long>>, struct std::_Nonconst_traits<struct std::pair<class NUISystem::CComponent *const, struct std::pair<long, long>>>>)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B1D09.
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
++#include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; }
++#pragma optimize("s", on)
++template void std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISystem::CComponent *const, std::pair<long, long> >, std::_Select1st<std::pair<NUISystem::CComponent *const, std::pair<long, long> > >, std::less<NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *const, std::pair<long, long> > > >::erase(std::_Rb_tree_iterator<std::pair<NUISystem::CComponent *const, std::pair<long, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent *const, std::pair<long, long> > > >);

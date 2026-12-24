@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp b/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
+--- a/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
+@@ -1,4 +1,4 @@
+-// C3DMeshObject::GetEventTime(long event, const SAnimationRef* animation, const SAnimationSource* source) -- looks the animation up (its id from the animation's playing object, the info from the source's bank), takes the info's counted animation stats and returns the stats' time for the event
++// C3DMeshObject::GetEventTime(const CCharString& event, const SAnimationRef* animation, const SAnimationSource* source) -- looks the animation up (its id from the animation's playing object, the info from the source's bank), takes the info's counted animation stats and returns the stats' time for the event
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retry 10b: the bank comes from an inline getter (`source->GetBank()`, FIXES B-15) and the animation info is a named local, so GetInfo runs before the hidden result pointer of GetAnimationStats is pushed (retail order).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A36DF0, length 113 bytes.
+@@ -16,8 +16,9 @@
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+ 
++class CCharString;
+ class C3DAnimationStats { public:
+-    float GetEventTime(long event) const;                // 0x00A4EAE0
++    float GetEventTime(const CCharString& event) const;                // 0x00A4EAE0
+ };
+ class C3DAnimationInfo { public:
+     CCountedPointer<const C3DAnimationStats> GetAnimationStats();   // 0x00A269C0
+@@ -51,10 +52,10 @@
+ 
+ class C3DMeshObject { public:
+     virtual void v00();
+-    float GetEventTime(long event, const SAnimationRef* animation, const SAnimationSource* source);
++    float GetEventTime(const CCharString& event, const SAnimationRef* animation, const SAnimationSource* source);
+ };
+ 
+-float C3DMeshObject::GetEventTime(long event, const SAnimationRef* animation, const SAnimationSource* source)
++float C3DMeshObject::GetEventTime(const CCharString& event, const SAnimationRef* animation, const SAnimationSource* source)
+ {
+     long animationID = animation->Holder->Player->GetRecord()->AnimationID;
+     C3DAnimationInfo* info = ((C3DAnimationInfo*)((CMeshDataBank*)(source->GetBank()))->PeekAnimation(animationID));

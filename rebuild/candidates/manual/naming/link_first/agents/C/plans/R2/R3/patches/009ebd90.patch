@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/9e/global_PushBackdword009ebd90_009ebd90.cpp b/rebuild/src/compiled/00/9e/global_PushBackdword009ebd90_009ebd90.cpp
+--- a/rebuild/src/compiled/00/9e/global_PushBackdword009ebd90_009ebd90.cpp
++++ b/rebuild/src/compiled/00/9e/global_PushBackdword009ebd90_009ebd90.cpp
+@@ -9,24 +9,14 @@
+ // reallocating insert @ 0x009EF900 is called for one element with `noTail` set, its third
+ // argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+ // stays in ecx for the call. One of 13 bodies of this shape.
+-#include <new>
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_009ef900(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x009EF900
+-    void PushBack_dword_009ebd90(const long& value);
++#include "stlport/fable_containers.h"
++enum EGenericVarType { };
++class CConsoleCommandParameters {
++public:
++    std::vector<EGenericVarType> ParamTypes;                // +0x00
++    void AddParameterType(const EGenericVarType& type);
+ };
+-
+-void CRetailVector_dword::PushBack_dword_009ebd90(const long& value)
++void CConsoleCommandParameters::AddParameterType(const EGenericVarType& type)
+ {
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_009ef900(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++    ParamTypes.push_back(type);
++}

@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/59/stdDequeiteratorNUISystemCComponent_Mincrement_0059aaf9.cpp b/rebuild/src/compiled/00/59/stdDequeiteratorNUISystemCComponent_Mincrement_0059aaf9.cpp
+--- a/rebuild/src/compiled/00/59/stdDequeiteratorNUISystemCComponent_Mincrement_0059aaf9.cpp
++++ b/rebuild/src/compiled/00/59/stdDequeiteratorNUISystemCComponent_Mincrement_0059aaf9.cpp
+@@ -1,4 +1,4 @@
+-// std::_Deque_iterator<NUISystem::CComponent*>::_M_increment() -- step to the next element, moving to the next 128-byte block at the end of one
++// std::_Deque_iterator_base<NUISystem::CComponent*>::_M_increment() -- step to the next element, moving to the next 128-byte block at the end of one
+ // Leaf: _M_increment
+ // Retail: Fable.exe @ 0x0059AAF9, 38 bytes, plain `ret` (no return value). Catalog label
+ // CTCInventoryExperience::IncrementStatIndicator is wrong: the body is STLport's deque iterator increment -- ++_M_cur
+@@ -11,7 +11,7 @@
+ namespace NUISystem { class CComponent; }
+ namespace std {
+ inline size_t __deque_buf_size(size_t n) { return n < 128 ? (128 / n) : 1; }
+-template <class T> struct _Deque_iterator {
++template <class T> struct _Deque_iterator_base {
+     typedef T** _Map_pointer;
+     static size_t _S_buffer_size() { return __deque_buf_size(sizeof(T)); }
+     T*          _M_cur;                                  // +0x00
+@@ -30,5 +30,5 @@
+         }
+     }
+ };
+-template struct _Deque_iterator<NUISystem::CComponent*>;
++template struct _Deque_iterator_base<NUISystem::CComponent*>;
+ }
+\ No newline at end of file

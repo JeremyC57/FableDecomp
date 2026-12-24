@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/7b/CTCCountedComponent007b5130_CTCCountedComponent007b5130_007b5130.cpp b/rebuild/src/compiled/00/7b/CTCCountedComponent007b5130_CTCCountedComponent007b5130_007b5130.cpp
+--- a/rebuild/src/compiled/00/7b/CTCCountedComponent007b5130_CTCCountedComponent007b5130_007b5130.cpp
++++ b/rebuild/src/compiled/00/7b/CTCCountedComponent007b5130_CTCCountedComponent007b5130_007b5130.cpp
+@@ -3,41 +3,14 @@
+ // Callees: the +0x14 member's destructor @ 0x007B4D60 (the manifest label of that address, "CBankFileAsyncData::FreeBuffer", is propagated), the counted
+ // object's virtual slot 1 (`call [eax+4]`, Delete) when the release at +0xc drops the count to zero, CTCBase::~CTCBase @ 0x00686830 (tail jump).
+ // The chunk label is propagated; no vtable of this class is stored before the members go (abstract novtable component class), named by what it owns.
+-struct CCountedObject {
+-    virtual void Destroy();                     // slot 0
+-    virtual void Delete();                      // slot 1
+-    long m_refCount;                            // +4
+-};
+-struct CCountedPointer {
+-    CCountedObject* m_pObject;
+-    ~CCountedPointer()
+-    {
+-        CCountedObject* object = m_pObject;
+-        if (object != 0) {
+-            if (--object->m_refCount == 0)
+-                object->Delete();
+-            m_pObject = 0;
+-        }
+-    }
+-};
+-struct CBuffer_007b4d60 {                       // the +0x14 member: destroyed out of line
+-    unsigned char _body[0x10];
+-    ~CBuffer_007b4d60();                        // 0x007B4D60
+-};
+-class CTCBase { public:
+-    virtual void v00();
+-    unsigned char _pad[8];                      // +4..+0xb
+-    virtual ~CTCBase();                                 // 0x00686830
+-};
+-
+-struct __declspec(novtable) CTCCountedComponent_007b5130 : CTCBase {
+-    CCountedPointer m_pAction;                  // +0xc
+-    long m_10;
+-    CBuffer_007b4d60 m_buffer;                  // +0x14
+-    virtual void v01();
+-    ~CTCCountedComponent_007b5130();
+-};
+-
+-CTCCountedComponent_007b5130::~CTCCountedComponent_007b5130()
+-{
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_GUARD_REACT_TO_BRIBE_PASS27
++#define FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
++#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
++#include "engine/ETCInterfaceType.h"
++#include "engine/EOpinionDeedType.h"
++#include "engine/CTCGuard.h"
++namespace {
++void DestroyOne(CTCGuard* object) { object->CTCGuard::~CTCGuard(); }
++}

@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/45/CThingBuildingDef_scalardeletingdestructor_00459321.cpp b/rebuild/src/compiled/00/45/CThingBuildingDef_scalardeletingdestructor_00459321.cpp
+--- a/rebuild/src/compiled/00/45/CThingBuildingDef_scalardeletingdestructor_00459321.cpp
++++ b/rebuild/src/compiled/00/45/CThingBuildingDef_scalardeletingdestructor_00459321.cpp
+@@ -1,9 +1,15 @@
++// public: virtual void * __thiscall CThingBuildingDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00459321.
+ #pragma optimize("s", on)
+-extern void __fastcall CThingBuildingDef_Destruct(void* def);
+-void* __fastcall CThingBuildingDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    CThingBuildingDef_Destruct(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHINGBUILDINGDEF
++#define FABLE_RETAIL_CTHINGBUILDINGDEF_ALLOC
++#define FABLE_RETAIL_CTHINGBUILDINGDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CThingBuildingDef.h"
++namespace {
++void* MakeOne(const CThingBuildingDef& other) { return new CThingBuildingDef(other); }
++}

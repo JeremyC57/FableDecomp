@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/a1/global_GetDefaultValCPhysicalPrimitiveInit_00a16d50.cpp b/rebuild/src/compiled/00/a1/global_GetDefaultValCPhysicalPrimitiveInit_00a16d50.cpp
+--- a/rebuild/src/compiled/00/a1/global_GetDefaultValCPhysicalPrimitiveInit_00a16d50.cpp
++++ b/rebuild/src/compiled/00/a1/global_GetDefaultValCPhysicalPrimitiveInit_00a16d50.cpp
+@@ -1,5 +1,8 @@
++// public: class CPhysicalPrimitiveInit * __thiscall CPhysicalPrimitiveInit::GetDefaultVal(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A16D50.
+ // Sub-object living at offset +0x1c inside CPhysicalPrimitiveInit.
+-struct SubInit {
++class CCharString {
++public:
+     void Init();  // out-of-line -> call 0x99e4b0
+ };
+ 
+@@ -7,7 +10,7 @@
+     int   a;        // +0x00
+     int   b;        // +0x04
+     char  pad[0x14];// +0x08 .. +0x1b
+-    SubInit sub;    // +0x1c
++    CCharString sub;    // +0x1c
+     CPhysicalPrimitiveInit* GetDefaultVal();
+ };
+ 

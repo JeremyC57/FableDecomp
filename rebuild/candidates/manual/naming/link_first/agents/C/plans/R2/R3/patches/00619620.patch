@@ -1,0 +1,85 @@
+diff --git a/rebuild/src/compiled/00/61/global_GFSerialiseVectorBinaryInlong_00619620.cpp b/rebuild/src/compiled/00/61/global_GFSerialiseVectorBinaryInlong_00619620.cpp
+--- a/rebuild/src/compiled/00/61/global_GFSerialiseVectorBinaryInlong_00619620.cpp
++++ b/rebuild/src/compiled/00/61/global_GFSerialiseVectorBinaryInlong_00619620.cpp
+@@ -1,4 +1,4 @@
+-// _global::GFSerialiseVectorBinaryIn<long>(CMemoryDataInputStream& stream, std::vector<long>& out) -- read the element count (inline checked 4-byte read), resize the vector with zeros, then read every element through CPersistTraits
++// _global::GFSerialiseVectorBinaryIn<CHeroLogBook::CHeroLogBookEntry::ECategory>(CMemoryDataInputStream& stream, std::vector<CHeroLogBook::CHeroLogBookEntry::ECategory>& out) -- read the element count (inline checked 4-byte read), resize the vector with zeros, then read every element through CPersistTraits
+ // Leaf: ??$GFSerialiseVectorBinaryIn@J@@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00619620, 140 bytes, `ret` (__fastcall: stream in ecx, vector in edx).
+ // Caller: the CPersistContext transfer 0x00619890 (reached twice from CTCInventoryMap's serialise 0x00606300: the
+@@ -12,14 +12,18 @@
+ //   this is: one frame word serves the inline count read's block-scoped value, the resize(n) default temporary `T()`
+ //   (stored 0 from the zero edi) and the block-scoped traits object. Speed TU, no pragma.
+ #include "fable_compiler.h"
++// The shared header's layout; the inline read below is the text that this function was compiled from.
++#define CMemoryDataInputStream CMemoryDataInputStreamLayout
+ #include "engine/CMemoryDataInputStream.h"
++#undef CMemoryDataInputStream
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
++class CDataInputStream { friend class CMemoryDataInputStream;
+     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+ };
+-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
++class CMemoryDataInputStream : public CMemoryDataInputStreamLayout {
++public:
+     static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
+     FABLE_FORCEINLINE void Read(void* buffer, long size)
+     {
+@@ -37,8 +41,15 @@
+     }
+ };
+ 
+-template <class T>
+-class CRetailVector {
++class CHeroLogBook { public:
++    class CHeroLogBookEntry { public:
++        enum ECategory { CATEGORY_NONE };
++    };
++};
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> >
++class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+@@ -48,12 +59,13 @@
+     void resize(unsigned int newSize, const T& value);   // 0x00619000 (out of line)
+     void resize(unsigned int newSize) { resize(newSize, T()); }
+ };
++}
+ 
+ template <class T> struct CPersistTraits {
+-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, T* out) const;   // 0x006148A0
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& out);   // 0x006148A0
+ };
+ 
+-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
++FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStream& stream, long* out)
+ {
+     long value;
+     stream.Read(&value, sizeof(value));
+@@ -61,7 +73,7 @@
+ }
+ 
+ template <class T>
+-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, CRetailVector<T>& out)
++void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& out)
+ {
+     long count;
+     ReadCount(stream, &count);
+@@ -69,7 +81,7 @@
+     {
+         CPersistTraits<T> traits;
+         for (long i = 0; i < count; ++i)
+-            traits.TransferBinaryIn(stream, &out[i]);
++            traits.TransferBinaryIn(stream, out[i]);
+     }
+ }
+-template void __fastcall GFSerialiseVectorBinaryIn<long>(CMemoryDataInputStreamReader& stream, CRetailVector<long>& out);
+\ No newline at end of file
++template void __fastcall GFSerialiseVectorBinaryIn<CHeroLogBook::CHeroLogBookEntry::ECategory>(CMemoryDataInputStream& stream, std::vector<CHeroLogBook::CHeroLogBookEntry::ECategory>& out);
+\ No newline at end of file

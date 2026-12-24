@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/6b/CSharerParserOutputToDebugContextMapper_NewEntry_006bab80.cpp b/rebuild/src/compiled/00/6b/CSharerParserOutputToDebugContextMapper_NewEntry_006bab80.cpp
+--- a/rebuild/src/compiled/00/6b/CSharerParserOutputToDebugContextMapper_NewEntry_006bab80.cpp
++++ b/rebuild/src/compiled/00/6b/CSharerParserOutputToDebugContextMapper_NewEntry_006bab80.cpp
+@@ -13,24 +13,31 @@
+ // Shape: VC7.1 has no named-return-value optimisation, so the local is built in the 0x1c frame, the implicit copy
+ // constructor is inlined into the result (string at +0, sets at +4 / +0x10, each source re-addressed with `lea`),
+ // and the local's destructor runs before the return.
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class K, class C = less<K>, class A = allocator<K> > class set; }
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);      // 0x0099EC30
+     ~CCharString();
+ };
+ 
+-struct SStringSet {                             // STLport set<CCharString>: header node, node count, comparator (12 bytes)
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class set<CCharString> {
++public:                             // STLport set<CCharString>: header node, node count, comparator (12 bytes)
+     void*         m_pHeader;
+     unsigned long m_count;
+-    unsigned long m_compare;
+-    SStringSet(const SStringSet& other);        // 0x00514400
+-    ~SStringSet();
++    unsigned long m_compare;set(std::set<CCharString> const&);        // 0x00514400
++    ~set();
+ };
++}
+ 
+ class CFaction { public:                        // 0x1c bytes (Ego_r.pdb CFaction, retail 12-byte sets)
+     CCharString Name;                           // +0x00
+-    SStringSet  AlliedFactions;                 // +0x04
+-    SStringSet  EnemyFactions;                  // +0x10
++    std::set<CCharString>  AlliedFactions;                 // +0x04
++    std::set<CCharString>  EnemyFactions;                  // +0x10
+     CFaction();                                 // 0x006BA420
+     ~CFaction();                                // 0x006BA6D0
+ };

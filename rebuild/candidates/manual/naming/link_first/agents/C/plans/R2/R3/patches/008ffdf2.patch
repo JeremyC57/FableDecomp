@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWorkHammerAnvil_scalardeletingdestructor_008ffdf2.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWorkHammerAnvil_scalardeletingdestructor_008ffdf2.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupWorkHammerAnvil_scalardeletingdestructor_008ffdf2.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupWorkHammerAnvil_scalardeletingdestructor_008ffdf2.cpp
+@@ -1,18 +1,15 @@
++// public: virtual void * __thiscall CAIStateGroup_WorkHammerAnvil::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FFDF2.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_WorkHammerAnvil_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 21))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_CLASS
++#define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
++#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_ALLOC_DECLS
++#include "engine/CAIStateGroup_WorkHammerAnvil.h"
++namespace {
++void* MakeOne(const CAIStateGroup_WorkHammerAnvil& other) { return new CAIStateGroup_WorkHammerAnvil(other); }
++}

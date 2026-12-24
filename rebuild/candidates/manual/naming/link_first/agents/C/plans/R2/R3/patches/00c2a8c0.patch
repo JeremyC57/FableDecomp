@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0.cpp b/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0.cpp
+--- a/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0.cpp
+@@ -17,7 +17,7 @@
+ };
+ 
+ struct CContainerA_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerA_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerA_00c2a8c0() { } };   // vtable 0x012B4460, +8
+-struct CContainerB_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerB_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerB_00c2a8c0() { } };   // vtable 0x012B4268, +0x38
++struct CVtable_012b4268 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CVtable_012b4268() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CVtable_012b4268() { } };   // vtable 0x012B4268, +0x38
+ struct CContainerC_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerC_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerC_00c2a8c0() { } };   // vtable 0x012B42B0, +0x68
+ struct CContainerD_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerD_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerD_00c2a8c0() { } };   // vtable 0x012B42F8, +0x98
+ 
+@@ -25,7 +25,7 @@
+     void* m_pOwner;                        // +0
+     bool m_4;
+     CContainerA_00c2a8c0 m_8;                  // +8
+-    CContainerB_00c2a8c0 m_38;                 // +0x38
++    CVtable_012b4268 m_38;                 // +0x38
+     CContainerC_00c2a8c0 m_68;                 // +0x68
+     CContainerD_00c2a8c0 m_98;                 // +0x98
+     long m_c8;

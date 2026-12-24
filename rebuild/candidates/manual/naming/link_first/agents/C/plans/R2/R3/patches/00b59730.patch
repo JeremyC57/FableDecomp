@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/b5/CEngineComponent_CEngineComponent_00b59730.cpp b/rebuild/src/compiled/00/b5/CEngineComponent_CEngineComponent_00b59730.cpp
+--- a/rebuild/src/compiled/00/b5/CEngineComponent_CEngineComponent_00b59730.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineComponent_CEngineComponent_00b59730.cpp
+@@ -1,11 +1,10 @@
+-#include "rebuild_abi.h"
+-// CEngineComponent::~CEngineComponent @ 0x00b59730
+-// mov [ecx],vtbl; ecx=[ecx+4]; if(ecx) [ecx]=0;
+-extern void *FableVtbl_CEngineComponent_b59730[];
+-class CEngineComponent { public: void *vptr; void **m_owner; ~CEngineComponent(); };
++// public: virtual __thiscall CEngineComponent::~CEngineComponent(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B59730.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CENGINECOMPONENT
++#include "engine/CEngineComponent.h"
+ CEngineComponent::~CEngineComponent()
+ {
+-    vptr = (void*)&FableVtbl_CEngineComponent_b59730;
+-    if (m_owner)
+-        *m_owner = 0;
+-}
+\ No newline at end of file
++    if (GlobalPointerAddress)
++        *GlobalPointerAddress = 0;
++}

@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp b/rebuild/src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp
+--- a/rebuild/src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp
++++ b/rebuild/src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp
+@@ -1,21 +1,18 @@
+-#include "fable_texture_lifecycle.h"
++// public: bool __thiscall CTexture::InitialiseFromPreallocatedTexture(struct IDirect3DTexture9 *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FA230.
++#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32
++#include "fable_compiler.h"
++#include "engine/Direct3DTexture9.h"
++#include "engine/CTexture.h"
+ 
+-bool CTexturePreallocatedView::InitialiseFromPreallocatedTexture(
+-    FableLifecycleTexture* texture)
++bool CTexture::InitialiseFromPreallocatedTexture(IDirect3DTexture9* texture)
+ {
+-    if (texture00 != 0)
+-    {
+-        texture00->vtable->release08(texture00);
+-        texture00 = 0;
+-        flags04 &= 0x0FFFFFFF;
+-    }
+-
+-    texture00 = texture;
+-    const fable_u32 hasTexture =
+-        static_cast<fable_u32>(texture != 0);
+-    flags04 =
+-        (flags04 & 0x0FFFFFFF) |
+-        (hasTexture << 28);
++    Uninitialise();
++    PD3DTexture = texture;
++    AllocationSource = texture != 0;
+     CalcByteLength();
+     return true;
+ }

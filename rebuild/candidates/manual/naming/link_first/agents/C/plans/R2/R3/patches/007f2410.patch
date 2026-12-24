@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/7f/CTCLightningOrb_OnDie_007f2410.cpp b/rebuild/src/compiled/00/7f/CTCLightningOrb_OnDie_007f2410.cpp
+--- a/rebuild/src/compiled/00/7f/CTCLightningOrb_OnDie_007f2410.cpp
++++ b/rebuild/src/compiled/00/7f/CTCLightningOrb_OnDie_007f2410.cpp
+@@ -40,9 +40,8 @@
+ };
+ 
+ class CTCLightningOrb { public:
+-    unsigned char _pad00[0x04];
+-    CThing*       ParentThing;                   // +0x04
+-    void OnDie();
++        CThing*       ParentThing;                   // +0x04
++    virtual void OnDie();
+ };
+ void CTCLightningOrb::OnDie()
+ {

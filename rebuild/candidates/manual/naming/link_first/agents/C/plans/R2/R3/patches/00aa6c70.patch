@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_ReadFromFile_00aa6c70.cpp
+@@ -74,29 +74,6 @@
+             reinterpret_cast<std::vector<unsigned long>*>(this)->_M_fill_insert(_M_finish, newSize - size(), x);
+     }
+ };
+-struct CBoneWeightVector {                 // vector<C3DIndexedBoneWeight> (element copy loop on erase)
+-    C3DIndexedBoneWeight* _M_start; C3DIndexedBoneWeight* _M_finish; C3DIndexedBoneWeight* _M_end_of_storage;
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    C3DIndexedBoneWeight& operator[](unsigned long n) { return *(_M_start + n); }
+-    void _M_fill_insert(C3DIndexedBoneWeight* pos, unsigned long n, const C3DIndexedBoneWeight& x);   // 0x00A97180
+-    void erase(C3DIndexedBoneWeight* first, C3DIndexedBoneWeight* last)
+-    {
+-        C3DIndexedBoneWeight* result = first;
+-        for (int n = (int)(_M_finish - last); n > 0; --n) {
+-            *result = *last;
+-            ++last;
+-            ++result;
+-        }
+-        _M_finish = result;
+-    }
+-    void resize(unsigned long newSize, const C3DIndexedBoneWeight& x)
+-    {
+-        if (newSize < size())
+-            erase(_M_start + newSize, _M_finish);
+-        else
+-            _M_fill_insert(_M_finish, newSize - size(), x);
+-    }
+-};
+ class CVertexGroupBlock { public:                 // retail 0x18 bytes
+     CULongVector Groups;                   // +0x00
+     unsigned char GroupToIndexMap[0x0c];   // +0x0c STLport map
+@@ -112,7 +89,7 @@
+     CVertexGroupBlock GroupBlock;          // +0x2c
+     unsigned long BonesPerVertex;          // +0x44
+     CULongVector VertexList;               // +0x48
+-    CBoneWeightVector BoneWeights;         // +0x54
++    std::vector<C3DIndexedBoneWeight> BoneWeights;         // +0x54
+     virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);
+ };
+ 

@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp b/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
+--- a/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
++++ b/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
+@@ -24,9 +24,10 @@
+         }
+     }
+ };
+-struct CIVPointerRecord {
++class CAnimationEntry {
++public:
+     long Data[3];                                       // +0x00
+     CIVCountedPointer<CIVCountedPointeeBase> Pointer;   // +0x0c
+-    ~CIVPointerRecord();
++    ~CAnimationEntry();
+ };
+-CIVPointerRecord::~CIVPointerRecord() {}
+\ No newline at end of file
++CAnimationEntry::~CAnimationEntry() {}
+\ No newline at end of file

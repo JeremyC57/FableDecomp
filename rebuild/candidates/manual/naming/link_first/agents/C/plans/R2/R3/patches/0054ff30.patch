@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_GetSize_0054ff30.cpp b/rebuild/src/compiled/00/54/NUISystemCText_GetSize_0054ff30.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCText_GetSize_0054ff30.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_GetSize_0054ff30.cpp
+@@ -1,15 +1,20 @@
++// public: virtual class C2DVector __thiscall NUISystem::CText::GetSize(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054FF30.
+ // Copy the members at this+0xcc / this+0xd0 into the caller's 2-dword struct.
+ // __fastcall this=ecx, out=stack (ret 4).
+-#pragma pack(push,1)
+-struct Out { int a; int b; };
+-struct CText {
+-    char pad_0[0xcc];
+-    int first;
+-    int second;
+-    void GetSize(Out* out);
++class C2DVector { public:
++    float X;
++    float Y;
+ };
+-#pragma pack(pop)
+-void CText::GetSize(Out* out) {
+-    out->a = this->first;
+-    out->b = this->second;
+-}
+\ No newline at end of file
++namespace NUISystem {
++class CText { public:
++    virtual ~CText();
++    virtual C2DVector GetSize() const;
++    unsigned char _pad04[0xcc - 0x4];
++    C2DVector Size;                                                      // +0xCC
++};
++}
++C2DVector NUISystem::CText::GetSize() const
++{
++    return Size;
++}

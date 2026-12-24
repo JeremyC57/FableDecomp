@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/57/vectorbool_Dtor_0057462c.cpp b/rebuild/src/compiled/00/57/vectorbool_Dtor_0057462c.cpp
+--- a/rebuild/src/compiled/00/57/vectorbool_Dtor_0057462c.cpp
++++ b/rebuild/src/compiled/00/57/vectorbool_Dtor_0057462c.cpp
+@@ -1,6 +1,11 @@
++// public: void __thiscall CTCInventoryExperience::ProcessExperienceActionAdd(void)
+ // Leaf: ?Dtor@@YIXPAUS@@@Z
+-
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057462C.
++#pragma optimize("s", on)
+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
+ #include "engine/CTCInventoryExperience.h"
+-struct S { char pad[0x204]; int f204; };
+-void __fastcall Dtor(S* self){ self->f204 = 1; ((CTCInventoryExperience*)self)->ProcessExperienceAction(); }
+\ No newline at end of file
++void CTCInventoryExperience::ProcessExperienceActionAdd()
++{
++    ExperienceSpendMagnitude = 1;
++    ProcessExperienceAction();
++}

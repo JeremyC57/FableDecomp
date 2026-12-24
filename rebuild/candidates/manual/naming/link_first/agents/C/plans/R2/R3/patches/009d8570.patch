@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d8570.cpp b/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d8570.cpp
+--- a/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d8570.cpp
++++ b/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d8570.cpp
+@@ -1,4 +1,4 @@
+-// CRetailTree_erase009d8460::~CRetailTree_erase009d8460() -- std::map/set destructor: erase all nodes through 0x009D8460, reset the head, free it
++// std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo> > >::~_Rb_tree() -- std::map/set destructor: erase all nodes through 0x009D8460, reset the head, free it
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D8570, oracle length 66 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -7,22 +7,35 @@
+ // Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+ // erase @ 0x009D8460 (a __fastcall member taking the root, head->parent) frees them, then the
+ // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
++// the head std::_Rb_tree_node<std::pair<long const, NProfileTimer::CProfilingInfo> > itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+ // distinguishes the instantiations, so the class is named by it. One of 108 bodies.
++namespace NProfileTimer { class CProfilingInfo; }
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T> struct _Rb_tree_node; }
++namespace std { template <class K, class V, class S, class C = less<K>, class A = allocator<V> > class _Rb_tree; }
++namespace std { template <class T> struct _Select1st; }
+ extern "C" void __cdecl free(void* block);
+ 
+-struct CRetailTree_erase009d8460 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x009D8460
+-    ~CRetailTree_erase009d8460();
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct _Rb_tree_node<std::pair<long const, NProfileTimer::CProfilingInfo> > { unsigned char colour; unsigned char _pad[3]; _Rb_tree_node* parent; _Rb_tree_node* left; _Rb_tree_node* right; };
++template <>
++class _Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo> > > {
++public:
++    std::_Rb_tree_node<std::pair<long const, NProfileTimer::CProfilingInfo> >* head;
++    unsigned long size;private: void _M_erase(std::_Rb_tree_node<std::pair<long const, NProfileTimer::CProfilingInfo> >*); public:                // 0x009D8460
++    ~_Rb_tree();
+ };
++}
+ 
+-CRetailTree_erase009d8460::~CRetailTree_erase009d8460()
++std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo> > >::~_Rb_tree()
+ {
+     if (size) {
+-        Erase(head->parent);
++        _M_erase(head->parent);
+         head->left = head;
+         head->parent = 0;
+         head->right = head;

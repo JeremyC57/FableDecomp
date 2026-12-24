@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
+@@ -1,3 +1,5 @@
++// public: __thiscall CGraphicInfoFrame::CFrameData::CFrameData(class CGraphicInfoFrame const *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FE380.
+ // CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame*) -- construct frame resources and register resource size with the graphic bank
+ // Leaf: ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+ // Naming (PLAN5 agent A, P4A_B2A): the callee 0x00A69E60 binds its self spelling ?Sizeof@CManagedTexture@@QBEKXZ (the callee row's own leaf; was ?Sizeof@CManagedTexture@@QAEJXZ).
+@@ -14,8 +16,9 @@
+ class CGraphicFrameData { public:unsigned long Sizeof() const;}; //009fcbf0
+ extern void* g_FrameDataVtable[]; //0129c89c CGraphicInfoFrame::CFrameData
+ extern void* g_ManagedTextureVtable[]; //0129c880 CManagedTexture
+-struct CBaseNative {void* Vtable;CBaseNative();}; //0099a2d0
+-class CManagedTexture : public CBaseNative { public:
++class CBaseClass {
++public:void* Vtable;CBaseClass();}; //0099a2d0
++class CManagedTexture : public CBaseClass { public:
+  void* Data;
+  CManagedTexture(){Vtable=g_ManagedTextureVtable;Data=0;}
+  unsigned long Sizeof() const; //00a69e60

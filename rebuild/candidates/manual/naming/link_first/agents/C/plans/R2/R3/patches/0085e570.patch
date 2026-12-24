@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/85/stdvector_Resizewithvalue_0085e570.cpp b/rebuild/src/compiled/00/85/stdvector_Resizewithvalue_0085e570.cpp
+--- a/rebuild/src/compiled/00/85/stdvector_Resizewithvalue_0085e570.cpp
++++ b/rebuild/src/compiled/00/85/stdvector_Resizewithvalue_0085e570.cpp
+@@ -1,14 +1,16 @@
+-// 0085e570 N0085e570::vector<Element>::_M_fill_insert (STLport; catalog: Resize_with_value)
++// public: void __thiscall vector<struct NThingMap::CMapwhoLevelInfo>::_M_fill_insert(struct NThingMap::CMapwhoLevelInfo *, unsigned int, struct NThingMap::CMapwhoLevelInfo const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085E570.
++// 0085e570 vector<CMapwhoLevelInfo>::_M_fill_insert (STLport; catalog: Resize_with_value)
+ // Flags: /O2 /Oy /W3
+ // Leaf: _M_fill_insert
+ // Layout:85db50/85d7a0 null-check destination then construct by five wordcopies; model actual object lifetimes with placementconstruction and explicit20-byte copy.
+ // Layout: oracle pointer stride 20 bytes; vector offsets +0,+4,+8.
+ #include "fable_compiler.h"
+ #include <new>
+-namespace N0085e570 {
+-
+ struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
+-struct Element { unsigned int W0; unsigned int W1; unsigned int W2; unsigned int W3; unsigned int W4; Element(){} FABLE_FORCEINLINE Element(const Element& x){W0=x.W0;W1=x.W1;W2=x.W2;W3=x.W3;W4=x.W4;} };
++namespace NThingMap {
++struct CMapwhoLevelInfo { unsigned int W0; unsigned int W1; unsigned int W2; unsigned int W3; unsigned int W4; CMapwhoLevelInfo(){} FABLE_FORCEINLINE CMapwhoLevelInfo(const CMapwhoLevelInfo& x){W0=x.W0;W1=x.W1;W2=x.W2;W3=x.W3;W4=x.W4;} };
++}
+ #pragma auto_inline(off)
+ template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) new(out) T(*first); return out; }
+ template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&,int*) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
+@@ -43,6 +45,4 @@
+   } else _M_insert_overflow(pos,x,__false_type(),n);
+  }
+ }
+-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
+-
+-}
+\ No newline at end of file
++template void vector<NThingMap::CMapwhoLevelInfo>::_M_fill_insert(NThingMap::CMapwhoLevelInfo*,unsigned int,const NThingMap::CMapwhoLevelInfo&);

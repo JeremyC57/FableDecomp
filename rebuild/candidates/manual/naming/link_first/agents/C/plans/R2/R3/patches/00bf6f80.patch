@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp
+@@ -41,7 +41,7 @@
+ class CSubPatchTreeLODLockElement;
+ class CLandscapeBackgroundTreeNode;
+ class CLandscapeBackgroundPatch { public:
+-    static void* __fastcall operator new(unsigned int size, CLandscapeBackgroundTreeNode* owner);   // 0x00BE5BB0
++    static void* __fastcall operator new(unsigned int size, class CMovableResource* owner);   // 0x00BE5BB0
+     CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode* parent, float minZ, float maxZ, long mapX, long mapY, long width,
+                               long height, long lodBand, long a, long b, const CSubPatchTreeLODLockElement* lockU,
+                               const CSubPatchTreeLODLockElement* lockV, long c, long d, long e);   // 0x00BE5E70
+@@ -78,7 +78,7 @@
+     Height = height;
+     for (int i = 1; i < 8; ++i)
+         LODLoadInfo[i].Loaded = true;
+-    CLandscapeBackgroundPatch* patch = new (this) CLandscapeBackgroundPatch(this, BoundingBox.GetMinZ(), BoundingBox.GetMaxZ(), MapX, MapY,
++    CLandscapeBackgroundPatch* patch = new ((CMovableResource*)this) CLandscapeBackgroundPatch(this, BoundingBox.GetMinZ(), BoundingBox.GetMaxZ(), MapX, MapY,
+                                                                             Width, Height, 1, 0, 0, 0, 0, 0, 0, 0);
+     patch->BuildDefaultSection();
+     SubNode = patch;

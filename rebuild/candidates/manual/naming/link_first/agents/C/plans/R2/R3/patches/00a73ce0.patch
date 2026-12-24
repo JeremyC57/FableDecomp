@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/a7/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00a73ce0.cpp b/rebuild/src/compiled/00/a7/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00a73ce0.cpp
+--- a/rebuild/src/compiled/00/a7/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00a73ce0.cpp
++++ b/rebuild/src/compiled/00/a7/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00a73ce0.cpp
+@@ -1,3 +1,13 @@
+-struct C_00a73ce0 { char pad[0xc]; unsigned char f; unsigned char M(); };
+-// Leaf: ?M@C_00a73ce0@@QAEEXZ
+-unsigned char C_00a73ce0::M(){ return this->f; }
+\ No newline at end of file
++// public: bool __thiscall CPhysicsMesh::HasNavigationLineListInfo(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A73CE0.
++#define FABLE_RETAIL_CPHYSICSMESH_HASNAVIGATIONLINELISTINFO_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATIONLINELEVELS
++#define FABLE_RETAIL_CPHYSICSMESH_GET_NAVIGATION_LINES_PASS32
++#include "engine/CPhysicsMesh.h"
++
++bool CPhysicsMesh::HasNavigationLineListInfo() const
++{
++    return NavigationLineListInfo;
++}

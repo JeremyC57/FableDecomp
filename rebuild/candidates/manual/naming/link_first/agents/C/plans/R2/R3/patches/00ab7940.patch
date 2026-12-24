@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/ab/CJoystickDX_ClearAllRumbles_00ab7940.cpp b/rebuild/src/compiled/00/ab/CJoystickDX_ClearAllRumbles_00ab7940.cpp
+--- a/rebuild/src/compiled/00/ab/CJoystickDX_ClearAllRumbles_00ab7940.cpp
++++ b/rebuild/src/compiled/00/ab/CJoystickDX_ClearAllRumbles_00ab7940.cpp
+@@ -1 +1,11 @@
+-void __fastcall CJoystickDX_ClearAllRumbles() {}
+\ No newline at end of file
++// public: virtual void __thiscall CJoystickDX::ClearAllRumbles(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB7940.
++#define FABLE_RETAIL_CJOYSTICKDX_CTOR
++#define FABLE_RETAIL_CJOYSTICK_VIRTUALS
++#define FABLE_RETAIL_CJOYSTICKDX
++#define FABLE_RETAIL_CJOYSTICKDX_RTTI_DECLS
++#include "engine/CJoystickDX.h"
++
++void CJoystickDX::ClearAllRumbles()
++{
++}

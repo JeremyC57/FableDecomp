@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
+--- a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
+@@ -32,6 +32,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_GenericAimProjectileWeapon : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008BFB00): ??0CCreatureAction_GenericAimProjectileWeapon@@QAE@XZ.
++    CCreatureAction_GenericAimProjectileWeapon();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0120 ?Clone@CCreatureAction_GenericAimProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BF740 ?Initialise@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ
+     virtual void OnAnimationLoaded();                                     // slot 68 0x008BEDC0 ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ

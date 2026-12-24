@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp b/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
+--- a/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
+@@ -10,7 +10,11 @@
+ // tails); the caller then compares with a fresh `end()` (`mov ecx,[ebx+1Ch]`). `xor eax,eax ; setne al`
+ // = a long result (`return find(name) != end();`).
+ // No engine header exists for CScriptManager; the map is modelled with its retail layout (12-byte
+-// vector at +0x18, element = SScriptBindingPair {CCharString name; CCountedPointer binding}, 12 bytes).
++// vector at +0x18, element = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > {CCharString name; CCountedPointer binding}, 12 bytes).
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++template <class T0> class CCompareString;
++namespace std { template <class A, class B> struct pair; }
+ class CCPPointerInfo;
+ class CEntityScriptBindingBase;
+ 
+@@ -19,31 +23,37 @@
+     bool FastCompare(const CCharString& other) const;     // 0x009E6530
+ };
+ 
+-struct SScriptBindingPair {
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > {
+     CCharString               first;
+     CEntityScriptBindingBase* second_Data;
+     CCPPointerInfo*           second_Info;
+ };
++}
+ 
+-struct CScriptBindingMap {
+-    SScriptBindingPair* m_first;
+-    SScriptBindingPair* m_last;
+-    SScriptBindingPair* m_end;
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > > {
++public:
++    std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* m_first;
++    std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* m_last;
++    std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* m_end;
+     unsigned char       Compare;
+-    bool                Dirty;
+-    const SScriptBindingPair* LowerBound(const CCharString& key) const;   // 0x00CBA1F0
+-    const SScriptBindingPair* end() const { return m_last; }
+-    const SScriptBindingPair* Find(const CCharString& key) const
++    bool                Dirty;std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > const* LowerBound(CCharString const&) const;   // 0x00CBA1F0
++    const std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* end() const { return m_last; }
++    const std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* Find(const CCharString& key) const
+     {
+-        const SScriptBindingPair* it = LowerBound(key);
+-        const SScriptBindingPair* last = end();
++        const std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* it = LowerBound(key);
++        const std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* last = end();
+         return (it == last || key.FastCompare(it->first)) ? last : it;
+     }
+ };
+ 
+ struct CScriptManager {
+     unsigned char     _pad00[0x18];
+-    CScriptBindingMap m_bindings;                    // +0x18
++    CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > > m_bindings;                    // +0x18
+     long FindScriptBinding(const CCharString& name) const;
+ };
+ 

@@ -1,0 +1,22 @@
+diff --git a/rebuild/include/engine/CPlayer.h b/rebuild/include/engine/CPlayer.h
+--- a/rebuild/include/engine/CPlayer.h
++++ b/rebuild/include/engine/CPlayer.h
+@@ -656,6 +656,18 @@
+     // ?PrepareForLoad@CPlayer@@QAEXXZ (public; retail 0x00487550, landed; also called by 0x004A0220). Declaration only: no layout change.
+ public:
+     void PrepareForLoad();                                                // 0x00487550
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_LOADPLAYERCHARACTERFROMGAMESTATE_DECL
++    // Opt-in (row 0x00487C20): PDB name and access. Declaration only, no layout change.
++private:
++    bool LoadPlayerCharacterFromGameState(const NPlayerManager::CPlayerSave& save);       // 0x00487C20
++public:
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_INITMODECLICKPASTTEXT_DECL
++    // Opt-in (row 0x006359C0): PDB name and access. Declaration only, no layout change.
++private:
++    void InitModeClickPastText(enum EPlayerMode mode, class CProcessedInput* input);       // 0x006359C0
++public:
+ #endif
+ #ifdef FABLE_RETAIL_CPLAYER_SELFROWS_HP_DEV2P2_1
+     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).

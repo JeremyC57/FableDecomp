@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
+@@ -1,4 +1,6 @@
++// protected: void __thiscall CTCInventoryMap::ConstructRegionDescriptionMapKeys(class NUISystem::CComponent *, class CRegion &, bool)
+ // Leaf: ?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005FB7E0.
+ // CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion& region, bool pc) -- creates the map-keys container component (PC or console layout) and adds it under the parent
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+ // Retail 0x005FB7E0, 272 bytes (+ int3), `ret 0Ch`, esp frame (speed TU); `this` and `region` are unused (the
+@@ -77,7 +79,7 @@
+ #pragma auto_inline(off)
+ // Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+ // CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long p0, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
++template <> inline __declspec(noinline) bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long p0, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
+ {
+     void* def = FindDef_s7r_0();
+     if (!def)

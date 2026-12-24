@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/b2/CSplinePosParamData_WriteToFile_00b20b10.cpp b/rebuild/src/compiled/00/b2/CSplinePosParamData_WriteToFile_00b20b10.cpp
+--- a/rebuild/src/compiled/00/b2/CSplinePosParamData_WriteToFile_00b20b10.cpp
++++ b/rebuild/src/compiled/00/b2/CSplinePosParamData_WriteToFile_00b20b10.cpp
+@@ -69,7 +69,7 @@
+     virtual void v5();
+     virtual void v6();
+     virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // slot 7, 0x00AA8830 (CChunkedFileSuperChunk)
+-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0 (CChunkedFileSuperChunk)
++    virtual void WriteBinary(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0 (CChunkedFileSuperChunk)
+     C3DMeshFileChunk(const char* chunkType);                     // 0x00AA8360
+     unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
+ };
+@@ -85,14 +85,20 @@
+ // ------------------------------------------------------------------------------------------------
+ 
+ struct CParticleSystem; class CCardinalSpline;
+-struct CSplinePosParamData {
++namespace NParticleEngine {
++class CPSCSplineBase {
++public:
++class CSplinePosParamData {
++public:
+     CParticleSystem*      PParentParticleSystem;   // +0x00
+     CCardinalSpline*      Spline;                  // +0x04
+     bool                  MaintainSplineShape;     // +0x08
+     CArray<unsigned long> SplinePosParam;          // +0x0c   sizeof == 0x18 (PDB 0x1c with its wider CArray)
+-    void WriteToFile(CDataOutputStream& out) const;
++    void WriteBinary(CDataOutputStream&) const;
+ };
+-void CSplinePosParamData::WriteToFile(CDataOutputStream& out) const
++};
++}
++void NParticleEngine::CPSCSplineBase::CSplinePosParamData::WriteBinary(CDataOutputStream& out) const 
+ {
+     out.WriteEBOOL(MaintainSplineShape);
+     unsigned long count = SplinePosParam.Size();

@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
+@@ -3,6 +3,8 @@
+ // Callees: the script thing validated through its virtual slot 75 (+0x12c), the thing fetched through slot 11 (+0x2c), the symbol id lookup @ 0x006E77F0 (labelled LTextSystem::GetIDFromSymbol; `this` unused), CGameUI::GetMiniMapDisplay @ 0x00437CE0 (label propagated) on the singleton @ 0x013B8790, CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340. Shape: the script thing in esi, the interface in edi reused for the id (`jle` on it), the thing fetched into a local before the id is pushed, `ret 8`.
+ // Leaf: ?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++#define FABLE_RETAIL_CMINIMAPDISPLAY
++#define FABLE_RETAIL_CMINIMAPDISPLAY_SETMARKERGRAPHIC
+ #define FABLE_RETAIL_CPLAYERGUI_HPORT_00437CE0
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -122,14 +124,15 @@
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++#include "engine/CMiniMapDisplay.h"
+ 
+ void CGameScriptInterface::MiniMapSetMarkerGraphic(const CScriptThing& thing, const CCharString& symbol) const
+ {
+     if (thing.IsAlive()) {
+         long id = GetScriptSpriteBySymbol(symbol);
+         if (id > 0) {
+-            CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+-            reinterpret_cast<CMiniMapDisplay_Retail*>(&reinterpret_cast<CPlayerGui*>(g_pGameUI_013b8790)->CPlayerGui::GetMiniMap())->SetMarkerGraphic(t, id);
++            const CThing* t = (const CThing*)thing.GetPThing();
++            reinterpret_cast<CPlayerGui*>(g_pGameUI_013b8790)->CPlayerGui::GetMiniMap().SetMarkerGraphic(*t, id);
+         }
+     }
+ }
+\ No newline at end of file

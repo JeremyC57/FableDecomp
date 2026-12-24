@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/9c/stdListbase_clear_009c71a0.cpp b/rebuild/src/compiled/00/9c/stdListbase_clear_009c71a0.cpp
+--- a/rebuild/src/compiled/00/9c/stdListbase_clear_009c71a0.cpp
++++ b/rebuild/src/compiled/00/9c/stdListbase_clear_009c71a0.cpp
+@@ -75,6 +75,8 @@
+ }
+ 
+ #include "engine/CCountedPointer.h"
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A> class _List_base; }
+ 
+ 
+ class CCompressorZlib {                             // retail 0x58 bytes

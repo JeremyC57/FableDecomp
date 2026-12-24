@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_UnloadResource_009c7eb0.cpp b/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_UnloadResource_009c7eb0.cpp
+--- a/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_UnloadResource_009c7eb0.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_UnloadResource_009c7eb0.cpp
+@@ -40,15 +40,18 @@
+     CIVCountedPointer_Resource m_resource;         // +0x00
+ };
+ 
+-struct CGroupEntry {
+-    unsigned char               _pad[0x28];
++namespace NGameText {
++class CGroupEntry {
++public:
++    unsigned char               _pad[0x24];         // behind the vtable pointer
+     CBankFileAsyncData*         PFileData;         // +0x28 (CCountedPointer<CBankFileAsyncData>::Data)
+     unsigned char               _padCount[4];     // the counted pointer's count block
+     CDataBankEntryOwner_Retail* Owner;             // +0x30
+-    bool UnloadResource();
++    virtual bool UnloadResource();
+ };
++}
+ 
+-bool CGroupEntry::UnloadResource()
++bool NGameText::CGroupEntry::UnloadResource()
+ {
+     if (PFileData == 0 || PFileData->IsFinished())
+         Owner->m_resource = CIVCountedPointer_Resource();

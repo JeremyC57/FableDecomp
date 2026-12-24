@@ -1,0 +1,33 @@
+diff --git a/rebuild/include/engine/NCreatureAction_CActionEventShot.h b/rebuild/include/engine/NCreatureAction_CActionEventShot.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureAction_CActionEventShot.h
+@@ -0,0 +1,28 @@
++#ifndef FABLE_ENGINE_NCREATUREACTION_CACTIONEVENTSHOT_H
++#define FABLE_ENGINE_NCREATUREACTION_CACTIONEVENTSHOT_H
++// New shared header. Fable.exe RTTI of class table 0x0125C13C: NCreatureAction::CActionEventShot : NCreatureAction::CActionEventBase, CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x0125C0C0); names from the PDB sets; members and size from Ego_r.pdb.
++#include "engine/NCreatureAction_CActionEventBase.h"
++#include "fable_string.h"
++class CCreatureActionBase;
++class CThingCreatureBase;
++class CGameCameraManager;
++class CCharString;
++namespace NCreatureAction {
++class CActionEventShot : public CActionEventBase {
++public:
++    virtual void Dispatch(CCreatureActionBase&);                           // slot 1 0x00871430
++    virtual CCharString GetHook() const;                                   // slot 2 0x00692210
++    virtual CActionEventBase* Alloc(long, CThingCreatureBase&, CGameCameraManager&) const; // slot 3 0x00695560
++protected:
++    virtual bool SetDataFromString(CCharString const&);                    // slot 4 0x00870C80
++public:
++#ifdef FABLE_RETAIL_NCREATUREACTION_CACTIONEVENTSHOT_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x006955B0) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CActionEventShot() : CActionEventBase() { }
++#endif
++};
++}
++#endif // FABLE_ENGINE_NCREATUREACTION_CACTIONEVENTSHOT_H

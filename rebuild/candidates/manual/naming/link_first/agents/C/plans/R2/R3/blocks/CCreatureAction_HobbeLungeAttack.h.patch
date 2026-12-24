@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h b/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
+--- a/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
++++ b/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
+@@ -42,6 +42,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_HobbeLungeAttack : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_HOBBELUNGEATTACK_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008C9D20): ??0CCreatureAction_HobbeLungeAttack@@QAE@XZ.
++    CCreatureAction_HobbeLungeAttack();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C9D90 ?Clone@CCreatureAction_HobbeLungeAttack@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008C9980 ?Initialise@CCreatureAction_HobbeLungeAttack@@UAEXXZ
+     virtual bool IsKnockdownStrike() const;                               // slot 19 0x008C9D40 ?IsKnockdownStrike@CCreatureAction_HobbeLungeAttack@@UBE_NXZ

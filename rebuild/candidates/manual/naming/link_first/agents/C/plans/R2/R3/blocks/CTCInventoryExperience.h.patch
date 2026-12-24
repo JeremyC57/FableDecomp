@@ -1,0 +1,25 @@
+diff --git a/rebuild/include/engine/CTCInventoryExperience.h b/rebuild/include/engine/CTCInventoryExperience.h
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -293,7 +293,9 @@
+ #endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
+ public:
+-    void ProcessExperienceAction();
++    void ProcessExperienceAction();                                        // 0x00572636
++    void ProcessExperienceActionAdd();                                     // 0x0057462C (Ego_r.pdb + FableWin.pdb)
++    void ProcessExperienceActionRemove();                                  // 0x0057463B (Ego_r.pdb + FableWin.pdb)
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(183, sizeof(CTCInventoryExperience) == 0x270);
+@@ -437,7 +439,9 @@
+     long          PointsWill;                                // +0x26c
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
+ public:
+-    void ProcessExperienceAction();
++    void ProcessExperienceAction();                                        // 0x00572636
++    void ProcessExperienceActionAdd();                                     // 0x0057462C (Ego_r.pdb + FableWin.pdb)
++    void ProcessExperienceActionRemove();                                  // 0x0057463B (Ego_r.pdb + FableWin.pdb)
+ #endif
+ };
+ #pragma pack(pop)

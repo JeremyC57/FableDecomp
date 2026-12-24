@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+--- a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
++++ b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+@@ -14,9 +14,8 @@
+ // (labelled CBaseIntelligentPointer; the landed relocation name CMember_00c35170 is kept, since a game-side
+ // constructor 0x00A01B10 also emits that name).
+ struct CItem {
+-    virtual void v00();
+     CItem() { }
+-    ~CItem() { }
++    virtual ~CItem() { }
+ };
+ 
+ struct CMember_00c35170 {
+@@ -28,7 +27,6 @@
+ struct CHashedItem : CItem {
+     unsigned long m_hash;                  // +0x4
+     CMember_00c35170 m_member;             // +0x8
+-    virtual void v00();
+     CHashedItem(unsigned long hash);
+ };
+ 

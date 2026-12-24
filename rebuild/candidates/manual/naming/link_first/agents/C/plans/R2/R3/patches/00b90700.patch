@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_DrawDebugVisibilityTestBox_00b90700.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_DrawDebugVisibilityTestBox_00b90700.cpp
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_DrawDebugVisibilityTestBox_00b90700.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_DrawDebugVisibilityTestBox_00b90700.cpp
+@@ -24,13 +24,13 @@
+ 
+ struct COcclusionData {
+     unsigned char _pad[0x94];
+-    void*         m_pTestMesh;                     // +0x94
++    class C3DPrimitive2*         m_pTestMesh;                     // +0x94
+ };
+ 
+ struct CEnginePrimitiveManagerOcclusionBase {
+     unsigned char   _pad[0x14];
+     COcclusionData* m_pOcclusionData;              // +0x14
+-    void RenderUntexturedStaticMeshPrimitive(void* mesh, const CMatrix3x4& box);   // 0x00B903D0
++    private: void RenderUntexturedStaticMeshPrimitive(class C3DPrimitive2* mesh, const CMatrix3x4& box); public:   // 0x00B903D0
+     void DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour);
+ };
+ 

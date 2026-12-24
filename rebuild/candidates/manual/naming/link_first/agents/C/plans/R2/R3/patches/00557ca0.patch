@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp b/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp
+--- a/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp
++++ b/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp
+@@ -11,28 +11,32 @@
+ // input kind. Shape: the outer switch compiles to the `sub ; je ; dec ; je ; sub ; jne` chain, the inner dense
+ // switch to the `dec ; cmp 3 ; ja ; jmp [table]` form.
+ #include "engine/CActionInputControl.h"
+-extern long g_nextSubType38;                       // 0x013B8ACC
+-extern long g_nextSubType37;                       // 0x013B8AD0
++namespace NUISystem {
+ class CKeyRedefiner {
++private:
++    static long ContextButtonCount;                    // 0x013B8ACC
++    static long QuickAccessButtonCount;                // 0x013B8AD0
+ public:
+-    long GetSubTypeForAction(const CActionInputControl& control);
++    enum EGameActionSubType { };
++private:
++    EGameActionSubType GetSubTypeForAction(const CActionInputControl& control) const;
+ };
+-
+-long CKeyRedefiner::GetSubTypeForAction(const CActionInputControl& control)
++}
++NUISystem::CKeyRedefiner::EGameActionSubType NUISystem::CKeyRedefiner::GetSubTypeForAction(const CActionInputControl& control) const
+ {
+     switch (control.GameAction) {
+     case 0x37:
+-        return ++g_nextSubType37;
++        return (EGameActionSubType)++QuickAccessButtonCount;
+     case 0x38:
+-        return ++g_nextSubType38;
++        return (EGameActionSubType)++ContextButtonCount;
+     case 0x3c:
+         switch (control.GetDirection()) {      // CActionInputControl::EActionDirection 1..4 (enumerators not modelled)
+-        case 1: return 10;
+-        case 2: return 11;
+-        case 3: return 12;
+-        case 4: return 13;
++        case 1: return (EGameActionSubType)10;
++        case 2: return (EGameActionSubType)11;
++        case 3: return (EGameActionSubType)12;
++        case 4: return (EGameActionSubType)13;
+         }
+         break;
+     }
+-    return 0;
++    return (EGameActionSubType)0;
+ }
+\ No newline at end of file

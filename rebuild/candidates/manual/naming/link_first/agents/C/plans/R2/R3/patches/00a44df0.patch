@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/a4/C3DSkeletalBoneMorph_C3DSkeletalBoneMorph_00a44df0.cpp b/rebuild/src/compiled/00/a4/C3DSkeletalBoneMorph_C3DSkeletalBoneMorph_00a44df0.cpp
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalBoneMorph_C3DSkeletalBoneMorph_00a44df0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalBoneMorph_C3DSkeletalBoneMorph_00a44df0.cpp
+@@ -10,7 +10,7 @@
+ // Shape: BoneName and Scaling in the initialiser list (C3DVector's memberwise user copy ctor: three dword moves), then
+ //   `BoneNameCRC = boneName.GetCRC();` in the body, over the ARGUMENT string (retail re-reads edi, not this): the inline
+ //   `GetCRC() { return CCRC::Calc(0, c_str(), Length()); }` evaluates its arguments right to left, so the length null test
+-//   (`p == 0 ? 0 : p->Length`) comes before the data one (`p == 0 ? "" : p->Data`), and VC duplicates the call tail per arm.
++//   (`p == 0 ? 0 : p->Length`) comes before the data one (`p == 0 ? &NullChar : p->Data`), and VC duplicates the call tail per arm.
+ class CCRC {
+ public:
+     static unsigned long __fastcall Calc(unsigned long seed, const void* data, unsigned long length);   // 0x004014A0
+@@ -23,9 +23,11 @@
+ 
+ class CCharString {
+ public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* PStringData;                    // +0x00
+     CCharString(const CCharString& other);           // 0x0099EC30
+-    const char* c_str() const { return PStringData == 0 ? "" : PStringData->Data; }
++    const char* c_str() const { return PStringData == 0 ? &NullChar : PStringData->Data; }
+     long Length() const { return PStringData == 0 ? 0 : PStringData->Length; }
+     unsigned long GetCRC() const { return CCRC::Calc(0, c_str(), Length()); }
+ };

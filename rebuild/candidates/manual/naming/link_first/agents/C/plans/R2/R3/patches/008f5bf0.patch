@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp b/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp
+--- a/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp
++++ b/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp
+@@ -17,14 +17,16 @@
+     unsigned char _pad2c[0xc];
+     long          RenownChange;                    // +0x38
+ };
+-struct CKnockedThingUnconscious {
+-    unsigned char           _pad[4];
++namespace NHeroStatModifierEvent {
++class CKnockedThingUnconscious {
++public:
+     SKilledThingDef_008f5bf0*  m_pDef;                // +0x04
+-    void ModifyHeroStats(CTCHeroStats* stats);
++    virtual void ModifyHeroStats(CTCHeroStats&) const;
+ };
++}
+ 
+-void CKnockedThingUnconscious::ModifyHeroStats(CTCHeroStats* stats)
++void NHeroStatModifierEvent::CKnockedThingUnconscious::ModifyHeroStats(CTCHeroStats& stats) const
+ {
+-    stats->SetMorality(stats->Morality + m_pDef->MoralityChange);
+-    stats->AddRenown(m_pDef->RenownChange);
++    stats.SetMorality(stats.Morality + m_pDef->MoralityChange);
++    stats.AddRenown(m_pDef->RenownChange);
+ }
+\ No newline at end of file

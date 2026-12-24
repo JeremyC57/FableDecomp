@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/4e/CTavernDef_Copy_004e0f02.cpp b/rebuild/src/compiled/00/4e/CTavernDef_Copy_004e0f02.cpp
+--- a/rebuild/src/compiled/00/4e/CTavernDef_Copy_004e0f02.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernDef_Copy_004e0f02.cpp
+@@ -1,9 +1,15 @@
++// public: virtual void __thiscall CTavernDef::Copy(class CDefClassBase const *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0F02.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BED_USE_PASS28
++#define FABLE_RETAIL_CTAVERNDEF_ALLOC
++#include "fable_string.h"
+ #include "engine/CTavernDef.h"
+ 
+-class CDefClassBase : CTavernDef { public: CDefClassBase& operator=(const CDefClassBase& other); };
+-
+-void __fastcall CTavernDef_Copy(CTavernDef* self, int /*edx*/, const CDefClassBase* src)
++void CTavernDef::Copy(const CDefClassBase* other)
+ {
+-    ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)(src));
+-    self->BedCost = ((const CTavernDef*)src)->BedCost;
++    CDefClassBase::operator=(*other);
++    BedCost = static_cast<const CTavernDef*>(other)->BedCost;
+ }

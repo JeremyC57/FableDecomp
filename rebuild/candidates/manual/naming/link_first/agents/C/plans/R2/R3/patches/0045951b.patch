@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/45/CThingPhysicalSwitchDef_scalardeletingdestructor_0045951b.cpp b/rebuild/src/compiled/00/45/CThingPhysicalSwitchDef_scalardeletingdestructor_0045951b.cpp
+--- a/rebuild/src/compiled/00/45/CThingPhysicalSwitchDef_scalardeletingdestructor_0045951b.cpp
++++ b/rebuild/src/compiled/00/45/CThingPhysicalSwitchDef_scalardeletingdestructor_0045951b.cpp
+@@ -1,9 +1,12 @@
++// public: virtual void * __thiscall CThingPhysicalSwitchDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0045951B.
+ #pragma optimize("s", on)
+-extern void __fastcall CThingPhysicalSwitchDef_Destruct(void* def);
+-void* __fastcall CThingPhysicalSwitchDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    CThingPhysicalSwitchDef_Destruct(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_PURE_OVERRIDE_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_COPY_DECLS
++#include "rebuild_abi.h"
++#include "engine/CThingPhysicalSwitchDef.h"
++namespace {
++void* MakeOne() { return new CThingPhysicalSwitchDef; }
++}

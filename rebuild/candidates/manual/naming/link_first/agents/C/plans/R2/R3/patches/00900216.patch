@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSitInPub_IsStateGroupStillValid_00900216.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSitInPub_IsStateGroupStillValid_00900216.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSitInPub_IsStateGroupStillValid_00900216.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSitInPub_IsStateGroupStillValid_00900216.cpp
+@@ -1,5 +1,15 @@
++// protected: virtual bool __thiscall CAIStateGroup_SitInPub::IsStateGroupStillValid(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00900216.
+ // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+ // Leaf: _CAIStateGroup_SitInPub_IsStateGroupStillValid
+-extern "C" void ForwardTarget_0094b730();
+-extern "C" void CAIStateGroup_SitInPub_IsStateGroupStillValid() { ForwardTarget_0094b730(); }
+-// Stand-in (owner rule 2026-11-05): CAIStateGroup_SitInPub_IsStateGroupStillValid for CAIStateGroup_SitInPub::IsStateGroupStillValid; RTTI vtable slot ?IsStateGroupStillValid@CAIStateGroup_SitInPub@@MBE_NXZ + PDB name set (egor/fablewin).
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_SITINPUB
++#include "engine/CAIStateGroup_SitInPub.h"
++
++bool CAIStateGroup_SitInPub::IsStateGroupStillValid() const
++{
++    return IsPubTime();
++}

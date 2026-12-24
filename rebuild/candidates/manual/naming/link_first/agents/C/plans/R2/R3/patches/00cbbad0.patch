@@ -1,0 +1,67 @@
+diff --git a/rebuild/src/compiled/00/cb/global_popheap_00cbbad0.cpp b/rebuild/src/compiled/00/cb/global_popheap_00cbbad0.cpp
+--- a/rebuild/src/compiled/00/cb/global_popheap_00cbbad0.cpp
++++ b/rebuild/src/compiled/00/cb/global_popheap_00cbbad0.cpp
+@@ -12,32 +12,38 @@
+ // Shape: the pair's assignment is NOT inlined (one call); its copy constructor is (string out of line, counted pointer inline); the
+ // count is the reciprocal multiply by 0x2AAAAAAB with `sar edx,1` (divide by 12); the by-value `value` is destroyed by this callee
+ // (counted-pointer release with the block re-read, object and block zero stores, then the string).
++void __cdecl operator delete(void* block);                 // 0x00BFE9BC
+ class CCharString {
+ public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
++    void* m_pStringData;
++    CCharString(const CCharString& other);                 // 0x0099EC30
++    ~CCharString();                                        // 0x0099EAE0
++    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530
+ };
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++namespace std {
++template <class _T1, class _T2> struct pair {
++    _T1 first;
++    _T2 second;
++};
++}
++template <class V> class CCompareString {                  // empty, passed by value (4-byte slot)
++public:
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
++};
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CBindingPair;   // 12 bytes
++typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CBindingLess;
++namespace std {
++template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
++void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val, _Compare __comp);   // 0x00CBB4D0
+ 
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CEntityScriptBindingBase;
+-
+-struct SBindingPair {                                   // std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >, 12 bytes
+-    CCharString                               first;    // +0x00
+-    CCountedPointer<CEntityScriptBindingBase> second;   // +0x04
+-    SBindingPair& operator=(const SBindingPair& other);   // 0x00CBA700 (out of line)
+-};
+-
+-struct CCompareString { };                              // CCompareString<CCountedPointer<CEntityScriptBindingBase> >, empty, by value
+-
+-void __fastcall __adjust_heap(SBindingPair* first, long holeIndex, long len, SBindingPair value,
+-                              CCompareString comp);     // 0x00CBB4D0
+-
+-void __fastcall __pop_heap(SBindingPair* first, SBindingPair* last, SBindingPair* result, SBindingPair value,
+-                           CCompareString comp, long*)
++template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
++void __fastcall __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result, _Tp __val, _Compare __comp, _Distance*)
+ {
+-    *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
+-}
+\ No newline at end of file
++    *__result = *__first;
++    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
++}
++template void __fastcall __pop_heap(CBindingPair*, CBindingPair*, CBindingPair*, CBindingPair, CBindingLess, int*);
++}

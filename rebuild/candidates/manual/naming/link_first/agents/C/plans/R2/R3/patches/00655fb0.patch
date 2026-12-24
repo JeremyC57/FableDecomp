@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore00655fb0_00655fb0.cpp b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore00655fb0_00655fb0.cpp
+--- a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore00655fb0_00655fb0.cpp
++++ b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore00655fb0_00655fb0.cpp
+@@ -1,5 +1,9 @@
++// public: struct std::_List_iterator<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, struct std::_Nonconst_traits<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>> __thiscall std::list<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, class std::allocator<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>>::insert(struct std::_List_iterator<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, struct std::_Nonconst_traits<class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>>, class CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElement> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00655FB0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
+ #pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_00655fb0@@YGPAPAUInsertNode_00655fb0@@PAPAU1@PAU1@K@Z
+-struct InsertNode_00655fb0{InsertNode_00655fb0* next;InsertNode_00655fb0* prev;unsigned long value;};
+-InsertNode_00655fb0* __stdcall AllocateInsertNode_00655fb0(unsigned long value);
+-InsertNode_00655fb0** __stdcall ListNode_InsertBefore_00655fb0(InsertNode_00655fb0** output,InsertNode_00655fb0* before,unsigned long value){InsertNode_00655fb0* inserted=AllocateInsertNode_00655fb0(value);InsertNode_00655fb0* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++template std::_List_iterator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::_Nonconst_traits<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > > std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > >::insert(std::_List_iterator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::_Nonconst_traits<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > >, CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> const &);

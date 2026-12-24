@@ -1,0 +1,33 @@
+diff --git a/rebuild/include/engine/NTCScriptedControl_CScriptConversation.h b/rebuild/include/engine/NTCScriptedControl_CScriptConversation.h
+--- a/rebuild/include/engine/NTCScriptedControl_CScriptConversation.h
++++ b/rebuild/include/engine/NTCScriptedControl_CScriptConversation.h
+@@ -6,10 +6,28 @@
+ // ??1CScriptConversation@NTCScriptedControl@@UAE@XZ (virtual) and ??_E... (vector deleting destructor), and
+ // CActionTalkBase::Conversation (Ego_r) is CCountedPointer<NTCScriptedControl::CScriptConversation>.
+ // Only the destructor is declared; the members are not modelled (no layout).
++#ifdef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CSCRIPTCONVERSATION_DRIVER_CTOR
++#ifndef FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_BASE_OBJECT
++#endif
++#include "engine/CBaseObject.h"
++#endif
+ namespace NTCScriptedControl {
+-class CScriptConversation {
++class CScriptConversation
++#ifdef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CSCRIPTCONVERSATION_DRIVER_CTOR   // the base of the class table 0x01265520 (Fable.exe RTTI)
++    : public CBaseObject
++#endif
++{
+ public:
++#ifndef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CSCRIPTCONVERSATION_IMPLICIT_DTOR   // opt-out: the destructor is the implicit one, inline in retail
+     virtual ~CScriptConversation();
++#endif
++#ifdef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CSCRIPTCONVERSATION_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x00718840) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CScriptConversation() : CBaseObject() { }
++#endif
+ };
+ }
+ #endif

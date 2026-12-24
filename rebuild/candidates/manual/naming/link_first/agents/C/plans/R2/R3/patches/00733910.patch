@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/73/CTCCombat_GetComboMaxStage_00733910.cpp b/rebuild/src/compiled/00/73/CTCCombat_GetComboMaxStage_00733910.cpp
+--- a/rebuild/src/compiled/00/73/CTCCombat_GetComboMaxStage_00733910.cpp
++++ b/rebuild/src/compiled/00/73/CTCCombat_GetComboMaxStage_00733910.cpp
+@@ -11,10 +11,18 @@
+ // two pushed dwords; the no-chain test and the sentinel result share the `xor eax,eax` exit.
+ #include "engine/CTCCombat.h"
+ 
+-struct CAnimationEntryPair {                                // pair<unsigned long, CAnimationEntry>: 20 bytes
+-    unsigned long Key;
+-    unsigned char Entry[0x10];
++class CAnimationEntry {
++public:
++    unsigned char _body[0x10];
+ };
++namespace std {
++template <class A, class B> struct pair {
++    A first;
++    B second;
++};
++template <class I, class F> F __fastcall for_each(I first, I last, F f);
++}
++typedef std::pair<unsigned long, CAnimationEntry> CAnimationEntryPair;
+ 
+ class CAnimationSet { public:
+     const CAnimationEntryPair* First;                       // +0x00 Anims (CVectorMap)
+@@ -27,8 +35,6 @@
+     CGetMaxComboStage(long chainID) : MaxStage(-777), ChainID(chainID) { }
+ };
+ 
+-CGetMaxComboStage __fastcall ForEachAnimation(const CAnimationEntryPair* first, const CAnimationEntryPair* last,
+-                                              CGetMaxComboStage f);   // 0x00738F30
+ 
+ class CThingCreatureBase { public:
+     const CAnimationSet& GetCombatAnimationSet() const;     // 0x00663260 (NF374: Ego_r + FableWin ?GetCombatAnimationSet@CThingCreatureBase@@QBEABVCAnimationSet@@XZ)
+@@ -42,7 +48,7 @@
+ {
+     if (ComboChainID != -999) {
+         const CAnimationSet* set = &ParentCreature->GetCombatAnimationSet();
+-        long stage = ForEachAnimation(set->First, set->Last, CGetMaxComboStage(ComboChainID)).MaxStage;
++        long stage = std::for_each(set->First, set->Last, CGetMaxComboStage(ComboChainID)).MaxStage;
+         if (stage != -777)
+             return stage;
+     }

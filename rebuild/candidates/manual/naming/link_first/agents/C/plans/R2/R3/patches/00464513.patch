@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/46/CThingVillageDef_Copy_00464513.cpp b/rebuild/src/compiled/00/46/CThingVillageDef_Copy_00464513.cpp
+--- a/rebuild/src/compiled/00/46/CThingVillageDef_Copy_00464513.cpp
++++ b/rebuild/src/compiled/00/46/CThingVillageDef_Copy_00464513.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CThingVillageDef::Copy(class CDefClassBase const *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00464513.
+ #pragma optimize("s",on)
+ // CThingVillageDef::Copy  @ 0x00464513
+ // Base has a non-virtual Copy(const CDefClassBase*) at 0x463950 (CThingBaseDef::CopyBase);
+@@ -10,7 +12,7 @@
+ 
+ class CThingBaseDef : public CDefClassBase {
+ public:
+-    void CopyBase(const CDefClassBase* src);   // non-virtual base copy @ 0x463950
++    CThingBaseDef& operator=(const CThingBaseDef& other);   // non-virtual base copy @ 0x463950
+     // vptr(4) + this pad brings total base size to 0x70
+     char pad[0x70 - 4];
+ };
+@@ -28,6 +30,6 @@
+ void CThingVillageDef::Copy(const CDefClassBase* src)
+ {
+     const CThingVillageDef* s = static_cast<const CThingVillageDef*>(src);
+-    CThingBaseDef::CopyBase(src);
++    CThingBaseDef::operator=(*s);
+     m_data = s->m_data;
+ }
+\ No newline at end of file

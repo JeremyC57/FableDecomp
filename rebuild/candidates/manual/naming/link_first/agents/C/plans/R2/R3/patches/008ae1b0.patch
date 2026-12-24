@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp
+--- a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp
++++ b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp
+@@ -19,12 +19,10 @@
+ class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase {   // partial view (retail CanBeHit +0x114, Flip +0x115)
+ public:
+     CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& creature, bool flip);   // 0x00867AF0
+-    virtual ~CCombatAction_GenericStrikeResponseKnockdownRecoverBase();
+ };
+ class CCombatAction_RecoverFromStunned : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
+ public:
+     CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip);
+-    virtual ~CCombatAction_RecoverFromStunned();
+ };
+ 
+ CCombatAction_RecoverFromStunned::CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip)

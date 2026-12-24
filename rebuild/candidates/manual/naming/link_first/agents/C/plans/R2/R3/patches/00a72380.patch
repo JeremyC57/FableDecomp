@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp b/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
+--- a/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
++++ b/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
+@@ -12,6 +12,7 @@
+ //   __pop_heap(first, middle, i, _Tp(*i), comp, __DISTANCE_TYPE(first)); sort_heap(first, middle, comp);` -- the
+ //   inline make_heap reaches __make_heap with the two null tag pointers; the by-value element is copied into
+ //   __pop_heap's argument area (string copy call, then C3DDummyObject's implicit 13-dword `rep movsd`).
++namespace std { template <class A, class B> struct pair; }
+ class CCharString {
+ public:
+     void* PStringData;

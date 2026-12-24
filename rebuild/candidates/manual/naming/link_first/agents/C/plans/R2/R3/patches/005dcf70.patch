@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp b/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
+--- a/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
++++ b/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
+@@ -1,12 +1,13 @@
+-// 005dcf70 NErase005dcf70::Manager::RemoveMatching (catalog CParticleMorphs_FindAndSortByName does not fit: body erases CRC+CDefString-matching entries)
++// public: void __thiscall Manager::RemoveMatching(struct CCharString const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DCF70.
++// 005dcf70 Manager::RemoveMatching (catalog CParticleMorphs_FindAndSortByName does not fit: body erases CRC+CDefString-matching entries)
+ // Flags: /O2 /Oy /W3
+ // Leaf: ?RemoveMatching@Manager@NErase005dcf70@@QAEXABUCCharString@2@@Z
+ #include "fable_compiler.h"
+ #include <string.h>
+ void* __cdecl operator new[](unsigned int);
+ void __cdecl operator delete[](void*);
+-#include "engine/CCRC.h"   // NF93 (q11327): CCRC::Calc 0x004014A0 (Ego_r.pdb / FableWin.pdb ?Calc@CCRC@@SIKKPBXK@Z), was the local NErase005dcf70::Hash
+-namespace NErase005dcf70 {
++#include "engine/CCRC.h"   // NF93 (q11327): CCRC::Calc 0x004014A0 (Ego_r.pdb / FableWin.pdb ?Calc@CCRC@@SIKKPBXK@Z), was the local Hash
+ #pragma pack(push,1)
+ struct CCharStringData {char* text;int size;unsigned capacity;unsigned char flags;int refs;};
+ #pragma pack(pop)
+@@ -17,8 +18,8 @@
+  __declspec(noinline) CCharString(const char* text,int length=-1):data(0){++StringCount;if(text&&*text)data=Allocate(text,length);}
+  __declspec(noinline) CCharString(const CCharString& x):data(0){++StringCount;if(this!=&x&&x.data){data=x.data;++data->refs;}}
+  CCharStringData* Allocate(const char*,int);
+- __declspec(noinline) void Clear(){if(data){if(--data->refs<=0){CCharStringData* p=data;if(p->text){operator delete[](p->text);p->text=0;}p->size=0;p->capacity&=0x80000000;delete p;}data=0;}}
+- __declspec(noinline) ~CCharString(){Clear();--StringCount;}
++ __declspec(noinline) void UnassignString(){if(data){if(--data->refs<=0){CCharStringData* p=data;if(p->text){operator delete[](p->text);p->text=0;}p->size=0;p->capacity&=0x80000000;delete p;}data=0;}}
++ __declspec(noinline) ~CCharString(){UnassignString();--StringCount;}
+  const char* Text()const{return !data?Empty:data->text;}
+  int Size()const{return !data?0:data->size;}
+ };
+@@ -45,4 +46,3 @@
+ // 4b7993 passes index to9d49f0;5e18f1 copies it raw. CCharString CCharStringData refs+13 is packed17.
+ struct Manager {Entry *first,*last,*end;char gap[16];CDefString key;FABLE_FORCEINLINE Entry* Begin()const{return first;}void RemoveMatching(const CCharString&);};
+ void Manager::RemoveMatching(const CCharString& name){unsigned crc=CCRC::Calc(0,name.Text(),name.Size());for(Entry* p=Begin();p!=last;){bool found=p->crc==crc&&p->name==key.GetString();if(found){Entry* next=p+1;Entry* dest=p;p=next;if(next!=last)__copy(next,last,dest,random_access_iterator_tag(),0);Entry* tail=--last;tail->Destroy();}else ++p;}}
+-}
+\ No newline at end of file

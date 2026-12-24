@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/9e/stdvector_Mrangeinsert_009e73f0.cpp b/rebuild/src/compiled/00/9e/stdvector_Mrangeinsert_009e73f0.cpp
+--- a/rebuild/src/compiled/00/9e/stdvector_Mrangeinsert_009e73f0.cpp
++++ b/rebuild/src/compiled/00/9e/stdvector_Mrangeinsert_009e73f0.cpp
+@@ -13,6 +13,8 @@
+ // Shape: STLport 4.6 member-template `_M_range_insert(pos, first, last, const forward_iterator_tag&)` verbatim, the
+ //   landed CMapInfo instantiation 0x00519CD0's model: every helper retail calls is a same-TU noinline body under
+ //   `auto_inline(off)` that never touches its tag, so VC7.1 homes every tag temporary on the live `first` argument slot.
++namespace std { template <class A, class B> struct pair; }
++namespace std { struct __false_type; }
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);            // 0x00BFEA14
+ 

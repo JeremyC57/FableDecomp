@@ -1,0 +1,44 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BlockRespond.h b/rebuild/include/engine/CCreatureAction_BlockRespond.h
+--- a/rebuild/include/engine/CCreatureAction_BlockRespond.h
++++ b/rebuild/include/engine/CCreatureAction_BlockRespond.h
+@@ -24,6 +24,11 @@
+ #ifdef FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
+     CCreatureAction_BlockRespond(CThingCreatureBase&,CThingCreatureBase&,long);
+ #endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_CTORS
++    // Opt-in, declarations only: Ego_r.pdb 0x008524C0 / 0x00852530, retail 0x00855B50 / 0x00855B90; HitPos is then the PDB's C3DVector, same offset.
++    CCreatureAction_BlockRespond(CThingCreatureBase& creature, CThingCreatureBase& target, long blow_strength);
++    CCreatureAction_BlockRespond(CThingCreatureBase& creature, const C3DVector& hit_pos, long blow_strength);
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00855E50 ?Clone@CCreatureAction_BlockRespond@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x00855500 ?Initialise@CCreatureAction_BlockRespond@@UAEXXZ
+     virtual bool IsOverrideableByActionOfSamePriority() const;            // slot 24 0x00855D40 ?IsOverrideableByActionOfSamePriority@CCreatureAction_BlockRespond@@UBE_NXZ
+@@ -31,18 +36,28 @@
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x00855D50 ?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ
+ public:
+     bool          UseHitPos;                                 // +0x124
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_CTORS
++    C3DVector     HitPos;                                    // +0x125
++#else
+     float         HitPos_X;                                  // +0x125 C3DVector::X
+     float         HitPos_Y;                                  // +0x129 C3DVector::Y
+     float         HitPos_Z;                                  // +0x12d C3DVector::Z
++#endif
+     bool          FaceTargetAtStart;                         // +0x131
+     unsigned char _pad_0x132[0x2];                           // +0x132
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(38, sizeof(CCreatureAction_BlockRespond) == 0x134);
+ FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_BlockRespond, UseHitPos) == 0x124);
++#ifndef FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_CTORS
+ FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_BlockRespond, HitPos_X) == 0x125);
++#endif
++#ifndef FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_CTORS
+ FABLE_STATIC_ASSERT_AT(41, offsetof(CCreatureAction_BlockRespond, HitPos_Y) == 0x129);
++#endif
++#ifndef FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_CTORS
+ FABLE_STATIC_ASSERT_AT(42, offsetof(CCreatureAction_BlockRespond, HitPos_Z) == 0x12d);
++#endif
+ FABLE_STATIC_ASSERT_AT(43, offsetof(CCreatureAction_BlockRespond, FaceTargetAtStart) == 0x131);
+ FABLE_STATIC_ASSERT_AT(44, offsetof(CCreatureAction_BlockRespond, _pad_0x132) == 0x132);
+ #else

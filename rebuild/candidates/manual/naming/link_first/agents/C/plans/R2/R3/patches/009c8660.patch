@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp b/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp
+--- a/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp
+@@ -26,10 +26,12 @@
+ class CDataBankGroupEntry { public: unsigned char m_body[8]; };
+ }
+ 
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ struct _Allocator_tag { _Allocator_tag() { } };
+ namespace std {
+ struct __false_type { __false_type() { } };
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class _RandomIter, class _OutIter, class _Distance>
++_OutIter __fastcall __copy(_RandomIter __first, _RandomIter __last, _OutIter __result, const random_access_iterator_tag&, _Distance*);
+ template <class _ForwardIterator>
+ void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009CAC00 for CDataBankGroupEntry*
+ }
+@@ -43,10 +45,6 @@
+     return dest;
+ }
+ 
+-NGameText::CDataBankTextEntry* __fastcall __copy(const NGameText::CDataBankTextEntry* first, const NGameText::CDataBankTextEntry* last,
+-    NGameText::CDataBankTextEntry* result, const random_access_iterator_tag&, int*);                                  // 0x009CA660
+-NGameText::CDataBankGroupEntry* __fastcall __copy(const NGameText::CDataBankGroupEntry* first, const NGameText::CDataBankGroupEntry* last,
+-    NGameText::CDataBankGroupEntry* result, const random_access_iterator_tag&, int*);                                 // 0x009CA6C0
+ void __fastcall _Destroy(NGameText::CDataBankTextEntry* first, NGameText::CDataBankTextEntry* last, const _Allocator_tag& allocator);   // 0x009CABC0
+ inline void _Destroy_range(NGameText::CDataBankTextEntry* first, NGameText::CDataBankTextEntry* last) { _Destroy(first, last, _Allocator_tag()); }
+ inline void _Destroy_range(NGameText::CDataBankGroupEntry* first, NGameText::CDataBankGroupEntry* last) { std::__destroy_aux(first, last, std::__false_type()); }
+@@ -57,7 +55,7 @@
+     T* End;
+     T* erase(T* first, T* last)
+     {
+-        T* kept = __copy(last, Last, first, random_access_iterator_tag(), (int*)0);
++        T* kept = std::__copy(last, Last, first, std::random_access_iterator_tag(), (int*)0);
+         _Destroy_range(kept, Last);
+         Last = kept;
+         return first;

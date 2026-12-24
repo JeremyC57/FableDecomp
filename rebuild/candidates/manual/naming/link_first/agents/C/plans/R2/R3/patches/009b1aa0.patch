@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/9b/std_unguardedlinearinsert_009b1aa0.cpp b/rebuild/src/compiled/00/9b/std_unguardedlinearinsert_009b1aa0.cpp
+--- a/rebuild/src/compiled/00/9b/std_unguardedlinearinsert_009b1aa0.cpp
++++ b/rebuild/src/compiled/00/9b/std_unguardedlinearinsert_009b1aa0.cpp
+@@ -1,27 +1,33 @@
++// void __fastcall std::__unguarded_linear_insert<struct std::pair<unsigned long, long> *, struct std::pair<unsigned long, long>, class CKeyPairCompareLess<unsigned long, long>>(struct std::pair<unsigned long, long> *, struct std::pair<unsigned long, long>, class CKeyPairCompareLess<unsigned long, long>)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B1AA0.
+ // std::__unguarded_linear_insert(Iter last, T value, Compare comp) -- Insert into a sorted run whose minimum is a sentinel.
+ // Leaf: ??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@U10@V?$CKeyPairCompareLess@KK@@@Z
+ // Identity: own linear-insert caller009b5920 and its sorting chain establish the element and comparator.
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include <new>
++#include "stlport/fable_containers.h"
+ #ifndef _MSC_VER
+-#define __fastcall
+-#define __cdecl
+ #endif
+-namespace std {
+-template<class A,class B> struct pair {
+-    A first;B second;
+-    pair() {}
+-    pair(const pair& other):first(other.first),second(other.second){}
+-};
+-template<class T> struct less {bool operator()(const T& a,const T& b)const{return a<b;}};
+-template<class Iter,class T,class Compare>
+-void __fastcall __unguarded_linear_insert(Iter last,T value,Compare comp) {
+-    Iter next=last;--next;
+-    while(comp(value,*next)) {*last=*next;last=next;--next;}
+-    *last=value;
+-}
+-}
+ template<class K,class V> class CKeyPairCompareLess {
+ public:bool operator()(const std::pair<K,V>& a,const std::pair<K,V>& b)const{return a.first<b.first;}
+ };
+ typedef std::pair<unsigned long,unsigned long> Element;
+ typedef CKeyPairCompareLess<unsigned long,unsigned long> Compare;
+-template void __fastcall std::__unguarded_linear_insert<Element*,Element,Compare>(Element*,Element,Compare);
+\ No newline at end of file
++template void __fastcall std::__unguarded_linear_insert<std::pair<unsigned long, long>*, std::pair<unsigned long, long>, CKeyPairCompareLess<unsigned long, long> >(std::pair<unsigned long, long>*, std::pair<unsigned long, long>, CKeyPairCompareLess<unsigned long, long>);

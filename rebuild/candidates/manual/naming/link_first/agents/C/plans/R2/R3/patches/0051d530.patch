@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/51/CVectorQuad0051d530_CVectorQuad0051d530_0051d530.cpp b/rebuild/src/compiled/00/51/CVectorQuad0051d530_CVectorQuad0051d530_0051d530.cpp
+--- a/rebuild/src/compiled/00/51/CVectorQuad0051d530_CVectorQuad0051d530_0051d530.cpp
++++ b/rebuild/src/compiled/00/51/CVectorQuad0051d530_CVectorQuad0051d530_0051d530.cpp
+@@ -25,14 +25,15 @@
+ 
+ struct CRetailVector_pod { void* m_pFirst; void* m_pLast; void* m_pEnd; ~CRetailVector_pod() { if (m_pFirst) free(m_pFirst); } };
+ 
+-struct CVectorQuad_0051d530 {
++class CNavigationAreaUpdate {
++public:
+     CRetailVector_0051d530 m_objects;              // +0x00
+     CRetailVector_pod      m_a;                    // +0x0c
+     CRetailVector_pod      m_b;                    // +0x18
+     CRetailVector_pod      m_c;                    // +0x24
+-    ~CVectorQuad_0051d530();
++    ~CNavigationAreaUpdate();
+ };
+ 
+-CVectorQuad_0051d530::~CVectorQuad_0051d530()
++CNavigationAreaUpdate::~CNavigationAreaUpdate()
+ {
+ }
+\ No newline at end of file

@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp b/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp
+--- a/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp
++++ b/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp
+@@ -36,8 +36,9 @@
+     virtual ~CComponentRoot();
+ };
+ 
++enum EEvent { };
+ struct CComponentObserver {                              // +0x04 (0x14 bytes)
+-    virtual void o000(); virtual void o001(); virtual void o002(); virtual void o003(); virtual void o004();
++    virtual void o000(); virtual void ProcessEvent(EEvent event); virtual void o002(); virtual void o003(); virtual void o004();
+     virtual void o005(); virtual void o006(); virtual void o007(); virtual void o008();
+     unsigned char _data[0x10];
+ };
+@@ -49,6 +50,7 @@
+ class CComponent : public CComponentRoot, public CComponentObserver, public CComponentListener { public:
+     unsigned char _body[0x134 - 0x1c];
+     CComponent();
++    virtual void ProcessEvent(EEvent event);     // 0x0052E830, the observer table's slot 1
+     virtual ~CComponent();                               // 0x00532D90
+ };
+ 

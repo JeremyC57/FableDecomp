@@ -1,0 +1,107 @@
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_UninitializeNightSection_004b35e0.cpp b/rebuild/src/compiled/00/4b/CQuestManager_UninitializeNightSection_004b35e0.cpp
+--- a/rebuild/src/compiled/00/4b/CQuestManager_UninitializeNightSection_004b35e0.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_UninitializeNightSection_004b35e0.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall CQuestManager::DeactivateNightQuest(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B35E0.
+ // CQuestManager::DeactivateNightQuest() -- leaving the night: delete every thing placed by a "NightOnly" section of the current load-section set, then mark the night inactive
+ // Leaf: ?DeactivateNightQuest@CQuestManager@@QAEXXZ
+ // NF539 (2026-11-30; item 5, NF538 REGISTERED_OVER_PDB lead): the registered descriptive self ?UninitializeNightSection@CQuestManager@@QAEXXZ
+@@ -32,29 +34,42 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+ #include "fable_string.h"
++class CCharString;
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T> struct _Rb_tree_node; }
++namespace std { template <class K, class V, class S, class C = less<K>, class A = allocator<V> > class _Rb_tree; }
++namespace std { template <class T> struct _Identity; }
+ class CTCDayOrNightOnlySupport { public:                   // the day/night-only suffix statics (class key V, both PDBs)
+     static const CCharString NIGHT_ONLY_SUFFIX;   // 0x013BAC1C ?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B "NightOnly"
+ };
+-struct CSectionNode { unsigned char Color; CSectionNode* Parent; CSectionNode* Left; CSectionNode* Right; CCharString Value; };
+-struct CSectionSet {                                 // STLport set<CCharString> (12 bytes)
+-    CSectionNode* Head;
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct _Rb_tree_node<CCharString> { unsigned char Color; _Rb_tree_node* Parent; _Rb_tree_node* Left; _Rb_tree_node* Right; CCharString Value; };
++}
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class _Rb_tree<CCharString, CCharString, std::_Identity<CCharString> > {
++public:                                 // STLport set<CCharString> (12 bytes)
++    std::_Rb_tree_node<CCharString>* Head;
+     unsigned long Count;
+     unsigned long Compare;
+-    CSectionSet()
++    _Rb_tree()
+     {
+         Head = 0;
+-        Head = (CSectionNode*)malloc(20);
++        Head = (std::_Rb_tree_node<CCharString>*)malloc(20);
+         Count = 0;
+         Head->Color = 0;
+         Head->Parent = 0;
+         Head->Left = Head;
+         Head->Right = Head;
+-    }
+-    void Erase(CSectionNode* node);                  // 0x004ABA70
+-    ~CSectionSet()
++    }private: void _M_erase(std::_Rb_tree_node<CCharString>*); public:                  // 0x004ABA70
++    ~_Rb_tree()
+     {
+         if (Count) {
+-            Erase(Head->Parent);
++            _M_erase(Head->Parent);
+             Head->Left = Head;
+             Head->Parent = 0;
+             Head->Right = Head;
+@@ -63,14 +78,14 @@
+         if (Head)
+             free(Head);
+     }
+-    static CSectionNode* Increment(CSectionNode* node)
++    static std::_Rb_tree_node<CCharString>* Increment(std::_Rb_tree_node<CCharString>* node)
+     {
+         if (node->Right != 0) {
+             node = node->Right;
+             while (node->Left != 0)
+                 node = node->Left;
+         } else {
+-            CSectionNode* y = node->Parent;
++            std::_Rb_tree_node<CCharString>* y = node->Parent;
+             while (node == y->Right) {
+                 node = y;
+                 y = y->Parent;
+@@ -81,6 +96,7 @@
+         return node;
+     }
+ };
++}
+ class CThingManager { public:
+     void DeleteThingsWithSectionName(const CCharString& section);   // 0x0051FC20
+ };
+@@ -90,7 +106,7 @@
+ };
+ class CQuestManager : public CQuestManagerDonor {
+  public:
+-    void BuildLoadSections(CSectionSet* sections);   // 0x004B2CA0
++    void BuildLoadSections(std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString> >* sections);   // 0x004B2CA0
+     CCharString GetDayOrNightOnlyStringFromFullSectionName(const CCharString& section) const;   // 0x004AF350
+     void DeactivateNightQuest();
+ };
+@@ -99,9 +115,9 @@
+ {
+     if (!NightActive)
+         return;
+-    CSectionSet sections;
++    std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString> > sections;
+     BuildLoadSections(&sections);
+-    for (CSectionNode* node = sections.Head->Left; node != sections.Head; node = CSectionSet::Increment(node)) {
++    for (std::_Rb_tree_node<CCharString>* node = sections.Head->Left; node != sections.Head; node = std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString> >::Increment(node)) {
+         CCharString section(node->Value);
+         bool nightOnly = GetDayOrNightOnlyStringFromFullSectionName(section) == CTCDayOrNightOnlySupport::NIGHT_ONLY_SUFFIX;
+         if (nightOnly)

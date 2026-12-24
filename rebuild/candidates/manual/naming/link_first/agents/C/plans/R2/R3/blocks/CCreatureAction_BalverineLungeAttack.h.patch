@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h b/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h
+--- a/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h
++++ b/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h
+@@ -40,6 +40,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_BalverineLungeAttack : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINELUNGEATTACK_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008CCC50): ??0CCreatureAction_BalverineLungeAttack@@QAE@XZ.
++    CCreatureAction_BalverineLungeAttack();
++#endif
+     virtual void FinishAction();                                          // slot 4 0x008CC8A0 ?FinishAction@CCreatureAction_BalverineLungeAttack@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD370 ?Clone@CCreatureAction_BalverineLungeAttack@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008CC8E0 ?Initialise@CCreatureAction_BalverineLungeAttack@@UAEXXZ

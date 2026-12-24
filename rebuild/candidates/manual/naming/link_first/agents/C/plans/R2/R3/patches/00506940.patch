@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_CWorldMap_00506940.cpp b/rebuild/src/compiled/00/50/CWorldMap_CWorldMap_00506940.cpp
+--- a/rebuild/src/compiled/00/50/CWorldMap_CWorldMap_00506940.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_CWorldMap_00506940.cpp
+@@ -69,6 +69,13 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CCharString;
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T> struct _Rb_tree_node; }
++namespace std { template <class K, class V, class S, class C = less<K>, class A = allocator<V> > class _Rb_tree; }
++namespace std { template <class T> struct _Select1st; }
+ class CRegion { public:
+     unsigned char _body[0x58];
+     ~CRegion();                                        // 0x0051A110
+@@ -102,13 +109,20 @@
+         if (_M_start) free(_M_start);
+     }
+ };
+-struct SRbNode { char _M_color; SRbNode* _M_parent; SRbNode* _M_left; SRbNode* _M_right; long key; long value; };
+-struct CScriptedBrushMap {
+-    SRbNode* _M_header;
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct _Rb_tree_node<std::pair<CCharString const, long> > { char _M_color; _Rb_tree_node* _M_parent; _Rb_tree_node* _M_left; _Rb_tree_node* _M_right; long key; long value; };
++}
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class _Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > > {
++public:
++    std::_Rb_tree_node<std::pair<CCharString const, long> >* _M_header;
+     long     _M_node_count;
+-    long     _M_compare;
+-    void _M_erase(SRbNode* node);                      // 0x0043020A
+-    ~CScriptedBrushMap()
++    long     _M_compare;private: void _M_erase(std::_Rb_tree_node<std::pair<CCharString const, long> >*); public:                      // 0x0043020A
++    ~_Rb_tree()
+     {
+         if (_M_node_count != 0) {
+             _M_erase(_M_header->_M_parent);
+@@ -120,6 +134,7 @@
+         if (_M_header) free(_M_header);
+     }
+ };
++}
+ struct CThingMapManager { virtual ~CThingMapManager(); };
+ template <class T> struct CAutoPtr {
+     T* P;
+@@ -142,7 +157,7 @@
+     void*                          World;              // +0x08
+     void*                          Component;          // +0x0C
+     CAutoPtr<CThingMapManager>     PThingMapManager;   // +0x10
+-    CScriptedBrushMap              LoadedScriptedMapBrushes; // +0x14
++    std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> > >              LoadedScriptedMapBrushes; // +0x14
+     CMapInfoArray                  Maps;               // +0x20
+     CRegionVector                  Regions;            // +0x2C
+     CRetailVector<long>            RegionTime;         // +0x38

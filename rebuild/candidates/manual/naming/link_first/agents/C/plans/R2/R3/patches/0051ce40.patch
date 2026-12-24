@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/51/CWorldMap_PeekMap_0051ce40.cpp b/rebuild/src/compiled/00/51/CWorldMap_PeekMap_0051ce40.cpp
+--- a/rebuild/src/compiled/00/51/CWorldMap_PeekMap_0051ce40.cpp
++++ b/rebuild/src/compiled/00/51/CWorldMap_PeekMap_0051ce40.cpp
+@@ -1,15 +1,11 @@
++// public: virtual class CMap const & __thiscall CWorldMap::PeekMap(long) const
+ // Leaf: ?CWorldMap_PeekMap@@YIPAXPAVCWorldMap@@PAXH@Z
+-struct MapEntry {
+-    char pad[0x10];
+-    void* ptr;      // +0x10
+-    char pad2[0x48 - 0x10 - 4];
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0051CE40.
++#define FABLE_RETAIL_CWORLDMAP
++#include "engine/CWorldMap.h"
++#include "engine/CMapInfo.h"
+ 
+-class CWorldMap { public:
+-    char pad[0x20];
+-    MapEntry* entries;  // +0x20
+-};
+-
+-void* __fastcall CWorldMap_PeekMap(CWorldMap* self, void* /*edx*/, int n) {
+-    return self->entries[n].ptr;
+-}
+\ No newline at end of file
++const CMap& CWorldMap::PeekMap(long index) const
++{
++    return *Maps[index].PMap;
++}

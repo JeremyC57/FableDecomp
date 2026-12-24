@@ -1,0 +1,73 @@
+diff --git a/rebuild/src/compiled/00/75/CWoundMorphs_TransferBinaryIn_00757990.cpp b/rebuild/src/compiled/00/75/CWoundMorphs_TransferBinaryIn_00757990.cpp
+--- a/rebuild/src/compiled/00/75/CWoundMorphs_TransferBinaryIn_00757990.cpp
++++ b/rebuild/src/compiled/00/75/CWoundMorphs_TransferBinaryIn_00757990.cpp
+@@ -46,6 +46,24 @@
+ 
+ enum EBodyLocation { BODY_LOCATION_NONE };
+ 
++namespace std {
++template <class T1, class T2> struct pair {
++    T1 first;
++    T2 second;
++    pair() : first(T1()), second(T2()) { }
++};
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    unsigned int size() const { return _M_finish - _M_start; }
++    T* GetData() { return size() != 0 ? _M_start : (T*)this; }
++    void resize(unsigned int count, const T& value);
++};
++template <class RandomIter, class Compare> void __fastcall sort(RandomIter first, RandomIter last, Compare comp);
++}
++template <class K, class V> class CKeyPairCompareLess { };
+ class CWoundMorphs { public:
+     class CEntry { public:
+         EBodyLocation Location;
+@@ -62,38 +80,24 @@
+             WoundBumpMapIndex(0), ScarTextureIndex(0), ScarBumpMapIndex(0), FadeToScarDuration(0), TotalDuration(0),
+             PermanentScarStrength(0.0f) { }
+     };
+-    struct CEntryPair {                                   // pair<EBodyLocation, CEntry>, 0x2C bytes
+-        EBodyLocation first;
+-        CEntry        second;
+-        CEntryPair() : first(EBodyLocation()), second(CEntry()) { }
+-    };
+     struct CCompare { };                                  // CKeyPairCompareLess<EBodyLocation, CEntry>
+-    struct CEntryVector {
+-        CEntryPair* _M_start;
+-        CEntryPair* _M_finish;
+-        CEntryPair* _M_end_of_storage;
+-        unsigned long size() const { return _M_finish - _M_start; }
+-        CEntryPair* GetData() { return size() != 0 ? _M_start : (CEntryPair*)this; }
+-        void resize(unsigned long count, const CEntryPair& value);   // 0x007595F0
+-    };
+-    CEntryVector Morphs;                                  // +0x00
+-    CCompare     Compare;                                 // +0x0C
++    std::vector<std::pair<EBodyLocation, CEntry> > Morphs;                                  // +0x00
++    CKeyPairCompareLess<EBodyLocation, CEntry> Compare;                                 // +0x0C
+     bool         Dirty;                                   // +0x0D
+     void TransferBinaryIn(CMemoryDataInputStream& stream);
+ };
+-void __fastcall SortEntries(CWoundMorphs::CEntryPair* first, CWoundMorphs::CEntryPair* last, CWoundMorphs::CCompare compare);   // 0x007597C0
+ 
+ void CWoundMorphs::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+     unsigned long count;
+     stream.Read(&count, sizeof(count));
+-    Morphs.resize(count, CEntryPair());
+-    CEntryPair* data = Morphs.GetData();
+-    long bytes = Morphs.size() * sizeof(CEntryPair);
++    Morphs.resize(count, std::pair<EBodyLocation, CWoundMorphs::CEntry>());
++    std::pair<EBodyLocation, CWoundMorphs::CEntry>* data = Morphs.GetData();
++    long bytes = Morphs.size() * sizeof(std::pair<EBodyLocation, CWoundMorphs::CEntry>);
+     if (bytes > 0)
+         stream.Read(data, bytes);
+     if (Dirty) {
+-        SortEntries(Morphs._M_start, Morphs._M_finish, Compare);
++        std::sort(Morphs._M_start, Morphs._M_finish, Compare);
+         Dirty = false;
+     }
+     stream.Read(&count, sizeof(count));

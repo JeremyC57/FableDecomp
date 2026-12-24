@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp b/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp
+@@ -16,7 +16,7 @@
+ // Names (agentFAM09): Ego_r.pdb `dynamic initializer for 'NCombatActionHelpers::WeaponPosRightFootHelperName'' (0x01013670) +
+ //   FableWin.pdb (0x03FFAA20); both PDBs name NCombatActionHelpers::WeaponPosLeftFootHelperName / WeaponPosRightFootHelperName
+ //   = retail 0x0121F810 ("weapon_pos_left_foot"), 0x0121F830 ("weapon_pos_right_foot"); Anniv360 Test PDB (third source):
+-//   S_LDATA32 CCharString (internal linkage). Was g_CCharString_013baff8.
++//   S_LDATA32 CCharString. Was g_CCharString_013baff8.
+ namespace NCombatActionHelpers {
+-static CCharString WeaponPosRightFootHelperName("weapon_pos_right_foot", -1);    // 0x013BAFF8 (internal linkage)
++CCharString WeaponPosRightFootHelperName("weapon_pos_right_foot", -1);    // 0x013BAFF8
+ }

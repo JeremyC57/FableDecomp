@@ -1,0 +1,54 @@
+diff --git a/rebuild/include/engine/CTCCameraPointFixedPoint.h b/rebuild/include/engine/CTCCameraPointFixedPoint.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CTCCameraPointFixedPoint.h
+@@ -0,0 +1,49 @@
++#ifndef FABLE_ENGINE_CTCCAMERAPOINTFIXEDPOINT_H
++#define FABLE_ENGINE_CTCCAMERAPOINTFIXEDPOINT_H
++// New shared header. Fable.exe RTTI of class table 0x0123AF8C: CTCCameraPointFixedPoint : CTCCameraPointShapeActivationBase, CTCCameraPointDefinitionBase, CTCBase, CBaseClassNonCopyable, CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x0123AEDC); names from the PDB sets; members and size from Ego_r.pdb.
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#ifndef FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#endif
++#ifndef FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CWIDESTRING
++#endif
++#ifndef FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#endif
++#ifndef FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#endif
++#include "fable_string.h"
++#include "engine/CTCCameraPointShapeActivationBase.h"
++#include "engine/C3DVector.h"
++enum ECameraPointType;
++class CPersistContext;
++class CTCCameraPointFixedPoint : public CTCCameraPointShapeActivationBase {
++public:
++    virtual CCharString GetClassTypeName() const;                          // slot 22 0x004D3A8F
++    virtual ECameraPointType GetCameraPointType() const;                   // slot 28 0x004D3A9F
++    virtual void OnSerialseLeaf(CPersistContext&);                         // slot 33 0x0075D140
++    bool TrackThing; // +0x40
++    C3DVector LookVector; // +0x41
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTFIXEDPOINT_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x004D8203) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CTCCameraPointFixedPoint(CThing& arg0) : CTCCameraPointShapeActivationBase(arg0) { }
++#endif
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCameraPointFixedPoint) == 0x50);
++#endif // FABLE_ENGINE_CTCCAMERAPOINTFIXEDPOINT_H

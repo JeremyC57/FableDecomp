@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/73/CTCCreatureModeManager_RemoveMode_0073aba0.cpp b/rebuild/src/compiled/00/73/CTCCreatureModeManager_RemoveMode_0073aba0.cpp
+--- a/rebuild/src/compiled/00/73/CTCCreatureModeManager_RemoveMode_0073aba0.cpp
++++ b/rebuild/src/compiled/00/73/CTCCreatureModeManager_RemoveMode_0073aba0.cpp
+@@ -21,6 +21,10 @@
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+ class CTCBase;
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_IF_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_CTHING
+ #include "engine/CThing.h"
+ #include "engine/CVectorMap.h"
+@@ -32,39 +36,22 @@
+ class CTCLook { public:
+     void UpdateTurningAnims();                          // 0x00754050
+ };
+-struct CModeBase {                                      // CTCCreatureModeManager::CModeBase
+-    virtual void v00();
+-    virtual unsigned long GetModeType();                // slot 1
+-    virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void OnActivate();                          // slot 5 (+0x14) 0x0073AAC0
+-    virtual void OnDeactivate();                        // slot 6 (+0x18) 0x00739E60
+-    struct CIsType {                                    // remove_if predicate
+-        unsigned long Type;
+-        CIsType(unsigned long type) : Type(type) { }
++class CTCCreatureModeManager { public:
++    class CModeBase { public:                                      // CTCCreatureModeManager::CModeBase
++        virtual void v00();
++        virtual unsigned long GetModeType();                // slot 1
++        virtual void v02(); virtual void v03(); virtual void v04();
++        virtual void OnActivate();                          // slot 5 (+0x14) 0x0073AAC0
++        virtual void OnDeactivate();                        // slot 6 (+0x18) 0x00739E60
++        class CIsType { public:                                    // remove_if predicate
++            unsigned long Type;
++            CIsType(unsigned long type) : Type(type) { }
++        };
+     };
+-};
+-struct SCountBlock;
+-struct CModePointer {                                   // CCountedPointer<CModeBase>
+-    CModeBase*   m_pObject;
+-    SCountBlock* m_pCount;
+-    CModeBase* operator->() const { return m_pObject; }
+-};
+-struct SModeNode {
+-    SModeNode*   m_pNext;
+-    SModeNode*   m_pPrev;
+-    CModePointer m_data;                                // +0x08
+-};
+-struct CModeList {                                      // retail STLport list: the sentinel node pointer
+-    SModeNode* m_pHead;
+-    bool empty() const { return m_pHead->m_pNext == m_pHead; }
+-    CModePointer& front() { return m_pHead->m_pNext->m_data; }
+-    void remove_if(CModeBase::CIsType predicate);       // 0x0073E790
+-};
+-class CTCCreatureModeManager { public:
+     virtual void v00();
+     CThing* ParentThing;                                // +0x04 (CTCBase)
+     unsigned char _pad08[0x0c - 0x08];
+-    CModeList PModes;                                   // +0x0c
++    std::list<CCountedPointer<CModeBase> > PModes;                                   // +0x0c
+     long TimeLeftForCurrentMode;                        // +0x10
+     long TimeForNextIdleMode;                           // +0x14
+     void RemoveMode(unsigned long modeType);

@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp b/rebuild/src/compiled/00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp
+--- a/rebuild/src/compiled/00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp
++++ b/rebuild/src/compiled/00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp
+@@ -1,4 +1,7 @@
+-struct CResult {
++// long __fastcall CCategory_GetHighlightedItemCountInCategory(struct CCategory *, void *, class CWideString *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00713290.
++class CWideString {
++public:
+     void Init(void* p);
+ };
+ 
+@@ -9,7 +12,7 @@
+     int count;     /* +0x3c */
+ };
+ 
+-long __fastcall CCategory_GetHighlightedItemCountInCategory(CCategory* category, void* edx, CResult* out)
++long __fastcall CCategory_GetHighlightedItemCountInCategory(CCategory* category, void* edx, CWideString* out)
+ {
+     (void)edx;
+     void* p = (void*)(category->base + category->count * 0x44 + 0xc);

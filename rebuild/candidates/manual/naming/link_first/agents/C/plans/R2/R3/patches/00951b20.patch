@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp
+@@ -45,6 +45,7 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ 
+ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+ {
+@@ -64,21 +65,25 @@
+     *seed = GFROR13(*seed);
+     return *seed % range;
+ }
+-struct CVector3DList {                          // STLport vector<C3DVector>, retail 12 bytes
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<C3DVector, std::allocator<C3DVector> > {
++public:                          // STLport vector<C3DVector>, retail 12 bytes
+     C3DVector* _M_start;
+     C3DVector* _M_finish;
+     C3DVector* _M_end_of_storage;
+-    CVector3DList() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CVector3DList() { if (_M_start) free(_M_start); }
+-    void push_back(const C3DVector& v);         // 0x0066E630
++    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
++    ~vector() { if (_M_start) free(_M_start); }void push_back(C3DVector const&);         // 0x0066E630
+ };
++}
+ class CCreatureActionBase { public:
+     virtual void v00();
+     unsigned char _body[0x13c];
+ };
+ class CCreatureAction_DragonTakeOffIntoFlying : public CCreatureActionBase { public:
+     unsigned char _takeoff[0x10];
+-    CCreatureAction_DragonTakeOffIntoFlying(CThingCreatureBase* creature, const CVector3DList& route);   // 0x009533E0
++    CCreatureAction_DragonTakeOffIntoFlying(CThingCreatureBase* creature, const std::vector<C3DVector, std::allocator<C3DVector> >& route);   // 0x009533E0
+     virtual ~CCreatureAction_DragonTakeOffIntoFlying();  // 0x00953470 (virtual: Ego_r.pdb / FableWin.pdb ??1CCreatureAction_DragonTakeOffIntoFlying@@UAE@XZ)
+ };
+ class CAIBrain { public:
+@@ -144,7 +149,7 @@
+     C3DVector up(0.0f, 50.0f, 0.0f);
+     up.RotateXY(GetCreature()->GetPhysicsTC()->GetHeading());
+     GetCreature()->GetPos();
+-    CVector3DList route;
++    std::vector<C3DVector, std::allocator<C3DVector> > route;
+     if (WorldRandomRange(GetWorld().GetWorldSeed(), 100) > 50)
+         GoLeft = 1;
+     else

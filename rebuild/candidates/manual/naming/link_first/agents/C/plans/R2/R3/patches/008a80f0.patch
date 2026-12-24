@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp
+@@ -34,15 +34,20 @@
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+ class CThing;
+-struct CThingVector {                                   // STLport vector<CThing*> (malloc allocator)
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<CThing*, std::allocator<CThing*> > {
++public:                                   // STLport vector<CThing*> (malloc allocator)
+     CThing** _M_start;
+     CThing** _M_finish;
+     CThing** _M_end_of_storage;
+-    CThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~CThingVector() { if (_M_start) free(_M_start); }
++    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
++    ~vector() { if (_M_start) free(_M_start); }
+     bool empty() const { return _M_start == _M_finish; }
+     unsigned long size() const { return _M_finish - _M_start; }
+ };
++}
+ struct CTCBase_Retail;
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+@@ -65,7 +70,8 @@
+     }
+     CScriptThing GetScriptThing() const;                      // 0x004C7E50
+ };
+-struct CTCFollowed_Retail { void GetFollowers(CThingVector& out); };   // 0x006D5850
++class CTCFollowed {
++public: void GetFollowers(std::vector<CThing*, std::allocator<CThing*> >& out); };   // 0x006D5850
+ class CGameScriptInterface { public:
+     virtual bool GetFollowingEntityList(const CScriptThing& leader, std::vector<CScriptThing>& followers) const;
+ };
+@@ -75,8 +81,8 @@
+     bool added = false;
+     CThing* thing = leader.GetPThing();
+     if (thing && !thing->m_dead && thing->HasInterface(0xbc)) {
+-        CTCFollowed_Retail* followed = (CTCFollowed_Retail*)thing->GetInterface(0xbc);
+-        CThingVector found;
++        CTCFollowed* followed = (CTCFollowed*)thing->GetInterface(0xbc);
++        std::vector<CThing*, std::allocator<CThing*> > found;
+         followed->GetFollowers(found);
+         for (CThing** it = found._M_start; it != found._M_finish; ++it) {
+             CThing* follower = *it;

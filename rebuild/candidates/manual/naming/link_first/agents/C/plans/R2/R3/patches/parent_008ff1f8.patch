@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
+@@ -33,6 +33,9 @@
+     long SeatPosIndex;                          // +0x20
+     float SeatPos_X, SeatPos_Y, SeatPos_Z;      // +0x24 C3DVector
+     bool SittingOnBench;                        // +0x30
++#ifdef FABLE_RETAIL_CAISTATEGROUP_USESSEAT_DTOR_DECL_ONLY
++    virtual ~CAIStateGroup_UsesSeat();          // 0x008FD544; for the row of the deleting destructor 0x008FF22B, which includes this file
++#endif
+ protected:
+     CAIStateGroup_UsesSeat();                   // ??0CAIStateGroup_UsesSeat@@IAE@XZ (Ego_r.pdb / FableWin.pdb: protected)
+ };

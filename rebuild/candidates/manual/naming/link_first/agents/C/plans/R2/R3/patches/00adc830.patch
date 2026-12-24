@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/ad/std_list_T_00adc830_dtor_00adc830.cpp b/rebuild/src/compiled/00/ad/std_list_T_00adc830_dtor_00adc830.cpp
+--- a/rebuild/src/compiled/00/ad/std_list_T_00adc830_dtor_00adc830.cpp
++++ b/rebuild/src/compiled/00/ad/std_list_T_00adc830_dtor_00adc830.cpp
+@@ -3,15 +3,20 @@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/ad/CActiveFile_OnReadFinished_00adc830.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00ADC250) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADC830, 25 bytes.
+ 
++#include "stlport/fable_containers.h"
++class CVertexGroupBlock;
+ extern "C" void __cdecl free(void*);
+ namespace std {
+-struct list_T_00adc830 {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class _List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock> > {
++public:
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+     void clear();                                    // 0x00ADC250 (_List_base::clear, out of line)
+-    ~list_T_00adc830();
++    ~_List_base();
+ };
+ }
+-std::list_T_00adc830::~list_T_00adc830()
++std::_List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock> >::~_List_base()
+ {
+     clear();
+     if (_M_node)

@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_GetWeaponClass_005da7f0.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_GetWeaponClass_005da7f0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_GetWeaponClass_005da7f0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_GetWeaponClass_005da7f0.cpp
+@@ -1,3 +1,5 @@
++// public: enum EWeaponClass __thiscall CTCWeapon::GetWeaponClass(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DA7F0.
+ // Byte-exact reconstruction of CTCWeapon::GetWeaponClass @ 0x005da7f0
+ // __fastcall (modeled as __fastcall self-in-ecx)
+ 
+@@ -28,13 +30,15 @@
+     CCounted* operator->() { return p; }
+ };
+ 
+-struct CCategory {
++enum EWeaponClass { };
++class CTCWeapon { public:
++    EWeaponClass GetWeaponClass() const;
+     char pad[0xc];        // +0x00 .. +0x0b
+     CCounted* counted;    // +0x0c
+ };
+ 
+-EInventoryCategoryIdentifier __fastcall GetWeaponClass(CCategory* self)
++EWeaponClass CTCWeapon::GetWeaponClass() const
+ {
+-    CCountedPtr tmp(self->counted);
+-    return tmp->GetIdentifier();
++    CCountedPtr tmp(counted);
++    return (EWeaponClass)tmp->GetIdentifier();
+ }
+\ No newline at end of file

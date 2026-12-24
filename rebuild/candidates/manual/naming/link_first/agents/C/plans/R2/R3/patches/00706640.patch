@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_RemoveAllAppearanceModifiers_00706640.cpp b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_RemoveAllAppearanceModifiers_00706640.cpp
+--- a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_RemoveAllAppearanceModifiers_00706640.cpp
++++ b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_RemoveAllAppearanceModifiers_00706640.cpp
+@@ -69,7 +69,7 @@
+     const CWorld& PeekWorld() const;   // 0x00686A80
+ };
+ 
+-typedef long EHeroAttachableAppearanceModifierType;
++enum EHeroAttachableAppearanceModifierType { };
+ 
+ class CTCHeroAttachableAppearanceModifiers : public CTCBase { public:
+     void* __vftable_0c;                          // +0x0c secondary vptr

@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/4a/CTestQuest_operator_004a8f50.cpp b/rebuild/src/compiled/00/4a/CTestQuest_operator_004a8f50.cpp
+--- a/rebuild/src/compiled/00/4a/CTestQuest_operator_004a8f50.cpp
++++ b/rebuild/src/compiled/00/4a/CTestQuest_operator_004a8f50.cpp
+@@ -5,15 +5,9 @@
+ // Shape: the source pointer stays in edi; the ColourIndex dword is copied between the second and the third call.
+ // Kind: the body stands inline in the class (FABLE_RETAIL_CTESTQUEST_ASSIGN_INLINE_BODY), so this home is a pick-any copy. The landed rows that copy CTestQuest records
+ //   emit the same function as a pick-any copy. Was a strong definition over a class written out in the row.
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CTESTQUEST_ASSIGN_INLINE_BODY
+-#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CTestQuest.h"
+-
+ namespace {
+-// Fidelity: scaffolding, not retail. It makes the compiler emit the inline operator as a COMDAT. Internal to this TU (hashed name), never called.
+-void EmitAssignment(CTestQuest* target, const CTestQuest& source)
+-{
+-    target->CTestQuest::operator=(source);
++typedef CTestQuest& (CTestQuest::*AssignPtr)(const CTestQuest&);
++AssignPtr AddressOfAssign() { return &CTestQuest::operator=; }
+ }
+-}

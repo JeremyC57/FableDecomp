@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/45/CArmourDef_CArmourDef_00458573.cpp b/rebuild/src/compiled/00/45/CArmourDef_CArmourDef_00458573.cpp
+--- a/rebuild/src/compiled/00/45/CArmourDef_CArmourDef_00458573.cpp
++++ b/rebuild/src/compiled/00/45/CArmourDef_CArmourDef_00458573.cpp
+@@ -29,6 +29,9 @@
+ class CArmourDef : public CParentDefClassBase {
+ public:
+     CArmourDef();
++#ifdef FABLE_RETAIL_CARMOURDEF_DTOR_DECL
++    virtual ~CArmourDef();                               // 0x004585BD; for the row of the deleting destructor 0x004585A1, which includes this file
++#endif
+     std::map<EObjectAugmentationType, float>  AugmentationResponse;                // +0x3C
+     std::map<EDamageAttribute, float>         DamageTypeResponse;                  // +0x48
+     std::map<EDamageAttribute, float>         ArmourThresholds;                    // +0x54

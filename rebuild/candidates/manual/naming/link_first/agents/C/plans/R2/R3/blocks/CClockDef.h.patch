@@ -1,0 +1,37 @@
+diff --git a/rebuild/include/engine/CClockDef.h b/rebuild/include/engine/CClockDef.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CClockDef.h
+@@ -0,0 +1,32 @@
++#ifndef FABLE_ENGINE_CCLOCKDEF_H
++#define FABLE_ENGINE_CCLOCKDEF_H
++// New shared header. Fable.exe RTTI of class table 0x01242C34: CClockDef : CSubDefClassBase, CDefClassBase, CDefPointeeBase, CResource, CIVCountedPointeeBase.
++// The virtual functions are the slots that differ from the table of the base (0x01231D54); names from the PDB sets; members and size from Ego_r.pdb.
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#ifndef FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#endif
++#ifndef FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CWIDESTRING
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "fable_string.h"
++#include "engine/CSubDefClassBase.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++class CPersistContext;
++class CDefClassBase;
++enum EClockHandType;
++class CClockDef : public CSubDefClassBase {
++public:
++    virtual void Transfer(CPersistContext&);                               // slot 18 0x004E448D
++    virtual void Copy(CDefClassBase const*);                               // slot 19 0x004E444B
++    virtual unsigned long GetSizeofClass();                                // slot 20 0x004E3828
++    std::map<CCharString,long> Sound; // +0x28
++    EClockHandType HandType; // +0x38
++};
++#endif // FABLE_ENGINE_CCLOCKDEF_H

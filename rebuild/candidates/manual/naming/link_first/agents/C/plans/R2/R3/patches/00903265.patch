@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/90/unattributed_CAggregate00903265_00903265.cpp b/rebuild/src/compiled/00/90/unattributed_CAggregate00903265_00903265.cpp
+--- a/rebuild/src/compiled/00/90/unattributed_CAggregate00903265_00903265.cpp
++++ b/rebuild/src/compiled/00/90/unattributed_CAggregate00903265_00903265.cpp
+@@ -10,22 +10,18 @@
+ // destructor (@ 0x00903046) is reached by tail call. Member types are named from the destructor
+ // labels when unique, else by the destructor address. The manifest label (`_Dest_val<...>` /
+ // `~CSymbolInfo>_>`) is propagated. One of 19 bodies of this shape.
+-struct CMember_00903046 {
+-    unsigned char _body[0x4];
+-    ~CMember_00903046();                            // 0x00903046
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CAIStateGroup_JackOfBladesBase { public:
++    unsigned char _body[0x50];
++    virtual ~CAIStateGroup_JackOfBladesBase();     // 0x00903046
++};
++class CAIStateGroup_JackOfBladesStage1 : public CAIStateGroup_JackOfBladesBase { public:
++    CBaseIntelligentPointer m_54;
++    CBaseIntelligentPointer m_5c;
+ };
+ 
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-struct CAggregate_00903265 {
+-    CMember_00903046 m_first;            // +0 (its destructor is the tail call)
+-    unsigned char _gap0[0x50];
+-    CBaseIntelligentPointer m_54;            // +0x54
+-    CBaseIntelligentPointer m_5c;            // +0x5c
+-    ~CAggregate_00903265();
+-};
+-
+-CAggregate_00903265::~CAggregate_00903265()
+-{
+-}
+\ No newline at end of file
++#pragma inline_depth(0)
++// The explicit destructor call makes the compiler write its own destructor out of line.
++void CAIStateGroup_JackOfBladesStage1_DestroyOne(CAIStateGroup_JackOfBladesStage1* p) { p->CAIStateGroup_JackOfBladesStage1::~CAIStateGroup_JackOfBladesStage1(); }
++#pragma inline_depth()

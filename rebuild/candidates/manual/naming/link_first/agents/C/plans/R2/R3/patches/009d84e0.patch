@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp b/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp
+--- a/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp
++++ b/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp
+@@ -9,25 +9,14 @@
+ // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+ // the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+ // distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
+-
+-struct CRetailTree_erase009d8460 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x009D8460
+-    ~CRetailTree_erase009d8460();
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++namespace NProfileTimer {
++class CProfilingInfo { public:
++    long        Words[2];
++    CCharString Name;                               // +0x08
+ };
+-
+-CRetailTree_erase009d8460::~CRetailTree_erase009d8460()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++}
++#include "stlport/fable_map.h"
++template std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo> >, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo> > >::~_Rb_tree();

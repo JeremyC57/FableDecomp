@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00ed76e0.cpp b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00ed76e0.cpp
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00ed76e0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00ed76e0.cpp
+@@ -1,3 +1,5 @@
++// public: __thiscall NScript::CV_TalentlessBardScript::CV_TalentlessBardScript(class CScriptDataBase *, class CGameScriptInterfaceBase &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ED76E0.
+ // NScript::CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase*, CGameScriptInterfaceBase&) -- construct bard script state, strings and timers
+ // Leaf: ??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+ // Naming wave 16 (c673): the PDB parameter pair (CScriptDataBase*, CGameScriptInterfaceBase&) replaces the landed (CScriptDataBase*, CGameScriptInterface*); the user ~CV_TalentlessBardScript the landed model declared is
+@@ -19,16 +21,17 @@
+     long (__fastcall *RegisterTimer)(CGameScriptInterface*); // slot87,0x006E79E0
+ };
+ extern CGameScriptInterface* g_pGameScriptInterface; // 0x0143E8F8
+-struct CScriptBaseNative {
+-    virtual ~CScriptBaseNative();
++class CScriptBase {
++public:
++    virtual ~CScriptBase();
+     unsigned char RetailMembers[0x3c];
+-    CScriptBaseNative(); // 0x00CB8110
++    CScriptBase(); // 0x00CB8110
+ };
+-struct __declspec(novtable) CQuestScriptObjectNative : CScriptBaseNative {
++struct __declspec(novtable) CQuestScriptObjectNative : CScriptBase {
+     CGameScriptInterfaceBase* Game;                // Ego_r CLevelScriptBase<T>::Game
+     CScriptDataBase* Data;
+     CQuestScriptObjectNative(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-        : CScriptBaseNative(),Game(&game),Data(data) {}
++        : CScriptBase(),Game(&game),Data(data) {}
+ };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ struct CScriptThingImplementationPointer {

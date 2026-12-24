@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/b2/STLmap_operator_00b2f5e0.cpp b/rebuild/src/compiled/00/b2/STLmap_operator_00b2f5e0.cpp
+--- a/rebuild/src/compiled/00/b2/STLmap_operator_00b2f5e0.cpp
++++ b/rebuild/src/compiled/00/b2/STLmap_operator_00b2f5e0.cpp
+@@ -58,7 +58,8 @@
+     return __result;
+ }
+ 
+-template <class _Tp> class vector {                      // STLport 4.6 vector, malloc allocator
++template <class T> class allocator;
++template <class _Tp, class A_ = allocator<_Tp> > class vector {                      // STLport 4.6 vector, malloc allocator
+ public:
+     _Tp* _M_start;                                       // +0
+     _Tp* _M_finish;                                      // +4
+@@ -75,7 +76,7 @@
+ // Same-TU copy of the out-of-line copy constructor 0x005BB346 (allocate exactly x.size() slots, then copy the
+ // elements); under auto_inline(off) it stays a call, and VC7.1 sees that it only reads `x`.
+ #pragma auto_inline(off)
+-template <class _Tp> vector<_Tp>::vector(const vector<_Tp>& __x)
++template <class _Tp, class A_> vector<_Tp, A_>::vector(const vector<_Tp>& __x)
+ {
+     unsigned int __n = (unsigned int)(__x._M_finish - __x._M_start);
+     _M_start = 0;
+@@ -117,7 +118,7 @@
+     bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
+ };
+ 
+-template <class _Key, class _Tp, class _Compare = less<_Key> > class map {
++template <class _Key, class _Tp, class _Compare = less<_Key>, class A_ = allocator<pair<const _Key, _Tp> > > class map {
+ public:
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Rb_tree_iterator<value_type> iterator;

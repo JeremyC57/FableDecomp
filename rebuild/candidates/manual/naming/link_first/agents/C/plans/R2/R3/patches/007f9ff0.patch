@@ -1,0 +1,63 @@
+diff --git a/rebuild/src/compiled/00/7f/std_unguardedpartition_007f9ff0.cpp b/rebuild/src/compiled/00/7f/std_unguardedpartition_007f9ff0.cpp
+--- a/rebuild/src/compiled/00/7f/std_unguardedpartition_007f9ff0.cpp
++++ b/rebuild/src/compiled/00/7f/std_unguardedpartition_007f9ff0.cpp
+@@ -14,14 +14,15 @@
+ //   template function is `__fastcall`, first in ecx, the second argument in edx, the rest and the 52-byte comparator by
+ //   value on the stack). Comparator model = the landed siblings 0x007FA290 / 0x007FA980 (C3DVector's user copy ctor
+ //   makes the implicit comparator copy memberwise) with the landed operator() 0x007F9F00 body inlined.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include <new>
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
+ class CThing;
+-#include "engine/C3DVector.h"
+-
+ class CThing {
+ public:
+     const C3DVector& GetPos() const;                             // 0x004C73D0
+ };
+-
+ class CVectorCompare_BestForTargeting { public:                        // Ego_r.pdb, 44 bytes
+     C3DVector AnchorPos;                                        // +0x00
+     C3DVector PreferredLine;                                    // +0x0c
+@@ -33,7 +34,6 @@
+ public:
+     float GetCompareValueForPoint(const C3DVector&) const;   // 0x007F9660
+ };
+-
+ class CThingCompare_BestForTargeting2 {                         // Ego_r.pdb, 52 bytes
+ public:
+     CThing* Hero;                                               // +0x00
+@@ -54,31 +54,4 @@
+ private:
+     float GetThingCompareMultiplier(const CThing* thing) const;  // 0x007F9E70
+ };
+-
+-namespace std {
+-template <class _ForwardIter1, class _ForwardIter2>
+-inline void iter_swap(_ForwardIter1 __a, _ForwardIter2 __b)
+-{
+-    CThing* __tmp = *__a;
+-    *__a = *__b;
+-    *__b = __tmp;
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
+-{
+-    while (true) {
+-        while (__comp(*__first, __pivot))
+-            ++__first;
+-        --__last;
+-        while (__comp(__pivot, *__last))
+-            --__last;
+-        if (!(__first < __last))
+-            return __first;
+-        iter_swap(__first, __last);
+-        ++__first;
+-    }
+-}
+-
+-template CThing** __fastcall __unguarded_partition<CThing**, CThing*, CThingCompare_BestForTargeting2>(CThing**, CThing**, CThing*, CThingCompare_BestForTargeting2);
+-}
++template CThing** __fastcall std::__unguarded_partition<CThing**, CThing*, CThingCompare_BestForTargeting2>(CThing**, CThing**, CThing*, CThingCompare_BestForTargeting2);

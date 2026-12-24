@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/47/CTCInGameMenu_VerifySignatureCached_0047ed0a.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_VerifySignatureCached_0047ed0a.cpp
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_VerifySignatureCached_0047ed0a.cpp
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_VerifySignatureCached_0047ed0a.cpp
+@@ -67,7 +67,7 @@
+ private:
+     template <class _KT> _Rb_tree_node<V>* _M_find(const _KT& k) const;   // 0x004856CD
+ };
+-template <class K, class T, class C = less<K> > class map {
++template <class K, class T, class C = less<K>, class A_ = allocator<pair<const K, T> > > class map {
+ public:
+     typedef pair<const K, T> value_type;
+     typedef _Rb_tree<K, value_type, _Select1st<value_type>, C, allocator<value_type> > _Rep_type;

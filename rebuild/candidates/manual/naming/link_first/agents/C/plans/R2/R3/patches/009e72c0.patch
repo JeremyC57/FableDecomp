@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/9e/STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp b/rebuild/src/compiled/00/9e/STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp
+--- a/rebuild/src/compiled/00/9e/STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp
++++ b/rebuild/src/compiled/00/9e/STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp
+@@ -62,7 +62,8 @@
+ template <class _Tp>
+ inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+ 
+-template <class _Tp>
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> >
+ class vector {
+ public:
+     typedef _Tp* pointer;
+@@ -87,7 +88,8 @@
+         _M_finish = __f;
+         _M_end_of_storage = __e;
+     }
+-    pointer _M_allocate_and_copy(size_type __n, const_pointer __first, const_pointer __last)
++    template <class _ForwardIter>
++    pointer _M_allocate_and_copy(size_type __n, _ForwardIter __first, _ForwardIter __last)
+     {
+         pointer __result = _M_allocate(__n);
+         __uninitialized_copy(__first, __last, __result, __false_type());
+@@ -96,8 +98,8 @@
+     void reserve(size_type __n);
+ };
+ 
+-template <class _Tp>
+-void vector<_Tp>::reserve(size_type __n)
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::reserve(size_type __n)
+ {
+     if (capacity() < __n) {
+         const size_type __old_size = size();

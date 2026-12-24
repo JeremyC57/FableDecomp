@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp b/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp
+--- a/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp
+@@ -5,16 +5,17 @@
+ //   written as the qualified call `minigame->CTCFireheartMinigame::~CTCFireheartMinigame()` (direct, not through the vftable); was the free stand-in
+ //   CTCFireheartMinigame_dtor. The self stays the free stand-in: retail's ??_GCTCFireheartMinigame@@UAEPAXI@Z (Ego_r name set) is compiler-generated
+ //   and only emitted beside the vftable (the ctor-owned thin-row route), which is not this row's object.
++#pragma optimize("", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define CTCFireheartMinigame CTCFireheartMinigameLayout
++#include "engine/CTCFireheartMinigame.h"
++#undef CTCFireheartMinigame
+ class CTCFireheartMinigame { public:
+-    virtual ~CTCFireheartMinigame();                 // 0x007E7ED0
++    CTCFireheartMinigame() { }
++    virtual ~CTCFireheartMinigame();
+ };
+ 
+-void operator delete(void*);
+-
+-void* __fastcall CTCFireheartMinigame_scalar_deleting_destructor(CTCFireheartMinigame* minigame, int edx_unused, unsigned int flags)
+-{
+-    minigame->CTCFireheartMinigame::~CTCFireheartMinigame();
+-    if (flags & 1)
+-        operator delete(minigame);
+-    return minigame;
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new CTCFireheartMinigame; }
+ }

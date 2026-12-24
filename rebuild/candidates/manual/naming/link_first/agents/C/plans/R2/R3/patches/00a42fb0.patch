@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_OnResourceLoaded_00a42fb0.cpp b/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_OnResourceLoaded_00a42fb0.cpp
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_OnResourceLoaded_00a42fb0.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_OnResourceLoaded_00a42fb0.cpp
+@@ -1,3 +1,19 @@
++// public: virtual void __thiscall CLipSyncDataBankEntry::CData::OnResourceLoaded(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A42FB0.
+ // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00a42ea0();
+-extern "C" void CData_OnResourceLoaded() { ForwardTarget_00a42ea0(); }
+\ No newline at end of file
++#define FABLE_RETAIL_LIPSYNC_GETDATA_PASS33
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#define FABLE_RETAIL_GFPISNULL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_LIPSYNC_ENTRY_SIZEOF
++#include "rebuild_abi.h"
++#include "engine/CLipSyncDataBankEntry.h"
++
++void CLipSyncDataBankEntry::CData::OnResourceLoaded()
++{
++    BuildLipSync();
++}

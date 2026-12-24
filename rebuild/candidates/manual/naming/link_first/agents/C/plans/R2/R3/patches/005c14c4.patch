@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/5c/CPerItemData_CPerItemData_005c14c4.cpp b/rebuild/src/compiled/00/5c/CPerItemData_CPerItemData_005c14c4.cpp
+--- a/rebuild/src/compiled/00/5c/CPerItemData_CPerItemData_005c14c4.cpp
++++ b/rebuild/src/compiled/00/5c/CPerItemData_CPerItemData_005c14c4.cpp
+@@ -10,15 +10,11 @@
+ // memberwise copy constructor of a POD-tailed record copies its float through an integer register), `mov eax,esi`; `ret 4`.
+ #pragma optimize("s", on)
+ 
+-struct CLongVector {                               // retail std::vector<long>: first / last / end
+-    long* m_pFirst;
+-    long* m_pLast;
+-    long* m_pEnd;
+-    CLongVector(const CLongVector& other);         // 0x00514160
+-};
+ 
+-struct CPerItemData {
+-    CLongVector Augmentations;                     // +0x00
++#include "stlport/fable_containers.h"
++namespace NInventory {
++class CPerItemData { public:
++    std::vector<long> Augmentations;                     // +0x00
+     long        NumberOfKills;                     // +0x0c
+     long        TimeWielded;                       // +0x10
+     long        BestTrophyWitnessesAheadToDate;    // +0x14
+@@ -37,4 +33,5 @@
+     , QuestPersistentRefCount(other.QuestPersistentRefCount)
+     , BestFishWeight(other.BestFishWeight)
+ {
+-}
+\ No newline at end of file
++}
++}

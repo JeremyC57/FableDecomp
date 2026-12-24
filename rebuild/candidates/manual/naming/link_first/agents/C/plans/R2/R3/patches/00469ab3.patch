@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/46/CHeroAbilityDef_Transfer_00469ab3.cpp b/rebuild/src/compiled/00/46/CHeroAbilityDef_Transfer_00469ab3.cpp
+--- a/rebuild/src/compiled/00/46/CHeroAbilityDef_Transfer_00469ab3.cpp
++++ b/rebuild/src/compiled/00/46/CHeroAbilityDef_Transfer_00469ab3.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CHeroAbilityDef::Transfer(class CPersistContext &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00469AB3.
+ // CHeroAbilityDef::Transfer(CPersistContext&) -- transfer ability fields in persistence order.
+ // Leaf: ?Transfer@CHeroAbilityDef@@UAEXAAVCPersistContext@@@Z
+ // Retail00469ab3,215 bytes. The quarantined donor header has a 4-byte larger
+@@ -14,6 +16,7 @@
+ #define FABLE_RETAIL_CHEROABILITYDEF_TRANSFER
+ #include "engine/CHeroAbilityDef.h"
+ #include "engine/CPersistContext.h"
++class C2DVector;
+ 
+ void CHeroAbilityDef::Transfer(CPersistContext& context)
+ {

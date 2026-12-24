@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/51/vectorCMapInfo_reserve_00519800.cpp b/rebuild/src/compiled/00/51/vectorCMapInfo_reserve_00519800.cpp
+--- a/rebuild/src/compiled/00/51/vectorCMapInfo_reserve_00519800.cpp
++++ b/rebuild/src/compiled/00/51/vectorCMapInfo_reserve_00519800.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall std::vector<class CMapInfo, class std::allocator<class CMapInfo>>::reserve(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00519800.
+ // vector<CMapInfo>::reserve(unsigned int n) -- STLport reserve for CWorldMap's 72-byte map records: when the capacity is short, move the records into a fresh n-slot block (allocate-and-copy, destroy, free) or just allocate one
+ // Leaf: ?reserve@?$vector@VCMapInfo@@
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Block->Info are the header CCountedPointer's (same offsets).
+@@ -69,7 +71,7 @@
+     T* _M_finish;
+     _STLP_alloc_proxy<T> _M_end_of_storage;
+ };
+-template <class T> class vector : public _Vector_base<T> {
++template <class T, class A_ = allocator<T> > class vector : public _Vector_base<T> {
+ public:
+     unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
+     unsigned int capacity() const { return unsigned int(this->_M_end_of_storage._M_data - this->_M_start); }
+@@ -95,7 +97,7 @@
+     void reserve(unsigned int n);
+ };
+ 
+-template <class T> void vector<T>::reserve(unsigned int n)
++template <class T, class A_> void vector<T, A_>::reserve(unsigned int n)
+ {
+     if (capacity() < n) {
+         const unsigned int old_size = size();

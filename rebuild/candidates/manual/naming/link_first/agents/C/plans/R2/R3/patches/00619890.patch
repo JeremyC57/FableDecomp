@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/61/CPersistContext_TransferVectorECategory_00619890.cpp b/rebuild/src/compiled/00/61/CPersistContext_TransferVectorECategory_00619890.cpp
+--- a/rebuild/src/compiled/00/61/CPersistContext_TransferVectorECategory_00619890.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContext_TransferVectorECategory_00619890.cpp
+@@ -14,7 +14,8 @@
+ class CMemoryDataInputStream;
+ enum ECategory { ECategory_Default };     // CHeroLogBook::CHeroLogBookEntry::ECategory
+ 
+-template <class T> struct vector {
++template <class T> class allocator;
++template <class T, class A_ = allocator<T> > class vector { public:
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;

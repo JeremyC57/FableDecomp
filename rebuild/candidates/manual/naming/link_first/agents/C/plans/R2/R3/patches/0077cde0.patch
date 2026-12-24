@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/77/CTCHighlightItem_HandleMessage_0077cde0.cpp b/rebuild/src/compiled/00/77/CTCHighlightItem_HandleMessage_0077cde0.cpp
+--- a/rebuild/src/compiled/00/77/CTCHighlightItem_HandleMessage_0077cde0.cpp
++++ b/rebuild/src/compiled/00/77/CTCHighlightItem_HandleMessage_0077cde0.cpp
+@@ -1,16 +1,17 @@
+-#include "engine/CTCHighlightItem.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CMessageBase {
+-    virtual void vf0();
+-    virtual int GetType();
++// public: virtual void __thiscall CTCHighlightItem::HandleMessage(class NTCMessages::CMessageBase const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0077CDE0.
++#define FABLE_RETAIL_CTCHIGHLIGHTITEM
++#include "engine/CTCHighlightItem.h"
++
++namespace NTCMessages {
++class CMessageBase {
++public:
++    virtual ~CMessageBase();
++    virtual unsigned long GetType() const;
+ };
+-
+-struct CTCHighlightItem_Methods : CTCHighlightItem {
+-    void DoHighlightAction();
+-    void HandleMessage(CMessageBase* msg);
+-};
+-
+-void CTCHighlightItem_Methods::HandleMessage(CMessageBase* msg)
++}
++void CTCHighlightItem::HandleMessage(const NTCMessages::CMessageBase& message)
+ {
+-    if (msg->GetType() == 2)
+-        this->DoHighlightAction();
+-}
+\ No newline at end of file
++    if (message.GetType() == 2)
++        DoStopRunning();
++}

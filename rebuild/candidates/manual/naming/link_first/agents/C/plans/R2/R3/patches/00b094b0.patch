@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Initialise_00b094b0.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Initialise_00b094b0.cpp
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Initialise_00b094b0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Initialise_00b094b0.cpp
+@@ -24,6 +24,8 @@
+ //   SkipPoints, MaxLength, Flags, Width, BlendMode, BlendOp (found by a compile-only order search).
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
+ class CEnginePrimitive { public:
+     long Type;                                      // +0x00
+     long InterpolationSet;                          // +0x04
+@@ -64,15 +66,19 @@
+     virtual void v24(); virtual void v25();
+     virtual long CreateChildPrimitive(CEnginePrimitiveHandle& parent, const CEnginePrimitive& primitive, long flags);   // slot 26 (+0x68)
+ };
+-struct CLongVector {                                // STLport vector<long> (12 bytes)
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<long> {
++public:                                // STLport vector<long> (12 bytes)
+     long* _M_start;
+     long* _M_finish;
+     long* _M_end_of_storage;
+     unsigned int size() const { return _M_finish - _M_start; }
+-    long& operator[](unsigned int n) { return _M_start[n]; }
+-    void resize(unsigned int newSize, const long& value);    // 0x004428F0
++    long& operator[](unsigned int n) { return _M_start[n]; }void resize(unsigned int, long const&);    // 0x004428F0
+     FABLE_FORCEINLINE void resize(unsigned int newSize) { resize(newSize, long()); }
+ };
++}
+ 
+ namespace NParticleEngine {
+ class CParticleSystem { public:
+@@ -136,7 +142,7 @@
+     bool          StayWithEmitter : 1;              // +0x94 bit 0
+     unsigned char _pad95[0xac - 0x95];
+     CEnginePrimitiveSpriteTrail TrailUpdatePrimitive;   // +0xac
+-    CLongVector   PrimIDList;                       // +0x12c
++    std::vector<long>   PrimIDList;                       // +0x12c
+     bool NeedsPrim(unsigned int i) { return PrimIDList.size() <= i || PrimIDList[i] == -1; }
+     virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& parent);
+ };

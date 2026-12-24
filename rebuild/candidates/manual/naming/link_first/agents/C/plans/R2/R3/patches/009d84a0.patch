@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp b/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
+--- a/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
++++ b/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall std::_Rb_tree<long, struct std::pair<long const, class NProfileTimer::CProfilingInfo>, struct std::_Select1st<struct std::pair<long const, class NProfileTimer::CProfilingInfo>>, struct std::less<long>, class std::allocator<struct std::pair<long const, class NProfileTimer::CProfilingInfo>>>::clear(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D84A0.
+ // CTCCarryable::OnKill @ 0047c880  (51 bytes)
+ // Leaf: ?clear_009d84a0@@YIXPAVCTCCarryable@@@Z
+ // Name: clear_009d84a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+@@ -15,27 +17,14 @@
+ //       this->m0->fc = this->m0;
+ //       this->m4 = 0;
+ //   }
+-
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++namespace NProfileTimer {
++class CProfilingInfo { public:
++    long        Words[2];
++    CCharString Name;                               // +0x08
+ };
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009d8460(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall clear_009d84a0(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009d8460(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++}
++#include "stlport/fable_map.h"
++template void std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo> >, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo> > >::clear();

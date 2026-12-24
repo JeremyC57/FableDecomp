@@ -1,0 +1,46 @@
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp
+@@ -42,24 +42,33 @@
+ };
+ struct CAnimationBank {
+ };
+-struct CManager {
++class CCharString;
++namespace NAnimationEvents {
++class CManager { public:
+     void*           __vftable;
+     CAnimationBank* m_pBank;                       // +0x04
+     unsigned char   _pad08[0x35];
+     bool            m_useEmbeddedEvents;           // +0x3d
+-    bool  AnimHasEmbeddedEvent(long animation, long event);     // 0x006F90D0
+-    float GetEmbeddedEventFrame(long animation, long event);    // 0x006F9130
+-    float GetEventFrame(long animation, long event);            // 0x006F96C0
+-    float GetEventTimeInSeconds(long animation, long event);
++private:
++    bool  AnimHasEmbeddedEvent(unsigned long animation, const CCharString& event) const;     // 0x006F90D0
++public:
++private:
++    float GetEmbeddedEventTime(unsigned long animation, const CCharString& event) const;    // 0x006F9130
++public:
++private:
++    float GetExtraEventTime(unsigned long animation, const CCharString& event) const;            // 0x006F96C0
++public:
++    float GetEventTimeInSeconds(unsigned long animation, const CCharString& event) const;
+ };
+-float CManager::GetEventTimeInSeconds(long animation, long event)
++}
++float NAnimationEvents::CManager::GetEventTimeInSeconds(unsigned long animation, const CCharString& event) const
+ {
+     CCountedPointer_C3DAnimationStats stats = ((C3DAnimationInfo*)((CMeshDataBank*)m_pBank)->PeekAnimation(animation))->GetAnimationStats();
+     float frame;
+     if (m_useEmbeddedEvents && AnimHasEmbeddedEvent(animation, event))
+-        frame = GetEmbeddedEventFrame(animation, event);
++        frame = GetEmbeddedEventTime(animation, event);
+     else
+-        frame = GetEventFrame(animation, event);
++        frame = GetExtraEventTime(animation, event);
+     double seconds = frame * stats->m_secondsPerFrame;
+     return (float)seconds;
+ }
+\ No newline at end of file

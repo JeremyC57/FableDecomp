@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/46/CThingMarkerDef_Copy_004644c0.cpp b/rebuild/src/compiled/00/46/CThingMarkerDef_Copy_004644c0.cpp
+--- a/rebuild/src/compiled/00/46/CThingMarkerDef_Copy_004644c0.cpp
++++ b/rebuild/src/compiled/00/46/CThingMarkerDef_Copy_004644c0.cpp
+@@ -23,7 +23,7 @@
+ };
+ class CThingBaseDef : public CDefClassBase {
+ public:
+-    void CopyBase(const CDefClassBase* src);        // 0x00463950
++    CThingBaseDef& operator=(const CThingBaseDef& other);        // 0x00463950
+     unsigned char _pad04[0x6c];
+ };
+ class CThingMarkerDef : public CThingBaseDef {
+@@ -37,7 +37,7 @@
+ void CThingMarkerDef::Copy(const CDefClassBase* src)
+ {
+     const CThingMarkerDef* s = static_cast<const CThingMarkerDef*>(src);
+-    CThingBaseDef::CopyBase(src);
++    CThingBaseDef::operator=(*s);
+     Graphic = s->Graphic;
+     TriggerType = s->TriggerType;
+     Properties = s->Properties;

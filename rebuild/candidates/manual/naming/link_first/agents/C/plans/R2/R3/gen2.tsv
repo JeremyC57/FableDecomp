@@ -1,0 +1,187 @@
+0059adf0	-	errors: 8x C2039: '_Deque_iterator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\0059adf0.gen.cpp(4) : error C2143: syntax error : missing ';' before '<' Z:\tmp\claude-0\s\91284 || 4x C2039: '_Deque_iterator' : is not a member of 'std' Z:\tmp\claude-0\s\912842151751
+00579044	-	errors: 2x differs: access_iterator_tag@0@PAH@Z: 42 bytes differ, first +0 of 2d || 2x differs: access_iterator_tag@0@PAH@Z: 73 bytes differ, first +0 of 4a || 1x differs: access_iterator_tag@0@PAH@Z: 43 bytes differ, first +3 of 2e
+005e3d50	-	errors: 26x C2039: 'Sort' : is not a member of 'CVectorMap<K,V,CompareType>'         with         [             K=unsigned long,             V=CAnimationEntry,             CompareType=CKeyPairCompareLess<unsigned
+004ae550	-	errors: 22x C2653: 'std' : is not a class or namespace name Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\004ae550.gen.cpp(5) : error C2143: syntax error : missing ';' before '<' Z:\tmp\claude-0\s\912842151 || 20x C2653: 'std' : is not a class or namespace name Z:\tmp\claude-0\s\912842151751\s
+0059adf0	-	errors: 12x C2976: 'std::_Deque_iterator' : too few template arguments         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_deque.h(64) : see declaration of 'std::_Deque_iter
+00579044	00578bde ??$__copy_ptrs@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z	
+005e3d50	005e3cd0 ?Sort@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXXZ	
+004ae550	-	errors: 9x C2065: 'CScriptConversation' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\004ae550.gen.cpp(7) : error C3861: 'CScriptConversation': identifier not found, even with argum || 8x C2065: 'CScriptConversation' : undeclared identifier Z:\tmp\claude-0\s\91284215175
+0098d320	-	anonymous
+00d7c470	-	errors: 12x differs: CCharString@@V1@@std@@@2@@Z: 38 bytes differ, first +0 of 35 || 6x differs: CCharString@@V1@@std@@@2@@Z: 53 bytes differ, first +0 of 46 || 4x differs: g@@V1@@std@@@3@@std@@QAEXXZ: 37 bytes differ, first +0 of 29
+00e68b20	-	errors: 12x differs: CCharString@@V1@@std@@@2@@Z: 38 bytes differ, first +0 of 35 || 6x differs: CCharString@@V1@@std@@@2@@Z: 53 bytes differ, first +0 of 46 || 4x differs: g@@V1@@std@@@3@@std@@QAEXXZ: 37 bytes differ, first +0 of 29
+00ee2db0	-	no rule for public: void __thiscall std::map<class CCharString, class CCharString, struct st
+00a70280	-	no rule for void __fastcall std::__adjust_heap<struct std::pair<class CCharString, class C3D
+00a71a40	-	no rule for void __fastcall std::__adjust_heap<struct std::pair<class CCharString, class C3D
+00d823a0	-	no rule for void __fastcall RunCutsceneMacro(class CCharString const &, class std::map<class
+00e2a900	-	no rule for void __fastcall RunCutsceneMacro(class CCharString const &, class std::map<class
+00e3e720	-	no rule for void __fastcall RunCutsceneMacro(class CCharString const &, class std::map<class
+00e80d60	-	no rule for void __fastcall RunCutsceneMacro(class CCharString const &, class std::map<class
+00cff9a0	-	errors: 16x differs: iptedThingBase@@@std@@@2@@Z: 38 bytes differ, first +0 of 35 || 8x differs: Base@@@std@@@3@@std@@QAEXXZ: 37 bytes differ, first +0 of 29 || 6x differs: hingBase@@@std@@@3@@std@@@Z: 58 bytes differ, first +0 of 44
+00817950	-	anonymous
+008182e0	-	anonymous
+008183e0	-	anonymous
+008168b0	-	anonymous
+008169b0	-	anonymous
+0057713f	-	no rule for public: void __thiscall std::vector<struct CTCInventoryExperience::ExperienceSpe
+005c1489	005c2996 ??$__copy_backward_ptrs@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z	
+005f8c0a	005f9132 ??$__copy_ptrs@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@00ABU__false_type@0@@Z	
+0051a350	-	errors: 12x differs: 4CMapInfo@@QAEAAV0@ABV0@@Z: 121 bytes differ, first +0 of 8d || 6x differs: 4CMapInfo@@QAEAAV0@ABV0@@Z: 180 bytes differ, first +0 of ca
+0051b560	-	no rule for public: void __thiscall std::vector<class CMapInfo, class std::allocator<class C
+009b56f0	-	no rule for void __fastcall std::__linear_insert<struct std::pair<unsigned long, unsigned lo
+009b69a0	-	no rule for void __fastcall std::__linear_insert<struct std::pair<unsigned long, long> *, st
+0047200d	-	no rule for public: __thiscall std::vector<enum EOpinionAttitudeType, class std::allocator<e
+009d84a0	-	no landed text has the types CProfilingInfo NProfileTimer
+009d8570	-	no landed text has the types CProfilingInfo NProfileTimer
+0122a7c0	-	no landed text has the types CProfilingInfo NProfileTimer
+00befbc0	-	no rule for public: void __thiscall std::vector<struct std::pair<struct std::pair<long, long
+009f5d70	-	no rule for public: __thiscall std::vector<class CInputEvent, class std::allocator<class CIn
+00592d0a	005924d0 ??$__copy_ptrs@PAVCContextSensitiveItem@CTCInventory@@PAV12@@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABU__false_type@0@@Z	
+00619890	-	no rule for void __fastcall GFSerialiseVectorBinaryIn<enum CHeroLogBook::CHeroLogBookEntry::
+00aef1f0	-	no rule for protected: void __thiscall std::vector<class CCountedPointer<class CGuiVarTransf
+00aefaa0	-	no rule for protected: void __thiscall std::vector<class CCountedPointer<class CGuiVarTransf
+0085e570	-	no rule for protected: void __thiscall std::vector<class NThingMap::CMapwhoLevelInfo, class 
+0099b9a0	-	no rule for public: void __thiscall std::_String_base<unsigned short, class std::allocator<u
+005953e2	-	no rule for public: struct std::map_T_00486055 * __thiscall std::map_T_00486055::map(void)
+0059adf0	00428928 ??E?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ	
+0059adfc	00428928 ??E?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ	
+006d86d0	-	no rule for public: struct std::_Rb_tree_iterator<struct std::pair<long const, class CDefStr
+0082afa0	-	no rule for public: struct std::_List_iterator<class CMiniMapDisplay::CMarkerInfo> __thiscal
+00456531	-	no rule for public: __thiscall std::vector<class CCharString, class std::allocator<class CCh
+004e241c	-	no rule for public: __thiscall std::vector<class CCharString, class std::allocator<class CCh
+004e32f9	-	no rule for public: __thiscall std::vector<class CCharString, class std::allocator<class CCh
+00506940	-	errors: 18x differs: BVCCharString@@J@std@@@2@@Z: 40 bytes differ, first +0 of 35 || 3x differs: BVCCharString@@J@std@@@2@@Z: 47 bytes differ, first +0 of 3b || 3x differs: rString@@J@std@@@3@@std@@@Z: 59 bytes differ, first +0 of 44
+0098d9f0	-	errors: 18x differs: BVCCharString@@J@std@@@2@@Z: 37 bytes differ, first +1 of 35 || 3x differs: BVCCharString@@J@std@@@2@@Z: 41 bytes differ, first +1 of 3b || 3x differs: rString@@J@std@@@3@@std@@@Z: 54 bytes differ, first +0 of 44
+009d4ce0	-	errors: 18x differs: BVCCharString@@J@std@@@2@@Z: 40 bytes differ, first +0 of 35 || 3x differs: BVCCharString@@J@std@@@2@@Z: 45 bytes differ, first +0 of 3b || 3x differs: rString@@J@std@@@3@@std@@@Z: 59 bytes differ, first +0 of 44
+00459e46	-	no rule for public: __thiscall std::_Rb_tree<class CCharString, struct std::pair<class CChar
+004e4552	-	no rule for public: __thiscall std::_Rb_tree<class CCharString, struct std::pair<class CChar
+004e5eec	-	no rule for public: __thiscall std::_Rb_tree<class CCharString, struct std::pair<class CChar
+004e3e2a	-	no rule for public: __thiscall std::map<class CCharString, long, struct std::less<class CCha
+0045c2e8	-	no rule for public: class std::vector<class CCharString, class std::allocator<class CCharStr
+004e3fd0	-	no rule for public: class std::vector<class CCharString, class std::allocator<class CCharStr
+00e54c50	-	no rule for public: class std::vector<class CCharString, class std::allocator<class CCharStr
+0043fe80	00630d90 ??1?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	
+004b3260	-	errors: 18x differs: ee_node@VCCharString@@@2@@Z: 41 bytes differ, first +0 of 35 || 3x differs: ee_node@VCCharString@@@2@@Z: 47 bytes differ, first +0 of 3b || 3x differs: r@VCCharString@@@3@@std@@@Z: 60 bytes differ, first +0 of 44
+004b35e0	-	errors: 18x differs: ee_node@VCCharString@@@2@@Z: 41 bytes differ, first +0 of 35 || 3x differs: ee_node@VCCharString@@@2@@Z: 47 bytes differ, first +0 of 3b || 3x differs: r@VCCharString@@@3@@std@@@Z: 60 bytes differ, first +0 of 44
+00709b10	-	errors: 18x differs: ee_node@VCCharString@@@2@@Z: 40 bytes differ, first +0 of 35 || 3x differs: ee_node@VCCharString@@@2@@Z: 43 bytes differ, first +0 of 3b || 3x differs: r@VCCharString@@@3@@std@@@Z: 59 bytes differ, first +1 of 44
+00a2d090	00630d90 ??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	
+004d0d60	-	no rule for void __fastcall std::__adjust_heap<struct std::pair<float, class CCharString> *,
+004d2060	-	no rule for protected: void __thiscall std::vector<struct std::pair<float, class CCharString
+004e6d8a	-	no rule for public: __thiscall std::pair<class CCharString, class CTCBase::CRegisteredTCInfo
+004dbf08	-	errors: 9x C2146: syntax error : missing ';' before identifier '__copy_backward_ptrs' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_containers.h(447) : error C2065: 'I' : und || 3x C2039: 'CRegisteredTCInfo' : is not a member of 'CTCBase'         Z:\tmp\claude-0\
+004dd860	-	errors: 9x C2146: syntax error : missing ';' before identifier '__copy_backward_ptrs' Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_containers.h(447) : error C2065: 'I' : und || 3x C2039: 'CRegisteredTCInfo' : is not a member of 'CTCBase'         Z:\tmp\claude-0\
+004dd6d4	004da738 ??$__copy_ptrs@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z	
+004e3c6e	-	no rule for public: __thiscall std::vector<struct std::pair<long, class CCharString>, class 
+006bab80	-	no rule for public: __thiscall std::set<class CCharString, struct std::less<class CCharStrin
+005192b0	005149b0 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@QAE@XZ	
+0051bb80	-	no rule for public: __thiscall std::vector<class C2DLineF, class std::allocator<class C2DLin
+009ccc00	-	errors: 18x differs: BVCCharString@@K@std@@@2@@Z: 38 bytes differ, first +3 of 35 || 3x differs: BVCCharString@@K@std@@@2@@Z: 44 bytes differ, first +3 of 3b || 3x differs: rString@@K@std@@@3@@std@@@Z: 60 bytes differ, first +0 of 44
+009d38d0	00630d90 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	
+0058117e	-	no rule for public: struct std::_Rb_tree_iterator<struct std::pair<class CCharString const, 
+00593f00	-	no rule for public: struct std::_List_iterator<struct std::pair<class CCharString, class CCh
+00655e0b	00440bd0 ??$__copy_ptrs@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABU__false_type@0@@Z	
+006eab60	-	no rule for public: struct std::pair<struct std::_Rb_tree_iterator<struct std::pair<class CC
+0075fc40	-	errors: 12x differs: rString@@@std@@@std@@QAE@XZ: 15 bytes differ, first +0 of 17 || 8x differs: rString@@@std@@@std@@QAEXXZ: 36 bytes differ, first +0 of 31 || 4x differs: rString@@@std@@@std@@QAEXXZ: 45 bytes differ, first +0 of 38
+0077f270	-	no rule for public: void __thiscall std::vector<struct std::pair<class CCharString, class C3
+01229d00	-	errors: 18x differs: ng@@@std@@@std@@@std@@@2@@Z: 41 bytes differ, first +0 of 35 || 9x differs: ng@@@std@@@std@@@std@@@2@@Z: 92 bytes differ, first +0 of 70
+01229d60	-	errors: 18x differs: ng@@@std@@@std@@@std@@@2@@Z: 41 bytes differ, first +0 of 35 || 9x differs: ng@@@std@@@std@@@std@@@2@@Z: 92 bytes differ, first +0 of 70
+009d3420	-	no rule for private: struct std::_Rb_tree_node<struct std::pair<class CCharString const, uns
+009e7c00	-	no rule for public: void __thiscall std::vector<struct std::pair<class CCharString, class CS
+009eb430	-	no rule for private: struct std::_Rb_tree_node<struct std::pair<class CCharString const, cla
+006f9820	-	no rule for public: void __thiscall C3DAnimationStats::GetAllEventNames(class std::vector<cl
+00af3700	-	no rule for void __fastcall std::__linear_insert<struct std::pair<class CCharString, class N
+00cb72a0	-	no rule for public: void __thiscall std::vector<struct std::pair<class CCharString, class CS
+0059a238	-	no rule for bool __cdecl std::operator==<unsigned short, class std::char_traits<unsigned sho
+0047ed0a	-	no rule for public: struct std::pair<struct std::_Rb_tree_iterator<struct std::pair<class CW
+005957d9	-	no rule for public: struct std::pair<struct std::_Rb_tree_iterator<struct std::pair<class CW
+009b58b0	-	no rule for void __fastcall std::__unguarded_linear_insert<class CWideString *, class CWideS
+00a60c30	-	errors: 6x C2065: 'CWideString' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00a60c30.gen.cpp(6) : error C3861: 'CWideString': identifier not found, even with argument-dependent lo || 5x C2065: 'CWideString' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratc
+00afae50	-	no rule for public: void __thiscall NParticleEngine::CParticleSystem::ClearParticle(class st
+00b0dc20	-	no rule for public: class std::_List_iterator<class std::_List_val<class NParticleEngine::CP
+00af5770	-	no rule for public: void __thiscall NParticleEngine::CParticleSystem::ClearDecal(class std::
+0042d41e	-	no rule for public: long & __thiscall std::map<class NUISystem::CComponent *, long, struct s
+0047d78b	-	no rule for public: class NUISystem::CComponent ** __thiscall std::vector<class NUISystem::C
+0053fcd0	-	no rule for public: void __thiscall std::vector<class NUISystem::CComponent *, class std::al
+00558770	-	no rule for public: void __thiscall std::vector<class CCountedPointer<class NUISystem::CComp
+00545f00	-	no rule for public: class CCountedPointer<class NUISystem::CComponent> * __thiscall std::vec
+00593f1f	-	no rule for public: struct std::_List_iterator<struct std::pair<class NUISystem::CComponent 
+005959ab	-	errors: 6x differs: ISystem@@@std@@@std@@QAE@XZ: 30 bytes differ, first +0 of 28 || 3x differs: t@NUISystem@@@std@@@std@@@Z: 36 bytes differ, first +0 of 30
+0059525d	-	no rule for public: void __thiscall std::deque<class NUISystem::CComponent *, class std::all
+005790e7	00578bde ??$__copy_backward_ptrs@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z	
+00471865	-	no rule for public: struct std::pair<unsigned long, class CAnimationEntry> * __thiscall std:
+005dd440	-	no rule for public: void __thiscall std::vector<struct std::pair<unsigned long, class CAnima
+005e3c60	-	no rule for public: void __thiscall std::vector<struct std::pair<unsigned long, class CAnima
+005e3d70	-	errors: 4x differs: ess@KVCAnimationEntry@@@@@Z: 91 bytes differ, first +0 of 6d || 3x differs: CAnimationEntry@@@@@@QAEXXZ: 18 bytes differ, first +3 of 19 || 3x C2118: negative subscript Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\engine\CDefString.h(17) : fatal error C118
+00733910	-	no rule for class CGetMaxComboStage __fastcall std::for_each<struct std::pair<unsigned long,
+004ebc16	-	no rule for public: class std::vector<class CCardPositionsDef> & __thiscall std::vector<clas
+005c1140	-	errors: 9x C2036: 'NInventory::CItem *' : unknown size         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_containers.h(779) : see reference to function template instantiat || 2x C2653: 'NInventory' : is not a class or namespace name Z:\tmp\claude-0\s\912842151
+005c13f9	-	errors: 12x C2036: 'NInventory::CItem *' : unknown size         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_containers.h(347) : see reference to function template instantiat || 2x C2653: 'NInventory' : is not a class or namespace name Z:\tmp\claude-0\s\91284215
+005bdec1	-	no rule for class NInventory::CItem * __fastcall std::find_if<class NInventory::CItem *, cla
+005f911d	005f9132 ??$__copy_ptrs@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	
+005f9a29	-	errors: 4x differs: IABU10@ABU__false_type@0@@Z: 33 bytes differ, first +0 of 26 || 2x differs: IABU10@ABU__false_type@0@@Z: 34 bytes differ, first +0 of 28 || 2x differs: IABU10@ABU__false_type@0@@Z: 46 bytes differ, first +0 of 2f
+005f4c45	-	no rule for public: void __thiscall std::vector<class CDefPointer<class CHeroAbilityDef cons
+0057cdb5	-	no rule for public: void __thiscall std::vector<long, class std::allocator<long>>::resize(un
+00b094b0	-	no rule for public: void __thiscall std::vector<long, class std::allocator<long>>::resize(un
+005c14c4	-	no rule for public: __thiscall std::vector<long, class std::allocator<long>>::vector<long, c
+0084dfe0	-	no rule for struct NShape::CCallShapeSlot1 __fastcall std::for_each<class CCountedPointer<cl
+00471e17	-	no rule for public: class std::vector<enum EOpinionAttitudeType, class std::allocator<enum E
+00471f60	-	no rule for public: __thiscall std::vector<enum EOpinionAttitudeType, class std::allocator<e
+004ecb4d	-	no rule for public: void __thiscall CPersistContext::TransferMap<float, enum EOpinionAttitud
+00757990	-	no rule for public: void __thiscall std::vector<struct std::pair<enum EBodyLocation, class C
+0078cd80	-	no rule for public: struct std::_Rb_tree_node<struct std::pair<unsigned long const, long>> *
+00ad94f0	-	no rule for public: __thiscall std::map<unsigned long, long, struct std::less<unsigned long>
+00ad9b20	-	no rule for public: __thiscall std::map<unsigned long, long, struct std::less<unsigned long>
+009f53c0	-	no rule for public: __thiscall std::vector<class CInputEvent, class std::allocator<class CIn
+009f5540	-	no rule for public: class CInputEvent * __thiscall std::vector<class CInputEvent, class std:
+009f5600	-	no rule for protected: void __thiscall std::vector<class CInputEvent, class std::allocator<c
+005829cd	-	no rule for public: class CTCInventory::CContextSensitiveItem * __thiscall std::vector<class
+0058502d	-	no rule for public: void __thiscall std::vector<class CTCInventory::CContextSensitiveItem, c
+00647319	-	no rule for public: struct std::_List_iterator<class CCountedPointer<class NPlayerGui::CDraw
+00647357	-	no rule for public: struct std::_List_iterator<class CCountedPointer<class NPlayerGui::CDraw
+00647403	-	no rule for public: struct std::_List_iterator<class CCountedPointer<class NPlayerGui::CDraw
+00646b12	-	no rule for public: struct std::_List_iterator<class NPlayerGui::CStatBar::CChangeText> __th
+00ad9720	-	no rule for protected: void __thiscall std::vector<class CVertexGroupBlock, class std::alloc
+00412c10	-	no rule for public: void __thiscall std::vector<class CActionInputControl, class std::alloca
+0121f1a0	-	no rule for public: static class std::map<class CCharString, class std::vector<class CCharSt
+0121f1e0	-	no rule for public: static class std::map<class CCharString, class std::vector<class CCharSt
+00b3b8e0	-	errors: 30x differs: esourceManager@@@std@@@2@@Z: 34 bytes differ, first +3 of 2d || 9x C2039: 'CExternalTextureAllocationInfo' : is not a member of 'CEngineResourceManager'         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\engine\CEngineResourceManager.h(418)  || 5x diffe
+00432c70	-	no rule for public: class std::vector<struct std::pair<unsigned long, class CDefClassBase::C
+00432e60	-	no rule for public: class std::vector<struct std::pair<unsigned long, class CDefClassBase::C
+00434450	-	no rule for public: class std::vector<struct std::pair<unsigned long, class CDefClassBase::C
+004345a0	-	no rule for public: class std::vector<struct std::pair<unsigned long, class CDefClassBase::C
+006313a0	-	no rule for public: class std::vector<struct std::pair<unsigned long, class CDefClassBase::C
+0067c980	-	no rule for public: class std::vector<struct std::pair<unsigned long, class CDefClassBase::C
+004ae550	00718080+h ?clear@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEXXZ	
+004ae760	00718080+h ??1?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE@XZ	
+004ae7b0	-	errors: 18x differs: ptConversation@@@std@@@2@@Z: 33 bytes differ, first +0 of 2d || 9x C2065: 'CScriptConversation' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\004ae7b0.gen.cpp(7) : error C3861: 'CScriptConversation': identifier not found, even with argum || 8x C2065
+004ae810	-	errors: 18x differs: ptConversation@@@std@@@2@@Z: 36 bytes differ, first +0 of 2d || 9x C2065: 'CScriptConversation' : undeclared identifier Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\004ae810.gen.cpp(7) : error C3861: 'CScriptConversation': identifier not found, even with argum || 8x C2065
+004ae8a0	-	errors: 15x differs: no code || 10x differs: ??1CTestQuest@@QAE@XZ: 27 bytes differ, first +0 of 33 || 5x differs: uest@@0ABU__false_type@0@@Z: 48 bytes differ, first +0 of 49
+0046923d	-	no rule for public: void __thiscall CPersistContext::TransferMap<class CBlendedParticleEffec
+00567f80	00567790 ??1?$_List_base@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ	
+00b42b10	-	no rule for public: void __thiscall std::vector<class CEngineMap *, class std::allocator<cla
+00b42c70	-	no rule for public: void __thiscall std::vector<class CEngineMap *, class std::allocator<cla
+00b44170	-	no rule for public: void __thiscall std::vector<class CEngineMap *, class std::allocator<cla
+006c2710	-	no rule for public: struct std::_List_iterator<class CCountedPointer<class CLevelLoader::COb
+0080fd90	-	no rule for public: void __thiscall std::vector<class C3DVector, class std::allocator<class 
+00b18110	-	no rule for public: void __thiscall std::vector<class C3DVector, class std::allocator<class 
+00b18390	-	no rule for public: void __thiscall std::vector<class C3DVector, class std::allocator<class 
+00408a70	-	no rule for protected: void __thiscall std::vector<enum ETutorialCategory, class std::alloca
+00655af3	-	no rule for public: struct std::_List_node<class NPlayerGui::CDrawDamage::SDamageValue> * __
+005c770c	-	no rule for public: void __thiscall std::vector<long, class std::allocator<long>>::resize(un
+00abcf10	-	no rule for public: void __thiscall std::vector<long, class std::allocator<long>>::resize(un
+009c8660	-	errors: 2x C2084: function 'void *operator new(PlacementSize,void *)' already has a body         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\009c8660.gen.cpp(17) : see previous definition of 'new' Z:\tmp || 2x C2084: function 'void *operator new(unsigned int,void *)' already has a body      
+00ad84d0	-	errors: 30x differs: serInternals@@@@@std@@@2@@Z: 42 bytes differ, first +0 of 37 || 15x differs: serInternals@@@@@std@@@2@@Z: 77 bytes differ, first +0 of 5c || 4x C2653: 'QuadricOptimiserInternals' : is not a class or namespace name Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\new\00ad84d0.gen.
+008b2cf0	008b1d80 ??1?$_Rb_tree@W4ECombatSequenceOnStartModuleType@@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceOnStartModuleType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE@XZ	
+0066124b	-	errors: 3x C2976: 'std::_Rb_tree_iterator' : too few template arguments         Z:\tmp\claude-0\s\912842151751\scratchpad\r2\R3\tree\rebuild\include\stlport\fable_map.h(315) : see declaration of 'std::_Rb_tree_i || 2x C2039: 'back_insert_iterator' : is not a member of 'std' Z:\tmp\claude-0\s\9128421
+00b21dd0	-	no rule for public: void __thiscall std::vector<class C3DVector, class std::allocator<class 
+00a3d330	-	no rule for public: __thiscall std::vector<class C3DAnimationStateAlpha, class std::allocato
+00f38410	-	no rule for public: __thiscall std::vector<long, class std::allocator<long>>::vector<long, c
+009f9a50	00630d90 ?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ	
+0098f1e0	-	no rule for public: struct std::_Rb_tree_iterator<struct std::pair<unsigned long const, clas
+00aa6c70	-	no rule for public: void __thiscall std::vector<class C3DIndexedBoneWeight, class std::alloc
+00dc0830	-	no rule for void __fastcall KillAllThingsInVector(class CGameScriptInterfaceBase &, class st
+009ff440	-	no rule for public: void __thiscall std::vector<class CGraphicInfoFrame, class std::allocato
+0073aba0	-	no rule for public: void __thiscall std::list<class CCountedPointer<class CTCCreatureModeMan
+0082cea0	-	no rule for protected: void __thiscall std::vector<class CMinimapData, class std::allocator<
+00951b20	-	no rule for public: void __thiscall std::vector<class C3DVector, class std::allocator<class 
+00698840	-	no rule for public: struct std::_Rb_tree_iterator<struct std::pair<enum NCameraModes::EMode 
+0045d923	-	no rule for public: void __thiscall CPersistContext::TransferMap<float, enum ETargetingType>

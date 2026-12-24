@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryOut_00469309.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryOut_00469309.cpp
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryOut_00469309.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryOut_00469309.cpp
+@@ -23,11 +23,9 @@
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ 
+-struct CDataOutputStreamWriter : CDataOutputStream {
+-};
+ // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x00469345 ?TransferBinaryOut@CBlendedParticleEffectSet@@QBEXAAVCDataOutputStream@@@Z (was ?TransferBinaryOut@CBlendedParticleEffectSet@@QBEXAAUCDataOutputStreamWriter@@@Z)
++//   0x00469345 ?TransferBinaryOut@CBlendedParticleEffectSet@@QBEXAAVCDataOutputStream@@@Z (was ?TransferBinaryOut@CBlendedParticleEffectSet@@QBEXAAUCDataOutputStream@@@Z)
+ class CBlendedParticleEffectSet {
+ public:
+     long  Particle1Index;                                   // +0x00
+@@ -42,6 +40,7 @@
+     T2 second;
+ };
+ template <class T> struct less { };
++template <class T> class allocator { };
+ struct _Rb_tree_node_base {
+     unsigned char       _M_color;                           // +0x00
+     _Rb_tree_node_base* _M_parent;                          // +0x04
+@@ -62,7 +61,7 @@
+     _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
+     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+ };
+-template <class K, class V, class C> class map {
++template <class K, class V, class C, class A> class map {
+ public:
+     typedef pair<const K, V> value_type;
+     typedef _Rb_tree_iterator<value_type> const_iterator;
+@@ -76,21 +75,21 @@
+ }
+ template <class T> struct CPersistTraits;
+ template <> struct CPersistTraits<long> {
+-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const long& value) const { stream.WriteSLONG(value); }
++    void TransferBinaryOut(CDataOutputStream& stream, const long& value) const { stream.WriteSLONG(value); }
+ };
+ template <> struct CPersistTraits<CBlendedParticleEffectSet> {
+-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const CBlendedParticleEffectSet& value) const { value.TransferBinaryOut(*reinterpret_cast<CDataOutputStream*>(&(stream))); }
++    void TransferBinaryOut(CDataOutputStream& stream, const CBlendedParticleEffectSet& value) const { value.TransferBinaryOut(stream); }
+ };
+ template <class V, class K, class C>
+-void __fastcall GFSerialiseMapBinaryOut(CDataOutputStreamWriter& stream, const std::map<K, V, C>& value)
++void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& stream, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& value)
+ {
+     CPersistTraits<K> keyTraits;
+     CPersistTraits<V> valueTraits;
+     stream.WriteSLONG(value.size());
+-    for (typename std::map<K, V, C>::const_iterator it = value.begin(); it != value.end(); ++it) {
++    for (typename std::map<K, V, C, std::allocator<std::pair<const K, V> > >::const_iterator it = value.begin(); it != value.end(); ++it) {
+         keyTraits.TransferBinaryOut(stream, it->first);
+         valueTraits.TransferBinaryOut(stream, it->second);
+     }
+ }
+ template void __fastcall GFSerialiseMapBinaryOut<CBlendedParticleEffectSet, long, std::less<long> >(
+-    CDataOutputStreamWriter& stream, const std::map<long, CBlendedParticleEffectSet, std::less<long> >& value);
+\ No newline at end of file
++    CDataOutputStream& stream, const std::map<long, CBlendedParticleEffectSet, std::less<long>, std::allocator<std::pair<const long, CBlendedParticleEffectSet> > >& value);
+\ No newline at end of file

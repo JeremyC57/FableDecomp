@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/7b/CTCGuard_scalardeletingdestructor_007b5110.cpp b/rebuild/src/compiled/00/7b/CTCGuard_scalardeletingdestructor_007b5110.cpp
+--- a/rebuild/src/compiled/00/7b/CTCGuard_scalardeletingdestructor_007b5110.cpp
++++ b/rebuild/src/compiled/00/7b/CTCGuard_scalardeletingdestructor_007b5110.cpp
+@@ -1,14 +1,16 @@
+-class CTCGuard { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CTCGuard_dtor(CTCGuard* guard);
+-void operator delete(void*);
+-
+-void* __fastcall CTCGuard_scalar_deleting_destructor(CTCGuard* guard, int edx_unused, unsigned int flags)
+-{
+-    CTCGuard_dtor(guard);
+-    if (flags & 1)
+-        operator delete(guard);
+-    return guard;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CTCGuard::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007B5110.
++#define FABLE_RETAIL_CTCGUARD_PURE_OVERRIDE_DECLS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_GUARD_REACT_TO_BRIBE_PASS27
++#define FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
++#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CTCGUARD_DRIVER_CTOR
++#include "engine/ETCInterfaceType.h"
++#include "engine/EOpinionDeedType.h"
++#include "engine/CTCGuard.h"
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne(CThing& thing) { return new CTCGuard(thing); }
++}

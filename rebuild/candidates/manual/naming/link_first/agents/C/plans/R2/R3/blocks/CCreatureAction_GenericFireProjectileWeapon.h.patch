@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
+--- a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
+@@ -55,6 +55,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008BFA40): ??0CCreatureAction_GenericFireProjectileWeapon@@QAE@XZ.
++    CCreatureAction_GenericFireProjectileWeapon();
++#endif
+     virtual void PerformAction();                                         // slot 3 0x008BF280 ?PerformAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
+     virtual void FinishAction();                                          // slot 4 0x008BF500 ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0180 ?Clone@CCreatureAction_GenericFireProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ

@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/75/STL_linearinsert_00758e00.cpp b/rebuild/src/compiled/00/75/STL_linearinsert_00758e00.cpp
+--- a/rebuild/src/compiled/00/75/STL_linearinsert_00758e00.cpp
++++ b/rebuild/src/compiled/00/75/STL_linearinsert_00758e00.cpp
+@@ -12,24 +12,28 @@
+ // Shape: copy_backward stays a call here (it is out of line in this module); `*first = val` is an 11-dword
+ // `rep movsd` (implicit operator=); the by-value argument copy in the else arm is memberwise -- the key already
+ // loaded for the compare (`mov [eax],ecx`) then 10 dwords -- so the record has a user copy constructor.
++enum EBodyLocation { BODY_LOCATION_NONE = 0 };
++class CWoundMorphs { public:
++    class CEntry { public:
++        long Words[10];
++    };
++};
+ namespace std {
+-
+-struct SRecordBody28 { long Words[10]; };
+-
+-struct SKeyedRecord2C {                                // 0x2C bytes
+-    long          Key;                                 // +0x00
+-    SRecordBody28 Body;                                // +0x04
+-    SKeyedRecord2C(const SKeyedRecord2C& r) : Key(r.Key), Body(r.Body) { }
++template <class A, class B> struct pair {
++    A first;
++    B second;
++    pair(const pair& other) : first(other.first), second(other.second) {}
+ };
+-
+-struct CKeyCompareLess {
+-    bool operator()(const SKeyedRecord2C& a, const SKeyedRecord2C& b) const { return a.Key < b.Key; }
++}
++template <class K, class V> class CKeyPairCompareLess { public:
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+-
+-SKeyedRecord2C* __fastcall copy_backward(SKeyedRecord2C* first, SKeyedRecord2C* last, SKeyedRecord2C* result);   // 0x00758C50
+-void __fastcall __unguarded_linear_insert(SKeyedRecord2C* last, SKeyedRecord2C val, CKeyCompareLess comp);       // 0x00758390
+-
+-void __fastcall __linear_insert(SKeyedRecord2C* first, SKeyedRecord2C* last, SKeyedRecord2C val, CKeyCompareLess comp)
++namespace std {
++template <class InIter, class OutIter> OutIter __fastcall copy_backward(InIter first, InIter last, OutIter result);
++template <class RandomIter, class T, class Compare>
++void __fastcall __unguarded_linear_insert(RandomIter last, T val, Compare comp);
++template <class RandomIter, class T, class Compare>
++void __fastcall __linear_insert(RandomIter first, RandomIter last, T val, Compare comp)
+ {
+     if (comp(val, *first)) {
+         copy_backward(first, last, last + 1);
+@@ -39,4 +43,5 @@
+         __unguarded_linear_insert(last, val, comp);
+ }
+ 
+-}
+\ No newline at end of file
++}
++template void __fastcall std::__linear_insert(std::pair<EBodyLocation, CWoundMorphs::CEntry>*, std::pair<EBodyLocation, CWoundMorphs::CEntry>*, std::pair<EBodyLocation, CWoundMorphs::CEntry>, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry>);

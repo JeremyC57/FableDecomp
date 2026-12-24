@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/43/gapscan_sub0043e0a0_0043e0a0.cpp b/rebuild/src/compiled/00/43/gapscan_sub0043e0a0_0043e0a0.cpp
+--- a/rebuild/src/compiled/00/43/gapscan_sub0043e0a0_0043e0a0.cpp
++++ b/rebuild/src/compiled/00/43/gapscan_sub0043e0a0_0043e0a0.cpp
+@@ -1,7 +1,17 @@
++// public: virtual __thiscall CIntelligentPointer<class CThing>::~CIntelligentPointer<class CThing>(void)
+ // Leaf: _ForwardCall_0043e0a0
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0043E0A0.
+ // Name: ForwardCall_0043e0a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ForwardCall) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+ // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00a01c10();
+-extern "C" void ForwardCall_0043e0a0() { ForwardTarget_00a01c10(); }
+\ No newline at end of file
++#pragma inline_depth(0)
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
++namespace {
++void DestroyOne(CIntelligentPointer<CThing>* pointer)
++{
++    pointer->CIntelligentPointer<CThing>::~CIntelligentPointer();
++}
++}

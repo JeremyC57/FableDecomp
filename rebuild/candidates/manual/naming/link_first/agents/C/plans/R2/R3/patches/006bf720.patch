@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bf720.cpp b/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bf720.cpp
+--- a/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bf720.cpp
++++ b/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bf720.cpp
+@@ -1,3 +1,5 @@
++// void __fastcall OnInitialActivate(class CTCVillage *)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF720.
+ // Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+ // Leaf: OnInitialActivate
+ 
+@@ -5,7 +7,7 @@
+ 
+ // __fastcall/__fastcall member on the inner object:
+ //   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_006bf6a0(CInner* self, void* p, unsigned char flag);
++extern void __fastcall Sort_SElement24_006bf6a0(CInner* self, void* p, unsigned char flag);
+ 
+ class CTCVillage
+ { public:
+@@ -23,7 +25,7 @@
+ {
+     if (self->md)
+     {
+-        InnerActivate_006bf6a0(self->m0, self->ParentThing, self->mc);
++        Sort_SElement24_006bf6a0(self->m0, self->ParentThing, self->mc);
+         self->md = 0;
+     }
+ }
+\ No newline at end of file

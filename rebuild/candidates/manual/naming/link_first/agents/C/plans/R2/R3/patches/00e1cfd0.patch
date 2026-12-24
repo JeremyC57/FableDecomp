@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_PhaseOne_00e1cfd0.cpp b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_PhaseOne_00e1cfd0.cpp
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_PhaseOne_00e1cfd0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_PhaseOne_00e1cfd0.cpp
+@@ -67,9 +67,9 @@
+     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
+ };
+ class CScriptGameResourceObjectMovieBase { public:            // vtable 0x01260EF4, 0x10 bytes
+-    void* _body[4];
++    void* _body[3];
+     CScriptGameResourceObjectMovieBase();              // 0x006E7B60 (out-of-line ctor; Ego_r/FableWin ??0CScriptGameResourceObjectMovieBase@@QAE@XZ)
+-    void Destroy();                                    // 0x006E7B80
++    virtual ~CScriptGameResourceObjectMovieBase();                                    // 0x006E7B80
+ };
+ // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+ //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
+@@ -161,7 +161,6 @@
+     game->PauseAllNonScriptedEntities(true);
+     RunCutsceneMacro("CS_WIZARD_BATTLE_INTRO", cast, 0, 0, false, true);
+     game->PauseAllNonScriptedEntities(false);
+-    movie.Destroy();
+     }
+     hero.Destroy();
+     }

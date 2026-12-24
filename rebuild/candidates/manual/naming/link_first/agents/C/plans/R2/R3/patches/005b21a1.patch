@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/5b/CTCCarryable_OnKill_005b21a1.cpp b/rebuild/src/compiled/00/5b/CTCCarryable_OnKill_005b21a1.cpp
+--- a/rebuild/src/compiled/00/5b/CTCCarryable_OnKill_005b21a1.cpp
++++ b/rebuild/src/compiled/00/5b/CTCCarryable_OnKill_005b21a1.cpp
+@@ -1,3 +1,5 @@
++// public: void __thiscall std::_Rb_tree<class NUISystem::CComponent *, struct std::pair<class NUISystem::CComponent *const, struct std::pair<class CWideString, long>>, struct std::_Select1st<struct std::pair<class NUISystem::CComponent *const, struct std::pair<class CWideString, long>>>, struct std::less<class NUISystem::CComponent *>, class std::allocator<struct std::pair<class NUISystem::CComponent *const, struct std::pair<class CWideString, long>>>>::clear(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B21A1.
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit rows/005ac10e/respell/005b21a1 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+@@ -7,6 +9,8 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; }
++class CWideString;
+ namespace NUISystem { class CComponent; class CList; }
+ namespace std {
+ typedef NUISystem::CComponent* Key;

@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
+--- a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
++++ b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
+@@ -10,16 +10,17 @@
+     CEventBase_NEntityEvents() : m_eventType(0) { }
+ };
+ 
+-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
++class CBaseObject;
++class CBaseIntelligentPointer { public:                   // 8 bytes: vptr + the pointee link
+     virtual void v00();
+     void* m_pItem;                                 // +0x04
+     CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
++    void SetPItem(CBaseObject* item);                     // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
++struct CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
+     virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
++    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(static_cast<CBaseObject*>(item)); }
+ };
+ class CIVCountedPointeeBase { public:
+     virtual void Destroy(int flags);               // slot 0

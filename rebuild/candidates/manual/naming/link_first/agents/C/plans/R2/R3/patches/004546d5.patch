@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/45/CAppearanceModifierDef_GetSizeofClass_004546d5.cpp b/rebuild/src/compiled/00/45/CAppearanceModifierDef_GetSizeofClass_004546d5.cpp
+--- a/rebuild/src/compiled/00/45/CAppearanceModifierDef_GetSizeofClass_004546d5.cpp
++++ b/rebuild/src/compiled/00/45/CAppearanceModifierDef_GetSizeofClass_004546d5.cpp
+@@ -1,10 +1,16 @@
++// public: virtual unsigned long __thiscall CAppearanceModifierDef::GetSizeofClass(void)
+ // Leaf: ?CAppearanceModifierDef_GetSizeofClass@@YIKPBVCSpecialAbilitiesDrainLifeDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004546D5.
+ #pragma optimize("s",on)
+-class CSpecialAbilitiesDrainLifeDef { public: char pad[0x70]; };
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_ALLOC
++#define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CAppearanceModifierDef.h"
+ 
+-unsigned long __fastcall CAppearanceModifierDef_GetSizeofClass(const CSpecialAbilitiesDrainLifeDef* self)
++unsigned long CAppearanceModifierDef::GetSizeofClass()
+ {
+-    (void)self;
+-    return 0x70;
++    return 112;
+ }
+-// Stand-in (owner rule 2026-11-05): CAppearanceModifierDef_GetSizeofClass for CAppearanceModifierDef::GetSizeofClass; RTTI vtable slot ?GetSizeofClass@CAppearanceModifierDef@@UAEKXZ + PDB name set (fablewin).

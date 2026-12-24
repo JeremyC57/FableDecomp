@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CDrunkennessDef.h b/rebuild/include/engine/CDrunkennessDef.h
+--- a/rebuild/include/engine/CDrunkennessDef.h
++++ b/rebuild/include/engine/CDrunkennessDef.h
+@@ -17,6 +17,11 @@
+ // emitted in the user object debug\tc_drunkenness.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
+ public: static CCharString FABLE_FASTCALL StatGetTypeName();
+ #endif
++#ifdef FABLE_RETAIL_CDRUNKENNESSDEF_COPY_DECL
++    // Opt-in (row 0x004E0F1B): PDB name. Declaration only, no layout change.
++public:
++    virtual void Copy(const class CDefClassBase* source);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(23, offsetof(CDrunkennessDef, DrunkennessThresholdMult) == 0x28);
+ FABLE_STATIC_ASSERT_AT(24, sizeof(CDrunkennessDef) == 0x2c);

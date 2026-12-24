@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp
+--- a/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp
+@@ -1 +1,11 @@
+-void __fastcall CFileDataOutputStream_Close() {}
+\ No newline at end of file
++// public: virtual void __thiscall CFileDataOutputStream::Close(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00994470.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++#include "engine/CAFile.h"
++
++void CFileDataOutputStream::Close()
++{
++}

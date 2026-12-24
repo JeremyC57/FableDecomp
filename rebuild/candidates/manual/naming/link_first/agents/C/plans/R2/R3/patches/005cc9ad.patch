@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryStats_GetCreatureGroupAsString_005cc9ad.cpp b/rebuild/src/compiled/00/5c/CTCInventoryStats_GetCreatureGroupAsString_005cc9ad.cpp
+--- a/rebuild/src/compiled/00/5c/CTCInventoryStats_GetCreatureGroupAsString_005cc9ad.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryStats_GetCreatureGroupAsString_005cc9ad.cpp
+@@ -12,15 +12,19 @@
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
+ //   leaf's frame; T3 nf416 audit).
+ #pragma optimize("s", on)
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CTCINVENTORYSTATS_PERSONALITY
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PRIVATE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryStats.h"
++#include "engine/CTCInventoryExperience.h"
+ CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+-class CWideString { public:
+-    void* PStringData;
+-};
+ namespace NGameText {
+ class CDataBank { public:                                      // NGameText::CDataBank
+     const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
+@@ -37,10 +41,6 @@
+     CDataBank*    TextBank;                             // +0x14
+ };
+ 
+-namespace NInventory {
+-struct CTCInventoryStats {
+-    CWideString GetCreatureGroupAsString(unsigned long groups);
+-};
+ CWideString CTCInventoryStats::GetCreatureGroupAsString(unsigned long groups)
+ {
+     CDataBank* bank = CMainGameComponent::Get()->TextBank;
+@@ -94,4 +94,3 @@
+         return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("CRICETROLL"));
+     return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("CROTHER"));
+ }
+-}
+\ No newline at end of file

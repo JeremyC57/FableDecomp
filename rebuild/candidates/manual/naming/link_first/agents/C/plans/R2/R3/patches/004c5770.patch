@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5770_004c5770.cpp b/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5770_004c5770.cpp
+--- a/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5770_004c5770.cpp
++++ b/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5770_004c5770.cpp
+@@ -10,23 +10,19 @@
+ // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+ // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+ // is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-void __fastcall InsertionSort_004c5190(SElement12* first, SElement12* last, SCompare comp);   // 0x004C5190
+-void __fastcall UnguardedInsertionSortAux_004c2c00(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x004C2C00
+-
+-void __fastcall FinalInsertionSort_SElement12_004c5770(SElement12* first, SElement12* last, SCompare comp)
++#include "engine/NGraphicAppearance_CMeshInfo.h"
++using NGraphicAppearance::CMeshInfo;
++namespace std {
++template <class _RAI, class _Compare> void __fastcall __insertion_sort(_RAI first, _RAI last, _Compare comp);   // 0x004C5190
++template <class _RAI, class _Tp, class _Compare> void __fastcall __unguarded_insertion_sort_aux(_RAI first, _RAI last, _Tp*, _Compare comp);   // 0x004C2C00
++template <class _RAI, class _Compare> void __fastcall __final_insertion_sort(_RAI first, _RAI last, _Compare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_004c5190(first, first + 16, comp);
+-        UnguardedInsertionSortAux_004c2c00(first + 16, last, (SElement12*)0, comp);
++        __insertion_sort(first, first + 16, comp);
++        __unguarded_insertion_sort_aux(first + 16, last, (CMeshInfo*)0, comp);
+     }
+     else
+-        InsertionSort_004c5190(first, last, comp);
+-}
+\ No newline at end of file
++        __insertion_sort(first, last, comp);
++}
++template void __fastcall __final_insertion_sort<CMeshInfo*, CSortPrimaryMeshesLast>(CMeshInfo*, CMeshInfo*, CSortPrimaryMeshesLast);
++}

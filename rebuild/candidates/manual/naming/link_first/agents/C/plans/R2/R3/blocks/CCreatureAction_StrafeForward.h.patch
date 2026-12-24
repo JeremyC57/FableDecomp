@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_StrafeForward.h b/rebuild/include/engine/CCreatureAction_StrafeForward.h
+--- a/rebuild/include/engine/CCreatureAction_StrafeForward.h
++++ b/rebuild/include/engine/CCreatureAction_StrafeForward.h
+@@ -44,6 +44,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_StrafeForward : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_STRAFEFORWARD_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008BFCE0): ??0CCreatureAction_StrafeForward@@QAE@XZ.
++    CCreatureAction_StrafeForward();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0270 ?Clone@CCreatureAction_StrafeForward@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BEE60 ?Initialise@CCreatureAction_StrafeForward@@UAEXXZ
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x008BFF70 ?IsToFaceTarget@CCreatureAction_StrafeForward@@UBE_NXZ

@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/engine/CBlendedParticleEffectSet.h b/rebuild/include/engine/CBlendedParticleEffectSet.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CBlendedParticleEffectSet.h
+@@ -0,0 +1,11 @@
++#ifndef FABLE_ENGINE_CBLENDEDPARTICLEEFFECTSET_H
++#define FABLE_ENGINE_CBLENDEDPARTICLEEFFECTSET_H
++// Ego_r.pdb: sizeof 0x10; element of CMaterialDef::BlendedSwordHitEffects.
++class CBlendedParticleEffectSet {
++public:
++    long  Particle1Index;
++    float Particle1Value;
++    long  Particle2Index;
++    float Particle2Value;
++};
++#endif // FABLE_ENGINE_CBLENDEDPARTICLEEFFECTSET_H

@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/99/CWideString_operator_0099b9a0.cpp b/rebuild/src/compiled/00/99/CWideString_operator_0099b9a0.cpp
+--- a/rebuild/src/compiled/00/99/CWideString_operator_0099b9a0.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_operator_0099b9a0.cpp
+@@ -13,14 +13,16 @@
+ 
+ template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? b : a; }
+ 
+-struct CWideBasicString {
+-    wchar_t* _M_start;            // +0x00
+-    wchar_t* _M_finish;           // +0x04
+-    wchar_t* _M_end_of_storage;   // +0x08
++namespace std { template <class T> class allocator; template <class C, class A> class _String_base { public:
++    C* _M_start;
++    C* _M_finish;
++    C* _M_end_of_storage;
++    __declspec(noreturn) void _M_throw_length_error() const;     // 0x0099C550
++}; }
++struct CWideBasicString : std::_String_base<wchar_t, std::allocator<wchar_t> > {
+     size_t size() const { return _M_finish - _M_start; }
+     size_t max_size() const { return 0x7ffffffe; }
+     size_t capacity() const { return (_M_end_of_storage - _M_start) - 1; }
+-    __declspec(noreturn) void _M_throw_length_error() const;   // 0x0099C550
+     void reserve(size_t n);                        // 0x0099C990
+     FABLE_FORCEINLINE CWideBasicString& append(size_t n, wchar_t c)
+     {

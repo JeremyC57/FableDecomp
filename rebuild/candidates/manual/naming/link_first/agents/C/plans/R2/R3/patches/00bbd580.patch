@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/bb/STL_uninitializedfilln_00bbd580.cpp b/rebuild/src/compiled/00/bb/STL_uninitializedfilln_00bbd580.cpp
+--- a/rebuild/src/compiled/00/bb/STL_uninitializedfilln_00bbd580.cpp
++++ b/rebuild/src/compiled/00/bb/STL_uninitializedfilln_00bbd580.cpp
+@@ -10,10 +10,14 @@
+ //   test, the advanced pointer returned in eax.
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
+-struct SPairByteLong {                       // std::pair<bool, long>, 8 bytes
++class CEngineInternalPrimitiveParticleGroup {
++public:
++class CPrimitiveIterator {
++public:                       // std::pair<bool, long>, 8 bytes
+     bool first;                              // +0x00
+     long second;                             // +0x04
+-    SPairByteLong(const SPairByteLong& o) : first(o.first), second(o.second) { }
++    CPrimitiveIterator(const CPrimitiveIterator& o) : first(o.first), second(o.second) { }
++};
+ };
+ 
+ namespace std {
+@@ -38,6 +42,6 @@
+     return __uninitialized_fill_n(__first, __n, __x, __false_type());
+ }
+ 
+-template SPairByteLong* __fastcall uninitialized_fill_n<SPairByteLong*, unsigned int, SPairByteLong>(SPairByteLong*, unsigned int, const SPairByteLong&);
++template CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator* __fastcall uninitialized_fill_n<CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator*, unsigned int, CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator>(CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator*, unsigned int, const CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator&);
+ 
+ } // namespace std
+\ No newline at end of file

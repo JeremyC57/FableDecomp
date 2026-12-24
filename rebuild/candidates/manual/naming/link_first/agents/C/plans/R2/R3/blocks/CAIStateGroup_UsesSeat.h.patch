@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_UsesSeat.h b/rebuild/include/engine/CAIStateGroup_UsesSeat.h
+--- a/rebuild/include/engine/CAIStateGroup_UsesSeat.h
++++ b/rebuild/include/engine/CAIStateGroup_UsesSeat.h
+@@ -38,6 +38,11 @@
+     long SeatPosIndex;                                                   // +0x20
+     C3DVector SeatPos;                                                   // +0x24
+     bool SittingOnBench;                                                 // +0x30
++#ifdef FABLE_RETAIL_CAISTATEGROUP_USESSEAT_DTOR_DECL_ONLY
++    // Opt-in: declaration only (retail calls the destructor out of line from its deleting destructor 0x008FF22B)
++public:
++    virtual ~CAIStateGroup_UsesSeat();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(38, sizeof(CAIStateGroup_UsesSeat) == 0x34);
+ // end of class CAIStateGroup_UsesSeat

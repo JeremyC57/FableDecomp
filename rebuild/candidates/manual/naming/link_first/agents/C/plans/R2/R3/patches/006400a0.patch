@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/64/unattributed_FreeSelf006400a0_006400a0.cpp b/rebuild/src/compiled/00/64/unattributed_FreeSelf006400a0_006400a0.cpp
+--- a/rebuild/src/compiled/00/64/unattributed_FreeSelf006400a0_006400a0.cpp
++++ b/rebuild/src/compiled/00/64/unattributed_FreeSelf006400a0_006400a0.cpp
+@@ -7,11 +7,9 @@
+ // Tiny-body shape `FreeSelf` synthesised from the instruction pattern (the class comes from the
+ // manifest label when it is a plain class name, else the method is landed under a descriptive
+ // placeholder); member names are descriptive. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
+-struct CClass_006400a0 {
+-    void FreeSelf_006400a0();
+-};
+-
+-void CClass_006400a0::FreeSelf_006400a0()
+-{
+-    ::operator delete(this);
+-}
+\ No newline at end of file
++#include "engine/CCountedPointer.h"
++namespace NDisplayView {
++// Only the base of the views; its reference methods are not needed here.
++class CViewBase;
++}
++template void FABLE_FASTCALL CCountedPointer<NDisplayView::CViewBase>::DeleteData(void*);

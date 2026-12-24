@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/51/E2_E2_0051dff0.cpp b/rebuild/src/compiled/00/51/E2_E2_0051dff0.cpp
+--- a/rebuild/src/compiled/00/51/E2_E2_0051dff0.cpp
++++ b/rebuild/src/compiled/00/51/E2_E2_0051dff0.cpp
+@@ -1,3 +1,10 @@
+-struct C0051dff0 { int x; void M(int p0); };
+-// Leaf: ?M@C0051dff0@@QAEXH@Z
+-void C0051dff0::M(int p0){ }
+\ No newline at end of file
++// public: void __thiscall CThingManager::RemoveFromGameObjectList(class CThingGameObject &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0051DFF0.
++#define FABLE_RETAIL_CTHINGMANAGER_CLASSLIST_STUBS
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CTHINGMANAGER_THINGTYPEFLAGS
++#include "engine/CThingManager.h"
++
++void CThingManager::RemoveFromGameObjectList(CThingGameObject&)
++{
++}

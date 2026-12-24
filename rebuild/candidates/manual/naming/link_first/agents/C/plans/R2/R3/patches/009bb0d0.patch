@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/9b/CPersistContext_CleanOutLine_009bb0d0.cpp b/rebuild/src/compiled/00/9b/CPersistContext_CleanOutLine_009bb0d0.cpp
+--- a/rebuild/src/compiled/00/9b/CPersistContext_CleanOutLine_009bb0d0.cpp
++++ b/rebuild/src/compiled/00/9b/CPersistContext_CleanOutLine_009bb0d0.cpp
+@@ -26,10 +26,12 @@
+ };
+ class CCharString {
+ public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* PStringData;                         // +0x00
+     const char* PeekData() const
+     {
+-        const char* text = "";
++        const char* text = &NullChar;
+         if (PStringData)
+             text = PStringData->PData;
+         return text;

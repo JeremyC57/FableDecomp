@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
+--- a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
+@@ -28,12 +28,16 @@
+     unsigned char Flag2 : 1;
+     CDefClassBase() : CResource(), PDefManager(0), DefaultValsApplied(0), Flag1(0), Flag2(0) {}
+ };
+-template <class T> struct CRetailVector {              // STLport vector (12 bytes)
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:              // STLport vector (12 bytes)
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
++    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+ };
++}
+ template <class Node> struct CRetailMap {              // STLport _Rb_tree (12 bytes: header, node count, compare)
+     Node* _M_header;
+     unsigned long _M_node_count;
+@@ -77,7 +81,7 @@
+     CDefString() : m_tablePos(-1) {}
+ };
+ class CWoundMorphs { public:                                  // 0x10 bytes: a vector and two flags (only the second is set)
+-    CRetailVector<long> Morphs;
++    std::vector<long> Morphs;
+     bool Applied;                                      // +0x0c (left uninitialised)
+     bool Dirty;                                        // +0x0d
+     CWoundMorphs() : Dirty(false) {}
+@@ -87,7 +91,7 @@
+     CRandomAppearanceMorph();                          // 0x0086C4D0
+ };
+ class CExpressionSet { public:                                // 0x10 bytes: a vector and two flags (only the second is set)
+-    CRetailVector<long> Expressions;
++    std::vector<long> Expressions;
+     bool Applied;                                      // +0x0c (left uninitialised)
+     bool Dirty;                                        // +0x0d
+     CExpressionSet() : Dirty(false) {}
+@@ -103,10 +107,10 @@
+     CCountedPointer<CRandomAppearanceMorph> PRandomAppearanceMorph;   // +0x30
+     CCountedPointer<CExpressionSet>         PExpressions;             // +0x38
+     CCountedPointer<CCreatureStatsDef>      PStats;                   // +0x40
+-    CRetailVector<long>                     InitialActions;           // +0x48
+-    CRetailVector<long>                     InitialAppearanceModifiers;   // +0x54
++    std::vector<long>                     InitialActions;           // +0x48
++    std::vector<long>                     InitialAppearanceModifiers;   // +0x54
+     CRetailMap<CPhonemeAnimNode>            PhonemeAnim;              // +0x60
+-    CRetailVector<CDefString>               DialogueVoices;           // +0x6c
++    std::vector<CDefString>               DialogueVoices;           // +0x6c
+     long Inventory;                                    // +0x78
+     long ClothingInventory;                            // +0x7c
+     long WeaponsInventory;                             // +0x80

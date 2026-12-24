@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_IsWearingHairstyle_0089b530.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_IsWearingHairstyle_0089b530.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_IsWearingHairstyle_0089b530.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_IsWearingHairstyle_0089b530.cpp
+@@ -102,8 +102,8 @@
+     CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+     return t && !t->m_dead;
+ }
+-struct CTCHeroAttachableAppearanceModifiers_Retail {
+-    bool IsWearingAppearanceModifier(long defIndex, long slot);   // 0x00706000
++class CTCHeroAttachableAppearanceModifiers { public:
++    bool IsWearingAppearanceModifier(long index, enum EHeroAttachableAppearanceModifierType type) const;   // 0x00706000
+ };
+ FABLE_FORCEINLINE bool IsThingAlive(CScriptThing& thing)
+ {
+@@ -120,10 +120,10 @@
+     if (thing.IsAlive()) {
+         const CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+         if (t->HasTC(0x5e)) {
+-            CTCHeroAttachableAppearanceModifiers_Retail* mods = (CTCHeroAttachableAppearanceModifiers_Retail*)GetTCConst(t, 0x5e);
++            CTCHeroAttachableAppearanceModifiers* mods = (CTCHeroAttachableAppearanceModifiers*)GetTCConst(t, 0x5e);
+             long defIndex = DefinitionManager->GetDefGlobalIndexFromName(defName);
+             if (defIndex > 0)
+-                return mods->IsWearingAppearanceModifier(defIndex, 0);
++                return mods->IsWearingAppearanceModifier(defIndex, (EHeroAttachableAppearanceModifierType)0);
+         }
+     }
+     return false;

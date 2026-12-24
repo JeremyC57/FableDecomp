@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentSetCreatureMode_Clone_005db430.cpp b/rebuild/src/compiled/00/5d/CAnimComponentSetCreatureMode_Clone_005db430.cpp
+--- a/rebuild/src/compiled/00/5d/CAnimComponentSetCreatureMode_Clone_005db430.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentSetCreatureMode_Clone_005db430.cpp
+@@ -1,10 +1,12 @@
++// public: virtual class CAnimComponentBase * __thiscall CAnimComponentSetCreatureMode::Clone(void) const
+ // Leaf: ?CAnimComponentSetCreatureMode_Clone@@YIPAVCAnimComponentSetCreatureMode@@PAV1@@Z
+-#include "engine/CAnimComponentSetCreatureMode.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentSetCreatureMode* (__fastcall* CloneCreatureModeFn)(CAnimComponentSetCreatureMode*);
+-CAnimComponentSetCreatureMode* __fastcall CAnimComponentSetCreatureMode_Clone(CAnimComponentSetCreatureMode* component)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DB430.
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "engine/CAnimComponentSetCreatureMode.h"
++
++CAnimComponentBase* CAnimComponentSetCreatureMode::Clone() const
+ {
+-    CloneCreatureModeFn* vtable = (CloneCreatureModeFn*)component->__vftable;
+-    CAnimComponentSetCreatureMode* copy = vtable[0x10 / 4](component);
+-    *(long*)copy->Mode = *(long*)component->Mode;
++    CAnimComponentSetCreatureMode* copy = static_cast<CAnimComponentSetCreatureMode*>(Alloc());
++    copy->Mode = Mode;
+     return copy;
+ }

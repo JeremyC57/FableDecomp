@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp b/rebuild/src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp
+--- a/rebuild/src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp
+@@ -19,17 +19,16 @@
+ #define FABLE_RETAIL_CENGINECAMERADESC_DEFAULT_CTOR_PASS26
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CCHARSTRING
+-#include <stdlib.h>
++#include "stlport/fable_containers.h"
+ #include "fable_string.h"
+ #include "engine/CEngineCamera.h"
+ 
+-struct CLongArray {                                // retail vector<long>: first / last / end of storage
+-    long* m_pFirst;
+-    long* m_pLast;
+-    long* m_pEnd;
+-    CLongArray() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
+-    ~CLongArray() { if (m_pFirst) free(m_pFirst); }
+-    void push_back(const long& value);             // 0x009EBD90
++enum EGenericVarType;
++class CConsoleCommandParameters {
++public:
++    void AddParameterType(const EGenericVarType& type);
++private:
++    std::vector<EGenericVarType> ParamTypes;
+ };
+ 
+ CEngineCamera::CEngineCamera(bool buildDebugScript)
+@@ -41,8 +40,8 @@
+     DebugScriptRunning = false;
+     CurrentDebugScriptElement = 0;
+     if (buildDebugScript) {
+-        CLongArray script;
++        CConsoleCommandParameters parameters;
+         for (long i = 0; i < 8; ++i)
+-            script.push_back(3);
++            parameters.AddParameterType((EGenericVarType)3);
+     }
+ }

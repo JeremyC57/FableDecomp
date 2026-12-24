@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/engine/C3DMeshFilePrimitiveChunk.h b/rebuild/include/engine/C3DMeshFilePrimitiveChunk.h
+--- a/rebuild/include/engine/C3DMeshFilePrimitiveChunk.h
++++ b/rebuild/include/engine/C3DMeshFilePrimitiveChunk.h
+@@ -53,6 +53,12 @@
+     CCountedPointer<const C3DMeshFileClothChunk> FindFirstCloth() const;               // 0x00ABBC00
+     CCountedPointer<const C3DMeshFileClothChunk> FindNextCloth(const CCountedPointer<const C3DMeshFileClothChunk>&) const;   // 0x00ABBC90
+ #endif
++#ifdef FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x00ABEEB0) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    C3DMeshFilePrimitiveChunk(const char* arg0) : CChunkedFileSuperChunk(arg0) { }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(21, sizeof(C3DMeshFilePrimitiveChunk) == 0x38);
+ #endif // FABLE_ENGINE_C3DMESHFILEPRIMITIVECHUNK_H

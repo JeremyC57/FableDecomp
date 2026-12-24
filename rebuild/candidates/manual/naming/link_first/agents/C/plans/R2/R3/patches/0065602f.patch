@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/65/CRetailListnode0x2c_Buynode_0065602f.cpp b/rebuild/src/compiled/00/65/CRetailListnode0x2c_Buynode_0065602f.cpp
+--- a/rebuild/src/compiled/00/65/CRetailListnode0x2c_Buynode_0065602f.cpp
++++ b/rebuild/src/compiled/00/65/CRetailListnode0x2c_Buynode_0065602f.cpp
+@@ -11,17 +11,23 @@
+ // The element type is not recoverable beyond its 36-byte size. One of 28 bodies.
+ #include <new>
+ extern "C" void* __cdecl malloc(unsigned int size);
++namespace NPlayerGui {
++class CStatBar {
++public:
++class CChangeText {
++public: unsigned char _body[0x24]; CChangeText(NPlayerGui::CStatBar::CChangeText const&); };   // copy ctor 0x0065564B
++};
++}
+ 
+ struct CRetailList_node0x2c {
+-    struct value_type { unsigned char _body[0x24]; value_type(const value_type& other); };   // copy ctor 0x0065564B
+-    struct node { node* next; node* prev; value_type value; };
++    struct node { node* next; node* prev; NPlayerGui::CStatBar::CChangeText value; };
+     node* head;
+-    node* Buynode(const value_type& value);
++    node* Buynode(const NPlayerGui::CStatBar::CChangeText& value);
+ };
+ 
+-CRetailList_node0x2c::node* CRetailList_node0x2c::Buynode(const value_type& value)
++CRetailList_node0x2c::node* CRetailList_node0x2c::Buynode(const NPlayerGui::CStatBar::CChangeText& value)
+ {
+     node* n = (node*)malloc(sizeof(node));
+-    new (&n->value) value_type(value);
++    new (&n->value) NPlayerGui::CStatBar::CChangeText(value);
+     return n;
+ }
+\ No newline at end of file

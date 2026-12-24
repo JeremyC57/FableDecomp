@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CJoystickDX.h b/rebuild/include/engine/CJoystickDX.h
+--- a/rebuild/include/engine/CJoystickDX.h
++++ b/rebuild/include/engine/CJoystickDX.h
+@@ -160,6 +160,11 @@
+ protected:
+     static int __stdcall EnumAndInit(const struct DIDEVICEINSTANCEW* instance, void* context);   // 0x00AB6B10
+ public:
++#endif
++#ifdef FABLE_RETAIL_CJOYSTICKDX_UPDATE_DECL
++    // Opt-in (row 0x00AB78D0): PDB name, override of CJoystick::Update. Declaration only, no layout change.
++public:
++    virtual void Update();
+ #endif
+ };
+ #pragma pack(pop)

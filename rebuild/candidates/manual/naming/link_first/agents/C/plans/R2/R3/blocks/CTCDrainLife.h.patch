@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CTCDrainLife.h b/rebuild/include/engine/CTCDrainLife.h
+--- a/rebuild/include/engine/CTCDrainLife.h
++++ b/rebuild/include/engine/CTCDrainLife.h
+@@ -21,6 +21,11 @@
+ #endif
+ private:
+  void DoDrain(CThingCreatureBase*);
++#ifdef FABLE_RETAIL_CTCDRAINLIFE_CANCELMOVE_DECL
++    // Opt-in (row 0x007C3000): PDB name. Declaration only, no layout change.
++public:
++    void CancelMove();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(22, sizeof(CTCDrainLife)==0x30);
+ #endif

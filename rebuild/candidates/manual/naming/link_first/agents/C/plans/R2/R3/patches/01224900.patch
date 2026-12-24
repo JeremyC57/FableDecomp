@@ -1,0 +1,8 @@
+diff --git a/rebuild/src/compiled/01/22/CEngineInternalPrimitiveBase_ECurrentInterpolationInfo_01224900.cpp b/rebuild/src/compiled/01/22/CEngineInternalPrimitiveBase_ECurrentInterpolationInfo_01224900.cpp
+--- a/rebuild/src/compiled/01/22/CEngineInternalPrimitiveBase_ECurrentInterpolationInfo_01224900.cpp
++++ b/rebuild/src/compiled/01/22/CEngineInternalPrimitiveBase_ECurrentInterpolationInfo_01224900.cpp
+@@ -1,3 +1,4 @@
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATIONINFO_PRIVATE
+ // CEngineInternalPrimitiveBase::$E_CurrentInterpolationInfo() -- dynamic initializer of the static CEngineInternalPrimitiveBase::CurrentInterpolationInfo: run CEngineInterpolationInfo's default constructor on it (no atexit: the class has a trivial destructor)
+ // Leaf: _$E1
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x01224900, 10 bytes, in the `.text$yc` initializer run, reached from the .CRT$XCU table

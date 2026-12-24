@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30640_00c30640.cpp b/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30640_00c30640.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30640_00c30640.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30640_00c30640.cpp
+@@ -31,7 +31,7 @@
+     ~CRoot_00c30640() { }
+ };
+ 
+-struct CContainer_00c30640 : CRoot_00c30640 {          // vtable 0x012B4B90
++struct CVtable_012b4b90 : CRoot_00c30640 {          // vtable 0x012B4B90
+     PKCTRMorphable m_node;                          // +8
+     virtual void v01();
+     virtual void v02();
+@@ -51,11 +51,11 @@
+             delete item;
+         }
+     }
+-    CContainer_00c30640() : CRoot_00c30640(&m_node), m_node(1) { }
+-    ~CContainer_00c30640() { }
++    CVtable_012b4b90() : CRoot_00c30640(&m_node), m_node(1) { }
++    ~CVtable_012b4b90() { }
+ };
+ 
+-struct __declspec(novtable) CTypedContainer_00c30640 : CContainer_00c30640 {
++struct __declspec(novtable) CTypedContainer_00c30640 : CVtable_012b4b90 {
+     ~CTypedContainer_00c30640();
+ };
+ 

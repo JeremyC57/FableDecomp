@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp b/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp
+--- a/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp
++++ b/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp
+@@ -1,4 +1,4 @@
+-// _global::__pop_heap(SDummyPair* first, SDummyPair* last, SDummyPair* result, SDummyPair value, CCompareString comp, long*) -- SGI pop_heap core for a heap of (name, C3DDummyObject) pairs: *result = *first, then sift `value` down from the root
++// _global::__pop_heap(std::pair<CCharString, C3DDummyObject>* first, std::pair<CCharString, C3DDummyObject>* last, std::pair<CCharString, C3DDummyObject>* result, std::pair<CCharString, C3DDummyObject> value, CCompareString comp, long*) -- SGI pop_heap core for a heap of (name, C3DDummyObject) pairs: *result = *first, then sift `value` down from the root
+ // Leaf: __pop_heap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A70280, length 116 bytes (`ret 44h`: result, the 0x38-byte value,
+ // the comparator and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+@@ -14,6 +14,7 @@
+ // CCharString members, the dummy object as a 13-dword `rep movsd` block; the element count is the reciprocal
+ // multiply by 0x92492493 with `sar edx,5` (divide by 56); the by-value `value` parameter is destroyed by this callee
+ // at the end (only its CCharString has a destructor).
++#include "stlport/fable_containers.h"
+ class CCharString {
+ public:
+     void* PStringData;
+@@ -30,17 +31,13 @@
+     long       BoneIndex;                     // +0x30
+ };
+ 
+-struct SDummyPair {                           // std::pair<CCharString, C3DDummyObject>
+-    CCharString    first;                     // +0x00
+-    C3DDummyObject second;                    // +0x04
+-};
+ 
+ struct CCompareString { };                    // CCompareString<C3DDummyObject>, empty, passed by value
+ 
+-void __fastcall __adjust_heap(SDummyPair* first, long holeIndex, long len, SDummyPair value,
++void __fastcall __adjust_heap(std::pair<CCharString, C3DDummyObject>* first, long holeIndex, long len, std::pair<CCharString, C3DDummyObject> value,
+                               CCompareString comp);   // 0x00A6FB40
+ 
+-void __fastcall __pop_heap(SDummyPair* first, SDummyPair* last, SDummyPair* result, SDummyPair value,
++void __fastcall __pop_heap(std::pair<CCharString, C3DDummyObject>* first, std::pair<CCharString, C3DDummyObject>* last, std::pair<CCharString, C3DDummyObject>* result, std::pair<CCharString, C3DDummyObject> value,
+                            CCompareString comp, long*)
+ {
+     *result = *first;

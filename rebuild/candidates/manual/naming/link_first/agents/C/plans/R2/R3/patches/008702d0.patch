@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/87/global_HandleInitInvalid008702d0_008702d0.cpp b/rebuild/src/compiled/00/87/global_HandleInitInvalid008702d0_008702d0.cpp
+--- a/rebuild/src/compiled/00/87/global_HandleInitInvalid008702d0_008702d0.cpp
++++ b/rebuild/src/compiled/00/87/global_HandleInitInvalid008702d0_008702d0.cpp
+@@ -1,14 +1,10 @@
+-struct InvalidHandle
++// public: __thiscall CThingComponentSet::CEntry::CEntry(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008702D0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
++#include "fable_string.h"
++#include "engine/CThingComponentSet.h"
++CThingComponentSet::CEntry::CEntry() : DriverType(0), Override(false)
+ {
+-    long value00;
+-    unsigned long value04;
+-    unsigned char value08;
+-    unsigned char pad09[3];
+-};
+-InvalidHandle* __fastcall Handle_InitInvalid_008702d0(InvalidHandle* handle)
+-{
+-    handle->value00 = -1;
+-    handle->value04 = 0;
+-    handle->value08 = 0;
+-    return handle;
+-}
+\ No newline at end of file
++}

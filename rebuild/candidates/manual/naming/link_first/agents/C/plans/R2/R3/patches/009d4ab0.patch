@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp b/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp
+--- a/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp
++++ b/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp
+@@ -52,7 +52,7 @@
+ public:
+     void ReserveSize(unsigned long);   // 0x00996BC0
+ };
+-extern void* g_pStringTableData;                           // 0x013CA824
++extern unsigned char* g_pDefStringTableData;                           // 0x013CA824
+ 
+ struct CDefStringTable {
+     unsigned char           StringMap[0xc];                // +0x00 map<CCharString, long>
+@@ -73,5 +73,5 @@
+     CMemoryDataOutputStream* data = &StringStream;
+     data->ReserveSize(size);
+     data->ReadFromInputStream(in, size);
+-    g_pStringTableData = (unsigned char*)((void*)data->PeekData()) + 4;
++    g_pDefStringTableData = (unsigned char*)((void*)data->PeekData()) + 4;
+ }
+\ No newline at end of file

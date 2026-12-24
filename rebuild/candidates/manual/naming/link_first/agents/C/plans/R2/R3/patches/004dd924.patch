@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/4d/CCarryableDef_Transfer_004dd924.cpp b/rebuild/src/compiled/00/4d/CCarryableDef_Transfer_004dd924.cpp
+--- a/rebuild/src/compiled/00/4d/CCarryableDef_Transfer_004dd924.cpp
++++ b/rebuild/src/compiled/00/4d/CCarryableDef_Transfer_004dd924.cpp
+@@ -17,7 +17,6 @@
+ class CPersistContext {
+ public:
+     template <class T> void Transfer(T& value);                 // 0x00431102
+-    void Transfer(C3DVector& value);            // 0x00456903
+ };
+ 
+ class CCarryableDef {

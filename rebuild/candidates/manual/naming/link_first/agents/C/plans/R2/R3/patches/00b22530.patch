@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp
+@@ -71,7 +71,7 @@
+         bool              ResetEachFrame;            // +0x2D
+         CArray<C3DVector> SplinePosOffsetLimits;     // +0x30
+         CArray<C3DVector> SplinePosOffsetSpeed;      // +0x3C
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);   // 0x00B21DD0
+         CSplineRandomOffsetData& operator=(const CSplineRandomOffsetData& other)
+         {
+             ResetEachFrame = other.ResetEachFrame;
+@@ -86,7 +86,7 @@
+         CCardinalSpline*      Spline;                // +0x04
+         bool                  MaintainSplineShape;   // +0x08
+         CArray<unsigned long> SplinePosParam;        // +0x0C
+-        CSplinePosParamData(CCardinalSpline* spline);   // 0x00B21A00
++        CSplinePosParamData(const CCardinalSpline& spline);   // 0x00B21A00
+         CSplinePosParamData& operator=(const CSplinePosParamData& other)
+         {
+             MaintainSplineShape = other.MaintainSplineShape;
+@@ -107,13 +107,13 @@
+     Spline = source->Spline;
+     if (source->SplineRandomOffsetData.Data) {
+         if (!SplineRandomOffsetData.Data)
+-            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
++            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(Spline));
+         *SplineRandomOffsetData.Data = *source->SplineRandomOffsetData.Data;
+     } else
+         SplineRandomOffsetData.Clear();
+     if (source->SplinePosParamData.Data) {
+         if (!SplinePosParamData.Data)
+-            SplinePosParamData.Reset(new CSplinePosParamData(&Spline));
++            SplinePosParamData.Reset(new CSplinePosParamData(Spline));
+         *SplinePosParamData.Data = *source->SplinePosParamData.Data;
+     } else
+         SplinePosParamData.Clear();

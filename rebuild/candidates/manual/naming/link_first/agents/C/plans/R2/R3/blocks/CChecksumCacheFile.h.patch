@@ -1,0 +1,17 @@
+diff --git a/rebuild/include/engine/CChecksumCacheFile.h b/rebuild/include/engine/CChecksumCacheFile.h
+--- a/rebuild/include/engine/CChecksumCacheFile.h
++++ b/rebuild/include/engine/CChecksumCacheFile.h
+@@ -13,6 +13,13 @@
+     void Open(const CWideString& path);
+     void Close();
+     unsigned long GetChecksum(const CWideString& path);
++#ifdef FABLE_RETAIL_CCHECKSUMCACHEFILE_SAVE_DECL
++    // Opt-in: row 0x00A60C30
++    bool IsOpen() const { return Filename.GetLength() != 0; }
++private:
++    void Save();
++public:
++#endif
+ private:
+ #ifdef FABLE_RETAIL_CHECKSUM_ENTRY_PASS33
+     friend struct CChecksumEntryAccess;

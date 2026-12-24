@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h b/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h
+--- a/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h
++++ b/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h
+@@ -32,6 +32,10 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_BalverineBreakOffFromCombat : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEBREAKOFFFROMCOMBAT_DEFAULTCTOR
++    // Opt-in, declaration only, no layout change (row 0x008CCCB0): ??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@XZ.
++    CCreatureAction_BalverineBreakOffFromCombat();
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD3A0 ?Clone@CCreatureAction_BalverineBreakOffFromCombat@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008CC720 ?Initialise@CCreatureAction_BalverineBreakOffFromCombat@@UAEXXZ
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008CD240 ?IsToFaceTargetAtStart@CCreatureAction_BalverineBreakOffFromCombat@@UBE_NXZ

@@ -1,0 +1,31 @@
+diff --git a/rebuild/include/engine/CTCDoor.h b/rebuild/include/engine/CTCDoor.h
+--- a/rebuild/include/engine/CTCDoor.h
++++ b/rebuild/include/engine/CTCDoor.h
+@@ -83,6 +83,11 @@
+     virtual void BulletTimeFrameUpdate();  // slot 10, 0x007312F0
+ public:
+ #endif // FABLE_RETAIL_CTCDOOR_VSLOTS3
++#ifdef FABLE_RETAIL_CTCDOOR_ISLOCKABLEBYOWNER_DECL
++    // Opt-in (row 0x00730610): PDB name. Declaration only, no layout change.
++public:
++    bool IsLockableByOwner() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(77, sizeof(CTCDoor) == 0x24);
+ FABLE_STATIC_ASSERT_AT(78, offsetof(CTCDoor, Jammed) == 0xc);
+@@ -109,6 +114,15 @@
+     long             UpdateID;                               // +0x18
+     unsigned char    TriggerType[0x4];                       // +0x1c EDoorTriggerType
+     CDefPointeeBase* PDef_Object;                            // +0x20 CDefPointer<CDoorDef_const_>::Object
++#ifdef FABLE_RETAIL_CTCDOOR_UPDATEANIMATION_DECL
++    // Opt-in (row 0x007311F0): PDB names and access. Declaration only, no layout change.
++protected:
++    void UpdateAnimation();                                              // 0x007308F0
++    void UpdateOpenStatusTriggerTypePerson();                            // 0x00730F90
++public:
++    void FrameUpdate();                                                  // 0x007311F0 (virtual in retail; this flat branch has no virtual functions)
++public:
++#endif
+ #ifdef FABLE_RETAIL_CTCDOOR_FLAT_UPDATEOPENSTATUSTRIGGERTYPESCRIPT
+     // Add-only opt-in (naming agent NF292, 2026-11-23, binder 0x007311F0 CTCDoor::FrameUpdate): Ego_r.pdb / FableWin.pdb
+     // ?UpdateOpenStatusTriggerTypeScript@CTCDoor@@IAEXXZ (retail 0x007310C0, protected), as FABLE_RETAIL_CTCDOOR_OPENCLOSE declares it

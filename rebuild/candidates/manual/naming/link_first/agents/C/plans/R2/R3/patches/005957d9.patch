@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_VerifySignatureCached_005957d9.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_VerifySignatureCached_005957d9.cpp
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_VerifySignatureCached_005957d9.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_VerifySignatureCached_005957d9.cpp
+@@ -67,7 +67,7 @@
+ private:
+     template <class _KT> _Rb_tree_node<V>* _M_find(const _KT& k) const;   // 0x004856CD
+ };
+-template <class K, class T, class C = less<K> > class map {
++template <class K, class T, class C = less<K>, class A_ = allocator<pair<const K, T> > > class map {
+ public:
+     typedef pair<const K, T> value_type;
+     typedef _Rb_tree<K, value_type, _Select1st<value_type>, C, allocator<value_type> > _Rep_type;

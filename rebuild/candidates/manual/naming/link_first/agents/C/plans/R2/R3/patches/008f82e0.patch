@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/8f/LSocket_IsWriteable_008f82e0.cpp b/rebuild/src/compiled/00/8f/LSocket_IsWriteable_008f82e0.cpp
+--- a/rebuild/src/compiled/00/8f/LSocket_IsWriteable_008f82e0.cpp
++++ b/rebuild/src/compiled/00/8f/LSocket_IsWriteable_008f82e0.cpp
+@@ -65,6 +65,8 @@
+ 
+ class LSocketServer;
+ 
++class LHNetworkLib {
++public:
+ class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
+ public:
+     LAddress       RemoteAddress;                  // +0x00
+@@ -84,10 +86,11 @@
+     unsigned long  NrLastDataSent;                 // +0x90
+     unsigned long  NrLastDataReceived;             // +0x94
+     void*          _DEBUGFP;                       // +0x98
+-    bool IsWriteable(long timeoutMs);
++    private: bool IsWriteable(long); public:
++};
+ };
+ 
+-bool LSocket::IsWriteable(long timeoutMs)
++bool LHNetworkLib::LSocket::IsWriteable(long timeoutMs)
+ {
+     timeval timeout;
+     timeout.tv_sec = 0;

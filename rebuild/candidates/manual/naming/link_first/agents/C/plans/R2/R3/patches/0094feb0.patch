@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupJackDragon_StayIdleAndTurnToFace_0094feb0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupJackDragon_StayIdleAndTurnToFace_0094feb0.cpp
+--- a/rebuild/src/compiled/00/94/CAIStateGroupJackDragon_StayIdleAndTurnToFace_0094feb0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupJackDragon_StayIdleAndTurnToFace_0094feb0.cpp
+@@ -1,11 +1,15 @@
++// private: void __thiscall CAIStateGroup_JackDragon::StayIdleAndTurnToFace(float, class C3DVector const &)
+ // Leaf: ?StayIdleAndTurnToFace@DragonMethods@@QAEXMABVC3DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0094FEB0.
+ // CAIStateGroup_JackDragon::StayIdleAndTurnToFace(float,const C3DVector&) -- interpolate facing while idling until the duration expires or the enemy becomes invalid.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail0094feb0 length311. Shared JackDragon/Base/Brain headers; narrow thing view exposes retail physics60 and dead91.
+ #include "fable_compiler.h"
+ #ifdef _MSC_VER
++#define CAIStateGroup_JackDragon CAIStateGroup_JackDragonLayout
+ #include "engine/CAIStateGroup_JackDragon.h"
++#undef CAIStateGroup_JackDragon
+ #define CAIStateGroupBase CAIStateGroupBaseLayout   // engine/CAIStateGroupBase.h flattens the vptr
+ #include "engine/CAIStateGroupBase.h"
+ #undef CAIStateGroupBase
+@@ -13,7 +17,7 @@
+ #else
+ class CAIBrain{ public:char prefix[24];void* Creature;};
+ class CAIStateGroupBase{ public:void* vtable;CAIBrain* PBrain;char state[12];};
+-struct CAIStateGroup_JackDragon:CAIStateGroupBase{void* PEnemy[2];};
++struct CAIStateGroup_JackDragonLayout:CAIStateGroupBase{void* PEnemy[2];};
+ #define __forceinline inline
+ #endif
+ #include "engine/C3DVector.h"
+@@ -111,14 +115,14 @@
+ class CAIStateGroupBase { protected:   // engine/CAIStateGroupBase.h flattens the vptr: the getter only
+     CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
+  public: void Terminate();
+- protected: EAIActionReturn AIAction_DoNothing(); };   // 0x0097E200 (Ego_r.pdb protected)
+-struct DragonMethods : public CAIStateGroupBase, CAIStateGroup_JackDragon {
+-void Terminate();bool IsStopping(); //008fcfc0,008fcf40,008fd010
++ protected: bool IsStopping() const; EAIActionReturn AIAction_DoNothing(); };   // 0x0097E200 (Ego_r.pdb protected)
++class CAIStateGroup_JackDragon : public CAIStateGroupBase, public CAIStateGroup_JackDragonLayout {
++void Terminate(); //008fcfc0,008fcf40,008fd010
+ FABLE_FORCEINLINE CDragonThing* Creature(){return (CDragonThing*)((CAIStateGroupBaseLayout*)this)->PBrain->Creature;}
+ FABLE_FORCEINLINE CDragonPointer& Enemy(){return *(CDragonPointer*)PEnemy;}
+-void StayIdleAndTurnToFace(float,const C3DVector&);
++private: void StayIdleAndTurnToFace(float,const C3DVector&);
+ };
+-void DragonMethods::StayIdleAndTurnToFace(float duration,const C3DVector& facing){
++void CAIStateGroup_JackDragon::StayIdleAndTurnToFace(float duration,const C3DVector& facing){
+ long start=GetWorld().GetFrame();
+ CRightHandedSet orientation(facing);
+ long frames;

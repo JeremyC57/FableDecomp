@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/57/stdvectorExperienceSpendInfo_Minsertoverflow_00579a4b.cpp b/rebuild/src/compiled/00/57/stdvectorExperienceSpendInfo_Minsertoverflow_00579a4b.cpp
+--- a/rebuild/src/compiled/00/57/stdvectorExperienceSpendInfo_Minsertoverflow_00579a4b.cpp
++++ b/rebuild/src/compiled/00/57/stdvectorExperienceSpendInfo_Minsertoverflow_00579a4b.cpp
+@@ -35,6 +35,7 @@
+ public:
+     allocator() { }
+     allocator(const allocator&) { }
++    _Tp* allocate(unsigned int __n, const void* __hint = 0);           // 0x00578BDE
+     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+ };
+ 
+@@ -43,7 +44,6 @@
+ public:
+     _Value _M_data;
+     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-    _Tp* allocate(unsigned int __n, const void* __hint = 0);                    // 0x00578BDE
+ };
+ 
+ template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }

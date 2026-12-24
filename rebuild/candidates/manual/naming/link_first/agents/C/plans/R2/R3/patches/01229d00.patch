@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00.cpp b/rebuild/src/compiled/01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00.cpp
+--- a/rebuild/src/compiled/01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00.cpp
++++ b/rebuild/src/compiled/01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00.cpp
+@@ -12,35 +12,14 @@
+ // allocator, which frees it when non-null (free @ 0x00BFEA14). The manifest label is a
+ // descriptive name for the static; the element type is irrelevant here. One of 15
+ // bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCAIScratchpad.h"
+ 
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-};
+-
+-struct CRetailTree {
+-    SNode* m_header;                       // +0
+-    long m_size;                           // +4
+-    void Erase(SNode* root);               // 0x007AE0E0 recursive node release
+-    void Clear()
+-    {
+-        if (m_size != 0) {
+-            Erase(m_header->m_parent);
+-            m_header->m_left = m_header;
+-            m_header->m_parent = 0;
+-            m_header->m_right = m_header;
+-            m_size = 0;
+-        }
+-    }
+-    ~CRetailTree()
+-    {
+-        Clear();
+-        if (m_header)
+-            free(m_header);
+-    }
+-};
+-
+-static CRetailTree g_List_RecursiveDestroy_Deleter2_01229d00;             // 0x013BAE50
+\ No newline at end of file
++std::map<CCharString, std::vector<CCharString> > CTCAIScratchpad::GossipVillages;   // 0x013BAE50

@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/9c/CFileInstaller_ProcessActiveFileForRead_009c3ae0.cpp b/rebuild/src/compiled/00/9c/CFileInstaller_ProcessActiveFileForRead_009c3ae0.cpp
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_ProcessActiveFileForRead_009c3ae0.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_ProcessActiveFileForRead_009c3ae0.cpp
+@@ -32,13 +32,13 @@
+ extern "C" __declspec(dllimport) int __stdcall ReadFileEx(void* file, void* buffer, unsigned long bytes, _OVERLAPPED* overlapped,
+                                                         LPOVERLAPPED_COMPLETION_ROUTINE_Fable routine);   // IAT 0x0143FDF4
+ 
+-struct CBufferChunk {
+-    unsigned char* Mem;
+-    bool Used;                                          // +0x04
+-    bool IsInput;                                       // +0x05
+-};
+ 
+ class CFileInstaller { public:
++    class CBufferChunk { public:
++        unsigned char* Mem;
++        bool Used;                                          // +0x04
++        bool IsInput;                                       // +0x05
++    };
+     class CActiveFile { public:
+         void*         SrcFileHandle;                    // +0x00
+         void*         DstFileHandle;                    // +0x04
+@@ -75,8 +75,10 @@
+     unsigned long  BufferChunkSize;                     // +0x64
+     unsigned long  NoBufferChunks;                      // +0x68
+ 
++protected:
+     CBufferChunk* AllocateBuffer(bool pending);         // 0x009C3A60
+     void FreeBuffer(CBufferChunk* chunk);               // 0x009C3330
++public:
+     protected: static void __fastcall SetDirtyDiscError(bool error); public:   // 0x009C3530
+ protected:
+     static void __stdcall OnFileReadCompletion(unsigned long error, unsigned long bytes, _OVERLAPPED* overlapped);   // 0x009C37A0

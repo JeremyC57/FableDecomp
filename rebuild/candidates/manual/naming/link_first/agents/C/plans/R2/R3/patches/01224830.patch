@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/01/22/StaticInitialization_Initialize0143782c_01224830.cpp b/rebuild/src/compiled/01/22/StaticInitialization_Initialize0143782c_01224830.cpp
+--- a/rebuild/src/compiled/01/22/StaticInitialization_Initialize0143782c_01224830.cpp
++++ b/rebuild/src/compiled/01/22/StaticInitialization_Initialize0143782c_01224830.cpp
+@@ -1,9 +1,8 @@
+-// StaticInitialization::Initialize_0143782c() -- Initialize the scaled cosine threshold.
++// _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224830.
++// StaticInitialization::Initialize_0143782c() -- dynamic initialiser of the file static CLOUD_MAX_XY_DIAMETER of CEngineSkyRenderer.cpp.
+ // Leaf: _$E1
+ // Identity: descriptive global and initializer names, original identity unproven. Own body computes intrinsic cosine of double012a1140 then multiplies float012a1138 and stores float0143782c. Only middle result has an observed reader00b61de1; other two are unreferenced outside initialization.
+ // Layout: scalar globals only; exact double angle0.4712389409542084 and float scale13000.0 observed in own read-only data. No owner class or shared header.
+-#include <math.h>
+-#ifdef _MSC_VER
+-#pragma intrinsic(cos)
+-#endif
+-extern const double g_CUnprovenAngle_012a1140;extern const float g_CUnprovenScale_012a1138;float g_CUnprovenCosThreshold_0143782c=(float)(cos(g_CUnprovenAngle_012a1140)*g_CUnprovenScale_012a1138);
+\ No newline at end of file
++// Option S thin row: the unit of 0x00B61DD0 (CEngineSkyRenderer::BuildCloudMesh) defines the static, and its object holds this initialiser.
++#include "../src/compiled/00/b6/CEngineSkyRenderer_BuildCloudMesh_00b61dd0.cpp"

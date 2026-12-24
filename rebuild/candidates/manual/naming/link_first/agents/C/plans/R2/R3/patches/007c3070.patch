@@ -1,0 +1,126 @@
+diff --git a/rebuild/src/compiled/00/7c/CCreatureActionBase_GetActionSpeedParameter_007c3070.cpp b/rebuild/src/compiled/00/7c/CCreatureActionBase_GetActionSpeedParameter_007c3070.cpp
+--- a/rebuild/src/compiled/00/7c/CCreatureActionBase_GetActionSpeedParameter_007c3070.cpp
++++ b/rebuild/src/compiled/00/7c/CCreatureActionBase_GetActionSpeedParameter_007c3070.cpp
+@@ -12,51 +12,93 @@
+ // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+ // (Ego_r.pdb / FableWin.pdb), its body visible and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10
+ // idiom).
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
++#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
++#include "fable_assert.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_DRAIN_PULSE_PASS29
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CDRAINLIFEDEF_PASS22
++#define FABLE_RETAIL_CTCDRAINLIFE_PASS22
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_GFDEBUGDYNAMICCAST
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+-#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+ #define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
++#define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR
++#define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY
++#define FABLE_RETAIL_CHITPARAMETERS_CTOR
++#define FABLE_RETAIL_CHITPARAMETERS_SETCREATEDUST
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISABLETOBEDEFLECTED
+ #include "fable_string.h"
+-#include "engine/CDefClassBase.h"
+-#include "engine/CDefPointer.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/EDamageAttribute.h"
++#include "stlport/fable_map.h"
++#include "engine/CIntelligentPointer.h"
++namespace std { template<> map<EDamageAttribute,float>::map(); }
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#pragma optimize("y",off)
++#endif
++#include "engine/CHitParameters.h"
++#ifdef _MSC_VER
++#pragma optimize("",on)
++#endif
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCDrainLife.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CSpecialAbilitiesDrainLifeDataDef.h"
+ #include "engine/CSpecialEffectsDef.h"
++#include "engine/CThingBaseDef.h"
+ #include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/ThingAlive.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/CTCSpecialAbilities.h"
++#include "engine/CTCDParticleEmitter.h"
++#include "engine/NEntityEvents_CEventHitBy.h"
++#include "engine/NThingShot_CTCShotDefinitionDrainLife.h"
++#include "engine/EDamageAttribute.h"
+ 
+-
+-
+-// NF49: retail passes the intelligent pointer's item word (+0x0C, read inline) straight to GetSubDef<CSpecialEffectsDef> as `this`.
+-// The landed model gave CThing a GetSubDef member for that; the true receiver type is unproven, so the row now reads the item as the
+-// shared CDefClassBase through a pointer cast (same bytes; a coordinator judgment, listed in NF49's NOTES).
+-class CThing;
+-
+-struct CIntelligentPointer {                // CIntelligentPointer<CThingCreatureBase>: vptr + item
+-    virtual void v00();
+-    CThing* m_pItem;                        // +4
+-    CThing* operator->() const { return m_pItem; }   // inline: the item word read directly (no GetPItem call in this TU)
+-};
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _pad04[4];                // +0x04
+-    CIntelligentPointer PCreature;          // +0x08
+-    unsigned char _pad10[0xa8 - 0x10];      // +0x10
+-    long GetActionSpeedParameter();
+-};
+-
+-long CCreatureActionBase::GetActionSpeedParameter()
++long CTCDrainLife::GetSoulEffect() const
+ {
+     CDefPointer<const CSpecialEffectsDef> def;   // NF49: the shared handle; its destructor is the release the row wrote by hand
+     long result = 0;                        // the register result (edi), whose zero also initialises the out word
+     long value = 0;                         // the addressed out word (frame slot)
+     {
+         CCharString name("SOUL_EFFECT", -1);
+-        bool found = ((const CDefClassBase*)PCreature.operator->())->GetSubDef(&def);   // NF49: receiver as the row modelled it (note above)
++        bool found = PDef->GetSubDef(&def);   // NF49: receiver as the row modelled it (note above)
+         if (found) {
+             def->GetEffectFromString(name, *(&value));
+             result = value;                 // read into edi before the string destructor and the release
+         }
+     }
+     return result;
+-}
+\ No newline at end of file
++}

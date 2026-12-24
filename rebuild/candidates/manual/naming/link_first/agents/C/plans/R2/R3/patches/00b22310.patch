@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
+@@ -67,16 +67,16 @@
+ class CPSCSplineBase : public CPSCBase { public:
+     class CSplineRandomOffsetData { public:                   // 0x48 bytes
+         unsigned char _body[0x48];
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);   // 0x00B21DD0
+         void InterpolateTo(const CSplineRandomOffsetData& other, float t);   // 0x00B211B0
+-        CSplineRandomOffsetData& operator=(const CSplineRandomOffsetData& other);   // 0x00B20B60
++        void Copy(const CSplineRandomOffsetData& other);        // 0x00B20B60
+     };
+     class CSplinePosParamData { public:                       // 0x18 bytes
+         CParticleSystem*      PParentParticleSystem;   // +0x00
+         CCardinalSpline*      Spline;                  // +0x04
+         bool                  MaintainSplineShape;     // +0x08
+         CArray<unsigned long> SplinePosParam;          // +0x0c
+-        CSplinePosParamData(CCardinalSpline* spline);  // 0x00B21A00
++        CSplinePosParamData(const CCardinalSpline& spline);  // 0x00B21A00
+         void InterpolateTo(const CSplinePosParamData& other, float t);   // 0x00B217D0
+         CSplinePosParamData& operator=(const CSplinePosParamData& other)
+         {
+@@ -105,8 +105,8 @@
+             SplineRandomOffsetData.Clear();
+     } else if (source->SplineRandomOffsetData.Data) {
+         if (t > 0.5f) {
+-            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
+-            *SplineRandomOffsetData.Data = *source->SplineRandomOffsetData.Data;
++            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(Spline));
++            SplineRandomOffsetData->Copy(*source->SplineRandomOffsetData.Data);
+         }
+     }
+ 
+@@ -116,7 +116,7 @@
+         if (SplinePosParamData.Data)
+             SplinePosParamData.Clear();
+         else if (source->SplinePosParamData.Data) {
+-            SplinePosParamData.Reset(new CSplinePosParamData(&Spline));
++            SplinePosParamData.Reset(new CSplinePosParamData(Spline));
+             *SplinePosParamData.Data = *source->SplinePosParamData.Data;
+         }
+     }

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ae/STLvectorpairCCharStringunsignedlong_resize_00ae7d10.cpp b/rebuild/src/compiled/00/ae/STLvectorpairCCharStringunsignedlong_resize_00ae7d10.cpp
+--- a/rebuild/src/compiled/00/ae/STLvectorpairCCharStringunsignedlong_resize_00ae7d10.cpp
++++ b/rebuild/src/compiled/00/ae/STLvectorpairCCharStringunsignedlong_resize_00ae7d10.cpp
+@@ -25,7 +25,8 @@
+     pair() : first(_T1()), second(_T2()) { }
+ };
+ 
+-template <class _Tp>
++template <class T> class allocator;
++template <class _Tp, class A_ = allocator<_Tp> >
+ class vector {
+ public:
+     _Tp* _M_start;                                      // +0x00

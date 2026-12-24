@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/4e/CTrapDef_scalardeletingdestructor_004e5eec.cpp b/rebuild/src/compiled/00/4e/CTrapDef_scalardeletingdestructor_004e5eec.cpp
+--- a/rebuild/src/compiled/00/4e/CTrapDef_scalardeletingdestructor_004e5eec.cpp
++++ b/rebuild/src/compiled/00/4e/CTrapDef_scalardeletingdestructor_004e5eec.cpp
+@@ -1,26 +1,12 @@
+-#pragma optimize("s",on)
+-class CResource {
+-public:
+-    virtual ~CResource();   // 0x009FC550
+-};
+-struct CMember { };
+-extern void __fastcall CMember_dtor(CMember* def);
+-extern const int g_vtbl;
+-
+-class CTrapDef { public:
+-    int f0;
+-    int Parent;
+-    void* f8;
+-    char pad[0x28 - 0xc];
+-    CMember m28;
+-};
+-
+-void* __fastcall CTrapDef_scalar_deleting_destructor(CTrapDef* def, int edx, unsigned char flags)
+-{
+-    CMember_dtor(&def->m28);
+-    *(const int**)def = &g_vtbl;
+-    ((CResource*)(def))->CResource::~CResource();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CTrapDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E5EEC.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CTrapDef.h"
++namespace {
++void* MakeOne() { return new CTrapDef; }
++}

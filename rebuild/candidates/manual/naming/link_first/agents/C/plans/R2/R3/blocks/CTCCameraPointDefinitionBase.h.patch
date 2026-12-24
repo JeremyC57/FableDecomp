@@ -1,0 +1,67 @@
+diff --git a/rebuild/include/engine/CTCCameraPointDefinitionBase.h b/rebuild/include/engine/CTCCameraPointDefinitionBase.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CTCCameraPointDefinitionBase.h
+@@ -0,0 +1,62 @@
++#ifndef FABLE_ENGINE_CTCCAMERAPOINTDEFINITIONBASE_H
++#define FABLE_ENGINE_CTCCAMERAPOINTDEFINITIONBASE_H
++// New shared header. Fable.exe RTTI of class table 0x01269B04: CTCCameraPointDefinitionBase : CTCBase, CBaseClassNonCopyable, CBaseClass.
++// The virtual functions are the slots that differ from the table of the base (0x0125BE0C); names from the PDB sets; members and size from Ego_r.pdb.
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#ifndef FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#endif
++#ifndef FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#endif
++#include "engine/CTCBase.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++class CPersistContext;
++enum ETCInterfaceType;
++enum ECameraPointType;
++class CGuiVarTransferStruct;
++class CTCCameraPointDefinitionBase : public CTCBase {
++public:
++    virtual void OnSerialise(CPersistContext&, bool);                      // slot 1 0x0075C670
++    virtual bool HasFrameUpdate() const;                                   // slot 8 0x004D3A1F
++    virtual void FrameUpdate();                                            // slot 9 0x0075C5F0
++    virtual ETCInterfaceType GetInterfaceType() const;                     // slot 21 0x004D3A1B
++    virtual bool IsComponentSerialisable() const;                          // slot 23 0x004D3A26
++    virtual ECameraPointType GetCameraPointType() const = 0;               // slot 28 pure (name of the override 0x004D3A9F)
++    virtual bool IsLeafCriteriaMet();                                      // slot 29 0x0075C940
++    virtual bool IsHeroTheSubject() const;                                 // slot 30 0x004D3A22
++    virtual void SetLeafDataInWindow(CGuiVarTransferStruct&) const;        // slot 31 0x004D3A29
++    virtual void GetLeafDataFromWindow(CGuiVarTransferStruct const&);      // slot 32 0x004D3A2C
++    virtual void OnSerialseLeaf(CPersistContext&);                         // slot 33 0x004D3A2F
++protected:
++    virtual void UpdateActiveCameraPosition();                             // slot 34 0x004D3A32
++    virtual C3DVector GetActiveCameraPosition() const;                     // slot 35 0x0075C1E0
++public:
++    bool CutInto; // +0xc
++    bool CutOutOf; // +0xd
++    bool TestAngleBeforeActivation; // +0xe
++    float FOV; // +0x10
++    bool SelfTerminate; // +0x14
++    bool HeroIsSubject; // +0x15
++    C3DVector CoordBase; // +0x16
++    CRightHandedSet CoordAxis; // +0x22
++    bool UsingRelativeCoords; // +0x3a
++    bool UsingRelativeOrientation; // +0x3b
++    bool Activated; // +0x3c
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_DRIVER_CTOR
++    // Opt-in for rows of deleting destructors of derived classes only. The initial values of the members are not modelled here.
++public:
++    CTCCameraPointDefinitionBase(CThing& arg0) : CTCBase(arg0) { }
++#endif
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCameraPointDefinitionBase) == 0x40);
++#endif // FABLE_ENGINE_CTCCAMERAPOINTDEFINITIONBASE_H

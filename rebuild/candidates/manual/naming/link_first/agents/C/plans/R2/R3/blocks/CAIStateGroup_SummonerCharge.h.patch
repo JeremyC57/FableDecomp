@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_SummonerCharge.h b/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
+--- a/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
++++ b/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
+@@ -23,6 +23,10 @@
+ class CCharString; class CAIStateGroupBase;
+ #endif
+ class CAIStateGroup_SummonerCharge : public CAIStateGroupBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_DTOR_DECL   // opt-in: the destructor is out of line in retail
++public:
++    virtual ~CAIStateGroup_SummonerCharge();   // 0x00902F49
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc();

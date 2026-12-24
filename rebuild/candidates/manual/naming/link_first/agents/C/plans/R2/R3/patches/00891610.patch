@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
+@@ -1,20 +1,13 @@
++// public: virtual class CScriptThing __thiscall CGameScriptInterface::GetMostRecentValidUsedTarget(void) const
+ // Leaf: ?GetMostRecentValidUsedTarget@CGameScriptInterface@@UBE?AVCScriptThing@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00891610.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+ class CBaseObject;
+ class CScriptThing;
+ class CThing;
+ 
+-namespace NHeroInformationScreens
+-{
+-namespace N_0099a2d0 { class CBase
+-{
+-public:
+-    CBase();
+-    virtual ~CBase();
+-}; } using N_0099a2d0::CBase;
+-}
+-
++#include "engine/CBaseClass.h"
+ struct CCountedPointerWords
+ {
+     void* Data;
+@@ -23,7 +16,7 @@
+ };
+ 
+ #include "engine/fable_slot_types.h"
+-class CScriptThing : public NHeroInformationScreens::CBase
++class CScriptThing : public CBaseClass
+ {
+ public:
+     CScriptThing() { }

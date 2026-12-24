@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/51/CWorldMap_GetGranularity_0051cdd0.cpp b/rebuild/src/compiled/00/51/CWorldMap_GetGranularity_0051cdd0.cpp
+--- a/rebuild/src/compiled/00/51/CWorldMap_GetGranularity_0051cdd0.cpp
++++ b/rebuild/src/compiled/00/51/CWorldMap_GetGranularity_0051cdd0.cpp
+@@ -1,4 +1,9 @@
+-int __fastcall CWorldMap_GetGranularity(const unsigned char* self)
++// public: virtual long __thiscall CWorldMap::GetGranularity(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0051CDD0.
++#define FABLE_RETAIL_CWORLDMAP
++#include "engine/CWorldMap.h"
++
++long CWorldMap::GetGranularity() const
+ {
+-    return *reinterpret_cast<const int*>(self + 80);
+-}
+\ No newline at end of file
++    return Granularity;
++}

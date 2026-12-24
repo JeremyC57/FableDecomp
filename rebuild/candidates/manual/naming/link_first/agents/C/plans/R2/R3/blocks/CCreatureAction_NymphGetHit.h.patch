@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/CCreatureAction_NymphGetHit.h b/rebuild/include/engine/CCreatureAction_NymphGetHit.h
+--- a/rebuild/include/engine/CCreatureAction_NymphGetHit.h
++++ b/rebuild/include/engine/CCreatureAction_NymphGetHit.h
+@@ -16,6 +16,11 @@
+     // (0x00901910 / 0x02A2E660; slot 12 = 0x008CA220) and ?FrameUpdate@CCreatureAction_NymphGetHit@@UAEXXZ (0x009014D0 / 0x02A2E820; slot 56 = 0x008C9E60).
+     virtual void Initialise();                                           // slot 12, 0x008CA220
+     virtual void FrameUpdate();                                          // slot 56, 0x008C9E60
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_ONANIMATIONLOADED_DECL
++    // Opt-in (row 0x008C9DD0): PDB name, override. Declaration only, no layout change.
++public:
++    virtual void OnAnimationLoaded();
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_NymphGetHit) == 0x154);   // pinned at its old line (BEH50)

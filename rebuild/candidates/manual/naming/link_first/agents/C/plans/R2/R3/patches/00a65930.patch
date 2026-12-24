@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp
+@@ -12,11 +12,9 @@
+ 
+ // Process-wide copies of the active allocator's alignment, refreshed on entry to the allocator's
+ // public methods (0x013D28D4 alignment, 0x013D28D8 alignment shift).
+-extern unsigned long g_CurrentAlignment;        // 0x013D28D4
+-extern unsigned long g_CurrentAlignmentShift;   // 0x013D28D8
+ 
+ // Round a header size up to the current alignment: ((size + align - 1) >> shift) << shift.
+-#define ALIGNED_SIZE(size) ((((size) + g_CurrentAlignment - 1) >> g_CurrentAlignmentShift) << g_CurrentAlignmentShift)
++#define ALIGNED_SIZE(size) ((((size) + CurrentAlignment - 1) >> CurrentAlignmentShift) << CurrentAlignmentShift)
+ 
+ // Nested (naming wave 12): Ego_r.pdb nests CMemoryArea / CMemoryAreaChunk in CMemoryAllocatorVariableSize.
+ struct CMemoryAllocatorBase {                   // PDB: 3100 bytes
+@@ -24,7 +22,11 @@
+     unsigned char     PerformanceStats[0xc10];  // +0x04 CPerformanceStats
+     unsigned long     Alignment;                // +0xc14
+     unsigned long     AlignmentShift;           // +0xc18
+-    CMemoryAllocatorBase(unsigned long alignment);   // 0x00A65AD0
++    CMemoryAllocatorBase(unsigned long alignment);
++protected:
++    static unsigned long CurrentAlignment;          // 0x013D28D4
++    static unsigned long CurrentAlignmentShift;
++public:   // 0x00A65AD0
+ };
+ class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase { public:   // PDB: 3128 bytes, vtable 0x0129DB1C
+     class CMemoryArea;
+@@ -86,8 +88,8 @@
+     , InternalFlags(internalFlags)
+     , PTreeRoot(0)
+ {
+-    g_CurrentAlignmentShift = AlignmentShift;
+-    g_CurrentAlignment = Alignment;
++    CurrentAlignmentShift = AlignmentShift;
++    CurrentAlignment = Alignment;
+     if (initialSize != 0) {
+         if (initialMemory != 0)
+             NewChunkDemandPaged(initialMemory, initialSize)->Permanent = true;

@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_scalardeletingdestructor_00718630.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_scalardeletingdestructor_00718630.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_scalardeletingdestructor_00718630.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_scalardeletingdestructor_00718630.cpp
+@@ -1,14 +1,14 @@
+-struct CActionTurnToFacePosition {
+-    void* vftable;
+-};
+-
+-void __fastcall CActionTurnToFacePosition_dtor(CActionTurnToFacePosition* action);
+-void operator delete(void*);
+-
+-void* __fastcall CActionTurnToFacePosition_scalar_deleting_destructor(CActionTurnToFacePosition* action, int edx_unused, unsigned int flags)
+-{
+-    CActionTurnToFacePosition_dtor(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall NTCScriptedControl::CActionTurnToFacePosition::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00718630.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_NTCSCRIPTEDCONTROL_CACTIONTURNTOFACEPOSITION_IMPLICIT_DTOR
++#define FABLE_RETAIL_NTCSCRIPTEDCONTROL_CACTIONTURNTOFACEPOSITION_DRIVER_CTOR
++#include "engine/ETCInterfaceType.h"
++#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new NTCScriptedControl::CActionTurnToFacePosition; }
++}

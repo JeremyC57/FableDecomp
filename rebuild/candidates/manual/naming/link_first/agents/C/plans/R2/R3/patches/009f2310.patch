@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
+@@ -9,8 +9,9 @@
+ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);   // IAT 0x0143FDE4
+ extern "C" void __cdecl free(void* p);                                               // 0x00BFEA14
+ extern unsigned char g_allocatorLock[24];   // 0x013CAA70
+-struct CMemoryAllocatorBase;
+-void __fastcall ReleaseAllocator(CMemoryAllocatorBase* allocator);   // 0x00A66750
++class CMemoryAllocatorBase { public:
++    static void __fastcall operator delete(void* allocator);           // 0x00A66750
++};
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
+ #include "engine/CMemoryAllocator.h"
+@@ -20,7 +21,7 @@
+     if (MemoryAuditBuffer)
+         free(MemoryAuditBuffer);
+     for (unsigned long i = 0; i < NoAllocators; ++i)
+-        ReleaseAllocator(AllocatorInfo[i].PAllocator);
++        CMemoryAllocatorBase::operator delete(AllocatorInfo[i].PAllocator);
+     for (int j = 0; j < 15; ++j)
+         if (AllocSizeToAllocator[j])
+             free(AllocSizeToAllocator[j]);

@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/b9/CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive_00b900a0.cpp b/rebuild/src/compiled/00/b9/CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive_00b900a0.cpp
+--- a/rebuild/src/compiled/00/b9/CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive_00b900a0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive_00b900a0.cpp
+@@ -1 +1,15 @@
+-void __stdcall CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive(int primitive) {}
+\ No newline at end of file
++// public: virtual void __thiscall CEngineSceneEnumeratorResetVisibilityRatio::ProcessPrimitive(class CEngineInternalPrimitiveBase &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B900A0.
++class CEngineInternalPrimitiveBase;
++class CBaseClassNonCopyable {
++protected:
++    CBaseClassNonCopyable();
++    virtual ~CBaseClassNonCopyable();
++};
++class CEngineSceneEnumeratorResetVisibilityRatio : public CBaseClassNonCopyable {
++public:
++    virtual void ProcessPrimitive(CEngineInternalPrimitiveBase& primitive);
++};
++void CEngineSceneEnumeratorResetVisibilityRatio::ProcessPrimitive(CEngineInternalPrimitiveBase&)
++{
++}

@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroNaked_0089b330.cpp
+@@ -1,4 +1,6 @@
++// public: virtual bool __thiscall CGameScriptInterface::IsHeroNaked(void) const
+ // Leaf: ?IsHeroNaked@CGameScriptInterface@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0089B330.
+ // CGameScriptInterface::IsHeroNaked  @ 0x0089b330  (VC7.1 /O2 /Oy)
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+@@ -36,7 +38,9 @@
+ //   GetMainPlayerNumber 0x00449700).
+ #include "engine/CPlayerManager.h"
+  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
+-extern "C" bool        __fastcall TCShop_GetName(void* self);
++class CTCHeroAttachableAppearanceModifiers { public:
++    bool IsNaked() const;
++};
+ 
+ bool CGameScriptInterface::IsHeroNaked() const
+ {
+@@ -53,7 +57,7 @@
+         TCEntry* end = *(TCEntry**)(base + 4);
+         if (e == end || e->first > 0x5E)
+             e = end;
+-        return TCShop_GetName(((void*)e->second));
++        return ((CTCHeroAttachableAppearanceModifiers*)e->second)->IsNaked();
+     }
+     return false;
+ }

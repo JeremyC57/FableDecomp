@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/7b/global_BufferFreeAll_007b3b50.cpp b/rebuild/src/compiled/00/7b/global_BufferFreeAll_007b3b50.cpp
+--- a/rebuild/src/compiled/00/7b/global_BufferFreeAll_007b3b50.cpp
++++ b/rebuild/src/compiled/00/7b/global_BufferFreeAll_007b3b50.cpp
+@@ -1,2 +1,25 @@
+-#include <cstdlib>
+-void __stdcall Buffer_FreeAll(void** begin,void** end){for(;begin<end;++begin){if(*begin!=0)std::free(*begin);}}
+\ No newline at end of file
++// protected: void __thiscall std::_Deque_base<class CCrimeWaitingForBribe, class std::allocator<class CCrimeWaitingForBribe>>::_M_destroy_nodes(class CCrimeWaitingForBribe **, class CCrimeWaitingForBribe **)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007B3B50.
++#include <stddef.h>
++extern "C" void __cdecl free(void* p);   // 0x00BFEA14 (import thunk)
++#include "engine/CCrimeWaitingForBribe.h"
++namespace std {
++template <class T> class allocator {
++public:
++    void deallocate(T* p, size_t) { if (p) free(p); }
++};
++template <class T, class A = allocator<T> > class _Deque_base {
++public:
++    typedef T** _Map_pointer;
++protected:
++    void _M_destroy_nodes(_Map_pointer start, _Map_pointer finish);
++public:
++    allocator<T> _M_data_allocator;
++};
++template <class T, class A> void _Deque_base<T, A>::_M_destroy_nodes(_Map_pointer start, _Map_pointer finish)
++{
++    for (_Map_pointer n = start; n < finish; ++n)
++        _M_data_allocator.deallocate(*n, 16);
++}
++template class _Deque_base<CCrimeWaitingForBribe>;
++}

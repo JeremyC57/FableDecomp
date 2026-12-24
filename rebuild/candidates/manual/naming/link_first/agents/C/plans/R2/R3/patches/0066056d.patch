@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper0066056d_0066056d.cpp b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper0066056d_0066056d.cpp
+--- a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper0066056d_0066056d.cpp
++++ b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper0066056d_0066056d.cpp
+@@ -1,6 +1,8 @@
+-#include "fable_compiler.h"
+-#pragma optimize("s",on)
+-struct ListIterator_0066056d{unsigned long node;FABLE_FORCEINLINE ListIterator_0066056d(const ListIterator_0066056d& other):node(other.node){}};class ListWrapper_0066056d{public:ListIterator_0066056d first;void InsertBefore(unsigned long* valueAddress,ListIterator_0066056d firstNode,unsigned long valueCopy);void ListPushFrontWrapper_0066056d(unsigned long value);};
+-#pragma optimize("y",off)
+-void ListWrapper_0066056d::ListPushFrontWrapper_0066056d(unsigned long value){InsertBefore(&value,first,value);}
+-#pragma optimize("y",on)
+\ No newline at end of file
++// public: void __thiscall std::list<class CCountedPointer<class CVillageTaskPickCrops>, class std::allocator<class CCountedPointer<class CVillageTaskPickCrops>>>::push_back(class CCountedPointer<class CVillageTaskPickCrops> const &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066056D.
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++class CVillageTaskPickCrops;
++#pragma optimize("s", on)
++template void std::list<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops> > >::push_back(CCountedPointer<CVillageTaskPickCrops> const &);

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp b/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp
+--- a/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp
++++ b/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp
+@@ -43,6 +43,8 @@
+ #define FABLE_RETAIL_STLP_SORT_INTERNALS
+ #include "engine/CThing.h"
+ #include "engine/CTCHeroMorph.h"
++namespace std { template <class A, class B> struct pair; }
++namespace std { struct random_access_iterator_tag; }
+ typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
+ typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
+ template void __fastcall std::__linear_insert<TLayer*, TLayer, TLess>(TLayer*, TLayer*, TLayer, TLess);

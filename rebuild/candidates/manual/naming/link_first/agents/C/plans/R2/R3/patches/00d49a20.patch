@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/d4/CQGuildTrainingScript_RunSaveXPCutscene2_00d49a20.cpp b/rebuild/src/compiled/00/d4/CQGuildTrainingScript_RunSaveXPCutscene2_00d49a20.cpp
+--- a/rebuild/src/compiled/00/d4/CQGuildTrainingScript_RunSaveXPCutscene2_00d49a20.cpp
++++ b/rebuild/src/compiled/00/d4/CQGuildTrainingScript_RunSaveXPCutscene2_00d49a20.cpp
+@@ -19,6 +19,7 @@
+     CCharString(const char* text, long length = -1);        // 0x0099EBF0
+     ~CCharString();                                         // 0x0099EAE0
+ };
++#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31   // ~CCountedPointer<MovieBase> declared only: 0x006E7AB0, called out of line
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
+ #include "engine/CCountedPointer.h"
+@@ -45,14 +46,9 @@
+ #define FABLE_SLOT_LAST 29
+ #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    CMovieImpPointer() : Data(0), Info(0) {}
+-    ~CMovieImpPointer();                                    // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4
+-    CMovieImpPointer PImp;                                  // +0x08
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;                                  // +0x08
+ };
+ // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+ //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).

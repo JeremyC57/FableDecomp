@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp
+@@ -27,10 +27,10 @@
+ #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #include "stlport/fable_containers.h"   // list<long>: _List_base ctor 0x0042AB58 / dtor 0x0042AB73 out of line
+-enum EHeroAttachableAppearanceModifierType { };      // Ego_r enum (value 2 used here)
++enum EHeroAttachableAppearanceModifierType { APPEARANCE_CLOTHING = 2 };      // Ego_r enum, value used here
+ class CTCHeroAttachableAppearanceModifiers { public:           // interface 0x5E
+     void GetAppearanceModifierList(std::list<long>& out, EHeroAttachableAppearanceModifierType type) const;   // 0x00706800
+-    void RemoveAllAppearanceModifiers(long type);       // 0x00706640
++    void RemoveAllAppearanceModifiers(EHeroAttachableAppearanceModifierType type);       // 0x00706640
+     void AddAppearanceModifierWithReplace(long def);    // 0x00706950
+ };
+ #include "engine/CVectorMap.h"
+@@ -69,7 +69,7 @@
+         return;
+     std::list<long> worn;
+     heroModifiers->GetAppearanceModifierList(worn, (EHeroAttachableAppearanceModifierType)2);
+-    mannequinModifiers->RemoveAllAppearanceModifiers(2);
++    mannequinModifiers->RemoveAllAppearanceModifiers(APPEARANCE_CLOTHING);
+     for (std::list<long>::iterator node = worn.begin(); node != worn.end(); ++node)
+         mannequinModifiers->AddAppearanceModifierWithReplace(*node);
+ }
+\ No newline at end of file

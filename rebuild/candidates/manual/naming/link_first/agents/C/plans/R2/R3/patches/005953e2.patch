@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+@@ -59,7 +59,9 @@
+     _STLP_alloc_proxy<T*, A> _M_end_of_storage;
+     explicit vector(const A& a = A()) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) {}
+ };
+-template <class K, class V> class map {
++template <class T> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C_ = less<K>, class A_ = allocator<pair<const K, V> > > class map {
+ public:
+     void* _body[3];
+     map();                                               // 0x0059B32A (FRONTEND_SCREEN) / 0x00486055 (CWideString)

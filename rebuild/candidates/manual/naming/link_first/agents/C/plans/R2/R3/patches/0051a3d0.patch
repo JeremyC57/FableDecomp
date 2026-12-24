@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/51/CLevelLoaderCObject_scalardeletingdestructor_0051a3d0.cpp b/rebuild/src/compiled/00/51/CLevelLoaderCObject_scalardeletingdestructor_0051a3d0.cpp
+--- a/rebuild/src/compiled/00/51/CLevelLoaderCObject_scalardeletingdestructor_0051a3d0.cpp
++++ b/rebuild/src/compiled/00/51/CLevelLoaderCObject_scalardeletingdestructor_0051a3d0.cpp
+@@ -1,7 +1,11 @@
++// public: void * __thiscall CLevelLoader::CObject::ScalarDeletingDestructor(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0051A3D0.
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
++class CLevelLoader { public:
+ struct CObject { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++};
+ void __cdecl operator delete(void* p);
+-void* CObject::ScalarDeletingDestructor(unsigned flags) {
++void* CLevelLoader::CObject::ScalarDeletingDestructor(unsigned flags) {
+     this->Dtor();
+     if (flags & 1) ::operator delete(this);
+     return this;

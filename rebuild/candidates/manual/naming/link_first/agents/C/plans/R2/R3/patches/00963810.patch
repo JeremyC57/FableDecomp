@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/96/CIsImposterHit_operator_00963810.cpp b/rebuild/src/compiled/00/96/CIsImposterHit_operator_00963810.cpp
+--- a/rebuild/src/compiled/00/96/CIsImposterHit_operator_00963810.cpp
++++ b/rebuild/src/compiled/00/96/CIsImposterHit_operator_00963810.cpp
+@@ -34,17 +34,17 @@
+ class CTCCreatureModeManager { public:                    // component kind 0x42 here
+     bool IsModeActive(long mode) const;            // 0x00811340 (landed)
+ };
+-struct CIsImposterHit {
++class CAIStateGroup_VersusScorpionKing {
+     unsigned char           _pad00[0x14];
+-    CIntelligentPointer<CThing> PImposter;             // +0x14 CIntelligentPointer<CThing>
+-    bool operator()() const;
++    CIntelligentPointer<CThing> PTargetThing;             // +0x14 CIntelligentPointer<CThing>
++    bool FindChargeEvent();
+ };
+ 
+-bool CIsImposterHit::operator()() const
++bool CAIStateGroup_VersusScorpionKing::FindChargeEvent()
+ {
+-    if (PImposter.GetPItem() && !PImposter.GetPItem()->IsDead()) {
++    if (PTargetThing.GetPItem() && !PTargetThing.GetPItem()->IsDead()) {
+         CTCCreatureModeManager* modes;
+-        if (PImposter.GetPItem()->GetTC(TCI_ENTITY_EVENTS, &modes) && modes->IsModeActive(0x25))
++        if (PTargetThing.GetPItem()->GetTC(TCI_ENTITY_EVENTS, &modes) && modes->IsModeActive(0x25))
+             return true;
+     }
+     return false;

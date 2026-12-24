@@ -1,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionUndeadIdleUnderground_FinishAction_008ec210.cpp b/rebuild/src/compiled/00/8e/CCreatureActionUndeadIdleUnderground_FinishAction_008ec210.cpp
+--- a/rebuild/src/compiled/00/8e/CCreatureActionUndeadIdleUnderground_FinishAction_008ec210.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionUndeadIdleUnderground_FinishAction_008ec210.cpp
+@@ -1,3 +1,45 @@
++// protected: virtual void __thiscall CCreatureAction_UndeadIdleUnderground::FinishAction(void)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008EC210.
+ // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget();
+-extern "C" void CCreatureAction_UndeadIdleUnderground_FinishAction() { ForwardTarget(); }
+\ No newline at end of file
++#define FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_FINISHACTION_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
++#define FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_RTTI_DECLS2
++#include "engine/CCreatureAction_UndeadIdleUnderground.h"
++
++void CCreatureAction_UndeadIdleUnderground::FinishAction()
++{
++    CCombatActionBase::FinishAction();
++}

@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/4e/CHeroMorphDef_scalardeletingdestructor_004e422f.cpp b/rebuild/src/compiled/00/4e/CHeroMorphDef_scalardeletingdestructor_004e422f.cpp
+--- a/rebuild/src/compiled/00/4e/CHeroMorphDef_scalardeletingdestructor_004e422f.cpp
++++ b/rebuild/src/compiled/00/4e/CHeroMorphDef_scalardeletingdestructor_004e422f.cpp
+@@ -1,9 +1,12 @@
++// public: virtual void * __thiscall CHeroMorphDef::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E422F.
+ #pragma optimize("s", on)
+-extern void __fastcall CHeroMorphDef_Destruct(void* def);
+-void* __fastcall CHeroMorphDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    CHeroMorphDef_Destruct(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++class CHeroMorphDef { public:
++    CHeroMorphDef() { }
++    virtual ~CHeroMorphDef();                // 0x004E424B
++};
++
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne() { return new CHeroMorphDef; }
++}

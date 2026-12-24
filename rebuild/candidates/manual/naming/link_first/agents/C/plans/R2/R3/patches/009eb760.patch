@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/9e/CConsole_ConsoleCommandListContainingString_009eb760.cpp b/rebuild/src/compiled/00/9e/CConsole_ConsoleCommandListContainingString_009eb760.cpp
+--- a/rebuild/src/compiled/00/9e/CConsole_ConsoleCommandListContainingString_009eb760.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ConsoleCommandListContainingString_009eb760.cpp
+@@ -37,13 +37,15 @@
+ };
+ #pragma pack(pop)
+ class CCharString { public:
++    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
++    protected: static const char NullChar; public:
+     CCharStringData* PStringData;
+     CCharString(const CCharString& other);          // 0x0099EC30
+     ~CCharString();                                 // 0x0099EAE0
+     CCharString GetAsLowerCase() const;             // 0x0099ED10
+     FABLE_FORCEINLINE const char* GetAsCharArray() const
+     {
+-        return PStringData == 0 ? "" : PStringData->Data.PData;
++        return PStringData == 0 ? &NullChar : PStringData->Data.PData;
+     }
+     FABLE_FORCEINLINE bool Contains(const CCharString& text) const
+     {

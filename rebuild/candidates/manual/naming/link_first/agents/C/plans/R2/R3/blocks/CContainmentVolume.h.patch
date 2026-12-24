@@ -1,0 +1,19 @@
+diff --git a/rebuild/include/engine/CContainmentVolume.h b/rebuild/include/engine/CContainmentVolume.h
+--- a/rebuild/include/engine/CContainmentVolume.h
++++ b/rebuild/include/engine/CContainmentVolume.h
+@@ -33,6 +33,15 @@
+     const CPlane* PeekContainmentPlanes() const { return ContainmentPlanes; }
+     unsigned long GetPlaneCount() const { return Size; }
+ private:
++#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_ISCONTAININGSPHERE
++    // Opt-in: Ego_r.pdb + FableWin.pdb ?IsContainingSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z and the private member
++    // template ??$IsContaining@VCIsContainingSphere@@@CContainmentVolume@@ABE_N.. (0x00A75790). Declarations only.
++public:
++    bool IsContainingSphere(const class C3DVector& point, float radius) const;                      // 0x00A75460
++private:
++    template <class TTest> bool IsContaining(const TTest& test) const;
++public:
++#endif
+     CPlane*                     ContainmentPlanes;           // +0x04
+     unsigned long               Size;                        // +0x08
+     CMovableResourceMemoryPool* MemoryPool;                  // +0x0c

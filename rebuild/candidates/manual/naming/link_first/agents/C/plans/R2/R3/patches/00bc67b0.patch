@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
+@@ -1,14 +1,16 @@
+-class CEnginePrimitiveGroupManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveGroupManager_dtor(CEnginePrimitiveGroupManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveGroupManager_scalar_deleting_destructor(CEnginePrimitiveGroupManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveGroupManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CEnginePrimitiveGroupManager::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC67B0.
++#define FABLE_RETAIL_CENGINEPRIMITIVEGROUPMANAGER_IMPLICIT_DTOR
++#include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveGroupManager.h"
++namespace {
++void* MakeOne(const CEnginePrimitiveGroupManager& other) { return new CEnginePrimitiveGroupManager(other); }
++}

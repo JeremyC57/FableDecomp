@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/44/std_list_T_00440ee0_dtor_00440ee0.cpp b/rebuild/src/compiled/00/44/std_list_T_00440ee0_dtor_00440ee0.cpp
+--- a/rebuild/src/compiled/00/44/std_list_T_00440ee0_dtor_00440ee0.cpp
++++ b/rebuild/src/compiled/00/44/std_list_T_00440ee0_dtor_00440ee0.cpp
+@@ -2,18 +2,13 @@
+ // Leaf: ??1list_T_00440ee0@std@@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/44/CActiveFile_OnReadFinished_00440ee0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004407B0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00440EE0, 25 bytes.
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
++#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
++#include "fable_string.h"
++#include "engine/NPlayerGui_CStatBar.h"
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00440ee0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x004407B0 (_List_base::clear, out of line)
+-    ~list_T_00440ee0();
+-};
+-}
+-std::list_T_00440ee0::~list_T_00440ee0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::list<NPlayerGui::CStatBar::CChangeText >::~list();

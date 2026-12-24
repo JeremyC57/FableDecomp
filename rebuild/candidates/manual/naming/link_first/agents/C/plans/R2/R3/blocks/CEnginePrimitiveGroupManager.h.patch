@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveGroupManager.h b/rebuild/include/engine/CEnginePrimitiveGroupManager.h
+--- a/rebuild/include/engine/CEnginePrimitiveGroupManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveGroupManager.h
+@@ -7,7 +7,9 @@
+ class CEnginePrimitiveGroupManager : public CEnginePrimitiveManagerOcclusionBase {
+ public:
+     CEnginePrimitiveGroupManager(CArray<CEngineScene*>& scenes);   // 0x00BC61F0
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEGROUPMANAGER_IMPLICIT_DTOR   // opt-out: the destructor is the implicit one, inline in retail
+     virtual ~CEnginePrimitiveGroupManager();
++#endif
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);   // slot 1, 0x00BC64F0
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // slot 2, 0x00BC6540
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& primitive, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);   // slot 7, 0x00BC6340

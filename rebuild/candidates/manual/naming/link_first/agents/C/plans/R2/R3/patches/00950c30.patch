@@ -1,0 +1,68 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_StartFlying_00950c30.cpp b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_StartFlying_00950c30.cpp
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_StartFlying_00950c30.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_StartFlying_00950c30.cpp
+@@ -136,7 +136,6 @@
+ 
+ #include "engine/C3DVector.h"
+ class CThingCreatureBase;
+-struct CC3DVectorVector;                        // vector<C3DVector>
+ 
+ struct SCountBlock {
+     long m_references;                          // +0
+@@ -145,15 +144,22 @@
+ };
+ 
+ class CCreatureActionBase;
+-struct CCountedActionPointer {                  // CCountedPointer<CCreatureActionBase>
++#include "engine/CCountedPointer.h"
++class C3DVector;
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class CCountedPointer<CCreatureActionBase> {
++public:                  // CCountedPointer<CCreatureActionBase>
+     CCreatureActionBase* m_pObject;             // +0
+     SCountBlock* m_pCount;                      // +4
+-    CCountedActionPointer(const CCountedActionPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
++    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
+     {
+         if (m_pCount)
+             ++m_pCount->m_references;
+     }
+-    ~CCountedActionPointer()
++    ~CCountedPointer()
+     {
+         if (m_pCount) {
+             if (--m_pCount->m_references == 0) {
+@@ -168,24 +174,22 @@
+ 
+ #include "engine/CTCCreatureModeManager.h"
+ struct CModeDragonFlying : CTCCreatureModeManager::CModeBase {
+-    CModeDragonFlying(CThingCreatureBase* target, const CC3DVectorVector& path, const C3DVector& pos, float speed,
+-                      CCountedActionPointer action);   // 0x008E1150
++    CModeDragonFlying(CThingCreatureBase* target, const std::vector<C3DVector>& path, const C3DVector& pos, float speed,
++                      CCountedPointer<CCreatureActionBase> action);   // 0x008E1150
+     virtual unsigned long GetType() const;
+     unsigned char _body[0x94 - 0x1c];                  // sizeof = 0x94
+ };
+ 
+ 
+ struct CAIStateGroup_JackDragon : CAIStateGroupBase {
+-    void StartFlying(CThingCreatureBase* target, const CC3DVectorVector& path, const C3DVector& pos,
+-                     CCountedActionPointer action);
++    private: void StartFlying(CThingCreatureBase&, std::vector<C3DVector>&, C3DVector&, CCountedPointer<CCreatureActionBase>); public:
+ };
+ 
+-void CAIStateGroup_JackDragon::StartFlying(CThingCreatureBase* target, const CC3DVectorVector& path,
+-                                           const C3DVector& pos, CCountedActionPointer action)
++void CAIStateGroup_JackDragon::StartFlying(CThingCreatureBase& target, std::vector<C3DVector>& path, C3DVector& pos, CCountedPointer<CCreatureActionBase> action)
+ {
+     CTCCreatureModeManager* modes;
+     if (PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes)) {
+-        modes->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeDragonFlying(target, path, pos, 10.0f, action)));
++        modes->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeDragonFlying(&target, path, pos, 10.0f, action)));
+         AIAction_DoNothing();
+     }
+ }
+\ No newline at end of file

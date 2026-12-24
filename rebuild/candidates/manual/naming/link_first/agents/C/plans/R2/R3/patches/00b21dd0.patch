@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp
+@@ -1,4 +1,4 @@
+-// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(CCardinalSpline* initialSpline) -- copy the initial spline as the current one, start an empty previous spline, and size the offset limit/speed arrays to the control-point count
++// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(const CCardinalSpline& initialSpline) -- copy the initial spline as the current one, start an empty previous spline, and size the offset limit/speed arrays to the control-point count
+ // Leaf: ??0CSplineRandomOffsetData
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B21DD0, 181 bytes, `ret 4`.
+@@ -17,16 +17,20 @@
+     T* _M_data;
+     SRetailAllocProxy(T* data) : _M_data(data) {}
+ };
+-template <class T> class CArray { public:              // STLport vector<T> (12 bytes in retail)
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:   // STLport vector<T> (12 bytes in retail)
+     T* _M_start;
+     T* _M_finish;
+     SRetailAllocProxy<T> _M_end_of_storage;
+-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    CArray(const CArray& other) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { *this = other; }
+-    CArray& operator=(const CArray& other);                                  // 0x0075B8D0
++    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
++    vector(const vector& other) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { *this = other; }
++    vector& operator=(const vector& other);                                  // 0x0075B8D0
+     void resize(unsigned int newSize, const C3DVector& value = C3DVector());  // 0x0075C040
+     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+ };
++}
++template <class T> class CArray : public std::vector<T> { };
+ class CCardinalSpline { public:
+     CArray<C3DVector> ControlPoints;    // +0x00
+     float             Tension;          // +0x0C
+@@ -43,11 +47,11 @@
+         bool              ResetEachFrame;         // +0x2D
+         CArray<C3DVector> SplinePosOffsetLimits;  // +0x30
+         CArray<C3DVector> SplinePosOffsetSpeed;   // +0x3C
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);
+     };
+ };
+-CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(CCardinalSpline* initialSpline)
+-    : InitialSpline(initialSpline), ThisSpline(*initialSpline), OffsetOnlyAtStartup(false), ResetEachFrame(false)
++CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(const CCardinalSpline& initialSpline)
++    : InitialSpline(const_cast<CCardinalSpline*>(&initialSpline)), ThisSpline(initialSpline), OffsetOnlyAtStartup(false), ResetEachFrame(false)
+ {
+     SplinePosOffsetLimits.resize(InitialSpline->ControlPoints.size());
+     SplinePosOffsetSpeed.resize(SplinePosOffsetLimits.size());

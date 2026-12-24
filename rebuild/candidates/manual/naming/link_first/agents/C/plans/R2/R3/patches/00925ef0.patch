@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp
+@@ -8,19 +8,47 @@
+ // copy constructor is inlined as the base copy constructor @ 0x0062F3B0, this class's vtable
+ // store (0x01291494, named through rtti-vtables.tsv) and the member copy. sizeof = 0x118.
+ // The member's exact type is not recoverable from the body; `long` models its size. One of 35 bodies.
+-struct CBase_0062f3b0 {
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];     // sizeof(CBase_0062f3b0) = 0x114
+-    CBase_0062f3b0(const CBase_0062f3b0& other);     // 0x0062F3B0
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_KRAKEN_ROAR
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
++struct CCreatureAction_KrakenRoarLoop : public CCombatActionBase {
++    long m_extra;
++    virtual CCreatureActionBase* Clone() const;
+ };
+-
+-struct CCreatureAction_KrakenRoarLoop : CBase_0062f3b0 {
+-    long m_extra;                          // +0x114
+-    virtual void v00();                    // own vtable; copy constructor implicit
+-    CBase_0062f3b0* Clone();
+-};
+-
+-CBase_0062f3b0* CCreatureAction_KrakenRoarLoop::Clone()
++CCreatureActionBase* CCreatureAction_KrakenRoarLoop::Clone() const
+ {
+     return new CCreatureAction_KrakenRoarLoop(*this);
+-}
+\ No newline at end of file
++}

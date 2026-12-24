@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/61/CTCInventoryQuests_vfunc71_0061a1a0.cpp b/rebuild/src/compiled/00/61/CTCInventoryQuests_vfunc71_0061a1a0.cpp
+--- a/rebuild/src/compiled/00/61/CTCInventoryQuests_vfunc71_0061a1a0.cpp
++++ b/rebuild/src/compiled/00/61/CTCInventoryQuests_vfunc71_0061a1a0.cpp
+@@ -8,10 +8,9 @@
+ // The real method name is unknown (catalog label kept).
+ extern long g_testQuestIndex;                 // 0x013B8C64
+ extern long g_testQuestCount;                 // 0x013B8C68
+-class CTCInventoryQuests { public:
+-    void vfunc_71();
++class CTCInventoryQuests { public: virtual void IncrementQuestCardItemSelection();
+ };
+-void CTCInventoryQuests::vfunc_71()
++void CTCInventoryQuests::IncrementQuestCardItemSelection()
+ {
+     if (++g_testQuestIndex > g_testQuestCount - 1)
+         g_testQuestIndex = 0;

@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/40/global_GFSerialiseVectorBinaryOutCActionInputControl_0040fca0.cpp b/rebuild/src/compiled/00/40/global_GFSerialiseVectorBinaryOutCActionInputControl_0040fca0.cpp
+--- a/rebuild/src/compiled/00/40/global_GFSerialiseVectorBinaryOutCActionInputControl_0040fca0.cpp
++++ b/rebuild/src/compiled/00/40/global_GFSerialiseVectorBinaryOutCActionInputControl_0040fca0.cpp
+@@ -44,8 +44,10 @@
+     }
+ };
+ 
+-template <class T>
+-class CRetailVector {                             // STLport std::vector<T> storage
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> >
++class vector {                             // STLport std::vector<T> storage
+ public:
+     T* _M_start;                                  // +0
+     T* _M_finish;                                 // +4
+@@ -54,9 +56,10 @@
+     long size() const { return long(_M_finish - _M_start); }
+     T& operator[](long n) { return *(begin() + n); }
+ };
++}
+ 
+ template <class T>
+-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, CRetailVector<T>& values)
++void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& values)
+ {
+     long count = values.size();
+     stream.WriteSLONG(count);
+@@ -64,4 +67,4 @@
+         values[i].TransferBinaryOut(stream);
+ }
+ 
+-template void __fastcall GFSerialiseVectorBinaryOut<CActionInputControl>(CDataOutputStream& stream, CRetailVector<CActionInputControl>& values);
+\ No newline at end of file
++template void __fastcall GFSerialiseVectorBinaryOut<CActionInputControl>(CDataOutputStream& stream, std::vector<CActionInputControl>& values);
+\ No newline at end of file

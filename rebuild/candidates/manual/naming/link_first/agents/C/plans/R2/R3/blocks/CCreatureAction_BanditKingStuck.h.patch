@@ -1,0 +1,18 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BanditKingStuck.h b/rebuild/include/engine/CCreatureAction_BanditKingStuck.h
+--- a/rebuild/include/engine/CCreatureAction_BanditKingStuck.h
++++ b/rebuild/include/engine/CCreatureAction_BanditKingStuck.h
+@@ -29,8 +29,14 @@
+     virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008C80E0 ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ
+ public:
+     long          TimesToLoop;                               // +0x114
++#ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_POINTERS
++    // Opt-in, same offsets (rows that destroy or copy the members): the two pointers as Ego_r.pdb types them.
++    CIntelligentPointer<CThing> PStuckEffect;
++    CIntelligentPointer<CThing> PObstruction;
++#else
+     unsigned char PStuckEffect[0x8];                         // +0x118 CIntelligentPointer<CThing>
+     unsigned char PObstruction[0x8];                         // +0x120 CIntelligentPointer<CThing>
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BanditKingStuck) == 0x128);

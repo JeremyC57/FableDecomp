@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetRightStickPosition_005bc5c6.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetRightStickPosition_005bc5c6.cpp
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetRightStickPosition_005bc5c6.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetRightStickPosition_005bc5c6.cpp
+@@ -26,7 +26,7 @@
+ 
+ 
+ class CInputManager { public:
+-    bool IsJoystickEventInQueue(long type, long device, CInputEvent* event, long player);  // 0x009F4C60
++    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;  // 0x009F4C60
+ };
+ 
+ extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
+@@ -56,7 +56,7 @@
+ void CTCInventoryBase::GetRightStickPosition(C2DVector& out)
+ {
+     CInputEvent event;
+-    if (GPInputManager->IsJoystickEventInQueue(0x12, 0, &event, GetPlayerManager().GetMainPlayer().GetJoystickDeviceNumber()))
++    if (GPInputManager->IsJoystickEventInQueue((EInputEventType)0x12, 0, event, GetPlayerManager().GetMainPlayer().GetJoystickDeviceNumber()))
+         out = event.GetJoystickPosition();
+     else {
+         out.X = 0.0f;

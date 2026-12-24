@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/40/global_GetDefaultValCCharString_0040e1e0.cpp b/rebuild/src/compiled/00/40/global_GetDefaultValCCharString_0040e1e0.cpp
+--- a/rebuild/src/compiled/00/40/global_GetDefaultValCCharString_0040e1e0.cpp
++++ b/rebuild/src/compiled/00/40/global_GetDefaultValCCharString_0040e1e0.cpp
+@@ -11,20 +11,13 @@
+ // named-return-value optimisation, so the named local is copy-constructed into the hidden result
+ // (which a no-argument __fastcall receives in ecx) and then destroyed. 16 call sites
+ // (0x00CDC225 .. 0x00F2FC90).
+-class CCharString {
+-public:
+-    CCharString();                                // 0x0099E4B0
+-    CCharString(const CCharString& other);        // 0x0099EC30
+-    ~CCharString();                               // 0x0099EAE0
+-private:
+-    void* m_pData;
++#include "fable_string.h"
++class CPersistContext {
++protected:
++    template <class T> static T __fastcall GetDefaultVal()
++    {
++        T value;
++        return value;
++    }
+ };
+-
+-template <class T>
+-T __fastcall GetDefaultVal()
+-{
+-    T value;
+-    return value;
+-}
+-
+-template CCharString __fastcall GetDefaultVal<CCharString>();
+\ No newline at end of file
++template CCharString __fastcall CPersistContext::GetDefaultVal<CCharString>();

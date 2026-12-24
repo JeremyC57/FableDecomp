@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp
+@@ -36,10 +36,10 @@
+     ~CPart20_00c44eb0();                   // 0x00C456B0
+ };
+ 
+-struct CArray_00c44eb0 {                   // +0x80
++struct CPKArray {                   // +0x80
+     unsigned char _body[0xc];
+-    CArray_00c44eb0(long count);           // 0x00C61B90
+-    ~CArray_00c44eb0();                    // 0x00C61BD0
++    CPKArray(long count);           // 0x00C61B90
++    ~CPKArray();                    // 0x00C61BD0
+ };
+ 
+ struct COwnerPart_00c44eb0 { long Get1C(); };   // 0x00C1E750
+@@ -75,7 +75,7 @@
+     CPart8_00c44eb0 m_8;                   // +8
+     CPart20_00c44eb0 m_20;                 // +0x20
+     CContainer_00c44eb0 m_50;              // +0x50
+-    CArray_00c44eb0 m_80;                  // +0x80
++    CPKArray m_80;                  // +0x80
+     void InitializeThingFilters();         // 0x00C44C50 (stand-in member name kept: DECISIONS_W22_RESOLVED item 1)
+     void AcquireSounds();                  // 0x00C44CE0 (landed ?AcquireSounds@CAmbientEmitter@@QAEXXZ)
+     CAmbientEmitter(CResourceWorld* world, void* owner);    // ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z

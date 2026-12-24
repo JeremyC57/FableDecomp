@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/68/CPersistContextTransferableComponentCOpinionTransientOffset_TransferIn_00686200.cpp b/rebuild/src/compiled/00/68/CPersistContextTransferableComponentCOpinionTransientOffset_TransferIn_00686200.cpp
+--- a/rebuild/src/compiled/00/68/CPersistContextTransferableComponentCOpinionTransientOffset_TransferIn_00686200.cpp
++++ b/rebuild/src/compiled/00/68/CPersistContextTransferableComponentCOpinionTransientOffset_TransferIn_00686200.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?TransferIn@?$CPersistContext_TransferableComponent
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00686200, 57 bytes (+7 int3 padding), `ret 8`.
+ // Callee: 0x00686240 CPersistTraits<COpinionTransientOffset>::TransferIn(CPersistContext&, CStringParser&,
+-// COpinionTransientOffset*) (thiscall, `ret 0Ch`; its manifest label `CPersistTraits<CAppearanceModifierGraphics>`
++// COpinionTransientOffset&) (thiscall, `ret 0Ch`; its manifest label `CPersistTraits<CAppearanceModifierGraphics>`
+ // is propagated -- it is only referenced from here).
+ // Persist READ hook (vtable 0x0125BAB0 slot 1; slot 0 is TransferOut 0x006859B0) of the component wrapper
+ // { vptr; T* TransferableValue; } (PDB CPersistContext_TransferableComponent<COpinionTransientOffset>, 8 bytes).
+@@ -37,8 +37,8 @@
+ 
+ template <class T> struct CPersistTraits {
+     T DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, T* value);       // 0x006859F0 for COpinionTransientOffset
+-    void TransferIn(CPersistContext& context, CStringParser& parser, T* value);   // 0x00686240 for COpinionTransientOffset
++    void TransferOut(CPersistContext& context, CCharString& out, const T& value);       // 0x006859F0 for COpinionTransientOffset
++    void TransferIn(CPersistContext& context, CStringParser& parser, T& value);   // 0x00686240 for COpinionTransientOffset
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -56,7 +56,7 @@
+ void CPersistContext_TransferableComponent<T>::TransferIn(CPersistContext& context, CStringParser& parser)
+ {
+     CPersistTraits<T> traits;
+-    traits.TransferIn(context, parser, TransferableValue);
++    traits.TransferIn(context, parser, *TransferableValue);
+ }
+ 
+ template void CPersistContext_TransferableComponent<COpinionTransientOffset>::TransferIn(CPersistContext& context, CStringParser& parser);
+\ No newline at end of file

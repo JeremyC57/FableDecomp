@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCCameraPointGeneralCase_scalardeletingdestructor_004d82c0.cpp b/rebuild/src/compiled/00/4d/CTCCameraPointGeneralCase_scalardeletingdestructor_004d82c0.cpp
+--- a/rebuild/src/compiled/00/4d/CTCCameraPointGeneralCase_scalardeletingdestructor_004d82c0.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCameraPointGeneralCase_scalardeletingdestructor_004d82c0.cpp
+@@ -1,20 +1,15 @@
++// public: virtual void * __thiscall CTCCameraPointGeneralCase::`scalar deleting dtor'(unsigned int)
+ // Leaf: ?CTCCameraPointGeneralCase_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointGeneralCase@@HI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D82C0.
+ #pragma optimize("s", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-class CTCCameraPointGeneralCase
+-{ public:
+-    void* vftable;
+-};
+-extern void* const g_CTCCameraPointGeneralCase_vftable;
+-void operator delete(void*);
+-void* __fastcall CTCCameraPointGeneralCase_scalar_deleting_destructor(CTCCameraPointGeneralCase* generalCase, int, unsigned int flags)
+-{
+-    generalCase->vftable = (void*)&g_CTCCameraPointGeneralCase_vftable;
+-    ((CTCBase*)(generalCase))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(generalCase);
+-    return generalCase;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_PURE_OVERRIDE_DECLS
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_DRIVER_CTOR
++#define FABLE_RETAIL_CTCCAMERAPOINTSHAPEACTIVATIONBASE_DRIVER_CTOR
++#define FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_DRIVER_CTOR
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCCameraPointGeneralCase.h"
++namespace {
++void* MakeOne(CThing& thing) { return new CTCCameraPointGeneralCase(thing); }
++}

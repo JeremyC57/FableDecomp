@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp b/rebuild/src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp
+--- a/rebuild/src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp
++++ b/rebuild/src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp
+@@ -53,7 +53,8 @@
+ #endif
+ extern "C" { double __cdecl sin(double);double __cdecl cos(double);double __cdecl tan(double);double __cdecl fabs(double); }
+ #pragma intrinsic(sin,cos,tan,fabs)
+-const double TWO_PI=6.283185482025146484375;             // 0x0124F2B8 ?TWO_PI@@3NB (ESTABLISHED_SPELLINGS.tsv): a namespace-scope const (internal linkage, decorated name)
++#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
++#include "engine/GFTwoPi_Flee.h"   // 0x0124F2B8 ?TWO_PI@@3NB: the shared pick-any definition, value visible (a namespace-scope const here was internal: _TWO_PI)
+ extern const float DELTA_NOTIONAL_ZERO;
+ inline double __fastcall GFSin(float angle){return sin(angle*TWO_PI);}
+ inline double __fastcall GFCos(float angle){return cos(angle*TWO_PI);}

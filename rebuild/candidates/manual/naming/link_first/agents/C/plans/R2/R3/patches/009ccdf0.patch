@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_FindIndexByFilename_009ccdf0.cpp b/rebuild/src/compiled/00/9c/CBankFile_FindIndexByFilename_009ccdf0.cpp
+--- a/rebuild/src/compiled/00/9c/CBankFile_FindIndexByFilename_009ccdf0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_FindIndexByFilename_009ccdf0.cpp
+@@ -1,3 +1,5 @@
++// public: unsigned long __thiscall CBankFile::FindIndexByFilename(class CCharString const &, long)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CCDF0.
+ // CBankFile::FindIndexByFilename(const CCharString&, long) -- find a normalized basename, optionally restricting its entry type.
+ // Leaf: ?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z
+ // Plan phase 5 (2026-11-05), CArray wave: the local CArray stand-in replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>). Also: the local CArray's pointer members First/Last are the header CArray's (public STLport vector<T>) begin() / end() (STLport vector start +0 / finish +4).
+@@ -10,14 +12,14 @@
+ // packed lookup00A629F0. Node color/parent/left/right/key/value at0/4/8/c/10/14.
+ #ifndef FABLE_WIDE_STRING_HOST_TYPES
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+ #define FABLE_RETAIL_STLP_MULTIMAP_EQUAL_RANGE
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+ #endif
+-struct CCharStringLowerView { void* PStringData; CCharString ToLower() const; }; //0099ED10
+-inline CCharString ToLower(const CCharString& s) { return reinterpret_cast<const CCharStringLowerView&>(s).ToLower(); }
++inline CCharString ToLower(const CCharString& s) { return s.GetAsLowerCase(); }
+ struct CFilenameNode {
+     long Color; CFilenameNode* Parent; CFilenameNode* Left; CFilenameNode* Right;
+     CCharString Key; unsigned long Value;
+@@ -46,7 +48,7 @@
+ };
+ unsigned long CBankFile::FindIndexByFilename(const CCharString& path,long type)
+ {
+-    CCharString name=reinterpret_cast<const CCharStringLowerView&>(static_cast<const CCharString&>(ConvertPathToFilename(path))).ToLower();
++    CCharString name=ConvertPathToFilename(path).GetAsLowerCase();
+     typedef std::multimap<CCharString,unsigned long>::const_iterator CIndexIterator;
+     std::pair<CIndexIterator,CIndexIterator> range=FilenameIndices.equal_range(name);
+     CFilenameNode* end=(CFilenameNode*)range.second._M_node;

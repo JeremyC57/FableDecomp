@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RenderUpdate_00bdda80.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RenderUpdate_00bdda80.cpp
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RenderUpdate_00bdda80.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RenderUpdate_00bdda80.cpp
+@@ -47,7 +47,7 @@
+     class CObjectCacheGroupCollection { public:
+         void* __vftable;
+         CObjectCacheGroupCollection* Next;             // +0x04
+-        void RenderUpdateGroups(CEngineCamera* camera, float nearDistance, float farDistance, unsigned long clipFlags, float lodDistance);   // 0x00BDD930
++        void RenderUpdate(const CEngineCamera& camera, float nearDistance, float farDistance, unsigned long clipFlags, float lodDistance);   // 0x00BDD930
+     };
+     class CQuadTreeElement { public:
+         virtual ~CQuadTreeElement();
+@@ -86,7 +86,7 @@
+     nearDistance = distance - BoundingSphere.Radius;
+     float farDistance = distance + BoundingSphere.Radius;
+     for (CObjectCacheGroupCollection* group = ObjectCacheGroupCollections; group; group = group->Next)
+-        group->RenderUpdateGroups(camera, nearDistance, farDistance, clipFlags, lodDistance);
++        group->RenderUpdate(*camera, nearDistance, farDistance, clipFlags, lodDistance);
+     for (int i = 0; i < 4; ++i)
+         if (Children[i])
+             Children[i]->RenderUpdate(lodDistance, camera, clipFlags);

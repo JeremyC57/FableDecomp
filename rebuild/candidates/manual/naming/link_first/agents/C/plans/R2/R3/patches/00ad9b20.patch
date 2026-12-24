@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_CalcCurrentBlockSegments_00ad9b20.cpp b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_CalcCurrentBlockSegments_00ad9b20.cpp
+--- a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_CalcCurrentBlockSegments_00ad9b20.cpp
++++ b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_CalcCurrentBlockSegments_00ad9b20.cpp
+@@ -24,6 +24,10 @@
+ #include "rebuild_abi.h"   // at global scope: the DECL opt-in includes it inside namespace std
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+ #include "engine/CArray.h"
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map; }
+ extern "C" void* __cdecl malloc(unsigned int size);            // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                     // 0x00BFEA14
+ 
+@@ -51,11 +55,15 @@
+     static FABLE_FORCEINLINE void Erase(void* tree, void* x) { ((tree_type*)tree)->_M_erase((_Rb_tree_node<value_type>*)x); }
+ };
+ }
+-struct CGroupToIndexMap {                                      // map<unsigned long, long> (STLport _Rb_tree)
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class map<unsigned long, long> {
++public:                                      // map<unsigned long, long> (STLport _Rb_tree)
+     CRbNode* _M_header;
+     unsigned long _M_node_count;
+     unsigned long _M_key_compare;
+-    CGroupToIndexMap() : _M_header(0)
++    map() : _M_header(0)
+     {
+         _M_header = (CRbNode*)malloc(sizeof(CRbNode) + 8);
+         _M_node_count = 0;
+@@ -64,8 +72,8 @@
+         _M_header->_M_left = _M_header;
+         _M_header->_M_right = _M_header;
+     }
+-    CGroupToIndexMap(const CGroupToIndexMap& other);           // 0x00A96E40
+-    ~CGroupToIndexMap()
++    map(std::map<unsigned long, long> const&);           // 0x00A96E40
++    ~map()
+     {
+         clear();
+         if (_M_header)
+@@ -82,11 +90,12 @@
+         }
+     }
+ };
++}
+ 
+ class CVertexGroupBlock {
+ public:
+     CArray<unsigned long> Groups;                                          // +0x00
+-    CGroupToIndexMap GroupToIndexMap;                          // +0x0c
++    std::map<unsigned long, long> GroupToIndexMap;                          // +0x0c
+ };
+ 
+ CVertexGroupBlock* __fastcall CopyBlocks(CVertexGroupBlock* first, CVertexGroupBlock* last, CVertexGroupBlock* result,

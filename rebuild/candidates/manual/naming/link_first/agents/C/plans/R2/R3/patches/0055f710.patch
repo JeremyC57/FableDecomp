@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp b/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp
+--- a/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp
++++ b/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp
+@@ -17,4 +17,6 @@
+ //   (EncryptBuffer 0x0055E4F0 expanded), basic_string::_M_range_initialize<const char*> 0x005672D0 / <char*> 0x00567D00.
+ //   Globals ConsoleVarScoreboardServerIPAddress 0x013B8AF0 / ConsoleVarServerScoresAgent 0x013B8AF4 (CCharString; Ego_r + FableWin + Anniv360 names, as the landed dynamic initializers 0x0121A750 / 0x0121A770).
+ // B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#define FABLE_RETAIL_LHHTTP2
++#define FABLE_RETAIL_LHHTTP2_HELPERGETDOCUMENT
+ #include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"

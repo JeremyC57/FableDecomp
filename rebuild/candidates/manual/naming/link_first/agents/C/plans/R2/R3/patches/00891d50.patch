@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithUID_00891d50.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithUID_00891d50.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithUID_00891d50.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithUID_00891d50.cpp
+@@ -1,16 +1,13 @@
++// public: virtual class CScriptThing __thiscall CGameScriptInterface::GetThingWithUID(unsigned __int64) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00891D50.
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CBaseClass.h"
++#include "engine/CGameScriptInterface.h"
+ class CStopWatch;
+ 
+-namespace NHeroInformationScreens
+-{
+-namespace N_0099a2d0 { class CBase
+-{
+-public:
+-    CBase();
+-    virtual ~CBase();
+-}; } using N_0099a2d0::CBase;
+-}
+ 
+-class CScriptThing : public NHeroInformationScreens::CBase
++
++class CScriptThing : public CBaseClass
+ {
+ public:
+     CScriptThing()
+@@ -53,8 +50,6 @@
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+ 
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):

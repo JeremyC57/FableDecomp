@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/63/CWorldMap_FindLastUnblockedGroundPositionAndReportCollisio_0063d960.cpp b/rebuild/src/compiled/00/63/CWorldMap_FindLastUnblockedGroundPositionAndReportCollisio_0063d960.cpp
+--- a/rebuild/src/compiled/00/63/CWorldMap_FindLastUnblockedGroundPositionAndReportCollisio_0063d960.cpp
++++ b/rebuild/src/compiled/00/63/CWorldMap_FindLastUnblockedGroundPositionAndReportCollisio_0063d960.cpp
+@@ -76,7 +76,7 @@
+ 
+ extern "C" int StandInSink(int, int);
+ #pragma auto_inline(off)
+-bool CWorldMap::FindGroundCollisionPointWithinCell(const C3DVector* start, const C3DVector* end, const C3DVector* cell,
++inline __declspec(noinline) bool CWorldMap::FindGroundCollisionPointWithinCell(const C3DVector* start, const C3DVector* end, const C3DVector* cell,
+                                                    C3DVector* direction, C3DVector* collision) const
+ {
+     if (StandInSink(*(const int*)&start->X, *(const int*)&end->X + *(const int*)&cell->X + *(const int*)&direction->X)) return false;

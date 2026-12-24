@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp b/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp
+--- a/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp
++++ b/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp
+@@ -1,14 +1,11 @@
+-struct CParticleUpdateParameters {
+-    void* vftable;
++// public: virtual void * __thiscall NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E2550.
++namespace NParticleEngine {
++template <class K, class V> class CParticleUpdateParameters { public:
++    virtual ~CParticleUpdateParameters();
+ };
+-
+-void __fastcall CParticleUpdateParameters_dtor(CParticleUpdateParameters* parameters);
+-void operator delete(void*);
+-
+-void* __fastcall CParticleUpdateParameters_scalar_deleting_destructor(CParticleUpdateParameters* parameters, int edx_unused, unsigned int flags)
++}
++void* MakeOne()
+ {
+-    CParticleUpdateParameters_dtor(parameters);
+-    if (flags & 1)
+-        operator delete(parameters);
+-    return parameters;
+-}
+\ No newline at end of file
++    return new NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>;
++}

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/42/stdmapCCharStringCCountedPointerNUISystemCComponent_operator_0042d45d.cpp b/rebuild/src/compiled/00/42/stdmapCCharStringCCountedPointerNUISystemCComponent_operator_0042d45d.cpp
+--- a/rebuild/src/compiled/00/42/stdmapCCharStringCCountedPointerNUISystemCComponent_operator_0042d45d.cpp
++++ b/rebuild/src/compiled/00/42/stdmapCCharStringCCountedPointerNUISystemCComponent_operator_0042d45d.cpp
+@@ -69,7 +69,8 @@
+     _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
+     V& operator*() const { return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
+ };
+-template <class K, class T, class C = less<K> > class map {
++template <class T> class allocator;
++template <class K, class T, class C = less<K>, class A_ = allocator<pair<const K, T> > > class map {
+ public:
+     typedef pair<const K, T> value_type;
+     typedef _Rb_tree_iterator<value_type> iterator;

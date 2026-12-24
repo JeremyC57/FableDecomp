@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/engine/CCreatureAction_UnsheatheToShowToSheatheTrophy.h b/rebuild/include/engine/CCreatureAction_UnsheatheToShowToSheatheTrophy.h
+--- a/rebuild/include/engine/CCreatureAction_UnsheatheToShowToSheatheTrophy.h
++++ b/rebuild/include/engine/CCreatureAction_UnsheatheToShowToSheatheTrophy.h
+@@ -31,6 +31,12 @@
+     virtual void FinishAction();
+     CCharString                 ShowAnimName;                                // +0xb8
+     CIntelligentPointer<CThing> Trophy;                                      // +0xbc
++#ifdef FABLE_RETAIL_CCREATUREACTION_UNSHEATHETOSHOWTOSHEATHETROPHY_DRIVER_CTOR
++    // Opt-in for the row of the deleting destructor (0x006DF970) only: a constructor in this object makes the compiler
++    // emit the class table and its functions. The initial values of the members are not modelled here.
++public:
++    CCreatureAction_UnsheatheToShowToSheatheTrophy(CThingCreatureBase& creature, CThing& item, CCreatureActionBase* followUp, long priority) : CCreatureAction_UnsheatheItemFromInventory(creature, item, followUp, priority) { }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_UnsheatheToShowToSheatheTrophy) == 0xc4);
+ #endif

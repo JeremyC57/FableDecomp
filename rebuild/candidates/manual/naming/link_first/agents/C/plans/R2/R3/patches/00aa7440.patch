@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
+@@ -1,14 +1,29 @@
+-class C3DMeshFileXLoader { public:
+-    void* vftable;
+-};
+-
+-void __fastcall C3DMeshFileXLoader_dtor(C3DMeshFileXLoader* loader);
+-void operator delete(void*);
+-
+-void* __fastcall C3DMeshFileXLoader_scalar_deleting_destructor(C3DMeshFileXLoader* loader, int edx_unused, unsigned int flags)
+-{
+-    C3DMeshFileXLoader_dtor(loader);
+-    if (flags & 1)
+-        operator delete(loader);
+-    return loader;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall C3DMeshFileXLoader::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA7440.
++#define FABLE_RETAIL_C3DMESHFILEXLOADER_IMPLICIT_DTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_C3DMESHFILEXBOUNDINGSPHERECHUNK
++#define FABLE_RETAIL_C3DMESHFILEXBOUNDINGBOXCHUNK
++#define FABLE_RETAIL_C3DMESHFILEXUVTANGENTCHUNK
++#define FABLE_RETAIL_C3DMESHFILEXMAPPINGINFOCHUNK
++#define FABLE_RETAIL_C3DMESHFILEXVERTEXDATACHUNK
++#define FABLE_RETAIL_C3DMESHFILEXTRIANGLESTRIPCHUNK
++#define FABLE_RETAIL_C3DMESHFILEXTEXTUREINDEXCHUNK
++#define FABLE_RETAIL_C3DMESHFILEXANIMATEDPRIMITIVECHUNK
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
++#include "engine/C3DMeshFileXLoader.h"
++#include "engine/C3DMeshFileXBoundingSphereChunk.h"
++#include "engine/C3DMeshFileXBoundingBoxChunk.h"
++#include "engine/C3DMeshFileXUVTangentChunk.h"
++#include "engine/C3DMeshFileXMappingInfoChunk.h"
++#include "engine/C3DMeshFileXVertexDataChunk.h"
++#include "engine/C3DMeshFileXTriangleStripChunk.h"
++#include "engine/C3DMeshFileXTextureIndexChunk.h"
++#include "engine/C3DMeshFileXAnimatedPrimitiveChunk.h"
++#include "engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h"
++#include "engine/C3DMeshFileTrianglesChunk.h"
++// The new-expression emits the class table, and with it the compiler's scalar deleting destructor.
++namespace {
++void* MakeOne(const C3DMeshFileXLoader& other) { return new C3DMeshFileXLoader(other); }
++}

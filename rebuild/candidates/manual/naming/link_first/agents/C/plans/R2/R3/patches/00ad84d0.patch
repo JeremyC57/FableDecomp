@@ -1,0 +1,64 @@
+diff --git a/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00ad84d0.cpp b/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00ad84d0.cpp
+--- a/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00ad84d0.cpp
++++ b/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00ad84d0.cpp
+@@ -20,6 +20,13 @@
+ 
+ class CChunkedFileChunk;
+ #include "engine/CCountedPointer.h"
++namespace QuadricOptimiserInternals { class CVertexPairContraction; }
++namespace std { template <class A, class B> struct pair; }
++namespace std { template <class T> struct less; }
++namespace std { template <class T> class allocator; }
++namespace std { template <class T> struct _Rb_tree_node; }
++namespace std { template <class K, class V, class S, class C = less<K>, class A = allocator<V> > class _Rb_tree; }
++namespace std { template <class T> struct _Select1st; }
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _ForwardIterator>
+@@ -64,12 +71,20 @@
+     }
+ };
+ 
+-struct CTreeNode { long _M_color; CTreeNode* _M_parent; CTreeNode* _M_left; CTreeNode* _M_right; };
+-struct CContractionMultimap {                                   // STLport _Rb_tree: header, count, empty compare
+-    CTreeNode* _M_header;
++}
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++struct _Rb_tree_node<std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > > { long _M_color; _Rb_tree_node* _M_parent; _Rb_tree_node* _M_left; _Rb_tree_node* _M_right; };
++}
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class _Rb_tree<float, std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >, std::_Select1st<std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > > > {
++public:                                   // STLport _Rb_tree: header, count, empty compare
++    std::_Rb_tree_node<std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > >* _M_header;
+     unsigned long _M_node_count;
+-    long _M_key_compare;
+-    void _M_erase(CTreeNode* x);                                // 0x00AD3FB0
++    long _M_key_compare;private: void _M_erase(std::_Rb_tree_node<std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > >*); public:                                // 0x00AD3FB0
+     void clear()
+     {
+         if (_M_node_count != 0) {
+@@ -80,8 +95,10 @@
+             _M_node_count = 0;
+         }
+     }
+-    ~CContractionMultimap() { clear(); if (_M_header != 0) free(_M_header); }
++    ~_Rb_tree() { clear(); if (_M_header != 0) free(_M_header); }
+ };
++}
++namespace QuadricOptimiserInternals {
+ 
+ class COptimisationParameters { public: unsigned char _body[0x28]; };
+ 
+@@ -91,7 +108,7 @@
+     CObjectArray<COptimisedVertex> Vertices;                    // +0x10
+     CPlainArray<COptimisedFace> Faces;                          // +0x1c
+     CPlainArray<COptimisedEdge> Edges;                          // +0x28
+-    CContractionMultimap VertexPairContractions;                // +0x34
++    std::_Rb_tree<float, std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >, std::_Select1st<std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > > > VertexPairContractions;                // +0x34
+     long SegmentCount;                                          // +0x40
+     CPlainArray<float> SegmentSizes;                            // +0x44
+     CCountedArray SubChunksToKeep;                              // +0x50

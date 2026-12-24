@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/4e/CTavernGameSpotTheAdditionDef_operator_004e2e0d.cpp b/rebuild/src/compiled/00/4e/CTavernGameSpotTheAdditionDef_operator_004e2e0d.cpp
+--- a/rebuild/src/compiled/00/4e/CTavernGameSpotTheAdditionDef_operator_004e2e0d.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameSpotTheAdditionDef_operator_004e2e0d.cpp
+@@ -10,16 +10,12 @@
+ //   (size-optimised def module), the vectors through `lea`+push; CRGBColour is a 4-byte POD (one dword).
+ // No engine header exists for the class: modelled locally from struct_layouts_egor.tsv.
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
++#include "stlport/fable_containers.h"
+ 
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+ 
+-struct CLongVector {                                                      // retail std::vector<long> (12 bytes)
+-    long* m_first;
+-    long* m_last;
+-    long* m_end;
+-    CLongVector& operator=(const CLongVector& other);                     // 0x00454886
+-};
+ 
+ class CRGBColour { public:                                                       // B, G, R, A bytes
+     unsigned char B, G, R, A;
+@@ -31,8 +27,8 @@
+     long        Cover;                                                    // +0x2c
+     float       CoverWidth;                                               // +0x30
+     float       CoverLength;                                              // +0x34
+-    CLongVector Knicknacks;                                               // +0x38
+-    CLongVector ItemsPerRound;                                            // +0x44
++    std::vector<long> Knicknacks;                                               // +0x38
++    std::vector<long> ItemsPerRound;                                            // +0x44
+     float       JoystickScale;                                            // +0x50
+     float       TimeToThink;                                              // +0x54
+     float       MaxCursorHeight;                                          // +0x58

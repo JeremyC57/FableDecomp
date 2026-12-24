@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp
+--- a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp
++++ b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp
+@@ -1,4 +1,10 @@
+-int __fastcall CMemoryDataOutputStream_GetPosition(const unsigned char* stream)
++// public: virtual unsigned long __thiscall CMemoryDataOutputStream::GetPosition(void) const
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009945B0.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
++#include "engine/CMemoryDataOutputStream.h"
++
++unsigned long CMemoryDataOutputStream::GetPosition() const
+ {
+-    return *reinterpret_cast<const int*>(stream + 20);
+-}
+\ No newline at end of file
++    return CurrentPosition;
++}

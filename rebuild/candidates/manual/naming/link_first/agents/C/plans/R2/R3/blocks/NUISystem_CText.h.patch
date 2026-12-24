@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/NUISystem_CText.h b/rebuild/include/engine/NUISystem_CText.h
+--- a/rebuild/include/engine/NUISystem_CText.h
++++ b/rebuild/include/engine/NUISystem_CText.h
+@@ -17,6 +17,10 @@
+ namespace NUISystem {
+ enum ETextAlignement;                                            // MS forward enum (?GetAlignment@CText@NUISystem@@UBE?AW4ETextAlignement@2@XZ)
+ class CText : public CTextContainer {
++#ifdef FABLE_RETAIL_NUISYSTEM_CTEXT_DTOR_DECL   // opt-in: the destructor is out of line in retail
++public:
++    virtual ~CText();   // 0x0054F6E0
++#endif
+ public:
+ #ifdef FABLE_RETAIL_UI_TEXT_GETVALUE_MUTABLE_PASS29
+     // FableWin 0228ad10, primary CText vtable slot 142. The return is const, the method is mutable.

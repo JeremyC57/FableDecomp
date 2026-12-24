@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/de/CVictimsBrother_DealWithHeroHittingMe_00deb000.cpp b/rebuild/src/compiled/00/de/CVictimsBrother_DealWithHeroHittingMe_00deb000.cpp
+--- a/rebuild/src/compiled/00/de/CVictimsBrother_DealWithHeroHittingMe_00deb000.cpp
++++ b/rebuild/src/compiled/00/de/CVictimsBrother_DealWithHeroHittingMe_00deb000.cpp
+@@ -36,11 +36,7 @@
+ struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+ };
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ struct CMovieImpWords { void* Data; void* Info; };
+ class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+     CMovieImpWords PImp;                                // +0x08
+@@ -48,7 +44,9 @@
+     virtual void m001();
+     FABLE_FORCEINLINE void DestroyInline()
+     {
+-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
++#pragma inline_depth(0)   // retail calls ~CCountedPointer 0x006E7AB0 here instead of expanding it
++        reinterpret_cast<CCountedPointer<CScriptGameResourceObjectMovieBase>*>(&PImp)->CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
++#pragma inline_depth()
+         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+     }
+     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80

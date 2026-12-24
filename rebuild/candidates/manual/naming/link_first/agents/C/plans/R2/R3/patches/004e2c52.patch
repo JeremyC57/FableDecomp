@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/4e/CFishingDef_operator_004e2c52.cpp b/rebuild/src/compiled/00/4e/CFishingDef_operator_004e2c52.cpp
+--- a/rebuild/src/compiled/00/4e/CFishingDef_operator_004e2c52.cpp
++++ b/rebuild/src/compiled/00/4e/CFishingDef_operator_004e2c52.cpp
+@@ -9,17 +9,15 @@
+ //   flattens the base (no base operator= to call), so the classes are modelled locally like the landed 0x00463BA2.
+ // Retail vector<long> is 12 bytes: every member after FishTypes sits 4 below the PDB.
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
++#include "stlport/fable_containers.h"
+ 
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+-struct CLongVector {                       // retail std::vector<long> (retail 0xc bytes)
+-    unsigned long m_words[3];
+-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
+-};
+ 
+ // def vtable 0x012418C4: slot 0 0x004E0DCF (implicit inline dtor); real overrides from the def vtable scan
+ class CFishingDef : public CDefClassBase { public:
+-    CLongVector              FishTypes;                   // +0x28
++    std::vector<long>              FishTypes;                   // +0x28
+     float                    FishingSpotProximity;        // +0x34
+     float                    FishingSpotMinDepth;         // +0x38
+     float                    FishingSpotMinHeightDiff;    // +0x3c

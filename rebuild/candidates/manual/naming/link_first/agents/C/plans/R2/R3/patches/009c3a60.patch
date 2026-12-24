@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/9c/CFileInstaller_AllocateBuffer_009c3a60.cpp b/rebuild/src/compiled/00/9c/CFileInstaller_AllocateBuffer_009c3a60.cpp
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_AllocateBuffer_009c3a60.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_AllocateBuffer_009c3a60.cpp
+@@ -5,12 +5,14 @@
+ // Shape: `size()` is the signed pointer difference `sar 3` compared unsigned (`jbe`/`jb`), re-evaluated each iteration; the
+ // element is `*(begin() + i)` (the loop walks a strength-reduced pointer, the first store re-uses the hoisted begin, later uses
+ // re-read it after the intervening stores); `+= pending ? 1 : 0` gives `setne dl`.
+-struct CBufferChunk {
++
++
++class CFileInstaller { public:
++class CBufferChunk { public:
+     unsigned char* Mem;
+     bool Used;                                  // +0x04
+     bool IsInput;                                // +0x05
+ };
+-
+ struct CBufferChunkArray {                      // retail STLport vector<CBufferChunk>
+     CBufferChunk* _M_start;
+     CBufferChunk* _M_finish;
+@@ -20,16 +22,16 @@
+     CBufferChunk& operator[](unsigned long n) { return *(begin() + n); }
+ };
+ 
+-class CFileInstaller { public:
+     unsigned char        _pad[0x1c];
+     CBufferChunkArray BufferChunks;                // +0x1c
+     unsigned char        _pad28[8];
+     long                 AvailableBuffers;            // +0x30
+     long                 AllocatedInputBuffers;         // +0x34
++    protected:
+     CBufferChunk* AllocateBuffer(bool pending);
+ };
+ 
+-CBufferChunk* CFileInstaller::AllocateBuffer(bool pending)
++CFileInstaller::CBufferChunk* CFileInstaller::AllocateBuffer(bool pending)
+ {
+     if (AvailableBuffers) {
+         for (unsigned long i = 0; i < BufferChunks.size(); ++i) {

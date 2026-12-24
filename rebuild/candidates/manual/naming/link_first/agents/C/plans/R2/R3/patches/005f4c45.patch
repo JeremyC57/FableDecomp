@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45.cpp b/rebuild/src/compiled/00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45.cpp
+--- a/rebuild/src/compiled/00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45.cpp
+@@ -10,25 +10,36 @@
+ // Shape: an iterator loop with end() re-read per iteration; the entry's def pointer is bound to a reference
+ //        once the level test passed (`lea edi,[esi+4]`), null-tested through it, and passed by reference.
+ 
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefPointer.h"
++namespace std { template <class T> class allocator; }
++namespace std { template <class T, class A = allocator<T> > class vector; }
+ class CHeroAbilityDef { public:
+     unsigned char _pad_0x00[0x3C];
+     long          Ability;                        // +0x3C (PDB +0x40)
+ };
+ 
+-struct CHeroAbilityDefPointer {                   // CDefPointer<const CHeroAbilityDef>
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class CDefPointer<CHeroAbilityDef const> {
++public:                   // CDefPointer<const CHeroAbilityDef>
+     const CHeroAbilityDef* Object;
+ };
+ 
+-struct CHeroAbilityDefPointerVector {             // std::vector<CDefPointer<const CHeroAbilityDef>>
+-    CHeroAbilityDefPointer* first;
+-    CHeroAbilityDefPointer* last;
+-    CHeroAbilityDefPointer* end_of_storage;
+-    void push_back(const CHeroAbilityDefPointer& value);   // 0x005FA3A5
++namespace std {
++// Scaffolding: explicit specialisation; the members are the ones of the shared container.
++template <>
++class vector<CDefPointer<CHeroAbilityDef const> > {
++public:             // std::vector<CDefPointer<const CHeroAbilityDef>>
++    CDefPointer<CHeroAbilityDef const>* first;
++    CDefPointer<CHeroAbilityDef const>* last;
++    CDefPointer<CHeroAbilityDef const>* end_of_storage;void push_back(CDefPointer<CHeroAbilityDef const> const&);   // 0x005FA3A5
+ };
++}
+ 
+ struct SAbilityEntry {                            // pair<long, CDefPointer<const CHeroAbilityDef>>
+     long                   Level;                 // +0x00 (-1 = not owned)
+-    CHeroAbilityDefPointer PDef;                  // +0x04
++    CDefPointer<CHeroAbilityDef const> PDef;                  // +0x04
+ };
+ 
+ struct CAbilityEntryVector {
+@@ -44,14 +55,14 @@
+     CAbilityEntryVector Abilities;                // +0x160 (PDB +0x180)
+ 
+     bool IsAbilityPotentiallyAvailable(long ability);   // 0x005EE02E
+-    void GetAvailableAbilityDefs(CHeroAbilityDefPointerVector* defs);
++    void GetAvailableAbilityDefs(std::vector<CDefPointer<CHeroAbilityDef const> >* defs);
+ };
+ 
+-void CTCInventoryAbilities_Retail::GetAvailableAbilityDefs(CHeroAbilityDefPointerVector* defs)
++void CTCInventoryAbilities_Retail::GetAvailableAbilityDefs(std::vector<CDefPointer<CHeroAbilityDef const> >* defs)
+ {
+     for (SAbilityEntry* it = Abilities.begin(); it != Abilities.end(); ++it) {
+         if (it->Level > -1) {
+-            CHeroAbilityDefPointer& def = it->PDef;
++            CDefPointer<CHeroAbilityDef const>& def = it->PDef;
+             if (def.Object != 0 && IsAbilityPotentiallyAvailable(def.Object->Ability))
+                 defs->push_back(def);
+         }

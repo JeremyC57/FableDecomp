@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCResurrectionItem_scalardeletingdestructor_004dccb6.cpp b/rebuild/src/compiled/00/4d/CTCResurrectionItem_scalardeletingdestructor_004dccb6.cpp
+--- a/rebuild/src/compiled/00/4d/CTCResurrectionItem_scalardeletingdestructor_004dccb6.cpp
++++ b/rebuild/src/compiled/00/4d/CTCResurrectionItem_scalardeletingdestructor_004dccb6.cpp
+@@ -1,11 +1,8 @@
++// public: virtual void * __thiscall CTCResurrectionItem::`scalar deleting dtor'(unsigned int)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DCCB6.
+ #pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004DCCD2 now binds its PDB spelling ??1CTCResurrectionItem@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCResurrectionItem_Destruct@@YIXPAX@Z.
+-class CTCResurrectionItem { public: virtual ~CTCResurrectionItem(); };
+-void* __fastcall CTCResurrectionItem_ScalarDeletingDestructor(void* item, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCResurrectionItem*>(item)->CTCResurrectionItem::~CTCResurrectionItem();
+-    if (flags & 1)
+-        operator delete(item);
+-    return item;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CTCRESURRECTIONITEM_DRIVER_CTOR
++#include "engine/CTCResurrectionItem.h"
++namespace {
++void* MakeOne(CThing& arg0) { return new CTCResurrectionItem(arg0); }
++}

@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/4f/C2DBoxI_Overlapping_004fab40.cpp b/rebuild/src/compiled/00/4f/C2DBoxI_Overlapping_004fab40.cpp
+--- a/rebuild/src/compiled/00/4f/C2DBoxI_Overlapping_004fab40.cpp
++++ b/rebuild/src/compiled/00/4f/C2DBoxI_Overlapping_004fab40.cpp
+@@ -22,15 +22,12 @@
+     long GetHalfHeight() const { return (BRY - TLY) / 2; }
+     long GetCentreX() const { return TLX + GetHalfWidth(); }
+     long GetCentreY() const { return TLY + GetHalfHeight(); }
+-    int Overlapping(const C2DBoxI& other) const;
++    bool Overlapping(const C2DBoxI& other) const;
+ };
+ 
+-int C2DBoxI::Overlapping(const C2DBoxI& other) const
++bool C2DBoxI::Overlapping(const C2DBoxI& other) const
+ {
+-    if (abs(GetCentreX() - other.GetCentreX()) <= GetHalfWidth() + other.GetHalfWidth()) {
+-        long dy = abs(GetCentreY() - other.GetCentreY());
+-        if (dy <= GetHalfHeight() + other.GetHalfHeight())
+-            return 1;
+-    }
+-    return 0;
+-}
+\ No newline at end of file
++    long dx = abs(GetCentreX() - other.GetCentreX());
++    long dy = abs(GetCentreY() - other.GetCentreY());
++    return dx <= GetHalfWidth() + other.GetHalfWidth() && dy <= GetHalfHeight() + other.GetHalfHeight();
++}

@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsBoastMade_00893960.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsBoastMade_00893960.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsBoastMade_00893960.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsBoastMade_00893960.cpp
+@@ -12,7 +12,8 @@
+     const CCharString& operator=(const char* text);           // 0x0099EFE0
+     ~CCharString();                                  // 0x0099EAE0
+ };
+-struct CMessageEvent_Retail {
++class CMessageEvent {
++public:
+     unsigned char _pad[0x3c];
+     long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+ };
+@@ -49,9 +50,10 @@
+ };
+ template<class A, class B, class C> inline CFilter_Bind3<A, B, C> operator&&(const CFilter_Bind2<A, B>& ab, const C& c) { return CFilter_Bind3<A, B, C>(ab, c); }
+ typedef CFilter_Bind3<CMessageEventFilter_IsOfType, CMessageEventFilter_HasExtraData, CMessageEventFilter_OccuredBetween> CBoastFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-    CMessageEvent_Retail* FindMostRecentMessage(const CBoastFilter& filter);         // 0x008ABF20
++class CMessageEventManager {
++public:
++    CMessageEvent* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
++    CMessageEvent* FindMostRecentMessage(const CBoastFilter& filter);         // 0x008ABF20
+ };
+ struct CWorldMap_Retail;
+ struct CDefinitionManager_Retail;
+@@ -68,7 +70,7 @@
+     virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+     virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+     unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
++    CMessageEventManager* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+@@ -79,7 +81,7 @@
+ {
+     long frame = GetMinWorldFrameForMessages();
+     long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x29) && CMessageEventFilter_HasExtraData(boast) && CMessageEventFilter_OccuredBetween(frame, maxFrame));
++    CMessageEventManager* messages = World->PMessageEventManager_Data;
++    CMessageEvent* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x29) && CMessageEventFilter_HasExtraData(boast) && CMessageEventFilter_OccuredBetween(frame, maxFrame));
+     return message != 0;
+ }
+\ No newline at end of file

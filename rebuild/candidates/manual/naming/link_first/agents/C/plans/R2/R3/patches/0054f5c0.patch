@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp b/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
+@@ -30,7 +30,7 @@
+ 
+ namespace NUISystem {
+ struct CComponentInterface {
+-    virtual void v000();
++    virtual ~CComponentInterface();
+ };
+ struct CDrawableInterface {
+     virtual void v000();
+@@ -53,7 +53,7 @@
+     bool                   Unavailable;            // +0x189
+     unsigned char          NoRenderNextFrame;      // +0x18a
+     CText(long id);
+-    virtual void v000();
++    virtual ~CText();
+     void GetDataFromDef();                         // 0x0054ED90
+ };
+ CText::CText(long id)

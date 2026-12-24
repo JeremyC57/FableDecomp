@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScriptCTheRealGuildmaster_Main_00d50c60.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScriptCTheRealGuildmaster_Main_00d50c60.cpp
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScriptCTheRealGuildmaster_Main_00d50c60.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScriptCTheRealGuildmaster_Main_00d50c60.cpp
+@@ -20,6 +20,7 @@
+ //   implicit inline destructor) plus the CTH_ThunderBoy InlineCopy argument, the landed cutscene cast-map calls
+ //   (CScytheNearOracle 0x00E2A320) and a CRGBColour built in its argument slot.
+ // Identity: slot 1 of the class table 0x012CF6C4, which the class's own Alloc 0x00D509D0 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31   // ~CCountedPointer<MovieBase> declared only: 0x006E7AB0, called out of line
+ #include "fable_compiler.h"
+ namespace NScript { class CPredicateBase; }
+ class CCharString { public:
+@@ -103,14 +104,9 @@
+     void Release();                                    // 0x00CD2770
+     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
+ };
+-struct CResourcePImp {                                 // the movie's counted implementation pointer
+-    void* Data;
+-    void* Info;
+-    CResourcePImp() : Data(0), Info(0) { }
+-    ~CResourcePImp();                                  // 0x006E7AB0
+-};
++class CScriptGameResourceObjectMovieBase;
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
+-    CResourcePImp PImp;                                // +0x08
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;                                // +0x08
+     CScriptGameResourceObjectMovieBase() { }
+     // implicit destructor; out-of-line copies: ctor 0x006E7B60, dtor 0x006E7B80
+ 

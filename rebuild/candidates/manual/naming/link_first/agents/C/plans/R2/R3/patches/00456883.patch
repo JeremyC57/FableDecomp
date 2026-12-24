@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/45/CHeroPostcardGeneratorDef_Transfer_00456883.cpp b/rebuild/src/compiled/00/45/CHeroPostcardGeneratorDef_Transfer_00456883.cpp
+--- a/rebuild/src/compiled/00/45/CHeroPostcardGeneratorDef_Transfer_00456883.cpp
++++ b/rebuild/src/compiled/00/45/CHeroPostcardGeneratorDef_Transfer_00456883.cpp
+@@ -1,22 +1,30 @@
++// public: virtual void __thiscall CHeroPostcardGeneratorDef::Transfer(class CPersistContext &)
+ // Leaf: ?Transfer@CHeroPostcardGeneratorDef@@UAEXAAVCPersistContext@@@Z
+-#pragma optimize("s",on)
+-class CPersistContext { public:
+-    void PutA(void* p);
+-    void PutB(void* p);
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00456883.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#include "engine/C2DVector.h"
++#include "engine/C3DVector.h"
++class CPersistContext {
++public:
+     template <class T> void Transfer(T& value);
+ };
+-class CHeroPostcardGeneratorDef { public:
+-    char pad[0x54];
+-    char base[4];
+-    virtual void Transfer(class CPersistContext&);
++class CHeroPostcardGeneratorDef {
++public:
++    virtual void Transfer(CPersistContext& context);
++private:
++    unsigned char _pad04[0x35];
++    C2DVector     MeshAreaTLPos;
++    C2DVector     MeshAreaBRPos;
++    C3DVector     DollCentreOffset;
++    float         DollBoundingSphereRadius;
+ };
+-
+-void CHeroPostcardGeneratorDef::Transfer(class CPersistContext& ctx)
++void CHeroPostcardGeneratorDef::Transfer(CPersistContext& context)
+ {
+-    CHeroPostcardGeneratorDef* def = this;
+-    ctx.PutA((char*)def + 0x39);
+-    ctx.PutA((char*)def + 0x41);
+-    ctx.PutB((char*)def + 0x49);
+-    ctx.Transfer(*(float*)((char*)def + 0x58));
++    context.Transfer((MeshAreaTLPos));
++    context.Transfer((MeshAreaBRPos));
++    context.Transfer((DollCentreOffset));
++    context.Transfer(DollBoundingSphereRadius);
+ }
+-// Flatten route (flatten_pilot v4, NF324): CHeroPostcardGeneratorDef_Transfer -> CHeroPostcardGeneratorDef::Transfer, the RTTI-placed PDB member; class model: the row's local class model.

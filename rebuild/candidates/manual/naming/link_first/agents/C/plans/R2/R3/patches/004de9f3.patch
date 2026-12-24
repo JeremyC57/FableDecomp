@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/4d/CTavernDef_Transfer_004de9f3.cpp b/rebuild/src/compiled/00/4d/CTavernDef_Transfer_004de9f3.cpp
+--- a/rebuild/src/compiled/00/4d/CTavernDef_Transfer_004de9f3.cpp
++++ b/rebuild/src/compiled/00/4d/CTavernDef_Transfer_004de9f3.cpp
+@@ -1,6 +1,15 @@
+-#include "engine/CTavernDef.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CPersistContext { public: template <class T> void Transfer(T& value); };
+-struct CTavernDef_Methods : CTavernDef {
+-    void Transfer(CPersistContext* ctx);
+-};
+-void CTavernDef_Methods::Transfer(CPersistContext* ctx){ ctx->Transfer(*(long*)(reinterpret_cast<char*>(this) + 0x28)); }
+\ No newline at end of file
++// public: virtual void __thiscall CTavernDef::Transfer(class CPersistContext &)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DE9F3.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BED_USE_PASS28
++#define FABLE_RETAIL_CTAVERNDEF_ALLOC
++#include "fable_string.h"
++#include "engine/CTavernDef.h"
++#include "engine/CPersistContext.h"
++
++void CTavernDef::Transfer(CPersistContext& context)
++{
++    context.Transfer(BedCost);
++}

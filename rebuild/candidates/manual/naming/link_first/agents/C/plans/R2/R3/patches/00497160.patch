@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/49/global_Adjustheap_00497160.cpp b/rebuild/src/compiled/00/49/global_Adjustheap_00497160.cpp
+--- a/rebuild/src/compiled/00/49/global_Adjustheap_00497160.cpp
++++ b/rebuild/src/compiled/00/49/global_Adjustheap_00497160.cpp
+@@ -31,7 +31,12 @@
+ 
+ void __fastcall _Push_heap(CWideString* first, long hole, long top, CWideString value, TCompare pred);   // 0x00497060
+ 
+-void __fastcall _Adjust_heap(CWideString* first, long hole, long bottom, CWideString value, TCompare pred)
++namespace std {
++template <class _T0, class _T1, class _T2, class _T3> void __fastcall __adjust_heap(_T0, _T1, _T1, _T2, _T3);
++}
++// Scaffolding: explicit specialisation with the text of the shared container function.
++template <>
++void __fastcall std::__adjust_heap<CWideString*, int, CWideString, NGameComponentHelpers::CCaseInsensitiveStringCompare>(CWideString* first, int hole, int bottom, CWideString value, NGameComponentHelpers::CCaseInsensitiveStringCompare pred)
+ {
+     long top = hole;
+     long idx = 2 * hole + 2;
+@@ -45,4 +50,4 @@
+         hole = idx - 1;
+     }
+     _Push_heap(first, hole, top, value, pred);
+-}
+\ No newline at end of file
++}

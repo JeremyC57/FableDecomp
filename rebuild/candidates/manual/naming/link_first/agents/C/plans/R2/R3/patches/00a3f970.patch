@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp b/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp
+--- a/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp
++++ b/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp
+@@ -12,8 +12,12 @@
+ // delete-expression over a trivially destructible pointee: the block is loaded into eax, pushed to
+ // `free` @ 0x00BFEA14 -- the FSE label `Game_free` -- and the slot is cleaned with `pop ecx`;
+ // a plain `free` call pushes the stack slot directly). The manifest label is propagated; the name is descriptive.
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-void __stdcall CBBBSoundAllocator_FreeArgument_00a3f970(void* block)
++extern "C" void __cdecl free(void* block);
++class CBBBSoundAllocator {
++public:
++    virtual void Free(void* block);
++};
++void CBBBSoundAllocator::Free(void* block)
+ {
+     free(block);
+-}
+\ No newline at end of file
++}

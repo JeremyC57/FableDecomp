@@ -1,0 +1,89 @@
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_AddChangeText_0064dae0.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_AddChangeText_0064dae0.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_AddChangeText_0064dae0.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_AddChangeText_0064dae0.cpp
+@@ -11,55 +11,37 @@
+ // only `push flag ; add eax,anchor` stays in each arm and the false arm's flag folds to `push 0` (a ternary anchor
+ // argument pushes the flag once after the join, 73 v 75).
+ // The CChangeText temporary lives in the 0x24-byte frame and dies through its inline destructor (~CWideString only).
+-#pragma optimize("y", off)
+ #pragma optimize("s", on)
+-class C2DVector { public: float X, Y; };
+-
+-class CRGBColour { public: unsigned char B, G, R, A; };
+-
+-class CWideString { public:
+-    void* m_pData;
+-    ~CWideString();                                  // 0x0099B510
+-};
+-
+-struct CChangeText {
+-    C2DVector    m_startPos;                         // +0x00
+-    C2DVector    m_pos;                              // +0x08
+-    CWideString  m_text;                             // +0x10
+-    long         m_value;                            // +0x14
+-    CRGBColour   m_colour;                           // +0x18
+-    bool         m_flag;                             // +0x1C
+-    float        m_age;                              // +0x20
+-    CChangeText(const C2DVector& pos, const CRGBColour& colour, const CWideString& text, long value, bool flag);   // 0x00654F80
+-};
+-
+-struct CChangeTextList {
+-    void* m_pHead;
+-    void push_front(const CChangeText& text);        // 0x006567EC
+-};
+-
+-struct CStatBarOwner {
+-    unsigned char _pad00[0x4CC];
+-    C2DVector     m_changeTextAnchorA;               // +0x4CC
+-    C2DVector     m_changeTextAnchorB;               // +0x4D4
+-};
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
++#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGETEXTS
++#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGETEXT_CTOR_DECL
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/NPlayerGui_CStatBar.h"
+ namespace NPlayerGui {
+-
+-class CStatBar { public:
+-    void*           __vftable;                       // +0x00
+-    CStatBarOwner*  m_pOwner;                        // +0x04
+-    unsigned char   _pad08[0x5C];
+-    CChangeTextList m_changeTexts;                   // +0x64
+-    void AddChangeText(const CRGBColour& colour, const CWideString& text, long value, bool flag);
+-};
+-
+-void CStatBar::AddChangeText(const CRGBColour& colour, const CWideString& text, long value, bool flag)
++void CStatBar::AddChangeText(const CRGBColour& colour, const CWideString& text, long value, bool start_to_end)
+ {
+-    if (flag)
+-        m_changeTexts.push_front(CChangeText(m_pOwner->m_changeTextAnchorA, colour, text, value, flag));
++    if (start_to_end)
++        ChangeTexts.push_back(CChangeText(GuiDef.MoneyChangeStartOffset, colour, text, value, start_to_end));
+     else
+-        m_changeTexts.push_front(CChangeText(m_pOwner->m_changeTextAnchorB, colour, text, value, flag));
++        ChangeTexts.push_back(CChangeText(GuiDef.MoneyChangeEndOffset, colour, text, value, start_to_end));
+ }
+-
+-}
+\ No newline at end of file
++}
