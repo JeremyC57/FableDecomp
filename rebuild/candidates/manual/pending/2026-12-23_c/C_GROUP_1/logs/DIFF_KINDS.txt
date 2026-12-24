@@ -1,0 +1,570 @@
+# C_GROUP_1: every changed line against 767bd1c9fe: 9 source files, 839 lines. X is the class the row declares.
+# lines	files	pattern
+50	9	- };
+34	7	- (empty line)
+12	7	- public:
+8	8	+ #define FABLE_RETAIL_CCHARSTRING
+8	8	+ #define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL
+8	8	+ #define FABLE_RETAIL_CWORLD
+8	8	+ #include "engine/CTCCreatureGroup.h"
+8	8	+ #include "engine/CWorld.h"
+8	8	+ (empty line)
+7	7	+ #define FABLE_RETAIL_BASE_OBJECT
+7	7	+ #define FABLE_RETAIL_CCLASS
+7	7	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+7	7	+ #define FABLE_RETAIL_CTCBASE
+7	7	+ #define FABLE_RETAIL_CTHING
+7	7	+ #define FABLE_RETAIL_CTHINGAICREATURE
+7	7	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+7	7	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+7	7	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+7	7	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+7	7	+ #define FABLE_RETAIL_STLP_MAP
+7	7	+ #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+7	7	+ #define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
+7	7	+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+7	7	+ #include "engine/CGroupMemberData.h"
+7	7	+ #include "engine/CThingAICreature.h"
+5	4	- protected:
+4	4	+ #define FABLE_RETAIL_KID_EVADE_PASS23
+4	4	+ #include "engine/CTCCreatureGroupTag.h"
+4	4	- #include "engine/CIntelligentPointer.h"
+4	4	- #include "engine/CThing.h"
+4	4	- virtual void v00();
+3	3	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+3	3	- virtual bool ActivateMember(CThing* member); // ...
+3	3	- virtual bool DeactivateMember(CThing* member); // ...
+3	3	- virtual bool RemoveMember(CThing* member); // ...
+3	3	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+3	3	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+3	3	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+3	3	- virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+3	3	- virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+2	1	+ }
+2	2	- #include "fable_compiler.h"
+2	2	- #include "fable_string.h"
+2	2	- private:
+2	2	- }; // ...
+1	1	+ #define FABLE_RETAIL_C2DVECTOR
+1	1	+ #define FABLE_RETAIL_C2DVECTOR_FROM3D
+1	1	+ #define FABLE_RETAIL_C2DVECTOR_SQUAREDMAGNITUDE_YX
+1	1	+ #define FABLE_RETAIL_C3DVECTOR
+1	1	+ #define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+1	1	+ #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTIONONCE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+1	1	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+1	1	+ #define FABLE_RETAIL_CSOUNDPAIR_ORIGINAL_CTORS
+1	1	+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER // ...
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED // ...
+1	1	+ #define FABLE_RETAIL_STLP_TREE_CONSTFIND
+1	1	+ #define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
+1	1	+ #include "engine/C2DVector.h"
+1	1	+ #include "engine/C3DVector.h"
+1	1	+ #include "engine/CAIBrain.h"
+1	1	+ #include "engine/CAIStateGroupBase.h"
+1	1	+ #include "engine/CAIStateGroup_MinionKidGroupTag.h"
+1	1	+ #include "engine/CCreatureAction_PlayAnimation.h"
+1	1	+ #include "engine/CIntelligentPointer.h"
+1	1	+ #include "engine/CMainGameComponent.h"
+1	1	+ #include "engine/CSoundPair.h"
+1	1	+ #include "engine/CTCBase.h"
+1	1	+ #include "engine/CTCCreatureModeManager.h"
+1	1	+ #include "engine/CTCPhysicsBase.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/CThingCreatureBase.h"
+1	1	+ #include "engine/CThingPhysical.h"
+1	1	+ #include "engine/NCreatureActionEvents.h"
+1	1	+ #include "engine/fable_ai_action_enums.h"
+1	1	+ #include "fable_string.h"
+1	1	+ {
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	- #include "engine/CVectorMap.h"
+1	1	- class CTCBase;
+1	1	- class CThing;
+1	1	- class CWorld;
+1	1	- virtual bool IsRunnable(); // ...
+1	1	- virtual bool IsStillValid(); // ...
+1	1	- virtual void Cleanup();
+1	1	- virtual void Cleanup(); // ...
+1	1	- virtual void InitStateGroup(); // ...
+1	1	- virtual void OnReplace(); // ...
+1	1	- virtual void RemoveMember(CThing* creature); // ...
+1	1	- virtual void Update(); // ...
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+1	1	- virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+1	1	- virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+1	1	- virtual void v06(); virtual void v07(); virtual void v08();
+1	1	- virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+1	1	- virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+1	1	- virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+1	1	- virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+1	1	- virtual ~X(); // ...
+1	1	- {
+1	1	- }
+
+# lines that fit no pattern, in full: 451
+006922e0	- // _global::GetName_CARRYTHINGREMOVE() -- returns "CARRYTHINGREMOVE" as a CCharString
+006922e0	+ // NCreatureAction::CActionEventRemoveObject::GetHook() const -- returns the event name "CARRYTHINGREMOVE" as a CCharString
+006922e0	+ // Leaf: ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+006922e0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+006922e0	- //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+006922e0	- //
+006922e0	- // Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "CARRYTHINGREMOVE" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+006922e0	- // A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+006922e0	- // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+006922e0	- // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+006922e0	- // name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
+006922e0	+ // Name: Ego_r.pdb and FableWin.pdb. The class table of CActionEventRemoveObject (0x0125C1A0) holds this function in slot 2, the place of
+006922e0	+ //   GetHook in the virtual list of the base class CActionEventBase.
+006922e0	+ // Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with length -1 (strlen).
+006922e0	+ // Shape: a CCharString returned by value: the literal is constructed in the hidden result slot (first stack argument), whose address is
+006922e0	+ //   returned in eax; `this` is unused.
+006922e0	- struct global_Methods {
+006922e0	-     CCharString GetName_CARRYTHINGREMOVE();
+006922e0	- CCharString global_Methods::GetName_CARRYTHINGREMOVE()
+006922e0	+ CCharString NCreatureAction::CActionEventRemoveObject::GetHook() const
+00812e20	- // CTCCreatureGroup::DeactivateMember(CThing* member) -- mark a group member inactive (a dead member is removed instead), stamping the deactivation frame
+00812e20	+ // CTCCreatureGroup::DeactivateMember(const CThingAICreature* member) -- mark a group member inactive (a dead member is removed instead), stamping the deactivation frame
+00812e20	+ // Leaf: ?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00812e20	- // Callees: map::find @ 0x00812790, CTCBase::PeekWorld @ 0x00686A80 (thiscall, ignores this), CWorld::GetWorldFrame @ 0x0049D870
+00812e20	- // (static: `PeekWorld()->GetWorldFrame()` still emits the GetWorld call), RemoveMember via vtable slot 29 (+0x74).
+00812e20	- // Shape: the key is an inline by-value GetUID() temporary copied into the frame; `it != Members.Header` compares against
+00812e20	+ // Callees: map::find @ 0x00812790, CTCBase::PeekWorld @ 0x00686A80 (thiscall, ignores this), CWorld::GetFrame @ 0x0049D870
+00812e20	+ // (static: `PeekWorld().GetFrame()` still emits the PeekWorld call), RemoveMember via vtable slot 29 (+0x74).
+00812e20	+ // Shape: the key is the by-value result of GetUniqueID() in the frame; `it != Members.end()` compares against
+00812e20	- // 31 ActivateMember. The local polymorphic model is used because engine/CTCBase.h flattens the vptr.
+00812e20	- class CThing { public:
+00812e20	-     unsigned char _pad00[0x18];
+00812e20	-     unsigned long long UniqueID;                // +0x18
+00812e20	-     unsigned char _pad20[0x91 - 0x20];
+00812e20	-     unsigned char Flags91;                      // +0x91 bit 0 Dead
+00812e20	-     bool IsDead() const { return (Flags91 & 1) != 0; }
+00812e20	-     unsigned long long GetUID() const { return UniqueID; }
+00812e20	-     void Kill(bool immediately);                // 0x004C9B80
+00812e20	- class CWorld { public:
+00812e20	-     static long __fastcall GetFrame();                // 0x0049D870 (static: reads the frame global)
+00812e20	- struct CIntelligentPointerThing { void* vptr; void* item; };
+00812e20	- class CGroupMemberData { public:
+00812e20	-     CIntelligentPointerThing PMember;           // +0x00
+00812e20	-     bool IsActive;                              // +0x08
+00812e20	-     unsigned long JoinedFrame;                  // +0x0c
+00812e20	-     unsigned long DeactivatedFrame;             // +0x10
+00812e20	- struct CMemberNode {
+00812e20	-     CMemberNode* left; CMemberNode* parent; CMemberNode* right; long colour;
+00812e20	-     unsigned long long first;                   // +0x10
+00812e20	-     CGroupMemberData second;                    // +0x18
+00812e20	- struct CMemberMap {                             // map<unsigned __int64, CGroupMemberData>
+00812e20	-     CMemberNode* Header;                        // +0x00
+00812e20	-     unsigned long NodeCount;                    // +0x04
+00812e20	-     CMemberNode* find(const unsigned long long& key);       // 0x00812790 (iterator = node pointer in eax)
+00812e20	-     unsigned long erase(const unsigned long long& key);     // 0x00813640
+00812e20	-     unsigned long size() const { return NodeCount; }
+00812e20	- class CTCBase {
+00812e20	-     CThing* ParentThing;                        // +0x04
+00812e20	-     bool    ToBeRemoved;                        // +0x08
+00812e20	-     bool    IsInGlobalUpdateTCs;                // +0x09
+00812e20	-     const CWorld& PeekWorld() const;   // 0x00686A80
+00812e20	- class CTCCreatureGroup : public CTCBase {
+00812e20	-     unsigned long MemberCount;                  // +0x0c
+00812e20	-     unsigned long ActiveMemberCount;            // +0x10
+00812e20	-     bool ShutdownOnEmpty;                       // +0x14
+00812e20	-     CMemberMap Members;                         // +0x18
+00812e20	+ // 31 ActivateMember.
+00812e20	- bool CTCCreatureGroup::DeactivateMember(CThing* member)
+00812e20	+ bool CTCCreatureGroup::DeactivateMember(const CThingAICreature* member)
+00812e20	-     CMemberNode* it = Members.find(member->GetUID());
+00812e20	-     if (it != Members.Header) {
+00812e20	+     std::map<unsigned __int64, CGroupMemberData>::iterator it = Members.find(member->GetUniqueID());
+00812e20	+     if (it != Members.end()) {
+00812eb0	- // CTCCreatureGroup::ActivateMember(CThing* member) -- mark a living group member active again, clearing its deactivation frame
+00812eb0	- // Leaf: ActivateMember
+00812eb0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00812EB0, length 95 bytes (vtable 0x0124326C slot 31; catalog "vfunc_31").
+00812eb0	+ // CTCCreatureGroup::ActivateMember(const CThingAICreature* member) -- mark a living group member active again, clearing its deactivation frame
+00812eb0	+ // Leaf: ?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00812eb0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00812EB0, length 97 bytes (vtable 0x0124326C slot 31).
+00812eb0	- // Shape: one nested if chain with a single `xor al,al` exit; the key is an inline by-value GetUID() temporary.
+00812eb0	+ // Shape: one nested if chain with a single `xor al,al` exit; the key is the by-value result of GetUniqueID().
+00812eb0	- // 31 ActivateMember. The local polymorphic model is used because engine/CTCBase.h flattens the vptr.
+00812eb0	- class CThing { public:
+00812eb0	-     unsigned char _pad00[0x18];
+00812eb0	-     unsigned long long UniqueID;                // +0x18
+00812eb0	-     unsigned char _pad20[0x91 - 0x20];
+00812eb0	-     unsigned char Flags91;                      // +0x91 bit 0 Dead
+00812eb0	-     bool IsDead() const { return (Flags91 & 1) != 0; }
+00812eb0	-     unsigned long long GetUID() const { return UniqueID; }
+00812eb0	-     void Kill(bool immediately);                // 0x004C9B80
+00812eb0	- class CWorld { public:
+00812eb0	-     static long GetWorldFrame();                // 0x0049D870 (static: reads the frame global)
+00812eb0	- struct CIntelligentPointerThing { void* vptr; void* item; };
+00812eb0	- class CGroupMemberData { public:
+00812eb0	-     CIntelligentPointerThing PMember;           // +0x00
+00812eb0	-     bool IsActive;                              // +0x08
+00812eb0	-     unsigned long JoinedFrame;                  // +0x0c
+00812eb0	-     unsigned long DeactivatedFrame;             // +0x10
+00812eb0	- struct CMemberNode {
+00812eb0	-     CMemberNode* left; CMemberNode* parent; CMemberNode* right; long colour;
+00812eb0	-     unsigned long long first;                   // +0x10
+00812eb0	-     CGroupMemberData second;                    // +0x18
+00812eb0	- struct CMemberMap {                             // map<unsigned __int64, CGroupMemberData>
+00812eb0	-     CMemberNode* Header;                        // +0x00
+00812eb0	-     unsigned long NodeCount;                    // +0x04
+00812eb0	-     CMemberNode* find(const unsigned long long& key);       // 0x00812790 (iterator = node pointer in eax)
+00812eb0	-     unsigned long erase(const unsigned long long& key);     // 0x00813640
+00812eb0	-     unsigned long size() const { return NodeCount; }
+00812eb0	- class CTCBase {
+00812eb0	-     CThing* ParentThing;                        // +0x04
+00812eb0	-     bool    ToBeRemoved;                        // +0x08
+00812eb0	-     bool    IsInGlobalUpdateTCs;                // +0x09
+00812eb0	-     const CWorld& PeekWorld() const;   // 0x00686A80 (Ego_r.pdb CTCBase, protected)
+00812eb0	- class CTCCreatureGroup : public CTCBase {
+00812eb0	-     unsigned long MemberCount;                  // +0x0c
+00812eb0	-     unsigned long ActiveMemberCount;            // +0x10
+00812eb0	-     bool ShutdownOnEmpty;                       // +0x14
+00812eb0	-     CMemberMap Members;                         // +0x18
+00812eb0	+ // 31 ActivateMember.
+00812eb0	- bool CTCCreatureGroup::ActivateMember(CThing* member)
+00812eb0	+ bool CTCCreatureGroup::ActivateMember(const CThingAICreature* member)
+00812eb0	-         CMemberNode* it = Members.find(member->GetUID());
+00812eb0	-         if (it != Members.Header) {
+00812eb0	+         std::map<unsigned __int64, CGroupMemberData>::iterator it = Members.find(member->GetUniqueID());
+00812eb0	+         if (it != Members.end()) {
+00812f70	- // CTCCreatureGroup::IsActiveMember(const CThing* member) -- the member is alive and its map entry is flagged active
+00812f70	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00812f70	+ // CTCCreatureGroup::IsActiveMember(const CThingAICreature* member) -- the member is alive and its map entry is flagged active
+00812f70	+ // Leaf: ?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+00812f70	- // Callee: the Members map find @ 0x00812790 (STLport _Rb_tree::find on an unsigned __int64 key; returns the node, the
+00812f70	+ // Callee: the Members map find @ 0x00812790 (STLport _Rb_tree::_M_find on an unsigned __int64 key, find itself expanded in place; returns the node, the
+00812f70	- // find takes `const unsigned __int64&` and the UID comes from an inline by-value accessor. The found node is compared
+00812f70	+ // find takes `const unsigned __int64&` and the UID is the by-value result of GetUniqueID(). The found node is compared
+00812f70	- class CThing { public:
+00812f70	-     unsigned char _pad00[0x18];
+00812f70	-     unsigned __int64 UniqueID;              // +0x18
+00812f70	-     unsigned char _pad20[0x71];
+00812f70	-     unsigned char Dead : 1;                 // +0x91 bit 0
+00812f70	-     unsigned __int64 GetUID() const { return UniqueID; }
+00812f70	- class CGroupMemberData { public:
+00812f70	-     CBaseIntelligentPointer PMember;        // +0x00
+00812f70	-     bool IsActive;                          // +0x08
+00812f70	-     unsigned long JoinedFrame;              // +0x0c
+00812f70	-     unsigned long DeactivatedFrame;         // +0x10
+00812f70	- struct SGroupMemberNode {                   // STLport _Rb_tree_node<pair<const unsigned __int64, CGroupMemberData> >
+00812f70	-     long Color;                             // +0x00
+00812f70	-     SGroupMemberNode* Parent;               // +0x04
+00812f70	-     SGroupMemberNode* Left;                 // +0x08
+00812f70	-     SGroupMemberNode* Right;                // +0x0c
+00812f70	-     unsigned __int64 Key;                   // +0x10
+00812f70	-     CGroupMemberData Value;                 // +0x18
+00812f70	- struct CGroupMemberMap {                    // STLport map<unsigned __int64, CGroupMemberData>
+00812f70	-     SGroupMemberNode* Header;               // +0x00
+00812f70	-     unsigned long NodeCount;                // +0x04
+00812f70	-     unsigned long _compare;                 // +0x08
+00812f70	-     SGroupMemberNode* find(const unsigned __int64& key);   // 0x00812790
+00812f70	-     SGroupMemberNode* end() { return Header; }
+00812f70	- class CTCCreatureGroup { public:
+00812f70	-     void* __vftable;                        // +0x00 (CTCBase)
+00812f70	-     CThing* ParentThing;                    // +0x04
+00812f70	-     bool ToBeRemoved;                       // +0x08
+00812f70	-     bool IsInGlobalUpdateTCs;               // +0x09
+00812f70	-     unsigned long MemberCount;              // +0x0c
+00812f70	-     unsigned long ActiveMemberCount;        // +0x10
+00812f70	-     bool ShutdownOnEmpty;                   // +0x14
+00812f70	-     CGroupMemberMap Members;                // +0x18
+00812f70	-     bool IsActiveMember(const CThing* member);
+00812f70	- bool CTCCreatureGroup::IsActiveMember(const CThing* member)
+00812f70	+ bool CTCCreatureGroup::IsActiveMember(const CThingAICreature* member) const
+00812f70	-     if (member != 0 && !member->Dead) {
+00812f70	-         SGroupMemberNode* it = Members.find(member->GetUID());
+00812f70	+     if (member != 0 && !member->IsDead()) {
+00812f70	+         std::map<unsigned __int64, CGroupMemberData>::const_iterator it = Members.find(member->GetUniqueID());
+00812f70	-             return it->Value.IsActive;
+00812f70	+             return it->second.IsActive;
+00813100	- // CTCCreatureGroup::RemoveMember(CThing* member) -- erase a member from the group map; an emptied shutdown-on-empty group kills its owner
+00813100	+ // CTCCreatureGroup::RemoveMember(const CThingAICreature* member) -- erase a member from the group map; an emptied shutdown-on-empty group kills its owner
+00813100	+ // Leaf: ?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00813100	- // Shape: the UID is a named local kept in ebx/ebp and handed to two `__forceinline` by-value helpers, so retail rewrites the one
+00813100	- // key slot before find and before erase (const-ref calls on the local merge into one copy); the emptiness test reads
+00813100	+ // Shape: find and erase each take the by-value result of GetUniqueID(), so retail writes the one key slot before find and again before
+00813100	+ // erase (one named local for both calls is written only once: 110 bytes); the emptiness test reads
+00813100	- // 31 ActivateMember. The local polymorphic model is used because engine/CTCBase.h flattens the vptr.
+00813100	- class CThing { public:
+00813100	-     unsigned char _pad00[0x18];
+00813100	-     unsigned long long UniqueID;                // +0x18
+00813100	-     unsigned char _pad20[0x91 - 0x20];
+00813100	-     unsigned char Flags91;                      // +0x91 bit 0 Dead
+00813100	-     bool IsDead() const { return (Flags91 & 1) != 0; }
+00813100	-     unsigned long long GetUID() const { return UniqueID; }
+00813100	-     void Kill(bool immediately);                // 0x004C9B80
+00813100	- class CWorld { public:
+00813100	-     static long GetWorldFrame();                // 0x0049D870 (static: reads the frame global)
+00813100	- struct CIntelligentPointerThing { void* vptr; void* item; };
+00813100	- class CGroupMemberData { public:
+00813100	-     CIntelligentPointerThing PMember;           // +0x00
+00813100	-     bool IsActive;                              // +0x08
+00813100	-     unsigned long JoinedFrame;                  // +0x0c
+00813100	-     unsigned long DeactivatedFrame;             // +0x10
+00813100	- struct CMemberNode {
+00813100	-     CMemberNode* left; CMemberNode* parent; CMemberNode* right; long colour;
+00813100	-     unsigned long long first;                   // +0x10
+00813100	-     CGroupMemberData second;                    // +0x18
+00813100	- struct CMemberMap {                             // map<unsigned __int64, CGroupMemberData>
+00813100	-     CMemberNode* Header;                        // +0x00
+00813100	-     unsigned long NodeCount;                    // +0x04
+00813100	-     CMemberNode* find(const unsigned long long& key);       // 0x00812790 (iterator = node pointer in eax)
+00813100	-     unsigned long erase(const unsigned long long& key);     // 0x00813640
+00813100	-     unsigned long size() const { return NodeCount; }
+00813100	- class CTCBase {
+00813100	-     CThing* ParentThing;                        // +0x04
+00813100	-     bool    ToBeRemoved;                        // +0x08
+00813100	-     bool    IsInGlobalUpdateTCs;                // +0x09
+00813100	-     const CWorld& PeekWorld() const;   // 0x00686A80 (Ego_r.pdb CTCBase, protected)
+00813100	- class CTCCreatureGroup : public CTCBase {
+00813100	-     unsigned long MemberCount;                  // +0x0c
+00813100	-     unsigned long ActiveMemberCount;            // +0x10
+00813100	-     bool ShutdownOnEmpty;                       // +0x14
+00813100	-     CMemberMap Members;                         // +0x18
+00813100	+ // 31 ActivateMember.
+00813100	- static FABLE_FORCEINLINE CMemberNode* FindMember(CMemberMap& map, unsigned long long uid) { return map.find(uid); }
+00813100	- static FABLE_FORCEINLINE void EraseMember(CMemberMap& map, unsigned long long uid) { map.erase(uid); }
+00813100	- bool CTCCreatureGroup::RemoveMember(CThing* member)
+00813100	+ bool CTCCreatureGroup::RemoveMember(const CThingAICreature* member)
+00813100	-     unsigned long long uid = member->GetUID();
+00813100	-     if (FindMember(Members, uid) != Members.Header) {
+00813100	-         EraseMember(Members, uid);
+00813100	+     if (Members.find(member->GetUniqueID()) != Members.end()) {
+00813100	+         Members.erase(member->GetUniqueID());
+008137b0	- // CTCCreatureGroupTag::SetTagger(const CThing* tagger) -- record an active member as the tagger (UID + frame); always returns false
+008137b0	+ // CTCCreatureGroupTag::SetTagger(const CThingAICreature* tagger) -- record an active member as the tagger (UID + frame); always returns false
+008137b0	- //   0x026C3B20 ?SetTagger@CTCCreatureGroupTag@@QAE_NPBVCThingAICreature@@@Z; the landed caller 0x009341C0 binds it). The creature
+008137b0	- //   converts to const CThing* for IsActiveMember / GetUniqueID through engine/CThingAICreature.h (single inheritance, no adjustment).
+008137b0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008137b0	+ //   0x026C3B20 ?SetTagger@CTCCreatureGroupTag@@QAE_NPBVCThingAICreature@@@Z; the landed caller 0x009341C0 binds it).
+008137b0	- class CGroupMemberData { public:
+008137b0	-     CBaseIntelligentPointer PMember;        // +0x00
+008137b0	-     bool IsActive;                          // +0x08
+008137b0	-     unsigned long JoinedFrame;              // +0x0c
+008137b0	-     unsigned long DeactivatedFrame;         // +0x10
+008137b0	- struct SGroupMemberNode {                   // STLport _Rb_tree_node<pair<const unsigned __int64, CGroupMemberData> >
+008137b0	-     long Color;                             // +0x00
+008137b0	-     SGroupMemberNode* Parent;               // +0x04
+008137b0	-     SGroupMemberNode* Left;                 // +0x08
+008137b0	-     SGroupMemberNode* Right;                // +0x0c
+008137b0	-     unsigned __int64 Key;                   // +0x10
+008137b0	-     CGroupMemberData Value;                 // +0x18
+008137b0	- struct CGroupMemberMap {                    // STLport map<unsigned __int64, CGroupMemberData>
+008137b0	-     SGroupMemberNode* Header;               // +0x00
+008137b0	-     unsigned long NodeCount;                // +0x04
+008137b0	-     unsigned long _compare;                 // +0x08
+008137b0	-     SGroupMemberNode* find(const unsigned __int64& key);   // 0x00812790
+008137b0	-     SGroupMemberNode* end() { return Header; }
+008137b0	- class CTCCreatureGroup { public:
+008137b0	-     CThing* ParentThing;                    // +0x04 (CTCBase)
+008137b0	-     bool ToBeRemoved;                       // +0x08
+008137b0	-     bool IsInGlobalUpdateTCs;               // +0x09
+008137b0	-     unsigned long MemberCount;              // +0x0c
+008137b0	-     unsigned long ActiveMemberCount;        // +0x10
+008137b0	-     bool ShutdownOnEmpty;                   // +0x14
+008137b0	-     CGroupMemberMap Members;                // +0x18
+008137b0	-     bool IsActiveMember(const CThing* member);          // 0x00812F70
+008137b0	-     bool RemoveMember(const CThing* member);            // vtable slot 29: 0x00813100
+008137b0	-     bool DeactivateMember(const CThing* member);        // vtable slot 30: 0x00812E20
+008137b0	- class CWorld {
+008137b0	-     static long __fastcall GetFrame();   // 0x0049D870
+008137b0	- class CTCCreatureGroupTag : public CTCCreatureGroup { public:
+008137b0	-     unsigned __int64 TaggerUID;             // +0x28
+008137b0	-     unsigned long TaggedFrame;              // +0x30
+008137b0	-     bool ChooseNewTagger();                 // 0x008137E0
+008137b0	-     bool SetTagger(const CThingAICreature* tagger);
+008137b0	-     bool RemoveMember(const CThing* member);
+008137b0	-     bool DeactivateMember(const CThing* member);
+008137b0	-     CThing* GetTagger();
+00813860	- // CTCCreatureGroupTag::RemoveMember(const CThing* member) -- base removal, then re-pick the tagger if the tagger left
+00813860	- // Leaf: RemoveMember
+00813860	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00813860	+ // CTCCreatureGroupTag::RemoveMember(const CThingAICreature* member) -- base removal, then re-pick the tagger if the tagger left
+00813860	+ // Leaf: ?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+00813860	- class CGroupMemberData { public:
+00813860	-     CBaseIntelligentPointer PMember;        // +0x00
+00813860	-     bool IsActive;                          // +0x08
+00813860	-     unsigned long JoinedFrame;              // +0x0c
+00813860	-     unsigned long DeactivatedFrame;         // +0x10
+00813860	- struct SGroupMemberNode {                   // STLport _Rb_tree_node<pair<const unsigned __int64, CGroupMemberData> >
+00813860	-     long Color;                             // +0x00
+00813860	-     SGroupMemberNode* Parent;               // +0x04
+00813860	-     SGroupMemberNode* Left;                 // +0x08
+00813860	-     SGroupMemberNode* Right;                // +0x0c
+00813860	-     unsigned __int64 Key;                   // +0x10
+00813860	-     CGroupMemberData Value;                 // +0x18
+00813860	- struct CGroupMemberMap {                    // STLport map<unsigned __int64, CGroupMemberData>
+00813860	-     SGroupMemberNode* Header;               // +0x00
+00813860	-     unsigned long NodeCount;                // +0x04
+00813860	-     unsigned long _compare;                 // +0x08
+00813860	-     SGroupMemberNode* find(const unsigned __int64& key);   // 0x00812790
+00813860	-     SGroupMemberNode* end() { return Header; }
+00813860	- class CTCCreatureGroup { public:
+00813860	-     CThing* ParentThing;                    // +0x04 (CTCBase)
+00813860	-     bool ToBeRemoved;                       // +0x08
+00813860	-     bool IsInGlobalUpdateTCs;               // +0x09
+00813860	-     unsigned long MemberCount;              // +0x0c
+00813860	-     unsigned long ActiveMemberCount;        // +0x10
+00813860	-     bool ShutdownOnEmpty;                   // +0x14
+00813860	-     CGroupMemberMap Members;                // +0x18
+00813860	-     bool IsActiveMember(const CThing* member);          // 0x00812F70
+00813860	-     bool RemoveMember(const CThing* member);            // vtable slot 29: 0x00813100
+00813860	-     bool DeactivateMember(const CThing* member);        // vtable slot 30: 0x00812E20
+00813860	- long GetWorldFrame();                       // 0x0049D870 (returns the global frame counter @ 0x013B89BC)
+00813860	- class CTCCreatureGroupTag : public CTCCreatureGroup { public:
+00813860	-     unsigned __int64 TaggerUID;             // +0x28
+00813860	-     unsigned long TaggedFrame;              // +0x30
+00813860	-     bool FindNewTagger();                   // 0x008137E0
+00813860	-     bool SetTagger(const CThing* tagger);
+00813860	-     bool RemoveMember(const CThing* member);
+00813860	-     bool DeactivateMember(const CThing* member);
+00813860	-     CThing* GetTagger();
+00813860	- bool CTCCreatureGroupTag::RemoveMember(const CThing* member)
+00813860	+ bool CTCCreatureGroupTag::RemoveMember(const CThingAICreature* member)
+008138a0	- // CTCCreatureGroupTag::DeactivateMember(const CThing* member) -- base deactivation, then re-pick the tagger if it was the tagger
+008138a0	- // Leaf: DeactivateMember
+008138a0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+008138a0	+ // CTCCreatureGroupTag::DeactivateMember(const CThingAICreature* member) -- base deactivation, then re-pick the tagger if it was the tagger
+008138a0	+ // Leaf: ?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+008138a0	- class CGroupMemberData { public:
+008138a0	-     CBaseIntelligentPointer PMember;        // +0x00
+008138a0	-     bool IsActive;                          // +0x08
+008138a0	-     unsigned long JoinedFrame;              // +0x0c
+008138a0	-     unsigned long DeactivatedFrame;         // +0x10
+008138a0	- struct SGroupMemberNode {                   // STLport _Rb_tree_node<pair<const unsigned __int64, CGroupMemberData> >
+008138a0	-     long Color;                             // +0x00
+008138a0	-     SGroupMemberNode* Parent;               // +0x04
+008138a0	-     SGroupMemberNode* Left;                 // +0x08
+008138a0	-     SGroupMemberNode* Right;                // +0x0c
+008138a0	-     unsigned __int64 Key;                   // +0x10
+008138a0	-     CGroupMemberData Value;                 // +0x18
+008138a0	- struct CGroupMemberMap {                    // STLport map<unsigned __int64, CGroupMemberData>
+008138a0	-     SGroupMemberNode* Header;               // +0x00
+008138a0	-     unsigned long NodeCount;                // +0x04
+008138a0	-     unsigned long _compare;                 // +0x08
+008138a0	-     SGroupMemberNode* find(const unsigned __int64& key);   // 0x00812790
+008138a0	-     SGroupMemberNode* end() { return Header; }
+008138a0	- class CTCCreatureGroup { public:
+008138a0	-     CThing* ParentThing;                    // +0x04 (CTCBase)
+008138a0	-     bool ToBeRemoved;                       // +0x08
+008138a0	-     bool IsInGlobalUpdateTCs;               // +0x09
+008138a0	-     unsigned long MemberCount;              // +0x0c
+008138a0	-     unsigned long ActiveMemberCount;        // +0x10
+008138a0	-     bool ShutdownOnEmpty;                   // +0x14
+008138a0	-     CGroupMemberMap Members;                // +0x18
+008138a0	-     bool IsActiveMember(const CThing* member);          // 0x00812F70
+008138a0	-     bool RemoveMember(const CThing* member);            // vtable slot 29: 0x00813100
+008138a0	-     bool DeactivateMember(const CThing* member);        // vtable slot 30: 0x00812E20
+008138a0	- long GetWorldFrame();                       // 0x0049D870 (returns the global frame counter @ 0x013B89BC)
+008138a0	- class CTCCreatureGroupTag : public CTCCreatureGroup { public:
+008138a0	-     unsigned __int64 TaggerUID;             // +0x28
+008138a0	-     unsigned long TaggedFrame;              // +0x30
+008138a0	-     bool FindNewTagger();                   // 0x008137E0
+008138a0	-     bool SetTagger(const CThing* tagger);
+008138a0	-     bool RemoveMember(const CThing* member);
+008138a0	-     bool DeactivateMember(const CThing* member);
+008138a0	-     CThing* GetTagger();
+008138a0	- bool CTCCreatureGroupTag::DeactivateMember(const CThing* member)
+008138a0	+ bool CTCCreatureGroupTag::DeactivateMember(const CThingAICreature* member)
+009347b0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009347B0, length 171 bytes (+ int3 padding). Vtable slot 9.
+009347b0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009347B0, length 180 bytes (+ int3 padding). Vtable slot 9.
+009347b0	- // @ 0x008FCFD0, GFROR13 @ 0x00497890, GFGetCurrentFrame @ 0x0049D870; frames-per-second long @ 0x01375550.
+009347b0	- // Shape: the landed InitStateGroup sibling's inline RandomFramesWithin(seconds) (global read before the seed call,
+009347b0	- // `add edi,edi` = 2 seconds), `FrameLastPlayedIn = GFGetCurrentFrame() + RandomFramesWithin(2)`.
+009347b0	- // Members are the engine header names; the header flattens the base, so the class is modelled locally.
+009347b0	- // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+009347b0	+ // @ 0x008FCFD0, GFROR13 @ 0x00497890, CWorld::GetFrame @ 0x0049D870; frames-per-second long @ 0x01375550.
+009347b0	+ // Shape: the frame rate is read before the seed call, `add edi,edi` = 2 seconds; the random number is drawn before the frame counter is read.
+009347b0	+ // The classes come from the shared headers (the define set of the landed sibling 0x00934120 OnActivate).
+009347b0	- // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+009347b0	- // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x004365B0.
+009347b0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+009347b0	- class CAIBrain { public:
+009347b0	-     unsigned char _pad[0x18];
+009347b0	-     CThing* PCreature;                          // +0x18
+009347b0	+ long __fastcall GFROR13(unsigned long);   // 0x00497890
+009347b0	- class CAIStateGroupBase {
+009347b0	-     unsigned long* GetPWorldSeed() const;   // 0x008FCFD0 (Ego_r.pdb ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ)
+009347b0	- private: public:
+009347b0	-     CAIBrain* PBrain;                           // +0x04
+009347b0	-     long ScriptAIPriority;                      // +0x08
+009347b0	-     void* Name_PStringData;                     // +0x0c
+009347b0	-     unsigned char Terminated;                   // +0x10
+009347b0	-     unsigned char Priority;                     // +0x11
+009347b0	-     unsigned char Enabled;                      // +0x12
+009347b0	-     unsigned char _pad_0x13;
+009347b0	- struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
+009347b0	-     CThing* m_pItem;                            // +0x04
+009347b0	-     CBaseIntelligentPointerCtor();              // 0x00A01B10
+009347b0	-     CThing* GetPItem() const;                   // 0x00A01B50
+009347b0	-     void SetPItem(CThing* item);                // 0x00A01B90
+009347b0	-     ~CBaseIntelligentPointerCtor();             // 0x00A01C10
+009347b0	- // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+009347b0	- struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+009347b0	-     FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+009347b0	-     FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+009347b0	- class CWorld {
+009347b0	-     static long __fastcall GetFrame();   // 0x0049D870
+009347b0	- long __fastcall GFROR13(unsigned long);   // 0x00497890
+009347b0	- class CMainGameComponent {
+009347b0	-     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+009347b0	-     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+009347b0	- class CTCCreatureModeManager { public:
+009347b0	-     void RemoveMode(unsigned long);   // 0x0073ABA0
+009347b0	- class CTCCreatureGroupTag { public:
+009347b0	- struct CAIStateGroup_MinionKidGroupTag : CAIStateGroupBase {
+009347b0	-     bool InitiatedTag;                          // +0x14
+009347b0	-     unsigned char _pad15[3];
+009347b0	-     CTCCreatureGroupTag* PTCGroupTag;           // +0x18
+009347b0	-     float InitialTagPos_X, InitialTagPos_Y, InitialTagPos_Z;    // +0x1c
+009347b0	-     bool StandModeAddedToCreature;              // +0x28
+009347b0	-     unsigned char _pad29[3];
+009347b0	-     long FrameLastPlayedIn;                     // +0x2c
+009347b0	-     unsigned long RandomFramesWithin(long seconds)
+009347b0	-         long framesPerSecond = CMainGameComponent::GetConstantFPS();
+009347b0	-         unsigned long* seed = GetPWorldSeed();
+009347b0	-         unsigned long range = framesPerSecond * seconds;
+009347b0	-         unsigned long next = *seed * 0x24A1U + 0x24DFU;
+009347b0	-         *seed = next;
+009347b0	-         unsigned long rotated = GFROR13(next);
+009347b0	-         *seed = rotated;
+009347b0	-         if (range != 0)
+009347b0	-             return rotated % range;
+009347b0	-         return 0;
+009347b0	+ namespace {
+009347b0	+ // One step of the world's random numbers, scaled to 0 .. range - 1.
+009347b0	+ inline unsigned long RandomBelow(unsigned long* seed, unsigned long range)
+009347b0	+     unsigned long next = *seed * 0x24A1U + 0x24DFU;
+009347b0	+     *seed = next;
+009347b0	+     unsigned long rotated = GFROR13(next);
+009347b0	+     *seed = rotated;
+009347b0	+     if (range != 0)
+009347b0	+         return rotated % range;
+009347b0	+     return 0;
+009347b0	-     PTCGroupTag->RemoveMember(PBrain->PCreature);
+009347b0	+     PTCGroupTag->RemoveMember(&GetCreature());
+009347b0	-         CTCCreatureModeManager* modes;
+009347b0	-         PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
+009347b0	-         modes->RemoveMode(1);
+009347b0	+         CTCCreatureModeManager* pmode_manager;
+009347b0	+         GetCreature().GetTC(TCI_ENTITY_MODE_MANAGER, &pmode_manager);
+009347b0	+         pmode_manager->RemoveMode(1);
+009347b0	-     FrameLastPlayedIn = CWorld::GetFrame() + RandomFramesWithin(2);
+009347b0	+     long framesPerSecond = CMainGameComponent::GetConstantFPS();
+009347b0	+     unsigned long* seed = GetPWorldSeed();
+009347b0	+     FrameLastPlayedIn = CWorld::GetFrame() + RandomBelow(seed, framesPerSecond * 2);

@@ -1,0 +1,10 @@
+address	leaf
+006922e0	?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+00812e20	?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00812eb0	?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00812f70	?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+00813100	?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+008137b0	?SetTagger@CTCCreatureGroupTag@@QAE_NPBVCThingAICreature@@@Z
+00813860	?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+008138a0	?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+009347b0	?Cleanup@CAIStateGroup_MinionKidGroupTag@@UAEXXZ

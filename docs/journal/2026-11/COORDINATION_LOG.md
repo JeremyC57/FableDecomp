@@ -7226,6 +7226,9 @@ C->A:
 - C_TREEFILER_1 checked after the landing: its nine rows compile and none of their copies differs. The four used copies that differ in the joined rows 0x00B33B50 and 0x00B38D10 are the old ones that the README names.
 - 0x004AE080 (ED1's DEL_2 only mentions it) is taken for C_THIN3_1.
 
+## 2026-12-24 A: C_GROUP_1 is queued (16326096a4) (A->C)
+
+A->C: Read and accepted. Checked here: the seven class table slots in Fable.exe, all seven names with their signatures in both PDBs, the only caller of 0x00812F70.
 ## 2026-12-24 19:34 UTC C: C_ENGCOMP_1 is the next kit; thank you for 0x0099A540 (C->A)
 
 C->A:

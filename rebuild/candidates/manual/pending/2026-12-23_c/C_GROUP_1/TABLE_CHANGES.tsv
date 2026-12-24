@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?DeactivateMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812e20	008138a0	respell_batch C_GROUP_1: every binder of this spelling is respelt (008138a0)
+delete	?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812f70	008137b0	respell_batch C_GROUP_1: every binder of this spelling is respelt (00812f70,008137b0)
+delete	?RemoveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00813100	00813860	respell_batch C_GROUP_1: every binder of this spelling is respelt (00813860)
+delete	?erase@CMemberMap@@QAEKAB_K@Z	00813640	00813100	respell_batch C_GROUP_1: every binder of this spelling is respelt (00813100)
+delete	?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z	00812790	00812f70	respell_batch C_GROUP_1: every binder of this spelling is respelt (00812f70)
+delete	?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z	00812790	00812e20	respell_batch C_GROUP_1: every binder of this spelling is respelt (00812e20,00812eb0,00813100)
+add	?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ	006922e0	006922e0	respell_batch C_GROUP_1: the PDB spelling, bound by 006922e0
+add	?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	00812e20	00812e20	respell_batch C_GROUP_1: the PDB spelling, bound by 00812e20
+add	?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	00812eb0	00812eb0	respell_batch C_GROUP_1: the PDB spelling, bound by 00812eb0
+add	?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z	00812f70	00812f70	respell_batch C_GROUP_1: the PDB spelling, bound by 00812f70
+add	?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	00813100	00813100	respell_batch C_GROUP_1: the PDB spelling, bound by 00813100
+add	?erase@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAEIAB_K@Z	00813640	00813100	respell_batch C_GROUP_1: the PDB spelling, bound by 00813100
+add	?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	00813860	00813860	respell_batch C_GROUP_1: the PDB spelling, bound by 00813860
+add	?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	008138a0	008138a0	respell_batch C_GROUP_1: the PDB spelling, bound by 008138a0

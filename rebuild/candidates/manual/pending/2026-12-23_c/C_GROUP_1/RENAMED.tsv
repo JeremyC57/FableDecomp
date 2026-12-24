@@ -1,0 +1,8 @@
+old_symbol	target
+?GetName_CARRYTHINGREMOVE@global_Methods@@QAE?AVCCharString@@XZ	006922e0
+?DeactivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z	00812e20
+?ActivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z	00812eb0
+?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812f70
+?RemoveMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z	00813100
+?RemoveMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z	00813860
+?DeactivateMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z	008138a0

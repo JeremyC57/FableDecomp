@@ -1,0 +1,109 @@
+[gate_slot] slot 2 19:23:54 nice -n 10 bash $S/wt_cb3_t/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_GROUP_1/land_check.sh $S/lanes/CB3/run_C_GROUP_1
+[step 0] 19:23:56 +2s
+[step 0b] 19:24:19 +25s
+[step 0e] 19:24:30 +36s
+header snapshot: 9 staged sources / tests (0 new); HDR_AS_HEAD 8 rows
+[step 1] 19:24:31 +37s
+include_gate: 9 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 18 file(s)
+placeholder_gate: 9 staged files, 0 new placeholder identifiers
+[step 1e] 19:24:38 +44s
+header policy: 9 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 19:24:39 +45s
+oracle edits 0
+rows: 0; owners: 9
+[step 2] 19:24:40 +46s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 19:24:42 +48s
+strict headers: 9 rows, 8 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 9 owners, 0 the regrade refuses
+[step 3] 19:24:46 +52s
+table lines 14 to apply; 0 adds already in the table
+{'delete': 6, 'add': 8} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 0 replaced (in-place rows) 7
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 19:24:48 +54s
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13792 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 34 landed candidate objects
+orphan check: preprocessor cache 35 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34 hits (1 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?ActivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_CARRYTHINGREMOVE@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CMemberMap@@QAEKAB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 19:25:01 +67s
+# residual binders: 0
+[step 4] 19:25:19 +85s
+regrade 9 / 9 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 19:26:09 +135s
+CALLTARGETS C_GROUP_1: 23 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 19:26:10 +136s
+ROWDATA C_GROUP_1: 9 rows read, 1 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 19:26:11 +137s
+[step 4w] 19:26:11 +137s
+datum witnesses: none
+[step 4p] 19:26:11 +137s
+einit proc anchors: none; einit thunks: none
+[step 5] 19:26:11 +137s
+006922e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00812e20 no-home pick-any copies gained 14: booked and graded EQ 0, listed (unbooked, unreached) 14, stopping 0 (static / strong copies with no address, not graded: 0)
+00812eb0 no-home pick-any copies gained 14: booked and graded EQ 0, listed (unbooked, unreached) 14, stopping 0 (static / strong copies with no address, not graded: 0)
+00812f70 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+00813100 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+008137b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00813860 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008138a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009347b0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 15 NOADDR 76 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 61 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 19:26:59 +185s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 19:27:00 +186s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 9 row objects, 15 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 56 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 19:27:25 +211s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 19:27:25 +211s
+rename equality 006922e0: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 008137b0: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+rename equality 00813860: OBJEQ_RENAME PASS (2 map lines, 3 sections, 4 symbols)
+rename equality 008138a0: OBJEQ_RENAME PASS (2 map lines, 3 sections, 4 symbols)
+[step 7d] 19:27:33 +219s
+SELECTION_CHANGE summary: 9 rows measured, 9 unchanged, 0 changed, 0 not measured
+leaf equality 00812e20: LEAFEQ PASS (144 bytes, 3 relocations, map 2 lines)
+leaf equality 00812eb0: LEAFEQ PASS (97 bytes, 1 relocations, map 2 lines)
+leaf equality 00812f70: LEAFEQ PASS (72 bytes, 1 relocations, map 2 lines)
+leaf equality 00813100: LEAFEQ PASS (122 bytes, 3 relocations, map 3 lines)
+leaf equality 009347b0: LEAFEQ PASS (180 bytes, 7 relocations, map 4 lines)
+[step 7b] 19:27:48 +234s
+owner link: 9 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 19:27:49 +235s
+moves 9 expected 9
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 19:28:14 +260s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 19:28:14 +260s
+[step end] 19:28:14 +260s
+steps (s): 0=23 0b=11 0e=1 1=7 1e=1 1b=1 2=2 2b=4 3=2 3d=13 3b=18 4=50 4c=1 4d=1 4b=0 4w=0 4p=0 5=48 6=1 6b=25 7=0 7c=8 7d=15 7b=1 8=25 9=0 10=0 total=260
+KIT_C_GROUP_1_GATES_PASS

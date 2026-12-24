@@ -1,0 +1,7 @@
+006922e0	?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+00812e20	?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00812eb0	?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00812f70	?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+00813100	?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+00813860	?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+008138a0	?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
