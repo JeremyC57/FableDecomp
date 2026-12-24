@@ -1,0 +1,2 @@
+address	name	evidence
+0048d680	CInputProcessCombat::`scalar deleting destructor'	slot 0 of the class table 0x012380B4 (RTTI CInputProcessCombat); the compiled name of the row is ??_GCInputProcessCombat@@UAEPAXI@Z

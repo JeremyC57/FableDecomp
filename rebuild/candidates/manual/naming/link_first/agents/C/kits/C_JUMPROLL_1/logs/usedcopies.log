@@ -1,0 +1,3 @@
+0068f470	0065654a	70	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 3161ab33	??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NPAPBVCTCCombat@@@Z
+0068f470	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+0068f470	005c155b	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fca1dd4a	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z

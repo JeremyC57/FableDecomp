@@ -1,0 +1,4 @@
+00488d10	?InitInterfaces@CPlayer@@AAEXXZ	RELOCATION_MATCH	?InitInterfaces@CPlayer@@AAEXXZ
+0048d680	??_GCInputProcessCombat@@UAEPAXI@Z	RELOCATION_MATCH	??_GCInputProcessCombat@@UAEPAXI@Z
+0068b2e0	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+00691130	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z

@@ -1,0 +1,4 @@
+old	new	address	note
+?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCInputProcessCombat@@UAEPAXI@Z	0048d680	the self (respell_batch)
+?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b2e0	the self (respell_batch)
+?ProcessInput@CInputProcessQuestCompletionUI@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00691130	the self (respell_batch)
