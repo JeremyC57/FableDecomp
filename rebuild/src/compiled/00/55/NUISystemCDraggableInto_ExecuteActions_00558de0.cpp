@@ -1,3 +1,4 @@
+// Leaf: ?ExecuteActions@CDraggableInto@NUISystem@@MAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z
 // NUISystem::CDraggableInto::ExecuteActions(std::list<CCountedPointer<CAction>>*) -- hand every action of the list to the front-end manager
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00558DE0, length 45 bytes.
 // Callees: NUISystem::CFrontEndManager::GetInstance @ 0x0041E5F2 (`__fastcall`, no arguments), then
@@ -8,27 +9,11 @@
 // pointer is skipped. Slot 131 of the NUISystem component vtables is this body, emitted once per
 // translation unit that instantiates a component (the same 45-byte body also sits @ 0x00536B22 /
 // 0x00558DE0).
-struct CAction;
-
-struct CCountedActionPointer {                                  // CCountedPointer<NUISystem::CAction>
-    CAction* m_pObject;
-    void*    m_pCount;
-};
-
-template<class T> struct CRetailList {                          // retail std::list: the sentinel pointer only
-    struct node { node* next; node* prev; T value; };
-    node* head;
-    struct iterator {
-        node* p;
-        explicit iterator(node* q) : p(q) { }
-        T& operator*() const { return p->value; }
-        iterator& operator++() { p = p->next; return *this; }
-        bool operator!=(const iterator& o) const { return p != o.p; }
-    };
-    iterator begin() { return iterator(head->next); }
-    iterator end() { return iterator(head); }
-};
-
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+namespace NUISystem { class CAction; }
+typedef CCountedPointer<NUISystem::CAction> CCountedActionPointer;
 namespace NUISystem { class CManager { public:                                // engine/CFrontEndManager.h holds data only: this is the vtable-slot view
     virtual void v00();
     virtual void v01();
@@ -47,16 +32,17 @@ namespace NUISystem { class CManager { public:                                //
     virtual void ExecuteAction(const CCountedActionPointer& action);   // slot 14 (+0x38)
     static CManager* __fastcall GetInstance();          // 0x0041E5F2
 }; }
-
-struct CDraggableInto {
+namespace NUISystem {
+class CDraggableInto {
     virtual void v00();
-    void ExecuteActions(CRetailList<CCountedActionPointer>* actions);
+protected:
+    virtual void ExecuteActions(std::list<CCountedPointer<CAction> >* actions);
 };
-
-void CDraggableInto::ExecuteActions(CRetailList<CCountedActionPointer>* actions)
+}
+void NUISystem::CDraggableInto::ExecuteActions(std::list<CCountedPointer<CAction> >* actions)
 {
     if (actions != 0) {
-        for (CRetailList<CCountedActionPointer>::iterator it = actions->begin(); it != actions->end(); ++it)
-            NUISystem::CManager::GetInstance()->ExecuteAction(*it);
+        for (std::list<CCountedPointer<CAction> >::iterator it = actions->begin(); it != actions->end(); ++it)
+            CManager::GetInstance()->ExecuteAction(*it);
     }
 }

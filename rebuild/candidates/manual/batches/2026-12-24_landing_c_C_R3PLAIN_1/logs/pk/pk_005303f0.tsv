@@ -1,0 +1,7 @@
+# leaf ?RemoveObserverRecursive@CComponent@NUISystem@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@UCCountedComponentPointer@NUISystem@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@UCCountedComponentPointer@NUISystem@@@@QBEAAUCCountedComponentPointer@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@UCCountedComponentPointer@NUISystem@@@@QAE@PAUCCountedComponentPointer@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?begin@?$CRetailVector@UCCountedComponentPointer@NUISystem@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@UCCountedComponentPointer@NUISystem@@@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@UCCountedComponentPointer@NUISystem@@@@QAEAAUCCountedComponentPointer@NUISystem@@K@Z

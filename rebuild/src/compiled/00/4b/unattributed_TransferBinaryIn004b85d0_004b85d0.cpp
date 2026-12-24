@@ -1,3 +1,4 @@
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z
 // CPersistTraits<T>::TransferBinaryIn(CMemoryDataInputStream*, T*) -- inlined 4-byte read (scalar), 64-bit position range check through an inline bool predicate (its exits share the duplicated return tails the retail way), ReadWithSrcChunkOverflow @ 0x00993CA0 when the chunk runs out
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B85D0, oracle length 129 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -14,40 +15,15 @@
 // CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0. A scalar value lets the memcpy forward straight into the output; the TU has no frame pointer.
 // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
 // modelled by size. One of 31 bodies of this shape.
-#include "fable_compiler.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CDataInputStream { friend class CMemoryDataInputStream;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-class CMemoryDataInputStream : public CDataInputStream { public:
-    void* m_pVtable;                       // +0
-    unsigned long m_position;              // +4
-    long StreamSize;
-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
-    long SourceChunkStreamPos;
-    long m_remaining;                      // +0x14 bytes left in the current chunk
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(m_position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (m_remaining >= size) {
-            memcpy(buffer, m_pData, size);
-            m_pData += size;
-            m_remaining -= size;
-            m_position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-void __stdcall TransferBinaryIn_004b85d0(CMemoryDataInputStream* stream, long* out)
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+template <> void CPersistTraits<int>::TransferBinaryIn(CMemoryDataInputStream& stream, int& value)
 {
-    long value;
-    stream->Read(&value, sizeof(value));
-    *out = value;
+    long read;
+    stream.Read(&read, sizeof(read));
+    value = read;
 }

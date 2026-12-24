@@ -1,5 +1,8 @@
+// Leaf: ??4CSpecialAbilitiesElectrocutedEffectDef@@QAEAAV0@ABV0@@Z
 // CSpecialAbilitiesElectrocutedEffectDef::operator=(const CSpecialAbilitiesElectrocutedEffectDef&) -- memberwise copy: CParentDefClassBase part, three fade times, the two colour vectors and three sizes; returns *this
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046051D, length 81 bytes.
 // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (every copy goes through eax).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0, vector<long>::operator= @ 0x00454886 (twice).
@@ -22,19 +25,13 @@
 #include "engine/CParentDefClassBase.h"
 #pragma pack(pop)
 
-struct CLongVector {                    // retail std::vector<long> (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
-};
 
 class CSpecialAbilitiesElectrocutedEffectDef : public CParentDefClassBase { public: // vtable 0x01234744
     float                FadeInTimeSecs;              // +0x3c
     float                FadeOutTimeStartSecs;        // +0x40
     float                FadeOutTimeSecs;             // +0x44
-    CLongVector          Color;                       // +0x48
-    CLongVector          HighlightColor;              // +0x54
+    std::vector<long>          Color;                       // +0x48
+    std::vector<long>          HighlightColor;              // +0x54
     float                HighlightWidth;              // +0x60
     float                HeightSmall;                 // +0x64
     float                HeightMedium;                // +0x68

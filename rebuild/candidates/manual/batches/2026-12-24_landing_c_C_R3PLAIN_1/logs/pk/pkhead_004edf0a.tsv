@@ -1,0 +1,25 @@
+# leaf ?resize@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	37	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEPAVCMultiStaticMeshEntryDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEPAVCMultiStaticMeshEntryDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	y	??4CSubDefClassBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCMultiStaticMeshEntryDef@@@std@@YAXPAVCMultiStaticMeshEntryDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMultiStaticMeshEntryDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CMultiStaticMeshEntryDef@@UAE@XZ
+NEQ	NEQ	004eb8a1	t	pickany	37	34	n	y	??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z
+NEQ	NEQ	004eb831	b,c	pickany	54	51	n	y	??4CMultiStaticMeshEntryDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??$__destroy_aux@PAVCMultiStaticMeshEntryDef@@@std@@YAXPAVCMultiStaticMeshEntryDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	y	??$__copy@PAVCMultiStaticMeshEntryDef@@PAV1@H@std@@YIPAVCMultiStaticMeshEntryDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$__destroy@PAVCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@PAVCMultiStaticMeshEntryDef@@PAV1@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	y	??$_Destroy@PAVCMultiStaticMeshEntryDef@@@std@@YAXPAVCMultiStaticMeshEntryDef@@0@Z
+NEQ	NEQ	004edf8c	b,c	pickany	52	80	n	y	?erase@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEPAVCMultiStaticMeshEntryDef@@PAV3@0@Z
+NEQ	NEQ	004edf44	a,b	pickany	74	72	y	y	?resize@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXIABVCMultiStaticMeshEntryDef@@@Z

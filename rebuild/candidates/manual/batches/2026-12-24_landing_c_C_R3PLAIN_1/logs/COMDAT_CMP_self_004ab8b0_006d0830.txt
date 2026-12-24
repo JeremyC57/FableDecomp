@@ -1,0 +1,7 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	e1d1973c48df91d4e4172ab7cdeff2776b70b5fa	e1d1973c48df91d4e4172ab7cdeff2776b70b5fa	same
+relocs	1	1	same
+  reloc	+1a	type 20	??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z
+IDENTICAL

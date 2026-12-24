@@ -1,26 +1,18 @@
+// CSoundAtmospheresDef::Copy(const CDefClassBase* other) -- copy the base part and the vector of names at +0x28
 // Leaf: ?Copy@CSoundAtmospheresDef@@UAEXPBVCDefClassBase@@@Z
-// CSoundAtmospheresDef::Copy 0x004e3fd0
-// Real C++ member methods -> native __fastcall (this in ecx, src on stack,
-// callee cleans with ret 4). Retail never touches edx; member calls avoid it.
-class CDefClassBase;
-
-struct CSubMember {              // member at +0x28, own Copy @ 0x432ee9
-    void Copy(const CDefClassBase* src);
-};
-
-struct CBaseDef {               // base copy @ 0x431f10, invoked on self+0
-    void Copy(const CDefClassBase* src);
-};
-
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E3FD0.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // 0x00432EE9 is called out of line
+#include "stlport/fable_containers.h"
+#include "engine/CDefClassBase.h"
 class CSoundAtmospheresDef { public:
-    char pad[0x24];
-    CSubMember sub;             // at +0x28
-    virtual void Copy(const CDefClassBase* src);
+    unsigned char             pad[0x24];
+    std::vector<CCharString>  Atmospheres;                             // +0x28 (after the table pointer)
+    virtual void Copy(const CDefClassBase* other);
 };
 
-void CSoundAtmospheresDef::Copy(const CDefClassBase* src)
+void CSoundAtmospheresDef::Copy(const CDefClassBase* other)
 {
-    ((CBaseDef*)this)->Copy(src);
-    const CDefClassBase* srcSub = (const CDefClassBase*)((char*)src + 0x28);
-    this->sub.Copy(srcSub);
+    *(CDefClassBase*)this = *other;
+    Atmospheres = ((const CSoundAtmospheresDef*)other)->Atmospheres;
 }

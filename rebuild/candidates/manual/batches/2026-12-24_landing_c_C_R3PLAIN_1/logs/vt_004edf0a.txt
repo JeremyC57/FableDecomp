@@ -1,0 +1,5 @@
+004edf0a.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 BAD notes 1
+  0 BAD 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (37; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004edf0a.obj ??_7CMultiStaticMeshEntryDef@@6B@ retail 012438a4 slots 25 BAD notes 1
+  0 BAD 004eb8a1 ??_ECMultiStaticMeshEntryDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (37; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

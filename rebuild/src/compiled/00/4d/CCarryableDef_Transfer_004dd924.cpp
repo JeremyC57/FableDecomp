@@ -17,7 +17,6 @@
 class CPersistContext {
 public:
     template <class T> void Transfer(T& value);                 // 0x00431102
-    void Transfer(C3DVector& value);            // 0x00456903
 };
 
 class CCarryableDef {

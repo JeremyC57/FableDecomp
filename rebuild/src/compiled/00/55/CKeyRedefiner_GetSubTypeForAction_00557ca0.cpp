@@ -1,5 +1,5 @@
 // CKeyRedefiner::GetSubTypeForAction(const CActionInputControl& control) -- the sub-type of an action input: a fresh counter value for kinds 0x37 / 0x38, sub-types 10..13 for the four directions of a kind-0x3c (directional) input, else 0
-// Leaf: ?GetSubTypeForAction@CKeyRedefiner@@QAEJABVCActionInputControl@@@Z
+// Leaf: ?GetSubTypeForAction@CKeyRedefiner@NUISystem@@ABE?AW4EGameActionSubType@12@ABVCActionInputControl@@@Z
 // Binder edit (PB1, kit PB1_HDRHOME_1): the call to 0x0040ED10 now binds ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
 //   through engine/CActionInputControl.h (was the made-up global-enum spelling
 //   ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ). Leaf bytes unchanged (RELOCATION_MATCH); the inner switch tests the
@@ -11,28 +11,32 @@
 // input kind. Shape: the outer switch compiles to the `sub ; je ; dec ; je ; sub ; jne` chain, the inner dense
 // switch to the `dec ; cmp 3 ; ja ; jmp [table]` form.
 #include "engine/CActionInputControl.h"
-extern long g_nextSubType38;                       // 0x013B8ACC
-extern long g_nextSubType37;                       // 0x013B8AD0
+namespace NUISystem {
 class CKeyRedefiner {
+private:
+    static long ContextButtonCount;                    // 0x013B8ACC
+    static long QuickAccessButtonCount;                // 0x013B8AD0
 public:
-    long GetSubTypeForAction(const CActionInputControl& control);
+    enum EGameActionSubType { };
+private:
+    EGameActionSubType GetSubTypeForAction(const CActionInputControl& control) const;
 };
-
-long CKeyRedefiner::GetSubTypeForAction(const CActionInputControl& control)
+}
+NUISystem::CKeyRedefiner::EGameActionSubType NUISystem::CKeyRedefiner::GetSubTypeForAction(const CActionInputControl& control) const
 {
     switch (control.GameAction) {
     case 0x37:
-        return ++g_nextSubType37;
+        return (EGameActionSubType)++QuickAccessButtonCount;
     case 0x38:
-        return ++g_nextSubType38;
+        return (EGameActionSubType)++ContextButtonCount;
     case 0x3c:
         switch (control.GetDirection()) {      // CActionInputControl::EActionDirection 1..4 (enumerators not modelled)
-        case 1: return 10;
-        case 2: return 11;
-        case 3: return 12;
-        case 4: return 13;
+        case 1: return (EGameActionSubType)10;
+        case 2: return (EGameActionSubType)11;
+        case 3: return (EGameActionSubType)12;
+        case 4: return (EGameActionSubType)13;
         }
         break;
     }
-    return 0;
+    return (EGameActionSubType)0;
 }

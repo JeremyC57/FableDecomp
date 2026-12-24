@@ -7596,6 +7596,7 @@ $catalog = @(
         Module = ''
         Source = '00/46/global_AllocateTypechar_00462f50.cpp'
         TestSource = '00/46/global_AllocateTypechar_00462f50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'OK_462f50_ALLOC'
     }
     [pscustomobject]@{
@@ -289699,6 +289700,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/4e/STL_introsortloop_004e823b.cpp'
         TestSource = '00/4e/STL_introsortloop_004e823b_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '004e823b_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,4 @@
+# leaf ?erase@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEPAVCCardPositionsDef@@PAV3@0@Z  source_a=yes  
+EQ	EQ	004da61a	a,b	pickany	28	28	y	y	??$__destroy_aux@VCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$__destroy@VCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Destroy@VCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@0@Z

@@ -10,7 +10,8 @@
 // Shape: /O2.
 class CActionInputControl;
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;

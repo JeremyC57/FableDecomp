@@ -78,7 +78,6 @@ public:
 class CPersistContext {
 public:
     
-    void Transfer(C2DVector& value);                             // 0x004568BC
     template <class T> void TransferVectorOfSubComponents(std::vector<T>& value);   // TLC release persist macro form (Ego_r/FableWin ??$TransferVectorOfSubComponents@V..@@@CPersistContext@@)
     // TransferVectorOfSubComponents<CCardPositionsDef> 0x004F9C07
     // TransferVectorOfSubComponents<CCardDef> 0x004FA0A9

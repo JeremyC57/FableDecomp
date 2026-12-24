@@ -62,6 +62,8 @@
 #include "engine/C2DVector.h"
 #include <stdlib.h>
 
+namespace std { template <> void vector<CTexture, allocator<CTexture> >::resize(size_type); }   // 0x0049B7F0, called out of line; its body has the two-argument resize inline
+
 // Same-TU bodies (retail 0x00B3BE10 / 0x00B3C4B0, landed): see the landed rows for their byte-exact forms.
 long __fastcall GFROR13(unsigned long);                          // 0x00497890
 inline unsigned long __fastcall GFRandom(unsigned long range,unsigned long* seed) { *seed=(unsigned long)GFROR13(*seed*0x24a1+0x24df); return range?*seed%range:0; }

@@ -1,3 +1,4 @@
+// Leaf: ??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
 // CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(const CMessageEventFilter_IsOfType& filter) -- the first event of the message list (+4, newest first) accepted by the filter (operator() @ 0x006AF1C0), null when none
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB8B0, length 57 bytes.
 // Callees: CMessageEventFilter_IsOfType::operator()(CMessageEvent*) @ 0x006AF1C0 (the label CMessageEventFilter_HasExtraData is propagated over the byte-identical body). PDB: CMessageEventManager = { CWorld* World; list<CMessageEvent> Messages (+4) }. Shape: the manager in ebx, the filter in ebp, the node in esi and the event (node + 8) in edi, the sentinel re-read for every pass (the filter may alias), `ret 4`.
@@ -6,7 +7,7 @@ struct SMessageNode {                              // the STLport-style list nod
     SMessageNode*  m_pNext;
     SMessageNode*  m_pPrev;
     unsigned char  m_value[0x58];                  // +0x08 CMessageEvent
-    CMessageEvent* GetEvent() { return (CMessageEvent*)m_value; }
+    const CMessageEvent* GetEvent() const { return (const CMessageEvent*)m_value; }
 };
 struct CMessageList {                              // list<CMessageEvent>: one sentinel pointer, no size word (size() walks)
     SMessageNode* m_pHead;
@@ -21,10 +22,10 @@ class CWorld;
 class CMessageEventManager { public:
     CWorld*      World;                            // +0x00
     CMessageList Messages;                         // +0x04
-    template<class TFilter> CMessageEvent* FindMostRecentMessage(const TFilter& filter)
+    template<class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const
     {
-        for (SMessageNode* node = Messages.m_pHead->m_pNext; node != Messages.m_pHead; node = node->m_pNext) {
-            CMessageEvent* event = node->GetEvent();   // a local: retail keeps node + 8 in a register and returns it
+        for (const SMessageNode* node = Messages.m_pHead->m_pNext; node != Messages.m_pHead; node = node->m_pNext) {
+            const CMessageEvent* event = node->GetEvent();   // a local: retail keeps node + 8 in a register and returns it
             if (filter(*event))
                 return event;
         }
@@ -32,4 +33,4 @@ class CMessageEventManager { public:
     }
 };
 
-template CMessageEvent* CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(const CMessageEventFilter_IsOfType& filter);
+template const CMessageEvent* CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(const CMessageEventFilter_IsOfType& filter) const;

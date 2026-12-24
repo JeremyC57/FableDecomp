@@ -12,7 +12,7 @@ class C2DVector { public: float X, Y; C2DVector() { } };
 class C2DBoxF { public: float TLX, TLY, BRX, BRY; };
 namespace NUISystem {
 class CManager { public: C2DVector GetUIScale() const; static CManager* __fastcall GetInstance(); };
-class CText { public: float CanScroll(bool down, const C2DBoxF& bounds); };
+class CText { public: virtual float CanScroll(bool down, C2DBoxF& bounds); };
 }
 static double g_mgr[1]; static int g_refresh = 0; static float g_posY = 0.0f;
 NUISystem::CManager* __fastcall NUISystem::CManager::GetInstance() { return (CManager*)g_mgr; }
@@ -31,10 +31,10 @@ int main()
     static unsigned char obj[0x150]; *(void**)obj = vtbl; *(float*)(obj + 0xd0) = 10.0f; *(void**)(obj + 0x148) = (void*)0x5150;
     NUISystem::CText* text = (NUISystem::CText*)obj;
     C2DBoxF b; b.TLX = 0.0f; b.TLY = 5.0f; b.BRX = 100.0f; b.BRY = 50.0f;
-    g_posY = 40.0f; float down = text->CanScroll(true, b);       // 10 * 2 + 40 = 60 > 50: -10
-    g_posY = 5.0f; float none = text->CanScroll(false, b);       // at the top: nothing to scroll
-    g_posY = 2.0f; float up = text->CanScroll(false, b);         // 3 above the top
-    g_posY = 10.0f; float none2 = text->CanScroll(true, b);      // 30 < 50
+    g_posY = 40.0f; float down = text->CText::CanScroll(true, b);       // 10 * 2 + 40 = 60 > 50: -10
+    g_posY = 5.0f; float none = text->CText::CanScroll(false, b);       // at the top: nothing to scroll
+    g_posY = 2.0f; float up = text->CText::CanScroll(false, b);         // 3 above the top
+    g_posY = 10.0f; float none2 = text->CText::CanScroll(true, b);      // 30 < 50
     bool ok = down == -10.0f && none == 0.0f && up == 3.0f && none2 == 0.0f && g_refresh == 4;
     if (ok) printf("0054ecb0_TEST PASS\n");
     else printf("FAIL down=%f none=%f up=%f none2=%f\n", down, none, up, none2);

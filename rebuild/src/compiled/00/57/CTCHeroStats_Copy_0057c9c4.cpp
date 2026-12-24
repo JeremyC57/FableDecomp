@@ -1,3 +1,5 @@
+// public: virtual void __thiscall CTCHeroStats::Copy(class CTCBase const &)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057C9C4.
 // CTCHeroStats::Copy(const CTCBase& other) -- copy another hero-stats component: morality, age, suntan, fatness and money through their setters when the global apply flag is set (and the clothing stats marked stale), else directly; then the confiscated money, renown, health/stamina extras, appearance traits, experience and ability-use vectors, spent experience and chicken-throw record; then CTCBase::Copy
 // Leaf: ?Copy@CTCHeroStats@@UAEXABVCTCBase@@@Z
 //
@@ -16,14 +18,12 @@
 // NumberOfTimesUsedAbility +0x130, TotalSpentExperience +0x13c.
 // Shape: `other` cast to the derived reference once; the scalar copies in retail order (body statements).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 
 class CThing;
 namespace NThingManager { extern bool HeroSwapInProgress; } // 0x013B8A88
 
-struct CLongVector {                                        // std::vector<long> (12 bytes)
-    long* m_first; long* m_last; long* m_end;
-    CLongVector& operator=(const CLongVector& other);      // 0x00454886
-};
 
 class CTCBase { public:
     virtual void v00();
@@ -67,9 +67,9 @@ class CTCHeroStats : public CTCBase { public:
     unsigned char _padb4[0x110 - 0xb4];
     float MaxChickenThrow;                                  // +0x110
     long  TrainingStatus;                                   // +0x114 EHeroTrainingStatus
-    CLongVector HeroStatsExperience;                        // +0x118
-    CLongVector RegionTime;                                 // +0x124
-    CLongVector NumberOfTimesUsedAbility;                   // +0x130
+    std::vector<long> HeroStatsExperience;                        // +0x118
+    std::vector<long> RegionTime;                                 // +0x124
+    std::vector<long> NumberOfTimesUsedAbility;                   // +0x130
     long  TotalSpentExperience;                             // +0x13c
     void SetMorality(long morality);                        // 0x0057C2E6
     void SetAge(float age);                                 // 0x0057B05F

@@ -1,0 +1,8 @@
+# leaf ?resize@?$vector@VCTexture@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCTexture@@@std@@QAEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCTexture@@@std@@QAEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCTexture@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@VCTexture@@@std@@QAEXPAVCTexture@@IABV3@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@VCTexture@@@std@@QAEXIABVCTexture@@@Z

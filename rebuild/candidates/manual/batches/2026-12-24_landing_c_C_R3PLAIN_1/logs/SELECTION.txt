@@ -1,0 +1,12 @@
+SELECTION_CHANGE 00462f50 NODUPLICATES -> ANY NOT STATED (template) ??$_M_allocate_and_copy@PB_N@?$vector@_NV?$allocator@_N@std@@@std@@IAEPA_NIPB_N0@Z
+SELECTION_CHANGE 00471954 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAnimationEntry@@QAE@ABV0@@Z
+SELECTION_CHANGE 0047232b NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAW4EOpinionAttitudeType@@IW41@@std@@YIPAW4EOpinionAttitudeType@@PAW41@IABW41@@Z
+SELECTION_CHANGE 004ae0e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CScriptConversation@@QAE@XZ
+SELECTION_CHANGE 004c2b90 NODUPLICATES -> ANY NOT STATED (template) ??$__unguarded_insertion_sort_aux@PAVCMeshInfo@NGraphicAppearance@@V12@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@00VCSortPrimaryMeshesFirst@@@Z
+SELECTION_CHANGE 004dfc42 NODUPLICATES -> ANY NOT STATED (template) ??$__median@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIABU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@ABU10@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
+SELECTION_CHANGE 004e189c NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??4CTCVolumeContainmentTrackerDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 004e823b NODUPLICATES -> ANY NOT STATED (template) ??$__introsort_loop@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
+SELECTION_CHANGE 004eb831 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??4CMultiStaticMeshEntryDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 004fab40 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ?Overlapping@C2DBoxI@@QBE_NABV1@@Z
+SELECTION_CHANGE 00578c0f NODUPLICATES -> ANY NOT STATED (template) ??$fill@PAUExperienceSpendInfo@CTCInventoryExperience@@U12@@std@@YIXPAUExperienceSpendInfo@CTCInventoryExperience@@0ABU12@@Z
+SELECTION_CHANGE summary: 81 rows measured, 70 unchanged, 11 changed, 0 not measured

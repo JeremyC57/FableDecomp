@@ -1,0 +1,7 @@
+# leaf ?ExecuteActions@CDraggableInto@@QAEXPAU?$CRetailList@UCCountedActionPointer@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@UCCountedActionPointer@@@@QBEAAUCCountedActionPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@UCCountedActionPointer@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailList@UCCountedActionPointer@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@UCCountedActionPointer@@@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@UCCountedActionPointer@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@UCCountedActionPointer@@@@QAE?AUiterator@1@XZ

@@ -7,7 +7,7 @@
 // 0x3C bytes, the vector 12). Vtable 0x012361DC = COpinionDeedReactionDef (rtti-vtables.tsv).
 // Shape: a size-optimised module (#pragma optimize("s", on): the two trailing words both go through eax); an explicit
 // memberwise operator= (VC7.1 would inline an implicit one at each use).
-// Leaf: ??4COpinionDeedReactionDef
+// Leaf: ??4COpinionDeedReactionDef@@QAEAAV0@ABV0@@Z
 #pragma optimize("s", on)
 enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE = 0 };
 
@@ -16,20 +16,26 @@ enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE = 0 };
 //   operator= 0x00431ED0).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
+namespace std { template <class T> class allocator; }
+namespace std { template <class T, class A = allocator<T> > class vector; }
 
-class CAttitudeVector {                            // retail std::vector<EOpinionAttitudeType>, 12 bytes
+namespace std {
+// Scaffolding: explicit specialisation; the members are the ones of the shared container.
+template <>
+class vector<EOpinionAttitudeType> {                            // retail std::vector<EOpinionAttitudeType>, 12 bytes
 public:
     EOpinionAttitudeType* m_pFirst;
     EOpinionAttitudeType* m_pLast;
     EOpinionAttitudeType* m_pEnd;
-    CAttitudeVector(const CAttitudeVector& other);                       // 0x00471F97
-    CAttitudeVector& operator=(const CAttitudeVector& other);            // 0x00471E44
+    vector(const vector& other);                       // 0x00471F97
+    vector& operator=(const vector& other);            // 0x00471E44
 };
+}
 
 class COpinionDeedReactionDef : public CParentDefClassBase {             // vtable 0x012361DC
 public:
     virtual void v000();
-    CAttitudeVector Attitudes;                     // +0x3C (PDB +0x40)
+    std::vector<EOpinionAttitudeType> Attitudes;                     // +0x3C (PDB +0x40)
     unsigned long   Animation;                     // +0x48 (CDefString: one word, copied as a word)
     unsigned long   DialogueTag;                   // +0x4C
 

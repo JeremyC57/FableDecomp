@@ -1,0 +1,69 @@
+addr       parity           behav  name
+00412a50   WARN RELOC_NAME: ?_M_fill_insert@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXPAW4ETutorialCategory@@IABW43@@Z -> 00411f10 labelled '_global::Std_Vector_Insert_Range_4Bytes'
+00412a50   RELOCATION_MATCH PASS   resize
+00460a19   RELOCATION_MATCH PASS   operator=
+00471f97   RELOCATION_MATCH PASS   vector
+0049b7f0   RELOCATION_MATCH PASS   resize
+004c2b90   MATCH            PASS   __unguarded_insertion_sort_aux
+004e189c   WARN STANDIN_LEAF ??4CTCVolumeContainmentTrackerDef@@QAEAAV0@ABV0@@Z (catalog _unattributed::operator=; names another function)
+004e189c   RELOCATION_MATCH PASS   operator=
+004eb831   WARN STANDIN_LEAF ??4CMultiStaticMeshEntryDef@@QAEAAV0@ABV0@@Z (catalog _unattributed::operator=; names another function)
+004eb831   RELOCATION_MATCH PASS   operator=
+004ff150   RELOCATION_MATCH PASS   GetAllMapsInArea
+00557ca0   RELOCATION_MATCH PASS   GetSubTypeForAction
+
+WINS: 9
+  00412a50 RELOCATION_MATCH std::vector<ENavigatorType>::?resize@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXIABW4ETutorialCategory@@@Z
+  00460a19 RELOCATION_MATCH CSpecialAbilitiesCreatureTintDef::??4CSpecialAbilitiesCreatureTintDef@@QAEAAV0@ABV0@@Z
+  00471f97 RELOCATION_MATCH std::vector<EOpinionAttitudeType>::??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z
+  0049b7f0 RELOCATION_MATCH std::vector<CTexture>::?resize@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXI@Z
+  004c2b90 MATCH std::??$__unguarded_insertion_sort_aux@PAVCMeshInfo@NGraphicAppearance@@V12@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@00VCSortPrimaryMeshesFirst@@@Z
+  004e189c RELOCATION_MATCH _unattributed::??4CTCVolumeContainmentTrackerDef@@QAEAAV0@ABV0@@Z
+  004eb831 RELOCATION_MATCH _unattributed::??4CMultiStaticMeshEntryDef@@QAEAAV0@ABV0@@Z
+  004ff150 RELOCATION_MATCH CWorldMap::?GetAllMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z
+  00557ca0 RELOCATION_MATCH CKeyRedefiner::?GetSubTypeForAction@CKeyRedefiner@NUISystem@@ABE?AW4EGameActionSubType@12@ABVCActionInputControl@@@Z
+addr       parity           behav  name
+0042b52b   WARN STANDIN_LEAF ??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@1@ABVCCharString@@@Z (catalog _global::BinarySearchTree_LowerBound; names another function)
+0042b52b   RELOCATION_MATCH PASS   BinarySearchTree_LowerBound
+00462f50   RELOCATION_MATCH PASS   _M_allocate_and_copy<bool const *>
+0047232b   MATCH            PASS   FillN_dword_0047232b
+004ae0e0   WARN STANDIN_LEAF ??1CScriptConversation@@QAE@XZ (catalog SHandleAndTextLists::~SHandleAndTextLists; names another function)
+004ae0e0   RELOCATION_MATCH PASS   ~SHandleAndTextLists
+004d4458   RELOCATION_MATCH PASS   Alloc
+004e3fd0   RELOCATION_MATCH PASS   Copy
+004ede2b   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CMultiStaticMeshEntryDef>
+0053fcd0   RELOCATION_MATCH PASS   AddFakeChild
+00b3c5d0   RELOCATION_MATCH PASS   SetupAlphaStippleTexture
+
+WINS: 9
+  0042b52b RELOCATION_MATCH std::_Rb_tree<CCharString, pair<const CCharString, CUnprovenValue_0042b52b>, ...>::??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@1@ABVCCharString@@@Z
+  00462f50 RELOCATION_MATCH ::??$_M_allocate_and_copy@PB_N@?$vector@_NV?$allocator@_N@std@@@std@@IAEPA_NIPB_N0@Z
+  0047232b MATCH _global::??$uninitialized_fill_n@PAW4EOpinionAttitudeType@@IW41@@std@@YIPAW4EOpinionAttitudeType@@PAW41@IABW41@@Z
+  004ae0e0 RELOCATION_MATCH SHandleAndTextLists::??1CScriptConversation@@QAE@XZ
+  004d4458 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::?Alloc@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e3fd0 RELOCATION_MATCH CSoundAtmospheresDef::?Copy@CSoundAtmospheresDef@@UAEXPBVCDefClassBase@@@Z
+  004ede2b RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCMultiStaticMeshEntryDef@@@CPersistContext@@QAEXAAV?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@@Z
+  0053fcd0 RELOCATION_MATCH NUISystem::CViewport::?AddFakeChild@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
+  00b3c5d0 RELOCATION_MATCH CEngineResourceManager::?SetupAlphaStippleTexture@CEngineResourceManager@@AAEX_N@Z
+addr       parity           behav  name
+00440c00   RELOCATION_MATCH PASS   __destroy_aux
+00471954   MATCH            PASS   CAnimationEntry
+00497160   WARN STANDIN_LEAF ??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z (catalog _global::_Adjust_heap; names another function)
+00497160   RELOCATION_MATCH PASS   _Adjust_heap
+004ae7b0   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@Z -> 004ae490 labelled '_unattributed::FreeTree_CTreeOwner_004ae490'
+004ae7b0   WARN STANDIN_LEAF ??_G?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEPAXI@Z (catalog CRetailTree_004ae7b0::`scalar deleting destructor'; names another function)
+004ae7b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004dfc42   RELOCATION_MATCH PASS   __median
+004e823b   RELOCATION_MATCH PASS   __introsort_loop
+004edf0a   RELOCATION_MATCH PASS   resize
+00543a40   MATCH            PASS   GetSize
+
+WINS: 8
+  00440c00 RELOCATION_MATCH std::??$__destroy_aux@U?$_Deque_iterator@U?$pair@VCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@J@std@@@2@@std@@@std@@YIXU?$_Deque_iterator@U?$pair@VCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@J@std@@@2@@0@0ABU__false_type@0@@Z
+  00471954 MATCH CAnimationEntry::??0CAnimationEntry@@QAE@ABV0@@Z
+  00497160 RELOCATION_MATCH _global::??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  004ae7b0 RELOCATION_MATCH CRetailTree_004ae7b0::??_G?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEPAXI@Z
+  004dfc42 RELOCATION_MATCH std::??$__median@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIABU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@ABU10@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
+  004e823b RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
+  004edf0a RELOCATION_MATCH std::vector<CMultiStaticMeshEntryDef>::?resize@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXI@Z
+  00543a40 MATCH NUISystem::CIconText::?GetSize@CIconText@NUISystem@@UBE?AVC2DVector@@XZ

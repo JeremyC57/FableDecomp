@@ -1,0 +1,79 @@
+orphan check: 72 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13785 live self addresses added)
+orphan check: 72 symbols lose their last address
+orphan check: operator ??A?$map@PAVCComponent@NUISystem@@J@std@@QAEAAJABQAVCComponent@NUISystem@@@Z: 39441 class-token rows, 1520 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 44750 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _AllocateType_char_462f50@12
+orphan check: preprocessor cache 83703 hits, 1470 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 44742 hits (1703 of them thin rows read from their unit), 8 compiled ($S/orphan_cache)
+  ??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@K@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@K@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@VCActionInputControl@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCActionInputControl@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$CRetailVector@VCActionInputControl@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCActionInputControl@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward_ptrs@VCQuickAccessItemButtonGuiDef@@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@U?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@std@@@std@@YIXU?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@0@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Vector_base@W4EOpinionAttitudeType@@U?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@IABU?$allocator@W4EOpinionAttitudeType@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$pair@VCCharString@@UCRegisteredTCInfo@std@@@std@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@W4EOpinionAttitudeType@@U?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCCameraCollision@N_007e3020@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCGraphicAppearanceStaticMeshFadeOutOnProximity@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1SHandleAndTextLists@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CAttitudeVector@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431f10_Derived_004e189c@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431f10_Derived_004eb831@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@PAVCComponent@NUISystem@@J@std@@QAEAAJABQAVCComponent@NUISystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChild@CTextContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAnimationEntry@@YIPAUCAnimationEntryData@@PAU1@PAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUSVec2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuildMasterDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCameraCollision_Alloc@@YIPAUCTCCameraCollision@N_007e3020@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCGraphicAppearanceStaticMeshFadeOutOnProximity_Alloc@@YIPAUCTCGraphicAppearanceStaticMeshFadeOutOnProximity@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanScroll@CText@NUISystem@@QAEM_NABVC2DBoxF@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CBaseDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CSubMember@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBase@CThingBaseDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DecrementStatIndicator@CTCInventoryExperience@@QAIPAHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_004ae7b0@@QAEXPAUSNode_004ae7b0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ExecuteActions@CDraggableInto@@QAEXPAU?$CRetailList@UCCountedActionPointer@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fetch@ObjA@@QAEPAHPAUSVec2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GCursorPosition@CMouseCursor@NUISystem@@2VC2DVector@@A: 0 landed objects define or reference it, 0 not cleared
+  ?GetSize@CIconText@@QAEXPAUOut@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSize@CText@@QAEXPAUOut@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubTypeForAction@CKeyRedefiner@@QAEJABVCActionInputControl@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubTypeForAction@CKeyRedefiner@NUISystem@@QBEJABVCActionInputControl@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTextBySymbol@@YI?AVCWideString@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LM_Handle2@@YI?AUVec12@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Marker@@YGXPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Overlapping@C2DBoxI@@QBEHABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Prof_Enter@@YGXPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PutA@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PutB@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveObserverRecursive@CComponent@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@K@@QBEXAAUCMemoryDataInputStreamReader@@PAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_004b85d0@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@@YIXPAVCWideString@@JJV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Fill_SoundEntry@@YIXPAUSoundEntry@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCTexture@@@std@@QAEXPAVCTexture@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEXPAW4ENavigatorType@@IW43@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__introsort_loop@std@@YIXPAU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@00HUCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__median@@YIABU?$pair@VCCharString@@V1@@@ABU1@00V?$CKeyPairCompareLess@VCCharString@@V1@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__median@std@@YIABU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@ABU21@00UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@@YIXPAUCMeshInfo@@00VCSortPrimaryMeshesFirst@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_partition@std@@YIPAU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@PAU21@0U21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@VCTexture@@@std@@QAEPAVCTexture@@PAV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_nextSubType37@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_nextSubType38@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?partial_sort@std@@YIXPAU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@00UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CRetailVector@K@@QAEXIABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CRetailVector@VCActionInputControl@@@@QAEXIABVCActionInputControl@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCActionInputControl@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCActionInputControl@@@std@@QAEXIABVCActionInputControl@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _AllocateType_char_462f50@12: 0 landed objects define or reference it, 0 not cleared

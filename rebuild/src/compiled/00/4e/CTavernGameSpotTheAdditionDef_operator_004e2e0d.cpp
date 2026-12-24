@@ -1,5 +1,5 @@
 // CTavernGameSpotTheAdditionDef::operator=(const CTavernGameSpotTheAdditionDef&) -- memberwise def copy: CDefClassBase::operator=, the pointer/cover scalars, the two vector<long> by their operator=, the tuning floats and the two highlight colours; returns *this
-// Leaf: ??4CTavernGameSpotTheAdditionDef
+// Leaf: ??4CTavernGameSpotTheAdditionDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E2E0D, length 189 bytes.
 // Identity: the manifest label "CThingBuildingDef::operator=_extended" is propagated. The body sits behind
 //   the 5-byte `jmp` thunk at 0x004E2E08 = slot 19 of vtable 0x01241A4C = CTavernGameSpotTheAdditionDef
@@ -10,16 +10,12 @@
 //   (size-optimised def module), the vectors through `lea`+push; CRGBColour is a 4-byte POD (one dword).
 // No engine header exists for the class: modelled locally from struct_layouts_egor.tsv.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
 
-struct CLongVector {                                                      // retail std::vector<long> (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CLongVector& operator=(const CLongVector& other);                     // 0x00454886
-};
 
 class CRGBColour { public:                                                       // B, G, R, A bytes
     unsigned char B, G, R, A;
@@ -31,8 +27,8 @@ class CTavernGameSpotTheAdditionDef : public CDefClassBase { public:            
     long        Cover;                                                    // +0x2c
     float       CoverWidth;                                               // +0x30
     float       CoverLength;                                              // +0x34
-    CLongVector Knicknacks;                                               // +0x38
-    CLongVector ItemsPerRound;                                            // +0x44
+    std::vector<long> Knicknacks;                                               // +0x38
+    std::vector<long> ItemsPerRound;                                            // +0x44
     float       JoystickScale;                                            // +0x50
     float       TimeToThink;                                              // +0x54
     float       MaxCursorHeight;                                          // +0x58

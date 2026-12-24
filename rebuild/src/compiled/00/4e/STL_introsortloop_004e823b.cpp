@@ -1,5 +1,6 @@
-// std::__introsort_loop(SRegisteredTCEntry* first, SRegisteredTCEntry* last, SRegisteredTCEntry*, int depth_limit, CKeyPairCompareLess comp) -- STLport introsort core over the thing-component registry (pair<CCharString, CTCBase::CRegisteredTCInfo>, ordered by name): while more than 16 elements remain, partition around the median of three and recurse on the right part, falling back to partial_sort when the depth budget runs out
-// Leaf: __introsort_loop
+// std::__introsort_loop(CRegisteredTCPair* first, CRegisteredTCPair* last, CRegisteredTCPair*, int depth_limit, CKeyPairCompareLess comp) -- STLport introsort core over the thing-component registry (pair<CCharString, CTCBase::CRegisteredTCInfo>, ordered by name): while more than 16 elements remain, partition around the median of three and recurse on the right part, falling back to partial_sort when the depth budget runs out
+// Leaf: ??$__introsort_loop@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E823B, 138 bytes, `ret 0Ch` (size-optimised TU: unaligned entry,
 //   frame pointer).
 // Callees: partial_sort(first, middle, last, comp) 0x004E77B6 (`__fastcall`, the inline STLport front end out of line
@@ -16,59 +17,16 @@
 //   the depth test, depth_limit is decremented in its argument slot, the pivot is built in the argument area by the
 //   out-of-line pair copy constructor from __median's reference; `(last - first) > 16` folds to `and ; cmp 100h`.
 #pragma optimize("s", on)
+ 
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_STLP_MEDIAN_DECL_PASS32
+#include "engine/CTCBase.h"
+typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> CRegisteredTCPair;            // 16 bytes
+typedef CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo> CRegisteredTCPairLess;
 namespace std {
-
-} // (hoisted to global scope: naming wave 22, the PDB CCharString)
-class CCharString { public:
-    void* PStringData;
-    CCharString(const CCharString& other);                 // 0x0099EC30
-    ~CCharString();                                        // 0x0099EAE0
-};
-namespace std {
-
-struct CThing;
-struct CTCBase;
-
-struct CRegisteredTCInfo {                                 // CTCBase::CRegisteredTCInfo (12 bytes, Ego_r.pdb)
-    CTCBase* (__cdecl* AllocFunc)(CThing*);                // +0x00
-    unsigned long DriverType;                              // +0x04
-    CCharString   Name;                                    // +0x08
-};
-
-template <class T1, class T2> struct pair {                // STLport pair
-    T1 first;
-    T2 second;
-    pair(const pair& p);                                   // 0x004D788D (out of line in this TU)
-};
-typedef pair<CCharString, CRegisteredTCInfo> SRegisteredTCEntry;   // 16 bytes
-
-struct CKeyPairCompareLess { };                            // CKeyPairCompareLess<CCharString, CRegisteredTCInfo>
-
-enum { __stl_threshold = 16 };
-
-void __fastcall partial_sort(SRegisteredTCEntry* first, SRegisteredTCEntry* middle, SRegisteredTCEntry* last,
-                             CKeyPairCompareLess comp);   // 0x004E77B6
-const SRegisteredTCEntry& __fastcall __median(const SRegisteredTCEntry& a, const SRegisteredTCEntry& b,
-                                              const SRegisteredTCEntry& c, CKeyPairCompareLess comp);   // 0x004DFC42
-SRegisteredTCEntry* __fastcall __unguarded_partition(SRegisteredTCEntry* first, SRegisteredTCEntry* last,
-                                                     SRegisteredTCEntry pivot, CKeyPairCompareLess comp);   // 0x004DFCEA
-
-void __fastcall __introsort_loop(SRegisteredTCEntry* first, SRegisteredTCEntry* last, SRegisteredTCEntry*,
-                                 int depth_limit, CKeyPairCompareLess comp)
-{
-    while (last - first > __stl_threshold) {
-        if (depth_limit == 0) {
-            partial_sort(first, last, last, comp);
-            return;
-        }
-        --depth_limit;
-        SRegisteredTCEntry* cut =
-            __unguarded_partition(first, last,
-                                  SRegisteredTCEntry(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)),
-                                  comp);
-        __introsort_loop(cut, last, (SRegisteredTCEntry*)0, depth_limit, comp);
-        last = cut;
-    }
+template <> void partial_sort(CRegisteredTCPair*, CRegisteredTCPair*, CRegisteredTCPair*, CRegisteredTCPairLess);   // 0x004E77B6 (out of line; /Gr)
 }
-
-}
+template void __fastcall std::__introsort_loop(CRegisteredTCPair*, CRegisteredTCPair*, CRegisteredTCPair*, int, CRegisteredTCPairLess);

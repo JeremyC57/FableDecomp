@@ -1,5 +1,5 @@
 // NUISystem::CText::CanScroll(bool down, const C2DBoxF& bounds) -- after the slot-135 refresh, reports how far the text could still scroll inside the bounds: scrolling down, the UI-scaled text height plus the text position measured against the bottom edge; otherwise the position against the top edge; zero when no room
-// Leaf: CanScroll
+// Leaf: ?CanScroll@CText@NUISystem@@UAEM_NAAVC2DBoxF@@@Z
 // Float literals (NF418, 2026-11-25): retail's merged __real@ pool constants were modelled as data: g_zero (table ?g_zero@@3MB -> 0x0122DEDC) -> 0.0f. Spelled at the use
 //   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0054ECB0, 207 bytes (+13 int3). `ret 8`, float on the FPU stack.
@@ -50,10 +50,10 @@ public:
     float         m_textHeight;                            // +0xD0 (descriptive)
     unsigned char _padd4[0x148 - 0xd4];
     void*         m_pScrollContext;                        // +0x148 (descriptive)
-    float CanScroll(bool down, const C2DBoxF& bounds);
+    virtual float CanScroll(bool, C2DBoxF&);
 };
 }
-float NUISystem::CText::CanScroll(bool down, const C2DBoxF& bounds)
+float NUISystem::CText::CanScroll(bool down, C2DBoxF& bounds)
 {
     vslot135(m_pScrollContext);
     if (down) {

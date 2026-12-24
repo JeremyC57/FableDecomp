@@ -88,7 +88,7 @@ class CMessageEventFilter_IsOfType { public:
     CMessageEventFilter_IsOfType(long type) : m_type(type) {}
 };
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CMessageEventFilter_IsOfType& filter);   // 0x004AB8B0
+    template <class Filter> const CMessageEvent* FindMostRecentMessage(const Filter& filter) const;   // 0x004AB8B0
     void RemoveMessage(const CMessageEvent* message);   // 0x00493B5B
 };
 #include "engine/CCountedPointer.h"
@@ -109,7 +109,7 @@ class CTCCameraPointScriptedSpline { public:
 
 bool CGameScriptInterface::CheckForCameraMessage(const CCharString& message) const
 {
-    CMessageEvent* event = World->PMessageEventManager->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x2b));
+    const CMessageEvent* event = World->PMessageEventManager->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x2b));
     if (event) {
         CThing* thing = event->PTarget.GetPTypedItem();
         CTCCameraPointScriptedSpline* spline;

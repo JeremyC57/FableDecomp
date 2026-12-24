@@ -1,22 +1,20 @@
-#pragma optimize("s",on)
-// NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::Alloc(CThing&) -- factory: new CTCGraphicAppearanceStaticMeshFadeOutOnProximity(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4458, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x14 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCGraphicAppearanceStaticMeshFadeOutOnProximity::CTCGraphicAppearanceStaticMeshFadeOutOnProximity ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCGraphicAppearanceStaticMeshFadeOutOnProximity) = 0x14 bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x0077BE40 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
-class CThing;
-
-struct CTCGraphicAppearanceStaticMeshFadeOutOnProximity {
-    unsigned char _body[0x14];       // sizeof(CTCGraphicAppearanceStaticMeshFadeOutOnProximity) = 0x14
-    CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing* owner);                   // 0x0077BE40
+// Leaf: ?Alloc@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+// public: static class CTCBase * __fastcall NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::Alloc(class CThing &)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4458.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+namespace NGraphicAppearance {
+class CTCGraphicAppearanceStaticMeshFadeOutOnProximity : public CTCBase { public:
+    CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing& owner);
+    static CTCBase* __fastcall Alloc(CThing& owner);
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+private:
+    unsigned char Members[0x14 - 0xC];              // the class\'s own members (not modelled)
 };
-
-CTCGraphicAppearanceStaticMeshFadeOutOnProximity* __fastcall CTCGraphicAppearanceStaticMeshFadeOutOnProximity_Alloc(CThing* owner)
+}
+CTCBase* __fastcall NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::Alloc(CThing& owner)
 {
     return new CTCGraphicAppearanceStaticMeshFadeOutOnProximity(owner);
 }

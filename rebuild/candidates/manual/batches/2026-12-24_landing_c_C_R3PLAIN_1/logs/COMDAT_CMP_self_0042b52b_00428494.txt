@@ -1,0 +1,8 @@
+selection	2	2	same
+size	92	92	same
+value	0	0	same
+bytes	5af990e73404cebbede2d66f9b7c68265c1480d0	5af990e73404cebbede2d66f9b7c68265c1480d0	same
+relocs	2	2	same
+  reloc	+1e	type 20	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+  reloc	+47	type 20	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+IDENTICAL

@@ -1,0 +1,7 @@
+# leaf ??1SHandleAndTextLists@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@UCPolyHandle@@@@YAXPAUCPolyHandle@@0@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1STextEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$CVector@UCPolyHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GSTextEntry@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@USTextEntry@@@@YAXPAUSTextEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$CVector@USTextEntry@@@@QAE@XZ

@@ -1,0 +1,5 @@
+0042d9a0	??_GCDefPointeeBase@@UAEPAXI@Z
+004eb831	??4CMultiStaticMeshEntryDef@@QAEAAV0@ABV0@@Z
+004eb8a1	??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z
+004edf44	?resize@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXIABVCMultiStaticMeshEntryDef@@@Z
+004edf8c	?erase@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEPAVCMultiStaticMeshEntryDef@@PAV3@0@Z

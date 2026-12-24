@@ -1,0 +1,17 @@
+00450ccc	??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z
+00451583	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z
+00464931	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z
+0046496f	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+004649a3	?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z
+00464ace	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+00485b18	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z
+00485b6c	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z
+00485f3a	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
+00485ff3	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+00486189	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+004861df	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+0049b480	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z
+0049b5a0	?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z
+0049b7f0	?resize@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXI@Z
+004cdae0	?GFRandom@@YIKKPAK@Z
+00b3be10	?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z

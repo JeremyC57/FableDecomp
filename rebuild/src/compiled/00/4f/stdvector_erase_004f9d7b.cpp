@@ -33,8 +33,9 @@ public:
 };
 template <class _InputIter, class _OutputIter>
 _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&);   // 0x004F9DB7
-template <class _Tp>
-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&);   // 0x004DA61A (defined below, ahead of erase)
+template <class _Tp> inline void _Destroy(_Tp* __p) { __p->~_Tp(); }
+template <class _ForwardIter>
+void __fastcall __destroy_aux(_ForwardIter __first, _ForwardIter __last, const __false_type&);   // 0x004DA61A (defined below, ahead of erase)
 template <class _Tp>
 FABLE_FORCEINLINE void __destroy(_Tp* __first, _Tp* __last, _Tp*)
 {
@@ -92,12 +93,12 @@ public:
     std::vector<C2DVector > Offset;                    // +0x3C (Ego_r +0x40)
 };
 namespace std {
-template <class _Tp>
-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&)
+template <class _ForwardIter>
+void __fastcall __destroy_aux(_ForwardIter __first, _ForwardIter __last, const __false_type&)
 {
     for (; __first != __last; ++__first)
-        __first->~_Tp();
+        _Destroy(&*__first);
 }
-template void __destroy_aux<CCardPositionsDef >(CCardPositionsDef*, CCardPositionsDef*, const __false_type&);
+template void __fastcall __destroy_aux(CCardPositionsDef*, CCardPositionsDef*, const __false_type&);
 template vector<CCardPositionsDef >::iterator vector<CCardPositionsDef >::erase(iterator, iterator);
 }

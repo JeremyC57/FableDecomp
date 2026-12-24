@@ -1,0 +1,7 @@
+# leaf ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CQuickAccessItemButtonGuiDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CQuickAccessItemButtonGuiDef@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$fill@VCQuickAccessItemButtonGuiDef@@@std@@YAXPAVCQuickAccessItemButtonGuiDef@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCQuickAccessItemButtonGuiDef@@V1@@std@@YAXPAVCQuickAccessItemButtonGuiDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@VCQuickAccessItemButtonGuiDef@@@std@@YAPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z

@@ -1,0 +1,5 @@
+# leaf ?Overlapping@C2DBoxI@@QBEHABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetHalfWidth@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetHalfHeight@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetCentreX@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?GetCentreY@C2DBoxI@@QBEJXZ

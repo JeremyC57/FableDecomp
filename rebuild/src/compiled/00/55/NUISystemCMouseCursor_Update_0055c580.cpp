@@ -1,5 +1,5 @@
 // NUISystem::CMouseCursor::Update(float deltaTime) -- the state-component update, then publish the cursor position to the shared static
-// Leaf: Update
+// Leaf: ?Update@CMouseCursor@NUISystem@@UAEXM@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055C580, 35 bytes (`ret 4`).
 // Callee: NUISystem::CChangingStateComponent::Update(float) @ 0x0052C7E0 (landed).
 // Label: CMouseCursor vtable 0x0124C22C slot 1 (rtti-vtables.tsv); Ego_r.pdb names ?Update@CMouseCursor@NUISystem@@UAEXM@Z.
@@ -22,14 +22,15 @@ public:
 };
 
 class CMouseCursor : public CChangingStateComponent {
+protected:
+    static C2DVector GPosition;             // 0x013B8AD8
 public:
-    static C2DVector GCursorPosition;             // 0x013B8AD8
     virtual void Update(float deltaTime);
 };
 
 void CMouseCursor::Update(float deltaTime)
 {
     CChangingStateComponent::Update(deltaTime);
-    GCursorPosition = Position;
+    GPosition = Position;
 }
 }

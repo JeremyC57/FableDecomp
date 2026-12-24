@@ -1,0 +1,7 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	2a3d44c509d44f95db630accb698c4222e8e63ff	2a3d44c509d44f95db630accb698c4222e8e63ff	same
+relocs	1	1	same
+  reloc	+2a	type 20	?resize@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXIABVCActionInputControl@@@Z
+IDENTICAL

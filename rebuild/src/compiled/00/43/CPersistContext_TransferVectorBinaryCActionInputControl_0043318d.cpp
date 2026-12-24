@@ -1,5 +1,5 @@
 // CPersistContext::TransferVectorBinary<CActionInputControl>(std::vector<CActionInputControl>&) -- binary-mode vector transfer: CRC check, then read from the load stream or write to the save stream
-// Leaf: ??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@
+// Leaf: ??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z
 // Retail: Fable.exe @ 0x0043318D, 46 bytes, `ret 4` (the vector is the only argument). Catalog label
 // CCreatureAction_FireMissileWeapon::FrameUpdate is wrong: the body is a CPersistContext member template --
 // CheckCRC("") (0x00404500, Ego_r.pdb ?CheckCRC@CPersistContext@@IAEXPBD@Z; the pooled empty literal at 0x0122D70E), then
@@ -16,7 +16,8 @@ class CMemoryDataInputStream;
 class CDataOutputStream;
 class CActionInputControl;
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A_ = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;

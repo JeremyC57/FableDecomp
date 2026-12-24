@@ -5298,7 +5298,7 @@ va	section	kind	evidence
 0x013B8AF8	.data	bound	?EASY_KEY@?A0x77018dd4@@3VCCharString@@A (witness 0121a790)
 0x013B8AFC	.data	bound	?g_UndoStat@@3W4EHeroTrainableStatType@@A (witness 005701da)
 0x013B8B00	.data	bound	?g_pUndoMousePointer@@3PAVCComponent@NUISystem@@A (witness 00570009)
-0x013B8B04	.data	bound	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A (witness 0056e866)
+0x013B8B04	.data	bound	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A (witness 0056e974)
 0x013B8B08	.data	bound	?g_UndoAbility@@3W4EHeroAbility@@A (witness 00570009)
 0x013B8B0C	.data	bound	?DEFAULT_DEATH_RECOVERY_MARKER_NAME@?A0x4f8bb69f@@3VCCharString@@A (witness 0121a7ad)
 0x013B8B10	.data	bound	?CrimeText@?A0xbfacb866@@3PAVCCharString@@A (witness 0121a7ca)

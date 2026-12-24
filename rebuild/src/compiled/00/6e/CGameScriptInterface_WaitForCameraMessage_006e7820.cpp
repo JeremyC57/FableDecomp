@@ -84,15 +84,15 @@ struct SMessageNode {                               // list node: next, prev, th
     SMessageNode* m_pNext;
     SMessageNode* m_pPrev;
     unsigned char m_value[0x58];
-    CMessageEvent* GetEvent() { return (CMessageEvent*)m_value; }
+    const CMessageEvent* GetEvent() const { return (const CMessageEvent*)m_value; }
 };
 class CMessageEventManager { public:
     void*         World;                            // +0x00
     SMessageNode* m_pHead;                          // +0x04 list<CMessageEvent> sentinel
-    template<class TFilter> CMessageEvent* FindMostRecentMessage(const TFilter& filter)
+    template<class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const   // Ego_r.pdb + FableWin.pdb: const, returns a const event
     {
         for (SMessageNode* node = m_pHead->m_pNext; node != m_pHead; node = node->m_pNext) {
-            CMessageEvent* event = node->GetEvent();
+            const CMessageEvent* event = node->GetEvent();
             if (filter(*event))
                 return event;
         }
@@ -127,7 +127,7 @@ extern CSuspendableProcessMicrothread* g_pScriptRunner;   // 0x013D2838
 void CGameScriptInterface::WaitForCameraMessage(const CCharString& message) const
 {
     do {
-        CMessageEvent* event = World->PMessageEventManager->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x2b));
+        const CMessageEvent* event = World->PMessageEventManager->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x2b));
         if (event) {
             CThing* thing = event->PTarget.GetPTypedItem();
             CTCCameraPointScriptedSpline* spline;

@@ -1,0 +1,3 @@
+stand-in 00456903 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 004ae7b0 -> 004ae490 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Sel | home self ?FreeTree_CTreeOwner_004ae490@CTreeOwner_004ae490@@QAEXPAUSNode@@@Z
+CALLTARGETS C_R3PLAIN_1: 332 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,6 @@
+??$__copy@PAW4ETutorialCategory@@PAW41@@std@@YAPAW4ETutorialCategory@@PAW41@00@Z
+?begin@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@XZ
+?end@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@XZ
+?erase@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@PAW43@0@Z
+?insert@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXPAW4ETutorialCategory@@IABW43@@Z
+?size@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QBEIXZ

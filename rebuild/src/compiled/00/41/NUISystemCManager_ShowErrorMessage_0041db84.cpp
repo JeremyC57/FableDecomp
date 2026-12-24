@@ -1,3 +1,5 @@
+// public: void __thiscall NUISystem::CManager::ShowErrorMessage(enum ERRORMESSAGE_TYPE)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041DB84.
 // 0041db84 NUISystem::CManager::ShowErrorMessage
 // Leaf: ?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z
 // Flags: /O1 /Oy-
@@ -19,7 +21,7 @@ namespace NGameText{class CDataBank{public:const CWideString GetTextBySymbol(con
 class CMainGameComponent{protected:static CMainGameComponent*PMainGameComponent;unsigned char unreadMainGame[0x14];CCountedPointer<NGameText::CDataBank>PTextBank;public:static CMainGameComponent*__fastcall Get(){return PMainGameComponent;}const NGameText::CDataBank&GetTextBank()const{return *PTextBank;}};
 // Layout: original frontend text-bank field60 and private singleton; native text-bank helper00497b40 loads singleton013b871c then field60.
 class CNewFrontendGameComponent{private:static CNewFrontendGameComponent*m_pNewFrontendGameComponent;unsigned char unreadFrontend[0x60];CCountedPointer<NGameText::CDataBank>m_pTextBank;public:static CNewFrontendGameComponent*__fastcall Get(){return m_pNewFrontendGameComponent;}const NGameText::CDataBank&GetTextBank()const{return *m_pTextBank;}};
-static __declspec(noinline) CWideString __fastcall GetTextBySymbol(const CCharString&symbol){
+static __declspec(noinline) CWideString __stdcall GetTextBySymbol(const CCharString&symbol){
  if(CMainGameComponent::Get()){CWideString text=CMainGameComponent::Get()->GetTextBank().GetTextBySymbol(symbol);if(text!=CWideString::NullString)return text;}
  if(CNewFrontendGameComponent::Get()){CWideString text=CNewFrontendGameComponent::Get()->GetTextBank().GetTextBySymbol(symbol);if(text!=CWideString::NullString)return text;}
  return CWideString::CreateFromCharString(symbol);

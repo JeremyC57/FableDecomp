@@ -1,0 +1,230 @@
+addr       parity           behav  name
+0040fca0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0040fca0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+0040fca0   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+0040fca0   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<CActionInputControl>
+00412c70   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00412c70   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00412c70   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CActionInputControl>
+0042d41e   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+0042d41e   RELOCATION_MATCH PASS   SetClothingMappingToMenuEntry
+004530bb   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004530bb   RELOCATION_MATCH PASS   Transfer
+004568bc   RELOCATION_MATCH PASS   PersistTransfer_004568bc
+0045d505   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+0045d505   RELOCATION_MATCH PASS   operator=
+004644c0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004644c0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004644c0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+004644c0   WARN SHARED_HEADER_AVAILABLE CThingMarkerDef (engine/CThingMarkerDef.h)
+004644c0   RELOCATION_MATCH PASS   Copy
+0046f203   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0046f203   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046f203   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+0046f203   WARN SHARED_HEADER_AVAILABLE CAbilityButtonGuiDef (engine/CAbilityButtonGuiDef.h)
+0046f203   RELOCATION_MATCH PASS   Transfer
+0048a3d0   RELOCATION_MATCH PASS   CIntelligentPointer
+004b85d0   RELOCATION_MATCH PASS   TransferBinaryIn_004b85d0
+004e1ddc   WARN SHARED_HEADER_AVAILABLE CCarryingDef (engine/CCarryingDef.h)
+004e1ddc   RELOCATION_MATCH PASS   Copy
+004e2c08   WARN SHARED_HEADER_AVAILABLE CBossDef (engine/CBossDef.h)
+004e2c08   RELOCATION_MATCH PASS   operator=
+004e2e0d   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004e2e0d   WARN SHARED_HEADER_AVAILABLE CTavernGameSpotTheAdditionDef (engine/CTavernGameSpotTheAdditionDef.h)
+004e2e0d   RELOCATION_MATCH PASS   operator=
+004f9d7b   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+004f9d7b   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004f9d7b   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004f9d7b   WARN SHARED_HEADER_AVAILABLE CCardPositionsDef (engine/CCardPositionsDef.h)
+004f9d7b   RELOCATION_MATCH PASS   erase
+005303f0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005303f0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005303f0   RELOCATION_MATCH PASS   RemoveObserverRecursive
+0054ff30   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+0054ff30   MATCH            PASS   GetSize
+0055c580   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0055c580   RELOCATION_MATCH PASS   Update
+00578c0f   WARN STANDIN_LEAF ??$fill@PAUExperienceSpendInfo@CTCInventoryExperience@@U12@@std@@YIXPAUExperienceSpendInfo@CTCInventoryExperience@@0ABU12@@Z (catalog std::_Fill<std::pair<unsigned_long,CSoundPair>*,std::pair<unsigned_long,class_CSoundPair>_>; names another function)
+00578c0f   MATCH            PASS   pair<unsigned_long,class_CSoundPair>_>
+006e7920   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e7920   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006e7920   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+006e7920   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+006e7920   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e7920   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+006e7920   RELOCATION_MATCH PASS   CheckForCameraMessage
+
+WINS: 19
+  0040fca0 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z
+  00412c70 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z
+  0042d41e RELOCATION_MATCH CTCInventoryClothing::?SetClothingMappingToMenuEntry@CTCInventoryClothing@@QAEXPAVCComponent@NUISystem@@J@Z
+  004530bb RELOCATION_MATCH CGuildMasterDef::?Transfer@CGuildMasterDef@@UAEXAAVCPersistContext@@@Z
+  004568bc RELOCATION_MATCH _global::??$Transfer@VC2DVector@@@CPersistContext@@QAEXAAVC2DVector@@@Z
+  0045d505 RELOCATION_MATCH CCameraManagerDef::??4CCameraManagerDef@@QAEAAV0@ABV0@@Z
+  004644c0 RELOCATION_MATCH CThingMarkerDef::?Copy@CThingMarkerDef@@UAEXPBVCDefClassBase@@@Z
+  0046f203 RELOCATION_MATCH CAbilityButtonGuiDef::?Transfer@CAbilityButtonGuiDef@@UAEXAAVCPersistContext@@@Z
+  0048a3d0 RELOCATION_MATCH CIntelligentPointer<const CThingPlayerCreature>::??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@XZ
+  004b85d0 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z
+  004e1ddc RELOCATION_MATCH CCarryingDef::?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z
+  004e2c08 RELOCATION_MATCH CBossDef::??4CBossDef@@QAEAAV0@ABV0@@Z
+  004e2e0d RELOCATION_MATCH CTavernGameSpotTheAdditionDef::??4CTavernGameSpotTheAdditionDef@@QAEAAV0@ABV0@@Z
+  004f9d7b RELOCATION_MATCH std::vector::?erase@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEPAVCCardPositionsDef@@PAV3@0@Z
+  005303f0 RELOCATION_MATCH NUISystem::CComponent::?RemoveObserverRecursive@CComponent@NUISystem@@IAEXXZ
+  0054ff30 MATCH NUISystem::CText::?GetSize@CText@NUISystem@@UBE?AVC2DVector@@XZ
+  0055c580 RELOCATION_MATCH NUISystem::CMouseCursor::?Update@CMouseCursor@NUISystem@@UAEXM@Z
+  00578c0f MATCH _Fill<std::pair<unsigned_long,CSoundPair>*,std::??$fill@PAUExperienceSpendInfo@CTCInventoryExperience@@U12@@std@@YIXPAUExperienceSpendInfo@CTCInventoryExperience@@0ABU12@@Z
+  006e7920 RELOCATION_MATCH CGameScriptInterface::?CheckForCameraMessage@CGameScriptInterface@@UBE_NABVCCharString@@@Z
+addr       parity           behav  name
+00412aa0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00412aa0   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00412aa0   WARN STANDIN_LEAF ?resize@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXI@Z (catalog std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>; names another function)
+00412aa0   RELOCATION_MATCH PASS   _Umove<EWeaponClass*>
+00412d20   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00412d20   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<unsigned long>
+004330f0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004330f0   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+004330f0   WARN RELOC_NAME: ??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z -> 0043318d labelled 'CCreatureAction_FireMissileWeapon::FrameUpdate'
+004330f0   RELOCATION_MATCH PASS   Transfer
+0045473f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0045473f   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+0045473f   RELOCATION_MATCH PASS   operator=
+00456903   RELOCATION_MATCH PASS   PersistTransfer_00456903
+0046051d   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesElectrocutedEffectDef (engine/CSpecialAbilitiesElectrocutedEffectDef.h)
+0046051d   RELOCATION_MATCH PASS   operator=
+00464513   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00464513   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00464513   WARN SHARED_HEADER_AVAILABLE CThingVillageDef (engine/CThingVillageDef.h)
+00464513   RELOCATION_MATCH PASS   Copy
+00471e17   WARN SHARED_HEADER_AVAILABLE COpinionDeedReactionDef (engine/COpinionDeedReactionDef.h)
+00471e17   RELOCATION_MATCH PASS   operator=
+004aa270   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+004aa270   RELOCATION_MATCH PASS   TransferBinaryIn
+004d6209   WARN SHARED_HEADER_AVAILABLE CTCCameraCollision (engine/CTCCameraCollision.h)
+004d6209   RELOCATION_MATCH PASS   Alloc
+004e2391   WARN SHARED_HEADER_AVAILABLE CBuyableHouseDef (engine/CBuyableHouseDef.h)
+004e2391   RELOCATION_MATCH PASS   operator=
+004e2c52   WARN SHARED_HEADER_AVAILABLE CFishingDef (engine/CFishingDef.h)
+004e2c52   RELOCATION_MATCH PASS   operator=
+004e316d   WARN SHARED_HEADER_AVAILABLE CKrakenDef (engine/CKrakenDef.h)
+004e316d   RELOCATION_MATCH PASS   operator=
+004fab40   MATCH            PASS   Overlapping
+00546c90   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00546c90   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+00546c90   RELOCATION_MATCH PASS   AddChild
+005586a0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+005586a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005586a0   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+005586a0   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+005586a0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005586a0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005586a0   RELOCATION_MATCH PASS   SetAction
+0056e5de   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056e5de   MATCH            PASS   DecrementStatIndicator
+0057c9c4   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0057c9c4   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057c9c4   RELOCATION_MATCH PASS   Copy
+
+WINS: 18
+  00412aa0 RELOCATION_MATCH std::vector<CActionInputControl>::?resize@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXI@Z
+  00412d20 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@W4ETutorialCategory@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@Z
+  004330f0 RELOCATION_MATCH CControlsDef::?Transfer@CControlsDef@@UAEXAAVCPersistContext@@@Z
+  0045473f RELOCATION_MATCH CVillagePeopleDef::??4CVillagePeopleDef@@QAEAAV0@ABV0@@Z
+  00456903 RELOCATION_MATCH _global::??$Transfer@VC3DVector@@@CPersistContext@@QAEXAAVC3DVector@@@Z
+  0046051d RELOCATION_MATCH CSpecialAbilitiesElectrocutedEffectDef::??4CSpecialAbilitiesElectrocutedEffectDef@@QAEAAV0@ABV0@@Z
+  00464513 RELOCATION_MATCH CThingVillageDef::?Copy@CThingVillageDef@@UAEXPBVCDefClassBase@@@Z
+  00471e17 RELOCATION_MATCH COpinionDeedReactionDef::??4COpinionDeedReactionDef@@QAEAAV0@ABV0@@Z
+  004aa270 RELOCATION_MATCH CPersistTraits<ESaveType>::?TransferBinaryIn@?$CPersistTraits@W4ESaveType@CWorld@@@@QAEXAAVCMemoryDataInputStream@@AAW4ESaveType@CWorld@@@Z
+  004d6209 RELOCATION_MATCH CTCCameraCollision::?Alloc@CTCCameraCollision@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e2391 RELOCATION_MATCH CBuyableHouseDef::??4CBuyableHouseDef@@QAEAAV0@ABV0@@Z
+  004e2c52 RELOCATION_MATCH CFishingDef::??4CFishingDef@@QAEAAV0@ABV0@@Z
+  004e316d RELOCATION_MATCH CKrakenDef::??4CKrakenDef@@QAEAAV0@ABV0@@Z
+  004fab40 MATCH C2DBoxI::?Overlapping@C2DBoxI@@QBE_NABV1@@Z
+  00546c90 RELOCATION_MATCH NUISystem::CTextContainer::?AddChild@CTextContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  005586a0 RELOCATION_MATCH NUISystem::CKeyRedefiner::?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z
+  0056e5de MATCH CTCInventoryExperience::?DecrementStatIndicator@CTCInventoryExperience@@QAEXXZ
+  0057c9c4 RELOCATION_MATCH CTCHeroStats::?Copy@CTCHeroStats@@UAEXABVCTCBase@@@Z
+addr       parity           behav  name
+00412c10   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00412c10   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00412c10   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVector (engine/CPersistContext_TransferableVector.h)
+00412c10   RELOCATION_MATCH PASS   Resize
+0041db84   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0041db84   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+0041db84   WARN SHARED_HEADER_AVAILABLE CGameJoystickManager (engine/CGameJoystickManager.h)
+0041db84   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+0041db84   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041db84   RELOCATION_MATCH PASS   ShowErrorMessage
+0043318d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0043318d   WARN STANDIN_LEAF ??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z (catalog CCreatureAction_FireMissileWeapon::FrameUpdate; names another function)
+0043318d   RELOCATION_MATCH PASS   FrameUpdate
+00456883   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00456883   RELOCATION_MATCH PASS   Transfer
+0045cb1c   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0045cb1c   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+0045cb1c   RELOCATION_MATCH PASS   operator=
+00464498   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00464498   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00464498   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00464498   WARN SHARED_HEADER_AVAILABLE CThingHolySiteDef (engine/CThingHolySiteDef.h)
+00464498   RELOCATION_MATCH PASS   Copy
+0046ee6a   RELOCATION_MATCH PASS   Transfer
+00476212   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00476212   WARN SHARED_HEADER_AVAILABLE CQuickAccessItemButtonGuiDef (engine/CQuickAccessItemButtonGuiDef.h)
+00476212   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCQuickAccessItemButtonGuiDef@@IV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@IABV1@@Z -> 00476505 labelled 'std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+00476212   RELOCATION_MATCH PASS   _M_fill_insert
+004ab8b0   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+004ab8b0   RELOCATION_MATCH PASS   FindMostRecentMessage
+004dd924   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dd924   WARN SHARED_HEADER_AVAILABLE CCarryableDef (engine/CCarryableDef.h)
+004dd924   RELOCATION_MATCH PASS   Transfer
+004e2447   WARN SHARED_HEADER_AVAILABLE CCreatureGeneratorDef (engine/CCreatureGeneratorDef.h)
+004e2447   RELOCATION_MATCH PASS   operator=
+004e2ce4   WARN SHARED_HEADER_AVAILABLE CTurncoatDef (engine/CTurncoatDef.h)
+004e2ce4   RELOCATION_MATCH PASS   operator=
+004f9a90   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CTavernGameCardBaseDef (engine/CTavernGameCardBaseDef.h)
+004f9a90   RELOCATION_MATCH PASS   Transfer
+00525f10   RELOCATION_MATCH PASS   CIntelligentPointer
+0054ecb0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0054ecb0   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0054ecb0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0054ecb0   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+0054ecb0   RELOCATION_MATCH PASS   CanScroll
+00558de0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00558de0   RELOCATION_MATCH PASS   ExecuteActions
+0056e866   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0056e866   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056e866   RELOCATION_MATCH PASS   CancelUndoAbility
+006e7820   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e7820   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006e7820   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+006e7820   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+006e7820   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e7820   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+006e7820   RELOCATION_MATCH PASS   WaitForCameraMessage
+
+WINS: 18
+  00412c10 RELOCATION_MATCH CPersistContext_TransferableVector<CActionInputControl>::?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@QAEXJ@Z
+  0041db84 RELOCATION_MATCH NUISystem::CManager::?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z
+  0043318d RELOCATION_MATCH CPersistContext::??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z
+  00456883 RELOCATION_MATCH CHeroPostcardGeneratorDef::?Transfer@CHeroPostcardGeneratorDef@@UAEXAAVCPersistContext@@@Z
+  0045cb1c RELOCATION_MATCH CHeroAbilityDef::??4CHeroAbilityDef@@QAEAAV0@ABV0@@Z
+  00464498 RELOCATION_MATCH CThingHolySiteDef::?Copy@CThingHolySiteDef@@UAEXPBVCDefClassBase@@@Z
+  0046ee6a RELOCATION_MATCH CQuickAccessItemButtonGuiDef::?Transfer@CQuickAccessItemButtonGuiDef@@UAEXAAVCPersistContext@@@Z
+  00476212 RELOCATION_MATCH std::vector<CQuickAccessItemButtonGuiDef>::?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
+  004ab8b0 RELOCATION_MATCH CMessageEventManager::??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
+  004dd924 RELOCATION_MATCH CCarryableDef::?Transfer@CCarryableDef@@UAEXAAVCPersistContext@@@Z
+  004e2447 RELOCATION_MATCH CCreatureGeneratorDef::??4CCreatureGeneratorDef@@QAEAAV0@ABV0@@Z
+  004e2ce4 RELOCATION_MATCH CTurncoatDef::??4CTurncoatDef@@QAEAAV0@ABV0@@Z
+  004f9a90 RELOCATION_MATCH CTavernGameCardBaseDef::?Transfer@CTavernGameCardBaseDef@@UAEXAAVCPersistContext@@@Z
+  00525f10 RELOCATION_MATCH CIntelligentPointer<CThingPhysical>::??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@XZ
+  0054ecb0 RELOCATION_MATCH NUISystem::CText::?CanScroll@CText@NUISystem@@UAEM_NAAVC2DBoxF@@@Z
+  00558de0 RELOCATION_MATCH NUISystem::CDraggableInto::?ExecuteActions@CDraggableInto@NUISystem@@MAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z
+  0056e866 RELOCATION_MATCH _global::?CancelUndoAbility@@YIXXZ
+  006e7820 RELOCATION_MATCH CGameScriptInterface::?WaitForCameraMessage@CGameScriptInterface@@UBEXABVCCharString@@@Z

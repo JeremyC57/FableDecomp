@@ -1,0 +1,7 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	84fce68f0a58e5c7148d09288e945048843d3c32	84fce68f0a58e5c7148d09288e945048843d3c32	same
+relocs	1	1	same
+  reloc	+43	type 20	?_M_fill_insert@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXPAW4ETutorialCategory@@IABW43@@Z
+IDENTICAL

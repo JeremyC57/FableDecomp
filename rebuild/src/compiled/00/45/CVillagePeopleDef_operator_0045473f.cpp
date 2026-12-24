@@ -1,5 +1,8 @@
+// Leaf: ??4CVillagePeopleDef@@QAEAAV0@ABV0@@Z
 // CVillagePeopleDef::operator=(const CVillagePeopleDef&) -- memberwise def copy: CDefClassBase part out of line, Enable, the villager weights and creature-type indices, two vector<long> respawn tables by their operator=, the renown offset; returns *this
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045473F, length 327 bytes (odd address: size-optimised def TU).
 // Pragma: #pragma optimize("s", on).
 // Callees: CDefClassBase::operator= @ 0x00431F10 (catalogued "CThingBuildingDef::operator=", propagated),
@@ -20,12 +23,6 @@ class CDefClassBase { public:
 };
 #pragma pack(pop)
 
-struct CLongVector {                                    // STLport vector<long> (12 bytes in retail)
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
-};
 
 class CVillagePeopleDef : public CDefClassBase { public:              // vtable 0x01232C4C
     bool        Enable;                                 // +0x25
@@ -61,8 +58,8 @@ class CVillagePeopleDef : public CDefClassBase { public:              // vtable 
     long        FemaleGhost;                            // +0x9c
     long        NumGuards;                              // +0xa0
     long        NumGhosts;                              // +0xa4
-    CLongVector GuardRespawnType;                       // +0xa8
-    CLongVector GuardRespawnQuantity;                   // +0xb4
+    std::vector<long> GuardRespawnType;                       // +0xa8
+    std::vector<long> GuardRespawnQuantity;                   // +0xb4
     long        GuardRespawnMaxRenownBasedOffset;       // +0xc0
     CVillagePeopleDef& operator=(const CVillagePeopleDef& other);
 };

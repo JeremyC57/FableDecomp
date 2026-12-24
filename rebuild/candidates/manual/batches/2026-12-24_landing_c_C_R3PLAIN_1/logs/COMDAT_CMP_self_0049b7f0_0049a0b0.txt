@@ -1,0 +1,10 @@
+selection	2	2	same
+size	103	103	same
+value	0	0	same
+bytes	3be3ced414ab9b74f3be57359851852012d98461	3be3ced414ab9b74f3be57359851852012d98461	same
+relocs	4	4	same
+  reloc	+29	type 20	?erase@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEPAVCTexture@@PAV3@0@Z
+  reloc	+32	type 20	?Uninitialise@CTexture@@QAEXXZ
+  reloc	+52	type 20	?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z
+  reloc	+5b	type 20	?Uninitialise@CTexture@@QAEXXZ
+IDENTICAL

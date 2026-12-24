@@ -1,3 +1,4 @@
+// Leaf: ?Copy@CThingMarkerDef@@UAEXPBVCDefClassBase@@@Z
 // CThingMarkerDef::Copy(const CDefClassBase* src) -- CThingBaseDef's copy, then the def's own Graphic (CEngineGraphic, 14 bytes), TriggerType and Properties
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004644C0, length 58 bytes (vtable 0x01233264 slot 19).
 // Callees: CThingBaseDef::CopyBase(const CDefClassBase*) @ 0x00463950 (manifest "CThingBaseDef::operator=").
@@ -23,7 +24,7 @@ public:
 };
 class CThingBaseDef : public CDefClassBase {
 public:
-    void CopyBase(const CDefClassBase* src);        // 0x00463950
+    CThingBaseDef& operator=(const CThingBaseDef& other);        // 0x00463950
     unsigned char _pad04[0x6c];
 };
 class CThingMarkerDef : public CThingBaseDef {
@@ -37,7 +38,7 @@ public:
 void CThingMarkerDef::Copy(const CDefClassBase* src)
 {
     const CThingMarkerDef* s = static_cast<const CThingMarkerDef*>(src);
-    CThingBaseDef::CopyBase(src);
+    CThingBaseDef::operator=(*s);
     Graphic = s->Graphic;
     TriggerType = s->TriggerType;
     Properties = s->Properties;

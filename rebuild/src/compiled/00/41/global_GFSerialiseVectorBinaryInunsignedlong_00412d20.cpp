@@ -1,8 +1,8 @@
-// _global::GFSerialiseVectorBinaryIn<unsigned long>(CMemoryDataInputStream& stream, std::vector<unsigned long>& out) -- read the element count (inline checked 4-byte read), resize the vector with zeros, then read every element through CPersistTraits
-// Leaf: ??$GFSerialiseVectorBinaryIn@K@@
+// _global::GFSerialiseVectorBinaryIn<ETutorialCategory>(CMemoryDataInputStream& stream, std::vector<ETutorialCategory>& out) -- read the element count (inline checked 4-byte read), resize the vector with zeros, then read every element through CPersistTraits
+// Leaf: ??$GFSerialiseVectorBinaryIn@W4ETutorialCategory@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00412D20, 140 bytes (+4 int3 pad). Callees:
 // CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (count slow path),
-// vector<unsigned long>::resize(n, const T&) 0x00412A50, CPersistTraits<unsigned long>::TransferBinaryIn
+// vector<ETutorialCategory>::resize(n, const T&) 0x00412A50, CPersistTraits<ETutorialCategory>::TransferBinaryIn
 // 0x0040FEF0 (manifest label CPersistTraits<float>; the bodies are interchangeable 4-byte copies).
 //
 // Retail bytes:  push ecx ; push ebx ; push ebp ; push esi ; mov esi,ecx ; mov eax,[esi+4] ; push edi ;
@@ -13,57 +13,25 @@
 //   push ebx ; mov ecx,ebp ; mov [slot],edi ; call resize ; cmp ebx,edi ; jle X ;
 //   L: mov edx,[ebp] ; lea eax,[edx+edi*4] ; push eax ; push esi ; lea ecx,[slot] ;
 //   call TransferBinaryIn ; inc edi ; cmp edi,ebx ; jl L ; X: ... ret
-// Identity: one of FableWin.pdb's `??$GFSerialiseVectorBinaryIn@K@@YIXAAVCMemoryDataInputStream@@...`
-// / `@M@` / `@VCRGBColour@@` (all 4-byte elements; the manifest's <CRGBColour> is propagated). Its
-// only caller is the CPersistContext::TransferVector body at 0x00412E80, whose binary-out arm
-// (0x0040FD40) writes every element with the same WriteSLONG 0x00993EB0 as the count, and the resize
-// callee carries the vector<unsigned int> label, so unsigned long is used. __fastcall (stream ecx,
+// Identity: FableWin.pdb `??$GFSerialiseVectorBinaryIn@W4ETutorialCategory@@@@YIXAAVCMemoryDataInputStream@@...`. Its only caller is
+// the CPersistContext::TransferVector body at 0x00412E80, which binds that name, and its two callees carry the same element.
+// __fastcall (stream ecx,
 // vector edx). One frame word serves three lifetimes: the inline count read's block-scoped value
 // (the landed 0x006194A0 ReadCount helper), the resize(n) default temporary `T()` (stored 0 from the
 // zero edi), and the block-scoped traits object whose `this` is the same word.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // 0x00412A50 is called out of line
+#include "stlport/fable_containers.h"
 #include "engine/CMemoryDataInputStream.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
 
-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(unsigned long)(position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-template <class T>
-class CRetailVector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    T* begin() { return _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-    void resize(unsigned int newSize, const T& value);   // 0x00412A50 / 0x004129F0 (out of line per T)
-    void resize(unsigned int newSize) { resize(newSize, T()); }
-};
-
+enum ETutorialCategory { };
 template <class T> struct CPersistTraits {
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, T* out) const;   // 0x0040FEF0 (CPersistTraits<unsigned long>)
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& out);   // 0x0040FEF0
 };
 
-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
+FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStream& stream, long* out)
 {
     long value;
     stream.Read(&value, sizeof(value));
@@ -71,7 +39,7 @@ FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out
 }
 
 template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, CRetailVector<T>& out)
+void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& out)
 {
     long count;
     ReadCount(stream, &count);
@@ -79,7 +47,7 @@ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, 
     {
         CPersistTraits<T> traits;
         for (long i = 0; i < count; ++i)
-            traits.TransferBinaryIn(stream, &out[i]);
+            traits.TransferBinaryIn(stream, out[i]);
     }
 }
-template void __fastcall GFSerialiseVectorBinaryIn<unsigned long>(CMemoryDataInputStreamReader& stream, CRetailVector<unsigned long>& out);
+template void __fastcall GFSerialiseVectorBinaryIn<ETutorialCategory>(CMemoryDataInputStream& stream, std::vector<ETutorialCategory>& out);

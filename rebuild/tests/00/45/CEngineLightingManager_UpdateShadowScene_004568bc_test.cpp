@@ -1,77 +1,59 @@
+// Behaviour test for 0x004568BC CPersistContext::Transfer<C2DVector>(C2DVector&): the empty key goes to CheckCRC in every mode, a binary load copies what
+// the load stream returns into the value, a binary save hands the value to the save stream, the other modes leave it alone.
 #include <cstdio>
 
-// NF410: the row spells retail's literal now, so compare the text it passes, not a retail address.
-static bool RetailTextEquals(const void* p, const char* want)
-{
-    const char* s = (const char*)p;
-    if (s == 0) return false;
-    while (*want != 0) { if (*s != *want) return false; ++s; ++want; }
-    return *s == 0;
-}
+struct C2DVector { float X, Y; };
+struct CMemoryDataInputStream { C2DVector Stored; C2DVector Read2DVector() { return Stored; } };
+struct CDataOutputStream { const C2DVector* Written; int Count; void Write2DVector(const C2DVector& value) { Written = &value; ++Count; } };
 
-struct SVec2 { int a; int b; };
-
-class CEngineLightingManager { public:
-    char pad[0x18];
-    int  mode;      // +0x18
-    char pad2[0x24 - 0x1c];
-    void* objA;     // +0x24
-    void* objB;     // +0x28
+class CPersistContext {
+public:
+    enum EMode { MODE_LOAD_TEXT = 0, MODE_SAVE_TEXT = 1, MODE_LOAD_BINARY = 2, MODE_SAVE_BINARY = 3, MODE_CLEAR = 4 };
+    EMode Mode; CMemoryDataInputStream* PLoadStream; CDataOutputStream* PSaveStream;
+    int Checks; bool EmptyKey;
+    void CheckCRC(const char* name) { ++Checks; EmptyKey = EmptyKey && name[0] == 0; }
+    template <class T> void Transfer(T& value);
 };
 
-static int g_markerCalls = 0;
-static const char* g_markerText = 0;
-static int g_fetchRet[2] = {111, 222};
-static void* g_lastApplyOut = 0;
-static void* g_lastApplySelf = 0;
-
-void __stdcall Marker(const char* s) { g_markerText = s; g_markerCalls++; }
-
-struct ObjA { int* Fetch(SVec2* out); };
-struct ObjB { void Apply(SVec2* p); };
-
-int* ObjA::Fetch(SVec2* out) { (void)out; return g_fetchRet; }
-void ObjB::Apply(SVec2* p) { g_lastApplySelf = this; g_lastApplyOut = p; }
-
-void __fastcall CEngineLightingManager_UpdateShadowScene(CEngineLightingManager* self, void* edx, SVec2* out)
+template <> void CPersistContext::Transfer<C2DVector>(C2DVector& value)
 {
-    SVec2 tmp;
-    Marker("");
-    switch (self->mode) {
-    case 2: {
-        int* r = ((ObjA*)self->objA)->Fetch(&tmp);
-        out->a = r[0];
-        out->b = r[1];
+    CheckCRC("");
+    switch (Mode) {
+    case MODE_LOAD_BINARY:
+        value = PLoadStream->Read2DVector();
         break;
-    }
-    case 3:
-        ((ObjB*)self->objB)->Apply(out);
+    case MODE_SAVE_BINARY:
+        PSaveStream->Write2DVector(value);
         break;
     }
 }
 
-int main() {
-    CEngineLightingManager obj;
-    for (int i = 0; i < (int)sizeof(obj); ++i) ((char*)&obj)[i] = 0;
-    obj.objA = (void*)0x1000;
-    obj.objB = (void*)0x2000;
-    SVec2 out;
+// The printed text is the catalog's pass pattern for this row; it still has the name the row was landed under.
+static int Fail(const char* what) { std::printf("CEngineLightingManager_004568bc_TEST FAIL %s\n", what); return 1; }
 
-    obj.mode = 2; out.a = out.b = -1;
-    CEngineLightingManager_UpdateShadowScene(&obj, 0, &out);
-    if (out.a != 111 || out.b != 222) { std::printf("FAIL mode2\n"); return 1; }
+int main()
+{
+    CMemoryDataInputStream load = { { 11.0f, 22.0f } };
+    CDataOutputStream save = { 0, 0 };
+    CPersistContext context;
+    context.PLoadStream = &load; context.PSaveStream = &save; context.Checks = 0; context.EmptyKey = true;
 
-    obj.mode = 3; g_lastApplyOut = 0;
-    CEngineLightingManager_UpdateShadowScene(&obj, 0, &out);
-    if (g_lastApplyOut != &out || g_lastApplySelf != (void*)0x2000) { std::printf("FAIL mode3\n"); return 1; }
+    C2DVector value = { -1.0f, -1.0f };
+    context.Mode = CPersistContext::MODE_LOAD_BINARY;
+    context.Transfer(value);
+    if (value.X != 11.0f || value.Y != 22.0f) return Fail("load");
+    if (save.Count != 0) return Fail("load writes");
 
-    obj.mode = 5; out.a = 77;
-    CEngineLightingManager_UpdateShadowScene(&obj, 0, &out);
-    if (out.a != 77) { std::printf("FAIL mode5\n"); return 1; }
+    context.Mode = CPersistContext::MODE_SAVE_BINARY;
+    context.Transfer(value);
+    if (save.Count != 1 || save.Written != &value) return Fail("save");
 
-    if (g_markerCalls != 3) { std::printf("FAIL marker\n"); return 1; }
-    if (!RetailTextEquals(g_markerText, "")) { std::printf("FAIL marker text\n"); return 1; }
+    C2DVector kept = { -1.0f, -1.0f };
+    context.Mode = CPersistContext::MODE_CLEAR;
+    context.Transfer(kept);
+    if (kept.X != -1.0f || kept.Y != -1.0f || save.Count != 1) return Fail("other mode");
 
+    if (context.Checks != 3 || !context.EmptyKey) return Fail("key");
     std::printf("CEngineLightingManager_004568bc_TEST PASS\n");
     return 0;
 }

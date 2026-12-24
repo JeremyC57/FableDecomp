@@ -1,5 +1,5 @@
 // _global::GFSerialiseVectorBinaryOut<CActionInputControl>(CDataOutputStream& stream, std::vector<CActionInputControl>& values) -- write the element count, then every control binding's TransferBinaryOut (inlined)
-// Leaf: ??$GFSerialiseVectorBinaryOut@VCActionInputControl@@
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0040FCA0, 145 bytes (+15 int3 pad). Callees:
 // CDataOutputStream::WriteSLONG 0x00993EB0, CDataOutputStream::Write2DVector 0x00993F90.
 //
@@ -14,6 +14,7 @@
 // (`values[i]` through `begin() + i`, the calls may alias it) with the byte offset strength-reduced
 // into ebx and the trip count spilled to the `push ecx` slot. CActionInputControl::TransferBinaryOut
 // (out of line at 0x00405D60) is defined in this TU and inlined.
+#include "stlport/fable_containers.h"
 class C2DVector { public:
     float X;                                      // +0
     float Y;                                      // +4
@@ -45,18 +46,7 @@ public:
 };
 
 template <class T>
-class CRetailVector {                             // STLport std::vector<T> storage
-public:
-    T* _M_start;                                  // +0
-    T* _M_finish;                                 // +4
-    T* _M_end_of_storage;                         // +8
-    T* begin() { return _M_start; }
-    long size() const { return long(_M_finish - _M_start); }
-    T& operator[](long n) { return *(begin() + n); }
-};
-
-template <class T>
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, CRetailVector<T>& values)
+void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& values)
 {
     long count = values.size();
     stream.WriteSLONG(count);
@@ -64,4 +54,4 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, CRetailVec
         values[i].TransferBinaryOut(stream);
 }
 
-template void __fastcall GFSerialiseVectorBinaryOut<CActionInputControl>(CDataOutputStream& stream, CRetailVector<CActionInputControl>& values);
+template void __fastcall GFSerialiseVectorBinaryOut<CActionInputControl>(CDataOutputStream& stream, std::vector<CActionInputControl>& values);

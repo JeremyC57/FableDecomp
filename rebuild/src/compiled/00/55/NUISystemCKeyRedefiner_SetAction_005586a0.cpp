@@ -185,8 +185,9 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  public:
                 // 0x00557A10
  void CancelSelection();              // 0x00557BD0
- long GetSubTypeForAction(const CActionInputControl&) const;     // 0x00557CA0
+ enum EGameActionSubType { };
  private:
+ EGameActionSubType GetSubTypeForAction(const CActionInputControl&) const;     // 0x00557CA0
  void GetActionText(CWideString&, const CCharString&) const;
  public:
      // 0x00558170

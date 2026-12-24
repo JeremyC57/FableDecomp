@@ -1,0 +1,7 @@
+# leaf ?resize@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEXIW4ENavigatorType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEXPAW4ENavigatorType@@IW43@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__copy@PAW4ENavigatorType@@PAW41@@std@@YAPAW4ENavigatorType@@PAW41@00@Z
+EQ	EQ	00672070	b,c	pickany	52	52	n	n	?erase@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@PAW43@0@Z

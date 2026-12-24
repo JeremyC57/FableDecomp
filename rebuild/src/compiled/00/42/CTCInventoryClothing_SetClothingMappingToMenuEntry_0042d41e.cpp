@@ -1,5 +1,5 @@
 // CTCInventoryClothing::SetClothingMappingToMenuEntry(NUISystem::CComponent*, long) -- records which inventory item a menu entry stands for
-// Leaf: SetClothingMappingToMenuEntry@CTCInventoryClothing
+// Leaf: ?SetClothingMappingToMenuEntry@CTCInventoryClothing@@QAEXPAVCComponent@NUISystem@@J@Z
 // Retail: Fable.exe @ 0x0042D41E, 25 bytes, `ret 8`; Ego_r.pdb ?SetClothingMappingToMenuEntry@CTCInventoryClothing@@QAEXPAVCComponent@NUISystem@@J@Z.
 // `map[entry] = item` through the out-of-line std::map<NUISystem::CComponent*, long>::operator[] 0x0042D1B7 on this+0x160.
 // Sibling of CTCInventoryWeapons::SetWeaponMappingToMenuEntry 0x0042D405 (map at +0x170, called from
@@ -7,7 +7,10 @@
 // Layout: retail ClothingItemMap +0x160 (Ego_r.pdb +0x184; the STLport containers before it are smaller).
 namespace NUISystem { class CComponent; }
 namespace std {
-template <class K, class V> class map {
+template <class T> class allocator;
+template <class T> struct less;
+template <class A, class B> struct pair;
+template <class K, class V, class C_ = less<K>, class A_ = allocator<pair<const K, V> > > class map {
 public:
     void*         _M_header;
     unsigned long _M_node_count;

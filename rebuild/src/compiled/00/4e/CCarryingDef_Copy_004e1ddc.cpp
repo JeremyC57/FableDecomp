@@ -1,5 +1,7 @@
 // Leaf: ?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 // CCarryingDef::Copy(const CCarryingDef&) -- copies the CDefClassBase part, the AvailableCarrySlots vector
 // (out-of-line operator=) and the OverriddenDummyObject string tag.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1DDC, length 37 bytes.
@@ -11,16 +13,10 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
 
-struct CLongVector {                             // retail std::vector<long>: {first, last, end}
-    long* m_pFirst;
-    long* m_pLast;
-    long* m_pEnd;
-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
-};
 
 // def vtable 0x01241194: slot 0 0x004DFE78 (implicit inline dtor); real overrides from the def vtable scan
 class CCarryingDef : public CDefClassBase { public:
-    CLongVector AvailableCarrySlots;             // +0x28
+    std::vector<long> AvailableCarrySlots;             // +0x28
     long        OverriddenDummyObject_TablePos;  // +0x34 CDefString::TablePos
     virtual void Transfer(CPersistContext& context);         // slot 18 0x004E77C8
     virtual void Copy(const CDefClassBase* other);           // slot 19 0x004E1DDC

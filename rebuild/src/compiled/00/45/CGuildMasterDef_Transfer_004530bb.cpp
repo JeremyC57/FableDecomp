@@ -1,18 +1,22 @@
-#pragma optimize("s",on)
-struct CMember { int x; };
-
-class CPersistContext { public:
-    template <class T> void Transfer(T& value);  // __fastcall: ecx=this, stack=m
+// Leaf: ?Transfer@CGuildMasterDef@@UAEXAAVCPersistContext@@@Z
+// public: virtual void __thiscall CGuildMasterDef::Transfer(class CPersistContext &)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004530BB.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CSubDefClassBase.h"
+class CPersistContext {
+public:
+    template <class T> void Transfer(T& value);
 };
-
-class CGuildMasterDef { public:
-    unsigned char pad0[0x28];
-    CMember m28;
-    CMember m2c;
+class CGuildMasterDef : public CSubDefClassBase {
+public:
+    virtual void Transfer(CPersistContext& context);
+private:
+    float MinSecondsBetweenTeleport;
+    float MinSecondsBetweenWillUse;
 };
-
-void __fastcall CGuildMasterDef_Transfer(CGuildMasterDef* def, void* edx, CPersistContext* ctx)
+void CGuildMasterDef::Transfer(CPersistContext& context)
 {
-    ctx->Transfer(*(float*)(&def->m28));
-    ctx->Transfer(*(float*)(&def->m2c));
+    context.Transfer(MinSecondsBetweenTeleport);
+    context.Transfer(MinSecondsBetweenWillUse);
 }

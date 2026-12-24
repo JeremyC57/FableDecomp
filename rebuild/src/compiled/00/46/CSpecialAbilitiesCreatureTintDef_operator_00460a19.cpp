@@ -1,5 +1,8 @@
+// Leaf: ??4CSpecialAbilitiesCreatureTintDef@@QAEAAV0@ABV0@@Z
 // CSpecialAbilitiesCreatureTintDef::operator=(const CSpecialAbilitiesCreatureTintDef&) -- memberwise copy: CParentDefClassBase part, two fade times and the per-level colour vector; returns *this
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00460A19, length 45 bytes.
 // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (every copy goes through eax).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0, vector<long>::operator= @ 0x00454886.
@@ -23,17 +26,11 @@
 #include "engine/CParentDefClassBase.h"
 #pragma pack(pop)
 
-struct CLongVector {                    // retail std::vector<long> (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
-};
 
 class CSpecialAbilitiesCreatureTintDef : public CParentDefClassBase { public: // vtable 0x0123494C
     float                FadeInTimeSecs;              // +0x3c
     float                FadeOutTimeSecs;             // +0x40
-    CLongVector          Color;                       // +0x44
+    std::vector<long>          Color;                       // +0x44
     CSpecialAbilitiesCreatureTintDef& operator=(const CSpecialAbilitiesCreatureTintDef& other);
 };
 

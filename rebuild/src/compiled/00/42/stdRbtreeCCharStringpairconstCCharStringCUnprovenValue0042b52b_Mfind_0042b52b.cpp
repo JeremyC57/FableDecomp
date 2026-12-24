@@ -1,7 +1,7 @@
-// std::_Rb_tree<CCharString, pair<const CCharString, CUnprovenValue_0042b52b>, ...>::_M_find(const CCharString& k) const -- STLport exact-key lookup: the last node whose key is not less than k, unless it is the header or k is less than its key (then the header)
-// Leaf: ?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@ECUnprovenValue_0042b52b@@
+// std::_Rb_tree<CCharString, pair<const CCharString, CCountedPointer<NUISystem::CComponent> >, ...>::_M_find(const CCharString& k) const -- STLport exact-key lookup: the last node whose key is not less than k, unless it is the header or k is less than its key (then the header)
+// Leaf: ??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@1@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0042B52B, 92 bytes, thiscall `ret 4`, frame pointer (size TU); returns the node.
-// Identity (descriptive): a CCharString-keyed tree of this TU (callers 0x00428494 NUISystem::CManager::CreateMenuEntryComponent and 0x0042B945); the mapped type is not recoverable.
+// Identity (descriptive): a CCharString-keyed tree of this TU (callers 0x00428494 NUISystem::CManager::CreateMenuEntryComponent and 0x0042B945); the mapped type CCountedPointer<NUISystem::CComponent> is the one that the landed caller 0x00428494 binds.
 // Callees: std::less<CCharString>::operator() 0x0042AAB3 (out of line in this TU, `this` = the tree's comparator at +8).
 // Shape (family K085, representative 0x0042B467): the landed _M_find 0x00756350 text under `optimize("y", off)` +
 //   `("s", on)`: the comparator call is not inlined, the candidate lives in the one frame word and the header, read
@@ -9,7 +9,8 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 class CCharString { public: void* PStringData; };
-struct CUnprovenValue_0042b52b { };                     // mapped type not recoverable (only the key is read here)
+#include "engine/CCountedPointer.h"
+namespace NUISystem { class CComponent; }
 namespace std {
 
 template <class _Tp> class allocator { };
@@ -62,12 +63,12 @@ public:
     _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
     public:
     private:
-    _Rb_tree_node<_Value>* _M_find(const _Key& __k) const;
+    template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;
     public:
 };
 
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _Key& __k) const
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> template <class _KT>
+_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _KT& __k) const
 {
     _Link_type __y = this->_M_header._M_data;      // last node which is not less than __k
     _Link_type __x = _M_root();                    // current node
@@ -82,7 +83,7 @@ _Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M
     return __y;
 }
 
-typedef pair<const CCharString, CUnprovenValue_0042b52b> _Val;
+typedef pair<const CCharString, CCountedPointer<NUISystem::CComponent> > _Val;
 template _Rb_tree_node<_Val>* _Rb_tree<CCharString, _Val, _Select1st<_Val>, less<CCharString>, allocator<_Val> >::_M_find(const CCharString&) const;
 
 } // namespace std

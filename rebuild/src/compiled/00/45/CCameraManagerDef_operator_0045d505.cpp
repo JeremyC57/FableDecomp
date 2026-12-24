@@ -1,5 +1,8 @@
+// Leaf: ??4CCameraManagerDef@@QAEAAV0@ABV0@@Z
 // CCameraManagerDef::operator=(const CCameraManagerDef&) -- memberwise copy: CParentDefClassBase part, the two camera-list vectors, three modes and five floats; returns *this
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045D505, length 93 bytes.
 // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (every copy goes through eax).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0, vector<long>::operator= @ 0x00454886 (twice).
@@ -23,16 +26,10 @@
 #include "engine/CParentDefClassBase.h"
 #pragma pack(pop)
 
-struct CLongVector {                    // retail std::vector<long> (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
-};
 
 class CCameraManagerDef : public CParentDefClassBase { public: // vtable 0x01233BE4
-    CLongVector          CameraList;                  // +0x3c
-    CLongVector          SpecialityCameraList;        // +0x48
+    std::vector<long>          CameraList;                  // +0x3c
+    std::vector<long>          SpecialityCameraList;        // +0x48
     long                 InitialMode;                 // +0x54
     long                 ZTargetMode;                 // +0x58
     long                 ProjectileWeaponMode;        // +0x5c

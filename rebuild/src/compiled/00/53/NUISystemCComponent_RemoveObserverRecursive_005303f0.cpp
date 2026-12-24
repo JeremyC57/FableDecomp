@@ -1,3 +1,4 @@
+// Leaf: ?RemoveObserverRecursive@CComponent@NUISystem@@IAEXXZ
 // NUISystem::CComponent::RemoveObserverRecursive() -- unregister this component's observer interface from the front-end manager, notify itself, then recurse into every child
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005303F0, 101 bytes (112 with padding).
 // Callees: NUISystem::CFrontEndManager::GetInstance 0x0041E5F2 (`__fastcall`, no arguments) and its
@@ -26,12 +27,13 @@ template<class T> struct CRetailVector {                        // retail std::v
     T& operator[](unsigned long n) { return *(begin() + n); }    // STLport operator[] = *(begin() + n)
 };
 
-struct CComponent;
-struct CObserver {
+namespace NUISystem {
+class CComponent;
+class CObserver { public:
     virtual void Notify();
 };
 
-namespace NUISystem { class CManager { public:                                // vtable-slot view of NUISystem::CFrontEndManager
+class CManager { public:                                // vtable-slot view of NUISystem::CFrontEndManager
     virtual void v000();
     virtual void v001();
     virtual void v002();
@@ -39,7 +41,7 @@ namespace NUISystem { class CManager { public:                                //
     virtual void v004();
     virtual void RemoveObserver(CObserver* observer);   // slot 5 (+0x14)
     static CManager* __fastcall GetInstance();  // 0x0041E5F2
-}; }
+};
 
 struct CCountedComponentPointer {                               // CCountedPointer<NUISystem::CComponent>
     CComponent* m_pObject;                                      // +0
@@ -183,16 +185,18 @@ struct CComponentBase {
     virtual void OnObserversRemoved();                       // slot 133 (+0x214)
 };
 
-struct CComponent : CComponentBase, CObserver {                // retail NUISystem::CComponent view
+class CComponent : public CComponentBase, public CObserver { public:                // retail NUISystem::CComponent view
     unsigned char _body[0xb0 - 0x08];                           // +0x08..+0xaf
     CRetailVector<CCountedComponentPointer> Children;           // +0xb0
+protected:
     void RemoveObserverRecursive();
 };
 
 void CComponent::RemoveObserverRecursive()
 {
-    NUISystem::CManager::GetInstance()->RemoveObserver(this);
+    CManager::GetInstance()->RemoveObserver(this);
     OnObserversRemoved();
     for (unsigned long i = 0; i < Children.size(); ++i)
         Children[i].m_pObject->RemoveObserverRecursive();
+}
 }

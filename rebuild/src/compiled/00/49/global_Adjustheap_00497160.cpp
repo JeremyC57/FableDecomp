@@ -1,6 +1,6 @@
-// _global::_Adjust_heap(CWideString*, long, long, CWideString, NGameComponentHelpers::CCaseInsensitiveStringCompare) -- heap sift-down of wide strings ordered by _wcsicmp, then _Push_heap @ 0x00497060
+// std::__adjust_heap(CWideString*, int, int, CWideString, NGameComponentHelpers::CCaseInsensitiveStringCompare) -- heap sift-down of wide strings ordered by _wcsicmp, then _Push_heap @ 0x00497060
 // Flags: /Gr
-// Leaf: _Adjust_heap
+// Leaf: ??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00497160, 160 bytes.
 // Callees: 0x0099AF10 CWideString::GetAsCharArray() (byte twin of the CCharString accessor,
 // label propagated), 0x00F3FB84 _wcsicmp (CRT, __cdecl), 0x0099B7D0 CWideString::operator=,
@@ -9,7 +9,7 @@
 // by value (copy-constructed in the _Push_heap slot: `push ecx ; mov ecx,esp`) and the empty
 // comparator; the by-value string is destroyed by this callee at the end.
 // CCaseInsensitiveStringCompare: `_wcsicmp(a, b) < 0` (the second argument is evaluated first).
-// Shape: VC7.1 <algorithm> `_Adjust_heap`; the bottom case reuses idx (`first[idx - 1]`).
+// Shape: STLport `__adjust_heap`; the bottom case reuses idx (`first[idx - 1]`).
 #include <string.h>                                 // _wcsicmp @ 0x00F3FB84 (CRT)
 
 class CWideString { public:
@@ -31,7 +31,12 @@ typedef NGameComponentHelpers::CCaseInsensitiveStringCompare TCompare;
 
 void __fastcall _Push_heap(CWideString* first, long hole, long top, CWideString value, TCompare pred);   // 0x00497060
 
-void __fastcall _Adjust_heap(CWideString* first, long hole, long bottom, CWideString value, TCompare pred)
+namespace std {
+template <class _T0, class _T1, class _T2, class _T3> void __fastcall __adjust_heap(_T0, _T1, _T1, _T2, _T3);
+}
+// Scaffolding: explicit specialisation with the text of the shared container function.
+template <>
+void __fastcall std::__adjust_heap<CWideString*, int, CWideString, NGameComponentHelpers::CCaseInsensitiveStringCompare>(CWideString* first, int hole, int bottom, CWideString value, NGameComponentHelpers::CCaseInsensitiveStringCompare pred)
 {
     long top = hole;
     long idx = 2 * hole + 2;

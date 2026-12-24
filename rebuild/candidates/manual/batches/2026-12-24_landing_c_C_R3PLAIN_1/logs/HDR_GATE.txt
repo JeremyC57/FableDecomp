@@ -1,0 +1,13 @@
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_004568bc_test.cpp: gains SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_004568bc_test.cpp: gains SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_004568bc_test.cpp: gains SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_004568bc_test.cpp: gains SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_00456903_test.cpp: gains SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_00456903_test.cpp: gains SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_00456903_test.cpp: gains SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+NOTE	rebuild/tests/00/45/CEngineLightingManager_UpdateShadowScene_00456903_test.cpp: gains SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+NOTE	rebuild/tests/00/46/global_AllocateTypechar_00462f50_test.cpp: new local class CBoolVectorProbe (no shared header)
+NOTE	rebuild/tests/00/46/global_AllocateTypechar_00462f50_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/src/compiled/00/4d/CTCCameraCollision_Alloc_004d6209.cpp: 3 declarations added to the local model of CTCCameraCollision, which has a shared header
+NOTE	rebuild/tests/00/57/FillstdpairunsignedlongCSoundPairstd_pairunsignedlongclassCSoundPair_00578c0f_test.cpp: gains SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+NOTE	rebuild/tests/00/57/FillstdpairunsignedlongCSoundPairstd_pairunsignedlongclassCSoundPair_00578c0f_test.cpp: new local class ExperienceSpendInfo (no shared header)

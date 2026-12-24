@@ -1,5 +1,5 @@
 // std::vector<CActionInputControl>::resize(unsigned int new_size) -- resize, filling new slots with a value-initialised CActionInputControl
-// Leaf: ?resize@
+// Leaf: ?resize@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe @ 0x00412AA0, 49 bytes, `ret 4`, unreferenced (its copy is inlined into
 // CPersistContext_TransferableVector<CActionInputControl>'s resize slot 0x00412C10, vtable 0x0122E014, RTTI
 // .?AV?$CPersistContext_TransferableVector@VCActionInputControl@@@@). STLport resize(n) { resize(n, _Tp()); }: a zeroed
@@ -34,7 +34,8 @@ public:
           XboxButton((EXboxControllerButton)0), MouseButton((EMouseButtonControl)0), ControlDirection(0.0f, 0.0f) {}
 };
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;                                         // +0x00
     T* _M_finish;                                        // +0x04

@@ -1,5 +1,5 @@
-// std::__median(const pair<CCharString, CCharString>& a, const pair<CCharString, CCharString>& b, const pair<CCharString, CCharString>& c, CKeyPairCompareLess<CCharString, CCharString> comp) -- SGI median-of-three for the introsort pivot of a string-pair array ordered by the first string (inline CCharString::operator<)
-// Leaf: __median
+// std::__median(const pair<CCharString, CTCBase::CRegisteredTCInfo>& a, const pair<CCharString, CTCBase::CRegisteredTCInfo>& b, const pair<CCharString, CTCBase::CRegisteredTCInfo>& c, CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo> comp) -- SGI median-of-three for the introsort pivot of a string-pair array ordered by the first string (inline CCharString::operator<)
+// Leaf: ??$__median@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIABU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@ABU10@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
 // Flags: /Oa
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DFC42, 168 bytes, `ret 8` (__fastcall: a in ecx, b in edx, c and the
 // empty comparator's slot on the stack -- the SGI/STLport algorithm TUs are /Gr); the chosen element's address in eax.
@@ -14,57 +14,19 @@
 // "s" VC7.1 calls the comparator and CCharString::operator< out of line unless they are __forceinline.
 // Label: catalogued as Dinkumware `_Med3<pair<CCharString,CCharString>*, CKeyPairCompareLess<CCharString,CCharString> >`;
 // the body returns a reference and never swaps, i.e. SGI's `__median`.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_CKEYPAIRCOMPARELESS_FORCEINLINE
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#include "engine/CTCBase.h"
 
-template <class C> class CBasicString {
-public:
-    bool operator<(const CBasicString& other) const;     // 0x00429950
-};
+typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> CRegisteredTCPair;
+typedef CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo> CRegisteredTCPairLess;
 
-class CCharString {
-public:
-    CBasicString<char>* PData;
-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
-    {
-        if (other.PData == PData)
-            return false;
-        if (PData == 0)
-            return true;
-        if (other.PData == 0)
-            return false;
-        return *PData < *other.PData;
-    }
-};
-
-template <class T1, class T2>
-struct pair {
-    T1 first;
-    T2 second;
-};
-
-template <class K, class V>
-class CKeyPairCompareLess { public:                       // empty functor, passed in a 4-byte slot
-    FABLE_FORCEINLINE bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
-};
-
-typedef pair<CCharString, CCharString> CStringPair;
-typedef CKeyPairCompareLess<CCharString, CCharString> CStringPairLess;
-
-const CStringPair& __fastcall __median(const CStringPair& a, const CStringPair& b, const CStringPair& c, CStringPairLess comp)
-{
-    if (comp(a, b))
-        if (comp(b, c))
-            return b;
-        else if (comp(a, c))
-            return c;
-        else
-            return a;
-    else if (comp(a, c))
-        return a;
-    else if (comp(b, c))
-        return c;
-    else
-        return b;
-}
+template const CRegisteredTCPair& __fastcall std::__median(const CRegisteredTCPair&, const CRegisteredTCPair&, const CRegisteredTCPair&, CRegisteredTCPairLess);

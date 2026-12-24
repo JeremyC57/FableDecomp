@@ -1,0 +1,7 @@
+??0CTexture@@QAE@XZ
+??1CTexture@@QAE@XZ
+?begin@?$vector@VCTexture@@@std@@QAEPAVCTexture@@XZ
+?end@?$vector@VCTexture@@@std@@QAEPAVCTexture@@XZ
+?insert@?$vector@VCTexture@@@std@@QAEXPAVCTexture@@IABV3@@Z
+?resize@?$vector@VCTexture@@@std@@QAEXIABVCTexture@@@Z
+?size@?$vector@VCTexture@@@std@@QBEIXZ

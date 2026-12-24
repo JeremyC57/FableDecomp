@@ -1,0 +1,6 @@
+# leaf ?CheckForCameraMessage@CGameScriptInterface@@UBE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCMessageEventManager@@@@QBEPAVCMessageEventManager@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCameraPointScriptedSpline@@@CThing@@QAE_NPAPAVCTCCameraPointScriptedSpline@@J@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$IsThingOfType@VCThing@@@@YA_NABQBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?GetPTypedItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

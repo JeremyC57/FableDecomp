@@ -34,7 +34,8 @@ public:
           XboxButton((EXboxControllerButton)0), MouseButton((EMouseButtonControl)0), ControlDirection(0.0f, 0.0f) {}
 };
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A_ = allocator<T> > class vector {
 public:
     T* _M_start;                                         // +0x00
     T* _M_finish;                                        // +0x04

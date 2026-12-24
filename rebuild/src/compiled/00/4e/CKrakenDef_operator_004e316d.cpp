@@ -1,5 +1,5 @@
 // CKrakenDef::operator=(const CKrakenDef&) -- def copy: CDefClassBase part, then the CKrakenDef fields memberwise in declaration order
-// Leaf: ??4CKrakenDef
+// Leaf: ??4CKrakenDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E316D, 141 bytes, size-optimised def TU.
 // Identity: reached through the 5-byte `jmp` thunk at 0x004E3168 in slot 19 of vtable 0x01241B2C = CKrakenDef
 //   (rtti-vtables.tsv); the manifest label "CThingBuildingDef::operator=" is propagated over every def assignment.
@@ -8,13 +8,11 @@
 // Shape: the implicit memberwise assignment written out (the def module out-lines it); the generated engine header
 //   flattens the base (no base operator= to call), so the classes are modelled locally like the landed 0x00463BA2.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector<long>::operator= 0x00454886 is called out of line
+#include "stlport/fable_containers.h"
 
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
-struct CLongVector {                       // retail std::vector<long> (retail 0xc bytes)
-    unsigned long m_words[3];
-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
-};
 
 // def vtable 0x01241B2C: slot 0 0x004E13C3 (implicit inline dtor); real overrides from the def vtable scan
 class CKrakenDef : public CDefClassBase { public:
@@ -35,7 +33,7 @@ class CKrakenDef : public CDefClassBase { public:
     float                    BeamMouthDistLow;            // +0x60
     float                    BeamMouthDistHigh;           // +0x64
     long                     TicksBetweenBeamExplosions;  // +0x68
-    CLongVector              TentacleDefIndex;            // +0x6c
+    std::vector<long>              TentacleDefIndex;            // +0x6c
     float                    TentacleMaxRiseDelay;        // +0x78
     CKrakenDef& operator=(const CKrakenDef& other);
     virtual void Transfer(CPersistContext& context);         // slot 18 0x004E80E3

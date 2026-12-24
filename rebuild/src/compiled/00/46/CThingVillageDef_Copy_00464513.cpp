@@ -1,3 +1,6 @@
+// Leaf: ?Copy@CThingVillageDef@@UAEXPBVCDefClassBase@@@Z
+// public: virtual void __thiscall CThingVillageDef::Copy(class CDefClassBase const *)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00464513.
 #pragma optimize("s",on)
 // CThingVillageDef::Copy  @ 0x00464513
 // Base has a non-virtual Copy(const CDefClassBase*) at 0x463950 (CThingBaseDef::CopyBase);
@@ -10,7 +13,7 @@ public:
 
 class CThingBaseDef : public CDefClassBase {
 public:
-    void CopyBase(const CDefClassBase* src);   // non-virtual base copy @ 0x463950
+    CThingBaseDef& operator=(const CThingBaseDef& other);   // non-virtual base copy @ 0x463950
     // vptr(4) + this pad brings total base size to 0x70
     char pad[0x70 - 4];
 };
@@ -28,6 +31,6 @@ public:
 void CThingVillageDef::Copy(const CDefClassBase* src)
 {
     const CThingVillageDef* s = static_cast<const CThingVillageDef*>(src);
-    CThingBaseDef::CopyBase(src);
+    CThingBaseDef::operator=(*s);
     m_data = s->m_data;
 }

@@ -1,5 +1,5 @@
-// std::__destroy_aux(_Deque_iterator<pair<CCharString, long> > first, _Deque_iterator<pair<CCharString, long> > last, const __false_type&) -- STLport range destroy over a deque: run each 8-byte element's destructor (its CCharString), stepping to the next 16-element block at each block end
-// Leaf: __destroy_aux
+// std::__destroy_aux(_Deque_iterator<pair<CCharString, long>, _Nonconst_traits<pair<CCharString, long> > > first, _Deque_iterator<pair<CCharString, long>, _Nonconst_traits<pair<CCharString, long> > > last, const __false_type&) -- STLport range destroy over a deque: run each 8-byte element's destructor (its CCharString), stepping to the next 16-element block at each block end
+// Leaf: ??$__destroy_aux@U?$_Deque_iterator@U?$pair@VCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@J@std@@@2@@std@@@std@@YIXU?$_Deque_iterator@U?$pair@VCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@J@std@@@2@@0@0ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00440C00, length 61 bytes, callee-cleaned `ret 20h` (two 16-byte iterators by value).
 // Callees: CCharString::~CCharString @ 0x0099EAE0 (pair<CCharString, long>'s implicit destructor).
 // Label: the catalog "Vector_CopyPairRange" is behavioural. Callers 0x004415B4, 0x004425B4, 0x00443310 (deque teardown /
@@ -23,7 +23,8 @@ template <class T1, class T2> struct pair {
     T2 second;
 };
 
-template <class T> struct _Deque_iterator {
+template <class T> struct _Nonconst_traits;
+template <class T, class Tr> struct _Deque_iterator {
     T*  _M_cur;
     T*  _M_first;
     T*  _M_last;
@@ -54,7 +55,7 @@ void __fastcall __destroy_aux(ForwardIter first, ForwardIter last, const __false
         _Destroy(&*first);
 }
 
-template void __fastcall __destroy_aux<_Deque_iterator<pair<CCharString, long> > >(_Deque_iterator<pair<CCharString, long> > first,
-                                                                                 _Deque_iterator<pair<CCharString, long> > last,
+template void __fastcall __destroy_aux<_Deque_iterator<pair<CCharString, long>, _Nonconst_traits<pair<CCharString, long> > > >(_Deque_iterator<pair<CCharString, long>, _Nonconst_traits<pair<CCharString, long> > > first,
+                                                                                 _Deque_iterator<pair<CCharString, long>, _Nonconst_traits<pair<CCharString, long> > > last,
                                                                                  const __false_type&);
 }

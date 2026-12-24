@@ -1,5 +1,5 @@
 // std::vector<EOpinionAttitudeType>::vector(const vector& x) -- STLport copy constructor: allocate x.size() slots through _Vector_base, then copy-construct every element and set the finish pointer
-// Leaf: ??0?$vector@
+// Leaf: ??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00471F97, 66 bytes, `ret 4` (thiscall: the source vector by reference; returns this).
 // Identity: the catalog's "vector_insert_range_copy" is behavioural. First caller: COpinionDeedReactionDef's copy constructor
 //   @ 0x00471F60 for the vector at +0x3c (Ego_r.pdb COpinionDeedReactionDef::Attitudes = vector<EOpinionAttitudeType>);
@@ -37,7 +37,7 @@ FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter la
     return cur;
 }
 
-template <class T> struct allocator {
+template <class T> class allocator { public:
     allocator() { }
     allocator(const allocator<T>&) { }
 };

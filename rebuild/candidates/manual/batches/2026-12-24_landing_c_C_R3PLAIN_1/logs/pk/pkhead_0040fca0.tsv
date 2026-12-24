@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$CRetailVector@VCActionInputControl@@@@@Z  source_a=yes  
+EQ	EQ	00405d60	c	pickany	78	78	n	n	?TransferBinaryOut@CActionInputControl@@QBEXAAVCDataOutputStream@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$CRetailVector@VCActionInputControl@@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCActionInputControl@@@@QAEPAVCActionInputControl@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@VCActionInputControl@@@@QAEAAVCActionInputControl@@J@Z

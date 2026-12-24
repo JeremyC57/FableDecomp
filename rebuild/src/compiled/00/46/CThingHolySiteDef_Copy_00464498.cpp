@@ -1,3 +1,4 @@
+// Leaf: ?Copy@CThingHolySiteDef@@UAEXPBVCDefClassBase@@@Z
 // CThingHolySiteDef::Copy(const CDefClassBase* src) -- CThingBaseDef's copy, then the def's own Graphic (CEngineGraphic, 14 bytes) and PlayerStart
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00464498, length 40 bytes (vtable 0x012331FC slot 19).
 // Callees: CThingBaseDef::CopyBase(const CDefClassBase*) @ 0x00463950 (manifest "CThingBaseDef::operator=").
@@ -23,7 +24,7 @@ public:
 };
 class CThingBaseDef : public CDefClassBase {
 public:
-    void CopyBase(const CDefClassBase* src);        // 0x00463950
+    CThingBaseDef& operator=(const CThingBaseDef& other);        // 0x00463950
     unsigned char _pad04[0x6c];
 };
 class CThingHolySiteDef : public CThingBaseDef {
@@ -36,7 +37,7 @@ public:
 void CThingHolySiteDef::Copy(const CDefClassBase* src)
 {
     const CThingHolySiteDef* s = static_cast<const CThingHolySiteDef*>(src);
-    CThingBaseDef::CopyBase(src);
+    CThingBaseDef::operator=(*s);
     Graphic = s->Graphic;
     PlayerStart = s->PlayerStart;
 }

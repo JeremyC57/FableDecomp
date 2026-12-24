@@ -13,8 +13,7 @@ enum EXboxControllerButton { EXBOXCONTROLLERBUTTON_NONE = 0 };
 enum EMouseButtonControl { EMOUSEBUTTONCONTROL_NONE = 0 };
 class C2DVector { public: float X; float Y; };
 class CPersistContext {
-public:
-    template <class T> void Transfer(T& value);
+public: template <class _T0> void Transfer(_T0&);
 };
 #pragma pack(push, 1)
 class CParentDefClassBase {
