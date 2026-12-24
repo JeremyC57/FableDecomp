@@ -2,6 +2,7 @@
 // Leaf: ?PhaseTwo@CQ_AmbushTradersScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00F0C140, 2285 bytes. Identity: called from CQ_AmbushTradersScript::DoQuest at 0x00F0B691; Ego_r.pdb + FableWin.pdb ?PhaseTwo@CQ_AmbushTradersScript@NScript@@QAEXXZ. Layout: engine/CQ_AmbushTradersScript.h PHASETWO opt-in (TeleportInfo vector<TeleportData>, ConvoyTrigger2, ActivatedPhase3). Callees: vector<TeleportData>::swap 0x00F0CA30 (landed under a wrong name, see NAME_FIXES.tsv), IsDistanceBetweenThingsUnder 0x00CBE2FF.
 // Shape (chunk 825): the region loop tests IsActiveThreadTerminating at its top (no separate check after the bandit line); the follower index is set before the count > 0 guard; the teleport count is end() - begin(), which VC7.1 expands at this site where size() was called out of line.
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
@@ -36,7 +37,6 @@ template<class T> __declspec(noinline) long __fastcall CBasicString<T>::Compare(
 }
 inline CScriptThing::CScriptThing() { }
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return NullCoord; return PImp->GetPos(); }
 
 void NScript::CQ_AmbushTradersScript::PhaseTwo()

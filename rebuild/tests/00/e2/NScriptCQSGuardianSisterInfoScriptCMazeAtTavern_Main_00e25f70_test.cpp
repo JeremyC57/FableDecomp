@@ -21,7 +21,7 @@ extern "C" __declspec(dllimport) void* __stdcall SetUnhandledExceptionFilter(voi
 extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 static long __stdcall Crash(void* x) { unsigned long* rec = *(unsigned long**)x; printf("FAIL crash code %lx at %lx\n", rec[0], rec[3]); fflush(stdout); ExitProcess(3); return 0; }
 extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap call\n"); fflush(stdout); exit(3); }
-#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_VirtualTrap")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@StubBaseClassDtor@8")
 #pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_ECBaseClass@@UAEPAXI@Z=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z=_VirtualTrap")
@@ -145,7 +145,6 @@ extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap c
 #pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@ABV0@@Z=@StubBaseCopy@12")
 #pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@StubBaseDtor@8")
 #pragma comment(linker, "/alternatename:??4CBaseObject@@IAEAAV0@ABV0@@Z=@StubBaseAssign@12")
-#pragma comment(linker, "/alternatename:??1CScriptThing@@UAE@XZ=@StubThingDtor@8")
 #pragma comment(linker, "/alternatename:??1CIsThingAlive@NScript@@UAE@XZ=@StubPredDtor@8")
 #pragma comment(linker, "/alternatename:?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ=@StubIsValid@8")
 #pragma comment(linker, "/alternatename:?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ=@StubRelease@8")
@@ -231,7 +230,8 @@ extern "C" {
 void __fastcall StubBaseCtor(void* self, void*) { ((void**)self)[1] = 0; ++baseLive; }
 void __fastcall StubBaseCopy(void* self, void*, const void*) { ((void**)self)[1] = 0; ++baseLive; }
 void __fastcall StubBaseDtor(void*, void*) { --baseLive; }
-void __fastcall StubThingDtor(void* self, void*) { Thing* t = (Thing*)self; if (t->info) --t->info->RefCount; --liveThings; memset(self, 0xDD, 12); }
+// ~CScriptThing runs as compiled: it releases the handle's reference and calls ~CBaseClass
+void __fastcall StubBaseClassDtor(void* self, void*) { Thing* t = (Thing*)self; if (t->data || t->info) Bad("~CBaseClass: the handle is released first"); --liveThings; memset(self, 0xDD, 12); }
 void __fastcall StubPredDtor(void* self, void*)
 {   // ~CIsThingAlive (out of line in retail, 0x00E241B0): destroys the predicate's Thing copy
     Thing* t = (Thing*)((char*)self + 4); if (t->data != &meImpl || t->info != &meInfo) Bad("predicate thing"); --t->info->RefCount; Ev("~PRED");

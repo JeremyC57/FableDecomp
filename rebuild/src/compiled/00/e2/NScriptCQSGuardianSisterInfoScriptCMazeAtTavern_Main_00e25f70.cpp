@@ -21,6 +21,7 @@
 //   generated quest-script text of the twin CQS_GuardianSisterInfo2_SisterInBanditCampScript::CMazeAtTavern::Main 0x00E26E30 (TRetVoid
 //   returns, `for (;!false;Game->NewScriptFrame())` frame loop with its terminate test first). ExitPos (line 66) and ExitDistance (line
 //   73, GSI_MazeRegionExitDistance +0xC6C) are dead locals: retail keeps only the GetPos call and no load of +0xC6C.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE

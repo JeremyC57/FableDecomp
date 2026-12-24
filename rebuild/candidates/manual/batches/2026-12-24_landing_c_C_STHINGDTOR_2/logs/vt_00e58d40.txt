@@ -1,0 +1,15 @@
+00e58d40.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00e58d40.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 3 OK notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  2 OK 00cdf160 ??_ECIsThingAlive@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c32fc starts here, stored by the instruction at 00cdf1c4
+00e58d40.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e58d40.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00e58d40.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e58d40.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

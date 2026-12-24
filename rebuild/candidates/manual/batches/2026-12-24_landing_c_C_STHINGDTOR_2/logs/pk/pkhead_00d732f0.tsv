@@ -1,0 +1,21 @@
+# leaf ?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+EQ	EQ	006e70a0	t	pickany	36	36	n	y	??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z
+NEQ	NEQ	006e7b60	b,c	pickany	26	26	n	n	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMovieImpPointer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?pop_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+NEQ	NEQ	004ab130	b,c	pickany	30	28	n	y	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?DestroyInline@CScriptGameResourceObjectMovieBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@XZ
+EQ	EQ	008ad5c0	b	pickany	13	13	n	n	?clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+EQ	EQ	007044d0	b,c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00704580	b	pickany	72	72	n	n	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	008ab980	b,c	pickany	74	74	n	n	??4CScriptThing@@QAEAAV0@ABV0@@Z

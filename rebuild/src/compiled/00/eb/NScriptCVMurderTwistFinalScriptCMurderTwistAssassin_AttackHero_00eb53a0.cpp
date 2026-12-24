@@ -14,6 +14,7 @@
 // Shape: the nested GetHero call fetches the interface vtable once (ebx); the by-value CScriptThing copy ctor is inline
 //   (FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY); SetFriendsWithEverythingFlag(false) (CScriptThing slot 67) before the handle release,
 //   which is a tail jump.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT

@@ -1,0 +1,9 @@
+??0CBaseClass@@QAE@ABV0@@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??D?$CCountedPointer@VCScriptThing@@@@QBEAAVCScriptThing@@XZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

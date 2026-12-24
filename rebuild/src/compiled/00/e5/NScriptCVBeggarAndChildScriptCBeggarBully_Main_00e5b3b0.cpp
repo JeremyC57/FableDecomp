@@ -10,6 +10,7 @@
 // Levers that worked (a1 220 -> a13 138): the declared-only CCountedPointer<MovieBase> dtor (chunk 804) makes VC7.1 call the implicit
 //   ~MovieBase at the first-chat scope and expand it at the friend scope as retail; the same-TU noinline CBasicString<char>::Compare
 //   body (landed 0x00F063B0) keeps expression's data pointer in esi across the BELCH / FART compares and fixes the frame slots.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #ifdef _MSC_VER
 #define FABLE_ROW_NOINLINE __declspec(noinline)

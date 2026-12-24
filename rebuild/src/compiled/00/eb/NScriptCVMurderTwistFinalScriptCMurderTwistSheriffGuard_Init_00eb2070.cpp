@@ -19,6 +19,7 @@ public:
     const CCharString& operator=(const char* text);     // 0x0099EFE0
 };
 long __fastcall GFCharStringToInt(const CCharString& text);   // 0x0099E7F0
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0, implicit copy
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).

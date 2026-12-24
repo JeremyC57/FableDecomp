@@ -1,0 +1,7 @@
+00ee41f0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00ee41f0.obj ??_7CV_TourGuideScript@NScript@@6B@ retail 012f46b8 slots 1 BAD notes 0
+  BOUND 012f46b8 from the landed bindings; stored by the instruction at 00ee4208
+  0 OK 00ee6c30 ??_ECV_TourGuideScript@NScript@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00ee4710 is a manifest function start
+GATE2 BAD

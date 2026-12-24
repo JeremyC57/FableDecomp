@@ -23,6 +23,7 @@
 // Shape: every by-value CScriptThing is an inline copy of Me (CBaseClass then CScriptThing vtable, PImp words, reference
 //   increment), so the copy ctor and the CCountedPointer copy are `__forceinline` after the shared header; the by-value
 //   C3DVector needs a memberwise user copy ctor (the implicit copy loads Z before storing Y).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)

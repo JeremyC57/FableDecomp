@@ -1,0 +1,10 @@
+??0CBaseClass@@QAE@ABV0@@Z
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??8CCharString@@QBE_NPBD@Z
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?GetTime@CTimer@@QBEJXZ

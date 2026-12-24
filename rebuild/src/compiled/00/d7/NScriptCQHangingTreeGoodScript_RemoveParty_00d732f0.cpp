@@ -1,3 +1,4 @@
+// Leaf: ?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z
 // CQ_HangingTreeGoodScript::RemoveParty(bool) -- re-collect the HTG_Guard things; with the exit camera, play a paused fade-out on HTG_ExitCam; remove every live guard (emptying the list), re-fetch and remove the prisoner, then restore the camera and fade back in
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D732F0, length 789 bytes (`ret 4`); called from 0x00D6FB6C, 0x00D6FBFA
 //   and 0x00D74C03.
@@ -16,6 +17,7 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #include "fable_compiler.h"
 class CCharString { public:
     void* PStringData;
@@ -30,7 +32,6 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::~CScriptThing() {}
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
 namespace std {

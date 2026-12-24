@@ -7,6 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E3BB70, 10149 bytes, thiscall, plain `ret`, no EH frame.
 // Identity (proven): slot 1 (Main) of the CMadame entity vtable 0x012E3AAC that Alloc 0x00E3AAB0 stores (slot 2 Init 0x00E3AB60);
 //   Ego_r.pdb / FableWin.pdb ?Main@CMadame@CV_BordelloScript@NScript@@EAEXXZ.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
 #define FABLE_RETAIL_NSCRIPT

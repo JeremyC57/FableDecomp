@@ -9,6 +9,7 @@
 //   the parent level script's members sit at Ego_r offset - 0x14 (retail CScriptBase is 0x40).
 // Callees: interface slots 360 SetThingHasInformation, 517 EntitySetAsKillable, 516 EntitySetAsDamageable, 844
 //   SetIsPushableByHero (Me by value), 745 SetIsThingForcePushable, 529 EntitySetAsUseMovementInActions.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).

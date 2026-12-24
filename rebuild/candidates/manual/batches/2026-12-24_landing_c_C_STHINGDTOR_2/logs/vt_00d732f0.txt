@@ -1,0 +1,11 @@
+00d732f0.obj ??_7CScriptGameResourceObjectBaseDtor@@6B@ retail 0126008c slots 1 BAD notes 0
+  BOUND 0126008c from the landed bindings; stored by the instruction at 006e7090, 006e70a3, 006e75b1
+  BAD the type descriptor in front of 0126008c names CScriptGameResourceObjectBase@@
+  0 BAD 006e70a0 ??_ECScriptGameResourceObjectBaseDtor@@UAEPAXI@Z want ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+00d732f0.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 0
+  0 BAD 006e7bd0 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+  1 BAD 0099a400 ?m001@CScriptGameResourceObjectMovieBase@@UAEXXZ want ?Validate@CBaseObject@@UBEXXZ
+00d732f0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

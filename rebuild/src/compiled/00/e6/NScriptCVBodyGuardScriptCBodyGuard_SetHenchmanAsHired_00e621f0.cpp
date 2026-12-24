@@ -28,6 +28,7 @@
 //   - the effect position is `Me.GetPos() + C3DVector(0, 0, 1)` inside the call: GetPos runs after both string temporaries
 //     (0x00E62662), X and Y are copied (the +0.0f adds fold) and only Z is added; a named GetPos reference calls it first.
 //   - the level-loaded arm holds only the terminate check, so its call has no test (0x00E6254D).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT

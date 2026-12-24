@@ -7,6 +7,7 @@
 //   Was the stand-in CDispatcher_00ed7580::Fire_CDispatcher_00ed7580 over CEvent_00ed7580 / CCountedPointer / CHandler models.
 // Shape: engine/CSpawnedFunc1.h's in-class slot 4 body, emitted out of line by an explicit instantiation of the member (as 0x00E6B200);
 //   T is the shared engine/CV_SwordInTheStoneScript.h class (complete, single inheritance: Func is the 4-byte member pointer).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT

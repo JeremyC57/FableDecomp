@@ -6,6 +6,7 @@
 //   0x00D70520 stores (0 0x00D706C0, 2 Init 0x00D705D0, 3 GetParentScript 0x00D705C0, 5 OnPredicateFail 0x00D70650, 6 OnInterrupted
 //   0x00D706B0); Ego_r.pdb and FableWin.pdb ?Main@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@EAEXXZ. Layout: engine/CQ_HangingTreeGoodScript.h
 //   opt-in FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD (hdr overlay).
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
@@ -45,7 +46,6 @@ inline NScript::CIsThingAlive::~CIsThingAlive() {}
 #pragma inline_depth()
 #endif
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 inline bool CScriptThing::operator==(const CScriptThing& other) const { return PImp->IsEqualTo(*other.PImp); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 FABLE_FORCEINLINE const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
