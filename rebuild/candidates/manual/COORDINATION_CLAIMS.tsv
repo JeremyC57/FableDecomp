@@ -5289,3 +5289,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00855d20,008c00e0,008c9690,008cc450,008e4c80,008e4ca0,009538b0	naming	claimed	C_ACTTAB_2 (CB3): nobody had them
 2026-12-24	C	engine/CEngineTreeFiler.h,engine/CEngineVertexBufferPool.h,engine/CEnginePrimitiveManagerSpriteTrails.h,engine/CEnginePrimitiveManagerWeaponTrails.h	naming	claimed	C_TREEFILER_1 (CB3): one add-only switch each
 2026-12-24	C	00614620,00467090,00466b37	naming	claimed	C_SIG_2 (CB4): the vectors of CUIMiniMapMarker and CBrainBehaviour; nobody had them
+2026-12-24	C	008137b0,009347b0	naming	claimed	C_GROUP_1 (CB3): callers of the six rows given by A
