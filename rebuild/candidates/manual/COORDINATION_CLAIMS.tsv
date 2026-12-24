@@ -5235,3 +5235,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00455cd1,00456f71,00458c19,00459bb6	naming	claimed	given by A for C_MAPCTOR_1 and _2 (calls to the map constructors only); goes back to A (ED1 DTOR_2) after the landing
 2026-12-24	C	00c35d10	naming	claimed	C_CODASOURCE_2 (CB1): inline function of the SDK class CCodaBufferQueue
 2026-12-24	C	004d559d	naming	claimed	given by A (was ED1 OWN_2, not built): caller of 0x0047DF8A, for C_MAPCTOR_1
+2026-12-24	C	004d559d	naming	claimed	given by A (13:57 UTC): C_MAPCTOR_1, the caller of 0x0047DF8A
