@@ -1,0 +1,10 @@
+symbol	reason
+?Inner@CBankFileAsyncData@@QAEXPAXI@Z	respell_batch: the text census greps `CBankFileAsyncData::Inner`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0040E130
+?destroy@Pair@@QAEXPAUAlloc@@@Z	respell_batch: the text census greps `Pair::destroy`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008ABD10
+?resize@CArrayPair@@QAEXIABUPair@@@Z	respell_batch: the text census greps `CArrayPair::resize`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00656FAB
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	respell_batch: the text census greps `?::?`, which also matches 23 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008B2580
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	respell_batch: the text census greps `?::?`, which also matches 23 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B82CC0
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 14 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CD325F
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 14 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CD3D0B
+?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	by hand: the text hit is another instance of the same template; the compiled object of 0x005C2831 does not hold this spelling
+?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	by hand: the text hit is another instance of the same template; the compiled object of 0x005C2831 does not hold this spelling

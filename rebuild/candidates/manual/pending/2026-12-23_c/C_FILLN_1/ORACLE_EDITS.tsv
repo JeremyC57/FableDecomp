@@ -1,0 +1,35 @@
+address	field	old	new
+0040e130	name	Vector_FreeElements	std::_Deque_base<ETutorialCategory>::_M_destroy_nodes
+0040f470	name	CBankFileAsyncData::FreeBuffer	std::_Deque_base<ETutorialCategory>::~_Deque_base
+0046420b	name	_global::FillN_dword_0046420b	std::uninitialized_fill_n<EWeaponClass *, unsigned int, EWeaponClass>
+00465a57	name	_global::FillN_dword_00465a57	std::uninitialized_fill_n<CDefString *, unsigned int, CDefString>
+00466f54	name	std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	std::uninitialized_fill_n<CBrainUpdateZone *, unsigned int, CBrainUpdateZone>
+00467445	name	std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	std::uninitialized_fill_n<CBrainBehaviour *, unsigned int, CBrainBehaviour>
+004699c9	name	_global::FillN_dword_004699c9	std::uninitialized_fill_n<ECreatureGeneratorGenerateType *, unsigned int, ECreatureGeneratorGenerateType>
+0046b81d	name	std::fill<C3DClothQuad*,C3DClothQuad>	std::uninitialized_fill_n<CMusicEntry *, unsigned int, CMusicEntry>
+0046ccfc	name	_global::FillN_dword_0046ccfc	std::uninitialized_fill_n<EActionRegisteredType *, unsigned int, EActionRegisteredType>
+00479875	name	std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	std::uninitialized_fill_n<COpinionDeedReactionDef *, unsigned int, COpinionDeedReactionDef>
+0047a6e7	name	std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	std::uninitialized_fill_n<CAbilityTrackDef *, unsigned int, CAbilityTrackDef>
+004e887d	name	_global::FillN_dword_004e887d	std::uninitialized_fill_n<EVillageTaskType *, unsigned int, EVillageTaskType>
+004ea0e3	name	std::fill<C3DClothQuad*,C3DClothQuad>	std::uninitialized_fill_n<NParticleAttachment::CParticleAttachmentInfo *, unsigned int, NParticleAttachment::CParticleAttachmentInfo>
+004eb5bb	name	std::fill<C3DClothQuad*,C3DClothQuad>	std::uninitialized_fill_n<CExplosionRing *, unsigned int, CExplosionRing>
+00513a00	name	std::__uninitialized_fill_n	std::__uninitialized_fill_n<CWorldMap::CPlayerPositionInfo *, unsigned int, CWorldMap::CPlayerPositionInfo>
+0059ab7c	name	std::_Vector_base::_Vector_base	std::_Vector_base<CCountedPointer<NUISystem::CComponent>>::_Vector_base
+00656fab	name	CArray<std::pair<long,long>_>::push_back	std::vector<C2DCoordI>::resize
+008b2140	name	_global::Move_CountedPointer_008b2140	std::__copy<CCombatAction const *, CCombatAction *, int>
+008b2580	name	std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>	std::__uninitialized_copy<CCombatAction const *, CCombatAction *>
+00b28f60	name	std::__uninitialized_fill_n	std::__uninitialized_fill_n<CCamera *, unsigned int, CCamera>
+00b82cc0	name	std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>	std::__uninitialized_copy<CCountedPointer<CParticleSimulation> *, CCountedPointer<CParticleSimulation> *>
+00c29580	name	std::vector<CUnprovenFillWord_00C29580, std::allocator<CUnprovenFillWord_00C29580>>::_Ufill	std::vector<PKCHandleBasedMemoryPool::CHeader *>::_Ufill
+00cd25e8	name	_global::UninitCopy_CElement16_00905330_00cd25e8	std::__uninitialized_copy<CScriptGameResourceObjectScriptedThingBase *, CScriptGameResourceObjectScriptedThingBase *>
+00cd2613	name	_global::UninitFillN_CElement16_00905330_00cd2613	std::__uninitialized_fill_n<CScriptGameResourceObjectScriptedThingBase *, unsigned int, CScriptGameResourceObjectScriptedThingBase>
+00cd26d7	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::uninitialized_fill_n<CScriptGameResourceObjectScriptedThingBase *, unsigned int, CScriptGameResourceObjectScriptedThingBase>
+00cd2afd	name	_global::ForEachElem0x10_operator__00cd2afd	std::fill<CScriptGameResourceObjectScriptedThingBase *, CScriptGameResourceObjectScriptedThingBase>
+00cd2e65	name	_global::UninitCopy_CElement16_00cd2ae2_00cd2e65	std::__uninitialized_copy<CScreenFilterSThingByPass *, CScreenFilterSThingByPass *>
+00cd2e90	name	_global::UninitFillN_CElement16_00cd2ae2_00cd2e90	std::__uninitialized_fill_n<CScreenFilterSThingByPass *, unsigned int, CScreenFilterSThingByPass>
+00cd325f	name	_global::StdList_Dtor_00cd325f	std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_clear
+00cd3a79	name	std::vector<CScriptGameResourceObjectScriptedThingBase,std::allocator<CScriptGameResourceObjectScriptedThingBase>>::push_back	std::vector<CScriptGameResourceObjectScriptedThingBase>::push_back
+00cd3d0b	name	_global::StdList_Dtor_00cd3d0b	std::vector<CScreenFilterSThingByPass>::_M_clear
+00d34ec0	name	_global::Construct_DefWithByteVector_00d34ec0	std::_Construct<CFireHeartPatternDef, CFireHeartPatternDef>
+00f37ad0	name	std::__uninitialized_fill_n	std::__uninitialized_fill_n<CGPUScratchBufferTextureManager::CResourceEntry *, unsigned int, CGPUScratchBufferTextureManager::CResourceEntry>
+00cdc000	name	_global::DestroyAux_SStringListRecord1C_00cdc000	std::__destroy_aux<NScript::CQ_AmbushTradersScript::TeleportData *>

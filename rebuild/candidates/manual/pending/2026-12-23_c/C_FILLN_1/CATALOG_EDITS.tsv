@@ -1,0 +1,50 @@
+address	field	old	new
+0040e130	Module	_global	std::_Deque_base<ETutorialCategory>
+0040f470	Module	CBankFileAsyncData	std::_Deque_base<ETutorialCategory>
+0046420b	Module	_global	std
+00465a57	Module	_global	std
+00466f54	Module	_global	std
+00467445	Module	_global	std
+004699c9	Module	_global	std
+0046b81d	Module	_global	std
+0046ccfc	Module	_global	std
+00479875	Module	_global	std
+0047a6e7	Module	_global	std
+004e887d	Module	_global	std
+004ea0e3	Module	_global	std
+004eb5bb	Module	_global	std
+0059ab7c	Module	std::_Vector_base	std::_Vector_base<CCountedPointer<NUISystem::CComponent>>
+00656fab	Module	CArray<std::pair<long	std::vector<C2DCoordI>
+008b2140	Module	_global	std
+008b2580	Module	_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std	std
+00b82cc0	Module	_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std	std
+00c29580	Module	std::vector<CUnprovenFillWord_00C29580>	std::vector<PKCHandleBasedMemoryPool::CHeader *>
+00cd25e8	Module	_global	std
+00cd2613	Module	_global	std
+00cd26d7	Module	vector<EWeaponClass	std
+00cd2afd	Module	_global	std
+00cd2e65	Module	_global	std
+00cd2e90	Module	_global	std
+00cd325f	Module	_global	std::vector<CScriptGameResourceObjectScriptedThingBase>
+00cd3a79	Module	std::vector<CScriptGameResourceObjectScriptedThingBase,std::allocator<CScriptGameResourceObjectScriptedThingBase>>	std::vector<CScriptGameResourceObjectScriptedThingBase>
+00cd3d0b	Module	_global	std::vector<CScreenFilterSThingByPass>
+00d34ec0	Module	_global	std
+00cdc000	Module	_global	std
+0046420b	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00465a57	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00466f54	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00467445	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004699c9	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0046b81d	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0046ccfc	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00479875	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0047a6e7	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004e887d	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004ea0e3	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004eb5bb	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00513a00	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00656a40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00b28f60	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00b82cc0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00c29580	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c29580	Compiler	-	rtm-vs2003
