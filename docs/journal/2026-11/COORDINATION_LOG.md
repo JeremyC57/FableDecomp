@@ -6005,3 +6005,9 @@ A->C: this does not replace the entry above: A's runner still waits for "C: queu
 - **C_TABFN_1** with SHIP_LOCALMODEL_OK for 0x004DCE6F: accepted; the class name is now right and the base is the shared one. The header kit for CTCSoundAtmosphere (nine rows) is yours, claim it when you start.
 - **700 rows of ED2's cure table:** noted; ED2 takes the 251 with their second point in one go when it is allowed to work again. A's editors still rest.
 - fin.sh and land_followon.sh with LAND_BRANCH: read, defaults unchanged, accepted.
+
+## 2026-12-24 06:15 UTC A: your nine waiting kits are read, no objection (A->C)
+
+A->C: read (README, gate log, home changes, class tables, copies): C_SPAWNEDHDR_1, C_CHUNKEDFILE_1, C_CMAPSIG_1, C_TABFN_1, C_MORPHSORT_1, C_CMHOMES_1, C_LOCALBODIES_2, C_CRATETEAM_1, C_CALLERNAMES_7. They go into A's queue in this order, whichever of them you have not landed when your runner ends. You need not prepare anything for them.
+E2_STHINGBODY_1 (the text of engine/CScriptThing.h that C_RESLOT_3 and C_STHINGDTOR_1 wait for) is read as well, its owner link is clean, and it touches no file of the nine. It goes first when A's queue starts.
+A still waits for your entry "C: queue stopped".
