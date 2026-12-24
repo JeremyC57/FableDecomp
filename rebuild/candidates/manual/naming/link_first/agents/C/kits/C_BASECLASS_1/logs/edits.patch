@@ -1,0 +1,603 @@
+diff --git a/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp b/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp
+index 57be67f9f1..0c65c68ecb 100644
+--- a/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp
++++ b/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp
+@@ -7,12 +7,26 @@
+ //   runs it first.
+ // Fix (sweep2 1g): the landed text modelled a `class CBase` with no `// Leaf:` line, so grading fell back to the only
+ //   function in the object; the model now names the real class, access and leaf.
++// Unit: the functions of CBaseClass, CBaseClassNonCopyable, CInitBaseClass and CBaseObject stand together at 0x0099A2D0..0x0099A4D0, in one file in both PDBs. They expand
++//   each other's bodies (the constructors CBaseClass's, the destructors CBaseClass's, Uninitialise and ClearIntelligentPointers), so they are written here in one file;
++//   sixteen rows only include it. ~CBaseClass 0x0099A2E0 and ~CBaseClassNonCopyable 0x0099A300 have files of their own (pick-any copies).
+ // Copies (GEN5, 2026-12-22): on the shared header classes. This unit emits the vftable 0x0129A7C4 and with it the deleting destructor; retail's (0x0099A470) expands both
+ //   destructors, so they are inline here. The base constructor is expanded in place (one vftable store is left).
+ #define FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
++#define FABLE_RETAIL_CINITBASECLASS
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#define FABLE_RETAIL_CINITBASECLASS_INITIALISE
++#define FABLE_RETAIL_CINITBASECLASS_UNINITIALISE
++#define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseClassNonCopyable.h"
++#include "engine/CInitBaseClass.h"
++#include "engine/CBaseObject.h"
++#include "engine/CBaseObjectPointer.h"
+ 
+-CBaseClass::CBaseClass()                                 // 0x0099A2D0, an include-only row of this unit
++extern unsigned long GNoInitClassesInitialised;           // 0x013BCA14
++extern unsigned long GNoInitClassesInstantiated;          // 0x013BCA18
++
++CBaseClass::CBaseClass()                                  // 0x0099A2D0
+ {
+ }
+ 
+@@ -21,3 +35,71 @@ inline CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+ CBaseClassNonCopyable::CBaseClassNonCopyable()
+ {
+ }
++
++CInitBaseClass::CInitBaseClass()                         // 0x0099A310
++    : Valid(false)
++{
++    ++GNoInitClassesInstantiated;
++}
++
++bool CInitBaseClass::IsValid() const                      // 0x0099A330
++{
++    return Valid;
++}
++
++void CInitBaseClass::Validate() const                     // 0x0099A340
++{
++}
++
++bool CInitBaseClass::Initialise()                         // 0x0099A350
++{
++    Valid = true;
++    return true;
++}
++
++void CInitBaseClass::Uninitialise()                       // 0x0099A360
++{
++    if (Valid == true) {
++        --GNoInitClassesInitialised;
++        Valid = false;
++    }
++}
++
++CInitBaseClass::~CInitBaseClass()                         // 0x0099A410
++{
++    Uninitialise();
++}
++
++CBaseObject::CBaseObject()                                // 0x0099A380
++    : IntelligentPointer(0)
++{
++}
++
++CBaseObject::CBaseObject(const CBaseObject& other)        // 0x0099A390
++    : IntelligentPointer(0)
++{
++}
++
++CBaseObject& CBaseObject::operator=(const CBaseObject& other)   // 0x0099A3B0
++{
++    return *this;
++}
++
++void CBaseObject::ClearIntelligentPointers()              // 0x0099A3C0
++{
++    if (IntelligentPointer) {
++        IntelligentPointer->object = 0;
++        if (IntelligentPointer->refcount == 0)
++            delete IntelligentPointer;
++        IntelligentPointer = 0;
++    }
++}
++
++void CBaseObject::Validate() const                        // 0x0099A400
++{
++}
++
++CBaseObject::~CBaseObject()                               // 0x0099A430
++{
++    ClearIntelligentPointers();
++}
+diff --git a/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a380.cpp b/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a380.cpp
+index cb348cc984..8b4cb69a62 100644
+--- a/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a380.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a380.cpp
+@@ -1,24 +1,5 @@
+-// CBaseObject::CBaseObject() -- the protected default constructor of the intelligent-pointer target base: install the vtable (0x0129A7D8) and clear the IntelligentPointer back-link
++// CBaseObject::CBaseObject() -- no pointer to the object yet
+ // Leaf: ??0CBaseObject@@IAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A380, 16 bytes, thiscall, returns this.
+-// Identity: the only vtable stored is 0x0129A7D8, whose RTTI type descriptor is .?AVCBaseObject@@ (rtti-vtables.tsv
+-//   CBaseObject slot 0 = 0x0099A4D0); Ego_r.pdb CBaseObject is 8 bytes {vptr, CBaseObjectPointer* IntelligentPointer +4}
+-//   and both PDBs list the protected default constructor ??0CBaseObject@@IAE@XZ (and the protected virtual
+-//   destructor ??1CBaseObject@@MAE@XZ); its 941 call sites are the base-constructor calls of CBaseObject-derived classes
+-//   (CCreatureActionBase, CVillageTask*, C3DAnimationUtil, ...). Was catalogued CBaseIntelligentPointer::CBaseIntelligentPointer
+-//   (a generated tiny-body label; Ego_r CBaseIntelligentPointer is a different class).
+-// Shape: `mov eax,ecx ; mov [eax],vtable ; mov [eax+4],0 ; ret` -- the member initialiser after the vptr store.
+-class CBaseObjectPointer;
+-
+-class CBaseObject {
+-protected:
+-    CBaseObject();
+-    virtual ~CBaseObject();
+-public:
+-    CBaseObjectPointer* IntelligentPointer;     // +0x04
+-};
+-
+-CBaseObject::CBaseObject()
+-    : IntelligentPointer(0)
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A380.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a390.cpp b/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a390.cpp
+index f7344126ac..7dfa8c6530 100644
+--- a/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a390.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a390.cpp
+@@ -1,23 +1,5 @@
+-// CBaseObject::CBaseObject(const CBaseObject&) -- copy constructor: a copy observes nobody's pointer
++// CBaseObject::CBaseObject(const CBaseObject&) -- a copy starts without pointers to it
+ // Leaf: ??0CBaseObject@@IAE@ABV0@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A390, oracle length 16 bytes. Callees: none.
+-//
+-// Retail bytes:  mov eax,ecx ; mov dword ptr [eax],offset CBaseObject::`vftable' ; mov dword ptr [eax+4],0 ; ret 4
+-// Identity: the vtable stored is 0x0129A7D8 = CBaseObject (rtti-vtables.tsv); Ego_r.pdb (0x00B01FE0) and FableWin.pdb
+-// name the protected copy constructor ??0CBaseObject@@IAE@ABV0@@Z, right after the default one (0x0099A380 here).
+-// The IntelligentPointer record (+0x04) is NOT shared with the copy, it starts out detached; the argument is unused.
+-// The protected virtual destructor is only declared, so no `??_G` is emitted next to the constructor.
+-class CBaseObjectPointer;
+-
+-class CBaseObject {                                    // vtable 0x0129A7D8
+-protected:
+-    CBaseObject(const CBaseObject& other);             // 0x0099A390
+-    virtual ~CBaseObject();                            // 0x0099A430
+-public:
+-    CBaseObjectPointer* IntelligentPointer;            // +0x04
+-};
+-
+-CBaseObject::CBaseObject(const CBaseObject& other)
+-    : IntelligentPointer(0)
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A390.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a430.cpp b/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a430.cpp
+index f400494bdb..b18966a76f 100644
+--- a/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a430.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a430.cpp
+@@ -1,36 +1,5 @@
+-// CBaseObject::~CBaseObject() -- detach the intelligent-pointer block at +4 (clear its object, free it when no pointer still references it, null the member), then the inline CBaseClass destructor
++// CBaseObject::~CBaseObject() -- ClearIntelligentPointers, expanded, then the base
+ // Leaf: ??1CBaseObject@@MAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A430, length 56 bytes.
+-// Identity: the vtables stored are CBaseObject (0x0129A7D8) and its base CBaseClass (0x01231710) per rtti-vtables.tsv;
+-//   Ego_r.pdb (0x00B02090) and FableWin.pdb name the protected virtual destructor ??1CBaseObject@@MAE@XZ.
+-// Callees: operator delete @ 0x00BFE9BC (`add esp,4`).
+-// Shape: CBaseObjectPointer = {object, refcount} (Ego_r.pdb); the class is polymorphic, so it is modelled locally (the
+-// generated header flattens the vptr). The member is read through `this` at every use: the `object = 0` store through
+-// the block pointer may alias it, so the refcount test reloads `[esi+4]`. CBaseClass's virtual destructor is inline
+-// and empty (its vtable store only; out of line at 0x0099A2E0).
+-class CBaseObject;
+-class CBaseObjectPointer {                             // Ego_r.pdb, 8 bytes
+-public:
+-    CBaseObject*  object;                              // +0x00
+-    unsigned long refcount;                            // +0x04
+-};
+-class CBaseClass {                                     // vtable 0x01231710
+-public:
+-    virtual ~CBaseClass() { }                          // 0x0099A2E0
+-};
+-class CBaseObject : public CBaseClass {                // vtable 0x0129A7D8
+-protected:
+-    virtual ~CBaseObject();                            // 0x0099A430
+-public:
+-    CBaseObjectPointer* IntelligentPointer;            // +0x04
+-};
+-
+-CBaseObject::~CBaseObject()
+-{
+-    if (IntelligentPointer) {
+-        IntelligentPointer->object = 0;
+-        if (IntelligentPointer->refcount == 0)
+-            delete IntelligentPointer;
+-        IntelligentPointer = 0;
+-    }
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A430.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CBaseObject_ClearIntelligentPointers_0099a3c0.cpp b/rebuild/src/compiled/00/99/CBaseObject_ClearIntelligentPointers_0099a3c0.cpp
+index edf2d51cb4..9688aedd6e 100644
+--- a/rebuild/src/compiled/00/99/CBaseObject_ClearIntelligentPointers_0099a3c0.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_ClearIntelligentPointers_0099a3c0.cpp
+@@ -1,29 +1,5 @@
+-// CBaseObject::ClearIntelligentPointers() -- detach the object from its intelligent-pointer block: null the block's object, free the block when no pointer references it, forget it
++// CBaseObject::ClearIntelligentPointers() -- detach the record of the pointers to this object; free it when none is left
+ // Leaf: ?ClearIntelligentPointers@CBaseObject@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A3C0, length 44 bytes.
+-// Identity: Ego_r.pdb + FableWin.pdb ?ClearIntelligentPointers@CBaseObject@@QAEXXZ next to the CBaseObject constructors;
+-//   the body is exactly the middle of CBaseObject's deleting destructor 0x0099A4D0 (vtable 0x0129A7D8 slot 0) without
+-//   the vtable stores. No call reference was found (the destructor inlines its own copy).
+-// Callees: operator delete @ 0x00BFE9BC (the pointer block).
+-// Layout: Ego_r.pdb CBaseObject = vptr + IntelligentPointer (+0x04); CBaseObjectPointer = {object +0, refcount +4};
+-//   modelled locally because engine/CBaseObject.h flattens the vptr into a data word.
+-// Shape: the member is re-read after the store through it (the store may alias), then the block's count tested.
+-class CBaseObject;
+-class CBaseObjectPointer {                             // Ego_r.pdb, 8 bytes
+-public:
+-    CBaseObject*  object;                              // +0x00
+-    unsigned long refcount;                            // +0x04
+-};
+-
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-
+-void CBaseObject::ClearIntelligentPointers()
+-{
+-    if (IntelligentPointer) {
+-        IntelligentPointer->object = 0;
+-        if (IntelligentPointer->refcount == 0)
+-            delete IntelligentPointer;
+-        IntelligentPointer = 0;
+-    }
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A3C0.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CBaseObject_ScalarDeletingDestructor_0099a4d0.cpp b/rebuild/src/compiled/00/99/CBaseObject_ScalarDeletingDestructor_0099a4d0.cpp
+index 8390d17525..6c95cfd7b6 100644
+--- a/rebuild/src/compiled/00/99/CBaseObject_ScalarDeletingDestructor_0099a4d0.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_ScalarDeletingDestructor_0099a4d0.cpp
+@@ -1,49 +1,5 @@
+-// CBaseObject::ScalarDeletingDestructor(unsigned int flags) -- deleting destructor: detach the object from its intelligent-pointer record (free the record when no pointer still references it), fall into CBaseClass, free the object when bit 0 is set
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A4D0, length 76 bytes (`ret 4`, eax = this). Callee: operator delete
+-// @ 0x00BFE9BC (the record, then the object).
+-// The manifest label (CObjectTypeCollection::`vector_deleting_destructor') is propagated and wrong: the body stores
+-// vtable 0x0129A7D8 = CBaseObject (slot 0 of that vtable is this address) and then 0x01231710 = CBaseClass
+-// (rtti-vtables.tsv). Layout from the PDB: CBaseObject = vptr + IntelligentPointer (CBaseObjectPointer*) at +4;
+-// CBaseObjectPointer = {CBaseObject* object, unsigned long refcount}. engine/CBaseObject.h models the vptr as a plain
+-// `__vftable` word, so the polymorphic class is modelled locally (as the landed copy constructor @ 0x0099A390 does).
+-// Shape: the `??_G` of a class whose inline destructor is `if (IntelligentPointer) { IntelligentPointer->object = 0;
+-// if (IntelligentPointer->refcount == 0) delete IntelligentPointer; IntelligentPointer = 0; }` -- the member is
+-// re-read after the store through it, the record (no destructor) is freed without a null test; the CBaseClass
+-// destructor is inline and empty (its vtable store only); `__forceinline` on the virtual destructor is what inlines it
+-// into the `??_G` (plain inline leaves a `call ??1`); the `new CBaseObject` factory pulls the vtable and the
+-// deleting destructor into the translation unit.
++// CBaseObject::`scalar deleting destructor'(unsigned int flags)
+ // Leaf: ??_GCBaseObject@@MAEPAXI@Z
+-#include "fable_compiler.h"
+-class CBaseObject;
+-
+-struct CBaseObjectPointer {
+-    CBaseObject*  object;                          // +0x00
+-    unsigned long refcount;                        // +0x04
+-};
+-
+-class CBaseClass {                                 // vtable 0x01231710
+-public:
+-    virtual ~CBaseClass() {}
+-};
+-
+-class CBaseObject : public CBaseClass {            // vtable 0x0129A7D8
+-public:
+-    CBaseObjectPointer* IntelligentPointer;        // +0x04
+-    friend CBaseObject* MakeBaseObject();
+-protected:                                         // Ego_r.pdb: ??0CBaseObject@@IAE@XZ, ??1CBaseObject@@MAE@XZ
+-    CBaseObject() : IntelligentPointer(0) {}
+-    FABLE_FORCEINLINE virtual ~CBaseObject()
+-    {
+-        if (IntelligentPointer) {
+-            IntelligentPointer->object = 0;
+-            if (IntelligentPointer->refcount == 0)
+-                delete IntelligentPointer;
+-            IntelligentPointer = 0;
+-        }
+-    }
+-};
+-
+-CBaseObject* MakeBaseObject()
+-{
+-    return new CBaseObject;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A4D0, slot 0 of the class table 0x0129A7D8.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CBaseObject_Validate_0099a400.cpp b/rebuild/src/compiled/00/99/CBaseObject_Validate_0099a400.cpp
+index 771f584b78..a938aac6d8 100644
+--- a/rebuild/src/compiled/00/99/CBaseObject_Validate_0099a400.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_Validate_0099a400.cpp
+@@ -1,13 +1,5 @@
+-// CBaseObject::Validate() const -- the release build's validation hook: nothing (`ret`)
++// CBaseObject::Validate() const -- empty in the release build
+ // Leaf: ?Validate@CBaseObject@@UBEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A400, 1 byte (`ret`).
+-// Identity: slot 1 of the CBaseObject vtable 0x0129A7D8 (rtti-vtables.tsv: 0x0099A4D0, 0x0099A400, ...); Ego_r.pdb and
+-//   FableWin.pdb ?Validate@CBaseObject@@UBEXXZ (public virtual const; InternalValidate is the protected worker).
+-class CBaseObjectPointer;
+-
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-
+-void CBaseObject::Validate() const
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A400, slot 1 of the class table 0x0129A7D8.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CBaseObject_operator_0099a3b0.cpp b/rebuild/src/compiled/00/99/CBaseObject_operator_0099a3b0.cpp
+index 2c9a747dcc..b17f69152e 100644
+--- a/rebuild/src/compiled/00/99/CBaseObject_operator_0099a3b0.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_operator_0099a3b0.cpp
+@@ -1,15 +1,5 @@
+-// CBaseObject::operator=(const CBaseObject&) -- assignment keeps this object's own intelligent-pointer record: returns *this
++// CBaseObject::operator=(const CBaseObject&) -- takes nothing over
+ // Leaf: ??4CBaseObject@@IAEAAV0@ABV0@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A3B0: `mov eax,ecx ; ret 4`.
+-// Identity: Ego_r.pdb (0x00B02000) and FableWin.pdb name the protected ??4CBaseObject@@IAEAAV0@ABV0@@Z after the two
+-// constructors, as here (0x0099A380, 0x0099A390, 0x0099A3B0); 0x00431F10-style def copies call it as the base
+-// operator=. The row was a placeholder (`C0099a3b0::M`, Leaf ??0CFourierAnalysis@) under a propagated label.
+-class CBaseObjectPointer;
+-
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-
+-CBaseObject& CBaseObject::operator=(const CBaseObject& other)
+-{
+-    return *this;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A3B0.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a310.cpp b/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a310.cpp
+index 43841faac1..c1ff68e644 100644
+--- a/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a310.cpp
++++ b/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a310.cpp
+@@ -1,17 +1,5 @@
+-// CInitBaseClass::CInitBaseClass() -- this class's vtable (0x0129A7CC), the initialised flag (+4) cleared and the global instance counter (0x013BCA18) incremented
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A310, length 32 bytes.
+-// Shape: `mov eax,ecx` first, `inc dword ptr [g]`, `ret`.
+-extern long g_initBaseClassCount_013bca18;        // 0x013BCA18
+-class CBaseClass { public:
+-    virtual void v00();
+-};
+-class CInitBaseClass : public CBaseClass { public:               // vtable 0x0129A7CC
+-    bool m_initialised;                            // +0x04
+-    CInitBaseClass();
+-};
+-
+-CInitBaseClass::CInitBaseClass()
+-    : m_initialised(false)
+-{
+-    ++g_initBaseClassCount_013bca18;
+-}
+\ No newline at end of file
++// CInitBaseClass::CInitBaseClass() -- not valid yet; counts the instances in GNoInitClassesInstantiated
++// Leaf: ??0CInitBaseClass@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A310.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a410.cpp b/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a410.cpp
+index 899b3a4f10..5b97ee537c 100644
+--- a/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a410.cpp
++++ b/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a410.cpp
+@@ -1,13 +1,5 @@
++// CInitBaseClass::~CInitBaseClass() -- Uninitialise, expanded, then the base
+ // Leaf: ??1CInitBaseClass@@UAE@XZ
+-// Flags: /O2 /Oy /W3
+-// lib_base_class.obj. The scoped teardown calls Uninitialise before the CBaseClass destructor.
+-#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+-#define FABLE_RETAIL_CINITBASECLASS_UNINITIALISE
+-#define FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
+-#define FABLE_RETAIL_CINITBASECLASS_INLINE_UNINITIALISE_PASS32
+-#include "engine/CInitBaseClass.h"
+-
+-CInitBaseClass::~CInitBaseClass()
+-{
+-    Uninitialise();
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A410.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a490.cpp b/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a490.cpp
+index 08d2216ca2..982c6cbc2b 100644
+--- a/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a490.cpp
++++ b/rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a490.cpp
+@@ -1,27 +1,5 @@
+-// CInitBaseClass::~CInitBaseClass() (scalar deleting destructor) -- this class's vtable (0x0129A7CC); when the initialised flag (+4) is set, the global initialised counter (0x013BCA14) is decremented and the flag cleared; then the CBaseClass destructor (vtable 0x01231710) and, for a set bit 0 of the flags argument, `operator delete` (0x00BFE9BC)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A490, length 64 bytes.
++// CInitBaseClass::`scalar deleting destructor'(unsigned int flags)
+ // Leaf: ??_GCInitBaseClass@@UAEPAXI@Z
+-// Shape: the constant 1 in al for both `cmp cl,al` and `test [esp+8],al`, `mov eax,esi`, `ret 4`.
+-#include "fable_compiler.h"
+-extern unsigned long GNoInitClassesInitialised;   // 0x013BCA14 (C32X: Ego_d.pdb public ?GNoInitClassesInitialised@@3KA, as 0x0099A360 / 0x0099A410)
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class CBaseClass { public:                                // vtable 0x01231710
+-    virtual ~CBaseClass() { }
+-};
+-class CInitBaseClass : public CBaseClass { public:               // vtable 0x0129A7CC
+-    bool m_initialised;                            // +0x04
+-    virtual FABLE_FORCEINLINE ~CInitBaseClass();
+-};
+-
+-FABLE_FORCEINLINE CInitBaseClass::~CInitBaseClass()
+-{
+-    if (m_initialised == true) {
+-        --GNoInitClassesInitialised;
+-        m_initialised = false;
+-    }
+-}
+-
+-void* MakeInitBaseClass_0099a490()                // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+-{
+-    return new CInitBaseClass;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A490, slot 0 of the class table 0x0129A7CC.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CInitBaseClass_Initialise_0099a350.cpp b/rebuild/src/compiled/00/99/CInitBaseClass_Initialise_0099a350.cpp
+index 8569989bc2..f1cd375690 100644
+--- a/rebuild/src/compiled/00/99/CInitBaseClass_Initialise_0099a350.cpp
++++ b/rebuild/src/compiled/00/99/CInitBaseClass_Initialise_0099a350.cpp
+@@ -1,20 +1,5 @@
+-// CInitBaseClass::Initialise() -- mark the object valid and report success
++// CInitBaseClass::Initialise() -- marks the object valid
+ // Leaf: ?Initialise@CInitBaseClass@@IAE_NXZ
+-// Retail: Fable.exe @ 0x0099A350, 6 bytes, thiscall plain `ret`, bool in al.
+-// Identity (proven): Ego_r.pdb CInitBaseClass = { vptr, bool Valid +4 } with ?Initialise@CInitBaseClass@@IAE_NXZ (protected),
+-// ?Uninitialise@CInitBaseClass@@IAEXXZ, ?IsValid@CInitBaseClass@@QBE_NXZ; retail has the run back to back: IsValid
+-// 0x0099A330 (`mov al,[ecx+4]`), Validate 0x0099A340 (`ret`), this body (Valid = true), Uninitialise 0x0099A360 (clears
+-// Valid). Its nine callers (e.g. 0x00413120, 0x0048A210) call it first thing in derived Initialise bodies and test al.
+-// reloc_bindings already has ?Initialise@CInitBaseClass@@QAE_NXZ (public; the PDB says protected, IAE).
+-// Label correction: catalog "CXMVPlaybackInfo" (module CXMVPlaybackInfo).
+-// Callees: none.
+-// Layout: engine/CInitBaseClass.h (vptr, Valid +4) with the declaration opt-in FABLE_RETAIL_CINITBASECLASS_INITIALISE (was a local model).
+-// Shape: `mov al,1 ; mov [ecx+4],al` -- the stored constant is reused as the result.
+-#define FABLE_RETAIL_CINITBASECLASS_INITIALISE
+-#include "engine/CInitBaseClass.h"
+-
+-bool CInitBaseClass::Initialise()
+-{
+-    Valid = true;
+-    return true;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A350.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CInitBaseClass_IsValid_0099a330.cpp b/rebuild/src/compiled/00/99/CInitBaseClass_IsValid_0099a330.cpp
+index d3b0cad75e..104ec83279 100644
+--- a/rebuild/src/compiled/00/99/CInitBaseClass_IsValid_0099a330.cpp
++++ b/rebuild/src/compiled/00/99/CInitBaseClass_IsValid_0099a330.cpp
+@@ -1,19 +1,5 @@
+-// CInitBaseClass::IsValid() const -- the initialised flag (Valid, +0x04)
++// CInitBaseClass::IsValid() const -- true between Initialise and Uninitialise
+ // Leaf: ?IsValid@CInitBaseClass@@QBE_NXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A330, 4 bytes: mov al,[ecx+4] ; ret.
+-// Identity (proven, chunk c671): called on GFGetSystemManager() (CSystemManager : CInitBaseClass, RTTI) in ~CStaticFontBank;
+-//   CInitBaseClass's only bool getter in Ego_r / FableWin (IsValid QBE_NXZ).
+-// Layout: Ego_r.pdb CInitBaseClass (vptr, bool Valid +0x04; 8 bytes).
+-// Naming wave 16: landed as the descriptive C0099a330::M() (unsigned char result; catalog CTCInventoryBase::
+-//   GetCanItemBeQuickAssigned); respelled on the PDB member (name-only: the bytes are unchanged).
+-class CInitBaseClass {
+-public:
+-    virtual ~CInitBaseClass();                          // 0x0099A410
+-    bool IsValid() const;
+-    bool Valid;                                         // +0x04
+-};
+-
+-bool CInitBaseClass::IsValid() const
+-{
+-    return Valid;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A330.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CInitBaseClass_Uninitialise_0099a360.cpp b/rebuild/src/compiled/00/99/CInitBaseClass_Uninitialise_0099a360.cpp
+index 34b5d4fc20..658d514569 100644
+--- a/rebuild/src/compiled/00/99/CInitBaseClass_Uninitialise_0099a360.cpp
++++ b/rebuild/src/compiled/00/99/CInitBaseClass_Uninitialise_0099a360.cpp
+@@ -1,36 +1,5 @@
+-// CInitBaseClass::Uninitialise() -- if the object is initialised (Valid), decrement the global initialised-object counter and clear Valid
++// CInitBaseClass::Uninitialise() -- marks the object not valid and counts it out
+ // Leaf: ?Uninitialise@CInitBaseClass@@IAEXXZ
+-// Identity: Ego_r.pdb ?Uninitialise@CInitBaseClass@@IAEXXZ (0x00B01FB0, beside Initialise IAE_N 0x00B01FA0) and FableWin.pdb
+-//   ?Uninitialise@CInitBaseClass@@IAEXXZ (0x03044AB0): protected, non-virtual. Retail 0x0099A360 follows Initialise 0x0099A350
+-//   (`mov al,1 ; mov [ecx+4],al`) and IsValid 0x0099A330 (`mov al,[ecx+4]`); derived Uninitialise bodies (CScratchBuffer
+-//   0x009F4950, CFrameRateSmoother 0x0049BA20, CPlayer 0x00487AF0, CSystemManager 0x009A60D0, CEngine 0x00B25D80) chain to it.
+-// Retail: `cmp byte [ecx+4],1 ; jne ret ; dec dword [0x013BCA14] ; mov byte [ecx+4],0 ; ret`.
+-// (Superseded by the C32W note below.) The counter 0x013BCA14 kept the spelling this row had bound (`g_count`; reloc_bindings also lists g_initCount /
+-//   g_initialisedCount_013bca14 for it: an existing split, not widened here).
+-// Coordinator fix (C32W, ruling R-LNK2005-HEADER, 2026-12-11): the row defined CInitBaseClass::Uninitialise strongly out of line, so the includers that
+-//   emit the shared header body as a pick-any COMDAT (Codex pass 32 row 0x0099A410, whose header set this row now uses) gave LNK2005 in
+-//   the /FORCE link. The row now includes that body and makes this object emit it out of line through an anonymous-namespace
+-//   helper, so it emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88; the form of 0x008C7A70).
+-//   Was: an out-of-line body over `extern int g_count; // 0x013BCA14` (strong). The body is now the header's inline one
+-//   (FABLE_RETAIL_CINITBASECLASS_INLINE_UNINITIALISE_PASS32, engine/CInitBaseClass.h), whose counter is
+-//   `GNoInitClassesInitialised` (Ego_d.pdb public `?GNoInitClassesInitialised@@3KA`: one PDB set), so the relocation at 0x013BCA14 is
+-//   now spelt with that name (TABLE_CHANGES: replaces the stand-in `?g_count@@3HA`).
+-#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+-#define FABLE_RETAIL_CINITBASECLASS_UNINITIALISE
+-#define FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
+-#define FABLE_RETAIL_CINITBASECLASS_INLINE_UNINITIALISE_PASS32
+-#include "engine/CInitBaseClass.h"
+-namespace {
+-// Fidelity: scaffolding, not retail: makes this object emit the shared CInitBaseClass::Uninitialise out of line as a pick-any COMDAT (retail 0x0099A360 is
+-// that out-of-line copy). Internal to this TU; never called.
+-// The member is protected, so the reference is taken through an anonymous derived class that is never instantiated (nf88, 0x008C1600).
+-class CUninitialiseReference : public CInitBaseClass {
+-public:
+-    static void (CInitBaseClass::*Reference())();
+-};
+-// Out of class, so it is an ordinary (not inline) function that VC7.1 compiles even though nothing calls it.
+-void (CInitBaseClass::*CUninitialiseReference::Reference())()
+-{
+-    return &CUninitialiseReference::Uninitialise;
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A360.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CInitBaseClass_Validate_0099a340.cpp b/rebuild/src/compiled/00/99/CInitBaseClass_Validate_0099a340.cpp
+index 3ab85df46d..76c859b7d8 100644
+--- a/rebuild/src/compiled/00/99/CInitBaseClass_Validate_0099a340.cpp
++++ b/rebuild/src/compiled/00/99/CInitBaseClass_Validate_0099a340.cpp
+@@ -1,6 +1,5 @@
++// CInitBaseClass::Validate() const -- empty in the release build
+ // Leaf: ?Validate@CInitBaseClass@@UBEXXZ
+-#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+-#include "engine/CInitBaseClass.h"
+-void CInitBaseClass::Validate() const
+-{}
+-// Flatten route (flatten_pilot v4, NF324): CInitBaseClass_Validate -> CInitBaseClass::Validate, the RTTI-placed PDB member; class model: engine/CInitBaseClass.h under FABLE_RETAIL_CINITBASECLASS_VALIDATE.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A340, slot 1 of the class table 0x0129A7CC.
++// The code stands in the file of 0x0099A2F0.
++#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
+diff --git a/rebuild/tests/00/99/CBaseObject_CBaseObject_0099a380_test.cpp b/rebuild/tests/00/99/CBaseObject_CBaseObject_0099a380_test.cpp
+index 643817a756..e1cdabbbe3 100644
+--- a/rebuild/tests/00/99/CBaseObject_CBaseObject_0099a380_test.cpp
++++ b/rebuild/tests/00/99/CBaseObject_CBaseObject_0099a380_test.cpp
+@@ -1,11 +1,13 @@
+ // behaviour test for 0x0099A380 CBaseObject::CBaseObject(), linked against the built constructor: the back-link is
+ // cleared, the vtable installed (virtual destructor dispatch reaches CBaseObject's), this returned
++// (seen by calling the destructor: it clears the object's record and falls back to the base class table)
+ #include <cstdio>
+ #include <cstring>
+ #include <new>
+-static int g_dtors = 0;
++unsigned long GNoInitClassesInitialised, GNoInitClassesInstantiated;   // of the row's file, not used here
+ int main();
+-class CBaseObjectPointer;
++class CBaseObject;
++class CBaseObjectPointer { public: CBaseObject* object; unsigned long refcount; };
+ class CBaseObject {
+     friend int ::main();
+ protected:
+@@ -14,16 +16,18 @@ protected:
+ public:
+     CBaseObjectPointer* IntelligentPointer;
+ };
+-CBaseObject::~CBaseObject() { ++g_dtors; }
+ int main()
+ {
+     if (sizeof(CBaseObject) != 8) { std::printf("0099a380_TEST FAIL size\n"); return 1; }
+     unsigned char buf[sizeof(CBaseObject)];
+     std::memset(buf, 0xCD, sizeof(buf));
+     CBaseObject* p = new (buf) CBaseObject();
+-    bool ok = (void*)p == (void*)buf && p->IntelligentPointer == 0 && *(unsigned long*)buf != 0xCDCDCDCDu;
++    unsigned long table = *(unsigned long*)buf;
++    bool ok = (void*)p == (void*)buf && p->IntelligentPointer == 0 && table != 0xCDCDCDCDu;
++    CBaseObjectPointer record = { p, 1 };
++    p->IntelligentPointer = &record;
+     p->~CBaseObject();
+-    ok = ok && g_dtors == 1;
++    ok = ok && record.object == 0 && record.refcount == 1 && p->IntelligentPointer == 0 && *(unsigned long*)buf != table;
+     if (!ok) { std::printf("0099a380_TEST FAIL\n"); return 1; }
+     std::printf("0099a380_TEST PASS\n");
+     return 0;

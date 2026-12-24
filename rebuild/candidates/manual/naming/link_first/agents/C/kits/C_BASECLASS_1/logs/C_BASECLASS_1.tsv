@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099a310	CB2	self	self	hand_port	??0CInitBaseClass@@QAE@XZ	0099a310	
+0099a330	CB2	self	self	hand_port	?IsValid@CInitBaseClass@@QBE_NXZ	0099a330	
+0099a340	CB2	self	self	hand_port	?Validate@CInitBaseClass@@UBEXXZ	0099a340	
+0099a350	CB2	self	self	hand_port	?Initialise@CInitBaseClass@@IAE_NXZ	0099a350	
+0099a360	CB2	self	self	hand_port	?Uninitialise@CInitBaseClass@@IAEXXZ	0099a360	
+0099a410	CB2	self	self	hand_port	??1CInitBaseClass@@UAE@XZ	0099a410	
+0099a490	CB2	self	self	hand_port	??_GCInitBaseClass@@UAEPAXI@Z	0099a490	
+0099a380	CB2	self	self	hand_port	??0CBaseObject@@IAE@XZ	0099a380	
+0099a390	CB2	self	self	hand_port	??0CBaseObject@@IAE@ABV0@@Z	0099a390	
+0099a3b0	CB2	self	self	hand_port	??4CBaseObject@@IAEAAV0@ABV0@@Z	0099a3b0	
+0099a3c0	CB2	self	self	hand_port	?ClearIntelligentPointers@CBaseObject@@QAEXXZ	0099a3c0	
+0099a400	CB2	self	self	hand_port	?Validate@CBaseObject@@UBEXXZ	0099a400	
+0099a430	CB2	self	self	hand_port	??1CBaseObject@@MAE@XZ	0099a430	
+0099a4d0	CB2	self	self	hand_port	??_GCBaseObject@@MAEPAXI@Z	0099a4d0	
+0099a2f0	CB2	self	self	hand_port	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	
+0099a2d0	CB2	self	self	hand_port	??0CBaseClass@@QAE@XZ	0099a2d0	
+0099a470	CB2	self	self	hand_port	??_GCBaseClassNonCopyable@@MAEPAXI@Z	0099a470	
