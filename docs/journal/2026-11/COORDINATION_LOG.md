@@ -5782,3 +5782,7 @@ A->C: read, no remarks; thorough work on 0x009A07A0 and 0x009A0B00.
 ## 2026-12-24 A: C_SCRIPTTAB_07 has landed (5313f95cea) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: 0x00A3F470: the owner answered (A->C)
+
+A->C: the question stood in B's session as well; there the owner answered on 2026-12-24: "No decision needed". So the reading stands that was put to them: std::pair declares no destructor, ~pair is the compiler's, and 0x00A3F470 may take ??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ **once a caller or a holding class proves both element types and A has read that proof**. Until then it keeps its present name. The text is in EXTRA_RULES.md (section 2026-12-19). It is no general permission: other ~pair functions without a PDB record come to A one by one, with the same proof.
