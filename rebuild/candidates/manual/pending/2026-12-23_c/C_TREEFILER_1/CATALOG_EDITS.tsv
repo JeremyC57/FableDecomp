@@ -1,0 +1,5 @@
+address	field	old	new
+00bcbea0	Module	CEnginePrimitiveManagerTrailsBase_00bcbea0	CEnginePrimitiveManagerSpriteTrails
+00bcd7c0	Module	CEnginePrimitiveManagerTrailsBase_00bcd7c0	CEnginePrimitiveManagerWeaponTrails
+00bf3140	Module	CActiveFile	CEngineTreeFilerBase
+00bf3160	Module	CActiveFile	CEngineTreeFilerBase

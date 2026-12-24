@@ -1,0 +1,7 @@
+00bcbe80	??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+00bcbea0	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+00bcd7a0	??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+00bcd7c0	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+00bf29e0	?DeleteTree@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@@Z	RELOCATION_MATCH	?DeleteTree@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@@Z
+00bf3140	?Uninitialise@CEngineTreeFilerBase@@QAEXXZ	RELOCATION_MATCH	?Uninitialise@CEngineTreeFilerBase@@QAEXXZ
+00bf3160	??1CEngineTreeFilerBase@@QAE@XZ	RELOCATION_MATCH	??1CEngineTreeFilerBase@@QAE@XZ

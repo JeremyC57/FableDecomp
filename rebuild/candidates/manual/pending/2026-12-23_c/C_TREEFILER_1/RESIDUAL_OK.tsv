@@ -1,0 +1,3 @@
+symbol	reason
+?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z	respell_batch: the text census greps `CEngineTreeFilerBase::DeleteTree`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BF29E0
+?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z	respell_batch: the text census greps `CEngineTreeFilerBase::DeleteTree`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BF29E0

@@ -1,0 +1,291 @@
+# C_TREEFILER_1: every changed line against b3a589b264: 9 source files, 399 lines. X is the class the row declares.
+# lines	files	pattern
+26	9	- };
+19	7	- (empty line)
+18	9	- }
+10	7	- {
+8	5	+ }
+5	5	+ #define FABLE_RETAIL_CENGINETREEFILER_INLINES
+5	5	+ #define FABLE_RETAIL_CENGINETREEFILER_UNINITIALISE
+4	4	+ #define FABLE_RETAIL_CVERTEXSHADER
+4	4	+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+4	4	- protected:
+4	2	- virtual CCharString GetDebugName() const; // ...
+4	2	- virtual void v00();
+4	4	- virtual ~X(); // ...
+3	3	+ #define FABLE_RETAIL_CENGINETREEFILER_NODEHEADER_STRUCT
+3	3	+ #include "engine/CEngineTreeFiler.h"
+3	3	+ {
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+2	2	+ #define FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_DTOR
+2	2	+ #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+2	2	- #undef CVertexShader
+2	2	- private:
+2	2	- struct CVertexShaderDataTestFactory;
+2	2	- virtual unsigned long CountReferences(); // ...
+2	2	- virtual ~X();
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITETRAILS_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERWEAPONTRAILS_IMPLICIT_DTOR
+1	1	+ #include "../src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp"
+1	1	+ #include "../src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp"
+1	1	+ #include "engine/CEnginePrimitiveManagerSpriteTrails.h"
+1	1	+ #include "engine/CEnginePrimitiveManagerWeaponTrails.h"
+
+# lines that fit no pattern, in full: 257
+00bca770	- #define CVertexShader CVertexShader_PDB
+00bca770	- class CShaderBase {
+00bca770	-     CShaderBase(); // FableWin PDB: 02C938E0
+00bca770	-     FABLE_FORCEINLINE virtual ~CShaderBase() { } // FableWin PDB: 02C8DBF0, empty body
+00bca770	- struct CVertexShaderData {
+00bca770	-     IDirect3DVertexDeclaration9* VertexDeclaration; // +04
+00bca770	-     IDirect3DVertexShader9* VertexShader; // +08
+00bca770	-     const _D3DVERTEXELEMENT9* FormatDecl; // +0C
+00bca770	-     unsigned long ReferenceCount; // +10
+00bca770	-     void ReleaseReference() { if (--ReferenceCount == 0) delete this; }
+00bca770	-     CVertexShaderData(IDirect3DVertexDeclaration9*, IDirect3DVertexShader9*,
+00bca770	-         const _D3DVERTEXELEMENT9*, const CCharString&, const CCharString&); // genuine private FableWin PDB ctor 032F3880
+00bca770	-     friend struct CVertexShaderDataTestFactory;
+00bca770	- // CVertexShader.h is a flattened donor record; retail RTTI/vtable plus PDB
+00bca770	- // signatures prove the real CShaderBase -> CVertexShader virtual hierarchy.
+00bca770	- class CVertexShader : public CShaderBase { public:
+00bca770	-     CVertexShaderData* Data;
+00bca770	-     CVertexShader(); // retail helper 00A62FB0; FableWin PDB 032F34F0
+00bca770	-     CVertexShader(const CVertexShader& other) : CShaderBase(other), Data(other.Data) {
+00bca770	-         if (Data) ++Data->ReferenceCount;
+00bca770	-     CVertexShader& operator=(const CVertexShader& other) {
+00bca770	-         if (Data) Data->ReleaseReference();
+00bca770	-         Data = other.Data;
+00bca770	-         ++Data->ReferenceCount;
+00bca770	-         return *this;
+00bca770	-     FABLE_FORCEINLINE virtual ~CVertexShader() { if (Data) Data->ReleaseReference(); }
+00bcbe80	- class CEnginePrimitiveManagerSpriteTrails { public:
+00bcbe80	-     void* vftable;
+00bcbe80	+ // CEnginePrimitiveManagerSpriteTrails::`scalar deleting destructor'(unsigned int): the deleting destructor in the class table of CEnginePrimitiveManagerSpriteTrails
+00bcbe80	+ // Leaf: ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+00bcbe80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BCBE80, 30 bytes, thiscall.
+00bcbe80	+ // Name: Ego_r.pdb (FableWin.pdb has the ??_E form of the same function). The class table that the constructor 0x00BCA770 stores proves the class.
+00bcbe80	+ // The compiler writes this function itself: it is a copy in the object of 0x00BCA770, equal to Fable.exe here in bytes and calls.
+00bcbe80	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+00bcbe80	- void __fastcall CEnginePrimitiveManagerSpriteTrails_dtor(CEnginePrimitiveManagerSpriteTrails* trails);
+00bcbe80	- void operator delete(void*);
+00bcbe80	- void* __fastcall CEnginePrimitiveManagerSpriteTrails_scalar_deleting_destructor(CEnginePrimitiveManagerSpriteTrails* trails, int edx_unused, unsigned int flags)
+00bcbe80	-     CEnginePrimitiveManagerSpriteTrails_dtor(trails);
+00bcbe80	-     if (flags & 1)
+00bcbe80	-         operator delete(trails);
+00bcbe80	-     return trails;
+00bcbea0	- // CEnginePrimitiveManagerTrailsBase_00bcbea0::~CEnginePrimitiveManagerTrailsBase_00bcbea0() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0xc, then ~CBase (copy a of two)
+00bcbea0	- // Leaf: ??1CEnginePrimitiveManagerTrailsBase_00bcbea0@
+00bcbea0	+ // CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails() -- destroy the vertex buffer pool at +0x14 (its base's class table, then the tree filer at +0x24 out of line), release the vertex shader at +0xc, then ~CBaseClassNonCopyable
+00bcbea0	+ // Leaf: ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+00bcbea0	- // Callees: the resource manager's member destructor @ 0x00BF3160 (the manifest label "CActiveFile::OnReadFinished" is propagated), the shared shader's virtual
+00bcbea0	- // deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (a tail jump). Vtables 0x012A69DC = CEngineDynamic3DResourceManager, 0x0129B3D0 =
+00bcbea0	- // CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (abstract: `__declspec(novtable)`). The
+00bcbea0	- // chunk label "CEnginePrimitiveManagerSpriteTrails `scalar deleting destructor'" is wrong (no flag test): this is the inline destructor of the trails
+00bcbea0	- // managers' shared base, emitted in the sprite-trail and weapon-trail translation units; named by address.
+00bcbea0	- struct CRefCountedShader_00bc9a00 {              // the shared shader object: an intrusive count at +0x10 and a virtual deleting destructor in slot 0
+00bcbea0	-     unsigned char _pad[0xc];
+00bcbea0	-     long          m_refCount;                      // +0x10
+00bcbea0	+ // Name: FableWin.pdb. The deleting destructor 0x00BCBE80 in slot 0 of the class table 0x012A6A10 (RTTI CEnginePrimitiveManagerSpriteTrails) calls it.
+00bcbea0	+ // Home: pick-any, because the original compiler wrote it (owner, 2026-12-19): both PDBs' type records flag the destructor as compiler-generated; the bytes store no class table
+00bcbea0	+ //   of the class itself, only those of its members and bases; the implicit form matches; the name is the PDB's.
+00bcbea0	+ // Callees: CEngineTreeFilerBase::~CEngineTreeFilerBase @ 0x00BF3160, the shader data's virtual deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable
+00bcbea0	+ //   @ 0x0099A300 (a tail jump). Class tables 0x012A69DC = CEngineDynamic3DResourceManager<...>, 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase.
+00bcbea0	- class CShaderBase { public:                               // vtable 0x0129A030
+00bcbea0	-     ~CShaderBase() { }
+00bcbea0	+ namespace {
+00bcbea0	+ // Fidelity: scaffolding, not retail: the destructor is the compiler's in retail; explicit calls make VC7.1 emit it. The first helper makes the compiler write it with its
+00bcbea0	+ // members' destructors expanded, as in Fable.exe; the second, without inlining, needs it as a function of its own. Never called.
+00bcbea0	+ void ExpandOne(CEnginePrimitiveManagerSpriteTrails& manager) { manager.CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails(); }
+00bcbea0	+ #pragma inline_depth(0)
+00bcbea0	+ void DestroyOne(CEnginePrimitiveManagerSpriteTrails& manager) { manager.CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails(); }
+00bcbea0	+ #pragma inline_depth()
+00bcbea0	- class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0: 8 bytes
+00bcbea0	-     CRefCountedShader_00bc9a00* m_pShader;         // +0x04
+00bcbea0	-     ~CVertexShader()
+00bcbea0	-         CRefCountedShader_00bc9a00* shader = m_pShader;   // a local: the decrement's flags feed the test directly (no re-read of the member)
+00bcbea0	-         if (shader) {
+00bcbea0	-             if (--shader->m_refCount == 0)
+00bcbea0	-                 delete shader;
+00bcbea0	- class CBaseClassNonCopyable {
+00bcbea0	- struct CResourceOwner_00bf3160 {                   // the resource manager's member at +0x10 of it
+00bcbea0	-     unsigned char _body[4];
+00bcbea0	-     ~CResourceOwner_00bf3160();                    // 0x00BF3160
+00bcbea0	- struct CEngineDynamic3DResourceManager {           // vtable 0x012A69DC: 0x14 bytes
+00bcbea0	-     unsigned char           _pad[0xc];             // +0x04 .. +0x10
+00bcbea0	-     CResourceOwner_00bf3160 m_owner;               // +0x10
+00bcbea0	-     ~CEngineDynamic3DResourceManager() { }
+00bcbea0	- struct __declspec(novtable) CEnginePrimitiveManagerTrailsBase_00bcbea0 : CBaseClassNonCopyable {
+00bcbea0	-     long                           m_type;         // +0x04
+00bcbea0	-     bool                           m_enabled;      // +0x08
+00bcbea0	-     CVertexShader                  m_vertexShader; // +0x0c
+00bcbea0	-     CEngineDynamic3DResourceManager m_resources;   // +0x14
+00bcbea0	-     ~CEnginePrimitiveManagerTrailsBase_00bcbea0();
+00bcbea0	- CEnginePrimitiveManagerTrailsBase_00bcbea0::~CEnginePrimitiveManagerTrailsBase_00bcbea0()
+00bcc5f0	- #define CVertexShader CVertexShader_PDB
+00bcc5f0	- class CShaderBase {
+00bcc5f0	-     CShaderBase(); // FableWin PDB: 02C938E0
+00bcc5f0	-     FABLE_FORCEINLINE virtual ~CShaderBase() { } // FableWin PDB: 02C8DBF0, empty body
+00bcc5f0	- struct CVertexShaderData {
+00bcc5f0	-     IDirect3DVertexDeclaration9* VertexDeclaration; // +04
+00bcc5f0	-     IDirect3DVertexShader9* VertexShader; // +08
+00bcc5f0	-     const _D3DVERTEXELEMENT9* FormatDecl; // +0C
+00bcc5f0	-     unsigned long ReferenceCount; // +10
+00bcc5f0	-     void ReleaseReference() { if (--ReferenceCount == 0) delete this; }
+00bcc5f0	-     CVertexShaderData(IDirect3DVertexDeclaration9*, IDirect3DVertexShader9*,
+00bcc5f0	-         const _D3DVERTEXELEMENT9*, const CCharString&, const CCharString&); // genuine private FableWin PDB ctor 032F3880
+00bcc5f0	-     friend struct CVertexShaderDataTestFactory;
+00bcc5f0	- // CVertexShader.h is a flattened donor record; retail RTTI/vtable plus PDB
+00bcc5f0	- // signatures prove the real CShaderBase -> CVertexShader virtual hierarchy.
+00bcc5f0	- class CVertexShader : public CShaderBase { public:
+00bcc5f0	-     CVertexShaderData* Data;
+00bcc5f0	-     CVertexShader(); // retail helper 00A62FB0; FableWin PDB 032F34F0
+00bcc5f0	-     CVertexShader(const CVertexShader& other) : CShaderBase(other), Data(other.Data) {
+00bcc5f0	-         if (Data) ++Data->ReferenceCount;
+00bcc5f0	-     CVertexShader& operator=(const CVertexShader& other) {
+00bcc5f0	-         if (Data) Data->ReleaseReference();
+00bcc5f0	-         Data = other.Data;
+00bcc5f0	-         ++Data->ReferenceCount;
+00bcc5f0	-         return *this;
+00bcc5f0	-     FABLE_FORCEINLINE virtual ~CVertexShader() { if (Data) Data->ReleaseReference(); }
+00bcd7a0	- class CEnginePrimitiveManagerWeaponTrails { public:
+00bcd7a0	-     void* vftable;
+00bcd7a0	+ // CEnginePrimitiveManagerWeaponTrails::`scalar deleting destructor'(unsigned int): the deleting destructor in the class table of CEnginePrimitiveManagerWeaponTrails
+00bcd7a0	+ // Leaf: ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+00bcd7a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BCD7A0, 30 bytes, thiscall.
+00bcd7a0	+ // Name: FableWin.pdb (Ego_d.pdb has the ??_E form of the same function). The class table that the constructor 0x00BCC5F0 stores proves the class.
+00bcd7a0	+ // The compiler writes this function itself: it is a copy in the object of 0x00BCC5F0, equal to Fable.exe here in bytes and calls.
+00bcd7a0	+ //   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+00bcd7a0	- void __fastcall CEnginePrimitiveManagerWeaponTrails_dtor(CEnginePrimitiveManagerWeaponTrails* trails);
+00bcd7a0	- void operator delete(void*);
+00bcd7a0	- void* __fastcall CEnginePrimitiveManagerWeaponTrails_scalar_deleting_destructor(CEnginePrimitiveManagerWeaponTrails* trails, int edx_unused, unsigned int flags)
+00bcd7a0	-     CEnginePrimitiveManagerWeaponTrails_dtor(trails);
+00bcd7a0	-     if (flags & 1)
+00bcd7a0	-         operator delete(trails);
+00bcd7a0	-     return trails;
+00bcd7c0	- // CEnginePrimitiveManagerTrailsBase_00bcd7c0::~CEnginePrimitiveManagerTrailsBase_00bcd7c0() -- destroy the dynamic 3D resource manager at +0x14 (its vtable, then its member at +0x24 out of line), release the vertex shader at +0xc, then ~CBase (copy b of two)
+00bcd7c0	- // Leaf: ??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@
+00bcd7c0	+ // CEnginePrimitiveManagerWeaponTrails::~CEnginePrimitiveManagerWeaponTrails() -- destroy the vertex buffer pool at +0x14 (its base's class table, then the tree filer at +0x24 out of line), release the vertex shader at +0xc, then ~CBaseClassNonCopyable
+00bcd7c0	+ // Leaf: ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+00bcd7c0	- // Callees: the resource manager's member destructor @ 0x00BF3160 (the manifest label "CActiveFile::OnReadFinished" is propagated), the shared shader's virtual
+00bcd7c0	- // deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (a tail jump). Vtables 0x012A69DC = CEngineDynamic3DResourceManager, 0x0129B3D0 =
+00bcd7c0	- // CVertexShader, 0x0129A030 = CShaderBase. Shape: members in reverse order; no vtable store of this class's own (abstract: `__declspec(novtable)`). The
+00bcd7c0	- // chunk label "CEnginePrimitiveManagerSpriteTrails `scalar deleting destructor'" is wrong (no flag test): this is the inline destructor of the trails
+00bcd7c0	- // managers' shared base, emitted in the sprite-trail and weapon-trail translation units; named by address.
+00bcd7c0	- struct CRefCountedShader_00bc9a00 {              // the shared shader object: an intrusive count at +0x10 and a virtual deleting destructor in slot 0
+00bcd7c0	-     unsigned char _pad[0xc];
+00bcd7c0	-     long          m_refCount;                      // +0x10
+00bcd7c0	+ // Name: FableWin.pdb. The deleting destructor 0x00BCD7A0 in slot 0 of the class table 0x012A6AEC (RTTI CEnginePrimitiveManagerWeaponTrails) calls it.
+00bcd7c0	+ // Home: pick-any, because the original compiler wrote it (owner, 2026-12-19): both PDBs' type records flag the destructor as compiler-generated; the bytes store no class table
+00bcd7c0	+ //   of the class itself, only those of its members and bases; the implicit form matches; the name is the PDB's.
+00bcd7c0	+ // Callees: CEngineTreeFilerBase::~CEngineTreeFilerBase @ 0x00BF3160, the shader data's virtual deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable
+00bcd7c0	+ //   @ 0x0099A300 (a tail jump). Class tables 0x012A69DC = CEngineDynamic3DResourceManager<...>, 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase.
+00bcd7c0	- class CShaderBase { public:                               // vtable 0x0129A030
+00bcd7c0	-     ~CShaderBase() { }
+00bcd7c0	+ namespace {
+00bcd7c0	+ // Fidelity: scaffolding, not retail: the destructor is the compiler's in retail; explicit calls make VC7.1 emit it. The first helper makes the compiler write it with its
+00bcd7c0	+ // members' destructors expanded, as in Fable.exe; the second, without inlining, needs it as a function of its own. Never called.
+00bcd7c0	+ void ExpandOne(CEnginePrimitiveManagerWeaponTrails& manager) { manager.CEnginePrimitiveManagerWeaponTrails::~CEnginePrimitiveManagerWeaponTrails(); }
+00bcd7c0	+ #pragma inline_depth(0)
+00bcd7c0	+ void DestroyOne(CEnginePrimitiveManagerWeaponTrails& manager) { manager.CEnginePrimitiveManagerWeaponTrails::~CEnginePrimitiveManagerWeaponTrails(); }
+00bcd7c0	+ #pragma inline_depth()
+00bcd7c0	- class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0: 8 bytes
+00bcd7c0	-     CRefCountedShader_00bc9a00* m_pShader;         // +0x04
+00bcd7c0	-     ~CVertexShader()
+00bcd7c0	-         CRefCountedShader_00bc9a00* shader = m_pShader;   // a local: the decrement's flags feed the test directly (no re-read of the member)
+00bcd7c0	-         if (shader) {
+00bcd7c0	-             if (--shader->m_refCount == 0)
+00bcd7c0	-                 delete shader;
+00bcd7c0	- class CBaseClassNonCopyable {
+00bcd7c0	- struct CResourceOwner_00bf3160 {                   // the resource manager's member at +0x10 of it
+00bcd7c0	-     unsigned char _body[4];
+00bcd7c0	-     ~CResourceOwner_00bf3160();                    // 0x00BF3160
+00bcd7c0	- struct CEngineDynamic3DResourceManager {           // vtable 0x012A69DC: 0x14 bytes
+00bcd7c0	-     unsigned char           _pad[0xc];             // +0x04 .. +0x10
+00bcd7c0	-     CResourceOwner_00bf3160 m_owner;               // +0x10
+00bcd7c0	-     ~CEngineDynamic3DResourceManager() { }
+00bcd7c0	- struct __declspec(novtable) CEnginePrimitiveManagerTrailsBase_00bcd7c0 : CBaseClassNonCopyable {
+00bcd7c0	-     long                           m_type;         // +0x04
+00bcd7c0	-     bool                           m_enabled;      // +0x08
+00bcd7c0	-     CVertexShader                  m_vertexShader; // +0x0c
+00bcd7c0	-     CEngineDynamic3DResourceManager m_resources;   // +0x14
+00bcd7c0	-     ~CEnginePrimitiveManagerTrailsBase_00bcd7c0();
+00bcd7c0	- CEnginePrimitiveManagerTrailsBase_00bcd7c0::~CEnginePrimitiveManagerTrailsBase_00bcd7c0()
+00bf29e0	- // CEngineTreeFilerBase::DeleteTree(STreeNode* node) -- delete every child (the chain from +0x10 through +0xc links, each recursively), then free the node
+00bf29e0	+ // CEngineTreeFilerBase::DeleteTree(CNodeHeader* node) -- delete every child (the chain from ChildListHead through NextSibling, each recursively), then free the node
+00bf29e0	+ // Leaf: ?DeleteTree@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@@Z
+00bf29e0	- void __cdecl operator delete(void* block);         // 0x00BFE9BC
+00bf29e0	+ // Name: Ego_r.pdb and FableWin.pdb.
+00bf29e0	- struct STreeNode_00bf29e0 {
+00bf29e0	-     unsigned char      _pad[0xc];
+00bf29e0	-     STreeNode_00bf29e0* m_pNextSibling;            // +0x0c
+00bf29e0	-     STreeNode_00bf29e0* m_pFirstChild;             // +0x10
+00bf29e0	+ void CEngineTreeFilerBase::DeleteTree(CNodeHeader* node)
+00bf29e0	+  CNodeHeader* child = node->ChildListHead;
+00bf29e0	+  while (child) {
+00bf29e0	+   CNodeHeader* next = child->NextSibling;
+00bf29e0	+   DeleteTree(child);
+00bf29e0	+   child = next;
+00bf29e0	+  delete node;
+00bf29e0	- struct CEngineTreeFilerBase {
+00bf29e0	-     void DeleteTree(STreeNode_00bf29e0* node);
+00bf29e0	- void CEngineTreeFilerBase::DeleteTree(STreeNode_00bf29e0* node)
+00bf29e0	-     STreeNode_00bf29e0* child = node->m_pFirstChild;
+00bf29e0	-     while (child) {
+00bf29e0	-         STreeNode_00bf29e0* next = child->m_pNextSibling;
+00bf29e0	-         DeleteTree(child);
+00bf29e0	-         child = next;
+00bf29e0	-     delete node;
+00bf3140	- // Leaf: ?ReleaseAndFreeBuffer_00bf3140@@YIXPAUCActiveFile@@@Z
+00bf3140	- // Name: ReleaseAndFreeBuffer_00bf3140 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00bf3140	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00bf3140	- //   <stem>_<address>; the stem (ReleaseAndFreeBuffer) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00bf3140	- // CActiveFile::OnReadFinished @ 00bf3140
+00bf3140	- struct CActiveFile {
+00bf3140	-     void* pReader; // +0
+00bf3140	+ // CEngineTreeFilerBase::Uninitialise() -- free the tree
+00bf3140	+ // Leaf: ?Uninitialise@CEngineTreeFilerBase@@QAEXXZ
+00bf3140	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BF3140, 23 bytes, thiscall. Callee: DeleteTree 0x00BF29E0.
+00bf3140	+ // Name: Ego_r.pdb and FableWin.pdb. Nothing in Fable.exe calls this function, so the name rests on its body and its place: the body frees BaseNode through
+00bf3140	+ //   DeleteTree and clears it, and it stands before the destructor 0x00BF3160 (same body) and Initialise 0x00BF3180, the order that Ego_r.pdb has:
+00bf3140	+ //   Uninitialise, ~CEngineTreeFilerBase, Initialise.
+00bf3140	- extern void __stdcall CActiveFile_sub_bf29e0(void* p);
+00bf3140	+ void CEngineTreeFilerBase::Uninitialise()
+00bf3140	+  if (BaseNode) {
+00bf3140	+   DeleteTree(BaseNode);
+00bf3140	+   BaseNode = 0;
+00bf3140	- void __fastcall ReleaseAndFreeBuffer_00bf3140(CActiveFile* self)
+00bf3140	-     void* p = self->pReader;
+00bf3140	-     if (p) {
+00bf3140	-         CActiveFile_sub_bf29e0(p);
+00bf3140	-         self->pReader = 0;
+00bf3160	- // Leaf: ?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z
+00bf3160	- // Name: ReleaseAndFreeBuffer_00bf3160 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00bf3160	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00bf3160	- //   <stem>_<address>; the stem (ReleaseAndFreeBuffer) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+00bf3160	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?OnReadFinished@@YIXPAUCActiveFile@@@Z was a shared catalog label, also
+00bf3160	- //   defined at 0x00478A02, 0x004DD118, 0x005BB5AE, 0x005F8908, 0x0062E820, 0x0065F1C8 and 11 more. Callers resolve through the alias table: they keep their spelling (??1CResourceOwner_00bf3160@@QAE@XZ), which only this address
+00bf3160	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00bf3160	- // CActiveFile::OnReadFinished @ 00bf3160
+00bf3160	- struct CActiveFile {
+00bf3160	-     void* buffer;
+00bf3160	+ // CEngineTreeFilerBase::~CEngineTreeFilerBase() -- free the tree
+00bf3160	+ // Leaf: ??1CEngineTreeFilerBase@@QAE@XZ
+00bf3160	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BF3160, 23 bytes, thiscall. Callee: DeleteTree 0x00BF29E0.
+00bf3160	+ // Name: Ego_r.pdb and FableWin.pdb; both flag the destructor as user-written.
+00bf3160	+ // Proof: 0x00BCBEA0, the destructor of CEnginePrimitiveManagerSpriteTrails (slot 0 of the class table 0x012A6A10 calls it), calls it on this + 0x24, where Ego_r.pdb has
+00bf3160	+ //   CEngineVertexBufferPool (+0x14) with ResourceMappingTree (+0x10), a CEngineTreeFiler<CListHeader> on this base. 0x00BC9D70 only jumps here and stands beside
+00bf3160	+ //   0x00BC9D60, which only calls the base's constructor 0x00BF2880: destructor and constructor of CEngineTreeFiler<CListHeader>, neighbours in FableWin.pdb too.
+00bf3160	- // callee at 0xbf29e0: takes pointer arg on stack, cleans up itself (no add esp,4 in caller)
+00bf3160	- void __stdcall ReleaseBuffer(void* p);
+00bf3160	+ CEngineTreeFilerBase::~CEngineTreeFilerBase()
+00bf3160	+  if (BaseNode) {
+00bf3160	+   DeleteTree(BaseNode);
+00bf3160	+   BaseNode = 0;
+00bf3160	- void __fastcall ReleaseAndFreeBuffer_00bf3160(CActiveFile* self)
+00bf3160	-     if (self->buffer)
+00bf3160	-         ReleaseBuffer(self->buffer);
+00bf3160	-         self->buffer = 0;
+CEnginePrimitiveManagerSpriteTrails.h	(header) see README
+CEnginePrimitiveManagerWeaponTrails.h	(header) see README
+CEngineTreeFiler.h	(header) see README
+CEngineVertexBufferPool.h	(header) see README
