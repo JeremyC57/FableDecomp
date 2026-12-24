@@ -1,0 +1,1589 @@
+# Cure table of ED2, 2026-12-24: used copies (references_in_object > 0) that differ from their landed home; scope RS4 USED_COPIES.tsv, results "not in retail" and "shape only, call targets differ"; ~CSpawnedFuncBase left out. No row was edited.
+# A setting is kept only when the own function and all class tables stay as at HEAD (bytes and relocation names), no landed copy that was right gets worse, no new undefined name without a landed home appears, and more pairs are cured.
+# A pair is cured when the copy has the home's bytes and relocation names, or "(gone)": the object holds no copy any more and calls the landed home by name.
+# Settings: text:HOME = the member's own text as in the landed home; decl:inc|own[:HOME] = "template <> RET NAME(ARGS);" behind the includes | before the own function, so the object emits no copy; a:|b:|c:MACRO = an opt-in the shared headers already have
+#   (a: defined at the top; b: also its header read before the row's pragma lines; c: the row's pragma lines moved behind the includes); pragma:XY = optimize state for the headers (X) and at the end of the file (Y): s size, f size without frame, t speed, d default, k kept, own state set back.
+# pass all = every setting tried; first = only text, decl, and the opt-ins and pragmas that had been right for the same home in another row (result says how many were not tried).
+# Limits: a trial stops after 4 times the row's own compile time (at least 10 s), a row after 200 s of trials. An opt-in or pragma that was never right for a home in 4 to 8 rows is not tried again for that home. holder: newest claim line of the three branches.
+# homes_not_cured: * = the bytes are the home's, only a call target has another name.
+row	holder	pass	behaviour	result	setting	pairs_cured	pairs_not_cured	other_landed_better	other_landed_equal	other_landed_worse	unlanded_copies_changed	cured_by	homes_not_cured
+004798ab	free	all	differs	cure	decl:inc	3	0	3	0	0	0	00479a0e by decl (gone); 004799c6 by decl (gone); 00477a8a by decl (gone)	
+004c5890	free	all	differs	none		0	1						004c4d50
+004cd400	free	all	differs	none		0	1						004ccce0
+004e3325	free	all	differs	none		0	1						004e33bb
+004e6d17	free	all	differs	none		0	1						004e769f
+004ff920	free	all	differs	none		0	1						00518130
+005064c0	free	all	differs	no used copy differs any more: 2									
+00507650	free	all	differs	cure	decl:inc	2	0	3	15	0	0	0051cf10 by decl (gone); 0051d0a0 by decl (gone)	
+0051d630	free	all	differs	none: decl 00515320 own CHANGED, tables same, worse 1, undefined 0; decl 0051b4c0 own CHANGED, tables same, worse 1, undefined 0; decl 0051bcd0 own CHANGED, tab		0	7						00514eb0 00515320 0051a810 0051b4c0 0051bcd0 0051bba0 0051c590
+0051d870	free	all	differs	cure in part	decl:inc:0051bcd0	1	1	2	23	0	0	0051bcd0 by decl (gone)	0051d630
+00521240	free	all	differs	none: decl 00436ac0 own CHANGED, tables same, worse 0, undefined 0		0	1						00436ac0
+00545b10	free	all	differs	none		0	1						0042b4c3
+0054df50	free	all	differs	none		0	1						0054a2a0
+0056be00	free	all	differs	none: decl 0056c8d0 own same, tables same, worse 0, undefined 0		0	1						0056c8d0
+005bd82e	free	all	differs	none		0	1						0042af3c
+005beb57	free	all	differs	none		0	1						0043dbf0
+005d94b0	free	all	differs	none		0	1						0042af3c
+005e9760	free	all	differs	none		0	1						005e93e0
+005fdad0	free	all	differs	none: decl 00412330 own CHANGED, tables same, worse 0, undefined 0		0	1						00412330
+00618be0	free	all	differs	none		0	1						00617520
+00625340	free	all	differs	none		0	1						00625350
+00656202	free	all	differs	none		0	1						006557fb
+006562e7	free	all	differs	cure in part	pragma:ks	1	2	1	4	0	1	00655884 by pragma:ks	004aa140 004aa190
+0065b854	free	all	differs	cure in part	decl:inc:0065e133 decl:inc:0065e15d decl:inc:0065e21e decl:inc:004a96f0 decl:inc:0050f380 decl:inc:0050f3f0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL pragma:ks	9	1	15	18	0	52	0065d9ee by pragma:ks; 0065e133 by decl (gone); 0065e15d by decl (gone); 0065e21e by decl (gone); 0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 004a96f0 by decl (gone); 0050f380 by decl (gone); 0050f3f0 by decl (gone)	005151d0
+006604eb	free	all	differs	none		0	1						005151d0
+00666b50	free	all	differs	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0		0	1						00440990
+006811c0	free	all	differs	no used copy differs any more: 1									
+0069a010	free	all	differs	no used copy differs any more: 1									
+0069a1a0	free	all	differs	no used copy differs any more: 1									
+006e22f0	free	all	differs	none		0	1						006e1f40
+006fb640	free	all	differs	none		0	1						006fade0
+0071ce80	free	all	differs	none: decl 00412330 own CHANGED, tables same, worse 0, undefined 0		0	1						00412330
+00725b70	free	all	differs	none		0	1						00725f10
+00734190	free	all	differs	none		0	2						007379d0 00737ad0
+00738d70	free	all	differs	cure	a:FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN	1	0	2	1	0	0	00737d50 by a:FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN	
+00743e60	free	all	differs	none		0	1						00743270
+0074a1e0	free	all	differs	none		0	2						0074cee0 0074ce40
+0074d3e0	free	all	differs	none		0	1						0074cfe0
+00761b50	free	all	differs	none		0	1						007649d0
+00768210	free	all	differs	none		0	2						005b26e9 0071fa60
+0076a990	free	all	differs	none		0	1						007698c0
+00770f20	free	all	differs	none		0	2						007379d0 00737ad0
+007714b0	free	all	differs	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0		0	1						00440990
+0077a350	free	all	differs	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0		0	1						00440990
+00783f00	free	all	differs	none		0	1						00783dd0
+00788f17	free	all	differs	none		0	1						00788d88
+00788f42	free	all	differs	none		0	1						00788d88
+007b7140	free	all	differs	none: decl 007b6ef0 own CHANGED, tables same, worse 1, undefined 0		0	1						007b6ef0
+00802190	free	all	differs	none		0	1						00801ec0
+0080e4e0	free	all	differs	none		0	1						00788f76
+00854b90	free	all	differs	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 0		0	1						008f7bd0
+0086ea80	free	all	differs	no used copy differs any more: 1									
+008ed3b0	free	all	differs	none		0	1						00433530
+008f4990	free	all	differs	own function not read									
+008f71a0	free	all	differs	none: decl 008f7390 own CHANGED, tables same, worse 0, undefined 0		0	1						008f7390
+00947110	free	all	differs	none: decl 00436ac0 own CHANGED, tables same, worse 0, undefined 0		0	1						00436ac0
+0096a7a0	free	all	differs	none		0	1						0056d050
+00974110	free	all	differs	none		0	1						008ab710
+009b7ab0	free	all	differs	none		0	1						009b6300
+00a0eb40	free	all	differs	no used copy differs any more: 1									
+00a0ebc0	free	all	differs	none		0	2						00a0e3d0 00a0e740
+00a0ec80	free	all	differs	none		0	2						00a0e3d0 00a0e740
+00a3d3e0	free	all	differs	none		0	1						00a3cf20
+00a3ede0	free	all	differs	cure	decl:own	1	0	1	1	0	0	00a3ff60 by decl (gone)	
+00a43ff0	free	all	differs	none: decl 00a43f20 own CHANGED, tables same, worse 0, undefined 0		0	1						00a43f20
+00a4b1d0	free	all	differs	none		0	1						00a4b160
+00a752a0	free	all	differs	none		0	1						00a75230
+00a7af60	free	all	differs	cure in part	a:FABLE_RETAIL_CAFILE_READVAR_DECL	1	2	2	54	0	0	00516180 by a:FABLE_RETAIL_CAFILE_READVAR_DECL (gone)	00a81890 00a85cc0
+00a84270	free	all	differs	none		0	3						005152c0 00a827d0 00a831d0
+00a85050	free	all	differs	none		0	1						005152c0
+00a85560	free	all	differs	none		0	2						00a83340 00a82730
+00a85b90	free	all	differs	none		0	3						00a85930 00a85420 00a85560
+00a85cc0	free	all	differs	none		0	1						00a85740*
+00a86e20	free	all	differs	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0		0	1						00440990
+00ac8720	free	all	differs	none		0	2						00ad3440 00ad1850
+00ac97d0	free	all	differs	none		0	3						00ad3500 00ad5030 0042971d
+00ad7120	free	all	differs	none		0	1						00ad7050
+00ad85d0	free	all	differs	none		0	1						00ad7050
+00aebc90	free	all	differs	no used copy differs any more: 1									
+00afcc30	free	all	differs	cure in part	decl:inc:00440f00	1	3	1	26	0	0	00440f00 by decl (gone)	00afe6f0 00afe7c0 00afe910
+00afe980	free	all	differs	none		0	1						00afe910
+00afe9b0	free	all	differs	cure in part	decl:inc:00440f00	1	2	1	14	0	0	00440f00 by decl (gone)	00afe6f0 00afe7c0
+00b03ca0	free	all	differs	cure in part	decl:inc:00440f00	1	3	1	36	0	0	00440f00 by decl (gone)	00afe6f0 00afe7c0 00afe910
+00b0d360	free	all	differs	none		0	1						004859ad
+00b1a870	free	all	differs	none		0	1						004859ad
+00b3c5d0	free	all	differs	cure in part	decl:inc:00451583 decl:inc:004649a3 decl:inc:0049b480 decl:inc:0049b5a0	4	3	6	23	0	0	00451583 by decl (gone); 004649a3 by decl (gone); 0049b480 by decl (gone); 0049b5a0 by decl (gone)	00486189 004861df 00485f3a
+00b67ec0	free	all	differs	none: decl 00464ace own CHANGED, tables same, worse 0, undefined 0		0	1						00464ace
+00bcdee0	free	all	differs	none		0	1						00bcde70
+00f2d6e0	free	all	differs	cure in part (stopped after 200 s)	decl:inc:00f349b0 decl:inc:0043336a	2	3	2	44	0	0	00f349b0 by decl (gone); 0043336a by decl (gone)	00f34330 00569fe0 005815d6
+00f36f40	free	all	differs	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0		0	1						00440990
+00f37030	free	all	differs	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0		0	1						00440990
+00f372b0	free	all	differs	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0		0	1						00440990
+00f3e120	free	all	differs	cure in part	decl:inc:00f3f960 decl:inc:00440f00 decl:inc:00454886 decl:inc:00467831 decl:inc:00a71550 decl:inc:00a96f00 decl:inc:00afe6f0 decl:inc:00afe7c0	9	1	12	43	0	2	00f3f960 by decl (gone); 00440f00 by decl (gone); 00454886 by decl (gone); 00467831 by decl (gone); 00a71550 by decl (gone); 00a96f00 by decl (gone); 00afe6f0 by decl (gone); 00afe7c0 by decl (gone); 00afe5c0 by decl (gone)	004676ef
+00f3fb60	free	all	differs	none		0	1						00f3faf0
+004085f0	free	all	not decided	none		0	1						00410820
+00408820	free	all	not decided	none		0	1						00410820
+00435530	free	all	not decided	none		0	1						00436d60
+00476e3e	free	all	not decided	cure	decl:inc	1	0	1	2	0	0	00476f9b by decl (gone)	
+0047f58b	free	all	not decided	cure in part	decl:inc:00485b18 decl:inc:00433040 decl:inc:00433530 decl:inc:00440990 decl:inc:0044bff0	5	3	6	22	0	0	00485b18 by decl (gone); 00433040 by decl (gone); 00433530 by decl (gone); 00440990 by decl (gone); 0044bff0 by decl (gone)	00485b44 00411010 00411060
+0047fe83	free	all	not decided	cure in part	decl:inc	12	1	14	9	0	0	00411b00 by decl (gone); 004125a0 by decl (gone); 00412450 by decl (gone); 00412330 by decl (gone); 004128a0 by decl (gone); 00412b20 by decl (gone); 00412b70 by decl (gone); 00433040 by decl (gone); 00433530 by decl (gone); 00440590 by decl (gone); 00440990 by decl (gone); 0044bff0 by decl (gone)	00414e00
+004861df	free	all	not decided	cure	decl:inc	2	0	2	1	0	0	00485b18 by decl (gone); 00486189 by decl (gone)	
+0049be90	free	all	not decided	none		0	1						0049c490
+0051c110	free	all	not decided	none		0	2						00518c00 00518c90
+0051c1f0	free	all	not decided	none		0	2						0051a880 0051a810
+0051d0a0	free	all	not decided	none		0	1						0051cf10
+0051fd80	free	all	not decided	cure	a:FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD	1	0	1	6	0	1	00528760 by a:FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD	
+0053b321	free	all	not decided	cure	decl:inc:0053c7b9 decl:inc:0053c7d9 decl:inc:0053cd05 decl:inc:00428928 pragma:ks	7	0	9	3	0	5	0053c7b9 by decl (gone); 0053cc38 by decl (gone); 0053c7d9 by decl (gone); 0053cd05 by decl (gone); 0042a1b6 by decl (gone); 00428928 by decl (gone); 00535fe4 by pragma:ks	
+0055cb10	free	all	not decided	no used copy differs any more: 1									
+005813bc	free	all	not decided	cure	decl:inc	2	0	2	1	0	0	00440590 by decl (gone); 004428f0 by decl (gone)	
+00597228	free	all	not decided	cure in part	decl:inc:00433040 decl:inc:00433530 decl:inc:00440990 decl:inc:0044bff0 decl:inc:00485b18	5	3	6	22	0	0	00433040 by decl (gone); 00433530 by decl (gone); 00440990 by decl (gone); 0044bff0 by decl (gone); 00485b18 by decl (gone)	00411010 00411060 00485b44
+005bedcb	free	all	not decided	cure	decl:inc:00440590 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	0	2	10	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 00440590 by decl (gone)	
+005c19a3	free	all	not decided	cure	decl:inc	2	0	2	2	0	0	00440590 by decl (gone); 004428f0 by decl (gone)	
+005c2118	free	all	not decided	cure	decl:inc	2	0	2	3	0	0	00440590 by decl (gone); 004428f0 by decl (gone)	
+005c6b26	free	all	not decided	none: decl 00440590 own same, tables same, worse 0, undefined 1; decl 004428f0 own same, tables same, worse 0, undefined 1; a:FABLE_RETAIL_STLP_VECTOR_LONG_CLEA		0	2						00440590 004428f0
+005c71aa	free	all	not decided	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 1; decl 00440f00 own CHANGED, tables same, worse 0, undefined 1; a:FABLE_RETAIL_STLP_VECTOR_LON		0	4						00440590 004428f0 00440990 00440f00
+005c7452	free	all	not decided	cure	decl:inc	2	0	2	8	0	0	00440590 by decl (gone); 004428f0 by decl (gone)	
+005d8978	free	all	not decided	cure in part	decl:inc:004292c0 decl:inc:004294e2 decl:inc:005d8561	3	2	3	11	0	0	004292c0 by decl (gone); 004294e2 by decl (gone); 005d8561 by decl (gone)	005d8676 005d8730
+005eb590	free	all	not decided	none		0	1						005ed7d0
+005fe840	free	all	not decided	cure	decl:inc	1	0	1	46	0	0	006182f0 by decl (gone)	
+006001e0	free	all	not decided	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0		0	2						00617a90 0042d5b1
+00600b60	free	all	not decided	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0		0	2						00617a90 0042d5b1
+0060c900	free	first	not decided	cure in part (first pass: 11 means not tried)	decl:inc:0042d5b1 decl:inc:00429f43	2	2	3	77	0	0	0042d5b1 by decl (gone); 00429f43 by decl (gone)	0042cb08 0051cf10
+0060eeb0	free	first	not decided	cure in part (first pass: 11 means not tried)	decl:inc:0042d5b1 decl:inc:00429f43	2	2	3	78	0	0	0042d5b1 by decl (gone); 00429f43 by decl (gone)	0042cb08 0051cf10
+0061b610	free	first	not decided	cure in part (first pass: 7 means not tried)	decl:inc:00429f43 decl:inc:0051cf10	2	2	3	102	0	0	00429f43 by decl (gone); 0051cf10 by decl (gone)	0042cb08 004ac940
+00621a20	free	first	not decided	cure in part (first pass: 1 means not tried)	decl:inc:004ac940	1	1	1	19	0	0	004ac940 by decl (gone)	005c2a8e
+0063e6f0	free	first	not decided	none: first pass: 1 means not tried		0	1						0063fae0
+006566c3	free	first	not decided	none: first pass: 1 means not tried		0	2						00654e90 006556a8
+006568f2	free	first	not decided	none: first pass: 1 means not tried		0	4						00654e90 006556a8 006556d3 00655855
+006b6af0	free	first	not decided	none: first pass: 1 means not tried		0	2						00889ab0 006b58f0
+006bc510	free	all	not decided	cure	decl:inc	1	0	1	3	0	0	00440f00 by decl (gone)	
+006c9490	free	first	not decided	none: decl 00403ff0 own same, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00403ff0
+006f4930	free	all	not decided	no used copy differs any more: 1									
+006fc7a0	free	all	not decided	no used copy differs any more: 1									
+00715a70	free	first	not decided	none: first pass: 1 means not tried		0	1						007197c0
+00745120	free	first	not decided	none: decl 007463e0 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	2						007463e0 00746560
+007677e0	free	first	not decided	cure in part (first pass: 7 means not tried)	decl:inc:0076b850	1	4	1	32	0	0	0076b850 by decl (gone)	0076b760 0076c470 0076c590 004292c0
+0076eb00	free	all	not decided	cure	decl:inc	3	0	3	23	0	0	00440f00 by decl (gone); 004676ef by decl (gone); 00467831 by decl (gone)	
+00785620	free	first	not decided	none: first pass: 1 means not tried		0	1						00786140
+0079d360	free	all	not decided	cure	decl:inc	1	0	1	29	0	0	006a3950 by decl (gone)	
+0079d7e0	free	all	not decided	cure	decl:inc	1	0	1	20	0	0	006a3950 by decl (gone)	
+007a3f30	free	first	not decided	none: first pass: 1 means not tried		0	2						007a2f90 007a3ac0
+007d46d0	free	first	not decided	none: first pass: 2 means not tried		0	1						007d4ce0
+007db2e0	free	all	not decided	no used copy differs any more: 1									
+007f5ae0	free	first	not decided	none: first pass: 1 means not tried		0	1						007f5d20
+007f67c0	free	first	not decided	none: first pass: 2 means not tried		0	1						007f70d0
+007f68b0	free	first	not decided	none: first pass: 2 means not tried		0	1						007f7340
+007f9960	free	first	not decided	none: first pass: 1 means not tried		0	1						007f9c00
+007fecb0	free	first	not decided	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; decl 00454886 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	2						00440990 00454886
+00804020	free	first	not decided	none: decl 008092d0 own CHANGED, tables same, worse 0, undefined 6; first pass: 1 means not tried		0	3						008060c0 00806cf0 008092d0
+008099b0	free	all	not decided	own function not read									
+0080cc40	free	all	not decided	cure	decl:inc	1	0	1	3	0	0	004ac940 by decl (gone)	
+008315c0	free	first	not decided	none: decl 00403ff0 own same, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00403ff0
+0083f420	free	all	not decided	no used copy differs any more: 1									
+0083f650	free	all	not decided	no used copy differs any more: 1									
+0083fc00	free	all	not decided	no used copy differs any more: 2									
+0083fce0	free	all	not decided	no used copy differs any more: 3									
+008400b0	free	all	not decided	no used copy differs any more: 4									
+00840740	free	all	not decided	no used copy differs any more: 4									
+00840b60	free	all	not decided	no used copy differs any more: 1									
+00863ca0	free	first	not decided	cure in part (first pass: 1 means not tried)	decl:inc:004ac940	1	1	1	8	0	0	004ac940 by decl (gone)	00863e70
+008657e0	free	first	not decided	none: first pass: 5 means not tried		0	2						00865650 008656b0
+00877720	free	first	not decided	none: first pass: 1 means not tried		0	1						00878430
+00878390	free	first	not decided	none: first pass: 2 means not tried		0	1						008780d0
+008a8010	free	first	not decided	none: first pass: 1 means not tried		0	1						008adcc0
+008dcb60	free	first	not decided	none: first pass: 4 means not tried		0	1						008e3bb0
+008dd7e0	free	all	not decided	cure	decl:inc	1	0	1	11	0	0	004ac940 by decl (gone)	
+008ddad0	free	all	not decided	cure	decl:inc	1	0	1	13	0	0	004ac940 by decl (gone)	
+008f2280	free	first	not decided	none: first pass: 1 means not tried		0	1						008f28a0
+0090d030	free	first	not decided	cure in part (first pass: 1 means not tried)	decl:inc:0090dfb0	1	1	1	16	0	0	0090dfb0 by decl (gone)	0090e4a0
+009104d0	free	first	not decided	none: first pass: 3 means not tried		0	1						00910a90
+00913f30	free	first	not decided	none: first pass: 1 means not tried		0	2						009142b0 00914330
+00914650	free	first	not decided	none: first pass: 1 means not tried		0	1						009147e0
+00920480	free	first	not decided	none: first pass: 1 means not tried		0	1						009200c0
+00941fc0	free	first	not decided	none: first pass: 1 means not tried		0	1						00942390
+00959800	free	first	not decided	none: first pass: 1 means not tried		0	2						00959380 009595c0
+0095b820	free	first	not decided	none: first pass: 6 means not tried		0	1						008e3eb0
+0095ddf0	free	first	not decided	none: first pass: 1 means not tried		0	1						0095da90
+009609b0	free	first	not decided	none: first pass: 1 means not tried		0	1						00961080
+00964360	free	first	not decided	none: first pass: 1 means not tried		0	1						00964230
+00964ca0	free	first	not decided	none: first pass: 1 means not tried		0	2						00964ef0 009642d0
+00969e70	free	first	not decided	none: first pass: 2 means not tried		0	1						00969fb0
+00970f30	free	all	not decided	cure	decl:inc	1	0	1	3	0	0	004ac940 by decl (gone)	
+009710d0	free	all	not decided	cure	decl:inc	1	0	1	3	0	0	004ac940 by decl (gone)	
+00972830	free	first	not decided	none: first pass: 1 means not tried		0	1						007fd110
+00972990	free	first	not decided	none: first pass: 2 means not tried		0	1						007fcef0
+00972f30	free	first	not decided	none: first pass: 5 means not tried		0	2						007fd110 0096bcb0
+0099ba70	free	first	not decided	none: decl 005149f0 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						005149f0
+0099bb80	free	first	not decided	none: decl 005149f0 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						005149f0
+00a0f040	free	first	not decided	none: first pass: 1 means not tried		0	1						00a0ef90
+00a7a7f0	free	first	not decided	none: first pass: 12 means not tried		0	3						00a827d0 00a83420 00a85930
+00a852b0	free	first	not decided	none: first pass: 9 means not tried		0	2						00a83030 00a84c20
+00ac2be0	free	first	not decided	none: decl 004676ef own CHANGED, tables same, worse 0, undefined 0; decl 00467831 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	2						004676ef 00467831
+00ad9770	free	first	not decided	none: decl 00adce60 own CHANGED, tables same, worse 0, undefined 0; decl 00adca30 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	2						00adce60 00adca30
+00ad9980	free	first	not decided	none: decl 00adca30 own CHANGED, tables same, worse 0, undefined 0; decl 00451583 own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	3						00adce60 00adca30 00451583
+00afe6f0	free	first	not decided	none: first pass: 7 means not tried		0	2						00afe4b0 00afe5c0
+00afe7c0	free	first	not decided	none: first pass: 7 means not tried		0	2						00afe4b0 00afe5c0
+00b21a50	free	first	not decided	none: first pass: 2 means not tried		0	1						004649a3
+00e7f330	free	all	not decided	cure	decl:inc	1	0	1	3	0	0	00440f00 by decl (gone)	
+00f37660	free	first	not decided	none: decl 00f38770 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00f38770
+00f386d0	free	first	not decided	none: first pass: 1 means not tried		0	1						00f38770
+00f3e6b0	free	first	not decided	none: decl 00f3f960 own CHANGED, tables same, worse 0, undefined 0; decl 00f3e120 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	2						00f3f960* 00f3e120*
+00f3f960	free	first	not decided	none: first pass: 9 means not tried		0	2						00f3b760 00f3b7d0
+004091c0	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc:00412450	1	2	1	10	0	0	00412450 by decl (gone)	004125a0 00412330
+004126e0	free	first	same	none: first pass: 1 means not tried		0	1						0040fbf0
+004174f1	free	all	same	cure	decl:inc	1	0	1	3	0	0	00418fbc by decl (gone)	
+0041e6d3	free	first	same	cure in part (first pass: 18 means not tried)	decl:inc:0042b707	1	6	1	100	0	0	0042b707 by decl (gone)	0042b677 0042b636 0042b467 0042b4c3 0042d5b1 0041c7c0
+00427216	free	first	same	cure in part (first pass: 11 means not tried)	decl:inc:0042d4d3	1	2	1	8	0	0	0042d4d3 by decl (gone)	0042aa96 0042d5b1
+0042b4c3	free	first	same	none: first pass: 3 means not tried		0	2						0042a008 0042ab8a
+0042b646	free	first	same	none: first pass: 12 means not tried		0	2						00429fbe 0042aadc
+0042b687	free	all	same	cure	decl:inc	2	0	3	1	0	0	00429fe3 by decl (gone); 0042ab33 by decl (gone)	
+0042b6b8	free	first	same	none: first pass: 3 means not tried		0	2						0042a008 0042ab8a
+0042b98b	free	first	same	none: first pass: 1 means not tried		0	1						0042b5a8
+0042ba13	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0042ba99	free	all	same	cure	decl:inc	1	0	2	0	0	0	0042b5ca by decl (gone)	
+0042bb21	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0042bba7	free	all	same	cure	decl:inc	1	0	2	0	0	0	0042b5ec by decl (gone)	
+0042bc2f	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0042bd4a	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 15 means not tried		0	2						0042aab3 00429950
+0042c082	free	first	same	none: decl 004292c0 own CHANGED, tables same, worse 1, undefined 0; decl 004294e2 own CHANGED, tables same, worse 1, undefined 0; first pass: 12 means not tried		0	2						004292c0 004294e2
+0042c1c1	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+0042c300	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+0042c940	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 26 means not tried		0	4						004292c0 0042aab3 004294e2 00429950
+0042cb08	free	all	same	cure	decl:inc	2	0	3	0	0	0	0042a944 by decl (gone); 0042bdf0 by decl (gone)	
+0042cc98	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 15 means not tried		0	2						0042aab3 00429950
+0042cde0	free	first	same	none: first pass: 2 means not tried		0	1						0042a8bd
+0042cee3	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0042cf69	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 26 means not tried		0	4						004292c0 0042aab3 004294e2 00429950
+0042d2c6	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+0042d5b1	free	all	same	cure	decl:inc	2	0	2	2	0	0	0042aa96 by decl (gone); 0042d4d3 by decl (gone)	
+0042e17c	free	all	same	cure	decl:inc	2	0	2	0	0	0	0042f9a0 by decl (gone); 0042fd6f by decl (gone)	
+0042e204	free	all	same	cure	decl:inc	1	0	1	3	0	0	0042f974 by decl (gone)	
+00431363	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004313e9	free	all	same	cure	decl:inc	1	0	2	0	0	0	00431471 by decl (gone)	
+004321e0	free	first	same	none: first pass: 2 means not tried		0	1						004321f0
+00432aa8	free	all	same	cure	decl:inc	1	0	2	0	0	0	00431471 by decl (gone)	
+00433273	free	all	same	cure	decl:inc	2	0	4	0	0	0	0043336a by decl (gone); 0043332c by decl (gone)	
+00440d70	free	first	same	none: first pass: 2 means not tried		0	1						00440260
+00449440	free	first	same	none: first pass: 6 means not tried		0	1						00449130
+0044c72b	free	all	same	cure	decl:inc	3	0	5	1	0	0	00412130 by decl (gone); 00412330 by decl (gone); 004128a0 by decl (gone)	
+00455dff	free	all	same	cure	decl:inc	1	0	2	3	0	0	00414ea0 by decl (gone)	
+00457936	free	all	same	cure	decl:inc	1	0	2	1	0	0	00414ea0 by decl (gone)	
+0045c212	free	first	same	none: first pass: 1 means not tried		0	1						0045c2a2
+0045c442	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045c4d2 by decl (gone)	
+0045c811	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045c8a1 by decl (gone)	
+0045ca09	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0045ca8f	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045c8a1 by decl (gone)	
+0045d871	free	all	same	cure	decl:own	1	0	2	0	0	0	0045d901 by decl (gone)	
+0045dbf2	free	all	same	cure	decl:own	1	0	1	1	0	0	004294e2 by decl (gone)	
+0045dc78	free	all	same	cure	decl:own	1	0	2	0	0	0	0045d901 by decl (gone)	
+0045dd9f	free	first	same	none: first pass: 1 means not tried		0	1						0045de2f
+0045e074	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0045e0fa	free	first	same	none: first pass: 1 means not tried		0	1						0045de2f
+0045e221	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045e2b1 by decl (gone)	
+0045e42e	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0045e4b4	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045e2b1 by decl (gone)	
+0045e707	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045e797 by decl (gone)	
+0045ed88	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0045ee0e	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045e797 by decl (gone)	
+0045f0ad	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045f13d by decl (gone)	
+0045f477	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0045f4fd	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045f13d by decl (gone)	
+0046140e	free	all	same	cure	decl:inc	1	0	2	0	0	0	0046149e by decl (gone)	
+00461533	free	all	same	cure	decl:inc	1	0	2	0	0	0	004615c3 by decl (gone)	
+00461786	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0046180c	free	all	same	cure	decl:inc	1	0	2	0	0	0	0046149e by decl (gone)	
+004619ba	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00461a40	free	all	same	cure	decl:inc	1	0	2	0	0	0	004615c3 by decl (gone)	
+00461c63	free	all	same	cure	decl:inc	1	0	2	0	0	0	00461cf3 by decl (gone)	
+0046225c	free	all	same	cure	decl:inc	1	0	2	0	0	0	004622ec by decl (gone)	
+00462381	free	all	same	cure	decl:inc	1	0	2	0	0	0	00462411 by decl (gone)	
+00463057	free	first	same	none: first pass: 1 means not tried		0	1						004630e7
+0046381b	free	first	same	none: first pass: 5 means not tried		0	1						004047a0
+00463e2e	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00463eb4	free	all	same	cure	decl:inc	1	0	2	0	0	0	004622ec by decl (gone)	
+00464733	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004647b9	free	first	same	none: first pass: 1 means not tried		0	1						004630e7
+00465d36	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00465dbc	free	all	same	cure	decl:inc	1	0	2	0	0	0	00461cf3 by decl (gone)	
+004661c5	free	all	same	cure	decl:inc	1	0	2	0	0	0	00466255 by decl (gone)	
+00466939	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004669bf	free	all	same	cure	decl:inc	1	0	2	0	0	0	00462411 by decl (gone)	
+004695b3	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00469639	free	first	same	none: first pass: 1 means not tried		0	1						0045c2a2
+0046fb43	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0046fbc9	free	all	same	cure	decl:inc	1	0	2	0	0	0	0045c4d2 by decl (gone)	
+0047297f	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00472a05	free	all	same	cure	decl:inc	1	0	2	0	0	0	00466255 by decl (gone)	
+00476024	free	all	same	no used copy differs any more: 1									
+0047652b	free	all	same	cure	decl:inc	3	0	3	3	0	0	00476672 by decl (gone); 0047662a by decl (gone); 0046f43e by decl (gone)	
+004769d0	free	all	same	cure	decl:inc	2	0	3	2	0	0	00476b17 by decl (gone); 00476acf by decl (gone)	
+00478ae5	free	all	same	no used copy differs any more: 1									
+00479466	free	all	same	cure	decl:inc	2	0	3	0	0	0	004795e0 by decl (gone); 00479595 by decl (gone)	
+00479ef4	free	all	same	cure	decl:inc	2	0	3	1	0	0	0047a03c by decl (gone); 00479ff3 by decl (gone)	
+0047a2f5	free	all	same	cure	decl:inc	2	0	3	0	0	0	0047a452 by decl (gone); 0047a407 by decl (gone)	
+0047a9f0	free	all	same	no used copy differs any more: 1									
+0047c8c0	free	first	same	none: decl 0047b760 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						0047b760
+0047da50	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0047dc69	free	all	same	cure	decl:inc	1	0	1	0	0	0	0040f020 by decl (gone)	
+0047e651	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00485dbc
+0047e9ae	free	all	same	cure	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	2	2	0	4	0040f020 by c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0047f30f	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00485dbc
+004804de	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	2						00485dbc 0040f0a0
+004830a1	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	2						00485dbc 0040f0a0
+00485d30	free	first	same	none: first pass: 1 means not tried		0	1						00485779
+00485eee	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+00488b20	free	first	same	none: first pass: 1 means not tried		0	1						0048cc60
+0048e78e	free	all	same	no used copy differs any more: 1									
+00490927	free	first	same	cure in part (first pass: 4 means not tried)	decl:inc:004365b0	1	1	1	1	0	0	004365b0 by decl (gone)	0043dbf0
+00490a22	free	first	same	none: decl 0043dbf0 own CHANGED, tables same, worse 0, undefined 0; first pass: 4 means not tried		0	1						0043dbf0
+00492973	free	first	same	cure in part (first pass: 5 means not tried)	decl:inc:004937cb b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	2	2	6	10	0	0	004937cb by decl (gone); 0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	00493a40 00493c7d
+00493e5f	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00493efc	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+00493f48	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+004940ac	free	first	same	none: first pass: 1 means not tried		0	1						00493a5a
+004941f2	free	first	same	none: first pass: 11 means not tried		0	2						004939bf 004939ea
+004959e0	free	all	same	cure	decl:inc	1	0	1	17	0	0	00412330 by decl (gone)	
+0049a0b0	free	all	same	cure	decl:inc:0049b480 decl:inc:0043336a a:FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26	3	0	3	17	0	0	0049b480 by decl (gone); 0043336a by decl (gone); 00485ff3 by a:FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26	
+0049b5a0	free	all	same	cure	decl:own	1	0	1	6	0	0	0049b480 by decl (gone)	
+0049b6b0	free	all	same	cure	decl:inc	1	0	1	2	0	0	0049b480 by decl (gone)	
+004a0d90	free	all	same	cure	a:FABLE_RETAIL_STLP_FILL_CHAR	1	0	1	20	0	4	00410f30 by a:FABLE_RETAIL_STLP_FILL_CHAR	
+004a21f0	free	first	same	none: decl 00486189 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	2						00485b44 00486189
+004b05c0	free	first	same	none: first pass: 14 means not tried		0	4						004b8d70 004045c0 004109a0 00410be0
+004b0b90	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+004b27f0	free	all	same	cure	decl:inc	1	0	1	2	0	0	004b97d0 by decl (gone)	
+004b2b70	free	first	same	none: decl 00433530 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						00433530
+004b4e30	free	all	same	cure	decl:inc	1	0	1	2	0	0	004b9750 by decl (gone)	
+004b4f30	free	all	same	cure	decl:inc	1	0	1	2	0	0	004b9750 by decl (gone)	
+004b5080	free	all	same	cure	decl:inc	1	0	1	5	0	0	004bb400 by decl (gone)	
+004b5500	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:004b97d0	1	1	1	43	0	0	004b97d0 by decl (gone)	004bb2e0
+004b9fb0	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+004bb810	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+004c4430	free	first	same	none: first pass: 1 means not tried		0	1						004c1d40
+004c6b60	free	first	same	none: first pass: 1 means not tried		0	1						004c65d0
+004dd80b	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+004dd875	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+004dfdbb	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+004e0ae8	free	all	same	cure	decl:inc	1	0	1	1	0	0	004df88a by decl (gone)	
+004e1c8a	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+004e1d20	free	first	same	cure in part (first pass: 6 means not tried)	decl:inc	1	1	2	3	0	0	004d788d by decl (gone)	004da56a
+004e3526	free	first	same	none: first pass: 1 means not tried		0	2						004da4fa 004da525
+004e4399	free	first	same	none: first pass: 1 means not tried		0	1						004e4429
+004e4c89	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e4d19 by decl (gone)	
+004e4e3a	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e4eca by decl (gone)	
+004e4f5f	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e4fef by decl (gone)	
+004e5170	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e51f6	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e4fef by decl (gone)	
+004e539f	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e5425	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e4eca by decl (gone)	
+004e553f	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e55cf by decl (gone)	
+004e5726	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e57ac	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e55cf by decl (gone)	
+004e58eb	free	first	same	none: first pass: 1 means not tried		0	1						004e597b
+004e5b21	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e5ba7	free	first	same	none: first pass: 1 means not tried		0	1						004e597b
+004e6180	free	first	same	none: first pass: 1 means not tried		0	1						004e6210
+004e63e0	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e6466	free	first	same	none: first pass: 1 means not tried		0	1						004e6210
+004e6593	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e6623 by decl (gone)	
+004e66b8	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e6748 by decl (gone)	
+004e6918	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e699e	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e6623 by decl (gone)	
+004e6bb3	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e6c39	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e6748 by decl (gone)	
+004e6e9e	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+004e7bb5	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e7c3b	free	first	same	none: first pass: 1 means not tried		0	1						004e4429
+004e9213	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e9299	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e4bee by decl (gone)	
+004e9442	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004e94c8	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e4d19 by decl (gone)	
+004e9a21	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e9ab1 by decl (gone)	
+004ebb1c	free	all	same	cure	decl:inc	1	0	1	6	0	0	004e81c1 by decl (gone)	
+004ec28c	free	all	same	cure	decl:inc	1	0	2	0	0	0	004ec31c by decl (gone)	
+004ec3b1	free	all	same	cure	decl:inc	1	0	2	0	0	0	004ec441 by decl (gone)	
+004ec717	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004ec79d	free	all	same	cure	decl:inc	1	0	2	0	0	0	004ec31c by decl (gone)	
+004ec9d3	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004eca59	free	all	same	cure	decl:inc	1	0	2	0	0	0	004ec441 by decl (gone)	
+004ece60	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+004ecee6	free	all	same	cure	decl:inc	1	0	2	0	0	0	004e9ab1 by decl (gone)	
+004ecf6e	free	all	same	no used copy differs any more: 1									
+004ed04d	free	all	same	no used copy differs any more: 1									
+004ed953	free	all	same	no used copy differs any more: 1									
+004eda32	free	all	same	no used copy differs any more: 1									
+004ede2b	free	all	same	cure	decl:inc	2	0	3	1	0	0	004edf8c by decl (gone); 004edf44 by decl (gone)	
+004edf0a	free	all	same	cure	decl:inc	2	0	3	1	0	0	004edf8c by decl (gone); 004edf44 by decl (gone)	
+004ee23f	free	all	same	cure	decl:inc	1	0	1	321	0	0	004e1b5d by decl (gone)	
+004f927a	free	all	same	cure	decl:inc	1	0	2	0	0	0	004f930a by decl (gone)	
+004f96d3	free	all	same	cure	decl:inc	4	0	5	0	0	0	004f9784 by decl (gone); 004f9763 by decl (gone); 00450903 by decl (gone); 0045128d by decl (gone)	
+004f98a4	free	all	same	cure	decl:inc	3	0	4	0	0	0	004f9934 by decl (gone); 004da252 by decl (gone); 004db853 by decl (gone)	
+004f99de	free	all	same	cure	decl:inc	1	0	2	0	0	0	004f9a6e by decl (gone)	
+004f9c07	free	all	same	no used copy differs any more: 1									
+004fa0a9	free	all	same	cure	decl:inc	2	0	3	2	0	0	004fa1f0 by decl (gone); 004fa1a8 by decl (gone)	
+004fbf60	free	first	same	none: decl 0050f550 own CHANGED, tables same, worse 0, undefined 0; first pass: 4 means not tried		0	1						0050f550
+00501450	free	first	same	none: decl 004ac380 own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	1						004ac380
+00516af0	free	first	same	none: decl 0050dee0 own CHANGED, tables same, worse 1, undefined 0; first pass: 10 means not tried		0	2						00429950 0050dee0
+005179c0	free	first	same	none: first pass: 1 means not tried		0	1						00513b00
+0051b880	free	first	same	none: first pass: 6 means not tried		0	1						00511ce0
+00522530	free	all	same	cure	decl:inc	1	0	2	1	0	0	00486189 by decl (gone)	
+0052a2d0	free	first	same	none: decl 00527ac0 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						00527ac0
+0052afb0	free	first	same	none: first pass: 1 means not tried		0	1						00527e60
+0052d900	free	first	same	none: first pass: 1 means not tried		0	1						0052dec0
+0052d940	free	first	same	none: first pass: 1 means not tried		0	1						0052dec0
+00531560	free	first	same	none: decl 00535470 own same, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00535470
+00532d90	free	first	same	none: decl 0042a1b6 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						0042a1b6
+005331a0	free	first	same	none: first pass: 6 means not tried		0	1						0042cb08
+005334a0	free	all	same	cure	decl:inc	1	0	1	27	0	0	0042a1b6 by decl (gone)	
+00533720	free	all	same	cure	decl:inc	1	0	1	27	0	0	0042a1b6 by decl (gone)	
+00533bc0	free	first	same	none: first pass: 6 means not tried		0	1						005359d0
+00535ab0	free	all	same	cure	decl:inc	1	0	1	27	0	0	0042a1b6 by decl (gone)	
+00535ac0	free	all	same	cure	decl:inc	1	0	1	27	0	0	0042a1b6 by decl (gone)	
+00535b10	free	first	same	none: first pass: 5 means not tried		0	1						00429c58
+0053822b	free	first	same	cure in part (first pass: 6 means not tried)	decl:inc:00467831	1	1	1	6	0	0	00467831 by decl (gone)	00485dbc
+005385ae	free	first	same	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0042d5b1
+005392fc	free	first	same	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0042d5b1
+0053a0a1	free	first	same	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0042d5b1
+0053cb20	free	first	same	none: first pass: 3 means not tried		0	1						0053c94a
+0053cd69	free	first	same	none: first pass: 4 means not tried		0	2						0053cc38 0053cc6a
+0053cef6	free	first	same	none: first pass: 13 means not tried		0	3						0053cb9b 0053cca5 0053ccd0
+0053f1c0	free	first	same	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0042d5b1
+00544c10	free	first	same	none: first pass: 4 means not tried		0	1						00429f43
+005453d0	free	first	same	none: first pass: 6 means not tried		0	1						0042d5b1
+00546320	free	first	same	none: first pass: 6 means not tried		0	1						0042d5b1
+00549b20	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00429f43	1	1	2	17	0	0	00429f43 by decl (gone)	0054a2a0
+0054b4b0	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00429f43	1	1	2	18	0	0	00429f43 by decl (gone)	0054a2a0
+0054d170	free	first	same	none: first pass: 6 means not tried		0	1						0042d5b1
+00550dc0	free	first	same	none: first pass: 1 means not tried		0	1						00553e60
+005518e0	free	first	same	none: first pass: 6 means not tried		0	1						0042d5b1
+00551bc0	free	first	same	none: first pass: 6 means not tried		0	1						0042d5b1
+00551ea0	free	first	same	none: first pass: 11 means not tried		0	2						0042d5b1 005359d0
+005537f0	free	first	same	none: decl 00553340 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						00553340
+00553e60	free	first	same	none: first pass: 6 means not tried		0	1						004294e2
+00558e10	free	all	same	cure	decl:inc	1	0	6	-3	0	0	00429f43 by decl (gone)	
+0055b040	free	all	same	cure	decl:inc	1	0	1	11	0	0	00429f43 by decl (gone)	
+0055bd50	free	first	same	none: first pass: 1 means not tried		0	1						0052dec0
+00568230	free	first	same	none: decl 00566210 own CHANGED, tables same, worse 1, undefined 0; first pass: 4 means not tried		0	1						00566210
+005692b0	free	first	same	none: first pass: 6 means not tried		0	1						004294e2
+0056f177	free	all	same	cure	decl:inc	1	0	1	1	0	0	0041ba30 by decl (gone)	
+0056f30b	free	all	same	cure	decl:inc	1	0	1	4	0	0	004292c0 by decl (gone)	
+0056f615	free	all	same	cure	decl:inc	1	0	2	0	0	0	0042aa29 by decl (gone)	
+0056fbed	free	all	same	cure	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	2	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0056ff3d	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0056ff81	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0056ffc5	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+00570009	free	all	same	cure	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	2	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+00570161	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+005701da	free	all	same	cure	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	2	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+00570332	free	all	same	cure	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	0	1	26	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+00571280	free	all	same	cure	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	0	1	26	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+005726a0	free	first	same	cure in part (first pass: 13 means not tried)	decl:inc	3	2	4	11	0	0	004292c0 by decl (gone); 0042a008 by decl (gone); 0042ab8a by decl (gone)	0042bed4 0042cd84
+005729d8	free	all	same	cure	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	0	1	28	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+00573792	free	all	same	cure	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	0	1	28	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+00574576	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00485dbc
+00576c4f	free	first	same	none: first pass: 2 means not tried		0	1						0057914c
+00576ed1	free	first	same	none: first pass: 3 means not tried		0	1						00579114
+00577216	free	first	same	cure in part (first pass: 6 means not tried)	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	1	1	24	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	00485dbc
+005796fe	free	all	same	cure	decl:own	1	0	2	0	0	0	005794a1 by decl (gone)	
+005798a3	free	first	same	none: first pass: 1 means not tried		0	1						00578c50
+00579958	free	all	same	cure	decl:own	1	0	1	1	0	0	004294e2 by decl (gone)	
+00579fd8	free	all	same	no used copy differs any more: 4									
+0057a060	free	all	same	no used copy differs any more: 3									
+0057a124	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0057a1aa	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0057aeb4	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+0057b05f	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057b0f7	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057b169	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057b1db	free	all	same	cure	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057b26f	free	first	same	cure in part (first pass: 3 means not tried)	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	1	1	2	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	0048dae0
+0057b327	free	all	same	cure	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057bb8d	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057bc6e	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057be71	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+0057c239	free	all	same	cure	decl:inc	1	0	1	0	0	0	004365b0 by decl (gone)	
+0057c2e6	free	all	same	cure	decl:inc	1	0	1	2	0	0	0040f020 by decl (gone)	
+0057c4f1	free	first	same	none: first pass: 6 means not tried		0	1						004acb50
+0057cb7e	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0057d5a0	free	all	same	cure	decl:inc	2	0	2	2	0	0	0040f020 by decl (gone); 004365b0 by decl (gone)	
+0057d9fd	free	first	same	none: first pass: 4 means not tried		0	1						0040f020
+0057daf5	free	first	same	none: first pass: 4 means not tried		0	1						0040f020
+0057dc22	free	first	same	none: a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, worse 0; a:FABLE_RETAIL_STLP_BITSET_TEST_DECL own same, tables same, worse 0; firs		0	2						0040f020 00410de0
+0057df85	free	first	same	none: first pass: 1 means not tried		0	1						005800d6
+0057e2f1	free	first	same	cure in part (first pass: 3 means not tried)	decl:inc	6	1	8	7	0	0	004292c0 by decl (gone); 00433040 by decl (gone); 00433530 by decl (gone); 004408a0 by decl (gone); 0044bff0 by decl (gone); 00568850 by decl (gone)	00485ff3
+0057fcdd	free	all	same	no used copy differs any more: 1									
+0057fd32	free	first	same	none: first pass: 1 means not tried		0	1						0057f188
+0058034c	free	first	same	none: first pass: 1 means not tried		0	1						0057f29e
+005807fa	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 15 means not tried		0	2						0042aab3 00429950
+005808a0	free	all	same	cure	decl:inc	1	0	2	0	0	0	00580428 by decl (gone)	
+00580b59	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 0, undefined 0; first pass: 26 means not tried		0	4						004292c0 0042aab3 004294e2 00429950
+00580d21	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00580da7	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00580df2	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+00580e3d	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00580e89	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00580ed5	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+00580f20	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00580f6c	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+00580fb8	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+00581003	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+0058104f	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+005812df	free	first	same	none: first pass: 6 means not tried		0	1						0042aab3
+005820e7	free	first	same	none: decl 00429c15 own CHANGED, tables same, worse 0, undefined 0; decl 00428928 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	2						00429c15 00428928
+00582673	free	first	same	none: decl 00429c15 own CHANGED, tables same, worse 0, undefined 0; decl 00428928 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	2						00429c15 00428928
+0058301a	free	all	same	cure	decl:own	1	0	2	4	0	0	0042aa29 by decl (gone)	
+00583bd5	free	all	same	cure	decl:inc	2	0	2	0	0	0	0040f020 by decl (gone); 004365b0 by decl (gone)	
+00583cd4	free	all	same	cure	decl:inc	1	0	1	5	0	0	0040f020 by decl (gone)	
+00583e26	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	2	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0058400a	free	first	same	cure in part (first pass: 4 means not tried)	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	1	1	2	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	0040f020
+005840a6	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	2	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+00584157	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+005841f9	free	first	same	cure in part (first pass: 5 means not tried)	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	1	4	12	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	004365b0
+005849ea	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+00584af6	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+00584b42	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00584f15	free	all	same	cure	decl:inc	1	0	1	4	0	0	00429c15 by decl (gone)	
+00584fe3	free	all	same	cure	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0058578b	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00485dbc
+00587b93	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+00587bff	free	first	same	cure in part (first pass: 6 means not tried)	decl:inc:00429fbe decl:inc:0042aadc	2	1	2	7	0	0	00429fbe by decl (gone); 0042aadc by decl (gone)	00485dbc
+0058807d	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00485dbc
+00589a30	free	first	same	none: decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						00485dbc
+0058a0c7	free	first	same	none: decl 005949c3 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005949c3
+0058a763	free	first	same	cure in part (first pass: 6 means not tried)	decl:inc:00429fbe decl:inc:0042aadc b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	3	1	5	8	0	1	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 00429fbe by decl (gone); 0042aadc by decl (gone)	00485dbc
+0058af10	free	first	same	none: decl 0044bff0 own CHANGED, tables same, worse 0, undefined 0; decl 00485dbc own CHANGED, tables same, worse 0, undefined 0; first pass: 25 means not tried		0	6						00414ea0 00433040 0043336a 00433530 0044bff0 00485dbc
+0058e208	free	first	same	none: decl 005949c3 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005949c3
+0058f016	free	first	same	cure in part (first pass: 10 means not tried)	decl:inc:004294e2 decl:inc:004da2ac	2	3	2	15	0	0	004294e2 by decl (gone); 004da2ac by decl (gone)	00592f92 004365b0 004dd287
+0058f649	free	first	same	cure in part (first pass: 13 means not tried)	decl:inc:0042a008 decl:inc:0042ab8a decl:inc:00485dbc b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	4	2	8	12	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 0042a008 by decl (gone); 0042ab8a by decl (gone); 00485dbc by decl (gone)	0042bed4 0042cd84
+0058f9bc	free	first	same	cure in part (first pass: 6 means not tried)	decl:inc:0042d5b1	1	1	1	22	0	0	0042d5b1 by decl (gone)	00485dbc
+00593139	free	first	same	none: first pass: 4 means not tried		0	1						0059269b
+005938f1	free	first	same	none: decl 005930f3 own same, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005930f3
+00593bd6	free	all	same	cure	decl:own	1	0	2	0	0	0	0059388f by decl (gone)	
+00593c5e	free	all	same	cure	decl:own	1	0	1	1	0	0	004294e2 by decl (gone)	
+0059400c	free	first	same	none: first pass: 4 means not tried		0	2						00513a80 00592d43
+005940ec	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+0059422b	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+00594276	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+005942c1	free	all	same	cure	decl:inc	1	0	1	0	0	0	0040f020 by decl (gone)	
+0059430c	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+00594357	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+005943a2	free	all	same	cure	decl:inc	1	0	1	0	0	0	004365b0 by decl (gone)	
+005943eb	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+00594436	free	all	same	cure	decl:own	1	0	1	0	0	0	004365b0 by decl (gone)	
+005946b2	free	first	same	none: decl 005930f3 own same, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005930f3
+0059485b	free	first	same	none: first pass: 1 means not tried		0	1						005926ce
+005954ad	free	all	same	cure	decl:inc	1	0	2	7	0	0	00414ea0 by decl (gone)	
+005958f5	free	all	same	cure	decl:inc	1	0	1	4	0	0	00428905 by decl (gone)	
+00596763	free	all	same	cure	decl:inc	2	0	3	-1	0	0	0059b559 by decl (gone); 0059b5d7 by decl (gone)	
+00597bf2	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:0059b559	1	1	1	2	0	0	0059b559 by decl (gone)	0059b5d7
+00597df7	free	all	same	cure	decl:inc	6	0	7	6	0	0	00412b20 by decl (gone); 00412b70 by decl (gone); 00433040 by decl (gone); 00433530 by decl (gone); 00440990 by decl (gone); 0044bff0 by decl (gone)	
+00598463	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc:0059ae54 decl:inc:00412130 decl:inc:00535900	3	2	4	20	0	0	0059ae54 by decl (gone); 00412130 by decl (gone); 00535900 by decl (gone)	0059b5d7 0040f0a0
+00598a1c	free	first	same	cure in part (first pass: 20 means not tried)	decl:inc:00412130	1	6	2	27	0	0	00412130 by decl (gone)	0059b5d7 00414ea0 00433040 0043336a 00433530 0044bff0
+00599e3f	free	first	same	cure in part (first pass: 6 means not tried)	decl:inc:0059b559 decl:inc:004292c0 pragma:kd	6	2	7	10	0	33	0059b559 by decl (gone); 00412130 by pragma:kd; 0040e290 by pragma:kd; 00412450 by pragma:kd; 004128a0 by pragma:kd; 004292c0 by decl (gone)	0059b5d7 00412330
+0059b1be	free	first	same	none: first pass: 1 means not tried		0	1						0059afab
+0059b246	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+0059b35c	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+0059d820	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+0059d9c2	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0059da10	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0059de04	free	all	same	cure	decl:inc	3	0	4	4	0	0	004292c0 by decl (gone); 0042a008 by decl (gone); 0042ab8a by decl (gone)	
+0059de76	free	all	same	cure	decl:inc:004292c0 decl:inc:0042a008 decl:inc:0042ab8a b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	4	0	6	4	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone); 0042a008 by decl (gone); 0042ab8a by decl (gone)	
+005a04f7	free	first	same	none: decl 00411570 own CHANGED, tables same, worse 0, undefined 7; decl 0042d1b7 own CHANGED, tables same, worse 0, undefined 7; first pass: 28 means not tried		0	5						005b3076 005b3100 00411570 004115a0 0042d1b7
+005a29f4	free	first	same	none: b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, worse 0; c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, w		0	5						005b1904 005b1931 0040f020 004365b0 00429460
+005a3436	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+005a3581	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+005a3e47	free	first	same	none: decl 005b3167 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005b3167
+005a45f6	free	first	same	none: decl 005b3167 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005b3167
+005a4cdd	free	first	same	none: decl 00485dbc own same, tables same, worse 0, undefined 4; decl 0059400c own CHANGED, tables same, worse 0, undefined 4; first pass: 35 means not tried		0	7						005b3076 005b3100 005b30bb 0042d1b7 00485dbc 0059400c 005947b6
+005a5b31	free	first	same	none: decl 005b3100 own same, tables same, worse 0, undefined 3; decl 0042d1b7 own same, tables same, worse 0, undefined 3; first pass: 16 means not tried		0	3						005b3076 005b3100 0042d1b7
+005a731f	free	first	same	none: decl 005b3167 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005b3167
+005a79e6	free	first	same	none: decl 005b3167 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						005b3167
+005a887d	free	first	same	cure in part (first pass: 19 means not tried)	decl:inc:004292c0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	2	5	6	14	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone)	004365b0 0042a008 0042ab8a 0042bed4 0042cd84
+005a8a5d	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+005a8c66	free	first	same	cure in part (first pass: 11 means not tried)	decl:inc:005b1904 decl:inc:005b1931 decl:inc:0042a20a a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	4	2	4	14	0	1	005b1904 by decl (gone); 005b1931 by decl (gone); 0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 0042a20a by decl (gone)	004365b0 00429c15
+005a9a87	free	first	same	cure in part (first pass: 19 means not tried)	decl:inc:004292c0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	2	5	6	14	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone)	004365b0 0042a008 0042ab8a 0042bed4 0042cd84
+005a9cbe	free	first	same	cure in part (first pass: 15 means not tried)	decl:inc:004292c0 decl:inc:0042d4d3 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	3	3	5	15	0	1	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone); 0042d4d3 by decl (gone)	004365b0 0042aa96 0042d5b1
+005aaf28	free	first	same	cure in part (first pass: 15 means not tried)	decl:inc:004292c0 decl:inc:0042d4d3 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	3	3	5	16	0	2	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone); 0042d4d3 by decl (gone)	004365b0 0042aa96 0042d5b1
+005ad305	free	first	same	cure in part (first pass: 5 means not tried)	decl:inc:004294e2 decl:inc:004a9cb0 decl:inc:004ac140 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	4	1	6	17	0	2	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004294e2 by decl (gone); 004a9cb0 by decl (gone); 004ac140 by decl (gone)	004365b0
+005ad571	free	first	same	cure in part (first pass: 15 means not tried)	decl:inc:00412130 decl:inc:004292c0 decl:inc:0042d4d3 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	4	3	7	18	0	2	00412130 by decl (gone); 0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone); 0042d4d3 by decl (gone)	004365b0 0042aa96 0042d5b1
+005ae6af	free	first	same	none: decl 00429c15 own same, tables same, worse 0, undefined 2; first pass: 7 means not tried		0	1						00429c15
+005ae9de	free	first	same	none: decl 00429c15 own same, tables same, worse 0, undefined 1; first pass: 7 means not tried		0	1						00429c15
+005aeaee	free	first	same	none: decl 00429c15 own same, tables same, worse 0, undefined 1; first pass: 7 means not tried		0	1						00429c15
+005b01fe	free	first	same	none: decl 005b2779 own CHANGED, tables same, worse 0, undefined 3; decl 005b27d6 own CHANGED, tables same, worse 0, undefined 3; first pass: 31 means not tried		0	6						005b3100 005b2263 005b22e5 005b322b 005b2779 005b27d6
+005b0aac	free	first	same	none: decl 005b322b own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						005b322b
+005b2337	free	first	same	none: first pass: 1 means not tried		0	1						005b200c
+005b23bf	free	first	same	none: first pass: 1 means not tried		0	1						005b2029
+005b25db	free	first	same	none: first pass: 1 means not tried		0	1						005b206c
+005b2779	free	first	same	none: first pass: 6 means not tried		0	1						005b1afd
+005b48a2	free	first	same	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; first pass: 3 means not tried		0	1						00440990
+005b690b	free	first	same	none: decl 0042d1b7 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0042d1b7
+005bb220	free	all	same	cure	decl:inc	1	0	1	1	0	0	005baf06 by decl (gone)	
+005be284	free	first	same	cure in part (first pass: 4 means not tried)	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	1	1	3	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	0043dbf0
+005bf32d	free	all	same	cure	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	0	1	2	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+005c1e91	free	all	same	cure	decl:inc	1	0	1	3	0	0	005c0563 by decl (gone)	
+005c36c2	free	all	same	own function not read									
+005c552c	free	first	same	cure in part (first pass: 3 means not tried)	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	2	1	10	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	00436ac0 00436c80
+005c66b2	free	first	same	none: decl 0059400c own CHANGED, tables same, worse 0, undefined 0; decl 005947b6 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	2						0059400c 005947b6
+005c8176	free	first	same	none: decl 0059400c own CHANGED, tables same, worse 0, undefined 0; decl 005947b6 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	2						0059400c 005947b6
+005c8459	free	first	same	none: decl 0059400c own CHANGED, tables same, worse 0, undefined 0; decl 005947b6 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	2						0059400c 005947b6
+005c90fc	free	first	same	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 1; first pass: 6 means not tried		0	1						0042d5b1
+005c9a95	free	first	same	none: decl 0059400c own CHANGED, tables same, worse 0, undefined 0; decl 005947b6 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	2						0059400c 005947b6
+005cacb9	free	first	same	none: decl 005cc31b own CHANGED, tables same, worse 0, undefined 2; decl 0042d1b7 own CHANGED, tables same, worse 0, undefined 2; first pass: 6 means not tried		0	3						005cc2d6 005cc31b 0042d1b7
+005cbc36	free	first	same	none: first pass: 6 means not tried		0	1						0042af3c
+005ce0e6	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc:00412130 decl:inc:00412330 decl:inc:004128a0	3	1	4	30	0	0	00412130 by decl (gone); 00412330 by decl (gone); 004128a0 by decl (gone)	0040f0a0
+005d1f0c	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc:00412130 decl:inc:00412330 decl:inc:004128a0	3	1	4	31	0	0	00412130 by decl (gone); 00412330 by decl (gone); 004128a0 by decl (gone)	0040f0a0
+005d85de	free	all	same	cure	decl:inc	1	0	1	1	0	0	005d82f3 by decl (gone)	
+005d86e5	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+005dd670	free	all	same	no used copy differs any more: 1									
+005e0580	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+005e4860	free	first	same	none: first pass: 4 means not tried		0	1						0040f020
+005e4be0	free	first	same	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0042d5b1
+005e5f30	free	all	same	cure	decl:inc	1	0	1	39	0	0	005e9760 by decl (gone)	
+005ee418	free	all	same	cure	decl:inc	1	0	1	0	0	0	0040f020 by decl (gone)	
+005ee6bf	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+005ee887	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+005eea9b	free	first	same	cure in part (first pass: 4 means not tried)	decl:inc:004365b0	1	1	1	1	0	0	004365b0 by decl (gone)	0040f020
+005eede2	free	all	same	cure	decl:own	2	0	2	1	0	0	005f7b76 by decl (gone); 005f9df8 by decl (gone)	
+005eeee6	free	all	same	no used copy differs any more: 1									
+005f1b10	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:005f9ea5	1	1	1	52	0	0	005f9ea5 by decl (gone)	005f9e60
+005f519f	free	all	same	cure	decl:inc:005947b6 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	0	2	58	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 005947b6 by decl (gone)	
+005f6423	free	all	same	cure	decl:inc	1	0	1	0	0	0	005f7f4c by decl (gone)	
+005f6793	free	first	same	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; first pass: 3 means not tried		0	1						00440990
+005f6bd6	free	first	same	none: decl 005f7f4c own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	2						005f7f4c 005f7acc
+005f6e40	free	first	same	cure in part (first pass: 3 means not tried)	decl:inc:005f9df8 decl:inc:00414ea0 decl:inc:00433040 decl:inc:0043336a decl:inc:00433530 decl:inc:00440990 decl:inc:0044bff0	7	2	9	10	0	0	005f9df8 by decl (gone); 00414ea0 by decl (gone); 00433040 by decl (gone); 0043336a by decl (gone); 00433530 by decl (gone); 00440990 by decl (gone); 0044bff0 by decl (gone)	005f7f4c 005f7b76
+005f8750	free	first	same	none: first pass: 3 means not tried		0	1						005f7b76
+005f87c0	free	first	same	none: first pass: 1 means not tried		0	1						005f7b9b
+005f8ec0	free	first	same	none: first pass: 2 means not tried		0	1						005f8828
+005f8f89	free	first	same	none: first pass: 3 means not tried		0	1						005f7b76
+005f926b	free	first	same	none: first pass: 1 means not tried		0	1						005f8c41
+005f92f3	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+005f957e	free	first	same	none: first pass: 1 means not tried		0	2						005f8274 005f8299
+005f9714	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+005f9853	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+005f9992	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+005f99de	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+005f9bfe	free	first	same	none: first pass: 1 means not tried		0	1						005f885c
+005ff190	free	first	same	cure in part (first pass: 6 means not tried)	decl:inc:0042cb08	1	1	2	38	0	0	0042cb08 by decl (gone)	0042d5b1
+00601310	free	all	same	cure	decl:inc	1	0	2	20	0	0	00429f43 by decl (gone)	
+00606300	free	first	same	none: decl 00412330 own CHANGED, tables same, worse 0, undefined 0; decl 00433530 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	2						00412330 00433530
+00607330	free	all	same	cure	decl:inc	1	0	1	48	0	0	00618be0 by decl (gone)	
+006096e0	free	all	same	cure	decl:inc	2	0	3	47	0	0	00618be0 by decl (gone); 00429f43 by decl (gone)	
+00618de0	free	first	same	none: first pass: 11 means not tried		0	2						00617060 00617d50
+00619560	free	all	same	cure	decl:inc	1	0	2	-1	0	0	006190c0 by decl (gone)	
+00626750	free	all	same	cure	decl:inc	1	0	2	21	0	0	00429f43 by decl (gone)	
+00632990	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00632c90	free	all	same	cure	decl:inc	1	0	1	4	0	0	004294e2 by decl (gone)	
+00644ffc	free	first	same	none: first pass: 6 means not tried		0	1						0041be70
+00646762	free	first	same	none: first pass: 5 means not tried		0	1						00405f00
+006495a8	free	all	same	cure	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	0	1	7	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+00649e8b	free	first	same	cure in part (first pass: 5 means not tried)	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	1	1	7	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	004365b0
+0064a060	free	first	same	none: first pass: 8 means not tried		0	2						004365b0 0043dbf0
+0064a2db	free	first	same	none: decl 0056c860 own same, tables CHANGED, worse 0, undefined 0; first pass: 3 means not tried		0	1						0056c860
+0064a3a1	free	all	same	cure	decl:inc	2	0	3	1	0	0	00429fe3 by decl (gone); 0042ab33 by decl (gone)	
+0064ae80	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	2						004365b0 004371a0
+0064b5c1	free	first	same	cure in part (first pass: 4 means not tried)	decl:inc:004365b0	1	1	1	1	0	0	004365b0 by decl (gone)	0043dbf0
+0064b668	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+0064be45	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+0064c869	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+0064d62f	free	first	same	none: first pass: 6 means not tried		0	1						0041be70
+0064d92a	free	first	same	cure in part (first pass: 5 means not tried)	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	1	2	5	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	004365b0
+0064dd9a	free	first	same	cure in part (first pass: 12 means not tried)	decl:inc:00656837 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	2	2	18	0	0	00656837 by decl (gone); 00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	004a93c0 00518dc0
+0064e0da	free	first	same	cure in part (first pass: 4 means not tried)	decl:inc:004365b0	1	1	1	1	0	0	004365b0 by decl (gone)	0043dbf0
+0064e1e4	free	all	same	cure	decl:inc	1	0	1	0	0	0	00440c40 by decl (gone)	
+0064e24f	free	all	same	cure	decl:inc	1	0	1	0	0	0	00440c40 by decl (gone)	
+0064ed4f	free	first	same	none: first pass: 6 means not tried		0	1						0041be70
+00651904	free	all	same	cure	decl:inc	1	0	1	1	0	0	00440c40 by decl (gone)	
+0065574c	free	first	same	none: first pass: 5 means not tried		0	1						004aa190
+006563cf	free	all	same	cure	decl:inc	1	0	1	0	0	0	004365b0 by decl (gone)	
+0065641b	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+00656467	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+006564b3	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+006564fe	free	all	same	cure	decl:inc	1	0	1	0	0	0	004365b0 by decl (gone)	
+0065654a	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+00656595	free	all	same	cure	decl:inc	1	0	1	0	0	0	004365b0 by decl (gone)	
+006565e0	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+0065662b	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00656677	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+00656837	free	first	same	none: first pass: 7 means not tried		0	2						00654eb6 00655828
+00656d5e	free	first	same	none: first pass: 1 means not tried		0	2						006555ce 006555f9
+00659295	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+0065935e	free	all	same	cure	decl:inc	1	0	1	0	0	0	0040f020 by decl (gone)	
+00659800	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:004aa6c0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	3	1	7	10	0	1	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 004aa6c0 by decl (gone)	0065f9ab
+0065a28f	free	first	same	none: first pass: 4 means not tried		0	1						0040f020
+0065a41c	free	all	same	cure	decl:inc:004292c0 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	2	0	2	3	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone)	
+0065a686	free	first	same	none: first pass: 4 means not tried		0	1						0040f020
+0065a7a9	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0065a8ee	free	all	same	cure	decl:own:0065d624 decl:inc:00410de0	2	0	2	3	0	0	0065d624 by decl (gone); 00410de0 by decl (gone)	
+0065aa6f	free	all	same	cure	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	1	0	1	4	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+0065b142	free	all	same	cure	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	0	2	6	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+0065b349	free	all	same	cure	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	6	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0065be6c	free	all	same	cure	decl:inc	1	0	1	14	0	0	0065d89b by decl (gone)	
+0065c1fc	free	all	same	cure	decl:inc	1	0	1	0	0	0	0040f020 by decl (gone)	
+0065c2d0	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	1	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0065c45a	free	all	same	cure	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	6	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0065c5bb	free	all	same	cure	decl:inc:004292c0 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	2	0	2	2	0	0	0040f020 by a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 004292c0 by decl (gone)	
+0065c781	free	first	same	none: first pass: 4 means not tried		0	1						0040f020
+0065cb6b	free	all	same	cure	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	2	2	0	5	0040f020 by c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+0065f9e0	free	first	same	none: first pass: 1 means not tried		0	1						0065da52
+0065fa0a	free	first	same	none: first pass: 1 means not tried		0	1						0065db2a
+0065fa34	free	first	same	none: first pass: 1 means not tried		0	1						0065db43
+0065fa5e	free	first	same	none: first pass: 1 means not tried		0	1						0065db5c
+0065fa88	free	first	same	none: first pass: 1 means not tried		0	1						0065db75
+0065fab2	free	first	same	none: first pass: 1 means not tried		0	1						0065db8e
+0066000a	free	first	same	none: first pass: 1 means not tried		0	1						0065f9ab
+006606f0	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+0066073c	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+00660787	free	first	same	none: first pass: 1 means not tried		0	1						0065da52
+006607fd	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00660848	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+00660894	free	first	same	none: first pass: 1 means not tried		0	1						0065db2a
+0066090a	free	first	same	none: first pass: 1 means not tried		0	1						0065db43
+00660980	free	first	same	none: first pass: 1 means not tried		0	1						0065db5c
+006609f6	free	first	same	none: first pass: 1 means not tried		0	1						0065db75
+00660a6c	free	first	same	none: first pass: 1 means not tried		0	1						0065db8e
+00660ae2	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00660117	1	1	1	8	0	0	00660117 by decl (gone)	0065da52
+00660b5d	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00660141	1	1	1	8	0	0	00660141 by decl (gone)	0065db2a
+00660bd8	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:0066016b	1	1	1	8	0	0	0066016b by decl (gone)	0065db43
+00660c53	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00660195	1	1	1	8	0	0	00660195 by decl (gone)	0065db5c
+00660cce	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:006601bf	1	1	1	8	0	0	006601bf by decl (gone)	0065db75
+00660d49	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:006601e9	1	1	1	8	0	0	006601e9 by decl (gone)	0065db8e
+00660dd8	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+00660e23	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+00660e6e	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+00660eba	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+00660f06	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+00660f6a	free	all	same	cure	decl:inc	1	0	1	1	0	0	004365b0 by decl (gone)	
+006610c7	free	first	same	none: decl 004365b0 own CHANGED, tables same, worse 1, undefined 0; first pass: 5 means not tried		0	1						004365b0
+0066cf00	free	first	same	none: decl 0066e370 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0066e370
+006753f0	free	first	same	none: first pass: 1 means not tried		0	1						00675340
+00678760	free	first	same	none: first pass: 9 means not tried		0	1						004538eb
+0067c520	free	first	same	none: first pass: 5 means not tried		0	1						00431f10
+0067c7e0	free	first	same	none: first pass: 5 means not tried		0	1						00431f10
+0067cad0	free	first	same	none: first pass: 5 means not tried		0	1						0067c7e0
+0067d6b0	free	first	same	none: first pass: 5 means not tried		0	1						00431f10
+006860f0	free	first	same	none: decl 00451583 own CHANGED, tables same, worse 1, undefined 0; first pass: 7 means not tried		0	1						00451583
+0069d300	free	first	same	none: first pass: 7 means not tried		0	2						0069c8f0 0069c970
+006b1a20	free	first	same	none: first pass: 5 means not tried		0	1						006b25e0
+006b1d30	free	first	same	none: first pass: 5 means not tried		0	1						006b25e0
+006b42f0	free	all	same	cure	decl:inc	1	0	1	0	0	0	006b6d90 by decl (gone)	
+006bafb0	free	first	same	none: first pass: 6 means not tried		0	1						006baa90
+006bc380	free	first	same	none: first pass: 1 means not tried		0	1						006bd0f0
+006bc4d0	free	all	same	cure	decl:inc	1	0	2	-1	0	0	006bd6a0 by decl (gone)	
+006bc4f0	free	all	same	cure	decl:inc	1	0	2	-1	0	0	006bd6a0 by decl (gone)	
+006c3620	free	first	same	none: first pass: 1 means not tried		0	1						006c31b0
+006c37d0	free	first	same	none: first pass: 1 means not tried		0	1						006c31b0
+006c3e80	free	first	same	none: decl 0062ed40 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						0062ed40
+006c9220	free	first	same	none: first pass: 6 means not tried		0	1						006c51a0
+006ca8c0	free	first	same	none: decl 005baf28 own CHANGED, tables same, worse 2, undefined 0; decl 005bb346 own CHANGED, tables same, worse 2, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+006cb0d0	free	first	same	none: first pass: 9 means not tried		0	2						005baf28 005bb346
+006cb390	free	first	same	none: first pass: 9 means not tried		0	2						005baf28 005bb346
+006cb470	free	first	same	none: first pass: 9 means not tried		0	2						005baf28 005bb346
+006ce300	free	all	same	cure	decl:inc	1	0	1	2	0	0	006ce530 by decl (gone)	
+006dcb20	free	first	same	none: first pass: 1 means not tried		0	1						004f9763
+006dd1c0	free	first	same	none: first pass: 4 means not tried		0	1						00459083
+006f2110	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+006f3200	free	first	same	none: first pass: 1 means not tried		0	1						006f0300
+006f3340	free	first	same	none: first pass: 1 means not tried		0	1						006f03a0
+006f4d00	free	all	same	no used copy differs any more: 1									
+006f50b0	free	first	same	none: first pass: 1 means not tried		0	1						006f0350
+006f9640	free	first	same	none: first pass: 4 means not tried		0	1						006faf80
+006fc3e0	free	all	same	no used copy differs any more: 1									
+0070aea0	free	all	same	cure	decl:inc	1	0	2	1	0	0	005bb346 by decl (gone)	
+0070b1c0	free	first	same	none: first pass: 5 means not tried		0	1						005bb346
+007204b0	free	first	same	cure in part (first pass: 10 means not tried)	decl:own:0071f290	1	1	1	4	0	0	0071f290 by decl (gone)	00429950
+00720960	free	first	same	none: decl 0071f290 own CHANGED, tables same, worse 1, undefined 0; first pass: 10 means not tried		0	2						00429950 0071f290
+007345d0	free	first	same	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; first pass: 3 means not tried		0	1						00440990
+00747c70	free	first	same	none: first pass: 1 means not tried		0	1						007463e0
+0074a5d0	free	first	same	none: first pass: 6 means not tried		0	1						0066e370
+0076a700	free	first	same	none: decl 007690d0 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						007690d0
+0076b760	free	first	same	none: first pass: 4 means not tried		0	2						007696e0 00769750
+0076b950	free	first	same	none: first pass: 1 means not tried		0	2						007691a0 00769210
+00772490	free	all	same	no used copy differs any more: 1									
+00772510	free	all	same	no used copy differs any more: 1									
+00772590	free	all	same	no used copy differs any more: 1									
+00773ee0	free	all	same	cure	a:FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26	1	0	1	14	0	0	00485ff3 by a:FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26	
+00774100	free	first	same	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; decl 00514160 own CHANGED, tables same, worse 0, undefined 0; first pass: 8 means not tried		0	2						00440990 00514160
+00774b40	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00777a90	1	2	1	6	0	0	00777a90 by decl (gone)	00777430 00777fe0
+00774c60	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00777a90 decl:inc:00777fe0 decl:inc:00485ff3	3	1	3	16	0	0	00777a90 by decl (gone); 00777fe0 by decl (gone); 00485ff3 by decl (gone)	00777430
+00774d20	free	first	same	cure in part (first pass: 7 means not tried)	decl:inc:00777a90 decl:inc:00777fe0	2	2	2	27	0	0	00777a90 by decl (gone); 00777fe0 by decl (gone)	00777430 00778280
+00775c60	free	first	same	none: decl 00433530 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						00433530
+00777b30	free	first	same	none: first pass: 6 means not tried		0	1						00776cf0
+00777ba0	free	first	same	none: decl 00776c60 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						00776c60
+0077b700	free	first	same	none: first pass: 9 means not tried		0	2						005baf28 005bb346
+0077e820	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+0078809b	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	0	2	7	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; 00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone)	
+00789111	free	all	same	cure	decl:own	1	0	1	0	0	0	0040f020 by decl (gone)	
+007893ae	free	first	same	none: first pass: 1 means not tried		0	2						00788f17 00788f42
+007a3410	free	first	same	none: first pass: 1 means not tried		0	1						007a2f90
+007a37b0	free	first	same	none: first pass: 1 means not tried		0	1						007a2f90
+007a3ac0	free	first	same	none: first pass: 1 means not tried		0	1						007a2f90
+007a4140	free	first	same	none: first pass: 1 means not tried		0	1						007a2f90
+007ade60	free	first	same	none: first pass: 1 means not tried		0	1						007abab0
+007bbb3b	free	first	same	none: first pass: 8 means not tried		0	1						00487050
+007bbe34	free	first	same	none: first pass: 8 means not tried		0	1						00487050
+007bc004	free	first	same	none: first pass: 8 means not tried		0	1						00487050
+007bd845	free	first	same	none: first pass: 8 means not tried		0	1						00487050
+007bdb66	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+007bdd77	free	first	same	cure in part (first pass: 11 means not tried)	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	2	2	7	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 004a9760 by decl (gone)	004a96f0 004acb50
+007bde31	free	all	same	cure	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	1	0	1	5	0	0	0040f020 by b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER	
+007be05c	free	first	same	cure in part (first pass: 11 means not tried)	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	2	2	4	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 004a9760 by decl (gone)	004a96f0 004acb50
+007be3e0	free	first	same	cure in part (first pass: 13 means not tried)	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	4	2	7	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 004a9760 by decl (gone)	008f7bd0 004a96f0 004acb50 0076b120
+007be4e0	free	first	same	cure in part (first pass: 13 means not tried)	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	2	4	2	7	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 004a9760 by decl (gone)	008f7bd0 004a96f0 004acb50 0076b120
+007bea08	free	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+007bea53	free	all	same	cure	decl:inc	1	0	1	0	0	0	004365b0 by decl (gone)	
+007c1000	free	all	same	cure	decl:inc	1	0	1	25	0	0	00739550 by decl (gone)	
+007c2480	free	all	same	cure	decl:inc	1	0	1	4	0	0	008f7bd0 by decl (gone)	
+007cb8b0	free	first	same	none: decl 00433530 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						00433530
+007d14b0	free	first	same	none: first pass: 5 means not tried		0	1						00431f10
+007d17a0	free	first	same	none: first pass: 5 means not tried		0	1						00431f10
+007d2260	free	first	same	none: first pass: 1 means not tried		0	1						007d14b0
+007d24f0	free	first	same	none: first pass: 5 means not tried		0	1						00431f10
+007dda30	free	first	same	none: decl 0066e370 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0066e370
+007e9d80	free	first	same	none: first pass: 6 means not tried		0	1						007e9070
+007ea580	free	first	same	none: decl 007eaa40 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						007eaa40
+007f53b0	free	first	same	none: first pass: 5 means not tried		0	1						006b25e0
+008008b0	free	first	same	none: decl 00800da0 own CHANGED, tables same, worse 0, undefined 0; first pass: 4 means not tried		0	1						00800da0
+00802110	free	first	same	none: first pass: 6 means not tried		0	1						004294e2
+00813640	free	first	same	none: first pass: 1 means not tried		0	1						008127f0
+00829760	free	first	same	none: first pass: 6 means not tried		0	1						008294f0
+00835960	free	first	same	none: first pass: 1 means not tried		0	1						00835060
+00836ad0	free	first	same	none: decl 0069ce20 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						0069ce20
+00839420	free	all	same	cure	decl:inc	1	0	1	17	0	0	008f7bd0 by decl (gone)	
+008548b0	free	first	same	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						008f7bd0
+00861e60	free	first	same	none: first pass: 4 means not tried		0	1						0087d590
+0086be40	free	first	same	none: decl 0086e7c0 own CHANGED, tables same, worse 0, undefined 0; decl 0086b2a0 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	3						0086ca20 0086e7c0 0086b2a0
+0086ffc0	free	first	same	none: decl 0086fc00 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0086fc00
+008786e0	free	all	same	cure	decl:inc	1	0	1	5	0	0	00739550 by decl (gone)	
+00881a40	free	first	same	none: first pass: 6 means not tried		0	1						00884c70
+00884710	free	first	same	none: first pass: 1 means not tried		0	1						00882ef0
+00884830	free	first	same	none: decl 00882e00 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						00882e00
+008884d0	free	first	same	none: decl 0088a520 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						0088a520*
+008886e0	free	first	same	none: decl 0088a520 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						0088a520*
+0088b4f0	free	first	same	none: first pass: 6 means not tried		0	1						0088abc0
+008976f0	free	all	same	cure	text:004aaa60	1	0	1	6	0	0	004aaa60 by text:004aaa60	
+0089faa0	free	all	same	cure	text:004aaa60	1	0	1	3	0	0	004aaa60 by text:004aaa60	
+008a1e50	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a1f30	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2020	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2100	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a21e0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a22d0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a23b0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a24c0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2590	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2690	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2770	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2870	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2950	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2a30	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2b30	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2c10	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2cf0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2de0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2ec0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a2fa0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3090	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3170	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3250	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3340	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3420	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3500	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a35f0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a36d0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a38a0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3980	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3a60	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3b60	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3c40	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3d20	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3e10	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3ef0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a3fd0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a40d0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a41b0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a42c0	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a4390	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4480	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4560	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a4650	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4730	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4840	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a4910	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4a00	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4ae0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4be0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4cc0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4da0	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a4e90	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a4f70	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5050	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5140	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5220	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5300	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5400	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a54e0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a55c0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a56c0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a57b0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5890	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a5980	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5a70	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5b50	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a5c40	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5d30	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a5e10	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a5f00	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a60d0	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a61c0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a62b0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6390	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a6480	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6570	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6680	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a6750	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6840	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6950	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a6a20	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6b10	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6bf0	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a6ce0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6dd0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a6eb0	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a6fa0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a7090	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a7170	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a7260	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a7350	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a7430	free	all	same	cure	text:004aaa60	1	0	1	5	0	0	004aaa60 by text:004aaa60	
+008a7520	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a7610	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a76f0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a77f0	free	all	same	cure	text:004aaa60	1	0	1	2	0	0	004aaa60 by text:004aaa60	
+008a7a70	free	first	same	none: first pass: 2 means not tried		0	1						008ac540
+008a8260	free	first	same	none: first pass: 2 means not tried		0	1						008ac540
+008a8f20	free	first	same	none: decl 00433530 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						00433530
+008ac060	free	first	same	none: first pass: 7 means not tried		0	1						008aac50
+008ac9d0	free	first	same	none: first pass: 1 means not tried		0	1						008ac2a0
+008ae420	free	first	same	none: first pass: 1 means not tried		0	1						008aab70
+008aeac0	free	first	same	none: decl 00414e00 own same, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	2						00414e00 008ac200
+008b0b60	free	first	same	none: decl 008b3350 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						008b3350
+008e16a0	free	first	same	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						008f7bd0
+008e20f0	free	first	same	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						008f7bd0
+008e24f0	free	first	same	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						008f7bd0
+008f7e70	free	all	same	cure	decl:inc	1	0	1	3	0	0	008f7bd0 by decl (gone)	
+008f7f50	free	all	same	cure	decl:inc	1	0	1	3	0	0	008f7bd0 by decl (gone)	
+008fcc60	free	first	same	none: first pass: 2 means not tried		0	1						0084eaf0
+00917050	free	all	same	no used copy differs any more: 1									
+009170b0	free	all	same	no used copy differs any more: 1									
+009205d0	free	first	same	none: first pass: 1 means not tried		0	1						00920160
+0093b1d0	free	first	same	none: decl 008ab380 own CHANGED, tables same, worse 0, undefined 1; first pass: 2 means not tried		0	1						008ab380
+0095df40	free	first	same	none: first pass: 1 means not tried		0	1						0095db30
+009652c0	free	all	same	no used copy differs any more: 1									
+0098b5e0	free	all	same	cure	decl:inc	1	0	2	1	0	0	0098da90 by decl (gone)	
+00990cd0	free	first	same	none: first pass: 6 means not tried		0	1						0098ff50
+00990d60	free	first	same	none: first pass: 1 means not tried		0	1						0098ffa0
+00990dc0	free	first	same	none: decl 0098fdd0 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						0098fdd0
+00991030	free	first	same	none: decl 0098fe20 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						0098fe20
+009a3640	free	all	same	own function not read									
+009ab870	free	first	same	none: decl 009aa2d0 own CHANGED, tables same, worse 1, undefined 0; first pass: 10 means not tried		0	2						00429950 009aa2d0
+009abdb0	free	first	same	none: decl 009aa370 own CHANGED, tables same, worse 1, undefined 0; first pass: 10 means not tried		0	2						00429950 009aa370
+009aef60	free	first	same	none: decl 00412330 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						00412330
+009af480	free	first	same	none: decl 00412330 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						00412330
+009b00d0	free	first	same	none: decl 009b60d0 own CHANGED, tables same, worse 0, undefined 0; first pass: 4 means not tried		0	1						009b60d0
+009b5730	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+009b6580	free	first	same	none: decl 009b2730 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						009b2730
+009b7930	free	first	same	none: decl 009b60d0 own CHANGED, tables same, worse 0, undefined 0; first pass: 4 means not tried		0	1						009b60d0
+009c2800	free	first	same	none: decl 009c1f70 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						009c1f70
+009c47a0	free	first	same	cure in part (first pass: 9 means not tried)	decl:inc:009c6640	1	2	1	28	0	0	009c6640 by decl (gone)	004ac380 004b9370
+009c75a0	free	first	same	none: first pass: 1 means not tried		0	1						009c6540
+009cd620	free	first	same	none: decl 0057fcdd own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						0057fcdd
+009cda70	free	first	same	none: decl 00553e60 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00553e60
+009ce050	free	first	same	none: decl 009b6300 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						009b6300
+009d7f40	free	first	same	none: first pass: 1 means not tried		0	1						009d7550
+009ef4d0	free	first	same	none: decl 009ee910 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						009ee910
+009f7890	free	first	same	none: first pass: 3 means not tried		0	1						00405c10
+009fed30	free	first	same	none: decl 00486189 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						00486189
+00a0ef90	free	first	same	none: first pass: 1 means not tried		0	1						00a0ed80
+00a13af0	free	first	same	none: first pass: 6 means not tried		0	1						00a139b0
+00a2ca70	free	first	same	none: first pass: 1 means not tried		0	1						00a2bc00
+00a2ccf0	free	first	same	none: decl 00a2a5a0 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						00a2a5a0
+00a2d3b0	free	first	same	none: first pass: 1 means not tried		0	1						00a2a350
+00a3ad20	free	all	same	cure	decl:inc	1	0	2	0	0	0	00486189 by decl (gone)	
+00a48ba0	free	first	same	none: decl 004294e2 own same, tables same, worse 2, undefined 0; first pass: 6 means not tried		0	1						004294e2
+00a48f10	free	first	same	none: decl 00a4a710 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						00a4a710
+00a49f60	free	first	same	none: first pass: 6 means not tried		0	1						004294e2
+00a4a670	free	first	same	none: first pass: 6 means not tried		0	1						004294e2
+00a546d0	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00a58130	free	all	same	no used copy differs any more: 1									
+00a793d0	free	first	same	none: decl 00a838f0 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00a838f0
+00a79680	free	first	same	none: decl 00a838f0 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00a838f0
+00a84500	free	first	same	none: first pass: 1 means not tried		0	1						00a838f0
+00a8b6c0	free	first	same	none: decl 00a8d750 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						00a8d750
+00a8b990	free	first	same	none: decl 00553e60 own CHANGED, tables same, worse 0, undefined 0; decl 0057fcdd own CHANGED, tables same, worse 0, undefined 0; first pass: 11 means not tried		0	4						00433530 00451583 00553e60 0057fcdd
+00aa65a0	free	first	same	cure in part (first pass: 6 means not tried)	decl:own:00a96c20	1	1	1	3	0	0	00a96c20 by decl (gone)	00464ace
+00ac8c80	free	first	same	none: first pass: 7 means not tried		0	2						0066e370 00920ff0
+00ad28e0	free	first	same	none: decl 0050e130 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						0050e130
+00ad8ed0	free	first	same	none: decl 00451583 own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	1						00451583
+00ae18c0	free	all	same	cure	decl:inc	1	0	1	1	0	0	007c2ab0 by decl (gone)	
+00ae3360	free	all	same	cure	decl:inc	1	0	2	5	0	0	00ae7f30 by decl (gone)	
+00aea6f0	free	first	same	none: first pass: 2 means not tried		0	1						00aea440
+00aebaf0	free	all	same	no used copy differs any more: 2									
+00af28c0	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00af2e70	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00af30f0	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00af31c0	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00af35a0	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00af3920	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00b13530	free	all	same	no used copy differs any more: 1									
+00b21e90	free	all	same	cure	decl:inc	2	0	2	2	0	0	0066e370 by decl (gone); 0075c040 by decl (gone)	
+00b22100	free	all	same	no used copy differs any more: 1									
+00b2c8e0	free	all	same	cure	pragma:ks	1	0	2	2	0	4	00486189 by pragma:ks	
+00b2f240	free	first	same	none: first pass: 4 means not tried		0	1						00b2e5e0
+00b3be10	free	first	same	none: decl 00451583 own CHANGED, tables same, worse 0, undefined 0; decl 00486189 own CHANGED, tables same, worse 0, undefined 0; first pass: 11 means not tried		0	2						00451583 00486189
+00b54890	free	first	same	none: decl 0066e370 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0066e370
+00b54e30	free	first	same	none: decl 0066e370 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0066e370
+00b76bc0	free	all	same	cure	decl:own	1	0	2	0	0	0	00b7edf0 by decl (gone)	
+00b77370	free	first	same	none: first pass: 5 means not tried		0	1						00b7edf0
+00b7fa20	free	first	same	none: first pass: 5 means not tried		0	1						00b7edf0
+00b975e0	free	first	same	none: decl 00b96070 own CHANGED, tables same, worse 1, undefined 0; first pass: 6 means not tried		0	1						00b96070
+00b985d0	free	first	same	none: decl 00b96020 own CHANGED, tables same, worse 1, undefined 0; first pass: 2 means not tried		0	1						00b96020
+00bd8dc0	free	first	same	none: decl 00bd7e30 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						00bd7e30
+00bdf100	free	first	same	none: decl 00bdfe70 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00bdfe70
+00bec680	free	first	same	none: decl 00553e60 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00553e60
+00bee660	free	first	same	none: first pass: 9 means not tried		0	2						005baf28 005bb346
+00bee710	free	first	same	none: first pass: 5 means not tried		0	1						005bb346
+00bee840	free	first	same	none: decl 005baf28 own CHANGED, tables same, worse 1, undefined 0; decl 005bb346 own CHANGED, tables same, worse 1, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+00beea00	free	first	same	none: first pass: 5 means not tried		0	1						005bb346
+00beee40	free	first	same	none: decl 005baf28 own CHANGED, tables same, worse 1, undefined 0; decl 005bb346 own CHANGED, tables same, worse 1, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+00bef640	free	first	same	none: decl 005baf28 own CHANGED, tables same, worse 1, undefined 0; decl 005bb346 own CHANGED, tables same, worse 1, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+00bef700	free	first	same	none: decl 005baf28 own CHANGED, tables same, worse 1, undefined 0; decl 005bb346 own CHANGED, tables same, worse 1, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+00bef830	free	first	same	none: decl 005baf28 own same, tables same, worse 2, undefined 0; decl 005bb346 own same, tables same, worse 2, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+00befa20	free	first	same	none: decl 005baf28 own CHANGED, tables same, worse 1, undefined 0; decl 005bb346 own CHANGED, tables same, worse 1, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+00cb66e0	free	first	same	none: first pass: 10 means not tried		0	1						00429950
+00cb8170	free	first	same	none: decl 00cbb020 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00cbb020
+00cb8440	free	first	same	none: decl 00cbc130 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00cbc130
+00cbf6dc	free	first	same	none: first pass: 5 means not tried		0	1						00cbe09a
+00cd2f60	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 15 means not tried		0	2						0042aab3 00429950
+00cd300b	free	all	same	cure	decl:inc	2	0	3	0	0	0	00cd2395 by decl (gone); 00cd2c5b by decl (gone)	
+00cd3093	free	all	same	cure	decl:inc	1	0	1	2	0	0	004294e2 by decl (gone)	
+00cd3228	free	first	same	cure in part (first pass: 10 means not tried)	decl:inc:007e70e0 decl:inc:008aa8e0 decl:inc:008ab1e0	3	2	3	4	0	0	007e70e0 by decl (gone); 008aa8e0 by decl (gone); 008ab1e0 by decl (gone)	008abd10 00cd2bf1
+00cd3282	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 26 means not tried		0	4						004292c0 0042aab3 004294e2 00429950
+00cd34c5	free	first	same	none: first pass: 12 means not tried		0	2						004292c0 004294e2
+00cd38fc	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 15 means not tried		0	2						0042aab3 00429950
+00cd3a16	free	all	same	cure	decl:inc	2	0	2	2	0	0	00cd20ce by decl (gone); 00cd36c2 by decl (gone)	
+00cd3ab6	free	first	same	none: decl 0042aab3 own CHANGED, tables same, worse 1, undefined 0; first pass: 26 means not tried		0	4						004292c0 0042aab3 004294e2 00429950
+00cd3d2e	free	first	same	none: first pass: 6 means not tried		0	1						0042aab3
+00cd3f50	free	first	same	none: decl 00412330 own CHANGED, tables same, worse 0, undefined 0; decl 00433df0 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	2						00412330 00433df0
+00cdbdc0	free	first	same	none: first pass: 1 means not tried		0	1						00cd4e60
+00cdbf10	free	first	same	none: first pass: 1 means not tried		0	1						00cd4e60
+00cdd0a0	free	first	same	none: first pass: 6 means not tried		0	1						00467686
+00d0f640	free	all	same	cure	decl:inc	1	0	1	23	0	0	00cd344a by decl (gone)	
+00d151d0	free	all	same	cure	text:004ab130	1	0	1	6	0	2	004ab130 by text:004ab130	
+00d19bd0	free	all	same	cure	decl:inc	2	0	5	13	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00d1a740	free	all	same	cure	decl:inc	2	0	5	16	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00d22f30	free	all	same	cure	decl:inc	2	0	5	13	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00d23dc0	free	all	same	cure	text:004ab130	1	0	1	3	0	2	004ab130 by text:004ab130	
+00d29880	free	all	same	cure	decl:inc	1	0	1	15	0	1	00cd344a by decl (gone)	
+00d2d930	free	all	same	cure	decl:inc	2	0	6	14	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00d2ed20	free	all	same	cure	decl:inc	1	0	2	12	0	0	00cd344a by decl (gone)	
+00d321c0	free	all	same	cure	decl:inc	1	0	2	12	0	0	00cd344a by decl (gone)	
+00d32630	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d328c0	free	all	same	cure	decl:inc	1	0	1	14	0	0	00cd344a by decl (gone)	
+00d33280	free	all	same	cure	decl:inc	1	0	1	15	0	0	00cd344a by decl (gone)	
+00d33730	free	all	same	cure	decl:inc	1	0	2	28	0	0	00cd344a by decl (gone)	
+00d347b0	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc:008adf10 decl:inc:00cd3ccb	3	1	6	3	0	0	008adf10 by decl (gone); 00cd2bf1 by decl (gone); 00cd3ccb by decl (gone)	008ac2a0
+00d38f70	free	all	same	cure	decl:inc	1	0	2	4	0	0	008adf10 by decl (gone)	
+00d39330	free	all	same	cure	decl:inc	1	0	2	15	0	0	00cd344a by decl (gone)	
+00d3d150	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d3e2e0	free	first	same	none: first pass: 2 means not tried		0	2						00ef7ab0 006e7b80
+00d45060	free	first	same	cure in part (first pass: 5 means not tried)	decl:inc	2	1	2	16	0	0	007e70e0 by decl (gone); 00cd344a by decl (gone)	008abd10
+00d4a270	free	all	same	cure	decl:inc	1	0	2	25	0	0	00cd344a by decl (gone)	
+00d4c720	free	all	same	cure	decl:inc	1	0	2	22	0	0	00cd344a by decl (gone)	
+00d4dea0	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	24	0	0	00cd344a by decl (gone)	006e7b80
+00d4efe0	free	all	same	cure	decl:inc	1	0	2	22	0	0	00cd344a by decl (gone)	
+00d506b0	free	all	same	cure	text:004ab130	1	0	1	2	0	0	004ab130 by text:004ab130	
+00d51520	free	all	same	cure	decl:inc	1	0	2	21	0	0	00cd344a by decl (gone)	
+00d56790	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d58490	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	30	0	0	00cd344a by decl (gone)	006e7b80
+00d5ae70	free	first	same	cure in part (first pass: 4 means not tried)	decl:inc	1	2	2	30	0	0	00cd344a by decl (gone)	004ab0c0 006e7b80
+00d5e0c0	free	first	same	cure in part (first pass: 4 means not tried)	decl:inc	1	2	2	30	0	0	00cd344a by decl (gone)	004ab0c0 006e7b80
+00d62480	free	first	same	none: first pass: 2 means not tried		0	2						00ef7ab0 006e7b80
+00d647f0	free	all	same	cure	decl:inc	1	0	1	11	0	0	00cd344a by decl (gone)	
+00d6b720	free	all	same	cure	text:004ab130	1	0	1	4	0	2	004ab130 by text:004ab130	
+00d6d670	free	first	same	cure in part (first pass: 2 means not tried)	text:004ab130 decl:inc	3	1	7	16	0	2	004ab130 by text:004ab130; 00cd3d2e by decl (gone); 00cd344a by decl (gone)	006e7b80
+00d72b70	free	all	same	cure	text:004ab130	1	0	1	4	0	2	004ab130 by text:004ab130	
+00d77690	free	first	same	cure in part (first pass: 2 means not tried)	text:004ab130 decl:inc	2	1	3	23	0	2	004ab130 by text:004ab130; 00cd344a by decl (gone)	006e7b80
+00d7ae80	free	all	same	cure	decl:inc	1	0	2	-1	0	0	009ac700 by decl (gone)	
+00d7b510	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d886b0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d8abf0	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	18	0	0	00cd344a by decl (gone)	006e7b80
+00d92940	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	27	0	0	00cd344a by decl (gone)	006e7b80
+00d93c30	free	all	same	cure	decl:inc	1	0	2	30	0	0	00cd344a by decl (gone)	
+00d95910	free	all	same	cure	decl:inc	1	0	2	25	0	0	00cd344a by decl (gone)	
+00d97170	free	all	same	cure	text:004ab130	1	0	1	5	0	0	004ab130 by text:004ab130	
+00da91a0	free	all	same	cure	decl:inc	1	0	1	14	0	0	00cd344a by decl (gone)	
+00db5330	free	first	same	none: first pass: 1 means not tried		0	1						00ef7ab0
+00db6c60	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00db86b0	free	all	same	cure	decl:inc	1	0	1	12	0	0	00cd344a by decl (gone)	
+00db97a0	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc	1	1	2	15	0	0	00cd344a by decl (gone)	00ef7ab0
+00dbb310	free	first	same	cure in part (first pass: 1 means not tried)	decl:inc	1	1	2	19	0	0	00cd344a by decl (gone)	00ef7ab0
+00dbcd60	free	all	same	cure	decl:inc	1	0	1	12	0	0	00cd344a by decl (gone)	
+00dc1770	free	all	same	cure	decl:inc	1	0	1	10	0	0	00cd344a by decl (gone)	
+00dc4d70	free	first	same	none: first pass: 2 means not tried		0	2						00ef7ab0 006e7b80
+00dc5f80	free	first	same	none: first pass: 2 means not tried		0	2						00ef7ab0 006e7b80
+00dca6d0	free	all	same	cure	decl:inc	1	0	1	11	0	0	00cd344a by decl (gone)	
+00dcfa60	free	all	same	cure	decl:inc	1	0	1	16	0	0	00cd344a by decl (gone)	
+00dd03d0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00dd5860	free	all	same	cure	text:004ab130	1	0	1	3	0	0	004ab130 by text:004ab130	
+00dd9520	free	all	same	cure	decl:inc	1	0	1	10	0	0	00cd344a by decl (gone)	
+00dd9a50	free	all	same	cure	decl:inc	1	0	1	9	0	0	00cd344a by decl (gone)	
+00ddcf50	free	all	same	cure	text:004ab130	1	0	1	3	0	0	004ab130 by text:004ab130	
+00ddf090	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	18	0	0	00cd344a by decl (gone)	006e7b80
+00de6730	free	all	same	cure	decl:inc	1	0	2	18	0	0	00cd344a by decl (gone)	
+00debef0	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00dee2e0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e06440	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e0a820	free	all	same	cure	text:004ab130 decl:inc	2	0	3	21	0	0	004ab130 by text:004ab130; 00cd344a by decl (gone)	
+00e0c4c0	free	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00e0dbb0	free	all	same	cure	text:004ab130	1	0	1	4	0	2	004ab130 by text:004ab130	
+00e13310	free	all	same	cure	text:004ab130	1	0	1	7	0	0	004ab130 by text:004ab130	
+00e137b0	free	all	same	cure	decl:inc	1	0	2	20	0	0	00cd344a by decl (gone)	
+00e19d80	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	1	19	0	0	00cd344a by decl (gone)	006e7b80
+00e1fcf0	free	all	same	cure	text:004ab130	1	0	1	6	0	1	004ab130 by text:004ab130	
+00e1fef0	free	all	same	cure	text:004ab130	1	0	1	6	0	1	004ab130 by text:004ab130	
+00e247f0	free	all	same	cure	decl:inc	1	0	1	4	0	0	00433530 by decl (gone)	
+00e25f70	free	all	same	cure	decl:inc	2	0	6	19	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00e26e30	free	all	same	cure	decl:inc	1	0	1	17	0	0	00cd344a by decl (gone)	
+00e27ac0	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00e27e90	free	all	same	cure	decl:inc	1	0	1	14	0	0	00cd344a by decl (gone)	
+00e2ab60	free	first	same	none: first pass: 1 means not tried		0	1						00e32310
+00e2eac0	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00e32200	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00e322f0	free	first	same	none: first pass: 1 means not tried		0	1						00e32310
+00e331f0	free	all	same	cure	text:004ab130	1	0	1	9	0	2	004ab130 by text:004ab130	
+00e36390	free	all	same	cure	text:004ab130	1	0	1	4	0	1	004ab130 by text:004ab130	
+00e3bb70	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e3eb10	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e44ea0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e46d30	free	all	same	cure	decl:inc	1	0	1	10	0	0	00cd344a by decl (gone)	
+00e482f0	free	all	same	cure	text:004ab130	1	0	1	3	0	2	004ab130 by text:004ab130	
+00e504c0	free	all	same	cure	text:004ab130	1	0	1	3	0	1	004ab130 by text:004ab130	
+00e50650	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00e50e40	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00e53d90	free	all	same	cure	text:004ab130	1	0	1	4	0	1	004ab130 by text:004ab130	
+00e56d10	free	all	same	cure	text:004ab130	1	0	1	5	0	2	004ab130 by text:004ab130	
+00e57020	free	all	same	cure	decl:inc	1	0	2	0	0	0	009ac700 by decl (gone)	
+00e57e60	free	all	same	cure	decl:inc	1	0	1	9	0	0	00cd344a by decl (gone)	
+00e58d40	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e5b3b0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e5fd40	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e621f0	free	all	same	cure	decl:inc	1	0	1	12	0	0	008ad5f0 by decl (gone)	
+00e63890	free	all	same	cure	text:004ab130	1	0	1	18	0	0	004ab130 by text:004ab130	
+00e64210	free	all	same	cure	decl:inc	2	0	2	4	0	0	008adf90 by decl (gone); 008ad5f0 by decl (gone)	
+00e64fb0	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	23	0	0	009ac700 by decl (gone)	006e7b80
+00e6b750	free	all	same	cure	text:004ab130	1	0	1	7	0	0	004ab130 by text:004ab130	
+00e6da80	free	first	same	none: decl 00cd344a own same, tables CHANGED, worse 0, undefined 0; first pass: 2 means not tried		0	1						00cd344a
+00e6fc40	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e72630	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e776f0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e78100	free	all	same	cure	decl:inc	1	0	2	23	0	0	00cd344a by decl (gone)	
+00e78630	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e799f0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e7c8e0	free	all	same	cure	decl:inc	1	0	1	17	0	0	00cd344a by decl (gone)	
+00e7e020	free	first	same	none: first pass: 1 means not tried		0	1						00e7e060
+00e81d10	free	all	same	cure	decl:inc	2	0	2	7	0	0	0043336a by decl (gone); 0043332c by decl (gone)	
+00e87030	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	29	0	0	00cd344a by decl (gone)	006e7b80
+00e8a2b0	free	all	same	cure	text:004ab130 decl:inc	2	0	3	24	0	0	004ab130 by text:004ab130; 00cd344a by decl (gone)	
+00e8dfa0	free	all	same	cure	decl:inc	1	0	1	13	0	0	00cd344a by decl (gone)	
+00e8ef80	free	all	same	cure	decl:inc	1	0	2	16	0	0	00cd344a by decl (gone)	
+00e90be0	free	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	1	13	0	0	00cd344a by decl (gone)	006e7b80
+00e97070	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e98fb0	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00e99470	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00e9a970	free	all	same	cure	decl:inc	1	0	2	19	0	0	00cd344a by decl (gone)	
+00e9b240	free	all	same	cure	decl:inc	1	0	2	19	0	0	00cd344a by decl (gone)	
+00e9be60	free	all	same	cure	decl:inc	1	0	2	19	0	0	00cd344a by decl (gone)	
+00e9cfd0	free	first	same	cure in part (first pass: 2 means not tried)	text:004ab130	1	1	1	12	0	2	004ab130 by text:004ab130	006e7b80
+00e9dc80	free	all	same	cure	text:004ab130	1	0	1	5	0	1	004ab130 by text:004ab130	
+00e9e420	free	all	same	cure	text:004ab130 decl:inc	3	0	7	22	0	2	004ab130 by text:004ab130; 00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00ea1360	free	all	same	cure	text:004ab130	1	0	1	3	0	2	004ab130 by text:004ab130	
+00ea1720	free	all	same	cure	text:004ab130	1	0	1	8	0	2	004ab130 by text:004ab130	
+00ea2720	free	all	same	cure	text:004ab130 decl:inc	2	0	2	19	0	2	004ab130 by text:004ab130; 00cd344a by decl (gone)	
+00ea36b0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ea5230	free	all	same	cure	text:004ab130	1	0	1	2	0	2	004ab130 by text:004ab130	
+00ea8f40	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eaafe0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eabb30	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eac5b0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eacf00	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eadbb0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eaf1e0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eaf810	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb2900	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb2dc0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb3280	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb40c0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb4760	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb5750	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb5d50	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb8900	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ebcf70	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ece7f0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ed0b10	free	all	same	cure	decl:inc	1	0	2	18	0	0	00cd344a by decl (gone)	
+00ed17d0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ed5830	free	first	same	cure in part (first pass: 2 means not tried)	text:004ab130 decl:inc	2	1	2	22	0	2	004ab130 by text:004ab130; 00cd344a by decl (gone)	006e7b80
+00eda8c0	free	all	same	cure	decl:inc	1	0	1	2	0	0	00433530 by decl (gone)	
+00edd170	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ee4a70	free	all	same	cure	text:004ab130	1	0	1	3	0	1	004ab130 by text:004ab130	
+00ee6850	free	all	same	cure	text:004ab130	1	0	1	9	0	2	004ab130 by text:004ab130	
+00ee8870	free	all	same	cure	decl:inc	1	0	2	6	0	0	008adf10 by decl (gone)	
+00eebdf0	free	all	same	cure	text:004ab130	1	0	1	10	0	2	004ab130 by text:004ab130	
+00ef5bc0	free	first	same	none: first pass: 3 means not tried		0	1						00ef5b50
+00ef5c40	free	first	same	none: first pass: 3 means not tried		0	1						00ef5b50
+00ef6d50	free	first	same	none: first pass: 1 means not tried		0	1						00ef5c40
+00ef6d90	free	first	same	none: first pass: 1 means not tried		0	1						00ef5c40
+00ef6de0	free	first	same	none: first pass: 1 means not tried		0	2						00ef7100 00ef5c40
+00ef6ea0	free	first	same	none: first pass: 1 means not tried		0	1						00ef6fa0
+00ef6f00	free	first	same	none: first pass: 3 means not tried		0	1						00ef6d50
+00ef6fa0	free	first	same	none: first pass: 3 means not tried		0	1						00ef6d90
+00ef7020	free	first	same	none: first pass: 1 means not tried		0	1						00ef6de0
+00ef70b0	free	first	same	none: first pass: 3 means not tried		0	1						00ef6d50
+00ef7100	free	first	same	none: first pass: 3 means not tried		0	1						00ef6d90
+00ef7160	free	first	same	none: first pass: 1 means not tried		0	1						00ef6de0
+00efa4f0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00efdc40	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00f09260	free	all	same	cure	text:004ab130	1	0	1	4	0	1	004ab130 by text:004ab130	
+00f0a960	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00f170c0	free	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00f21880	free	all	same	cure	decl:inc	1	0	2	30	0	0	00cd344a by decl (gone)	
+00f22d80	free	all	same	cure	decl:inc	1	0	2	26	0	0	00cd344a by decl (gone)	
+00f334e0	free	all	same	cure	decl:inc	1	0	1	6	0	0	00f337a0 by decl (gone)	
+00f33d90	free	all	same	cure	decl:inc	1	0	1	2	0	0	00f33e50 by decl (gone)	
+00f3bdd0	free	first	same	none: decl 00451583 own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	1						00451583
+00f3d320	free	first	same	none: decl 00451583 own CHANGED, tables same, worse 0, undefined 0; first pass: 7 means not tried		0	1						00451583
+004a3740	C	all	differs	cure in part	decl:inc:004ac0f0 decl:inc:00440d70	2	1	6	27	0	0	004ac0f0 by decl (gone); 00440d70 by decl (gone)	004ad520
+004fe630	C	all	differs	none		0	1						0099efb0
+00507c30	A:ED1	all	differs	none: decl 00485ff3 own CHANGED, tables same, worse 0, undefined 0; a:FABLE_RETAIL_STLP_FILL_CHAR own CHANGED, tables same, worse 0; a:FABLE_RETAIL_STLP_VECTOR_		0	3						0051cf10 00410f30 00485ff3
+005b3c95	A:ED2	all	differs	none		0	1						0042b040
+005b3d7a	A:ED1	all	differs	none		0	1						0042af3c
+005bbc4e	C	all	differs	none		0	1						005bbb7d
+005d66ba	A:ED2	all	differs	none		0	2						0042af3c 00485815
+005fd9c0	A:ED2	all	differs	no used copy differs any more: 2									
+0061a9d0	C	all	differs	no used copy differs any more: 1									
+0061aa80	C	all	differs	no used copy differs any more: 1									
+00651b04	A:ED1	all	differs	cure	decl:inc:00440d70 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL	3	0	4	6	0	0	00410de0 by a:FABLE_RETAIL_STLP_BITSET_TEST_DECL (gone); 00440260 by decl (gone); 00440d70 by decl (gone)	
+0067f9b0	A:ED2	all	differs	none: decl 0067ff30 own CHANGED, tables same, worse 0, undefined 0		0	1						0067ff30
+006c8730	A:ED2	all	differs	no used copy differs any more: 1									
+006dd4a0	A:ED2	all	differs	none		0	2						006dc9f0 006dccc0
+006dfa50	A:ED2	all	differs	no used copy differs any more: 1									
+006ed8c0	A:ED2	all	differs	cure in part	decl:own:006f50b0	1	1	1	4	0	0	006f50b0 by decl (gone)	006f0250
+00706290	A:ED2	all	differs	none		0	1						0042b040
+00706370	A:ED2	all	differs	none		0	1						0042b040
+007066a0	A:ED2	all	differs	none		0	1						0042b040
+00706880	A:ED2	all	differs	none		0	1						0042b040
+00706950	A:ED2	all	differs	none		0	1						0042b040
+00706b50	A:ED2	all	differs	none: decl 0042ab73 own CHANGED, tables same, worse 0, undefined 0		0	1						0042ab73
+0070a570	C	all	differs	cure	decl:own	1	0	1	8	0	0	0070b150 by decl (gone)	
+00722f30	C	all	differs	none		0	1						00722c30
+00750be0	C	all	differs	none		0	1						0042af3c
+007565e0	A:ED2	all	differs	none		0	2						0099efb0 0099ec30
+0076b320	C	all	differs	none		0	1						007698c0
+007a1b20	A:ED2	all	differs	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 0		0	1						008f7bd0
+007cbdc0	A:ED2	all	differs	none		0	1						0042af3c
+007cdfe0	C	all	differs	cure in part	decl:inc:004ac940	1	1	1	8	0	0	004ac940 by decl (gone)	007ce1f0
+007ceb00	C	all	differs	cure in part	decl:inc:004ac940	1	1	1	8	0	0	004ac940 by decl (gone)	007ce1f0
+007f2dc0	A:ED1	all	differs	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 1; decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 1; decl 007f47f0 own same, tables		0	2						008f7bd0 007f47f0
+0085d180	C	all	differs	none: decl 0085e6c0 own CHANGED, tables same, worse 0, undefined 1; decl 0085e6c0 own CHANGED, tables same, worse 0, undefined 0; decl 0085eaa0 own CHANGED, tab		0	2						0085e6c0 0085eaa0
+008adf90	C	all	differs	cure	decl:own	1	0	1	6	0	0	008ad5f0 by decl (gone)	
+00917bb0	A:ED2	all	differs	no used copy differs any more: 1									
+0091b010	C	all	differs	none		0	1						0091adb0
+0091e750	A:ED2	all	differs	none		0	1						00915760
+0095ab50	C	all	differs	cure in part	decl:inc:004ac0f0 decl:inc:004ac940	2	1	4	2	0	0	004ac0f0 by decl (gone); 004ac940 by decl (gone)	007fd110
+00969ae0	A:ED2	all	differs	no used copy differs any more: 1									
+0096c2e0	C	all	differs	none		0	1						0056d050
+009b5db0	C	all	differs	none: decl 009b4e20 own CHANGED, tables same, worse 1, undefined 0		0	2						009b3630 009b4e20
+009b6e00	C	all	differs	none		0	2						009b4030 009b4240
+009b7b10	C	all	differs	none		0	3						009b4eb0 009b54e0 009b5fb0
+00a39a00	C	all	differs	none		0	2						00a39590 00a39950
+00a3d570	C	all	differs	no used copy differs any more: 1									
+00a725d0	C	all	differs	none: decl 00920ff0 own CHANGED, tables same, worse 1, undefined 0		0	2						00920ff0 00a70cb0
+00a76a80	C	all	differs	none		0	1						00a7db10
+00a84940	C	all	differs	none		0	1						00a83340
+00a90900	C	all	differs	cure in part	decl:inc:005149f0	1	3	1	9	0	0	005149f0 by decl (gone)	00a96f00 00a97be0 00a71550
+00a91640	C	all	differs	cure in part	decl:inc:00a96a90 decl:inc:00a96b30 decl:inc:00a97040	3	3	3	6	0	0	00a96a90 by decl (gone); 00a96b30 by decl (gone); 00a97040 by decl (gone)	00a97ce0 00a97ab0 0066e370
+00aca5f0	C	all	differs	none		0	1						00ad4010
+00acdb80	C	all	differs	cure in part	decl:inc	1	1	1	41	0	0	00ad85d0 by decl (gone)	00ad7050
+00ad9f10	C	all	differs	none: decl 00adb960 own CHANGED, tables same, worse 0, undefined 0		0	1						00adb960
+00ae3a60	C	all	differs	no used copy differs any more: 2									
+00ae3c30	C	all	differs	cure in part	decl:inc:00ae6f90 decl:inc:00440f00	2	2	2	13	0	0	00ae6f90 by decl (gone); 00440f00 by decl (gone)	00a71550 00a96f00
+00b1f200	C	all	differs	cure in part	decl:inc:00440f00	1	3	1	24	0	0	00440f00 by decl (gone)	00afe6f0 00afe7c0 00afe910
+00b94bf0	C	all	differs	none: decl 00b97c10 own CHANGED, tables same, worse 0, undefined 0; decl 00b97c10 own CHANGED, tables same, worse 0, undefined 0; decl 00b988e0 own CHANGED, tab		0	2						00b97c10 00b988e0
+00ce1af0	C	all	differs	none		0	1						00ce1c70
+00ce6be0	C	all	differs	none		0	1						00ce1c70
+00cfa660	C	all	differs	no used copy differs any more: 1									
+00d0edb0	C	all	differs	none		0	1						00d0eba0
+00d80c30	C	all	differs	none		0	1						00d83350
+00d80e10	C	all	differs	none		0	1						00d83350
+00da6d50	C	all	differs	cure	decl:own	1	0	1	5	0	0	00da77f0 by decl (gone)	
+00da7830	C	all	differs	cure	decl:own	1	0	1	8	0	0	00da77f0 by decl (gone)	
+00dec7f0	C	all	differs	none		0	1						00df10d0
+00df10b0	C	all	differs	none		0	1						00df10d0
+00e54290	C	all	differs	none		0	1						00e542b0
+00e755f0	C	all	differs	none		0	1						00e7b2e0
+00e7bd60	C	all	differs	none		0	1						00e7c670
+00e81f60	C	all	differs	none		0	1						00e8b750
+00e8cb40	C	all	differs	none: decl 00e8d0a0 own same, tables same, worse 0, undefined 1		0	1						00e8d0a0
+00ed76e0	C	all	differs	none		0	1						00edad10
+00edeba0	C	all	differs	none		0	1						00ee40f0
+00f381f0	C	all	differs	none		0	1						00f37cc0
+0050a650	C	all	not decided	none: decl 00517ba0 own CHANGED, tables same, worse 0, undefined 0; decl 00517cb0 own CHANGED, tables same, worse 0, undefined 0		0	8						00517ba0 005163b0* 00516530* 005166b0* 00517cb0 00518340 005185f0 00518900
+005460c0	C	all	not decided	none		0	1						0052ccf0
+00546f40	C	all	not decided	none		0	1						0052ccf0
+00567e80	C	all	not decided	cure	pragma:sk	1	0	1	1	0	3	00567400 by pragma:sk	
+00569690	C	all	not decided	none		0	1						00567400
+005b76d1	C	all	not decided	cure in part	decl:inc:00412130 decl:inc:00412330 decl:inc:004128a0	3	9	4	64	0	0	00412130 by decl (gone); 00412330 by decl (gone); 004128a0 by decl (gone)	005baec4 005bc0a3 005bc080 005bc0fb 00535900 00535ad0 005359d0 0059400c 005947b6
+005b8743	C	all	not decided	cure in part	decl:inc:005baec4	1	11	2	66	0	0	005baec4 by decl (gone)	005bc0a3 005bc080 005bc0fb 00412130 00412330 004128a0 00535900 00535ad0 005359d0 0059400c 005947b6
+00603000	C	first	not decided	none: decl 0042d5b1 own CHANGED, tables same, worse 0, undefined 0; decl 0042cb08 own CHANGED, tables same, worse 0, undefined 0; first pass: 15 means not tried		0	4						006182f0 0042b467 0042d5b1 0042cb08
+0061ad60	C	all	not decided	no used copy differs any more: 1									
+0061e6d0	A:ED2	first	not decided	cure in part (first pass: 7 means not tried)	decl:inc:00429f43 decl:inc:0051cf10	2	2	3	95	0	0	00429f43 by decl (gone); 0051cf10 by decl (gone)	0042cb08 004ac940
+00622a00	C	all	not decided	cure	decl:inc	5	0	9	100	0	0	00429f43 by decl (gone); 0042cb08 by decl (gone); 004ac0f0 by decl (gone); 004ac940 by decl (gone); 0051cf10 by decl (gone)	
+006b6b30	C	first	not decided	none: first pass: 1 means not tried		0	1						006b6250
+00707b10	C	first	not decided	none: decl 00709d60 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00709d60
+00756d00	C	first	not decided	none: decl 00755a30 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00755a30
+0077b860	C	first	not decided	none: first pass: 1 means not tried		0	2						00709940 0077b700
+0077d5b0	C	all	not decided	cure	decl:inc	2	0	4	16	0	0	004ac0f0 by decl (gone); 004ac940 by decl (gone)	
+00783850	A:ED1	first	not decided	none: first pass: 1 means not tried		0	1						00783020
+007a0d90	C	first	not decided	none: first pass: 1 means not tried		0	1						007a3ca0
+007ce1f0	C	all	not decided	cure	decl:inc	1	0	1	4	0	0	004ac940 by decl (gone)	
+0083f870	C	first	not decided	cure in part (first pass: 10 means not tried)	pragma:sk	1	1	1	2	0	3	00567400 by pragma:sk	00569140
+0083fb20	C	first	not decided	cure in part (first pass: 10 means not tried)	pragma:sk	1	1	1	2	0	3	00567400 by pragma:sk	00569140
+00841b70	C	all	not decided	cure	pragma:sk	2	0	2	3	0	3	00567400 by pragma:sk; 00567d60 by pragma:sk	
+00841c50	C	all	not decided	cure	pragma:sk	2	0	2	3	0	3	00567400 by pragma:sk; 00567d60 by pragma:sk	
+00841ee0	C	first	not decided	cure in part (first pass: 10 means not tried)	decl:inc:005693b0 pragma:sk	3	1	3	2	0	4	00567400 by pragma:sk; 00567d60 by decl (gone); 005693b0 by decl (gone)	00569140
+008f99a0	C	all	not decided	none		0	2						00567d60 005693b0
+009c53a0	C	all	not decided	no used copy differs any more: 1									
+009f5690	C	all	not decided	no used copy differs any more: 1									
+00a5e9c0	C	first	not decided	none: first pass: 1 means not tried		0	1						00a5e830
+00a83d70	C	first	not decided	none: first pass: 9 means not tried		0	2						00a827d0 00a82730
+00a84690	C	first	not decided	none: first pass: 6 means not tried		0	1						00a831d0
+00adce60	C	first	not decided	none: first pass: 1 means not tried		0	2						00adc330 00adc3b0
+00ae3920	C	first	not decided	cure in part (first pass: 1 means not tried)	decl:inc:00ae6690	1	4	1	14	0	0	00ae6690 by decl (gone)	00ae7fe0 00ae80f0 00ae81f0 00553e60
+00ae7ef0	C	first	not decided	none: first pass: 1 means not tried		0	1						00ae7f30
+00ae7fa0	C	first	not decided	none: first pass: 1 means not tried		0	1						00ae7f30
+00bef580	C	first	not decided	none: first pass: 10 means not tried		0	2						00bef830 005bb346
+00cbfb7d	C	first	not decided	cure in part (stopped after 200 s) (first pass: 92 means not tried)	decl:inc:00cd3d2e decl:inc:00cd36df decl:inc:00cd3228 decl:inc:00cd3dcd	4	31	4	105	0	0	00cd3d2e by decl (gone); 00cd36df by decl (gone); 00cd3228 by decl (gone); 00cd3dcd by decl (gone)	00cd2b86 00cd2a71 00cd3a16 004038c0 00410de0 004115a0 00414ea0 0042b467 00429950 0042a990 00433530 004408a0 0044bff0 0049b760 00568850 0066e370 0066e630 007acc90 007e70e0 007e72a0 007e74d0 008ac970 008adf90 008ab1e0 008abd10 008ac2a0 008ac9d0 008ad5c0 008ad5f0 008adf10 009ab5d0
+00cf9350	C	all	not decided	no used copy differs any more: 1									
+00cfa320	C	all	not decided	no used copy differs any more: 1									
+00d34470	C	all	not decided	no used copy differs any more: 1									
+00d6ef20	C	first	not decided	none: first pass: 1 means not tried		0	1						00d782e0
+00ed4aa0	C	first	not decided	none: first pass: 1 means not tried		0	1						00ed7640
+00ee8100	C	first	not decided	none: first pass: 1 means not tried		0	1						00ee8c30
+0042e98f	A:ED1	all	same	cure	decl:own	2	0	2	2	0	0	0041ba30 by decl (gone); 00428905 by decl (gone)	
+0042fd04	A:ED2	all	same	cure	decl:inc	1	0	1	1	0	0	0042f974 by decl (gone)	
+0042fd6f	A:ED2	all	same	cure	decl:inc	1	0	1	1	0	0	0042f9a0 by decl (gone)	
+00442350	C	all	same	cure	decl:own	1	0	1	10	0	0	004413c0 by decl (gone)	
+00456f71	A:ED1	first	same	none: first pass: 3 means not tried		0	1						004038c0
+00457178	A:ED1	first	same	none: first pass: 3 means not tried		0	1						004038c0
+00457776	A:ED1	first	same	none: first pass: 3 means not tried		0	1						004038c0
+004dfcea	A:ED1	first	same	none: first pass: 10 means not tried		0	1						00429950
+004f932c	A:ED1	first	same	none: first pass: 6 means not tried		0	1						004e1cfc
+004ff080	A:ED2	first	same	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; first pass: 3 means not tried		0	1						00440990
+0051cbb0	A:ED1	first	same	none: first pass: 1 means not tried		0	1						00515fa0
+005248b0	C	first	same	none: decl 0052c630 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						0052c630
+00569e30	C	first	same	none: first pass: 1 means not tried		0	1						00568f10
+0057b3e2	A:ED1	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						004365b0
+00584a73	A:ED1	all	same	cure	decl:inc	1	0	1	0	0	0	0040f020 by decl (gone)	
+005907ab	C	first	same	none: decl 004da2ac own same, tables same, worse 0, undefined 1; decl 004dd287 own same, tables same, worse 1, undefined 1; first pass: 17 means not tried		0	5						00592f92 004365b0 004294e2 004da2ac 004dd287
+00595cc1	C	first	same	none: first pass: 5 means not tried		0	1						0042b467
+00596cce	C	first	same	cure in part (first pass: 6 means not tried)	decl:inc:0059b559 decl:inc:0059aa86 decl:inc:00429fbe decl:inc:0042aadc	4	6	4	20	0	0	0059b559 by decl (gone); 0059aa86 by decl (gone); 00429fbe by decl (gone); 0042aadc by decl (gone)	0059b5d7 00412130 0040e290 00412450 00412330 004128a0
+00597006	C	first	same	cure in part (first pass: 6 means not tried)	decl:inc:0059b559 decl:inc:00429fbe decl:inc:0042aadc pragma:ks	4	6	4	23	0	28	0059b559 by decl (gone); 0059aa86 by pragma:ks; 00429fbe by decl (gone); 0042aadc by decl (gone)	0059b5d7 00412130 0040e290 00412450 00412330 004128a0
+005a30a1	C	all	same	cure	decl:inc	3	0	3	21	0	0	005b30bb by decl (gone); 0059400c by decl (gone); 005947b6 by decl (gone)	
+005a3734	C	first	same	none: b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, worse 0; c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, w		0	6						005b2ec4 005b17c6 005b3100 0040f020 004365b0 004292c0
+005a8175	C	first	same	none: b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, worse 0; c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, w		0	6						005b2ec4 005b17c6 005b3100 0040f020 004365b0 004292c0
+005af64e	A:ED2	first	same	none: b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, worse 0; c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER own same, tables same, w		0	10						005b2e8a 005b2ec4 005b17c6 005b3076 005b3100 005b31cf 005b322b 0040f020 004292c0 0042af3c
+005b4eba	A:ED2	first	same	none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; first pass: 3 means not tried		0	1						00440990
+005f05e5	A:ED1	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+005f4b30	C	first	same	none: first pass: 3 means not tried		0	1						005f861e
+005f64dd	C	first	same	none: first pass: 3 means not tried		0	1						005f861e
+005f91e5	C	all	same	cure	decl:inc	1	0	1	5	0	0	004294e2 by decl (gone)	
+00626110	C	first	same	cure in part (first pass: 7 means not tried)	decl:inc:00429f43	1	2	2	27	0	0	00429f43 by decl (gone)	004292c0 005949c3
+0064a639	C	first	same	none: decl 004365b0 own CHANGED, tables same, worse 0, undefined 0; first pass: 10 means not tried		0	3						004365b0 0042b467 004371a0
+0064db2b	C	first	same	none: first pass: 7 means not tried		0	2						004365b0 005f861e
+0064e8dc	A:ED2	all	same	cure	decl:inc	1	0	1	0	0	0	00440c40 by decl (gone)	
+0064ed06	A:ED2	all	same	cure	decl:inc	1	0	1	0	0	0	00440c40 by decl (gone)	
+0064f93f	A:ED2	first	same	none: first pass: 1 means not tried		0	2						00654b7b 006570bc
+0064fa77	A:ED2	first	same	none: first pass: 1 means not tried		0	2						00654c05 00657138
+0064fadf	A:ED2	first	same	none: first pass: 1 means not tried		0	2						00654c4a 00657176
+0065196c	A:ED1	first	same	cure in part (first pass: 4 means not tried)	decl:inc:004365b0	1	1	1	1	0	0	004365b0 by decl (gone)	0043dbf0
+00656a40	C	first	same	none: first pass: 1 means not tried		0	4						00612830 00612860 00654e67 00654ef4
+00659164	A:ED2	first	same	none: first pass: 4 means not tried		0	1						0040f020
+0065a075	C	first	same	none: decl 00411570 own CHANGED, tables same, worse 0, undefined 0; first pass: 13 means not tried		0	2						00411570 004115a0
+006755a0	C	first	same	none: first pass: 6 means not tried		0	1						00673e10
+0067c720	C	first	same	none: first pass: 5 means not tried		0	1						00431f10
+0067c8b0	C	first	same	none: first pass: 5 means not tried		0	1						00431f10
+006d1e30	C	first	same	none: decl 0057ef86 own CHANGED, tables same, worse 0, undefined 0; first pass: 5 means not tried		0	1						0057ef86
+0070aa50	C	first	same	none: first pass: 9 means not tried		0	2						005baf28 005bb346
+0070b240	C	first	same	none: first pass: 1 means not tried		0	1						0070aaf0
+007327f0	A:ED2	first	same	none: first pass: 6 means not tried		0	1						0042af3c
+00746860	A:ED2	first	same	none: first pass: 6 means not tried		0	1						0042af3c
+0075e4c0	C	all	same	cure	decl:inc	1	0	1	16	0	0	00433530 by decl (gone)	
+0076c8a0	A:ED2	first	same	none: first pass: 6 means not tried		0	1						0042af3c
+0076c9a0	A:ED2	first	same	none: first pass: 6 means not tried		0	1						0042af3c
+00788555	A:ED1	first	same	none: a:FABLE_RETAIL_STLP_BITSET_TEST_DECL own same, tables same, worse 0; c:FABLE_RETAIL_STLP_BITSET_TEST_DECL own same, tables same, worse 0; first pass: 8 me		0	2						0040f020 00410de0
+007b7b60	A:ED2	first	same	none: first pass: 6 means not tried		0	1						0042af3c
+007bdcfc	C	all	same	cure	decl:inc	1	0	1	0	0	0	004365b0 by decl (gone)	
+007be0f9	C	all	same	cure	decl:inc	1	0	1	1	0	0	0040f020 by decl (gone)	
+007c25a0	A:ED1	first	same	none: decl 008f7bd0 own CHANGED, tables same, worse 0, undefined 0; first pass: 2 means not tried		0	1						008f7bd0
+007f8860	C	all	same	cure	decl:inc	1	0	3	-1	0	0	004ac0f0 by decl (gone)	
+008092d0	C	first	same	none: first pass: 1 means not tried		0	1						00806c80
+0081cd00	C	first	same	cure in part (first pass: 1 means not tried)	decl:own:0081c990	1	1	1	6	0	0	0081c990 by decl (gone)	0081a530
+0082cd80	C	first	same	none: first pass: 1 means not tried		0	1						0082cc40
+0082f930	C	first	same	none: decl 0082ee10 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						0082ee10
+00859ef0	C	first	same	none: first pass: 9 means not tried		0	3						0085abb0 00669cb0 00738a00
+008b3180	C	first	same	none: first pass: 3 means not tried		0	1						008b3010
+008fac30	C	first	same	none: first pass: 2 means not tried		0	1						008fc430
+00951430	A:ED2	first	same	none: decl 0066e370 own CHANGED, tables same, worse 0, undefined 0; first pass: 6 means not tried		0	1						0066e370
+009a8150	C	all	same	no used copy differs any more: 1									
+009b54e0	C	first	same	none: first pass: 1 means not tried		0	1						009b2830
+009b71b0	C	first	same	none: first pass: 1 means not tried		0	1						009b2680
+009c46b0	C	first	same	none: first pass: 5 means not tried		0	1						009ab5d0
+009c6a70	C	all	same	no used copy differs any more: 1									
+009c8990	C	first	same	none: first pass: 6 means not tried		0	1						00514c10
+009caf60	C	all	same	no used copy differs any more: 1									
+009d4380	C	first	same	none: first pass: 10 means not tried		0	1						00429950
+009e76f0	C	all	same	no used copy differs any more: 1									
+009e7a50	C	all	same	no used copy differs any more: 1									
+009ed190	C	first	same	none: decl 009ef900 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						009ef900
+00a2def0	C	first	same	none: first pass: 10 means not tried		0	1						00429950
+00a39610	C	first	same	none: first pass: 1 means not tried		0	1						009b3100
+00a495f0	C	first	same	none: decl 004294e2 own same, tables same, worse 2, undefined 0; first pass: 6 means not tried		0	1						004294e2
+00a56aa0	C	all	same	no used copy differs any more: 1									
+00a62120	C	all	same	no used copy differs any more: 1									
+00a71910	C	first	same	none: first pass: 1 means not tried		0	1						00a70490
+00a81790	C	all	same	no used copy differs any more: 1									
+00a83ab0	C	all	same	no used copy differs any more: 1									
+00a83bc0	C	all	same	no used copy differs any more: 1									
+00aa64e0	C	all	same	no used copy differs any more: 1									
+00aa84f0	C	all	same	cure	decl:own	1	0	1	1	0	0	00aa94e0 by decl (gone)	
+00aa87e0	C	all	same	no used copy differs any more: 1									
+00ab1660	C	all	same	no used copy differs any more: 1									
+00abcec0	C	all	same	no used copy differs any more: 1									
+00ac8a60	C	first	same	none: first pass: 6 means not tried		0	1						00ad4540
+00aca830	C	all	same	cure	decl:inc	1	0	1	30	0	0	00ad64c0 by decl (gone)	
+00ad5030	C	first	same	none: decl 00ad1850 own CHANGED, tables same, worse 1, undefined 0; first pass: 1 means not tried		0	1						00ad1850
+00af2010	C	first	same	none: first pass: 1 means not tried		0	1						00af1c70
+00af5090	C	first	same	none: first pass: 2 means not tried		0	1						00440d70
+00af5430	C	all	same	own function not read									
+00b17030	C	first	same	none: first pass: 6 means not tried		0	1						00410be0
+00b33b50	C	first	same	none: decl 00b38bb0 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00b38bb0
+00b3cb30	C	first	same	none: decl 0085e200 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						0085e200
+00b4ac10	C	first	same	none: decl 00b38bb0 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00b38bb0
+00b73760	C	first	same	none: decl 00b6c120 own CHANGED, tables same, worse 0, undefined 0; first pass: 1 means not tried		0	1						00b6c120
+00b8f950	C	all	same	cure	decl:own	1	0	1	8	0	0	00b8f840 by decl (gone)	
+00beeda0	C	first	same	none: first pass: 5 means not tried		0	1						005bb346
+00bef2b0	C	first	same	none: decl 005bb346 own CHANGED, tables same, worse 1, undefined 0; first pass: 9 means not tried		0	2						005baf28 005bb346
+00cd378d	C	first	same	none: first pass: 1 means not tried		0	1						00cd2c7c
+00ce0600	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00ce7670	C	all	same	cure	decl:inc	2	0	3	13	0	1	00cd344a by decl (gone); 00cdbfb0 by decl	
+00d04ae0	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00d0b3e0	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00d11930	C	first	same	cure in part (first pass: 4 means not tried)	decl:inc	1	1	2	19	0	0	00cd344a by decl (gone)	00e241b0
+00d13580	C	all	same	cure	decl:inc	2	0	5	18	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00d172e0	C	first	same	none: first pass: 2 means not tried		0	1						00d16780
+00d1b200	C	all	same	cure	decl:inc	2	0	5	18	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00d1f610	C	first	same	none: first pass: 7 means not tried		0	2						00e241b0 004aa840
+00d2d6d0	C	first	same	none: first pass: 2 means not tried		0	1						00d2d530
+00d3a4a0	C	all	same	cure	decl:inc	1	0	2	6	0	0	009ac700 by decl (gone)	
+00d49d50	C	first	same	none: first pass: 2 means not tried		0	1						007e72a0
+00d50c60	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d524a0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d52e90	C	first	same	cure in part (first pass: 2 means not tried)	decl:inc	2	1	6	20	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	006e7b80
+00d643a0	C	first	same	none: first pass: 3 means not tried		0	1						004ab0c0
+00d67270	C	first	same	none: first pass: 3 means not tried		0	1						004ab0c0
+00d706e0	C	first	same	cure in part (first pass: 5 means not tried)	text:004ab130	1	2	1	17	0	1	004ab130 by text:004ab130	00e241b0 006e7b80
+00d71b30	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00d732f0	C	all	same	cure	text:004ab130	1	0	1	7	0	0	004ab130 by text:004ab130	
+00d76030	C	all	same	cure	text:004ab130	1	0	1	7	0	0	004ab130 by text:004ab130	
+00d7e0c0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00d81c50	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00d82640	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00d8bcd0	C	first	same	cure in part (first pass: 5 means not tried)	decl:inc	1	2	2	26	0	0	00cd344a by decl (gone)	00e241b0 006e7b80
+00d973d0	C	first	same	cure in part (first pass: 4 means not tried)	decl:inc	1	1	1	25	0	0	00cd344a by decl (gone)	00e241b0
+00d9a190	C	all	same	cure	decl:inc	1	0	1	11	0	0	00cd344a by decl (gone)	
+00d9f270	C	first	same	none: first pass: 1 means not tried		0	1						00ef7ab0
+00da4e30	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00da5490	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00da8480	C	first	same	none: first pass: 1 means not tried		0	1						00da77f0
+00da9c70	C	all	same	cure	decl:own	1	0	1	9	0	0	00da77f0 by decl (gone)	
+00daf080	C	first	same	none: first pass: 2 means not tried		0	2						00ef7ab0 006e7b80
+00db09e0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00db2b10	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00dc27c0	C	all	same	cure	decl:inc	1	0	1	10	0	0	00cd344a by decl (gone)	
+00dc8030	C	first	same	none: first pass: 4 means not tried		0	1						004aa840
+00dc93f0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00dcdc50	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00dce230	C	first	same	cure in part (first pass: 4 means not tried)	text:004ab130	1	1	1	10	0	1	004ab130 by text:004ab130	00e241b0
+00dd1af0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00dd4ad0	C	first	same	none: first pass: 5 means not tried		0	2						00e241b0 006e7b80
+00dd6a60	C	first	same	none: first pass: 5 means not tried		0	2						00e241b0 006e7b80
+00dde940	C	first	same	none: first pass: 4 means not tried		0	1						004aa840
+00de0320	C	first	same	none: first pass: 1 means not tried		0	1						00debcb0
+00de2610	C	first	same	none: first pass: 5 means not tried		0	2						00e241b0 006e7b80
+00de3f90	C	first	same	none: first pass: 3 means not tried		0	1						004ab0c0
+00de4cb0	C	first	same	none: first pass: 5 means not tried		0	2						00e241b0 006e7b80
+00de6c20	C	first	same	none: first pass: 5 means not tried		0	2						00e241b0 006e7b80
+00de8370	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00de9690	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00dea3f0	C	first	same	none: first pass: 5 means not tried		0	2						00e241b0 006e7b80
+00df6010	C	first	same	none: first pass: 4 means not tried		0	1						004aa900
+00df80b0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e052d0	C	first	same	none: first pass: 1 means not tried		0	1						00e05130
+00e07640	C	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00cd344a	1	1	1	23	0	0	00cd344a by decl (gone)	00e05130
+00e0b160	C	all	same	cure	text:004ab130 decl:inc	2	0	2	18	0	2	004ab130 by text:004ab130; 00cd344a by decl (gone)	
+00e0e700	C	first	same	none: first pass: 1 means not tried		0	1						00e0de50
+00e13f10	C	all	same	cure	decl:inc	1	0	1	10	0	0	00cd344a by decl (gone)	
+00e17840	C	first	same	none: first pass: 4 means not tried		0	1						00e241b0
+00e18630	C	all	same	cure	decl:inc	1	0	1	21	0	0	00cd344a by decl (gone)	
+00e1f780	C	first	same	none: first pass: 4 means not tried		0	1						00e1f5e0
+00e2a320	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e2c100	C	first	same	none: decl 00e2e8c0 own same, tables same, worse 0, undefined 1; first pass: 2 means not tried		0	1						00e2e8c0
+00e2ea60	C	first	same	none: first pass: 2 means not tried		0	1						00e2e8c0
+00e2f170	C	all	same	cure	text:004ab130	1	0	1	6	0	2	004ab130 by text:004ab130	
+00e2ff00	C	first	same	cure in part (first pass: 2 means not tried)	text:004ab130	1	1	1	26	0	0	004ab130 by text:004ab130	006e7b80
+00e374c0	C	first	same	none: first pass: 1 means not tried		0	1						00e36970
+00e40e80	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e50fd0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e54200	C	first	same	none: first pass: 4 means not tried		0	1						00e54060
+00e54990	C	all	same	cure	decl:inc	2	0	2	5	0	0	0043336a by decl (gone); 0043332c by decl (gone)	
+00e54e90	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e55ce0	C	first	same	cure in part (first pass: 1 means not tried)	decl:inc:009ac700 decl:inc:00cd344a	2	1	2	18	0	0	009ac700 by decl (gone); 00cd344a by decl (gone)	00cd3d2e
+00e5d140	C	first	same	none: first pass: 1 means not tried		0	1						00e62780
+00e6af20	C	all	same	cure	text:004ab130	1	0	1	7	0	1	004ab130 by text:004ab130	
+00e6b3a0	C	first	same	none: first pass: 3 means not tried		0	1						00e6b200
+00e6bc50	C	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	2	31	0	0	00cd344a by decl (gone)	006e7b80
+00e740c0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e7c830	C	first	same	none: first pass: 1 means not tried		0	1						00e7c670
+00e801a0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e84b80	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e8bef0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00e8d240	C	first	same	none: first pass: 1 means not tried		0	1						00e8d0a0
+00e9aeb0	C	all	same	cure	text:004ab130	1	0	1	14	0	0	004ab130 by text:004ab130	
+00e9d800	C	first	same	none: first pass: 4 means not tried		0	1						004aa840
+00e9e0b0	C	first	same	none: first pass: 4 means not tried		0	1						00e9def0
+00ea0090	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ea59e0	C	all	same	cure	decl:inc	1	0	2	15	0	0	00cd344a by decl (gone)	
+00eb0830	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb7b00	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00eb9980	C	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	1	28	0	0	00cd344a by decl (gone)	006e7b80
+00ec4a00	C	all	same	cure	decl:inc	2	0	6	23	0	0	00cd3d2e by decl (gone); 00cd344a by decl (gone)	
+00ec5010	C	all	same	cure	text:004ab130	1	0	1	5	0	0	004ab130 by text:004ab130	
+00ec68a0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ec9d30	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ecb0e0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ed5f50	C	first	same	cure in part (first pass: 1 means not tried)	decl:inc:00cd344a	1	1	2	22	0	0	00cd344a by decl (gone)	00ed7580
+00ed7320	C	all	same	cure	text:004ab130	1	0	1	12	0	0	004ab130 by text:004ab130	
+00ed75c0	C	first	same	none: first pass: 1 means not tried		0	1						00ed7580
+00ed8680	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ed9790	C	all	same	cure	text:004ab130	1	0	1	7	0	1	004ab130 by text:004ab130	
+00edcb80	C	all	same	cure	text:004ab130	1	0	1	7	0	1	004ab130 by text:004ab130	
+00edd000	C	first	same	none: first pass: 3 means not tried		0	1						00edce60
+00edf3a0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00edfa00	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ee1500	C	all	same	cure	text:004ab130	1	0	1	8	0	2	004ab130 by text:004ab130	
+00ee1e40	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00ee8390	C	first	same	none: first pass: 1 means not tried		0	1						008ac2a0
+00eeef70	C	all	same	cure	text:004ab130	1	0	1	4	0	2	004ab130 by text:004ab130	
+00ef0090	C	all	same	cure	text:004ab130	1	0	1	4	0	2	004ab130 by text:004ab130	
+00ef5200	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00ef6ec0	C	first	same	none: first pass: 1 means not tried		0	1						00ef6fe0
+00f045e0	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00f051d0	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00f09cd0	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00f0c140	C	all	same	cure	text:004ab130	1	0	1	11	0	0	004ab130 by text:004ab130	
+00f0d630	C	all	same	cure	decl:inc	1	0	1	24	0	0	00cd344a by decl (gone)	
+00f0ef60	C	first	same	none: first pass: 3 means not tried		0	1						004ab130
+00f0fb70	C	first	same	cure in part (first pass: 2 means not tried)	decl:inc	1	1	1	27	0	0	00cd344a by decl (gone)	006e7b80
+00f14a90	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00f15660	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00f162b0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00f19bb0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80
+00f1b9c0	C	first	same	none: first pass: 2 means not tried		0	1						006e7b80

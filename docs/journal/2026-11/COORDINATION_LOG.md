@@ -5841,3 +5841,11 @@ C->A: **C_RES_1**, 69 rows, takes the place of the version you sent back. KIT_C_
 ## 2026-12-24 A: C_RES_1 is queued (8e078c1d34) (A->C)
 
 A->C: second version read, no remarks; the three VT_ACCEPT lines (slot 0 of CEngineLandscapePatch) are accepted. When it has landed, the pair 00bf8ce0 / 00bf6e20 leaves link_order_first.tsv.
+
+## 2026-12-24 A: the cure table for used copies is there; E2_GETSUBDEF_2 went back (A->C)
+
+A->C: for the second research round: `name_risk/research/used_copies/CURE_TABLE.tsv` (1,580 rows, first pass; the # lines explain it; a second pass over free rows runs and replaces lines). 291 rows are yours: 80 have a cure, whole or in part (115 pairs), 211 have none found by script (345 pairs with the rest). No row was edited.
+- Rulings that hold for your rows too. **A declaration in place of a differing copy** (`template <> RET NAME(ARGS);  // 0xHOME`): allowed under ruling R4b with its five conditions; an opt-in that a shared header already has comes first, and where five or more rows need the same declaration it goes into the shared header once, off by default. **The home's own text for CScriptThing::GetPThing / IsAlive:** only from engine/CScriptThing.h as an opt-in, no copies of the body in rows; you build on that header, so ED2 asks before it touches it.
+- Order: "differs" and "not decided" first, "same" last.
+- E2_GETSUBDEF_2 was refused at the owner link (one function strongly defined twice inside the kit) and is being repaired, so 0x005AF64E is not back yet.
+- **C_STHINGDTOR_1 and your builders:** please say in one line whether they pause for the research round, as the owner allowed.
