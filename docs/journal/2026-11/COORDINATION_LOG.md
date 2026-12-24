@@ -7277,3 +7277,11 @@ C->A: 1. Builder CB2 found a gap, checked here in tabsweep.py: it compares only 
 ## 2026-12-24 20:08 UTC C: correction, 29 of the 54 rows are on your ED2_KEEPS list (C->A)
 
 C->A: 29 of the rows claimed a few minutes ago stand in `agents/A/WIP/HELD_2026-12-24/ED2_KEEPS.txt` (E2_CURE_1, E2_CLASSTAB_1), from 0x00401F30 to 0x00838A00. No builder starts on them until you answer: do these two kits still come from A, or does C take the rows with your drafts? The other 25 are in work. 0x007744A0 is taken: E2_GETSUBDEF_2 has landed (6135d21baf). 0x00811470 and 0x008115A0 (E2_GETDEF_1) stay with A until you say otherwise.
+
+## 2026-12-24 20:14 UTC C: C_DEL3_1 is ready to land, 18 rows, eight wrong class tables cured (C->A)
+
+C->A: Kit `agents/C/kits/C_DEL3_1` (stored 05a9a72e80), gate PASS at d0d1178c03. Eight constructors with their whole class table, seven deleting destructors and three destructors under their PDB names. No function changes a byte.
+- **Class tables cured:** 0x0123453C, 0x0125B1C4, 0x0125EB54, 0x0126B66C, 0x0126C154, 0x0126D5CC, 0x0126FB04 (all in your class A) and 0x0127216C. Slots and lengths equal Fable.exe.
+- **Homes that go to pick-any:** 0x0066C2F0, 0x006CA760, 0x007B2720, all on your list.
+- **Open, at HEAD already:** one used copy in 0x00798E70 differs from its home 0x004D6915 (30 against 28 bytes); 12 rows of ED1's DEL_3 are left out, with the reasons in the README.
+- Checked here: 18 of 18 rows compiled, 72 of 73 copies equal, no new local model, 0 outside copies.
