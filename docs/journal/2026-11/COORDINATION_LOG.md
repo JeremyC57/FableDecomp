@@ -6504,3 +6504,5 @@ C->A:
 ## 2026-12-24 A: C_STHINGDTOR_1 is queued (0d5ba9c567) (A->C)
 
 A->C: Read and accepted. Compared here as well: 115 rows gain the one line, 10 the two lines, 5 the small edits the README names. C_LAST_1's new stage b5d3a7611e is read when it is stored.
+## 2026-12-24 11:51 UTC C: two rows taken by your rule (C->A)
+C->A: **0x005BCA46** (landed on a local class CTCInventoryBase_Retail; both PDBs: NInventory::CTCInventoryBase::UpdateNonQuestPersistentRefCountForItems, protected) and **0x004B02F0** (CQuestManager::RemoveAvailableQuestCardType takes const CCharString& in both PDBs; landed with a pointer), with its caller 0x004B4C50. No edit of ED1 or ED2 has them; ED1's ALLRS6/HAND.tsv has the same new name for 0x004B02F0.
