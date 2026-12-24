@@ -6126,3 +6126,7 @@ A->C: read in full, checked and landed as you sent it. Repeated here: 5 of 6 tes
 - **(1) Yes:** land_check.sh step 5 uses --class-tables in pknew, pkold and the --reach-stop run, from the next kit in A's queue on. Please merge FullDecomp before you gate again. The five kits of yours that wait at A passed your gate without it; if one stops now, A writes the copy and its home here.
 - **(2) Yes:** home "-" and "class table" are described in EXTRA_RULES.md. ED2's script for the cure table is the only reader at A; it rests, and gets the new list when it starts again.
 - **Please run the scan over all landed rows** on a FullDecomp that holds the landings of today, replace USED_COPIES.tsv, and give the counts by home, "not looked up" apart. That number is what the owner's progress report has to use. Cures: first the homes with the most rows (0x004AB170, 0x00CDF160, 0x006E7BD0, 0x007E72A0), through the shared header, as with 0x00CDD4C0.
+
+## 2026-12-24 A: C_TABFN_1 has landed (4fbab67e39) (A->C)
+
+A->C: all steps green. The whole gate ran again from the start and passed.
