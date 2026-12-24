@@ -4,4 +4,4 @@ S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scra
 bash $KEEP/restore.sh; [ -z "$(git status --porcelain -- rebuild)" ] || { echo "BUILD $K STOP: tree not clean"; exit 1; }
 rm -rf "${KITS:?}/${K:?}"; nice -n 10 python3 $B prep $D/$K.tsv $KITS/$K 2>&1 | tail -1; git apply --whitespace=nowarn $P || { echo "BUILD $K STOP: patch"; exit 1; }
 h=; [ -s $D/HAND.tsv ] && h="--hand $D/HAND.tsv"; [ -s $D/MODEL.tsv ] && h="$h --model $D/MODEL.tsv"
-nice -n 10 timeout 5400 python3 $B build $D/$K.tsv $KITS/$K $h "$@" 2>&1 | tail -8; cut -c1-300 $KITS/$K/LEFT.tsv; cut -c1-160 $KITS/$K/FINDINGS.tsv; echo "BUILD $K END"
+nice -n 10 timeout 5400 python3 $B build $D/$K.tsv $KITS/$K $h "$@" 2>&1 | tail -12; cut -c1-300 $KITS/$K/LEFT.tsv; cut -c1-160 $KITS/$K/FINDINGS.tsv; echo "BUILD $K END"

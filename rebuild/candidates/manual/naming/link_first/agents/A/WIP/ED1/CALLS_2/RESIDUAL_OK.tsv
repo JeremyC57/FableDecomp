@@ -1,0 +1,3 @@
+symbol	reason
+?HasScriptThing@CGameScriptThingManager@@QAE_NABUCScriptThingRecord_00704790@@@Z	0x004C7E90 already calls it as (const CThing&), the new name; the other hits are CThing::HasScriptThing or the text of the new name
+?ChangeDecal@CTCTextureDecal@@QAEXJABUSDecalData@@@Z	0x00757440 already calls it as (long, CCompositeBlendDesc&), the new name; the test hits are self-contained models

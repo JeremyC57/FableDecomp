@@ -30,5 +30,10 @@ for r in R:
     if r in L5 and r!='01229060':
         m=re.search(r'^    static CDefPointer<const CInventoryItemDef>\s+s_CachedItemDef;.*\n',t,re.M); l=m[0]; t=t.replace(l,''); k=re.search(r'^    static bool __fastcall CacheDef\(long defIndex\);.*\n',t,re.M); t=t[:k.end()]+l+t[k.end():]
     if r=='01229060': t=t.replace('class CTCInventoryItem:public CTCBase{public:static','class CTCInventoryItem:public CTCBase{private:static')
+    if r=='005d9320':
+        i=t.index('// Names: '); j=t.index('#define FABLE_RETAIL_CCLASS',i)
+        t=t[:i]+'''// Names: private statics of CTCInventoryItem (engine/CTCInventoryItem.h), symbols from Ego_d.pdb: MostRecentDefIndexCached (one PDB),
+// MostRecentThingDef and MostRecentInventoryItemDef (Ego_r.pdb and FableWin.pdb hold their dynamic initializers).
+'''+t[j:]
     t=t.replace(O,N); open(d,'w').write(t)
     c=[l for l in t.split('\n') if N in l and l.lstrip().startswith('//')]; print(r,t.count(N),[x[:150] for x in c])

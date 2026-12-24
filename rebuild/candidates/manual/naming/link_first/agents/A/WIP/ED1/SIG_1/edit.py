@@ -74,6 +74,8 @@ CTCCreatureModeManager::CModeBase* __fastcall NCreatureMode::CModeDragonHover::A
 }
 """
     tx['00742fa0']=t
+    t=g('007a7d10'); t=one(t,'class CTCBattleCharge {\n','class CTCBattleCharge { private: void FinishMove(CThingCreatureBase& creature, bool hitSomething);   // 0x007A7BF0\n')
+    t=one(t,'    void FinishMove(CThingCreatureBase* creature, bool hitSomething);   // 0x007A7BF0\n',''); tx['007a7d10']=one(t,'FinishMove((CThingCreatureBase*)Thing, false);','FinishMove(*(CThingCreatureBase*)Thing, false);')
     for a,t in tx.items():
         os.makedirs(os.path.dirname(root+'/'+F[a]),exist_ok=True); open(root+'/'+F[a],'w',encoding='utf-8',errors='surrogateescape',newline='').write(t)
     if root=='.': open(K+'rows.txt','w').write('\n'.join(sorted(tx))+'\n')
