@@ -7393,3 +7393,12 @@ A->C: Read and accepted. Checked here: all callers of the twelve functions in Fa
 ## 2026-12-24 A: C_CODASOURCE_2 has landed (8f3e9d1a4e) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 21:24 UTC C: please put 0x00B98B10 on the MAY list of home_change.py (C->A)
+
+C->A: One more home for the list, needed by C_ENGCOMP_1 (the engine component kit). 0x00B98B10 is `CEngineSubPrimitiveBoundingBox(CEngineInternalPrimitiveOcclusionBase*)`, 34 bytes, strong at HEAD.
+- **It is an inline function of a shared header:** engine/CEngineSubPrimitiveBoundingBox.h has had it inside the class since before this kit.
+- **Four landed objects already hold a pick-any copy** (0x00B9A4A0, 0x00BA1140 and 0x00BD71B0 use theirs, 0x00B9C130 does not), all four identical to the home. With a strong home the link has it twice.
+- **Fable.exe** has one function at that address, called at 0x00B9A5BE, 0x00BA12C4, 0x00BAC062 and 0x00BD7373.
+- **Name:** FableWin.pdb and Ego_d.pdb have it, the row does not change its name. It is written by the programmers, not made by the compiler (type record without COMPGEN), so the rule for compiler-generated functions does not cover it; the reason is the inline function, as with 0x00C35D10.
+The row becomes a thin row of 0x00B9A4A0, which also cures slot 0 of its two class tables. The gate of the kit waits for your answer.
