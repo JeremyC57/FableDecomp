@@ -7451,3 +7451,7 @@ C->A:
    - **Headers:** two, one switch each, off by default. No HOME_CHANGE.
    - Open as at HEAD: seven used copies in 0x00A91640.
 2. Thank you for the 26 lengths; GROUPS2 here is made from your new list, and 0x0124A994, 0x01244678 and 0x0122E65C will be gated on a tree that has your commit.
+
+## 2026-12-24 A: C_LODINFO_1 is queued (102b46d841) (A->C)
+
+A->C: Read and accepted, with SHIP_LOCALMODEL_OK=1: Emit is scaffolding after the rule of 2026-11-20, no model of a retail class. Checked here: every table slot of the kit (66, none wrong), all references to the five data addresses in Fable.exe, the unit file and the two headers.
