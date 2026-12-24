@@ -1,0 +1,1018 @@
+[gate_slot] slot 1 17:30:55 nice -n 10 bash $S/lanes/CB1/headtree/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_BANK_LISTS_1/land_check.sh $S/lanes/CB1/run_C_BANK_LISTS_1
+[step 0] 17:31:01 +3s
+[step 0b] 17:31:35 +37s
+[step 0e] 17:33:59 +181s
+header snapshot: 138 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
+[step 1] 17:34:05 +187s
+include_gate: 138 changed path(s), 110 includer line(s) (0 not carried, 0 flags_differ); 110 src/compiled include(s) checked in 190 file(s)
+placeholder_gate: 142 staged files, 0 new placeholder identifiers
+[step 1e] 17:35:12 +254s
+header policy: 138 staged sources / tests, 0 gained warnings, 105 notes (HDR_GATE.txt)
+[step 1b] 17:35:14 +256s
+catalog edits 76
+oracle edits 60
+rows: 0; owners: 93
+[step 2] 17:35:17 +259s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 60 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 17:35:29 +271s
+strict headers: 93 rows, 5 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 93 owners, 0 the regrade refuses
+[step 3] 17:35:34 +276s
+table lines 129 to apply; 0 adds already in the table
+{'delete': 58, 'add': 71} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 15 replaced (in-place rows) 54
+descriptive lines added/replaced 60 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
+respelt selves 69; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 17:35:39 +280s
+orphan check: 72 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13777 live self addresses added)
+orphan check: 72 symbols lose their last address
+orphan check: 1620 landed candidate objects
+orphan check: preprocessor cache 2100 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1620 hits (480 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CNode_00c0edf0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b2350@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b23a0@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b23f0@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b2560@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRItemAdapter@UCQueuedEvent@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b2350@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b23a0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b23f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b2560@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$PKCTRItemAdapter@UCQueuedEvent@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerA_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerA_00c0edf0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerB_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerB_00c0edf0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerC_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerC_00c0edf0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerD_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerD_00c0edf0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CRootA_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CRootB_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CRootC_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CRootD_00c0ece0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b2350@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b23a0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b23f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b2560@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c0f310@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c0f060@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c0f580@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c0f780@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c0fe40@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c0ef90@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c0f040@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c0f050@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c0f4d0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c0f980@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00c0f2d0@T@@QAE_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c0f640@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c0f840@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c0fa40@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c0fc70@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c0f2b0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c0f2c0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsEqual_00c0f660@@YG_NPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsEqual_00c0f860@@YG_NPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsEqual_00c0fa60@@YG_NPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsEqual_00c0fc90@@YG_NPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyEqual_00c0f6a0@@YG_NPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyEqual_00c0f8a0@@YG_NPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyEqual_00c0faa0@@YG_NPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyEqual_00c0fcd0@@YG_NPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyLess_00c0f6c0@@YGHPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyLess_00c0f8c0@@YGHPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyLess_00c0fac0@@YGHPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyLess_00c0fcf0@@YGHPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsLess_00c0f880@@YGHPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsLess_00c0fa80@@YGHPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsLess_00c0fcb0@@YGHPAUT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@UCQueuedEvent@@@@UAEXPAUCQueuedEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c0fbc0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c0fd10@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c0fd50@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c0fd90@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CEventList@@UAEXPAV?$PKCTRList@UCQueuedEvent@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CGroupRegistry@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 17:36:06 +308s
+# residual binders: 0
+[step 4] 17:38:20 +442s
+regrade 97 / 97 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 17:43:07 +729s
+CALLTARGETS C_BANK_LISTS_1: 121 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 31 funclet rows left out
+[step 4d] 17:43:09 +731s
+ROWDATA C_BANK_LISTS_1: 93 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 17:43:09 +731s
+header includers to check 507 via 17 headers
+header equivalence: 507 includers, 30 differ (kit rows only: yes)
+[step 4w] 17:44:08 +790s
+datum witnesses: none
+[step 4p] 17:44:09 +791s
+einit proc anchors: none; einit thunks: none
+[step 5] 17:44:09 +791s
+00c0ece0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+00c0edf0 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+00c0ef90 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f040 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0f050 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0f060 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0f2b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f2c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f2d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f2f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f310 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f330 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f340 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f350 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f360 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f370 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f380 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f4d0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0f580 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0f5d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f640 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f660 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f680 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f6a0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f6c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f780 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0f7d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f840 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f860 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f880 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f8a0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f8c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f8e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 2)
+00c0f930 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f940 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f960 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f980 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0f9d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fa40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fa60 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fa80 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0faa0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fac0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fb80 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0fba0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0fbc0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0fc00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fc70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fc90 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fcb0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fcd0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fcf0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0fd10 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0fd50 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0fd90 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0fdd0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c0fdf0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0fe40 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0fe90 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0fee0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0ff30 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c0ff80 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+01211091 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+01211099 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110a4 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110af no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110ba no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110c5 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110d0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110db no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110e3 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110eb no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+012110f3 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 16)
+01211105 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+0121110d no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+01211118 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+01211123 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+0121112b no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+01211136 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+0121113e no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+01211149 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+01211151 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+0121115c no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+01211164 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 20)
+012111a0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+012111e0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+01211200 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 2)
+01211220 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+01211260 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+01211280 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+012112a0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+012112c0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+012112e0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+pk_all EQ 984 NOADDR 979 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 305 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 17:52:27 +1289s
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 00c0ece0 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0edf0 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f040 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 3, gone 0, stopping 2
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f050 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 0, stopping 3
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f060 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 0, stopping 3
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+VTBETTER 00c0f380 tables compared: HEAD 0 of 0, now 2 of 2; cured or new 1, gone 0, stopping 1
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f4d0 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 3, gone 0, stopping 2
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2350@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f580 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23a0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f780 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23f0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0f980 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+VTBETTER 00c0fb80 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+VTBETTER 00c0fba0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+VTBETTER 00c0fbc0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+VTBETTER 00c0fd10 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+VTBETTER 00c0fd50 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+VTBETTER 00c0fd90 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+VTBETTER 00c0fdd0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP GONE ??_7CVtable_012b2560@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2560_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0fdf0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2560@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0fe40 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CVtable_012b2350@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2350_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0fe90 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP GONE ??_7CVtable_012b23a0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23a0_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0fee0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP GONE ??_7CVtable_012b23f0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23f0_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c0ff30 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+VTBETTER 00c0ff80 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 01211091 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 01211099 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110a4 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110af tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110ba tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110c5 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110d0 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110db tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110e3 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110eb tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c0ece0@@6B@ -> ??_7CBufferedSampleList@@6B@ 012b2560 in 00c0ece0
+  GONE_OK ??_7CContainerB_00c0ece0@@6B@ -> ??_7CDriverList@@6B@ 012b2350 in 00c0ece0
+  GONE_OK ??_7CContainerC_00c0ece0@@6B@ -> ??_7CDeferredTriggerList@@6B@ 012b23a0 in 00c0ece0
+  GONE_OK ??_7CContainerD_00c0ece0@@6B@ -> ??_7CDriverGroupList@@6B@ 012b23f0 in 00c0ece0
+  GONE_OK ??_7CRootA_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootB_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootC_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+  GONE_OK ??_7CRootD_00c0ece0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c0ece0
+VTBETTER 012110f3 tables compared: HEAD 2 of 10, now 7 of 7; cured or new 5, gone 8, stopping 0
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211105 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 0121110d tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211118 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211123 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 0121112b tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211136 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 0121113e tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211149 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211151 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 0121115c tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211164 tables compared: HEAD 1 of 10, now 14 of 15; cured or new 7, gone 0, stopping 14
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2350@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 012111a0 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23a0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 012111e0 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23f0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211220 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP GONE ??_7CVtable_012b2560@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2560_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211260 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7?$PKCTRList@UCBufferedSample@@@@6B@ 012b2248
+  NEW_OK ??_7CBufferedSampleList@@6B@ 012b2560
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2440: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9 | BAD the address 012b24
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2560@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 01211280 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7?$PKCTRList@UCDriver@@@@6B@ 012b2288
+  NEW_OK ??_7CDriverList@@6B@ 012b2350
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39 | BAD the addr
+  STOP GONE ??_7CVtable_012b2350@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2350_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 012112a0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 0, stopping 3
+  NEW_OK ??_7CDeferredTriggerList@@6B@ 012b23a0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b24d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79 | BAD the address 012b24d0 i
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b22c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296 | BAD the address 012b22c8 is no landed class table: o
+  STOP GONE ??_7CVtable_012b23a0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23a0_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 012112c0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+  NEW_OK ??_7CDriverGroupList@@6B@ 012b23f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2518: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9 | BAD the address 012b2518 is
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2308: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6 | BAD the address 012b2308 is no landed class table: only 
+  STOP GONE ??_7CVtable_012b23f0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23f0_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 012112e0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 0, stopping 4
+vtgate2: 58 objects with a vftable, 17 OK, 41 as recorded in VT_ACCEPT.tsv
+[step 6b] 18:00:34 +1776s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 60 new selves (orphan cache census)
+strong-definition pre-check: 93 row objects, 246 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 69 new selves (0 homes define no copy, 0 anonymous-namespace), 6178 candidate objects read (0 landed compiled, 0 not compilable), 584 define the self: 584 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 18:02:29 +1891s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 18:02:29 +1891s
+rename equality 00c0f2b0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f2c0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f2d0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f2f0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f310: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f330: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f340: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f350: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f360: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f370: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f5d0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f640: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f660: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f7d0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f840: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f940: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0f9d0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0fa40: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0fc00: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0fc70: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 18:02:52 +1914s
+SELECTION_CHANGE 00c0ef90 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRList@UCDeferredTrigger@@@@UAE@XZ
+SELECTION_CHANGE 00c0f040 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c0f050 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c0f060 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c0f2b0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+SELECTION_CHANGE 00c0f2c0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+SELECTION_CHANGE 00c0f2d0 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@PBU2@@Z
+SELECTION_CHANGE 00c0f310 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAUCDeferredTrigger@@@Z
+SELECTION_CHANGE 00c0f380 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c0f4d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c0f580 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDriverList@@UAE@XZ
+SELECTION_CHANGE 00c0f5d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+SELECTION_CHANGE 00c0f640 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAUCDriver@@ABQAUCSample@@@Z
+SELECTION_CHANGE 00c0f660 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f680 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f6a0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f6c0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f780 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDeferredTriggerList@@UAE@XZ
+SELECTION_CHANGE 00c0f7d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCDeferredTrigger@@@@@Z
+SELECTION_CHANGE 00c0f840 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAUCDeferredTrigger@@ABK@Z
+SELECTION_CHANGE 00c0f860 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f880 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f8a0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f8c0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f980 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDriverGroupList@@UAE@XZ
+SELECTION_CHANGE 00c0f9d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z
+SELECTION_CHANGE 00c0fa40 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCDriverGroup@@ABK@Z
+SELECTION_CHANGE 00c0fa60 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fa80 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0faa0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fac0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fb80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fba0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDeferredTriggerList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fbc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverGroupList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fc00 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+SELECTION_CHANGE 00c0fc70 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAUCBufferedSample@@ABK@Z
+SELECTION_CHANGE 00c0fc90 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fcb0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fcd0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fcf0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fd10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fd50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fd90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fdd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fdf0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CBufferedSampleList@@QAE@J@Z
+SELECTION_CHANGE 00c0fe40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CBufferedSampleList@@UAE@XZ
+SELECTION_CHANGE 00c0fe90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDriverList@@QAE@J@Z
+SELECTION_CHANGE 00c0fee0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDeferredTriggerList@@QAE@J@Z
+SELECTION_CHANGE 00c0ff30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDriverGroupList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c0ff80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBufferedSampleList@@UAEPAXI@Z
+SELECTION_CHANGE 012111a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CDriverList@@UAE@XZ
+SELECTION_CHANGE 012111e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CDeferredTriggerList@@UAE@XZ
+SELECTION_CHANGE 01211220 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CDriverGroupList@@UAE@XZ
+SELECTION_CHANGE 01211260 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CBufferedSampleList@@QAE@J@Z
+SELECTION_CHANGE 01211280 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CBufferedSampleList@@UAE@XZ
+SELECTION_CHANGE 012112a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CDriverList@@QAE@J@Z
+SELECTION_CHANGE 012112c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CDeferredTriggerList@@QAE@J@Z
+SELECTION_CHANGE 012112e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CDriverGroupList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE summary: 93 rows measured, 35 unchanged, 58 changed, 0 not measured
+HOME_CHANGE 00c0f580 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0)
+HOME_CHANGE 00c0f780 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0)
+HOME_CHANGE 00c0f980 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0)
+HOME_CHANGE 00c0fdf0 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0)
+HOME_CHANGE 00c0fe40 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0ECE0)
+HOME_CHANGE 00c0fe90 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0)
+HOME_CHANGE 00c0fee0 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0)
+HOME_CHANGE 00c0ff30 NODUPLICATES -> ANY, as measured (A's MAY list (851f6d273a): inline function of libpk/CStreamSoundBank.h; Fable.exe has it inline in 0x00C0EDF0)
+leaf equality 00c0ece0: LEAFEQ PASS (271 bytes, 24 relocations, map 32 lines)
+leaf equality 00c0edf0: LEAFEQ PASS (248 bytes, 14 relocations, map 25 lines)
+leaf equality 00c0ef90: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c0f040: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c0f050: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c0f060: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c0f380: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0f4d0: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c0f580: LEAFEQ PASS (73 bytes, 7 relocations, map 6 lines)
+leaf equality 00c0f680: LEAFEQ PASS (29 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0f6a0: LEAFEQ PASS (21 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0f6c0: LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0f780: LEAFEQ PASS (73 bytes, 7 relocations, map 6 lines)
+leaf equality 00c0f860: LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0f880: LEAFEQ PASS (19 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0f8a0: LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0f8c0: LEAFEQ PASS (19 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0f8e0: LEAFEQ PASS (76 bytes, 5 relocations, map 4 lines)
+leaf equality 00c0f930: LEAFEQ PASS (7 bytes, 1 relocations, map 1 lines)
+leaf equality 00c0f960: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0f980: LEAFEQ PASS (73 bytes, 7 relocations, map 6 lines)
+leaf equality 00c0fa60: LEAFEQ PASS (22 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0fa80: LEAFEQ PASS (21 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0faa0: LEAFEQ PASS (21 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0fac0: LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0fb80: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0fba0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0fbc0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0fc90: LEAFEQ PASS (22 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0fcb0: LEAFEQ PASS (21 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0fcd0: LEAFEQ PASS (21 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0fcf0: LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines)
+leaf equality 00c0fd10: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0fd50: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0fd90: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0fdd0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0fdf0: LEAFEQ PASS (79 bytes, 6 relocations, map 5 lines)
+leaf equality 00c0fe40: LEAFEQ PASS (73 bytes, 7 relocations, map 6 lines)
+leaf equality 00c0fe90: LEAFEQ PASS (79 bytes, 6 relocations, map 5 lines)
+leaf equality 00c0fee0: LEAFEQ PASS (79 bytes, 6 relocations, map 5 lines)
+leaf equality 00c0ff30: LEAFEQ PASS (79 bytes, 6 relocations, map 6 lines)
+leaf equality 00c0ff80: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 01211091: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 01211099: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110a4: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110af: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110ba: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110c5: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110d0: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110db: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110e3: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110eb: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 012110f3: LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 18 map lines used)
+leaf equality 01211105: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 0121110d: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 01211118: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 01211123: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 0121112b: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 01211136: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 0121113e: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 01211149: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 01211151: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 0121115c: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 01211164: LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 15 map lines used)
+leaf equality 012111a0: LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+leaf equality 012111e0: LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+leaf equality 01211200: LEAFEQ PASS (--eh: leaf 76 bytes, 2 tied and 0 named sections, 54 bytes, 10 relocations, 4 map lines used)
+leaf equality 01211220: LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+leaf equality 01211260: LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 4 map lines used)
+leaf equality 01211280: LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+leaf equality 012112a0: LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 4 map lines used)
+leaf equality 012112c0: LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 4 map lines used)
+leaf equality 012112e0: LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)
+[step 7b] 18:05:11 +2053s
+owner link: 93 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=39; LNK2005 symbols or definers gained 0
+[step 8] 18:05:14 +2056s
+moves 68 expected 68
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 18:05:50 +2092s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 18:05:51 +2093s
+[step end] 18:05:51 +2093s
+steps (s): 0=34 0b=144 0e=6 1=67 1e=2 1b=3 2=12 2b=5 3=4 3d=28 3b=134 4=287 4c=2 4d=0 4b=59 4w=1 4p=0 5=498 6=487 6b=115 7=0 7c=23 7d=139 7b=3 8=36 9=1 10=0 total=2093
+KIT_C_BANK_LISTS_1_GATES_PASS

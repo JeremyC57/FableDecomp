@@ -1,0 +1,61 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c0ef90	PKCTRList<CDeferredTrigger>	~PKCTRList	SetMemberConst_00c0ef90	_global
+00c0f040	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	~PKCTRMultiKeyedList	SetMemberConst_00c0f040	_global
+00c0f050	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	~PKCTRKeyedList	SetMemberConst_00c0f050	_global
+00c0f060	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	~PKCTRKeyedList	SetMemberConst_00c0f060	_global
+00c0f2b0	PKCTRList<CDeferredTrigger>	MorphToArray	sub_00c0f2b0	_global
+00c0f2c0	PKCTRList<CDeferredTrigger>	MorphToTree	sub_00c0f2c0	_global
+00c0f2d0	PKCTRList<CDeferredTrigger>	Find	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c0f2f0	PKCTRList<CDeferredTrigger>	Remove	vfunc_8	CVtable_012b22c8
+00c0f310	PKCTRList<CDeferredTrigger>	Add	vfunc_9	CVtable_012b22c8
+00c0f330	PKCTRList<CDeferredTrigger>	GetFirst	sub_00c0f330	_gapscan
+00c0f340	PKCTRList<CDeferredTrigger>	GetLast	GetLast	PKCTRList<CUnprovenListItem_012b22c8>
+00c0f350	PKCTRList<CDeferredTrigger>	GetItemByIndex	GetItemByIndex	PKCTRList<CUnprovenListItem_012b22c8>
+00c0f360	PKCTRList<CDeferredTrigger>	Reserve	Reserve	PKCTRList<CUnprovenListItem_012b22c8>
+00c0f370	PKCTRList<CDeferredTrigger>	GetCount	GetCount	PKCTRList<CUnprovenListItem_012b22c8>
+00c0f380	PKCTRList<CDeferredTrigger>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b22c8
+00c0f4d0	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	~PKCTRKeyedList	SetMemberConst_00c0f4d0	_global
+00c0f580	CDriverList	~CDriverList	~CVtable_012b2350	CVtable_012b2350
+00c0f5d0	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c0f5d0	_unattributed
+00c0f640	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	FindByKey	vfunc_17	CVtable_012b2350
+00c0f660	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	IsEqual	sub_00c0f660	_global
+00c0f680	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	IsLess	LessByKeyThenAddress_00c0f680	_unattributed
+00c0f6a0	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	IsKeyEqual	sub_00c0f6a0	_global
+00c0f6c0	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	IsKeyLess	sub_00c0f6c0	_global
+00c0f780	CDeferredTriggerList	~CDeferredTriggerList	~CVtable_012b23a0	CVtable_012b23a0
+00c0f7d0	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c0f7d0	_unattributed
+00c0f840	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	FindByKey	vfunc_17	CVtable_012b23a0
+00c0f860	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	IsEqual	sub_00c0f860	_global
+00c0f880	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	IsLess	sub_00c0f880	_global
+00c0f8a0	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	IsKeyEqual	sub_00c0f8a0	_global
+00c0f8c0	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	IsKeyLess	sub_00c0f8c0	_global
+00c0f8e0	PKCTRList<CDeferredTrigger>	ForEach	Call_00c0f8e0	_unattributed
+00c0f930	PKCTRItemAdapter<CDeferredTrigger>	~PKCTRItemAdapter	SetMemberConst_00c0f930	_global
+00c0f940	PKCTRItemAdapter<CDeferredTrigger>	Visit	sub_00c0f940	_global
+00c0f960	PKCTRItemAdapter<CDeferredTrigger>	`scalar deleting destructor'	Slot19_ScalarDeletingDestructor	CVtable_012b23a0
+00c0f980	CDriverGroupList	~CDriverGroupList	~CVtable_012b23f0	CVtable_012b23f0
+00c0f9d0	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c0f9d0	_unattributed
+00c0fa40	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	FindByKey	vfunc_17	CVtable_012b23f0
+00c0fa60	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	IsEqual	sub_00c0fa60	_global
+00c0fa80	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	IsLess	sub_00c0fa80	_global
+00c0faa0	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	IsKeyEqual	sub_00c0faa0	_global
+00c0fac0	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	IsKeyLess	sub_00c0fac0	_global
+00c0fb80	CDriverList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2350
+00c0fba0	CDeferredTriggerList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b23a0
+00c0fbc0	CDriverGroupList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b23f0
+00c0fc00	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c0fc00	_unattributed
+00c0fc70	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	FindByKey	vfunc_17	CVtable_012b2440
+00c0fc90	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	IsEqual	sub_00c0fc90	_global
+00c0fcb0	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	IsLess	sub_00c0fcb0	_global
+00c0fcd0	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	IsKeyEqual	sub_00c0fcd0	_global
+00c0fcf0	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	IsKeyLess	sub_00c0fcf0	_global
+00c0fd10	PKCTRKeyedList<CBufferedSample,unsigned long,&CBufferedSample::GetPosition>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2440
+00c0fd50	PKCTRMultiKeyedList<CDriver,CSample *,&CDriver::GetSample>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2488
+00c0fd90	PKCTRKeyedList<CDeferredTrigger,unsigned long,&CDeferredTrigger::GetKey>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b24d0
+00c0fdd0	PKCTRKeyedList<CDriverGroup,unsigned long,&CDriverGroup::GetNumber>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2518
+00c0fdf0	CBufferedSampleList	CBufferedSampleList	CVtable_012b2560	CVtable_012b2560
+00c0fe40	CBufferedSampleList	~CBufferedSampleList	~CVtable_012b2560	CVtable_012b2560
+00c0fe90	CDriverList	CDriverList	CVtable_012b2350	CVtable_012b2350
+00c0fee0	CDeferredTriggerList	CDeferredTriggerList	CVtable_012b23a0	CVtable_012b23a0
+00c0ff30	CDriverGroupList	CDriverGroupList	CVtable_012b23f0	CVtable_012b23f0
+00c0ff80	CBufferedSampleList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2560

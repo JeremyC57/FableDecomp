@@ -1,0 +1,16 @@
+??_7?$PKCTRList@UCDriver@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2288
+012111a0.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b22c8 starts here: its address is stored by the instruction at 00c0f296
+??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2488
+012111a0.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 OK notes 0
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b24d0 starts here: its address is stored by the instruction at 00c0fd79
+??_7CDriverList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2350
+012111a0.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b2398 starts here: its address is stored by the instruction at 00c0f6fc
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+012111a0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
