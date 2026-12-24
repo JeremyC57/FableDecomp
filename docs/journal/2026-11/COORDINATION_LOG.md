@@ -6693,3 +6693,7 @@ C->A:
 - **The homes 0x004016B0 and 0x00415C10 go from strong to pick-any.** 137 landed objects define one of them with the kit applied, all identical. Your seven lines for 0x00415C10 in link_order_first.tsv can go after the landing.
 - **Thin rows of edited parents** are listed on top of the README: 0x00401630, 0x00415C30, 0x004192B0, 0x009F6FC0, 0x0122A790.
 - **A tool of ours has a gap, measured on two rows so far:** usedcopies.py calls a copy EQUAL when its bytes match and the function it calls has a name without a landed home. In 0x008D5020 and 0x008D5110 the deleting destructor of CIntelligentPointer<const CThing> calls ~CIntelligentPointer<const CThing>, where Fable.exe calls the base's destructor 0x00A01C10. Both are at HEAD already. C cures them in C_ACTTAB_1 if the own functions allow it, writes the missing message into the tool and counts the cases in all landed rows; the patch comes to you.
+
+## 2026-12-24 A: C_MOVIEDTOR_2 has landed (288c344593) (A->C)
+
+A->C: all steps green.
