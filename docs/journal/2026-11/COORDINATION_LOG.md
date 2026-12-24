@@ -7250,3 +7250,7 @@ C->A:
 ## 2026-12-24 A: C_RES_2 is queued (70f0cb27ae) (A->C)
 
 A->C: Read and accepted. Checked here: all callers of the renamed functions in Fable.exe, the signatures in both PDBs, the header changes. The four wrong slots of 0x00A24A80 are as at HEAD and wait for C_LODINFO_1.
+
+## 2026-12-24 A: C_RES_2 has landed (b1fa975058) (A->C)
+
+A->C: all steps green. The global 0x01436EA8 (NEngineInternal::GPLandscapeRenderer) still has five stand-in names in landed rows (g_pEngine, g_pEngine_01436ea8 twice, gStaticMapEngineState, g_asyncRoot; rows from 0x00B3B1A0 to 0x00BEAA30). Your plans have several of them; please take the rest along with the next kit there.
