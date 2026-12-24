@@ -1,0 +1,11 @@
+old_symbol	target
+?CSpecialAbilitiesTurncoatSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesTurncoatSpellDef@@HI@Z	00457ac8
+?CTCSoundPlayer_scalar_deleting_destructor@@YIPAXPAVCTCSoundPlayer@@HI@Z	0066c2d0
+??1CAggregate_0066c2f0@@QAE@XZ	0066c2f0
+?CTCHero_scalar_deleting_destructor@@YIPAXPAVCTCHero@@HI@Z	006ca740
+??1CTCTargetedCountedComponent_006ca760@@UAE@XZ	006ca760
+?CTCVolumeContainmentTracker_scalar_deleting_destructor@@YIPAXPAVCTCVolumeContainmentTracker@@HI@Z	00785d60
+?CTCFishing_scalar_deleting_destructor@@YIPAXPAVCTCFishing@@HI@Z	007b2700
+??1CTCNamedTargetBase_007b2720@@UAE@XZ	007b2720
+?CTCCreatureFlyInCircles_scalar_deleting_destructor@@YIPAXPAUCTCCreatureFlyInCircles@@HI@Z	007de420
+?CTCUserActionPointBase_scalar_deleting_destructor@@YIPAXPAUCTCUserActionPointBase@@HI@Z	007fefa0

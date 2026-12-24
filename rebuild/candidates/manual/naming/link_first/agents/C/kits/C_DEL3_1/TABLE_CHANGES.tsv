@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+rewitness	??_7CIntelligentPointerConstCreature@@6B@	0125aaec	0097fbe0	respell_batch C_DEL3_1: the witness is respelt; 1 binders remain
+delete	?CSpecialAbilitiesTurncoatSpellDef_dtor@@YIXPAVCSpecialAbilitiesTurncoatSpellDef@@@Z	00457ae4	00457ac8	respell_batch C_DEL3_1: every binder of this spelling is respelt (00457ac8)
+delete	?CTCCreatureFlyInCircles_dtor@@YIXPAUCTCCreatureFlyInCircles@@@Z	007de440	007de420	respell_batch C_DEL3_1: every binder of this spelling is respelt (007de420)
+delete	?CTCFishing_dtor@@YIXPAVCTCFishing@@@Z	007b2720	007b2700	respell_batch C_DEL3_1: every binder of this spelling is respelt (007b2700)
+delete	?CTCHero_dtor@@YIXPAVCTCHero@@@Z	006ca760	006ca740	respell_batch C_DEL3_1: every binder of this spelling is respelt (006ca740)
+delete	?CTCSoundPlayer_dtor@@YIXPAVCTCSoundPlayer@@@Z	0066c2f0	0066c2d0	respell_batch C_DEL3_1: every binder of this spelling is respelt (0066c2d0)
+delete	?CTCUserActionPointBase_dtor@@YIXPAUCTCUserActionPointBase@@@Z	004ddf6f	007fefa0	respell_batch C_DEL3_1: every binder of this spelling is respelt (007fefa0)
+delete	?CTCVolumeContainmentTracker_dtor@@YIXPAVCTCVolumeContainmentTracker@@@Z	00785d80	00785d60	respell_batch C_DEL3_1: every binder of this spelling is respelt (00785d60)
+add	??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z	00457ac8	00457ac8	respell_batch C_DEL3_1: the PDB spelling, bound by 00457ac8
+add	??_GCTCSoundPlayer@@UAEPAXI@Z	0066c2d0	0066c2d0	respell_batch C_DEL3_1: the PDB spelling, bound by 0066c2d0
+add	??1CTCSoundPlayer@@UAE@XZ	0066c2f0	0066c2d0	respell_batch C_DEL3_1: the PDB spelling, bound by 0066c2d0
+add	??_GCTCHero@@UAEPAXI@Z	006ca740	006ca740	respell_batch C_DEL3_1: the PDB spelling, bound by 006ca740
+add	??1CTCHero@@UAE@XZ	006ca760	006ca740	respell_batch C_DEL3_1: the PDB spelling, bound by 006ca740
+add	??_GCTCVolumeContainmentTracker@@UAEPAXI@Z	00785d60	00785d60	respell_batch C_DEL3_1: the PDB spelling, bound by 00785d60
+add	??1CTCVolumeContainmentTracker@@UAE@XZ	00785d80	00785d60	respell_batch C_DEL3_1: the PDB spelling, bound by 00785d60
+add	??_GCTCFishing@@UAEPAXI@Z	007b2700	007b2700	respell_batch C_DEL3_1: the PDB spelling, bound by 007b2700
+add	??1CTCFishing@@UAE@XZ	007b2720	007b2700	respell_batch C_DEL3_1: the PDB spelling, bound by 007b2700
+add	??_GCTCCreatureFlyInCircles@@UAEPAXI@Z	007de420	007de420	respell_batch C_DEL3_1: the PDB spelling, bound by 007de420
+add	??1CTCCreatureFlyInCircles@@UAE@XZ	007de440	007de420	respell_batch C_DEL3_1: the PDB spelling, bound by 007de420
+add	??_GCTCUserActionPointBase@@UAEPAXI@Z	007fefa0	007fefa0	respell_batch C_DEL3_1: the PDB spelling, bound by 007fefa0

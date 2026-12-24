@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+0066c2f0	CTCSoundPlayer	~CTCSoundPlayer	~CAggregate_0066c2f0	_unattributed
+006ca760	CTCHero	~CTCHero	~CTCTargetedCountedComponent_006ca760	CTCTargetedCountedComponent_006ca760
+007b2720	CTCFishing	~CTCFishing	~CTCNamedTargetBase_007b2720	CTCNamedTargetBase_007b2720

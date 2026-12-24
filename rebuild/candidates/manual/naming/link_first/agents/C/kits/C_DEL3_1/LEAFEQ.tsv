@@ -1,0 +1,21 @@
+address	head_leaf	new_leaf	map_old	map_new
+00457a83	??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ	??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ
+00457ac8	?CSpecialAbilitiesTurncoatSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesTurncoatSpellDef@@HI@Z	??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z	?CSpecialAbilitiesTurncoatSpellDef_dtor@@YIXPAVCSpecialAbilitiesTurncoatSpellDef@@@Z	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
+0066ac80	??0CTCSoundPlayer@@QAE@AAVCThing@@@Z	??0CTCSoundPlayer@@QAE@AAVCThing@@@Z
+0066c2d0	?CTCSoundPlayer_scalar_deleting_destructor@@YIPAXPAVCTCSoundPlayer@@HI@Z	??_GCTCSoundPlayer@@UAEPAXI@Z	?CTCSoundPlayer_dtor@@YIXPAVCTCSoundPlayer@@@Z	??1CTCSoundPlayer@@UAE@XZ
+0066c2f0	??1CAggregate_0066c2f0@@QAE@XZ	??1CTCSoundPlayer@@UAE@XZ
+006c9fe0	??0CTCHero@@QAE@AAVCThing@@@Z	??0CTCHero@@QAE@AAVCThing@@@Z
+006ca740	?CTCHero_scalar_deleting_destructor@@YIPAXPAVCTCHero@@HI@Z	??_GCTCHero@@UAEPAXI@Z	?CTCHero_dtor@@YIXPAVCTCHero@@@Z	??1CTCHero@@UAE@XZ
+006ca760	??1CTCTargetedCountedComponent_006ca760@@UAE@XZ	??1CTCHero@@UAE@XZ
+00785110	??0CTCVolumeContainmentTracker@@QAE@AAVCThing@@@Z	??0CTCVolumeContainmentTracker@@QAE@AAVCThing@@@Z
+00785d60	?CTCVolumeContainmentTracker_scalar_deleting_destructor@@YIPAXPAVCTCVolumeContainmentTracker@@HI@Z	??_GCTCVolumeContainmentTracker@@UAEPAXI@Z	?CTCVolumeContainmentTracker_dtor@@YIXPAVCTCVolumeContainmentTracker@@@Z	??1CTCVolumeContainmentTracker@@UAE@XZ
+00798e70	??0CTCShopKeeper@@QAE@AAVCThing@@@Z	??0CTCShopKeeper@@QAE@AAVCThing@@@Z
+007b0800	??0CTCFishing@@QAE@AAVCThing@@@Z	??0CTCFishing@@QAE@AAVCThing@@@Z
+007b2700	?CTCFishing_scalar_deleting_destructor@@YIPAXPAVCTCFishing@@HI@Z	??_GCTCFishing@@UAEPAXI@Z	?CTCFishing_dtor@@YIXPAVCTCFishing@@@Z	??1CTCFishing@@UAE@XZ
+007b2720	??1CTCNamedTargetBase_007b2720@@UAE@XZ	??1CTCFishing@@UAE@XZ
+007ddf90	??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z	??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+007ddf90	??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z	??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerConstCreature@@6B@	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+007ddf90	??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z	??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z	?resize@CVector3D@@QAEXIABVC3DVector@@@Z	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z
+007de420	?CTCCreatureFlyInCircles_scalar_deleting_destructor@@YIPAXPAUCTCCreatureFlyInCircles@@HI@Z	??_GCTCCreatureFlyInCircles@@UAEPAXI@Z	?CTCCreatureFlyInCircles_dtor@@YIXPAUCTCCreatureFlyInCircles@@@Z	??1CTCCreatureFlyInCircles@@UAE@XZ
+007fec60	??0CTCUserActionPointBase@@QAE@AAVCThing@@@Z	??0CTCUserActionPointBase@@QAE@AAVCThing@@@Z
+007fefa0	?CTCUserActionPointBase_scalar_deleting_destructor@@YIPAXPAUCTCUserActionPointBase@@HI@Z	??_GCTCUserActionPointBase@@UAEPAXI@Z	?CTCUserActionPointBase_dtor@@YIXPAUCTCUserActionPointBase@@@Z	??1CTCUserActionPointBase@@UAE@XZ
