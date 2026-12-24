@@ -5083,3 +5083,5 @@ date	account	item	kind	status	note
 2026-12-24	C	00994470,00a76270,00a76530,00a75be0,00a84e40,00a77b80,00a64530,00a65c60	naming	claimed	plan C5's table kit: functions in the tables with wrong names
 2026-12-24	C	engine/CEngineLandscapeFreeableResource.h	naming	claimed	kit of 0x00BF6E20: LRUPrev / LRUNext and the constructor of the base, off by default
 2026-12-24	C	008f86a0,008f86f0,008f87a0,008f8bb0,008f9320	naming	claimed	C_LHNET_2: the five LSocket functions that 0x008F99A0 defines a second time
+2026-12-24	C	004d545a,004d5500,004d5575,007bbc65,004dca3a,004dca91,004dcae9,007ee7e0,00842370,008424f0,00842570,00842960,00842c70,00843510,008440c0,00860060,00865940,0087e7a0,008ab9d0,008d5200,008d5280,008ed650,00945410,008ccbd0,008ccc10,008ccd70,00953630,0096af60,0096ff10,009702d0,004859ad,00a2f2d0,00aeb2d0,00b9ab30	naming	released	lent to A (ED1, SIGNATURES_PLAN.tsv): only the declaration and the call of the one function change; back to C when the kit lands
+2026-12-24	C	0081e7b0,008203a0	naming	released	to A: CMap functions with a wrong signature, one group with A's 0081e7e0, 0081e960, 00820ab0 and 00820b80
