@@ -1,3 +1,4 @@
+// Leaf: ?IsMultiplayerGameActive@CPlayerManager@@QBE_NXZ
 struct PlayerActivity
 {
     unsigned char unused00[0x91];
@@ -22,14 +23,13 @@ struct PlayerVector
 };
 
 class CPlayerManager
-{
+{ public: CPlayer const& GetPlayer(long) const;
 public:
     unsigned char unused00[0x0C];
     PlayerVector players;
     unsigned char unused14[0x08];
     int neutralPlayerIndex;
 
-    CPlayer* GetPlayer(int slot) const;
     bool IsMultiplayerGameActive() const;
 };
 
@@ -46,10 +46,10 @@ bool CPlayerManager::IsMultiplayerGameActive() const
             {
                 if (players[playerIndex]->playerIndex == slot)
                 {
-                    CPlayer* player = GetPlayer(slot);
+                    CPlayer* player = ((CPlayer*)&this->GetPlayer((long)slot));
                     if (player->playerIndex != neutralPlayerIndex)
                     {
-                        player = GetPlayer(slot);
+                        player = ((CPlayer*)&this->GetPlayer((long)slot));
                         PlayerActivity* activity = player->GetPControlledCreature();
                         if (activity != 0 && (activity->flags91 & 1) == 0)
                             return true;

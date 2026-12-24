@@ -21,9 +21,11 @@ struct SComponentPair {                              // pair<ETCInterfaceType, C
 
 class CCallOnDie { public:                                  // empty functor: p.second->OnDie()
     void operator()(SComponentPair& p) const;
-};
+};enum ETCInterfaceType { ETCInterfaceType_Force32 = 0x7fffffff };
+namespace std { template <class T1, class T2> struct pair; }
 
-CCallOnDie __fastcall for_each(SComponentPair* first, SComponentPair* last, CCallOnDie f);   // 0x004CBA30
+
+namespace std { template <class T1, class T2> T2 __fastcall for_each(T1, T1, T2); }   // 0x004CBA30
 
 class CThing { public:
     unsigned char m_pad00[0x40];
@@ -46,6 +48,6 @@ class CThing { public:
 void CThing::OnDie()
 {
     AddingTCsPermitted = false;
-    for_each(m_componentsFirst, m_componentsLast, CCallOnDie());
+    std::for_each< std::pair<ETCInterfaceType,CTCBase*>*,CCallOnDie >((std::pair<ETCInterfaceType,CTCBase*>*)m_componentsFirst, (std::pair<ETCInterfaceType,CTCBase*>*)m_componentsLast, CCallOnDie());
     AddingTCsPermitted = true;
 }

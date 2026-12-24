@@ -59,7 +59,6 @@ namespace NPlayerGui {
 class CDrawSpiritTargetingCursor : public CDrawBase {
 public:
     CDrawSpiritTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& drawers);
-    virtual void ClearPrimitivesIfNecessary();
     std::vector<CIntelligentPointer<CThing> > PTargetedThings;   // +0x28
 };
 

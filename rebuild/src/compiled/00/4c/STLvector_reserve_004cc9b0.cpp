@@ -1,5 +1,5 @@
 // std::vector::reserve(unsigned int n) -- STLport reserve for a thing's component-map storage (vector<pair<ETCInterfaceType, CTCBase*> >): reallocate to n entries when the capacity is smaller, keeping the entries
-// Leaf: ?reserve@
+// Leaf: ?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004CC9B0, 114 bytes, thiscall, `ret 4`.
 // Caller: CThing::CreateFromDef 0x004CA930 (landed: `Components.reserve(Components.size() + def->NoTCs)` on the
 //   CVectorMap<ETCInterfaceType, CTCBase*> at CThing +0x44).
@@ -51,7 +51,7 @@ public:
     _Value _M_data;
 };
 
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport vector (12 bytes)
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public: template <class T1> std::pair<ETCInterfaceType,CTCBase*>* _M_allocate_and_copy(unsigned int, T1, T1);   // STLport vector (12 bytes)
 public:
     typedef unsigned int size_type;
     _Tp* _M_start;                                      // +0x00
@@ -59,8 +59,6 @@ public:
     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
     size_type size() const { return size_type(_M_finish - _M_start); }
     size_type capacity() const { return size_type(_M_end_of_storage._M_data - _M_start); }
-    template <class _ForwardIterator>
-    _Tp* _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last);   // 0x004CBBF0
     void _M_clear() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
     void _M_set(_Tp* __s, _Tp* __f, _Tp* __e) { _M_start = __s; _M_finish = __f; _M_end_of_storage._M_data = __e; }
     void reserve(size_type __n)
@@ -69,7 +67,7 @@ public:
             const size_type __old_size = size();
             _Tp* __tmp;
             if (_M_start) {
-                __tmp = _M_allocate_and_copy(__n, _M_start, _M_finish);
+                __tmp = ((std::vector<std::pair<ETCInterfaceType,CTCBase*>,std::allocator<std::pair<ETCInterfaceType,CTCBase*> > >*)this)->_M_allocate_and_copy(__n, (std::pair<ETCInterfaceType,CTCBase*> const*)_M_start, (std::pair<ETCInterfaceType,CTCBase*> const*)_M_finish);
                 _M_clear();
             } else {
                 __tmp = _M_end_of_storage.allocate(__n);

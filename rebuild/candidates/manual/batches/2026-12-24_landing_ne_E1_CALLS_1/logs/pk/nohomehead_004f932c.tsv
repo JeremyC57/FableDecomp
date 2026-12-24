@@ -1,0 +1,9 @@
+??$_Construct@VCAttackHistoryCombo@@V1@@std@@YAXPAVCAttackHistoryCombo@@ABV1@@Z
+??$_Destroy@PAVCAttackHistoryCombo@@@std@@YAXPAVCAttackHistoryCombo@@0@Z
+??$_Destroy@VCAttackHistoryCombo@@@std@@YAXPAVCAttackHistoryCombo@@@Z
+??$__destroy@PAVCAttackHistoryCombo@@V1@@std@@YAXPAVCAttackHistoryCombo@@00@Z
+??$__uninitialized_copy@PBVCAttackHistoryCombo@@PAV1@@std@@YAPAVCAttackHistoryCombo@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0CAttackHistoryCombo@@QAE@ABV0@@Z
+??1CAttackHistoryCombo@@QAE@XZ
+?capacity@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QBEIXZ
+?size@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QBEIXZ

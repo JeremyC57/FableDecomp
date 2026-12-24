@@ -1,0 +1,1 @@
+HEAD	004c0000 (pickany) v 0x004BF9A0 (strong): ?ClearAllPrimitives@CTCGraphicAppearance@NGraphicAppearance@@IAEXXZ

@@ -11,6 +11,10 @@
 // Shape: the text, the tag flag and the colour are function-scope locals (the flag set before the text ctor runs, the
 //   red colour built in place by the R,G,B,A-assigning ctor); the key name lives in the `if` block; the white colour is
 //   a temporary assigned over the local (VC builds it in the local's own slot, hence the self copy).
+class CActionInputControl;
+class CWideString;
+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME_DECL
+#include "engine/CGamePlayerInterface.h"
 class CWideString { public:
     void* m_pStringData;
     CWideString();                                 // 0x0099AED0
@@ -32,7 +36,6 @@ class CActionInputControl { public:                       // 28 bytes
     long  MouseButton;                             // +0x10
     float ControlDirection[2];                     // +0x14
 };
-bool __fastcall GetActionName(const CActionInputControl& control, CWideString& name, bool shortName);   // 0x00446720
 
 namespace NUISystem {
 class CText { public:
@@ -83,7 +86,7 @@ void CKeyRedefiner::UpdateKeyText()
     CRGBColour colour(0xff, 0, 0, 0xff);
     if (Definition.ControllerType) {
         CWideString keyName;
-        if (GetActionName(Definition, keyName, false)) {
+        if (CGamePlayerInterface::GetActionName(Definition, keyName, false)) {
             isTag = false;
             _wcsupr((unsigned short*)keyName.GetAsCharArray());
             text = keyName;

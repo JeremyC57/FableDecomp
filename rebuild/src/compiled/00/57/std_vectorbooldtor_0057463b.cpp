@@ -1,13 +1,14 @@
+// Leaf: @FableVectorBool_dtor_0057463b@4
 #pragma optimize("s",on)
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
 #include "rebuild_abi.h"
+#include "engine/CTCInventoryExperience.h"
 
 // std::vector<bool, std::allocator<bool>>::~vector() -- retail 0x0057463b
 //
 // Layout (from retail bytes 838904020000ffe9efdfffff):
 //   or  dword ptr [ecx+0x204], 0xffffffff   ; invalidate/poison a member slot
-//   jmp BaseDtor                             ; tail-jmp to 0x00572636 (base
-//                                             ; _Vector_val/_Bvector_reachable
-//                                             ; style cleanup); no further code
+//   jmp 0x00572636                           ; CTCInventoryExperience::ProcessExperienceAction; no further code
 //                                             ; after -- a real, expressible
 //                                             ; tail call in C++, not asm.
 //
@@ -21,15 +22,11 @@ struct FableVectorBool
     unsigned char bytes[0x208];
 };
 
-// Base destructor this thunk tail-calls into -- a separate compiled unit at
-// 0x00572636, treated as an opaque external symbol so it is invoked via a
-// real (tail) call rather than inlined, matching the retail jmp.
-extern "C" void FABLE_FASTCALL
-FableVectorBool_BaseDtor_00572636(void* self);
-
+// The tail call goes to CTCInventoryExperience::ProcessExperienceAction 0x00572636 (landed). The object is therefore that class and not a vector<bool>;
+// the row's own name is an old stand-in.
 extern "C" void FABLE_FASTCALL
 FableVectorBool_dtor_0057463b(FableVectorBool* this_)
 {
     *reinterpret_cast<unsigned long*>(this_->bytes + 0x204) = 0xfffffffful;
-    FableVectorBool_BaseDtor_00572636(this_);
+    ((CTCInventoryExperience*)this_)->ProcessExperienceAction();
 }

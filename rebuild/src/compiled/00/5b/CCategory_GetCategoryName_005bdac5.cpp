@@ -1,3 +1,4 @@
+// Leaf: ?GetCategoryName@CCategory_Retail@@QAE?AVCWideString@@XZ
 // CCategory::GetCategoryName() -- the display name of an inventory category: the associated thing's name when the category is bound to a thing, else the localised CategoryName text from the category def, else the empty wide string
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BDAC5, length 136 bytes (ret 4: the CWideString result by hidden
 // pointer); a frame-pointer size TU with esi/edi in use = `#pragma optimize("s", on)`.
@@ -61,6 +62,7 @@ public:
 public:
     static CWideString NullString;                  // 0x013BCA24 ?NullString@CWideString@@2V1@A
 };
+namespace NInventory {
 struct CTCInventoryBase {
     virtual void v00();
     virtual void v01();
@@ -139,8 +141,9 @@ struct CTCInventoryBase {
     virtual void v74();
     virtual void v75();
     virtual CWideString GetThingName(CThing* thing);   // slot 76 (+0x130)
-    CWideString GetInventoryText(unsigned long textId);         // 0x005BD273
+    CWideString GetInventoryText(long) const;         // 0x005BD273
 };
+}
 class CBaseObject;
 class CBaseObjectPointer;
 class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
@@ -162,7 +165,7 @@ struct CCategory_Retail {
     CIntelligentPointer<CThing> PAssociatedThing; // +0x00 CIntelligentPointer<CThing>
     CItemVector       ItemsInCategory;        // +0x08
     CDefPointer       PDef;                   // +0x14
-    CTCInventoryBase* PInventory;             // +0x18
+    NInventory::CTCInventoryBase* PInventory;             // +0x18
     CWideString GetCategoryName();
 };
 

@@ -12,7 +12,7 @@ class CCharString { public:
     void* m_pData;
 };
 
-CCharString* __fastcall find(CCharString* first, CCharString* last, const CCharString& value);   // 0x004B9E20
+namespace std { template <class T1, class T2> T1 __fastcall find(T1, T1, T2 const&); }   // 0x004B9E20
 
 namespace std {
 template <class _Tp> class allocator;
@@ -34,7 +34,7 @@ class CTCInventoryExperience { public:
 bool CTCInventoryExperience::IsTutorialPlayed(const CCharString& name)
 {
     CCharString* last = TutorialsPlayed._M_finish;
-    if (find(TutorialsPlayed._M_start, last, name) != last)
+    if (std::find(TutorialsPlayed._M_start, last, name) != last)
         return 1;
     TutorialsPlayed.push_back(name);
     return 0;

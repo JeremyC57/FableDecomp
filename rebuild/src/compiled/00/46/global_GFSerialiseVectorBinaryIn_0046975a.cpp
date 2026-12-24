@@ -49,10 +49,9 @@ public:
 };
 }
 template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<ECreatureGeneratorGenerateType> {
+template <> struct CPersistTraits<ECreatureGeneratorGenerateType> { void TransferBinaryIn(CMemoryDataInputStream&, ECreatureGeneratorGenerateType&);
     ECreatureGeneratorGenerateType DefaultVal;
     CPersistTraits() : DefaultVal(ECreatureGeneratorGenerateType(0)) { }
-    void TransferBinaryIn(CMemoryDataInputStream& stream, ECreatureGeneratorGenerateType* out) const;   // 0x004697EE
 };
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
 {
@@ -68,6 +67,6 @@ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::v
     ReadCount(static_cast<CMemoryDataInputStreamReader&>(stream), &count);
     out.resize(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
+        ((CPersistTraits<ECreatureGeneratorGenerateType>*)&traits)->TransferBinaryIn(stream, *(ECreatureGeneratorGenerateType*)(&out[i]));
 }
 template void __fastcall GFSerialiseVectorBinaryIn<ECreatureGeneratorGenerateType>(CMemoryDataInputStream& stream, std::vector<ECreatureGeneratorGenerateType>& out);

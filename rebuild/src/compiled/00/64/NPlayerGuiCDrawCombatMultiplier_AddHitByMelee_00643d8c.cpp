@@ -16,7 +16,10 @@
 // Shape: the def is fetched first (named local); CreateEmitter's arguments evaluate right to left, so the orientation
 // temporaries come first: forward (0,1,0), then up (0,0,1), then the set; GetParticleEmitterManager() runs after the pushes.
 #pragma optimize("s", on)
+class CPlayerGuiDef;
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
 #include "engine/C3DVector.h"
+#include "engine/CPlayerGui.h"
 
 class CRightHandedSet { public:
     C3DVector Up;
@@ -28,7 +31,6 @@ class CPlayerGuiDef { public:
     unsigned char _pad[0x48c];
     long          SmackEffect;                                        // +0x48C (retail)
 };
-extern const CPlayerGuiDef* __fastcall PeekGuiDef();                  // 0x00438570
 
 namespace NParticleEngine {
 class CParticleEmitter;
@@ -54,7 +56,7 @@ public:
 
 void NPlayerGui::CDrawCombatMultiplier::AddHitByMelee(CThing& attacker, CThing& victim, const C3DVector& pos)
 {
-    const CPlayerGuiDef* def = PeekGuiDef();
+    const CPlayerGuiDef* def = ((CPlayerGuiDef const*)&CPlayerGui::PeekGuiDef());
     NParticleEngine::GetParticleEmitterManager().CreateEmitter(def->SmackEffect, pos, false,
         CRightHandedSet(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(0.0f, 1.0f, 0.0f)));
 }

@@ -19,8 +19,8 @@
 #include "engine/CodaEnvironment.h"
 #include "engine/CCodaContext.h"                        // CODA 0x0143BB58
 
-struct CHardwareEAX {
-    long SetProperty(const void* set, unsigned long id, void* data, unsigned long size);   // 0x00C3EB60
+struct CCodaSystem {
+    long SetEAXProperty(void const*, unsigned long, void*, unsigned long);   // 0x00C3EB60
 };
 
 struct _CHANGES;
@@ -31,14 +31,13 @@ public:
 
 struct CEAXVoice;
 
-struct CEAXManager {
+struct CEAXManager { public: void QueueCommit(_CHANGES*, CEAXVoice*); public:
     unsigned char       _pad0[4];
     CCodaEnvironment*   m_pEnvironment;             // +0x04
     CENVIRONMENT        m_environmentParams;        // +0x08
     unsigned char       _pad74[0xe4 - 0x74];
     CEAXListener*       m_pListenerEffect;          // +0xe4
     long                m_mode;                     // +0xe8 (0: software EAX, 1: hardware)
-    void QueueCommit(unsigned long dirty, CEAXVoice* voice);   // 0x00C51A20
     long SetListenerProperty(const void* set, unsigned long id, void* data, unsigned long size);
 };
 
@@ -54,11 +53,11 @@ long CEAXManager::SetListenerProperty(const void* set, unsigned long id, void* d
         }
         unsigned long dirty = 0;
         result = m_pListenerEffect->EAX4FXSlot(0, id, data, size, (_CHANGES**)&dirty);
-        QueueCommit(dirty, 0);
+        this->QueueCommit((_CHANGES*)dirty, 0);
         break;
     }
     case 1:
-        result = ((CHardwareEAX&)CODA.GetSal()).SetProperty(set, id, data, size);
+        result = ((CCodaSystem&)CODA.GetSal()).SetEAXProperty(set, id, data, size);
         break;
     }
     return result;

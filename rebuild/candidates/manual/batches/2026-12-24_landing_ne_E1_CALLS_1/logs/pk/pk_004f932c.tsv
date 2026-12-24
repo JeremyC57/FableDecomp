@@ -1,0 +1,13 @@
+# leaf ??4?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CAttackHistoryCombo@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Construct@VCAttackHistoryCombo@@V1@@std@@YAXPAVCAttackHistoryCombo@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAttackHistoryCombo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??$__uninitialized_copy@PBVCAttackHistoryCombo@@PAV1@@std@@YAPAVCAttackHistoryCombo@@PBV1@0PAV1@ABU__false_type@0@@Z
+NEQ	NEQ	004e1cfc	a2,b	pickany	31	36	n	y	??_GCAttackHistoryCombo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Destroy@VCAttackHistoryCombo@@@std@@YAXPAVCAttackHistoryCombo@@@Z
+EQ	EQ	004e41c0	a,b,c	pickany	29	29	y	y	??$__destroy_aux@PAVCAttackHistoryCombo@@@std@@YIXPAVCAttackHistoryCombo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCAttackHistoryCombo@@V1@@std@@YAXPAVCAttackHistoryCombo@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCAttackHistoryCombo@@@std@@YAXPAVCAttackHistoryCombo@@0@Z

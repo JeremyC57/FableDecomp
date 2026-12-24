@@ -318,6 +318,14 @@ public:
     virtual bool IsComponentSerialisable() const;  // slot 23, 0x004DAEE6
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_GETUSEBUTTONACTIONTYPE_DECL
+public:
+    static EInventoryActionType __fastcall GetUseButtonActionType(long);
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISSTOCKITEM_DECL
+public:
+    static bool __fastcall IsStockItem(long);
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(188, sizeof(CTCInventoryItem) == 0x28);
@@ -354,6 +362,14 @@ public:
     // ?GetContextSensitiveType@CTCInventoryItem@@SI?AW4EContextSensitiveType@@J@Z (static __fastcall; retail 0x005D9B90). The includer
     // defines enum EContextSensitiveType before it includes this header. Declaration only: no layout change.
     static EContextSensitiveType __fastcall GetContextSensitiveType(long defIndex);       // 0x005D9B90
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_GETUSEBUTTONACTIONTYPE_DECL
+public:
+    static EInventoryActionType __fastcall GetUseButtonActionType(long);
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISSTOCKITEM_DECL
+public:
+    static bool __fastcall IsStockItem(long);
 #endif
 };
 #pragma pack(pop)

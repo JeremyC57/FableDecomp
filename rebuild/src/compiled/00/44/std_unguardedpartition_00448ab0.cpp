@@ -25,8 +25,7 @@ public:
     bool operator()(const std::pair<K, V>& a, const K& key) const { return a.first < key; }
 };
 namespace std {
-template <class _ForwardIter1, class _ForwardIter2>
-void __fastcall iter_swap(_ForwardIter1 __i1, _ForwardIter2 __i2);   // 0x00448450
+template <class T1> void __fastcall swap(T1 &, T1 &);   // 0x00448450
 template <class _RandomAccessIter, class _Tp, class _Compare>
 _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
 {
@@ -38,7 +37,7 @@ _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _R
             --__last;
         if (!(__first < __last))
             return __first;
-        iter_swap(__first, __last);
+        std::swap< std::pair<EGameAction,CCountedPointer<CInputTypeBase const> > >(*(std::pair<EGameAction,CCountedPointer<CInputTypeBase const> >*)__first, *(std::pair<EGameAction,CCountedPointer<CInputTypeBase const> >*)__last);
         ++__first;
     }
 }

@@ -10,10 +10,13 @@
 // context (3 distinct helpers, one per member type; their labels are propagated so they are
 // named by address). The last member's address is formed in place (`add esi,N`). Member types
 // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
-class CPersistContext { public:
+namespace std { template <class T1, class T2> struct pair; }
+namespace std { template <class T1> class allocator; }
+namespace std { template <class T1> struct less; }
+namespace std { template <class T1, class T2, class T3, class T4> class map; }
+class CPersistContext { public: template <class T1, class T2> void TransferMap(std::map< T1 , T1 ,std::less< T1 >,std::allocator<std::pair< T1 const, T1 > > >&); public: template <class T1, class T2> void TransferMap(std::map< T2 , T1 ,std::less< T2 >,std::allocator<std::pair< T2 const, T1 > > >&); public:
     template <class T> void Transfer(T& value);   // 0x00431102
-    void Transfer_004e504a(long* value);   // 0x004E504A
-    void Transfer_004e527e(long* value);   // 0x004E527E
+       // 0x004E527E
 };
 
 struct CExperienceDef {
@@ -31,8 +34,8 @@ struct CExperienceDef {
 void CExperienceDef::Transfer(CPersistContext& context)
 {
     context.Transfer(*(long*)(&m_28));
-    context.Transfer_004e504a(&m_2c);
-    context.Transfer_004e527e(&m_38);
-    context.Transfer_004e504a(&m_44);
+    ((CPersistContext*)&context)->TransferMap< float,long >(*(std::map<long,float,std::less<long>,std::allocator<std::pair<long const,float> > >*)(&m_2c));
+    ((CPersistContext*)&context)->TransferMap< long,long >(*(std::map<long,long,std::less<long>,std::allocator<std::pair<long const,long> > >*)(&m_38));
+    ((CPersistContext*)&context)->TransferMap< float,long >(*(std::map<long,float,std::less<long>,std::allocator<std::pair<long const,float> > >*)(&m_44));
 }
 // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CExperienceDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.

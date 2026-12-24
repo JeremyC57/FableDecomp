@@ -59,8 +59,7 @@ FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter la
     return cur;
 }
 
-template <class InputIter, class OutputIter>
-OutputIter __fastcall __copy_ptrs(InputIter first, InputIter last, OutputIter result, const __false_type&);   // 0x004F94D2
+template <class T1, class T2> T1 __fastcall __copy_ptrs(T1, T1, T1, std::__false_type const&);   // 0x004F94D2
 
 template <class T>
 FABLE_FORCEINLINE void _Destroy(T* p)
@@ -134,11 +133,11 @@ vector<T, A>& vector<T, A>::operator=(const vector<T, A>& x)
             this->_M_end_of_storage._M_data = this->_M_start + xlen;
         }
         else if (size() >= xlen) {
-            T* i = __copy_ptrs((const T*)x._M_start + 0, (const T*)x._M_finish + 0, (T*)this->_M_start, _TrivialAss());
+            T* i = std::__copy_ptrs< CAttackHistoryCombo*,CAttackHistoryCombo* >((CAttackHistoryCombo*)((const T*)x._M_start + 0), (CAttackHistoryCombo*)((const T*)x._M_finish + 0), (T*)this->_M_start, _TrivialAss());
             _Destroy(i, this->_M_finish);
         }
         else {
-            __copy_ptrs((const T*)x._M_start, (const T*)x._M_start + size(), (T*)this->_M_start, _TrivialAss());
+            std::__copy_ptrs< CAttackHistoryCombo*,CAttackHistoryCombo* >((CAttackHistoryCombo*)((const T*)x._M_start), (CAttackHistoryCombo*)((const T*)x._M_start + size()), (T*)this->_M_start, _TrivialAss());
             __uninitialized_copy((const T*)x._M_start + size(), (const T*)x._M_finish + 0, this->_M_finish, _IsPODType());
         }
         this->_M_finish = this->_M_start + xlen;

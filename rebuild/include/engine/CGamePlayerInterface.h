@@ -88,8 +88,28 @@ private:
  bool HasCalledInputUpdateThisFrame;
 public:
  CGamePlayerInterface & operator=(const CGamePlayerInterface & p0);
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESPELLS_DECL
+public:
+    bool IsToggleSpells() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESNEAK_DECL
+public:
+    bool IsToggleSneak() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLEEXPRESSIONSHIFT_DECL
+public:
+    bool IsToggleExpressionShift() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISREQUIREATTACKBUTTONHELDFORFLOURISH_DECL
+public:
+    bool IsRequireAttackButtonHeldForFlourish() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME_DECL
+public:
+    static bool __fastcall GetActionName(CActionInputControl const&, CWideString&, bool);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CGamePlayerInterface)==2200);
+FABLE_STATIC_ASSERT_AT(92, sizeof(CGamePlayerInterface)==2200);
 #endif
 #else
 #ifndef FABLE_ENGINE_CGAMEPLAYERINTERFACE_H
@@ -711,6 +731,26 @@ public:
     long                CurrentEventInProcessedInput;        // +0x890
     bool                HasCalledInputUpdateThisFrame;       // +0x894
     unsigned char       _pad_0x895[0x3];                     // +0x895
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESPELLS_DECL
+public:
+    bool IsToggleSpells() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESNEAK_DECL
+public:
+    bool IsToggleSneak() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLEEXPRESSIONSHIFT_DECL
+public:
+    bool IsToggleExpressionShift() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISREQUIREATTACKBUTTONHELDFORFLOURISH_DECL
+public:
+    bool IsRequireAttackButtonHeldForFlourish() const;
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME_DECL
+public:
+    static bool __fastcall GetActionName(CActionInputControl const&, CWideString&, bool);
+#endif
 };
 #pragma pack(pop)
 

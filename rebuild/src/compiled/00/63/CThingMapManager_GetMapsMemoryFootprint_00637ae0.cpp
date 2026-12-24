@@ -1,3 +1,4 @@
+// Leaf: ?GetMapsMemoryFootprint@CThingMapManager_Retail@@QAEJXZ
 // CThingMapManager::GetMapsMemoryFootprint()
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00637AE0, oracle length 44 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
@@ -15,12 +16,11 @@
 // therefore sit earlier than the generated engine header says: 4 bytes per vector/map/set/CArray
 // and 8 bytes per list that precede them.
 
-struct CThingMapCalls {
-    long GetMemoryFootprint();          // 0x0085CFE0
-};
+#define FABLE_RETAIL_MAP_VALIDATE
+#include "engine/NThingMap_CThingMap.h"      // GetMemoryFootprint 0x0085CFE0
 
 struct CThingMapInfo {
-    CThingMapCalls* PMap;               // +0x00
+    NThingMap::CThingMap* PMap;               // +0x00
 };
 
 struct CThingMapManager_Retail {

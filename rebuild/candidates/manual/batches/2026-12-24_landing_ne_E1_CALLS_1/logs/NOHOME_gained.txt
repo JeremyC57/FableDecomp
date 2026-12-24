@@ -1,0 +1,5 @@
+004ab210	??0CNavigatorManagerExternalInterface@@QAE@ABV0@@Z	listed: unbooked, unreached
+004ab210	??1CNavigatorManagerExternalInterface@@UAE@XZ	listed: unbooked, unreached
+004bb7f0	??_GCGameScriptThingManager@@QAEPAXI@Z	listed: unbooked, unreached
+0051adc0	??_GCRegion@@QAEPAXI@Z	listed: unbooked, unreached
+005bc836	??ACItemVector@@QAEAAVCItem@NInventory@@K@Z	listed: unbooked, unreached

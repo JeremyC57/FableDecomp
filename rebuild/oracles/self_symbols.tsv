@@ -1776,7 +1776,7 @@ address	symbol	status	leaf_given
 00477698	?GetSizeofClass@CEngineLocalDetailObjectDef@@UAEKXZ	MATCH	?GetSizeofClass@CEngineLocalDetailObjectDef@@UAEKXZ
 00477943	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z
 0047795f	?Copy@CEngineLocalDetailObjectDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
-00477964	??4CEngineLocalDetailObjectDef@@QAEPAV0@AAV0@@Z	RELOCATION_MATCH	operator=
+00477964	??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z
 00477ab7	??4?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCEngineLocalDetailObjectDef@@
 00477c65	?Copy@CEngineLocalDetailLayerDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 00477dea	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z	RELOCATION_MATCH	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
@@ -5660,7 +5660,7 @@ address	symbol	status	leaf_given
 005bc6f9	?SetQuestPersistentFlag@CItem@@QAEX_N@Z	MATCH	SetQuestPersistentFlag
 005bc70a	?UpdateNonQuestPersistentRefCount@CItem_Methods@@QAEX_N@Z	MATCH	UpdateNonQuestPersistentRefCount@CItem_Methods
 005bc729	?IsQuestPersistent@CItem_Methods@@QBE_NXZ	MATCH	IsQuestPersistent@CItem_Methods
-005bc746	?IsActiveThreadTerminating@@YIDPAVCScriptBase@@@Z	MATCH	IsActiveThreadTerminating
+005bc746	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ	MATCH	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ
 005bc7a6	?SetQuestPersistentFlagForItems@CCategory_Retail@@QAEX_N@Z	RELOCATION_MATCH	SetQuestPersistentFlagForItems
 005bc7ee	?UpdateNonQuestPersistentRefCountForItems@CCategory_Retail@@QAEX_N@Z	RELOCATION_MATCH	UpdateNonQuestPersistentRefCountForItems
 005bc836	?RemoveAllNonQuestPersistentItems@CCategory_Retail@@QAEXXZ	RELOCATION_MATCH	RemoveAllNonQuestPersistentItems
@@ -6048,7 +6048,7 @@ address	symbol	status	leaf_given
 005e9a60	_Dest_5e9a60@4	RELOCATION_MATCH	CFlash>
 005e9aa0	?EndRound@C005e9aa0@@QAEXXZ	MATCH	EndRound
 005e9b70	?SetStateAfterTime@CTCTavernGame@@QAEXW4ETavernGameStates@1@M@Z	RELOCATION_MATCH	?SetStateAfterTime@CTCTavernGame@@QAEXW4ETavernGameStates@1@M@Z
-005e9c30	?CTCTavernGame_IsBetting@@YIHPBVCTCTavernGame@@@Z	MATCH	IsBetting
+005e9c30	?IsBetting@CTCTavernGame@@QAE_NXZ	MATCH	?IsBetting@CTCTavernGame@@QAE_NXZ
 005e9c50	?CallFuncAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ01@Z	RELOCATION_MATCH	?CallFuncAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ01@Z
 005e9d60	?CallFuncAfterOK@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ@Z	RELOCATION_MATCH	?CallFuncAfterOK@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ@Z
 005ea010	?UpdateValues@CTCTavernGame@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGame@@UAE_NXZ
@@ -33975,3 +33975,4 @@ address	symbol	status	leaf_given
 00472896	??$GFSerialiseMapBinaryIn@VCCharString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseMapBinaryIn@VCCharString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@@Z
 006e68a0	??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z
 008cfe00	?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ
+005e3e70	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ	RELOCATION_MATCH	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ

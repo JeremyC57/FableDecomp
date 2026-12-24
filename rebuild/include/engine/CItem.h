@@ -28,4 +28,25 @@ FABLE_STATIC_ASSERT(offsetof(CItem, PPerItemData_Data) == 0x8);
 FABLE_STATIC_ASSERT(offsetof(CItem, PPerItemData_Info) == 0xc);
 FABLE_STATIC_ASSERT(offsetof(CItem, AverageBoughtPrice) == 0x10);
 
+#ifdef FABLE_RETAIL_NINVENTORY_CITEM_QUESTFLAG
+// Retail opt-in (E1_CALLS_1, rows 0x005BC746 / 0x005BC836): the PDB class over the layout above, for the one member that reads the item's quest flag.
+// Ego_r.pdb / FableWin.pdb ?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ. CPerItemData: PDB names at the retail offsets (its leading STLport
+// vector<long> is 12 bytes in retail).
+struct CPerItemData {
+    unsigned char Augmentations[0xc];                        // +0x00 vector<long>
+    long          NumberOfKills;                             // +0x0c
+    long          TimeWielded;                               // +0x10
+    long          BestTrophyWitnessesAheadToDate;            // +0x14
+    bool          QuestPersistent;                           // +0x18
+    long          QuestPersistentRefCount;                   // +0x1c
+    float         BestFishWeight;                            // +0x20
+};
+namespace NInventory {
+class CItem : public ::CItem {
+public:
+    bool IsQuestPersistentFlagSet() const;                   // 0x005BC746
+};
+}
+#endif
+
 #endif // FABLE_ENGINE_CITEM_H

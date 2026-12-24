@@ -90,10 +90,10 @@ class CTCQuestCard { public:
     bool IsVignette() const;                           // 0x007022E0
     CCharString GetRegionName() const;                       // 0x007025A0   // naming step 3: ?GetRegionName@CTCQuestCard@@QBE?AVCCharString@@XZ (PDB access/const)
 };
-class CQuestManager { public:
+class CThing;
+class CQuestManager { public: CThing* GetActiveQuestCardFromScriptName(CCharString const&) const; public:
     unsigned char             _pad_0x00[0x4c];
     CRetailVector<CCharString> BetweenStartAndEndScreenQuests;   // +0x4c
-    CThing_Retail* GetActiveQuestCardFromScriptName(const CCharString& name);   // 0x004B0C80
     bool IsActiveQuestBetweenQuestStartAndFinishScreensInRegion(const CCharString& region);
 };
 
@@ -101,7 +101,7 @@ bool CQuestManager::IsActiveQuestBetweenQuestStartAndFinishScreensInRegion(const
 {
     if (region != "") {
         for (unsigned long i = 0; i < BetweenStartAndEndScreenQuests.size(); ++i) {
-            CThing_Retail* card = GetActiveQuestCardFromScriptName(BetweenStartAndEndScreenQuests[i]);
+            CThing_Retail* card = ((CThing_Retail*)this->GetActiveQuestCardFromScriptName(BetweenStartAndEndScreenQuests[i]));
             if (card && !card->m_dead) {
                 CTCQuestCard* tc = 0;
                 if (card->HasTC(0x6c))

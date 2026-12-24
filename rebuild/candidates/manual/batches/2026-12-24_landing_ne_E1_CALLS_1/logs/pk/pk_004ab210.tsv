@@ -1,0 +1,6 @@
+# leaf ?Clone@CGameNavigatorManagerExternalInterface@@UBEPAVCNavigatorManagerExternalInterface@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CNavigatorManagerExternalInterface@@UAE@XZ
+EQ	EQ	0049cdd0	c	pickany	31	31	n	y	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CNavigatorManagerExternalInterface@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CGameNavigatorManagerExternalInterface@@QAE@ABV0@@Z
+EQ	EQ	004a9260	b,c	pickany	31	31	n	y	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z

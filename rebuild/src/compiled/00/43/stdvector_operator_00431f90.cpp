@@ -93,7 +93,7 @@ public:
     size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
 
     protected:
-    pointer _M_allocate_and_copy(size_type n, const_pointer first, const_pointer last);   // 0x0043212B
+    public: std::pair<unsigned long,CDefClassBase::CSubDefInfo>* _M_allocate_and_copy(unsigned int, std::pair<unsigned long,CDefClassBase::CSubDefInfo> const*, std::pair<unsigned long,CDefClassBase::CSubDefInfo> const*); protected:   // 0x0043212B
     public:
     protected:
     void _M_clear();                                                                     // 0x0043211D

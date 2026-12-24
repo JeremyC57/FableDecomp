@@ -1,0 +1,2 @@
+0064dd4d.obj ??_7CDrawSpiritTargetingCursor@NPlayerGui@@6B@ retail 0125a5e8 slots 2 OK notes 0
+GATE2 OK

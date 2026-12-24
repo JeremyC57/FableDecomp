@@ -3630,7 +3630,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0047769e	Transfer	CEngineLocalDetailObjectDef	__thiscall	void	2	CEngineLocalDetailObjectDef *,CPersistContext *	1	yes	accepted									
 00477943	`scalar deleting destructor'	CEngineLocalDetailObjectDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CLandscapeBackgroundPatch_vectordeletingdestructor_00477943.cpp
 0047795f	Copy	CEngineLocalDetailObjectDef	__thiscall	CEngineLocalDetailObjectDef *	2	CEngineLocalDetailObjectDef *,CEngineLocalDetailObjectDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CEngineLocalDetailObjectDef_CopyCEngineLocalDetailObjectDefUAEXPBVCDefClassB_0047795f.cpp
-00477964	operator=	_global	__thiscall	CEngineLocalDetailObjectDef *	2	CEngineLocalDetailObjectDef *,CEngineLocalDetailObjectDef *	1	yes	accepted									
+00477964	operator=	CEngineLocalDetailObjectDef	__thiscall	CEngineLocalDetailObjectDef *	2	CEngineLocalDetailObjectDef *,CEngineLocalDetailObjectDef *	1	yes	accepted									
 00477a8a	operator=	CEngineLocalDetailLayerDef	__thiscall	undefined	2	pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *	0	yes	accepted									
 00477ab7	operator=	std::vector<CEngineLocalDetailObjectDef>	unknown	undefined	0		0	yes	accepted									
 00477bfc	_M_clear	std::vector<CEngineLocalDetailObjectDef, std::allocator<CEngineLocalDetailObjectDef>>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CActiveFile_OnReadFinished_00477bfc.cpp
@@ -11735,7 +11735,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bc6f9	SetQuestPersistentFlag	NInventory::CItem	__thiscall	void	2	CItem *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CItem_SetQuestPersistentFlag_005bc6f9.cpp
 005bc70a	UpdateNonQuestPersistentRefCount	NInventory::CItem	__thiscall	void	2	CItem *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CItem_UpdateNonQuestPersistentRefCount_005bc70a.cpp
 005bc729	IsQuestPersistent	NInventory::CItem	__thiscall	bool	1	CItem *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CItem_IsQuestPersistent_005bc729.cpp
-005bc746	IsActiveThreadTerminating	CScriptBase	__thiscall	bool	1	CScriptBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CScriptBase_IsActiveThreadTerminating_005bc746.cpp
+005bc746	IsQuestPersistentFlagSet	NInventory::CItem	__thiscall	bool	1	CScriptBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CScriptBase_IsActiveThreadTerminating_005bc746.cpp
 005bc754	OnKill	CCategory	__thiscall	void	2	CTCInventoryBase *,bool	1	yes	accepted									
 005bc7a6	SetQuestPersistentFlagForItems	CCategory	__thiscall	void	2	CCategory *,bool	1	yes	accepted									
 005bc7ee	UpdateNonQuestPersistentRefCountForItems	CCategory	__thiscall	void	2	CCategory *,bool	1	yes	accepted									

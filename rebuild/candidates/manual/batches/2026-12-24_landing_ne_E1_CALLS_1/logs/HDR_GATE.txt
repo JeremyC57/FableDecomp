@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/00/46/CThingSwitchDef_Copy_004644fa_test.cpp: gains SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+NOTE	rebuild/src/compiled/00/47/CEnvironmentThemeDaySetDef_operator_00472e83.cpp: new local class CEnvironmentThemeDefVector (no shared header)
+NOTE	rebuild/tests/00/5b/CScriptBase_IsActiveThreadTerminating_005bc746_test.cpp: gains SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+NOTE	rebuild/tests/00/5b/CScriptBase_IsActiveThreadTerminating_005bc746_test.cpp: new local class CPerItemData (no shared header)
+NOTE	rebuild/src/compiled/00/5e/CTCQuestCompletionUI_IsOverridingScreenFade_005e3e70.cpp: 1 declarations added to the local model of CTCQuestCompletionUI, which has a shared header
+NOTE	rebuild/src/compiled/00/5e/CTCTavernGame_IsBetting_005e9c30.cpp: 1 declarations added to the local model of CTCTavernGame, which has a shared header
+NOTE	rebuild/src/compiled/00/c5/CEAXManager_SetListenerProperty_00c52980.cpp: new local class CCodaSystem (no shared header)

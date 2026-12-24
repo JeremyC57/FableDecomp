@@ -1,0 +1,11 @@
+??$_Construct@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@ABU10@@Z
+??$_Destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0@Z
+??$_Destroy@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@@Z
+??$__copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YAPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+??$__uninitialized_copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@@std@@YAPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+??0?$pair@KVCSubDefInfo@CDefClassBase@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QBEIXZ
+?size@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QBEIXZ

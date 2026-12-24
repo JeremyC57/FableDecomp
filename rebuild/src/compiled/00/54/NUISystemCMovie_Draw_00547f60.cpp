@@ -39,12 +39,12 @@ class CTexture { public:
     //   source by const reference, as the landed self row 0x009FA4E0 and caller 0x006286F0 bind; was CTexture*).
     void CopyFromTexture(const CTexture& source, unsigned long mip);   // 0x009FA4E0
 };
+enum EEngine2DLayer { EEngine2DLayer_Force32 = 0x7fffffff };
+enum EEngineInterpolationSet { EEngineInterpolationSet_Force32 = 0x7fffffff };
+enum EEnginePrimitiveBlendMode { EEnginePrimitiveBlendMode_Force32 = 0x7fffffff };
 struct CEnginePrimitive2DSprite {
     unsigned char _body[0x54];
-    CEnginePrimitive2DSprite(unsigned __int64 id, const C2DBoxF* box, long layer, CTexture* texture, long blend,
-                             long interpolation, float angleStart, float angleEnd, unsigned char alpha, unsigned char red,
-                             unsigned char green, unsigned char blue, unsigned long flags, const C2DVector& uvStart,
-                             const C2DVector& uvEnd);  // 0x0041BF60
+    CEnginePrimitive2DSprite(unsigned __int64, C2DBoxF const&, EEngine2DLayer, CTexture&, EEnginePrimitiveBlendMode, EEngineInterpolationSet, float, float, unsigned char, unsigned char, unsigned char, unsigned char, unsigned long, C2DVector const&, C2DVector const&);  // 0x0041BF60
 };
 
 class CEnginePrimitiveHandle;
@@ -347,9 +347,7 @@ void CMovie::Draw(CIEngine& engine, CEnginePrimitiveHandle* primitives, long lay
             EnterCriticalSection(&g_pVideoSys->FrameLock);
             MovieTexture->CopyFromTexture(*g_pVideoSys->FrameTexture, (unsigned long)-1);
             LeaveCriticalSection(&g_pVideoSys->FrameLock);
-            CEnginePrimitive2DSprite sprite(0, &box, renderLayer, MovieTexture, 2, 0, Angle, Angle,
-                                            colour.A, colour.R, colour.G, colour.B, 2,
-                                            C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+            CEnginePrimitive2DSprite sprite(0, *(C2DBoxF const*)(&box), (EEngine2DLayer)renderLayer, *(CTexture*)MovieTexture, (EEnginePrimitiveBlendMode)2, (EEngineInterpolationSet)0, Angle, Angle, colour.A, colour.R, colour.G, colour.B, 2, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
             if (primitives && count)
                 engine.AddPrimitiveAt(primitives, (*count)++, sprite, 0x40);
             else

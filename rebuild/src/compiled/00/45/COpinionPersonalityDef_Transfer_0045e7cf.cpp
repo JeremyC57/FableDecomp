@@ -13,10 +13,14 @@
 // named by address). The last member's address is formed in place (`add esi,N`). Member types
 // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
 class COpinionPersonalityTraits;   // PLAN5 P4A_TR1: the Transfer<T> argument type
-class CPersistContext { public:
+namespace std { template <class T1, class T2> struct pair; }
+namespace std { template <class T1> class allocator; }
+namespace std { template <class T1> struct less; }
+namespace std { template <class T1, class T2, class T3, class T4> class map; }
+enum EOpinionAttitudeType { EOpinionAttitudeType_Force32 = 0x7fffffff };
+class CPersistContext { public: template <class T1, class T2> void TransferMap(std::map< T2 , T1 ,std::less< T2 >,std::allocator<std::pair< T2 const, T1 > > >&); public:
     template <class T> void Transfer(T& value);   // 0x00431061
     
-    void Transfer_0045ebfd(long* value);   // 0x0045EBFD
 };
 
 struct COpinionPersonalityDef {
@@ -34,7 +38,7 @@ void COpinionPersonalityDef::Transfer(CPersistContext& context)
 {
     context.Transfer(*(COpinionPersonalityTraits**)(&m_3c));
     context.Transfer(*(bool*)(&m_40));
-    context.Transfer_0045ebfd(&m_44);
+    ((CPersistContext*)&context)->TransferMap< bool,EOpinionAttitudeType >(*(std::map<EOpinionAttitudeType,bool,std::less<EOpinionAttitudeType>,std::allocator<std::pair<EOpinionAttitudeType const,bool> > >*)(&m_44));
     context.Transfer(*(float*)(&m_50));
 }
 // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@COpinionPersonalityDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.
