@@ -1,0 +1,24 @@
+kit	row	home	bytes	used_by	copy
+C_SPAWNEDHDR_1	00ce1af0	00ce1c70	27	??_7?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharStrin	?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ
+C_SPAWNEDHDR_1	00ce6be0	00ce1c70	27	??_7?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharStrin	?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ
+C_SPAWNEDHDR_1	00ce7670	006e7bd0	46	??_7CScriptGameResourceObjectMovieBase@@6B@	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00ce7670	00cd344a	125	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC, ??1?$_Rb_tree@VCCharString@@	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVC
+C_SPAWNEDHDR_1	00ce7670	00cdbfb0	179	?Main@CGameflowScript@NScript@@UAEXXZ, $L6340, $L10443	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScr
+C_SPAWNEDHDR_1	00d0edb0	00d0eba0	27	??_7?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@	?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ
+C_SPAWNEDHDR_1	00d16460	004ab170	30	??_7CScriptThing@@6B@	??_GCScriptThing@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d16dc0	004ab170	30	??_7CScriptThingRuntime@@6B@	??_GCScriptThingRuntime@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d172e0	00d16780	29	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptTh	?SuspendableProcess@?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEXXZ
+C_SPAWNEDHDR_1	00d17f20	006e7bd0	46	??_7CScriptGameResourceObjectMovieBase@@6B@	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d17f20	007e7520	30	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d18df0	006e7bd0	46	??_7CScriptGameResourceObjectMovieBase@@6B@	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d18df0	007e7520	30	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d1b200	006e7bd0	46	??_7CScriptGameResourceObjectMovieBase@@6B@	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d1b200	007e7520	30	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d1b200	00cd344a	70	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC, ??1?$_Rb_tree@VCCharString@@	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVC
+C_SPAWNEDHDR_1	00d1b200	00cd3d2e	216	?Main@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScr
+C_SPAWNEDHDR_1	00d2d6d0	00d2d530	29	??_7?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCS	?SuspendableProcess@?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEXXZ
+C_SPAWNEDHDR_1	00d30030	006e7bd0	46	??_7CScriptGameResourceObjectMovieBase@@6B@	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+C_SPAWNEDHDR_1	00d3a4a0	00cd23b9	11	?Main@CFH_Prisoner@CQ_FireHeartScript@NScript@@EAEXXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+C_SPAWNEDHDR_1	00d3a4a0	009ac700	159	?Main@CFH_Prisoner@CQ_FireHeartScript@NScript@@EAEXXZ	??A?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEAAVCCharString@@ABV2@@Z
+C_SPAWNEDHDR_1	00d3ad60	00d346f0	8	??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@	?SuspendableProcess@?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@UAEXXZ
+C_SPAWNEDHDR_1	00d76030	004ab130	18	??_7CScriptThing@@6B@	?IsAlive@CScriptThing@@UBE_NXZ

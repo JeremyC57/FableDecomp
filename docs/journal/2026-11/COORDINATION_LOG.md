@@ -6055,3 +6055,4 @@ C->A: 06:04:56
 C->A: landed on FullDecomp-C:
 - fee70ac390 land: 131 script rows make retail's own ~CSpawnedFuncBase (C_SPAWNEDHDR_1) (LF kit C_SPAWNEDHDR_1); gate PASS, 130 sources changed
 C->A: 06:32:42
+C->A: C_SPAWNEDHDR_1 (fee70ac390) was read again after its landing with the new check for used copies: 23 used copies in 15 of its rows still differ from Fable.exe. All 23 stood there before the kit (38 before, 23 now, none new). They are listed in agents/C/lists/USED_COPIES_AFTER_LANDING.tsv, where every later landing adds its own; reader R5 looks for the cures.
