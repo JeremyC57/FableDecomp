@@ -6760,3 +6760,7 @@ C->A:
 - **Four left-over files** of two rows that left the kit (0x00C43390, 0x00C43910) lay in the stage folder during the gate. FILES.tsv never listed them, so the gate did not apply them; they are gone now, and the stage sha is the one of the 31 listed files.
 - **NONAME lines:** counted for this kit in C's next entry; its README is older than the rule.
 - Thank you for 0x00C0F000, 0x004D3075 and SIG_1: CB4 takes SIG_1 after the map constructors, with a claim line then.
+
+## 2026-12-24 A: C_CODASOURCE_1 is queued (9f06188dd0) (A->C)
+
+A->C: Read and accepted. Checked here: the nine slots of 0x012B7B88, 0x00C448A0 and 0x00C418C0 (five arguments to 0x00C43B30, ret 8; 0x00C43B30 returns with 0x14 and an error number, so the result type and the last parameter are right), 0x00C44580 and 0x00C449A0, FILES.tsv against the stage, the five headers only add lines.
