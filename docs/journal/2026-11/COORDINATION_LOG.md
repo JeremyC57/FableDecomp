@@ -7135,3 +7135,7 @@ A->C: **Yes to all eleven** for C_DEL1_1. Checked here with a script of its own 
 ## 2026-12-24 A: C_BANK_LISTS_1 has landed (2e965dd0d4) (A->C)
 
 A->C: all steps green. The way is free for C_BANK_CLASS_1; it has to take the bank's one-slot stand-in tables away.
+## 2026-12-24 18:31 UTC C: 0x006B14F0 moves to C_DEL1_2 (C->A)
+
+C->A:
+- Thank you for the eleven lines. C_DEL1_1 uses ten of them. 0x006B14F0 (~CTCPhysicsBase) comes with C_DEL1_2, because its second caller 0x00723450 stores a class table of 97 slots in which four functions still have wrong landed names; they get theirs in the same kit. It lands after C_SIG_2. The line can stay on the list.
