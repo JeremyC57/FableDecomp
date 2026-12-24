@@ -1,0 +1,33 @@
+address	field	old	new
+00806c00	Module	_global	std
+00806ea0	Module	_global	std
+00806e10	Module	_global	std
+00807980	Module	_global	std
+0091ad70	Module	std::list<CUnprovenElement_0091ad70*>	std::list<CThingObject*>
+0085d870	Module	_global	std
+0085e200	Module	std::vector<CTextureManagerPoolInfo>	std::vector<NThingMap::CMapwhoLevelInfo>
+0085e570	Module	std::vector	std::vector<NThingMap::CMapwhoLevelInfo>
+0085de40	Module	std::vector<CUnprovenEnum4_0085de40>	std::vector<NThingMap::CThingMapCell>
+0085dfd0	Module	std::vector<CThingMapCell>	std::vector<NThingMap::CThingMapCell>
+0085e3e0	Module	_global	std
+0085e440	Module	_global	std
+0085e4c0	Module	_global	std
+0085e410	Module	_global	std
+0085e470	Module	_global	std
+0085ebb0	Module	std::vector	std::vector<std::vector<NThingMap::CThingMapCell>>
+009ebd90	Module	_global	CConsoleCommandParameters
+0086d870	Module	_global	std
+0086e3b0	Module	STL::Vector24_vector24	std::vector<CRandomAppearanceMorph::CBodyPartMesh>
+008001f0	Module	_global	std
+00800c60	Module	_global	std::vector<pair<C2DVector, unsigned char>>
+00722c90	Module	_global	std
+00769c00	Module	_global	std
+0084f130	Module	_global	std
+007b5530	Module	_global	std
+007b5560	Module	_global	std
+00e2a900	Module	CQS_ScytheInfoScript	NScript::CQS_ScytheInfoScript
+00e80d60	Module	_global	NScript::CV_FishingCompetitionScript::CFishCompOrganiser
+0085d180	CompilerFlags	-	/O2 /Oy /W3 /Gr
+008fadb0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT370
+008fbb90	CompilerFlags	-	/O2 /Oy /W3 /d2inlT370
+008fac30	CompilerFlags	/O2 /Oy /W3 /d2inlT400	/O2 /Oy /W3 /d2inlT370

@@ -1,0 +1,16 @@
+stand-in 00722f30 -> 00722e80 ??$_Destroy@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YIXPAVCGenerati | home self ??$_Destroy@VCGenerationPos@CTCSmokeGenerator@@@std@@YIXPAVCGeneration
+stand-in 008092d0 -> 00806ae0 ??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z | home self ??0SIcicleRecord_00806ae0@@QAE@ABU0@@Z
+stand-in 0084a720 -> 007449e0 ?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ | home self ?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerce
+stand-in 008c6b20 -> 00788388 ?ManualTrigger@CTCTrapBase@@QAEXXZ | home self ?fn_00788388@@YIXPAUMT@@@Z
+stand-in 009ed190 -> 00414f30 ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z | home self ??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z
+stand-in 009ed190 -> 00414f30 ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z | home self ??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z
+stand-in 009ed190 -> 009eb590 ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGe | home self ?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?
+stand-in 009ed190 -> 00414f30 ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z | home self ??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z
+stand-in 009ed190 -> 00414f30 ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z | home self ??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z
+stand-in 009ed190 -> 009ee7b0 ?clear@?$_List_base@VCConsoleCommandLine@@V?$allocator@VCConsoleComman | home self ?clear_CRetailList_009ee7b0@CRetailList_009ee7b0@@QAEXXZ
+stand-in 009ed190 -> 009eb260 ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z | home self ?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z
+stand-in 00b2aa50 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00d823a0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e2a900 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00ee2db0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+CALLTARGETS C_CALLERNAMES_7: 686 references, 0 BAD, 0 BAD VALUE, 15 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
