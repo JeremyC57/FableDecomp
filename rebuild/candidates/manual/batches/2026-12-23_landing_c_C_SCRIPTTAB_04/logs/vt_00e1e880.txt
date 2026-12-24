@@ -1,0 +1,8 @@
+00e1e880.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00e1e880.obj ??_7CM_BanditTrigger@CQR_EscortTraderScript@NScript@@6B@ retail 012e1538 slots 7 OK notes 0
+  BOUND 012e1538 from the landed bindings; stored by the instruction at 00e1e8b4
+  0 OK 00e1e940 ??_ECM_BanditTrigger@CQR_EscortTraderScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012e1554 starts here, stored by the instruction at 00e1ed84
+GATE2 OK

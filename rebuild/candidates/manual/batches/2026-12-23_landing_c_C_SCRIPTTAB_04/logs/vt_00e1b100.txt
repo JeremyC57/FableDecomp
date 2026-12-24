@@ -1,0 +1,7 @@
+00e1b100.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00e1b100.obj ??_7CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@6B@ retail 012e1018 slots 7 OK notes 0
+  BOUND 012e1018 from the landed bindings; stored by the instruction at 00e1b134
+  0 OK 00e1b1d0 ??_ECHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

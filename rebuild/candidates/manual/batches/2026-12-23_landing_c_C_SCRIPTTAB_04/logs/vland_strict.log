@@ -1,0 +1,59 @@
+addr       parity           behav  name
+00e0f400   RELOCATION_MATCH PASS   Alloc
+00e0f860   MATCH            PASS   GetParentScript
+00e10d70   RELOCATION_MATCH PASS   Alloc
+00e11620   MATCH            PASS   GetParentScript
+00e12300   RELOCATION_MATCH PASS   OnPersist
+00e634b0   RELOCATION_MATCH PASS   Alloc
+00e996b0   RELOCATION_MATCH PASS   Alloc
+00e997e0   RELOCATION_MATCH PASS   Alloc
+00ec1b70   RELOCATION_MATCH PASS   Alloc
+
+WINS: 9
+  00e0f400 RELOCATION_MATCH NScript::CQ_WaspBossScript::CFleeingWoman::?Alloc@CFleeingWoman@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e0f860 MATCH NScript::CQ_WaspBossScript::CWaspHelper::?GetParentScript@CWaspHelper@CQ_WaspBossScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e10d70 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspChaseWoman::?Alloc@CWaspChaseWoman@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e11620 MATCH NScript::CQ_WaspBossScript::CWaspVictim::?GetParentScript@CWaspVictim@CQ_WaspBossScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e12300 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspHelper::?OnPersist@CWaspHelper@CQ_WaspBossScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00e634b0 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CChickenMaster::?Alloc@CChickenMaster@CV_ChickenKickingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e996b0 RELOCATION_MATCH NScript::CV_HeroDuelScript::CThunder::?Alloc@CThunder@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e997e0 RELOCATION_MATCH NScript::CV_HeroDuelScript::CSpectator::?Alloc@CSpectator@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ec1b70 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::?Alloc@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00e0f4a0   MATCH            PASS   GetParentScript
+00e109d0   RELOCATION_MATCH PASS   Alloc
+00e10e10   MATCH            PASS   GetParentScript
+00e11ad0   RELOCATION_MATCH PASS   Alloc
+00e1e880   RELOCATION_MATCH PASS   Alloc
+00e63550   MATCH            PASS   GetParentScript
+00e99750   MATCH            PASS   GetParentScript
+00e99880   MATCH            PASS   GetParentScript
+
+WINS: 8
+  00e0f4a0 MATCH NScript::CQ_WaspBossScript::CFleeingWoman::?GetParentScript@CFleeingWoman@CQ_WaspBossScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e109d0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CGratefulVillagerSpawn::?Alloc@CGratefulVillagerSpawn@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e10e10 MATCH NScript::CQ_WaspBossScript::CWaspChaseWoman::?GetParentScript@CWaspChaseWoman@CQ_WaspBossScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e11ad0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CQueenHornet::?Alloc@CQueenHornet@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e1e880 RELOCATION_MATCH NScript::CQR_EscortTraderScript::CM_BanditTrigger::?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e63550 MATCH NScript::CV_ChickenKickingScript::CChickenMaster::?GetParentScript@CChickenMaster@CV_ChickenKickingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e99750 MATCH NScript::CV_HeroDuelScript::CThunder::?GetParentScript@CThunder@CV_HeroDuelScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e99880 MATCH NScript::CV_HeroDuelScript::CSpectator::?GetParentScript@CSpectator@CV_HeroDuelScript@NScript@@UBEPAVCScriptBase@@XZ
+addr       parity           behav  name
+00e0f7c0   RELOCATION_MATCH PASS   Alloc
+00e10a70   MATCH            PASS   GetParentScript
+00e11580   RELOCATION_MATCH PASS   Alloc
+00e11b70   MATCH            PASS   GetParentScript
+00e205d0   RELOCATION_MATCH PASS   OnPersist
+00e63660   RELOCATION_MATCH PASS   Alloc
+00e997b0   MATCH            PASS   OnPredicateFail
+00e998c0   MATCH            PASS   OnPredicateFail
+
+WINS: 8
+  00e0f7c0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspHelper::?Alloc@CWaspHelper@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e10a70 MATCH NScript::CQ_WaspBossScript::CGratefulVillagerSpawn::?GetParentScript@CGratefulVillagerSpawn@CQ_WaspBossScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e11580 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspVictim::?Alloc@CWaspVictim@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e11b70 MATCH NScript::CQ_WaspBossScript::CQueenHornet::?GetParentScript@CQueenHornet@CQ_WaspBossScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e205d0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::CM_BanditTrigger::?OnPersist@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00e63660 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CSpectator::?Alloc@CSpectator@CV_ChickenKickingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e997b0 MATCH NScript::CV_HeroDuelScript::CThunder::?OnPredicateFail@CThunder@CV_HeroDuelScript@NScript@@EAEXXZ
+  00e998c0 MATCH NScript::CV_HeroDuelScript::CSpectator::?OnPredicateFail@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ
