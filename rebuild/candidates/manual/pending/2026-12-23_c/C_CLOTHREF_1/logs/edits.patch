@@ -1,0 +1,71 @@
+diff --git a/rebuild/include/engine/C3DClothPrimitive.h b/rebuild/include/engine/C3DClothPrimitive.h
+index 9cdafde4bd..bfc45c3dd3 100644
+--- a/rebuild/include/engine/C3DClothPrimitive.h
++++ b/rebuild/include/engine/C3DClothPrimitive.h
+@@ -19,7 +19,7 @@ public:
+     // Opt-in (acctC wfE8, row 0x00A91640 C3DPrimitive2::InitialiseFromMeshFileData; moved here from the row's local model at landing gn):
+     // the loader builds each cloth primitive with `new C3DClothPrimitive(chunk)` (operator new(0x14) at 0x00A92260, ctor 0x00AC3E00).
+     // Declarations only (both out of line in retail); the destructor is declared non-virtual as the row's matched model had it.
+-    C3DClothPrimitive(const class C3DMeshFileClothChunk* chunk);                    // 0x00AC3E00
++    C3DClothPrimitive(const class C3DMeshFileClothChunk& chunk);                    // 0x00AC3E00
+     ~C3DClothPrimitive();
+ #endif
+ #ifdef FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETPARTICLEPROGRAM_GET
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+index 9704d4748f..925b013293 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+@@ -196,7 +196,7 @@ bool C3DPrimitive2::InitialiseFromMeshFileData(const C3DMeshFilePrimitiveChunk&
+     ClothPrimitives.reserve(chunk.CountSubChunksOfType(C3DMeshFileClothChunk::GetStaticChunkType()));
+     CCountedPointer<const C3DMeshFileClothChunk> cloth = chunk.FindFirstCloth();
+     while (cloth.Get()) {
+-        CCountedPointer<C3DClothPrimitive> newCloth(new C3DClothPrimitive(cloth.Get()));
++        CCountedPointer<C3DClothPrimitive> newCloth(new C3DClothPrimitive(*cloth.Get()));
+         ClothPrimitives.push_back(newCloth);
+         cloth = chunk.FindNextCloth(cloth);
+     }
+diff --git a/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp b/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
+index a887fd1bd8..2c7c32d313 100644
+--- a/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
++++ b/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
+@@ -1,5 +1,5 @@
+-// C3DClothPrimitive::C3DClothPrimitive(const C3DMeshFileClothChunk* chunk) -- build the cloth's particle program from the chunk: read the program from the chunk's data, take the material index, then add one C3DGroup2 per VGRP sub-chunk
+-// Leaf: ??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z
++// C3DClothPrimitive::C3DClothPrimitive(const C3DMeshFileClothChunk& chunk) -- build the cloth's particle program from the chunk: read the program from the chunk's data, take the material index, then add one C3DGroup2 per VGRP sub-chunk
++// Leaf: ??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z
+ // NF131 (2026-11-20, q6182): the row-local CMemoryDataInputStream ctor declaration respelled in place to the PDB (const void*, unsigned long):
+ //   ??0CMemoryDataInputStream@@QAE@PBXK@Z (Ego_r.pdb 0x00AFCA20 + FableWin.pdb 0x030849C0), the spelling the other landed callers of 0x00994930 bind.
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Count->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members references->RefCount, destroy->DeleteFunc, object->Data are the header CCPPointerInfo's (same offsets).
+@@ -70,22 +70,23 @@ public:
+     CCountedPointer<CParticleProgram> ParticleProgram;   // +0x04
+     unsigned long PrimitiveIndex;                        // +0x0c
+     unsigned long MaterialIndex;                         // +0x10
+-    C3DClothPrimitive(const C3DMeshFileClothChunk* chunk);
++    C3DClothPrimitive(const C3DMeshFileClothChunk& chunk);
++    virtual ~C3DClothPrimitive();                        // 0x00AC3B80; written in both PDBs (compgen=0)
+ };
+ 
+-C3DClothPrimitive::C3DClothPrimitive(const C3DMeshFileClothChunk* chunk)
++C3DClothPrimitive::C3DClothPrimitive(const C3DMeshFileClothChunk& chunk)
+ {
+     ParticleProgram.Reset(new CParticleProgram);
+-    const void* data = chunk->ProgramData.GetData();
+-    CMemoryDataInputStream stream(data, chunk->ProgramData.size());
++    const void* data = chunk.ProgramData.GetData();
++    CMemoryDataInputStream stream(data, chunk.ProgramData.size());
+     ParticleProgram->ReadFromFile(stream, *N3DMeshAllocators::ClothMemoryPool);
+-    MaterialIndex = chunk->MaterialIndex;
+-    unsigned long groupCount = chunk->CountSubChunksOfType("VGRP");
++    MaterialIndex = chunk.MaterialIndex;
++    unsigned long groupCount = chunk.CountSubChunksOfType("VGRP");
+     ParticleProgram->ReserveGroups(groupCount);
+-    CCountedPointer<const C3DMeshFileGroupChunk> group = chunk->FindFirstGroup();
++    CCountedPointer<const C3DMeshFileGroupChunk> group = chunk.FindFirstGroup();
+     while (group.Data) {
+         C3DGroup2 vertexGroup(*group.Data);
+         ParticleProgram->AddGroup(vertexGroup);
+-        group = chunk->FindNextGroup(group);
++        group = chunk.FindNextGroup(group);
+     }
+ }
+\ No newline at end of file

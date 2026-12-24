@@ -1,0 +1,19 @@
+address	module	name	manifest_name_now	manifest_module_now
+0047b630	std	__uninitialized_fill_n	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	std
+004b82d0	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+00511f10	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+00511f30	std	_Construct	_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	std
+00518b60	std	_Construct	_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>	std
+005e0f40	std	_Construct	_Cons_val<std::allocator<std::pair<CCharString_const_,CIVCountedPointer<CAnimComponentBase>_>_>,std::pair<CCharString_const_,CIVCountedPointer<CAnimComponentBase>_>,std::pair<CCharString,CIVCountedPointer<CAnimComponentBase>_>_>	std
+006951a0	std::pair<const long,CCharString>	pair	SPairLongCSecond_0099ec30	_unattributed
+006f0560	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+006fb1a0	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+007ac8f0	std	__uninitialized_copy	UninitCopy_CElement4_0099ec30_007ac8f0	_global
+0086aaf0	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+009cb910	CBankCreatorException	CBankCreatorException	AddCombinationBlend	C3DAnimationBlendState
+00a2a330	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+00a537d0	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+00a6ed60	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,CChecksumCacheFile::CEntry>_>,std::pair<CWideString_const_,CChecksumCacheFile::CEntry>,std::pair<class_CWideString_const_,struct_CChecksumCacheFile::CEntry>_>	std
+00cba4a0	std	__uninitialized_copy	UninitCopy_PairCharStringCountedPointer_00cba4a0	_global
+00cba4e0	std	__uninitialized_fill_n	UninitFillN_SPairCharStringCountedPointer_00cba4e0	_global
+00cbc940	std::vector<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> > >	_M_insert_overflow	CScriptThing_VectorReallocate	_global

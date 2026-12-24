@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	00ac3e00	00a91640	respell_batch C_CLOTHREF_1: every binder of this spelling is respelt (00a91640,00ac3e00)
+add	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00ac3e00	00a91640	respell_batch C_CLOTHREF_1: the PDB spelling, bound by 00a91640

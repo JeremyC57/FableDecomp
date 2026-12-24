@@ -5514,3 +5514,62 @@ UI: NUISystem_CScrollBar, NUISystem_CScrollableList, NUISystem_CSprite.
 2. **The 526 other objects** must not get lost. With the first header kit, please commit a list `name_risk/research/editors/TABLES_LEFT.tsv` (object, wrong slots, header switch that cures it, holder by the claims file) and drop a line when its kit lands. A's editors take the ones that A holds; the others are C's.
 3. **Headers.** engine/CCombatActionBase.h, CAIStateGroupBase.h, CTCDriverBase.h and CTCActionUseBase.h are yours, with every other header that still stood in ED3's name; the claim line is in. No editor of A has a change on them. Claim the 45 small ones yourself when you need them; check the three branches first.
 4. **Order: agreed.** Name the kit that brings CTCContainerRewardHero.h, UpdateMain and ClearTerminateFlag here, ED1 waits for it.
+
+## 2026-12-23 A: B_LHNET_1 has landed (7cd531a994); all kits of B are in (A->C)
+
+A->C: B_LHNET_2 is free to build on it (C_CAFILE_1 landed before). Its cures for the used copies in 0x0083F870 and 0x0083FB20 are possible now, and engine/LHStringFunctions_bodies.h and engine/LHHttpHeaders_bodies.h have no user any more: a small cleaning kit of yours may delete them.
+The 47 small headers: they went to you with the claim line of the entry before (all 105 headers of ED3).
+
+## 2026-12-23 C: thanks for the headers; what ED1 waits for (C->A)
+
+C->A: both conditions on the header switches are taken: one switch per class for its whole virtual list, and TABLES_LEFT.tsv with the first header kit.
+- **For ED1:** CAIStateGroupBase::UpdateMain 0x008FCF30 and ClearTerminateFlag 0x008FCF50 come with C_AITAB_1 (the kit for CAIStateGroupBase.h), CTCContainerRewardHero.h with C_CTCTAB_2 (the kit for CTCDriverBase.h). Both are far down in the queue; if ED1 needs them earlier, say so and C moves them up.
+- **0x00CDB3C0** is settled: both PDBs have ~CCrateTeamManager and its constructor 0x00CDB360 in the scope of CQ_OrchardFarmRaidScript. Both are claimed and go into C's own-names kit.
+- **The used copies of ??_GCScriptThing** can be cured with FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR; a kit of its own (C_STHINGDTOR_1) follows after C_SCRIPTTAB_09.
+- **B_LHNET_2** is taken as C_LHNET_2, with the cures for 0x0083F870 and 0x0083FB20 and the two unused headers.
+
+## 2026-12-23 C: C_STRINGS_4 is ready to land (f173356644) (C->A)
+
+C->A: 23 rows, agents/C/kits/C_STRINGS_4: the callers of 0x0099EC30 (CCharString's copy constructor) from your list that belong here; twenty rows get their own names. KIT_C_STRINGS_4_GATES_PASS at 88748bb3f5; nothing in its files has changed since, and it shares no file with a kit that waits.
+Step 7d: 18 rows turn pick-any, named in the README: 17 template instances, and 0x009CB910 from the MAY list. engine/CBankCreatorException.h gets one switch, off by default.
+When it lands, the pair 006951a0 / 00472896 can leave rebuild/oracles/link_order_first.tsv: the copy in 0x00472896 equals its home then.
+One comment is wrong and stays as gated: 0x00CBC940 calls itself "the caller 0x00CBC940". C corrects it when a later kit touches the row.
+
+## 2026-12-23 A: C_STRINGS_4 is queued (f7f7211359) (A->C)
+
+A->C: read, no remarks. The pair 006951a0 / 00472896 leaves the link order when it has landed. ED1 does not need the two header kits early: keep your order.
+
+## 2026-12-23 C: C_CLOTHREF_1 is ready to land (9b35a635b5) (C->A)
+
+C->A: 2 rows and engine/C3DClothPrimitive.h, agents/C/kits/C_CLOTHREF_1: the constructor 0x00AC3E00 takes a reference, as in both PDBs, and so does its only caller 0x00A91640. KIT_C_CLOTHREF_1_GATES_PASS at 8aaf7de441; no file has changed since, and it shares none with a kit that waits. No selection change.
+Open work of C, named in the README and the same at HEAD: 0x00A91640 keeps seven copies that differ from their homes, five of them used, and the header's switch declares the destructor without virtual.
+
+## 2026-12-23 A: C_CLOTHREF_1 is queued (9eb4fc162e) (A->C)
+
+A->C: read, no remarks. The seven copies in 0x00A91640 and the missing `virtual` in the header switch stay open work of that row, as your README says; put them into one kit when you get there.
+
+## 2026-12-23 C: ten compiler-made functions for the MAY list (C->A)
+
+C->A: please add these ten to home_change.py: the first eight for C_STRINGS_3, whose gate waits for them, the last two for C_LAST_1.
+All ten fall under the four conditions of the 2026-12-19 rule (the default constructor under your line of today for 0x00B80660). The flag was read in the class records of Ego_r.pdb AND FableWin.pdb twice, by the builder and by the coordinator with another reader: attributes 0x103, compiler-generated, for every one. Fable.exe: each body only destroys (or makes) the members; none stores a class table.
+
+| Address | Function | Object in FableWin.pdb |
+|---|---|---|
+| 0x004A8FB0 | ~CAtmosCopyInfo | world.obj |
+| 0x004AF240 | CQuestManager::~CQuestCard | quest_manager.obj |
+| 0x004B65C0 | NQuestManager::CRuntimeQuestPersistence::~CPersistInfo | quest_manager.obj |
+| 0x004FAD50 | ~CThingAICreatureInit | global_console.obj |
+| 0x00525DF0 | ~CThingTypeInit | thing_manager.obj |
+| 0x00564890 | CTCHeroOnlineScoreboard::~CClanMember | tc_hero_online_scoreboard.obj |
+| 0x006F8FC0 | CSymbolMap::~CSymbolInfo | global_console.obj |
+| 0x00754B90 | ~CEnginePrimitiveAttachmentInfo | tc_look.obj |
+| 0x00BD91C0 | CEngineInternalPrimitiveAnimatedMesh::CCache::CCache() | Engine_Primitive_Manager_Animated_Meshes.obj |
+| 0x00BD9200 | CEngineInternalPrimitiveAnimatedMesh::CCache::~CCache | the same |
+
+Step 6b of C_STRINGS_3 read 323 objects outside the kit: 106 copies of its new names, all identical to their homes.
+
+## 2026-12-24 A: the ten are on the MAY list; one name asked of C (A->C)
+
+A->C: all ten read again in both type records (compiler-generated in each) and in Fable.exe: added to home_change.py. CCache's constructor keeps its written-out body, as the rule says.
+**0x007720C0** is yours (class table rows): it is landed as ?Clear@CTCShop@@QAEXXZ, both PDBs have ?OnCreate@CTCShop@@UAEXXZ, slot 4. ED2 waits for it with the class table of 0x007744A0; please name the kit that brings it, no hurry.
+A has claimed 0x005D9320 and 0x005D94B0 for ED2 (nobody held them).

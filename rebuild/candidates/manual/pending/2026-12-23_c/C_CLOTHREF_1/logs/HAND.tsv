@@ -1,0 +1,4 @@
+owner	old	new	target
+00ac3e00	??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00ac3e00
+00a91640	?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z	?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z	00a91640
+00a91640	??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00ac3e00

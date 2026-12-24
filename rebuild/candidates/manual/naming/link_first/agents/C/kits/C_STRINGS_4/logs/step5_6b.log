@@ -1,0 +1,31 @@
+step4 regrade 23 / 23
+CALLTARGETS C_STRINGS_4: 65 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_STRINGS_4: 23 rows read, 15 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_STRINGS_4 23 rows done
+new-self definers (N4_TOOLS3): 17 landed objects outside the kit define 8 of the 21 new selves (orphan cache census)
+strong-definition pre-check: 23 row objects, 30 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 21 new selves (0 homes define no copy, 0 anonymous-namespace), 501 candidate objects read (39 landed compiled, 0 not compilable), 20 define the self: 20 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 0047b630 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_fill_n@PAVCQuestObjectiveDesc@CHeroLogBook@@IV12@@std@@YIPAVCQuestObjectiveDesc@CHeroLogBook@@PAV12@IABV12@ABU__false_type@0@@Z
+SELECTION_CHANGE 004b82d0 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@VCCharString@@K@std@@U12@@std@@YIXPAU?$pair@VCCharString@@K@0@ABU10@@Z
+SELECTION_CHANGE 00511f10 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@$$CBVCCharString@@J@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@J@0@ABU10@@Z
+SELECTION_CHANGE 00511f30 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@ABU10@@Z
+SELECTION_CHANGE 00518b60 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+SELECTION_CHANGE 005e0f40 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@ABU10@@Z
+SELECTION_CHANGE 006951a0 NODUPLICATES -> ANY NOT STATED (template) ??$?0JVCCharString@@@?$pair@$$CBJVCCharString@@@std@@QAE@ABU?$pair@JVCCharString@@@1@@Z
+SELECTION_CHANGE 006e68a0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z
+SELECTION_CHANGE 006f0560 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@0@ABU10@@Z
+SELECTION_CHANGE 006fb1a0 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@VCCharString@@M@std@@U12@@std@@YIXPAU?$pair@VCCharString@@M@0@ABU10@@Z
+SELECTION_CHANGE 007ac8f0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z
+SELECTION_CHANGE 0086aaf0 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V123@@std@@YIXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV123@@Z
+SELECTION_CHANGE 009cb910 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CBankCreatorException@@QAE@ABVCCharString@@@Z
+SELECTION_CHANGE 00a2a330 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCLipSyncEntry@CMeshDataBank@@V12@@std@@YIXPAVCLipSyncEntry@CMeshDataBank@@ABV12@@Z
+SELECTION_CHANGE 00a537d0 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@$$CBVCCharString@@M@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@M@0@ABU10@@Z
+SELECTION_CHANGE 00a6ed60 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@@Z
+SELECTION_CHANGE 00cba4a0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@00ABU__false_type@0@@Z
+SELECTION_CHANGE 00cba4e0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+SELECTION_CHANGE summary: 23 rows measured, 5 unchanged, 18 changed, 0 not measured
+ 
+step6 C_STRINGS_4: 1 objects with class tables, exit 0

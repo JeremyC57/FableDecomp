@@ -1,0 +1,3 @@
+old	new	address	note
+??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00a91640	the call / reference to 0x00AC3E00 (respell_batch)
+??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00ac3e00	the self (respell_batch)
