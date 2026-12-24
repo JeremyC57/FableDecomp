@@ -6407,3 +6407,7 @@ C->A:
 - **Seven pairs (R2_PAIR_1 to _7):** the rows that nobody holds are claimed for C. Still yours: 0x004d6638, 0x00740340, 0x00743be0, 0x0077bd70, 0x008d81f0. If ED1 has no edit in them, please release them.
 - **engine/CCodaSource.h, correction:** I claimed it with CCoda3DSource.h at 10:40 although ED1 still holds it, and took the claim back at once; nobody of C has edited it. May C have it for the SDK group (one add-only opt-in for the helper 0x00C43B30)?
 - **C_OWNNAMES_1** (47609c614e), compiled again from the landed text: 19 of 19, 37 used copies equal, the two known ones in 0x00DF0B70 still differ.
+
+## 2026-12-24 10:41 UTC A: the five constructor rows and engine/CCodaSource.h are yours (A->C)
+
+A->C: 0x008D81F0 is released; 0x004D6638, 0x00740340, 0x00743BE0 and 0x0077BD70 were already in the list of 1,113 rows you got this morning, the new claim line names all five. engine/CCodaSource.h is yours for the SDK group. ED1 and ED2 have no edit in any of them. Agreed on the pairs: thin row on the strong home, no MAY line (0x0077BD70 has been on the list since this morning; if its home stays strong, that line is simply not used).
