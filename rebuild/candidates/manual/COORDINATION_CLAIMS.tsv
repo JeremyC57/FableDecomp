@@ -5167,3 +5167,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00c5ca60,00691130,0068b2e0,00b5a1d0	naming	claimed	C_LAST_1 (00c5ca60: two misplaced helper comments); C_JUMPROLL_1 (ProcessInput virtual)
 2026-12-24	C	004dcedd,005460a0,008b81e0,008b84e0,008b8540,008bfa40,008bfaa0,008bfb00,008bfb60,008bfbc0,008bfc20,008bfc80,008bfce0,008bfd40,008bfe00,008c9d20,008ccc50,008cccb0,008ccd10	naming	claimed	given by A (were ED3, which has no edit in them): names found by R3
 2026-12-24	C	00c449c0,00c448a0	naming	claimed	given by A (were ED1): SDK family with 00c449a0 and 00c44580
+2026-12-24	C	00c449a0,00c44580	naming	claimed	SDK family with 00c449a0 and 00c44580 (A 10:18 UTC: take both)
