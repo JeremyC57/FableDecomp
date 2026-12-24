@@ -1,0 +1,15 @@
+00d1f610	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00d34470	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00d34470	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00dc8030	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00dc8890	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00dc8890	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00dde940	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e0d6a0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e6f040	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00ea76e0	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00ea76e0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00eae910	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00eae910	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00ed41d0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00ed45a0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached

@@ -1,0 +1,75 @@
+addr       parity           behav  name
+00d1f610   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d1f610   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d1f610   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d1f610   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1f610   RELOCATION_MATCH PASS   Main
+00dc8890   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00dc8890   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00dc8890   WARN SHARED_HEADER_AVAILABLE CQ_OpeningGraveyardSecretPassageScript (engine/CQ_OpeningGraveyardSecretPassageScript.h)
+00dc8890   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dc8890   RELOCATION_MATCH PASS   Main
+00e6f040   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e6f040   WARN SHARED_HEADER_AVAILABLE CV_DemonDoorsScript (engine/CV_DemonDoorsScript.h)
+00e6f040   RELOCATION_MATCH PASS   FadeOutFaceAndOpenDoor
+00eae910   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00eae910   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eae910   RELOCATION_MATCH PASS   CV_MurderTwistFinalScript
+00ed45a0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ed45a0   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed45a0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ed45a0   RELOCATION_MATCH PASS   Main
+
+WINS: 5
+  00d1f610 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditAttacker::?Main@CBanditAttacker@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00dc8890 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CSpeakingMarker::?Main@CSpeakingMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+  00e6f040 RELOCATION_MATCH NScript::CV_DemonDoorsScript::?FadeOutFaceAndOpenDoor@CV_DemonDoorsScript@NScript@@QAEXABVCScriptThing@@ABVCCharString@@@Z
+  00eae910 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ed45a0 RELOCATION_MATCH NScript::CV_StatueMasterScript::CStatueMasterCellarDoors::?Main@CStatueMasterCellarDoors@CV_StatueMasterScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d34470   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d34470   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+00d34470   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d34470   RELOCATION_MATCH PASS   CQ_FireHeartScript
+00dde940   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00dde940   WARN SHARED_HEADER_AVAILABLE CQ_PrisonWardenGameScript (engine/CQ_PrisonWardenGameScript.h)
+00dde940   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00dde940   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dde940   RELOCATION_MATCH PASS   Main
+00e83a20   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00e83a20   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e83a20   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00e83a20   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00e83a20   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e83a20   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e83a20   RELOCATION_MATCH PASS   Init
+00eb75f0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00eb75f0   WARN SHARED_HEADER_AVAILABLE CV_MayorsInvitationScript (engine/CV_MayorsInvitationScript.h)
+00eb75f0   RELOCATION_MATCH PASS   DoMission
+
+WINS: 4
+  00d34470 RELOCATION_MATCH NScript::CQ_FireHeartScript::??0CQ_FireHeartScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dde940 RELOCATION_MATCH NScript::CQ_PrisonWardenGameScript::CSecretBook::?Main@CSecretBook@CQ_PrisonWardenGameScript@NScript@@EAEXXZ
+  00e83a20 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CFisticuffsMember::?Init@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ
+  00eb75f0 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::?DoMission@CV_MayorsInvitationScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00dc8030   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00dc8030   WARN SHARED_HEADER_AVAILABLE CQ_OpeningGraveyardSecretPassageScript (engine/CQ_OpeningGraveyardSecretPassageScript.h)
+00dc8030   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dc8030   RELOCATION_MATCH PASS   Main
+00e0d6a0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e0d6a0   RELOCATION_MATCH PASS   OnPredicateFail
+00ea76e0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ea76e0   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea76e0   RELOCATION_MATCH PASS   CV_MazeResearchScript
+00ed41d0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ed41d0   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed41d0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ed41d0   WARN RELOC_NAME: ?GetStatueAngle@CV_StatueMasterScript@NScript@@QAEMXZ -> 00ed43d0 labelled 'NScript::CV_StatueMasterScript::GetTimeOfDayFraction'
+00ed41d0   RELOCATION_MATCH PASS   Main
+
+WINS: 4
+  00dc8030 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageFirstGate::?Main@CSecretPassageFirstGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+  00e0d6a0 RELOCATION_MATCH CUndeadRisingZombieAttackerBoss::?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ
+  00ea76e0 RELOCATION_MATCH NScript::CV_MazeResearchScript::??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ed41d0 RELOCATION_MATCH NScript::CV_StatueMasterScript::CStatueMasterStatue::?Main@CStatueMasterStatue@CV_StatueMasterScript@NScript@@EAEXXZ

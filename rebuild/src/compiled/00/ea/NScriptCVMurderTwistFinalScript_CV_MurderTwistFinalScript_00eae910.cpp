@@ -52,15 +52,9 @@ template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 struct CScriptThingImp;
-class CCPPointerInfo;
-struct CCountedPointer_CScriptThing {              // CScriptThing::PImp
-    CScriptThingImp* Data;                         // +0
-    CCPPointerInfo*  Info;                         // +4
-    CCountedPointer_CScriptThing() : Data(0), Info(0) { }
-};
 #include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
-    CCountedPointer_CScriptThing PImp;             // +0x04
+    CCountedPointer<CScriptThing> PImp;             // +0x04
     CScriptThing() { }
     virtual ~CScriptThing();
 public:
@@ -68,6 +62,7 @@ public:
 #define FABLE_SLOT_LAST 78
 #include "engine/CScriptThingSlots.h"
 };
+inline CScriptThing::~CScriptThing() { }
 namespace NScript {
 class CV_MurderTwistFinalScript : public CQuestScriptObject {
 public:   // vtable 0x012EF978
