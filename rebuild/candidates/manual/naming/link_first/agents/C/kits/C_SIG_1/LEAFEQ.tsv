@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+006dfb40	??_GCTCTrophy@@UAEPAXI@Z	??_GCTCTrophy@@UAEPAXI@Z
+006e7630	??0CScriptGameResourceObjectMovie@@QAE@PAVCGameScriptInterface@@_N@Z	??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z
+006e7c90	??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z	??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z
+007026a0	??0CTCQuestCard@@QAE@PAVCThing@@@Z	??0CTCQuestCard@@QAE@AAVCThing@@@Z
+00702a30	?CTCQuestCard_scalar_deleting_destructor@@YIPAXPAVCTCQuestCard@@HI@Z	??_GCTCQuestCard@@UAEPAXI@Z	?CTCQuestCard_dtor@@YIXPAVCTCQuestCard@@@Z	??1CTCQuestCard@@UAE@XZ
+00702a50	??1CTCQuestCard@@UAE@XZ	??1CTCQuestCard@@UAE@XZ
+00741b60	??0CModeDragonHover@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+007710a0	??1CTCDegradableBase@@UAE@XZ	??1CTCDegradableBase@@UAE@XZ
+007710d0	??0CTCDegradableBarrier@@QAE@PAVCThing@@@Z	??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z	??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z	??0CTCDegradableBase@@IAE@AAVCThing@@@Z
+00771120	?CTCDegradableBarrier_scalar_deleting_destructor@@YIPAXPAUCTCDegradableBarrier@@HI@Z	??_GCTCDegradableBarrier@@UAEPAXI@Z	?CTCDegradableBarrier_dtor@@YIXPAUCTCDegradableBarrier@@@Z	??1CTCDegradableBase@@UAE@XZ
+0077c7e0	??_GCTCGraphicAppearanceSprite@NGraphicAppearance@@UAEPAXI@Z	??_GCTCGraphicAppearanceSprite@NGraphicAppearance@@UAEPAXI@Z
+008d8620	??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDragonHover@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z
+008d8620	??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d8620	??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CAnimFilter@@6B@	??_7CAnimFilterBase@@6B@
+008e31a0	??1CModeDragonHover@NCreatureMode@@UAE@XZ	??1CModeDragonHover@NCreatureMode@@UAE@XZ
