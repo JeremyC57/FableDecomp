@@ -1,0 +1,4 @@
+address	field	old	new
+0043e0a0	name	sub_0043e0a0	CIntelligentPointer<CThing>::~CIntelligentPointer<CThing>
+00450bba	name	_global::CIVCountedPointer_Release_00450bba	CAnimationEntry::~CAnimationEntry
+00472033	name	_global::TailJmp_OnReadFinished_00472033	std::vector<EOpinionAttitudeType>::~vector

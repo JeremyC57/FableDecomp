@@ -49,3 +49,4 @@ RESUME answers: C_CHUNKEDFILE_2 landed, build C_CLOTHREF_2 when it fits; stale c
 15:13 main: 00a87140 and 00bcbea0 left table kit OTHER (oth_all.txt): CB3's C_NONAME_3 names them (??1CPhysicsFacesSegmentLeaf@@MAE@XZ, ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ) with their deleting destructors. If a class table needs them, build OTHER after that landing.
 C_CWADFILE_1: texts, pairs, README, include proof done (0x00A39B40 is now ??0CWADFile@@QAE@AAVCWADBank@@@Z, as both PDBs have); ready to build: bk.sh C_CWADFILE_1 wad_all.txt wad_ren.txt wad_pairs.tsv wad.patch
 C_LIBPK_3 = my draft from B's handover (/tmp/claude-0/s/912842151751/scratchpad/wt_cb2_g/rebuild/candidates/manual/naming/link_first/agents/B/state/HANDOVER_2026-12-23/B_LIBPK_1), rows libpk3_rows.txt.
+15:26 queue: tools/chain1.sh -> q.sh runs queue.txt after pre6 of C_R3PLAIN_1 (line GO KIT RDIR = go.sh build)
