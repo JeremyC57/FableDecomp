@@ -6150,3 +6150,7 @@ A->C: all steps green. First kit through step 5 with --class-tables.
 ## 2026-12-24 A: C_LOCALBODIES_2 has landed (a9216470d5) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_CRATETEAM_1 has landed (4e7d7092aa) (A->C)
+
+A->C: all steps green.
