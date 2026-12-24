@@ -1,0 +1,44 @@
+action	symbol	target	witness	note
+delete	??_7T@@6B@	012354d0	00550800	respell_batch C_THIN3_1: every binder of this spelling is respelt (00550800)
+delete	?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z	005930f3	005938d5	respell_batch C_THIN3_1: every binder of this spelling is respelt (005938d5)
+delete	?CActiveFile_base_00510d40@@YIXPAUCActiveFile@@@Z	00510d40	005142e0	respell_batch C_THIN3_1: every binder of this spelling is respelt (005142e0)
+delete	?CActiveFile_step@@YIXPAUCActiveFile@@@Z	00451159	004519c2	respell_batch C_THIN3_1: every binder of this spelling is respelt (004519c2)
+delete	?CModeConversation_Destruct@@YIXPAX@Z	00739e20	008e39d0	respell_batch C_THIN3_1: every binder of this spelling is respelt (008e39d0)
+delete	?CModeDragonStrafe_Destruct@@YIXPAX@Z	00742fd0	00743960	respell_batch C_THIN3_1: every binder of this spelling is respelt (00743960)
+delete	?CModeRockTrollVulnerable_Destruct@@YIXPAX@Z	00739e20	008e36b0	respell_batch C_THIN3_1: every binder of this spelling is respelt (008e36b0)
+delete	?CSpecialAbilitiesSummonSpellDef_dtor@@YIXPAVCSpecialAbilitiesSummonSpellDef@@@Z	00457e03	00457de7	respell_batch C_THIN3_1: every binder of this spelling is respelt (00457de7)
+delete	?CTCBed_dtor@@YIXPAVCTCBed@@@Z	00746d00	00746ce0	respell_batch C_THIN3_1: every binder of this spelling is respelt (00746ce0)
+delete	?CTCCreditsUI_dtor@@YIXPAVCTCCreditsUI@@@Z	007e4c70	007e4c50	respell_batch C_THIN3_1: every binder of this spelling is respelt (007e4c50)
+delete	?CTCHeroRangedAttacks_dtor@@YIXPAVCTCHeroRangedAttacks@@@Z	0078afc0	0078afa0	respell_batch C_THIN3_1: every binder of this spelling is respelt (0078afa0)
+delete	?CTCTavernTable_dtor@@YIXPAVCTCTavernTable@@@Z	007b9d30	007b9d10	respell_batch C_THIN3_1: every binder of this spelling is respelt (007b9d10)
+delete	?CTCWillResponse_dtor@@YIXPAVCTCWillResponse@@@Z	007e48e0	007e48c0	respell_batch C_THIN3_1: every binder of this spelling is respelt (007e48c0)
+rewitness	?Erase@CRetailTree_erase004aa650@@QAEXPAUnode@1@@Z	004aa650	004c6080	respell_batch C_THIN3_1: the witness is respelt; 1 binders remain
+delete	?Handle@CTree@@QAEXH@Z	0045071a	0045071a	respell_batch C_THIN3_1: every binder of this spelling is respelt (0045071a)
+delete	?_M_erase@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@U?$less@PAX@@@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@@@@@Z	004aa650	004ae080	respell_batch C_THIN3_1: every binder of this spelling is respelt (004ae080)
+delete	?dtor_004519c2@@YIXPAUCActiveFile@@@Z	004519c2	004519c2	respell_batch C_THIN3_1: every binder of this spelling is respelt (004519c2)
+delete	@CActiveFile_Helper@4	0043fdf0	004405d0	respell_batch C_THIN3_1: every binder of this spelling is respelt (004405d0,00440cb0)
+delete	@base_510d40@4	00510d40	00512890	respell_batch C_THIN3_1: every binder of this spelling is respelt (00512890)
+add	??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	004405d0	004405d0	respell_batch C_THIN3_1: the PDB spelling, bound by 004405d0
+add	??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	00440cb0	00440cb0	respell_batch C_THIN3_1: the PDB spelling, bound by 00440cb0
+add	??1?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ	004519c2	004519c2	respell_batch C_THIN3_1: the PDB spelling, bound by 004519c2
+add	??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z	00457de7	00457de7	respell_batch C_THIN3_1: the PDB spelling, bound by 00457de7
+add	??1CBulletTimeManager@@QAE@XZ	004ad960	004ad960	respell_batch C_THIN3_1: the PDB spelling, bound by 004ad960
+add	??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	00512890	00512890	respell_batch C_THIN3_1: the PDB spelling, bound by 00512890
+add	??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	005142e0	005142e0	respell_batch C_THIN3_1: the PDB spelling, bound by 005142e0
+add	??1CIVCountedPointeeBase@@UAE@XZ	00550800	00550800	respell_batch C_THIN3_1: the PDB spelling, bound by 00550800
+add	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z	005938d5	005938d5	respell_batch C_THIN3_1: the PDB spelling, bound by 005938d5
+add	??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z	00743960	00743960	respell_batch C_THIN3_1: the PDB spelling, bound by 00743960
+add	??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z	00743a40	00743a40	respell_batch C_THIN3_1: the PDB spelling, bound by 00743a40
+add	??_GCTCBed@@UAEPAXI@Z	00746ce0	00746ce0	respell_batch C_THIN3_1: the PDB spelling, bound by 00746ce0
+add	??1CTCBed@@UAE@XZ	00746d00	00746ce0	respell_batch C_THIN3_1: the PDB spelling, bound by 00746ce0
+add	??_GCTCHeroRangedAttacks@@UAEPAXI@Z	0078afa0	0078afa0	respell_batch C_THIN3_1: the PDB spelling, bound by 0078afa0
+add	??1CTCHeroRangedAttacks@@UAE@XZ	0078afc0	0078afa0	respell_batch C_THIN3_1: the PDB spelling, bound by 0078afa0
+add	??_GCTCTavernTable@@UAEPAXI@Z	007b9d10	007b9d10	respell_batch C_THIN3_1: the PDB spelling, bound by 007b9d10
+add	??1CTCTavernTable@@UAE@XZ	007b9d30	007b9d10	respell_batch C_THIN3_1: the PDB spelling, bound by 007b9d10
+add	??_GCTCWillResponse@@UAEPAXI@Z	007e48c0	007e48c0	respell_batch C_THIN3_1: the PDB spelling, bound by 007e48c0
+add	??1CTCWillResponse@@UAE@XZ	007e48e0	007e48c0	respell_batch C_THIN3_1: the PDB spelling, bound by 007e48c0
+add	??_GCTCCreditsUI@@UAEPAXI@Z	007e4c50	007e4c50	respell_batch C_THIN3_1: the PDB spelling, bound by 007e4c50
+add	??1CTCCreditsUI@@UAE@XZ	007e4c70	007e4c50	respell_batch C_THIN3_1: the PDB spelling, bound by 007e4c50
+add	??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z	008e36b0	008e36b0	respell_batch C_THIN3_1: the PDB spelling, bound by 008e36b0
+add	??1CModeBase@CTCCreatureModeManager@@UAE@XZ	00739e20	008e36b0	respell_batch C_THIN3_1: the PDB spelling, bound by 008e36b0
+add	??_GCModeConversation@NCreatureMode@@UAEPAXI@Z	008e39d0	008e39d0	respell_batch C_THIN3_1: the PDB spelling, bound by 008e39d0

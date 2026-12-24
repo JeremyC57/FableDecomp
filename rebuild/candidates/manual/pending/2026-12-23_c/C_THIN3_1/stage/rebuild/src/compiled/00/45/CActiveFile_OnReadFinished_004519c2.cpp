@@ -1,0 +1,5 @@
+// std::_Rb_tree<EOpinionDeedType, std::pair<EOpinionDeedType const, bool>, std::_Select1st<std::pair<EOpinionDeedType const, bool>>, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool>>>::~_Rb_tree<EOpinionDeedType, std::pair<EOpinionDeedType const, bool>, std::_Select1st<std::pair<EOpinionDeedType const, bool>>, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool>>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ??1?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00453465, whose file uses this function, so its object holds it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004519C2; the callees are named by the unit.
+#include "../src/compiled/00/45/stdmapEOpinionDeedTypeboolstdlessEOpinionDeedTypestdallocatorstdpairEOpinionDeed_map_00453465.cpp"

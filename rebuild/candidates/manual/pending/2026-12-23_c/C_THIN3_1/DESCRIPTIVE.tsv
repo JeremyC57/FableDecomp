@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+delete	00451159	?clear@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAEXXZ	container member, the name the compiler gives it	was:?clear@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAEXXZ
+delete	004519c2	?dtor_004519c2@@YIXPAUCActiveFile@@@Z	the row has its real name now	was:?dtor_004519c2@@YIXPAUCActiveFile@@@Z

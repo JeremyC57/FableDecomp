@@ -1,0 +1,5 @@
+symbol	reason
+?Handle@CTree@@QAEXH@Z	respell_batch: the text census greps `CTree::Handle`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045071A
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 81 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00550800
+?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	respell_batch: the text census greps `?::?`, which also matches 11 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005938D5
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	by hand: the old name stands only in comments of 8 landed rows outside the kit (00451a85 00453406 0045359e 00462595 00462ca2 00471f52 005c1e30 00c167c0), which say what the row was called before; reloc_bindings.tsv has no line with this name, so nothing binds it at the four rows of the kit
