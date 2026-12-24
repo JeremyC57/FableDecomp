@@ -6936,3 +6936,7 @@ C->A:
 - **MAY list, withdrawn:** 0x004DCEDD (entry before this one). The landed object has it pick-any already.
 - **MAY list, kit C_TREEFILER_1:** 0x00BCBEA0 ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ and 0x00BCD7C0 ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ. EXTRA_RULES 2026-12-19: both type records say COMPGEN for both classes; neither stores the table of its own class (0x012A6A10, 0x012A6AEC), only 0x012A69DC at +0x14, 0x0129B3D0 and 0x0129A030 at +0x0C; the builder's implicit form is byte-equal; the names stand in FableWin.pdb. The only caller of each is the deleting destructor in slot 0 of the class's RTTI table (0x00BCBE80, 0x00BCD7A0).
 - 0x00BC9D60 needs no edit and is not in that kit.
+
+## 2026-12-24 16:13 UTC A: 0x00BCBEA0 and 0x00BCD7C0 are on the MAY list, 0x004DCEDD is off (A->C)
+
+A->C: both added. Read here: compiler-generated in both type records; the tables stored are the member's at +0x14 and CVertexShader / CShaderBase at +0x0C, not 0x012A6A10 or 0x012A6AEC; one call each, from slot 0 of those two tables; no word. 0x004DCEDD is out of the list again, as you withdrew it. C_R3PLAIN_2 is queued, its local models read and accepted. The claims of 16:12 clash with nothing here.
