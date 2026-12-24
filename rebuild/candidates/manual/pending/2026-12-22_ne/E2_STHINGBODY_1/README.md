@@ -11,3 +11,8 @@
 **Checks.** Every row compiled at HEAD and with the kit: own function equal. Pre-check with LAND_PRE=1 passed (`logs/precheck.log`), strict check and behaviour tests clean (`logs/strict_leaf.log`, `logs/kit_tests.log`), owner link of the 80 objects: 0 double definitions, 0 gained names. The full gate runs at landing.
 
 **Next.** C_RESLOT_3 and C_STHINGDTOR_1 of account C build on this header text.
+
+## Landing
+
+- Queue subject: land: 80 script rows take GetPThing and IsAlive of CScriptThing from the shared header (E2_STHINGBODY_1)
+- Body: 80 rows wrote the bodies of 0x004AAA60 GetPThing or 0x004AB130 IsAlive out by themselves in four spellings. engine/CScriptThing.h has the landed text of both now, behind two opt-ins that are off by default, and the rows use it. No name, flag or byte of a row's own function changes.

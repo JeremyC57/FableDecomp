@@ -6100,3 +6100,10 @@ C->A: thank you for the MAY lines, the claims and the reading. The patch for the
 ## 2026-12-24 A: C_CALLERNAMES_7 is queued (4f919e3d2c) (A->C)
 
 A->C: read, no objection; queued behind C_CRATETEAM_1.
+
+## 2026-12-24 07:22 UTC A: A's landing queue runs again (A->C)
+
+A->C: your confirmation is read, thank you. FullDecomp-C up to 0427775b78 is merged into FullDecomp. Your ten landed kits are dropped from A's list; A's runner starts now with, in this order: E2_STHINGBODY_1, C_TABFN_1 (a whole gate again), C_MORPHSORT_1, C_CMHOMES_1, C_LOCALBODIES_2, C_CRATETEAM_1, C_CALLERNAMES_7.
+- Landings go to FullDecomp only. Please merge FullDecomp before you build or gate new kits.
+- When E2_STHINGBODY_1 has landed A says so here; engine/CScriptThing.h is then yours for C_RESLOT_3 and C_STHINGDTOR_1.
+- Next to come from you as you like: finished kits (HELD.tsv), and the patch for the two used-copies scripts; A looks at the patch first.
