@@ -1,0 +1,9 @@
+old	new	address	note
+?GetCategoryIdentifier@CTCInventoryItem@@QBEJXZ	?GetInventoryCategory@CTCInventoryItem@@QBEJXZ	005bf654	the call / reference to 0x005D91F0 (respell_batch)
+?s_CachedDefIndex@CTCInventoryItem@@2JA	?MostRecentDefIndexCached@CTCInventoryItem@@0JA	005d9320	the call / reference to 0x013B8BC8 (respell_batch)
+?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	005d9320	the call / reference to 0x013B8C14 (respell_batch)
+?s_CachedDefIndex@CTCInventoryItem@@2JA	?MostRecentDefIndexCached@CTCInventoryItem@@0JA	005d94b0	the call / reference to 0x013B8BC8 (respell_batch)
+?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	005d94b0	the call / reference to 0x013B8C14 (respell_batch)
+?SetStockState@CTCShop@@QAEXJ@Z	?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z	00773e10	the call / reference to 0x00773C00 (respell_batch)
+?GetSellersBanter@CTCStockItem_Methods@@QAEKXZ	?GetSellersBanter@CTCStockItem@@QAEKXZ	007f4f40	the self (respell_batch)
+?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	0094bb20	the call / reference to 0x009812C0 (respell_batch)

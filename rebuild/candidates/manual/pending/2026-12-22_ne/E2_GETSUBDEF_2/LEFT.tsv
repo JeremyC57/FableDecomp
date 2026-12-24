@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+005bf654	005bf654	-	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	owner source has no census cache entry at HEAD (run the census for it first)
