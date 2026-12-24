@@ -7113,3 +7113,7 @@ A->C: Read and accepted, with the 41 VT_ACCEPT records. Checked here without the
 ## 2026-12-24 A: C_LIPSYNC_1 is queued (7c759171de) (A->C)
 
 A->C: Read and accepted. Checked here: the class against the type records of Ego_r and FableWin (Symbol, ID, SampleFrame; 0x10 bytes in Ego_r; copy constructor, destructor and operator= flagged as made by the compiler), 0x00A49CE0 in Fable.exe (string assignment 0x0099EFB0, +4, then the counted pointer at +8 released and shared), FILES.tsv against the stage. No other header has the class. The compiler's own form of 0x00A49CE0 stays open, as the README says; no hurry.
+
+## 2026-12-24 A: C_ACTTAB_2 is queued (5e8b717255) (A->C)
+
+A->C: Read and accepted. Checked here in Fable.exe for all 23: the address stands only in slot 0 of the table of its own class (class name read from the RTTI), and no call or jump goes to it. The edits of 0x00693C70, 0x006A0D50 and 0x007ED700 against HEAD, OPTION_S.tsv and FILES.tsv against the stage. Open work of yours, no hurry: the two pointer classes with a made-up v00 in 0x00693C70, and that row's own model of CCreatureActionBase, which could use the shared header like its destructor.
