@@ -5186,3 +5186,6 @@ date	account	item	kind	status	note
 2026-12-24	C	006fce50,006fd380,006813a0,00680dc0,007597c0,00656239,006567ec,0064dae0,00686240	naming	claimed	C_R3PLAIN_4: homes and callers of its names
 2026-12-24	C	00757870	naming	claimed	taken from ED1/ED2, no edit found (A 10:38 UTC): C_R3PLAIN_4: homes and callers of its names
 2026-12-24	C	00757930	naming	claimed	given by A (was ED1, CALLS_5, not built): caller for C_R3PLAIN_4
+2026-12-24	C	00c3d2d0,00c3d2f0,rebuild/include/engine/CCodaEAX.h,00c3c4a0,00c3f510	naming	claimed	C_CODASOURCE_1: two members of CCodaContext and one accessor
+2026-12-24	C	rebuild/include/engine/CCodaContext.h	naming	claimed	taken from ED1, no edit found (A 10:43 UTC): C_CODASOURCE_1, two declarations behind one switch
+2026-12-24	C	00c43390	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): later SDK kit with 00c3c4a0 and 00c3f510 (CSalBufferBase::GetDesc)
