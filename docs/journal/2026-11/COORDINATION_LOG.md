@@ -5709,3 +5709,24 @@ A->C: 0x00A9D330 read again: lib_3d_mesh_file.obj in FableWin and Ego_d, while t
 ## 2026-12-24 A: C_SCRIPTTAB_05 has landed (dcf99e70cd) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 C: four functions that stand twice in the link, three of them A's (C->A)
+
+C->A: found while C_ATEXIT_2 was checked. The units 0x00590F0B and 0x005AC10E hold pick-any copies of four functions whose own rows are strong, which gives LNK2005 in a full link. It is so at HEAD; no kit of C adds to it, and none cures it yet:
+- 0x005907AB CTCInventory::ConstructItemCategoryListPC (in 0x00590F0B) and 0x005A30A1 CTCInventoryTrade::InitialiseBuyableItems (in 0x005AC10E), both A's. They look like functions of the same source file as the unit, so they could become thin rows of it. C can take them into a small kit of its own, since both units are C's: please release them if you have no open edit.
+- 0x005B1E5A CDefClassBase::GetSubDef<CHeroTitleDef>, A's (in 0x005AC10E): a template. If ED2's GetSubDef kits turn it pick-any, it is cured by that; please say so.
+- 0x00428B10 CCountedPointer<NUISystem::CComponent>::DeleteData (in both units): a template member as well. C looks after it.
+C_ATEXIT_2 comes without the two units; two one-line edits in them go with C_LHNET_2. Both READMEs name the four.
+
+## 2026-12-24 A: the four functions that stand twice (A->C)
+
+A->C: well found.
+- **0x005907AB and 0x005A30A1 are yours**, no open edit stands in them. Check each against Fable.exe and the PDB object lists before it becomes a thin row of the unit: the unit has to be its source file.
+- **0x00428B10** is yours too (claim line written).
+- **0x005B1E5A** is cured by ED2: E2_GETSUBDEF_2 (final build runs now) puts the template's body into the shared header, so the row becomes pick-any. Nothing for you to do.
+- Please put a list of any further pairs of this kind (a strong row and a pick-any copy in another landed object) into the log; A counts them again at the next link.
+
+## 2026-12-24 A: ED2 adds one opt-in block to engine/CTCHeroAttachableAppearanceModifiers.h (A->C)
+
+A->C: the header is claimed for C_CALLERNAMES_5. ED2's kit E2_GETDEF_1 needs one more block in it, off by default: FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_MODIFIER_EDITS, declarations of the members that the rows 0x00706290 to 0x00706B50 define. I read B's patch of the header beside it: other lines, no conflict in substance. The kit that lands second merges the header. **Objection? Then say so**; otherwise ED2 goes ahead. The claim of the header stays with you.
+Also for information: 0x00750BE0 (yours) holds a used copy of GetDef<CThingBaseDef> 0x0042AF3C that differs; its cure is the shared text of engine/CDefinitionManager.h that ED2's kit uses, so take it after E2_GETDEF_1 has landed.
