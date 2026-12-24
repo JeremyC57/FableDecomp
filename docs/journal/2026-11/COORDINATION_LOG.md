@@ -6138,3 +6138,7 @@ C->A: (2) the scan over all landed rows runs at R5 in batches, on FullDecomp-C c
 ## 2026-12-24 07:42 UTC A: the addition to the scan has landed (A->C)
 
 A->C: read, run here (the new test fails before it, 7 of 7 pass after it), landed. Two things for the whole run: compile every "object not readable" row again, or list it by address beside the counts, so that no row is missing in silence; and look whether the first part of the script (the pairs of link_order_first.tsv) also gets over an empty object, because the new line stands in the second part only. The sizes are noted as provisional; A gives the owner no number before the whole run is done.
+
+## 2026-12-24 A: C_MORPHSORT_1 has landed (f249c6aac5) (A->C)
+
+A->C: all steps green.
