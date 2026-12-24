@@ -1,0 +1,144 @@
+--- a/rebuild/src/compiled/00/65/CEnginePrimitiveSprite_CEnginePrimitiveSprite_006558ce.cpp
++++ b/rebuild/src/compiled/00/65/CEnginePrimitiveSprite_CEnginePrimitiveSprite_006558ce.cpp
+@@ -11,80 +11,22 @@
+ // Shape: a frame-pointer body with no locals, the byte zero register (`xor cl,cl`) and the two Offset zeroes
+ // stored through the FPU (`fldz ; fstp` is 5 bytes against a 7-byte immediate store): a size-optimised translation
+ // unit with frame-pointer omission off -- `#pragma optimize("y", off)` + `#pragma optimize("s", on)`.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-
+-#include "engine/C3DVector.h"
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-class CRGBColour { public:                                      // the union's channel view: D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-
+-class CEnginePrimitiveThemeChannelDesc { public:                // 4 bytes (PDB)
+-    unsigned char ChannelIndex0, ChannelIndex1, ChannelBlendFactor, Pad;
+-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
+-};
+-class CEnginePrimitive { public:                                // 12 bytes (PDB)
+-    long                             Type;               // +0x00 EEnginePrimitiveType
+-    long                             InterpolationSet;   // +0x04 EEngineInterpolationSet
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;   // +0x08
+-    CEnginePrimitive(long type, long interpolationSet = 0) : Type(type), InterpolationSet(interpolationSet) { }
+-};
+-
+-struct CEnginePrimitiveSpriteColour {                    // CRGBColour with its four-channel constructor
+-    unsigned char B, G, R, A;
+-    CEnginePrimitiveSpriteColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-};
+-struct C2DVectorValue {
+-    float X, Y;
+-    C2DVectorValue(float x, float y) : X(x), Y(y) { }
+-};
+-
+ // Name fix (naming agent NF21, 2026-11-11): the constructor's enum parameters keep their PDB enum types (Ego_r.pdb 0x005452F0 /
+ //   FableWin.pdb 0x01D8E9A0 ??0CEnginePrimitiveSprite@@QAE@ABVC3DVector@@KKGMMMW4EEnginePrimitiveBlendMode@@EEEEM
+ //   W4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z); forward-declared as in the shared engine headers.
+-enum EEnginePrimitiveBlendMode; enum EEngineInterpolationSet; enum EEnginePrimitiveBlendOp;
+-struct CEnginePrimitiveSprite : CEnginePrimitive {
+-    C3DVector                    WorldPos;               // +0x0c
+-    unsigned long                BankIndex;              // +0x18
+-    unsigned long                Frame;                  // +0x1c
+-    float                        SizeX;                  // +0x20
+-    float                        SizeY;                  // +0x24
+-    float                        FadeStart;              // +0x28
+-    float                        Angle;                  // +0x2c
+-    CEnginePrimitiveSpriteColour Colour;                 // +0x30
+-    unsigned short               Flags;                  // +0x34
+-    long                         BlendMode;              // +0x38 EEnginePrimitiveBlendMode
+-    long                         BlendOp;                // +0x3c EEnginePrimitiveBlendOp
+-    C2DVectorValue               Offset;                 // +0x40   sizeof == 0x48
+-    CEnginePrimitiveSprite(const C3DVector& worldPos, unsigned long bankIndex, unsigned long frame,
+-                           unsigned short flags, float angle, float sizeX, float sizeY, EEnginePrimitiveBlendMode blendMode,
+-                           unsigned char alpha, unsigned char red, unsigned char green, unsigned char blue,
+-                           float fadeStart, EEngineInterpolationSet interpolationSet, EEnginePrimitiveBlendOp blendOp);
+-};
+-
+-CEnginePrimitiveSprite::CEnginePrimitiveSprite(const C3DVector& worldPos, unsigned long bankIndex, unsigned long frame,
+-                                               unsigned short flags, float angle, float sizeX, float sizeY,
+-                                               EEnginePrimitiveBlendMode blendMode, unsigned char alpha, unsigned char red,
+-                                               unsigned char green, unsigned char blue, float fadeStart,
+-                                               EEngineInterpolationSet interpolationSet, EEnginePrimitiveBlendOp blendOp)
+-    : CEnginePrimitive(7, interpolationSet)              // ENGINE_PRIMITIVE_SPRITE
+-    , WorldPos(worldPos)
+-    , BankIndex(bankIndex)
+-    , Frame(frame)
+-    , SizeX(sizeX)
+-    , SizeY(sizeY)
+-    , FadeStart(fadeStart)
+-    , Angle(angle)
+-    , Colour(red, green, blue, alpha)
+-    , Flags(flags)
+-    , BlendMode(blendMode)
+-    , BlendOp(blendOp)
+-    , Offset(0.0f, 0.0f)
++// Pick-any (2026-12-24): the constructor is inline in the shared header; both PDBs have it as a COMDAT of thing_creature_base.obj.
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CPARTICLE_SPRITE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVESPRITE_INLINE_CTOR
++#include "engine/CEnginePrimitiveSprite.h"
++#include <new>
++namespace {
++// Fidelity: scaffolding, not retail: the smallest use of the header's inline constructor, so that this unit emits it.
++void EmitConstructor(void* where, const C3DVector& pos)
+ {
+-}
+\ No newline at end of file
++    new (where) CEnginePrimitiveSprite(pos, 0, 0, 0, 0.0f, 1.0f, 1.0f, (EEnginePrimitiveBlendMode)0, 255, 255, 255, 255, 0.0f, (EEngineInterpolationSet)0, (EEnginePrimitiveBlendOp)0);
++}
++}
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_OnAppearanceDraw_0077c4d0.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_OnAppearanceDraw_0077c4d0.cpp
+@@ -43,21 +43,20 @@
+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+ #include "engine/NGraphicAppearance_CGraphicAppearanceDrawInfo.h"
+ #include "engine/CGraphicInfo.h"
+-#include "engine/CEnginePrimitiveSprite.h"
+-#include "engine/C3DPositionInterpolator.h"
+-// Original constructor parameters: donor01D8E9A0 BPREL angle,size_x,size_y; native006558CE.
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/C3DVector.h"
+ #ifdef _MSC_VER
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+ #endif
+-CEnginePrimitiveSprite::CEnginePrimitiveSprite(const C3DVector& world_pos,unsigned long bank_index,unsigned long frame,unsigned short flags,float angle,float size_x,float size_y,EEnginePrimitiveBlendMode blend_mode,unsigned char alpha,unsigned char r,unsigned char g,unsigned char b,float fade_start,EEngineInterpolationSet interp_set,EEnginePrimitiveBlendOp blend_op)
+-    : CEnginePrimitive((EEnginePrimitiveType)7,interp_set),WorldPos(world_pos),BankIndex(bank_index),Frame(frame),SizeX(size_x),SizeY(size_y),FadeStart(fade_start),Angle(angle),Colour(r,g,b,alpha),Flags(flags),BlendMode(blend_mode),BlendOp(blend_op),Offset(0.0f,0.0f)
+-{
+-}
++#define FABLE_RETAIL_CENGINEPRIMITIVESPRITE_INLINE_CTOR   // pick-any copy of the inline constructor 0x006558CE (size mode)
++#include "engine/CEnginePrimitiveSprite.h"
+ #ifdef _MSC_VER
+ #pragma optimize("t", on)
+ #pragma optimize("y", on)
+ #endif
++#include "engine/C3DPositionInterpolator.h"
++// Original constructor parameters: donor01D8E9A0 BPREL angle,size_x,size_y; native006558CE.
+ namespace NGraphicAppearance {
+ bool CTCGraphicAppearanceSprite::OnAppearanceDraw(CTCGraphicAppearance& tc_appearance,const CGraphicAppearanceDrawInfo& draw_info)
+ {
+--- a/rebuild/include/engine/CEnginePrimitiveSprite.h
++++ b/rebuild/include/engine/CEnginePrimitiveSprite.h
+@@ -27,4 +27,12 @@
+ public: CEnginePrimitiveSprite();
+ };
+ FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveSprite)==72);
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVESPRITE_INLINE_CTOR
++// Retail opt-in, off by default (rows 0x006558CE / 0x0077C4D0): the constructor is an inline header function in the original; both PDBs have it as
++// a COMDAT of thing_creature_base.obj, an object of another class. Needs FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS.
++inline CEnginePrimitiveSprite::CEnginePrimitiveSprite(const C3DVector& world_pos,unsigned long bank_index,unsigned long frame,unsigned short flags,float angle,float size_x,float size_y,EEnginePrimitiveBlendMode blend_mode,unsigned char alpha,unsigned char r,unsigned char g,unsigned char b,float fade_start,EEngineInterpolationSet interp_set,EEnginePrimitiveBlendOp blend_op)
++    : CEnginePrimitive((EEnginePrimitiveType)7,interp_set),WorldPos(world_pos),BankIndex(bank_index),Frame(frame),SizeX(size_x),SizeY(size_y),FadeStart(fade_start),Angle(angle),Colour(r,g,b,alpha),Flags(flags),BlendMode(blend_mode),BlendOp(blend_op),Offset(0.0f,0.0f)
++{
++}
+ #endif
++#endif

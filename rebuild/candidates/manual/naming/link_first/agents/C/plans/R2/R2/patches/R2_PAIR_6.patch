@@ -1,0 +1,95 @@
+--- a/rebuild/src/compiled/00/77/CEnginePrimitiveStaticMesh_CEnginePrimitiveStaticMesh_0077bd70.cpp
++++ b/rebuild/src/compiled/00/77/CEnginePrimitiveStaticMesh_CEnginePrimitiveStaticMesh_0077bd70.cpp
+@@ -1,20 +1,29 @@
+ // CEnginePrimitiveStaticMesh::CEnginePrimitiveStaticMesh -- initialize static mesh packet. Retail0077bd70 complete177bytes ret0x34 +15int3. PDB native layout0x4c agrees with stores; no wrapper/composite engine headers exist. Base12bytes Type=8/interpolation/default channel, mesh+c position+10,size+1c,fade+20,RHS+24,nullableMeshEffect+3c,channel+40,tint+44,alpha+48,litbit+49,bulletTime+4a. Unused64bit identifier preserved in signature.
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-#ifndef _MSC_VER
+-#define __int64 long long
+-#endif
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:C3DVector Up,Forward;CRightHandedSet(const CRightHandedSet& o):Up(o.Up),Forward(o.Forward){} CRightHandedSet(const C3DVector& u,const C3DVector& f):Up(u),Forward(f){}};
+-class CRGBColour { public:unsigned char B,G,R,A;CRGBColour(){} CRGBColour(const CRGBColour& c){Set(c.R,c.G,c.B,c.A);} void Set(unsigned char r,unsigned char g,unsigned char b,unsigned char a){R=r;G=g;B=b;A=a;}};
+-class CEnginePrimitiveThemeChannelDesc { public:unsigned char ChannelIndex0,ChannelIndex1,ChannelBlendFactor,Pad;CEnginePrimitiveThemeChannelDesc():ChannelIndex0(0),ChannelIndex1(0),ChannelBlendFactor(0){}};
+-class CEnginePrimitive { public:long Type,InterpolationSet;CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;CEnginePrimitive(long type,long interp):Type(type),InterpolationSet(interp){}};
+-class CEngineMeshEffect;
+-struct CEngineMeshEffectPointer {CEngineMeshEffect* Object;CEngineMeshEffectPointer():Object(0){}};
+-enum EEngineInterpolationSet {INTERPOLATION_DEFAULT=0};
+-struct CEnginePrimitiveStaticMesh:CEnginePrimitive {
+- unsigned long MeshIndex;C3DVector WorldPos;float Size,FadeStart;CRightHandedSet RightHandedSet;CEngineMeshEffectPointer MeshEffect;CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;CRGBColour TintColour;unsigned char Alpha;unsigned char Lit:1;unsigned char Reserved:7;bool BulletTimeAffectsCloth;
+- CEnginePrimitiveStaticMesh(unsigned __int64,unsigned long,const C3DVector&,const CRightHandedSet&,float,bool,unsigned char,CRGBColour,float,EEngineInterpolationSet,const CEnginePrimitiveThemeChannelDesc&,bool);
+-};
+-CEnginePrimitiveStaticMesh::CEnginePrimitiveStaticMesh(unsigned __int64 unused,unsigned long mesh,const C3DVector& pos,const CRightHandedSet& rhs,float size,bool lit,unsigned char alpha,CRGBColour tint,float fade,EEngineInterpolationSet interp,const CEnginePrimitiveThemeChannelDesc& channel,bool bullet)
+-:CEnginePrimitive(8,interp),MeshIndex(mesh),WorldPos(pos),Size(size),FadeStart(fade),RightHandedSet(rhs),MeshEffect(),ThemeChannelDesc(channel),TintColour(tint),Alpha(alpha),Lit(lit),BulletTimeAffectsCloth(bullet)
+-{(void)unused;}
+\ No newline at end of file
++// Pick-any (2026-12-24): the constructor is inline in the shared header; both PDBs have it as a COMDAT of tc_graphic_appearance_static_mesh.obj.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_PASS22
++#define FABLE_RETAIL_CENGINEMESHEFFECT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLE_SPRITE
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_CTOR_CALLED_PASS26
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_INLINE_CTOR   // pick-any copy of the inline constructor 0x0077BD70
++#include "engine/CEnginePrimitiveStaticMesh.h"
++#include <new>
++namespace {
++// Fidelity: scaffolding, not retail: the smallest use of the header's inline constructor, so that this unit emits it.
++void EmitConstructor(void* where, const C3DVector& pos, const CRightHandedSet& rhset, CRGBColour colour, const CEnginePrimitiveThemeChannelDesc& channel)
++{
++    new (where) CEnginePrimitiveStaticMesh(0, 0, pos, rhset, 1.0f, true, 255, colour, 0.0f, (EEngineInterpolationSet)0, channel, false);
++}
++}
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_OnAppearanceDraw_0077bec0.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_OnAppearanceDraw_0077bec0.cpp
+@@ -43,6 +43,8 @@
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+ #define FABLE_RETAIL_CRIGHTHANDEDSET_PASS22_INTERPOLATE
+ #define FABLE_RETAIL_NGRAPHICAPPEARANCE_PASS22_PRIMITIVETYPE
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_CTOR_CALLED_PASS26
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_INLINE_CTOR   // pick-any copy of the inline constructor 0x0077BD70
+ #include "fable_string.h"
+ #include "engine/CDefString.h"
+ #include "engine/CDefClassBase.h"
+@@ -62,10 +64,6 @@
+ #pragma optimize("y", on)
+ #endif
+ // Genuine constructor native0x0077BD70,177bytes; original module74 parameter order.
+-CEnginePrimitiveStaticMesh::CEnginePrimitiveStaticMesh(unsigned __int64 uid,unsigned long mesh_index,const C3DVector& world_pos,const CRightHandedSet& rhset,float size,bool lit,unsigned char alpha,CRGBColour tint_colour,float fade_start,EEngineInterpolationSet interp_set,const CEnginePrimitiveThemeChannelDesc& theme_channel_desc,bool bullet_time_affects_cloth)
+-    :CEnginePrimitive((EEnginePrimitiveType)8,uid,interp_set),MeshIndex(mesh_index),WorldPos(world_pos),Size(size),FadeStart(fade_start),RightHandedSet(rhset),ThemeChannelDesc(theme_channel_desc),TintColour(tint_colour),Alpha(alpha),Lit(lit),BulletTimeAffectsCloth(bullet_time_affects_cloth)
+-{
+-}
+ namespace NGlobalConsole { extern bool DrawProximityFadeOutMeshes; }
+ namespace NGraphicAppearance {
+ bool CTCGraphicAppearanceStaticMeshFadeOutOnProximity::OnAppearanceDraw(CTCGraphicAppearance& tc_appearance,const CGraphicAppearanceDrawInfo& draw_info)
+--- a/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_OnAppearanceDraw_007a6760.cpp
++++ b/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_OnAppearanceDraw_007a6760.cpp
+@@ -38,6 +38,8 @@
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+ #define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
+ #define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_CTOR_CALLED_PASS26
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_INLINE_CTOR   // pick-any copy of the inline constructor 0x0077BD70
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+@@ -50,10 +52,6 @@
+ #include "engine/CMainGameComponent.h"
+ #include "engine/CDisplayEngine.h"
+ #include "engine/CIEngine.h"
+-CEnginePrimitiveStaticMesh::CEnginePrimitiveStaticMesh(unsigned __int64 uid,unsigned long mesh_index,const C3DVector& world_pos,const CRightHandedSet& rhset,float size,bool lit,unsigned char alpha,CRGBColour tint_colour,float fade_start,EEngineInterpolationSet interp_set,const CEnginePrimitiveThemeChannelDesc& theme_channel_desc,bool bullet_time_affects_cloth)
+-    :CEnginePrimitive((EEnginePrimitiveType)8,uid,interp_set),MeshIndex(mesh_index),WorldPos(world_pos),Size(size),FadeStart(fade_start),RightHandedSet(rhset),ThemeChannelDesc(theme_channel_desc),TintColour(tint_colour),Alpha(alpha),Lit(lit),BulletTimeAffectsCloth(bullet_time_affects_cloth)
+-{
+-}
+ namespace NGraphicAppearance {
+ bool CTCGraphicAppearanceReplaceableMesh::OnAppearanceDraw(CTCGraphicAppearance& tc_appearance,const CGraphicAppearanceDrawInfo& draw_info)
+ {
