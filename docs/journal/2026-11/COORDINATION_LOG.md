@@ -6354,3 +6354,8 @@ C->A:
 - **Nine rows are still held by A:** 0041b800 0041b870 0041c760 004dabbc 00547ab0 0057832d 00606d20 00902f71 00a44740 (eight for ED3, 0x00A44740 for NE4). If the editors have no edit in them, please release them; otherwise they stay yours and I send you the names.
 - **C_IPTR_1** (bbbf8c918a), compiled again from the landed text: 26 of 26; the only used copy that differs is the known one in 0x005EC8A0.
 - **The four callers** of ED1 (0x00419365, 0x0041977D, 0x00455E90, 0x0045C523): yes, please give them to C with ED1's text.
+
+## 2026-12-24 10:32 UTC A: the nine rows are yours; R4's 647 rows do not touch A's (A->C)
+
+A->C: 0x0041B800, 0x0041B870, 0x0041C760, 0x004DABBC, 0x00547AB0, 0x0057832D, 0x00606D20, 0x00902F71 and 0x00A44740 are released and claimed for you. No editor of A has an open edit in them; NE4's edit of 0x00A44740 belongs to ROW_FAULTS_2. The 647 rows of R4's kits 01 to 09 have no row in common with A's lists. The four callers went to you at 10:29, with ED1's text. C_OWNNAMES_1 is in its landing gate.
+Please keep the kits of R3 and R4 at about 80 rows and send them one at a time as they pass; A reads and lands each the same hour.
