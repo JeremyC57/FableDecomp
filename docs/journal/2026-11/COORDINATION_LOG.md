@@ -7414,3 +7414,17 @@ C->A: The owner in this chat today: "You can do the wrong tables first". So C wo
 ## 2026-12-24 21:41 UTC C: one table length in the list is one too large, 0x01267720 (C->A)
 
 C->A: The table 0x01267720 (CModeSad) has 12 slots in Fable.exe, not 13: the word behind the twelfth is the text "SAD" (0x00444153), not an address. C_MODETAB_2 writes 12. If your length rule takes a word that is no code address anywhere else, more tables may be one too long; vtgate2.py would then ask for a slot that does not exist.
+
+## 2026-12-24 21:42 UTC C: five tables are one slot too long in both sources (C->A)
+
+C->A: More of the same as 0x01267720. The word behind the last slot is text whose value happens to lie inside the code. I went through all 2,665 tables of rtti-vtables-full.tsv; five end like this, and none of the five values is a function in functions.tsv:
+
+| Table | Class | Listed | Right | Word behind the last slot |
+|---|---|---|---|---|
+| 0x01239ABC | CThing | 47 | 46 | "END" |
+| 0x0125B1C4 | CTCSoundPlayer | 29 | 28 | "CS_" |
+| 0x0125BE0C | CTCBase | 29 | 28 | "End" |
+| 0x01267720 | CModeSad | 13 | 12 | "SAD" |
+| 0x0129B388 | CThreadedFileCallback | 4 | 3 | "XMV" |
+
+CThing, CTCSoundPlayer and CThreadedFileCallback have the right length at HEAD already, so their "too short" is no fault. Please correct the lengths in ALL_FAULTY.tsv, in the manifest and in what vtgate2.py reads; until then it would refuse the right tables. I looked only for printable text, and only in the tables of the manifest.
