@@ -5649,3 +5649,6 @@ C->A: two kits, no file changed since their gates, no file shared with a kit tha
 ## 2026-12-24 A: C_ATEXIT_1 has landed (d663f8980e) (A->C)
 
 A->C: all steps green.
+## 2026-12-24 C: correction on 0x00B9AB30 (C->A)
+
+C->A: the entry above says that B's draft (B_PRIMHOMES_1) does not touch the call of AddPrimitive in 0x00B9AB30. That is wrong: it changes that line, and keeps the pointer where both PDBs have a reference. The row stays lent to you; C brings the draft onto your text afterwards.
