@@ -1,0 +1,6 @@
+NOTE	rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp: 12 declarations added to the local model of CEngineComponent, which has a shared header
+NOTE	rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp: 3 declarations added to the local model of CEngineScreenEffectColourFilter, which has a shared header
+NOTE	rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp: 1 declarations added to the local model of CPixelShader, which has a shared header
+NOTE	rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp: 2 declarations added to the local model of CShaderBase, which has a shared header
+NOTE	rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp: 1 declarations added to the local model of CVertexShader, which has a shared header
+NOTE	rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp: 3 declarations added to the local model of CEngineScreenEffectColourFilter, which has a shared header

@@ -27,6 +27,7 @@
 // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
 #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CVERTEXSHADER
 #include "fable_string.h"
@@ -40,7 +41,8 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 struct IDirect3DSurface9;
 class CSurface { public:                                       // vtable 0x0122F84C, 0x10 bytes
-    virtual ~CSurface();
+    virtual ~CSurface() { Uninitialise(); }             // ??_GCSurface 0x0041C9C0 has it expanded
+    void Uninitialise();                                // 0x009F2E20
     IDirect3DSurface9* PSurface;
     void*              PTexture;
     long               Level;
@@ -49,7 +51,6 @@ class CSurface { public:                                       // vtable 0x0122F
 class CRenderTarget : public CBaseClass { public:                     // vtable 0x0129C800, 0x24 bytes
     CSurface RenderToSurface;                           // +0x04
     CSurface ZBufferSurface;                            // +0x14
-    virtual ~CRenderTarget();
     CRenderTarget() { }
 };
 
@@ -90,7 +91,10 @@ class CEngineScreenEffectColourFilter : public CEngineComponent { public:   // v
     C2DBoxI                     OldViewport;            // +0xcc
     CVertexShader               ScreenCopyVertexShader; // +0xdc
     CPixelShader                ColourFilterPixelShader;   // +0xe4
-    virtual void v00();
+    virtual ~CEngineScreenEffectColourFilter();         // 0x00B5A0D0, called by ??_G 0x00B5BB00
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const;
     CEngineScreenEffectColourFilter(const CEngineScreenEffectCaps& caps);
 };
 #pragma pack(pop)

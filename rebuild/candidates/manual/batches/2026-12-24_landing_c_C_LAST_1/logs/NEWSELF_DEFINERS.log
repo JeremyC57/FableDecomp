@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 32090 landed candidate objects
+orphan check: preprocessor cache 33011 hits, 82 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32009 hits (1003 of them thin rows read from their unit), 81 compiled ($S/orphan_cache)
+  ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CEngineScreenEffectColourFilter@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sal_levelToGain@@YAMH@Z: 3 landed objects define or reference it, 3 not cleared

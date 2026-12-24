@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00a819b0	split_unknown	->	agree_descriptive	1	?insert_unique@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z
+MOVE	00b6b700	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00b6bab0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z
+MOVE	00bd91c0	standin	->	agree_pdb	1	??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+MOVE	00bd9200	agree_unverified	->	agree_pdb	1	??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+MOVE	00c466b0	split_unknown	->	agree_descriptive	1	??8@YI_NABUSRegionLookupKey@@0@Z
+MOVE	00c466c0	split_unknown	->	agree_unverified	1	??M@YI_NABUSRegionLookupKey@@0@Z
+MOVE	00c46c40	standin	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+MOVE	00c46c60	standin	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+MOVE	00c46c80	standin	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+MOVE	00c46ca0	standin	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+MOVE	00c5c130	split_unknown	->	agree_descriptive	1	?sal_levelToGain@@YAMH@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

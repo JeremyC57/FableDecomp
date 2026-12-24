@@ -21028,7 +21028,7 @@ address	symbol	status	leaf_given
 00b6b540	??$fill@PAVCVertexShader@@V1@@std@@YIXPAVCVertexShader@@0ABV1@@Z	MATCH	??$fill@
 00b6b610	??$__copy@PAVCVertexShader@@PAV1@H@std@@YIPAVCVertexShader@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@
 00b6b790	??$__copy_backward@PAVCVertexShader@@PAV1@H@std@@YIPAVCVertexShader@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@
-00b6bab0	?UninitCopy_CVertexShader_00b6bab0@@YIPAVCVertexShader@@PBV1@0PAV1@ABU__false_type@@@Z	RELOCATION_MATCH	UninitCopy_CVertexShader_00b6bab0
+00b6bab0	??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z
 00b6bba0	?__uninitialized_fill_n@N00b6bba0@@YIPAUCLandscapeRecord@1@PAU21@IABU21@@Z	MATCH	__uninitialized_fill_n
 00b6c050	?erase@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEPAVCVertexShader@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@
 00b6c0d0	?erase@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEPAUCSubPatchSorterEntry@@PAU3@0@Z	MATCH	?erase@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEPAUCSubPatchSorterEntry@@PAU3@0@Z
@@ -21610,8 +21610,8 @@ address	symbol	status	leaf_given
 00bd9080	??0_Rb_tree_T_node0x20_00bd9080@std@@QAE@XZ	RELOCATION_MATCH	??0_Rb_tree_T_node0x20_00bd9080@std@@
 00bd90c0	??1?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAE@XZ
 00bd9110	??A?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAEAAV?$CArray@VC3DVector@@@@ABK@Z	RELOCATION_MATCH	??A?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAEAAV?$CArray@VC3DVector@@@@ABK@Z
-00bd91c0	??0_Rb_tree_T_node0x20_00bd91c0@std@@QAE@XZ	RELOCATION_MATCH	??0_Rb_tree_T_node0x20_00bd91c0@std@@
-00bd9200	??1CRetailTree_erase00bd8a10@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00bd8a10@
+00bd91c0	??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	RELOCATION_MATCH	??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+00bd9200	??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	RELOCATION_MATCH	??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
 00bd92e0	??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	RELOCATION_MATCH	??0CEngineInternalPrimitiveAnimatedMesh
 00bd94c0	?CEngineInternalPrimitiveAnimatedMesh_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveAnimatedMesh@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bd94e0	??0CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ	RELOCATION_MATCH	??0CEngineInternalPrimitive2DAnimatedMesh
@@ -34127,3 +34127,11 @@ address	symbol	status	leaf_given
 00619470	?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z
 00c73ea0	??1CTestToneAudioStream@@UAE@XZ	RELOCATION_MATCH	??1CTestToneAudioStream@@UAE@XZ
 00c88890	??1CNullAudioStream@@UAE@XZ	RELOCATION_MATCH	??1CNullAudioStream@@UAE@XZ
+00a787d0	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z
+00b5a0d0	??1CEngineScreenEffectColourFilter@@UAE@XZ	RELOCATION_MATCH	??1CEngineScreenEffectColourFilter@@UAE@XZ
+00b6b700	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z
+00c46c40	?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	RELOCATION_MATCH	?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+00c46c60	?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	RELOCATION_MATCH	?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+00c46c80	?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+00c46ca0	?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+00c5c130	?sal_levelToGain@@YAMH@Z	RELOCATION_MATCH	?sal_levelToGain@@YAMH@Z

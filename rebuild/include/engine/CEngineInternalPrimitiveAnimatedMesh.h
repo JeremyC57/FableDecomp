@@ -171,7 +171,12 @@ public:
  C3DOrientationInterpolator Orientation;
  // Both PDBs: CCache owns only map<unsigned long,CArray<C3DVector> > BoneScalings.
  // Native STLport map12 shrinks Cache+0xd4 to12, placing full RenderInfo72 at0xe0.
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CCACHE_CTOR
+ // Retail opt-in (row 0x00BD91C0): the default constructor written out. Both PDBs flag it as compiler-generated. Same code, no layout change.
+ class CCache {public:CCache() { } std::map<unsigned long,CArray<C3DVector> > BoneScalings;};
+#else
  class CCache {public:std::map<unsigned long,CArray<C3DVector> > BoneScalings;};
+#endif
  // (FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_BONESCALINGS: the const InitialiseBoneScalings 0x00BD2A90 inserts into it.)
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_BONESCALINGS
  mutable

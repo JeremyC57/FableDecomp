@@ -1,0 +1,9 @@
+?FtoL@@YAJM@Z
+?Get2DParams@CCoda2DSource@@QBEABUCODA2DSOURCE@@XZ
+?GetParams@CCodaSource@@QBEABUCODASOURCE@@XZ
+?IsLevelEnvReleased@CSalBaseVoice@@IBE_NXZ
+?IsStarting@CSalBaseVoice@@IBE_NXZ
+?IsStereoFilter@CCodaSource@@QBE_NXZ
+?ReleasePlayBuffer@CSalSwBaseVoice@@IAEXXZ
+?SetReverbLevel@CSalSw2DVoice@@AAEXH@Z
+?SetSingleChannelGain@CSalSw2DVoice@@AAEXIM@Z

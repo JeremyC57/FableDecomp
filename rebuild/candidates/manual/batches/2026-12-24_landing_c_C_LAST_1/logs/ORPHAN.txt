@@ -1,0 +1,13 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13803 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 24423 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: ??8@YI_NABVCUnprovenKey_00c46c40@@0@Z ??M@YI_NABVCUnprovenKey_00c46c40@@0@Z
+orphan check: preprocessor cache 24928 hits, 98 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24357 hits (603 of them thin rows read from their unit), 66 compiled ($S/orphan_cache)
+  ??0_Rb_tree_T_node0x20_00bd91c0@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00bd8a10@@QAE@XZ: 1 landed objects define or reference it, 0 not cleared
+  ??8@YI_NABVCUnprovenKey_00c46c40@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??M@YI_NABVCUnprovenKey_00c46c40@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CVertexShader_00b6bab0@@YIPAVCVertexShader@@PBV1@0PAV1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@_Rep_type@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@Uiterator@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_N@3@ABU?$pair@QBVCANavQuadTreeNode@@J@3@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,37 @@
+addr       parity           behav  name
+00a3f470   WARN STANDIN_LEAF ?Destroy@Pair@@QAEXXZ (catalog _global::Dtor_CCharStringBase_00a3f470; generic placeholder)
+00a3f470   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00a3f470
+00c466b0   RELOCATION_MATCH PASS   operator==
+00c46c80   WARN STANDIN_LEAF ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z (catalog CUnprovenKeyedList_00c46c40::IsKeyEqual; names another function)
+00c46c80   RELOCATION_MATCH PASS   IsKeyEqual
+00c5ca60   WARN RELOC_NAME: ?PanToGains@CSalBaseVoice@@KAXMAAM0@Z -> 00c59960 labelled '_global::ComputePanGains'
+00c5ca60   RELOCATION_MATCH PASS   CalcParams
+
+WINS: 4
+  00a3f470 RELOCATION_MATCH _global::?Destroy@Pair@@QAEXXZ
+  00c466b0 RELOCATION_MATCH _global::??8@YI_NABUSRegionLookupKey@@0@Z
+  00c46c80 RELOCATION_MATCH CUnprovenKeyedList_00c46c40::?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  00c5ca60 RELOCATION_MATCH CSalSw2DVoice::?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z
+addr       parity           behav  name
+00bd91c0   RELOCATION_MATCH PASS   CCache
+00c46c40   WARN STANDIN_LEAF ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z (catalog CUnprovenKeyedList_00c46c40::IsEqual; names another function)
+00c46c40   RELOCATION_MATCH PASS   IsEqual
+00c46ca0   WARN STANDIN_LEAF ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z (catalog CUnprovenKeyedList_00c46c40::IsKeyLess; names another function)
+00c46ca0   RELOCATION_MATCH PASS   IsKeyLess
+00c5c980   RELOCATION_MATCH PASS   SpeakerIdToChannel
+
+WINS: 4
+  00bd91c0 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::CCache::??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+  00c46c40 RELOCATION_MATCH CUnprovenKeyedList_00c46c40::?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  00c46ca0 RELOCATION_MATCH CUnprovenKeyedList_00c46c40::?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  00c5c980 RELOCATION_MATCH CSalSw2DVoice::?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z
+addr       parity           behav  name
+00bd9200   RELOCATION_MATCH PASS   ~CCache
+00c46c60   WARN STANDIN_LEAF ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z (catalog CUnprovenKeyedList_00c46c40::IsLess; names another function)
+00c46c60   RELOCATION_MATCH PASS   IsLess
+00c5c130   RELOCATION_MATCH PASS   sal_levelToGain
+
+WINS: 3
+  00bd9200 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::CCache::??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+  00c46c60 RELOCATION_MATCH CUnprovenKeyedList_00c46c40::?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  00c5c130 RELOCATION_MATCH _global::?sal_levelToGain@@YAMH@Z

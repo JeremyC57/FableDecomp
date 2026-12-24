@@ -1,4 +1,4 @@
-// behaviour test for 0x00C46C40 CUnprovenKeyedList_00c46c40::IsEqual(CUnprovenItem_00c46c40* a, CUnprovenItem_00c46c40* b) const: equality of the two items' keys (the key member at +0x4), through the key's own operator==
+// behaviour test for 0x00C46C40 PKCTRKeyedList<SRegionNode, SRegionLookupKey, ...>::IsEqual: whether the keys of two region nodes are equal, by a model of the function
 #include <cstdio>
 struct KeyT { int v; };
 static int gEq = 0, gLt = 0;

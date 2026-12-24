@@ -1,0 +1,13 @@
+# leaf ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	c	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddReference@CVertexShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CVertexShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CVertexShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CVertexShader@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?DestroyLocalShader@?A0x766f85f9@@YAXABVCVertexShader@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$_Construct@VCVertexShader@@V1@@std@@YAXPAVCVertexShader@@ABV1@@Z

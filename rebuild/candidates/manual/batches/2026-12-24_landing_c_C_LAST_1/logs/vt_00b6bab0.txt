@@ -1,0 +1,5 @@
+00b6bab0.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00b6bab0.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 OK notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK

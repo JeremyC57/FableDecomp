@@ -1,0 +1,50 @@
+addr       parity           behav  name
+0090f110   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+0090f110   RELOCATION_MATCH PASS   FindAlertEvent
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CRenderTarget (engine/CRenderTarget.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CEngineColourFilterSettings (engine/CEngineColourFilterSettings.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CTVertexColTex1 (engine/CTVertexColTex1.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectColourFilter (engine/CEngineScreenEffectColourFilter.h)
+00b5a1d0   RELOCATION_MATCH PASS   CEngineScreenEffectColourFilter
+00b88ed0   WARN SHARED_HEADER_AVAILABLE CEngineComponentRenderParams (engine/CEngineComponentRenderParams.h)
+00b88ed0   RELOCATION_MATCH PASS   Render
+
+WINS: 3
+  0090f110 RELOCATION_MATCH CAIStateGroup_MinionReactToAlert::?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ
+  00b5a1d0 RELOCATION_MATCH CEngineScreenEffectColourFilter::??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z
+  00b88ed0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+addr       parity           behav  name
+00a787d0   RELOCATION_MATCH PASS   AddToIndexTable
+00b6b700   RELOCATION_MATCH PASS   __uninitialized_fill_n<CVertexShader *, unsigned int, CVertexShader>
+
+WINS: 2
+  00a787d0 RELOCATION_MATCH CNavNavigableLeafNode::?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z
+  00b6b700 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z
+addr       parity           behav  name
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CRenderTarget (engine/CRenderTarget.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CEngineColourFilterSettings (engine/CEngineColourFilterSettings.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CTVertexColTex1 (engine/CTVertexColTex1.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00b5a0d0   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectColourFilter (engine/CEngineScreenEffectColourFilter.h)
+00b5a0d0   RELOCATION_MATCH PASS   ~CEngineScreenEffectColourFilter
+00b6bab0   RELOCATION_MATCH PASS   __uninitialized_copy<CVertexShader *, CVertexShader *>
+
+WINS: 2
+  00b5a0d0 RELOCATION_MATCH CEngineScreenEffectColourFilter::??1CEngineScreenEffectColourFilter@@UAE@XZ
+  00b6bab0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z

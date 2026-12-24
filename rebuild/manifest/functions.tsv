@@ -41812,7 +41812,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b6b700	__uninitialized_fill_n<CVertexShader *, unsigned int, CVertexShader>	std	__fastcall	void	6	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,uint,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_> *,pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00b6b790	__copy_backward	std	__fastcall	CVertexShader *	4	CVertexShader *,CVertexShader *,CVertexShader *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00b6b7e0	__copy_backward<CLandscapeTheme *, CLandscapeTheme *, int>	std	__fastcall	pair<CCharString,C3DDummyObject> *	4	pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00b6bab0	UninitCopy_CVertexShader_00b6bab0	_global	__fastcall	CScriptThing *	5	_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,CScriptThing *,allocator<CScriptThing> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00b6bab0	__uninitialized_copy<CVertexShader *, CVertexShader *>	std	__fastcall	CScriptThing *	5	_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,CScriptThing *,allocator<CScriptThing> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00b6bb10	uninitialized_fill_n<CVertexShader *, unsigned int, CVertexShader>	std	__fastcall	void	6	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,uint,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_> *,pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00b6bb50	__uninitialized_copy<CLandscapeTheme *, CLandscapeTheme *>	std	__fastcall	CActionInputControl *	3	CActionInputControl *,CActionInputControl *,CActionInputControl *	1	yes	accepted									
 00b6bba0	__uninitialized_fill_n	std	__fastcall	void	3	allocator<CAppearanceModifierGraphics::CEntry> *,CEntry *,CEntry *	1	yes	accepted									
@@ -42921,8 +42921,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bd9080	_Rb_tree	std::_Rb_tree<T_node0x20_00bd9080>	unknown	undefined	0		0	yes	accepted									
 00bd90c0	~CRetailTree_erase00bd8a10	CRetailTree_erase00bd8a10	unknown	undefined	0		0	yes	accepted									
 00bd9110	operator[]	std::map<unsigned long, CArray<C3DVector> >	unknown	undefined	0		0	yes	accepted									
-00bd91c0	_Rb_tree	std::_Rb_tree<T_node0x20_00bd91c0>	unknown	undefined	0		0	yes	accepted									
-00bd9200	~CRetailTree_erase00bd8a10	CRetailTree_erase00bd8a10	unknown	undefined	0		0	yes	accepted									
+00bd91c0	CCache	CEngineInternalPrimitiveAnimatedMesh::CCache	unknown	undefined	0		0	yes	accepted									
+00bd9200	~CCache	CEngineInternalPrimitiveAnimatedMesh::CCache	unknown	undefined	0		0	yes	accepted									
 00bd9250	~CEngineInternalPrimitiveAnimatedMesh	CEngineInternalPrimitiveAnimatedMesh	__thiscall	void	1	LTextSymbol *	1	yes	accepted									
 00bd92e0	CEngineInternalPrimitiveAnimatedMesh	CEngineInternalPrimitiveAnimatedMesh	__thiscall	undefined	2	CTCShotDefinitionBase *,CThing *	0	yes	accepted									
 00bd93c0	PeekRenderInfoMeshBase	CEngineInternalPrimitiveAnimatedMesh	__thiscall	CEngineRenderInfoMeshBase const *	1	CEngineInternalPrimitiveAnimatedMesh *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bd\CEngineInternalPrimitiveAnimatedMesh_PeekRenderInfoMeshBase_00bd93c0.cpp
@@ -47206,7 +47206,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5c070	MixShortGain	CUnprovenMMXAudioBuffer_00C3F660	unknown	undefined	0		0			discovered	gapscan							
 00c5c090	MixAdd16Ramp	CVtable_012b5d40	unknown	undefined	0		0			discovered	gapscan							
 00c5c0b0	Pow10_00c5c0b0	_global	unknown	undefined	0		0	yes	accepted									
-00c5c130	MillibelsToAmplitude_00c5c130	_global	unknown	undefined	0		0	yes	accepted									
+00c5c130	sal_levelToGain	_global	unknown	undefined	0		0	yes	accepted									
 00c5c1b0	Create	CSalSw2DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5c290	InitPlay	CSalSw2DVoice	__thiscall	void	2	CArenaRoundDef *,CDefClassBase *	1	yes	accepted									
 00c5c2d0	InitParams	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									

@@ -3581,7 +3581,7 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineSubPrimitiveAnimatedMesh@@6B@	012a6c5c	00bce740
 ?Copy@CRetailTree_00bd8b30@@QAEPAUnode@1@PAU21@0@Z	00bd8b30	00bd8d00
 ?Erase@CRetailTree_00bd8b30@@QAEXPAUnode@1@@Z	00bd8a10	00bd8d00
-?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z	00bd8a10	00bd9200
+?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z	00bd8a10	00bd9250
 ?Override_00bdaf60@CMulti_00bdaf60@@UAEXXZ	00bdaf60	00bdaec0
 ??0CEngineVSConstantLayoutLights@@QAE@XZ	00bdb400	00bdaff0
 ??_7CEngineVSConstantLayoutParticles@@6B@	012a7cc8	00bdaff0
@@ -11951,8 +11951,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_M_insert_overflow@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$allocator@UCPaletteEntry@CEngineTexturePalette@@@std@@@std@@IAEXPAUCPaletteEntry@CEngineTexturePalette@@ABU34@ABU__false_type@2@I_N@Z	00bf94d0	00bf96f0
 ??8@YI_NABVCUnprovenKey_00c24760@@0@Z	00c25ce0	00c24760
 ??M@YI_NABVCUnprovenKey_00c24760@@0@Z	00c25d50	00c24780
-??8@YI_NABVCUnprovenKey_00c46c40@@0@Z	00c466b0	00c46c40
-??M@YI_NABVCUnprovenKey_00c46c40@@0@Z	00c466c0	00c46c60
 ?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z	00cd2c3a	00cd2ecb
 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@0@Z	00cd2ecb	00cd2f60
 ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z	00cd2f60	00cd3282
@@ -13732,7 +13730,6 @@ _IID_IEnumMediaTypes	012a9ae4	00ca7bb0
 ??$GetPBestThing@VCIsFreeLogPile@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeLogPile@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00916f30	00917050
 ??$GetPBestThing@VCIsFreeBonfire@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeBonfire@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00916fc0	009170b0
 ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@$$CBVCThingMarker@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPBVCThingMarker@@@Z	00965180	009652c0
-?insert_unique@_Rep_type@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@Uiterator@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_N@3@ABU?$pair@QBVCANavQuadTreeNode@@J@3@@Z	00a819b0	00a787d0
 ??_7C3DAnimationManager@@6B@	0129e134	00aa0f60
 ??_7CCompositeSurfaceCache@@6B@	012a116c	00b2c400
 ?UpdateOutputPrimitive@CEngineInternalAttachedPrimitive@@QAEXM@Z	00b399a0	00b3a0d0
@@ -25715,7 +25712,7 @@ _wcscpy	00bfed76	00999850
 ?GFGetFastSubFrameTimer@@YINXZ	009e1c70	00b59a30
 ??_7CEngineScreenEffectColourFilter@@6B@	012a25cc	00b5a1d0
 ?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ	00bdc040	00b676a0
-?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	009bf5e0	00b88ed0
+?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	009bf5e0	00406cc0
 ??0CEnginePrimitiveManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bacdb0	00b90270
 ??_7CEnginePrimitiveManagerOcclusionBase@@6B@	012a3e14	00b90270
 ?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z	009ccdc0	00b90270
@@ -39434,7 +39431,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetNextOccupiedSlot@CCategory_Retail@@QAEJJ@Z	005bcf61	005bf24a
 ?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	004be000	007f8890
 ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	00a01b50	004884d0
-?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	00a01b50	0090f110
 ?GetPlayer@CPlayerManager@@QBEPAVCPlayer@@H@Z	00449910	00449d20
 ?GetProfilePathname@CUserProfileManager@@QAE?AVCWideString@@ABV2@_N@Z	004082d0	0040d350
 ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	006924b0	007ee7e0
@@ -47286,3 +47282,11 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$GetAllThings@VCThingMarker@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	00799fb0	00799fb0
 ??1CTestToneAudioStream@@UAE@XZ	00c73ea0	00c73ea0
 ??1CNullAudioStream@@UAE@XZ	00c88890	00c88890
+?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	00a787d0	00a787d0
+??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	00bd91c0	00bd91c0
+??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	00bd9200	00bd9200
+?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	00c46c40	00c46c40
+??M@YI_NABUSRegionLookupKey@@0@Z	00c466c0	00c46c60
+?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	00c46c60	00c46c60
+?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	00c46c80	00c46c80
+?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	00c46ca0	00c46ca0

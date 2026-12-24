@@ -1,0 +1,15 @@
+# leaf ?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsStereoFilter@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParams@CCodaSource@@QBEABUCODASOURCE@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Get2DParams@CCoda2DSource@@QBEABUCODA2DSOURCE@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsStarting@CSalBaseVoice@@IBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsLevelEnvReleased@CSalBaseVoice@@IBE_NXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?ReleasePlayBuffer@CSalSwBaseVoice@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+NOADDR	NOADDR	-	-	static	32	-	n	n	?sal_ftoi@@YAHM@Z
+NOADDR	NOADDR	-	-	static	13	-	n	n	?sal_round@@YAHM@Z
+NOADDR	NOADDR	-	-	static	75	-	n	n	?sal_alog@@YAMM@Z
+EQ	EQ	00c5c130	a	static	109	109	y	y	?sal_levelToGain@@YAMH@Z
+EQ	EQ	00c5c980	a,b,c	strong	124	124	y	y	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z
+NOADDR	NOADDR	-	-	pickany	105	-	n	n	?SetSingleChannelGain@CSalSw2DVoice@@AAEXIM@Z
+NOADDR	NOADDR	-	-	pickany	91	-	n	n	?SetReverbLevel@CSalSw2DVoice@@AAEXH@Z

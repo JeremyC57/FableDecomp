@@ -1,0 +1,18 @@
+SAME	0x00B6B700 new self (pickany) v 0x00B6C120 (pickany): ??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B6B700 new self (pickany) v 0x00B6C5D0 (pickany): ??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B6BAB0 new self (pickany) v 0x00B6C120 (pickany): ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B6BAB0 new self (pickany) v 0x00B6C5D0 (pickany): ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00BD91C0 new self (pickany) v 0x00BD2920 (pickany): ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BD91C0 new self (pickany) v 0x00BD2BC0 (pickany): ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BD91C0 new self (pickany) v 0x00BD9200 (pickany): ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BD9200 new self (pickany) v 0x00BD2920 (pickany): ??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BD9200 new self (pickany) v 0x00BD2BC0 (pickany): ??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BD9200 new self (pickany) v 0x00BD91C0 (pickany): ??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ [comdat_cmp IDENTICAL]
+NOCOPY	0x00C5C130: the home object defines no copy of its new self
+HEAD	00a3f470 (strong) v 0x00591F62 (strong): ?Destroy@Pair@@QAEXXZ
+HEAD	00a3f470 (strong) v 0x0070D510 (strong): ?Destroy@Pair@@QAEXXZ
+HEAD	00a3f470 (strong) v 0x0073CF70 (strong): ?Destroy@Pair@@QAEXXZ
+HEAD	00a3f470 (strong) v 0x0073DEC0 (strong): ?Destroy@Pair@@QAEXXZ
+HEAD	00a3f470 (strong) v 0x0078DF30 (strong): ?Destroy@Pair@@QAEXXZ
+HEAD	00a3f470 (strong) v 0x007936C0 (strong): ?Destroy@Pair@@QAEXXZ
+HEAD	00b5a1d0 (pickany) v 0x009F9CD0 (strong): ??0CRenderTarget@@QAE@XZ

@@ -26,25 +26,12 @@ class CThingAICreature;
 // GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"      // CBaseIntelligentPointer::GetPItem 0x00A01B50 returns CBaseObject*
 #include "engine/CThing.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 struct CThingUpcast;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
-            return true;
-    }
-    return false;
-}
 
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -127,7 +114,7 @@ class CMessageEvent { public:
     void* PSource;                              // +0x3c
     long MessageID;                             // +0x40
     unsigned char _pad2[4];
-    CBaseIntelligentPointer POriginator;        // +0x48 CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> POriginator;    // +0x48
 };
 
 class CMessageEventManager;
@@ -169,8 +156,8 @@ const CMessageEvent* CAIStateGroup_MinionReactToAlert::FindAlertEvent()
         CMessageEventFilter_IsOfType(12) && CMessageEventFilter_CanBeSeenOrHeard(PBrain->PCreature));
     if (event) {
         CThing* originator = 0;
-        if (event->POriginator.GetPItem() != 0 && IsThingOfType<CThing>(event->POriginator.GetPItem()))
-            originator = event->POriginator.GetPItem();
+        if (event->POriginator.Get() != 0 && IsThingOfType<CThing>(event->POriginator.Get()))
+            originator = event->POriginator.Get();
         if (originator != 0 && !originator->IsDead()) {
             if (CTCEnemy::AreThingsAllies(*(originator), *(PBrain->PCreature)))
                 return event;

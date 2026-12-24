@@ -1,0 +1,8 @@
+SELECTION_CHANGE 00b6bab0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z
+SELECTION_CHANGE 00bd91c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00bd9200 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00c46c40 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c46c60 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c46c80 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c46ca0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE summary: 17 rows measured, 10 unchanged, 7 changed, 0 not measured

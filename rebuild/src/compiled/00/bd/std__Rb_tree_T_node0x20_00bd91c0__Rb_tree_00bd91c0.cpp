@@ -1,25 +1,51 @@
-// std::_Rb_tree<T_node0x20_00bd91c0>::_Rb_tree -- STLport red-black tree constructor
-// Leaf: ??0_Rb_tree_T_node0x20_00bd91c0@std@@
-// Renamed (fistp2, 2026-10-24) from CRetailTree_node0x20::CRetailTree_node0x20 @ 00/bd/CRetailTreenode0x20_CRetailTreenode0x20_00bd91c0.cpp: STLport red-black tree constructor: 0x20-byte head node malloc'd (16 bytes of colour/parent/left/right + a 0x10-byte value), size zeroed, colour/parent cleared, left/right self-linked; the key/value types are not recoverable from the bytes, so the name carries the node size and the address
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00BD91C0, 54 bytes.
-extern "C" void* __cdecl malloc(unsigned int size);
-struct CRetailAllocator { };                      // empty by-value allocator argument
-struct CRetailCompare { };                        // empty by-value comparator argument
-namespace std {
-struct _Rb_tree_T_node0x20_00bd91c0 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x20 - 16]; };
-    node*         head;
-    unsigned long size;
-    _Rb_tree_T_node0x20_00bd91c0();
-};
-}
-std::_Rb_tree_T_node0x20_00bd91c0::_Rb_tree_T_node0x20_00bd91c0()
-    : head(0)
-{
-    head = (node*)malloc(sizeof(node));
-    size = 0;
-    head->colour = 0;
-    head->parent = 0;
-    head->left   = head;
-    head->right  = head;
+// CEngineInternalPrimitiveAnimatedMesh::CCache::CCache() -- an empty BoneScalings map
+// Leaf: ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD91C0, 54 bytes; unreferenced in retail (no call, no data).
+// Identity: FableWin.pdb names ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ (one PDB). CCache holds one member, map<unsigned long, CArray<C3DVector> >
+//   BoneScalings (Ego_r.pdb), at +0xD4 of the mesh. The body is that map's, a new header node;
+//   the pair 0x00BD91C0 / 0x00BD9200 stands after map::operator[] 0x00BD9110 and before ~CEngineInternalPrimitiveAnimatedMesh 0x00BD9250, which
+//   expands the same destructor on +0xD4 (0x00BD925C), and the constructor 0x00BD92E0. The map's own pair is 0x00BD9080 / 0x00BD90C0.
+// Form: both PDBs flag the constructor as compiler-generated; its empty body is written out in the header behind an opt-in. The array below
+//   hands its address to the vector iterator, which makes VC7.1 emit it out of line.
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_GETANIMATIONMANAGER
+#define FABLE_RETAIL_C3DMESHINFO_GETMESHSTATS
+#define FABLE_RETAIL_C3DMESHINFO_LOADSTATS
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CCACHE_CTOR   // CCache() { }
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SKELETALMORPH
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_C3DBONE2_GETNAMECRC
+#define FABLE_RETAIL_C3DMESH2_BONES
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00BD8A10
+#include "rebuild_abi.h"
+#include "engine/CIVCountedPointeeBase.h"
+#include "engine/CIVCountedPointer.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/C3DBone2.h"
+#include "engine/C3DAnimationBlendState.h"
+#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
+namespace {   // Emission harness (not a retail function)
+void MakeCaches() { CEngineInternalPrimitiveAnimatedMesh::CCache caches[2]; }
 }

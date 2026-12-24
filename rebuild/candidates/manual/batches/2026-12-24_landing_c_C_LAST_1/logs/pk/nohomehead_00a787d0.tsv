@@ -1,0 +1,4 @@
+??$?0PBVCNavNavigableLeafNode@@J@?$pair@QBVCANavQuadTreeNode@@J@std@@QAE@ABU?$pair@PBVCNavNavigableLeafNode@@J@1@@Z
+??$make_pair@PBVCNavNavigableLeafNode@@J@std@@YA?AU?$pair@PBVCNavNavigableLeafNode@@J@0@ABQBVCNavNavigableLeafNode@@ABJ@Z
+??0?$pair@PBVCNavNavigableLeafNode@@J@std@@QAE@ABQBVCNavNavigableLeafNode@@ABJ@Z
+?insert@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@Uiterator@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z

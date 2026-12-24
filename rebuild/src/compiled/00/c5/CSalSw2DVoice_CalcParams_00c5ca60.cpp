@@ -1,9 +1,7 @@
 // 00c5ca60 CSalSw2DVoice::CalcParams
 // Leaf: ?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z
 // Flags: (none)
-// Retail-asm-helper: FtoL
 // Retail-asm: 00C5CC3E and 00C5CD81, single x87 integer stores in sal_ftoi and sal_round.
-// Retail-asm-helper: LIBPK_POW10_BLOCK
 // Retail-asm: 00C5C130, the GameCODA sal_alog helper expanded inside sal_levelToGain.
 #define FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS

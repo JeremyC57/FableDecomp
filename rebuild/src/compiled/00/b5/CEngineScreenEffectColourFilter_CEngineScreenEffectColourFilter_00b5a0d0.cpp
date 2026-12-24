@@ -18,6 +18,7 @@
 //   (own vtable, null-tested `dec ; jne ; call [vt]` release through a local copy of Data), then the protected empty
 //   ~CShaderBase (its vtable store); CRenderTarget's implicit dtor (no store): ZBufferSurface, RenderToSurface, ~CBaseClass.
 // Layout: engine/CSurface.h is a flattened record (vptr as data, no ~CSurface / Uninitialise); CSurface is a local model.
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #include "engine/CBaseClass.h"                              // ~CBaseClass 0x0099A2E0
 
 struct IDirect3DPixelShader9;
@@ -26,6 +27,11 @@ struct IDirect3DVertexDeclaration9;
 struct _D3DVERTEXELEMENT9;
 struct IDirect3DSurface9;
 
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CPixelShaderData {
     friend class CPixelShader;
     virtual ~CPixelShaderData();                            // private virtual (??1CPixelShaderData@@EAE@XZ)
@@ -46,8 +52,13 @@ public:
 };
 class CShaderBase { public:                                 // vtable 0x0129A030
     CShaderBase() { }
-protected:
     virtual ~CShaderBase() { }
+protected:
+    virtual CCharString GetDebugName() const;
+private:
+    virtual unsigned long CountReferences() = 0;
+protected:
+
 };
 class CPixelShader : public CShaderBase { public:           // vtable 0x0129A054
     CPixelShaderData* Data;                                 // +0x04
@@ -60,6 +71,10 @@ class CPixelShader : public CShaderBase { public:           // vtable 0x0129A054
                 delete data;
         }
     }
+private:
+    virtual unsigned long CountReferences();
+public:
+
 };
 class CVertexShader : public CShaderBase { public:          // vtable 0x0129B3D0
     CVertexShaderData* Data;                                // +0x04
@@ -72,6 +87,10 @@ class CVertexShader : public CShaderBase { public:          // vtable 0x0129B3D0
                 delete data;
         }
     }
+private:
+    virtual unsigned long CountReferences();
+public:
+
 };
 class CSurface { public:                                    // vtable 0x0122F84C, 0x10 bytes
     virtual ~CSurface() { Uninitialise(); }
@@ -87,7 +106,20 @@ class CRenderTarget : public CBaseClass { public:           // 0x24 bytes, impli
 
 class CEngineComponent {                                    // engine/CEngineComponent.h offsets, 0x0C bytes
 public:
-    virtual ~CEngineComponent();                            // 0x00B59730
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void**        GlobalPointerAddress;                     // +0x04
     bool          RenderEnabled;                            // +0x08
     unsigned char KeepAlive;                                // +0x09
@@ -100,6 +132,10 @@ class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
 class CEngineScreenEffectColourFilter : public CEngineComponent {   // vtable 0x012A25CC
 public:
     virtual ~CEngineScreenEffectColourFilter();
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const;
+
     bool                        ForceColourFilter;          // +0x0C
     CEngineColourFilterSettings Settings;                   // +0x10
     CRGBFloatColour             GrayRGBWeights;             // +0x30

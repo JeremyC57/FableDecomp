@@ -1,0 +1,5 @@
+# leaf ?UninitCopy_CVertexShader_00b6bab0@@YIPAVCVertexShader@@PBV1@0PAV1@ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CVertexShader@@QAE@ABV0@@Z
+NEQ	NEQ	009c1ae0	c	pickany	30	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$_Construct@VCVertexShader@@V1@@@YAXPAVCVertexShader@@ABV0@@Z

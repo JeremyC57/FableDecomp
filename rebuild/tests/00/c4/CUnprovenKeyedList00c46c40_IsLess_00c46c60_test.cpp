@@ -1,4 +1,4 @@
-// behaviour test for 0x00C46C60 CUnprovenKeyedList_00c46c40::IsLess(CUnprovenItem_00c46c40* a, CUnprovenItem_00c46c40* b) const: ordering of the two items' keys (the key member at +0x4), through the key's own operator<
+// behaviour test for 0x00C46C60 PKCTRKeyedList<SRegionNode, SRegionLookupKey, ...>::IsLess: whether the key of the first region node comes before the key of the second, by a model of the function
 #include <cstdio>
 struct KeyT { int v; };
 static int gEq = 0, gLt = 0;

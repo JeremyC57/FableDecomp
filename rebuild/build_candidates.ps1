@@ -139439,7 +139439,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bd91c0'
-        Module = 'std::_Rb_tree<T_node0x20_00bd91c0>'
+        Module = 'CEngineInternalPrimitiveAnimatedMesh::CCache'
         Source = '00/bd/std__Rb_tree_T_node0x20_00bd91c0__Rb_tree_00bd91c0.cpp'
         TestSource = '00/bd/std__Rb_tree_T_node0x20_00bd91c0__Rb_tree_00bd91c0_test.cpp'
         PassPattern = '00bd91c0_TEST PASS'
@@ -151856,7 +151856,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bd9200'
-        Module = 'CRetailTree_erase00bd8a10'
+        Module = 'CEngineInternalPrimitiveAnimatedMesh::CCache'
         Source = '00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd9200.cpp'
         TestSource = '00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd9200_test.cpp'
         PassPattern = '00bd9200_TEST PASS'
@@ -287572,7 +287572,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b6bab0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0.cpp'
         TestSource = '00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0_test.cpp'
         PassPattern = '00b6bab0_TEST PASS'

@@ -1,4 +1,4 @@
-// behaviour test for 0x00C46CA0 CUnprovenKeyedList_00c46c40::IsKeyLess(const CUnprovenKey_00c46c40* key, CUnprovenItem_00c46c40* item) const: ordering of the probe key and the item's key (at +0x4), through the key's own operator<
+// behaviour test for 0x00C46CA0 PKCTRKeyedList<SRegionNode, SRegionLookupKey, ...>::IsKeyLess: whether the key that is looked for comes before the key of a region node, by a model of the function
 #include <cstdio>
 struct KeyT { int v; };
 static int gEq = 0, gLt = 0;
