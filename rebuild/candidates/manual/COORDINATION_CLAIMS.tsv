@@ -5126,3 +5126,4 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CScriptThing.h	naming	released	to A (ED2: opt-ins with the bodies of GetPThing and IsAlive); C_RESLOT_3 is built again on it
 2026-12-24	A	engine/CScriptThing.h	naming	claimed	ED2: two add-only opt-ins, GetPThing and IsAlive; released by C
 2026-12-24	C	rebuild/include/engine/CGameCameraManager.h	naming	released	to A: C_STRINGS_2 has landed (55248a0b65)
+2026-12-24	A	engine/CGameCameraManager.h	naming	claimed	back from C after C_STRINGS_2
