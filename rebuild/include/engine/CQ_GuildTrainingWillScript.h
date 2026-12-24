@@ -29,6 +29,9 @@ public:
     virtual void Main();
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
+#ifdef FABLE_RETAIL_CQ_GUILDTRAININGWILLSCRIPT_ALLOC
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);      // 0x00D61BB0
+#endif
 #endif
     long TargetsHit;                                                     // +0x48
     long TutorialState;                                                  // +0x4c

@@ -1,0 +1,1 @@
+00d61bb0.obj : error LNK2005: "public: __thiscall NScript::CQ_GuildTrainingWillScript::CQ_GuildTrainingWillScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CQ_GuildTrainingWillScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00d5dc50.obj

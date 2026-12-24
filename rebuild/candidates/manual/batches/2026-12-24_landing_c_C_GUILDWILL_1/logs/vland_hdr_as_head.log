@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00d5dc50   RELOCATION_MATCH PASS   CQ_GuildTrainingWillScript
+
+WINS: 1
+  00d5dc50 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::??0CQ_GuildTrainingWillScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00d5e070   RELOCATION_MATCH PASS   OnPersist
+
+WINS: 1
+  00d5e070 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::?OnPersist@CQ_GuildTrainingWillScript@NScript@@UAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+00d61bb0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00d61bb0 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::?Alloc@CQ_GuildTrainingWillScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
