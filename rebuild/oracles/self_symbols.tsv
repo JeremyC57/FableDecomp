@@ -8504,7 +8504,7 @@ address	symbol	status	leaf_given
 006e13e0	?OnCreate@CTCDParticleEmitter@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCDParticleEmitter@@UAEXXZ
 006e14e0	?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ	RELOCATION_MATCH	?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ
 006e1620	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ
-006e1ad0	?ScalarDeletingDestructor@CParticleUpdateParamDesc@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+006e1ad0	??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
 006e1b40	?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ	MATCH	?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
 006e1d10	?GetClassTypeName@CTCDParticleEmitter@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDParticleEmitter@@UBE?AVCCharString@@XZ
 006e1e40	?CTCDParticleEmitter_scalar_deleting_destructor@@YIPAXPAVCTCDParticleEmitter@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

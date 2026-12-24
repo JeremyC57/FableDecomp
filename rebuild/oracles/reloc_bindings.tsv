@@ -47390,3 +47390,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00579a1c	00579c35
 ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	00a45d20	00a45d20
 ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	00a46420	00a46420
+??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z	006e1ad0	006e1ad0
