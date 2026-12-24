@@ -39,3 +39,4 @@ ED1 SIG_3: 00b9ab30/00b94d30/00bacdd0 (AddPrimitive) went to C on 2026-12-24; ta
 - SIG_1 (2026-12-24 14:3x): 0047df8a, 0059eb0c and their callers 004d559d, 004d3075 taken out of edit.py and the lists: C does them in C_MAPCTOR_1/_2. 0056ac10 and 006ddae0 stay (reference in both PDBs, as plan.tsv has it).
 - DEL_1 (2026-12-24 15:2x): 007108e0 went to C_NONAME_3 (with its callee 00710900 = ??1C3DAnimationTransitionState@@UAE@XZ, NOT ??1CHitLocation as ALLRS6/HAND.tsv line 841 has it). The whole of DEL_1 and SIG_1 is offered to C: look for a claim line before building either.
 - SIG_1 to SIG_4 are C's as a whole (2026-12-24 15:2x, claim line of 224 rows + 00857520). Do NOT build them. 004d29e1 004d2e44 004d36ce are out of OWN_2 (SIG_1 names them). DTOR_2 shares 006e7630 with them: cut DTOR_2 on the landed text.
+- GROUP_1 (6 rows), 006922e0 and 0097fa00 are C's (2026-12-24 15:5x): do not build GROUP_1; TABDTOR_2 needs its names and waits for C's landing.
