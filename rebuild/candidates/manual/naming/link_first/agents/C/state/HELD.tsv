@@ -26,3 +26,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 25	C_ACTTAB_1	47	9f28b0aa25	da6a3a948a	KIT_C_ACTTAB_1_GATES_PASS	agents/C/kits/C_ACTTAB_1	nothing
 26	C_TABFN_2	22	c98eb756cf	365040d1b7	KIT_C_TABFN_2_GATES_PASS	agents/C/kits/C_TABFN_2	nothing
 27	C_R3PLAIN_2	70	fe348890f5	365040d1b7	KIT_C_R3PLAIN_2_GATES_PASS	agents/C/kits/C_R3PLAIN_2	nothing
+28	C_RESLOT_3	5	3b0a5bf32c	233730aa91	KIT_C_RESLOT_3_GATES_PASS	agents/C/kits/C_RESLOT_3	nothing

@@ -1,0 +1,92 @@
+# C_RESLOT_3: every changed line against 1355fdcde4: 5 source files, 99 lines. X is the class the row declares.
+# lines	files	pattern
+3	3	+ #define FABLE_SLOT_FIRST 1
+3	3	+ #define FABLE_SLOT_LAST 29
+3	3	+ #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+3	3	+ #include "engine/fable_slot_types.h"
+2	2	+ #define FABLE_RETAIL_CSCRIPTTHING_THINGSKILLED_INLINE
+2	1	+ public:
+2	1	- {
+2	1	- }
+1	1	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+1	1	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+1	1	+ #define FABLE_RETAIL_NSCRIPT
+1	1	+ #include "engine/CScriptThing.h"
+1	1	+ (empty line)
+1	1	+ enum ETextGroupSelectionMethod;
+1	1	+ protected:
+1	1	+ }
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- typedef long ETextGroupSelectionMethod;
+1	1	- virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType moveType, bool a, bool b); // ...
+1	1	- virtual void PlayAnimation(const X& anim, bool a, bool b, bool c, bool d, bool e, bool f, bool g); // ...
+1	1	- virtual void v001() const; virtual void v002() const; virtual void v003() const; virtual void v004() const;
+1	1	- virtual void v005() const; virtual void v006() const; virtual void v007() const; virtual void v008() const;
+1	1	- virtual void v009() const; virtual void v010() const; virtual void v011() const; virtual void v012() const;
+1	1	- virtual void v013() const; virtual void v014() const; virtual void v015() const; virtual void v016() const;
+1	1	- virtual void v017() const; virtual void v018() const; virtual void v019() const; virtual void v020() const;
+1	1	- virtual void v021() const; virtual void v022() const; virtual void v023() const; virtual void v024() const;
+1	1	- virtual void v025() const; virtual void v026() const; virtual void v027() const; virtual void v028() const;
+1	1	- virtual void v029() const; virtual void v030() const; virtual void v031() const; virtual void v032() const;
+1	1	- virtual void v033() const; virtual void v034() const; virtual void v035() const; virtual void v036() const;
+1	1	- virtual void v037() const; virtual void v038() const; virtual void v039() const; virtual void v040() const;
+1	1	- virtual void v041() const; virtual void v042() const; virtual void v043() const; virtual void v044() const;
+1	1	- virtual void v045() const; virtual void v046() const; virtual void v047() const; virtual void v048() const;
+1	1	- virtual void v049() const; virtual void v050() const; virtual void v051() const; virtual void v052() const;
+1	1	- virtual void v053() const; virtual void v054() const;
+1	1	- virtual void v056() const; virtual void v057() const; virtual void v058() const; virtual void v059() const;
+1	1	- virtual void v060() const; virtual void v061() const; virtual void v062() const; virtual void v063() const;
+1	1	- virtual void v064() const; virtual void v065() const; virtual void v066() const; virtual void v067() const;
+1	1	- virtual void v068() const; virtual void v069() const; virtual void v070() const; virtual void v071() const;
+1	1	- virtual void v072() const; virtual void v073() const; virtual void v074() const;
+1	1	- virtual ~X() { } // ...
+1	1	- };
+
+# lines that fit no pattern, in full: 47
+004aaee0	+ // Selection (C_RESLOT_3): the text is the opt-in FABLE_RETAIL_CSCRIPTTHING_THINGSKILLED_INLINE of engine/CScriptThing.h. The function is inline in retail's header:
+004aaee0	+ //   expanded in Fable.exe at 0x00EF5272 to 0x00EF5297, supplied by global_console.obj in both PDBs. So the home is pick-any, as every other unit that has it.
+004aaee0	- bool CScriptThing::MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >& killed) const
+004aaee0	+ // Fidelity: scaffolding, not retail. A direct call that the compiler may not expand makes this unit emit the inline function (the graded leaf). Never called.
+004aaee0	+ #pragma inline_depth(0)
+004aaee0	+ namespace {
+004aaee0	+ bool ReferenceMsgGetThingsKilled(const CScriptThing& thing, std::vector<unsigned long,std::allocator<unsigned long> >& killed)
+004aaee0	-     const CScriptThing* imp = PImp.Data;
+004aaee0	-     if (imp == 0)
+004aaee0	-         return false;
+004aaee0	-     return imp->MsgGetThingsKilled(killed);
+004aaee0	+     return thing.CScriptThing::MsgGetThingsKilled(killed);
+004aaee0	+ #pragma inline_depth()
+00d2c810	-     bool IsPerformingScriptTask() const;                // 0x007E7450
+00dd6440	-     bool IsPerformingScriptTask() const;               // 0x007E7450
+00ece460	-     const char* GetAsCharArray() const { return PStringData == 0 ? "" : PStringData->PData; }
+00ece460	-     bool operator!=(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) != 0; }
+00ece460	+     const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+00ece460	+     static const char NullChar;                          // 0x0129AAF4 ?NullChar@CCharString@@1DB
+00ece460	+     bool EqualsCaseInsensitive(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) == 0; }
+00ece460	-     if (arg != "NULL")
+00ece460	+     if (!arg.EqualsCaseInsensitive("NULL"))
+00ef5200	- // Leaf: CheckForHeroActions
+00ef5200	+ // Leaf: ?CheckForHeroActions@CPersonalScript_EmptyScript@NScript@@QAEXXZ
+00ef5200	- //   {vptr 0x01238C8C, PImp.Data, PImp.Info} (engine/CScriptThing.h is the flat data view; the virtual interface is modelled
+00ef5200	- //   locally). Strings: 0x012F65C8 "You killed ", 0x012F65D4 " things, of types: ", 0x01238794 ".", 0x012397CC ", ".
+00ef5200	+ //   {vptr 0x01238C8C, PImp.Data, PImp.Info} (engine/CScriptThing.h, with its inline IsAlive, MsgGetThingsKilled
+00ef5200	+ //   and destructor). Strings: 0x012F65C8 "You killed ", 0x012F65D4 " things, of types: ", 0x01238794 ".", 0x012397CC ", ".
+00ef5200	- //   inside the loop body so its dtor runs before NewScriptFrame; MsgGetThingsKilled's inline body is
+00ef5200	- //   `if (Data) return ...; return false;` (`cmp al,bl` on the zero register; the `&&` form gives `test al,al`).
+00ef5200	+ //   inside the loop body so its dtor runs before NewScriptFrame; MsgGetThingsKilled is expanded from the header
+00ef5200	+ //   (`cmp al,bl` on the zero register; a body with `&&` gives `test al,al`).
+00ef5200	- template <class T> struct vector {                     // STLport vector<unsigned long> (12 bytes)
+00ef5200	+ template <class T> class allocator;
+00ef5200	+ template <class T, class A = allocator<T> > class vector { public:                     // STLport vector<unsigned long> (12 bytes)
+00ef5200	- class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
+00ef5200	-     CCountedPointer<CScriptThing> PImp;                // +0x04 Data, +0x08 Info
+00ef5200	-     CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+00ef5200	-     virtual bool MsgGetThingsKilled(std::vector<unsigned long>& killed) const   // slot 55 (+0xdc)
+00ef5200	-         if (PImp.Data)
+00ef5200	-             return PImp.Data->MsgGetThingsKilled(killed);
+00ef5200	-         return false;
+00ef5200	-     virtual bool IsAlive() const                       // slot 75 (+0x12c)
+00ef5200	-         return PImp.Data && PImp.Data->IsAlive();
+00ef5200	-                         GSI->AddScreenMessage(text, 0);
+00ef5200	+                         GSI->AddScreenMessage(text, (ETextGroupSelectionMethod)0);
+CScriptThing.h	(header) see README

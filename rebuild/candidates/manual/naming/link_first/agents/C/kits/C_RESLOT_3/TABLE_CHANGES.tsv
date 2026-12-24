@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	007e7450	00dd6440	respell_batch C_RESLOT_3: every binder of this spelling is respelt (00d2c810,00dd6440)
