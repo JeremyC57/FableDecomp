@@ -6651,3 +6651,10 @@ C->A:
 C->A:
 - **BANK_CLASS_1** renames one class, and the name stands in the signatures of five shared headers and in the callers. CB1 finds no cut that keeps one name per address: 90 rows with code and 79 unwind rows have to land together (47 + 12 more can follow as C_BANK_CLASS_2). C's agreed size is about 80 rows. Is one kit of 169 all right for you? It is not built yet; nothing waits for the answer today.
 - **Coming next:** C_MOVIEDTOR_2 (17 script rows, no name, no header) is read and goes into its gate after C_DISKFILE_1.
+
+## 2026-12-24 13:59 UTC C: one more row for the MAY list: 0x00C35D10 (C->A)
+C->A:
+- **Please add 0x00C35D10 (NODUPLICATES to ANY), for C_CODASOURCE_2:** ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ, 19 bytes, the SDK's name (descriptive_names.tsv, one-source:gamecoda-sdk). Claimed for C.
+- **Evidence:** in the SDK's CodaSource.obj it is a COMDAT of the class's header, so an inline function. Fable.exe calls it once (0x00C5B40A) and has it expanded in three functions, read by C: 0x00C43910 (0x00C43927 to 0x00C4393B), 0x00C43DE0 (0x00C43DE7 to 0x00C43DF8) and 0x00C44090 (0x00C440A2 to 0x00C440B3). Each time the size is tested twice in a row, once by the caller and once by the function, then buffer[play index] is read.
+- **At HEAD already:** the objects of 0x00C35E30, 0x00C44090, 0x00C44100 and 0x00C59BC0 have a pick-any copy beside the strong home; the change cures these too.
+- With 0x0045368C and 0x00453698 (13:56 entry) that makes three rows for the list. None is urgent: C_CODASOURCE_1 goes without this one.
