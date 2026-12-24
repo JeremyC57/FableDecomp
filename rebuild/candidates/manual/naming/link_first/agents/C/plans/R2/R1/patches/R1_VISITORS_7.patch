@@ -1,0 +1,2746 @@
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c366d0.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c366d0.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c366d0.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c366d0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CAmbientEmitterUpdateVisitor::~CAmbientEmitterUpdateVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B50C4) is left
++// Leaf: ??1CAmbientEmitterUpdateVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C366D0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C366E0, slot 1 of the table 0x012B50D4. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C36340 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CEmitterClearCellsVisitor::~CEmitterClearCellsVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B50C4) is left
++// Leaf: ??1CEmitterClearCellsVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36730, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C36740, slot 1 of the table 0x012B50DC. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C36390 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c36760.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c36760.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c36760.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c36760.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CEmitterAddCellVisitor::~CEmitterAddCellVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B50C4) is left
++// Leaf: ??1CEmitterAddCellVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36760, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C36770, slot 1 of the table 0x012B50E4. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C362D0 emits this function.
++#include "../src/compiled/00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CGridBeginVisitor::~CGridBeginVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B4160) is left
++// Leaf: ??1CGridBeginVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37390, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C373A0, slot 1 of the table 0x012B51D0. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C36D60 emits this function.
++#include "../src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c37ec0.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c37ec0.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c37ec0.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c37ec0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CAmbientSourceUpdateVisitor::~CAmbientSourceUpdateVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B527C) is left
++// Leaf: ??1CAmbientSourceUpdateVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37EC0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C37ED0, slot 1 of the table 0x012B5284. Class: libpk/CEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C37BF0 emits this function.
++#include "../src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366e0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366e0.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366e0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366e0.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c366e0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c366e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B50D4 (slot 1); the table's landed class name CAmbientEmitterUpdateVisitor is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c366d0(); void* ScalarDeletingDestructor_00c366e0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c366e0(unsigned flags) {
+-    this->Dtor_00c366d0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CAmbientEmitterUpdateVisitor's deleting destructor
++// Leaf: ??_GCAmbientEmitterUpdateVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C366E0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B50D4; calls the destructor 0x00C366D0. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?ScalarDeletingDestructor_00c366e0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C36340 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36730(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c36730(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEmitterClearCellsVisitor's deleting destructor
++// Leaf: ??_GCEmitterClearCellsVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36740, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B50DC; calls the destructor 0x00C36730. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C36390 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36760(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c36760(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEmitterAddCellVisitor's deleting destructor
++// Leaf: ??_GCEmitterAddCellVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36770, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B50E4; calls the destructor 0x00C36760. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C362D0 emits this function.
++#include "../src/compiled/00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c373a0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c373a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B51D0 (slot 1); the table's landed class name CGridBeginVisitor is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c37390(); void* ScalarDeletingDestructor_00c373a0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c373a0(unsigned flags) {
+-    this->Dtor_00c37390();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CGridBeginVisitor's deleting destructor
++// Leaf: ??_GCGridBeginVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C373A0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B51D0; calls the destructor 0x00C37390. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?ScalarDeletingDestructor_00c373a0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C36D60 emits this function.
++#include "../src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37ed0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37ed0.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37ed0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37ed0.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c37ed0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c37ed0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B5284 (slot 1); the table's landed class name CAmbientSourceUpdateVisitor is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c37ec0(); void* ScalarDeletingDestructor_00c37ed0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c37ed0(unsigned flags) {
+-    this->Dtor_00c37ec0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CAmbientSourceUpdateVisitor's deleting destructor
++// Leaf: ??_GCAmbientSourceUpdateVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37ED0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B5284; calls the destructor 0x00C37EC0. Class: libpk/CEmitterVisitors.h.
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?ScalarDeletingDestructor_00c37ed0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C37BF0 emits this function.
++#include "../src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CMaxValueVisitor_Visit_00c36cc0.cpp b/rebuild/src/compiled/00/c3/CMaxValueVisitor_Visit_00c36cc0.cpp
+--- a/rebuild/src/compiled/00/c3/CMaxValueVisitor_Visit_00c36cc0.cpp
++++ b/rebuild/src/compiled/00/c3/CMaxValueVisitor_Visit_00c36cc0.cpp
+@@ -1,26 +1,20 @@
+-// CMaxValueVisitor::Visit(void* item) -- raise the running maximum (+4) to the item's value when the value is larger
+-// Leaf: ?Visit@CMaxValueVisitor@@UAEXPAX@Z
++// CMaxValueVisitor::Visit(CResourceEntry* item) -- raise the running maximum (+4) to the item's value when the value is larger
++// Leaf: ?Visit@CMaxValueVisitor@@UAEXPAUCResourceEntry@@@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?Visit@CMaxValueVisitor@@UAEXPAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C36CC0, 40 bytes, thiscall `ret 4`.
+ // Identity: slot 0 of the visitor vtable 0x012B51E8; the landed constructor 0x00C36DA0 and CVoiceSet::GetMaxValue
+ //   0x00C37000 model this class and name this slot (`if (item->GetValue() > m_max) m_max = item->GetValue()`).
+ //   Descriptive (libpk, no PDB/RTTI).
+ // Callee: the item's value getter 0x00C361E0 (`return +0x164`), declared with its landed spelling ?M@C00c361e0@@QAEMXZ.
+ // Shape: the getter is called twice (compare, then store); `value > m_max` is `fcomp [esi+4] ; test ah,41h ; jne`.
++#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
++#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
++#include "libpk/CGridCursorOwners.h"
+ struct C00c361e0 {
+     float M();                              // 0x00C361E0
+ };
+ 
+-struct IValueVisitor {                      // vtable 0x012B4160
+-    virtual void Visit(void* item) = 0;     // slot 0
+-    virtual ~IValueVisitor() { }            // slot 1
+-};
+-
+-struct CMaxValueVisitor : IValueVisitor {   // vtable 0x012B51E8
+-    float m_max;                            // +0x04
+-    virtual void Visit(void* item);
+-};
+-
+-void CMaxValueVisitor::Visit(void* item)
++void CMaxValueVisitor::Visit(CResourceEntry* item)
+ {
+     C00c361e0* source = (C00c361e0*)item;
+     if (source->M() > m_max)
+diff --git a/rebuild/src/compiled/00/c3/CSlotTable00c39f10_CSlotTable00c39f10_00c39f10.cpp b/rebuild/src/compiled/00/c3/CSlotTable00c39f10_CSlotTable00c39f10_00c39f10.cpp
+--- a/rebuild/src/compiled/00/c3/CSlotTable00c39f10_CSlotTable00c39f10_00c39f10.cpp
++++ b/rebuild/src/compiled/00/c3/CSlotTable00c39f10_CSlotTable00c39f10_00c39f10.cpp
+@@ -1,24 +1,7 @@
+-// CSlotTable_00c39f10::CSlotTable_00c39f10() -- store the vtable, zero the 3-word slot array at +0x04 with memset, then zero the word at 0x10
++// PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue() -- an empty message, not filled.
++// Leaf: ??0?$PKCOneShotQueue@VCInstanceFormatMessage@@@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??0?$PKCOneShotQueue@VCInstanceFormatMessage@@@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C39F10, length 25 bytes (+ int3 padding). No callees.
+-// Leaf: ??0CSlotTable_00c39f10
+-// The catalog label "CVsyncCallbackTimerInfo::CVsyncCallbackTimerInfo" is propagated over byte-identical bodies; this is the
+-// inline base constructor of a sub-object built by the CTCTavernGameSpotTheAddition constructor (callers 0x00C3916B/0x00C3A723: each
+-// constructs this base then a member at +0x14/+0x18 with (owner, 1)). Vtable 0x012B5494 has no RTTI row, so the class name is descriptive.
+-// Shape: the vtable store comes FIRST, then `xor ecx,ecx ; lea edx,[eax+4]` and three/four stores through edx: the intrinsic
+-// memset of the array (its destination pointer is materialised; a plain init list, an array loop, a pointer local, an inline
+-// Clear() and the STLport vector model all fold the stores onto eax and sink the vtable store below the xor). The trailing word
+-// is a body assignment after the memset so it shares the zero register.
+-#include <string.h>
+-
+-struct CSlotTable_00c39f10 {
+-    virtual void v00();
+-    long m_slots[3];                 // +0x04
+-    long m_count;                     // 0x10
+-    CSlotTable_00c39f10();
+-};
+-
+-CSlotTable_00c39f10::CSlotTable_00c39f10()
+-{
+-    memset(m_slots, 0, sizeof(m_slots));
+-    m_count = 0;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_PKCONESHOTQUEUE_CTOR
++#include "libpk/PKCOneShotQueue.h"
++template PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue();
+diff --git a/rebuild/src/compiled/00/c3/CSlotTable00c3a110_CSlotTable00c3a110_00c3a110.cpp b/rebuild/src/compiled/00/c3/CSlotTable00c3a110_CSlotTable00c3a110_00c3a110.cpp
+--- a/rebuild/src/compiled/00/c3/CSlotTable00c3a110_CSlotTable00c3a110_00c3a110.cpp
++++ b/rebuild/src/compiled/00/c3/CSlotTable00c3a110_CSlotTable00c3a110_00c3a110.cpp
+@@ -1,24 +1,7 @@
+-// CSlotTable_00c3a110::CSlotTable_00c3a110() -- store the vtable, zero the 3-word slot array at +0x04 with memset, then zero the word at 0x10
++// PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue() -- an empty message, not filled.
++// Leaf: ??0?$PKCOneShotQueue@VCInstanceFrameMessage@@@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??0?$PKCOneShotQueue@VCInstanceFrameMessage@@@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3A110, length 25 bytes (+ int3 padding). No callees.
+-// Leaf: ??0CSlotTable_00c3a110
+-// The catalog label "CVsyncCallbackTimerInfo::CVsyncCallbackTimerInfo" is propagated over byte-identical bodies; this is the
+-// inline base constructor of a sub-object built by the CTCTavernGameSpotTheAddition constructor (callers 0x00C39185/0x00C3A743: each
+-// constructs this base then a member at +0x14/+0x18 with (owner, 1)). Vtable 0x012B54A4 has no RTTI row, so the class name is descriptive.
+-// Shape: the vtable store comes FIRST, then `xor ecx,ecx ; lea edx,[eax+4]` and three/four stores through edx: the intrinsic
+-// memset of the array (its destination pointer is materialised; a plain init list, an array loop, a pointer local, an inline
+-// Clear() and the STLport vector model all fold the stores onto eax and sink the vtable store below the xor). The trailing word
+-// is a body assignment after the memset so it shares the zero register.
+-#include <string.h>
+-
+-struct CSlotTable_00c3a110 {
+-    virtual void v00();
+-    long m_slots[3];                 // +0x04
+-    long m_count;                     // 0x10
+-    CSlotTable_00c3a110();
+-};
+-
+-CSlotTable_00c3a110::CSlotTable_00c3a110()
+-{
+-    memset(m_slots, 0, sizeof(m_slots));
+-    m_count = 0;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_PKCONESHOTQUEUE_CTOR
++#include "libpk/PKCOneShotQueue.h"
++template PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue();
+diff --git a/rebuild/src/compiled/00/c3/CSlotTable00c3a310_CSlotTable00c3a310_00c3a310.cpp b/rebuild/src/compiled/00/c3/CSlotTable00c3a310_CSlotTable00c3a310_00c3a310.cpp
+--- a/rebuild/src/compiled/00/c3/CSlotTable00c3a310_CSlotTable00c3a310_00c3a310.cpp
++++ b/rebuild/src/compiled/00/c3/CSlotTable00c3a310_CSlotTable00c3a310_00c3a310.cpp
+@@ -1,24 +1,7 @@
+-// CSlotTable_00c3a310::CSlotTable_00c3a310() -- store the vtable, zero the 4-word slot array at +0x04 with memset, then zero the word at 0x14
++// PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue() -- an empty message, not filled.
++// Leaf: ??0?$PKCOneShotQueue@USInstanceStartMessage@@@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??0?$PKCOneShotQueue@USInstanceStartMessage@@@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3A310, length 28 bytes (+ int3 padding). No callees.
+-// Leaf: ??0CSlotTable_00c3a310
+-// The catalog label "CVsyncCallbackTimerInfo::CVsyncCallbackTimerInfo" is propagated over byte-identical bodies; this is the
+-// inline base constructor of a sub-object built by the CTCTavernGameSpotTheAddition constructor (callers 0x00C391A2/0x00C3A763: each
+-// constructs this base then a member at +0x14/+0x18 with (owner, 1)). Vtable 0x012B54B4 has no RTTI row, so the class name is descriptive.
+-// Shape: the vtable store comes FIRST, then `xor ecx,ecx ; lea edx,[eax+4]` and three/four stores through edx: the intrinsic
+-// memset of the array (its destination pointer is materialised; a plain init list, an array loop, a pointer local, an inline
+-// Clear() and the STLport vector model all fold the stores onto eax and sink the vtable store below the xor). The trailing word
+-// is a body assignment after the memset so it shares the zero register.
+-#include <string.h>
+-
+-struct CSlotTable_00c3a310 {
+-    virtual void v00();
+-    long m_slots[4];                 // +0x04
+-    long m_count;                     // 0x14
+-    CSlotTable_00c3a310();
+-};
+-
+-CSlotTable_00c3a310::CSlotTable_00c3a310()
+-{
+-    memset(m_slots, 0, sizeof(m_slots));
+-    m_count = 0;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_PKCONESHOTQUEUE_CTOR
++#include "libpk/PKCOneShotQueue.h"
++template PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue();
+diff --git a/rebuild/src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp b/rebuild/src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp
+--- a/rebuild/src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp
++++ b/rebuild/src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?OnDeactivate@CTextSlider@@QAEXXZ
++// Naming (kit R1_VISITORS, 2026-12-24): the visitor is CAmbientSourceUpdateVisitor (libpk/CEmitterVisitors.h).
+ // Flags: /O2 /Oy /W3 /EHsc
+ // CTextSlider::OnDeactivate() -- EH-framed: an out-of-line helper (@ 0x00C37AD0), then a 4-byte stack visitor (vtable 0x012B5284) handed to virtual slot 10 of the member at +0x28, then the active flag at +0x24 cleared
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C37BF0, oracle length 80 bytes. Built under /EHsc.
+@@ -7,21 +8,16 @@
+ // is what registers EH state 0 around the virtual call. The class comes from the manifest label;
+ // the visitor, the helper and the member are descriptive.
+ // 00C37AD0 operates on the original emitter pointer passed in ECX.
++#include "libpk/CEmitterVisitors.h"
+ class CSoundEmitter {
+ public:
+     void SyncVoice3D();
+ };
+ 
+-struct CSliderVisitor_00c37bf0 {           // vtable 0x012B5284
+-    virtual void v00();
+-    CSliderVisitor_00c37bf0() { }
+-    ~CSliderVisitor_00c37bf0() { }
+-};
+-
+ struct CSliderTarget_00c37bf0 {            // polymorphic member at +0x28
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void Visit(CSliderVisitor_00c37bf0* visitor);   // slot 10
++    virtual void Visit(CAmbientSourceUpdateVisitor* visitor);   // slot 10
+ };
+ 
+ struct CTextSlider {
+@@ -37,7 +33,7 @@ void CTextSlider::OnDeactivate()
+     // The registered receiver has the 012B5370 emitter layout. No this adjustment.
+     reinterpret_cast<CSoundEmitter*>(this)->SyncVoice3D();
+     {
+-        CSliderVisitor_00c37bf0 visitor;
++        CAmbientSourceUpdateVisitor visitor;
+         m_target.Visit(&visitor);
+     }
+     m_bActive = false;
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenBase00c39d30_CUnprovenBase00c39d30_00c39d30.cpp b/rebuild/src/compiled/00/c3/CUnprovenBase00c39d30_CUnprovenBase00c39d30_00c39d30.cpp
+--- a/rebuild/src/compiled/00/c3/CUnprovenBase00c39d30_CUnprovenBase00c39d30_00c39d30.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenBase00c39d30_CUnprovenBase00c39d30_00c39d30.cpp
+@@ -1,16 +1,7 @@
+-// CUnprovenBase_00c39d30::CUnprovenBase_00c39d30() -- store the vtable and clear +0x04 and +0x08
+-// Leaf: ??0CUnprovenBase_00c39d30@@QAE@XZ
++// PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue() -- an empty message, not filled.
++// Leaf: ??0?$PKCOneShotQueue@VCInstanceFinalMessage@@@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??0?$PKCOneShotQueue@VCInstanceFinalMessage@@@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00c39d30, 17 bytes, thiscall, plain `ret`.
+-// Identity (descriptive): it stores vtable 0x012B5484 (no RTTI) and zeroes +0x04 / +0x08; callers 0x00C39130 and the landed 0x00C3A700, which binds it as the free __fastcall ?CThingNoiseDef_baseTransfer@@YIXPAX@Z (it is a constructor: `this` in ecx, returned in eax); nothing names the class.
+-// Shape (family L114): `mov eax,ecx ; xor ecx,ecx`, the vtable 0x012B5484, two zero stores, `this` returned.
+-class CUnprovenBase_00c39d30 {
+-public:
+-    CUnprovenBase_00c39d30();
+-    virtual ~CUnprovenBase_00c39d30();
+-    void* Field04;                                         // +0x04
+-    void* Field08;                                         // +0x08
+-};
+-CUnprovenBase_00c39d30::CUnprovenBase_00c39d30()
+-    : Field04(0), Field08(0)
+-{
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_PKCONESHOTQUEUE_CTOR
++#include "libpk/PKCOneShotQueue.h"
++template PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue();
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenBase00c3a520_CUnprovenBase00c3a520_00c3a520.cpp b/rebuild/src/compiled/00/c3/CUnprovenBase00c3a520_CUnprovenBase00c3a520_00c3a520.cpp
+--- a/rebuild/src/compiled/00/c3/CUnprovenBase00c3a520_CUnprovenBase00c3a520_00c3a520.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenBase00c3a520_CUnprovenBase00c3a520_00c3a520.cpp
+@@ -1,16 +1,7 @@
+-// CUnprovenBase_00c3a520::CUnprovenBase_00c3a520() -- store the vtable and clear +0x04 and +0x08
+-// Leaf: ??0CUnprovenBase_00c3a520@@QAE@XZ
++// PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue() -- an empty message, not filled.
++// Leaf: ??0?$PKCOneShotQueue@VCInstanceStopMessage@@@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??0?$PKCOneShotQueue@VCInstanceStopMessage@@@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00c3a520, 17 bytes, thiscall, plain `ret`.
+-// Identity (descriptive): it stores vtable 0x012B54C4 (no RTTI) and zeroes +0x04 / +0x08; callers 0x00C39130 and the landed 0x00C3A780 (as its base); unbound, nothing names the class.
+-// Shape (family L114): `mov eax,ecx ; xor ecx,ecx`, the vtable 0x012B54C4, two zero stores, `this` returned.
+-class CUnprovenBase_00c3a520 {
+-public:
+-    CUnprovenBase_00c3a520();
+-    virtual ~CUnprovenBase_00c3a520();
+-    void* Field04;                                         // +0x04
+-    void* Field08;                                         // +0x08
+-};
+-CUnprovenBase_00c3a520::CUnprovenBase_00c3a520()
+-    : Field04(0), Field08(0)
+-{
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_PKCONESHOTQUEUE_CTOR
++#include "libpk/PKCOneShotQueue.h"
++template PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue();
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp b/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp
+--- a/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp
+@@ -1,36 +1,32 @@
+-// CSequenceTrack::PostFinish(void*) -- wrap the argument in a CVtable_012b50e4 message and pass its address to the receiver embedded at +0x14 (virtual slot 10)
++// CSequenceTrack::PostFinish(void*) -- wrap the argument in a CEmitterAddCellVisitor message and pass its address to the receiver embedded at +0x14 (virtual slot 10)
+ // Leaf: ?PostFinish@CSequenceTrack@@QAEXPAX@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the message is CEmitterAddCellVisitor (libpk/CAmbientEmitterVisitors.h).
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C363E0, 77 bytes, thiscall, `ret 4`, EH state 0 while the message lives.
+ // Identity (descriptive): no binding; its only reference is the tail jump from 0x00C36490 (manifest SteeringAgentList_Constructor; landed as CSequenceTrack::Finish). libpk has no RTTI and no PDB; the message type keeps the name its landed constructor
+ //   0x00C362D0 carries (vtable 0x012B50E4).
+-// Callees: CVtable_012b50e4::CVtable_012b50e4(void*) 0x00C362D0; the receiver's virtual slot 10 (+0x28) taking the message by address.
++// Callees: CEmitterAddCellVisitor::CEmitterAddCellVisitor(void*) 0x00C362D0; the receiver's virtual slot 10 (+0x28) taking the message by address.
+ // Shape (family K061, representative 0x00C2BCF0): the landed CNavigatorSwitch::SendState 0x00C2A7A0 -- the message
+ //   constructor's body is compiled out of line earlier in this TU, so VC7.1 knows it leaves edx alone and parks `this`
+ //   there (`mov edx,ecx ; ... call ; lea ecx,[edx+14h]`); the message's empty inline destructor emits no call.
+-struct CVtable_012b50e4 {                                         // vtable 0x012B50E4, 8 bytes
+-    virtual void v00();
+-    CVtable_012b50e4(void* first);                               // 0x00C362D0
+-    ~CVtable_012b50e4() { }
+-    void* m_first;                                       // +0x04
+-};
++#include "libpk/CAmbientEmitterVisitors.h"
+ struct CUnprovenPKReceiver_00c363e0 {
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void Receive(CVtable_012b50e4* message);             // slot 10 (+0x28)
++    virtual void Receive(CEmitterAddCellVisitor* message);             // slot 10 (+0x28)
+ };
+ #define FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH
+ #include "libpk/CGridCursorOwners.h"
+ // Same-TU body of the message constructor (retail 0x00C362D0, landed separately): kept out of line so that the caller
+ // sees its register use. Only Post is graded from this file.
+ #pragma auto_inline(off)
+-CVtable_012b50e4::CVtable_012b50e4(void* first)
+-    : m_first(first)
++CEmitterAddCellVisitor::CEmitterAddCellVisitor(void* first)
++    : Index(reinterpret_cast<unsigned long>(first))
+ {
+ }
+ #pragma auto_inline(on)
+ void CSequenceTrack::PostFinish(void* argument)
+ {
+-    CVtable_012b50e4 message(argument);
++    CEmitterAddCellVisitor message(argument);
+     ((CUnprovenPKReceiver_00c363e0*)((unsigned char*)this + 0x14))->Receive(&message);   // the receiver embedded at +0x14
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp b/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp
+@@ -1,4 +1,5 @@
+-// Leaf: ??_GCVtable_012b50c4@@UAEPAXI@Z
++// Leaf: ??_GCAmbientEmitterVisitor@@UAEPAXI@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??_GCVtable_012b50c4@@UAEPAXI@Z.
+ // CVtable_012b50c4::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36700, oracle length 31 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -10,17 +11,12 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
+-struct CVtable_012b50c4 {
+-    virtual ~CVtable_012b50c4() { }
+-};
++#include "libpk/CAmbientEmitterVisitors.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++// Fidelity: scaffolding, not retail: an explicit call of the inline destructor of CAmbientEmitterUpdateVisitor stores the base table, so this object emits that table and this row's leaf. File-local; never called.
+ namespace {
+-void* MakeOne()
++void EmitVisitorDestructor(CAmbientEmitterUpdateVisitor* visitor)
+ {
+-    return new CVtable_012b50c4;
++    visitor->CAmbientEmitterUpdateVisitor::~CAmbientEmitterUpdateVisitor();
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp b/rebuild/src/compiled/00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp
+@@ -1,19 +1,17 @@
+-// CVtable_012b50e4::CVtable_012b50e4(void*) -- root polymorphic class: vtable, first argument kept at +0x4
++// CEmitterAddCellVisitor::CEmitterAddCellVisitor(void*) -- root polymorphic class: vtable, first argument kept at +0x4
++// Leaf: ??0CEmitterAddCellVisitor@@QAE@PAX@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??0CVtable_012b50e4@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C362D0, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CVtable_012b50e4::`vftable' ; mov [eax+0x4],ecx ; ret 4
++// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CEmitterAddCellVisitor::`vftable' ; mov [eax+0x4],ecx ; ret 4
+ // One-argument constructor of a root polymorphic class (no base constructor call): installs the
+ // vtable (0x0X12B50E4, rtti-vtables.tsv), stores the first argument at +0x4.
+ // Argument types are not recoverable; `void*` models them. One of 19 bodies.
+-struct CVtable_012b50e4 {
+-    virtual void v00();
+-    void* m_first;                         // +0x4
+-    CVtable_012b50e4(void* first);
+-};
++#include "libpk/CAmbientEmitterVisitors.h"
+ 
+-CVtable_012b50e4::CVtable_012b50e4(void* first)
+-    : m_first(first)
++CEmitterAddCellVisitor::CEmitterAddCellVisitor(void* index)
++    : Index(reinterpret_cast<unsigned long>(index))
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp b/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
+@@ -1,19 +1,17 @@
+-// CVtable_012b51d0::CVtable_012b51d0(void*) -- root polymorphic class: vtable, first argument kept at +0x4
++// CGridBeginVisitor::CGridBeginVisitor(void*) -- root polymorphic class: vtable, first argument kept at +0x4
++// Leaf: ??0CGridBeginVisitor@@QAE@PAX@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ??0CVtable_012b51d0@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36D60, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CVtable_012b51d0::`vftable' ; mov [eax+0x4],ecx ; ret 4
++// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CGridBeginVisitor::`vftable' ; mov [eax+0x4],ecx ; ret 4
+ // One-argument constructor of a root polymorphic class (no base constructor call): installs the
+ // vtable (0x0X12B51D0, rtti-vtables.tsv), stores the first argument at +0x4.
+ // Argument types are not recoverable; `void*` models them. One of 19 bodies.
+-struct CVtable_012b51d0 {
+-    virtual void v00();
+-    void* m_first;                         // +0x4
+-    CVtable_012b51d0(void* first);
+-};
++#include "libpk/CGridCursorVisitors.h"
+ 
+-CVtable_012b51d0::CVtable_012b51d0(void* first)
+-    : m_first(first)
++CGridBeginVisitor::CGridBeginVisitor(void* origin)
++    : Origin(static_cast<CVector3*>(origin))
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp b/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp
+@@ -10,17 +10,12 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 94
+ // byte-identical copies exist; this file is the copy at this address.
+-struct CVtable_012b527c {
+-    virtual ~CVtable_012b527c() { }
+-};
++#include "libpk/CEmitterVisitors.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++// Fidelity: scaffolding, not retail: an explicit call of the inline destructor of CAmbientSourceUpdateVisitor stores the base table, so this object emits that table and this row's leaf. File-local; never called.
+ namespace {
+-void* MakeOne()
++void EmitVisitorDestructor(CAmbientSourceUpdateVisitor* visitor)
+ {
+-    return new CVtable_012b527c;
++    visitor->CAmbientSourceUpdateVisitor::~CAmbientSourceUpdateVisitor();
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 15 of the abstract list vtable 0x012B4C30 (cell 0x012B4C6C: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-15 forwarder this copy is; the concrete lists
+ //   0x012B4C78, 0x012B4CC0 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 10 (+0x28) of the +4 implementation, the landed PKCContainer_00c17b70 GetCount; the class family, slot map and
++//   container slot 10 (+0x28) of the +4 implementation, the landed PKCContainer GetCount; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 11 of the abstract list vtable 0x012B4C30 (cell 0x012B4C5C: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-11 forwarder this copy is; the concrete lists
+ //   0x012B4C78, 0x012B4CC0 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 11 (+0x2C) of the +4 implementation, the landed PKCContainer_00c17b70 GetFirst; the class family, slot map and
++//   container slot 11 (+0x2C) of the +4 implementation, the landed PKCContainer GetFirst; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 13 of the abstract list vtable 0x012B4C30 (cell 0x012B4C64: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-13 forwarder this copy is; the concrete lists
+ //   0x012B4C78, 0x012B4CC0 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 9 (+0x24) of the +4 implementation, the landed PKCContainer_00c17b70 GetItemByIndex; the class family, slot map and
++//   container slot 9 (+0x24) of the +4 implementation, the landed PKCContainer GetItemByIndex; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 12 of the abstract list vtable 0x012B4C30 (cell 0x012B4C60: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-12 forwarder this copy is; the concrete lists
+ //   0x012B4C78, 0x012B4CC0 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 12 (+0x30) of the +4 implementation, the landed PKCContainer_00c17b70 GetLast; the class family, slot map and
++//   container slot 12 (+0x30) of the +4 implementation, the landed PKCContainer GetLast; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 14 of the abstract list vtable 0x012B4C30 (cell 0x012B4C68: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-14 forwarder this copy is; the concrete lists
+ //   0x012B4C78, 0x012B4CC0 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 4 (+0x10) of the +4 implementation, the landed PKCContainer_00c17b70 Reserve; the class family, slot map and
++//   container slot 4 (+0x10) of the +4 implementation, the landed PKCContainer Reserve; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 15 of the abstract list vtable 0x012B54E8 (cell 0x012B5524: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-15 forwarder this copy is; the concrete lists
+ //   0x012B5530, 0x012B5578 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 10 (+0x28) of the +4 implementation, the landed PKCContainer_00c17b70 GetCount; the class family, slot map and
++//   container slot 10 (+0x28) of the +4 implementation, the landed PKCContainer GetCount; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 11 of the abstract list vtable 0x012B54E8 (cell 0x012B5514: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-11 forwarder this copy is; the concrete lists
+ //   0x012B5530, 0x012B5578 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 11 (+0x2C) of the +4 implementation, the landed PKCContainer_00c17b70 GetFirst; the class family, slot map and
++//   container slot 11 (+0x2C) of the +4 implementation, the landed PKCContainer GetFirst; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 13 of the abstract list vtable 0x012B54E8 (cell 0x012B551C: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-13 forwarder this copy is; the concrete lists
+ //   0x012B5530, 0x012B5578 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 9 (+0x24) of the +4 implementation, the landed PKCContainer_00c17b70 GetItemByIndex; the class family, slot map and
++//   container slot 9 (+0x24) of the +4 implementation, the landed PKCContainer GetItemByIndex; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 12 of the abstract list vtable 0x012B54E8 (cell 0x012B5518: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-12 forwarder this copy is; the concrete lists
+ //   0x012B5530, 0x012B5578 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 12 (+0x30) of the +4 implementation, the landed PKCContainer_00c17b70 GetLast; the class family, slot map and
++//   container slot 12 (+0x30) of the +4 implementation, the landed PKCContainer GetLast; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0.cpp b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0.cpp
+@@ -5,7 +5,7 @@
+ // Identity (descriptive; libpk has no PDB or RTTI): slot 14 of the abstract list vtable 0x012B54E8 (cell 0x012B5520: slots 0..3 _purecall,
+ //   slot 4 its deleting destructor), the PKCTRList instance whose slot-14 forwarder this copy is; the concrete lists
+ //   0x012B5530, 0x012B5578 inherit it unchanged (their own cells at the same slot). The body reads
+-//   container slot 4 (+0x10) of the +4 implementation, the landed PKCContainer_00c17b70 Reserve; the class family, slot map and
++//   container slot 4 (+0x10) of the +4 implementation, the landed PKCContainer Reserve; the class family, slot map and
+ //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
+ //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+ #include "libpk/PKCTRList.h"
+diff --git a/rebuild/src/compiled/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0.cpp b/rebuild/src/compiled/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0.cpp
+--- a/rebuild/src/compiled/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0.cpp
++++ b/rebuild/src/compiled/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0.cpp
+@@ -1,6 +1,6 @@
+-// PKCTRList<SDriverIndexNode>::PKCTRList(PKCContainer_00c17b70* impl) -- the list front's constructor: the list's abstract vtable, then the
++// PKCTRList<SDriverIndexNode>::PKCTRList(PKCContainer* impl) -- the list front's constructor: the list's abstract vtable, then the
+ //   container implementation pointer (+4)
+-// Leaf: ??0?$PKCTRList@USDriverIndexNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z
++// Leaf: ??0?$PKCTRList@USDriverIndexNode@@@@QAE@PAVPKCContainer@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3ACD0, 18 bytes, thiscall, `ret 4`: `mov eax,ecx ; mov ecx,[esp+4] ;
+ //   mov dword ptr [eax],12B54E8h ; mov [eax+4],ecx`. Out of line in retail (the base CTypedListBase vtable store is dead).
+ // Identity (descriptive; libpk has no PDB or RTTI): the only code reference to 0x012B54E8, PKCTRList<SDriverIndexNode>'s abstract vtable
+@@ -12,4 +12,4 @@
+ 
+ struct SDriverIndexNode;         // the item type of this list instance (as the landed PKCTRList<SDriverIndexNode>::GetFirst 0x00C3AD70)
+ 
+-template PKCTRList<SDriverIndexNode>::PKCTRList(PKCContainer_00c17b70* impl);
++template PKCTRList<SDriverIndexNode>::PKCTRList(PKCContainer* impl);
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c39ef0_00c39ef0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c39ef0_00c39ef0.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c39ef0_00c39ef0.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c39ef0_00c39ef0.cpp
+@@ -1,15 +1,7 @@
+-// Leaf: ?IsMemberNotNull_00c39ef0@T@@QAE_NXZ
+-// Name: IsMemberNotNull_00c39ef0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x8];
+-    int ptr;
+-    bool IsMemberNotNull_00c39ef0();
+-};
+-#pragma pack(pop)
+-bool T::IsMemberNotNull_00c39ef0() { return this->ptr != 0; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceFinalMessage>::HasValue() -- slot 2.
++// Leaf: ?HasValue@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?HasValue@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C39EF0.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceFinalMessage>::HasValue();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c39f00_00c39f00.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c39f00_00c39f00.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c39f00_00c39f00.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c39f00_00c39f00.cpp
+@@ -1,16 +1,7 @@
+-// Leaf: ?GetIntMember_00c39f00@T@@QAEHXZ
+-// Name: GetIntMember_00c39f00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x8. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x8];
+-    int field;
+-    int GetIntMember_00c39f00();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c39f00() { return this->field; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceFinalMessage>::Count() -- slot 3.
++// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?Count@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C39F00.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceFinalMessage>::Count();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a0f0_00c3a0f0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a0f0_00c3a0f0.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a0f0_00c3a0f0.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a0f0_00c3a0f0.cpp
+@@ -1,15 +1,7 @@
+-// Leaf: ?IsMemberNotNull_00c3a0f0@T@@QAE_NXZ
+-// Name: IsMemberNotNull_00c3a0f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x10];
+-    int ptr;
+-    bool IsMemberNotNull_00c3a0f0();
+-};
+-#pragma pack(pop)
+-bool T::IsMemberNotNull_00c3a0f0() { return this->ptr != 0; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceFormatMessage>::HasValue() -- slot 2.
++// Leaf: ?HasValue@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?HasValue@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A0F0.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceFormatMessage>::HasValue();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a100_00c3a100.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a100_00c3a100.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a100_00c3a100.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a100_00c3a100.cpp
+@@ -1,16 +1,7 @@
+-// Leaf: ?GetIntMember_00c3a100@T@@QAEHXZ
+-// Name: GetIntMember_00c3a100 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x10. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x10];
+-    int field;
+-    int GetIntMember_00c3a100();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c3a100() { return this->field; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceFormatMessage>::Count() -- slot 3.
++// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?Count@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A100.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceFormatMessage>::Count();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp
+@@ -1,15 +1,7 @@
+-// Leaf: ?IsMemberNotNull_00c3a2f0@T@@QAE_NXZ
+-// Name: IsMemberNotNull_00c3a2f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x10];
+-    int ptr;
+-    bool IsMemberNotNull_00c3a2f0();
+-};
+-#pragma pack(pop)
+-bool T::IsMemberNotNull_00c3a2f0() { return this->ptr != 0; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceFrameMessage>::HasValue() -- slot 2.
++// Leaf: ?HasValue@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?HasValue@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A2F0.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceFrameMessage>::HasValue();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp
+@@ -1,16 +1,7 @@
+-// Leaf: ?GetIntMember_00c3a300@T@@QAEHXZ
+-// Name: GetIntMember_00c3a300 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x10. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x10];
+-    int field;
+-    int GetIntMember_00c3a300();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c3a300() { return this->field; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceFrameMessage>::Count() -- slot 3.
++// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?Count@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A300.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceFrameMessage>::Count();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp
+@@ -1,15 +1,7 @@
+-// Leaf: ?IsMemberNotNull_00c3a500@T@@QAE_NXZ
+-// Name: IsMemberNotNull_00c3a500 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x14];
+-    int ptr;
+-    bool IsMemberNotNull_00c3a500();
+-};
+-#pragma pack(pop)
+-bool T::IsMemberNotNull_00c3a500() { return this->ptr != 0; }
+\ No newline at end of file
++// PKCOneShotQueue<SInstanceStartMessage>::HasValue() -- slot 2.
++// Leaf: ?HasValue@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?HasValue@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A500.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<SInstanceStartMessage>::HasValue();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp
+@@ -1,16 +1,7 @@
+-// Leaf: ?GetIntMember_00c3a510@T@@QAEHXZ
+-// Name: GetIntMember_00c3a510 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x14. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x14];
+-    int field;
+-    int GetIntMember_00c3a510();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c3a510() { return this->field; }
+\ No newline at end of file
++// PKCOneShotQueue<SInstanceStartMessage>::Count() -- slot 3.
++// Leaf: ?Count@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?Count@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A510.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<SInstanceStartMessage>::Count();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp
+@@ -1,15 +1,7 @@
+-// Leaf: ?IsMemberNotNull_00c3a6e0@T@@QAE_NXZ
+-// Name: IsMemberNotNull_00c3a6e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x8];
+-    int ptr;
+-    bool IsMemberNotNull_00c3a6e0();
+-};
+-#pragma pack(pop)
+-bool T::IsMemberNotNull_00c3a6e0() { return this->ptr != 0; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceStopMessage>::HasValue() -- slot 2.
++// Leaf: ?HasValue@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?HasValue@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A6E0.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceStopMessage>::HasValue();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp
+@@ -1,16 +1,7 @@
+-// Leaf: ?GetIntMember_00c3a6f0@T@@QAEHXZ
+-// Name: GetIntMember_00c3a6f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x8. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x8];
+-    int field;
+-    int GetIntMember_00c3a6f0();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c3a6f0() { return this->field; }
+\ No newline at end of file
++// PKCOneShotQueue<CInstanceStopMessage>::Count() -- slot 3.
++// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
++// Naming (R1, 2026-12-24): the self was ?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A6F0.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceStopMessage>::Count();
+diff --git a/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36250_00c36250.cpp b/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36250_00c36250.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36250_00c36250.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36250_00c36250.cpp
+@@ -1,14 +1,9 @@
+ // Leaf: ?Visit@CEmitterAddCellVisitor@@UAEXPAVCAmbientEmitter@@@Z
+ // 0x00C36250. Slot 0 at 012b50e4 is followed by the deleting destructor. Sends the index at +4 to 00c44b50, which checks capacity and appends to the cell array at emitter +0x80 through 00c61be0.
+-class CAmbientEmitter;
+-struct CTarget { void Receive_00c44b50(long); }; // 00C44B50 link spelling
+-
+-struct CEmitterAddCellVisitor {
+-    virtual void Visit(CAmbientEmitter* emitter);
+-    long Index;
+-};
++#include "libpk/CAmbientEmitterVisitors.h"
++class CAmbientEmitter { public: void AddCell(unsigned long index); };    // 0x00C44B50
+ 
+ void CEmitterAddCellVisitor::Visit(CAmbientEmitter* emitter)
+ {
+-    reinterpret_cast<CTarget*>(emitter)->Receive_00c44b50(Index);
++    emitter->AddCell(Index);
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp b/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp
+@@ -1,13 +1,10 @@
+-// Leaf: ?Visit@CGridBeginVisitor@@UAEXPAX@Z
++// Leaf: ?Visit@CGridBeginVisitor@@UAEXPAUCResourceEntry@@@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?Visit@CGridBeginVisitor@@UAEXPAX@Z.
+ // 0x00C36C90. Slot 0 at 012b51d0 is followed by the deleting destructor. CGridCursor::Begin at 00c36e00 wraps the origin argument in this visitor. It passes the origin at +4 to 00c361f0.
+-struct CTarget { void Receive(long); }; // 00C361F0 link spelling
++#include "libpk/CGridCursorVisitors.h"
++struct Ctx { void Resize(long); }; // 00C361F0 link spelling
+ 
+-struct CGridBeginVisitor {
+-    virtual void Visit(void* item);
+-    long Origin;
+-};
+-
+-void CGridBeginVisitor::Visit(void* item)
++void CGridBeginVisitor::Visit(CResourceEntry* item)
+ {
+-    static_cast<CTarget*>(item)->Receive(Origin);
++    reinterpret_cast<Ctx*>(item)->Resize(reinterpret_cast<long>(Origin));
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?UpdateEmitters@CAmbientZone@@QAEXXZ
++// Naming (kit R1_VISITORS, 2026-12-24): the visitor is CAmbientEmitterUpdateVisitor (libpk/CAmbientEmitterVisitors.h).
+ // Flags: /O2 /Oy /W3 /EHsc
+ // 0x00C36340. Hands the 012b50d4 visitor to list slot 10 at zone +0x14, calling Update on each emitter.
+ #define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+@@ -15,14 +16,8 @@
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ #include "libpk/CAmbientEvent.h"
+ 
+-struct CParam_012b50d4 {
+-    virtual void v00();
+-    CParam_012b50d4() { }
+-    ~CParam_012b50d4() { }
+-};
+-
+ void CAmbientZone::UpdateEmitters()
+ {
+-    CParam_012b50d4 parameter;
+-    Emitters.ForEach(reinterpret_cast<CAmbientEmitterVisitor*>(&parameter));
++    CAmbientEmitterUpdateVisitor parameter;
++    Emitters.ForEach(&parameter);
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?ClearEmitterCells@CAmbientZone@@QAEXXZ
++// Naming (kit R1_VISITORS, 2026-12-24): the visitor is CEmitterClearCellsVisitor (libpk/CAmbientEmitterVisitors.h).
+ // Flags: /O2 /Oy /W3 /EHsc
+ // 0x00C36390. The 012b50dc visitor goes to slot 10 of the same collection as UpdateEmitters. Its Visit at 00c36240 clears the cell array at emitter +0x80.
+ #define FABLE_RETAIL_AMBIENT_ZONE_RESTART
+@@ -16,14 +17,8 @@
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ #include "libpk/CAmbientEvent.h"
+ 
+-struct CParam_012b50dc {
+-    virtual void v00();
+-    CParam_012b50dc() { }
+-    ~CParam_012b50dc() { }
+-};
+-
+ void CAmbientZone::ClearEmitterCells()
+ {
+-    CParam_012b50dc parameter;
+-    Emitters.ForEach(reinterpret_cast<CAmbientEmitterVisitor*>(&parameter));
++    CEmitterClearCellsVisitor parameter;
++    Emitters.ForEach(&parameter);
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp
+@@ -1,12 +1,8 @@
+ // Leaf: ?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z
+ // 0x00C36240. Slot 0 at 012b50dc is followed by the deleting destructor. Calls 00c44b40, clearing the count of the cell array at emitter +0x80 via 00c61c50.
+-class CAmbientEmitter;
++#include "libpk/CAmbientEmitterVisitors.h"
+ struct CObject_00c44b40 { void Method_00c44b40(); }; // 00C44B40 link spelling
+ 
+-struct CEmitterClearCellsVisitor {
+-    virtual void Visit(CAmbientEmitter* emitter);
+-};
+-
+ void CEmitterClearCellsVisitor::Visit(CAmbientEmitter* emitter)
+ {
+     reinterpret_cast<CObject_00c44b40*>(emitter)->Method_00c44b40();
+diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp
+@@ -1,4 +1,5 @@
+-// Leaf: ?Visit@CGridRestartVisitor@@UAEXPAX@Z
++// Leaf: ?Visit@CGridRestartVisitor@@UAEXPAUCResourceEntry@@@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?Visit@CGridRestartVisitor@@UAEXPAX@Z.
+ // 0x00C36C80. Slot 0 at 012b51c8 is followed by the deleting destructor. CGridCursor::Restart at 00c36db0 dispatches this through slot 10 of Items. It calls 00c36480 to clear the emitter cells.
+ #define FABLE_RETAIL_AMBIENT_ZONE_RESTART
+ #define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+@@ -14,12 +15,9 @@
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ #include "libpk/CAmbientEvent.h"
++#include "libpk/CGridCursorVisitors.h"
+ 
+-struct CGridRestartVisitor {
+-    virtual void Visit(void* item);
+-};
+-
+-void CGridRestartVisitor::Visit(void* item)
++void CGridRestartVisitor::Visit(CResourceEntry* item)
+ {
+-    static_cast<CAmbientZone*>(item)->Restart();
++    reinterpret_cast<CAmbientZone*>(item)->Restart();
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
+@@ -1,12 +1,10 @@
+-// Leaf: ?Visit@CGridEndVisitor@@UAEXPAX@Z
++// Leaf: ?Visit@CGridEndVisitor@@UAEXPAUCResourceEntry@@@Z
++// Naming (kit R1_VISITORS, 2026-12-24): the self was ?Visit@CGridEndVisitor@@UAEXPAX@Z.
+ // 0x00C36CA0. Slot 0 at 012b51d8 is followed by the deleting destructor. CGridCursor::End at 00c36e50 dispatches this through Items. It forwards to 00c36210, applying the distance range at +0x44 to the cube at +0x4c.
+-struct CObject_00c36210 { void Method_00c36210(); }; // 00C36210 link spelling
++#include "libpk/CGridCursorVisitors.h"
++struct CResourceEntry { void ApplyFalloff(); };                   // 0x00C36210 // 00C36210 link spelling
+ 
+-struct CGridEndVisitor {
+-    virtual void Visit(void* item);
+-};
+-
+-void CGridEndVisitor::Visit(void* item)
++void CGridEndVisitor::Visit(CResourceEntry* item)
+ {
+-    static_cast<CObject_00c36210*>(item)->Method_00c36210();
++    item->ApplyFalloff();
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c37970_00c37970.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c37970_00c37970.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_sub00c37970_00c37970.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_sub00c37970_00c37970.cpp
+@@ -1,13 +1,9 @@
+ // Leaf: ?Visit@CAmbientSourceUpdateVisitor@@UAEXPAVCAmbientSource@@@Z
+ // 0x00C37970. Slot 0 at 012b5284 is followed by the deleting destructor. Emitted by 00c37bf0 for the list at emitter +0x28. Dispatches to CAmbientSource::Update at 00c47300.
+-class CAmbientSource;
+-struct CObject_00c47300 { void CTCOnHeroPush_ProcessStateTransition(); }; // 00C47300 link spelling
+-
+-struct CAmbientSourceUpdateVisitor {
+-    virtual void Visit(CAmbientSource* source);
+-};
++#include "libpk/CEmitterVisitors.h"
++class CAmbientSource { public: void Update(); };                 // 0x00C47300
+ 
+ void CAmbientSourceUpdateVisitor::Visit(CAmbientSource* source)
+ {
+-    reinterpret_cast<CObject_00c47300*>(source)->CTCOnHeroPush_ProcessStateTransition();
++    source->Update();
+ }
+diff --git a/rebuild/tests/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570_test.cpp b/rebuild/tests/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570_test.cpp
+--- a/rebuild/tests/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570_test.cpp
++++ b/rebuild/tests/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600_test.cpp b/rebuild/tests/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600_test.cpp
+--- a/rebuild/tests/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600_test.cpp
++++ b/rebuild/tests/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600_test.cpp
+@@ -11,10 +11,10 @@ PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSe
+ PKCCriticalSection g_lock_0143bb14;
+ PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
+ PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp
+--- a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp
++++ b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp
+@@ -23,8 +23,8 @@ PKCTRArray::PKCTRArray(unsigned int) : Entries((void**)std::malloc(16)), Capacit
+ static int Check()
+ {
+     PKCTRArray* a = new PKCTRArray(4); void* entries = (void*)Raw(a)[1];
+-    PKCContainer_00c17b70* asBase = a;
+-    asBase->~PKCContainer_00c17b70();                                  // through slot 14 with flags 0
++    PKCContainer* asBase = a;
++    asBase->~PKCContainer();                                  // through slot 14 with flags 0
+     if (g_nFreed != 1 || g_freed[0] != entries || Raw(a)[1] != 0) return 1;
+     a = new PKCTRArray(4); entries = (void*)Raw(a)[1]; asBase = a;
+     delete asBase;                                                     // through slot 14 with flags 1
+diff --git a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680_test.cpp b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680_test.cpp
+--- a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680_test.cpp
++++ b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad10_test.cpp b/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad10_test.cpp
+--- a/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad10_test.cpp
++++ b/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad10_test.cpp
+@@ -9,21 +9,21 @@ static int g_slot = -1;
+ static const void* g_a = 0;
+ static const void* g_b = 0;
+ static SDriverIndexNode found = { 7 };
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
+-void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+-long PKCContainer_00c17b70::GetCount() { return 0; }
+-void* PKCContainer_00c17b70::GetFirst() { return 0; }
+-void* PKCContainer_00c17b70::GetLast() { return 0; }
+-void PKCContainer_00c17b70::ForEach(void*) { }
+-struct CRecordingContainer : PKCContainer_00c17b70 {
++int PKCContainer::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer::IsTree() { return 0; }
++void PKCContainer::MorphToArray(void*) { }
++void PKCContainer::MorphToTree(void*) { }
++void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }
++void PKCContainer::Remove(void*, void*) { }
++void* PKCContainer::Find(void*, const void*) { return 0; }
++void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }
++long PKCContainer::GetCount() { return 0; }
++void* PKCContainer::GetFirst() { return 0; }
++void* PKCContainer::GetLast() { return 0; }
++void PKCContainer::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer {
+     virtual int IsArray() { return 0; }
+     virtual int IsTree() { return 0; }
+     virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+@@ -50,7 +50,7 @@ template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+ template <class T> void PKCTRList<T>::Reserve(long) { }
+ template <class T> long PKCTRList<T>::GetCount() { return 0; }
+ struct CTestList : PKCTRList<SDriverIndexNode> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SDriverIndexNode>(impl) { }
++    explicit CTestList(PKCContainer* impl) : PKCTRList<SDriverIndexNode>(impl) { }
+     virtual int IsEqual(const void*, const void*) const { return 0; }
+     virtual int IsLess(const void*, const void*) const { return 0; }
+     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+diff --git a/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad30_test.cpp b/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad30_test.cpp
+--- a/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad30_test.cpp
++++ b/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad30_test.cpp
+@@ -9,21 +9,21 @@ static int g_slot = -1;
+ static const void* g_a = 0;
+ static const void* g_b = 0;
+ static SDriverIndexNode found = { 7 };
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
+-void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+-long PKCContainer_00c17b70::GetCount() { return 0; }
+-void* PKCContainer_00c17b70::GetFirst() { return 0; }
+-void* PKCContainer_00c17b70::GetLast() { return 0; }
+-void PKCContainer_00c17b70::ForEach(void*) { }
+-struct CRecordingContainer : PKCContainer_00c17b70 {
++int PKCContainer::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer::IsTree() { return 0; }
++void PKCContainer::MorphToArray(void*) { }
++void PKCContainer::MorphToTree(void*) { }
++void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }
++void PKCContainer::Remove(void*, void*) { }
++void* PKCContainer::Find(void*, const void*) { return 0; }
++void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }
++long PKCContainer::GetCount() { return 0; }
++void* PKCContainer::GetFirst() { return 0; }
++void* PKCContainer::GetLast() { return 0; }
++void PKCContainer::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer {
+     virtual int IsArray() { return 0; }
+     virtual int IsTree() { return 0; }
+     virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+@@ -50,7 +50,7 @@ template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+ template <class T> void PKCTRList<T>::Reserve(long) { }
+ template <class T> long PKCTRList<T>::GetCount() { return 0; }
+ struct CTestList : PKCTRList<SDriverIndexNode> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SDriverIndexNode>(impl) { }
++    explicit CTestList(PKCContainer* impl) : PKCTRList<SDriverIndexNode>(impl) { }
+     virtual int IsEqual(const void*, const void*) const { return 0; }
+     virtual int IsLess(const void*, const void*) const { return 0; }
+     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+diff --git a/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad50_test.cpp b/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad50_test.cpp
+--- a/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad50_test.cpp
++++ b/rebuild/tests/00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3ad50_test.cpp
+@@ -9,21 +9,21 @@ static int g_slot = -1;
+ static const void* g_a = 0;
+ static const void* g_b = 0;
+ static SDriverIndexNode found = { 7 };
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
+-void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+-long PKCContainer_00c17b70::GetCount() { return 0; }
+-void* PKCContainer_00c17b70::GetFirst() { return 0; }
+-void* PKCContainer_00c17b70::GetLast() { return 0; }
+-void PKCContainer_00c17b70::ForEach(void*) { }
+-struct CRecordingContainer : PKCContainer_00c17b70 {
++int PKCContainer::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer::IsTree() { return 0; }
++void PKCContainer::MorphToArray(void*) { }
++void PKCContainer::MorphToTree(void*) { }
++void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }
++void PKCContainer::Remove(void*, void*) { }
++void* PKCContainer::Find(void*, const void*) { return 0; }
++void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }
++long PKCContainer::GetCount() { return 0; }
++void* PKCContainer::GetFirst() { return 0; }
++void* PKCContainer::GetLast() { return 0; }
++void PKCContainer::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer {
+     virtual int IsArray() { return 0; }
+     virtual int IsTree() { return 0; }
+     virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+@@ -50,7 +50,7 @@ template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+ template <class T> void PKCTRList<T>::Reserve(long) { }
+ template <class T> long PKCTRList<T>::GetCount() { return 0; }
+ struct CTestList : PKCTRList<SDriverIndexNode> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SDriverIndexNode>(impl) { }
++    explicit CTestList(PKCContainer* impl) : PKCTRList<SDriverIndexNode>(impl) { }
+     virtual int IsEqual(const void*, const void*) const { return 0; }
+     virtual int IsLess(const void*, const void*) const { return 0; }
+     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetCount_00c30ba0_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c30ba0 PKCTRList<T>::GetCount: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual long GetCount();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> long PKCTRList<T>::GetCount()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.count = 5; if (list.GetCount() != 5 || c.last != 10) ok = 0;
+     c.count = 0; if (list.GetCount() != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetFirst_00c30b60_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c30b60 PKCTRList<T>::GetFirst: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetFirst();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetFirst()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetFirst() != &item || c.last != 11) ok = 0;
+     c.ret = 0; if (list.GetFirst() != 0 || c.last != 11) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetItemByIndex_00c30b80_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c30b80 PKCTRList<T>::GetItemByIndex: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetItemByIndex(long index);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetItemByIndex(7) != &item || c.last != 9 || c.arg != 7) ok = 0;
+     c.ret = 0; if (list.GetItemByIndex(-1) != 0 || c.arg != -1) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_GetLast_00c30b70_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c30b70 PKCTRList<T>::GetLast: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetLast();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetLast()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetLast() != &item || c.last != 12) ok = 0;
+     c.ret = 0; if (list.GetLast() != 0 || c.last != 12) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b4c30_Reserve_00c30b90_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c30b90 PKCTRList<T>::Reserve: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual void Reserve(long count);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> void PKCTRList<T>::Reserve(long count)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     list.Reserve(42); if (c.last != 4 || c.arg != 42) ok = 0;
+     list.Reserve(0); if (c.last != 4 || c.arg != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetCount_00c36880_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetCount_00c36880_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetCount_00c36880_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetCount_00c36880_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c36880 PKCTRList<T>::GetCount: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual long GetCount();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> long PKCTRList<T>::GetCount()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.count = 5; if (list.GetCount() != 5 || c.last != 10) ok = 0;
+     c.count = 0; if (list.GetCount() != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetFirst_00c36840_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetFirst_00c36840_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetFirst_00c36840_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetFirst_00c36840_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c36840 PKCTRList<T>::GetFirst: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetFirst();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetFirst()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetFirst() != &item || c.last != 11) ok = 0;
+     c.ret = 0; if (list.GetFirst() != 0 || c.last != 11) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetItemByIndex_00c36860_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetItemByIndex_00c36860_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetItemByIndex_00c36860_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetItemByIndex_00c36860_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c36860 PKCTRList<T>::GetItemByIndex: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetItemByIndex(long index);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetItemByIndex(7) != &item || c.last != 9 || c.arg != 7) ok = 0;
+     c.ret = 0; if (list.GetItemByIndex(-1) != 0 || c.arg != -1) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetLast_00c36850_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetLast_00c36850_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetLast_00c36850_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_GetLast_00c36850_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c36850 PKCTRList<T>::GetLast: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetLast();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetLast()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetLast() != &item || c.last != 12) ok = 0;
+     c.ret = 0; if (list.GetLast() != 0 || c.last != 12) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_Reserve_00c36870_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_Reserve_00c36870_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_Reserve_00c36870_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b50f0_Reserve_00c36870_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c36870 PKCTRList<T>::Reserve: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual void Reserve(long count);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> void PKCTRList<T>::Reserve(long count)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     list.Reserve(42); if (c.last != 4 || c.arg != 42) ok = 0;
+     list.Reserve(0); if (c.last != 4 || c.arg != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetCount_00c38030_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetCount_00c38030_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetCount_00c38030_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetCount_00c38030_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c38030 PKCTRList<T>::GetCount: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual long GetCount();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> long PKCTRList<T>::GetCount()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.count = 5; if (list.GetCount() != 5 || c.last != 10) ok = 0;
+     c.count = 0; if (list.GetCount() != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetFirst_00c37ff0_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetFirst_00c37ff0_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetFirst_00c37ff0_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetFirst_00c37ff0_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c37ff0 PKCTRList<T>::GetFirst: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetFirst();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetFirst()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetFirst() != &item || c.last != 11) ok = 0;
+     c.ret = 0; if (list.GetFirst() != 0 || c.last != 11) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetItemByIndex_00c38010_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetItemByIndex_00c38010_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetItemByIndex_00c38010_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetItemByIndex_00c38010_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c38010 PKCTRList<T>::GetItemByIndex: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetItemByIndex(long index);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetItemByIndex(7) != &item || c.last != 9 || c.arg != 7) ok = 0;
+     c.ret = 0; if (list.GetItemByIndex(-1) != 0 || c.arg != -1) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetLast_00c38000_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetLast_00c38000_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetLast_00c38000_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_GetLast_00c38000_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c38000 PKCTRList<T>::GetLast: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetLast();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetLast()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetLast() != &item || c.last != 12) ok = 0;
+     c.ret = 0; if (list.GetLast() != 0 || c.last != 12) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_Reserve_00c38020_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_Reserve_00c38020_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_Reserve_00c38020_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b5298_Reserve_00c38020_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c38020 PKCTRList<T>::Reserve: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual void Reserve(long count);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> void PKCTRList<T>::Reserve(long count)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     list.Reserve(42); if (c.last != 4 || c.arg != 42) ok = 0;
+     list.Reserve(0); if (c.last != 4 || c.arg != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetCount_00c3adb0_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c3adb0 PKCTRList<T>::GetCount: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual long GetCount();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> long PKCTRList<T>::GetCount()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.count = 5; if (list.GetCount() != 5 || c.last != 10) ok = 0;
+     c.count = 0; if (list.GetCount() != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetFirst_00c3ad70_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c3ad70 PKCTRList<T>::GetFirst: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetFirst();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetFirst()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetFirst() != &item || c.last != 11) ok = 0;
+     c.ret = 0; if (list.GetFirst() != 0 || c.last != 11) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetItemByIndex_00c3ad90_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c3ad90 PKCTRList<T>::GetItemByIndex: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetItemByIndex(long index);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetItemByIndex(7) != &item || c.last != 9 || c.arg != 7) ok = 0;
+     c.ret = 0; if (list.GetItemByIndex(-1) != 0 || c.arg != -1) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_GetLast_00c3ad80_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c3ad80 PKCTRList<T>::GetLast: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual T* GetLast();
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> T* PKCTRList<T>::GetLast()
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     c.ret = &item; if (list.GetLast() != &item || c.last != 12) ok = 0;
+     c.ret = 0; if (list.GetLast() != 0 || c.last != 12) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0_test.cpp b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListCUnprovenListItem012b54e8_Reserve_00c3ada0_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x00c3ada0 PKCTRList<T>::Reserve: the list forwards to its container implementation (+4) and passes the result
+-// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer_00c17b70 interface.
++// back unchanged. Self-contained: a recording container stands in for the libpk PKCContainer interface.
+ #include <stdio.h>
+ 
+ struct Item { int id; };
+ 
+-class PKCContainer_00c17b70 {                    // recording fake of the container interface (same slot order)
++class PKCContainer {                    // recording fake of the container interface (same slot order)
+ public:
+     int last; long arg; void* ret; long count;
+-    PKCContainer_00c17b70() : last(-1), arg(0), ret(0), count(0) { }
++    PKCContainer() : last(-1), arg(0), ret(0), count(0) { }
+     virtual int IsArray() { last = 0; return 0; }
+     virtual int IsTree() { last = 1; return 1; }
+     virtual void MorphToArray(void*) { last = 2; }
+@@ -22,16 +22,16 @@ public:
+     virtual void* GetFirst() { last = 11; return ret; }
+     virtual void* GetLast() { last = 12; return ret; }
+     virtual void ForEach(void*) { last = 13; }
+-    virtual ~PKCContainer_00c17b70() { }
++    virtual ~PKCContainer() { }
+ };
+ 
+ template <class T> class PKCTRList {
+ public:
+-    explicit PKCTRList(PKCContainer_00c17b70* impl) : m_pImpl(impl) { }
++    explicit PKCTRList(PKCContainer* impl) : m_pImpl(impl) { }
+     virtual ~PKCTRList() { }
+     virtual void Reserve(long count);
+ protected:
+-    PKCContainer_00c17b70* m_pImpl;
++    PKCContainer* m_pImpl;
+ };
+ 
+ template <class T> void PKCTRList<T>::Reserve(long count)
+@@ -43,7 +43,7 @@ int main()
+ {
+     int ok = 1;
+     Item item; item.id = 1;
+-    PKCContainer_00c17b70 c;
++    PKCContainer c;
+     PKCTRList<Item> list(&c);
+     list.Reserve(42); if (c.last != 4 || c.arg != 42) ok = 0;
+     list.Reserve(0); if (c.last != 4 || c.arg != 0) ok = 0;
+diff --git a/rebuild/tests/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0_test.cpp b/rebuild/tests/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0_test.cpp
+--- a/rebuild/tests/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0_test.cpp
++++ b/rebuild/tests/00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0_test.cpp
+@@ -19,8 +19,8 @@ template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+ template <class T> void PKCTRList<T>::Reserve(long) { }
+ template <class T> long PKCTRList<T>::GetCount() { return 0; }
+ struct CTestList : PKCTRList<SDriverIndexNode> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SDriverIndexNode>(impl) { }
+-    PKCContainer_00c17b70* Impl() const { return m_pImpl; }
++    explicit CTestList(PKCContainer* impl) : PKCTRList<SDriverIndexNode>(impl) { }
++    PKCContainer* Impl() const { return m_pImpl; }
+     virtual int IsEqual(const void* a, const void* b) const { return ((const SDriverIndexNode*)a)->Key == ((const SDriverIndexNode*)b)->Key; }
+     virtual int IsLess(const void* a, const void* b) const { return ((const SDriverIndexNode*)a)->Key < ((const SDriverIndexNode*)b)->Key; }
+     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+@@ -29,7 +29,7 @@ struct CTestList : PKCTRList<SDriverIndexNode> {
+ int main()
+ {
+     int fails = 0;
+-    PKCContainer_00c17b70* impl = (PKCContainer_00c17b70*)(void*)&fails;   // only stored, never called
++    PKCContainer* impl = (PKCContainer*)(void*)&fails;   // only stored, never called
+     CTestList* list = new CTestList(impl);
+     if (list->Impl() != impl) { std::printf("FAIL impl\n"); ++fails; }
+     SDriverIndexNode a = { 3 }, b = { 3 }, c = { 4 };
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c38400_00c38400_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c38400_00c38400_test.cpp
+--- a/rebuild/tests/00/c3/gapscan_sub00c38400_00c38400_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c38400_00c38400_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c3acf0_00c3acf0_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c3acf0_00c3acf0_test.cpp
+--- a/rebuild/tests/00/c3/gapscan_sub00c3acf0_00c3acf0_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c3acf0_00c3acf0_test.cpp
+@@ -9,21 +9,21 @@ static int g_slot = -1;
+ static const void* g_a = 0;
+ static const void* g_b = 0;
+ static SDriverIndexNode found = { 7 };
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
+-void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+-long PKCContainer_00c17b70::GetCount() { return 0; }
+-void* PKCContainer_00c17b70::GetFirst() { return 0; }
+-void* PKCContainer_00c17b70::GetLast() { return 0; }
+-void PKCContainer_00c17b70::ForEach(void*) { }
+-struct CRecordingContainer : PKCContainer_00c17b70 {
++int PKCContainer::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer::IsTree() { return 0; }
++void PKCContainer::MorphToArray(void*) { }
++void PKCContainer::MorphToTree(void*) { }
++void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }
++void PKCContainer::Remove(void*, void*) { }
++void* PKCContainer::Find(void*, const void*) { return 0; }
++void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }
++long PKCContainer::GetCount() { return 0; }
++void* PKCContainer::GetFirst() { return 0; }
++void* PKCContainer::GetLast() { return 0; }
++void PKCContainer::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer {
+     virtual int IsArray() { return 0; }
+     virtual int IsTree() { return 0; }
+     virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+@@ -50,7 +50,7 @@ template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+ template <class T> void PKCTRList<T>::Reserve(long) { }
+ template <class T> long PKCTRList<T>::GetCount() { return 0; }
+ struct CTestList : PKCTRList<SDriverIndexNode> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SDriverIndexNode>(impl) { }
++    explicit CTestList(PKCContainer* impl) : PKCTRList<SDriverIndexNode>(impl) { }
+     virtual int IsEqual(const void*, const void*) const { return 0; }
+     virtual int IsLess(const void*, const void*) const { return 0; }
+     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c3ad00_00c3ad00_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c3ad00_00c3ad00_test.cpp
+--- a/rebuild/tests/00/c3/gapscan_sub00c3ad00_00c3ad00_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c3ad00_00c3ad00_test.cpp
+@@ -9,21 +9,21 @@ static int g_slot = -1;
+ static const void* g_a = 0;
+ static const void* g_b = 0;
+ static SDriverIndexNode found = { 7 };
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
+-void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+-long PKCContainer_00c17b70::GetCount() { return 0; }
+-void* PKCContainer_00c17b70::GetFirst() { return 0; }
+-void* PKCContainer_00c17b70::GetLast() { return 0; }
+-void PKCContainer_00c17b70::ForEach(void*) { }
+-struct CRecordingContainer : PKCContainer_00c17b70 {
++int PKCContainer::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer::IsTree() { return 0; }
++void PKCContainer::MorphToArray(void*) { }
++void PKCContainer::MorphToTree(void*) { }
++void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }
++void PKCContainer::Remove(void*, void*) { }
++void* PKCContainer::Find(void*, const void*) { return 0; }
++void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }
++long PKCContainer::GetCount() { return 0; }
++void* PKCContainer::GetFirst() { return 0; }
++void* PKCContainer::GetLast() { return 0; }
++void PKCContainer::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer {
+     virtual int IsArray() { return 0; }
+     virtual int IsTree() { return 0; }
+     virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+@@ -50,7 +50,7 @@ template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+ template <class T> void PKCTRList<T>::Reserve(long) { }
+ template <class T> long PKCTRList<T>::GetCount() { return 0; }
+ struct CTestList : PKCTRList<SDriverIndexNode> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SDriverIndexNode>(impl) { }
++    explicit CTestList(PKCContainer* impl) : PKCTRList<SDriverIndexNode>(impl) { }
+     virtual int IsEqual(const void*, const void*) const { return 0; }
+     virtual int IsLess(const void*, const void*) const { return 0; }
+     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+diff --git a/rebuild/tests/00/c3/global_CTCTavernGameOnStateUpdate_00c371c0_test.cpp b/rebuild/tests/00/c3/global_CTCTavernGameOnStateUpdate_00c371c0_test.cpp
+--- a/rebuild/tests/00/c3/global_CTCTavernGameOnStateUpdate_00c371c0_test.cpp
++++ b/rebuild/tests/00/c3/global_CTCTavernGameOnStateUpdate_00c371c0_test.cpp
+@@ -27,7 +27,7 @@ void CGridCursorItems::Slot6() {}
+ void CGridCursorItems::Slot7() {}
+ void CGridCursorItems::Slot8() {}
+ void CGridCursorItems::Slot9() {}
+-void CGridCursorItems::ForEach(CGridCursorVisitor*) {}
++void CGridCursorItems::ForEach(CResourceWorldVisitor*) {}
+ 
+ static CVector3 nextCell, nextFraction, received;
+ static unsigned long trace, rebuilt, checks, errors;
+diff --git a/rebuild/tests/00/c3/unattributed_CConstraintRepeat00c38470_00c38470_test.cpp b/rebuild/tests/00/c3/unattributed_CConstraintRepeat00c38470_00c38470_test.cpp
+--- a/rebuild/tests/00/c3/unattributed_CConstraintRepeat00c38470_00c38470_test.cpp
++++ b/rebuild/tests/00/c3/unattributed_CConstraintRepeat00c38470_00c38470_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/00/c3/unattributed_Register00c38410_00c38410_test.cpp b/rebuild/tests/00/c3/unattributed_Register00c38410_00c38410_test.cpp
+--- a/rebuild/tests/00/c3/unattributed_Register00c38410_00c38410_test.cpp
++++ b/rebuild/tests/00/c3/unattributed_Register00c38410_00c38410_test.cpp
+@@ -11,10 +11,10 @@ PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSe
+ PKCCriticalSection g_lock_0143bb14;
+ PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
+ PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/01/21/global_Unwind01214750_01214750_test.cpp b/rebuild/tests/01/21/global_Unwind01214750_01214750_test.cpp
+--- a/rebuild/tests/01/21/global_Unwind01214750_01214750_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01214750_01214750_test.cpp
+@@ -11,10 +11,10 @@ PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSe
+ PKCCriticalSection g_lock_0143bb14;
+ PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
+ PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/01/21/global_Unwind01214762_01214762_test.cpp b/rebuild/tests/01/21/global_Unwind01214762_01214762_test.cpp
+--- a/rebuild/tests/01/21/global_Unwind01214762_01214762_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01214762_01214762_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/01/21/global_Unwind0121476a_0121476a_test.cpp b/rebuild/tests/01/21/global_Unwind0121476a_0121476a_test.cpp
+--- a/rebuild/tests/01/21/global_Unwind0121476a_0121476a_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind0121476a_0121476a_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/01/21/global_Unwind0121477f_0121477f_test.cpp b/rebuild/tests/01/21/global_Unwind0121477f_0121477f_test.cpp
+--- a/rebuild/tests/01/21/global_Unwind0121477f_0121477f_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind0121477f_0121477f_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/01/21/global_Unwind01214787_01214787_test.cpp b/rebuild/tests/01/21/global_Unwind01214787_01214787_test.cpp
+--- a/rebuild/tests/01/21/global_Unwind01214787_01214787_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01214787_01214787_test.cpp
+@@ -7,10 +7,10 @@
+ static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+ static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
+ static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };
+diff --git a/rebuild/tests/01/21/global_Unwind0121479c_0121479c_test.cpp b/rebuild/tests/01/21/global_Unwind0121479c_0121479c_test.cpp
+--- a/rebuild/tests/01/21/global_Unwind0121479c_0121479c_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind0121479c_0121479c_test.cpp
+@@ -11,10 +11,10 @@ PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSe
+ PKCCriticalSection g_lock_0143bb14;
+ PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
+ PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
+-int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+-PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++int PKCContainer::IsArray() { return 0; }  int PKCContainer::IsTree() { return 0; }  void PKCContainer::MorphToArray(void*) { }  void PKCContainer::MorphToTree(void*) { }  void PKCContainer::Reserve(long) { }
++void PKCContainer::Add(void*, void*) { }  void PKCContainer::Remove(void*, void*) { }  void* PKCContainer::Find(void*, const void*) { return 0; }  void* PKCContainer::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer::GetItemByIndex(long) { return 0; }  long PKCContainer::GetCount() { return 0; }  void* PKCContainer::GetFirst() { return 0; }  void* PKCContainer::GetLast() { return 0; }  void PKCContainer::ForEach(void*) { }
++PKCContainer::~PKCContainer() { }
+ static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
+ void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+ struct SBox { void* items[8]; long count; };

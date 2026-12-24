@@ -1,0 +1,3363 @@
+diff --git a/rebuild/src/compiled/00/42/global_InstallationComplete_0042e3ce.cpp b/rebuild/src/compiled/00/42/global_InstallationComplete_0042e3ce.cpp
+--- a/rebuild/src/compiled/00/42/global_InstallationComplete_0042e3ce.cpp
++++ b/rebuild/src/compiled/00/42/global_InstallationComplete_0042e3ce.cpp
+@@ -1,5 +1,6 @@
+ // InstallationComplete() -- nonzero when no file installer was ever created or the installer has finished copying
+-// Leaf: ?InstallationComplete@@YIHXZ
++// Leaf: ?InstallationComplete@@YI_NXZ
++// Naming (R1, 2026-12-24): the self was ?InstallationComplete@@YIHXZ.
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0042E3CE, length 32 bytes, plain `ret` (__fastcall, no arguments).
+ // Name: FableWin.pdb / Ego_r.pdb `?InstallationComplete@@YI_NXZ` (the only installer-completion free function); its address is
+@@ -29,11 +30,9 @@ private:
+     static CCountedPointer<T> PClass;                    // 0x013CA818 (private static, Ego_d ?PClass@...0V...A; as 0x0098E320 / 0x00599E3F)
+ };
+ 
+-int __fastcall InstallationComplete()
++bool __fastcall InstallationComplete()
+ {
+-    if (CTBaseSingleton<CFileInstaller>::Exists() && !CTBaseSingleton<CFileInstaller>::Get().IsComplete())
+-        return 0;
+-    return 1;
++    return !CTBaseSingleton<CFileInstaller>::Exists() || CTBaseSingleton<CFileInstaller>::Get().IsComplete();
+ }
+ // Naming (NF505 item 2, F504-9 / R504-10): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V...A)
+ // respelled onto the datum 0x013CA818's PDB name, the private static ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+diff --git a/rebuild/src/compiled/00/45/CAbilityDef_Copy_004540d3.cpp b/rebuild/src/compiled/00/45/CAbilityDef_Copy_004540d3.cpp
+--- a/rebuild/src/compiled/00/45/CAbilityDef_Copy_004540d3.cpp
++++ b/rebuild/src/compiled/00/45/CAbilityDef_Copy_004540d3.cpp
+@@ -1,11 +1,10 @@
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+-class CAbilityDef { public:
+-    unsigned char _tail[0x2c];
+-};
+ 
+-void __fastcall CAbilityDef_Copy(CAbilityDef* self, void* dummy, const CAbilityDef* other)
++// Leaf: ?Copy@CAbilityDef@@UAEXPBVCDefClassBase@@@Z
++// Naming (R1, 2026-12-24): the self was ?CAbilityDef_Copy@@YIXPAVCAbilityDef@@PAXPBV1@@Z.
++#include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CAbilityDef.h"
++void CAbilityDef::Copy(const CDefClassBase* other)
+ {
+-    ((CDefClassBase*)(self))->operator=(*(const CDefClassBase*)(other));
+-    *(unsigned long*)(self->_tail + 0x28) = *(const unsigned long*)(other->_tail + 0x28);
+-}
+\ No newline at end of file
++    *this = *static_cast<const CAbilityDef*>(other);     // the implicit assignment
++}
+diff --git a/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp b/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp
+--- a/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp
++++ b/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp
+@@ -1,5 +1,5 @@
+ // CHeroCombatDef::~CHeroCombatDef() -- destroy the members in reverse (the heavy-weapons stat package, the two POD vectors, the seven stat-weight maps), then the CParentDefClassBase part
+-// Leaf: ??1CHeroCombatDef
++// Leaf: ??1CHeroCombatDef@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00458B9D, length 124 bytes. Size-optimised def module (`#pragma optimize("s", on)`:
+ // `pop ecx` after each free).
+ // Label correction: catalogued as CTCAssassinRush::FinishMove (propagated). The only caller is 0x00458B84 inside the deleting
+@@ -20,6 +20,11 @@ extern "C" void __cdecl free(void* memory);        // 0x00BFEA14
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#include "engine/CHeroAbilityStatWeight.h"
++#include "engine/CHeroAbilityStatPackage.h"
++#undef FABLE_RETAIL_CCREATUREDEF_TRANSFER
+ #include "engine/CParentDefClassBase.h"
+ template <class T> struct CPODVector {             // retail std::vector<T> (12 bytes)
+     T* m_first;
+@@ -28,14 +33,6 @@ template <class T> struct CPODVector {             // retail std::vector<T> (12
+     FABLE_FORCEINLINE ~CPODVector() { if (m_first) free(m_first); }
+ };
+ class CFloatRange { public: float Min, Max; };
+-class CHeroAbilityStatWeight { public:                    // map<EHeroTrainableStatType, float> (STLport, 12 bytes)
+-    unsigned char StatWeights[12];
+-    ~CHeroAbilityStatWeight();                     // 0x004517A4
+-};
+-class CHeroAbilityStatPackage { public:                   // map<EHeroTrainableStatType, long> (STLport, 12 bytes)
+-    unsigned char StatThresholds[12];
+-    ~CHeroAbilityStatPackage();                    // 0x00451763
+-};
+ 
+ class __declspec(novtable) CHeroCombatDef : public CParentDefClassBase { public:   // vtable 0x01234CF4, retail 0x148 bytes
+     virtual void Transfer(CPersistContext& context);              // ?Transfer@CHeroCombatDef@@UAEXAAVCPersistContext@@@Z
+diff --git a/rebuild/src/compiled/00/45/CHeroMarriageDef_Transfer_00452398.cpp b/rebuild/src/compiled/00/45/CHeroMarriageDef_Transfer_00452398.cpp
+--- a/rebuild/src/compiled/00/45/CHeroMarriageDef_Transfer_00452398.cpp
++++ b/rebuild/src/compiled/00/45/CHeroMarriageDef_Transfer_00452398.cpp
+@@ -8,20 +8,15 @@
+ // Shape: context reference in edi, `this` in esi, one `lea eax,[esi+N] ; push eax ; mov ecx,edi ; call`
+ // per member; the last member is addressed with `add esi,0xc4` because esi is dead afterwards.
+ // The unaligned address (0x...398) means this sits in a size-optimised TU, hence optimize("s").
+-// Leaf: Transfer
+-#pragma optimize("s", on)
++// Leaf: ?Transfer@CHeroMarriageDef@@UAEXAAVCPersistContext@@@Z
++// Naming (R1, 2026-12-24): the self was ?Transfer@CHeroMarriageDef_Transfer@@QAEXAAVCPersistContext@@@Z.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCWIFE_MARRY
++#define FABLE_RETAIL_CHEROMARRIAGEDEF_DEF_OVERRIDES
+ #include "engine/CHeroMarriageDef.h"
+-
+-class CCharString;
+-class CPersistContext { public:
+-    template <class T> void Transfer(T& value);       // one-argument transfer helpers (namepass TR2)
+-};
+-
+-struct CHeroMarriageDef_Transfer : CHeroMarriageDef {
+-    void Transfer(CPersistContext& context);
+-};
+-
+-void CHeroMarriageDef_Transfer::Transfer(CPersistContext& context)
++#include "engine/CPersistContext.h"                 // template <class T> void Transfer(T&)
++#pragma optimize("s", on)
++void CHeroMarriageDef::Transfer(CPersistContext& context)
+ {
+     context.Transfer(WeddingTimeForScreenToFadeOut);
+     context.Transfer(WeddingTimeForScreenToFadeIn);
+@@ -44,7 +39,7 @@ void CHeroMarriageDef_Transfer::Transfer(CPersistContext& context)
+     context.Transfer(SecondsBetweenEvaluatingLoveAttitude);
+     context.Transfer(SecondsOutOfTheRegionForLoveAttitudeToDecayOneToZero);
+     context.Transfer(ThresholdForLoveAttitudeOverride);
+-    context.Transfer(*(CCharString*)&FallenInLoveSoundCriteria_PStringData);
++    context.Transfer(FallenInLoveSoundCriteria);
+     context.Transfer(FallenInLoveSoundGain);
+     context.Transfer(FianceeOpinionPersonalityDef);
+     context.Transfer(ProbabilityOfCourtingAdviceOnGreet);
+@@ -54,13 +49,13 @@ void CHeroMarriageDef_Transfer::Transfer(CPersistContext& context)
+     context.Transfer(PersistEffectWifeOnViolenceHateSpike);
+     context.Transfer(SecsInHateBeforeDivorceOccurs);
+     context.Transfer(SecsInHateBetweenDivorceWarnings);
+-    context.Transfer(*(CCharString*)&TextGuiWifeDivorceOccurred_PStringData);
+-    context.Transfer(*(CCharString*)&TextGuiWifeDivorceRenting_PStringData);
++    context.Transfer(TextGuiWifeDivorceOccurred);
++    context.Transfer(TextGuiWifeDivorceRenting);
+     context.Transfer(HeroStatMoralityInOpinionFormChangePerDivorce);
+     context.Transfer(SecsInLoveAndHusbandPresentBeforeSexOffered);
+     context.Transfer(SecsInLoveAndHusbandPresentBetweenSexOffers);
+-    context.Transfer(*(CCharString*)&TextGuiWifeSexOffered_PStringData);
++    context.Transfer(TextGuiWifeSexOffered);
+     context.Transfer(SecsMinSoundDurationInSexCutscene);
+     context.Transfer(SecsWaitAfterSoundInSexCutscene);
+-    context.Transfer(*(CCharString*)&DialogueGroupForSexCutscene_PStringData);
++    context.Transfer(DialogueGroupForSexCutscene);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass_00457829.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass_00457829.cpp
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass_00457829.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass_00457829.cpp
+@@ -1,7 +1,14 @@
+ 
+-#include "engine/CSpecialAbilitiesPhysicalShieldDef.h"  // retyped onto the PDB layout; byte parity re-verified
+-unsigned long __fastcall CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass(const CSpecialAbilitiesPhysicalShieldDef* self)
++// Leaf: ?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ
++// Naming (R1, 2026-12-24): the self was ?CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass@@YIKPBVCSpecialAbilitiesPhysicalShieldDef@@@Z.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26
++#define FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DEF_OVERRIDES
++#include "engine/CSpecialAbilitiesPhysicalShieldDef.h"
++#pragma optimize("s", on)
++unsigned long CSpecialAbilitiesPhysicalShieldDef::GetSizeofClass()
+ {
+-    (void)self;
+-    return 0x148u;
+-}
+\ No newline at end of file
++    return 328;
++}
+diff --git a/rebuild/src/compiled/00/46/NSpeechGainManagerCDialogueLayerDef_GetSizeofClass_00466426.cpp b/rebuild/src/compiled/00/46/NSpeechGainManagerCDialogueLayerDef_GetSizeofClass_00466426.cpp
+--- a/rebuild/src/compiled/00/46/NSpeechGainManagerCDialogueLayerDef_GetSizeofClass_00466426.cpp
++++ b/rebuild/src/compiled/00/46/NSpeechGainManagerCDialogueLayerDef_GetSizeofClass_00466426.cpp
+@@ -1,4 +1,14 @@
+-#pragma optimize("s",on)
+-// Constant-return member: returns 64. __fastcall this=ecx.
+-struct CDialogueLayerDef { int GetSizeofClass(); };
+-int CDialogueLayerDef::GetSizeofClass() { return 64; }
+\ No newline at end of file
++
++// Leaf: ?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ
++// Naming (R1, 2026-12-24): the self was ?GetSizeofClass@CDialogueLayerDef@@QAEHXZ.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_NSPEECHGAINMANAGER_CDIALOGUELAYERDEF_COPY
++#include "stlport/fable_containers.h"
++#include "engine/NSpeechGainManager.h"
++#pragma optimize("s", on)
++namespace NSpeechGainManager {
++unsigned long CDialogueLayerDef::GetSizeofClass()
++{
++    return 64;
++}
++}
+diff --git a/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp b/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp
+--- a/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp
++++ b/rebuild/src/compiled/00/4b/CManager_AddQuestCardEntry_004b1670.cpp
+@@ -1,115 +1,58 @@
+-// CManager::AddQuestCardEntry(const CCharString& name, const CCharString& value, bool flag) -- append {name, value,
+-// flag, -1} to the entry list at +0x58 unless an entry with that name is already there, and mark the list changed
+-// Leaf: AddQuestCardEntry
++// CQuestManager::AddAvailableQuestCardType(const CCharString&, const CCharString&, bool) (Ego_r.pdb, FableWin.pdb): adds a card type unless the list has one of that name. Called by CGameScriptInterface::AddQuestCard 0x008913F0.
++// Leaf: ?AddAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@0_N@Z
++// Naming (R1, 2026-12-24): the self was ?AddQuestCardEntry@CManager@@QAEXABVCCharString@@0_N@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B1670, length 176 bytes, `ret 0Ch`.
+-// Identity: the catalog files the row under CGameScriptInterface, but `this` holds the 16-byte-entry list at +0x58
+-// and the changed flag at +0x8F of the class of the adjacent landed 0x004B14F0 (same TU); the class name is kept as
+-// that row's descriptive CManager.
+-// Callees: STLport `__find_if(first, last, pred, const input_iterator_tag&)` over list<entry> @ 0x004B91F0 (`__fastcall`,
+-// iterator by hidden pointer, the 4-byte name predicate by value on the stack, the empty tag by reference in edx;
+-// landed as std::__find_if), CCharString::CCharString() @ 0x0099E4B0 (x2), CCharString::operator= @
+-// 0x0099EFB0 (x2), the list insert(iterator, const T&) @ 0x004B99E0, ~CCharString @ 0x0099EAE0 (x2).
+-// Shape: the landed 0x004B14F0 entry/list model; find_if(begin(), end(), name-is) through the out-of-line STLport
+-// __find_if with both iterators built in their argument slots (user copy ctor); push_back = insert(end(), x).
+-// Fixed (rename1, 2026-10-24): the callee was declared as `__find(first, last, const input_iterator_tag&, const
+-//   CCharString&)`; 0x004B91F0 is the landed std::__find_if whose third argument is a predicate class (its other caller,
+-//   STLport find_if 0x004B9E70, passes its own predicate word on the stack with edx unused). Bytes unchanged.
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString();                                 // 0x0099E4B0
+-    ~CCharString();                                // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-struct SEntry {
+-    CCharString   m_name;
+-    CCharString   m_value;
+-    bool          m_flag;
+-    long          m_uid;
+-};
+-struct SEntryNode {
+-    SEntryNode* _M_next;
+-    SEntryNode* _M_prev;
+-    SEntry      _M_data;
+-};
+-struct SEntryIterator {
+-    SEntryNode* _M_node;
+-    SEntryIterator(SEntryNode* n) : _M_node(n) { }
+-    SEntryIterator(const SEntryIterator& o) : _M_node(o._M_node) { }
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++class CQuestManager { public:                      // Ego_r.pdb / FableWin.pdb; members by retail offset
++    class CQuestCard { public:                     // Ego_d.pdb; element of AvailableQuestCardTypes
++        CCharString DefName;                       // +0x00
++        CCharString ScriptName;                    // +0x04
++        bool        Replayable;                    // +0x08
++        long        FeatIndex;                     // +0x0c
++    };
++    unsigned char _pad00[0x58];
++    std::list<CQuestCard> AvailableQuestCardTypes; // +0x58
++    unsigned char _pad5c[0x8f - 0x5c];
++    bool          QuestCardsNeedUpdating;          // +0x8f
++    void AddAvailableQuestCardType(const CCharString& def_name, const CCharString& script_name, bool replayable);
++    bool HasQuestCardType(const CCharString& def_name);        // descriptive
+ };
+-struct input_iterator_tag { input_iterator_tag() {} };
+-bool __fastcall SameString_s7(const void* a, const void* b);   // stand-in: CCharString equality on the string data
+-// "is this entry's name the wanted one?" -- the 4-byte predicate (a pointer to the wanted name, passed by value)
+-struct CEntryNameIs {
+-    const CCharString* m_pWanted;                   // +0x00
+-    CEntryNameIs(const CCharString& wanted) : m_pWanted(&wanted) { }
+-    bool operator()(const SEntry& e) const { return SameString_s7(e.m_name.m_pStringData, m_pWanted->m_pStringData); }
++class CIsQuestCardDefName { public:                // descriptive
++    const CCharString* DefName;
++    CIsQuestCardDefName(const CCharString& def_name) : DefName(&def_name) { }
++    bool operator()(const CQuestManager::CQuestCard& card) const { return card.DefName == *DefName; }
+ };
+ namespace std {
+-#pragma auto_inline(off)
+-// Same-TU body of STLport's input-iterator __find_if instantiation 0x004B91F0: walks the list asking the predicate
+-// about each entry; the empty tag (by reference, edx) is never touched.
+-template <class InputIter, class Predicate>
++template <class InputIter, class Predicate>   // out of line in retail (0x004B91F0), its body visible
+ __declspec(noinline) InputIter __fastcall __find_if(InputIter first, InputIter last, Predicate pred, const input_iterator_tag&)
+ {
+-    for (; first._M_node != last._M_node; first._M_node = first._M_node->_M_next)
+-        if (pred(first._M_node->_M_data))
+-            return first;
+-    return last;
++    while (first != last && !pred(*first))
++        ++first;
++    return first;
+ }
+-#pragma auto_inline(on)
+ }
+-
+-struct CEntryList {
+-    SEntryNode* _M_node;
+-    SEntryIterator begin() { return SEntryIterator(_M_node->_M_next); }
+-    SEntryIterator end() { return SEntryIterator(_M_node); }
+-    SEntryIterator insert(SEntryIterator pos, const SEntry& x);   // 0x004B99E0
+-    void push_back(const SEntry& x) { insert(SEntryIterator(_M_node), x); }
+-    FABLE_FORCEINLINE bool Contains(const CCharString& name)
+-    {
+-        SEntryNode* end = _M_node;
+-        SEntryNode* first = end->_M_next;
+-        SEntryIterator it = std::__find_if(SEntryIterator(first), SEntryIterator(end), CEntryNameIs(name), input_iterator_tag());
+-        return it._M_node != end;
+-    }
+-};
+-void* NewListNode_s7(unsigned long size);   // stand-in: the list node allocation (the node's strings start empty)
+-#pragma auto_inline(off)
+-// Same-TU body of list::insert 0x004B99E0: a new node holding a copy of the entry read through its const reference,
+-// linked in before the position.
+-__declspec(noinline) SEntryIterator CEntryList::insert(SEntryIterator pos, const SEntry& x)
++FABLE_FORCEINLINE bool CQuestManager::HasQuestCardType(const CCharString& def_name)
+ {
+-    SEntryNode* node = (SEntryNode*)NewListNode_s7(sizeof(SEntryNode));
+-    node->_M_data.m_name = x.m_name;
+-    node->_M_data.m_value = x.m_value;
+-    node->_M_data.m_flag = x.m_flag;
+-    node->_M_data.m_uid = x.m_uid;
+-    node->_M_next = pos._M_node;
+-    node->_M_prev = pos._M_node->_M_prev;
+-    pos._M_node->_M_prev->_M_next = node;
+-    pos._M_node->_M_prev = node;
+-    return SEntryIterator(node);
++    typedef std::list<CQuestCard>::iterator iterator;
++    std::_List_node_base* end = AvailableQuestCardTypes.end()._M_node;
++    std::_List_node_base* first = AvailableQuestCardTypes.begin()._M_node;
++    iterator it = std::__find_if(iterator((std::_List_node<CQuestCard>*)first), iterator((std::_List_node<CQuestCard>*)end), CIsQuestCardDefName(def_name), std::bidirectional_iterator_tag());
++    return it._M_node != end;
+ }
+-#pragma auto_inline(on)
+-struct CManager {
+-    unsigned char _pad00[0x58];
+-    CEntryList    m_entries;                       // +0x58
+-    unsigned char _pad5c[0x8f - 0x5c];
+-    bool          m_entriesChanged;                // +0x8f
+-    void AddQuestCardEntry(const CCharString& name, const CCharString& value, bool flag);
+-};
+-
+-void CManager::AddQuestCardEntry(const CCharString& name, const CCharString& value, bool flag)
++void CQuestManager::AddAvailableQuestCardType(const CCharString& def_name, const CCharString& script_name, bool replayable)
+ {
+-    if (!m_entries.Contains(name)) {
+-        SEntry entry;
+-        entry.m_name = name;
+-        entry.m_value = value;
+-        entry.m_flag = flag;
+-        entry.m_uid = -1;
+-        m_entries.push_back(entry);
+-        m_entriesChanged = true;
++    if (!HasQuestCardType(def_name)) {
++        CQuestCard card;
++        card.DefName = def_name;
++        card.ScriptName = script_name;
++        card.Replayable = replayable;
++        card.FeatIndex = -1;
++        AvailableQuestCardTypes.push_back(card);
++        QuestCardsNeedUpdating = true;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4b/CManager_RemoveThingActionParam_004b14f0.cpp b/rebuild/src/compiled/00/4b/CManager_RemoveThingActionParam_004b14f0.cpp
+--- a/rebuild/src/compiled/00/4b/CManager_RemoveThingActionParam_004b14f0.cpp
++++ b/rebuild/src/compiled/00/4b/CManager_RemoveThingActionParam_004b14f0.cpp
+@@ -1,66 +1,43 @@
+-// CManager::RemoveThingActionParam(long thingUID, const CCharString& name, const CCharString& value) -- (despite the propagated name) record a thing-action parameter once: when no entry of the parameter list at +0x58 carries this thing UID, append {name, value, false, thingUID} and flag the list as changed (+0x8f)
++// CQuestManager::AddFeatCard(long, const CCharString&, const CCharString&) (Ego_r.pdb, FableWin.pdb; called by CGameScriptInterface::AddFeatCard 0x00891540): adds a card for the feat unless the list has one.
++// Leaf: ?AddFeatCard@CQuestManager@@QAEXJABVCCharString@@0@Z
++// Naming (R1, 2026-12-24): the self was ?RemoveThingActionParam@CManager@@QAEXJABVCCharString@@0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B14F0, length 152 bytes.
+-// Callees: CCharString::CCharString() @ 0x0099E4B0 (x2), CCharString::operator=(const CCharString&) @ 0x0099EFB0 (x2), the STLport
+-//   list insert(iterator, const T&) @ 0x004B99E0 (iterator returned through a hidden pointer homed in the dead thingUID slot),
+-//   CCharString::~CCharString @ 0x0099EAE0 (x2).
+-// Identity: the label is propagated and does not fit the body (it only ever appends); kept as the catalog name, see NOTES.
+-// Layout: list (STLport, header node pointer) +0x58 with 16-byte entries {name, value, flag byte, thing UID} (node data at +8, the UID at
+-//   node +0x14); the changed flag byte +0x8f.
+-// Shape: the search is an inline Find that RETURNS the stop node (`while (it != end && it->uid != uid)`), so the caller's `== end`
+-//   compare is emitted after both loop exits (`cmp eax,ecx`, the end node kept in ecx); push_back = insert(end(), x) with the iterator
+-//   a 4-byte class with a user copy constructor built in its argument slot (`push ecx ; mov eax,esp ; mov [eax],ecx`).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString();                                 // 0x0099E4B0
+-    ~CCharString();                                // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-struct SThingActionParam {
+-    CCharString   m_name;
+-    CCharString   m_value;
+-    bool          m_flag;
+-    long          m_thingUID;
+-};
+-struct SParamNode {
+-    SParamNode*       _M_next;
+-    SParamNode*       _M_prev;
+-    SThingActionParam _M_data;
+-};
+-struct SParamIterator {
+-    SParamNode* _M_node;
+-    SParamIterator(SParamNode* n) : _M_node(n) { }
+-    SParamIterator(const SParamIterator& o) : _M_node(o._M_node) { }
+-};
+-struct CParamList {
+-    SParamNode* _M_node;
+-    SParamIterator insert(SParamIterator pos, const SThingActionParam& x);   // 0x004B99E0
+-    void push_back(const SThingActionParam& x) { insert(SParamIterator(_M_node), x); }
+-    FABLE_FORCEINLINE SParamNode* Find(long thingUID)
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++class CQuestManager { public:                      // Ego_r.pdb / FableWin.pdb; members by retail offset
++    class CQuestCard { public:                     // Ego_d.pdb; element of AvailableQuestCardTypes
++        CCharString DefName;                       // +0x00
++        CCharString ScriptName;                    // +0x04
++        bool        Replayable;                    // +0x08
++        long        FeatIndex;                     // +0x0c
++    };
++    unsigned char _pad00[0x58];
++    std::list<CQuestCard> AvailableQuestCardTypes; // +0x58
++    unsigned char _pad5c[0x8f - 0x5c];
++    bool          QuestCardsNeedUpdating;          // +0x8f
++    void AddFeatCard(long feat_index, const CCharString& def_name, const CCharString& script_name);
++    FABLE_FORCEINLINE std::list<CQuestCard>::iterator FindFeatCard(long feat_index)       // descriptive
+     {
+-        SParamNode* end = _M_node;
+-        SParamNode* it = end->_M_next;
+-        while (it != end && it->_M_data.m_thingUID != thingUID)
+-            it = it->_M_next;
++        std::list<CQuestCard>::iterator end = AvailableQuestCardTypes.end();
++        std::list<CQuestCard>::iterator it = AvailableQuestCardTypes.begin();
++        while (it != end && (*it).FeatIndex != feat_index)
++            ++it;
+         return it;
+     }
+ };
+-struct CManager {
+-    unsigned char _pad00[0x58];
+-    CParamList    m_params;                        // +0x58
+-    unsigned char _pad5c[0x8f - 0x5c];
+-    bool          m_paramsChanged;                 // +0x8f
+-    void RemoveThingActionParam(long thingUID, const CCharString& name, const CCharString& value);
+-};
+-void CManager::RemoveThingActionParam(long thingUID, const CCharString& name, const CCharString& value)
++void CQuestManager::AddFeatCard(long feat_index, const CCharString& def_name, const CCharString& script_name)
+ {
+-    if (m_params.Find(thingUID) == m_params._M_node) {
+-        SThingActionParam param;
+-        param.m_name = name;
+-        param.m_value = value;
+-        param.m_flag = false;
+-        param.m_thingUID = thingUID;
+-        m_params.push_back(param);
+-        m_paramsChanged = true;
++    if (FindFeatCard(feat_index) == AvailableQuestCardTypes.end()) {
++        CQuestCard card;
++        card.DefName = def_name;
++        card.ScriptName = script_name;
++        card.Replayable = false;
++        card.FeatIndex = feat_index;
++        AvailableQuestCardTypes.push_back(card);
++        QuestCardsNeedUpdating = true;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4b/CRetailList004b99e0_Insert_004b99e0.cpp b/rebuild/src/compiled/00/4b/CRetailList004b99e0_Insert_004b99e0.cpp
+--- a/rebuild/src/compiled/00/4b/CRetailList004b99e0_Insert_004b99e0.cpp
++++ b/rebuild/src/compiled/00/4b/CRetailList004b99e0_Insert_004b99e0.cpp
+@@ -1,48 +1,22 @@
+-// CRetailList_004b99e0::Insert(iterator where, const SValue_004b99e0&) -- STLport-style list insert: build a 0x18-byte node holding a copy of the value, link it before `where`, return the iterator to it
++// std::list<CQuestManager::CQuestCard>::insert(iterator, const CQuestCard&) (STLport 4.6 _list.h; the list is CQuestManager::AvailableQuestCardTypes, Ego_r.pdb). Called by CQuestManager::AddFeatCard 0x004B14F0 and AddAvailableQuestCardType 0x004B1670.
++// Leaf: ?insert@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@2@U32@ABVCQuestCard@CQuestManager@@@Z
++// Naming (R1, 2026-12-24): the self was ?Insert@CRetailList_004b99e0@@QAE?AUSIterator_004b99e0@@U2@ABUSValue_004b99e0@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B99E0, length 96 bytes.
+-// Callees: malloc @ 0x00BFEA0E, CCharString::CCharString(const CCharString&) @ 0x0099EC30 (twice: the value's two names). The chunk label
+-// ("CCreatureAction_TentacleStrikeLoop::Clone") is a propagated STL label: the body is a list node insert for a 16-byte value of two CCharStrings,
+-// a byte and a long; no element count is kept and the links are set in the STLport order (next, prev, prev->next, where->prev).
+-// Shape: the iterator result (a 4-byte class with a user constructor) comes back through the hidden pointer, so `ret 0Ch` covers the result slot,
+-// the position and the value; the value rides in ebx, the node's value address in edi (placement new null test). `this` is unused.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (landed-trusted)
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement form: the null test on its result is what retail emits
+-
+-class CCharString { public:                        // modelled locally: the shared header inlines the copy constructor, retail calls it out of line
+-    void* m_pStringData;
+-    CCharString(const CCharString& other);   // 0x0099EC30
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++class CQuestManager { public:                      // Ego_r.pdb / FableWin.pdb; members by retail offset
++    class CQuestCard { public:                     // Ego_d.pdb; element of AvailableQuestCardTypes
++        CCharString DefName;                       // +0x00
++        CCharString ScriptName;                    // +0x04
++        bool        Replayable;                    // +0x08
++        long        FeatIndex;                     // +0x0c
++    };
++    unsigned char _pad00[0x58];
++    std::list<CQuestCard> AvailableQuestCardTypes; // +0x58
++    unsigned char _pad5c[0x8f - 0x5c];
++    bool          QuestCardsNeedUpdating;          // +0x8f
+ };
+-struct SValue_004b99e0 {                    // 16 bytes: two names, a flag byte, a long -- copied memberwise (the user copy constructor gives one move per member)
+-    CCharString m_name;
+-    CCharString m_value;
+-    unsigned char m_flag;
+-    long m_number;
+-    SValue_004b99e0(const SValue_004b99e0& o) : m_name(o.m_name), m_value(o.m_value), m_flag(o.m_flag), m_number(o.m_number) { }
+-};
+-struct SNode_004b99e0 {                     // 0x18 bytes: next / prev, then the value
+-    SNode_004b99e0* m_pNext;
+-    SNode_004b99e0* m_pPrev;
+-    SValue_004b99e0 m_value;                // +0x08
+-};
+-struct SIterator_004b99e0 {                 // a node pointer with a user constructor: returned through the hidden pointer
+-    SNode_004b99e0* m_pNode;
+-    SIterator_004b99e0(SNode_004b99e0* node) : m_pNode(node) { }
+-};
+-
+-struct CRetailList_004b99e0 {
+-    SNode_004b99e0* m_pHead;
+-    SIterator_004b99e0 Insert(SIterator_004b99e0 where, const SValue_004b99e0& value);
+-};
+-
+-SIterator_004b99e0 CRetailList_004b99e0::Insert(SIterator_004b99e0 where, const SValue_004b99e0& value)
+-{
+-    SNode_004b99e0* node = (SNode_004b99e0*)malloc(sizeof(SNode_004b99e0));
+-    new (&node->m_value) SValue_004b99e0(value);
+-    SNode_004b99e0* pos = where.m_pNode;
+-    SNode_004b99e0* prev = pos->m_pPrev;    // read once, before the node's own links are written (retail keeps it in ecx)
+-    node->m_pNext = pos;
+-    node->m_pPrev = prev;
+-    prev->m_pNext = node;
+-    pos->m_pPrev = node;
+-    return SIterator_004b99e0(node);
+-}
+\ No newline at end of file
++template std::list<CQuestManager::CQuestCard>::iterator std::list<CQuestManager::CQuestCard>::insert(std::list<CQuestManager::CQuestCard>::iterator, const CQuestManager::CQuestCard&);
+diff --git a/rebuild/src/compiled/00/4b/std_findif_004b91f0.cpp b/rebuild/src/compiled/00/4b/std_findif_004b91f0.cpp
+--- a/rebuild/src/compiled/00/4b/std_findif_004b91f0.cpp
++++ b/rebuild/src/compiled/00/4b/std_findif_004b91f0.cpp
+@@ -1,56 +1,31 @@
+-// std::__find_if(first, last, CStringIs pred, const input_iterator_tag&) -- STLport linear search of a list whose elements start with a CCharString for the first one equal to the predicate's string
+-// Leaf: ??$__find_if@U?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@UCStringIs@@@std@@YI?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@0@U10@0UCStringIs@@ABUinput_iterator_tag@0@@Z
++// std::__find_if over list<CQuestManager::CQuestCard> with the predicate that compares the card name (STLport 4.6 _algo.c; predicate name descriptive). Called by CQuestManager::AddAvailableQuestCardType 0x004B1670.
++// Leaf: ??$__find_if@U?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@std@@VCIsQuestCardDefName@@@std@@YI?AU?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@0@U10@0VCIsQuestCardDefName@@ABUinput_iterator_tag@0@@Z
++// Naming (R1, 2026-12-24): the self was ??$__find_if@U?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@UCStringIs@@@std@@YI?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@0@U10@0UCStringIs@@ABUinput_iterator_tag@0@@Z.
+ // Retail: Fable.exe @ 0x004B91F0, 96 bytes, `ret 0Ch`: __fastcall with the hidden iterator result in ecx, the empty
+-// category tag BY REFERENCE in edx (never read), and first / last / a 4-byte predicate on the stack. Call sites:
+-// 0x004B1698 in CManager::AddQuestCardEntry (0x004B1670: pushes the name's address, `lea edx` for the tag) and
+-// 0x004B9E90 in the out-of-line STLport find_if(first, last, pred) at 0x004B9E70 (its own predicate word arrives on
+-// the stack while its edx is unused, so the third argument is a class, not the `const T&` of __find).
+-// Callees: Compare(const char*, const char*) @ 0x00411570 (__fastcall, the string compare of CCharString ==).
+-// Shape: the predicate holds a pointer to the wanted string; the inlined CCharString operator== (same block -> equal;
+-// both blocks non-null with equal length -> Compare == 0, written `Compare(..) ? false : true` for the 8-bit
+-// `neg ; sbb al,al ; inc al`). The wanted string's block is loaded ONCE before the loop (`mov edi,[eax]`) across the
+-// Compare call: Compare's real body (landed 0x00411570) sits in the TU under `#pragma auto_inline(off)` so VC7.1 knows
+-// it writes no memory (the landed 0x0075D2B0 HasMessage model). List node: _M_next +0, _M_prev +4, data +8.
+-// The empty-range exit keeps its own copy of the epilogue (`mov [ebx],esi ... ret 0Ch` twice).
+-// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+-//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+-//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+-#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_compiler.h"
+ #include "fable_string.h"
+-
+-
+-
+-// "is this element's string the wanted one?" (one pointer, passed by value)
+-struct CStringIs {
+-    const CCharString* m_pWanted;               // +0x00
+-    bool operator()(const CCharString& s) const { return s == *m_pWanted; }
+-};
+-
+-namespace std {
+-struct input_iterator_tag {};
+-template <class T> struct _Nonconst_traits {};
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
++#include "stlport/fable_containers.h"
++class CQuestManager { public:                      // Ego_r.pdb / FableWin.pdb; members by retail offset
++    class CQuestCard { public:                     // Ego_d.pdb; element of AvailableQuestCardTypes
++        CCharString DefName;                       // +0x00
++        CCharString ScriptName;                    // +0x04
++        bool        Replayable;                    // +0x08
++        long        FeatIndex;                     // +0x0c
++    };
++    unsigned char _pad00[0x58];
++    std::list<CQuestCard> AvailableQuestCardTypes; // +0x58
++    unsigned char _pad5c[0x8f - 0x5c];
++    bool          QuestCardsNeedUpdating;          // +0x8f
+ };
+-template <class T> struct _List_node : _List_node_base {
+-    T _M_data;
+-};
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* x) : _M_node(x) {}
+-    void _M_incr() { _M_node = _M_node->_M_next; }
+-    bool operator==(const _List_iterator_base& y) const { return _M_node == y._M_node; }
+-    bool operator!=(const _List_iterator_base& y) const { return _M_node != y._M_node; }
+-};
+-template <class T, class Traits> struct _List_iterator : _List_iterator_base {
+-    typedef _List_iterator<T, _Nonconst_traits<T> > iterator;
+-    _List_iterator(_List_node_base* x) : _List_iterator_base(x) {}
+-    _List_iterator(const iterator& x) : _List_iterator_base(x._M_node) {}
+-    T& operator*() const { return ((_List_node<T>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_incr(); return *this; }
++class CIsQuestCardDefName { public:                // descriptive
++    const CCharString* DefName;
++    CIsQuestCardDefName(const CCharString& def_name) : DefName(&def_name) { }
++    bool operator()(const CQuestManager::CQuestCard& card) const { return card.DefName == *DefName; }
+ };
++namespace std {
+ template <class InputIter, class Predicate>
+ InputIter __fastcall __find_if(InputIter first, InputIter last, Predicate pred, const input_iterator_tag&)
+ {
+@@ -58,6 +33,6 @@ InputIter __fastcall __find_if(InputIter first, InputIter last, Predicate pred,
+         ++first;
+     return first;
+ }
+-typedef _List_iterator<CCharString, _Nonconst_traits<CCharString> > _StringListIter;
+-template _StringListIter __fastcall __find_if(_StringListIter, _StringListIter, CStringIs, const input_iterator_tag&);
+-}
+\ No newline at end of file
++}
++typedef std::list<CQuestManager::CQuestCard>::iterator TQuestCardIterator;
++template TQuestCardIterator __fastcall std::__find_if<TQuestCardIterator, CIsQuestCardDefName>(TQuestCardIterator, TQuestCardIterator, CIsQuestCardDefName, const std::input_iterator_tag&);
+diff --git a/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp b/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp
+--- a/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp
++++ b/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp
+@@ -1,5 +1,12 @@
+-#pragma optimize("s",on)
+-int __fastcall CFishingDef_GetSizeofClass()
++
++// Leaf: ?GetSizeofClass@CFishingDef@@UAEKXZ
++// Naming (R1, 2026-12-24): the self was ?CFishingDef_GetSizeofClass@@YIHXZ.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CFISHINGDEF_PASS22
++#define FABLE_RETAIL_CFISHINGDEF_VIRTUAL_DECLS
++#include "engine/CFishingDef.h"
++#pragma optimize("s", on)
++unsigned long CFishingDef::GetSizeofClass()
+ {
+     return 124;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/CGiftDef_Transfer_004de545.cpp b/rebuild/src/compiled/00/4d/CGiftDef_Transfer_004de545.cpp
+--- a/rebuild/src/compiled/00/4d/CGiftDef_Transfer_004de545.cpp
++++ b/rebuild/src/compiled/00/4d/CGiftDef_Transfer_004de545.cpp
+@@ -1,24 +1,15 @@
+-// Leaf: ?CGiftDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
++// Leaf: ?Transfer@CGiftDef@@UAEXAAVCPersistContext@@@Z
++// Naming (R1, 2026-12-24): the self was ?CGiftDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z.
+ // PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+ //   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer_004de566@CPersistContext@@QAEXPAUCMember@@@Z).
+-#pragma optimize("s",on)
+-struct CMember { int x; };
+-
+-enum EGiftType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
+-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+-    
+-    template <class T> void Transfer(T& value);              // 0x0043314A Transfer(bool&)
+-};
+-
+-class CGuildMasterDef { public:
+-    unsigned char pad0[0x28];
+-    CMember m28;
+-    CMember m2c;
+-};
+-
+-void __fastcall CGiftDef_Transfer(CGuildMasterDef* def, void* edx, CPersistContext* ctx)
++#include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CGIFTDEF_DEF_VIRTUALS
++#include "engine/CGiftDef.h"
++#include "engine/CPersistContext.h"                 // template <class T> void Transfer(T&)
++#pragma optimize("s", on)
++void CGiftDef::Transfer(CPersistContext& context)
+ {
+-    ctx->Transfer(*(EGiftType*)(&def->m28));
+-    ctx->Transfer(*(bool*)(&def->m2c));
++    context.Transfer(Type);
++    context.Transfer(IsWeddingRing);
+ }
+-// Stand-in (owner rule 2026-11-05): CGiftDef_Transfer for CGiftDef::Transfer; RTTI vtable slot ?Transfer@CGiftDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/4d/CGoldDef_GetSizeofClass_004d584f.cpp b/rebuild/src/compiled/00/4d/CGoldDef_GetSizeofClass_004d584f.cpp
+--- a/rebuild/src/compiled/00/4d/CGoldDef_GetSizeofClass_004d584f.cpp
++++ b/rebuild/src/compiled/00/4d/CGoldDef_GetSizeofClass_004d584f.cpp
+@@ -1,5 +1,12 @@
+-#pragma optimize("s",on)
+-int __fastcall CGoldDef_GetSizeofClass()
++
++// Leaf: ?GetSizeofClass@CGoldDef@@UAEKXZ
++// Naming (R1, 2026-12-24): the self was ?CGoldDef_GetSizeofClass@@YIHXZ.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CGOLDDEF
++#define FABLE_RETAIL_CGOLDDEF_DEF_VIRTUALS
++#include "engine/CGoldDef.h"
++#pragma optimize("s", on)
++unsigned long CGoldDef::GetSizeofClass()
+ {
+     return 44;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/CReadableDef_GetSizeofClass_004d7ae5.cpp b/rebuild/src/compiled/00/4d/CReadableDef_GetSizeofClass_004d7ae5.cpp
+--- a/rebuild/src/compiled/00/4d/CReadableDef_GetSizeofClass_004d7ae5.cpp
++++ b/rebuild/src/compiled/00/4d/CReadableDef_GetSizeofClass_004d7ae5.cpp
+@@ -1,5 +1,12 @@
+-#pragma optimize("s",on)
+-int __fastcall CReadableDef_GetSizeofClass()
++
++// Leaf: ?GetSizeofClass@CReadableDef@@UAEKXZ
++// Naming (R1, 2026-12-24): the self was ?CReadableDef_GetSizeofClass@@YIHXZ.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
++#define FABLE_RETAIL_CREADABLEDEF_DEF_VIRTUALS
++#include "engine/CReadableDef.h"
++#pragma optimize("s", on)
++unsigned long CReadableDef::GetSizeofClass()
+ {
+     return 38;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_Alloc_004d8e50.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_Alloc_004d8e50.cpp
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_Alloc_004d8e50.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_Alloc_004d8e50.cpp
+@@ -1,24 +1,19 @@
+-// Leaf: ?CTCShotDefinitionDragonFireball_Alloc@@YIPAUCTCShotDefinitionDragonFireball@@PAX@Z
+-#pragma optimize("s",on)
+-// NThingShot::CTCShotDefinitionDragonFireball::Alloc(CThing&) -- factory: new CTCShotDefinitionDragonFireball(owner)
++// NThingShot::CTCShotDefinitionDragonFireball::Alloc(CThing&) (Ego_r.pdb, FableWin.pdb): new component of the thing.
++// Leaf: ?Alloc@CTCShotDefinitionDragonFireball@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
++// Naming (R1, 2026-12-24): the self was ?CTCShotDefinitionDragonFireball_Alloc@@YIPAUCTCShotDefinitionDragonFireball@@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8E50, oracle length 32 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x9c ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCShotDefinitionDragonFireball::CTCShotDefinitionDragonFireball ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+-// A __fastcall factory: allocates sizeof(CTCShotDefinitionDragonFireball) = 0x9c bytes (operator new @ 0x00BFEA1A,
+-// landed-trusted), null-checks the block and runs the constructor @ 0x004D5575 on it with the
+-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
+-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+-
++#pragma optimize("s", on)
+ class CThing;
+-// Naming (N3 S1_SIG2): the constructor at 0x004D5575 takes CThing* (registered descriptive name ??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z, its landed self and callers).
+-struct CTCShotDefinitionDragonFireball {
+-    unsigned char _body[0x9c];       // sizeof(CTCShotDefinitionDragonFireball) = 0x9c
+-    CTCShotDefinitionDragonFireball(CThing* owner);                   // 0x004D5575
++class CTCBase;
++namespace NThingShot {
++class CTCShotDefinitionDragonFireball {
++    unsigned char _body[0x9c];
++public:
++    CTCShotDefinitionDragonFireball(CThing& thing);          // 0x004D5575
++    static CTCBase* __fastcall Alloc(CThing& thing);
+ };
+-
+-CTCShotDefinitionDragonFireball* __fastcall CTCShotDefinitionDragonFireball_Alloc(void* owner)
++CTCBase* __fastcall CTCShotDefinitionDragonFireball::Alloc(CThing& thing)
+ {
+-    return new CTCShotDefinitionDragonFireball(static_cast<CThing*>(owner));
+-}
+\ No newline at end of file
++    return reinterpret_cast<CTCBase*>(new CTCShotDefinitionDragonFireball(thing));
++}
++}
+diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_scalardeletingdestructor_004d8df8.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_scalardeletingdestructor_004d8df8.cpp
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_scalardeletingdestructor_004d8df8.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_scalardeletingdestructor_004d8df8.cpp
+@@ -1,11 +1,14 @@
++// NThingShot::CTCShotDefinitionThrowPredictive deleting destructor -- slot 0 of the class table 0x0123CE9C; neither it nor its base has a destructor of its own.
++// Leaf: ??_GCTCShotDefinitionThrowPredictive@NThingShot@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CTCShotDefinitionThrowPredictive_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D8DF8.
+ #pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x007BF2B0 now binds its PDB spelling ??1CTCShotDefinitionBase@NThingShot@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCShotDefinitionThrowPredictive_Destruct@@YIXPAX@Z.
+-namespace NThingShot { class CTCShotDefinitionBase { public: virtual ~CTCShotDefinitionBase(); }; }
+-void* __fastcall CTCShotDefinitionThrowPredictive_ScalarDeletingDestructor(void* predictive, int, unsigned int flags)
+-{
+-    reinterpret_cast<NThingShot::CTCShotDefinitionBase*>(predictive)->NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase();
+-    if (flags & 1)
+-        operator delete(predictive);
+-    return predictive;
+-}
+\ No newline at end of file
++namespace NThingShot {
++class CTCShotDefinitionBase { public:                        // only what this function needs
++    CTCShotDefinitionBase();
++    virtual ~CTCShotDefinitionBase();                        // 0x007BF2B0
++};
++class CTCShotDefinitionThrow : public CTCShotDefinitionBase { protected: virtual void InitMovement(); };
++class CTCShotDefinitionThrowPredictive : public CTCShotDefinitionThrow { protected: virtual void InitMovement(); };
++void* New() { return new CTCShotDefinitionThrowPredictive; } // no retail function: makes VC7.1 write the class table and this destructor
++}
+diff --git a/rebuild/src/compiled/00/4e/CBalverineBattleDef_Transfer_004e3c24.cpp b/rebuild/src/compiled/00/4e/CBalverineBattleDef_Transfer_004e3c24.cpp
+--- a/rebuild/src/compiled/00/4e/CBalverineBattleDef_Transfer_004e3c24.cpp
++++ b/rebuild/src/compiled/00/4e/CBalverineBattleDef_Transfer_004e3c24.cpp
+@@ -1,20 +1,15 @@
+-// Leaf: ?CBalverineBattleDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
+-#pragma optimize("s",on)
+-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+-    template <class T> void Transfer(T& value);                 // 0x00431061 Transfer(float&)
+-};
+-
+-class CVillagerInteractionsDef { public:
+-    char pad[0x3c];
+-    int fieldA;   // +0x3c
+-    int fieldB;   // +0x40
+-    int fieldC;   // +0x44
+-};
+-
+-void __fastcall CBalverineBattleDef_Transfer(CVillagerInteractionsDef* def, void* /*edx*/, CPersistContext* ctx)
++// Leaf: ?Transfer@CBalverineBattleDef@@UAEXAAVCPersistContext@@@Z
++// Naming (R1, 2026-12-24): the self was ?CBalverineBattleDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CBALVERINEBATTLEDEF_TRANSFER_DECL
++#include "engine/CBalverineBattleDef.h"
++#include "engine/CPersistContext.h"                 // template <class T> void Transfer(T&)
++#pragma optimize("s", on)
++void CBalverineBattleDef::Transfer(CPersistContext& context)
+ {
+-    ctx->Transfer(*(float*)&(def->fieldA));
+-    ctx->Transfer(*(float*)&(def->fieldB));
+-    ctx->Transfer(*(float*)&(def->fieldC));
++    context.Transfer(SecondsBetweenLunges);
++    context.Transfer(LungeAttackDamage);
++    context.Transfer(TimeInTrees);
+ }
+-// Stand-in (owner rule 2026-11-05): CBalverineBattleDef_Transfer for CBalverineBattleDef::Transfer; RTTI vtable slot ?Transfer@CBalverineBattleDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3.cpp b/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3.cpp
+--- a/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3.cpp
++++ b/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3.cpp
+@@ -58,6 +58,7 @@ class CObjectAugmentationParticleSet;
+ class CDefString { public: long TablePos; };
+ class CObjectAugmentationsDef : public CSubDefClassBase { public:
+     CObjectAugmentationsDef();
++    virtual ~CObjectAugmentationsDef();                  // out of line (0x004ECAFD): the deleting destructor 0x004ECAE1 calls it
+     long                                                               NumberOfSlots;                          // +0x28
+     long                                                               MaximumNumberOfSlots;                   // +0x2C
+     std::map<EObjectAugmentationType, CObjectAugmentationParticleSet>  AugmentationParticles;                  // +0x30
+diff --git a/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_scalardeletingdestructor_004ecae1.cpp b/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_scalardeletingdestructor_004ecae1.cpp
+--- a/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_scalardeletingdestructor_004ecae1.cpp
++++ b/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_scalardeletingdestructor_004ecae1.cpp
+@@ -1,11 +1,7 @@
++// Thin row of 0x004EBBA3: the unit that stores the class table.
++// Leaf: ??_GCObjectAugmentationsDef@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CObjectAugmentationsDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004ECAE1.
++// TU: VC7.1 emits this function in the unit of the row 0x004EBBA3, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004ECAFD now binds its PDB spelling ??1CObjectAugmentationsDef@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CObjectAugmentationsDef_Destruct@@YIXPAX@Z.
+-class CObjectAugmentationsDef { public: virtual ~CObjectAugmentationsDef(); };
+-void* __fastcall CObjectAugmentationsDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    reinterpret_cast<CObjectAugmentationsDef*>(def)->CObjectAugmentationsDef::~CObjectAugmentationsDef();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/4e/CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3.cpp"
+diff --git a/rebuild/src/compiled/00/4e/CReadableDef_Copy_004e00a3.cpp b/rebuild/src/compiled/00/4e/CReadableDef_Copy_004e00a3.cpp
+--- a/rebuild/src/compiled/00/4e/CReadableDef_Copy_004e00a3.cpp
++++ b/rebuild/src/compiled/00/4e/CReadableDef_Copy_004e00a3.cpp
+@@ -1,19 +1,12 @@
+ // CReadableDef::Copy @ 004e00a3
+-class CDefClassBase { public: char pad[0x40]; 
+-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+-};
+-
+-struct CReadableBase {
+-};
+-
+-class CReadableDef : public CReadableBase { public:
+-    unsigned char field25pad[0x25];
+-    unsigned char UseInfoDisplay; // 0x25
+-    void Copy(CDefClassBase const* src);
+-};
+-
+-void __fastcall CReadableDef_Copy(CReadableDef* self, int /*edx*/, CDefClassBase const* src)
++// Leaf: ?Copy@CReadableDef@@UAEXPBVCDefClassBase@@@Z
++// Naming (R1, 2026-12-24): the self was ?CReadableDef_Copy@@YIXPAVCReadableDef@@HPBVCDefClassBase@@@Z.
++#include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
++#define FABLE_RETAIL_CREADABLEDEF_DEF_VIRTUALS
++#include "engine/CReadableDef.h"
++void CReadableDef::Copy(const CDefClassBase* other)
+ {
+-    ((CDefClassBase*)(self))->operator=(*(const CDefClassBase*)(src));
+-    self->UseInfoDisplay = ((const CReadableDef*)src)->UseInfoDisplay;
+-}
+\ No newline at end of file
++    *this = *static_cast<const CReadableDef*>(other);     // the implicit assignment
++}
+diff --git a/rebuild/src/compiled/00/4e/CTCHaste_CTCHaste_004e0c61.cpp b/rebuild/src/compiled/00/4e/CTCHaste_CTCHaste_004e0c61.cpp
+--- a/rebuild/src/compiled/00/4e/CTCHaste_CTCHaste_004e0c61.cpp
++++ b/rebuild/src/compiled/00/4e/CTCHaste_CTCHaste_004e0c61.cpp
+@@ -18,16 +18,17 @@
+ // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase_Calls (which bound ??0CTCBase_Calls@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
+ //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCHaste@@QAE@AAVCThing@@@Z).
+ 
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
+ #pragma optimize("s", on)
+ 
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+ class CThing;
+ 
++typedef std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > > TMultipliersTree;
+ struct CHasteMultiplierMap {                     // std::map<void*, float> (retail 12 bytes)
+-    void* _Myhead;
+-    void* _Reserved;
+-    unsigned long _Mysize;
++    TMultipliersTree m_tree;                     // its destructor 0x004DFA05 is called by the deleting destructor 0x004E2B68
+     CHasteMultiplierMap();                       // 0x004DF9A0
+ };
+ 
+diff --git a/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp b/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp
+--- a/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp
++++ b/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp
+@@ -1,20 +1,6 @@
+-// CTCHaste::`scalar deleting destructor'(unsigned int) -- destroy the Multipliers map at +0x18, then the CTCBase part, and free the block when bit 0 is set
+-// Leaf: ?CTCHaste_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++// Thin row of 0x004E0C61: the unit that stores the class table.
++// Leaf: ??_GCTCHaste@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CTCHaste_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E2B68, slot 0 of the vftable 0x012423CC. Callees: ~_Rb_tree<void*, pair<void* const, float> > 0x004DD4DB,
+-//   ~CTCBase 0x00686830.
+-#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+-#include "stlport/fable_map.h"
+-#pragma optimize("s", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-typedef std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > > TMultipliersTree;
+-void* __fastcall CTCHaste_CompositeScalarDeletingDestructor(void* haste, int, unsigned int flags)
+-{
+-    ((TMultipliersTree*)(static_cast<unsigned char*>(haste) + 24))->~TMultipliersTree();
+-    ((CTCBase*)(haste))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(haste);
+-    return haste;
+-}
++// TU: VC7.1 emits this function in the unit of the row 0x004E0C61, included below with no code of its own (Option S).
++#include "../src/compiled/00/4e/CTCHaste_CTCHaste_004e0c61.cpp"
+diff --git a/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryOut_004e910f.cpp b/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryOut_004e910f.cpp
+--- a/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryOut_004e910f.cpp
++++ b/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryOut_004e910f.cpp
+@@ -1,5 +1,6 @@
+ // _global::GFSerialiseMapBinaryOut(CDataOutputStream& stream, const map<EObjectAugmentationType, CWeaponTrailGraphicSet>& value) -- write the element count, then every augmentation key and its weapon-trail graphic set (Attack, Knockdown) in key order
+-// Leaf: GFSerialiseMapBinaryOut
++// Leaf: ??$GFSerialiseMapBinaryOut@VCWeaponTrailGraphicSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@@Z
++// Naming (R1, 2026-12-24): the self was ??$GFSerialiseMapBinaryOut@VCWeaponTrailGraphicSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E910F, 71 bytes, `ret` (__fastcall: the stream in ecx, the map in edx).
+ // Identity: the writer twin of the landed GFSerialiseMapBinaryIn<CWeaponTrailGraphicSet, EObjectAugmentationType> @ 0x004E9156
+ //   (same TU); the caller 0x004E90DA is the CPersistContext map transfer switch (its save arm passes the context's output
+@@ -25,8 +26,6 @@ public:
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ 
+-struct CDataOutputStreamWriter : CDataOutputStream {
+-};
+ enum EObjectAugmentationType { OBJECT_AUGMENTATION_NONE = 0, OBJECT_AUGMENTATION_FORCE_DWORD = 0x7fffffff };
+ class CWeaponTrailGraphicSet {
+ public:
+@@ -59,7 +58,8 @@ template <class V> struct _Rb_tree_iterator {
+     _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
+     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+ };
+-template <class K, class V, class C> class map {
++template <class T> class allocator { };
++template <class K, class V, class C, class A = allocator<pair<const K, V> > > class map {
+ public:
+     typedef pair<const K, V> value_type;
+     typedef _Rb_tree_iterator<value_type> const_iterator;
+@@ -73,17 +73,17 @@ public:
+ }
+ template <class T> struct CPersistTraits;
+ template <> struct CPersistTraits<EObjectAugmentationType> {
+-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const EObjectAugmentationType& value) const { stream.WriteSLONG((long)value); }
++    void TransferBinaryOut(CDataOutputStream& stream, const EObjectAugmentationType& value) const { stream.WriteSLONG((long)value); }
+ };
+ template <> struct CPersistTraits<CWeaponTrailGraphicSet> {
+-    FABLE_FORCEINLINE void TransferBinaryOut(CDataOutputStreamWriter& stream, const CWeaponTrailGraphicSet& value) const
++    FABLE_FORCEINLINE void TransferBinaryOut(CDataOutputStream& stream, const CWeaponTrailGraphicSet& value) const
+     {
+         stream.WriteSLONG(value.Attack);
+         stream.WriteSLONG(value.Knockdown);
+     }
+ };
+ template <class V, class K, class C>
+-void __fastcall GFSerialiseMapBinaryOut(CDataOutputStreamWriter& stream, const std::map<K, V, C>& value)
++void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& stream, const std::map<K, V, C>& value)
+ {
+     CPersistTraits<K> keyTraits;
+     CPersistTraits<V> valueTraits;
+@@ -94,4 +94,4 @@ void __fastcall GFSerialiseMapBinaryOut(CDataOutputStreamWriter& stream, const s
+     }
+ }
+ template void __fastcall GFSerialiseMapBinaryOut<CWeaponTrailGraphicSet, EObjectAugmentationType, std::less<EObjectAugmentationType> >(
+-    CDataOutputStreamWriter& stream, const std::map<EObjectAugmentationType, CWeaponTrailGraphicSet, std::less<EObjectAugmentationType> >& value);
+\ No newline at end of file
++    CDataOutputStream& stream, const std::map<EObjectAugmentationType, CWeaponTrailGraphicSet, std::less<EObjectAugmentationType> >& value);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/50/CLayer_SetAllPolys_0050ee40.cpp b/rebuild/src/compiled/00/50/CLayer_SetAllPolys_0050ee40.cpp
+--- a/rebuild/src/compiled/00/50/CLayer_SetAllPolys_0050ee40.cpp
++++ b/rebuild/src/compiled/00/50/CLayer_SetAllPolys_0050ee40.cpp
+@@ -1,26 +1,19 @@
+-// CLayer::SetAllPolys() -- reset all 256 polygons of the layer (0x84 bytes each): the trailing count (+0x80) cleared, then the 0x80-byte vertex block zeroed; returns `this`
+-// Leaf: SetAllPolys
++// CFileLargeThemePalette::CFileLargeThemePalette() (Ego_r.pdb, FableWin.pdb): 256 entries, each with index 0 and an empty name.
++// Leaf: ??0CFileLargeThemePalette@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ?SetAllPolys@CLayer@@QAEPAU1@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0050EE40, length 52 bytes.
+-// Shape: `this` in ebp, the polygon pointer in edx, a count-down in esi, the block zeroed with `rep stosd` (the intrinsic memset of 0x80 bytes), `ret`.
+-extern "C" void* __cdecl memset(void* block, int value, unsigned int size);
++#include <string.h>
+ #pragma intrinsic(memset)
+-
+-struct SLayerPoly_0050ee40 {                       // 0x84 bytes
+-    unsigned char m_vertices[0x80];                // +0x00
+-    long          m_count;                         // +0x80
++class CFileLargeThemePaletteEntry { public:        // Ego_r.pdb, 132 bytes
++    CFileLargeThemePaletteEntry() { ThemePaletteThemeDefIndex = 0; memset(ThemePaletteEntryName, 0, sizeof(ThemePaletteEntryName)); }
++    char ThemePaletteEntryName[128];
++    long ThemePaletteThemeDefIndex;
+ };
+-
+-struct CLayer {
+-    SLayerPoly_0050ee40 m_polys[256];              // +0x00
+-    CLayer* SetAllPolys();
++class CFileLargeThemePalette {
++    CFileLargeThemePaletteEntry FileThemePaletteEntry[256];
++public:
++    CFileLargeThemePalette();
+ };
+-
+-CLayer* CLayer::SetAllPolys()
++CFileLargeThemePalette::CFileLargeThemePalette()
+ {
+-    SLayerPoly_0050ee40* poly = m_polys;
+-    for (long n = 256; n; --n, ++poly) {
+-        poly->m_count = 0;
+-        memset(poly->m_vertices, 0, sizeof(poly->m_vertices));
+-    }
+-    return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/50/CWADBank_GetDataFormatVersion_0050b450.cpp b/rebuild/src/compiled/00/50/CWADBank_GetDataFormatVersion_0050b450.cpp
+--- a/rebuild/src/compiled/00/50/CWADBank_GetDataFormatVersion_0050b450.cpp
++++ b/rebuild/src/compiled/00/50/CWADBank_GetDataFormatVersion_0050b450.cpp
+@@ -1,10 +1,15 @@
+ // CWADBank::GetDataFormatVersion @ 0x0050b450
+-// Leaf: ?CWADBank_GetDataFormatVersion@@YAHXZ
++// Leaf: ?GetDataFormatVersion@CWADBank@@MAEKXZ
++// Naming (R1, 2026-12-24): the self was ?CWADBank_GetDataFormatVersion@@YAHXZ.
+ // Retail bytes: (bytes left out) =>  mov eax, 2 ; ret
+ // __fastcall: this is passed in ecx but unused; the method just returns
+ // the constant data-format version 2. A plain int-returning function
+ // lowers to exactly `mov eax,2 ; ret`.
+-int CWADBank_GetDataFormatVersion()
++class CWADBank { public:
++protected:
++    virtual unsigned long GetDataFormatVersion();        // private or protected in both donors; the table slot of CWADBank
++};
++unsigned long CWADBank::GetDataFormatVersion()
+ {
+     return 2;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/54/NUISystemCScrollingComponent_Initialise_00547160.cpp b/rebuild/src/compiled/00/54/NUISystemCScrollingComponent_Initialise_00547160.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCScrollingComponent_Initialise_00547160.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCScrollingComponent_Initialise_00547160.cpp
+@@ -1,10 +1,10 @@
+ // NUISystem::CScrollingComponent::Initialise() -- initialise the changing-state base and set state3 vertical offset beyond the lowest child
+-// Leaf: Initialise
++// Leaf: ?Initialise@CScrollingComponent@NUISystem@@UAEXXZ
++// Naming (R1, 2026-12-24): the self was ?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ.
+ // Retail00547160,217 bytes ending ret00547238;7 trailing int3 bytes excluded.
+ // Shared header is donor-sized flattened and lacks inherited children/states; method view uses
+ // established component States+24 and8-byte child records+b0. CUIState Position.Y+c agrees PDB.
+ // Base Initialise0052C730, state-map operator[]0042D5B1, virtual GetCurrentState slot50/GetSize slot23.
+-#include "engine/CScrollingComponent.h"
+ // NF44 (round 6): the local C2DVector / CUIState / state-map stand-ins replaced by the shared engine/C2DVector.h,
+ // engine/NUISystem_CUIState.h and stlport/fable_map.h (FABLE_RETAIL_STLP_MAP + _INDEX_DECL_ONLY: operator[] out of line), so the
+ // subscript binds STLport map<unsigned long, NUISystem::CUIState>::operator[] 0x0042D5B1 (the landed row spelling).
+@@ -14,7 +14,6 @@
+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+ #include "stlport/fable_map.h"
+ // Naming (NF481 gen): 0x0052C730 ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ (was ?Initialise@CChangingStateComponentCalls@NUISystem@@QAEXXZ, MEMBER)
+-namespace NUISystem { class CChangingStateComponent { public: virtual void Initialise(void); }; }  // NF481: PDB declaration (bodiless, r3)
+ namespace NUISystem {
+ typedef std::map<unsigned long, CUIState> CStateMap;   // STLport, 12 bytes (0x0042D5B1 operator[])
+ struct CComponentCalls {
+@@ -71,19 +70,18 @@ struct CComponentCalls {
+     virtual CUIState* GetCurrentState();
+ };
+ struct CCountedComponent { CComponentCalls* Data; void* Info; };
+-struct CChangingStateComponentCalls {
+-    void* VTable;
++class CChangingStateComponent { public:
+     unsigned char LeadingState[0x24-4];
+     CStateMap States;
+     unsigned char BeforeChildren[0xb0-0x30];
+     CCountedComponent* ChildrenStart; CCountedComponent* ChildrenFinish; CCountedComponent* ChildrenEnd;
+     unsigned char RemainingState[0x15c-0xbc];
+     unsigned long size() const {return ChildrenFinish-ChildrenStart;}
+-    void Initialise(); //0052C730
++    virtual void Initialise(); //0052C730
+ };
+-struct CScrollingComponentInitialiseView : CChangingStateComponentCalls { void Initialise(); };
+-void CScrollingComponentInitialiseView::Initialise() {
+-    reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::Initialise();
++class CScrollingComponent : public CChangingStateComponent { public: virtual void Initialise(); };
++void CScrollingComponent::Initialise() {
++    CChangingStateComponent::Initialise();
+     float maximum=0.0f;
+     unsigned long lowest=0;
+     for(unsigned long i=0;i<size();++i) {
+diff --git a/rebuild/src/compiled/00/55/CClickable_OnUnhovered_0055aef0.cpp b/rebuild/src/compiled/00/55/CClickable_OnUnhovered_0055aef0.cpp
+--- a/rebuild/src/compiled/00/55/CClickable_OnUnhovered_0055aef0.cpp
++++ b/rebuild/src/compiled/00/55/CClickable_OnUnhovered_0055aef0.cpp
+@@ -1,205 +1,15 @@
+-// NUISystem::CClickable::OnUnhovered() -- CHoverable::OnUnhovered(), then stop observing the four click events (0x1a, 0x1f, 0x1b, 0x20)
++// NUISystem::CClickable::OnUnhovered() (Ego_r.pdb, FableWin.pdb): the base first, then stops observing the four mouse button events.
++// Leaf: ?OnUnhovered@CClickable@NUISystem@@MAEXXZ
++// Naming (R1, 2026-12-24): the self was ?OnUnhovered@CClickable_Retail@@QAEXXZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0055AEF0, length 50 bytes.
+-// Callees: CHoverable::OnUnhovered @ 0x0055B9A0 (direct base call), CObserver vtable slot 4
+-// StopObservingEvent(long) (+0x10 on the +4 subobject). The manifest's "OnHovered" label is propagated
+-// from the byte-alike 0x0055AEB0; this body calls the unhover base and slot 4, i.e. the mirror image.
+-// Retail NUISystem component model (Ego_r.pdb minus 0x30: the retail CHoverable is 0x16c bytes, the
+-// PDB's 0x19c; engine/CHoverable.h and engine/CObserver.h therefore disagree with the bytes, hence the
+-// `_Retail` names). Three vtables are stored by every constructor in the chain: the primary
+-// component interface at +0 (135 slots), the CObserver base at +4 (6 slots, then its 12-byte event
+-// set and the PreventObservation flag -> 0x14 bytes) and a third 4-byte interface base at +0x18.
+-struct CComponentInterface {                                 // primary vtable (CClickable: 0x0124BD2C, CDraggable: 0x0124BA94)
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void v012();
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void v021();
+-    virtual void v022();
+-    virtual void v023();
+-    virtual void v024();
+-    virtual void v025();
+-    virtual void v026();
+-    virtual void v027();
+-    virtual void v028();
+-    virtual void v029();
+-    virtual void v030();
+-    virtual void v031();
+-    virtual void v032();
+-    virtual void v033();
+-    virtual void v034();
+-    virtual void v035();
+-    virtual void v036();
+-    virtual void v037();
+-    virtual void v038();
+-    virtual void v039();
+-    virtual void v040();
+-    virtual void v041();
+-    virtual void v042();
+-    virtual void v043();
+-    virtual void v044();
+-    virtual void v045();
+-    virtual void v046();
+-    virtual void v047();
+-    virtual void ChangeState(long state);                  // slot 48 (+0xc0): CChangingStateComponent::ChangeState @ 0x0052CF40
+-    virtual void v049();
+-    virtual void v050();
+-    virtual void v051();
+-    virtual void v052();
+-    virtual void v053();
+-    virtual void v054();
+-    virtual void v055();
+-    virtual void v056();
+-    virtual void v057();
+-    virtual void v058();
+-    virtual void v059();
+-    virtual void v060();
+-    virtual void v061();
+-    virtual void v062();
+-    virtual void v063();
+-    virtual void v064();
+-    virtual void v065();
+-    virtual void v066();
+-    virtual void v067();
+-    virtual void v068();
+-    virtual void v069();
+-    virtual void v070();
+-    virtual void v071();
+-    virtual void v072();
+-    virtual void v073();
+-    virtual void v074();
+-    virtual void v075();
+-    virtual void v076();
+-    virtual void v077();
+-    virtual void v078();
+-    virtual void v079();
+-    virtual void v080();
+-    virtual void v081();
+-    virtual void v082();
+-    virtual void v083();
+-    virtual void v084();
+-    virtual void v085();
+-    virtual void v086();
+-    virtual void v087();
+-    virtual void v088();
+-    virtual void v089();
+-    virtual void v090();
+-    virtual void v091();
+-    virtual void v092();
+-    virtual void v093();
+-    virtual void v094();
+-    virtual void v095();
+-    virtual void v096();
+-    virtual void v097();
+-    virtual void v098();
+-    virtual void v099();
+-    virtual void v100();
+-    virtual void v101();
+-    virtual void v102();
+-    virtual void v103();
+-    virtual void v104();
+-    virtual void v105();
+-    virtual void v106();
+-    virtual void v107();
+-    virtual void v108();
+-    virtual void v109();
+-    virtual void v110();
+-    virtual void v111();
+-    virtual void v112();
+-    virtual void v113();
+-    virtual void v114();
+-    virtual void v115();
+-    virtual void v116();
+-    virtual void v117();
+-    virtual void v118();
+-    virtual void v119();
+-    virtual void v120();
+-    virtual void v121();
+-    virtual void v122();
+-    virtual void v123();
+-    virtual void v124();
+-    virtual void v125();
+-    virtual void v126();
+-    virtual void v127();
+-    virtual void v128();
+-    virtual void v129();
+-    virtual void v130();
+-    virtual void ExecuteActions(void* actions);           // slot 131 (+0x20c): CComponent::ExecuteActions @ 0x005309B0
+-    virtual void v132();
+-    virtual void v133();
+-};
+-
+-struct CObserver_Retail {                                    // vtable at +4 (CClickable: 0x0124BD08, CDraggable: 0x0124BA70)
+-    virtual void v0();
+-    virtual void ProcessEvent();                             // slot 1: CClickable::ProcessEvent @ 0x0055AD60
+-    virtual void v2();
+-    virtual void ObserveEvent(long event);                   // slot 3: CObserver::ObserveEvent @ 0x0052DA20
+-    virtual void StopObservingEvent(long event);             // slot 4 (@ 0x0055BD50, label propagated)
+-    virtual void v5();
+-    unsigned char _body[0x10];                               // EventsToObserve (12-byte set), PreventObservation
+-};
+-
+-struct CEventSinkInterface {                                 // vtable at +0x18 (CClickable: 0x0124BD00, CDraggable: 0x0124BA68)
+-    virtual void v0();
+-    virtual void v1();
+-    virtual void v2();
+-    virtual void v3();
+-};
+-
+-struct CActionList;                                          // std::list<CCountedPointer<NUISystem::CAction>>
+-
+-struct CHoverable_Retail : CComponentInterface, CObserver_Retail, CEventSinkInterface {
+-    unsigned char _component[0x15c - 0x1c];                  // CComponent .. CChangingStateComponent state (+0x14c)
+-    long         StateBeforeHovered;                         // +0x15c
+-    bool         WasHovered;                                 // +0x160
+-    CActionList* PActionsOnHovered;                          // +0x164
+-    CActionList* PActionsOnUnhovered;                        // +0x168  (size 0x16c)
+-    CHoverable_Retail(long owner);                           // 0x0055BA20
+-    void OnHovered();                                        // 0x0055BAE0
+-    void OnUnhovered();                                      // 0x0055B9A0
+-    void OnDeactivate();                                     // 0x0055BDE0
+-};
+-
+-struct CClickable_Retail : CHoverable_Retail {               // retail 0x194 bytes (PDB 0x1c4)
+-    long         StateBeforeLeftClicked;                     // +0x16c
+-    bool         WasLeftClicked;                             // +0x170
+-    CActionList* PActionsOnLeftClicked;                      // +0x174
+-    CActionList* PActionsOnLeftHeld;                         // +0x178
+-    CActionList* PActionsOnLeftUnclicked;                    // +0x17c
+-    long         StateBeforeRightClicked;                    // +0x180
+-    bool         WasRightClicked;                            // +0x184
+-    CActionList* PActionsOnRightClicked;                     // +0x188
+-    float        InputDelay;                                 // +0x18c (set by InitialiseInputDelay)
+-    float        LastInputTime;                              // +0x190
+-    CClickable_Retail(long owner);                           // 0x0055B460
+-    void InitialiseInputDelay();                             // 0x0055B040 (label "SetupRumbleAction_Strong" is an auto-name)
+-    void OnLeftUnclicked();                                  // 0x0055ACF0
+-    void OnHovered();                                        // 0x0055AEB0
+-    void OnUnhovered();                                      // 0x0055AEF0
+-    void OnDeactivate();                                     // 0x0055AF30
+-};
+-
+-void CClickable_Retail::OnUnhovered()
++#include "engine/NUISystem_CClickable.h"
++namespace NUISystem {
++void CClickable::OnUnhovered()
+ {
+-    CHoverable_Retail::OnUnhovered();
+-    StopObservingEvent(0x1a);
+-    StopObservingEvent(0x1f);
+-    StopObservingEvent(0x1b);
+-    StopObservingEvent(0x20);
+-}
+\ No newline at end of file
++    CHoverable::OnUnhovered();
++    IgnoreEvent((EEvent)0x1a);
++    IgnoreEvent((EEvent)0x1f);
++    IgnoreEvent((EEvent)0x1b);
++    IgnoreEvent((EEvent)0x20);
++}
++}
+diff --git a/rebuild/src/compiled/00/5f/global_ConstructString_005fa0d5.cpp b/rebuild/src/compiled/00/5f/global_ConstructString_005fa0d5.cpp
+--- a/rebuild/src/compiled/00/5f/global_ConstructString_005fa0d5.cpp
++++ b/rebuild/src/compiled/00/5f/global_ConstructString_005fa0d5.cpp
+@@ -1,3 +1,22 @@
+-#pragma optimize("s",on)
+-int __stdcall h_005fa0d5(int a, int z, int b);
+-int __stdcall fn_005fa0d5(int a1, int a2){ return h_005fa0d5(a1, 0, a2); }
+\ No newline at end of file
++// std::partial_sort of pair<long,long> with CKeyPairCompareLess<long,long> (STLport 4.6 _algo.h): forwards to __partial_sort 0x005F9DA3. Called by __introsort_loop 0x005FA2F6.
++// Leaf: ??$partial_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@00V?$CKeyPairCompareLess@JJ@@@Z
++// Naming (R1, 2026-12-24): the self was ?fn_005fa0d5@@YGHHH@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005FA0D5.
++#pragma optimize("s", on)
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++}
++template <class K, class V> class CKeyPairCompareLess { public:
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
++};
++namespace std {
++template <class RandomAccessIter, class T, class Compare>
++void __fastcall __partial_sort(RandomAccessIter first, RandomAccessIter middle, RandomAccessIter last, T*, Compare comp);
++template <class RandomAccessIter, class Compare>
++void __fastcall partial_sort(RandomAccessIter first, RandomAccessIter middle, RandomAccessIter last, Compare comp)
++{
++    __partial_sort(first, middle, last, (pair<long, long>*)0, comp);
++}
++template void __fastcall partial_sort<pair<long, long>*, CKeyPairCompareLess<long, long> >(
++    pair<long, long>*, pair<long, long>*, pair<long, long>*, CKeyPairCompareLess<long, long>);
++}
+diff --git a/rebuild/src/compiled/00/5f/std_introsortloop_005fa2f6.cpp b/rebuild/src/compiled/00/5f/std_introsortloop_005fa2f6.cpp
+--- a/rebuild/src/compiled/00/5f/std_introsortloop_005fa2f6.cpp
++++ b/rebuild/src/compiled/00/5f/std_introsortloop_005fa2f6.cpp
+@@ -1,5 +1,5 @@
+ // std::__introsort_loop(pair<long,long>* first, pair<long,long>* last, pair<long,long>*, int depth_limit, CKeyPairCompareLess<long,long> comp) -- STLport introsort loop: median-of-three partition and recurse on the right part while more than 16 pairs remain, falling back to partial_sort when the depth limit runs out
+-// Leaf: ??$__introsort_loop@
++// Leaf: ??$__introsort_loop@PAU?$pair@JJ@std@@U12@HV?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@00HV?$CKeyPairCompareLess@JJ@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005FA2F6, 139 bytes, `ret 0Ch` (/Gr TU: first in ecx -> ebx, last in edx ->
+ //   edi; the value-type tag pointer, the depth limit and the empty comparator on the stack).
+ // Callees: __median 0x005F84F3, __unguarded_partition 0x005F8CE2, itself, partial_sort 0x005FA0D5 (the out-of-line
+diff --git a/rebuild/src/compiled/00/5f/std_partialsort_005f9da3.cpp b/rebuild/src/compiled/00/5f/std_partialsort_005f9da3.cpp
+--- a/rebuild/src/compiled/00/5f/std_partialsort_005f9da3.cpp
++++ b/rebuild/src/compiled/00/5f/std_partialsort_005f9da3.cpp
+@@ -1,5 +1,5 @@
+ // std::__partial_sort(pair<long,long>* first, pair<long,long>* middle, pair<long,long>* last, pair<long,long>*, CKeyPairCompareLess<long,long> comp) -- STLport partial sort: heapify [first, middle), pop every smaller element of [middle, last) into the heap, then sort the heap
+-// Leaf: ??$__partial_sort@
++// Leaf: ??$__partial_sort@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@000V?$CKeyPairCompareLess@JJ@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F9DA3, 85 bytes, `ret 0Ch` (/Gr TU: first in ecx -> edi, middle in edx ->
+ //   ebx; last, the value-type tag pointer and the empty comparator on the stack).
+ // Callees: make_heap 0x005F93E6 (the out-of-line front end of __make_heap), __pop_heap 0x005F8D82 (landed),
+diff --git a/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646d90.cpp b/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646d90.cpp
+--- a/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646d90.cpp
++++ b/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646d90.cpp
+@@ -1,38 +1,71 @@
+ // CMultiStatBar::GetCurrentChange() -- the change of the first queued entry (the list at +0x68: the sentinel's next node's value at +8), or 6 when the bar is in state 1 (+0x28) or the list is empty
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00646D90, length 23 bytes.
+-// Leaf: GetCurrentChange
++// Leaf: ?GetCurrentType@CMultiStatBar@NPlayerGui@@QBE?AW4EStatUpdateType@@XZ
++// Naming (R1, 2026-12-24): the self was ?GetCurrentChange@CMultiStatBar@@QAEJXZ.
+ // Shape: the size-optimised module (`push 6 ; pop eax`), no frame, `ret`.
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_INCLUDE_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWEXPERIENCE_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXF_CORNERS
++#define FABLE_RETAIL_C2DBOXF_EXTENTS
++#define FABLE_RETAIL_C2DBOXF_COPY
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
++#define FABLE_RETAIL_CPLAYERGUI_DRAWTEXT
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_CPLAYERGUI_EXPERIENCE_PASS23
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_MAINFONT
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
++#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
++#define FABLE_RETAIL_CFONTBANK
++#define FABLE_RETAIL_CFONTBANK_BASE
++#define FABLE_RETAIL_NPLAYERGUI_GFTOSCREEN_BOX_PASS23
++#define FABLE_RETAIL_CFONTBANK_STRING_HELPERS
++#include "fable_string.h"
++#include "engine/C2DVector.h"
++#include "engine/C2DExtentsF.h"
++#include "engine/C2DBoxF.h"
++#include "engine/CRGBColour.h"
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/CEnginePrimitivePrepareInfo.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CIEngine.h"
++#include "engine/CGraphicDataBank.h"
++#include "engine/CFontBank.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/NPlayerGui_CMultiStatBar.h"
++#include "engine/NPlayerGui_CDrawExperience.h"
++#include "engine/NPlayerGui_Graphics.h"
+ #pragma optimize("s", on)
+-struct SChangeNode_00646d90 {
+-    SChangeNode_00646d90* m_pNext;                 // +0x00
+-    SChangeNode_00646d90* m_pPrev;                 // +0x04
+-    long                  m_change;                // +0x08
+-};
+-
+-struct CChangeIterator {
+-    SChangeNode_00646d90* m_pNode;
+-    CChangeIterator(SChangeNode_00646d90* node) : m_pNode(node) { }
+-    bool operator!=(const CChangeIterator& other) const { return m_pNode != other.m_pNode; }
+-    long& operator*() const { return m_pNode->m_change; }
+-};
+-struct CChangeList {
+-    SChangeNode_00646d90* m_pHead;
+-    CChangeIterator begin() const { return CChangeIterator(m_pHead->m_pNext); }
+-    CChangeIterator end() const { return CChangeIterator(m_pHead); }
+-    bool empty() const { return m_pHead->m_pNext == m_pHead; }
+-    long& front() const { return m_pHead->m_pNext->m_change; }
+-};
+-struct CMultiStatBar {
+-    unsigned char         _pad00[0x28];
+-    long                  m_state;                 // +0x28
+-    unsigned char         _pad2c[0x3c];
+-    CChangeList           m_changes;               // +0x68
+-    long GetCurrentChange();
+-};
+-
+-long CMultiStatBar::GetCurrentChange()
++namespace NPlayerGui {
++EStatUpdateType CMultiStatBar::GetCurrentType() const
+ {
+-    if (m_state != 1 && !m_changes.empty())
+-        return m_changes.front();
+-    return 6;
++    return GuiMode != 1 && !Updates.empty() ? (*Updates.begin()).Type : (EStatUpdateType)6;
++}
+ }
+diff --git a/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646da7.cpp b/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646da7.cpp
+--- a/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646da7.cpp
++++ b/rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646da7.cpp
+@@ -1,28 +1,70 @@
+-// Leaf: ?CMultiStatBar_GetCurrentChange@@YIJPAUCMultiStatBar@@@Z
++// Leaf: ?GetCurrentChange@CMultiStatBar@NPlayerGui@@QBEJXZ
++// Naming (R1, 2026-12-24): the self was ?CMultiStatBar_GetCurrentChange@@YIJPAUCMultiStatBar@@@Z.
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_INCLUDE_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWEXPERIENCE_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXF_CORNERS
++#define FABLE_RETAIL_C2DBOXF_EXTENTS
++#define FABLE_RETAIL_C2DBOXF_COPY
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
++#define FABLE_RETAIL_CPLAYERGUI_DRAWTEXT
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_CPLAYERGUI_EXPERIENCE_PASS23
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_MAINFONT
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
++#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
++#define FABLE_RETAIL_CFONTBANK
++#define FABLE_RETAIL_CFONTBANK_BASE
++#define FABLE_RETAIL_NPLAYERGUI_GFTOSCREEN_BOX_PASS23
++#define FABLE_RETAIL_CFONTBANK_STRING_HELPERS
++#include "fable_string.h"
++#include "engine/C2DVector.h"
++#include "engine/C2DExtentsF.h"
++#include "engine/C2DBoxF.h"
++#include "engine/CRGBColour.h"
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/CEnginePrimitivePrepareInfo.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CIEngine.h"
++#include "engine/CGraphicDataBank.h"
++#include "engine/CFontBank.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/NPlayerGui_CMultiStatBar.h"
++#include "engine/NPlayerGui_CDrawExperience.h"
++#include "engine/NPlayerGui_Graphics.h"
+ #pragma optimize("s", on)
+-struct Node {
+-    Node* next;            // +0x00
+-    long  pad;             // +0x04
+-    long  pad2;            // +0x08
+-    long  value;           // +0x0c
+-};
+-
+-struct NodeList {          // the list sentinel
+-    Node* head;
+-    bool empty() const { return head->next == head; }
+-    long& front() const { return head->next->value; }
+-};
+-
+-struct CMultiStatBar {
+-    char     pad0[0x28];
+-    long     mode;         // +0x28
+-    char     pad1[0x68 - 0x2c];
+-    NodeList list;         // +0x68
+-};
+-
+-long __fastcall CMultiStatBar_GetCurrentChange(CMultiStatBar* self)
++namespace NPlayerGui {
++long CMultiStatBar::GetCurrentChange() const
+ {
+-    if (self->mode != 1 && !self->list.empty())
+-        return self->list.front();
++    if (GuiMode != 1 && !Updates.empty())
++        return (*Updates.begin()).Change;
+     return 0;
+ }
++}
+diff --git a/rebuild/src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_CQuestInfoElementTick_00656c3c.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_CQuestInfoElementTick_00656c3c.cpp
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_CQuestInfoElementTick_00656c3c.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_CQuestInfoElementTick_00656c3c.cpp
+@@ -1,5 +1,7 @@
+ #pragma optimize("s", on)
+-// NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::CQuestInfoElementTick(long, bool, float) -- a tick-box quest-info element: base element(scale), the graphic, an empty wide-string text and the ticked flag
++// Leaf: ??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@J_NM@Z
++// Naming (R1, 2026-12-24): the self was ??0CQuestInfoElementTick@NPlayerGui@@QAE@J_NM@Z.
++// NPlayerGui::CDrawQuestInfo::CDrawQuestInfo::CQuestInfoElementTick::CQuestInfoElementTick(long, bool, float) -- a tick-box quest-info element: base element(scale), the graphic, an empty wide-string text and the ticked flag
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00656C3C, length 55 bytes.
+ // Callees: the CQuestInfoElement base constructor @ 0x00656795 (one float argument, pushed as a copy:
+ // `fld [esp+0Ch] ; push ecx ; fstp [esp]`; it stores the base vtable 0x0125A2B4, zeroes ID/ScriptID and the handle
+@@ -18,14 +20,18 @@ public:
+ };
+ 
+ namespace NPlayerGui {
++class CDrawQuestInfo { public:
++    class CQuestInfoElement;
++    class CQuestInfoElementTick;
++};
+ 
+-struct CQuestInfoElement {
++class CDrawQuestInfo::CQuestInfoElement { public:
+     virtual void v00();
+     unsigned char _body[0x1c - 4];                 // ID, ScriptID, Scale, PrimitiveHandles
+     CQuestInfoElement(float scale);                // 0x00656795
+ };
+ 
+-struct CQuestInfoElementTick : CQuestInfoElement { // vtable 0x0125A518
++class CDrawQuestInfo::CQuestInfoElementTick : public CDrawQuestInfo::CQuestInfoElement { public: // vtable 0x0125A518
+     virtual void v00();
+     long        Graphic;                           // +0x1c
+     CWideString Text;                              // +0x20
+@@ -33,7 +39,7 @@ struct CQuestInfoElementTick : CQuestInfoElement { // vtable 0x0125A518
+     CQuestInfoElementTick(long graphic, bool ticked, float scale);
+ };
+ 
+-CQuestInfoElementTick::CQuestInfoElementTick(long graphic, bool ticked, float scale)
++CDrawQuestInfo::CQuestInfoElementTick::CQuestInfoElementTick(long graphic, bool ticked, float scale)
+     : CQuestInfoElement(scale), Graphic(graphic), Text(L""), Ticked(ticked)
+ {
+ }
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp
+@@ -1,4 +1,6 @@
+ // CPhysicalPrimitiveCylinder::GetTypeAsString() -- returns "CPhysicalPrimitiveCylinder" as a CCharString
++// Leaf: ?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ
++// Naming (R1, 2026-12-24): the self was ?GetTypeAsString@CPhysicalPrimitiveCylinder_Methods@@QAE?AVCCharString@@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F740, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+ //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+@@ -11,11 +13,13 @@
+ // `CActionDoCreatureAction::GetActionName` is the propagated family label and is NOT trusted.
+ #include "fable_string.h"
+ 
+-struct CPhysicalPrimitiveCylinder_Methods {
+-    CCharString GetTypeAsString();
++namespace NHitLocations {
++class CPhysicalPrimitiveCylinder { public:
++    virtual CCharString GetToken() const;
+ };
+ 
+-CCharString CPhysicalPrimitiveCylinder_Methods::GetTypeAsString()
++CCharString CPhysicalPrimitiveCylinder::GetToken() const
+ {
+     return CCharString("CPhysicalPrimitiveCylinder", -1);
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/global_GFSerialiseVectorBinaryOutENavigatorType_006724f0.cpp b/rebuild/src/compiled/00/67/global_GFSerialiseVectorBinaryOutENavigatorType_006724f0.cpp
+--- a/rebuild/src/compiled/00/67/global_GFSerialiseVectorBinaryOutENavigatorType_006724f0.cpp
++++ b/rebuild/src/compiled/00/67/global_GFSerialiseVectorBinaryOutENavigatorType_006724f0.cpp
+@@ -1,5 +1,6 @@
+ // GFSerialiseVectorBinaryOut<ENavigatorType>(CDataOutputStream& stream, vector<ENavigatorType>& value) -- write the element count, then every navigator type as a signed long
+-// Leaf: ??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@
++// Leaf: ??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z
++// Naming (R1, 2026-12-24): the self was ??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@W4ENavigatorType@@@std@@@Z.
+ //
+ // Retail 0x006724F0, 55 bytes (+ int3 padding to 64), `ret` (__fastcall: the stream in ecx, the vector in edx).
+ // Identity: the only caller is the binary transfer of CThingCreatureDef::NavigatorTypes (0x006724B0, called from
+@@ -21,13 +22,12 @@ public:
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ 
+-struct CDataOutputStreamWriter : CDataOutputStream {
+-};
+ 
+ enum ENavigatorType { NAVIGATOR_TYPE_NONE = -1, NAVIGATOR_TYPE_0 = 0 };
+ 
+ namespace std {
+-template <class T> class vector {
++template <class T> class allocator { };
++template <class T, class A = allocator<T> > class vector {
+ public:
+     T* _M_start;                                            // +0x00
+     T* _M_finish;                                           // +0x04
+@@ -41,14 +41,14 @@ public:
+ template <class T> struct CPersistTraits;
+ template <> struct CPersistTraits<ENavigatorType> {
+     ENavigatorType DefaultVal;
+-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const ENavigatorType* value) const
++    void TransferBinaryOut(CDataOutputStream& stream, const ENavigatorType* value) const
+     {
+         stream.WriteSLONG(*value);
+     }
+ };
+ 
+ template <class T>
+-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std::vector<T>& value)
++void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& value)
+ {
+     CPersistTraits<T> traits;
+     long count = value.size();
+@@ -57,5 +57,5 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std:
+         traits.TransferBinaryOut(stream, &value[i]);
+ }
+ 
+-template void __fastcall GFSerialiseVectorBinaryOut<ENavigatorType>(CDataOutputStreamWriter& stream,
++template void __fastcall GFSerialiseVectorBinaryOut<ENavigatorType>(CDataOutputStream& stream,
+                                                                     std::vector<ENavigatorType>& value);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6a/CThingFilterIsIncapacitated_operator_006a73f0.cpp b/rebuild/src/compiled/00/6a/CThingFilterIsIncapacitated_operator_006a73f0.cpp
+--- a/rebuild/src/compiled/00/6a/CThingFilterIsIncapacitated_operator_006a73f0.cpp
++++ b/rebuild/src/compiled/00/6a/CThingFilterIsIncapacitated_operator_006a73f0.cpp
+@@ -1,24 +1,13 @@
+-// Cons_val_pair_morph_b (retail 0x006a73f0)
+-// Leaf: _Cons_val_pair_morph_b@4
+-// Thiscall-forwarding thunk: takes a single pointer argument off the stack
+-// (as pushed by the caller), moves it into ECX, and tail-calls the real
+-// pair-value constructor helper at retail 0x0085f0c0 (this-in-ecx), then
+-// pops the one stack argument (ret 4).
+-//
+-// Retail bytes: 8b 4c 24 04   mov ecx,[esp+4]
+-//               e8 c7 7c 1b 00 call 0x0085f0c0
+-//               c2 04 00      ret 4
+-
+-struct MorphPair; // opaque; only address is ever touched by this thunk
+-
+-// Real constructor helper, __fastcall (this in ECX, no stack args) so the
+-// call site matches the retail `call` + no extra pushes, and the callee's
+-// own `ret` (not modeled here) cleans nothing else up.
+-// Naming (NF481 gen): 0x0085F0C0 ?IsIncapacitated@NCreatureMode@@YI_NABVCThing@@@Z (was @MorphPair_CtorHelper@4, FREE)
+-class CThing;  // NF481: forward declaration
+-namespace NCreatureMode { bool __fastcall IsIncapacitated(CThing const &); }  /* NF481: PDB declaration (bodiless, r3) */
+-
+-extern "C" void __stdcall Cons_val_pair_morph_b(MorphPair* _Ptr)
++// CThingFilter_IsIncapacitated::operator()(const CThing&) const (Ego_r.pdb, FableWin.pdb): NCreatureMode::IsIncapacitated 0x0085F0C0.
++// Leaf: ??RCThingFilter_IsIncapacitated@@QBE_NABVCThing@@@Z
++// Naming (R1, 2026-12-24): the self was _Cons_val_pair_morph_b@4.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006A73F0.
++class CThing;
++namespace NCreatureMode { bool __fastcall IsIncapacitated(const CThing& thing); }   // 0x0085F0C0
++class CThingFilter_IsIncapacitated { public:
++    bool operator()(const CThing& thing) const;
++};
++bool CThingFilter_IsIncapacitated::operator()(const CThing& thing) const
+ {
+-    NCreatureMode::IsIncapacitated(*reinterpret_cast<CThing const*>(_Ptr));
+-}
+\ No newline at end of file
++    return NCreatureMode::IsIncapacitated(thing);
++}
+diff --git a/rebuild/src/compiled/00/6c/stdlist_pushback_006c91e0.cpp b/rebuild/src/compiled/00/6c/stdlist_pushback_006c91e0.cpp
+--- a/rebuild/src/compiled/00/6c/stdlist_pushback_006c91e0.cpp
++++ b/rebuild/src/compiled/00/6c/stdlist_pushback_006c91e0.cpp
+@@ -1,5 +1,6 @@
+ // std::list::push_back(const CWitnessesSearchingDeed& __x) -- (list<CWitnessesSearchingDeed>) append a copy of the record
+-// Leaf: ?push_back@?$list@VCWitnessesSearchingDeed@@U?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXABVCWitnessesSearchingDeed@@@Z
++// Leaf: ?push_back@?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXABVCWitnessesSearchingDeed@@@Z
++// Naming (R1, 2026-12-24): the self was ?push_back@?$list@VCWitnessesSearchingDeed@@U?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXABVCWitnessesSearchingDeed@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006C91E0, 51 bytes, thiscall, `ret 4`.
+ // Identity (proven): the copy constructor 0x006C5460 is the landed CWitnessesSearchingDeed(const CWitnessesSearchingDeed&) (0x24-byte node); its caller is CTCHeroOpinionDeedLog::PostDeed 0x006C6990 (Ego_r.pdb CTCHeroOpinionDeedLog::OpinionDeedsSearchingForWitnesses is list<CWitnessesSearchingDeed>).
+ // Callees: malloc 0x00BFEA0E (the node allocator), CWitnessesSearchingDeed::CWitnessesSearchingDeed(const CWitnessesSearchingDeed&) 0x006C5460.
+@@ -22,7 +23,7 @@ template <class _Tp> struct _List_node : public _List_node_base {
+     _Tp _M_data;                                          // +0x8
+ };
+ template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> struct allocator {
++template <class _Tp> class allocator { public:
+     FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return static_cast<_Tp*>(malloc(__n * sizeof(_Tp))); }
+ };
+ template <class _Tp> struct _List_iterator {
+diff --git a/rebuild/src/compiled/00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp b/rebuild/src/compiled/00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp
+--- a/rebuild/src/compiled/00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp
+@@ -1,4 +1,6 @@
+ // CCombatRing::AssignAttackerToProng(CProng* prong, CThingCreatureBase* attacker, CAttackingCombatantInfo* info, bool outerRing) -- put the attacker on the prong, grow the ring thickness to fit it, and have the combat manager unsheathe its weapon (type 5 on an outer ring, 4 otherwise)
++// Leaf: ?AssignAttackerToProng@CCombatRing@CDefendingCombatantInfo@@AAEXPAVCProng@2@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z
++// Naming (R1, 2026-12-24): the self was ?AssignAttackerToProng@CCombatRing@@QAEXPAUCProng@@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006EBEE0, 141 bytes (144 with padding).
+ // Callees: CProng::SetPOccupyingAttacker 0x006F17A0, CThingCreatureBase::GetCombatTypeDef 0x00666D10,
+ //          CThingCreatureBase::GetCombatManager 0x00661ED0, CCombatManager::CreatureUnsheathWeapon 0x006EBDD0.
+@@ -35,7 +37,11 @@ class CCombatManager { public:
+     void CreatureUnsheathWeapon(CThingCreatureBase& creature, EUnsheatheWeaponType type);   // 0x006EBDD0 (NF315: ?CreatureUnsheathWeapon@CCombatManager@@QAEXAAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z, Ego_r + FableWin; engine/CCombatManager.h)
+ };
+ 
+-struct CProng {
++class CDefendingCombatantInfo { public:
++    class CProng;
++    class CCombatRing;
++};
++class CDefendingCombatantInfo::CProng { public:
+     void SetPOccupyingAttacker(CThingCreatureBase* attacker);   // 0x006F17A0
+ };
+ 
+@@ -45,15 +51,16 @@ class CAttackingCombatantInfo { public:
+     long CombatWheelRingIndex;             // +0x08
+ };
+ 
+-struct CCombatRing {
++class CDefendingCombatantInfo::CCombatRing { public:
+     float RotationAngle;                   // +0x00
+     float DeltaRotation;                   // +0x04
+     long Index;                            // +0x08
+     float RingThickness;                   // +0x0c
++private:
+     void AssignAttackerToProng(CProng* prong, CThingCreatureBase* attacker, CAttackingCombatantInfo* info, bool outerRing);
+ };
+ 
+-void CCombatRing::AssignAttackerToProng(CProng* prong, CThingCreatureBase* attacker, CAttackingCombatantInfo* info, bool outerRing)
++void CDefendingCombatantInfo::CCombatRing::AssignAttackerToProng(CProng* prong, CThingCreatureBase* attacker, CAttackingCombatantInfo* info, bool outerRing)
+ {
+     info->CombatWheelRingIndex = Index;
+     prong->SetPOccupyingAttacker(attacker);
+diff --git a/rebuild/src/compiled/00/6e/CCombatRing_GetAttackerProng_006e8790.cpp b/rebuild/src/compiled/00/6e/CCombatRing_GetAttackerProng_006e8790.cpp
+--- a/rebuild/src/compiled/00/6e/CCombatRing_GetAttackerProng_006e8790.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatRing_GetAttackerProng_006e8790.cpp
+@@ -1,4 +1,6 @@
+-// CCombatRing::GetAttackerProng(const CThing* attacker) -- the prong whose attacker pointer resolves to this thing, else null
++// CCombatRing::GetAttackerProng(const CThingCreatureBase& attacker) -- the prong whose attacker pointer resolves to this thing, else null
++// Leaf: ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QAEPAVCProng@2@ABVCThingCreatureBase@@@Z
++// Naming (R1, 2026-12-24): the self was ?GetAttackerProng@CCombatRing@@QAEPAUCProng@@PBVCThing@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E8790, length 53 bytes (+ int3 padding).
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 on each prong's attacker pointer (+0x14 of the
+ // 0x1c-byte CDefendingCombatantInfo::CProng; Prongs is the std::vector at +0x10, Ego_r.pdb).
+@@ -24,30 +26,35 @@ public:
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+-struct CProng {                                 // CDefendingCombatantInfo::CProng, sizeof 0x1c
++class CThingCreatureBase;
++class CDefendingCombatantInfo { public:
++    class CProng;
++    class CCombatRing;
++};
++class CDefendingCombatantInfo::CProng { public:                                 // CDefendingCombatantInfo::CProng, sizeof 0x1c
+     unsigned char _pad[0x14];
+-    CIntelligentPointer<CThing> PAttacker;          // +0x14 (CIntelligentPointer<CThing>)
++    CIntelligentPointer<CThingCreatureBase> PAttacker;          // +0x14 (CIntelligentPointer<CThing>)
+ };
+ 
+ struct CProngVector {                           // std::vector<CProng>
+-    CProng* m_pFirst;                           // +0x00
+-    CProng* m_pLast;                            // +0x04
+-    CProng* m_pEnd;                             // +0x08
++    CDefendingCombatantInfo::CProng* m_pFirst;                           // +0x00
++    CDefendingCombatantInfo::CProng* m_pLast;                            // +0x04
++    CDefendingCombatantInfo::CProng* m_pEnd;                             // +0x08
+ };
+ 
+-struct CCombatRing {
++class CDefendingCombatantInfo::CCombatRing { public:
+     float RotationAngle;                        // +0x00
+     float DeltaRotation;                        // +0x04
+     long Index;                                 // +0x08
+     float RingThickness;                        // +0x0c
+     CProngVector Prongs;                        // +0x10
+-    CProng* GetAttackerProng(const CThing* attacker);
++    CProng* GetAttackerProng(const CThingCreatureBase& attacker);
+ };
+ 
+-CProng* CCombatRing::GetAttackerProng(const CThing* attacker)
++CDefendingCombatantInfo::CProng* CDefendingCombatantInfo::CCombatRing::GetAttackerProng(const CThingCreatureBase& attacker)
+ {
+-    for (CProng* prong = Prongs.m_pFirst; prong != Prongs.m_pLast; ++prong) {
+-        if (prong->PAttacker.GetPItem() == attacker)
++    for (CDefendingCombatantInfo::CProng* prong = Prongs.m_pFirst; prong != Prongs.m_pLast; ++prong) {
++        if (prong->PAttacker.GetPItem() == &attacker)
+             return prong;
+     }
+     return 0;
+diff --git a/rebuild/src/compiled/00/6e/CTCTalk_GetAttitude_006e3180.cpp b/rebuild/src/compiled/00/6e/CTCTalk_GetAttitude_006e3180.cpp
+--- a/rebuild/src/compiled/00/6e/CTCTalk_GetAttitude_006e3180.cpp
++++ b/rebuild/src/compiled/00/6e/CTCTalk_GetAttitude_006e3180.cpp
+@@ -1,4 +1,6 @@
+-// CTCTalk::GetAttitude() -- conversation attitude: 10 while the parent's interface-49 component is in mode type 0x56, else the stored Attitude
++// CTCTalk::GetAttitude() const -- conversation attitude: 10 while the parent's interface-49 component is in mode type 0x56, else the stored Attitude
++// Leaf: ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ
++// Naming (R1, 2026-12-24): the self was ?GetAttitude@CTCTalk@@QAEJXZ.
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E3180, length 86 bytes.
+ // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0 (the thing's interface map at +0x44), the
+@@ -42,22 +44,22 @@ class CThing { public:
+     }
+ };
+ 
+-typedef long EConversationAttitude;
++enum EConversationAttitude { };
+ 
+ class CTCTalk { public:
+     virtual void v00();
+     CThing*       ParentThing;               // +0x04
+     unsigned char _pad_0x08[0x10];           // flags, SpeechSample .. SampleDurationFrames
+     EConversationAttitude Attitude;          // +0x18
+-    EConversationAttitude GetAttitude();
++    EConversationAttitude GetAttitude() const;
+ };
+ 
+-EConversationAttitude CTCTalk::GetAttitude()
++EConversationAttitude CTCTalk::GetAttitude() const
+ {
+     CModeComponent* modes;
+     if (ParentThing->GetInterface(&modes, 0x31)) {
+         if (modes->GetCurrentMode()->GetModeType() == 0x56)
+-            return 10;
++            return (EConversationAttitude)10;
+     }
+     return Attitude;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6f/CCombatantMap_erase_006f4e40.cpp b/rebuild/src/compiled/00/6f/CCombatantMap_erase_006f4e40.cpp
+--- a/rebuild/src/compiled/00/6f/CCombatantMap_erase_006f4e40.cpp
++++ b/rebuild/src/compiled/00/6f/CCombatantMap_erase_006f4e40.cpp
+@@ -1,121 +1,20 @@
+-// CCombatantMap::erase(iterator first, iterator last) -- STLport range erase of the UID -> CCombatantInfo tree: [begin, end) clears through the recursive _M_erase; otherwise each node is unlinked, its CCombatantInfo destroyed (defender info out of line, the attacker's sequence vector inline) and freed
+-// Leaf: DestroyNodeAndCleanup
++// std::_Rb_tree<unsigned __int64, pair<const unsigned __int64, CCombatantInfo> >::erase(iterator first, iterator last) (STLport 4.6 _tree.c): clear() for the whole range, else erase(first++). Called by erase(const key_type&) 0x006F50B0.
++// Leaf: ?erase@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@2@0@Z
++// Naming (R1, 2026-12-24): the self was ?DestroyNodeAndCleanup@CCombatantMap@@QAEXPAUSNode@@0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006F4E40, 235 bytes (240 with padding), `ret 8`. The catalog name
+-//   "CCombatantInfo::DestroyNodeAndCleanup" is kept as the leaf; the body is the map's erase(first, last).
+-// Callees: the tree's recursive _M_erase(root) 0x006F4C20, _Rb_tree_rebalance_for_erase 0x0042A34E (__cdecl; landed caller
+-//   0x00835440), CDefendingCombatantInfo::~CDefendingCombatantInfo 0x006F48A0 (value +0x34), the counted-pointer
+-//   _Destroy_range 0x006F2300 (landed; first in ecx, last in edx, the allocator on the stack), free 0x00BFEA14.
+-// Layout: tree {header, count}; node 0x88 bytes = links + key (+0x10) + CCombatantInfo (+0x18): AttackerInfo.CombatSequences
+-//   vector at node +0x40, DefenderInfo at node +0x4c (landed 0x006E9E40 layout).
+-// Shape: the landed 0x00835440 erase-range shape plus the value's inline destructor; the _Destroy_range allocator is a
+-//   temporary bound to a reference (it lands in the dead `first` slot).
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-
+-struct SCountBlock;
+-class CCombatSequenceBase;
+-#include "engine/CCountedPointer.h"
+-
+-struct CRetailAllocator {
+-    CRetailAllocator() { }
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x006F2300 (std::__destroy_aux<CCountedPointer<CCombatSequenceBase>*>)
+-}
+-
+-struct CSequenceVector {                                    // retail vector<CCountedPointer<CCombatSequenceBase>>, 12 bytes
+-    CCountedPointer<CCombatSequenceBase>* _M_start;
+-    CCountedPointer<CCombatSequenceBase>* _M_finish;
+-    CCountedPointer<CCombatSequenceBase>* _M_end_of_storage;
+-    ~CSequenceVector()
+-    {
+-        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-class CAttackingCombatantInfo { public:                            // retail 0x30 bytes
+-    unsigned char _data[0x24];
+-    CSequenceVector CombatSequences;                        // +0x24
+-};
+-
+-class CDefendingCombatantInfo { public:                            // retail 0x3c bytes
+-    unsigned char _data[0x3c];
+-    ~CDefendingCombatantInfo();                             // 0x006F48A0
+-};
+-
+-struct CCombatantInfo {                                     // retail 0x70 bytes
+-    void* Parent;                                           // +0x00
+-    CAttackingCombatantInfo AttackerInfo;                   // +0x04
+-    CDefendingCombatantInfo DefenderInfo;                   // +0x34
+-};
+-
+-struct SCombatantValue {                                    // pair<const unsigned __int64, CCombatantInfo>
+-    unsigned __int64 first;                                 // +0x00
+-    CCombatantInfo second;                                  // +0x08
+-};
+-
+-struct SNode {
+-    long m_color;                                           // +0x00
+-    SNode* m_parent;                                        // +0x04
+-    SNode* m_left;                                          // +0x08
+-    SNode* m_right;                                         // +0x0c
+-};
+-
+-struct SCombatantNode : SNode {
+-    SCombatantValue m_value;                                // +0x10
+-};
+-
+-extern "C" SNode* __cdecl Unlink_0042a34e(SNode* node, SNode** root, SNode** leftmost, SNode** rightmost);   // 0x0042A34E
+-
+-struct CCombatantMap {
+-    SNode* m_header;                                        // +0
+-    unsigned long m_size;                                   // +4
+-    void Erase(SNode* root);                                // 0x006F4C20
+-    static SNode* Successor(SNode* node)
+-    {
+-        if (node->m_right != 0) {
+-            node = node->m_right;
+-            while (node->m_left != 0)
+-                node = node->m_left;
+-        }
+-        else {
+-            SNode* y = node->m_parent;
+-            while (node == y->m_right) {
+-                node = y;
+-                y = y->m_parent;
+-            }
+-            if (node->m_right != y)
+-                node = y;
+-        }
+-        return node;
+-    }
+-    void DestroyNodeAndCleanup(SNode* first, SNode* last);
+-};
+-
+-void CCombatantMap::DestroyNodeAndCleanup(SNode* first, SNode* last)
+-{
+-    if (first == m_header->m_left && last == m_header) {
+-        if (m_size != 0) {
+-            Erase(m_header->m_parent);
+-            m_header->m_left = m_header;
+-            m_header->m_parent = 0;
+-            m_header->m_right = m_header;
+-            m_size = 0;
+-        }
+-    }
+-    else {
+-        while (first != last) {
+-            SNode* victim = first;
+-            first = Successor(first);
+-            SCombatantNode* node = (SCombatantNode*)Unlink_0042a34e(victim, &m_header->m_parent, &m_header->m_left, &m_header->m_right);
+-            node->m_value.~SCombatantValue();
+-            if (node)
+-                free(node);
+-            --m_size;
+-        }
+-    }
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_POSTINC
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "fable_compiler.h"
++#include "engine/C3DVector.h"
++#include "engine/CCombatantInfo.h"
++#include "stlport/fable_map.h"
++typedef std::pair<const unsigned __int64, CCombatantInfo> TCombatantValue;
++typedef std::_Rb_tree<unsigned __int64, TCombatantValue, std::_Select1st<TCombatantValue>, std::less<unsigned __int64>, std::allocator<TCombatantValue> > TCombatantTree;
++template void TCombatantTree::erase(TCombatantTree::iterator, TCombatantTree::iterator);
+diff --git a/rebuild/src/compiled/00/71/CActionDoCreatureAction_GetActionName_00718db0.cpp b/rebuild/src/compiled/00/71/CActionDoCreatureAction_GetActionName_00718db0.cpp
+--- a/rebuild/src/compiled/00/71/CActionDoCreatureAction_GetActionName_00718db0.cpp
++++ b/rebuild/src/compiled/00/71/CActionDoCreatureAction_GetActionName_00718db0.cpp
+@@ -1,19 +1,24 @@
+ // CActionDoCreatureAction::GetActionName  @ 00718db0
++// Leaf: ?GetActionName@CActionDoCreatureAction@NTCScriptedControl@@UBE?AVCCharString@@XZ
++// Naming (R1, 2026-12-24): the self was ?GetActionName@CActionDoCreatureAction@@QAE?AVCCharString@@XZ.
+ // Native __fastcall member: this in ECX (ignored), struct return via hidden
+ // stack pointer, ret 4. Constructs CCharString(0x1265850, -1) into the slot.
+-
+-class CCharString { public:
+-    char* buf;
+-    CCharString(const char* s, long n);
+-    CCharString(const CCharString&);   // forces return-in-memory ABI
+-};
+-
+-struct CActionDoCreatureAction {
+-    int _pad;
+-    CCharString GetActionName();
+-};
+-
+-CCharString CActionDoCreatureAction::GetActionName()
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
++namespace NTCScriptedControl {
++CCharString CActionDoCreatureAction::GetActionName() const
+ {
+     return CCharString("CActionDoCreatureAction", -1);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/71/CMessageOnMorphChanged_CMessageOnMorphChanged_0071b800.cpp b/rebuild/src/compiled/00/71/CMessageOnMorphChanged_CMessageOnMorphChanged_0071b800.cpp
+--- a/rebuild/src/compiled/00/71/CMessageOnMorphChanged_CMessageOnMorphChanged_0071b800.cpp
++++ b/rebuild/src/compiled/00/71/CMessageOnMorphChanged_CMessageOnMorphChanged_0071b800.cpp
+@@ -1,5 +1,6 @@
+ // CMessageOnMorphChanged::CMessageOnMorphChanged() -- base CBase() then this class's vtable
+-// Leaf: ??0CMessageOnMorphChanged@@QAE@XZ
++// Leaf: ??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??0CMessageOnMorphChanged@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071B800, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -11,12 +12,14 @@
+ // bodies of this shape.
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+-struct CMessageOnMorphChanged : CBaseClass {
+-    virtual void v00();                    // this class has its own vtable
++namespace NTCMessages {
++class CMessageOnMorphChanged : public CBaseClass {
++public:                                    // table 0x01265BB0; the destructor is the compiler's own
+     CMessageOnMorphChanged();
+ };
+ 
+ CMessageOnMorphChanged::CMessageOnMorphChanged()
+     : CBaseClass()
+ {
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/71/CTCEmoteIcon_SetEmoteText_0071ac70.cpp b/rebuild/src/compiled/00/71/CTCEmoteIcon_SetEmoteText_0071ac70.cpp
+--- a/rebuild/src/compiled/00/71/CTCEmoteIcon_SetEmoteText_0071ac70.cpp
++++ b/rebuild/src/compiled/00/71/CTCEmoteIcon_SetEmoteText_0071ac70.cpp
+@@ -1,4 +1,6 @@
+ // CTCEmoteIcon::SetEmoteText(EEmotePriority priority, const CWideString& text, float activeTime, float scale) -- show a text emote unless a higher-priority emote is up; an empty text resets the icon to the idle priority
++// Leaf: ?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z
++// Naming (R1, 2026-12-24): the self was ?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071AC70, length 162 bytes (+ int3 padding). __fastcall, `ret 10h`.
+ //         Ego_r.pdb: `?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z`.
+ // Callees: CWideString::operator!=(const wchar_t*) const @ 0x0099B150, CWideString::operator=(const CWideString&) @ 0x0099B7D0,
+@@ -66,10 +68,11 @@ public:
+     bool Enabled;                                   // +0x26
+     CEnginePrimitiveHandle PrimitiveHandle;         // +0x28
+     void SetActiveTimer(float time);                // 0x0071AA50
+-    void SetEmoteText(long priority, const CWideString& text, float activeTime, float scale);
++    enum EEmotePriority { };
++    void SetEmoteText(EEmotePriority priority, const CWideString& text, float activeTime, float scale);
+ };
+ 
+-void CTCEmoteIcon::SetEmoteText(long priority, const CWideString& text, float activeTime, float scale)
++void CTCEmoteIcon::SetEmoteText(EEmotePriority priority, const CWideString& text, float activeTime, float scale)
+ {
+     if (priority <= EmotePriority) {
+         if (text != L"") {
+diff --git a/rebuild/src/compiled/00/71/NTCMessagesCMessageOnMorphChanged_scalardeletingdestructor_0071ee50.cpp b/rebuild/src/compiled/00/71/NTCMessagesCMessageOnMorphChanged_scalardeletingdestructor_0071ee50.cpp
+--- a/rebuild/src/compiled/00/71/NTCMessagesCMessageOnMorphChanged_scalardeletingdestructor_0071ee50.cpp
++++ b/rebuild/src/compiled/00/71/NTCMessagesCMessageOnMorphChanged_scalardeletingdestructor_0071ee50.cpp
+@@ -1,14 +1,6 @@
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-struct CMessageOnMorphChanged {
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CMessageOnMorphChanged_scalar_deleting_destructor(CMessageOnMorphChanged* message, int edx_unused, unsigned int flags)
+-{
+-    ((CBaseClass*)(message))->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(message);
+-    return message;
+-}
+\ No newline at end of file
++// Thin row of 0x0071B800: the unit that stores the class table.
++// Leaf: ??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CMessageOnMorphChanged_scalar_deleting_destructor@@YIPAXPAUCMessageOnMorphChanged@@HI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0071EE50.
++// TU: VC7.1 emits this function in the unit of the row 0x0071B800, included below with no code of its own (Option S).
++#include "../src/compiled/00/71/CMessageOnMorphChanged_CMessageOnMorphChanged_0071b800.cpp"
+diff --git a/rebuild/src/compiled/00/77/AddExclusiveObserver_AddExclusiveObserver_0077b070.cpp b/rebuild/src/compiled/00/77/AddExclusiveObserver_AddExclusiveObserver_0077b070.cpp
+--- a/rebuild/src/compiled/00/77/AddExclusiveObserver_AddExclusiveObserver_0077b070.cpp
++++ b/rebuild/src/compiled/00/77/AddExclusiveObserver_AddExclusiveObserver_0077b070.cpp
+@@ -1,3 +1,9 @@
+-struct C_0077b070 { char pad[0xc]; unsigned long f; void M(unsigned long v); };
+-// Leaf: ?M@C_0077b070@@QAEXK@Z
+-void C_0077b070::M(unsigned long v){ this->f = v; }
+\ No newline at end of file
++
++// Leaf: ?SetPTCReceptor@CTCActivationTrigger@@QAEXPAVCTCActivationReceptorBase@@@Z
++// Naming (R1, 2026-12-24): the self was ?M@C_0077b070@@QAEXK@Z.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCACTIVATIONTRIGGER_SETRECEPTOR
++#define FABLE_RETAIL_CTCACTIVATIONTRIGGER_PASS32
++#include "engine/CTCActivationTrigger.h"
++void CTCActivationTrigger::SetPTCReceptor(CTCActivationReceptorBase* receptor) { PTCReceptor = receptor; }
+diff --git a/rebuild/src/compiled/00/78/C3DAnimation2_CanRelocateData_00787c23.cpp b/rebuild/src/compiled/00/78/C3DAnimation2_CanRelocateData_00787c23.cpp
+--- a/rebuild/src/compiled/00/78/C3DAnimation2_CanRelocateData_00787c23.cpp
++++ b/rebuild/src/compiled/00/78/C3DAnimation2_CanRelocateData_00787c23.cpp
+@@ -1,3 +1,9 @@
+ #pragma optimize("s",on)
+-struct CR { char pad[0x38]; char f38; };
+-int __fastcall fn_00787c23(CR* self){ int v = self->f38; return v == 0; }
+\ No newline at end of file
++// Leaf: ?IsClosed@CTCTrapBase@@QBE_NXZ
++// Naming (R1, 2026-12-24): the self was ?fn_00787c23@@YIHPAUCR@@@Z.
++class CTCTrapBase { public:
++    unsigned char _pad[0x38];
++    bool Open;                                       // +0x38
++    bool IsClosed() const;
++};
++bool CTCTrapBase::IsClosed() const { return !Open; }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsAbleToUseRangedWeapon_00789e60.cpp b/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsAbleToUseRangedWeapon_00789e60.cpp
+--- a/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsAbleToUseRangedWeapon_00789e60.cpp
++++ b/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsAbleToUseRangedWeapon_00789e60.cpp
+@@ -1,5 +1,6 @@
+ // CTCHeroRangedAttacks::IsAbleToUseRangedWeapon() -- the hero may fire a ranged weapon: no blocking interface-167 state, the player is not locked out, the current action is not a long type-100 action, the primary-slot item is a live projectile weapon and the current mode is 25 or 70
+-// Leaf: IsAbleToUseRangedWeapon
++// Leaf: ?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ
++// Naming (R1, 2026-12-24): the self was ?IsAbleToUseRangedWeapon@CTCHeroRangedAttacksMethods@@QAE_NXZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00789E60, 363 bytes (+ int3 padding), `ret` (thiscall, no arguments).
+ // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound const @ 0x004365B0 (the inlined interface lookups,
+ //   types 0xA7 = word 5 bit 7 (`test al,al ; jns` on +0x34), 0x46 CTCCarrying = word 2 bit 6, 0x48 CTCWeapon = word 2
+@@ -15,6 +16,7 @@
+ //   0x007B0880); CThingCreatureBase +0x100 is the current action's data pointer in retail (PDB +0x11c, STLport
+ //   containers 4 bytes shorter); CPlayer +0x218 is a control-lock byte.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CTCHERORANGEDATTACKS_FLAT_ISABLETOUSERANGEDWEAPON
+ #include "engine/CTCHeroRangedAttacks.h"
+ 
+ class CTCBase;
+@@ -108,15 +110,11 @@ struct CTCModeOwner {                               // interface 0x31
+     CMode* GetCurrentMode();                        // 0x0073A6E0
+ };
+ 
+-struct CTCHeroRangedAttacksMethods : CTCHeroRangedAttacks {
+-    CThing* GetOwner() const { return *(CThing* const*)_pad_0x04; }   // CTCBase::ParentThing (+0x04)
+-    bool IsAbleToUseRangedWeapon();
+-};
+ 
+-bool CTCHeroRangedAttacksMethods::IsAbleToUseRangedWeapon()
++bool CTCHeroRangedAttacks::IsAbleToUseRangedWeapon() const
+ {
+     {
+-        CThing* thing = GetOwner();
++        CThing* thing = (*(CThing* const*)_pad_0x04);
+         CTCRangedBlocker* blocker;
+         if (thing->GetInterface(&blocker, 0xa7) && blocker->m_blocking)
+             return false;
+@@ -128,14 +126,14 @@ bool CTCHeroRangedAttacksMethods::IsAbleToUseRangedWeapon()
+         return false;
+ 
+     CTCCarrying* carrying;
+-    GetOwner()->GetInterface(&carrying, 0x46);
++    (*(CThing* const*)_pad_0x04)->GetInterface(&carrying, 0x46);
+     CThing* item = carrying->GetThingInPrimarySlot();
+     CTCWeapon* weapon;
+     if (!item || (item->m_flags91 & 1) || !item->GetInterface(&weapon, 0x48) || !weapon->IsProjectileWeapon())
+         return false;
+ 
+     CTCModeOwner* modeOwner;
+-    GetOwner()->GetInterface(&modeOwner, 0x31);
++    (*(CThing* const*)_pad_0x04)->GetInterface(&modeOwner, 0x31);
+     long type = modeOwner->GetCurrentMode()->GetType();
+     if (type == 25 || type == 70)
+         return true;
+diff --git a/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsToUseFirstPersonTargetingMode_00789ab0.cpp b/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsToUseFirstPersonTargetingMode_00789ab0.cpp
+--- a/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsToUseFirstPersonTargetingMode_00789ab0.cpp
++++ b/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_IsToUseFirstPersonTargetingMode_00789ab0.cpp
+@@ -1,4 +1,6 @@
+ // CTCHeroRangedAttacks::IsToUseFirstPersonTargetingMode() -- non-zero (as a byte) when the index at +0x44 is not -1
++// Leaf: ?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ
++// Naming (R1, 2026-12-24): the self was ?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QAEEXZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00789AB0, oracle length 8 bytes.
+ // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); the batch README records the lane verdict.
+@@ -6,14 +8,13 @@
+ // Retail bytes:  cmp dword ptr [ecx + 0x44], -1 ; setne al ; ret 
+ // Tiny-body shape `HasIndex` synthesised from the instruction pattern (the class comes from the
+ // manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-class CTCHeroRangedAttacks { public:
+-    unsigned char _pad[0x44];
+-    long m_index;                          // +0x44
+-    unsigned char IsToUseFirstPersonTargetingMode();                  // a byte result: a `bool` return would zero eax first
+-};
+-
+-unsigned char CTCHeroRangedAttacks::IsToUseFirstPersonTargetingMode()
++// placeholder); member names are descriptive.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHERORANGEDATTACKS
++#define FABLE_RETAIL_CTCHERORANGEDATTACKS_PROJECTILEMODE
++#include "engine/CTCHeroRangedAttacks.h"
++bool CTCHeroRangedAttacks::IsToUseFirstPersonTargetingMode() const
+ {
+-    return m_index != -1;
+-}
+\ No newline at end of file
++    return ProjectileWeaponFirstPersonZoomModeIndex != -1 ? true : false;
++}
+diff --git a/rebuild/src/compiled/00/78/CTCTrapBase_IsOpen_00787c1b.cpp b/rebuild/src/compiled/00/78/CTCTrapBase_IsOpen_00787c1b.cpp
+--- a/rebuild/src/compiled/00/78/CTCTrapBase_IsOpen_00787c1b.cpp
++++ b/rebuild/src/compiled/00/78/CTCTrapBase_IsOpen_00787c1b.cpp
+@@ -1,4 +1,6 @@
+ // CClass_00787c1b::GetTarget_00787c1b() -- returns m_pointer.Method_0048da30() for the smart pointer at +0x38 (sibling jump)
++// Leaf: ?IsOpen@CTCTrapBase@@QBE_NXZ
++// Naming (R1, 2026-12-24): the self was ?GetTarget_00787c1b@CClass_00787c1b@@UAEPAVCBaseObject@@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00787C1B, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -7,22 +9,13 @@
+ // Virtual getter that forwards to Method_0048da30 @ 0x0048DA30 on the embedded smart pointer at
+ // +0x38: `this` is advanced to the member and the call becomes a sibling jump (same
+ // signature, no locals). The class comes from the vtable-slot label. One of 15 bodies.
+-class CBaseObject;
+-
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;
+-    CBaseObject* Method_0048da30();               // 0x0048DA30
++class CRGBColour;
++#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
++#include "engine/CRGBColour.h"
++#include "engine/CFadeInFadeOutBase.h"
++class CTCTrapBase { public:
++    unsigned char _pad[0x38];
++    CFadeInFadeOutBase FadeInFadeOut;                // +0x38
++    bool IsOpen() const;
+ };
+-
+-struct CClass_00787c1b {
+-    virtual void v00();
+-    unsigned char _pad[0x34];
+-    CBaseIntelligentPointer m_pointer;     // +0x38
+-    virtual CBaseObject* GetTarget_00787c1b();
+-};
+-
+-CBaseObject* CClass_00787c1b::GetTarget_00787c1b()
+-{
+-    return m_pointer.Method_0048da30();
+-}
+\ No newline at end of file
++bool CTCTrapBase::IsOpen() const { return FadeInFadeOut.IsOpen(); }
+diff --git a/rebuild/src/compiled/00/7c/AddExclusiveObserver_AddExclusiveObserver_007c5440.cpp b/rebuild/src/compiled/00/7c/AddExclusiveObserver_AddExclusiveObserver_007c5440.cpp
+--- a/rebuild/src/compiled/00/7c/AddExclusiveObserver_AddExclusiveObserver_007c5440.cpp
++++ b/rebuild/src/compiled/00/7c/AddExclusiveObserver_AddExclusiveObserver_007c5440.cpp
+@@ -1,3 +1,8 @@
+-struct C_007c5440 { char pad[0x3c]; unsigned long f; void M(unsigned long v); };
+-// Leaf: ?M@C_007c5440@@QAEXK@Z
+-void C_007c5440::M(unsigned long v){ this->f = v; }
+\ No newline at end of file
++class CTCGhostSword { public:
++    unsigned char _pad[0x3c];
++    long SpellLevel;                                 // +0x3c
++    void SetAICast(long cast);
++};
++// Leaf: ?SetAICast@CTCGhostSword@@QAEXJ@Z
++// Naming (R1, 2026-12-24): the self was ?M@C_007c5440@@QAEXK@Z.
++void CTCGhostSword::SetAICast(long cast) { SpellLevel = cast; }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7e/CReadableDef_Transfer_007e81b0.cpp b/rebuild/src/compiled/00/7e/CReadableDef_Transfer_007e81b0.cpp
+--- a/rebuild/src/compiled/00/7e/CReadableDef_Transfer_007e81b0.cpp
++++ b/rebuild/src/compiled/00/7e/CReadableDef_Transfer_007e81b0.cpp
+@@ -9,7 +9,11 @@
+ // TransferBinaryOut (`xor eax,eax ; mov al,[edi]`), and the load arm's empty traits temporary lives in the dead
+ // context-argument slot (`lea ecx,[esp+14h]`). The method is attached through a derived shell because the generated
+ // header is a plain layout struct.
+-// Leaf: Transfer
++// Leaf: ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z
++// Naming (R1, 2026-12-24): the self was ?Transfer@CReadableDef_Transfer@@QAEXAAVCPersistContext@@@Z.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
++#define FABLE_RETAIL_CREADABLEDEF_DEF_VIRTUALS
+ #include "engine/CReadableDef.h"
+ 
+ class CDataOutputStream { public:
+@@ -46,11 +50,7 @@ class CPersistContext { public:
+     }
+ };
+ 
+-struct CReadableDef_Transfer : CReadableDef {
+-    void Transfer(CPersistContext& context);
+-};
+-
+-void CReadableDef_Transfer::Transfer(CPersistContext& context)
++void CReadableDef::Transfer(CPersistContext& context)
+ {
+     context.Transfer("", UseInfoDisplay);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7f/CTCHaste_GetActionSpeedMultiplier_007fffb0.cpp b/rebuild/src/compiled/00/7f/CTCHaste_GetActionSpeedMultiplier_007fffb0.cpp
+--- a/rebuild/src/compiled/00/7f/CTCHaste_GetActionSpeedMultiplier_007fffb0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCHaste_GetActionSpeedMultiplier_007fffb0.cpp
+@@ -1,13 +1,15 @@
+ // CTCHaste::GetActionSpeedMultiplier() const -- 0 while the haste is paused (PauseFrames >= 0), else the global override when it is positive, else the haste's own multiplier
++// Leaf: ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FFFB0, length 44 bytes.
+ // Globals: the float 0.0f pool @ 0x0122DEDC, the action-speed override float @ 0x013BAF18 (debug/console override, <= 0 = off).
+ // Shape: `test eax,eax ; jl` on +0x14 is a signed `>= 0` test of a long; `fld g ; fcomp 0.0 ; test ah,41h ; jne` is
+ // `g > 0.0f` with the global re-loaded for the return (no CSE across the compare); the fall-through `fld [ecx+0Ch]` is the member.
+ // Local model: no engine header exists for CTCHaste (members after CTCBase: Multiplier +0xc, ToTerminate +0x10, PauseFrames +0x14).
+ class CThing;
+-extern float g_ActionSpeedMultiplierOverride;              // 0x013BAF18
+ 
+-class CTCHaste { public:
++class CTCHaste {
++    static float ConsoleOverrideMultiplier;                  // 0x013BAF18 (Ego_d.pdb, private)
++public:
+     virtual void v00();
+     CThing* ParentThing;                                    // +0x04 (CTCBase)
+     unsigned char _pad08[4];                                // +0x08 CTCBase flags
+@@ -21,7 +23,7 @@ float CTCHaste::GetActionSpeedMultiplier() const
+ {
+     if (PauseFrames >= 0)
+         return 0.0f;
+-    if (g_ActionSpeedMultiplierOverride > 0.0f)
+-        return g_ActionSpeedMultiplierOverride;
++    if (ConsoleOverrideMultiplier > 0.0f)
++        return ConsoleOverrideMultiplier;
+     return Multiplier;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7f/CTCUserActionPointBase_GetNumberOfActionPointsInUse_007fec10.cpp b/rebuild/src/compiled/00/7f/CTCUserActionPointBase_GetNumberOfActionPointsInUse_007fec10.cpp
+--- a/rebuild/src/compiled/00/7f/CTCUserActionPointBase_GetNumberOfActionPointsInUse_007fec10.cpp
++++ b/rebuild/src/compiled/00/7f/CTCUserActionPointBase_GetNumberOfActionPointsInUse_007fec10.cpp
+@@ -1,2 +1,12 @@
+-struct S { char pad[0xc]; int f0c; int f10; char pad2[0x24-0x14]; int f24; int M(); };
+-int S::M(){ return this->f24 - ((this->f10 - this->f0c) >> 2); }
+\ No newline at end of file
++
++// Leaf: ?GetNumberOfActionPointsInUse@CTCUserActionPointBase@@QBEJXZ
++// Naming (R1, 2026-12-24): the self was ?M@S@@QAEHXZ.
++#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_POINTSINUSE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
++#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_ACTIONPOINTFREE_PASS26
++#define FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CTCUserActionPointBase.h"
++long CTCUserActionPointBase::GetNumberOfActionPointsInUse() const { return NumberOfActionPoints - (long)FreeActionPointIndexes.size(); }
+diff --git a/rebuild/src/compiled/00/7f/CTCUserActionPointBase_IsActionPointFree_007febf0.cpp b/rebuild/src/compiled/00/7f/CTCUserActionPointBase_IsActionPointFree_007febf0.cpp
+--- a/rebuild/src/compiled/00/7f/CTCUserActionPointBase_IsActionPointFree_007febf0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCUserActionPointBase_IsActionPointFree_007febf0.cpp
+@@ -1,3 +1,11 @@
+-#include "rebuild_abi.h"
+-struct C { char p[0xc]; void* fc; void* f10; bool Free(); };
+-bool C::Free(){ return this->fc != this->f10; }
+\ No newline at end of file
++
++// Leaf: ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ
++// Naming (R1, 2026-12-24): the self was ?Free@C@@QAE_NXZ.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
++#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_ACTIONPOINTFREE_PASS26
++#define FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CTCUserActionPointBase.h"
++bool CTCUserActionPointBase::IsActionPointFree() const { return !FreeActionPointIndexes.empty(); }
+diff --git a/rebuild/src/compiled/00/7f/global_ResetActionSpeedMultiplierOverride007fffa0_007fffa0.cpp b/rebuild/src/compiled/00/7f/global_ResetActionSpeedMultiplierOverride007fffa0_007fffa0.cpp
+--- a/rebuild/src/compiled/00/7f/global_ResetActionSpeedMultiplierOverride007fffa0_007fffa0.cpp
++++ b/rebuild/src/compiled/00/7f/global_ResetActionSpeedMultiplierOverride007fffa0_007fffa0.cpp
+@@ -1,11 +1,16 @@
+ // ResetActionSpeedMultiplierOverride_007fffa0() -- switch the CTCHaste action-speed override off (-1.0f)
+-// Leaf: ?ResetActionSpeedMultiplierOverride_007fffa0@@YAXXZ
++// Leaf: ?StatRegisterClass@CTCHaste@@SIXXZ
++// Naming (R1, 2026-12-24): the self was ?ResetActionSpeedMultiplierOverride_007fffa0@@YAXXZ.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007fffa0, 11 bytes, cdecl, no arguments.
+-// Identity (descriptive): an external void() function at the head of the CTCHaste code (0x007FFFA0, before CTCHaste::GetActionSpeedMultiplier 0x007FFFB0) called directly from Init_RegisterGameComponents 0x004EE23F (call at 0x004EE277); it stores -1.0f into ?g_ActionSpeedMultiplierOverride@@3MA 0x013BAF18 (bound by the landed GetActionSpeedMultiplier, which reads it at 0x007FFFC0/0x007FFFD3). Function name unrecovered.
++// Identity (descriptive): an external void() function at the head of the CTCHaste code (0x007FFFA0, before CTCHaste::GetActionSpeedMultiplier 0x007FFFB0) called directly from Init_RegisterGameComponents 0x004EE23F (call at 0x004EE277); it stores -1.0f into ?ConsoleOverrideMultiplier@@3MA 0x013BAF18 (bound by the landed GetActionSpeedMultiplier, which reads it at 0x007FFFC0/0x007FFFD3). Function name unrecovered.
+ // Label correction: the catalog's `$E2` is propagated by shape; a compiler dynamic initializer has internal linkage and
+ //   sits in .text$yc at the end of .text, while this body is in its module's code and is called directly from another TU.
+-extern float g_ActionSpeedMultiplierOverride;                  // 0x013BAF18, landed spelling (read by CTCHaste::GetActionSpeedMultiplier)
+-void ResetActionSpeedMultiplierOverride_007fffa0()
++class CTCHaste {
++    static float ConsoleOverrideMultiplier;                  // 0x013BAF18 (Ego_d.pdb, private)
++public:
++    static void __fastcall StatRegisterClass();              // Ego_r.pdb + FableWin.pdb
++};
++void __fastcall CTCHaste::StatRegisterClass()
+ {
+-    g_ActionSpeedMultiplierOverride = -1.0f;
++    ConsoleOverrideMultiplier = -1.0f;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/CIsHitEventHasHitByThing_operator_00810f90.cpp b/rebuild/src/compiled/00/81/CIsHitEventHasHitByThing_operator_00810f90.cpp
+--- a/rebuild/src/compiled/00/81/CIsHitEventHasHitByThing_operator_00810f90.cpp
++++ b/rebuild/src/compiled/00/81/CIsHitEventHasHitByThing_operator_00810f90.cpp
+@@ -1,4 +1,6 @@
+ // CIsHitEventHasHitByThing::operator()(const SHitEvent* event) -- true when the event's record (+8) still points at a live thing (the intelligent pointer at +0x50, GetPItem @ 0x00A01B50; +0x91 bit 0 clear)
++// Leaf: ??RCIsHitEventHasHitByThing@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
++// Naming (R1, 2026-12-24): the self was ??RCIsHitEventHasHitByThing@@QAE_NPBUSHitEvent_00810f90@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00810F90, length 48 bytes.
+ // Shape: `this` unused, `test byte ptr [eax+91h],1`, `mov al,1` / `xor al,al`, `ret 4`.
+ class CThing_Retail { public:
+@@ -27,18 +29,20 @@ struct SHitRecord_00810f90 {
+     CIntelligentPointer<CThing_Retail> m_hitBy;            // +0x50
+     CThing_Retail* GetHitBy() const { return m_hitBy.GetPItem(); }   // `lea ecx,[eax+50h]`: an inline accessor on the record
+ };
+-struct SHitEvent_00810f90 {
++namespace NEntityEvents {
++class CEventHitBase { public:
+     unsigned char        _pad[8];
+     SHitRecord_00810f90* m_pRecord;                // +0x08
+ };
+-struct CIsHitEventHasHitByThing {
+-    bool operator()(const SHitEvent_00810f90* event);
++class CIsHitEventHasHitByThing { public:
++    bool operator()(const CEventHitBase* event) const;
+ };
+ 
+-bool CIsHitEventHasHitByThing::operator()(const SHitEvent_00810f90* event)
++bool CIsHitEventHasHitByThing::operator()(const CEventHitBase* event) const
+ {
+     CThing_Retail* thing = event->m_pRecord->GetHitBy();
+     if (thing && !thing->m_91_0)
+         return true;
+     return false;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/CParticleMorphs_GetAllMorphsOfType_0081b160.cpp b/rebuild/src/compiled/00/81/CParticleMorphs_GetAllMorphsOfType_0081b160.cpp
+--- a/rebuild/src/compiled/00/81/CParticleMorphs_GetAllMorphsOfType_0081b160.cpp
++++ b/rebuild/src/compiled/00/81/CParticleMorphs_GetAllMorphsOfType_0081b160.cpp
+@@ -1,4 +1,5 @@
+ // CParticleMorphs::GetAllMorphsOfType(long, vector<CEntry>&) -- copy every particle-morph entry of the given hero morph type into the output vector; false when there is none
++// Leaf: ?GetAllMorphsOfType@CParticleMorphs@@QAE_NJAAUCParticleMorphsEntryVector@@@Z
+ // Grade: RELOCATION_MATCH -- the blank CEntry is a value-initialised member (`CBlankEntry() : Entry() {}` wrapper temporary): VC7.1 zero-fills all nine dwords from one xor register and then runs the implicit ctor (CDefString -1) like retail; `CEntry()` / `= { 0 }` gave no or a scattered zero fill
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081B160, length 192 bytes (`ret 8`; callers 0x0071C7FB / 0x0071CB28).
+ // Callees: the morph map's lower_bound @ 0x00819E60 and upper_bound @ 0x00819EC0 (landed as
+diff --git a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+--- a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
++++ b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+@@ -1,6 +1,7 @@
+ // CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) -- build the world cylinder (the transformed dummy-object axis, radius or the thing's physics radius when unset) and intersect the segment with it
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00815BA0, length 158 bytes (+ int3 padding).
+-// Leaf: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z
++// Leaf: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z
++// Naming (R1, 2026-12-24): the self was ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z.
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+ // Callees: CPhysicalPrimitiveCylinder::GetDummyObjectOriginTransformed(CThing*, C3DVector&, C3DVector&) @ 0x008158D0,
+ // CThingCreatureBase::GetCombatRadius @ 0x00661F90, CCylinder::GetFirstIntersectionWithFiniteLine @ 0x00A59FD0.
+@@ -11,6 +12,7 @@
+ // reading the def radius before the creature-flag test; the CCylinder temporary takes the radius, then both axis points;
+ // the last argument is unused; `ret 18h`.
+ #include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+     unsigned char _pad[0x34];
+     float         CollisionRadius;                 // +0x34
+@@ -32,38 +34,44 @@ inline float CThing::GetPhysicsRadius()
+         radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+     return radius;
+ }
+-struct CCylinder {
++namespace NBBBMaths {
++class CCylinder { public:
+     float     Radius;                              // +0x00
+     C3DVector AxisBottom;                          // +0x04
+     C3DVector AxisTop;                             // +0x10
+     CCylinder(float radius, const C3DVector& bottom, const C3DVector& top) : Radius(radius), AxisBottom(bottom), AxisTop(top) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A59FD0
+-    bool GetFirstIntersectionWithTriangle(const void* triangle, C3DVector* point, C3DVector* normal) const;                           // 0x00A593F0
++    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector& point, C3DVector& normal) const;   // 0x00A59FD0
++    bool GetFirstIntersectionWithTriangle(const std::vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal) const;                           // 0x00A593F0
+ };
++}
+ class CDefString { public: long TablePos; };
+-struct CPhysicalPrimitiveCylinder {
++#include "stlport/fable_containers.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveCylinder { public:
++    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& bottom, C3DVector& top) const;    // 0x00815B40 family
+     virtual void v00();
+     CDefString BaseName;                           // +0x04
+     float      Radius;                             // +0x08
+     float      Height;                             // +0x0c
+     void GetDummyObjectOriginTransformed(CThing* thing, C3DVector& bottom, C3DVector& top) const;   // 0x008158D0
+-    float GetRadius(CThing* thing) const
++    float GetRadius(const CThing& thing) const
+     {
+         float radius = Radius;
+         if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
++            radius = const_cast<CThing&>(thing).GetPhysicsRadius();
+         return radius;
+     }
+-    bool GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const;
+-    bool GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const;
++    virtual bool GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end, C3DVector& point, C3DVector& normal, float radius) const;
++    virtual bool GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal, float radius) const;
+ };
+ 
+-namespace NHitLocations { class CPhysicalPrimitiveCylinder { public: void GetCylinderBaseAndTop(CThing const&, C3DVector&, C3DVector&) const; }; }   // 0x008158D0 (PDB spelling ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) bodiless declaration: the class has no shared header yet
+-bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const
++
++bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end, C3DVector& point, C3DVector& normal, float radius) const
+ {
+     C3DVector bottom;
+     C3DVector top;
+-    reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+-    CCylinder cylinder(GetRadius(thing), bottom, top);
++    GetCylinderBaseAndTop(thing, bottom, top);
++    NBBBMaths::CCylinder cylinder(GetRadius(thing), bottom, top);
+     return cylinder.GetFirstIntersectionWithFiniteLine(start, end, point, normal);
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
+@@ -1,6 +1,7 @@
+ // NHitLocations::CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) -- build the world cylinder (the transformed dummy-object axis, radius or the thing's physics radius when unset) and intersect the triangle with it
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00815C40, length 153 bytes (+ int3 padding).
+-// Leaf: ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z
++// Leaf: ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z
++// Naming (R1, 2026-12-24): the self was ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z.
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+ // Callees: CPhysicalPrimitiveCylinder::GetDummyObjectOriginTransformed(CThing*, C3DVector&, C3DVector&) @ 0x008158D0,
+ // CThingCreatureBase::GetCombatRadius @ 0x00661F90, CCylinder::GetFirstIntersectionWithTriangle @ 0x00A593F0.
+@@ -11,6 +12,7 @@
+ // reading the def radius before the creature-flag test; the CCylinder temporary takes the radius, then both axis points;
+ // the last argument is unused; `ret 14h`.
+ #include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+     unsigned char _pad[0x34];
+     float         CollisionRadius;                 // +0x34
+@@ -32,38 +34,44 @@ inline float CThing::GetPhysicsRadius()
+         radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+     return radius;
+ }
+-struct CCylinder {
++namespace NBBBMaths {
++class CCylinder { public:
+     float     Radius;                              // +0x00
+     C3DVector AxisBottom;                          // +0x04
+     C3DVector AxisTop;                             // +0x10
+     CCylinder(float radius, const C3DVector& bottom, const C3DVector& top) : Radius(radius), AxisBottom(bottom), AxisTop(top) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A59FD0
+-    bool GetFirstIntersectionWithTriangle(const void* triangle, C3DVector* point, C3DVector* normal) const;                           // 0x00A593F0
++    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector& point, C3DVector& normal) const;   // 0x00A59FD0
++    bool GetFirstIntersectionWithTriangle(const std::vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal) const;                           // 0x00A593F0
+ };
++}
+ class CDefString { public: long TablePos; };
+-struct CPhysicalPrimitiveCylinder {
++#include "stlport/fable_containers.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveCylinder { public:
++    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& bottom, C3DVector& top) const;    // 0x00815B40 family
+     virtual void v00();
+     CDefString BaseName;                           // +0x04
+     float      Radius;                             // +0x08
+     float      Height;                             // +0x0c
+     void GetDummyObjectOriginTransformed(CThing* thing, C3DVector& bottom, C3DVector& top) const;   // 0x008158D0
+-    float GetRadius(CThing* thing) const
++    float GetRadius(const CThing& thing) const
+     {
+         float radius = Radius;
+         if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
++            radius = const_cast<CThing&>(thing).GetPhysicsRadius();
+         return radius;
+     }
+-    bool GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const;
+-    bool GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const;
++    virtual bool GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end, C3DVector& point, C3DVector& normal, float radius) const;
++    virtual bool GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal, float radius) const;
+ };
+ 
+-namespace NHitLocations { class CPhysicalPrimitiveCylinder { public: void GetCylinderBaseAndTop(CThing const&, C3DVector&, C3DVector&) const; }; }   // 0x008158D0 (PDB spelling ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) bodiless declaration: the class has no shared header yet
+-bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const
++
++bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal, float radius) const
+ {
+     C3DVector bottom;
+     C3DVector top;
+-    reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+-    CCylinder cylinder(GetRadius(thing), bottom, top);
++    GetCylinderBaseAndTop(thing, bottom, top);
++    NBBBMaths::CCylinder cylinder(GetRadius(thing), bottom, top);
+     return cylinder.GetFirstIntersectionWithTriangle(triangle, point, normal);
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/unattributed_UpperBoundCVectorMap00819ec0_00819ec0.cpp b/rebuild/src/compiled/00/81/unattributed_UpperBoundCVectorMap00819ec0_00819ec0.cpp
+--- a/rebuild/src/compiled/00/81/unattributed_UpperBoundCVectorMap00819ec0_00819ec0.cpp
++++ b/rebuild/src/compiled/00/81/unattributed_UpperBoundCVectorMap00819ec0_00819ec0.cpp
+@@ -1,39 +1,51 @@
+-// CVectorMap_00819ec0::UpperBound(const long&) -- binary search for the first 40-byte entry whose signed dword key at +0 is greater than the key
++// CVectorMap<EHeroMorphType, CParticleMorphs::CEntry>::UpperBound(const EHeroMorphType&) const (Ego_r.pdb, FableWin.pdb): the only caller is CParticleMorphs::GetAllMorphsOfType 0x0081B160.
++// Leaf: ?UpperBound@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QBEPBU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@ABW4EHeroMorphType@@@Z
++// Naming (R1, 2026-12-24): the self was ?UpperBound_CVectorMap_00819ec0@CVectorMap_00819ec0@@QAEPAUSEntry@@ABJ@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00819EC0, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,[ecx] ; mov ecx,[ecx+4] ; sub ecx,esi ; mov eax,magic ; imul ecx ; sar edx,k ; mov ecx,edx ; shr ecx,1Fh ; add ecx,edx ; test ecx,ecx ; jle R ; mov eax,[key] ; push ebx ; push edi ; mov edi,[eax] ; L: mov eax,ecx ; cdq ; sub eax,edx ; sar eax,1 ; lea edx,[eax*N] ; mov ebx,[esi+edx*4] ; cmp edi,ebx ; lea edx,[esi+edx*4] ; jl H ; lea esi,[edx+0x28] ; or edx,-1 ; sub edx,eax ; add ecx,edx ; jmp T ; H: mov ecx,eax ; T: test ecx,ecx ; jg L ; pop edi ; pop ebx ; R: mov eax,esi ; pop esi ; ret 4
+-// Dinkumware `upper_bound` over the map's contiguous 40-byte entries (count = byte span divided
+-// by 40 through the multiply-by-reciprocal idiom): halve the count, and unless the key is less
+-// than the middle entry's key step past the middle (`count -= half + 1`), else keep the lower
+-// half; the key reference is read once. The negated comparison puts the advance in the
+-// fall-through block. The manifest label is propagated; the entry's payload is opaque. One of
+-// 8 bodies of this shape.
+-struct SEntry {
+-    long m_key;                            // +0 signed key
+-    unsigned char _payload[0x28 - 4];
+-};
+-
+-struct CVectorMap_00819ec0 {
+-    SEntry* m_begin;
+-    SEntry* m_end;
+-    SEntry* UpperBound_CVectorMap_00819ec0(const long& key);
+-};
+-
+-SEntry* CVectorMap_00819ec0::UpperBound_CVectorMap_00819ec0(const long& key)
+-{
+-    SEntry* first = m_begin;
+-    long count = m_end - m_begin;
+-    while (0 < count) {
+-        long half = count / 2;
+-        SEntry* mid = first + half;
+-        if (!(key < mid->m_key)) {
+-            first = ++mid;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_GETTCDRIVER
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++template std::pair<EHeroMorphType, CParticleMorphs::CEntry > const* CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::UpperBound(const EHeroMorphType&) const;
+diff --git a/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp b/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp
+--- a/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp
++++ b/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp
+@@ -1,4 +1,6 @@
+ // CEventHitBy::CEventHitBy(CHitParameters*) -- base CEventHitBase(argument) then this class's vtable
++// Leaf: ??0CEventHitBy@NEntityEvents@@QAE@ABVCHitParameters@@@Z
++// Naming (R1, 2026-12-24): the self was ??0CEventHitBy@@QAE@PAVCHitParameters@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0083AF30, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -9,17 +11,19 @@
+ // through rtti-vtables.tsv) and returns `this`. One of 12 bodies of this shape.
+ class CHitParameters;
+ 
++namespace NEntityEvents {
+ struct CEventHitBase {
+     virtual void v00();
+-    CEventHitBase(CHitParameters* argument);            // 0x00811760
++    CEventHitBase(const CHitParameters& parameters);            // 0x00811760
+ };
+ 
+-struct CEventHitBy : CEventHitBase {
++class CEventHitBy : public CEventHitBase { public:
+     virtual void v00();
+-    CEventHitBy(CHitParameters* argument);
++    CEventHitBy(const CHitParameters& parameters);
+ };
+ 
+-CEventHitBy::CEventHitBy(CHitParameters* argument)
+-    : CEventHitBase(argument)
++CEventHitBy::CEventHitBy(const CHitParameters& parameters)
++    : CEventHitBase(parameters)
+ {
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/85/CCreatureActionHeroJump_IsPreventingNormalMovement_0085b8a0.cpp b/rebuild/src/compiled/00/85/CCreatureActionHeroJump_IsPreventingNormalMovement_0085b8a0.cpp
+--- a/rebuild/src/compiled/00/85/CCreatureActionHeroJump_IsPreventingNormalMovement_0085b8a0.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionHeroJump_IsPreventingNormalMovement_0085b8a0.cpp
+@@ -1,5 +1,8 @@
+-// Leaf: @CCreatureActionHeroJump_IsPreventingNormalMovement@4
++// Leaf: ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ
++// Naming (R1, 2026-12-24): the self was @CCreatureActionHeroJump_IsPreventingNormalMovement@4.
+ #include "rebuild_abi.h"
+-struct C { char p10[0x10]; int f10; char p14[0x1c-0x14]; int f1c; };
+-extern "C" char FABLE_FASTCALL CCreatureActionHeroJump_IsPreventingNormalMovement(C *action){ return (char)((action->f1c + 1) < action->f10); }
++class CCreatureActionHeroJump { public:
++    virtual bool IsPreventingNormalMovement() const;
++    char p10[0xc]; int f10; char p14[0x1c-0x14]; int f1c; };
++bool CCreatureActionHeroJump::IsPreventingNormalMovement() const { return (f1c + 1) < f10 ? true : false; }
+ // Stand-in (owner rule 2026-11-05): CCreatureActionHeroJump_IsPreventingNormalMovement for CCreatureActionHeroJump::IsPreventingNormalMovement; RTTI vtable slot ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/85/CScriptModuleTransitionBetweenPoints_SetUpTransitionCamera_00851ed0.cpp b/rebuild/src/compiled/00/85/CScriptModuleTransitionBetweenPoints_SetUpTransitionCamera_00851ed0.cpp
+--- a/rebuild/src/compiled/00/85/CScriptModuleTransitionBetweenPoints_SetUpTransitionCamera_00851ed0.cpp
++++ b/rebuild/src/compiled/00/85/CScriptModuleTransitionBetweenPoints_SetUpTransitionCamera_00851ed0.cpp
+@@ -1,4 +1,6 @@
+ // CScriptModuleTransitionBetweenPoints::SetUpTransitionCamera(const C3DVector&, const C3DVector&, const C3DVector&, const C3DVector&, long, float) -- set up a camera move from start to end over N frames
++// Leaf: ?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@NCameraModes@@AAEXABVC3DVector@@000JM@Z
++// Naming (R1, 2026-12-24): the self was ?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@@QAEXABVC3DVector@@000JM@Z.
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail 0x00851ED0, 365 bytes, ret 0x18. Callee: GFGetCurrentFrame 0x0049D870 (__fastcall; catalog label
+ // "GFGetPreMainMemoryUsed" is propagated). Pool: 1.0f 0x0122DED8.
+@@ -16,6 +18,7 @@ public:
+ 
+ #include "engine/C3DVector.h"
+ 
++namespace NCameraModes {
+ struct CScriptModuleTransitionBetweenPoints {
+     unsigned char _base[0x4c];
+     void*     PThing_Item;            // +0x4c CIntelligentPointer<const CThing>
+@@ -27,6 +30,7 @@ struct CScriptModuleTransitionBetweenPoints {
+     long      EndFrame;               // +0x84
+     float     FOV;                    // +0x88
+     bool      PreventSelfTermination; // +0x8c
++private:
+     void SetUpTransitionCamera(const C3DVector& lookAtStart, const C3DVector& lookAtEnd,
+                                const C3DVector& startPos, const C3DVector& endPos, long frames, float fov);
+ };
+@@ -47,4 +51,5 @@ void CScriptModuleTransitionBetweenPoints::SetUpTransitionCamera(const C3DVector
+     }
+     EndFrame = CWorld::GetFrame() + frames;
+     FOV = fov;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_IsFinished_00853260.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_IsFinished_00853260.cpp
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_IsFinished_00853260.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_IsFinished_00853260.cpp
+@@ -1,6 +1,7 @@
+ // NCameraModes::CScriptModuleSpline::IsFinished() -- true when the camera point is gone or dead, else whether the spline really finished
+ // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- two separate early `return true` statements (null cam point, dead cam point) instead of one `||`: VC7.1 places the shared `mov al,1` exit right after the dead-bit test as retail
+-// Leaf: IsFinished
++// Leaf: ?IsFinished@CScriptModuleSpline@NCameraModes@@UBE_NXZ
++// Naming (R1, 2026-12-24): the self was ?IsFinished@CScriptModuleSpline@NCameraModes@@QBEEXZ.
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00853260, length 38 bytes.
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 once (PCamPoint, +0x04).
+@@ -52,7 +53,7 @@ struct CScriptModuleBase {                           // NCameraModes::CScriptMod
+     float               FOVOverride;                 // +0x48
+ };
+ namespace NCameraModes {
+-struct CScriptModuleSpline : CScriptModuleBase {
++class CScriptModuleSpline : public CScriptModuleBase { public:
+     float Index;                                     // +0x4c
+     float CurrentSplineFOV;                          // +0x50
+     float CurrentSplineRollAngle;                    // +0x54
+@@ -60,16 +61,16 @@ struct CScriptModuleSpline : CScriptModuleBase {
+     bool  FinishedSpline;                            // +0x59
+     long  NodeToStartOn;                             // +0x5c
+     long  NodeToEndOn;                               // +0x60
+-    unsigned char IsFinished() const;
++    virtual bool IsFinished() const;
+ };
+ 
+-unsigned char CScriptModuleSpline::IsFinished() const
++bool CScriptModuleSpline::IsFinished() const
+ {
+     CThing_Retail* camPoint = PCamPoint.GetPItem();
+     if (camPoint == 0)
+         return true;
+     if (camPoint->m_dead)
+         return true;
+-    return ReallyFinished != 0;
++    return ReallyFinished ? true : false;
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp
+@@ -1,5 +1,5 @@
+ // NCameraModes::CScriptModuleTransitionBetweenPoints::CScriptModuleTransitionBetweenPoints(const C3DVector& startPos, const C3DVector& endPos, const C3DVector& startLookAt, const C3DVector& endLookAt, long frames, float fov) -- constructor: SetUpTransitionCamera with all six arguments
+-// Leaf: ??0CScriptModuleTransitionBetweenPoints
++// Leaf: ??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVC3DVector@@000JM@Z
+ // Naming (NF450 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+ //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+ //   0x005ED070 ??0CScriptModuleBase@NCameraModes@@QAE@XZ (was ??0CScriptModuleBase@@QAE@XZ); the model class is wrapped in namespace NCameraModes (PDB scope) with a using-declaration; the ctor is reached by implicit base initialisation (no call-site edit); r449a
+@@ -39,8 +39,10 @@ struct CScriptModuleTransitionBetweenPoints : CScriptModuleBase {   // vtable 0x
+     float     FOV;                                   // +0x88
+     bool      PreventSelfTermination;                // +0x8c
+     virtual void v00();
++private:
+     void SetUpTransitionCamera(const C3DVector& startPos, const C3DVector& endPos, const C3DVector& startLookAt,
+                                const C3DVector& endLookAt, long frames, float fov);   // 0x00851ED0
++public:
+     CScriptModuleTransitionBetweenPoints(const C3DVector& startPos, const C3DVector& endPos, const C3DVector& startLookAt,
+                                          const C3DVector& endLookAt, long frames, float fov);
+ };
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852d90.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852d90.cpp
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852d90.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852d90.cpp
+@@ -56,8 +56,10 @@ struct CScriptModuleTransitionBetweenPoints : CScriptModuleBase {   // vtable 0x
+     float     FOV;                                   // +0x88
+     bool      PreventSelfTermination;                // +0x8c
+     virtual void v00();
++private:
+     void SetUpTransitionCamera(const C3DVector& startPos, const C3DVector& endPos, const C3DVector& startLookAt,
+                                const C3DVector& endLookAt, long frames, float fov);   // 0x00851ED0
++public:
+     CScriptModuleTransitionBetweenPoints(const CThing& thing, const C3DVector& startLookAt,
+                                          const C3DVector& endLookAt, long frames, float fov);
+ };
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580.cpp
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580.cpp
+@@ -1,5 +1,6 @@
+ // NCameraModes::CScriptModuleTransitionBetweenPoints::Update() -- until EndFrame step the camera position by Increment and track the thing's focal position (or drift the look-at by LookAtIncrement), then aim the camera and apply the FOV
+-// Leaf: ?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXXZ
++// Leaf: ?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@UAEXXZ
++// Naming (R1, 2026-12-24): the self was ?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXXZ.
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Grade: MATCH (retry 9) -- the LookAtPos drift is written per component in the function body
+ // (`LookAtPos.X = LookAtIncrement.X + LookAtPos.X;` ...): retail loads the increment first (`fld LookAtIncrement ; fadd
+@@ -53,7 +54,7 @@ namespace NCameraModes {
+ 
+ class CScriptModuleTransitionBetweenPoints {
+ public:
+-    void*                    __vftable;              // +0x00
++    virtual void OnActivate();              // +0x00
+     unsigned char            _pad04[0x34];
+     CCameraState*            POwner;                 // +0x38
+     unsigned char            _pad3c[0x10];
+@@ -65,7 +66,7 @@ public:
+     long                     EndFrame;               // +0x84
+     float                    FOV;                    // +0x88
+     bool                     PreventSelfTermination; // +0x8c
+-    void Update();
++    virtual void Update();
+ };
+ 
+ void CScriptModuleTransitionBetweenPoints::Update()
+diff --git a/rebuild/src/compiled/00/85/unattributed_vfunc5_008543b0.cpp b/rebuild/src/compiled/00/85/unattributed_vfunc5_008543b0.cpp
+--- a/rebuild/src/compiled/00/85/unattributed_vfunc5_008543b0.cpp
++++ b/rebuild/src/compiled/00/85/unattributed_vfunc5_008543b0.cpp
+@@ -1,5 +1,6 @@
+ // CClass_008543b0::vfunc_5(void**) -- stores the member at +0x50 through the out-pointer and returns true
+-// Leaf: vfunc_5
++// Leaf: ?GetModuleFOV@CScriptModuleSpline@NCameraModes@@UBE_NAAM@Z
++// Naming (R1, 2026-12-24): the self was ?vfunc_5@CClass_008543b0@@QAE_NPAPAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008543B0, oracle length 14 bytes.
+ // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); the batch README records the lane verdict.
+@@ -7,15 +8,18 @@
+ // Retail bytes:  mov eax, dword ptr [ecx + 0x50] ; mov ecx, dword ptr [esp + 4] ; mov dword ptr [ecx], eax ; mov al, 1 ; ret 4
+ // Tiny-body shape `GetOut` synthesised from the instruction pattern (the class comes from the
+ // manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CClass_008543b0 {
+-    unsigned char _pad[0x50];
+-    void* m_value;                         // +0x50
+-    bool vfunc_5(void** out);
++// placeholder); member names are descriptive.
++#include "engine/C3DVector.h"
++namespace NCameraModes {
++class CScriptModuleSpline { public:
++    virtual void v00();
++    unsigned char _pad04[0x4c];
++    float CurrentSplineFOV;                          // +0x50
++    virtual bool GetModuleFOV(float& fov) const;
+ };
+-
+-bool CClass_008543b0::vfunc_5(void** out)
++bool CScriptModuleSpline::GetModuleFOV(float& fov) const
+ {
+-    *out = m_value;
++    fov = CurrentSplineFOV;
+     return true;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp
+@@ -1,5 +1,6 @@
+ // NCreatureAction::CActionEventCameraShake::Dispatch(const CActionEventContext&) -- starts a camera shake at the context thing's (bone) position unless the thing is gone or flagged dead
+-// Leaf: ?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z
++// Leaf: ?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
++// Naming (R1, 2026-12-24): the self was ?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00871250, length 59 bytes.
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (on the intelligent pointer at +8 of the
+ // context), CThing::GetPos @ 0x004C73D0 (Ego_r.pdb; the "CVertexBufferWin32::DoSizeof" label is propagated),
+@@ -30,7 +31,7 @@ public:
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+-struct CActionEventContext {
++class CCreatureActionBase { public:
+     unsigned char       _pad[0x8];
+     CIntelligentPointer<CThing> m_pThing;                       // +0x08
+ };
+@@ -41,18 +42,19 @@ class CTCDRumble { public:
+     static CThing* __fastcall Create(const C3DVector& position, EQuakeStrength strength, EQuakeLength length, bool flag);   // 0x007F1B70 ?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z (Ego_r 0x007EB500)
+ };
+ 
+-struct CActionEventCameraShake {
+-    virtual void v00();
++namespace NCreatureAction {
++class CActionEventCameraShake { public:
++    virtual void Dispatch(CCreatureActionBase& action);
+     unsigned char _pad[0x14 - 0x04];
+     long          m_strength;                           // +0x14
+     long          m_bone;                               // +0x18
+     bool          m_boneFlag;                           // +0x1c
+-    void Dispatch(const CActionEventContext& context);
+ };
+ 
+-void CActionEventCameraShake::Dispatch(const CActionEventContext& context)
++void CActionEventCameraShake::Dispatch(CCreatureActionBase& action)
+ {
+-    CThing* thing = const_cast<CIntelligentPointer<CThing>&>(context.m_pThing).GetPItem();
++    CThing* thing = action.m_pThing.GetPItem();
+     if (thing && !thing->IsDead())
+         CTCDRumble::Create(thing->GetPos(), (EQuakeStrength)m_strength, (EQuakeLength)m_bone, m_boneFlag);
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventExplosion_Dispatch_008717a0.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventExplosion_Dispatch_008717a0.cpp
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventExplosion_Dispatch_008717a0.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventExplosion_Dispatch_008717a0.cpp
+@@ -1,4 +1,6 @@
+ // NCreatureAction::CActionEventExplosion::Dispatch(const CCreatureActionBase&) -- resolve an effect point, create its thing, and add the source as an explosion exclusion
++// Leaf: ?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
++// Naming (R1, 2026-12-24): the self was ?Dispatch@CActionEventExplosion@@QAEXABVCCreatureActionBase@@@Z.
+ // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members First/Last are the header CArray base's begin() / end() (STLport vector start +0 / finish +4) re-padded by-value maps +8.
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail address 0x008717a0, 262 bytes. Captures SourceThing's appearance before the action helper-name callback; TC41 is CTCDExplosion and SetThingAsImmune appends to ImmuneThings. PDB CThing uses UsingComponents/Components/PTCGraphicAppearance at +0x20/+0x48/+0x74; the local retail view adjusts Components to +0x44 and PTCGraphicAppearance to +0x64. CTCDExplosion::ImmuneThings is donor +0x68 and retail +0x60 after native vector widths differ.
+@@ -62,18 +64,19 @@ class CThing { public:
+ class CTCDExplosion { public:
+     void SetThingAsImmune(CThing& thing); // 0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+  public: static CThing* __fastcall Create(long, C3DVector const&); };
+-struct CActionEventExplosion {
+-    unsigned char _pad00[0x0c];
++namespace NCreatureAction {
++class CActionEventExplosion { public:
++    virtual void Dispatch(CCreatureActionBase& action);
++    unsigned char _pad04[0x08];
+     CThing* SourceThing;                  // +0x0c
+     unsigned char _pad10[4];
+     CCharString AttachmentObject;         // +0x14
+     long ExplosionDefIndex;               // +0x18
+     unsigned char Dummy;                  // +0x1c
+     unsigned char UseActionHelper;        // +0x1d
+-    void Dispatch(const CCreatureActionBase& action);
+ };
+ 
+-void CActionEventExplosion::Dispatch(const CCreatureActionBase& action)
++void CActionEventExplosion::Dispatch(CCreatureActionBase& action)
+ {
+     C3DVector sourcePosition = SourceThing->GetPos();
+     NGraphicAppearance::CTCGraphicAppearance* appearance = SourceThing->PTCGraphicAppearance;
+@@ -99,4 +102,5 @@ void CActionEventExplosion::Dispatch(const CCreatureActionBase& action)
+         }
+         explosion->SetThingAsImmune(*SourceThing);
+     }
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/88/CKeyedRecordOwner0088b910_FindLastRecordBelow_0088b910.cpp b/rebuild/src/compiled/00/88/CKeyedRecordOwner0088b910_FindLastRecordBelow_0088b910.cpp
+--- a/rebuild/src/compiled/00/88/CKeyedRecordOwner0088b910_FindLastRecordBelow_0088b910.cpp
++++ b/rebuild/src/compiled/00/88/CKeyedRecordOwner0088b910_FindLastRecordBelow_0088b910.cpp
+@@ -1,18 +1,16 @@
+-// CKeyedRecordOwner0088b910::FindLastRecordBelow(long key) -- scan the 12-byte keyed records at +0x94 and return the last one whose (signed) key is below `key`, or null
+-// Leaf: FindLastRecordBelow
++// CAIBrain::GetUpdateZone(long distance) -- scan the 12-byte distanceed records at +0x94 and return the last one whose (signed) distance is below `distance`, or null
++// Leaf: ?GetUpdateZone@CAIBrain@@ABEPBVCBrainUpdateZone@@J@Z
++// Naming (R1, 2026-12-24): the self was ?FindLastRecordBelow@CKeyedRecordOwner0088b910@@QBEPBUSKeyedRecord@@J@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0088B910, 101 bytes (+ int3 padding).
+ // Label correction: the manifest's "CEngineWorldMap::BuildAndSaveSea(CStaticMapGenerationVisibiilityInfo*)" is propagated
+ //   (the same label sits on 0x00D77340, an unrelated body); this one is a pure search returning a record pointer. The owner
+ //   class is not recoverable from the body, so it is named by address.
+ // Callees: none.
+-// Layout: a retail CArray (begin +0x94, end +0x98, capacity) of 12-byte records whose first dword is the key.
++// Layout: a retail CArray (begin +0x94, end +0x98, capacity) of 12-byte records whose first dword is the distance.
+ // Shape: the record count `(end - begin) / 12` (0x2AAAAAAB, sar 1) is re-derived every pass and compared unsigned; the
+-//   element walk is strength-reduced to a pointer stepping 12; `jge` skips, so the test is a signed `key < limit`.
+-struct SKeyedRecord {                            // 12 bytes
+-    long m_key;                                  // +0
+-    long m_a;                                    // +4
+-    long m_b;                                    // +8
+-};
++//   element walk is strength-reduced to a pointer stepping 12; `jge` skips, so the test is a signed `distance < limit`.
++#define FABLE_RETAIL_FLIGHT_PASS29
++#include "engine/CBrainUpdateZone.h"
+ 
+ template <class T> class CArray { public:               // retail CArray: begin, end, capacity
+     T* m_pBegin;
+@@ -22,17 +20,17 @@ template <class T> class CArray { public:               // retail CArray: begin,
+     const T& operator[](unsigned long i) const { return m_pBegin[i]; }
+ };
+ 
+-struct CKeyedRecordOwner0088b910 {
++class CAIBrain {
+     unsigned char        _pad0[0x94];
+-    CArray<SKeyedRecord> m_records;              // +0x94
+-    const SKeyedRecord* FindLastRecordBelow(long key) const;
++    CArray<CBrainUpdateZone> UpdateZones;              // +0x94
++    const CBrainUpdateZone* GetUpdateZone(long distance) const;
+ };
+ 
+-const SKeyedRecord* CKeyedRecordOwner0088b910::FindLastRecordBelow(long key) const
++const CBrainUpdateZone* CAIBrain::GetUpdateZone(long distance) const
+ {
+-    const SKeyedRecord* found = 0;
+-    for (unsigned long i = 0; i < m_records.Size(); ++i)
+-        if (m_records[i].m_key < key)
+-            found = &m_records[i];
++    const CBrainUpdateZone* found = 0;
++    for (unsigned long i = 0; i < UpdateZones.Size(); ++i)
++        if (UpdateZones[i].Distance < distance)
++            found = &UpdateZones[i];
+     return found;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_AddFeatCard_00891540.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_AddFeatCard_00891540.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_AddFeatCard_00891540.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_AddFeatCard_00891540.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?AddFeatCard@CGameScriptInterface@@UBEXJABVCCharString@@0@Z
+ class CCharString;
+ // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+ 
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestCard_008913f0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestCard_008913f0.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestCard_008913f0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestCard_008913f0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?AddQuestCard@CGameScriptInterface@@UBEXABVCCharString@@0_N1@Z
+ class CCharString
+ // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+ {
+@@ -42,7 +43,9 @@ struct CGSIAddQuestCard_VTable
+ 
+ extern long CGSIAddQuestCard_CurrentValue;
+ #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-class CQuestManager;
++class CQuestManager { public:
++    void AddAvailableQuestCardType(const CCharString& def_name, const CCharString& script_name, bool replayable);   // 0x004B1670
++};
+ // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+ 
+ void CGameScriptInterface::AddQuestCard(
+@@ -81,7 +84,7 @@ void CGameScriptInterface::AddQuestCard(
+                     this))->m_GetValue)();
+     }
+ 
+-    reinterpret_cast<CGameScriptInterface*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->AddQuestCardEntry(
++    CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().AddAvailableQuestCardType(
+         questName,
+         questDescription,
+         addToFront);
+diff --git a/rebuild/src/compiled/00/8f/CPhysicsForceModelBase_GetVelocity_008fa7e0.cpp b/rebuild/src/compiled/00/8f/CPhysicsForceModelBase_GetVelocity_008fa7e0.cpp
+--- a/rebuild/src/compiled/00/8f/CPhysicsForceModelBase_GetVelocity_008fa7e0.cpp
++++ b/rebuild/src/compiled/00/8f/CPhysicsForceModelBase_GetVelocity_008fa7e0.cpp
+@@ -1,5 +1,6 @@
+-// CPhysicsForceModelBase::GetVelocity() const -- returns a copy of the linked physics state's Velocity (C3DVector by hidden pointer)
+-// Leaf: GetVelocity
++// CPhysicsForceModelBase::DoVelocityDamping() -- returns a copy of the linked physics state's Velocity (C3DVector by hidden pointer)
++// Leaf: ?DoVelocityDamping@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
++// Naming (R1, 2026-12-24): the self was ?GetVelocity@CPhysicsForceModelBase@@QBE?AVC3DVector@@XZ.
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA7E0, 30 bytes (+2 int3 padding). No callees.
+ //
+@@ -22,13 +23,14 @@ struct CPhysicsState {
+     const C3DVector& GetVelocity() const { return Velocity; }
+ };
+ 
+-struct CPhysicsForceModelBase {
+-    virtual void Slot00();
++namespace NCameraModes {
++class CPhysicsForceModelBase { public:
++    virtual C3DVector DoVelocityDamping();
+     CPhysicsState* LinkedState;            // +0x04
+-    C3DVector GetVelocity() const;
+ };
+ 
+-C3DVector CPhysicsForceModelBase::GetVelocity() const
++C3DVector CPhysicsForceModelBase::DoVelocityDamping()
+ {
+     return LinkedState->GetVelocity();
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8f/LSocket_TryToSendDataFromQueue_008f8440.cpp b/rebuild/src/compiled/00/8f/LSocket_TryToSendDataFromQueue_008f8440.cpp
+--- a/rebuild/src/compiled/00/8f/LSocket_TryToSendDataFromQueue_008f8440.cpp
++++ b/rebuild/src/compiled/00/8f/LSocket_TryToSendDataFromQueue_008f8440.cpp
+@@ -1,5 +1,6 @@
+ // LSocket::TryToSendDataFromQueue() -- when output is queued on an open socket and it is writable, send()s the queue and erases at the sent position; false only on SOCKET_ERROR
+-// Leaf: TryToSendDataFromQueue
++// Leaf: ?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ
++// Naming (R1, 2026-12-24): the self was ?TryToSendDataFromQueue@LSocket@@QAE_NXZ.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008F8440, 92 bytes (+ int3 padding). Ego_r.pdb ?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ.
+ // Callees: LSocket::IsWriteable(long) @ 0x008F82E0, send (WSOCK32 ordinal 19, IAT 0x01440554), STLport
+ // vector<char>::erase(first, last) @ 0x0040F390 (out of line; manifest "Buffer_RellocateAndUpdateWritePointer").
+@@ -49,6 +50,7 @@ struct CCharVector {                               // STLport vector<char>, 12 b
+     char* erase(char* first, char* last);         // 0x0040F390
+ };
+ 
++namespace LHNetworkLib {
+ class LSocketServer;
+ 
+ class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
+@@ -71,6 +73,7 @@ public:
+     unsigned long  NrLastDataReceived;             // +0x94
+     void*          _DEBUGFP;                       // +0x98
+     bool IsWriteable(long timeoutMs);             // 0x008F82E0
++private:
+     bool TryToSendDataFromQueue();
+ };
+ 
+@@ -86,4 +89,5 @@ bool LSocket::TryToSendDataFromQueue()
+         SendOutputQueue.erase(SendOutputQueue.begin() + sent, SendOutputQueue.begin() + sent);
+     }
+     return true;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_AllowPriorityOverlap_009000ef.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_AllowPriorityOverlap_009000ef.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_AllowPriorityOverlap_009000ef.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_AllowPriorityOverlap_009000ef.cpp
+@@ -1,4 +1,9 @@
+-bool __fastcall CAIStateGroup_WanderAroundShops_AllowPriorityOverlap()
++class CAIStateGroup_WanderAroundShops { public:
++// Leaf: ?AllowPriorityOverlap@CAIStateGroup_WanderAroundShops@@UAE_NXZ
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_WanderAroundShops_AllowPriorityOverlap@@YI_NXZ.
++    virtual bool AllowPriorityOverlap();
++};
++bool CAIStateGroup_WanderAroundShops::AllowPriorityOverlap()
+ {
+     return true;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp b/rebuild/src/compiled/00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp
+--- a/rebuild/src/compiled/00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp
++++ b/rebuild/src/compiled/00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp
+@@ -1,5 +1,6 @@
+ // NTCScriptedControl::CActionPlayCombatAnimation::CActionPlayCombatAnimation(const CCharString& animation, bool a, bool b, bool c, bool d, bool e) -- constructor: CBase(), the common action members zeroed, flag a at +0xd, own vtable, CCharString copy at +0x10, four flags at +0x14..+0x17
+-// Leaf: ??0CActionPlayCombatAnimation@
++// Leaf: ??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z
++// Naming (R1, 2026-12-24): the self was ??0CActionPlayCombatAnimation@@QAE@ABVCCharString@@_N1111@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00903590, length 96 bytes.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+ // Vtable 0x0128D728 = NTCScriptedControl::CActionPlayCombatAnimation (rtti-vtables.tsv). Shape:
+@@ -27,6 +28,7 @@ struct __declspec(novtable) CAction : CBaseClassNonCopyable {   // NTCScriptedCo
+     CAction() : CBaseClassNonCopyable(), m_pThing(0), m_active(false), m_finished(false) { }
+ };
+ 
++namespace NTCScriptedControl {
+ struct CActionPlayCombatAnimation : CAction { // vtable 0x0128D728
+     bool        m_playing;                  // +0x0c
+     bool        m_loop;                     // +0x0d
+@@ -48,4 +50,5 @@ CActionPlayCombatAnimation::CActionPlayCombatAnimation(const CCharString& animat
+     , m_blendOut(blendOut)
+     , m_holdLastFrame(holdLastFrame)
+ {
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenRoarLoop_scalardeletingdestructor_00925bd0.cpp b/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenRoarLoop_scalardeletingdestructor_00925bd0.cpp
+--- a/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenRoarLoop_scalardeletingdestructor_00925bd0.cpp
++++ b/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenRoarLoop_scalardeletingdestructor_00925bd0.cpp
+@@ -1,17 +1,6 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-struct CCreatureAction_KrakenRoarLoop {
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_KrakenRoarLoop_scalar_deleting_destructor(CCreatureAction_KrakenRoarLoop* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// Thin row of 0x00925920: the unit that stores the class table.
++// Leaf: ??_GCCreatureAction_KrakenRoarLoop@?A0x@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CCreatureAction_KrakenRoarLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRoarLoop@@HI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00925BD0.
++// TU: VC7.1 emits this function in the unit of the row 0x00925920, included below with no code of its own (Option S).
++#include "../src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp"
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
+@@ -26,7 +26,6 @@ namespace {
+ class CCreatureAction_KrakenRoarLoop : public CCombatActionBase {
+ public:
+     CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long value);
+-    virtual ~CCreatureAction_KrakenRoarLoop();
+     long LoopNum;                                          // +0x114
+ };
+ CCreatureAction_KrakenRoarLoop::CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long value)

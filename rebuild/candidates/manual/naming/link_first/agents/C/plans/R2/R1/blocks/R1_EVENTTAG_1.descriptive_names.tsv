@@ -1,0 +1,12 @@
+address	symbol	basis	note
+00c21ee0	?FindWaitingForData@CSoundEventSet@@QAEPAUCSoundEvent@@PAUCSample@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z
+00c21f30	?ReturnEvent@CSoundEventSet@@QAEXPAUCSoundEvent@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z
+00c22820	?Free@?$PKCFrallocStatic@UCSoundEvent@@@@QAEXAAPAUCSoundEvent@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Free@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z
+00c22840	?Return@?$PKCFrallocStatic@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z
+00c239b0	??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+01212ee0	??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+01212eeb	??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+01212ef3	??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+00c23be0	?Take@?$PKCFrallocStatic@UCSoundEvent@@@@UAEPAUCSoundEvent@@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Take@?$PKCFrallocStatic@VCSoundEvent@@@@UAEPAVCSoundEvent@@XZ
+00c23c00	?GetReadIndex@?$PKCFrallocStatic@UCSoundEvent@@@@QBEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetReadIndex@?$PKCFrallocStatic@VCSoundEvent@@@@QBEJXZ
+00c29ee0	?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAUCSoundEvent@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z

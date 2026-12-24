@@ -1,0 +1,4 @@
+address	symbol	basis	note
+00c4b300	??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+00c4c1d0	?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CheckAlignmentOffset@CBuffer_00c4c1d0@@QAEKK@Z
+00c4cc90	?CreateConsoleVariable_00c4cc90@@YIPAUCLockedQueue_00c4c2f0@@PAX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CreateConsoleVariable_00c4cc90@@YIPAUCConsoleVariable_00c4cc90@@PAX0@Z

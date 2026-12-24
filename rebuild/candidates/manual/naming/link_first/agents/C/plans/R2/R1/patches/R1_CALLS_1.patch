@@ -1,0 +1,1761 @@
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_IsAnimCombinationAnim_00662820.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_IsAnimCombinationAnim_00662820.cpp
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_IsAnimCombinationAnim_00662820.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_IsAnimCombinationAnim_00662820.cpp
+@@ -11,7 +11,7 @@
+ //
+ // Lane feedback: needs the manager in a local (engine call before the argument push) AND the positive path
+ // as the fall-through with `return false` last. RELOCATION_MATCH.
+-struct C3DAnimationInfoCalls {
++struct C3DAnimationInfo_Methods {
+     bool IsCombinationAnimation();                      // 0x00A23F00
+ };
+ 
+@@ -46,7 +46,7 @@ bool CThingCreatureBase::IsAnimCombinationAnim(long animationId) const
+     // and pushes it after that call). The false exit is the cold tail.
+     if (animationId > 0) {
+         C3DAnimationManagerCalls* manager = GFGetDisplayEngine()->AnimationManager;
+-        return ((C3DAnimationInfoCalls*)((CMeshDataBank*)manager)->PeekAnimation(animationId))->IsCombinationAnimation();
++        return ((C3DAnimationInfo_Methods*)((CMeshDataBank*)manager)->PeekAnimation(animationId))->IsCombinationAnimation();
+     }
+     return false;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/75/CTCChest_Open_00750540.cpp b/rebuild/src/compiled/00/75/CTCChest_Open_00750540.cpp
+--- a/rebuild/src/compiled/00/75/CTCChest_Open_00750540.cpp
++++ b/rebuild/src/compiled/00/75/CTCChest_Open_00750540.cpp
+@@ -55,6 +55,7 @@
+ #include "engine/CTCPhysicsBase.h"
+ #include "engine/ThingAlive.h"
+ 
++struct CThingOwner_007504e0 { void SetInterface9Flag(bool); };
+ void CTCChest::Open()
+ {
+     if (ChestOpen)
+@@ -79,6 +80,6 @@ void CTCChest::Open()
+                 emitter->SetEmitterOrientation(ParentThing->GetPhysicsTC()->GetRHSet());
+             }
+         }
+-        SetPushableByHero(false);
++        reinterpret_cast<CThingOwner_007504e0*>(this)->SetInterface9Flag(false);
+     }
+ }
+diff --git a/rebuild/src/compiled/00/8b/CCombatManager_RegisterCombatSequences_008b0d10.cpp b/rebuild/src/compiled/00/8b/CCombatManager_RegisterCombatSequences_008b0d10.cpp
+--- a/rebuild/src/compiled/00/8b/CCombatManager_RegisterCombatSequences_008b0d10.cpp
++++ b/rebuild/src/compiled/00/8b/CCombatManager_RegisterCombatSequences_008b0d10.cpp
+@@ -157,6 +157,8 @@
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
++class CCharString;
++struct CAttachingThingsDialog { void SetAttachingThingTypeName(long, CCharString); };
+ class CThingCreatureBase;
+ #include "engine/CCombatSequenceBase.h"
+ #include "engine/CCombatSequence_WillForcePushLongRange.h"
+@@ -225,68 +227,68 @@ class CThingCreatureBase;
+ #include "engine/CCombatManager.h"
+ void CCombatManager::RegisterCombatSequences()
+ {
+-    RegisterCombatSequence(CCombatSequence_BanditAttackMiddle::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_MIDDLE");
+-    RegisterCombatSequence(CCombatSequence_BanditAttackSide::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SIDE");
+-    RegisterCombatSequence(CCombatSequence_BanditAttackNear::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SHORT");
+-    RegisterCombatSequence(CCombatSequence_BanditAdvanceFar::Create, "COMBAT_SEQUENCE_BANDIT_ADVANCE_LONG");
+-    RegisterCombatSequence(CCombatSequence_NonInterruptableBoxStrafe::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_BOX_STRAFE");
+-    RegisterCombatSequence(CCombatSequence_BanditAttackFar::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_LONG");
+-    RegisterCombatSequence(CCombatSequence_BanditIdleNear::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_SHORT");
+-    RegisterCombatSequence(CCombatSequence_BanditUnblockableAttack::Create, "COMBAT_SEQUENCE_BANDIT_UNBLOCKABLE");
+-    RegisterCombatSequence(CCombatSequence_BanditIdleMiddle::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_MIDDLE");
+-    RegisterCombatSequence(CCombatSequence_BanditBoast::Create, "COMBAT_SEQUENCE_BANDIT_BOAST");
+-    RegisterCombatSequence(CCombatSequence_GenericLeader::Create, "COMBAT_SEQUENCE_GENERIC_LEADER");
+-    RegisterCombatSequence(CCombatSequence_GenericRangedAttack::Create, "COMBAT_SEQUENCE_GENERIC_RANGED_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_BanditKingAdvance::Create, "COMBAT_SEQUENCE_BANDIT_KING_ADVANCE");
+-    RegisterCombatSequence(CCombatSequence_BanditKingBackOff::Create, "COMBAT_SEQUENCE_BANDIT_KING_BACK_OFF");
+-    RegisterCombatSequence(CCombatSequence_BanditKingAttack::Create, "COMBAT_SEQUENCE_BANDIT_KING_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_BanditKingSpinAround::Create, "COMBAT_SEQUENCE_BANDIT_KING_SPIN_AROUND");
+-    RegisterCombatSequence(CCombatSequence_FodderMainAttack::Create, "COMBAT_SEQUENCE_FODDER_MAIN_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_FodderUnblockableMainAttack::Create, "COMBAT_SEQUENCE_FODDER_UNBLOCKABLE_MAIN_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_FodderSecondaryAttack::Create, "COMBAT_SEQUENCE_FODDER_SECONDARY_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_FodderCombatIdle::Create, "COMBAT_SEQUENCE_FODDER_COMBAT_IDLE");
+-    RegisterCombatSequence(CCombatSequence_ScorpionLungeAttack::Create, "COMBAT_SEQUENCE_SCORPION_LUNGE_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_KingScorpionTailPlunge::Create, "COMBAT_SEQUENCE_KING_SCORPION_TAIL_PLUNGE");
+-    RegisterCombatSequence(CCombatSequence_TrollDoubleSwipe::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE");
+-    RegisterCombatSequence(CCombatSequence_TrollDoubleSwipeNonMelee::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE_NON_MELEE");
+-    RegisterCombatSequence(CCombatSequence_TrollOpeningGroundPound::Create, "COMBAT_SEQUENCE_TROLL_OPENING_GROUND_POUND");
+-    RegisterCombatSequence(CCombatSequence_TrollProjectileAttack::Create, "COMBAT_SEQUENCE_TROLL_PROJECTILE_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_TrollBurrowPursue::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE");
+-    RegisterCombatSequence(CCombatSequence_TrollBurrowPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE_NO_ZONE");
+-    RegisterCombatSequence(CCombatSequence_TrollRockPursue::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE");
+-    RegisterCombatSequence(CCombatSequence_TrollRockPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE_NO_ZONE");
+-    RegisterCombatSequence(CCombatSequence_TrollRockAdvance::Create, "COMBAT_SEQUENCE_TROLL_ROCK_ADVANCE");
+-    RegisterCombatSequence(CCombatSequence_TrollRockThrowRock::Create, "COMBAT_SEQUENCE_TROLL_ROCK_THROW_ROCK");
+-    RegisterCombatSequence(CCombatSequence_TrollRockIdle::Create, "COMBAT_SEQUENCE_TROLL_ROCK_IDLE");
+-    RegisterCombatSequence(CCombatSequence_TrollRockShuffleBack::Create, "COMBAT_SEQUENCE_TROLL_ROCK_SHUFFLE_BACK");
+-    RegisterCombatSequence(CCombatSequence_VillagerAttack::Create, "COMBAT_SEQUENCE_VILLAGER_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_VillagerBackOff::Create, "COMBAT_SEQUENCE_VILLAGER_BACK_OFF");
+-    RegisterCombatSequence(CCombatSequence_VillagerStepIn::Create, "COMBAT_SEQUENCE_VILLAGER_STEP_IN");
+-    RegisterCombatSequence(CCombatSequence_VillagerAdvance::Create, "COMBAT_SEQUENCE_VILLAGER_ADVANCE");
+-    RegisterCombatSequence(CCombatSequence_VillagerCombo::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_VillagerComboUnblockable::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK_UNBLOCKABLE");
+-    RegisterCombatSequence(CCombatSequence_VillagerNearAttack::Create, "COMBAT_SEQUENCE_VILLAGER_NEAR_ATTACK");
+-    RegisterCombatSequence(CCombatSequence_WillLightning::Create, "COMBAT_SEQUENCE_WILL_LIGHTNING");
+-    RegisterCombatSequence(CCombatSequence_WillForcePush::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH");
+-    RegisterCombatSequence(CCombatSequence_WillForcePushLongRange::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE");
+-    RegisterCombatSequence(CCombatSequence_WillEnflame::Create, "COMBAT_SEQUENCE_WILL_ENFLAME");
+-    RegisterCombatSequence(CCombatSequence_WillPhysicalShield::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD");
+-    RegisterCombatSequence(CCombatSequence_WillPhysicalShieldNonMelee::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD_NON_MELEE");
+-    RegisterCombatSequence(CCombatSequence_BattleCharge::Create, "COMBAT_SEQUENCE_BATTLE_CHARGE");
+-    RegisterCombatSequence(CCombatSequenceWhisperLunge::Create, "COMBAT_SEQUENCE_WHISPER_LUNGE");
+-    RegisterCombatSequence(CCombatSequenceWhisperAdvance::Create, "COMBAT_SEQUENCE_WHISPER_ADVANCE");
+-    RegisterCombatSequence(CCombatSequenceWhisperAttackCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
+-    RegisterCombatSequence(CCombatSequenceWhisperAttackBigCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
+-    RegisterCombatSequence(CCombatSequenceWhisperAttack360::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_360");
+-    RegisterCombatSequence(CCombatSequenceWhisperStrikeStrafeBack::Create, "COMBAT_SEQUENCE_WHISPER_STRIKE_STRAFE_BACK");
+-    RegisterCombatSequence(CCombatSequenceWhisperTooCloseLeapBack::Create, "COMBAT_SEQUENCE_WHISPER_TOO_CLOSE_LEAP_BACK");
+-    RegisterCombatSequence(CCombatSequenceWhisperBoast::Create, "COMBAT_SEQUENCE_WHISPER_BOAST");
+-    RegisterCombatSequence(CCombatSequenceWhisperStrafeAround::Create, "COMBAT_SEQUENCE_WHISPER_STRAFE_AROUND");
+-    RegisterCombatSequence(CCombatSequenceWhisperIdles::Create, "COMBAT_SEQUENCE_WHISPER_IDLES");
+-    RegisterCombatSequence(CCombatSequenceJacksCombo::Create, "COMBAT_SEQUENCE_JACKS_COMBO");
+-    RegisterCombatSequence(CCombatSequence2StrikeCombo::Create, "COMBAT_SEQUENCE_TWO_STRIKE");
+-    RegisterCombatSequence(CCombatSequenceUnblockableFacing::Create, "COMBAT_SEQUENCE_UNBLOCKABLE_FACING");
+-    RegisterCombatSequence(CCombatSequenceNonInterruptable2StrikeCombo::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_TWO_STRIKE");
+-    RegisterCombatSequence(CCombatSequenceWhisperSortYourselfOut::Create, "COMBAT_SEQUENCE_WHISPER_SORT_YOURSELF_OUT");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditAttackMiddle::Create), "COMBAT_SEQUENCE_BANDIT_ATTACK_MIDDLE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditAttackSide::Create), "COMBAT_SEQUENCE_BANDIT_ATTACK_SIDE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditAttackNear::Create), "COMBAT_SEQUENCE_BANDIT_ATTACK_SHORT");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditAdvanceFar::Create), "COMBAT_SEQUENCE_BANDIT_ADVANCE_LONG");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_NonInterruptableBoxStrafe::Create), "COMBAT_SEQUENCE_NON_INTERRUPTABLE_BOX_STRAFE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditAttackFar::Create), "COMBAT_SEQUENCE_BANDIT_ATTACK_LONG");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditIdleNear::Create), "COMBAT_SEQUENCE_BANDIT_IDLE_SHORT");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditUnblockableAttack::Create), "COMBAT_SEQUENCE_BANDIT_UNBLOCKABLE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditIdleMiddle::Create), "COMBAT_SEQUENCE_BANDIT_IDLE_MIDDLE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditBoast::Create), "COMBAT_SEQUENCE_BANDIT_BOAST");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_GenericLeader::Create), "COMBAT_SEQUENCE_GENERIC_LEADER");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_GenericRangedAttack::Create), "COMBAT_SEQUENCE_GENERIC_RANGED_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditKingAdvance::Create), "COMBAT_SEQUENCE_BANDIT_KING_ADVANCE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditKingBackOff::Create), "COMBAT_SEQUENCE_BANDIT_KING_BACK_OFF");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditKingAttack::Create), "COMBAT_SEQUENCE_BANDIT_KING_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BanditKingSpinAround::Create), "COMBAT_SEQUENCE_BANDIT_KING_SPIN_AROUND");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_FodderMainAttack::Create), "COMBAT_SEQUENCE_FODDER_MAIN_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_FodderUnblockableMainAttack::Create), "COMBAT_SEQUENCE_FODDER_UNBLOCKABLE_MAIN_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_FodderSecondaryAttack::Create), "COMBAT_SEQUENCE_FODDER_SECONDARY_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_FodderCombatIdle::Create), "COMBAT_SEQUENCE_FODDER_COMBAT_IDLE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_ScorpionLungeAttack::Create), "COMBAT_SEQUENCE_SCORPION_LUNGE_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_KingScorpionTailPlunge::Create), "COMBAT_SEQUENCE_KING_SCORPION_TAIL_PLUNGE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollDoubleSwipe::Create), "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollDoubleSwipeNonMelee::Create), "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE_NON_MELEE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollOpeningGroundPound::Create), "COMBAT_SEQUENCE_TROLL_OPENING_GROUND_POUND");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollProjectileAttack::Create), "COMBAT_SEQUENCE_TROLL_PROJECTILE_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollBurrowPursue::Create), "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollBurrowPursueNoZone::Create), "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE_NO_ZONE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollRockPursue::Create), "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollRockPursueNoZone::Create), "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE_NO_ZONE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollRockAdvance::Create), "COMBAT_SEQUENCE_TROLL_ROCK_ADVANCE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollRockThrowRock::Create), "COMBAT_SEQUENCE_TROLL_ROCK_THROW_ROCK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollRockIdle::Create), "COMBAT_SEQUENCE_TROLL_ROCK_IDLE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_TrollRockShuffleBack::Create), "COMBAT_SEQUENCE_TROLL_ROCK_SHUFFLE_BACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_VillagerAttack::Create), "COMBAT_SEQUENCE_VILLAGER_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_VillagerBackOff::Create), "COMBAT_SEQUENCE_VILLAGER_BACK_OFF");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_VillagerStepIn::Create), "COMBAT_SEQUENCE_VILLAGER_STEP_IN");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_VillagerAdvance::Create), "COMBAT_SEQUENCE_VILLAGER_ADVANCE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_VillagerCombo::Create), "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_VillagerComboUnblockable::Create), "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK_UNBLOCKABLE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_VillagerNearAttack::Create), "COMBAT_SEQUENCE_VILLAGER_NEAR_ATTACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_WillLightning::Create), "COMBAT_SEQUENCE_WILL_LIGHTNING");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_WillForcePush::Create), "COMBAT_SEQUENCE_WILL_FORCE_PUSH");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_WillForcePushLongRange::Create), "COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_WillEnflame::Create), "COMBAT_SEQUENCE_WILL_ENFLAME");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_WillPhysicalShield::Create), "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_WillPhysicalShieldNonMelee::Create), "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD_NON_MELEE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence_BattleCharge::Create), "COMBAT_SEQUENCE_BATTLE_CHARGE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperLunge::Create), "COMBAT_SEQUENCE_WHISPER_LUNGE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperAdvance::Create), "COMBAT_SEQUENCE_WHISPER_ADVANCE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperAttackCombo::Create), "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperAttackBigCombo::Create), "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperAttack360::Create), "COMBAT_SEQUENCE_WHISPER_ATTACK_360");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperStrikeStrafeBack::Create), "COMBAT_SEQUENCE_WHISPER_STRIKE_STRAFE_BACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperTooCloseLeapBack::Create), "COMBAT_SEQUENCE_WHISPER_TOO_CLOSE_LEAP_BACK");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperBoast::Create), "COMBAT_SEQUENCE_WHISPER_BOAST");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperStrafeAround::Create), "COMBAT_SEQUENCE_WHISPER_STRAFE_AROUND");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperIdles::Create), "COMBAT_SEQUENCE_WHISPER_IDLES");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceJacksCombo::Create), "COMBAT_SEQUENCE_JACKS_COMBO");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequence2StrikeCombo::Create), "COMBAT_SEQUENCE_TWO_STRIKE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceUnblockableFacing::Create), "COMBAT_SEQUENCE_UNBLOCKABLE_FACING");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceNonInterruptable2StrikeCombo::Create), "COMBAT_SEQUENCE_NON_INTERRUPTABLE_TWO_STRIKE");
++    reinterpret_cast<CAttachingThingsDialog*>(this)->SetAttachingThingTypeName(reinterpret_cast<long>(CCombatSequenceWhisperSortYourselfOut::Create), "COMBAT_SEQUENCE_WHISPER_SORT_YOURSELF_OUT");
+     CCombatSequenceBase::StatRegisterClass(RegisteredCombatSequences);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/94/CIsCookingPot_operator_00945de0.cpp b/rebuild/src/compiled/00/94/CIsCookingPot_operator_00945de0.cpp
+--- a/rebuild/src/compiled/00/94/CIsCookingPot_operator_00945de0.cpp
++++ b/rebuild/src/compiled/00/94/CIsCookingPot_operator_00945de0.cpp
+@@ -9,11 +9,11 @@
+ //   "CVillageTaskTorch_FindInvolvedTask" is an autoname. The bool member's name is descriptive (no PDB record).
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (four times: every test re-reads the item), the thing's virtual
+ //   GetThingTypeFlags (slot 48, +0xc0), CVectorMap::LowerBound const 0x004365B0 (inlined GetInterface 0x2d = bit 13 of
+-//   +0x24), CTCUserActionPointBase::IsActionPointFree 0x007FEBF0.
++//   +0x24), C::Free 0x007FEBF0.
+ // Layout: retail CThing kind byte +0x10 (5, as the landed twin CIsSeatWithSpaceOwnedBy 0x00945E70), the interface
+ //   bitset +0x20 / vector map +0x44.
+ // Shape: one && chain (null item, kind 5, `(unsigned char)(flags >> 19) & 1`), then the out-parameter GetInterface `if`
+-//   whose key reuses the dead `item` argument slot; `if (m_onlyWithFreePoint) return points->IsActionPointFree(); return
++//   whose key reuses the dead `item` argument slot; `if (m_onlyWithFreePoint) return points->Free(); return
+ //   true;` -- the member test is scheduled between the end/hit select and the component load, the call's al is returned
+ //   as is, and the miss paths share one `xor al,al` exit.
+ #include "fable_compiler.h"
+@@ -66,9 +66,9 @@ public:
+     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+ };
+ 
+-class CTCUserActionPointBase {                  // interface 0x2d
++class C {                  // interface 0x2d
+ public:
+-    bool IsActionPointFree() const;                   // 0x007FEBF0
++    bool Free(void);                   // 0x007FEBF0
+ };
+ 
+ namespace {
+@@ -81,10 +81,10 @@ public:
+ bool CIsCookingPot::operator()(const CIntelligentPointer<CThing>& item) const
+ {
+     if (item.GetPItem() && item.GetPItem()->m_kind == 5 && ((unsigned char)(item.GetPItem()->GetThingTypeFlags() >> 19) & 1)) {
+-        CTCUserActionPointBase* points;
++        C* points;
+         if (item.GetPItem()->GetInterface(&points, 0x2d)) {
+             if (m_onlyWithFreePoint)
+-                return points->IsActionPointFree();
++                return points->Free();
+             return true;
+         }
+     }
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp
+--- a/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp
+@@ -78,8 +78,8 @@ class CCreatureAction_SummonerLightningOrbInto : public CCombatActionBase { publ
+     CCreatureAction_SummonerLightningOrbInto(CThingCreatureBase& owner, CThing& target);   // 0x008CBD90
+     ~CCreatureAction_SummonerLightningOrbInto();   // 0x00719C30
+ };
+-class CCreatureAction_SummonerLightningOrbOutOfGroundSmash : public CCombatActionBase { public:
+-    CCreatureAction_SummonerLightningOrbOutOfGroundSmash(CThingCreatureBase* owner);   // 0x00970240
++class CCreatureAction_SummonerLightningIdle : public CCombatActionBase { public:
++    CCreatureAction_SummonerLightningIdle(CThingCreatureBase* owner);   // 0x00970240
+ };
+ class CWorld { public:
+     static long __fastcall GetFrame();                // 0x0049D870
+@@ -99,7 +99,9 @@ class CAIBrain { public:
+     CThingCreatureBase* PCreature;              // +0x18
+ };
+ #include "engine/fable_ai_action_enums.h"
++enum EAIActionReturn;
+ class CAIStateGroupBase { public:
++    EAIActionReturn AIAction_CombatPerformActionAndWait(CCombatActionBase const&, bool);
+     virtual ~CAIStateGroupBase();
+     CAIBrain* PBrain;                           // +0x04
+     long ScriptAIPriority;                      // +0x08
+@@ -115,7 +117,6 @@ public:
+     EAIActionReturn AIAction_DoNothing();                         // 0x0097E200
+     EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
+ public:
+-    long AIAction_CombatPerformActionAndWait(CCreatureActionBase* action, bool wait);   // 0x0097DA40
+ };
+ struct CAIStateGroup_SummonerLightningAttack : CAIStateGroupBase {
+     CIntelligentPointer<CThing> PTarget;           // +0x14
+@@ -139,7 +140,7 @@ void CAIStateGroup_SummonerLightningAttack::Update()
+                     break;
+                 if (weapon->IsDead())
+                     continue;
+-                long result = AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerSheatheWeapon(*GetCreature()), false);
++                long result = reinterpret_cast<CAIStateGroupBase*>(this)->AIAction_CombatPerformActionAndWait(*reinterpret_cast<CCombatActionBase const*>(&CCreatureAction_SummonerSheatheWeapon(*GetCreature())), false);
+                 if (result != 1)
+                     continue;
+                 Terminate();
+@@ -150,7 +151,7 @@ void CAIStateGroup_SummonerLightningAttack::Update()
+             if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PTarget, 1, 0.013888889f) != 1) {
+                 if (IS_THING_ALIVE(PTarget)) {
+                     CThingCreatureBase* creature = GetCreature();
+-                    long result = AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerLightningOrbInto(*creature, *((CThing*)PTarget.GetPItem())), false);
++                    long result = reinterpret_cast<CAIStateGroupBase*>(this)->AIAction_CombatPerformActionAndWait(*reinterpret_cast<CCombatActionBase const*>(&CCreatureAction_SummonerLightningOrbInto(*creature, *((CThing*)PTarget.GetPItem()))), false);
+                     if (result == 1) {
+                         Terminate();
+                         return;
+@@ -162,7 +163,7 @@ void CAIStateGroup_SummonerLightningAttack::Update()
+                         return;
+                     }
+                 }
+-                long result = AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerLightningOrbOutOfGroundSmash(GetCreature()), false);
++                long result = reinterpret_cast<CAIStateGroupBase*>(this)->AIAction_CombatPerformActionAndWait(*reinterpret_cast<CCombatActionBase const*>(&CCreatureAction_SummonerLightningIdle(GetCreature())), false);
+                 if (result != 1) {
+                     float delay = PDef->LightningPreemptiveDelay;
+                     CWorld* world = &GetWorld();
+diff --git a/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp b/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp
+--- a/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp
++++ b/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp
+@@ -77,7 +77,7 @@ struct CManagerPointerArray {
+ };
+ 
+ class CEngineComponent { public:
+-    virtual ~CEngineComponent();
++    ~CEngineComponent();
+     virtual void FrameStart(const CEngineComponentParams&);
+     virtual void FrameEnd(const CEngineComponentParams&);
+     virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
+@@ -45,6 +45,8 @@
+ #include "engine/CPixelFormat.h"
+ #include "engine/C2DExtentsI.h"
+ #include "engine/CGPUScratchBufferTextureManager.h"
++class CCharString;
++class CEnginePrimitiveManager { public: void AddEnableConsoleVariable(CCharString const&); };
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ 
+ struct CEngineSceneArray;
+@@ -110,7 +112,6 @@ struct CEnginePrimitiveManagerOcclusionBase {      // 0x20 bytes
+     virtual ~CEnginePrimitiveManagerOcclusionBase();
+     unsigned char _body[0x1c];
+     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);   // 0x00B90270
+-    void RegisterEnable(const CCharString& name);  // 0x00BACD80
+ };
+ 
+ class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOcclusionBase { public:   // vtable 0x012A5314
+@@ -142,7 +143,7 @@ CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites
+     const CShaderResource* pixelResource = NEngineInternal::GPResourceManager->GetPShaderResource();
+     PixelShader = pixelResource->GetPixelShader("PSHADER_ZSPRITE");
+     PixelShaderNoStipple = pixelResource->GetPixelShader("PSHADER_ZSPRITE_NO_STIPPLE");
+-    RegisterEnable("EnableZSprites");
++    reinterpret_cast<CEnginePrimitiveManager*>(this)->AddEnableConsoleVariable("EnableZSprites");
+     BuildBuffers();
+     CGPUScratchBufferTextureManager* textures = &NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
+     DynamicTexturePageHandle = textures->AllocteMemoryPage(0, true);
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_FrameEnd_00bac320.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_FrameEnd_00bac320.cpp
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_FrameEnd_00bac320.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_FrameEnd_00bac320.cpp
+@@ -1,18 +1,18 @@
+ // Leaf: ?FrameEnd@CEnginePrimitiveManagerRepeatedZSprites@@EAEXXZ
+-// CEnginePrimitiveManagerRepeatedZSprites::FrameEnd() -- shrink the unsigned vector at +0x80 to nothing (resize(0, zero)) and clear the count at +0xc0
++// CEnginePrimitiveManagerRepeatedZSprites::FrameEnd() -- shrink the unsigned vector at +0x80 to nothing (Resize_CRetailVector_00bac990(0, zero)) and clear the count at +0xc0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAC320, length 43 bytes.
+-// Callees: vector<unsigned int>::resize(n, const T&) @ 0x00BAC990 (on the vector at +0x80; 0 and the fill value by reference). Shape: the fill value is a named
++// Callees: vector<unsigned int>::Resize_CRetailVector_00bac990(n, const T&) @ 0x00BAC990 (on the vector at +0x80; 0 and the fill value by reference). Shape: the fill value is a named
+ // local in the one-word frame (`push ecx`), its zero store scheduled after the pushes; the count store is an immediate; `this` stays in esi.
+-struct CRetailVector_uint {
++struct CRetailVector_00bac990 {
+     unsigned long* m_pFirst;
+     unsigned long* m_pLast;
+     unsigned long* m_pEnd;
+-    void resize(unsigned long count, const unsigned long& fill);   // 0x00BAC990
++    void Resize_CRetailVector_00bac990(unsigned long, long const &);   // 0x00BAC990
+ };
+ 
+ class CEnginePrimitiveManagerRepeatedZSprites { public:
+     unsigned char _pad[0x7c];
+-    CRetailVector_uint m_indices;                  // +0x80
++    CRetailVector_00bac990 m_indices;                  // +0x80
+     unsigned char      _pad8c[0x34];
+     long               m_count;                    // +0xc0
+     private:
+@@ -23,6 +23,6 @@ class CEnginePrimitiveManagerRepeatedZSprites { public:
+ void CEnginePrimitiveManagerRepeatedZSprites::FrameEnd()
+ {
+     unsigned long fill = 0;
+-    m_indices.resize(0, fill);
++    m_indices.Resize_CRetailVector_00bac990(0, fill);
+     m_count = 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_scalardeletingdestructor_00bf8c10.cpp
+@@ -11,7 +11,7 @@ struct CRequestOwner_00bf8c10 {                   // the owned object: a virtual
+     virtual ~CRequestOwner_00bf8c10();
+ };
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(void* request);            // 0x00BE0400
++    void ReleaseRequest(long);
+ };
+ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable: freed through the landscape memory manager
+     CRequestOwner_00bf8c10*             m_pOwner;      // +0x00
+@@ -25,7 +25,7 @@ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable: freed
+         if (m_pOwner)
+             delete m_pOwner;
+         if (m_requested)
+-            m_pManager->ReleaseRequest(m_pRequest);
++            reinterpret_cast<CEngineStaticMapFileBlockManager*>(m_pManager)->ReleaseRequest(reinterpret_cast<long>(m_pRequest));
+     }
+     static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+diff --git a/rebuild/src/compiled/00/c0/CAudioParamBlock_SetSlot_00c0b380.cpp b/rebuild/src/compiled/00/c0/CAudioParamBlock_SetSlot_00c0b380.cpp
+--- a/rebuild/src/compiled/00/c0/CAudioParamBlock_SetSlot_00c0b380.cpp
++++ b/rebuild/src/compiled/00/c0/CAudioParamBlock_SetSlot_00c0b380.cpp
+@@ -5,13 +5,13 @@
+ // Naming (naming wave 21, DECISIONS_W20_RESOLVED): CAudioOwner -> CSoundSystem, the one class name for vtable 0x012B1E24 (the libpk sound system CreateSoundSystem_00c096e0 0x00C096E0 returns and the landed CSoundManagerLH ctor 0x00A3EF00 drives; descriptive, libpk has no PDB).
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0B380, oracle length 150 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[index] ; cmp eax,10h ; mov dword ptr [esp+14h],0 ; jae done ; mov ecx,[b] ; imul eax,eax,34h ; mov edx,[a] ; push ecx ; push 0 ; push edx ; lea ecx,[eax+esi+4] ; call CRampedParam::SetTarget ; mov eax,[esi+3C4h] ; mov ecx,[eax+38h] ; call CLockedFlagOwner_00c11180::Refresh ; mov ecx,[esi+3C4h] ; mov ecx,[ecx+60h] ; test ecx,ecx ; je done ; call CSprite::Update ; done: lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; ...
++// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[index] ; cmp eax,10h ; mov dword ptr [esp+14h],0 ; jae done ; mov ecx,[b] ; imul eax,eax,34h ; mov edx,[a] ; push ecx ; push 0 ; push edx ; lea ecx,[eax+esi+4] ; call CRampedParam::SetTarget ; mov eax,[esi+3C4h] ; mov ecx,[eax+38h] ; call CLockedFlagOwner_00c11180::Refresh ; mov ecx,[esi+3C4h] ; mov ecx,[ecx+60h] ; test ecx,ecx ; je done ; call CSoundPlayer::UpdateGain ; done: lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; ...
+ // Naming (sweep1, 2026-10-25): was landed as _unattributed::CCombatAbilityDef_00c0b380::SetSlot (manifest
+ //   "Container_UpdateElement_WithMatrixTransform", propagated); descriptive (no PDB covers this library). `this` is the
+ //   libpk audio parameter block (chunk 431's CAudioParamBlock): this function is slot 0 of its vtable 0x012B1E84 (the
+ //   vtable the block constructor 0x00C0B200 and destructor 0x00C0A9A0 store), the sixteen 0x34-byte ramped parameters
+-//   sit at +4 and the owner at +0x3c4, exactly as in the landed CAudioParamBlock::Update 0x00C0AF20, whose CSoundSystem /
+-//   CLockedFlagOwner_00c11180 / CSprite / CRampedParam model (display +0x38, sprite +0x60, Refresh 0x00C11180, Update 0x00C15B90) this
++//   sit at +4 and the owner at +0x3c4, exactly as in the landed CAudioParamBlock::UpdateGain 0x00C0AF20, whose CSoundSystem /
++//   CLockedFlagOwner_00c11180 / CSoundPlayer / CRampedParam model (display +0x38, sprite +0x60, Refresh 0x00C11180, UpdateGain 0x00C15B90) this
+ //   source now shares. The landed CRampedParam::SetImmediate 0x00C0B510 names 0x00C0B570 SetTarget.
+ // NFB5 (2026-12-08): the 0x00C0B570 callee is the shared libpk/CFader.h CRampedParam::SetTarget(float target, float rate, float time)
+ //   (FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29; descriptive `?SetTarget@CRampedParam@@QAEXMMM@Z`, the spelling of the landed 0x00C0B880 /
+@@ -23,13 +23,13 @@ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+ struct CLockedFlagOwner_00c11180 { void SetFlagBit1(); };       // 0x00C11180
+-struct CSprite { void Update(); };         // 0x00C15B90
++struct CSoundPlayer { void UpdateGain(); };         // 0x00C15B90
+ 
+ struct CSoundSystem {
+     unsigned char _pad[0x38];
+     CLockedFlagOwner_00c11180* m_pDisplay;                  // +0x38
+     unsigned char _pad2[0x24];
+-    CSprite* m_pSprite;                    // +0x60
++    CSoundPlayer* m_pSprite;                    // +0x60
+ };
+ 
+ struct CAudioParamBlock {
+@@ -47,6 +47,6 @@ void CAudioParamBlock::SetSlot(unsigned long index, void* a, void* b)
+         m_gains[index].SetTarget(*reinterpret_cast<float*>(&a), 0.0f, *reinterpret_cast<float*>(&b));   // the slot-0 signature keeps void* (libpk/CAudioParamBlock.h); the words are the floats
+         m_pOwner->m_pDisplay->SetFlagBit1();
+         if (m_pOwner->m_pSprite)
+-            m_pOwner->m_pSprite->Update();
++            m_pOwner->m_pSprite->UpdateGain();
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_DispatchToEntry_00c115d0.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_DispatchToEntry_00c115d0.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_DispatchToEntry_00c115d0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_DispatchToEntry_00c115d0.cpp
+@@ -29,6 +29,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CObject;
++struct CLookupOwner_00c21e20 { CObject* FindInChildThenSelf(long); };
+ extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+ 
+ 
+@@ -45,7 +47,6 @@ struct CObserver {
+ 
+ struct CSoundEventSet {
+     long m_a;
+-    CObserver* Find(void* key);            // 0x00C21E20
+ };
+ 
+ struct CSoundEventManagerView_00c115d0 {   // the landed layout view of this row
+@@ -57,7 +58,7 @@ void CSoundEventManager::EventSetPan(unsigned int handle, float pan)
+ {
+     CSoundEventManagerView_00c115d0* self = reinterpret_cast<CSoundEventManagerView_00c115d0*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CObserver* observer = self->m_eventSet.Find((void*)handle);
++    CObserver* observer = reinterpret_cast<CObserver*>(reinterpret_cast<CLookupOwner_00c21e20*>(&self->m_eventSet)->FindInChildThenSelf(reinterpret_cast<long>((void*)handle)));
+     if (observer)
+         observer->Notify(self, *reinterpret_cast<void**>(&pan));   // event slot 7; the landed view passes the float as a stack word
+ }
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp
+@@ -9,11 +9,13 @@
+ #include "libpk/CSoundEventGroup.h"
+ #include "libpk/CSoundPosition.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CObject;
++struct CLookupOwner_00c21e20 { CObject* FindInChildThenSelf(long); };
+ extern PKCCriticalSection g_lock_0143bb14;
+ void CSoundEventManager::SetEventPosition(long key,const C3DVector& position)
+ {
+  PKCProtectionInstance lock(&g_lock_0143bb14);
+- CSoundEvent* const& event=m_events.FindInChildThenSelf(key);
++ CSoundEvent* const& event=reinterpret_cast<CSoundEvent*>(reinterpret_cast<CLookupOwner_00c21e20*>(&m_events)->FindInChildThenSelf(key));
+  if(event){
+   CSoundPosition data;
+   data.Relative=event->GetPositionFlag(this);
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_TraceEvents_00c12720.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_TraceEvents_00c12720.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_TraceEvents_00c12720.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_TraceEvents_00c12720.cpp
+@@ -37,7 +37,7 @@ inline void TraceOutput(const CString&) { }   // the release build's trace sink:
+ struct CSoundEventManager;
+ 
+ struct CSoundEvent {                  // 0xb4 bytes
+-    long IsActive();                       // 0x00C20840
++    long IsActive(void) const;                       // 0x00C20840
+     CString Describe(CSoundEventManager* manager);   // 0x00C21040
+ };
+ 
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
+@@ -20,7 +20,7 @@ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ struct CSoundEventManager;
+ struct CSoundEvent {
+-    long IsActive();                       // 0x00C20840
++    long IsActive(void) const;                       // 0x00C20840
+     void Update(CSoundEventManager* manager, unsigned long flags);   // 0x00C21A50
+ };
+ 
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackMap_DeleteFixup_00c1b560.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackMap_DeleteFixup_00c1b560.cpp
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackMap_DeleteFixup_00c1b560.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackMap_DeleteFixup_00c1b560.cpp
+@@ -10,6 +10,10 @@
+ //   placeholders, NAME_FIXES). Unlike the PKCTRRedblackTree twin they are NOT known to this compile (declared only), so
+ //   `this` lives in edi and is copied to ecx before every call, as in the landed InsertFixup 0x00C1B470.
+ // Layout: local model (no engine header; libpk is not in the PDB type set).
++struct PKCTRRedblackNode_00c1b250;
++struct PKCTRRedblackMap_00c1b250 { void RotateRight(PKCTRRedblackNode_00c1b250*); };
++struct PKCTRRedblackNode_00c1b200;
++struct PKCTRRedblackMap_00c1b200 { void RotateLeft(PKCTRRedblackNode_00c1b200*); };
+ struct PKCTRRedblackMapNode {
+     PKCTRRedblackMapNode* Left;            // +0x00
+     PKCTRRedblackMapNode* Right;           // +0x04
+@@ -29,8 +33,6 @@ public:
+     PKCTRRedblackMapNode  Sentinel;                            // +0x04 (0x18 bytes)
+     PKCTRRedblackMapNode* Root;                                // +0x1c
+ 
+-    void RotateLeft(PKCTRRedblackMapNode* x);                  // 0x00C1B200
+-    void RotateRight(PKCTRRedblackMapNode* x);                 // 0x00C1B250
+     void DeleteFixup(PKCTRRedblackMapNode* x);                 // 0x00C1B560
+ };
+ 
+@@ -42,7 +44,7 @@ void PKCTRRedblackMap::DeleteFixup(PKCTRRedblackMapNode* x)
+             if (w->Colour == PKCTR_RED) {
+                 w->Colour = PKCTR_BLACK;
+                 x->Parent->Colour = PKCTR_RED;
+-                RotateLeft(x->Parent);
++                reinterpret_cast<PKCTRRedblackMap_00c1b200*>(this)->RotateLeft(reinterpret_cast<PKCTRRedblackNode_00c1b200*>(x->Parent));
+                 w = x->Parent->Right;
+             }
+             if (w->Left->Colour == PKCTR_BLACK && w->Right->Colour == PKCTR_BLACK) {
+@@ -52,13 +54,13 @@ void PKCTRRedblackMap::DeleteFixup(PKCTRRedblackMapNode* x)
+                 if (w->Right->Colour == PKCTR_BLACK) {
+                     w->Left->Colour = PKCTR_BLACK;
+                     w->Colour = PKCTR_RED;
+-                    RotateRight(w);
++                    reinterpret_cast<PKCTRRedblackMap_00c1b250*>(this)->RotateRight(reinterpret_cast<PKCTRRedblackNode_00c1b250*>(w));
+                     w = x->Parent->Right;
+                 }
+                 w->Colour = x->Parent->Colour;
+                 x->Parent->Colour = PKCTR_BLACK;
+                 w->Right->Colour = PKCTR_BLACK;
+-                RotateLeft(x->Parent);
++                reinterpret_cast<PKCTRRedblackMap_00c1b200*>(this)->RotateLeft(reinterpret_cast<PKCTRRedblackNode_00c1b200*>(x->Parent));
+                 x = Root;
+             }
+         } else {
+@@ -66,7 +68,7 @@ void PKCTRRedblackMap::DeleteFixup(PKCTRRedblackMapNode* x)
+             if (w->Colour == PKCTR_RED) {
+                 w->Colour = PKCTR_BLACK;
+                 x->Parent->Colour = PKCTR_RED;
+-                RotateRight(x->Parent);
++                reinterpret_cast<PKCTRRedblackMap_00c1b250*>(this)->RotateRight(reinterpret_cast<PKCTRRedblackNode_00c1b250*>(x->Parent));
+                 w = x->Parent->Left;
+             }
+             if (w->Right->Colour == PKCTR_BLACK && w->Left->Colour == PKCTR_BLACK) {
+@@ -76,13 +78,13 @@ void PKCTRRedblackMap::DeleteFixup(PKCTRRedblackMapNode* x)
+                 if (w->Left->Colour == PKCTR_BLACK) {
+                     w->Right->Colour = PKCTR_BLACK;
+                     w->Colour = PKCTR_RED;
+-                    RotateLeft(w);
++                    reinterpret_cast<PKCTRRedblackMap_00c1b200*>(this)->RotateLeft(reinterpret_cast<PKCTRRedblackNode_00c1b200*>(w));
+                     w = x->Parent->Left;
+                 }
+                 w->Colour = x->Parent->Colour;
+                 x->Parent->Colour = PKCTR_BLACK;
+                 w->Left->Colour = PKCTR_BLACK;
+-                RotateRight(x->Parent);
++                reinterpret_cast<PKCTRRedblackMap_00c1b250*>(this)->RotateRight(reinterpret_cast<PKCTRRedblackNode_00c1b250*>(x->Parent));
+                 x = Root;
+             }
+         }
+diff --git a/rebuild/src/compiled/00/c1/global_SetAlphaFalloffSharpness_00c1bd80.cpp b/rebuild/src/compiled/00/c1/global_SetAlphaFalloffSharpness_00c1bd80.cpp
+--- a/rebuild/src/compiled/00/c1/global_SetAlphaFalloffSharpness_00c1bd80.cpp
++++ b/rebuild/src/compiled/00/c1/global_SetAlphaFalloffSharpness_00c1bd80.cpp
+@@ -8,10 +8,10 @@
+ // Callees: the CRT x87 pow intrinsic _CIpow @ 0x00BFEB40.
+ // Shape: `pow(2.0, -x)`: the double literal 2.0 (0x01244480) loaded first, the argument negated with `fchs`, the result
+ //        narrowed by the float store.
+-extern float g_alphaFalloffExponent;                 // 0x0139C974
++extern float g_falloffExponent;                 // 0x0139C974
+ extern "C" double __cdecl pow(double x, double y);
+ #pragma intrinsic(pow)
+ void __stdcall SetAlphaFalloffSharpness(float sharpness)
+ {
+-    g_alphaFalloffExponent = (float)pow(2.0, -sharpness);
++    g_falloffExponent = (float)pow(2.0, -sharpness);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c168b0_00c168b0.cpp b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c168b0_00c168b0.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c168b0_00c168b0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c168b0_00c168b0.cpp
+@@ -8,6 +8,7 @@
+ // out of line, so EH state 0 is entered once it exists -- the zero is shared with the state store)
+ // then the body calls the out-of-line Set with the argument. The manifest label (a persist-traits
+ // name) is propagated; the class is named by address.
++class PKCWideString { public: void Assign(unsigned short const*); };
+ class CThing;
+ #define FABLE_RETAIL_PKCAUTODELETEARRAY_DTOR_DECL    // 0x00C169A0 for unsigned short
+ #include "libpk/PKCAutoDeleteArray.h"
+@@ -19,5 +20,5 @@ struct CIntelligentPointer_00c168b0 : PKCAutoDeleteArray<unsigned short> {
+ 
+ CIntelligentPointer_00c168b0::CIntelligentPointer_00c168b0(CThing* thing)
+ {
+-    ((PKCWideString_00c16820*)this)->Assign((const unsigned short*)thing);
++    reinterpret_cast<PKCWideString*>(((PKCWideString_00c16820*)this))->Assign((const unsigned short*)thing);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Find00c10c10_00c10c10.cpp b/rebuild/src/compiled/00/c1/unattributed_Find00c10c10_00c10c10.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_Find00c10c10_00c10c10.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Find00c10c10_00c10c10.cpp
+@@ -14,15 +14,15 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct T { int ReturnConstant_00c1bec0(int); };
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+ struct CTarget_00c10c10 {
+-    void* Find(void* key);                 // 0x00C1BEC0
+ };
+ 
+ int CSoundEventManager::SetCaptureOutputCallback(LHA::CCaptureOutput* callback)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return (int)reinterpret_cast<CTarget_00c10c10*>(Resources)->Find(callback);
++    return (int)reinterpret_cast<void*>(reinterpret_cast<T*>(reinterpret_cast<CTarget_00c10c10*>(Resources))->ReturnConstant_00c1bec0(reinterpret_cast<int>(callback)));
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_GetItemValue00c11650_00c11650.cpp b/rebuild/src/compiled/00/c1/unattributed_GetItemValue00c11650_00c11650.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_GetItemValue00c11650_00c11650.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_GetItemValue00c11650_00c11650.cpp
+@@ -13,6 +13,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CObject;
++struct CLookupOwner_00c21e20 { CObject* FindInChildThenSelf(long); };
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+@@ -25,7 +27,6 @@ struct CObserver_00c11650 {
+ 
+ struct CObservable_00c11650 {
+     long m_a;
+-    CObserver_00c11650* Find(void* key);   // 0x00C21E20
+ };
+ 
+ // the pool @ 0x0122DED8 holds 1.0f
+@@ -39,7 +40,7 @@ float CSoundEventManager::EventGetPosition(unsigned int handle, int& loops)
+ {
+     CInventory_00c11650* self = reinterpret_cast<CInventory_00c11650*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CObserver_00c11650* observer = self->m_observable.Find((void*)handle);
++    CObserver_00c11650* observer = reinterpret_cast<CObserver_00c11650*>(reinterpret_cast<CLookupOwner_00c21e20*>(&self->m_observable)->FindInChildThenSelf(reinterpret_cast<long>((void*)handle)));
+     if (!observer) {
+         loops = 0;
+         return 1.0f;
+diff --git a/rebuild/src/compiled/00/c1/unattributed_GetSelected00c10ba0_00c10ba0.cpp b/rebuild/src/compiled/00/c1/unattributed_GetSelected00c10ba0_00c10ba0.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_GetSelected00c10ba0_00c10ba0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_GetSelected00c10ba0_00c10ba0.cpp
+@@ -8,7 +8,7 @@
+ // CEditControlCentre_00c10ba0::GetSelected() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the object at +0x7bc is queried out of line (@ 0x00C1C030) and the result returned
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10BA0, oracle length 97 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+7BCh] ; mov dword ptr [esp+14h],0 ; call CTarget::Get ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
++// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+7BCh] ; mov dword ptr [esp+14h],0 ; call CTarget::GetDefaultRate ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
+ // The scoped-lock shape of `2026-10-14_linux_i1117` with a returned result kept in esi across the
+ // lock's destructor. The manifest label is propagated; the class is named by address.
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+@@ -17,12 +17,12 @@
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+-struct CTarget_00c10ba0 {
+-    void* Get();                           // 0x00C1C030
++struct CAudioDevice {
++    unsigned long GetDefaultRate(void);                           // 0x00C1C030
+ };
+ 
+ int CSoundEventManager::GetSampleRate()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return (int)reinterpret_cast<CTarget_00c10ba0*>(Resources)->Get();
++    return (int)reinterpret_cast<CAudioDevice*>(Resources)->GetDefaultRate();
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_InventoryProcessSecondaryAction00c11430_00c11430.cpp b/rebuild/src/compiled/00/c1/unattributed_InventoryProcessSecondaryAction00c11430_00c11430.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_InventoryProcessSecondaryAction00c11430_00c11430.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_InventoryProcessSecondaryAction00c11430_00c11430.cpp
+@@ -22,6 +22,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CObject;
++struct CLookupOwner_00c21e20 { CObject* FindInChildThenSelf(long); };
+ extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+ 
+ 
+@@ -34,7 +36,6 @@ struct CObserver {
+ 
+ struct CObservable {
+     long m_a;
+-    CObserver* Find(void* key);            // 0x00C21E20
+ };
+ 
+ struct CObserved_00c11430 {
+@@ -46,7 +47,7 @@ void CSoundEventManager::EventSetPitch(unsigned int handle, float pitch)
+ {
+     CObserved_00c11430* self = reinterpret_cast<CObserved_00c11430*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CObserver* observer = self->m_observable.Find((void*)handle);
++    CObserver* observer = reinterpret_cast<CObserver*>(reinterpret_cast<CLookupOwner_00c21e20*>(&self->m_observable)->FindInChildThenSelf(reinterpret_cast<long>((void*)handle)));
+     if (observer)
+         observer->Notify(self, *reinterpret_cast<void**>(&pitch));   // event slot 3; the landed view passes the float as a stack word
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_InventoryProcessWeaponSelection00c113b0_00c113b0.cpp b/rebuild/src/compiled/00/c1/unattributed_InventoryProcessWeaponSelection00c113b0_00c113b0.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_InventoryProcessWeaponSelection00c113b0_00c113b0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_InventoryProcessWeaponSelection00c113b0_00c113b0.cpp
+@@ -22,6 +22,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CObject;
++struct CLookupOwner_00c21e20 { CObject* FindInChildThenSelf(long); };
+ extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+ 
+ 
+@@ -33,7 +35,6 @@ struct CObserver {
+ 
+ struct CObservable {
+     long m_a;
+-    CObserver* Find(void* key);            // 0x00C21E20
+ };
+ 
+ struct CObserved_00c113b0 {
+@@ -45,7 +46,7 @@ void CSoundEventManager::EventSetGain(unsigned int handle, float gain)
+ {
+     CObserved_00c113b0* self = reinterpret_cast<CObserved_00c113b0*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CObserver* observer = self->m_observable.Find((void*)handle);
++    CObserver* observer = reinterpret_cast<CObserver*>(reinterpret_cast<CLookupOwner_00c21e20*>(&self->m_observable)->FindInChildThenSelf(reinterpret_cast<long>((void*)handle)));
+     if (observer)
+         observer->Notify(self, *reinterpret_cast<void**>(&gain));   // event slot 2; the landed view passes the float as a stack word
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_NotifyObserver00c114b0_00c114b0.cpp b/rebuild/src/compiled/00/c1/unattributed_NotifyObserver00c114b0_00c114b0.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_NotifyObserver00c114b0_00c114b0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_NotifyObserver00c114b0_00c114b0.cpp
+@@ -14,6 +14,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CObject;
++struct CLookupOwner_00c21e20 { CObject* FindInChildThenSelf(long); };
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+@@ -25,7 +27,6 @@ struct CObserver_00c114b0 {
+ 
+ struct CObservable_00c114b0 {
+     long m_a;
+-    CObserver_00c114b0* Find(void* key);   // 0x00C21E20
+ };
+ 
+ struct CInventory_00c114b0 {
+@@ -37,7 +38,7 @@ void CSoundEventManager::EventRelease(unsigned int handle)
+ {
+     CInventory_00c114b0* self = reinterpret_cast<CInventory_00c114b0*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CObserver_00c114b0* observer = self->m_observable.Find((void*)handle);
++    CObserver_00c114b0* observer = reinterpret_cast<CObserver_00c114b0*>(reinterpret_cast<CLookupOwner_00c21e20*>(&self->m_observable)->FindInChildThenSelf(reinterpret_cast<long>((void*)handle)));
+     if (observer)
+         observer->Notify(self);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_QueryBinding00c11c00_00c11c00.cpp b/rebuild/src/compiled/00/c1/unattributed_QueryBinding00c11c00_00c11c00.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_QueryBinding00c11c00_00c11c00.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_QueryBinding00c11c00_00c11c00.cpp
+@@ -14,6 +14,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CObject;
++struct CLookupOwner_00c21e20 { CObject* FindInChildThenSelf(long); };
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+@@ -29,7 +31,6 @@ struct CObserver_00c11c00 {
+ 
+ struct CObservable_00c11c00 {
+     long m_a;
+-    CObserver_00c11c00* Find(void* key);   // 0x00C21E20
+ };
+ 
+ struct CInventory_00c11c00 {
+@@ -41,7 +42,7 @@ int CSoundEventManager::EventGetState(unsigned int handle)
+ {
+     CInventory_00c11c00* self = reinterpret_cast<CInventory_00c11c00*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CObserver_00c11c00* observer = self->m_observable.Find((void*)handle);
++    CObserver_00c11c00* observer = reinterpret_cast<CObserver_00c11c00*>(reinterpret_cast<CLookupOwner_00c21e20*>(&self->m_observable)->FindInChildThenSelf(reinterpret_cast<long>((void*)handle)));
+     if (observer) {
+         if (!observer->Accepts(self)) {
+             observer->Reset(self);
+diff --git a/rebuild/src/compiled/00/c1/unattributed_SetFrame00c10fe0_00c10fe0.cpp b/rebuild/src/compiled/00/c1/unattributed_SetFrame00c10fe0_00c10fe0.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_SetFrame00c10fe0_00c10fe0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_SetFrame00c10fe0_00c10fe0.cpp
+@@ -14,6 +14,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct C3DVector_00c10e50;
++struct CEnginePrimitiveRenderer2D_00c10e50 { void SetLightingParameters(C3DVector_00c10e50 const&, C3DVector_00c10e50 const&, C3DVector_00c10e50 const&); };
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+@@ -23,7 +25,6 @@ struct C3DVector_00c10fe0 {
+ };
+ 
+ struct CPhysicalPrimitiveMesh_00c10fe0 {
+-    void Update(const C3DVector_00c10fe0& a, const C3DVector_00c10fe0& b, const C3DVector_00c10fe0& c);   // 0x00C10E50
+ };
+ 
+ void CSoundEventManager::SetListenerSpatialData(const LHA::CVector& a, const LHA::CVector& b, const LHA::CVector& c)
+@@ -32,5 +33,5 @@ void CSoundEventManager::SetListenerSpatialData(const LHA::CVector& a, const LHA
+     C3DVector_00c10fe0 first(a.X, a.Y, a.Z);
+     C3DVector_00c10fe0 second(b.X, b.Y, b.Z);
+     C3DVector_00c10fe0 third(c.X, c.Y, c.Z);
+-    reinterpret_cast<CPhysicalPrimitiveMesh_00c10fe0*>(this)->Update(first, second, third);
++    reinterpret_cast<CEnginePrimitiveRenderer2D_00c10e50*>(reinterpret_cast<CPhysicalPrimitiveMesh_00c10fe0*>(this))->SetLightingParameters(reinterpret_cast<C3DVector_00c10e50 const&>(first), reinterpret_cast<C3DVector_00c10e50 const&>(second), reinterpret_cast<C3DVector_00c10e50 const&>(third));
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_SetPosition00c110a0_00c110a0.cpp b/rebuild/src/compiled/00/c1/unattributed_SetPosition00c110a0_00c110a0.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_SetPosition00c110a0_00c110a0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_SetPosition00c110a0_00c110a0.cpp
+@@ -14,6 +14,8 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct C3DVector_00c10f40;
++struct CPhysicalPrimitiveMesh_00c10f40 { void Update(C3DVector_00c10f40 const&); };
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
+@@ -23,12 +25,11 @@ struct C3DVector_00c110a0 {
+ };
+ 
+ struct CPhysicalPrimitiveMesh_00c110a0 {
+-    void Update(const C3DVector_00c110a0& position);   // 0x00C10F40
+ };
+ 
+ void CSoundEventManager::SetListenerPos(const LHA::CVector& position)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     C3DVector_00c110a0 local(position.X, position.Y, position.Z);
+-    reinterpret_cast<CPhysicalPrimitiveMesh_00c110a0*>(this)->Update(local);
++    reinterpret_cast<CPhysicalPrimitiveMesh_00c10f40*>(reinterpret_cast<CPhysicalPrimitiveMesh_00c110a0*>(this))->Update(reinterpret_cast<C3DVector_00c10f40 const&>(local));
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15e30_00c15e30.cpp b/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15e30_00c15e30.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15e30_00c15e30.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15e30_00c15e30.cpp
+@@ -6,11 +6,11 @@ extern PKCCriticalSection g_lock_0143bb14;
+ 
+ // Keep the existing out-of-line update binding on this same receiver.
+ struct CTCGraphicAppearanceSprite_00c15e30 {
+-    void Update();
+ };
+ 
+ class CSoundPlayer {
+ public:
++    void UpdateGain();
+     virtual void SetGlobalGain(float value);
+     unsigned char _pad[0xc];
+     float Gain;  // +0x10
+@@ -20,5 +20,5 @@ void CSoundPlayer::SetGlobalGain(float value)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     Gain = value;
+-    reinterpret_cast<CTCGraphicAppearanceSprite_00c15e30*>(this)->Update();
++    reinterpret_cast<CSoundPlayer*>(reinterpret_cast<CTCGraphicAppearanceSprite_00c15e30*>(this))->UpdateGain();
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15ea0_00c15ea0.cpp b/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15ea0_00c15ea0.cpp
+--- a/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15ea0_00c15ea0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_SetRotationAngle00c15ea0_00c15ea0.cpp
+@@ -5,7 +5,7 @@
+ extern PKCCriticalSection g_lock_0143bb14;
+ 
+ // Keep the existing out-of-line update binding on this same receiver.
+-struct CTCGraphicAppearanceSprite_00c15ea0 {
++struct CTCGraphicAppearanceSprite_00c15c00 {
+     void Update();
+ };
+ 
+@@ -20,5 +20,5 @@ void CSoundPlayer::SetGlobalPitch(float value)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     Pitch = value;
+-    reinterpret_cast<CTCGraphicAppearanceSprite_00c15ea0*>(this)->Update();
++    reinterpret_cast<CTCGraphicAppearanceSprite_00c15c00*>(this)->Update();
+ }
+diff --git a/rebuild/src/compiled/00/c2/CSoundEvent_Set2DPosition_00c20eb0.cpp b/rebuild/src/compiled/00/c2/CSoundEvent_Set2DPosition_00c20eb0.cpp
+--- a/rebuild/src/compiled/00/c2/CSoundEvent_Set2DPosition_00c20eb0.cpp
++++ b/rebuild/src/compiled/00/c2/CSoundEvent_Set2DPosition_00c20eb0.cpp
+@@ -4,21 +4,21 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00c20eb0, 38 bytes, thiscall, `ret 4`.
+ // Identity (descriptive): it stores through 0x00C34580 (float compare-and-set of params+0x28, event+0x60), the value the describer 0x00C21040 prints as "2D("; dirty bit 4; callers 0x00C21360 and 0x00C213C0. libpk: no PDB, no RTTI; CSoundEvent / ChangeState are the landed descriptive names
+ //   (CSoundEvent::CountInto 0x00C20F60).
+-// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CUnprovenSoundParams_00c344d0::Set2DPosition 0x00C34580 (thiscall on the
++// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CQuadHolder::Set2DPosition 0x00C34580 (thiscall on the
+ //   block at +0x38; nonzero when the value changed).
+ // Shape (family L125): `push -1` before `mov esi,ecx`, the argument passed straight through, `or dword ptr [esi+0A8h],4`.
+ class CUnprovenVector_00c345b0;
+-struct CUnprovenSoundParams_00c344d0 {                       // the event's parameter block (+0x38)
++struct CQuadHolder {                       // the event's parameter block (+0x38)
+     long SetFloat38(float value);                         // 0x00C344D0
+     long SetUserGain(float gain);                         // 0x00C34500
+-    long Set2DPosition(float pan);                        // 0x00C34580
++    int Set2DPosition(float);                        // 0x00C34580
+     long Set3DPosition(const CUnprovenVector_00c345b0& position);   // 0x00C345B0
+ };
+ 
+ struct CSoundEvent {                             // 0xB4-byte manager event
+     unsigned char  _pad00[0x38];
+-    CUnprovenSoundParams_00c344d0 m_params;              // +0x38
+-    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CUnprovenSoundParams_00c344d0)];
++    CQuadHolder m_params;              // +0x38
++    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CQuadHolder)];
+     unsigned long  m_dirty;                     // +0xA8
+     unsigned short m_state;                     // +0xAC
+     void CheckState(long state);               // 0x00C20720
+diff --git a/rebuild/src/compiled/00/c2/CSoundEvent_Set3DPosition_00c20e50.cpp b/rebuild/src/compiled/00/c2/CSoundEvent_Set3DPosition_00c20e50.cpp
+--- a/rebuild/src/compiled/00/c2/CSoundEvent_Set3DPosition_00c20e50.cpp
++++ b/rebuild/src/compiled/00/c2/CSoundEvent_Set3DPosition_00c20e50.cpp
+@@ -5,21 +5,21 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00c20e50, 38 bytes, thiscall, `ret 4`.
+ // Identity (descriptive): it stores through 0x00C345B0 (compare 0x00C20370, then copy into params+0, event+0x38), the 3D block the describer 0x00C21040 prints as "3D(" through 0x00C34600; dirty bits 6; callers the describer 0x00C21040 and 0x00C213C0. libpk: no PDB, no RTTI; CSoundEvent / ChangeState are the landed descriptive names
+ //   (CSoundEvent::CountInto 0x00C20F60).
+-// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CUnprovenSoundParams_00c344d0::Set3DPosition 0x00C345B0 (thiscall on the
++// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CQuadHolder::Set3DPosition 0x00C345B0 (thiscall on the
+ //   block at +0x38; nonzero when the value changed).
+ // Shape (family L125): `push -1` before `mov esi,ecx`, the argument passed straight through, `or dword ptr [esi+0A8h],6`.
+ struct CSoundPosition;
+-struct CUnprovenSoundParams_00c344d0 {                       // the event's parameter block (+0x38)
++struct CQuadHolder {                       // the event's parameter block (+0x38)
+     long SetFloat38(float value);                         // 0x00C344D0
+     long SetUserGain(float gain);                         // 0x00C34500
+     long Set2DPosition(float pan);                        // 0x00C34580
+-    long Set3DPosition(const CSoundPosition& position);   // 0x00C345B0
++    int Set3DPosition(CSoundPosition const &);   // 0x00C345B0
+ };
+ 
+ struct CSoundEvent {                             // 0xB4-byte manager event
+     unsigned char  _pad00[0x38];
+-    CUnprovenSoundParams_00c344d0 m_params;              // +0x38
+-    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CUnprovenSoundParams_00c344d0)];
++    CQuadHolder m_params;              // +0x38
++    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CQuadHolder)];
+     unsigned long  m_dirty;                     // +0xA8
+     unsigned short m_state;                     // +0xAC
+     void CheckState(long state);               // 0x00C20720
+diff --git a/rebuild/src/compiled/00/c2/CSoundEvent_SetParam70_00c20c50.cpp b/rebuild/src/compiled/00/c2/CSoundEvent_SetParam70_00c20c50.cpp
+--- a/rebuild/src/compiled/00/c2/CSoundEvent_SetParam70_00c20c50.cpp
++++ b/rebuild/src/compiled/00/c2/CSoundEvent_SetParam70_00c20c50.cpp
+@@ -5,12 +5,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00c20c50, 38 bytes, thiscall, `ret 4`.
+ // Identity (descriptive): it stores through the parameter-block setter 0x00C344D0 (float compare-and-set of params+0x38, event+0x70) and sets dirty bit 1; the describer 0x00C21040 does not print this field, so the method is named by its event offset; callers 0x00C20F60 region and 0x00C213C0. libpk: no PDB, no RTTI; CSoundEvent / ChangeState are the landed descriptive names
+ //   (CSoundEvent::CountInto 0x00C20F60).
+-// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CUnprovenSoundParams_00c344d0::SetFloat38 0x00C344D0 (thiscall on the
++// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CQuadHolder::SetUserPitch 0x00C344D0 (thiscall on the
+ //   block at +0x38; nonzero when the value changed).
+ // Shape (family L125): `push -1` before `mov esi,ecx`, the argument passed straight through, `or dword ptr [esi+0A8h],1`.
+ class CUnprovenVector_00c345b0;
+-struct CUnprovenSoundParams_00c344d0 {                       // the event's parameter block (+0x38)
+-    long SetFloat38(float value);                         // 0x00C344D0
++struct CQuadHolder {                       // the event's parameter block (+0x38)
++    int SetUserPitch(float);                         // 0x00C344D0
+     long SetUserGain(float gain);                         // 0x00C34500
+     long Set2DPosition(float pan);                        // 0x00C34580
+     long Set3DPosition(const CUnprovenVector_00c345b0& position);   // 0x00C345B0
+@@ -18,8 +18,8 @@ struct CUnprovenSoundParams_00c344d0 {                       // the event's para
+ 
+ struct CSoundEvent {                             // 0xB4-byte manager event
+     unsigned char  _pad00[0x38];
+-    CUnprovenSoundParams_00c344d0 m_params;              // +0x38
+-    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CUnprovenSoundParams_00c344d0)];
++    CQuadHolder m_params;              // +0x38
++    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CQuadHolder)];
+     unsigned long  m_dirty;                     // +0xA8
+     unsigned short m_state;                     // +0xAC
+     void CheckState(long state);               // 0x00C20720
+@@ -29,6 +29,6 @@ struct CSoundEvent {                             // 0xB4-byte manager event
+ void CSoundEvent::SetUserPitch(float value)
+ {
+     CheckState(-1);
+-    if (m_params.SetFloat38(value))
++    if (m_params.SetUserPitch(value))
+         m_dirty |= 1;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CSoundEvent_SetUserGain_00c20c80.cpp b/rebuild/src/compiled/00/c2/CSoundEvent_SetUserGain_00c20c80.cpp
+--- a/rebuild/src/compiled/00/c2/CSoundEvent_SetUserGain_00c20c80.cpp
++++ b/rebuild/src/compiled/00/c2/CSoundEvent_SetUserGain_00c20c80.cpp
+@@ -4,21 +4,21 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00c20c80, 38 bytes, thiscall, `ret 4`.
+ // Identity (descriptive): it stores through 0x00C34500 (float compare-and-set of params+0x30, event+0x68), the field the event describer 0x00C21040 prints as "user gain("; dirty bit 2; caller 0x00C213C0. libpk: no PDB, no RTTI; CSoundEvent / ChangeState are the landed descriptive names
+ //   (CSoundEvent::CountInto 0x00C20F60).
+-// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CUnprovenSoundParams_00c344d0::SetUserGain 0x00C34500 (thiscall on the
++// Callees: CSoundEvent::ChangeState(long) 0x00C20720 (-1 = no change), CQuadHolder::SetUserGain 0x00C34500 (thiscall on the
+ //   block at +0x38; nonzero when the value changed).
+ // Shape (family L125): `push -1` before `mov esi,ecx`, the argument passed straight through, `or dword ptr [esi+0A8h],2`.
+ class CUnprovenVector_00c345b0;
+-struct CUnprovenSoundParams_00c344d0 {                       // the event's parameter block (+0x38)
++struct CQuadHolder {                       // the event's parameter block (+0x38)
+     long SetFloat38(float value);                         // 0x00C344D0
+-    long SetUserGain(float gain);                         // 0x00C34500
++    int SetUserGain(float);                         // 0x00C34500
+     long Set2DPosition(float pan);                        // 0x00C34580
+     long Set3DPosition(const CUnprovenVector_00c345b0& position);   // 0x00C345B0
+ };
+ 
+ struct CSoundEvent {                             // 0xB4-byte manager event
+     unsigned char  _pad00[0x38];
+-    CUnprovenSoundParams_00c344d0 m_params;              // +0x38
+-    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CUnprovenSoundParams_00c344d0)];
++    CQuadHolder m_params;              // +0x38
++    unsigned char  _pad38[0xa8 - 0x38 - sizeof(CQuadHolder)];
+     unsigned long  m_dirty;                     // +0xA8
+     unsigned short m_state;                     // +0xAC
+     void CheckState(long state);               // 0x00C20720
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp b/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp
+@@ -12,7 +12,7 @@ struct PKCRequest {
+     short m_flag;                                 // +0x76
+ };
+ 
+-struct CWorkerQueue_00c26cd0 {                  // the worker at +0xC (0x30 bytes)
++struct CRequestWorker {                  // the worker at +0xC (0x30 bytes)
+     unsigned char _body[0x30];
+     void Push(PKCRequest* request);               // 0x00C26CD0
+ };
+@@ -21,7 +21,7 @@ class CVtable_012b401c {                        // vtable 0x012B401C
+ public:
+     virtual void PostRequest(unsigned char flag, PKCRequest* request);   // slot 0
+     void*                   m_link[2];          // +0x04 the inner link {vptr, owner}
+-    CWorkerQueue_00c26cd0 m_worker;             // +0x0c
++    CRequestWorker m_worker;             // +0x0c
+     void*                   m_pOwner;           // +0x3c
+ };
+ 
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp b/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp
+@@ -12,7 +12,7 @@ struct PKCStreamRequest {
+     bool m_flag;                                 // +0x16
+ };
+ 
+-struct CWorkerQueue_00c27130 {                  // the worker at +0xC (0x30 bytes)
++struct CStreamRequestWorker {                  // the worker at +0xC (0x30 bytes)
+     unsigned char _body[0x30];
+     void Push(PKCStreamRequest* request);               // 0x00C27130
+ };
+@@ -21,7 +21,7 @@ class CVtable_012b4030 {                        // vtable 0x012B4030
+ public:
+     virtual void PostRequest(unsigned char flag, PKCStreamRequest* request);   // slot 0
+     void*                   m_link[2];          // +0x04 the inner link {vptr, owner}
+-    CWorkerQueue_00c27130 m_worker;             // +0x0c
++    CStreamRequestWorker m_worker;             // +0x0c
+     void*                   m_pOwner;           // +0x3c
+ };
+ 
+diff --git a/rebuild/src/compiled/00/c3/CCodaContext_Process_00c3d470.cpp b/rebuild/src/compiled/00/c3/CCodaContext_Process_00c3d470.cpp
+--- a/rebuild/src/compiled/00/c3/CCodaContext_Process_00c3d470.cpp
++++ b/rebuild/src/compiled/00/c3/CCodaContext_Process_00c3d470.cpp
+@@ -8,6 +8,9 @@
+ #include "engine/CCodaListener.h"
+ #include "engine/CCoda3DSource.h"
+ #include "engine/CSalPlatform.h"
++struct CAudioDevice_00c3e800 { void UpdateMeters(); };
++struct CAudioDevice_00c3e760 {
++    bool BeginFrame(); long RenderFrame(); };
+ FABLE_STATIC_ASSERT(sizeof(CCodaContext)==168);
+ FABLE_STATIC_ASSERT(sizeof(CCodaSource)==252);
+ FABLE_STATIC_ASSERT(sizeof(CCoda3DSource)==476);
+@@ -29,7 +32,7 @@ void CCodaContext::Process()
+   ffCommit=CCodaListener::GetCommit()|m_ffUpdate|CCodaEnvironment::GetSourceCommit();
+  }else ffCommit=0;
+  bool bProcessSources=true;
+- while(m_pSal->ReadyToProcess()){
++ while(reinterpret_cast<CAudioDevice_00c3e760*>(m_pSal)->BeginFrame()){
+   if(bProcessSources){
+    CREFTIME time=m_pSal->GetReferenceTime();
+    bProcessSources=false;
+@@ -40,7 +43,7 @@ void CCodaContext::Process()
+     if(pSource->IsPlaying()){pSource->Process(time);bProcessSources=true;}
+     pObject=pNext;
+    }
+-   m_pSal->ProcessXtc();
++   reinterpret_cast<CAudioDevice_00c3e800*>(m_pSal)->UpdateMeters();
+    for(CCodaObject* pObject=m_2DSources.GetObjects();pObject;){
+     CCodaSource* pSource=static_cast<CCodaSource*>(pObject);
+     CCodaObject* pNext=pObject->GetNext();
+@@ -55,7 +58,7 @@ void CCodaContext::Process()
+    pEnvironment->Process();
+    pObject=pNext;
+   }
+-  m_pSal->ProcessOutput();
++  reinterpret_cast<CAudioDevice_00c3e760*>(m_pSal)->RenderFrame();
+   CCodaListener::ClearCommit();
+   CCodaEnvironment::ClearSourceCommit();
+   m_ffUpdate=0;
+diff --git a/rebuild/src/compiled/00/c3/CSalPlatform_CreateSw_00c3f9d0.cpp b/rebuild/src/compiled/00/c3/CSalPlatform_CreateSw_00c3f9d0.cpp
+--- a/rebuild/src/compiled/00/c3/CSalPlatform_CreateSw_00c3f9d0.cpp
++++ b/rebuild/src/compiled/00/c3/CSalPlatform_CreateSw_00c3f9d0.cpp
+@@ -13,6 +13,9 @@
+ #include "engine/CDSoundAccelerationQuery.h"
+ #include "engine/CodaCaps.h"
+ #include "engine/CSalHrtf.h"
++struct CCombatRenderer { bool SetRenderScaleWithFallback(); };
++struct SGroupDesc_00c3ee10;
++struct CAnimationOwner_00c3ee10 { bool CreateNavigationLayer(SGroupDesc_00c3ee10 const*); };
+ bool CSalPlatform::CreateSw(const CRESOURCEDESC* resources,const CPLATFORMDESC* params)
+ {
+     CSalCpuInfo cpu;
+@@ -50,7 +53,7 @@ bool CSalPlatform::CreateSw(const CRESOURCEDESC* resources,const CPLATFORMDESC*
+             goto ready;
+         return false;
+     case 5:
+-        if (CreateSwBufferedDirectSound(params))
++        if (reinterpret_cast<CAnimationOwner_00c3ee10*>(this)->CreateNavigationLayer(reinterpret_cast<SGroupDesc_00c3ee10 const*>(params)))
+             goto ready;
+         return false;
+     case 0: {
+@@ -106,7 +109,7 @@ ready:
+     m_bXtcProcessing = false;
+     m_nSw2DVoicesPlaying = 0;
+     m_nSw3DVoicesPlaying = 0;
+-    if (!SetSWOutputConfig()) {
++    if (!reinterpret_cast<CCombatRenderer*>(this)->SetRenderScaleWithFallback()) {
+         delete m_pOutputStream;
+         m_pOutputStream = 0;
+         delete m_pReverbOutputStream;
+diff --git a/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp b/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp
+--- a/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp
++++ b/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp
+@@ -19,13 +19,15 @@
+ #include "engine/CSalBuffer.h"
+ #include "engine/CSalPlatform.h"
+ 
++struct SAudioBufferDesc;
++struct CAudioBuffer { long Create(SAudioBufferDesc const*); };
+ int CSalBuffer::Use()
+ {
+     int result = 0;
+     if (g_pSal && g_pSal->IsHwCreated() && !m_OALBuffer.IsCreated()) {
+         if (GetDesc().nChannels > 2)
+             return -14;
+-        result = m_OALBuffer.Create(GetDesc());
++        result = reinterpret_cast<CAudioBuffer*>(&m_OALBuffer)->Create(reinterpret_cast<SAudioBufferDesc const*>(&GetDesc()));
+     }
+     return result;
+ }
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp b/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp
+@@ -1,17 +1,17 @@
+-// Leaf: ??_GCVtable_012b4e00@@UAEPAXI@Z
+-// CVtable_012b4e00::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
++// Leaf: ??_GIDataStream@@UAEPAXI@Z
++// IDataStream::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C31E90, oracle length 31 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CVtable_012b4e00::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CVtable_012b4e00() {}`: it
++// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset IDataStream::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// The compiler-generated deleting destructor for an empty inline `virtual ~IDataStream() {}`: it
+ // restores the class's vtable (0x012B4E00, named through rtti-vtables.tsv), frees the object when
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 94
+ // byte-identical copies exist; this file is the copy at this address.
+-struct CVtable_012b4e00 {
+-    virtual ~CVtable_012b4e00() { }
++struct IDataStream {
++    virtual ~IDataStream() { }
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+@@ -21,6 +21,6 @@ struct CVtable_012b4e00 {
+ namespace {
+ void* MakeOne()
+ {
+-    return new CVtable_012b4e00;
++    return new IDataStream;
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp
+@@ -1,17 +1,17 @@
+-// Leaf: ??_GCVtable_012b4f38@@UAEPAXI@Z
+-// CVtable_012b4f38::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
++// Leaf: ??_GCAudioFile@@UAEPAXI@Z
++// CAudioFile::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C33000, oracle length 31 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CVtable_012b4f38::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CVtable_012b4f38() {}`: it
++// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CAudioFile::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// The compiler-generated deleting destructor for an empty inline `virtual ~CAudioFile() {}`: it
+ // restores the class's vtable (0x012B4F38, named through rtti-vtables.tsv), frees the object when
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 94
+ // byte-identical copies exist; this file is the copy at this address.
+-struct CVtable_012b4f38 {
+-    virtual ~CVtable_012b4f38() { }
++struct CAudioFile {
++    virtual ~CAudioFile() { }
+ };
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+@@ -21,6 +21,6 @@ struct CVtable_012b4f38 {
+ namespace {
+ void* MakeOne()
+ {
+-    return new CVtable_012b4f38;
++    return new CAudioFile;
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp b/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp
+@@ -1,11 +1,11 @@
+-// CVtable_012b5a84::CVtable_012b5a84() -- base CBase_00c4cf20(), this vtable, then 1 members zeroed
+-// Leaf: ??0CVtable_012b5a84@@QAE@XZ
++// CCodaEnvironment::CCodaEnvironment() -- base CBase_00c4cf20(), this vtable, then 1 members zeroed
++// Leaf: ??0CCodaEnvironment@@QAE@XZ
+ // Vendor naming V2 (superseded by NFB24 run objctor: 0x00C4CF20 is ??0CCodaObject@@QAE@XZ); was: 0x00C4CF20 ??0CPooledNode@@QAE@XZ (was ??0CBase_00c4cf20@@QAE@XZ)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3CEA0, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBase_00c4cf20::CBase_00c4cf20 ; mov dword ptr [esi],offset CVtable_012b5a84::`vftable' ; mov [esi+0x7c],0 ; mov eax,esi ; pop esi ; ret
++// Retail bytes:  push esi ; mov esi,ecx ; call CBase_00c4cf20::CBase_00c4cf20 ; mov dword ptr [esi],offset CCodaEnvironment::`vftable' ; mov [esi+0x7c],0 ; mov eax,esi ; pop esi ; ret
+ // Default constructor: base CBase_00c4cf20() @ 0x00C4CF20, this class's vtable (0x012B5A84, named
+ // through rtti-vtables.tsv), then the 1 consecutive dword members at +0x7c..+0x7c
+ // are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+@@ -22,14 +22,14 @@ struct SZeroed {                        // the zeroed block is one embedded memb
+     SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+ };
+ 
+-struct CVtable_012b5a84 : CCodaObject {
++struct CCodaEnvironment : CCodaObject {
+     unsigned char _pad[0x70];
+     SZeroed m_data;                        // +0x7c
+-    virtual ~CVtable_012b5a84();
+-    CVtable_012b5a84();
++    virtual ~CCodaEnvironment();
++    CCodaEnvironment();
+ };
+ 
+-CVtable_012b5a84::CVtable_012b5a84()
++CCodaEnvironment::CCodaEnvironment()
+     : CCodaObject()
+     , m_data()
+ {
+diff --git a/rebuild/src/compiled/00/c3/global_CODASourcePlay_00c35dd0.cpp b/rebuild/src/compiled/00/c3/global_CODASourcePlay_00c35dd0.cpp
+--- a/rebuild/src/compiled/00/c3/global_CODASourcePlay_00c35dd0.cpp
++++ b/rebuild/src/compiled/00/c3/global_CODASourcePlay_00c35dd0.cpp
+@@ -5,11 +5,12 @@
+ #define FABLE_RETAIL_CCODACONTEXT_SETERROR
+ #include "engine/CCodaSource.h"
+ #include "engine/CCodaContext.h"
++struct CDrawAutoPickups { long OnVisibilityChange(bool); };
+ extern CCodaContext CODA;
+ extern "C" CBOOL FABLE_STDCALL CODA_SourcePlay(CHANDLE hSource,CBOOL bLooping){
+  CCodaSource* pSource=static_cast<CCodaSource*>(hSource);
+  if(!pSource->IsBufferSet()){CODA.SetError(C_ERR_NOTALLOCATED);return 0;}
+- int error=pSource->Play(bLooping!=0);
++ int error=reinterpret_cast<CDrawAutoPickups*>(pSource)->OnVisibilityChange(bLooping!=0);
+  if(error){CODA.SetError(error);return 0;}
+  return 1;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/global_CODASourceSetPlayCursor_00c35e30.cpp b/rebuild/src/compiled/00/c3/global_CODASourceSetPlayCursor_00c35e30.cpp
+--- a/rebuild/src/compiled/00/c3/global_CODASourceSetPlayCursor_00c35e30.cpp
++++ b/rebuild/src/compiled/00/c3/global_CODASourceSetPlayCursor_00c35e30.cpp
+@@ -3,6 +3,8 @@
+ // Leaf: _CODA_SourceSetPlayCursor@8
+ // Layout: original GameCODA CodeView types and release COFF prove all fields below;
+ // see SDK_NAME_RECOVERY.md. CCodaObject's debug-only m_DebugTest is absent in retail.
++class CCharString;
++class CBankFile { public: void SetBankUpdateStatus(CCharString*); };
+ class CCodaObjectBase { public: virtual ~CCodaObjectBase(); };
+ class CCodaObject : public CCodaObjectBase {
+ private: CCodaObject* m_pPrev; CCodaObject* m_pNext;
+@@ -51,7 +53,6 @@ public:
+  const _CBUFFERDESC& GetBufferDesc() const {
+   return (m_pBuffer ? m_pBuffer : m_Queue.GetPlayBuffer())->GetDesc();
+  }
+- void SetPlayCursor(unsigned int cbCursor);
+ };
+ class CCodaContext { public: void SetError(int nError); };
+ extern CCodaContext CODA;
+@@ -59,5 +60,5 @@ extern "C" void __stdcall CODA_SourceSetPlayCursor(void* hSource, unsigned int c
+  CCodaSource* pSource = static_cast<CCodaSource*>(hSource);
+  if (!pSource->IsBufferSet()) { CODA.SetError(-7); return; }
+  pSource->GetBufferDesc();
+- pSource->SetPlayCursor(cbCursor);
++ reinterpret_cast<CBankFile*>(pSource)->SetBankUpdateStatus(reinterpret_cast<CCharString*>(cbCursor));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp b/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp
+--- a/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp
++++ b/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp
+@@ -17,12 +17,14 @@
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+ #include "engine/CCodaContext.h"   // CODA 0x0143BB58
+ 
++class CCodaSource;
++class CSalVoice;
++class CSalContext { public: int AllocateSw2DVoice(CCodaSource const*, CSalVoice**); };
+ class CVoice;
+ class CAudioObject;
+ 
+ class CVoiceManager {
+ public:
+-    long Allocate(CAudioObject* owner, CVoice** ppVoice);   // 0x00C4D520
+ };
+ 
+ struct S2DMixParams {
+@@ -66,7 +68,7 @@ bool C2DAudioObject::Open(unsigned long caps)
+     else
+         m_mix.m_level = -10000;
+     if ((!g_SalCaps.HW2DVoice.nFreeVoices || (caps & ~g_SalCaps.HW2DVoice.ffCaps)) && g_SalCaps.SW2DVoice.nFreeVoices == -1) {
+-        long result = ((CVoiceManager&)CODA.GetSal()).Allocate(this, &m_pVoice);
++        long result = reinterpret_cast<CSalContext*>(&((CVoiceManager&)CODA.GetSal()))->AllocateSw2DVoice(reinterpret_cast<CCodaSource const*>(this), reinterpret_cast<CSalVoice**>(&m_pVoice));
+         if (result) {
+             CODA.SetError(result);
+             Close();
+diff --git a/rebuild/src/compiled/00/c4/CAmbientEmitter_ReleaseSounds_00c44b80.cpp b/rebuild/src/compiled/00/c4/CAmbientEmitter_ReleaseSounds_00c44b80.cpp
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_ReleaseSounds_00c44b80.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_ReleaseSounds_00c44b80.cpp
+@@ -6,7 +6,7 @@
+ //   caller the emitter's destructor 0x00C44F80 (deleted by the API at 0x00C362AF; built by `new` 0x8C bytes at
+ //   0x00C361BE, ctor 0x00C44EB0). The manifest's "CWorldPartition_RenderComponents" is propagated.
+ // Callees: the list's virtual GetHead (slot 11) / Remove (slot 8) -- VC7.1 dispatches through the member's vtable --
+-//   and the bank's Release 0x00C2A600 (bank = zone +0 -> scene +0 -> bank +0).
++//   and the bank's ReleaseSound 0x00C2A600 (bank = zone +0 -> scene +0 -> bank +0).
+ // Shape: matches with or without /Oa; /Oa is the TU's flag (its sibling 0x00C44BD0 needs it).
+ struct CSoundResource;
+ class CAmbientEmitter;
+@@ -47,17 +47,17 @@ struct CSoundSystem {
+     CClock        m_clock;                  // +0x70
+ };
+ 
+-class CSoundBank {
++class CResourceRegistry {
+ public:
+     CSoundSystem* m_pSystem;                // +0x00
+     unsigned char m_pad04[0xcd - 4];
+     bool          m_bMuted;                 // +0xcd
+-    void Release(CSoundResource* sound);    // 0x00C2A600: drop a reference, delete at zero
++    void ReleaseSound(CSoundResource* sound);    // 0x00C2A600: drop a reference, delete at zero
+     CSoundResource* Acquire(unsigned long id);  // 0x00C2A3D0
+ };
+ 
+ struct CAmbientScene {
+-    CSoundBank* m_pBank;                    // +0x00
++    CResourceRegistry* m_pBank;                    // +0x00
+ };
+ 
+ struct CAmbientZone {
+@@ -97,7 +97,7 @@ public:
+     PKCTRList<CAmbientEvent>  m_events;     // +0x20 time-ordered pending events
+     PKCTRList<CSoundResource> m_sounds;     // +0x50 sounds held by the emitter
+     unsigned char m_pad80[0x8c - 0x80];
+-    CSoundBank* GetBank() const { return m_pZone->m_pScene->m_pBank; }
++    CResourceRegistry* GetBank() const { return m_pZone->m_pScene->m_pBank; }
+     void ReleaseSounds();
+ };
+ 
+@@ -106,6 +106,6 @@ void CAmbientEmitter::ReleaseSounds()
+     CSoundResource* sound;
+     while ((sound = m_sounds.GetFirst()) != 0) {
+         m_sounds.RemoveItem(sound);
+-        GetBank()->Release(sound);
++        GetBank()->ReleaseSound(sound);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp b/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp
+--- a/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp
+@@ -14,6 +14,15 @@
+ //   format caps.
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+ #include "engine/CCodaContext.h"   // CODA 0x0143BB58
++struct _CBUFFERDESC;
++class CSalBufferBase { public: _CBUFFERDESC const& GetDesc() const; };
++class CCodaSource;
++class CSalVoice;
++class CSalContext { public:
++    void ReleaseVoice(CSalVoice*);
++    int AllocateHw3DVoice(CCodaSource const*, CSalVoice**);
++    int AllocateHw2DVoice(CCodaSource const*, CSalVoice**);
++    int AllocateSw3DVoice(CCodaSource const*, CSalVoice**); int AllocateSw2DVoice(CCodaSource const*, CSalVoice**); };
+ struct SBufferDesc {
+     unsigned long m_mode;                   // +0x00
+     unsigned long m_channels;               // +0x04
+@@ -25,7 +34,6 @@ struct CSoundBuffer {
+     unsigned long m_state;                  // +0x2c (bit 2: streamed)
+     bool IsStreamed() const { return (m_state >> 2) & 1; }
+     bool IsSeekable() const { return (m_state >> 3) & 1; }
+-    const SBufferDesc* GetDesc() const;     // 0x00C3C4A0
+ };
+ 
+ struct SVoiceCaps {
+@@ -51,11 +59,6 @@ public:
+     virtual void v00();
+     virtual void v01();
+     virtual long AcquireStreamVoice(CAudioObject* object, CVoice** ppVoice);   // slot 2 (0x00C3E330)
+-    long ApplySlotA(CAudioObject* object, CVoice** ppVoice);      // 0x00C4D440 (2D hardware)
+-    long ApplySlotB(CAudioObject* object, CVoice** ppVoice);      // 0x00C4D4B0 (3D hardware)
+-    long AcquireVoiceA(CAudioObject* object, CVoice** ppVoice);   // 0x00C4D520 (2D software)
+-    long AcquireVoiceB(CAudioObject* object, CVoice** ppVoice);   // 0x00C4D5F0 (3D software)
+-    void Release(CVoice* voice);                                  // 0x00C4D070
+ };
+ 
+ class CircularQueue {
+@@ -93,25 +96,25 @@ long CAudioObject::AttachConfiguredBackend(CSoundBuffer* buffer, unsigned long f
+         return -14;
+     bool useSoftware = unsupported != 0
+         || (buffer && (((flags & 8) && !buffer->IsStreamed() && !(flags & 0x10))
+-                       || (buffer->GetDesc()->m_mode & ~hardware->m_formatCaps)));
++                       || (reinterpret_cast<SBufferDesc const*>(&reinterpret_cast<CSalBufferBase*>(buffer)->GetDesc())->m_mode & ~hardware->m_formatCaps)));
+     CVoiceManager* manager = (CVoiceManager*)&CODA.GetSal();
+     CVoice* voice;
+     if (!useSoftware) {
+         if (hardware->m_available) {
+             long result;
+             if (Is3D())
+-                result = manager->ApplySlotB(this, &voice);
++                result = reinterpret_cast<CSalContext*>(manager)->AllocateHw3DVoice(reinterpret_cast<CCodaSource const*>(this), reinterpret_cast<CSalVoice**>(&voice));
+             else if (buffer->IsStreamed() && buffer->IsSeekable()
+-                     && (buffer->GetDesc()->m_mode == 1 || buffer->GetDesc()->m_mode == 0x40))
++                     && (reinterpret_cast<SBufferDesc const*>(&reinterpret_cast<CSalBufferBase*>(buffer)->GetDesc())->m_mode == 1 || reinterpret_cast<SBufferDesc const*>(&reinterpret_cast<CSalBufferBase*>(buffer)->GetDesc())->m_mode == 0x40))
+                 result = manager->AcquireStreamVoice(this, &voice);
+             else
+-                result = manager->ApplySlotA(this, &voice);
++                result = reinterpret_cast<CSalContext*>(manager)->AllocateHw2DVoice(reinterpret_cast<CCodaSource const*>(this), reinterpret_cast<CSalVoice**>(&voice));
+             if (result)
+                 return result;
+             if (m_pCurrentBuffer || m_queue.m_capacity) {
+                 result = voice->Rebind(this);
+                 if (result) {
+-                    manager->Release(voice);
++                    reinterpret_cast<CSalContext*>(manager)->ReleaseVoice(reinterpret_cast<CSalVoice*>(voice));
+                     return result;
+                 }
+             }
+@@ -124,15 +127,15 @@ long CAudioObject::AttachConfiguredBackend(CSoundBuffer* buffer, unsigned long f
+     if (software->m_available) {
+         long result;
+         if (Is3D())
+-            result = manager->AcquireVoiceB(this, &voice);
++            result = reinterpret_cast<CSalContext*>(manager)->AllocateSw3DVoice(reinterpret_cast<CCodaSource const*>(this), reinterpret_cast<CSalVoice**>(&voice));
+         else
+-            result = manager->AcquireVoiceA(this, &voice);
++            result = reinterpret_cast<CSalContext*>(manager)->AllocateSw2DVoice(reinterpret_cast<CCodaSource const*>(this), reinterpret_cast<CSalVoice**>(&voice));
+         if (result)
+             return result;
+         if (m_pCurrentBuffer || m_queue.m_capacity) {
+             result = voice->Rebind(this);
+             if (result) {
+-                manager->Release(voice);
++                reinterpret_cast<CSalContext*>(manager)->ReleaseVoice(reinterpret_cast<CSalVoice*>(voice));
+                 return result;
+             }
+         }
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp b/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp
+--- a/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp
+@@ -12,6 +12,8 @@
+ //   streamed-only-hardware failure returns false WITHOUT a second SetError (it jumps into the first error block's
+ //   `xor al,al` tail); the software fallback written `if (x) return true; return false;` (or `x ? true : false`)
+ //   computes straight into eax -- `return x != 0` adds an `xor eax,eax` (146 bytes).
++struct _CBUFFERDESC;
++class CSalBufferBase { public: _CBUFFERDESC const& GetDesc() const; };
+ struct SBufferDesc {
+     unsigned long m_mode;                   // +0x00 format bits
+     unsigned long m_channels;               // +0x04
+@@ -22,7 +24,6 @@ struct CSoundBuffer {
+     unsigned char m_pad04[0x2c - 4];
+     unsigned long m_state;                  // +0x2c (bit 2: streamed)
+     bool IsStreamed() const { return (m_state >> 2) & 1; }
+-    const SBufferDesc* GetDesc() const;     // 0x00C3C4A0
+ };
+ 
+ struct SVoiceCaps {
+@@ -61,7 +62,7 @@ bool CAudioObject::CanAcquireVoice(CSoundBuffer* buffer, unsigned long flags, co
+         if (buffer) {
+             if ((flags & 8) && !buffer->IsStreamed() && !(flags & 0x10))
+                 ok = false;
+-            else if (buffer->GetDesc()->m_mode & ~hardware->m_formatCaps)
++            else if (reinterpret_cast<SBufferDesc const*>(&reinterpret_cast<CSalBufferBase*>(buffer)->GetDesc())->m_mode & ~hardware->m_formatCaps)
+                 ok = false;
+         }
+         if (ok) {
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp b/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp
+--- a/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp
+@@ -8,11 +8,12 @@
+ // Shape: the bit test is the inline IsVirtual (`shr ecx,9 ; test cl,1`), the cleared word stays in eax for the state test.
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+ #include "engine/CCodaContext.h"   // CODA 0x0143BB58
++class CSalVoice;
++class CSalPlatform { public: void DecPlayingVoices(CSalVoice const*); };
+ class CVoice;
+ 
+ class CVoiceManager {
+ public:
+-    void Uncount(CVoice* voice);            // 0x00C3EB00
+ };
+ 
+ class CAudioObject;
+@@ -49,7 +50,7 @@ void CAudioObject::Devirtualize(long value)
+         m_flags &= ~0x200;
+         unsigned long state = GetState();
+         if (state == 0 || state == 8)
+-            ((CVoiceManager&)CODA.GetSal()).Uncount(m_pVoice);
++            reinterpret_cast<CSalPlatform*>(&((CVoiceManager&)CODA.GetSal()))->DecPlayingVoices(reinterpret_cast<CSalVoice const*>(m_pVoice));
+         RaiseStateChange();
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CAudioSource_ApplyVolume_00c54ea0.cpp b/rebuild/src/compiled/00/c5/CAudioSource_ApplyVolume_00c54ea0.cpp
+--- a/rebuild/src/compiled/00/c5/CAudioSource_ApplyVolume_00c54ea0.cpp
++++ b/rebuild/src/compiled/00/c5/CAudioSource_ApplyVolume_00c54ea0.cpp
+@@ -34,13 +34,14 @@
+ #include "engine/CSalOpenALReverb.h"
+ #include "engine/CSalPlatform.h"
+ 
++struct CSoundMixer { void MixBlockRamped(short const*, short, short); };
+ void CSalSw3DVoice::ProcessReverbMix(const short* psSamples)
+ {
+     if (!g_pSal->GetReverb())
+         return;
+     if (m_bUpdateEnvironmentGain) {
+         m_bUpdateEnvironmentGain = false;
+-        g_pSal->GetReverb()->MixSourceMonoFade(psSamples, m_gainEnvironment, (m_gainEnvironmentNew - m_gainEnvironment) / 128);
++        reinterpret_cast<CSoundMixer*>(g_pSal->GetReverb())->MixBlockRamped(psSamples, m_gainEnvironment, (m_gainEnvironmentNew - m_gainEnvironment) / 128);
+         m_gainEnvironment = m_gainEnvironmentNew;
+     } else {
+         g_pSal->GetReverb()->MixSourceMono(psSamples, m_gainEnvironment);
+diff --git a/rebuild/src/compiled/00/c5/CKsObject_CKsObject_00c5dfd0.cpp b/rebuild/src/compiled/00/c5/CKsObject_CKsObject_00c5dfd0.cpp
+--- a/rebuild/src/compiled/00/c5/CKsObject_CKsObject_00c5dfd0.cpp
++++ b/rebuild/src/compiled/00/c5/CKsObject_CKsObject_00c5dfd0.cpp
+@@ -1,9 +1,9 @@
+-// CKsObject::CKsObject() -- construct a closed kernel-streaming handle object: its vtable and INVALID_HANDLE_VALUE (-1) at +4
+-// Leaf: ??0CKsObject@@QAE@XZ
++// CSalFile::CSalFile() -- construct a closed kernel-streaming handle object: its vtable and INVALID_HANDLE_VALUE (-1) at +4
++// Leaf: ??0CSalFile@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFD0, 16 bytes, thiscall `ret`: `mov eax,ecx ; mov [eax],0x012B90D4 ; mov [eax+4],-1`.
+-// Identity: class CKsObject -- libpk/GameCODA's kernel-streaming handle object (vtable 0x012B90D4: one slot, the deleting
++// Identity: class CSalFile -- libpk/GameCODA's kernel-streaming handle object (vtable 0x012B90D4: one slot, the deleting
+ //   destructor 0x00C5EC00; destructor 0x00C5EC50 closes +4 unless INVALID_HANDLE_VALUE; Reset 0x00C5E3F0; SetProperty 0x00C5E050
+-//   issues IOCTL_KS_PROPERTY on +4). The landed rows spell the class CKsObject (SetProperty, the name this file keeps) and, for
++//   issues IOCTL_KS_PROPERTY on +4). The landed rows spell the class CSalFile (SetProperty, the name this file keeps) and, for
+ //   the destructor / Reset / deleting destructor, the vtable placeholder CVtable_012b90d4_00c5ec50 (one class: the same handle
+ //   object at +0xc of its owner, 0x00C5E901 / 0x00C5EAD0). libpk has no PDB or RTTI: names are descriptive.
+ //   No reference: the out-of-line copy of the inline constructor (its users 0x00C5EBDB / 0x00C5EC5B expand it).
+@@ -12,16 +12,16 @@ typedef int BOOL;
+ typedef unsigned long DWORD;
+ typedef unsigned long ULONG;
+ 
+-class CKsObject {                                   // vtable 0x012B90D4, 8 bytes
++class CSalFile {                                   // vtable 0x012B90D4, 8 bytes
+ public:
+-    CKsObject();                                    // 0x00C5DFD0
+-    virtual ~CKsObject();                           // slot 0: the deleting destructor 0x00C5EC00 (destructor 0x00C5EC50)
++    CSalFile();                                    // 0x00C5DFD0
++    virtual ~CSalFile();                           // slot 0: the deleting destructor 0x00C5EC00 (destructor 0x00C5EC50)
+     BOOL   IsValid();                               // 0x00C5DFE0
+     HANDLE GetHandle();                             // 0x00C5DFF0
+     HANDLE m_handle;                                // +0x04 the kernel-streaming object's handle, INVALID_HANDLE_VALUE when closed
+ };
+ 
+-CKsObject::CKsObject()
++CSalFile::CSalFile()
+     : m_handle((HANDLE)-1)
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CSalSwBaseVoice_CalcParams_00c5acb0.cpp b/rebuild/src/compiled/00/c5/CSalSwBaseVoice_CalcParams_00c5acb0.cpp
+--- a/rebuild/src/compiled/00/c5/CSalSwBaseVoice_CalcParams_00c5acb0.cpp
++++ b/rebuild/src/compiled/00/c5/CSalSwBaseVoice_CalcParams_00c5acb0.cpp
+@@ -12,6 +12,15 @@
+ #include "engine/CSalPlatform.h"
+ #include <math.h>
+ 
++struct SEnvelopeParams;
++struct SPitchEnvelopeParams;
++struct SModulationParams;
++struct SVibratoParams;
++struct CCodaVoice {
++    void SetVibrato(SVibratoParams const*);
++    void UpdateVibrato(SVibratoParams const*);
++    void UpdateModulation(SModulationParams const*);
++    bool UpdatePitchEnvelopeStages(SPitchEnvelopeParams const*, bool); bool UpdateEnvelope(SEnvelopeParams const*, bool); };
+ void CSalSwBaseVoice::CalcParams(const CCodaSource* pSource, CREFTIME rtTime)
+ {
+     const CODASOURCE& params = pSource->GetParams();
+@@ -42,20 +51,20 @@ void CSalSwBaseVoice::CalcParams(const CCodaSource* pSource, CREFTIME rtTime)
+             }
+         }
+     }
+-    if (!IsLevelEnvReleased() && CalcLevelEnvelope(params.pLevelEnv,(ffUpdate & 8) != 0))
++    if (!IsLevelEnvReleased() && reinterpret_cast<CCodaVoice*>(this)->UpdateEnvelope(reinterpret_cast<SEnvelopeParams const*>(params.pLevelEnv), (ffUpdate & 8) != 0))
+         ffUpdate |= 8;
+-    if (!IsMultiEnvReleased() && CalcMultiFuncEnvelope(params.pMultiEnv,(ffUpdate & 0x10) != 0))
++    if (!IsMultiEnvReleased() && reinterpret_cast<CCodaVoice*>(this)->UpdatePitchEnvelopeStages(reinterpret_cast<SPitchEnvelopeParams const*>(params.pMultiEnv), (ffUpdate & 0x10) != 0))
+         ffUpdate |= 0x10;
+     if ((ffUpdate & 0x20) && !IsStarting())
+-        UpdatePitchLFO(params.pPitchLFO);
++        reinterpret_cast<CCodaVoice*>(this)->SetVibrato(reinterpret_cast<SVibratoParams const*>(params.pPitchLFO));
+     if (params.pPitchLFO) {
+-        CalcPitchLFO(params.pPitchLFO);
++        reinterpret_cast<CCodaVoice*>(this)->UpdateVibrato(reinterpret_cast<SVibratoParams const*>(params.pPitchLFO));
+         ffUpdate |= 0x20;
+     }
+     if ((ffUpdate & 0x40) && !IsStarting())
+         UpdateMultiFuncLFO(params.pMultiLFO);
+     if (params.pMultiLFO) {
+-        CalcMultiFuncLFO(params.pMultiLFO);
++        reinterpret_cast<CCodaVoice*>(this)->UpdateModulation(reinterpret_cast<SModulationParams const*>(params.pMultiLFO));
+         ffUpdate |= 0x40;
+     }
+     if (ffUpdate || g_pSal->GetUpdate()) {
+diff --git a/rebuild/src/compiled/00/c5/CSoftwareStreamVoice_MixMono_00c5c800.cpp b/rebuild/src/compiled/00/c5/CSoftwareStreamVoice_MixMono_00c5c800.cpp
+--- a/rebuild/src/compiled/00/c5/CSoftwareStreamVoice_MixMono_00c5c800.cpp
++++ b/rebuild/src/compiled/00/c5/CSoftwareStreamVoice_MixMono_00c5c800.cpp
+@@ -48,12 +48,12 @@
+ #include "engine/CSalOpenALReverb.h"
+ #include "engine/CSalPlatform.h"
+ 
++struct CSoundMixer { void MixBlockRamped(short const*, short, short); };
+ void CSalSw2DVoice::ProcessReverbMixMono(const short* samples)
+ {
+     if (m_bUpdateEnvironmentGain) {
+         m_bUpdateEnvironmentGain = false;
+-        g_pSal->GetReverb()->MixSourceMonoFade(samples, m_gainEnvironment,
+-            static_cast<short>((m_gainEnvironmentNew - m_gainEnvironment) / 128));
++        reinterpret_cast<CSoundMixer*>(g_pSal->GetReverb())->MixBlockRamped(samples, m_gainEnvironment, static_cast<short>((m_gainEnvironmentNew - m_gainEnvironment) / 128));
+         m_gainEnvironment = m_gainEnvironmentNew;
+     } else {
+         g_pSal->GetReverb()->MixSourceMono(samples, m_gainEnvironment);
+diff --git a/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp b/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp
+--- a/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp
++++ b/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp
+@@ -27,6 +27,8 @@
+ #include "engine/CSalSwBaseVoice.h"
+ #include "engine/CCodaSource.h"                     // binder port: CCodaSource::QueueCallback / CCodaBufferQueue (engine/CCodaBufferQueue.h)
+ 
++struct _CBUFFERDESC;
++class CSalBufferBase { public: _CBUFFERDESC const& GetDesc() const; };
+ class CSoundBuffer;
+ struct SBufferDesc {
+     unsigned long  m_state;                             // +0x00
+@@ -39,7 +41,6 @@ struct SBufferDesc {
+ };
+ class CSoundBuffer {
+ public:
+-    const SBufferDesc* GetDesc() const;                 // 0x00C3C4A0
+ };
+ class CircularQueue {                                   // the source's buffer queue (+0x54)
+ public:
+@@ -80,7 +81,7 @@ void CSalSwBaseVoice::SetNextPlayBuffer(CCodaSource* pSource)
+     }
+     CircularQueue& queue = sound->m_queue;
+     CSoundBuffer* entry = queue.m_capacity ? queue.m_items[queue.m_tail] : 0;
+-    if (sound->IsLooping() && entry->GetDesc()->m_prefetchBytes != 0) {
++    if (sound->IsLooping() && reinterpret_cast<SBufferDesc const*>(&reinterpret_cast<CSalBufferBase*>(entry)->GetDesc())->m_prefetchBytes != 0) {
+         SetPlayBuffer(*reinterpret_cast<const CSalBuffer*>(entry), (sound->m_flags >> 8) & 1);
+         return;
+     }
+diff --git a/rebuild/src/compiled/00/c6/CAmbientTrigger_Play_00c62530.cpp b/rebuild/src/compiled/00/c6/CAmbientTrigger_Play_00c62530.cpp
+--- a/rebuild/src/compiled/00/c6/CAmbientTrigger_Play_00c62530.cpp
++++ b/rebuild/src/compiled/00/c6/CAmbientTrigger_Play_00c62530.cpp
+@@ -11,7 +11,7 @@
+ //   CSoundPlayParameters::GetMinDist 0x00C1BA60 / GetMaxDist 0x00C1BA70 (the sound's play parameters at +8);
+ //   C3DVector::GetMagnitude 0x00C25970, operator+ 0x00C257E0 (__fastcall, hidden result in ecx); the 0x50-byte play
+ //   parameter block of the landed CSoundLoop_00c37840::Update 0x00C37840 (member ctors CSoundPlayParameterOverride
+-//   0x00C203A0 and SEventRecord 0x00C20390, inline scalar initialisers) and its setters 0x00C20480 / 0x00C204A0 /
++//   0x00C203A0 and CSoundPosition 0x00C20390, inline scalar initialisers) and its setters 0x00C20480 / 0x00C204A0 /
+ //   0x00C20420 (float arguments: `fstp [esp]`); CAmbientDef::ApplyTo 0x00C383D0 (params, true, true);
+ //   CSoundEventManager::Play 0x00C13140 (sound, 0, &params) on the table GetHandleTable returns.
+ // Same-TU helpers (stand-ins, not graded here): the random point in a sphere 0x00C62370 (static, retail's private
+@@ -24,6 +24,9 @@
+ //   spelling, CSoundEventManager in Play's), hence the cast.
+ #include <math.h>
+ #pragma intrinsic(sin, cos, acos)
++struct SContext_00c62500;
++struct CHandleOwner_00c62500 { void RemoveHandle(SContext_00c62500*); };
++struct CScaledQuery_Retail { float ScaledQuery(); };
+ class C3DVector { public:
+     float X, Y, Z;
+     C3DVector() { }
+@@ -46,10 +49,10 @@ struct CAmbientSoundDef_00c62530 {
+     unsigned char _pad[8];
+     CSoundPlayParameters Params;                        // +0x08
+ };
+-struct SEventRecord {
++struct CSoundPosition {
+     C3DVector     m_position;
+     unsigned char m_flag;
+-    SEventRecord();                                     // 0x00C20390
++    CSoundPosition();                                     // 0x00C20390
+ };
+ struct CPKVoiceParams {
+     CSoundPlayParameterOverride m_filter;               // +0x00 .. +0x1c (constructor 0x00C203A0)
+@@ -58,7 +61,7 @@ struct CPKVoiceParams {
+     float m_volume;
+     float m_pitch;
+     long  m_priority;
+-    SEventRecord m_links;
++    CSoundPosition m_links;
+     long  m_flags;
+     short m_group;
+     long  m_owner;
+@@ -85,7 +88,6 @@ public:
+     long          m_handle;                             // +0x08
+     C3DVector     m_offset;                             // +0x0c
+     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
+-    void RemoveHandle(CAmbientSource* source);          // 0x00C62500
+     void Play(CAmbientSource* source);
+ };
+ 
+@@ -100,15 +102,15 @@ static __declspec(noinline) C3DVector __stdcall GetRandomPointInSphere(float rad
+ 
+ void CAmbientTrigger::Play(CAmbientSource* source)
+ {
+-    RemoveHandle(source);
+-    if (source->GetVolume() <= 0.0f)
++    reinterpret_cast<CHandleOwner_00c62500*>(this)->RemoveHandle(reinterpret_cast<SContext_00c62500*>(source));
++    if (reinterpret_cast<CScaledQuery_Retail*>(source)->ScaledQuery() <= 0.0f)
+         return;
+     CPKVoiceParams params;
+     m_offset = GetRandomPointInSphere(m_pSound->Params.GetMinDist());
+     float distance = m_offset.GetMagnitude();
+     params.m_links.m_position = m_offset + *reinterpret_cast<const C3DVector*>(source->m_pOwner->m_position);
+     params.m_links.m_flag = 0;
+-    params.m_volume = source->GetVolume();
++    params.m_volume = reinterpret_cast<CScaledQuery_Retail*>(source)->ScaledQuery();
+     params.m_loopCount = source->m_pOwner->m_emitterId;
+     params.m_priority = 1;
+     params.SetMinDistance(m_pSound->Params.GetMinDist() - distance);

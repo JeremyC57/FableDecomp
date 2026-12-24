@@ -1,0 +1,810 @@
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b8a64_Process_00c6d630.cpp b/rebuild/src/compiled/00/c6/CVtable012b8a64_Process_00c6d630.cpp
+--- a/rebuild/src/compiled/00/c6/CVtable012b8a64_Process_00c6d630.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b8a64_Process_00c6d630.cpp
+@@ -28,8 +28,8 @@
+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+ #include "engine/CSalRenderPanDelaySSE2.h"   // CSalRenderPanDelaySSE2 : CSalRenderPanDelay (m_pAudio +0x178, m_pParamsCurrent +0x1DC)
+-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
++class CSalPlatform { public: unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
++extern CSalPlatform* g_pSal;                                        // 0x0143BC2C
+ struct SDelayTap {                        // 8 bytes: the landed tap mixers' view of FilterPanDelay (itd, gain, gainDelta)
+     long           m_delay;               // +0x00 samples back into the history
+     unsigned short m_gain;                // +0x04 Q15 gain
+@@ -88,7 +88,7 @@ void CSalRenderPanDelaySSE2::Process(const short* pSrc, int*(&ppDst)[4])
+         m_bUpdate = false;
+         MixDelayTapRampDownSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
+         MixDelayTapRampDownSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixDelayTapRampDownSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
+             MixDelayTapRampDownSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
+         }
+@@ -97,14 +97,14 @@ void CSalRenderPanDelaySSE2::Process(const short* pSrc, int*(&ppDst)[4])
+         m_pParamsNew = pParams;
+         MixDelayTapRampUpSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
+         MixDelayTapRampUpSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixDelayTapRampUpSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
+             MixDelayTapRampUpSSE2(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
+         }
+     } else {
+         MixDelayTapSSE2(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
+         MixDelayTapSSE2(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixDelayTapSSE2(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
+             MixDelayTapSSE2(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
+         }
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b8a78_Process_00c6e410.cpp b/rebuild/src/compiled/00/c6/CVtable012b8a78_Process_00c6e410.cpp
+--- a/rebuild/src/compiled/00/c6/CVtable012b8a78_Process_00c6e410.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b8a78_Process_00c6e410.cpp
+@@ -27,8 +27,8 @@
+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+ #include "engine/CSalRenderPanSSE2.h"   // CSalRenderPanSSE2 : CSalRenderDisable (m_pParamsCurrent +0x30, m_pParamsNew +0x34)
+-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
++class CSalPlatform { public: unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
++extern CSalPlatform* g_pSal;                                        // 0x0143BC2C
+ namespace SalRenderPanSSE2 {
+ void __cdecl sse2Mix(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6E1F0
+ }
+@@ -79,7 +79,7 @@ void CSalRenderPanSSE2::Process(const short* pSrc, int*(&ppDst)[4])
+         m_bUpdate = false;
+         MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan[0], AccumulatorOf(ppDst[0]));
+         MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan[1], AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan[2], AccumulatorOf(ppDst[2]));
+             MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan[3], AccumulatorOf(ppDst[3]));
+         }
+@@ -88,14 +88,14 @@ void CSalRenderPanSSE2::Process(const short* pSrc, int*(&ppDst)[4])
+         m_pParamsNew = pParams;
+         MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan[0], AccumulatorOf(ppDst[0]));
+         MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan[1], AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan[2], AccumulatorOf(ppDst[2]));
+             MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan[3], AccumulatorOf(ppDst[3]));
+         }
+     } else {
+         MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan[0], AccumulatorOf(ppDst[0]));
+         MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan[1], AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan[2], AccumulatorOf(ppDst[2]));
+             MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan[3], AccumulatorOf(ppDst[3]));
+         }
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b8a8c_Process_00c6eef0.cpp b/rebuild/src/compiled/00/c6/CVtable012b8a8c_Process_00c6eef0.cpp
+--- a/rebuild/src/compiled/00/c6/CVtable012b8a8c_Process_00c6eef0.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b8a8c_Process_00c6eef0.cpp
+@@ -42,8 +42,8 @@
+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+ #include "engine/CSalRenderDisableSSE2.h"   // CSalRenderDisableSSE2 : CSalRenderDisable (m_pParamsCurrent +0x30, m_pParamsNew +0x34)
+-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
++class CSalPlatform { public: unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
++extern CSalPlatform* g_pSal;                                        // 0x0143BC2C
+ namespace SalRenderDisableSSE2 {
+ void __cdecl sse2Mix(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6ECD0
+ }
+@@ -97,7 +97,7 @@ void CSalRenderDisableSSE2::Process(const short* pSrc, int*(&ppDst)[4])
+         m_bUpdate = false;
+         MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[0]));
+         MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[2]));
+             MixGainRampDownSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[3]));
+         }
+@@ -106,14 +106,14 @@ void CSalRenderDisableSSE2::Process(const short* pSrc, int*(&ppDst)[4])
+         m_pParamsNew = pParams;
+         MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[0]));
+         MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[2]));
+             MixGainRampUpSSE2(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[3]));
+         }
+     } else {
+         MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[0]));
+         MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[2]));
+             MixGainSSE2(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[3]));
+         }
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b8aa0_Process_00c6f3e0.cpp b/rebuild/src/compiled/00/c6/CVtable012b8aa0_Process_00c6f3e0.cpp
+--- a/rebuild/src/compiled/00/c6/CVtable012b8aa0_Process_00c6f3e0.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b8aa0_Process_00c6f3e0.cpp
+@@ -18,8 +18,8 @@
+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+ #include "engine/CSalRenderPanDelayMMX.h"   // CSalRenderPanDelayMMX : CSalRenderPanDelay (m_pAudio +0x178, m_pParamsCurrent +0x1DC)
+-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
++class CSalPlatform { public: unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
++extern CSalPlatform* g_pSal;                                        // 0x0143BC2C
+ struct SDelayTap {                        // 8 bytes: the landed tap mixers' view of FilterPanDelay (itd, gain, gainDelta)
+     long           m_delay;               // +0x00 samples back into the history
+     unsigned short m_gain;                // +0x04 Q15 gain
+@@ -68,7 +68,7 @@ void CSalRenderPanDelayMMX::Process(const short* pSrc, int*(&ppDst)[4])
+         m_bUpdate = false;
+         MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
+         MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
+             MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
+         }
+@@ -77,14 +77,14 @@ void CSalRenderPanDelayMMX::Process(const short* pSrc, int*(&ppDst)[4])
+         m_pParamsNew = pParams;
+         MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
+         MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
+             MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
+         }
+     } else {
+         MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
+         MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
+             MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
+         }
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b8ab4_Process_00c6f990.cpp b/rebuild/src/compiled/00/c6/CVtable012b8ab4_Process_00c6f990.cpp
+--- a/rebuild/src/compiled/00/c6/CVtable012b8ab4_Process_00c6f990.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b8ab4_Process_00c6f990.cpp
+@@ -27,8 +27,8 @@
+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+ #include "engine/CSalRenderPanMMX.h"   // CSalRenderPanMMX : CSalRenderDisable (m_pParamsCurrent +0x30, m_pParamsNew +0x34)
+-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
++class CSalPlatform { public: unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
++extern CSalPlatform* g_pSal;                                        // 0x0143BC2C
+ namespace SalRenderPanMMX {
+ void __cdecl mmxMix(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6F730
+ static __declspec(noinline) void __cdecl mmxMixFade(const short* src,unsigned long count,long* dst,short initial,short step){
+@@ -74,7 +74,7 @@ void CSalRenderPanMMX::Process(const short* pSrc, int*(&ppDst)[4])
+         m_bUpdate = false;
+         MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan[0], AccumulatorOf(ppDst[0]));
+         MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan[1], AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan[2], AccumulatorOf(ppDst[2]));
+             MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan[3], AccumulatorOf(ppDst[3]));
+         }
+@@ -83,14 +83,14 @@ void CSalRenderPanMMX::Process(const short* pSrc, int*(&ppDst)[4])
+         m_pParamsNew = pParams;
+         MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan[0], AccumulatorOf(ppDst[0]));
+         MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan[1], AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan[2], AccumulatorOf(ppDst[2]));
+             MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan[3], AccumulatorOf(ppDst[3]));
+         }
+     } else {
+         MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan[0], AccumulatorOf(ppDst[0]));
+         MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan[1], AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan[2], AccumulatorOf(ppDst[2]));
+             MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan[3], AccumulatorOf(ppDst[3]));
+         }
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b8ac8_Process_00c6fe10.cpp b/rebuild/src/compiled/00/c6/CVtable012b8ac8_Process_00c6fe10.cpp
+--- a/rebuild/src/compiled/00/c6/CVtable012b8ac8_Process_00c6fe10.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b8ac8_Process_00c6fe10.cpp
+@@ -44,8 +44,8 @@
+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+ #include "engine/CSalRenderDisableMMX.h"   // CSalRenderDisableMMX : CSalRenderDisable (m_pParamsCurrent +0x30, m_pParamsNew +0x34)
+-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
++class CSalPlatform { public: unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
++extern CSalPlatform* g_pSal;                                        // 0x0143BC2C
+ namespace SalRenderDisableMMX {
+ void __cdecl mmxMix(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6FBB0
+ static __declspec(noinline) void __cdecl mmxMixFade(const short* src,unsigned long count,long* dst,short initial,short step){
+@@ -89,7 +89,7 @@ void CSalRenderDisableMMX::Process(const short* pSrc, int*(&ppDst)[4])
+         m_bUpdate = false;
+         MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[0]));
+         MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[2]));
+             MixGainRampDownMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[3]));
+         }
+@@ -98,14 +98,14 @@ void CSalRenderDisableMMX::Process(const short* pSrc, int*(&ppDst)[4])
+         m_pParamsNew = pParams;
+         MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[0]));
+         MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[2]));
+             MixGainRampUpMMX(pSrc, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[3]));
+         }
+     } else {
+         MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[0]));
+         MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[1]));
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->m_outputChannels >= 4) {
+             MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[2]));
+             MixGainMMX(pSrc, 16, &m_pParamsCurrent->pan, AccumulatorOf(ppDst[3]));
+         }
+diff --git a/rebuild/src/compiled/00/c6/CVtable012bed90_ComputeGainRamp_00c6de60.cpp b/rebuild/src/compiled/00/c6/CVtable012bed90_ComputeGainRamp_00c6de60.cpp
+--- a/rebuild/src/compiled/00/c6/CVtable012bed90_ComputeGainRamp_00c6de60.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012bed90_ComputeGainRamp_00c6de60.cpp
+@@ -19,10 +19,12 @@
+ #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+-#include "engine/CSalRenderPan.h"   // CSalRenderPan (vtable 0x012BED90) : CSalRender (m_mutexUpdate +0x04, m_fGain +0x20, m_bUpdate +0x24)
++#include "engine/CSalRenderPan.h"
++#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
++#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
++#define FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCHANNELS
++#include "engine/CSalPlatform.h"   // CSalRenderPan (vtable 0x012BED90) : CSalRender (m_mutexUpdate +0x04, m_fGain +0x20, m_bUpdate +0x24)
+ #include "libpk/FtoL.h"
+-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };   // the landed Process rows' view of g_pSal (+0x1BC)
+-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+ 
+ void CSalRenderPan::Params3DInit(FilterPan* pFilter, float fGainPan)
+ {
+@@ -40,14 +42,14 @@ void CSalRenderPan::UpdateFilters(const bool bNew)
+     if (bNew) {
+         Params3DInit(&m_pParamsNew->pan[0], m_fGainPan[0]);
+         Params3DInit(&m_pParamsNew->pan[1], m_fGainPan[1]);
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->GetSWOutputChannels() >= 4) {
+             Params3DInit(&m_pParamsNew->pan[2], m_fGainPan[2]);
+             Params3DInit(&m_pParamsNew->pan[3], m_fGainPan[3]);
+         }
+     } else {
+         Params3DInit(&m_pParamsCurrent->pan[0], m_fGainPan[0]);
+         Params3DInit(&m_pParamsCurrent->pan[1], m_fGainPan[1]);
+-        if (g_pAudioMaster->m_outputChannels >= 4) {
++        if (g_pSal->GetSWOutputChannels() >= 4) {
+             Params3DInit(&m_pParamsCurrent->pan[2], m_fGainPan[2]);
+             Params3DInit(&m_pParamsCurrent->pan[3], m_fGainPan[3]);
+         }
+diff --git a/rebuild/src/compiled/00/c7/AddExclusiveObserver_AddExclusiveObserver_00c77780.cpp b/rebuild/src/compiled/00/c7/AddExclusiveObserver_AddExclusiveObserver_00c77780.cpp
+--- a/rebuild/src/compiled/00/c7/AddExclusiveObserver_AddExclusiveObserver_00c77780.cpp
++++ b/rebuild/src/compiled/00/c7/AddExclusiveObserver_AddExclusiveObserver_00c77780.cpp
+@@ -1,3 +1,14 @@
+-struct C_00c77780 { char pad[0x28]; unsigned long f; void M(unsigned long v); };
+-// Leaf: ?M@C_00c77780@@QAEXK@Z
+-void C_00c77780::M(unsigned long v){ this->f = v; }
+\ No newline at end of file
++// CFloatReverbParameterTranslator::Create(CFloatReverbConstants*) -- keeps the constants at +0x28.
++// Leaf: ?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z
++// Naming (R1, 2026-12-24): the self was ?M@C_00c77780@@QAEXK@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77780.
++class CFloatReverbConstants;
++class CFloatReverbParameterTranslator { public:
++    unsigned char          m_pad00[0x28];
++    CFloatReverbConstants* m_pConstants;            // +0x28
++    void Create(CFloatReverbConstants* pConstants);
++};
++void CFloatReverbParameterTranslator::Create(CFloatReverbConstants* pConstants)
++{
++    m_pConstants = pConstants;
++}
+diff --git a/rebuild/src/compiled/00/c7/CBase_CBase_00c73ea0.cpp b/rebuild/src/compiled/00/c7/CBase_CBase_00c73ea0.cpp
+--- a/rebuild/src/compiled/00/c7/CBase_CBase_00c73ea0.cpp
++++ b/rebuild/src/compiled/00/c7/CBase_CBase_00c73ea0.cpp
+@@ -1,9 +1,15 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++// CTestToneAudioStream::~CTestToneAudioStream() -- nothing of its own; the class table of the base IAudioStream is what is left standing.
++// Leaf: ??1CTestToneAudioStream@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73EA0.
++class IAudioStream { public:
++    virtual ~IAudioStream() { }
++    virtual long GetLength() = 0;
+ };
+-T::~T() {}
+\ No newline at end of file
++class CTestToneAudioStream : public IAudioStream { public:
++    virtual ~CTestToneAudioStream();
++    virtual long GetLength();
++};
++CTestToneAudioStream::~CTestToneAudioStream()
++{
++}
+diff --git a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp
+--- a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp
++++ b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp
+@@ -1,15 +1,16 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z
++// Leaf: ??_GCTestToneAudioStream@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c73f80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012BF014 (slot 0); the table's landed class name CVtable_012bf014 is itself descriptive, so it is not name evidence; class not determinable.
++//   Deleting destructor held only by the RTTI-less vftable at 0x012BF014 (slot 0); the table's landed class name CTestToneAudioStream is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c73ea0(); void* ScalarDeletingDestructor_00c73f80(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c73f80(unsigned flags) {
+-    this->Dtor_00c73ea0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++class CTestToneAudioStream { public:
++    CTestToneAudioStream();
++    virtual ~CTestToneAudioStream();                       // out of line in Fable.exe
++};
++CTestToneAudioStream::CTestToneAudioStream()                                   // stores the class table, so VC7.1 writes the deleting destructor of its slot
++{
++}
+diff --git a/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70040.cpp b/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70040.cpp
+--- a/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70040.cpp
++++ b/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70040.cpp
+@@ -1,25 +1,9 @@
+-// CPreTransposedBoneMatrix::Set(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src) -- copy a 128-byte pre-transposed bone matrix with sixteen MMX quadword load/store pairs (the pre-SSE2 path)
+-// Leaf: ?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z
+-// Name: CopyBlock_00c70040 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (CopyBlock) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z was a shared catalog label, also
+-//   defined at 0x00C70A60. Callers resolve through the alias table: they keep their spelling (?CopyHistory128MMX@@YAXPAFPBF@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: class token CPreTransposedBoneMatrix on ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z.
+-//   The class token CPreTransposedBoneMatrix is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Retail-asm: 0x00C70042..0x00C700C8 `mov esi,[esp+10h] ; mov edi,[esp+0Ch] ; movq mm0,[esi] ; movq [edi],mm0 .. movq mm7,[esi+78h] ; movq [edi+78h],mm7 ; emms` -- a hand MMX block copy (35 instructions, no branch: rasm1 family (f)): fixed esi/edi pointers, mm0..mm7 cycled twice, `emms` last, with `push esi ; push edi` saves for exactly the registers the block names; mmintrin intrinsics spell this as `_m_from`/`_mm_stream` pairs that VC7.1 allocates differently (rasm1 probe). The frame is compiler-emitted.
+-// Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+-//   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
++// CopyHistory128MMX(destination, source) -- copies 128 bytes of sample history.
++// Leaf: ?CopyHistory128MMX@@YAXPAFPBF@Z
++// Naming (R1, 2026-12-24): the self was ?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70040, 141 bytes (+3 int3); __cdecl (two stack arguments, plain `ret`): the
+-//   manifest's "__fastcall" is wrong, ecx is never read. Twin of the SSE2 copy 0x00C70A60.
+ #include "libpk/MixKernelsSIMD.h"
+-class CMatrix3x4;
+-struct CPreTransposedBoneMatrix {
+-public:
+-    static void CopyBlock_00c70040(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src);
+-};
+-void CPreTransposedBoneMatrix::CopyBlock_00c70040(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src)
++void __cdecl CopyHistory128MMX(short* dst, const short* src)
+ {
+     LIBPK_MMX_COPY128(src, dst);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70a60.cpp b/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70a60.cpp
+--- a/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70a60.cpp
++++ b/rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70a60.cpp
+@@ -1,25 +1,9 @@
+-// CPreTransposedBoneMatrix::Set(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src) -- copy a 128-byte pre-transposed bone matrix with eight aligned SSE2 loads and stores
+-// Leaf: ?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z
+-// Name: CopyBlock_00c70a60 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (CopyBlock) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z was a shared catalog label, also
+-//   defined at 0x00C70040. Callers resolve through the alias table: they keep their spelling (?CopyHistory128SSE@@YAXPAFPBF@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: class token CPreTransposedBoneMatrix on ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z.
+-//   The class token CPreTransposedBoneMatrix is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Retail-asm: 0x00C70A62..0x00C70AB3 `mov esi,[esp+10h] ; mov edi,[esp+0Ch] ; movdqa xmm0,[esi] .. movdqa xmm7,[esi+70h] ; movdqa [edi],xmm0 .. movdqa [edi+70h],xmm7` -- a hand SSE2 block copy (18 instructions, no branch: rasm1 family (f)): fixed esi/edi pointers and all eight xmm registers, with `push esi ; push edi` saves for exactly the registers the block names; emmintrin intrinsics spell this as `_mm_load_si128`/`_mm_store_si128` pairs that VC7.1 allocates differently (rasm1 probe). The frame is compiler-emitted.
+-// Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+-//   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
++// CopyHistory128SSE(destination, source) -- copies 128 bytes of sample history.
++// Leaf: ?CopyHistory128SSE@@YAXPAFPBF@Z
++// Naming (R1, 2026-12-24): the self was ?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70A60, 91 bytes (+5 int3); __cdecl (two stack arguments, plain `ret`): the
+-//   manifest's "__fastcall" is wrong, ecx is never read. Twin of the MMX copy 0x00C70040 (the non-SSE2 path).
+ #include "libpk/MixKernelsSIMD.h"
+-class CMatrix3x4;
+-struct CPreTransposedBoneMatrix {
+-public:
+-    static void CopyBlock_00c70a60(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src);
+-};
+-void CPreTransposedBoneMatrix::CopyBlock_00c70a60(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src)
++void __cdecl CopyHistory128SSE(short* dst, const short* src)
+ {
+     LIBPK_SSE2_COPY128(src, dst);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/CString00c73a00_ClassifyAudioExtension_00c73a00.cpp b/rebuild/src/compiled/00/c7/CString00c73a00_ClassifyAudioExtension_00c73a00.cpp
+--- a/rebuild/src/compiled/00/c7/CString00c73a00_ClassifyAudioExtension_00c73a00.cpp
++++ b/rebuild/src/compiled/00/c7/CString00c73a00_ClassifyAudioExtension_00c73a00.cpp
+@@ -1,7 +1,8 @@
+ // CString_00c73a00::ClassifyAudioExtension() -- EH-framed MFC-style string body: 2 while the global byte @ 0x0143CCD8 is set; 3 when the text is shorter than 4 (`__stdcall` safe length @ 0x00C0BCC0); else the last four characters (by value @ 0x00C0E0F0, state 0) compare (@ 0x00C0BD60) against `.ogg` (1) and `.wma` (0), 3 otherwise; the temporary is released (@ 0x00C0BA40) on each path
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73A00, oracle length 225 bytes. Built under /EHsc.
+ // Retail bytes:  ... mov al,[g_flag] ; test al,al ; push esi ; mov esi,ecx ; je len ; mov eax,2 ; ... ret ; len: mov eax,[esi] ; push eax ; call SafeStrlen ; cmp eax,4 ; jl three ; push 4 ; lea ecx,[esp+8] ; push ecx ; mov ecx,esi ; call Right ; push offset ext1 ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],0 ; call Compare ; test eax,eax ; lea ecx,[esp+4] ; jne second ; mov dword ptr [esp+10h],-1 ; call ~CString ; mov eax,1 ; ... ret ; second: push offset ext2 ; call Compare ; test eax,eax ; lea ecx,[esp+4] ; mov dword ptr [esp+10h],-1 ; jne other ; call ~CString ; xor eax,eax ; ... ret ; other: call ~CString ; three: ... mov eax,3 ... ret
+-// Leaf: ?ClassifyAudioExtension@CString_00c73a00@@
++// Leaf: ?ClassifyAudioExtension@@YIJABVCString@@@Z
++// Naming (R1, 2026-12-24): the self was ?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ.
+ // Name (naming wave 20, chunk 687): the extension is an audio one (.ogg -> 1 = COggVorbisStream, .wma -> 0 = the null audio stream in the
+ //   caller 0x00C73AF0, CDecompressorInterface.cpp), not a shader; was ClassifyShaderExtension.
+ // The 0x00C0xxxx library module (MFC CString). The manifest label is a description; named by the shape. `this` is a
+@@ -22,17 +23,14 @@ public:
+     static int __stdcall SafeStrlen(const char* lpsz);     // 0x00C0BCC0
+ };
+ 
+-struct CString_00c73a00 : CString {
+-    long ClassifyAudioExtension() const;
+-};
+ 
+-long CString_00c73a00::ClassifyAudioExtension() const
++long __fastcall ClassifyAudioExtension(const CString& name)
+ {
+     if (g_ForceTestTone)
+         return 2;
+-    if (SafeStrlen(m_pchData) < 4)
++    if (CString::SafeStrlen(name.m_pchData) < 4)
+         return 3;
+-    CString tail = Right(4);
++    CString tail = name.Right(4);
+     if (tail.CompareNoCase(".ogg") == 0)
+         return 1;
+     if (tail.CompareNoCase(".wma") == 0)
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bedcc_Update_00c708a0.cpp b/rebuild/src/compiled/00/c7/CVtable012bedcc_Update_00c708a0.cpp
+--- a/rebuild/src/compiled/00/c7/CVtable012bedcc_Update_00c708a0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bedcc_Update_00c708a0.cpp
+@@ -16,9 +16,9 @@ typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char Voice
+ #endif
+ class CUnprovenPool_012B586C:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenPool_012B586C(){}void* Allocation;void* FreeHead;long Capacity;unsigned long Count;};
+ class CUnprovenAudioMasterBase_012B5B80:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenAudioMasterBase_012B5B80(){}CUnprovenPool_012B586C Pools[4];};
+-class CAudioMaster:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];long TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CAudioMaster* g_pAudioMaster;
++class CSalPlatform:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];long TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CSalPlatform* g_pSal;
+ #ifdef _MSC_VER
+-typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CAudioMaster,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CAudioMaster)==0x1d8?1:-1];
++typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CSalPlatform,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CSalPlatform)==0x1d8?1:-1];
+ #endif
+ #include <math.h>
+ #ifdef _MSC_VER
+@@ -27,4 +27,4 @@ typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];
+ #define FABLE_RETAIL_FILTER3D
+ #include "engine/CSalHrtf.h"  // FirFilter, filter3dGetFilterPair 0x00C400D0
+ class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const FirFilter* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Update(float,float,float,float,const float*,bool,bool);};
+-void CVtable_012bedcc::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force){const FirFilter* first;const FirFilter* second;bool changed=false;filter3dGetFilterPair(g_pAudioMaster->TapTable,x,y,&first,&second);if(force||m_taps[0]!=first){m_taps[0]=first;m_taps[1]=second;changed=true;}float front=((1.0f-(float)fabs(y)*(1.0f/90.0f))*((float)fabs(x)*(1.0f/90.0f)-1.0f)+1.0f)*0.5f;if(front<0.25f)front=0.25f;else if(front>0.75f)front=0.75f;if(blend<0.5f)front=(front-0.5f)*blend*2.0f+0.5f;front=(0.75f-front)*2.0f;if(force||m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]||m_front!=front){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];m_front=front;m_rear=1.0f-front;changed=true;}if(changed)UpdateVoices(crossfade);}
++void CVtable_012bedcc::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force){const FirFilter* first;const FirFilter* second;bool changed=false;filter3dGetFilterPair(g_pSal->TapTable,x,y,&first,&second);if(force||m_taps[0]!=first){m_taps[0]=first;m_taps[1]=second;changed=true;}float front=((1.0f-(float)fabs(y)*(1.0f/90.0f))*((float)fabs(x)*(1.0f/90.0f)-1.0f)+1.0f)*0.5f;if(front<0.25f)front=0.25f;else if(front>0.75f)front=0.75f;if(blend<0.5f)front=(front-0.5f)*blend*2.0f+0.5f;front=(0.75f-front)*2.0f;if(force||m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]||m_front!=front){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];m_front=front;m_rear=1.0f-front;changed=true;}if(changed)UpdateVoices(crossfade);}
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bede0_Update_00c71270.cpp b/rebuild/src/compiled/00/c7/CVtable012bede0_Update_00c71270.cpp
+--- a/rebuild/src/compiled/00/c7/CVtable012bede0_Update_00c71270.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bede0_Update_00c71270.cpp
+@@ -16,9 +16,9 @@ typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char Voice
+ #endif
+ class CUnprovenPool_012B586C:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenPool_012B586C(){}void* Allocation;void* FreeHead;long Capacity;unsigned long Count;};
+ class CUnprovenAudioMasterBase_012B5B80:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenAudioMasterBase_012B5B80(){}CUnprovenPool_012B586C Pools[4];};
+-class CAudioMaster:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];long TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CAudioMaster* g_pAudioMaster;
++class CSalPlatform:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];long TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CSalPlatform* g_pSal;
+ #ifdef _MSC_VER
+-typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CAudioMaster,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CAudioMaster)==0x1d8?1:-1];
++typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CSalPlatform,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CSalPlatform)==0x1d8?1:-1];
+ #endif
+ #include <math.h>
+ #ifdef _MSC_VER
+@@ -27,4 +27,4 @@ typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];
+ #define FABLE_RETAIL_FILTER3D
+ #include "engine/CSalHrtf.h"  // FirFilter, filter3dGetFilterPair 0x00C400D0
+ class CVtable_012bede0:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SFilteredVoice> Block0,Block1;SUnprovenVoicePair<SFilteredVoice>* PFront;SUnprovenVoicePair<SFilteredVoice>* PBack;float m_gains[2];float m_front,m_rear;const FirFilter* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Update(float,float,float,float,const float*,bool,bool);};
+-void CVtable_012bede0::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force){const FirFilter* first;const FirFilter* second;bool changed=false;filter3dGetFilterPair(g_pAudioMaster->TapTable,x,y,&first,&second);if(force||m_taps[0]!=first){m_taps[0]=first;m_taps[1]=second;changed=true;}float front=((1.0f-(float)fabs(y)*(1.0f/90.0f))*((float)fabs(x)*(1.0f/90.0f)-1.0f)+1.0f)*0.5f;if(front<0.25f)front=0.25f;else if(front>0.75f)front=0.75f;if(blend<0.5f)front=(front-0.5f)*blend*2.0f+0.5f;front=(0.75f-front)*2.0f;if(force||m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]||m_front!=front){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];m_front=front;m_rear=1.0f-front;changed=true;}if(changed)UpdateVoices(crossfade);}
++void CVtable_012bede0::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force){const FirFilter* first;const FirFilter* second;bool changed=false;filter3dGetFilterPair(g_pSal->TapTable,x,y,&first,&second);if(force||m_taps[0]!=first){m_taps[0]=first;m_taps[1]=second;changed=true;}float front=((1.0f-(float)fabs(y)*(1.0f/90.0f))*((float)fabs(x)*(1.0f/90.0f)-1.0f)+1.0f)*0.5f;if(front<0.25f)front=0.25f;else if(front>0.75f)front=0.75f;if(blend<0.5f)front=(front-0.5f)*blend*2.0f+0.5f;front=(0.75f-front)*2.0f;if(force||m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]||m_front!=front){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];m_front=front;m_rear=1.0f-front;changed=true;}if(changed)UpdateVoices(crossfade);}
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp b/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp
+--- a/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp
+@@ -1,17 +1,19 @@
+-// CVtable_012bf014::CVtable_012bf014(long) -- own vtable (0x012BF014, a no-RTTI module), a zeroed long at +8, 44100 at +0xc and the float 0.0626894 at +4; the argument is unused (ret 4)
++// CTestToneAudioStream::CTestToneAudioStream(long) -- own vtable (0x012BF014, a no-RTTI module), a zeroed long at +8, 44100 at +0xc and the float 0.0626894 at +4; the argument is unused (ret 4)
++// Leaf: ??0CTestToneAudioStream@@QAE@M@Z
++// Naming (R1, 2026-12-24): the self was ??0CVtable_012bf014@@QAE@J@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73EF0, length 32 bytes. No callees.
+ // The manifest label (C3DGroup2::C3DGroup2) is propagated; the vtable has no complete-object
+ // locator so the class is named by its vtable address. 0xAC44 = 44100 (a sample rate) and
+ // 0x3D80634A is the float constant stored as an immediate; retail writes +8, +0xc and then +4.
+-struct CVtable_012bf014 {
++struct CTestToneAudioStream {
+     virtual void v00();
+     float m_scale;                         // +4 = 0.062689379f (0x3D80634A)
+     long m_position;                       // +8 = 0
+     long m_sampleRate;                     // +0xc = 44100
+-    CVtable_012bf014(long unused);
++    CTestToneAudioStream(float frequency);
+ };
+ 
+-CVtable_012bf014::CVtable_012bf014(long unused)
++CTestToneAudioStream::CTestToneAudioStream(float frequency)
+ {
+     m_position = 0;
+     m_sampleRate = 44100;
+diff --git a/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp b/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp
+--- a/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp
++++ b/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp
+@@ -11,12 +11,14 @@
+ #include "engine/CReverbDspProcessor.h"
+ #include "engine/CReverbFnsSSE.h"
+ 
+-extern bool g_bUseSimd;                                 // 0x0143BC7C (the SDK's CSalCpuInfo::m_bHasSSE)
++#define FABLE_RETAIL_CSALCPUINFO_ALL
++#include "engine/CSalCpuInfo.h"
++//                                 // 0x0143BC7C (the SDK's CSalCpuInfo::m_bHasSSE)
+ 
+ bool CReverbDspProcessor::CreateProcessor()             // 0x00C74360
+ {
+     CReverbFns* dsp;
+-    if (g_bUseSimd)
++    if (CSalCpuInfo::HasSSE())
+         dsp = new CReverbFnsSSE;
+     else
+         dsp = new CReverbFns;
+diff --git a/rebuild/src/compiled/00/c7/global_MixFilteredVoice_00c70d60.cpp b/rebuild/src/compiled/00/c7/global_MixFilteredVoice_00c70d60.cpp
+--- a/rebuild/src/compiled/00/c7/global_MixFilteredVoice_00c70d60.cpp
++++ b/rebuild/src/compiled/00/c7/global_MixFilteredVoice_00c70d60.cpp
+@@ -1,5 +1,5 @@
+ // MixFilteredVoice(const short* buffer, unsigned long count, const SFilteredVoice* voice, long* front, long* rear) -- mix an unmuted filtered voice at its constant gain: resample `count` quads into the front/rear buffers (stereo with 4+ output channels, outputs swapped by the voice flag) or into the front buffer alone
+-// Leaf: ?MixFilteredVoice@@
++// Leaf: ?MixFilteredVoice@@YAXPBFKPBUSFilteredVoice@@PAJ2@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70D60, 228 bytes (+ int3 padding), `ret` (__cdecl).
+ // Module: libpk's software mixer, the filtered resampling voice effect of vtable 0x012BEDE0 (the 0x2a4-byte-record twin
+ //   of vtable 0x012BEDCC, whose MixVoiceFadeIn / MixVoiceFadeOut / MixVoice 0x00C70240 / 0x00C702E0 / 0x00C70390 are
+@@ -11,11 +11,11 @@
+ // Callers: 0x00C70F25, 0x00C70F48 (Process 0x00C70E50).
+ // Shape: the mono call takes five arguments like this function, so VC7.1 turns it into a tail call that rewrites the
+ //   argument slots in place (`mov [esp+4..14h]` ; `jmp 0x00C7BAF0`); the two stereo arms stay separate calls.
+-struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
++class CSalPlatform { public:                                  // libpk's master object (global 0x0143BC2C)
+     unsigned char _pad000[0x1bc];
+     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+ };
+-extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
++extern CSalPlatform* g_pSal;                   // 0x0143BC2C
+ struct SFilteredVoice {                                // 0x2a4-byte voice record (two per set, sets at effect +0xc4c / +0xc50)
+     unsigned char  _pad000[0x290];
+     unsigned long  m_phase;                            // +0x290
+@@ -38,7 +38,7 @@ void MixFilteredVoice(const short* buffer, unsigned long count, const SFilteredV
+ {
+     if (voice->m_muted)
+         return;
+-    if (g_pAudioMaster->m_outputChannels >= 4) {
++    if (g_pSal->m_outputChannels >= 4) {
+         if (voice->m_swapOutputs)
+             ResampleStereoFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, rear, front, voice->m_pan);
+         else
+diff --git a/rebuild/src/compiled/00/c7/global_MixVoice_00c70390.cpp b/rebuild/src/compiled/00/c7/global_MixVoice_00c70390.cpp
+--- a/rebuild/src/compiled/00/c7/global_MixVoice_00c70390.cpp
++++ b/rebuild/src/compiled/00/c7/global_MixVoice_00c70390.cpp
+@@ -1,5 +1,5 @@
+ // MixVoice(const short* buffer, unsigned long count, const SResampleVoice* voice, long* front, long* rear) -- mix an unmuted voice at its constant gain: resample `count` quads into the front/rear buffers (stereo with 4+ output channels, outputs swapped by the voice flag) or into the front buffer alone
+-// Leaf: ?MixVoice@@
++// Leaf: ?MixVoice@@YAXPBFKPBUSResampleVoice@@PAJ2@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70390, 228 bytes (+ int3 padding), `ret` (__cdecl).
+ // Module: libpk's software mixer, the resampling voice effect of vtable 0x012BEDCC: its per-block Process 0x00C70480
+ //   (slot 2) copies 128 samples into the history buffer (+0x1b8) and mixes the two 0x124-byte voice records of the
+@@ -13,11 +13,11 @@
+ // Callers: 0x00C70555, 0x00C70578 (Process 0x00C70480).
+ // Shape: the mono call takes five arguments like this function, so VC7.1 turns it into a tail call that rewrites the
+ //   argument slots in place (`mov [esp+4..14h]` ; `jmp 0x00C78A10`); the two stereo arms stay separate calls.
+-struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
++class CSalPlatform { public:                                  // libpk's master object (global 0x0143BC2C)
+     unsigned char _pad000[0x1bc];
+     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+ };
+-extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
++extern CSalPlatform* g_pSal;                   // 0x0143BC2C
+ struct SResampleVoice {                                // 0x124-byte voice record (two per set, sets at effect +0x64c / +0x650)
+     unsigned char  _pad000[0x110];
+     unsigned long  m_phase;                            // +0x110
+@@ -40,7 +40,7 @@ void MixVoice(const short* buffer, unsigned long count, const SResampleVoice* vo
+ {
+     if (voice->m_muted)
+         return;
+-    if (g_pAudioMaster->m_outputChannels >= 4) {
++    if (g_pSal->m_outputChannels >= 4) {
+         if (voice->m_swapOutputs)
+             ResampleStereoMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, rear, front, voice->m_pan);
+         else
+diff --git a/rebuild/src/compiled/00/c8/CBase_CBase_00c88890.cpp b/rebuild/src/compiled/00/c8/CBase_CBase_00c88890.cpp
+--- a/rebuild/src/compiled/00/c8/CBase_CBase_00c88890.cpp
++++ b/rebuild/src/compiled/00/c8/CBase_CBase_00c88890.cpp
+@@ -1,9 +1,15 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++// CNullAudioStream::~CNullAudioStream() -- nothing of its own; the class table of the base IAudioStream is what is left standing.
++// Leaf: ??1CNullAudioStream@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C88890.
++class IAudioStream { public:
++    virtual ~IAudioStream() { }
++    virtual long GetLength() = 0;
+ };
+-T::~T() {}
+\ No newline at end of file
++class CNullAudioStream : public IAudioStream { public:
++    virtual ~CNullAudioStream();
++    virtual long GetLength();
++};
++CNullAudioStream::~CNullAudioStream()
++{
++}
+diff --git a/rebuild/src/compiled/00/c8/CLandscapeBackgroundPatch_vectordeletingdestructor_00c88900.cpp b/rebuild/src/compiled/00/c8/CLandscapeBackgroundPatch_vectordeletingdestructor_00c88900.cpp
+--- a/rebuild/src/compiled/00/c8/CLandscapeBackgroundPatch_vectordeletingdestructor_00c88900.cpp
++++ b/rebuild/src/compiled/00/c8/CLandscapeBackgroundPatch_vectordeletingdestructor_00c88900.cpp
+@@ -1,15 +1,16 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c88900@T@@QAEPAXI@Z
++// Leaf: ??_GCNullAudioStream@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c88900@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c88900 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   libvorbis 1.0.1 / libogg 1.1.1 sources searched: C only, no such member (a thiscall member of the COggVorbisStream block).
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012BF1DC (slot 0); the table's landed class name CVtable_012bf1dc is itself descriptive, so it is not name evidence; class not determinable.
++//   Deleting destructor held only by the RTTI-less vftable at 0x012BF1DC (slot 0); the table's landed class name CNullAudioStream is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c88890(); void* ScalarDeletingDestructor_00c88900(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c88900(unsigned flags) {
+-    this->Dtor_00c88890();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++class CNullAudioStream { public:
++    CNullAudioStream();
++    virtual ~CNullAudioStream();                       // out of line in Fable.exe
++};
++CNullAudioStream::CNullAudioStream()                                   // stores the class table, so VC7.1 writes the deleting destructor of its slot
++{
++}
+diff --git a/rebuild/src/compiled/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0.cpp b/rebuild/src/compiled/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0.cpp
+--- a/rebuild/src/compiled/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0.cpp
++++ b/rebuild/src/compiled/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0.cpp
+@@ -1,5 +1,6 @@
+-// CVtable_012bf1dc::CVtable_012bf1dc(void* source, const SStreamSegment& segment) -- constructor of libpk's null audio stream (the fallback the stream factory builds when a sound cannot be decoded): only its vtable; both arguments, the same as COggVorbisStream's, are unused
+-// Leaf: ??0CVtable_012bf1dc@@
++// CNullAudioStream::CNullAudioStream(void* source, const PKCBufferedReaderParams& segment) -- constructor of libpk's null audio stream (the fallback the stream factory builds when a sound cannot be decoded): only its vtable; both arguments, the same as COggVorbisStream's, are unused
++// Leaf: ??0CNullAudioStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
++// Naming (R1, 2026-12-24): the self was ??0CVtable_012bf1dc@@QAE@PAXABUSStreamSegment@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C888F0, 11 bytes, thiscall, ret 8. No callees.
+ // Identity: it stores vtable 0x012BF1DC, whose slots are the deleting destructor 0x00C88900 (-> the IAudioStream base
+ //   destructor 0x00C88890) and the IAudioStream slots as constants: GetLength 0x00C888A0 = 0, Seek 0x00C888B0 = -1
+@@ -7,7 +8,7 @@
+ //   caller 0x00C73B97 allocates 4 bytes (operator new 0x00BFEA1A) and passes the two arguments it gives the Ogg stream.
+ //   The catalog label "CBase::CBase" is propagated; libpk has no PDB/RTTI, so the class is named by its vtable.
+ // Shape: the inline IAudioStream constructor's vtable store is dead and dropped; only the derived store remains.
+-struct SStreamSegment {
++struct PKCBufferedReaderParams {
+     unsigned long m_word0;
+     unsigned long m_word4;
+     unsigned long m_word8;
+@@ -23,9 +24,9 @@ public:
+     virtual long GetState() = 0;
+ };
+ 
+-class CVtable_012bf1dc : public IAudioStream {          // vtable 0x012BF1DC: the null stream, 4 bytes
++class CNullAudioStream : public IAudioStream {          // vtable 0x012BF1DC: the null stream, 4 bytes
+ public:
+-    CVtable_012bf1dc(void* source, const SStreamSegment& segment);
++    CNullAudioStream(void* source, const PKCBufferedReaderParams& segment);
+     virtual long GetLength();                           // 0x00C888A0
+     virtual long Seek(unsigned long position, bool exact);   // 0x00C888B0
+     virtual long Read(void* buffer, unsigned long size);     // 0x00C888C0
+@@ -33,6 +34,6 @@ public:
+     virtual long GetState();                            // 0x00C888E0
+ };
+ 
+-CVtable_012bf1dc::CVtable_012bf1dc(void* source, const SStreamSegment& segment)
++CNullAudioStream::CNullAudioStream(void* source, const PKCBufferedReaderParams& segment)
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c8/global_vreadstring_00c8dbb0.cpp b/rebuild/src/compiled/00/c8/global_vreadstring_00c8dbb0.cpp
+--- a/rebuild/src/compiled/00/c8/global_vreadstring_00c8dbb0.cpp
++++ b/rebuild/src/compiled/00/c8/global_vreadstring_00c8dbb0.cpp
+@@ -1,7 +1,8 @@
+ // _v_readstring(oggpack_buffer* o, char* buf, int bytes) -- libvorbis info.c: read `bytes` 8-bit characters from the bit packer into buf
+ // Vendor-proof: libvorbis-1.0.1(lib/info.c) @_v_readstring@12 -- 37 bytes verified against Fable.exe 0x00C8DBB0
+ // Shape (retry1): parked as an "LTCG custom register convention" gap; inside `extern "C" { static __declspec(noinline) }` with a same-TU caller VC7.1 /O2 gives the libvorbis static retail's private register convention itself (chunk 585/586/593 lever).
+-// Leaf: __v_readstring
++// Leaf: @_v_readstring@12
++// Naming (R1, 2026-12-24): the self was __v_readstring.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C8DBB0, length 37 bytes (48 with padding).
+ // Library: libpk's statically linked Xiph vorbisfile/libvorbis/libogg ("Xiph.Org libVorbis I 20030909", a post-1.0.1 CVS
+ // tree with crosslap and halfrate support). No PDB/RTTI: the name is the Xiph API / static-function name.
+@@ -209,7 +210,7 @@ struct OggVorbis_File {                 // 0x2C0 bytes (libpk fork: no ov_callba
+ extern "C" long __fastcall oggpack_read(oggpack_buffer* b, int bits);   // 0x00C915A0
+ 
+ extern "C" {
+-static __declspec(noinline) void _v_readstring(oggpack_buffer* o, char* buf, int bytes)
++static __declspec(noinline) void __fastcall _v_readstring(oggpack_buffer* o, char* buf, int bytes)
+ {
+     while (bytes--) {
+         *buf++ = (char)oggpack_read(o, 8);
+diff --git a/rebuild/src/compiled/00/c8/libvorbis_vwritestring_00c8db80.cpp b/rebuild/src/compiled/00/c8/libvorbis_vwritestring_00c8db80.cpp
+--- a/rebuild/src/compiled/00/c8/libvorbis_vwritestring_00c8db80.cpp
++++ b/rebuild/src/compiled/00/c8/libvorbis_vwritestring_00c8db80.cpp
+@@ -1,7 +1,8 @@
+ // libvorbis::_v_writestring(oggpack_buffer* o, char* s, int bytes) -- libvorbis info.c: write `bytes` characters of s into the bit packer, 8 bits each
+ // Vendor-proof: libvorbis-1.0.1(lib/info.c) @_v_writestring@12 -- 35 bytes verified against Fable.exe 0x00C8DB80
+ // Shape (retry1): parked as an "LTCG custom register convention" gap; inside `extern "C" { static __declspec(noinline) }` with a same-TU caller VC7.1 /O2 gives the libvorbis static retail's private register convention itself (chunk 585/586/593 lever).
+-// Leaf: __v_writestring
++// Leaf: @_v_writestring@12
++// Naming (R1, 2026-12-24): the self was __v_writestring.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C8DB80, length 35 bytes (48 with padding).
+ // Library: libpk's statically linked Xiph vorbisfile/libvorbis/libogg ("Xiph.Org libVorbis I 20030909", a post-1.0.1 CVS
+ // tree with crosslap and halfrate support). No PDB/RTTI: the name is the Xiph API / static-function name.
+@@ -209,7 +210,7 @@ struct OggVorbis_File {                 // 0x2C0 bytes (libpk fork: no ov_callba
+ extern "C" void __fastcall oggpack_write(oggpack_buffer* b, unsigned long value, int bits);   // 0x00C90FC0
+ 
+ extern "C" {
+-static __declspec(noinline) void _v_writestring(oggpack_buffer* o, char* s, int bytes)
++static __declspec(noinline) void __fastcall _v_writestring(oggpack_buffer* o, char* s, int bytes)
+ {
+     while (bytes--) {
+         oggpack_write(o, *s++, 8);
+diff --git a/rebuild/src/compiled/01/22/global_ECpuDetect01224c20_01224c20.cpp b/rebuild/src/compiled/01/22/global_ECpuDetect01224c20_01224c20.cpp
+--- a/rebuild/src/compiled/01/22/global_ECpuDetect01224c20_01224c20.cpp
++++ b/rebuild/src/compiled/01/22/global_ECpuDetect01224c20_01224c20.cpp
+@@ -9,11 +9,13 @@
+ // Label: the manifest's "sub_01224c20" is a gap-scan placeholder.
+ // Callee: the CPU detection 0x00C52E40 (landed binding ?DetectCpu@@YAXXZ); global g_cpuDetected 0x0143BC78 (landed spelling).
+ // Shape: an empty static object with an inline constructor and no destructor (no atexit registration).
+-extern bool g_cpuDetected;                                // 0x0143BC78
+-void DetectCpu();                                         // 0x00C52E40
++#define FABLE_RETAIL_CSALCPUINFO_ALL
++#include "engine/CSalCpuInfo.h"
++//                                 // 0x0143BC78
++//                                          // 0x00C52E40
+ 
+ struct CCpuDetectInit_01224c20 {
+-    CCpuDetectInit_01224c20() { if (!g_cpuDetected) DetectCpu(); }
++    CCpuDetectInit_01224c20() { CSalCpuInfo cpu; }
+ };
+ 
+ static CCpuDetectInit_01224c20 s_CpuDetectInit_01224c20;
+\ No newline at end of file
+diff --git a/rebuild/tests/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0_test.cpp b/rebuild/tests/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0_test.cpp
+--- a/rebuild/tests/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0_test.cpp
++++ b/rebuild/tests/00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0_test.cpp
+@@ -1,7 +1,7 @@
+ #include <cstdio>
+-// CVtable_012bf1dc: the null audio stream; its constructor ignores both arguments and only installs the vtable,
++// CNullAudioStream: the null audio stream; its constructor ignores both arguments and only installs the vtable,
+ // whose slots answer GetLength 0 and -1 for everything else.
+-struct SStreamSegment { unsigned int m_word0, m_word4, m_word8; };
++struct PKCBufferedReaderParams { unsigned int m_word0, m_word4, m_word8; };
+ class IAudioStream {
+ public:
+     virtual ~IAudioStream() {}
+@@ -11,14 +11,14 @@ public:
+ };
+ class CNull : public IAudioStream {
+ public:
+-    CNull(void* source, const SStreamSegment& segment) {}
++    CNull(void* source, const PKCBufferedReaderParams& segment) {}
+     int GetLength() { return 0; }
+     int Seek(unsigned int position, bool exact) { return -1; }
+     int GetRate() { return -1; }
+ };
+ int main()
+ {
+-    SStreamSegment seg = { 1, 2, 3 };
++    PKCBufferedReaderParams seg = { 1, 2, 3 };
+     CNull n((void*)&seg, seg);
+     IAudioStream* s = &n;
+     if (s->GetLength() != 0 || s->Seek(10, true) != -1 || s->GetRate() != -1) { std::printf("00c888f0_TEST FAIL\n"); return 1; }

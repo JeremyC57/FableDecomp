@@ -1,0 +1,18 @@
+0143bb14	?g_lock_0143bb14@@3VPKCCriticalSection@@A	majority (125 of 142 users); constructed by PKCCriticalSection::PKCCriticalSection 0x00C1C810 in the initialiser 0x01224B20, destroyed by 0x00C1C820 (0x0122ADE0), handed to PKCProtectionInstance 0x00C0FFC0
+0143bb2c	?g_pfnAssertHook@@3P6IXPBD@ZA	majority (99 of 187 users); called with the text of an MFC-style string in ecx
+0143bc2c	?g_pSal@@3PAVCSalPlatform@@A	GameCODA 2.10 SDK
+0143bb48	?CODA_Error@@3HA	GameCODA SDK
+0143bdb0	?g_OpenAL@@3VCSalOpenAL@@A	GameCODA SDK
+0143bafc	?g_soundLock@@3VPKCCriticalSection@@A	descriptive, landed line
+0143bb58	?CODA@@3VCCodaContext@@A	GameCODA SDK
+0143bc00	?CODA_Buffers@@3VCCodaObjectList@@A	GameCODA SDK
+0139c988	?g_SalCaps@@3U_CCAPS@@A	GameCODA SDK
+0143ccdc	?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A	GameCODA SDK
+0143bc28	?m_ffSourceCommit@CCodaEnvironment@@0IA	GameCODA SDK
+0139c900	?_afxPchNil@@3PADA	MFC
+0139c8fc	?_NullString@@3PAUCStringData@@A	single
+012bee90	?SAL_EAX30_ListenerProperties@@3U_GUID@@B	single
+012b1ab0	??_7CTypedListBase@@6B@	libpk/PKCTRList.h; landed deleting destructor 0x00C09890
+012b5868	??_7CCodaObjectBase@@6B@	GameCODA SDK; landed majority
+012b3420	??_7CItem@@6B@	libpk/CItem.h
+012b260c	??_7CItemVisitor@@6B@	engine/CItemVisitor.h

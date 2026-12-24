@@ -1,0 +1,21 @@
+address	symbol	basis	note
+00c169d0	?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Resize@CAutoDeleteArray_00c169d0@@QAEXK@Z
+00c16b10	??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?At@CAutoDeleteArray_00c16b10@@QAEPAGK@Z
+00c1db60	?ReplyToUser@CMailbox_00c1db60@@QAEX_NPAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ReplyToUser@CMailbox_00c1db60@@QAEXDPAX@Z
+00c23370	?IsKeyEqual@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Script_ThrowKeyAccessError_00c23370@@YGJPAX0@Z
+00c23420	?IsKeyLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Script_ThrowKeyAccessError_00c23420@@YGJPAX0@Z
+00c2ebc0	??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?At@CAutoDeleteArray_00c2ebc0@@QAEPAJK@Z
+00c312c0	?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z
+00c31560	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCAutoMapEntry_00c3baa0@@PBQAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z
+00c31710	?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEventRecord@@PAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z
+00c31810	?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Resize@CAutoDeleteArray_00c31810@@QAEXK@Z
+00c35510	?PKCThreadProc@@YGKPAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z
+00c37560	?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceEntry@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z
+00c37610	?IsKeyLess@?$PKCTRUnkeyedList@UCResourceEntry@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z
+00c388a0	?CheckFrameStreamer@CInstance@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ
+00c454e0	?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+00c45590	?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+00c47b90	?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z
+00c47c40	?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z
+00c48860	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ
+00c49010	?Push@?$PKCStaticQueue@USQueuedSoundEvent@@@@UAEJPBUSQueuedSoundEvent@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Push@?$PKCStaticQueue@USDecoderMessage@@@@UAEJPBUSDecoderMessage@@@Z

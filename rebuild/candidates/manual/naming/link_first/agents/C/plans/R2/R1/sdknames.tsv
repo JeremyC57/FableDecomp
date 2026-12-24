@@ -1,0 +1,609 @@
+address	sdk_name	proof	landed	same	votes
+00bfe9bc	??3@YAXPAX@Z	+ref	operator_delete		{'??3@YAXPAX@Z': 4}
+00bfea70	__ftol2	+ref	__ftol2	same	{'__ftol2': 1}
+00bfeb40	__CIpow	+ref	_CIpow		{'__CIpow': 10}
+00bfeb50	__allmul	+ref	__allmul	same	{'__allmul': 2}
+00bfee00	__aulldiv	+ref	__aulldiv	same	{'__aulldiv': 1}
+00c332a0	_CODA_SetMemOverrides@8	bytes			
+00c33390	_CODA_FreeBufferMemory@0	bytes			
+00c33400	_CODA_GetCaps@4	bytes	_CODA_GetCaps@4	same	
+00c33450	_CODA_GetMemory@8	bytes			
+00c334d0	_CODA_Create@8	bytes	_CODA_Create@8	same	
+00c33510	_CODA_SetSwMixPreLimiterCallback@4	bytes			
+00c33550	_CODA_SetSwMixOutputCallback@4	bytes			
+00c33590	_CODA_GetOutputConfig@8	bytes	_CODA_GetOutputConfig@8	same	
+00c335c0	_CODA_SetOutputConfig@8	bytes	_CODA_SetOutputConfig@8	same	
+00c33cd0	?Buffer@CCodaObject@@QAEPAVCSalBuffer@@XZ	bytes	?SelfIfVirtual1@CSelfQuery_Virtuals@@QAEPAU1@XZ		
+00c34280	?IsEmpty@CCodaBufferQueue@@QBE_NXZ	bytes			
+00c342a0	?IsBufferSet@CCodaSource@@QBE_NXZ	bytes			
+00c35d10	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ	bytes	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ	same	
+00c3c360	_CodaMalloc	bytes+ref	_CodaMalloc	same	{'_CodaMalloc': 5}
+00c3c370	_CodaFree	bytes+ref	_CodaFree	same	{'_CodaFree': 14}
+00c3c3e0	?Create@CSalBufferBase@@QAEHABU_CBUFFERDESC@@@Z	bytes	?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z		
+00c3c4a0	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ	bytes+ref	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ	same	{'?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ': 3}
+00c3c4e0	?SetLocalDesc@CSalBufferBase@@MAEHABU_CBUFFERDESC@@@Z	bytes	?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z		
+00c3c750	?Use@CSalBuffer@@QAEHXZ	+ref	?Use@CSalBuffer@@QAEHXZ	same	{'?Use@CSalBuffer@@QAEHXZ': 1}
+00c3c8a0	??0CCodaObjectList@@QAE@XZ	bytes	??0CCodaObjectList@@QAE@XZ	same	
+00c3c8c0	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z	bytes	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z	same	
+00c3c930	?Release@CCodaObjectList@@QAEXXZ	bytes+ref	?Release@CCodaObjectList@@QAEXXZ	same	{'?Release@CCodaObjectList@@QAEXXZ': 5}
+00c3c980	?IsCreated@CCodaObjectList@@QBE_NXZ	bytes	?IsCreated@CCodaObjectList@@QBE_NXZ	same	
+00c3c9b0	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	bytes	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	same	
+00c3c9e0	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	bytes	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	same	
+00c3ca00	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	bytes	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	same	
+00c3ca30	?RemoveFree@CCodaObjectList@@QAEXXZ	bytes	?RemoveFree@CCodaObjectList@@QAEXXZ	same	
+00c3ca50	?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	bytes	?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	same	
+00c3ca70	?Contains@CCodaObjectList@@QBE_NPBVCCodaObject@@@Z	bytes			
+00c3ce50	??0CCodaListener@@QAE@XZ	bytes	??0CCodaListener@@QAE@XZ	same	
+00c3cea0	??0CCodaEnvironment@@QAE@XZ	bytes	??0CCodaEnvironment@@QAE@XZ	same	
+00c3cfe0	?GetReferenceTime@CSalPlatform@@QAE_JXZ	bytes	?GetElapsedTicks@CAudioDevice@@QAE_JXZ		
+00c3d090	?SetError@CCodaContext@@QAEXH@Z	+ref	?SetError@CCodaContext@@QAEXH@Z	same	{'?SetError@CCodaContext@@QAEXH@Z': 4}
+00c3d710	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z	bytes	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z	same	
+00c3da00	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z	+ref	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z	same	{'?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z': 1}
+00c3dfd0	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	+ref	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	same	{'?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z': 1}
+00c3e260	_SAL_GetPlatformDefaults	bytes	_SAL_GetPlatformDefaults	same	
+00c3e3b0	??0CSalOutputConfig@@QAE@XZ	bytes			
+00c3e4d0	??0CSalOutputConfigDs@@QAE@XZ	bytes			
+00c3e520	??0CSalPlatform@@QAE@XZ	bytes	??0CSalPlatform@@QAE@XZ	same	
+00c3e640	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	+ref	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	same	{'?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z': 1}
+00c3e730	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	+ref	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	same	{'?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z': 1}
+00c3ea60	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ	bytes+ref	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ	same	{'?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ': 1}
+00c3ea80	?GetSpeakerSeparation@CSalPlatform@@QBEHXZ	bytes+ref	?GetSpeakerSeparation@CSalPlatform@@QBEHXZ	same	{'?GetSpeakerSeparation@CSalPlatform@@QBEHXZ': 1}
+00c3eaa0	?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	+ref	?Count@CThingStateCounter_00c3eaa0@@QAEXPAUCThing_Retail@@@Z		{'?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z': 1}
+00c3eb00	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	+ref	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	same	{'?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z': 4}
+00c3eb60	?EAXSet@CSalPlatform@@QAEHPBU_GUID@@HPAXH@Z	bytes	?SetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z		
+00c3eb80	?EAXGet@CSalPlatform@@QAEHPBU_GUID@@HPAXH@Z	bytes	?GetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z		
+00c401e0	?IsZero@CCodaVector@@QBE_NXZ	bytes			
+00c40230	?Set@CCodaVector@@QAEXMMM@Z	bytes			
+00c40250	?MagnitudeSquare@CCodaVector@@QBEMXZ	bytes			
+00c40270	?Magnitude@CCodaVector@@QBEMXZ	bytes			
+00c402a0	?Dot@CCodaVector@@QBEMABV1@@Z	bytes			
+00c402c0	?Scale@CCodaVector@@QAEXM@Z	bytes			
+00c402e0	?Normalize@CCodaVector@@QAEMXZ	bytes+ref	?Normalize@CCodaVector@@QAEMXZ	same	{'?Normalize@CCodaVector@@QAEMXZ': 3}
+00c40370	?OrthogonalRight@CCodaVector@@QAEXABV1@0@Z	bytes+ref	?OrthogonalRight@CCodaVector@@QAEXABV1@0@Z	same	{'?OrthogonalRight@CCodaVector@@QAEXABV1@0@Z': 1}
+00c403d0	??9CCodaVector@@QBE_NABV0@@Z	bytes			
+00c40410	?Create@CCodaListener@@QAE_NXZ	bytes	?Create@CCodaListener@@QAE_NXZ	same	
+00c40450	?SetPosition@CCodaListener@@QAEXABVCCodaVector@@@Z	bytes	?SetPosition@CTrackedTransform_00c40450@@QAEXABUCTrackedVector@@@Z		
+00c404a0	?SetVelocity@CCodaListener@@QAEXABVCCodaVector@@@Z	bytes	?SetDirection@CTrackedTransform_00c404a0@@QAEXABUCTrackedVector@@@Z		
+00c404f0	?SetOrientation@CCodaListener@@QAEXABVCCodaVector@@0@Z	bytes+ref	?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z		{'?SetOrientation@CCodaListener@@QAEXABVCCodaVector@@0@Z': 1}
+00c40590	?Commit@CCodaListener@@QAEXXZ	bytes	?Commit@CCodaListener@@QAEXXZ	same	
+00c40650	?SetParams@CCodaListener@@QAEXABU_CLISTENER@@@Z	bytes	?SetTransform@CTrackedTransform_00c40450@@QAEXABUSTrackedTransform_00c40650@@@Z		
+00c40750	?Create@CCodaEnvironment@@QAEHXZ	bytes	?Create@CCodaEnvironment@@QAEHXZ	same	
+00c40800	?Release@CCodaEnvironment@@UAEXXZ	bytes	?Release@CCodaEnvironment@@QAEXXZ		
+00c40830	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	bytes	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	same	
+00c40860	?SetLevel@CCodaEnvironment@@QAEXH@Z	bytes	?SetField24@CUnprovenSettings_00c40860@@QAEXJ@Z		
+00c40880	?SetLevelHF@CCodaEnvironment@@QAEXH@Z	bytes	?SetField28@CUnprovenSettings_00c40860@@QAEXJ@Z		
+00c408a0	?SetLevelLF@CCodaEnvironment@@QAEXH@Z	bytes	?SetField2C@CUnprovenSettings_00c40860@@QAEXJ@Z		
+00c408c0	?SetDecayTime@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat30@CListenerState@@QAEXM@Z		
+00c408e0	?SetDecayHFRatio@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat34@CListenerState@@QAEXM@Z		
+00c40900	?SetDecayLFRatio@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat38@CListenerState@@QAEXM@Z		
+00c40920	?SetReflectionsLevel@CCodaEnvironment@@QAEXH@Z	bytes	?SetField3C@CUnprovenSettings_00c40860@@QAEXJ@Z		
+00c40940	?SetReflectionsDelay@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat40@CLibpkObject78@@QAEXM@Z		
+00c40970	?SetReflectionsPan@CCodaEnvironment@@QAEXPBU_CVECTOR@@@Z	bytes	?SetVector0C@CListenerState@@QAEXPBVCUnprovenFloat3_00C40970@@@Z		
+00c40a20	?SetReverbLevel@CCodaEnvironment@@QAEXH@Z	bytes	?SetInteger44@CListenerState@@QAEXH@Z		
+00c40a40	?SetReverbDelay@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat48@CLibpkObject78@@QAEXM@Z		
+00c40a70	?SetReverbPan@CCodaEnvironment@@QAEXPBU_CVECTOR@@@Z	bytes	?SetVector18@CListenerState@@QAEXPBVCUnprovenFloat3_00C40970@@@Z		
+00c40b20	?SetSize@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat4C@CLibpkObject78@@QAEXM@Z		
+00c40b50	?SetDiffusion@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat50@CLibpkObject78@@QAEXM@Z		
+00c40b80	?SetDensity@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat54@CLibpkObject78@@QAEXM@Z		
+00c40bb0	?SetEchoTime@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat58@CLibpkObject78@@QAEXM@Z		
+00c40be0	?SetEchoDepth@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat5C@CLibpkObject78@@QAEXM@Z		
+00c40c10	?SetModulationTime@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat60@CLibpkObject78@@QAEXM@Z		
+00c40c40	?SetModulationDepth@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat64@CLibpkObject78@@QAEXM@Z		
+00c40c70	?SetHFReference@CCodaEnvironment@@QAEXI@Z	bytes	?SetLong68@CLibpkObject78@@QAEXK@Z		
+00c40ca0	?SetLFReference@CCodaEnvironment@@QAEXI@Z	bytes	?SetInteger6C@CListenerState@@QAEXH@Z		
+00c40cc0	?SetRolloff@CCodaEnvironment@@QAEXM@Z	bytes	?SetFloat70@CLibpkObject78@@QAEXM@Z		
+00c40cf0	?SetAirAbsorptionHF@CCodaEnvironment@@QAEXH@Z	bytes	?SetLong74@CLibpkObject78@@QAEXK@Z		
+00c40fb0	??HCCodaVector@@QBE?AV0@ABV0@@Z	bytes			
+00c40fe0	??GCCodaVector@@QBE?AV0@ABV0@@Z	bytes			
+00c41320	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	bytes+ref	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	same	{'?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z': 1}
+00c41380	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z	bytes+ref	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z	same	{'?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z': 1}
+00c413e0	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z	bytes+ref	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z	same	{'?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z': 1}
+00c41440	?SetMaxDistance@CCoda3DSource@@QAEXM@Z	bytes	?SetMaxDistance@CCoda3DSource@@QAEXM@Z	same	
+00c41470	?SetMinDistance@CCoda3DSource@@QAEXM@Z	bytes	?SetMinDistance@CCoda3DSource@@QAEXM@Z	same	
+00c414a0	?SetRefDistance@CCoda3DSource@@QAEXM@Z	bytes	?SetRefDistance@CCoda3DSource@@QAEXM@Z	same	
+00c414d0	?SetRolloff@CCoda3DSource@@QAEXM@Z	bytes	?SetRolloff@CCoda3DSource@@QAEXM@Z	same	
+00c41500	?SetDoppler@CCoda3DSource@@QAEXM@Z	bytes	?SetDoppler@CCoda3DSource@@QAEXM@Z	same	
+00c41530	?SetConeInner@CCoda3DSource@@QAEXI@Z	bytes	?SetConeInner@CCoda3DSource@@QAEXI@Z	same	
+00c41550	?SetConeOuter@CCoda3DSource@@QAEXI@Z	bytes	?SetConeOuter@CCoda3DSource@@QAEXI@Z	same	
+00c41570	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z	bytes	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z	same	
+00c415a0	?SetDirect@CCoda3DSource@@QAEXH@Z	bytes	?SetDirect@CCoda3DSource@@QAEXH@Z	same	
+00c415c0	?SetDirectHF@CCoda3DSource@@QAEXH@Z	bytes	?SetDirectHF@CCoda3DSource@@QAEXH@Z	same	
+00c415e0	?SetMacroFx@CCoda3DSource@@QAEXM@Z	bytes	?SetMacroFx@CCoda3DSource@@QAEXM@Z	same	
+00c41610	?SetEnvFxLevel@CCoda3DSource@@QAEXH@Z	bytes			
+00c41630	?SetEnvFxLevelHF@CCoda3DSource@@QAEXH@Z	bytes			
+00c41650	?SetEnvFxObstruction@CCoda3DSource@@QAEXH@Z	bytes			
+00c41670	?SetEnvFxObstructionLFRatio@CCoda3DSource@@QAEXM@Z	bytes			
+00c416a0	?SetEnvFxOcclusion@CCoda3DSource@@QAEXH@Z	bytes			
+00c416c0	?SetEnvFxOcclusionLFRatio@CCoda3DSource@@QAEXM@Z	bytes			
+00c416f0	?SetEnvFxExclusion@CCoda3DSource@@QAEXH@Z	bytes			
+00c41710	?SetEnvFxExclusionLFRatio@CCoda3DSource@@QAEXM@Z	bytes			
+00c41740	?SetEnvFxRolloffFactor@CCoda3DSource@@QAEXM@Z	bytes			
+00c41770	?SetEnvFxAirAbsorptionFactor@CCoda3DSource@@QAEXM@Z	bytes			
+00c417a0	?SetDistanceCallback@CCoda3DSource@@QAEXP6GMPAX0MI@ZI@Z	bytes	?SetRange@CRangedObject@@QAEXJJ@Z		
+00c417d0	?GetAllUpdateFlags@CCoda3DSource@@QBEIXZ	bytes			
+00c417f0	?SetHeadRelative@CCoda3DSource@@QAEX_N@Z	bytes	?SetFlag40000@CLibpkObject1D8@@QAEX_N@Z		
+00c41840	?SetMaxDistanceMute@CCoda3DSource@@QAEX_N@Z	bytes	?SetFlag80000@CLibpkObject1D8@@QAEX_N@Z		
+00c41880	?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z	bytes	?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z	same	
+00c418a0	?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z	bytes	?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z	same	
+00c418f0	?CalcDirectionAndDistance@CCoda3DSource@@AAEMAAVCCodaVector@@ABV2@@Z	bytes	?CalcDirectionAndDistance@CCoda3DSource@@AAEMAAVCCodaVector@@ABV2@@Z	same	
+00c41990	?CalcDistanceGain@CCoda3DSource@@ABEMXZ	bytes	?CalcDistanceGain@CCoda3DSource@@ABEMXZ	same	
+00c41a20	?CalcDoppler@CCoda3DSource@@ABEMXZ	bytes	?CalcDoppler@CCoda3DSource@@ABEMXZ	same	
+00c41bb0	?CalcEnvFxGain@CCoda3DSource@@ABEMM@Z	bytes	?CalcEnvFxGain@CCoda3DSource@@ABEMM@Z	same	
+00c41c40	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z	bytes	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z	same	
+00c41e40	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z	bytes	?SetCombatParameters@CCombatant@@QAEXABUSCombatParameters@@@Z		
+00c42c90	?sal_levelToGain@@YAMH@Z	+ref	?MillibelsToAmplitude_00c42c90@@YAMJ@Z		{'?sal_levelToGain@@YAMH@Z': 1}
+00c42d60	??0CCodaSource@@QAE@XZ	+ref	??0CCodaSource@@QAE@XZ	same	{'??0CCodaSource@@QAE@XZ': 1}
+00c42f50	?SetGain@CCodaSource@@QAEXM@Z	bytes	?SetGain@CAudioObject@@QAEXM@Z		
+00c42fb0	?SetLevel@CCodaSource@@QAEXH@Z	bytes	?SetMillibels@CAudioObject@@QAEXJ@Z		
+00c42fe0	?SetPitch@CCodaSource@@QAEXM@Z	bytes	?CEngine_Enable2DSceneRendering@@YIXPAVCEngine@@M@Z		
+00c43000	?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z	bytes	?SetFilterParams@CAudioObject@@QAEXPBUSFilterParams@@@Z		
+00c430e0	?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z	bytes	?SetEightFloatParams@CAudioObject@@QAEXPBUSEightFloatParams_00c430e0@@@Z		
+00c431a0	?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z	bytes	?SetVectorParam@CAudioObject@@QAEXPBUSVectorParam_00c431a0@@@Z		
+00c43230	?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z	bytes	?SetFourFloatParams@CAudioObject@@QAEXPBUSFourFloatParams_00c43230@@@Z		
+00c432f0	?QueueCallback@CCodaSource@@QAEXXZ	bytes	?QueueCallback@CCodaSource@@QAEXXZ	same	
+00c43330	?SetPlayCallback@CCodaSource@@QAEXP6GXPAXII@ZI@Z	bytes	?SetStateCallback@CAudioObject@@QAEXP6GXPAV1@KPAX@Z1@Z		
+00c43350	?SetBufferCallback@CCodaSource@@QAEXP6GXPAX0PBU_CBUFFERDESC@@PAPAX@ZI@Z	bytes	?SetUnprovenPairE4@CAudioObject@@QAEXPAX0@Z		
+00c43420	?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z	bytes+ref	?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z	same	{'?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z': 3}
+00c434a0	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z	bytes+ref	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z	same	{'?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z': 3}
+00c43570	?SetPlayMode@CCodaSource@@AAEXI@Z	bytes	?SetState@CAudioObject@@QAEXK@Z		
+00c43650	?SetMixing@CCodaSource@@AAEX_N@Z	bytes			
+00c436c0	?SetNotPlaying@CCodaSource@@AAEXXZ	+ref	?SetNotPlaying@CCodaSource@@AAEXXZ	same	{'?SetNotPlaying@CCodaSource@@AAEXXZ': 2}
+00c43760	?IsFilter@CCodaSource@@QBE_NXZ	bytes			
+00c43780	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	bytes+ref	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	same	{'?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z': 2}
+00c437a0	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	bytes+ref	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	same	{'?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z': 2}
+00c437c0	?FlushQueue@CCodaSource@@QAEXXZ	bytes	?FlushQueue@CCodaSource@@QAEXXZ	same	
+00c43810	?ReleaseQueue@CCodaSource@@QAEXXZ	bytes	?ReleaseQueue@CCodaSource@@QAEXXZ	same	
+00c43860	?GetBufferDesc@CCodaSource@@QBEABU_CBUFFERDESC@@XZ	bytes			
+00c43890	?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z	bytes	?Devirtualize@CAudioObject@@QAEXJ@Z		
+00c43d30	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	+ref	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	same	{'?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z': 1}
+00c43f80	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	bytes	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	same	
+00c44230	?IsReady@CCodaBufferQueue@@QBE_NXZ	bytes			
+00c44250	??0CCodaBufferQueue@@QAE@XZ	bytes	??0CCodaBufferQueue@@QAE@XZ	same	
+00c44270	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	+ref	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	same	{'?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z': 1}
+00c442d0	?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z	bytes	?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z	same	
+00c442f0	?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z	bytes+ref	?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z	same	{'?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z': 3}
+00c44320	?Advance@CCodaBufferQueue@@QAEIXZ	bytes	?Advance@CCodaBufferQueue@@QAEIXZ	same	
+00c44360	?Create@CCodaBufferQueue@@AAE_NI@Z	bytes	?Create@CCodaBufferQueue@@AAE_NI@Z	same	
+00c443d0	?Flush@CCodaBufferQueue@@AAEXXZ	+ref	?Flush@CCodaBufferQueue@@AAEXXZ	same	{'?Flush@CCodaBufferQueue@@AAEXXZ': 3}
+00c44430	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z	bytes	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z	same	
+00c44460	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z	+ref	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z	same	{'?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z': 1}
+00c44550	?Release@CCodaBufferQueue@@AAEXXZ	bytes+ref	?Release@CCodaBufferQueue@@AAEXXZ	same	{'?Release@CCodaBufferQueue@@AAEXXZ': 1}
+00c44580	??0CCoda2DSource@@QAE@XZ	bytes	??0CAIStateGroup_Derived_00c44580@@QAE@XZ		
+00c445c0	?SetPan@CCoda2DSource@@QAEXM@Z	bytes	?SetValue@CRenderSetting_00c445c0@@QAEXM@Z		
+00c445f0	?SetSpeakerLevels@CCoda2DSource@@QAEXPBU_CSPEAKERLEVELS@@@Z	bytes	?SetSpeakerLevels@C2DAudioObject@@QAEXPBUSSpeakerLevelTable_00c445f0@@@Z		
+00c44680	?SetSpeakerGains@CCoda2DSource@@QAEXPBU_CSPEAKERGAINS@@@Z	bytes	?SetSpeakerGains@C2DAudioObject@@QAEXPBUSSpeakerGainTable_00c44680@@@Z		
+00c44720	?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z	bytes	?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z	same	
+00c44760	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	bytes	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	same	
+00c447a0	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	bytes	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	same	
+00c44800	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	bytes	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	same	
+00c44860	?SetDirectLevel@CCoda2DSource@@QAEXH@Z	bytes	?SetDirect@C2DAudioObject@@QAEXJ@Z		
+00c44880	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	bytes	?SetValue@CRenderSetting_00c44880@@QAEXJ@Z		
+00c448d0	?CreateParams@CCoda2DSource@@AAE_NXZ	bytes	?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ		
+00c4ced0	?Insert@CCodaObject@@QAEXPAV1@0@Z	bytes+ref	?Insert@CCodaObject@@QAEXPAV1@0@Z	same	{'?Insert@CCodaObject@@QAEXPAV1@0@Z': 3}
+00c4cef0	?Remove@CCodaObject@@QAEXXZ	bytes+ref	?Remove@CCodaObject@@QAEXXZ	same	{'?Remove@CCodaObject@@QAEXXZ': 3}
+00c4cf20	??0CCodaObject@@QAE@XZ	bytes+ref	??0CCodaObject@@QAE@XZ	same	{'??0CCodaObject@@QAE@XZ': 3}
+00c4cf40	??1CCodaObject@@UAE@XZ	bytes	??1CCodaObject@@UAE@XZ	same	
+00c4cfa0	??8CCodaObjectList@@QBE_NABV0@@Z	bytes			
+00c4cfd0	??4CCodaObjectList@@QAEAAV0@ABV0@@Z	bytes			
+00c4d000	??0CSalContext@@IAE@XZ	+ref	??0CSalContext@@IAE@XZ	same	{'??0CSalContext@@IAE@XZ': 1}
+00c4d070	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	+ref	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	same	{'?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z': 1}
+00c4d1f0	?Release@CSalContext@@MAEXXZ	bytes	?Release@CSalContext@@MAEXXZ	same	
+00c4d240	?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z	+ref	?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z	same	{'?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z': 2}
+00c4d440	?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	bytes	?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	same	
+00c4d4b0	?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	bytes	?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	same	
+00c4d6d0	?EnumToCRESULT@CSalOpenAL@@QBEHH@Z	bytes			
+00c4d700	?CodaFormatToOpenFormat@CSalOpenAL@@QBEHIH@Z	bytes			
+00c4d740	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	+ref	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	same	{'?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z': 23}
+00c4d850	??0CSalOpenALBuffer@@QAE@XZ	bytes	??0CSentinelPair_00c4d850@@QAE@XZ		
+00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	+ref	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	same	{'?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ': 2}
+00c52a80	?QueryCpuPerformanceCounter@CPerformanceMonitor@@AAE_KXZ	bytes	_CPUAheadCounterCallback		
+00c52ce0	?MeasureSpeed@CSalCpuInfo@@CA_JXZ	bytes	?MeasureCpuFrequency@@YA_KXZ		
+00c52da0	?GetNearestSpeedMHz@CSalCpuInfo@@CAII@Z	bytes	?RoundCpuSpeed@@YAJJ@Z		
+00c52e40	?Initialize@CSalCpuInfo@@CAXXZ	+ref	?DetectCpu@@YAXXZ		{'?Initialize@CSalCpuInfo@@CAXXZ': 4}
+00c53260	?Create@CSalOutputConfigDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	bytes	?Create@CSalOutputConfigDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	same	
+00c53310	?Release@CSalOutputConfigDs@@UAEXXZ	bytes	?Release@CSalOutputConfigDs@@UAEXXZ	same	
+00c53430	?SetLevelHF@CHLRvbParams@@QAEXH@Z	bytes	?SetRoomLF@CUnprovenReverbParameters@@QAEXJ@Z		
+00c53440	?SetDecayTime@CHLRvbParams@@QAEXM@Z	bytes	?SetDecayTime@CHLRvbParams@@QAEXM@Z	same	
+00c534a0	?SetDecayLFRatio@CHLRvbParams@@QAEXM@Z	bytes	?SetDecayLFRatio@CHLRvbParams@@QAEXM@Z	same	
+00c53500	?SetDecayHFRatio@CHLRvbParams@@QAEXM@Z	bytes	?SetDecayHFRatio@CHLRvbParams@@QAEXM@Z	same	
+00c53560	?SetReflectionsGain@CHLRvbParams@@QAEXM@Z	bytes	?SetReflectionsGain@CHLRvbParams@@QAEXM@Z	same	
+00c535c0	?SetReflectionsDelay@CHLRvbParams@@QAEXM@Z	bytes	?SetReflectionsDelay@CHLRvbParams@@QAEXM@Z	same	
+00c53620	?SetReflectionsPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z	bytes			
+00c53650	?SetReverbGain@CHLRvbParams@@QAEXM@Z	bytes	?SetReverbGain@CHLRvbParams@@QAEXM@Z	same	
+00c536b0	?SetReverbDelay@CHLRvbParams@@QAEXM@Z	bytes	?SetReverbDelay@CHLRvbParams@@QAEXM@Z	same	
+00c53710	?SetReverbPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z	bytes			
+00c53740	?SetLFReference@CHLRvbParams@@QAEXM@Z	bytes	?SetLFReference@CHLRvbParams@@QAEXM@Z	same	
+00c537a0	?SetHFReference@CHLRvbParams@@QAEXM@Z	bytes	?SetHFReference@CHLRvbParams@@QAEXM@Z	same	
+00c53800	?SetEchoTime@CHLRvbParams@@QAEXM@Z	bytes	?SetEchoTime@CHLRvbParams@@QAEXM@Z	same	
+00c53860	?SetEchoDepth@CHLRvbParams@@QAEXM@Z	bytes	?SetEchoDepth@CHLRvbParams@@QAEXM@Z	same	
+00c538c0	?SetModulationTime@CHLRvbParams@@QAEXM@Z	bytes	?SetModulationTime@CHLRvbParams@@QAEXM@Z	same	
+00c53920	?SetModulationDepth@CHLRvbParams@@QAEXM@Z	bytes	?SetModulationDepth@CHLRvbParams@@QAEXM@Z	same	
+00c53980	?SetDensity@CHLRvbParams@@QAEXM@Z	bytes	?SetDensity@CHLRvbParams@@QAEXM@Z	same	
+00c539e0	?SetDiffusion@CHLRvbParams@@QAEXM@Z	bytes	?SetDiffusion@CHLRvbParams@@QAEXM@Z	same	
+00c53a40	?SetSize@CHLRvbParams@@QAEXM@Z	bytes	?SetSize@CHLRvbParams@@QAEXM@Z	same	
+00c53aa0	??0CReverbConstants@@QAE@XZ	bytes			
+00c55750	?StringCopyWorkerA@@YGJPADIPBD@Z	bytes+ref	_StringCopyWorkerA@12		{'?StringCopyWorkerA@@YGJPADIPBD@Z': 1}
+00c557a0	?StringLengthWorkerA@@YGJPBDIPAI@Z	bytes			
+00c55850	?EAXErrorToCRESULT@CSalOpenAL@@QAEHH@Z	bytes			
+00c558a0	?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	bytes	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z		
+00c56060	?SetCaps@CSalOpenAL@@UAEXXZ	bytes	?SetCaps@CSalOpenAL@@UAEXXZ	same	
+00c56090	?StringCatWorkerA@@YGJPADIPBD@Z	bytes+ref	_StringCatWorkerA@12		{'?StringCatWorkerA@@YGJPADIPBD@Z': 1}
+00c56250	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	bytes	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z		
+00c564f0	?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z	bytes	?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z		
+00c56570	?StringCbCatA@@YGJPADIPBD@Z	bytes			
+00c56e70	??0CSalWaveFormatEx@@QAE@KGG@Z	bytes			
+00c57f20	?MixFrame@CSalMixer@@UAEXPBMPAH@Z	bytes	?MixAddFloat@CMixBuffer@@UAEXPBMPAJ@Z		
+00c58000	?MixFrame@CSalMixer@@UAEXPBHPAH@Z	bytes	?MixAdd32@CMixBuffer@@UAEXPBJPAJ@Z		
+00c580c0	?MixFrame@CSalMixer@@UAEXPBFPAHG@Z	bytes	?MixAdd16@CMixBuffer@@UAEXPBFPAJG@Z		
+00c58140	?MixFrameFade@CSalMixer@@UAEXPBFPAHGF@Z	bytes	?MixAdd16Ramp@CMixBuffer@@UAEXPBFPAJGF@Z		
+00c592a0	?Magnitude@CSalLimiter@@CAIH@Z	bytes			
+00c592d0	?Reset@CSalLimiter@@QAEXXZ	bytes	?Clear@CLimiter@@QAEXXZ		
+00c592f0	?ProcessAGCSample@CSalLimiter@@AAEXXZ	bytes+ref	?UpdateEnvelope@CLimiter@@QAEXXZ		{'?ProcessAGCSample@CSalLimiter@@AAEXXZ': 2}
+00c593c0	?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z	bytes	?Process@CLimiter@@QAEXPAFKPBJJ@Z		
+00c59570	??0CSalLimiter@@QAE@XZ	bytes	??0CLimiter@@QAE@XZ		
+00c59660	?MagnitudeXZ@CCodaVector@@QBEMXZ	bytes			
+00c59770	?Resume@CSalBaseVoice@@UAEI_J@Z	bytes	?Resume@CSalBaseVoice@@UAEI_J@Z	same	
+00c597b0	?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z	bytes	?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z	same	
+00c59860	?InitPlay@CSalBaseVoice@@MAEXXZ	bytes	?InitPlay@CSalBaseVoice@@MAEXXZ	same	
+00c59890	?CalcPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	bytes	?UpdateVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z		
+00c59940	?AzimuthElevationToPan@CSalBaseVoice@@KAXMMAAM@Z	bytes			
+00c59b00	?TimeToFrames@CSalBaseVoice@@KAHM@Z	bytes+ref	?TimeToFrames@CSalBaseVoice@@KAHM@Z	same	{'?TimeToFrames@CSalBaseVoice@@KAHM@Z': 7}
+00c59ba0	??0CSalBaseVoice@@QAE@XZ	bytes	??0CSalBaseVoice@@QAE@XZ	same	
+00c59c20	?InitLevelEnvelope@CSalBaseVoice@@IAEXPBU_CLEVELENVELOPE@@@Z	bytes	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z		
+00c59c60	?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	bytes+ref	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z		{'?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z': 1}
+00c59d40	?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z	bytes+ref	?LinearRampStep@@YAMMMM@Z		{'?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z': 2}
+00c59d80	?CalcExpDelta@CSalBaseVoice@@KAMMM@Z	bytes+ref	?ExponentialDecayStep@@YAMMM@Z		{'?CalcExpDelta@CSalBaseVoice@@KAMMM@Z': 3}
+00c59de0	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z	bytes	?OctaveRampStep@@YAMMMM@Z		
+00c59e20	?CalcLevelEnvelope@CSalBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	bytes+ref	?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z		{'?CalcLevelEnvelope@CSalBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z': 1}
+00c59fc0	?InitPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	bytes	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z		
+00c5a090	?IsEmpty@CSalSwBuffer@@QBE_NXZ	bytes			
+00c5a0b0	?IsValid@CSalSwBuffer@@QBE_NXZ	bytes			
+00c5a150	?IsStereoFiltering@CSalSwBaseVoice@@ABE_NPBVCCodaSource@@@Z	bytes			
+00c5a210	?Stop@CSalSwBaseVoice@@UAE_N_J@Z	bytes	?Stop@CSalSwBaseVoice@@UAE_N_J@Z	same	
+00c5a480	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	bytes	?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z		
+00c5ac80	?IsFormatConverted@CSalSwBaseVoice@@ABE_NXZ	bytes			
+00c5bdf0	??0Is16vec4@@QAE@FFFF@Z	bytes			
+00c5c800	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	+ref	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	same	{'?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z': 1}
+00c5c880	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	+ref	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	same	{'?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z': 1}
+00c5c980	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	bytes	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	same	
+00c5cdc0	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	bytes	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	same	
+00c5ce00	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	bytes	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	same	
+00c5ce40	?Release@CSalSwBuffer@@QAEXXZ	bytes	?Release@CSalSwBuffer@@QAEXXZ	same	
+00c5ce60	?SetSize@CSalSwBuffer@@QAEXI_N@Z	bytes	?SetSize@CSalSwBuffer@@QAEXI_N@Z	same	
+00c5cec0	?Zero@CSalSwBuffer@@QAEXXZ	bytes			
+00c5cf00	?Add@CSalSwBuffer@@QAEXI@Z	bytes	?Add@CSalSwBuffer@@QAEXI@Z	same	
+00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	bytes	?Remove@CSalSwBuffer@@QAEXI@Z	same	
+00c5cf60	?Advance@CSalSwBuffer@@QAEXI@Z	bytes			
+00c5cf90	?CopyChannel@CSalSwBuffer@@QAEXII@Z	bytes	?CopyChannel@CSalSwBuffer@@QAEXII@Z	same	
+00c5cfd0	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	bytes	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	same	
+00c5d010	?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z	bytes	?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z	same	
+00c5d0a0	??0CSalSwBuffer@@QAE@XZ	bytes	??0CSalSwBuffer@@QAE@XZ	same	
+00c5d100	??0Is16vec8@@QAE@FFFFFFFF@Z	bytes			
+00c5d550	??0CSalMutex@@QAE@XZ	bytes	??0CSalMutex@@QAE@XZ	same	
+00c5d5b0	??_GCSalMutex@@UAEPAXI@Z	bytes	??_GCSalMutex@@UAEPAXI@Z	same	
+00c5d610	?ReleaseBuffer@CSalOutputMM@@UAEXXZ	bytes	?Close@CWaveOutDevice@@UAEXXZ		
+00c5dfd0	??0CSalFile@@QAE@XZ	bytes	??0CSalFile@@QAE@XZ	same	
+00c5e000	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	bytes	?WriteStream@CKsObject@@QAEHPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z		
+00c5e050	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	bytes+ref	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z		{'?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z': 3}
+00c5e0c0	?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z	bytes	?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z	same	
+00c5e0f0	?Create@CSalEvent@@QAE_NPAU_SECURITY_ATTRIBUTES@@_N1PBD@Z	bytes			
+00c5e180	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z	bytes	?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z		
+00c5e1e0	?SetPriority@CSalThread@@QAEXH@Z	bytes			
+00c5e200	?Wait@CSalThread@@QAE_NK@Z	bytes			
+00c5e390	?Create@CSalFile@@QAE_NPBDKKPAU_SECURITY_ATTRIBUTES@@KKPAX@Z	bytes			
+00c5e3d0	?Close@CSalFile@@QAEXXZ	bytes	?Close@CSalFile@@QAEXXZ	same	
+00c5e3f0	?Attach@CSalFile@@QAEXPAX@Z	bytes	?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z		
+00c5ead0	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	bytes	?Kill@CWound_00c5eca0@@UAEXXZ		
+00c5ec40	??0CSalKsPin@@QAE@XZ	bytes			
+00c695a0	?Create@CFloatCyclicBuffer@@QAEXPAMI@Z	bytes			
+00c695c0	?Clear@CFloatCyclicBuffer@@QAEXXZ	bytes			
+00c695e0	?AddWriteCursor@CFloatCyclicBuffer@@QAEXI@Z	bytes			
+00c696c0	?MatchToken@CFloatShortReverb@@QBE_NH@Z	bytes			
+00c696f0	?MatchToken@CFloatLongReverb@@QBE_NH@Z	bytes			
+00c69840	??0CFloatReverbConstants@@QAE@XZ	bytes	??0CFloatReverbConstants@@QAE@XZ	same	
+00c69a30	??4CReverbConstants@@QAEAAV0@ABV0@@Z	bytes			
+00c69a70	?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z	bytes+ref	?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z	same	{'?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z': 1}
+00c69b60	?Clear@CFloatReverbDspEngine@@UAEXXZ	bytes	?Clear@CFloatReverbDspEngine@@UAEXXZ	same	
+00c69c60	?ProcessReflectionsInputBuffer@CFloatReverbDspEngine@@AAEXPAM_NI@Z	bytes+ref	?ProcessReflectionsInputBuffer@CFloatReverbDspEngine@@AAEXPAM_NI@Z	same	{'?ProcessReflectionsInputBuffer@CFloatReverbDspEngine@@AAEXPAM_NI@Z': 1}
+00c69fb0	?ProcessReflections@CFloatReverbDspEngine@@AAEXPAPAMIPAM@Z	bytes+ref	?ProcessReflections@CFloatReverbDspEngine@@AAEXPAPAMIPAM@Z	same	{'?ProcessReflections@CFloatReverbDspEngine@@AAEXPAPAMIPAM@Z': 1}
+00c6a080	?ProcessShortReverbInputBuffer@CFloatReverbDspEngine@@AAEXIPAM@Z	bytes+ref	?ProcessShortReverbInputBuffer@CFloatReverbDspEngine@@AAEXIPAM@Z	same	{'?ProcessShortReverbInputBuffer@CFloatReverbDspEngine@@AAEXIPAM@Z': 1}
+00c6a180	?ProcessShortReverb@CFloatReverbDspEngine@@AAEXPAPAMI@Z	bytes+ref	?ProcessShortReverb@CFloatReverbDspEngine@@AAEXPAPAMI@Z	same	{'?ProcessShortReverb@CFloatReverbDspEngine@@AAEXPAPAMI@Z': 1}
+00c6a200	?ProcessLongReverb@CFloatReverbDspEngine@@AAEXPAPAMI@Z	bytes+ref	?ProcessLongReverb@CFloatReverbDspEngine@@AAEXPAPAMI@Z	same	{'?ProcessLongReverb@CFloatReverbDspEngine@@AAEXPAPAMI@Z': 1}
+00c6a3d0	?Destroy@CFloatReverbDspEngine@@QAEXXZ	bytes	?Destroy@CFloatReverbDspEngine@@QAEXXZ	same	
+00c6a410	??4CFloatReverbConstants@@QAEAAV0@ABV0@@Z	bytes			
+00c6a460	?CreateComponents@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@PAXPAH@Z	bytes+ref	?CreateComponents@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@PAXPAH@Z	same	{'?CreateComponents@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@PAXPAH@Z': 2}
+00c6a5d0	?ProcessReverb@CFloatReverbDspEngine@@MAE_NPAX_NPAPAXI@Z	bytes	?ProcessReverb@CFloatReverbDspEngine@@MAE_NPAX_NPAPAXI@Z	same	
+00c6a8b0	?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z	bytes+ref	?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z	same	{'?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z': 1}
+00c6adb0	??0CHLRvbParams@@QAE@XZ	+ref	?SetDefaults@CHLRvbParams@@QAEXXZ		{'??0CHLRvbParams@@QAE@XZ': 1}
+00c6aef0	?Commit@CFloatReverbEngine@@QAEXPAVCHLRvbParams@@_N@Z	bytes	?Commit@CFloatReverbEngine@@QAEXPAVCHLRvbParams@@_N@Z	same	
+00c6af50	?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z	bytes	?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z	same	
+00c6b050	?Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z	bytes	?Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z	same	
+00c6b240	?sal_round@@YAHM@Z	+ref	_FtoL		{'?sal_round@@YAHM@Z': 2}
+00c6b260	_salFrameFloatToInt	bytes	_salFrameFloatToInt	same	
+00c6b3a0	_salFrameIntToFloat	bytes	_salFrameIntToFloat	same	
+00c6b490	_salFrameFloatToIntInplace	bytes	_salFrameFloatToIntInplace	same	
+00c6b5d0	_salFrameIntToFloatInplace	bytes	_salFrameIntToFloatInplace	same	
+00c6b6b0	?IsHistoryClear@CSalSwFilter@@ABE_NXZ	bytes			
+00c6b720	?ClearHistory@CSalSwFilter@@QAEXXZ	bytes	?ClearHistory@CSalSwFilter@@QAEXXZ	same	
+00c6b750	?SetGain@CSalSwFilter@@AAEXM@Z	bytes			
+00c6b790	?SetQ@CSalSwFilter@@AAEXM@Z	bytes			
+00c6b7c0	?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z	bytes+ref	?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z	same	{'?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z': 1}
+00c6b8c0	?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z	bytes+ref	?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z	same	{'?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z': 1}
+00c6b9a0	??0CSalSwFilter@@QAE@XZ	bytes	??0CSalSwFilter@@QAE@XZ	same	
+00c6b9d0	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	bytes	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	same	
+00c6bae0	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	bytes	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	same	
+00c6bbd0	?SetFrequency@CSalSwFilter@@AAEXIM@Z	bytes+ref	?SetFrequency@CSalSwFilter@@AAEXIM@Z	same	{'?SetFrequency@CSalSwFilter@@AAEXIM@Z': 2}
+00c6bc80	?SetLP@CSalSwFilter@@QAEXPBU_CLPFILTER@@M@Z	bytes	?SetLP@CSalSwFilter@@QAEXPBU_CLPFILTER@@M@Z	same	
+00c6bd00	?SetEQ@CSalSwFilter@@QAEXPBU_CEQFILTER@@M@Z	bytes	?SetEQ@CSalSwFilter@@QAEXPBU_CEQFILTER@@M@Z	same	
+00c6bdc0	?macroFXGetITD@@YAIMM@Z	+ref	?macroFXGetITD@@YAIMM@Z	same	{'?macroFXGetITD@@YAIMM@Z': 1}
+00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	bytes	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	same	
+00c6bff0	??0CSalIIRFilter@@QAE@XZ	bytes	??0CSalIIRFilter@@QAE@XZ	same	
+00c6c000	?SetLowPass@CSalIIRFilter@@QAEXHM@Z	bytes	?SetLowPass@CSalIIRFilter@@QAEXHM@Z	same	
+00c6c0f0	?Process@CSalIIRFilter@@QAEXPAF@Z	bytes	?Process@CSalIIRFilter@@QAEXPAF@Z	same	
+00c6c530	?Process@CSalIIRFilter@@QAEXPAFPBF@Z	bytes	?Process@CSalIIRFilter@@QAEXPAFPBF@Z	same	
+00c6cad0	?ClearFilterHistory@CSalRenderPanDelay@@UAEXXZ	bytes	?ClearFilterHistory@CSalRenderPanDelay@@UAEXXZ	same	
+00c6caf0	?MixFadeIn@CSalRenderPanDelay@@CAXPBFPBUFilterPanDelay@@PAH@Z	bytes	?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z		
+00c6cb80	?MixFadeOut@CSalRenderPanDelay@@CAXPBFPBUFilterPanDelay@@PAH@Z	bytes	?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z		
+00c6cc10	?Mix@CSalRenderPanDelay@@CAXPBFIPBUFilterPanDelay@@PAH@Z	bytes	?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z		
+00c6cef0	?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z	bytes	?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z	same	
+00c6d560	?ClearFilterHistory@CSalRenderPanDelaySSE2@@UAEXXZ	bytes	?ClearFilterHistory@CSalRenderPanDelaySSE2@@UAEXXZ	same	
+00c6de60	?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z	bytes	?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z	same	
+00c6e660	?Initialize@CSalRender@@QAEXXZ	bytes	?Initialize@CSalRender@@QAEXXZ	same	
+00c6e6a0	??0CSalRender@@QAE@XZ	+ref	??0CSalRender@@QAE@XZ	same	{'??0CSalRender@@QAE@XZ': 1}
+00c6e760	??0CSalRenderDisable@@QAE@XZ	bytes	??0CSalRenderDisable@@QAE@XZ	same	
+00c6eba0	?Params3DInit@CSalRenderDisable@@AAEXPAUFilterPan@@@Z	bytes	?Params3DInit@CSalRenderDisable@@AAEXPAUFilterPan@@@Z	same	
+00c6ebe0	?UpdateFilters@CSalRenderDisable@@AAEX_N@Z	+ref	?UpdateFilters@CSalRenderDisable@@AAEX_N@Z	same	{'?UpdateFilters@CSalRenderDisable@@AAEX_N@Z': 1}
+00c6ec80	?SetPosition@CSalRenderDisable@@UAEXMMMMPBM_N1@Z	bytes	?SetPosition@CSalRenderDisable@@UAEXMMMMPBM_N1@Z	same	
+00c6f300	?ClearFilterHistory@CSalRenderPanDelayMMX@@UAEXXZ	bytes	?ClearFilterHistory@CSalRenderPanDelayMMX@@UAEXXZ	same	
+00c71420	??0CSalSysMixerCtrl@@QAE@XZ	bytes	??0CSalSysMixerCtrl@@QAE@XZ	same	
+00c715d0	?Release@CSalSysMixerCtrl@@QAEXXZ	bytes	?Release@CSalSysMixerCtrl@@QAEXXZ	same	
+00c71640	?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z	bytes	?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z	same	
+00c71870	?Update@CSalOpenALReverb@@UAEXPBVCCodaEnvironment@@@Z	bytes	?Update@CSalOpenALReverb@@UAEXPBVCCodaEnvironment@@@Z	same	
+00c724f0	?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z	bytes	?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z	same	
+00c732f0	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z	bytes	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z	same	
+00c73340	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z	bytes	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z	same	
+00c73fc0	?ScaleSamples@CReverbFns@@UAEXPAMMI@Z	bytes	?ScaleSamples@CReverbFns@@UAEXPAMMI@Z	same	
+00c74030	?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z	bytes	?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z	same	
+00c740b0	?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z	bytes	?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z	same	
+00c74130	?ScaleSamples@CReverbFns@@UAEXPAMPBMMMI@Z	bytes	?ScaleSamples@CReverbFns@@UAEXPAMPBMMMI@Z	same	
+00c741c0	?AddSamples@CReverbFns@@UAEXPAMPBMI@Z	bytes	?AddSamples@CReverbFns@@UAEXPAMPBMI@Z	same	
+00c74230	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z	bytes	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z	same	
+00c742c0	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z	bytes	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z	same	
+00c74360	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	+ref	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	same	{'?CreateProcessor@CReverbDspProcessor@@AAE_NXZ': 1}
+00c74420	??0CReverbDspProcessor@@QAE@XZ	bytes+ref	??0CReverbDspProcessor@@QAE@XZ	same	{'??0CReverbDspProcessor@@QAE@XZ': 1}
+00c74450	??1CReverbDspProcessor@@UAE@XZ	bytes+ref	??1CReverbDspProcessor@@UAE@XZ	same	{'??1CReverbDspProcessor@@UAE@XZ': 1}
+00c74480	??_GCReverbDspProcessor@@UAEPAXI@Z	bytes	??_GCReverbDspProcessor@@UAEPAXI@Z	same	
+00c744e0	?Clear@CFloatFilter@@QAEXXZ	bytes+ref	?Clear@CFloatFilter@@QAEXXZ	same	{'?Clear@CFloatFilter@@QAEXXZ': 14}
+00c74510	?ApplyFilter@CFloatFilter@@AAEXPBM0PAM01_NI@Z	bytes+ref	?ApplyFilter@CFloatFilter@@AAEXPBM0PAM01_NI@Z	same	{'?ApplyFilter@CFloatFilter@@AAEXPBM0PAM01_NI@Z': 3}
+00c74850	?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	bytes+ref	?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	same	{'?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z': 3}
+00c74ab0	?Set_LpButterworth2@CFloatFilterParams@@QAEXHMI@Z	bytes+ref	?Set_LpButterworth2@CFloatFilterParams@@QAEXHMI@Z	same	{'?Set_LpButterworth2@CFloatFilterParams@@QAEXHMI@Z': 2}
+00c74bb0	?Set_HighPass@CFloatFilterParams@@QAEXHMI@Z	bytes+ref	?Set_HighPass@CFloatFilterParams@@QAEXHMI@Z	same	{'?Set_HighPass@CFloatFilterParams@@QAEXHMI@Z': 2}
+00c74ce0	?Process@CFloatFilter@@QAEXPBVCFloatFilterParams@@PBMPAM_NI@Z	bytes+ref	?Process@CFloatFilter@@QAEXPBVCFloatFilterParams@@PBMPAM_NI@Z	same	{'?Process@CFloatFilter@@QAEXPBVCFloatFilterParams@@PBMPAM_NI@Z': 10}
+00c74d30	?Process@CFloatFilter@@QAEXPAVCFloatFilterParams@@PBV2@PBMPAM_NII@Z	bytes+ref	?Process@CFloatFilter@@QAEXPAVCFloatFilterParams@@PBV2@PBMPAM_NII@Z	same	{'?Process@CFloatFilter@@QAEXPAVCFloatFilterParams@@PBV2@PBMPAM_NII@Z': 9}
+00c74e80	?ProcessSample@CFloatAllpassSection@@QAEMM@Z	bytes			
+00c74f90	?Clear@CFloatAllpassSection@@QAEXXZ	bytes			
+00c74fc0	?SetBuffer@CFloatAllpassSection@@QAEXPAM@Z	bytes			
+00c75000	?Release@CFloatDiffuser@@QAEXXZ	bytes+ref	?Release@CFloatDiffuser@@QAEXXZ	same	{'?Release@CFloatDiffuser@@QAEXXZ': 2}
+00c75010	?Clear@CFloatDiffuser@@QAEXXZ	bytes+ref	?Clear@CFloatDiffuser@@QAEXXZ	same	{'?Clear@CFloatDiffuser@@QAEXXZ': 1}
+00c75050	?Create@CFloatDiffuser@@QAEXIAAPAXPAH@Z	+ref	?Create@CFloatDiffuser@@QAEXIAAPAXPAH@Z	same	{'?Create@CFloatDiffuser@@QAEXIAAPAXPAH@Z': 1}
+00c75140	?Process@CFloatDiffuser@@QAEXPAMI@Z	bytes+ref	?Process@CFloatDiffuser@@QAEXPAMI@Z	same	{'?Process@CFloatDiffuser@@QAEXPAMI@Z': 1}
+00c75470	??_GCFloatAllpassSection@@UAEPAXI@Z	bytes	??_GCFloatAllpassSection@@UAEPAXI@Z	same	
+00c754d0	?Clear@CFloatLongReverbModule@@QAEXXZ	bytes			
+00c755b0	?Create@CFloatLongReverb@@QAEXPAVCReverbConstants@@AAPAXPAHAAH@Z	bytes+ref	?Create@CFloatLongReverb@@QAEXPAVCReverbConstants@@AAPAXPAHAAH@Z	same	{'?Create@CFloatLongReverb@@QAEXPAVCReverbConstants@@AAPAXPAHAAH@Z': 1}
+00c75670	?Clear@CFloatLongReverb@@QAEXXZ	bytes+ref	?Clear@CFloatLongReverb@@QAEXXZ	same	{'?Clear@CFloatLongReverb@@QAEXXZ': 1}
+00c756c0	?ProcessInputFilter@CFloatLongReverb@@AAEXIPBUCFloatLongReverbParams@@PAVCFloatCyclicBuffer@@I@Z	bytes+ref	?ProcessInputFilter@CFloatLongReverb@@AAEXIPBUCFloatLongReverbParams@@PAVCFloatCyclicBuffer@@I@Z	same	{'?ProcessInputFilter@CFloatLongReverb@@AAEXIPBUCFloatLongReverbParams@@PAVCFloatCyclicBuffer@@I@Z': 2}
+00c75820	?ProcessInputFilter@CFloatLongReverb@@AAEXIPAUCFloatLongReverbParams@@PBU2@PAVCFloatCyclicBuffer@@II@Z	bytes+ref	?ProcessInputFilter@CFloatLongReverb@@AAEXIPAUCFloatLongReverbParams@@PBU2@PAVCFloatCyclicBuffer@@II@Z	same	{'?ProcessInputFilter@CFloatLongReverb@@AAEXIPAUCFloatLongReverbParams@@PBU2@PAVCFloatCyclicBuffer@@II@Z': 1}
+00c75a20	?Process@CFloatLongReverb@@QAEXPBUCFloatLongReverbParams@@PAVCFloatCyclicBuffer@@PAMPAPAMI@Z	bytes+ref	?Process@CFloatLongReverb@@QAEXPBUCFloatLongReverbParams@@PAVCFloatCyclicBuffer@@PAMPAPAMI@Z	same	{'?Process@CFloatLongReverb@@QAEXPBUCFloatLongReverbParams@@PAVCFloatCyclicBuffer@@PAMPAPAMI@Z': 1}
+00c75ab0	?Process@CFloatLongReverb@@QAEXPAUCFloatLongReverbParams@@PBU2@PAVCFloatCyclicBuffer@@PAMPAPAMHII@Z	bytes+ref	?Process@CFloatLongReverb@@QAEXPAUCFloatLongReverbParams@@PBU2@PAVCFloatCyclicBuffer@@PAMPAPAMHII@Z	same	{'?Process@CFloatLongReverb@@QAEXPAUCFloatLongReverbParams@@PBU2@PAVCFloatCyclicBuffer@@PAMPAPAMHII@Z': 1}
+00c75be0	?Clear@CFloatShortReverbModule@@QAEXXZ	bytes			
+00c75c30	?Create@CFloatShortReverb@@QAEXIPBUCFloatShortReverbConstants@@AAPAXPAHAAH@Z	bytes+ref	?Create@CFloatShortReverb@@QAEXIPBUCFloatShortReverbConstants@@AAPAXPAHAAH@Z	same	{'?Create@CFloatShortReverb@@QAEXIPBUCFloatShortReverbConstants@@AAPAXPAHAAH@Z': 1}
+00c75ca0	?Clear@CFloatShortReverb@@QAEXXZ	bytes+ref	?Clear@CFloatShortReverb@@QAEXXZ	same	{'?Clear@CFloatShortReverb@@QAEXXZ': 1}
+00c75ce0	?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBVCFloatCyclicBuffer@@PAMPAPAMI@Z	bytes+ref	?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBVCFloatCyclicBuffer@@PAMPAPAMI@Z	same	{'?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBVCFloatCyclicBuffer@@PAMPAPAMI@Z': 1}
+00c75e90	?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBU2@PBVCFloatCyclicBuffer@@PAMPAPAMHII@Z	bytes+ref	?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBU2@PBVCFloatCyclicBuffer@@PAMPAPAMHII@Z	same	{'?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBU2@PBVCFloatCyclicBuffer@@PAMPAPAMHII@Z': 1}
+00c75f80	?Create@CFloatReflection@@QAEXIAAPAXPAHH@Z	bytes+ref	?Create@CFloatReflection@@QAEXIAAPAXPAHH@Z	same	{'?Create@CFloatReflection@@QAEXIAAPAXPAHH@Z': 1}
+00c75ff0	?Process@CFloatReflection@@QAEXPBUCFloatReflectionParams@@PAVCFloatCyclicBuffer@@PAM2I@Z	bytes+ref	?Process@CFloatReflection@@QAEXPBUCFloatReflectionParams@@PAVCFloatCyclicBuffer@@PAM2I@Z	same	{'?Process@CFloatReflection@@QAEXPBUCFloatReflectionParams@@PAVCFloatCyclicBuffer@@PAM2I@Z': 1}
+00c76120	?Process@CFloatReflection@@QAEXPAUCFloatReflectionParams@@PBU2@PAVCFloatCyclicBuffer@@PAM3II@Z	bytes+ref	?Process@CFloatReflection@@QAEXPAUCFloatReflectionParams@@PBU2@PAVCFloatCyclicBuffer@@PAM3II@Z	same	{'?Process@CFloatReflection@@QAEXPAUCFloatReflectionParams@@PBU2@PAVCFloatCyclicBuffer@@PAM3II@Z': 1}
+00c763d0	??3CReverbFns@@SAXPAX@Z	bytes+ref	??3CReverbFns@@SAXPAX@Z	same	{'??3CReverbFns@@SAXPAX@Z': 2}
+00c763e0	?CopySamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@II@Z	bytes+ref	?CopySamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@II@Z	same	{'?CopySamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@II@Z': 2}
+00c76460	?CopySamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMI@Z	bytes+ref	?CopySamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMI@Z	same	{'?CopySamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMI@Z': 5}
+00c764e0	?ScaleSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMI@Z	bytes+ref	?ScaleSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMI@Z	same	{'?ScaleSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMI@Z': 2}
+00c76560	?ScaleSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMMI@Z	bytes+ref	?ScaleSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMMI@Z	same	{'?ScaleSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMMI@Z': 3}
+00c76600	?ScaleSamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMMI@Z	bytes			
+00c76680	?AddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@II@Z	bytes+ref	?AddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@II@Z	same	{'?AddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@II@Z': 4}
+00c766f0	?AddSamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMI@Z	bytes+ref	?AddSamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMI@Z	same	{'?AddSamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMI@Z': 2}
+00c76760	?ScaleAddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMI@Z	bytes+ref	?ScaleAddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMI@Z	same	{'?ScaleAddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMI@Z': 2}
+00c767e0	?ScaleAddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMMI@Z	bytes+ref	?ScaleAddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMMI@Z	same	{'?ScaleAddSamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@IMMI@Z': 9}
+00c76880	?ApplyFilterOrder2@CReverbFns@@UAEXPAMPBM110I@Z	bytes	?ApplyFilterOrder2@CReverbFns@@UAEXPAMPBM110I@Z	same	
+00c76ab0	?Create@CFloatEcho@@QAEXIAAPAXPAHH@Z	bytes+ref	?Create@CFloatEcho@@QAEXIAAPAXPAHH@Z	same	{'?Create@CFloatEcho@@QAEXIAAPAXPAHH@Z': 1}
+00c76b60	?Process@CFloatEcho@@QAEXPBUCFloatEchoParams@@PBMPAMI@Z	bytes+ref	?Process@CFloatEcho@@QAEXPBUCFloatEchoParams@@PBMPAMI@Z	same	{'?Process@CFloatEcho@@QAEXPBUCFloatEchoParams@@PBMPAMI@Z': 1}
+00c76c20	?Process@CFloatEcho@@QAEXPAUCFloatEchoParams@@PBU2@PBMPAMII@Z	bytes+ref	?Process@CFloatEcho@@QAEXPAUCFloatEchoParams@@PBU2@PBMPAMII@Z	same	{'?Process@CFloatEcho@@QAEXPAUCFloatEchoParams@@PBU2@PBMPAMII@Z': 1}
+00c76dd0	?Create@CFloatPitch@@QAEXIAAPAXPAHH@Z	bytes+ref	?Create@CFloatPitch@@QAEXIAAPAXPAHH@Z	same	{'?Create@CFloatPitch@@QAEXIAAPAXPAHH@Z': 1}
+00c76e90	?Process@CFloatPitch@@QAEXPBUCFloatPitchShiftParams@@PBMPAMI@Z	bytes+ref	?Process@CFloatPitch@@QAEXPBUCFloatPitchShiftParams@@PBMPAMI@Z	same	{'?Process@CFloatPitch@@QAEXPBUCFloatPitchShiftParams@@PBMPAMI@Z': 1}
+00c770b0	?Process@CFloatPitch@@QAEXPAUCFloatPitchShiftParams@@PBU2@PBMPAMII@Z	bytes+ref	?Process@CFloatPitch@@QAEXPAUCFloatPitchShiftParams@@PBU2@PBMPAMII@Z	same	{'?Process@CFloatPitch@@QAEXPAUCFloatPitchShiftParams@@PBU2@PBMPAMII@Z': 1}
+00c77410	?StartFading@CReverbDspEngine@@AAEXXZ	bytes	?StartFading@CReverbDspEngine@@AAEXXZ	same	
+00c77440	??0CReverbDspEngine@@QAE@XZ	bytes	??0CReverbDspEngine@@QAE@XZ	same	
+00c77470	?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ	bytes+ref	?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ	same	{'?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ': 1}
+00c774a0	?Commit@CReverbDspEngine@@UAEXPAX_N@Z	bytes	?Commit@CReverbDspEngine@@UAEXPAX_N@Z	same	
+00c774f0	?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z	bytes	?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z	same	
+00c775a0	??1CReverbDspEngine@@UAE@XZ	bytes	??1CReverbDspEngine@@UAE@XZ	same	
+00c775e0	?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ	bytes+ref	?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ	same	{'?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ': 1}
+00c77700	?mBToLinear@@YAMJ@Z	+ref	?mBToLinear@@YAMJ@Z	same	{'?mBToLinear@@YAMJ@Z': 2}
+00c77780	?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z	bytes+ref	?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z	same	{'?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z': 1}
+00c77790	?UpdateLevel@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes			
+00c777b0	?UpdateInputLpFilters@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes			
+00c777d0	?UpdateInputHpFilters@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes			
+00c77800	?UpdateDecayTimes@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateDecayTimes@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateDecayTimes@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 1}
+00c77ae0	?UpdateReflectionsOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	+ref	?UpdateReflectionsOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateReflectionsOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 1}
+00c77b30	?UpdateReflectionsDelay@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateReflectionsDelay@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateReflectionsDelay@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 1}
+00c77c00	?UpdateReverbOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateReverbOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateReverbOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 1}
+00c77c80	?UpdateReverbDelay@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateReverbDelay@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateReverbDelay@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 2}
+00c77d90	?PanToGains@CFloatReverbParameterTranslator@@CAXPBU_RVB_VECTOR@@PAMII@Z	bytes+ref	?PanToGains@CFloatReverbParameterTranslator@@CAXPBU_RVB_VECTOR@@PAMII@Z	same	{'?PanToGains@CFloatReverbParameterTranslator@@CAXPBU_RVB_VECTOR@@PAMII@Z': 4}
+00c77fc0	?UpdateEchoTime@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateEchoTime@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateEchoTime@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 1}
+00c78010	?UpdateModulationTime@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes			
+00c78040	?UpdateModulationDepth@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateModulationDepth@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateModulationDepth@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 1}
+00c780c0	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 2}
+00c78150	?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 1}
+00c78390	?UpdateReflectionsPan@CFloatReverbParameterTranslator@@AAEXPAVCHLRvbParams@@@Z	bytes			
+00c783b0	?UpdateReverbPan@CFloatReverbParameterTranslator@@AAEXPAVCHLRvbParams@@@Z	bytes+ref	?UpdateReverbPan@CFloatReverbParameterTranslator@@AAEXPAVCHLRvbParams@@@Z	same	{'?UpdateReverbPan@CFloatReverbParameterTranslator@@AAEXPAVCHLRvbParams@@@Z': 1}
+00c783f0	?Translate@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	bytes+ref	?Translate@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same	{'?Translate@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z': 2}
+00c88930	??0F32vec4@@QAE@MMMM@Z	bytes	??0F32vec4@@QAE@MMMM@Z	same	
+00c88990	??H@YA?AVF32vec4@@ABV0@0@Z	bytes	??H@YA?AVF32vec4@@ABV0@0@Z	same	
+00c889b0	??D@YA?AVF32vec4@@ABV0@0@Z	bytes	??D@YA?AVF32vec4@@ABV0@0@Z	same	
+00c889f0	??YF32vec4@@QAEAAV0@AAV0@@Z	bytes	??YCQuadric@@QAEAAU0@ABU0@@Z		
+00c88a10	??XF32vec4@@QAEAAV0@AAV0@@Z	bytes	?GetSize@CMovie@@QAEAAUV4@@ABU2@@Z		
+00c88a50	?ScaleSamples@CReverbFnsSSE@@UAEXPAMMI@Z	bytes	?ScaleSamples@CReverbFnsSSE@@UAEXPAMMI@Z	same	
+00c88ab0	?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z	bytes	?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z	same	
+00c88b20	?ScaleSamples@CReverbFnsSSE@@UAEXPAMMMI@Z	bytes	?ScaleSamples@CReverbFnsSSE@@UAEXPAMMMI@Z	same	
+00c88bf0	?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z	bytes	?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z	same	
+00c88cd0	?AddSamples@CReverbFnsSSE@@UAEXPAMPBMI@Z	bytes	?AddSamples@CReverbFnsSSE@@UAEXPAMPBMI@Z	same	
+00c88d10	?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z	bytes	?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z	same	
+00c88d80	?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z	bytes	?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z	same	
+00c88e60	?ApplyFilterOrder2_quad@CReverbFnsSSE@@QAEXPAMPBMPAPAMPAPAVCFloatFilterParams@@I@Z	bytes+ref	ApplyFilterOrder2_quad		{'?ApplyFilterOrder2_quad@CReverbFnsSSE@@QAEXPAMPBMPAPAMPAPAVCFloatFilterParams@@I@Z': 1}
+00c89110	?Create@CFloatLongReverbModule@@QAEXIAAPAXPAHH@Z	bytes+ref	?Create@CFloatLongReverbModule@@QAEXIAAPAXPAHH@Z	same	{'?Create@CFloatLongReverbModule@@QAEXIAAPAXPAHH@Z': 1}
+00c891a0	?Process@CFloatLongReverbModule@@QAEXPBUCFloatLongReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z	bytes+ref	?Process@CFloatLongReverbModule@@QAEXPBUCFloatLongReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z	same	{'?Process@CFloatLongReverbModule@@QAEXPBUCFloatLongReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z': 2}
+00c89350	?Process@CFloatLongReverbModule@@QAEXPAUCFloatLongReverbModuleParams@@PBU2@PBVCFloatCyclicBuffer@@PAM3II@Z	bytes+ref	?Process@CFloatLongReverbModule@@QAEXPAUCFloatLongReverbModuleParams@@PBU2@PBVCFloatCyclicBuffer@@PAM3II@Z	same	{'?Process@CFloatLongReverbModule@@QAEXPAUCFloatLongReverbModuleParams@@PBU2@PBVCFloatCyclicBuffer@@PAM3II@Z': 1}
+00c896c0	?Create@CFloatShortReverbModule@@QAEXIAAPAXPAHH@Z	bytes+ref	?Create@CFloatShortReverbModule@@QAEXIAAPAXPAHH@Z	same	{'?Create@CFloatShortReverbModule@@QAEXIAAPAXPAHH@Z': 1}
+00c89750	?ProcessInput@CFloatShortReverbModule@@QAEXPBUCFloatShortReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z	bytes+ref	?ProcessInput@CFloatShortReverbModule@@QAEXPBUCFloatShortReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z	same	{'?ProcessInput@CFloatShortReverbModule@@QAEXPBUCFloatShortReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z': 2}
+00c89850	?ProcessInput@CFloatShortReverbModule@@QAEXPAUCFloatShortReverbModuleParams@@PBU2@PBVCFloatCyclicBuffer@@PAM3II@Z	bytes+ref	?ProcessInput@CFloatShortReverbModule@@QAEXPAUCFloatShortReverbModuleParams@@PBU2@PBVCFloatCyclicBuffer@@PAM3II@Z	same	{'?ProcessInput@CFloatShortReverbModule@@QAEXPAUCFloatShortReverbModuleParams@@PBU2@PBVCFloatCyclicBuffer@@PAM3II@Z': 1}
+00c89aa0	?ProcessCrossfeed@CFloatShortReverbModule@@QAEXPBM00I@Z	bytes+ref	?ProcessCrossfeed@CFloatShortReverbModule@@QAEXPBM00I@Z	same	{'?ProcessCrossfeed@CFloatShortReverbModule@@QAEXPBM00I@Z': 2}
+00c89b40	?ProcessInput_GetFeedbackData_SseOptimisation@CFloatShortReverbModule@@QAEXPAMI@Z	bytes+ref	?ProcessInput_GetFeedbackData_SseOptimisation@CFloatShortReverbModule@@QAEXPAMI@Z	same	{'?ProcessInput_GetFeedbackData_SseOptimisation@CFloatShortReverbModule@@QAEXPAMI@Z': 1}
+00c89b60	?ProcessInput_MixInputs_SseOptimisation@CFloatShortReverbModule@@QAEXPBUCFloatShortReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z	bytes+ref	?ProcessInput_MixInputs_SseOptimisation@CFloatShortReverbModule@@QAEXPBUCFloatShortReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z	same	{'?ProcessInput_MixInputs_SseOptimisation@CFloatShortReverbModule@@QAEXPBUCFloatShortReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z': 1}
+00f3fc50	__alldiv	+ref	__alldiv	same	{'__alldiv': 1}
+0122dcb4	__real@4f800000	+ref			{'__real@4f800000': 60}
+0122dcdc	__real@40000000	+ref			{'__real@40000000': 6}
+0122ded4	__real@40400000	+ref			{'__real@40400000': 3}
+0122ded8	__real@3f800000	+ref			{'__real@3f800000': 90}
+0122dedc	__real@00000000	+ref			{'__real@00000000': 64}
+0122dee0	__real@bf800000	+ref			{'__real@bf800000': 3}
+0122ee58	__real@3dcccccd	+ref			{'__real@3dcccccd': 12}
+0122f160	__real@41a00000	+ref			{'__real@41a00000': 6}
+0122f59c	__real@3f000000	+ref			{'__real@3f000000': 36}
+012305a0	__real@3e4ccccd	+ref			{'__real@3e4ccccd': 1}
+0123078c	__real@3e800000	+ref			{'__real@3e800000': 6}
+0123088c	__real@40800000	+ref			{'__real@40800000': 3}
+01230a08	__real@42c80000	+ref			{'__real@42c80000': 6}
+01237f0c	__real@41200000	+ref			{'__real@41200000': 4}
+01238170	__real@3e99999a	+ref			{'__real@3e99999a': 2, '__real@3dcccccd': 1}
+01238174	__real@3f400000	+ref			{'__real@3f400000': 2}
+01241d68	__real@40200000	+ref			{'__real@40200000': 1}
+01244480	__real@4000000000000000	+ref			{'__real@4000000000000000': 3}
+01246050	__real@c0000000	+ref			{'__real@c0000000': 1}
+012462a8	__real@40a00000	+ref			{'__real@40a00000': 2}
+0124e7f8	__real@42480000	+ref			{'__real@42480000': 2}
+01254da8	__real@3f4ccccd	+ref			{'__real@3f4ccccd': 2}
+01255318	__real@3f333333	+ref			{'__real@3f333333': 22}
+0125916c	__real@41000000	+ref			{'__real@41000000': 6}
+0125a15c	__real@3d4ccccd	+ref			{'__real@3d4ccccd': 1}
+0125a168	__real@43480000	+ref			{'__real@43480000': 2}
+0125a318	__real@3ecccccd	+ref			{'__real@3ecccccd': 1}
+0125b254	__real@3f8ccccd	+ref			{'__real@3f8ccccd': 2}
+0125b25c	__real@3d23d70a	+ref			{'__real@3d23d70a': 2}
+0125d044	__real@3f34fdf4	+ref			{'__real@3f34fdf4': 4}
+0125d4ec	__real@3db851ec	+ref			{'__real@3db851ec': 2}
+01264af0	__real@3a03126f	+ref			{'__real@3a03126f': 1}
+01266300	__real@3a83126f	+ref			{'__real@3a83126f': 1}
+0126663c	__real@3f0ccccd	+ref			{'__real@3f0ccccd': 1}
+01271d88	__real@3d99999a	+ref			{'__real@3d99999a': 2}
+0128f604	_gc_fPI	+ref	_kPi		{'_gc_fPI': 1}
+0128f608	_gc_f2PI	+ref			{'_gc_f2PI': 1}
+0129a7b0	__real@4024000000000000	+ref			{'__real@4024000000000000': 2}
+0129c820	__real@46fffe00	+ref			{'__real@46fffe00': 6}
+0129ef88	__real@38000000	+ref			{'__real@38000000': 2}
+0129ef98	__real@47000000	+ref			{'__real@47000000': 1}
+012a2428	__real@40e0000000000000	+ref			{'__real@40e0000000000000': 1}
+012a2ad4	__real@44fa0000	+ref			{'__real@44fa0000': 3}
+012a3af4	__real@3b000000	+ref			{'__real@3b000000': 18}
+012ac644	_IID_IDirectSound	+ref			{'_IID_IDirectSound': 1}
+012ac6d4	_CLSID_DirectSound	+ref			{'_CLSID_DirectSound': 1}
+012b1eb8	__real@c0490fdb	+ref			{'__real@c0490fdb': 6}
+012b5868	??_7CCodaObjectBase@@6B@	+ref	??_7CCodaObjectBase@@6B@	same	{'??_7CCodaObjectBase@@6B@': 1}
+012b586c	??_7CCodaObjectList@@6B@	+ref			{'??_7CCodaObjectList@@6B@': 1}
+012b5a80	??_7CCodaListener@@6B@	+ref			{'??_7CCodaListener@@6B@': 1}
+012b5a84	??_7CCodaEnvironment@@6B@	+ref	??_7CCodaEnvironment@@6B@	same	{'??_7CCodaEnvironment@@6B@': 1}
+012b5ad8	?SAL_DefaultCaps@@3U_CCAPS@@B	+ref			{'?SAL_DefaultCaps@@3U_CCAPS@@B': 1}
+012b5ba0	??_7CSalOutputConfig@@6B@	+ref			{'??_7CSalOutputConfig@@6B@': 1}
+012b5bb0	??_7CSalOutputConfigDs@@6B@	+ref			{'??_7CSalOutputConfigDs@@6B@': 1}
+012b5bc0	??_7CSalPlatform@@6B@	+ref			{'??_7CSalPlatform@@6B@': 1}
+012b5c10	??_7CSalBaseVoice@@6B@	+ref			{'??_7CSalBaseVoice@@6B@': 1}
+012b7b78	__real@bd4ccccd	+ref			{'__real@bd4ccccd': 1}
+012b7b88	??_7CCoda2DSource@@6B@	+ref			{'??_7CCoda2DSource@@6B@': 1}
+012b8778	??_7CCodaObject@@6B@	+ref			{'??_7CCodaObject@@6B@': 2}
+012b89bc	__real@404a6e98	+ref			{'__real@404a6e98': 2}
+012b89c0	__real@469c4000	+ref			{'__real@469c4000': 2}
+012b89c4	??_7CReverbConstants@@6B@	+ref			{'??_7CReverbConstants@@6B@': 1}
+012b8b80	??_C@_06GEDADCOJ@EAXSet?$AA@	+ref			{'??_C@_06GEDADCOJ@EAXSet?$AA@': 20, '??_C@_06LLELPCCB@EAXGet?$AA@': 3}
+012b8f64	??_7CSalLimiter@@6B@	+ref	??_7CLimiter@@6B@		{'??_7CSalLimiter@@6B@': 1}
+012b8f68	__real@3f7ffc91	+ref			{'__real@3f7ffc91': 1}
+012b8f6c	__real@3d70068e	+ref			{'__real@3d70068e': 1}
+012b8fbc	__real@3c8efa35	+ref			{'__real@3c8efa35': 1}
+012b8fc4	??_7CSalSwBuffer@@6B@	+ref			{'??_7CSalSwBuffer@@6B@': 1}
+012b8fc8	??_7CSalMutex@@6B@	+ref	??_7CSalMutex@@6B@	same	{'??_7CSalMutex@@6B@': 2}
+012b90d4	??_7CSalFile@@6B@	+ref	??_7CSalFile@@6B@	same	{'??_7CSalFile@@6B@': 1}
+012b90d8	__GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000	+ref	?KSPROPSETID_Connection@@3UGUID@@B		{'__GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000': 3}
+012b9148	??_7CSalKsPin@@6B@	+ref			{'??_7CSalKsPin@@6B@': 1}
+012b9584	??_7CFloatReverbConstants@@6B@	+ref			{'??_7CFloatReverbConstants@@6B@': 1}
+012b95f0	?sc_fDefaultShortReverbBufferLength@?O@??Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z@4QBMB	+ref			{'?sc_fDefaultShortReverbBufferLength@?O@??Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z@4QBMB': 1}
+012b9600	__real@3f0a57a8	+ref			{'__real@3f0a57a8': 1}
+012b9604	__real@38956593	+ref			{'__real@38956593': 1}
+012b9608	__real@45fa0000	+ref			{'__real@45fa0000': 2}
+012b9d78	_macroFXNearGain	+ref			{'_macroFXNearGain': 2}
+012bc578	_macroFXFarGain	+ref			{'_macroFXFarGain': 2}
+012bed78	__real@39156593	+ref			{'__real@39156593': 1}
+012bedb8	??_7CSalRenderDisable@@6B@	+ref			{'??_7CSalRenderDisable@@6B@': 1}
+012bee90	?SAL_EAX30_ListenerProperties@@3U_GUID@@B	+ref	?SAL_EAX30_ListenerProperties@@3U_GUID@@B	same	{'?SAL_EAX30_ListenerProperties@@3U_GUID@@B': 20}
+012bf050	??_7CReverbDspProcessor@@6B@	+ref			{'??_7CReverbDspProcessor@@6B@': 3}
+012bf058	__real@3ee4f8b588e368f1	+ref			{'__real@3ee4f8b588e368f1': 2}
+012bf060	?fSqrt2@?9??Set_LpButterworth2@CFloatFilterParams@@QAEXHMI@Z@4MB	+ref			{'?fSqrt2@?9??Set_LpButterworth2@CFloatFilterParams@@QAEXHMI@Z@4MB': 1}
+012bf064	__real@3efd70a4	+ref			{'__real@3efd70a4': 2}
+012bf068	__real@398385a3	+ref			{'__real@398385a3': 1}
+012bf06c	__real@ba0385a3	+ref			{'__real@ba0385a3': 1}
+012bf070	__real@bb000000	+ref			{'__real@bb000000': 2}
+012bf074	??_7CFloatAllpassSection@@6B@	+ref			{'??_7CFloatAllpassSection@@6B@': 1}
+012bf088	_sc_fDefaultShortReverbCrossfeedGainMatrix	+ref			{'_sc_fDefaultShortReverbCrossfeedGainMatrix': 2}
+012bf0c8	??_7CReverbDspEngine@@6B@	+ref			{'??_7CReverbDspEngine@@6B@': 2}
+012bf0e0	_sc_DefaultReflectionData	+ref			{'_sc_DefaultReflectionData': 3}
+012bf138	_sc_fDefaultLongReverbInputDelay	+ref			{'_sc_fDefaultLongReverbInputDelay': 5}
+012bf158	_sc_fDefaultShortReverbInputGain	+ref			{'_sc_fDefaultShortReverbInputGain': 2}
+012bf178	_sc_fDefaultShortReverbInputDelay	+ref			{'_sc_fDefaultShortReverbInputDelay': 1}
+012bf198	__real@3e143d3c	+ref			{'__real@3e143d3c': 1}
+012bf1a8	__real@3d0f6aee	+ref			{'__real@3d0f6aee': 1}
+012bf1ac	__real@3f051eb8	+ref			{'__real@3f051eb8': 1}
+012bf1b0	__real@3f169696	+ref			{'__real@3f169696': 2}
+012bf1b4	__real@3f666667	+ref			{'__real@3f666667': 2}
+0139c97c	?CODA_MemAlloc@@3P6GPAXI@ZA	+ref			{'?CODA_MemAlloc@@3P6GPAXI@ZA': 2}
+0139c980	?CODA_MemFree@@3P6GXPAX@ZA	+ref			{'?CODA_MemFree@@3P6GXPAX@ZA': 2}
+0139c988	?g_SalCaps@@3U_CCAPS@@A	+ref	?g_SalCaps@@3U_CCAPS@@A	same	{'?g_SalCaps@@3U_CCAPS@@A': 50}
+0143bb50	?CODA@@3VCCodaContext@@A	+ref			{'?CODA@@3VCCodaContext@@A': 16, '?CODA_BufferMem@@3PAVCSalBuffer@@A': 3}
+0143bb58	?CODA@@3VCCodaContext@@A	+ref	?CODA@@3VCCodaContext@@A	same	{'?CODA@@3VCCodaContext@@A': 7}
+0143bc00	?CODA_Buffers@@3VCCodaObjectList@@A	+ref	?CODA_Buffers@@3VCCodaObjectList@@A	same	{'?CODA_Buffers@@3VCCodaObjectList@@A': 1}
+0143bc24	?m_ffCommit@CCodaListener@@0IA	+ref			{'?m_ffCommit@CCodaListener@@0IA': 2}
+0143bc28	?m_ffSourceCommit@CCodaEnvironment@@0IA	+ref	?m_ffSourceCommit@CCodaEnvironment@@0IA	same	{'?m_ffSourceCommit@CCodaEnvironment@@0IA': 7}
+0143bc2c	?g_pSal@@3PAVCSalPlatform@@A	+ref	?g_pSal@@3PAVCSalPlatform@@A	same	{'?g_pSal@@3PAVCSalPlatform@@A': 1}
+0143bc78	?m_bInitialized@CSalCpuInfo@@0_NA	+ref	?m_bInitialized@CSalCpuInfo@@0_NA	same	{'?m_bInitialized@CSalCpuInfo@@0_NA': 4}
+0143bc7c	?m_bHasSSE@CSalCpuInfo@@0_NA	+ref			{'?m_bHasSSE@CSalCpuInfo@@0_NA': 4}
+0143bc7d	?m_bHasSSE2@CSalCpuInfo@@0_NA	+ref			{'?m_bHasSSE2@CSalCpuInfo@@0_NA': 4}
+0143bdb0	?g_OpenAL@@3VCSalOpenAL@@A	+ref	?g_OpenAL@@3VCSalOpenAL@@A	same	{'?g_OpenAL@@3VCSalOpenAL@@A': 20}
+0143bdb4	?g_OpenAL@@3VCSalOpenAL@@A	+ref			{'?g_OpenAL@@3VCSalOpenAL@@A': 40}
+0143ccdc	?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A	+ref	?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A	same	{'?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A': 61}
+0143cce0	?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA	+ref			{'?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA': 4}
+0143fd48	__imp__CreateFileA@28	+ref			{'__imp__CreateFileA@28': 1}
+0143fdd0	__imp__SetThreadPriority@8	+ref			{'__imp__SetThreadPriority@8': 1}
+0143fde0	__imp__SetEvent@4	+ref			{'__imp__SetEvent@4': 1}
+0143fde4	__imp__DeleteCriticalSection@4	+ref			{'__imp__DeleteCriticalSection@4': 1}
+0143fe00	__imp__QueryPerformanceCounter@4	+ref			{'__imp__QueryPerformanceCounter@4': 2}
+0143fe04	__imp__QueryPerformanceFrequency@4	+ref			{'__imp__QueryPerformanceFrequency@4': 1}
+0143fe1c	__imp__Sleep@4	+ref			{'__imp__Sleep@4': 1}
+0143fe30	__imp__CloseHandle@4	+ref			{'__imp__CloseHandle@4': 3}
+0143fe68	__imp__CreateThread@24	+ref			{'__imp__CreateThread@24': 1}
+0143feac	__imp__WaitForSingleObject@8	+ref			{'__imp__WaitForSingleObject@8': 2}
+0143fec0	__imp__DeviceIoControl@32	+ref			{'__imp__DeviceIoControl@32': 2}
+0143fec4	__imp__CreateEventA@16	+ref			{'__imp__CreateEventA@16': 1}
+0143fee4	__imp__InitializeCriticalSection@4	+ref			{'__imp__InitializeCriticalSection@4': 1}
+0144048c	__imp__waveOutReset@4	+ref			{'__imp__waveOutReset@4': 1}
+01440490	__imp__waveOutUnprepareHeader@12	+ref			{'__imp__waveOutUnprepareHeader@12': 1}
+01440494	__imp__waveOutClose@4	+ref			{'__imp__waveOutClose@4': 1}
+014404c4	__imp__mixerClose@4	+ref			{'__imp__mixerClose@4': 1}
+014404c8	__imp__mixerSetControlDetails@12	+ref			{'__imp__mixerSetControlDetails@12': 2}
+0144063c	__imp__CoInitializeEx@8	+ref			{'__imp__CoInitializeEx@8': 1}
+01440640	__imp__CoCreateInstance@20	+ref			{'__imp__CoCreateInstance@20': 1}
+01440648	__imp__CoUninitialize@0	+ref			{'__imp__CoUninitialize@0': 3}

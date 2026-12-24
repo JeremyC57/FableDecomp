@@ -1,0 +1,65 @@
+address	symbol	basis	note
+00c45030	??_GCPKVoiceHandle@@QAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScalarDeletingDestructor_00c45030@T@@QAEPAXI@Z
+00c474b0	??_GCAmbientTrigger@@QAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c47f10	?Run@CASyncDecoderWorker@@UAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Run@CASyncDecoder@@UAEXXZ
+00c48770	??0SOpenArgs@@QAE@ABU0@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??4SCreatureRecord_00c48770@@QAEAAU0@ABU0@@Z
+00c48f20	?OldestIndex@?$PKCStaticQueue@USDecoderMessage@@@@QAEHXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetNextCirclePoint@CAIStateGroup_HoverHornetQueen@@QAIJPAX@Z
+00c4bf80	?OldestIndex@?$PKCStaticQueue@W4CUnprovenStaticQueueWord_00C4BB20@@@@QAEHXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?HoverHornetQueen_GetNextCirclePoint_h@@YIJPAUCAIStateGroup_HoverHornetQueen@@H@Z
+00c4c2c0	?GetFirstBlock@CRACBuffer@@QAEKXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetFramesRemaining@@YIHPAUS@@@Z
+00c4c2d0	?GetBlockCount@CRACBuffer@@QAEKXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?fn_00c4c2d0@@YIHPAUPH@@@Z
+00c4d850	??0CSalOpenALBuffer@@QAE@XZ	sdk:GameCODA SDK 2.10, bytes equal	old name ??0CSentinelPair_00c4d850@@QAE@XZ
+00c52e40	?Initialize@CSalCpuInfo@@CAXXZ	sdk:GameCODA SDK 2.10, named by a relocation of a function with equal bytes	old name ?DetectCpu@@YAXXZ
+00c57ef0	??1CSalMixer@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CMixBuffer@@UAE@XZ
+00c57f00	?MixFrameClear@CSalMixer@@UAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Clear@CUnprovenAudioBuffer_00C591F0@@UAEXXZ
+00c57f20	?MixFrame@CSalMixer@@UAEXPBMPAH@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?MixAddFloat@CMixBuffer@@UAEXPBMPAJ@Z
+00c57f60	?MixFrame@CSalMixer@@UAEXPBMPAHG@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixAddFloatGain16@CMixBuffer@@UAEXPBMPAJG@Z
+00c57fc0	?MixFrame@CSalMixer@@UAEXPBMPAHM@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixAddFloatGain@CMixBuffer@@UAEXPBMPAJM@Z
+00c58000	?MixFrame@CSalMixer@@UAEXPBHPAH@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?MixAdd32@CMixBuffer@@UAEXPBJPAJ@Z
+00c58040	?MixFrame@CSalMixer@@UAEXPBHPAHG@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixAdd32Gain@CMixBuffer@@UAEXPBJPAJG@Z
+00c580c0	?MixFrame@CSalMixer@@UAEXPBFPAHG@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?MixAdd16@CMixBuffer@@UAEXPBFPAJG@Z
+00c58140	?MixFrameFade@CSalMixer@@UAEXPBFPAHGF@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?MixAdd16Ramp@CMixBuffer@@UAEXPBFPAJGF@Z
+00c591c0	?GetFrame@CSalMixerLimiter@@UAEXPAFI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?WriteChannel@CLimitedMixBuffer@@UAEXPAFK@Z
+00c591f0	??0CSalMixer@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CMixBuffer@@QAE@XZ
+00c59250	??_GCSalMixer@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCMixBuffer@@UAEPAXI@Z
+00c59240	?Reset@CSalMixer@@UAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?DoNothing_00c59240@T@@QAEXXZ
+00c592c0	??1CSalLimiter@@UAE@XZ	sdk:GameCODA SDK 2.10, by the order of the functions in the object only	old name ??1CLimiter@@UAE@XZ
+00c592d0	?Reset@CSalLimiter@@QAEXXZ	sdk:GameCODA SDK 2.10, bytes equal	old name ?Clear@CLimiter@@QAEXXZ
+00c592f0	?ProcessAGCSample@CSalLimiter@@AAEXXZ	sdk:GameCODA SDK 2.10, bytes equal	old name ?UpdateEnvelope@CLimiter@@QAEXXZ
+00c593c0	?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?Process@CLimiter@@QAEXPAFKPBJJ@Z
+00c59570	??0CSalLimiter@@QAE@XZ	sdk:GameCODA SDK 2.10, bytes equal	old name ??0CLimiter@@QAE@XZ
+00c595a0	??_GCSalLimiter@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCVtable_012b8f64@@UAEPAXI@Z
+00c59890	?CalcPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?UpdateVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z
+00c59960	?PanToGains@CSalBaseVoice@@KAXMAAM0@Z	sdk:GameCODA SDK 2.10, by the order of the functions in the object only	old name ?ComputePanGains@@YAXMPAM0@Z
+00c59c20	?InitLevelEnvelope@CSalBaseVoice@@IAEXPBU_CLEVELENVELOPE@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z
+00c59c60	?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z
+00c59d40	?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?LinearRampStep@@YAMMMM@Z
+00c59d80	?CalcExpDelta@CSalBaseVoice@@KAMMM@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?ExponentialDecayStep@@YAMMM@Z
+00c59de0	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?OctaveRampStep@@YAMMMM@Z
+00c59e20	?CalcLevelEnvelope@CSalBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z
+00c59fc0	?InitPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z
+00c5a480	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z
+00c5a700	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z	sdk:GameCODA SDK 2.10, by the order of the functions in the object only	old name ?UpdatePitchEnvelopeStages@CCodaVoice@@QAE_NPBUSPitchEnvelopeParams@@_N@Z
+00c5ab50	?CalcMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	sdk:GameCODA SDK 2.10, by the order of the functions in the object only	old name ?UpdateModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z
+00c5be20	?ScaleAccumulate16MMX@@YAXPBFKPAJF@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScaleAccumulate16MMX_00c5be20@@YAXPBFKPAJF@Z
+00c5c050	?MixFrameClear@CSalMixerLimiterMMX@@UAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Clear@CUnprovenMMXAudioBuffer_00C3F660@@UAEXXZ
+00c5c070	?MixFrame@CSalMixerLimiterMMX@@UAEXPBFPAHG@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixShortGain@CUnprovenMMXAudioBuffer_00C3F660@@UAEXPBFPAHG@Z
+00c5c090	?MixFrameFade@CSalMixerLimiterMMX@@UAEXPBFPAHGF@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixAdd16Ramp@CVtable_012b5d40@@UAEXPBFPAJFF@Z
+00c5d150	?ScaleAccumulate16@@YAXPBFKPAJF@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScaleAccumulate16@Row00c5d150@@YAXPBFKPAJF@Z
+00c5d1f0	?ScaleAccumulate16Ramp@@YAXPBFKPAJFF@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScaleAccumulate16Ramp@Row00c5d1f0@@YAXPBFKPAJFF@Z
+00c5d490	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBMPAH@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixAddFloat@CVtable_012b5de0@@UAEXPBMPAJ@Z
+00c5d4b0	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBHPAH@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?AddInt128Block_00c5d4b0@@YGXPBJPAJ@Z
+00c5d510	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBFPAHG@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixShortGain@CUnprovenSSEAudioBuffer_00C3F7B0@@UAEXPBFPAHG@Z
+00c5d530	?MixFrameFade@CSalMixerLimiterSSE2@@UAEXPBFPAHGF@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?MixAdd16Ramp@CVtable_012b5de0@@UAEXPBFPAJFF@Z
+00c61be0	?Add@CPKArray@@QAEXK@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Add@CFixedArray@@QAEXJ@Z
+00c61c90	??1CPKVoiceHandle@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?M@C00c61c90@@QAEXXZ
+00c62140	??1CAmbientChannel@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?M@C00c62140@@QAEXXZ
+00c62150	?GetHandleTable@CAmbientChannel@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetWorld@CTools@@SGPAVCWorld@@ABUCWorldOwnerRef@@@Z
+00c62180	?Stop@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ReleaseHandle@CHandleOwner_00c62180@@QAEXJ@Z
+00c62320	??0CAmbientTrigger@@QAE@K@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CStreamCursor_00c62320@@QAE@PAX@Z
+00c62340	??1CAmbientTrigger@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?M@C00c62340@@QAEXXZ
+00c62780	?GetPosition@CPKDecompressedStream@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z
+00c628a0	?GetUnitSize@CPKDecompressedStream@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ
+00c628c0	?GetUserData@CPKDecompressedStream@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z
+00c628d0	?GetRate@CPKDecompressedStream@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ
+00c628f0	?GetChannels@CPKDecompressedStream@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetIndex@CHandleOwner_00c628f0@@QAEJXZ
+00c62a20	??1C16BitSamplePtr@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?M@C00c62a20@@QAEXXZ

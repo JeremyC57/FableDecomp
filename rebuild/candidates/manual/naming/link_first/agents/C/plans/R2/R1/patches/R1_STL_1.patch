@@ -1,0 +1,2388 @@
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp b/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
+--- a/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
+@@ -2,7 +2,7 @@
+ // CCombatAbilityData::CCombatAbilityData(ECombatAbilityInterfaceType) -- frameless: vtable, 100% chance, -1s duration, 0s repeat wait, empty anim def-string, the interface type
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C3EE, length 41 bytes.
+ // Callees: none. Vtable 0x01232484 = CCombatAbilityData (rtti-vtables.tsv).
+-// Names (2026-12-22, kit B_DELDTOR_1): Ego_r.pdb + FableWin.pdb; was CCombatAbilityData_Retail(long), whose made-up virtual stood in slot 0 of the table.
++// Names (2026-12-22, kit B_DELDTOR_1): Ego_r.pdb + FableWin.pdb; was CCombatAbilityData(long), whose made-up virtual stood in slot 0 of the table.
+ // Model: the shared engine/CCombatAbilityData.h. The zero float goes through `fldz ; fstp` while -1.0f is an immediate store, and the def string's -1 is `or dword ptr,-1`:
+ //   both are the size optimiser's choices (`#pragma optimize("s", on)`).
+ // CDefString is included above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+diff --git a/rebuild/src/compiled/00/44/CGamePlayerInterface_GetMouseMovement_004458f0.cpp b/rebuild/src/compiled/00/44/CGamePlayerInterface_GetMouseMovement_004458f0.cpp
+--- a/rebuild/src/compiled/00/44/CGamePlayerInterface_GetMouseMovement_004458f0.cpp
++++ b/rebuild/src/compiled/00/44/CGamePlayerInterface_GetMouseMovement_004458f0.cpp
+@@ -1,35 +1,16 @@
+-// CGamePlayerInterface::GetMouseMovement(CInputEvent*)
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// CGamePlayerInterface::GetMouseMovement(const CInputEvent&) const (Ego_r.pdb / FableWin.pdb): x of the event, y negated.
++// Leaf: ?GetMouseMovement@CGamePlayerInterface@@QBE?AVC2DVector@@ABVCInputEvent@@@Z
++// Naming (R1, 2026-12-24): the self was ?GetMouseMovement@CGamePlayerInterface_Methods@@QAE?AVC2DVector@@PAUCInputEventCalls@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004458F0, oracle length 40 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  mov ecx,[esp+8] ; sub esp,0Ch ; lea eax,[esp] ; push eax ; call <event movement> ; fld [esp] ; mov eax,[esp+10h] ; fstp [eax] ; fld [esp+4] ; fchs ; fstp [eax+4] ; add esp,0Ch ; ret 8
+-// `this` is unused. The input event's movement comes back as a 12-byte vector (0x00A043D0,
+-// __fastcall on the event, hidden result pointer) and is turned into screen-space mouse movement
+-// by negating Y. C2DVector is returned through the caller's hidden pointer (first stack slot; the
+-// event pointer is the second).
+-
+ #include "engine/C3DVector.h"
+-
+ class C2DVector { public:
+     float X, Y;
+     C2DVector(float x, float y) : X(x), Y(y) {}
+ };
+-
+-struct CInputEventCalls {
+-};
+-
+-struct CGamePlayerInterface_Methods {
+-    C2DVector GetMouseMovement(CInputEventCalls* event);
+-};
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x00A043D0 ?GetMouseMovement@CInputEvent@@QBE?AVC3DVector@@XZ (was ?GetMovement@CInputEventCalls@@QAE?AVC3DVector@@XZ)
+ class CInputEvent { public: C3DVector GetMouseMovement() const; };
+-C2DVector CGamePlayerInterface_Methods::GetMouseMovement(CInputEventCalls* event)
++class CGamePlayerInterface { public: C2DVector GetMouseMovement(const CInputEvent& event) const; };
++C2DVector CGamePlayerInterface::GetMouseMovement(const CInputEvent& event) const
+ {
+-    C3DVector movement = reinterpret_cast<const CInputEvent*>(event)->GetMouseMovement();
++    C3DVector movement = event.GetMouseMovement();
+     return C2DVector(movement.X, -movement.Y);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp b/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp
+--- a/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp
++++ b/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<CEnginePrimitiveHandle>::_M_insert_overflow(CEnginePrimitiveHandle* position, const CEnginePrimitiveHandle& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path of a primitive-handle vector: allocate size + max(size, n), copy-construct the head, n copies of x and (unless at the end) the tail, destroy and free the old block
+-// Leaf: ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@
++// Leaf: ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004413C0, 250 bytes, thiscall `ret 14h` (position, x, the tag, fillLength, atEnd); /O2.
+ // Identity: stride 8 with vptr 0x0122F598 (COL CEnginePrimitiveHandle : CBaseClass) and the landed out-of-line
+ //   helpers of this element, __uninitialized_copy 0x004400C0 and __uninitialized_fill_n 0x0043F6C0; callers 0x004424A4
+diff --git a/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp b/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
+--- a/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
++++ b/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<unsigned int>::resize(unsigned int new_size, const unsigned int& x) -- STLport resize: erase the tail, or fill-insert copies of x at the end
+-// Leaf: ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
++// Leaf: ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z
+ // Retail: Fable.exe @ 0x00442770, 87 bytes, `ret 8`; 11 callers (0x0043A43C ... 0x00BCD702) -- the body is shared
+ // (COMDAT-folded) by every vector of a 4-byte trivially assignable element; unsigned int per the catalog label.
+ // Body: if (new_size < size()) erase(begin() + new_size, end()) inline, its copy through STLport __copy_trivial
+@@ -42,5 +42,5 @@ public:
+             insert(end(), new_size - size(), x);
+     }
+ };
+-template void vector<unsigned int>::resize(unsigned int, const unsigned int&);
++template void vector<float>::resize(unsigned int, const float&);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityAttackBase_Transfer_00452b14.cpp b/rebuild/src/compiled/00/45/CCombatAbilityAttackBase_Transfer_00452b14.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityAttackBase_Transfer_00452b14.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityAttackBase_Transfer_00452b14.cpp
+@@ -1,8 +1,10 @@
++// Leaf: ?Transfer@CCombatAbilityAttackBase_Methods@@QAEXAAVCPersistContext@@@Z
+ #pragma optimize("s",on)
+ #include "engine/CCombatAbilityAttackBase.h"  // retyped onto the PDB layout; byte parity re-verified
++class CCombatAbilityData;
+ class CPersistContext { public:
+     template <class T> void Transfer(T& value);
+-    void TSub(void* p);
++    // 0x00452B4D is the instance for CCombatAbilityData
+ };
+ 
+ // CombatAbility (+0x28, CCombatAbilityMeleeAttackData, 0x20 bytes) is opaque in the header;
+@@ -16,5 +18,5 @@ void CCombatAbilityAttackBase_Methods::Transfer(CPersistContext& ctx)
+     ctx.Transfer(*(bool*)(&this->CombatAbility[0x18]));                     // +0x40
+     ctx.Transfer(*(bool*)(&this->CombatAbility[0x19]));                     // +0x41
+     ctx.Transfer(*(float*)((unsigned short*)&this->CombatAbility[0x1c]));    // +0x44
+-    ctx.TSub(&this->CombatAbility[0x00]);                      // +0x28
++    ctx.Transfer(*(CCombatAbilityData*)&this->CombatAbility[0x00]);                      // +0x28
+ }
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityData_operator_00453f18.cpp b/rebuild/src/compiled/00/45/CCombatAbilityData_operator_00453f18.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityData_operator_00453f18.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityData_operator_00453f18.cpp
+@@ -1,17 +1,15 @@
+-class CCombatAbilityData { public:
+-    int f0;
+-    int PercentageChance;
+-    int f8;
+-    int fc;
+-    int f10;
+-    int InterfaceType;
+-};
+-
+-CCombatAbilityData* __fastcall CCombatAbilityData_operator_assign(CCombatAbilityData* ability, int edx_dummy, const CCombatAbilityData* rhs) {
+-    ability->PercentageChance  = rhs->PercentageChance;
+-    ability->f8  = rhs->f8;
+-    ability->fc  = rhs->fc;
+-    ability->f10 = rhs->f10;
+-    ability->InterfaceType = rhs->InterfaceType;
+-    return ability;
+-}
+\ No newline at end of file
++// CCombatAbilityData::operator= (Ego_r.pdb / FableWin.pdb), written member by member: the class table pointer is not copied.
++// Leaf: ??4CCombatAbilityData@@QAEAAV0@ABV0@@Z
++// Naming (R1, 2026-12-24): the self was ?CCombatAbilityData_operator_assign@@YIPAVCCombatAbilityData@@PAV1@HPBV1@@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00453F18.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#include "fable_string.h"
++#include "engine/CCombatAbilityData.h"
++struct CCombatAbilityData_AssignHome { static void Emit(CCombatAbilityData& a, const CCombatAbilityData& b) { a = b; } };
++void EmitCombatAbilityDataAssign(CCombatAbilityData& a, const CCombatAbilityData& b)
++{
++    CCombatAbilityData& (CCombatAbilityData::*assign)(const CCombatAbilityData&) = &CCombatAbilityData::operator=;
++    (a.*assign)(b);
++}
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityMeleeAttackData_operator_00453ef1.cpp b/rebuild/src/compiled/00/45/CCombatAbilityMeleeAttackData_operator_00453ef1.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityMeleeAttackData_operator_00453ef1.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityMeleeAttackData_operator_00453ef1.cpp
+@@ -1,10 +1,11 @@
++// Leaf: ?CCombatAbilityMeleeAttackData_operator_assign@@YIPAVCCombatAbilityMeleeAttackData@@PAV1@PAXPBV1@@Z
+ #pragma optimize("s",on)
+-struct CCombatAbilityBase {
++class CCombatAbilityData { public:
+     char pad[0x18];
+-    void assign(const CCombatAbilityBase* other);
++    CCombatAbilityData& operator=(const CCombatAbilityData& other);
+ };
+ 
+-class CCombatAbilityMeleeAttackData : public CCombatAbilityBase { public:
++class CCombatAbilityMeleeAttackData : public CCombatAbilityData { public:
+     unsigned char Blockable;
+     unsigned char Knockdown;
+     char pad2[2];
+@@ -14,7 +15,7 @@ class CCombatAbilityMeleeAttackData : public CCombatAbilityBase { public:
+ CCombatAbilityMeleeAttackData* __fastcall CCombatAbilityMeleeAttackData_operator_assign(
+     CCombatAbilityMeleeAttackData* attack, void* dummy, const CCombatAbilityMeleeAttackData* other)
+ {
+-    attack->assign(other);
++    attack->CCombatAbilityData::operator=(*other);
+     attack->Blockable = other->Blockable;
+     attack->Knockdown = other->Knockdown;
+     attack->d1c = other->d1c;
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_Transfer_00452b93.cpp b/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_Transfer_00452b93.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_Transfer_00452b93.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_Transfer_00452b93.cpp
+@@ -2,10 +2,10 @@
+ #pragma optimize("s",on)
+ struct CFieldA { int a; };
+ struct CFieldB { int b; };
++class CCombatAbilityData;
+ 
+ class CPersistContext { public:
+     template <class T> void Transfer(T& value);
+-    void TransferB(CFieldB* p);
+ };
+ 
+ class CCombatAbilityStrafeDef { public:
+@@ -20,6 +20,6 @@ void CCombatAbilityStrafeDef::Transfer(class CPersistContext& ctx)
+ {
+     CCombatAbilityStrafeDef* def = this;
+     ctx.Transfer(*(float*)(&def->f40));
+-    ctx.TransferB(&def->f28);
++    ctx.Transfer(*(CCombatAbilityData*)(&def->f28));
+ }
+ // Flatten route (flatten_pilot v4, NF324): CCombatAbilityStrafeDef_Transfer -> CCombatAbilityStrafeDef::Transfer, the RTTI-placed PDB member; class model: the row's local class model.
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_operator_00453f63.cpp b/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_operator_00453f63.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_operator_00453f63.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityStrafeDef_operator_00453f63.cpp
+@@ -1,5 +1,5 @@
+ // CCombatAbilityStrafeDef::operator=(const CCombatAbilityStrafeDef&) -- def copy: CDefClassBase part, then the strafing ability record
+-// Leaf: ??4CCombatAbilityStrafeDef
++// Leaf: ??4CCombatAbilityStrafeDef@@QAEAAV0@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00453F63, 43 bytes, size-optimised TU (odd address in the /Os def region).
+ // Callees: CDefClassBase::operator= @ 0x00431F10 (manifest label "CThingBuildingDef::operator=" is propagated
+ //          over every def base assignment), CCombatAbilityData::operator= @ 0x00453F18.
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_Transfer_00452bb4.cpp b/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_Transfer_00452bb4.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_Transfer_00452bb4.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_Transfer_00452bb4.cpp
+@@ -1,16 +1,17 @@
++// Leaf: ?CCombatAbilityUseProjectileWeaponDef_Transfer@@YIXPAVCCombatAbilityUseProjectileWeaponDef@@PAXPAVCPersistContext@@@Z
+ #pragma optimize("s",on)
+ class CCombatAbilityUseProjectileWeaponDef { public:
+     unsigned char _tail[0x48];
+ };
+ 
++class CCombatAbilityData;
+ class CPersistContext { public:
+     template <class T> void Transfer(T& value);
+-    void PersistC_00452b4d(void* p);
+ };
+ 
+ void __fastcall CCombatAbilityUseProjectileWeaponDef_Transfer(CCombatAbilityUseProjectileWeaponDef* def, void* edx, CPersistContext* ctx)
+ {
+     ctx->Transfer(*(bool*)(def->_tail + 0x40));
+     ctx->Transfer(*(long*)(def->_tail + 0x44));
+-    ctx->PersistC_00452b4d(def->_tail + 0x28);
++    ctx->Transfer(*(CCombatAbilityData*)(def->_tail + 0x28));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_operator_00453f93.cpp b/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_operator_00453f93.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_operator_00453f93.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityUseProjectileWeaponDef_operator_00453f93.cpp
+@@ -1,5 +1,5 @@
+ // CCombatAbilityUseProjectileWeaponDef::operator=(const CCombatAbilityUseProjectileWeaponDef&) -- def copy: CDefClassBase part, then the projectile-attack ability record
+-// Leaf: ??4CCombatAbilityUseProjectileWeaponDef
++// Leaf: ??4CCombatAbilityUseProjectileWeaponDef@@QAEAAV0@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00453F93, 49 bytes, size-optimised TU (odd address in the /Os def region).
+ // Callees: CDefClassBase::operator= @ 0x00431F10 (propagated label "CThingBuildingDef::operator="),
+ //          CCombatAbilityData::operator= @ 0x00453F18.
+diff --git a/rebuild/src/compiled/00/45/CHeroCombatDef_CEngineVSConstantLayoutRepeatedMesh_00458aa7.cpp b/rebuild/src/compiled/00/45/CHeroCombatDef_CEngineVSConstantLayoutRepeatedMesh_00458aa7.cpp
+--- a/rebuild/src/compiled/00/45/CHeroCombatDef_CEngineVSConstantLayoutRepeatedMesh_00458aa7.cpp
++++ b/rebuild/src/compiled/00/45/CHeroCombatDef_CEngineVSConstantLayoutRepeatedMesh_00458aa7.cpp
+@@ -4,7 +4,7 @@
+ // native polymorphic base is separate because the shared generated header is a flattened nonpolymorphic record.
+ // Callees CParentDefClassBase ctor00430370, CHeroAbilityStatWeight ctor0045326D (7),
+ // CHeroAbilityStatPackage ctor0045324F. No globals or pool constants; fldz is literal0.0f.
+-// Leaf: ??0CHeroCombatDef
++// Leaf: ??0CHeroCombatDef@@QAE@XZ
+ #include "fable_compiler.h"
+ #pragma optimize("s",on)
+ #ifdef _MSC_VER
+@@ -55,10 +55,14 @@ class CHeroAbilityStatWeight { public:                    // map<EHeroTrainableS
+     unsigned char StatWeights[12];
+     CHeroAbilityStatWeight();                     // 0x0045326D
+ };
+-class CHeroAbilityStatPackage { public:                   // map<EHeroTrainableStatType, long> (STLport, 12 bytes)
+-    unsigned char StatThresholds[12];
+-    CHeroAbilityStatPackage();                    // 0x0045324F
+-};
++enum EHeroTrainableStatType { };
++namespace std {
++template <class T> class allocator;
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public: void* _body[3]; map(); };
++}
++class CHeroAbilityStatPackage { public: std::map<EHeroTrainableStatType, long> StatThresholds; };
+ 
+ class CHeroCombatDef : public CParentDefClassBase { public:      // vtable 0x01234CF4, retail 0x148 bytes
+     CFloatRange RangedAccuracySecondsForMaximumWithSkill;      // +0x3c
+diff --git a/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp b/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
+--- a/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
++++ b/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
+@@ -40,10 +40,14 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
+ };
+ 
+ 
+-class CHeroAbilityStatPackage { public:
+-    long m_stats[4];                            // 16 bytes (PDB)
+-    CHeroAbilityStatPackage();                  // 0x0045324F
+-};
++enum EHeroTrainableStatType { };
++namespace std {
++template <class T> class allocator;
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public: void* _body[3]; map(); };
++}
++class CHeroAbilityStatPackage { public: std::map<EHeroTrainableStatType, long> StatThresholds; };
+ 
+ class CMeleeCombatAbilityDef : public CParentDefClassBase { public:
+     CDefString              FlourishAnimName;               // +0x3c
+diff --git a/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp b/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
+--- a/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
++++ b/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
+@@ -1,38 +1,45 @@
++// CPersistContext::Transfer<CCombatAbilityData>(T&) (Ego_r.pdb / FableWin.pdb; table of CCombatAbilityData: slots 1 and 2 are TransferBinaryIn / TransferBinaryOut).
++// Leaf: ??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbilityData@@@Z
++// Naming (R1, 2026-12-24): the self was ?CScrollingComponent_ChangeState@@YIXPAUCScrollingComponent@@PAXPAUIVisitor@@@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00452B4D.
+ #pragma optimize("gs",on)
+-// Leaf: ChangeState
+-
+-struct IVisitor {
+-    virtual void f00();
+-    virtual void f01(void* a, void* b);   /* vtbl +0x4 */
+-    virtual void f02(void* a, void* b);   /* vtbl +0x8 */
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#include "fable_string.h"
++#include "engine/CCombatAbilityData.h"
++template <class T> class CPersistTraits {
++public:
++    T DefaultVal;
++    CPersistTraits() : DefaultVal((ECombatAbilityInterfaceType)0) { }
++    ~CPersistTraits() { }
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value) { value.TransferBinaryIn(stream, value); }
++    void TransferBinaryOut(CDataOutputStream& stream, const T& value) { value.TransferBinaryOut(stream, value); }
+ };
+-
+-struct CScrollingComponent {
+-    char pad[0x18];
+-    int  state;    /* +0x18 */
+-    char pad2[0x08];
+-    void* field24; /* +0x24 */
+-    void* field28; /* +0x28 */
++class CPersistContext {
++public:
++    enum EMode { MODE_LOAD_TEXT, MODE_SAVE_TEXT, MODE_LOAD_BINARY, MODE_SAVE_BINARY };
++    unsigned char           _pad00[0x18];
++    EMode                   Mode;
++    unsigned char           _pad1c[8];
++    CMemoryDataInputStream* PLoadStream;
++    CDataOutputStream*      PSaveStream;
++protected:
++    void CheckCRC(const char* name);
++public:
++    template <class T> void Transfer(T& value);
+ };
+-
+-struct ScopeGuard { char buf[0x18]; void init(int flag); };
+-
+-extern void __stdcall SomeGlobalFunc(const void* arg);
+-
+-void __fastcall CScrollingComponent_ChangeState(CScrollingComponent* component, void* edx, IVisitor* p)
++template <class T> void CPersistContext::Transfer(T& value)
+ {
+-    // Literal (NF414, 2026-11-25): HEAD cast the retail address (const void*)0x0122D70E (no relocation; missed by purity, NF413
+-    //   typedef_cast_scan); it is now the literal "", retail's pooled empty string at 0x0122D70E (.rdata, a lone NUL).
+-    SomeGlobalFunc("");
+-    ScopeGuard g;
+-    g.init(0);
+-    int s = component->state;
+-    switch (s) {
+-    case 2:
+-        p->f01(component->field24, p);
++    CheckCRC("");
++    CPersistTraits<T> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY:
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+-    case 3:
+-        p->f02(component->field28, p);
++    case MODE_SAVE_BINARY:
++        traits.TransferBinaryOut(*PSaveStream, value);
+         break;
+     }
+-}
+\ No newline at end of file
++}
++template void CPersistContext::Transfer<CCombatAbilityData>(CCombatAbilityData& value);
+diff --git a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00450828.cpp b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00450828.cpp
+--- a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00450828.cpp
++++ b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00450828.cpp
+@@ -1,24 +1,8 @@
+-#pragma optimize("s",on)
+-struct Node {
+-    char pad[8];
+-    Node* next;   // +0x8
+-    Node* child;  // +0xc
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-struct CTree {
+-    void BuildTreeArray(Node* n);
+-};
+-
+-void CTree::BuildTreeArray(Node* n)
+-{
+-    if (n) {
+-        do {
+-            this->BuildTreeArray(n->child);
+-            Node* next = n->next;
+-            free(n);
+-            n = next;
+-        } while (n);
+-    }
+-}
+\ No newline at end of file
++// STLport _Rb_tree::_M_erase of std::map<EOpinionDeedType, bool> (caller: clear 0x00451159)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00450828.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/EOpinionDeedType.h"
++template void std::_Rb_tree<EOpinionDeedType, std::pair<const EOpinionDeedType, bool >, std::_Select1st<std::pair<const EOpinionDeedType, bool > >, std::less<EOpinionDeedType >, std::allocator<std::pair<const EOpinionDeedType, bool > > >::_M_erase(std::_Rb_tree_node<std::pair<const EOpinionDeedType, bool > >*);
+diff --git a/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_CUILocaleGraphicsDef_0045a0ee.cpp b/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_CUILocaleGraphicsDef_0045a0ee.cpp
+--- a/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_CUILocaleGraphicsDef_0045a0ee.cpp
++++ b/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_CUILocaleGraphicsDef_0045a0ee.cpp
+@@ -1,4 +1,5 @@
+ // NUISystem::CUILocaleGraphicsDef::CUILocaleGraphicsDef() -- the parent-def base (0x00430370), this class's vtable (0x01235344), the 12-byte member at +0x3c (its constructor @ 0x00453309 builds two allocator temporaries), then the three words at +0x48..+0x50 cleared
++// Leaf: ??0CUILocaleGraphicsDef@NUISystem@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045A0EE, length 37 bytes.
+ // The chunk label "CIcicleData::CIcicleData" is propagated; the vtable names the class (rtti-vtables.tsv). The member constructor label "CDisplayManager::CopyBackBufferToTexture" is propagated too.
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+@@ -6,16 +7,19 @@
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+-struct CMember12_00453309 {                        // 12 bytes
+-    void* _body[3];                                // an STLport map: three pointer words (4-aligned)
+-    CMember12_00453309();                          // 0x00453309
+-};
++namespace std {
++template <class T> class allocator;
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public: void* _body[3]; map(); };
++}
++enum EWorldMapNameGraphic { };
+ namespace NUISystem {
+ class CUILocaleGraphicsDef : public CParentDefClassBase { public:   // vtable 0x01235344
+     virtual void Transfer(CPersistContext& context);              // ?Transfer@CUILocaleGraphicsDef@NUISystem@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase* other);                // ?Copy@CUILocaleGraphicsDef@NUISystem@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CUILocaleGraphicsDef@NUISystem@@UAEKXZ
+-    CMember12_00453309 m_member3c;                 // +0x3c (Ego_r.pdb: std::map<EWorldMapNameGraphic,unsigned long> WorldMapRegionName)
++    std::map<EWorldMapNameGraphic, unsigned long> WorldMapRegionName;                 // +0x3c (Ego_r.pdb: std::map<EWorldMapNameGraphic,unsigned long> WorldMapRegionName)
+     long               m_48;                       // +0x48 (Ego_r.pdb: std::vector<unsigned long> HelpScreenGraphics, three words)
+     long               m_4c;                       // +0x4c
+     long               m_50;                       // +0x50
+@@ -23,7 +27,7 @@ class CUILocaleGraphicsDef : public CParentDefClassBase { public:   // vtable 0x
+ };
+ 
+ CUILocaleGraphicsDef::CUILocaleGraphicsDef()
+-    : CParentDefClassBase(), m_member3c(), m_48(0), m_4c(0), m_50(0)
++    : CParentDefClassBase(), WorldMapRegionName(), m_48(0), m_4c(0), m_50(0)
+ {
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantB_00450ebb.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantB_00450ebb.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantB_00450ebb.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantB_00450ebb.cpp
+@@ -1,11 +1,9 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_B(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<EHeroTrainableStatType, long>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?ListNode_AllocateNode_Variant_B@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00450EBB.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/EHeroTrainableStatType.h"
++template std::_Rb_tree_base<std::pair<const EHeroTrainableStatType, long >, std::allocator<std::pair<const EHeroTrainableStatType, long > > >::_Rb_tree_base(const std::allocator<std::pair<const EHeroTrainableStatType, long > >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantE_00450f79.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantE_00450f79.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantE_00450f79.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantE_00450f79.cpp
+@@ -1,3 +1,9 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall ListNode_AllocateNode_Variant_E(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<EWorldMapNameGraphic, unsigned long>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?ListNode_AllocateNode_Variant_E@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00450F79.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EWorldMapNameGraphic { };
++template std::_Rb_tree_base<std::pair<const EWorldMapNameGraphic, unsigned long >, std::allocator<std::pair<const EWorldMapNameGraphic, unsigned long > > >::_Rb_tree_base(const std::allocator<std::pair<const EWorldMapNameGraphic, unsigned long > >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantG_00451022.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantG_00451022.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantG_00451022.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantG_00451022.cpp
+@@ -1,11 +1,9 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_G(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<ECombatCreatureType, long>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4ECombatCreatureType@@J@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?ListNode_AllocateNode_Variant_G@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451022.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum ECombatCreatureType { };
++template std::_Rb_tree_base<std::pair<const ECombatCreatureType, long >, std::allocator<std::pair<const ECombatCreatureType, long > > >::_Rb_tree_base(const std::allocator<std::pair<const ECombatCreatureType, long > >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
+@@ -1,11 +1,9 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_K(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<EOpinionDeedType, bool>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?ListNode_AllocateNode_Variant_K@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451182.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/EOpinionDeedType.h"
++template std::_Rb_tree_base<std::pair<const EOpinionDeedType, bool >, std::allocator<std::pair<const EOpinionDeedType, bool > > >::_Rb_tree_base(const std::allocator<std::pair<const EOpinionDeedType, bool > >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitB_00451739.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitB_00451739.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitB_00451739.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitB_00451739.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_B(unsigned long variant);
+-struct ListNodeOwner_00451739 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451739* ListNode_Init_B(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451739* ListNodeOwner_00451739::ListNode_Init_B(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_B(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<EHeroTrainableStatType, long> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451739.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/EHeroTrainableStatType.h"
++template std::_Rb_tree<EHeroTrainableStatType, std::pair<const EHeroTrainableStatType, long >, std::_Select1st<std::pair<const EHeroTrainableStatType, long > >, std::less<EHeroTrainableStatType >, std::allocator<std::pair<const EHeroTrainableStatType, long > > >::_Rb_tree(const std::less<EHeroTrainableStatType >&, const std::allocator<std::pair<const EHeroTrainableStatType, long > >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitE_004517e5.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitE_004517e5.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitE_004517e5.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitE_004517e5.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_E(unsigned long variant);
+-struct ListNodeOwner_004517e5 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004517e5* ListNode_Init_E(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_004517e5* ListNodeOwner_004517e5::ListNode_Init_E(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_E(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<EWorldMapNameGraphic, unsigned long> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@ABU?$less@W4EWorldMapNameGraphic@@@1@ABV?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004517E5.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EWorldMapNameGraphic { };
++template std::_Rb_tree<EWorldMapNameGraphic, std::pair<const EWorldMapNameGraphic, unsigned long >, std::_Select1st<std::pair<const EWorldMapNameGraphic, unsigned long > >, std::less<EWorldMapNameGraphic >, std::allocator<std::pair<const EWorldMapNameGraphic, unsigned long > > >::_Rb_tree(const std::less<EWorldMapNameGraphic >&, const std::allocator<std::pair<const EWorldMapNameGraphic, unsigned long > >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitG_00451876.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitG_00451876.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitG_00451876.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitG_00451876.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_G(unsigned long variant);
+-struct ListNodeOwner_00451876 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451876* ListNode_Init_G(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451876* ListNodeOwner_00451876::ListNode_Init_G(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_G(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<ECombatCreatureType, long> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@ABU?$less@W4ECombatCreatureType@@@1@ABV?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451876.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum ECombatCreatureType { };
++template std::_Rb_tree<ECombatCreatureType, std::pair<const ECombatCreatureType, long >, std::_Select1st<std::pair<const ECombatCreatureType, long > >, std::less<ECombatCreatureType >, std::allocator<std::pair<const ECombatCreatureType, long > > >::_Rb_tree(const std::less<ECombatCreatureType >&, const std::allocator<std::pair<const ECombatCreatureType, long > >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_K(unsigned long variant);
+-struct ListNodeOwner_00451998 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451998* ListNode_Init_K(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451998* ListNodeOwner_00451998::ListNode_Init_K(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_K(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<EOpinionDeedType, bool> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionDeedType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451998.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/EOpinionDeedType.h"
++template std::_Rb_tree<EOpinionDeedType, std::pair<const EOpinionDeedType, bool >, std::_Select1st<std::pair<const EOpinionDeedType, bool > >, std::less<EOpinionDeedType >, std::allocator<std::pair<const EOpinionDeedType, bool > > >::_Rb_tree(const std::less<EOpinionDeedType >&, const std::allocator<std::pair<const EOpinionDeedType, bool > >&);
+diff --git a/rebuild/src/compiled/00/45/stdmapECombatCreatureTypelongstdlessECombatCreatureTypestdallocatorstdpairEComba_map_0045338b.cpp b/rebuild/src/compiled/00/45/stdmapECombatCreatureTypelongstdlessECombatCreatureTypestdallocatorstdpairEComba_map_0045338b.cpp
+--- a/rebuild/src/compiled/00/45/stdmapECombatCreatureTypelongstdlessECombatCreatureTypestdallocatorstdpairEComba_map_0045338b.cpp
++++ b/rebuild/src/compiled/00/45/stdmapECombatCreatureTypelongstdlessECombatCreatureTypestdallocatorstdpairEComba_map_0045338b.cpp
+@@ -1,31 +1,8 @@
+-// std::map<T_0045338b>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451876); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_0045338b@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_0045338b.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451876 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_0045338b {
+-    void _Rb_tree_00451876(char* a, char* b);
+-    map_T_0045338b* map();
+-};
+-}
+-
+-std::map_T_0045338b* std::map_T_0045338b::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_00451876(p, q);
+-    return (map_T_0045338b*)this;
+-}
+\ No newline at end of file
++// std::map<ECombatCreatureType, long>::map()
++// Leaf: ??0?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045338B.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum ECombatCreatureType { };
++template std::map<ECombatCreatureType, long >::map();
+diff --git a/rebuild/src/compiled/00/45/unattributed_CStringOwner00453698_00453698.cpp b/rebuild/src/compiled/00/45/unattributed_CStringOwner00453698_00453698.cpp
+--- a/rebuild/src/compiled/00/45/unattributed_CStringOwner00453698_00453698.cpp
++++ b/rebuild/src/compiled/00/45/unattributed_CStringOwner00453698_00453698.cpp
+@@ -1,24 +1,20 @@
+-// CStringOwner_00453698::CStringOwner_00453698() -- constructs one CMember_0045324f member at +0x0; the owning class is not identifiable
++// CHeroAbilityStatPackage constructor (FableWin.pdb), compiler written: the only member is std::map<EHeroTrainableStatType, long> StatThresholds (Ego_r.pdb).
++// Leaf: ??0CHeroAbilityStatPackage@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??0CStringOwner_00453698@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00453698, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CMember_0045324f::CMember_0045324f ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a non-polymorphic class whose only constructed member is a CMember_0045324f
+-// at +0x0 (default constructor @ 0x0045324F: stores a null data pointer and bumps the
+-// string-instance counter). No vtable store and no other initialisation, so the owning class
+-// cannot be named from the body; it is landed under a descriptive placeholder. One of
+-// 20 bodies of this shape.
+-struct CMember_0045324fMember {
+-    CMember_0045324fMember();                        // 0x0045324F
++#pragma optimize("s", on)
++enum EHeroTrainableStatType { };
++namespace std {
++template <class T> class allocator;
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public: void* _body[3]; map(); };
++}
++class CHeroAbilityStatPackage {
++public:
++    CHeroAbilityStatPackage();
++    std::map<EHeroTrainableStatType, long> StatThresholds;
+ };
+-
+-struct CStringOwner_00453698 {
+-    CMember_0045324fMember m_string;                 // +0x0
+-    CStringOwner_00453698();
+-};
+-
+-CStringOwner_00453698::CStringOwner_00453698()
+-    : m_string()
++CHeroAbilityStatPackage::CHeroAbilityStatPackage()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/46/CCombatAbilityBlockHeavyWeaponAttackDef_Copy_00461d0d.cpp b/rebuild/src/compiled/00/46/CCombatAbilityBlockHeavyWeaponAttackDef_Copy_00461d0d.cpp
+--- a/rebuild/src/compiled/00/46/CCombatAbilityBlockHeavyWeaponAttackDef_Copy_00461d0d.cpp
++++ b/rebuild/src/compiled/00/46/CCombatAbilityBlockHeavyWeaponAttackDef_Copy_00461d0d.cpp
+@@ -1,5 +1,6 @@
++// Leaf: ?CCombatAbilityBlockHeavyWeaponAttackDef_Copy@@YIXPAVCCombatAbilityBlockHeavyWeaponAttackDef@@PAXPBV1@@Z
+ 
+-struct CMember { void Copy_00461bb7(const CMember* src); };
++class CCombatAbilityBlockingData { public: CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData& other); };
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+ // def vtable 0x01232F3C: slot 0 0x00454A64 (implicit inline dtor); real overrides from the def vtable scan
+@@ -13,6 +14,5 @@ class CCombatAbilityBlockHeavyWeaponAttackDef : public CDefClassBase { public:
+ void __fastcall CCombatAbilityBlockHeavyWeaponAttackDef_Copy(CCombatAbilityBlockHeavyWeaponAttackDef* self, void* edx, const CCombatAbilityBlockHeavyWeaponAttackDef* src)
+ {
+     ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)src);
+-    CMember* m = (CMember*)((unsigned char*)self + 0x28);
+-    m->Copy_00461bb7((const CMember*)((const unsigned char*)src + 0x28));
++    *(CCombatAbilityBlockingData*)((unsigned char*)self + 0x28) = *(const CCombatAbilityBlockingData*)((const unsigned char*)src + 0x28);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CCombatAbilityBlockLightWeaponAttackDef_Copy_00461b98.cpp b/rebuild/src/compiled/00/46/CCombatAbilityBlockLightWeaponAttackDef_Copy_00461b98.cpp
+--- a/rebuild/src/compiled/00/46/CCombatAbilityBlockLightWeaponAttackDef_Copy_00461b98.cpp
++++ b/rebuild/src/compiled/00/46/CCombatAbilityBlockLightWeaponAttackDef_Copy_00461b98.cpp
+@@ -1,13 +1,14 @@
+ // Byte-exact reconstruction of CCombatAbilityBlockLightWeaponAttackDef::Copy @ 0x00461b98
++// Leaf: ?Copy@CCombatAbilityBlockLightWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z
+ // __fastcall void Copy(This*, CDefClassBase const*)
+ 
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+ 
+ // Embedded sub-object at +0x28 that has its own Copy(CDefClassBase const*)
+-struct SubDef {
++class CCombatAbilityBlockingData { public:
+     char pad[4];
+-    void Copy(const CDefClassBase* src);
++    CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData& other);
+ };
+ 
+ // Base class portion
+@@ -19,12 +20,12 @@ struct BaseDef {
+ class CCombatAbilityBlockLightWeaponAttackDef : public BaseDef { public:
+     // offset 0x28: embedded sub-def
+     char gap[0x28 - sizeof(BaseDef)];
+-    SubDef sub;
++    CCombatAbilityBlockingData sub;
+     void Copy(const CDefClassBase* src);
+ };
+ 
+ void CCombatAbilityBlockLightWeaponAttackDef::Copy(const CDefClassBase* src)
+ {
+     BaseDef::Copy(src);
+-    this->sub.Copy((const CDefClassBase*)((const char*)src + 0x28));
++    this->sub = *(const CCombatAbilityBlockingData*)((const char*)src + 0x28);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CCombatAbilityBlockProjectileWeaponAttackDef_Copy_00461d2c.cpp b/rebuild/src/compiled/00/46/CCombatAbilityBlockProjectileWeaponAttackDef_Copy_00461d2c.cpp
+--- a/rebuild/src/compiled/00/46/CCombatAbilityBlockProjectileWeaponAttackDef_Copy_00461d2c.cpp
++++ b/rebuild/src/compiled/00/46/CCombatAbilityBlockProjectileWeaponAttackDef_Copy_00461d2c.cpp
+@@ -1,4 +1,5 @@
+ // Byte-exact reconstruction of CCombatAbilityBlockProjectileWeaponAttackDef::Copy @ 0x00461d2c
++// Leaf: ?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z
+ // Native __fastcall throughout (real member functions), so no edx is ever set.
+ //   push esi; push edi; mov edi,[esp+0xc]; push edi; mov esi,ecx;
+ //   call BaseDef::Copy (this=self, src pushed)
+@@ -7,9 +8,7 @@
+ 
+ 
+ // Member subobject type living at self+0x28.  Copy @ 0x461bb7.
+-struct Member28 {
+-    void Copy(const Member28* src);   // extern (masked rel32)
+-};
++class CCombatAbilityBlockingData { public: CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData& other); };
+ 
+ // Base def of the combat-ability def.  Copy @ 0x431f10 (takes CDefClassBase const*).
+ class CDefClassBase { public:
+@@ -19,12 +18,12 @@ class CDefClassBase { public:
+ class CCombatAbilityBlockProjectileWeaponAttackDef { public:
+     CDefClassBase  base;                                 // +0x00 .. +0x28
+     char     _pad[0x28 - sizeof(CDefClassBase)];
+-    Member28 sub28;                                // +0x28
++    CCombatAbilityBlockingData sub28;                                // +0x28
+     void Copy(const CDefClassBase* src);
+ };
+ 
+ void CCombatAbilityBlockProjectileWeaponAttackDef::Copy(const CDefClassBase* src)
+ {
+     base.operator=(*(const CDefClassBase*)(src));
+-    sub28.Copy((const Member28*)((const char*)src + 0x28));
++    sub28 = *(const CCombatAbilityBlockingData*)((const char*)src + 0x28);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CCombatAbilityBlockUnarmedAttackDef_Copy_00463bdb.cpp b/rebuild/src/compiled/00/46/CCombatAbilityBlockUnarmedAttackDef_Copy_00463bdb.cpp
+--- a/rebuild/src/compiled/00/46/CCombatAbilityBlockUnarmedAttackDef_Copy_00463bdb.cpp
++++ b/rebuild/src/compiled/00/46/CCombatAbilityBlockUnarmedAttackDef_Copy_00463bdb.cpp
+@@ -1,14 +1,13 @@
++// Leaf: ?Copy@CCombatAbilityFlourishCounterAttackDef@@QAEXPBV1@@Z
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+ 
+-struct CMemberDef {
+-    void Copy_00461bb7(const CMemberDef* other);
+-};
++class CCombatAbilityBlockingData { public: CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData& other); };
+ 
+ class CCombatAbilityFlourishCounterAttackDef { public:
+     unsigned char _base[0x28];
+-    CMemberDef m_member; // at +0x28
+-    unsigned char _tail[0x18 - sizeof(CMemberDef)];
++    CCombatAbilityBlockingData m_member; // at +0x28
++    unsigned char _tail[0x18 - sizeof(CCombatAbilityBlockingData)];
+ 
+     void Copy(const CCombatAbilityFlourishCounterAttackDef* other);
+ };
+@@ -17,5 +16,5 @@ void CCombatAbilityFlourishCounterAttackDef::Copy(
+         const CCombatAbilityFlourishCounterAttackDef* other)
+ {
+     ((CDefClassBase*)this)->operator=(*(const CDefClassBase*)other);
+-    m_member.Copy_00461bb7(&other->m_member);
++    m_member = other->m_member;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CCombatAbilityBlockingData_operator_00461bb7.cpp b/rebuild/src/compiled/00/46/CCombatAbilityBlockingData_operator_00461bb7.cpp
+--- a/rebuild/src/compiled/00/46/CCombatAbilityBlockingData_operator_00461bb7.cpp
++++ b/rebuild/src/compiled/00/46/CCombatAbilityBlockingData_operator_00461bb7.cpp
+@@ -1,4 +1,5 @@
+ // CCombatAbilityBlockingData::operator=(const CCombatAbilityBlockingData&) -- memberwise assignment: CCombatAbilityData::operator= out of line, block angle, two flags, the weapon-class set assigned out of line, the weapon class
++// Leaf: ??4CCombatAbilityBlockingData@@QAEAAV0@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00461BB7, length 55 bytes.
+ // Callees: CCombatAbilityData::operator= @ 0x00453F18 (five dword copies), std::set<EWeaponClass>::
+ // operator= @ 0x00461BF0 (landed as CRetailTree00461c63_operator_00461bf0: clear + clone).
+@@ -13,30 +14,30 @@
+ // NF70 (round 7, land1117fu): the stand-in tree struct(s) CRetailSet_EWeaponClass are now the STLport std::set<EWeaponClass> from stlport/fable_map.h; the implicit map/set operator= is inline and calls the instance's out-of-line _Rb_tree::operator=.
+ #include "stlport/fable_map.h"
+ #include "engine/EWeaponClass.h"
+-struct CCombatAbilityData_Retail {
++class CCombatAbilityData { public:
+     virtual void v00();
+     long  PercentageChance;                                 // +0x04
+     float SecondsDuration;                                  // +0x08
+     float SecondsToWaitBeforeRepeat;                        // +0x0c
+     long  Anim_TablePos;                                    // +0x10 CDefString
+     long  InterfaceType;                                    // +0x14
+-    CCombatAbilityData_Retail& operator=(const CCombatAbilityData_Retail& other);   // 0x00453F18
++    CCombatAbilityData& operator=(const CCombatAbilityData& other);   // 0x00453F18
+ };
+ 
+ 
+-struct CCombatAbilityBlockingData_Retail : CCombatAbilityData_Retail {
++class CCombatAbilityBlockingData : public CCombatAbilityData { public:
+     float BlockAngle;                                       // +0x18
+     bool  BlockCanBeBroken;                                 // +0x1c
+     bool  ForceRecoilWhenBlocking;                          // +0x1d
+     std::set<EWeaponClass> ValidBlockWeaponTypes;          // +0x20
+     long  WeaponClass;                                      // +0x2c EWeaponClass
+     virtual void v00();
+-    CCombatAbilityBlockingData_Retail& operator=(const CCombatAbilityBlockingData_Retail& other);
++    CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData& other);
+ };
+ 
+-CCombatAbilityBlockingData_Retail& CCombatAbilityBlockingData_Retail::operator=(const CCombatAbilityBlockingData_Retail& other)
++CCombatAbilityBlockingData& CCombatAbilityBlockingData::operator=(const CCombatAbilityBlockingData& other)
+ {
+-    CCombatAbilityData_Retail::operator=(other);
++    CCombatAbilityData::operator=(other);
+     BlockAngle = other.BlockAngle;
+     BlockCanBeBroken = other.BlockCanBeBroken;
+     ForceRecoilWhenBlocking = other.ForceRecoilWhenBlocking;
+diff --git a/rebuild/src/compiled/00/46/NUISystemCUILocaleGraphicsDef_Transfer_0046457d.cpp b/rebuild/src/compiled/00/46/NUISystemCUILocaleGraphicsDef_Transfer_0046457d.cpp
+--- a/rebuild/src/compiled/00/46/NUISystemCUILocaleGraphicsDef_Transfer_0046457d.cpp
++++ b/rebuild/src/compiled/00/46/NUISystemCUILocaleGraphicsDef_Transfer_0046457d.cpp
+@@ -29,7 +29,7 @@ public:
+ enum EWorldMapNameGraphic { };                              // enumerators not needed
+ class CPersistContext {
+ public:
+-    void Transfer(std::map<EWorldMapNameGraphic, unsigned long >& value); // 0x004645AB
++    template <class V, class K> void TransferMap(std::map<K, V>& value);
+     void Transfer(std::vector<unsigned long >& value);           // 0x00464841
+     template <class T> void Transfer(T& value);                         // 0x00431020
+ };
+@@ -46,7 +46,7 @@ public:
+ 
+ void NUISystem::CUILocaleGraphicsDef::Transfer(CPersistContext& context)
+ {
+-    context.Transfer(WorldMapRegionName);
++    context.TransferMap(WorldMapRegionName);
+     context.Transfer(HelpScreenGraphics);
+     context.Transfer(HelpRingPic);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_0047747c.cpp b/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_0047747c.cpp
+--- a/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_0047747c.cpp
++++ b/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_0047747c.cpp
+@@ -24,13 +24,20 @@ template <class _ForwardIterator>
+ void __fastcall _Destroy(_ForwardIterator __first, _ForwardIterator __last);   // 0x004774B9
+ }
+ 
+-struct CObjectDefVector {                        // retail std::vector<CEngineLocalDetailObjectDef> (12 bytes)
+-    CEngineLocalDetailObjectDef* _M_start;
+-    CEngineLocalDetailObjectDef* _M_finish;
+-    CEngineLocalDetailObjectDef* _M_end_of_storage;
+-    void ReleaseStorage();                       // 0x004774AB
+-    FABLE_FORCEINLINE ~CObjectDefVector() { std::_Destroy(_M_start, _M_finish); ReleaseStorage(); }
++namespace std {
++template <class T> class allocator;
++template <class T, class A> class _Vector_base {
++public:
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    ~_Vector_base();                                         // 0x004774AB
+ };
++template <class T, class A = allocator<T> > class vector : public _Vector_base<T, A> {
++public:
++    FABLE_FORCEINLINE ~vector() { _Destroy(this->_M_start, this->_M_finish); }
++};
++}
+ 
+ struct CFloatVector {                            // retail std::vector<float> (12 bytes)
+     float* _M_start;
+@@ -48,7 +55,7 @@ struct CFloatVector {                            // retail std::vector<float> (1
+ class __declspec(novtable) CEngineLocalDetailLayerDef : public CParentDefClassBase {
+ public:
+     CFloatVector     SpacingFromLayer;           // +0x3c
+-    CObjectDefVector Objects;                    // +0x48
++    std::vector<CEngineLocalDetailObjectDef> Objects;                    // +0x48
+     ~CEngineLocalDetailLayerDef();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/49/stdlist_erase_004937cb.cpp b/rebuild/src/compiled/00/49/stdlist_erase_004937cb.cpp
+--- a/rebuild/src/compiled/00/49/stdlist_erase_004937cb.cpp
++++ b/rebuild/src/compiled/00/49/stdlist_erase_004937cb.cpp
+@@ -1,5 +1,5 @@
+ // std::list::erase(iterator position) -- (list<CMessageEvent >) STLport 4.6 single-node erase: unlink the node, destroy its element through the element's virtual destructor, free the node and return the iterator to the following node
+-// Leaf: ?erase@?$list@VCMessageEvent@@
++// Leaf: ?erase@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMessageEvent@@U?$_Nonconst_traits@VCMessageEvent@@@std@@@2@U32@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004937CB, 43 bytes (+ int3 padding), thiscall, `ret 8` (hidden iterator result + the
+ //   iterator by value), returns the result pointer.
+diff --git a/rebuild/src/compiled/00/4a/CQuestManager_RemoveAllBoasts_004aff80.cpp b/rebuild/src/compiled/00/4a/CQuestManager_RemoveAllBoasts_004aff80.cpp
+--- a/rebuild/src/compiled/00/4a/CQuestManager_RemoveAllBoasts_004aff80.cpp
++++ b/rebuild/src/compiled/00/4a/CQuestManager_RemoveAllBoasts_004aff80.cpp
+@@ -1,9 +1,7 @@
+ // CQuestManager::RemoveAllBoasts  @ 004aff80
++// Leaf: ?RemoveAllBoasts@CQuestManager@@QAEXXZ
+ 
+-struct BoastList {
+-    int data;
+-    void Clear();   // 0x4b8c00
+-};
++namespace std { template <class T> class allocator; template <class T, class A> class _List_base { public: void* _M_node; void clear(); }; }
+ 
+ class CWorld {
+ public:
+@@ -11,16 +9,17 @@ public:
+ };  // 0x49d870
+ 
+ class CQuestManager { public:
++    class CBoast;
+     char pad[0x64];
+     int  field64;    // +0x64
+-    BoastList a;     // +0x68
+-    BoastList b;     // +0x6c
++    std::_List_base<CBoast, std::allocator<CBoast> > a;     // +0x68
++    std::_List_base<CBoast, std::allocator<CBoast> > b;     // +0x6c
+     void RemoveAllBoasts();
+ };
+ 
+ void CQuestManager::RemoveAllBoasts()
+ {
+-    this->a.Clear();
+-    this->b.Clear();
++    this->a.clear();
++    this->b.clear();
+     this->field64 = CWorld::GetFrame();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4a/boost_checkeddeleteCBulletTimeManager_004ae080.cpp b/rebuild/src/compiled/00/4a/boost_checkeddeleteCBulletTimeManager_004ae080.cpp
+--- a/rebuild/src/compiled/00/4a/boost_checkeddeleteCBulletTimeManager_004ae080.cpp
++++ b/rebuild/src/compiled/00/4a/boost_checkeddeleteCBulletTimeManager_004ae080.cpp
+@@ -1,102 +1,26 @@
+-// boost::checked_delete<CBulletTimeManager>(CBulletTimeManager* x) -- the scoped_ptr<CBulletTimeManager> deleter: destroy the bullet-time manager (its map<void*, CBulletTimeInfo> cleared and its header node freed) and free it
+-// Flags: /Gr
++// boost::checked_delete<CBulletTimeManager>: the compiler-written destructor of the manager (its map) in place.
+ // Leaf: ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z
++// Naming (R1, 2026-12-24): the self was ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AE080, 79 bytes (80 with padding), plain `ret` (__fastcall x in ecx).
+-// Identity: FableWin.pdb `??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z`; callers are
+-//   scoped_ptr<CBulletTimeManager>::~scoped_ptr 0x004AE160 (`mov ecx,[ecx] ; jmp`) and ::reset 0x004AE170, and CWorld
+-//   at its PBulletTimeManager member +0x68 (0x004A6CAD, and 0x004A73BA right after `new CBulletTimeManager` 0x004C60F0).
+-// Callees: _Rb_tree<void*, pair<void* const, CBulletTimeInfo>, _Select1st, less<void*> >::_M_erase 0x004AA650, free
+-//   0x00BFEA14 (the header node, STLport malloc allocator), operator delete 0x00BFE9BC.
+-// Layout: Ego_r.pdb CBulletTimeManager: map<void*, CBulletTimeInfo> BulletTimeInfoMap +0 (12 bytes in retail STLport),
+-//   then Override, UseDefaultMultiplier, LastStrikeActionTick, World, PlayerManager; CBulletTimeInfo {Multiplier,
+-//   SoundPitch}. No vtable; the destructor is implicit.
+-// Shape: boost `delete x;` (null-tested) with the implicit ~CBulletTimeManager inlined: STLport ~_Rb_tree = clear()
+-//   then ~_Rb_tree_base's `_M_header.deallocate(header, 1)` (`if (p) free(p)`), as the CGameTimeManager twin 0x004ADD30.
+-// Label correction: catalogued as `LTextTreeWalkThrough_DestroyPtr`; the real routine is
+-//   boost::checked_delete<CBulletTimeManager>.
+-// ---- STLport 4.x _Rb_tree skeleton (malloc allocator) ----
+-#include <stdlib.h>                                   // free @ 0x00BFEA14
+-
+-typedef bool _Rb_tree_Color_type;
+-
+-struct _Rb_tree_node_base {
+-    _Rb_tree_Color_type _M_color;                     // +0x00
+-    _Rb_tree_node_base* _M_parent;                    // +0x04
+-    _Rb_tree_node_base* _M_left;                      // +0x08
+-    _Rb_tree_node_base* _M_right;                     // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    _Value _M_value_field;                            // +0x10
+-};
+-
+-template <class _Tp> struct allocator {
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;   // +0x00
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-};
+-
+-template <class _Key, class _Value, class _Compare>
+-class _Rb_tree : public _Rb_tree_base<_Value> {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    unsigned int _M_node_count;                       // +0x04
+-    _Compare     _M_key_compare;                      // +0x08
+-    protected:
+-    _Rb_tree_node_base*& _M_root() const { return this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Rb_tree_node_base*& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Rb_tree_node_base*& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
+-    public:
+-private:
+-    void _M_erase(_Link_type __x);                    // out-of-line COMDAT (address per instantiation)
+-public:
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase((_Link_type)_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-    ~_Rb_tree() { clear(); }
+-};
+-
+-template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; } };
+-template <class _Tp> struct _Identity { };
+-
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#include "stlport/fable_map.h"
+ class CWorld;
+ class CPlayerManager;
+-
+-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+-
+ class CBulletTimeManager {
+ public:
+-    class CBulletTimeInfo { public:
+-        float Multiplier;                             // +0x00
+-        float SoundPitch;                             // +0x04
++    class CBulletTimeInfo {
++    public:
++        float Multiplier;
++        float SoundPitch;
+     };
+-    _Rb_tree<void*, pair<void* const, CBulletTimeInfo>, less<void*> > BulletTimeInfoMap;   // +0x00 map (_M_erase 0x004AA650)
+-    bool            Override;                         // +0x0C
+-    bool            UseDefaultMultiplier;             // +0x0D
+-    long            LastStrikeActionTick;             // +0x10
+-    CWorld*         World;                            // +0x14
+-    CPlayerManager* PlayerManager;                    // +0x18
++    std::map<void*, CBulletTimeInfo> BulletTimeInfoMap;      // +0x00 (_M_erase 0x004AA650)
++    bool            Override;                                // +0x0C
++    bool            UseDefaultMultiplier;                    // +0x0D
++    long            LastStrikeActionTick;                    // +0x10
++    CWorld*         World;                                   // +0x14
++    CPlayerManager* PlayerManager;                           // +0x18
+ };
+-
+ namespace boost {
+ template <class T> inline void checked_delete(T* x)
+ {
+@@ -105,5 +29,4 @@ template <class T> inline void checked_delete(T* x)
+     delete x;
+ }
+ }
+-
+-template void boost::checked_delete<CBulletTimeManager>(CBulletTimeManager*);
+\ No newline at end of file
++template void boost::checked_delete<CBulletTimeManager>(CBulletTimeManager*);
+diff --git a/rebuild/src/compiled/00/4a/stdlistCUnprovenElement004ac480_pushback_004ac480.cpp b/rebuild/src/compiled/00/4a/stdlistCUnprovenElement004ac480_pushback_004ac480.cpp
+--- a/rebuild/src/compiled/00/4a/stdlistCUnprovenElement004ac480_pushback_004ac480.cpp
++++ b/rebuild/src/compiled/00/4a/stdlistCUnprovenElement004ac480_pushback_004ac480.cpp
+@@ -1,5 +1,5 @@
+ // std::list<CUnprovenElement_004ac480*>::push_back(const CUnprovenElement_004ac480*& x) -- STLport push_back: malloc a node, copy the element into it and link it before the sentinel
+-// Leaf: ?push_back@?$list@PAVCUnprovenElement_004ac480@@
++// Leaf: ?push_back@?$list@PAVCUnprovenElement_004ac480@@V?$allocator@PAVCUnprovenElement_004ac480@@@std@@@std@@QAEXABQAVCUnprovenElement_004ac480@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004AC480, 45 bytes, thiscall `ret 4`.
+ // Identity (descriptive): no caller or reference; a 4-byte element copied by value is all the bytes say (its TU twin 0x004AC4B0 is equally unnamed).
+ // Callee: malloc 0x00BFEA0E (the STLport node allocator: 0xC-byte node, the element at +8).
+diff --git a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba590.cpp b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba590.cpp
+--- a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba590.cpp
++++ b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba590.cpp
+@@ -5,10 +5,11 @@
+ //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+ //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+ //   Neighbour (not a witness, B batch 3 / Q2): 004ba550 agree_pdb list<class CQuestManager::CBoast, class std::allocator<class CQuest.
++class CQuestManager { public: class CObjective; class CBoast; };
++namespace std { template <class T> class allocator; template <class T, class A> class _List_base { public: void* _M_node; void clear(); }; }
+ struct CActiveFile;
+ 
+ // base-class read-complete handler (thiscall, this in ecx), base 0x4b8c00
+-void __fastcall BaseReadDone(CActiveFile* self);
+ // free cdecl helper, free 0xbfea14
+ extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+ 
+@@ -18,7 +19,7 @@ struct CActiveFile {
+ 
+ void __fastcall dtor_004ba590(CActiveFile* self)
+ {
+-    BaseReadDone(self);
++    reinterpret_cast<std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >*>(self)->clear();
+     void* p = self->firstMember;
+     if (p != 0)
+         free(p);
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuestCard_004b4aa0.cpp b/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuestCard_004b4aa0.cpp
+--- a/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuestCard_004b4aa0.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuestCard_004b4aa0.cpp
+@@ -1,5 +1,5 @@
+ // CQuestManager::ActivateQuestCard(CThing* card, bool loadResources) -- clear the objectives; if the living card thing's quest card is activatable, has a def, no quest is between its start and finish screens in the card's region and its script quest activates, make the card active (in limbo, persisted), reset the guild-seal recall point, drop the card's type from the available cards and refresh the player GUI
+-// Leaf: ActivateQuestCard
++// Leaf: ?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
+@@ -100,10 +100,7 @@ struct CThingPointerList {
+     void* _M_node;
+     void push_back(const CIntelligentPointer<CThing>& value);   // 0x004BA4E0
+ };
+-struct CObjectiveList {
+-    void* _M_node;
+-    void clear();                                        // 0x004B8C50
+-};
++
+ class CWorld { public:
+     unsigned char _pad00[0x154];
+     C3DVector     GuildSealRecallPos;                    // +0x154 (PDB +0x164)
+@@ -119,11 +116,13 @@ class CPlayerGui { public:
+     void UpdateMiniMapMarkers(bool flag);                // 0x004378C0
+ };
+ 
++namespace std { template <class T> class allocator; template <class T, class A> class _List_base { public: void* _M_node; void clear(); }; }
+ class CQuestManager { public:
++    class CObjective;
+     unsigned char     _pad00[0x5c];
+     CThingPointerList ActiveQuestCards;                  // +0x5c (PDB +0x88)
+     unsigned char     _pad60[0x74 - 0x60];
+-    CObjectiveList    Objectives;                        // +0x74 (PDB +0xc8)
++    std::_List_base<CObjective, std::allocator<CObjective> > Objectives;                        // +0x74 (PDB +0xc8)
+     void*             ScriptInfoManager;                 // +0x78
+     CWorld*           World;                             // +0x7c
+     bool IsActiveQuestBetweenQuestStartAndFinishScreensInRegion(const CCharString& region);   // 0x004B1340
+diff --git a/rebuild/src/compiled/00/4b/CRetailListStringRecord_clear_004b8c00.cpp b/rebuild/src/compiled/00/4b/CRetailListStringRecord_clear_004b8c00.cpp
+--- a/rebuild/src/compiled/00/4b/CRetailListStringRecord_clear_004b8c00.cpp
++++ b/rebuild/src/compiled/00/4b/CRetailListStringRecord_clear_004b8c00.cpp
+@@ -1,41 +1,22 @@
+-// CRetailList_StringRecord::clear() -- destroy every node's record (two CWideStrings and a CCharString after three plain words), free the node, re-link the head to itself
+-// Leaf: clear
++// STLport _List_base::clear of std::list<CQuestManager::CBoast> (Boasts, AcceptedBoasts).
++// Leaf: ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B8C00, length 80 bytes.
+-// Callees: ~CWideString @ 0x0099B510 (twice: +0x1c then +0x18), ~CCharString @ 0x0099EAE0 (+0x14), free @ 0x00BFEA14. Shape: the landed CRetailList_CountedPointer::clear @ 0x00A80A20
+-// (cursor advanced before the old node is destroyed, the head re-read from `this` every iteration, `push esi` inside the non-empty path). The chunk label
+-// "CGuiControlTreePane::SortTreeRecursively" is a propagated STL label; the value type is reconstructed from the destructor calls.
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14
+-class CCharString { public: void* m_pData; ~CCharString(); };   // 0x0099EAE0
+-class CWideString { public: void* m_pData; ~CWideString(); };   // 0x0099B510
+-
+-struct SStringRecord_004b8c00 {                    // 24 bytes: three words, then the three strings
+-    long        m_a;                               // +0x00
+-    long        m_b;                               // +0x04
+-    long        m_c;                               // +0x08
+-    CCharString m_name;                            // +0x0c
+-    CWideString m_text;                            // +0x10
+-    CWideString m_tooltip;                         // +0x14
+-};
+-
+-struct CRetailList_StringRecord {
+-    struct node {
+-        node* next;                                // +0
+-        node* prev;                                // +4
+-        SStringRecord_004b8c00 value;              // +8
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CCharString { public: void* PStringData; ~CCharString(); };
++class CWideString { public: void* PStringData; ~CWideString(); };
++class CQuestManager {
++public:
++    class CBoast {
++    public:
++        long        ID;
++        long        Cost;
++        long        Reward;
++        CCharString ScriptName;
++        CWideString Text;
++        CWideString Title;
++        bool        Evil, Failed, Completed;
++        long        GroupIndex;
+     };
+-    node* head;
+-    void clear();
+ };
+-
+-void CRetailList_StringRecord::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;                          // retail advances the cursor first, then destroys the old node
+-        n = n->next;
+-        victim->value.~SStringRecord_004b8c00();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++template void std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >::clear();
+diff --git a/rebuild/src/compiled/00/4b/CRetailListWideString_clear_004b8c50.cpp b/rebuild/src/compiled/00/4b/CRetailListWideString_clear_004b8c50.cpp
+--- a/rebuild/src/compiled/00/4b/CRetailListWideString_clear_004b8c50.cpp
++++ b/rebuild/src/compiled/00/4b/CRetailListWideString_clear_004b8c50.cpp
+@@ -1,30 +1,16 @@
+-// CRetailList_WideString::clear() -- destroy every node's CWideString (+8), free the node, re-link the head to itself
+-// Leaf: clear
++// STLport _List_base::clear of std::list<CQuestManager::CObjective> CQuestManager::Objectives.
++// Leaf: ?clear@?$_List_base@VCObjective@CQuestManager@@V?$allocator@VCObjective@CQuestManager@@@std@@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B8C50, length 56 bytes.
+-// Callees: ~CWideString @ 0x0099B510, free @ 0x00BFEA14. Shape: the landed list clear @ 0x00A80A20 with a one-word value (`lea ecx,[edi+8]`). The chunk label
+-// "CGuiControlTreePane::SortTreeRecursively" is a propagated STL label.
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14
+-class CWideString { public: void* m_pData; ~CWideString(); };   // 0x0099B510
+-
+-struct CRetailList_WideString {
+-    struct node {
+-        node* next;                                // +0
+-        node* prev;                                // +4
+-        CWideString value;                         // +8
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CWideString { public: void* PStringData; ~CWideString(); };
++class CQuestManager {
++public:
++    class CObjective {
++    public:
++        CWideString   Name;
++        unsigned long Index;
++        long          CompletionStatus;
+     };
+-    node* head;
+-    void clear();
+ };
+-
+-void CRetailList_WideString::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;
+-        n = n->next;
+-        victim->value.~CWideString();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++template void std::_List_base<CQuestManager::CObjective, std::allocator<CQuestManager::CObjective> >::clear();
+diff --git a/rebuild/src/compiled/00/4b/STLlist_erase_004b87f0.cpp b/rebuild/src/compiled/00/4b/STLlist_erase_004b87f0.cpp
+--- a/rebuild/src/compiled/00/4b/STLlist_erase_004b87f0.cpp
++++ b/rebuild/src/compiled/00/4b/STLlist_erase_004b87f0.cpp
+@@ -1,5 +1,5 @@
+ // std::list::erase(iterator position) -- STLport list<CQuestManager::CBoast>: unlink one node, destroy the boast (title, text, script name), free the node, return the next position
+-// Leaf: ?erase@?$list@VCBoast@CQuestManager@@
++// Leaf: ?erase@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@U32@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004B87F0, 60 bytes, __fastcall `ret 8` (hidden iterator result, position); `this` unused.
+ // Identity: STLport 4.6 list::erase(iterator) out of line; the node payload at +8 is Ego_r.pdb CQuestManager::CBoast
+ //   (32 bytes): ID, Cost, Reward, ScriptName +0xC (CCharString), Text +0x10 and Title +0x14 (CWideString), Evil, Failed,
+diff --git a/rebuild/src/compiled/00/4c/CBulletTimeManager_PrepareForLoad_004c6080.cpp b/rebuild/src/compiled/00/4c/CBulletTimeManager_PrepareForLoad_004c6080.cpp
+--- a/rebuild/src/compiled/00/4c/CBulletTimeManager_PrepareForLoad_004c6080.cpp
++++ b/rebuild/src/compiled/00/4c/CBulletTimeManager_PrepareForLoad_004c6080.cpp
+@@ -1,51 +1,30 @@
+-// CBulletTimeManager::PrepareForLoad() -- before a load: clears the override flag, restores the default multiplier, resets the last strike tick and empties the bullet-time info map
+-// Leaf: PrepareForLoad
++// CBulletTimeManager::PrepareForLoad
++// Leaf: ?PrepareForLoad@CBulletTimeManager@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004C6080, 57 bytes. FableWin.pdb ?PrepareForLoad@CBulletTimeManager@@QAEXXZ.
+-// Identity: NOT LTextTreeWalkThrough::PrepareForLoad (propagated label). Its only caller is CWorld::PrepareForLoad 0x004A0220
+-// (`mov ecx,[esi+68h] ; call`), and CWorld +0x68 is Ego_r.pdb CWorld::PBulletTimeManager (scoped_ptr<CBulletTimeManager>; the
+-// next scoped_ptr, +0x7C PScriptConversationManager, is confirmed by its checked_delete 0x004AE810).
+-// Callee: map<void*,CBulletTimeInfo>::_M_erase @ 0x004AA650 (bound as CRetailTree_erase004aa650::Erase by the landed tree
+-// destructors 0x004AC4E0 / 0x004AD1D0 / 0x004AD960).
+-// Layout: Ego_r.pdb CBulletTimeManager with the 12-byte retail STLport map: BulletTimeInfoMap +0 (header, count, compare),
+-// Override +0x0C, UseDefaultMultiplier +0x0D, LastStrikeActionTick +0x10, World +0x14, PlayerManager +0x18.
+-// Shape: the three scalar stores share the zero register and run before the inline STLport clear() (erase the root when
+-// the count is non-zero, relink the header re-read per store, zero the count).
+-struct CRetailTree_erase004aa650 {                 // STLport map<void*, CBulletTimeManager::CBulletTimeInfo>
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node*         head;                            // +0x00
+-    unsigned long size;                            // +0x04
+-    unsigned long _comp;                           // +0x08
+-    void Erase(node* root);                        // 0x004AA650
+-    void clear()
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-    }
+-};
+-
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#include "stlport/fable_map.h"
+ class CWorld;
+ class CPlayerManager;
+-
+ class CBulletTimeManager {
+ public:
+-    CRetailTree_erase004aa650 BulletTimeInfoMap;   // +0x00
+-    bool            Override;                      // +0x0C
+-    bool            UseDefaultMultiplier;          // +0x0D
+-    long            LastStrikeActionTick;          // +0x10
+-    CWorld*         World;                         // +0x14
+-    CPlayerManager* PlayerManager;                 // +0x18
++    class CBulletTimeInfo {
++    public:
++        float Multiplier;
++        float SoundPitch;
++    };
++    std::map<void*, CBulletTimeInfo> BulletTimeInfoMap;      // +0x00 (_M_erase 0x004AA650)
++    bool            Override;                                // +0x0C
++    bool            UseDefaultMultiplier;                    // +0x0D
++    long            LastStrikeActionTick;                    // +0x10
++    CWorld*         World;                                   // +0x14
++    CPlayerManager* PlayerManager;                           // +0x18
+     void PrepareForLoad();
+ };
+-
+ void CBulletTimeManager::PrepareForLoad()
+ {
+     Override = false;
+     UseDefaultMultiplier = true;
+     LastStrikeActionTick = 0;
+     BulletTimeInfoMap.clear();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct15_004dbcfd.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct15_004dbcfd.cpp
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct15_004dbcfd.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct15_004dbcfd.cpp
+@@ -1,3 +1,9 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct_15(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<EQuakeLength, float>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?Alloc_24ByteStruct_15@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBCFD.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EQuakeLength { };
++template std::_Rb_tree_base<std::pair<const EQuakeLength, float >, std::allocator<std::pair<const EQuakeLength, float > > >::_Rb_tree_base(const std::allocator<std::pair<const EQuakeLength, float > >&);
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct6_004db9c8.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct6_004db9c8.cpp
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct6_004db9c8.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct6_004db9c8.cpp
+@@ -1,3 +1,10 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct_6(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<EObjectAugmentationType, CDefString>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?Alloc_24ByteStruct_6@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB9C8.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++class CDefString { public: long TablePos; CDefString(); };
++enum EObjectAugmentationType { };
++template std::_Rb_tree_base<std::pair<const EObjectAugmentationType, CDefString >, std::allocator<std::pair<const EObjectAugmentationType, CDefString > > >::_Rb_tree_base(const std::allocator<std::pair<const EObjectAugmentationType, CDefString > >&);
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct_004db771.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct_004db771.cpp
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct_004db771.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct_004db771.cpp
+@@ -1,3 +1,9 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<EQuestCardPrerequisite, long>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?Alloc_24ByteStruct@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB771.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EQuestCardPrerequisite { };
++template std::_Rb_tree_base<std::pair<const EQuestCardPrerequisite, long >, std::allocator<std::pair<const EQuestCardPrerequisite, long > > >::_Rb_tree_base(const std::allocator<std::pair<const EQuestCardPrerequisite, long > >&);
+diff --git a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee.cpp b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee.cpp
+--- a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee.cpp
++++ b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_004dd0ee(unsigned long variant);
+-struct ListNodeOwner_004dd0ee { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd0ee* CopyBackBufferToTexture_InitSurface1(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_004dd0ee* ListNodeOwner_004dd0ee::CopyBackBufferToTexture_InitSurface1(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd0ee(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<EQuestCardPrerequisite, long> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@ABU?$less@W4EQuestCardPrerequisite@@@1@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD0EE.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EQuestCardPrerequisite { };
++template std::_Rb_tree<EQuestCardPrerequisite, std::pair<const EQuestCardPrerequisite, long >, std::_Select1st<std::pair<const EQuestCardPrerequisite, long > >, std::less<EQuestCardPrerequisite >, std::allocator<std::pair<const EQuestCardPrerequisite, long > > >::_Rb_tree(const std::less<EQuestCardPrerequisite >&, const std::allocator<std::pair<const EQuestCardPrerequisite, long > >&);
+diff --git a/rebuild/src/compiled/00/4d/global_TextureFormatHandler08_004dd301.cpp b/rebuild/src/compiled/00/4d/global_TextureFormatHandler08_004dd301.cpp
+--- a/rebuild/src/compiled/00/4d/global_TextureFormatHandler08_004dd301.cpp
++++ b/rebuild/src/compiled/00/4d/global_TextureFormatHandler08_004dd301.cpp
+@@ -1,5 +1,9 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_004dd301(unsigned long variant);
+-struct ListNodeOwner_004dd301 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd301* TextureFormat_Handler_08(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_004dd301* ListNodeOwner_004dd301::TextureFormat_Handler_08(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd301(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<EObjectAugmentationType, CDefString> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD301.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++class CDefString { public: long TablePos; CDefString(); };
++enum EObjectAugmentationType { };
++template std::_Rb_tree<EObjectAugmentationType, std::pair<const EObjectAugmentationType, CDefString >, std::_Select1st<std::pair<const EObjectAugmentationType, CDefString > >, std::less<EObjectAugmentationType >, std::allocator<std::pair<const EObjectAugmentationType, CDefString > > >::_Rb_tree(const std::less<EObjectAugmentationType >&, const std::allocator<std::pair<const EObjectAugmentationType, CDefString > >&);
+diff --git a/rebuild/src/compiled/00/4d/global_TextureFormatHandler19_004dd5c4.cpp b/rebuild/src/compiled/00/4d/global_TextureFormatHandler19_004dd5c4.cpp
+--- a/rebuild/src/compiled/00/4d/global_TextureFormatHandler19_004dd5c4.cpp
++++ b/rebuild/src/compiled/00/4d/global_TextureFormatHandler19_004dd5c4.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_004dd5c4(unsigned long variant);
+-struct ListNodeOwner_004dd5c4 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd5c4* TextureFormat_Handler_19(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_004dd5c4* ListNodeOwner_004dd5c4::TextureFormat_Handler_19(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd5c4(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<EQuakeLength, float> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD5C4.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EQuakeLength { };
++template std::_Rb_tree<EQuakeLength, std::pair<const EQuakeLength, float >, std::_Select1st<std::pair<const EQuakeLength, float > >, std::less<EQuakeLength >, std::allocator<std::pair<const EQuakeLength, float > > >::_Rb_tree(const std::less<EQuakeLength >&, const std::allocator<std::pair<const EQuakeLength, float > >&);
+diff --git a/rebuild/src/compiled/00/4d/std_map_T_004df7d3_map_004df7d3.cpp b/rebuild/src/compiled/00/4d/std_map_T_004df7d3_map_004df7d3.cpp
+--- a/rebuild/src/compiled/00/4d/std_map_T_004df7d3_map_004df7d3.cpp
++++ b/rebuild/src/compiled/00/4d/std_map_T_004df7d3_map_004df7d3.cpp
+@@ -1,31 +1,8 @@
+-// std::map<T_004df7d3>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004DD0EE); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_004df7d3@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/4d/CDisplayManager_CopyBackBufferToTexture_004df7d3.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004DD0EE (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_004df7d3 {
+-    void _Rb_tree_004dd0ee(char* a, char* b);
+-    map_T_004df7d3* map();
+-};
+-}
+-
+-std::map_T_004df7d3* std::map_T_004df7d3::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_004dd0ee(p, q);
+-    return (map_T_004df7d3*)this;
+-}
+\ No newline at end of file
++// std::map<EQuestCardPrerequisite, long>::map()
++// Leaf: ??0?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DF7D3.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EQuestCardPrerequisite { };
++template std::map<EQuestCardPrerequisite, long >::map();
+diff --git a/rebuild/src/compiled/00/4d/std_map_T_004dfac5_map_004dfac5.cpp b/rebuild/src/compiled/00/4d/std_map_T_004dfac5_map_004dfac5.cpp
+--- a/rebuild/src/compiled/00/4d/std_map_T_004dfac5_map_004dfac5.cpp
++++ b/rebuild/src/compiled/00/4d/std_map_T_004dfac5_map_004dfac5.cpp
+@@ -1,31 +1,8 @@
+-// std::map<T_004dfac5>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004DD583); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_004dfac5@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/4d/CDisplayManager_CopyBackBufferToTexture_004dfac5.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004DD583 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_004dfac5 {
+-    void _Rb_tree_004dd583(char* a, char* b);
+-    map_T_004dfac5* map();
+-};
+-}
+-
+-std::map_T_004dfac5* std::map_T_004dfac5::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_004dd583(p, q);
+-    return (map_T_004dfac5*)this;
+-}
+\ No newline at end of file
++// std::map<EQuakeStrength, float>::map()
++// Leaf: ??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DFAC5.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EQuakeStrength { };
++template std::map<EQuakeStrength, float >::map();
+diff --git a/rebuild/src/compiled/00/4d/std_map_T_004dfae3_map_004dfae3.cpp b/rebuild/src/compiled/00/4d/std_map_T_004dfae3_map_004dfae3.cpp
+--- a/rebuild/src/compiled/00/4d/std_map_T_004dfae3_map_004dfae3.cpp
++++ b/rebuild/src/compiled/00/4d/std_map_T_004dfae3_map_004dfae3.cpp
+@@ -1,31 +1,8 @@
+-// std::map<T_004dfae3>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004DD5C4); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_004dfae3@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/4d/CDisplayManager_CopyBackBufferToTexture_004dfae3.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004DD5C4 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_004dfae3 {
+-    void _Rb_tree_004dd5c4(char* a, char* b);
+-    map_T_004dfae3* map();
+-};
+-}
+-
+-std::map_T_004dfae3* std::map_T_004dfae3::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_004dd5c4(p, q);
+-    return (map_T_004dfae3*)this;
+-}
+\ No newline at end of file
++// std::map<EQuakeLength, float>::map()
++// Leaf: ??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DFAE3.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EQuakeLength { };
++template std::map<EQuakeLength, float >::map();
+diff --git a/rebuild/src/compiled/00/4d/stdmapEObjectAugmentationTypeCDefStringstdlessEObjectAugmentationTypestdallocato_map_004df8ad.cpp b/rebuild/src/compiled/00/4d/stdmapEObjectAugmentationTypeCDefStringstdlessEObjectAugmentationTypestdallocato_map_004df8ad.cpp
+--- a/rebuild/src/compiled/00/4d/stdmapEObjectAugmentationTypeCDefStringstdlessEObjectAugmentationTypestdallocato_map_004df8ad.cpp
++++ b/rebuild/src/compiled/00/4d/stdmapEObjectAugmentationTypeCDefStringstdlessEObjectAugmentationTypestdallocato_map_004df8ad.cpp
+@@ -1,31 +1,9 @@
+-// std::map<T_004df8ad>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004DD301); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_004df8ad@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/4d/CDisplayManager_CopyBackBufferToTexture_004df8ad.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004DD301 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_004df8ad {
+-    void _Rb_tree_004dd301(char* a, char* b);
+-    map_T_004df8ad* map();
+-};
+-}
+-
+-std::map_T_004df8ad* std::map_T_004df8ad::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_004dd301(p, q);
+-    return (map_T_004df8ad*)this;
+-}
+\ No newline at end of file
++// std::map<EObjectAugmentationType, CDefString>::map()
++// Leaf: ??0?$map@W4EObjectAugmentationType@@VCDefString@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@4@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DF8AD.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++class CDefString { public: long TablePos; CDefString(); };
++enum EObjectAugmentationType { };
++template std::map<EObjectAugmentationType, CDefString >::map();
+diff --git a/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp b/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
+--- a/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
++++ b/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
+@@ -39,10 +39,13 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
+ };
+ 
+ 
+-struct CPrerequisiteMap {                       // map<EQuestCardPrerequisite, long>
+-    long m_words[4];
+-    CPrerequisiteMap();                         // 0x004DF7D3
+-};
++namespace std {
++template <class T> class allocator;
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public: void* _body[3]; map(); };
++}
++enum EQuestCardPrerequisite { };
+ 
+ class CQuestCardDef : public CSubDefClassBase { public:
+     long                QuestName;                          // +0x28
+@@ -59,7 +62,7 @@ class CQuestCardDef : public CSubDefClassBase { public:
+     bool                IsVignette;                         // +0x59
+     bool                IsExclusive;                        // +0x5a
+     bool                MakeVignetteRouteAppearOnMinimap;   // +0x5b
+-    CPrerequisiteMap    Prerequisites;                      // +0x5c
++    std::map<EQuestCardPrerequisite, long> Prerequisites;                      // +0x5c
+     virtual void v00();
+     CQuestCardDef();
+ };
+diff --git a/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp b/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp
+--- a/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp
++++ b/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp
+@@ -1,10 +1,17 @@
+ // CRumbleDef::CRumbleDef() -- the CShoveHaPennyRegionDef-style base constructor, this class's vtable, then the two members at +0x28 and +0x34 constructed out of line
++// Leaf: ??0CRumbleDef@@QAE@XZ
+ // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CRumbleDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CShoveHaPennyRegionDef_Base.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1722, length 34 bytes.
+ // Callees: the def base constructor @ 0x0044C0C0 (labelled CShoveHaPennyRegionDef::CShoveHaPennyRegionDef, propagated), the member constructors @ 0x004DFAC5 (+0x28) and 0x004DFAE3 (+0x34) (both labelled "CDisplayManager::CopyBackBufferToTexture", propagated). Vtable 0x0124273C = CRumbleDef (rtti-vtables.tsv; the chunk label "CFireheartMinigameDef" is propagated). Shape: the size-optimised module, the first member address formed before the vtable store; `this` is returned.
+ #pragma optimize("s", on)
+-struct CDefMember_004dfac5 { unsigned char _body[12]; CDefMember_004dfac5(); };   // 0x004DFAC5
+-struct CDefMember_004dfae3 { unsigned char _body[4];  CDefMember_004dfae3(); };   // 0x004DFAE3
++namespace std {
++template <class T> class allocator;
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public: void* _body[3]; map(); };
++}
++enum EQuakeStrength { };   // 0x004DFAC5
++enum EQuakeLength { };   // 0x004DFAE3
+ class CSubDefClassBase { public:               // the def base whose constructor is 0x0044C0C0 (the manifest label names a sibling class)
+     virtual void v00();
+     unsigned char _pad[0x24];                      // +0x04 .. +0x28
+@@ -12,8 +19,8 @@ class CSubDefClassBase { public:               // the def base whose constructor
+ };
+ 
+ class CRumbleDef : public CSubDefClassBase { public:
+-    CDefMember_004dfac5    m_28;                 // +0x28 (12 bytes; constructor 0x004DFAC5)
+-    CDefMember_004dfae3    m_34;                 // +0x34 (constructor 0x004DFAE3)
++    std::map<EQuakeStrength, float> QuakeIntensities;                 // +0x28 (12 bytes; constructor 0x004DFAC5)
++    std::map<EQuakeLength, float> QuakeDurations;                 // +0x34 (constructor 0x004DFAE3)
+     virtual void v00();
+     CRumbleDef();
+ };
+diff --git a/rebuild/src/compiled/00/4e/CRumbleDef_Transfer_004e676a.cpp b/rebuild/src/compiled/00/4e/CRumbleDef_Transfer_004e676a.cpp
+--- a/rebuild/src/compiled/00/4e/CRumbleDef_Transfer_004e676a.cpp
++++ b/rebuild/src/compiled/00/4e/CRumbleDef_Transfer_004e676a.cpp
+@@ -65,8 +65,7 @@ class CSubDefClassBase : public CDefClassBase {         // vtable 0x01231D54, Eg
+ #pragma pack(pop)
+ class CPersistContext {
+ public:
+-    void Transfer(std::map<EQuakeStrength, float >& value);      // 0x004E678B
+-    void Transfer(std::map<EQuakeLength, float >& value);        // 0x004E6A26
++    template <class V, class K> void TransferMap(std::map<K, V>& value);
+ };
+ class CRumbleDef : public CSubDefClassBase {    // vtable 0x0124273C
+ public:
+@@ -77,6 +76,6 @@ public:
+ 
+ void CRumbleDef::Transfer(CPersistContext& context)
+ {
+-    context.Transfer(QuakeIntensities);
+-    context.Transfer(QuakeDurations);
++    context.TransferMap(QuakeIntensities);
++    context.TransferMap(QuakeDurations);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4e/CWeaponDef_Transfer_004e8ce9.cpp b/rebuild/src/compiled/00/4e/CWeaponDef_Transfer_004e8ce9.cpp
+--- a/rebuild/src/compiled/00/4e/CWeaponDef_Transfer_004e8ce9.cpp
++++ b/rebuild/src/compiled/00/4e/CWeaponDef_Transfer_004e8ce9.cpp
+@@ -31,8 +31,14 @@ class CCharString { public:
+ };
+ class CObjectAugmentationParticleSet { public: unsigned char _body[0x2c]; };
+ class CWeaponTrailGraphicSet { public: long Graphic; long Trail; };
+-struct CWeaponTrailMap { void* _M_header[3]; };           // map<EObjectAugmentationType,CWeaponTrailGraphicSet>
+-struct CArrowTrailMap { void* _M_header[3]; };            // map<EObjectAugmentationType,long>
++namespace std {
++template <class T> class allocator;
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public: void* _M_header[3]; };
++}
++enum EObjectAugmentationType { };           // map<EObjectAugmentationType,CWeaponTrailGraphicSet>
++            // map<EObjectAugmentationType,long>
+ class CFloatRange { public: float Min; float Max; };
+ 
+ class CPersistContext { public:
+@@ -44,8 +50,7 @@ class CPersistContext { public:
+     // TRANSFERHELPER_PARTICLESET / _WEAPONTRAILGRAPHICSET opt-ins declare them (no PDB names a one-argument transfer of these types).
+     void TransferHelper(CObjectAugmentationParticleSet* value); // 0x004E9550
+     void TransferHelper(CWeaponTrailGraphicSet* value);       // 0x004E8FCD
+-    void Transfer(CWeaponTrailMap& value);              // 0x004E90DA
+-    void Transfer(CArrowTrailMap& value);               // 0x004E9321
++    template <class V, class K> void TransferMap(std::map<K, V>& value);   // 0x004E90DA, 0x004E9321
+     // the default value is only checked in debug builds
+     void Transfer(CCharString& value, const CCharString& defaultValue) { Transfer(value); }
+ };
+@@ -65,7 +70,7 @@ class CWeaponDef { public:
+     long Explosion;                                     // +0x4c
+     CObjectAugmentationParticleSet FlourishParticles;   // +0x50
+     CWeaponTrailGraphicSet FlourishSpecialWeaponTrail;  // +0x7c
+-    CWeaponTrailMap WeaponTrails;                       // +0x84
++    std::map<EObjectAugmentationType, CWeaponTrailGraphicSet> WeaponTrails;                       // +0x84
+     bool UseAnalogueLoading;                            // +0x90
+     long MissileLoadCarrySlot;                          // +0x94
+     CCharString ProjectileWeaponHelperNameTip;          // +0x98
+@@ -74,7 +79,7 @@ class CWeaponDef { public:
+     long Ammo;                                          // +0xa4
+     long TargetingRange;                                // +0xa8
+     float TargetingFOV;                                 // +0xac
+-    CArrowTrailMap ArrowTrails;                         // +0xb0
++    std::map<EObjectAugmentationType, long> ArrowTrails;                         // +0xb0
+     CFloatRange ReloadSpeedRange;                       // +0xbc
+     bool ProjectileWeaponAutoReload;                    // +0xc4
+     bool ProjectileWeaponStartLoaded;                   // +0xc5
+@@ -102,7 +107,7 @@ void CWeaponDef::Transfer(CPersistContext& context)
+     context.Transfer(Explosion);
+     context.TransferHelper(&FlourishParticles);
+     context.TransferHelper(&FlourishSpecialWeaponTrail);
+-    context.Transfer(WeaponTrails);
++    context.TransferMap(WeaponTrails);
+     context.Transfer(UseAnalogueLoading);
+     context.Transfer(MissileLoadCarrySlot);
+     context.Transfer(ProjectileWeaponHelperNameTip, "weapon_pos_a");
+@@ -111,7 +116,7 @@ void CWeaponDef::Transfer(CPersistContext& context)
+     context.Transfer(Ammo);
+     context.Transfer(TargetingRange);
+     context.Transfer(TargetingFOV);
+-    context.Transfer(ArrowTrails);
++    context.TransferMap(ArrowTrails);
+     context.Transfer(ReloadSpeedRange);
+     context.Transfer(ProjectileWeaponAutoReload);
+     context.Transfer(ProjectileWeaponStartLoaded);
+diff --git a/rebuild/src/compiled/00/4e/STL_copyptrs_004ebdb0.cpp b/rebuild/src/compiled/00/4e/STL_copyptrs_004ebdb0.cpp
+--- a/rebuild/src/compiled/00/4e/STL_copyptrs_004ebdb0.cpp
++++ b/rebuild/src/compiled/00/4e/STL_copyptrs_004ebdb0.cpp
+@@ -1,5 +1,5 @@
+ // std::__copy_ptrs(const CCardPositionsDef* first, const CCardPositionsDef* last, CCardPositionsDef* result, const __false_type&) -- STLport __copy_ptrs for the non-POD card-positions def: counted forward assignment of 72-byte elements, returns the advanced result
+-// Leaf: __copy_ptrs
++// Leaf: ??$__copy_ptrs@VCCardPositionsDef@@@std@@YIPAVCCardPositionsDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004EBDB0, 65 bytes, `ret 8` (/Gr __fastcall: first in ecx, last in edx; result and the
+ //   tag reference on the stack).
+ // Callers: vector<CCardPositionsDef>::operator= @ 0x004EBCA9 (this chunk; both copy branches).
+@@ -26,15 +26,10 @@ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ class C2DVector { public: float X, Y; };
+-struct C2DVectorVector {                                    // STLport vector<C2DVector>, 12 bytes
+-    C2DVector* _M_start;
+-    C2DVector* _M_finish;
+-    C2DVector* _M_end_of_storage;
+-    C2DVectorVector& operator=(const C2DVectorVector& other);   // 0x0046EABD
+-};
++namespace std { template <class T> class allocator; template <class T, class A = allocator<T> > class vector { public: T* _M_start; T* _M_finish; T* _M_end_of_storage; vector& operator=(const vector& other); }; }
+ class CCardPositionsDef : public CParentDefClassBase {      // 0x48 bytes
+ public:
+-    C2DVectorVector Offset;                                 // +0x3C
++    std::vector<C2DVector> Offset;                                 // +0x3C
+     FABLE_FORCEINLINE CCardPositionsDef& operator=(const CCardPositionsDef& o)
+     {
+         CParentDefClassBase::operator=(o);
+diff --git a/rebuild/src/compiled/00/51/stdlistC2DLineFstdallocatorC2DLineF_erase_00512120.cpp b/rebuild/src/compiled/00/51/stdlistC2DLineFstdallocatorC2DLineF_erase_00512120.cpp
+--- a/rebuild/src/compiled/00/51/stdlistC2DLineFstdallocatorC2DLineF_erase_00512120.cpp
++++ b/rebuild/src/compiled/00/51/stdlistC2DLineFstdallocatorC2DLineF_erase_00512120.cpp
+@@ -1,5 +1,5 @@
+ // std::list<C2DLineF,std::allocator<C2DLineF> >::erase(iterator first, iterator last) -- STLport range erase: unlink and free every node of [first, last), return last
+-// Leaf: @U32@0@Z
++// Leaf: ?erase@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE?AU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@2@U32@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00512120, 54 bytes, `ret 0Ch` (thiscall: the hidden iterator result, first, last;
+ //   `this` is never read -- the node allocator is empty).
+ // Caller: 0x00517785, list<C2DLineF>::operator= (it assigns the overlapping prefix with four dword copies per node, then
+diff --git a/rebuild/src/compiled/00/51/stdlistCIntelligentPointerCThingAICreaturestdallocatorCIntelligentPointerCThingA_insert_005151d0.cpp b/rebuild/src/compiled/00/51/stdlistCIntelligentPointerCThingAICreaturestdallocatorCIntelligentPointerCThingA_insert_005151d0.cpp
+--- a/rebuild/src/compiled/00/51/stdlistCIntelligentPointerCThingAICreaturestdallocatorCIntelligentPointerCThingA_insert_005151d0.cpp
++++ b/rebuild/src/compiled/00/51/stdlistCIntelligentPointerCThingAICreaturestdallocatorCIntelligentPointerCThingA_insert_005151d0.cpp
+@@ -1,5 +1,5 @@
+ // std::list<CIntelligentPointer<CThingAICreature>,std::allocator<CIntelligentPointer<CThingAICreature> > >::insert(iterator position, const CIntelligentPointer<CThingAICreature>& x) -- STLport list insert: build a node holding a copy of the creature pointer and link it before position, return an iterator to it
+-// Leaf: ?insert@
++// Leaf: ?insert@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005151D0, 79 bytes, `ret 0Ch` (thiscall: the hidden iterator result, position,
+ //   the value reference; `this` is never read -- the node allocator is empty).
+ // Caller: 0x006604FC. Element: CIntelligentPointer<CThingAICreature> (8 bytes: vptr + item), vtable 0x0123E7E0 -- the
+diff --git a/rebuild/src/compiled/00/51/unattributed_ScalarDeletingDestructorCOwner00517650_00517650.cpp b/rebuild/src/compiled/00/51/unattributed_ScalarDeletingDestructorCOwner00517650_00517650.cpp
+--- a/rebuild/src/compiled/00/51/unattributed_ScalarDeletingDestructorCOwner00517650_00517650.cpp
++++ b/rebuild/src/compiled/00/51/unattributed_ScalarDeletingDestructorCOwner00517650_00517650.cpp
+@@ -1,24 +1,23 @@
+-// COwner_00517650::`scalar deleting destructor'(unsigned int) -- non-virtual: the CMember_005127a0 member at +0x8 destroyed out of line, flag-tested delete
++// COwner_00517650::`scalar deleting destructor'(unsigned int) -- non-virtual: the std::_List_base<C2DLineF, std::allocator<C2DLineF> > member at +0x8 destroyed out of line, flag-tested delete
++// Leaf: ??_GCOwner_00517650@@QAEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00517650, oracle length 33 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call CMember_005127a0::~CMember_005127a0 ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call std::_List_base<C2DLineF, std::allocator<C2DLineF> >::~std::_List_base<C2DLineF, std::allocator<C2DLineF> > ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+ // `??_G` of a NON-polymorphic class (no vtable store anywhere): VC7.1 emits a scalar deleting
+ // destructor for any class with a non-trivial destructor that a translation unit deletes. The
+-// implicit destructor is inlined: the CMember_005127a0 member at +0x8 is destroyed through its
++// implicit destructor is inlined: the std::_List_base<C2DLineF, std::allocator<C2DLineF> > member at +0x8 is destroyed through its
+ // out-of-line destructor @ 0x005127A0, then bit 0 of the flag argument selects the flag-tested
+ // operator delete @ 0x00BFE9BC. The manifest label (`vector deleting destructor` of
+ // CLandscapeBackgroundPatch) is propagated across the family; the owner is named descriptively.
+ // One of 10 bodies of this shape.
+-struct CMember_005127a0 {
+-    void* m_data;
+-    ~CMember_005127a0();                             // 0x005127A0
+-};
++class C2DLineF;
++namespace std { template <class T> class allocator; template <class T, class A> class _List_base { public: void* _M_node; ~_List_base(); }; }
+ 
+ struct COwner_00517650 {
+     unsigned char _pad[0x8];
+-    CMember_005127a0 m_08;            // +0x8
++    std::_List_base<C2DLineF, std::allocator<C2DLineF> > m_08;            // +0x8
+ };
+ 
+ // The delete-expression that makes the compiler emit COwner_00517650::`scalar deleting destructor'.
+diff --git a/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_CChangingStateComponent_0052cc50.cpp b/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_CChangingStateComponent_0052cc50.cpp
+--- a/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_CChangingStateComponent_0052cc50.cpp
++++ b/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_CChangingStateComponent_0052cc50.cpp
+@@ -1,4 +1,5 @@
+ // NUISystem::CChangingStateComponent::CChangingStateComponent(long owner) -- CComponent(owner), the three vtables of this class (primary, +4, +0x18), then the state list at +0x13c: one self-linked sentinel node
++// Leaf: ??0CChangingStateComponent@NUISystem@@QAE@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052CC50, length 68 bytes.
+ // Callees: NUISystem::CComponent::CComponent(long) @ 0x005334A0, malloc @ 0x00BFEA0E (0xc-byte sentinel node; `add esp,4` after it).
+ // Vtables 0x01245DE4 / 0x01245DBC / 0x01245DB4 (rtti-vtables.tsv: NUISystem::CChangingStateComponent): the class overrides virtuals of its primary base and of the two interface
+@@ -22,20 +23,20 @@ struct CRetailList_node0xc {                     // VC6 Dinkumware list with 4-b
+ 
+ namespace NUISystem {
+ 
+-struct IComponentA {                             // the interface base at +0x04 (vtable, 0x10 bytes of state)
++class CObserver { public:                             // the interface base at +0x04 (vtable, 0x10 bytes of state)
+     virtual void va00();
+     unsigned char _state[0x10];
+ };
+ 
+-struct IComponentB {                             // the interface base at +0x18 (vtable only)
++class CActionParam { public:                             // the interface base at +0x18 (vtable only)
+     virtual void vb00();
+ };
+ 
+-struct CComponentRoot {                          // the primary base: vptr at +0
++class CUIInterface { public:                          // the primary base: vptr at +0
+     virtual void v00();
+ };
+ 
+-class CComponent : public CComponentRoot, public IComponentA, public IComponentB { public:
++class CComponent : public CUIInterface, public CObserver, public CActionParam { public:
+     unsigned char _body[0x13c - 0x1c];      // +0x1c .. +0x13c: the base's state
+     CComponent(long owner);                            // 0x005334A0
+ };
+diff --git a/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp b/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp
+--- a/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp
++++ b/rebuild/src/compiled/00/52/NUISystemCChangingStateComponent_scalardeletingdestructor_0052d770.cpp
+@@ -1,5 +1,5 @@
+ // NUISystem::CChangingStateComponent::`scalar deleting destructor'(unsigned int) -- stores the class's three vtables, destroys the StatesToDo list, runs ~CComponent, frees for flag bit 0
+-// Leaf: ??_GCChangingStateComponent
++// Leaf: ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z
+ // Naming wave 30 (family stl): StatesToDo is the one-word STLport std::list<EChangingStateComponentState> (Ego_r.pdb; the landed own row 0x0052CCF0 model):
+ //   its out-of-line destructor 0x0052D5C0 is ??1?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@...
+ //   (was the invented ??1CStateList@NUISystem@@QAE@XZ); StatesBeingDone / StatesDone take the PDB enum type.
+@@ -32,21 +32,21 @@ public:
+ }
+ namespace NUISystem {
+ 
+-struct CComponentRoot {                                  // +0x00 primary base (vptr only)
+-    virtual ~CComponentRoot();
++class CUIInterface { public:                                  // +0x00 primary base (vptr only)
++    virtual ~CUIInterface();
+ };
+ 
+-struct CComponentObserver {                              // +0x04 (0x14 bytes)
++class CObserver { public:                              // +0x04 (0x14 bytes)
+     virtual void o000(); virtual void o001(); virtual void o002(); virtual void o003(); virtual void o004();
+     virtual void o005(); virtual void o006(); virtual void o007(); virtual void o008();
+     unsigned char _data[0x10];
+ };
+ 
+-struct CComponentListener {                              // +0x18
++class CActionParam { public:                              // +0x18
+     virtual void l000();
+ };
+ 
+-class CComponent : public CComponentRoot, public CComponentObserver, public CComponentListener { public:
++class CComponent : public CUIInterface, public CObserver, public CActionParam { public:
+     unsigned char _body[0x134 - 0x1c];
+     CComponent();
+     virtual ~CComponent();                               // 0x00532D90
+diff --git a/rebuild/src/compiled/00/52/stdlistNUISystemCChangingStateComponentEChangingStateComponentState_pushback_0052d740.cpp b/rebuild/src/compiled/00/52/stdlistNUISystemCChangingStateComponentEChangingStateComponentState_pushback_0052d740.cpp
+--- a/rebuild/src/compiled/00/52/stdlistNUISystemCChangingStateComponentEChangingStateComponentState_pushback_0052d740.cpp
++++ b/rebuild/src/compiled/00/52/stdlistNUISystemCChangingStateComponentEChangingStateComponentState_pushback_0052d740.cpp
+@@ -1,5 +1,5 @@
+ // std::list<NUISystem::CChangingStateComponent::EChangingStateComponentState>::push_back(const NUISystem::CChangingStateComponent::EChangingStateComponentState& x) -- STLport push_back: malloc a node, copy the element into it and link it before the sentinel
+-// Leaf: ?push_back@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@
++// Leaf: ?push_back@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEXABW4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0052D740, 45 bytes, thiscall `ret 4`.
+ // Identity (probable): every caller is NUISystem::CChangingStateComponent::ChangeState 0x0052CF40, pushing state constants onto this+0x13C = Ego_r.pdb CChangingStateComponent::StatesToDo (list<EChangingStateComponentState>).
+ // Callee: malloc 0x00BFEA0E (the STLport node allocator: 0xC-byte node, the element at +8).
+diff --git a/rebuild/src/compiled/00/53/STLlistCCountedPointerCSpawnedFuncBase_insert_005355c0.cpp b/rebuild/src/compiled/00/53/STLlistCCountedPointerCSpawnedFuncBase_insert_005355c0.cpp
+--- a/rebuild/src/compiled/00/53/STLlistCCountedPointerCSpawnedFuncBase_insert_005355c0.cpp
++++ b/rebuild/src/compiled/00/53/STLlistCCountedPointerCSpawnedFuncBase_insert_005355c0.cpp
+@@ -1,5 +1,5 @@
+ // std::list<CCountedPointer<CSpawnedFuncBase> >::insert(iterator pos, const CCountedPointer<CSpawnedFuncBase>& x) -- STLport list insert: malloc a 16-byte node, placement copy-construct the counted pointer into it (bumping the shared reference count), link it in front of `pos` and return an iterator to it
+-// Leaf: insert
++// Leaf: ?insert@?$list@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@U2@ABV?$CCountedPointer@VCSpawnedFuncBase@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005355C0, 67 bytes, `ret 0Ch` (__fastcall with `this` unused: the hidden
+ // iterator result, the by-value iterator and the element reference on the stack). Callee: malloc @ 0x00BFEA0E.
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_vfunc143_00542140.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_vfunc143_00542140.cpp
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_vfunc143_00542140.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_vfunc143_00542140.cpp
+@@ -1,4 +1,5 @@
+ //00542140 NUISystem::CIconText::SetValue(resource ID); PDB SetValue and CDataBank text-entry signatures recovered.
++// Leaf: ?SetValue@CIconText@NUISystem@@QAEXK@Z
+ #include "fable_compiler.h"
+ // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013BCA24 is CWideString::NullString (?NullString@CWideString@@2V1@A, public static;
+ //   Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CWideString::NullString'', initializer 0x01223DA0 landed by agentFAM09); was Empty_013bca24.
+@@ -12,7 +13,7 @@ class CDataBank { public:const CDataBankTextEntry* GetTextInfo(unsigned long)con
+ }
+ using NGameText::CDataBank;
+ // GetTextDataBank is an inferred inline accessor name; offsets14/60 are retail evidence.
+-struct Game {unsigned char Pad[0x14];CDataBank* Manager;FABLE_FORCEINLINE CDataBank* GetTextDataBank()const{return Manager;}};extern Game* Game_013b86a0;
++class CMainGameComponent {unsigned char Pad[0x14];CDataBank* Manager;protected:static CMainGameComponent* PMainGameComponent;public:static CMainGameComponent* __fastcall Get(){return PMainGameComponent;}FABLE_FORCEINLINE CDataBank* GetTextDataBank()const{return Manager;}};
+ // NF230 (2026-11-22, q12621): 0x013B871C is ?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A (private static; Ego_d.pdb LF_STMEMBER
+ //   private; the header's spelling) read through the header's inline CNewFrontendGameComponent::Get() (FableWin.pdb ?Get@CNewFrontendGameComponent@@SIPAV1@XZ),
+ //   the bank (m_pTextBank +0x60) through GetTextBank() (FableWin.pdb ?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ),
+@@ -173,7 +174,7 @@ virtual void UpdateText()=0;
+ unsigned char BeforeText[0x15c-4];CWideString Text;void SetValue(unsigned long);
+ };
+ void CIconText::SetValue(unsigned long id){
+- if(id>0 && Game_013b86a0){if(Game_013b86a0->GetTextDataBank()->GetTextInfo(id)&&Game_013b86a0->GetTextDataBank()->GetPTextEntry(id,true))Text=Game_013b86a0->GetTextDataBank()->GetPTextEntry(id,true)->GetText();else Text=CWideString::NullString;}
++ if(id>0 && CMainGameComponent::Get()){if(CMainGameComponent::Get()->GetTextDataBank()->GetTextInfo(id)&&CMainGameComponent::Get()->GetTextDataBank()->GetPTextEntry(id,true))Text=CMainGameComponent::Get()->GetTextDataBank()->GetPTextEntry(id,true)->GetText();else Text=CWideString::NullString;}
+  else if(id>0 && CNewFrontendGameComponent::Get()){if(CNewFrontendGameComponent::Get()->GetTextBank().GetTextInfo(id)&&CNewFrontendGameComponent::Get()->GetTextBank().GetPTextEntry(id,true))Text=CNewFrontendGameComponent::Get()->GetTextBank().GetPTextEntry(id,true)->GetText();else Text=CWideString::NullString;}
+  else Text=CWideString::NullString;
+  UpdateText();
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMesh_scalardeletingdestructor_00550c30.cpp b/rebuild/src/compiled/00/55/NUISystemCMesh_scalardeletingdestructor_00550c30.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCMesh_scalardeletingdestructor_00550c30.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMesh_scalardeletingdestructor_00550c30.cpp
+@@ -1,8 +1,12 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CMesh { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CMesh::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCMesh@NUISystem@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z.
++namespace NUISystem {
++class CMesh { public:
++    CMesh();
++    virtual ~CMesh();                       // out of line in Fable.exe: 0x00550230
++};
++CMesh::CMesh()                                   // stores the class table, so VC7.1 writes the deleting destructor of its slot
++{
++}
++}
+diff --git a/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_CScrollBarOutside_00559360.cpp b/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_CScrollBarOutside_00559360.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_CScrollBarOutside_00559360.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_CScrollBarOutside_00559360.cpp
+@@ -10,27 +10,27 @@
+ // Retail layout = Ego_r.pdb minus 0x30 (retail CClickable 0x194 bytes): PScrollBar +0x194,
+ // PActionsOnLeftClickedAbove +0x198, PActionsOnLeftClickedUnder +0x19C (PDB 0x1C4/0x1C8/0x1CC). No engine
+ // header exists for the NUISystem chain at retail offsets; bases modelled as in the landed CNavButton 0x00558B90.
+-// Leaf: ??0CScrollBarOutside
++// Leaf: ??0CScrollBarOutside@NUISystem@@QAE@J@Z
+ 
+ namespace NUISystem {
+ 
+-struct CComponentInterface {                     // primary vtable at +0
++class CUIInterface { public:                     // primary vtable at +0
+     virtual void v000();
+ };
+ 
+-struct CObserver_Retail {                        // vtable at +4, then its 0x10 bytes of state
++class CObserver { public:                        // vtable at +4, then its 0x10 bytes of state
+     virtual void ProcessEvent();
+     unsigned char _body[0x10];
+ };
+ 
+-struct CEventSinkInterface {                     // vtable at +0x18
++class CActionParam { public:                     // vtable at +0x18
+     virtual void v0();
+ };
+ 
+ class CComponent;
+ struct CActionList;                              // std::list<CCountedPointer<NUISystem::CAction>>
+ 
+-struct CClickable : CComponentInterface, CObserver_Retail, CEventSinkInterface {   // retail 0x194 bytes
++struct CClickable : CUIInterface, CObserver, CActionParam {   // retail 0x194 bytes
+     unsigned char _body[0x194 - 0x1c];
+     CClickable(long owner);               // 0x0055B460
+ };
+diff --git a/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_scalardeletingdestructor_005595c0.cpp b/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_scalardeletingdestructor_005595c0.cpp
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_scalardeletingdestructor_005595c0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_scalardeletingdestructor_005595c0.cpp
+@@ -1,8 +1,12 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CScrollBarOutside { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CScrollBarOutside::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor@CScrollBarOutside@@QAEPAXI@Z.
++namespace NUISystem {
++class CScrollBarOutside { public:
++    CScrollBarOutside();
++    virtual ~CScrollBarOutside();                       // out of line in Fable.exe: 0x00559520
++};
++CScrollBarOutside::CScrollBarOutside()                                   // stores the class table, so VC7.1 writes the deleting destructor of its slot
++{
++}
++}
+diff --git a/rebuild/src/compiled/00/55/stdlistCEnginePrimitiveHandle_pushback_005550d0.cpp b/rebuild/src/compiled/00/55/stdlistCEnginePrimitiveHandle_pushback_005550d0.cpp
+--- a/rebuild/src/compiled/00/55/stdlistCEnginePrimitiveHandle_pushback_005550d0.cpp
++++ b/rebuild/src/compiled/00/55/stdlistCEnginePrimitiveHandle_pushback_005550d0.cpp
+@@ -1,5 +1,5 @@
+ // std::list<CEnginePrimitiveHandle*>::push_back(const CEnginePrimitiveHandle*& x) -- STLport push_back: malloc a node, copy the element into it and link it before the sentinel
+-// Leaf: ?push_back@?$list@PAVCEnginePrimitiveHandle@@
++// Leaf: ?push_back@?$list@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAEXABQAVCEnginePrimitiveHandle@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005550D0, 45 bytes, thiscall `ret 4`.
+ // Identity (probable): its only caller, NUISystem::CMorphingSprite's vfunc 0x00554740, pushes a freshly built object whose vtable 0x0122F598 is RTTI .?AVCEnginePrimitiveHandle@@ -- Ego_r.pdb CMorphingSprite::Handles is list<CEnginePrimitiveHandle*>.
+ // Callee: malloc 0x00BFEA0E (the STLport node allocator: 0xC-byte node, the element at +8).
+diff --git a/rebuild/src/compiled/00/56/stdbasicstringchar_Mrangeinitializechar_00567d00.cpp b/rebuild/src/compiled/00/56/stdbasicstringchar_Mrangeinitializechar_00567d00.cpp
+--- a/rebuild/src/compiled/00/56/stdbasicstringchar_Mrangeinitializechar_00567d00.cpp
++++ b/rebuild/src/compiled/00/56/stdbasicstringchar_Mrangeinitializechar_00567d00.cpp
+@@ -1,5 +1,7 @@
+ // std::basic_string<char>::_M_range_initialize<char*>(char* f, char* l, const forward_iterator_tag&) -- STLport: allocate (l-f)+1 bytes, copy the range and NUL-terminate it
+-// Leaf: ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD0ABUforward_iterator_tag@1@@Z
++// Leaf: ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z
++// Naming (R1, 2026-12-24): the self was ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD0ABUforward_iterator_tag@1@@Z.
++// Naming (R1, 2026-12-24): the self was ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD0ABUforward_iterator_tag@1@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00567D00, length 90 bytes (the int3 VC7.1 emits after the final noreturn
+ // call included), thiscall `ret 0Ch` (the empty forward-iterator tag is the 3rd argument).
+ // Callees: malloc @ 0x00BFEA0E (allocator::allocate), memmove @ 0x00BFEAE6 (__copy_trivial),
+@@ -70,6 +72,8 @@ public:
+     }
+     void _M_construct_null(pointer __p) { *__p = 0; }
+ 
++private:                                                 // STLport 4.6 _string.h, "Helper functions"
++private:                                                     // STLport 4.6 _string.h: helper functions
+     template <class _ForwardIter>
+     void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&);
+ };
+diff --git a/rebuild/src/compiled/00/56/stdlistCClanMember_pushback_00567fc0.cpp b/rebuild/src/compiled/00/56/stdlistCClanMember_pushback_00567fc0.cpp
+--- a/rebuild/src/compiled/00/56/stdlistCClanMember_pushback_00567fc0.cpp
++++ b/rebuild/src/compiled/00/56/stdlistCClanMember_pushback_00567fc0.cpp
+@@ -1,5 +1,5 @@
+ // std::list<CClanMember>::push_back(const CClanMember& x) -- STLport list push_back: insert(end(), x) -- malloc a 0x14-byte node, copy the clan member record (CTCHeroOnlineScoreboard::CClanMember) into it and link it before the sentinel
+-// Leaf: ?push_back@
++// Leaf: ?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00567FC0, 75 bytes, thiscall `ret 4`. Caller: CTCHeroOnlineScoreboard::
+ //   DownloadMemberListForSelectedClan 0x00561DC0 (landed; it names this address list<CClanMember>::push_back,
+ //   ClanMembers at +0x40). The catalog label "ClanLogo_CreateNode" is descriptive.
+diff --git a/rebuild/src/compiled/00/57/unattributed_SPairLongCSecond00579c35_00579cfb.cpp b/rebuild/src/compiled/00/57/unattributed_SPairLongCSecond00579c35_00579cfb.cpp
+--- a/rebuild/src/compiled/00/57/unattributed_SPairLongCSecond00579c35_00579cfb.cpp
++++ b/rebuild/src/compiled/00/57/unattributed_SPairLongCSecond00579c35_00579cfb.cpp
+@@ -1,29 +1,17 @@
+-// Leaf: ??0SPairLongCSecond_00579c35@@QAE@ABU0@@Z
+-// SPairLongCSecond_00579c35::SPairLongCSecond_00579c35(const SPairLongCSecond_00579c35&) -- copy constructor of a {unsigned long, CSecond_00579c35} pair: scalar copied inline, CSecond_00579c35 copy ctor @ 0x00579C35
++// std::pair<const EHeroAbility, SExpSpendUndo> copy constructor (caller 0x00579F5F).
++// Leaf: ??0?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAE@ABU01@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00579CFB, oracle length 29 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[esp+4] ; push esi ; mov esi,ecx ; mov ecx,[eax] ; add eax,4 ; mov [esi],ecx ; push eax ; lea ecx,[esi+4] ; call CSecond_00579c35::CSecond_00579c35(const CSecond_00579c35&) ; mov eax,esi ; pop esi ; ret 4
+-// Copy constructor of a std::pair-like {unsigned long, CSecond_00579c35} value (the map node value of the
+-// manifest label `pair<unsigned_long,...>`): the scalar first member is copied inline and the
+-// second member through its out-of-line copy constructor @ 0x00579C35; `this` is returned.
+-// The second type is named from the constructor's label when unique. One of 13 bodies.
+-// Naming (N3 S1_ALI1): the copy constructor at 0x00579C35 is Ego_r + FableWin ??0SExpSpendUndo@@QAE@ABU0@@Z (the stand-in
+-// CSecond_00579c35 before); only its call is modelled here, so the struct keeps the row's one-word model.
++#pragma optimize("s", on)
+ struct SExpSpendUndo {
+     void* m_data;
+-    SExpSpendUndo(const SExpSpendUndo& other);           // 0x00579C35
++    SExpSpendUndo(const SExpSpendUndo& other);               // 0x00579C35
+ };
+-
+-struct SPairLongCSecond_00579c35 {
+-    unsigned long first;                   // +0
+-    SExpSpendUndo second;                         // +4
+-    SPairLongCSecond_00579c35(const SPairLongCSecond_00579c35& other);
++enum EHeroAbility { };
++namespace std {
++template <class T1, class T2> struct pair {
++    T1 first;
++    T2 second;
++    pair(const pair& other) : first(other.first), second(other.second) { }
+ };
+-
+-SPairLongCSecond_00579c35::SPairLongCSecond_00579c35(const SPairLongCSecond_00579c35& other)
+-    : first(other.first)
+-    , second(other.second)
+-{
+-}
+\ No newline at end of file
++}
++template struct std::pair<const EHeroAbility, SExpSpendUndo>;
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitivePreferredItemButtonIndex_00581bfe.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitivePreferredItemButtonIndex_00581bfe.cpp
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitivePreferredItemButtonIndex_00581bfe.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitivePreferredItemButtonIndex_00581bfe.cpp
+@@ -1,5 +1,5 @@
+ // Byte-exact reconstruction of 0x00581bfe
+-// Leaf: GetContextSensitivePreferredItemButtonIndex
++// Leaf: ?GetContextSensitivePreferredItemButtonIndex@@YIJJ@Z
+ // GetContextSensitivePreferredItemButtonIndex(long action) -> long
+ // Linear search over an array of 12-byte {long key; long value; long pad}
+ // entries; returns value for matching key, else -1.
+diff --git a/rebuild/src/compiled/00/58/global_GetContextSensitivePreferredItemButtonIndex_00581bde.cpp b/rebuild/src/compiled/00/58/global_GetContextSensitivePreferredItemButtonIndex_00581bde.cpp
+--- a/rebuild/src/compiled/00/58/global_GetContextSensitivePreferredItemButtonIndex_00581bde.cpp
++++ b/rebuild/src/compiled/00/58/global_GetContextSensitivePreferredItemButtonIndex_00581bde.cpp
+@@ -1,13 +1,13 @@
+ #pragma optimize("s",on)
+-// Leaf: GetContextSensitivePreferredItemButtonIndex
+-struct Entry { int key; int pad; int value; };
+-extern Entry* g_itemButtonTable_first;
+-extern Entry* g_itemButtonTable_last;
++// Leaf: ?GetContextSensitivePreferredItemButtonIndex@@YIHH@Z
++struct ItemButtonEntry { long key; long pad; long value; };
++extern ItemButtonEntry* g_itemButtonBegin;
++extern ItemButtonEntry* g_itemButtonEnd;
+ 
+ int __fastcall GetContextSensitivePreferredItemButtonIndex(int key)
+ {
+-    Entry* p = g_itemButtonTable_first;
+-    Entry* e = g_itemButtonTable_last;
++    ItemButtonEntry* p = g_itemButtonBegin;
++    ItemButtonEntry* e = g_itemButtonEnd;
+     for (; p != e; ++p)
+     {
+         if (p->key == key)
+diff --git a/rebuild/src/compiled/00/59/CRetailListnode0x30_Buynode_005938b1.cpp b/rebuild/src/compiled/00/59/CRetailListnode0x30_Buynode_005938b1.cpp
+--- a/rebuild/src/compiled/00/59/CRetailListnode0x30_Buynode_005938b1.cpp
++++ b/rebuild/src/compiled/00/59/CRetailListnode0x30_Buynode_005938b1.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Buynode@CRetailList_node0x30@@QAEPAUnode@1@ABUvalue_type@1@@Z
+ #pragma optimize("s",on)
+ // CRetailList_node0x30::Buynode(const T&) -- malloc a 0x30-byte node and copy-construct the 32-byte value at +0x10 in place
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005938B1, oracle length 33 bytes.
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+@@ -59,7 +59,9 @@ public:
+     _STLP_alloc_proxy<T*, A> _M_end_of_storage;
+     explicit vector(const A& a = A()) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) {}
+ };
+-template <class K, class V> class map {
++template <class K> struct less;
++template <class A, class B> struct pair;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map {
+ public:
+     void* _body[3];
+     map();                                               // 0x0059B32A (FRONTEND_SCREEN) / 0x00486055 (CWideString)
+diff --git a/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp b/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp
+--- a/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp
++++ b/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp
+@@ -1,3 +1,10 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_48ByteStruct_2(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x30);return outNode;}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<CDateAndTime, CWideString>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?Alloc_48ByteStruct_2@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00593351.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++class CDateAndTime { public: long Year; unsigned long Month, Day, Hour, Minute, Second, Millisecond; };
++class CWideString { public: void* PStringData; ~CWideString(); };
++template std::_Rb_tree_base<std::pair<const CDateAndTime, CWideString >, std::allocator<std::pair<const CDateAndTime, CWideString > > >::_Rb_tree_base(const std::allocator<std::pair<const CDateAndTime, CWideString > >&);
+diff --git a/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp b/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp
+--- a/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp
++++ b/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp
+@@ -1,3 +1,10 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Allocate_24Byte(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// STLport _Rb_tree_base constructor of std::map<FRONTEND_SCREEN, NUISystem::CComponent*>: allocates the header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
++// Naming (R1, 2026-12-24): the self was ?Allocate_24Byte@@YIPAPAXPAPAXPAX1@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059AF5F.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum FRONTEND_SCREEN { FRONTEND_SCREEN_NONE };
++namespace NUISystem { class CComponent; }
++template std::_Rb_tree_base<std::pair<const FRONTEND_SCREEN, NUISystem::CComponent* >, std::allocator<std::pair<const FRONTEND_SCREEN, NUISystem::CComponent* > > >::_Rb_tree_base(const std::allocator<std::pair<const FRONTEND_SCREEN, NUISystem::CComponent* > >&);
+diff --git a/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp b/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
+--- a/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
++++ b/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
+@@ -1,5 +1,9 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_00593b3f(unsigned long variant);
+-struct ListNodeOwner_00593b3f { ListNodeEntry* node; unsigned long count; ListNodeOwner_00593b3f* HashBucket_Init(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_00593b3f* ListNodeOwner_00593b3f::HashBucket_Init(unsigned long,unsigned long variant){ListNode_AllocateNode_00593b3f(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// STLport _Rb_tree constructor of std::map<CDateAndTime, CWideString> (called with the two empty objects by the map constructor)
++// Leaf: ??0?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE@ABU?$less@VCDateAndTime@@@1@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00593B3F.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++class CDateAndTime { public: long Year; unsigned long Month, Day, Hour, Minute, Second, Millisecond; };
++class CWideString { public: void* PStringData; ~CWideString(); };
++template std::_Rb_tree<CDateAndTime, std::pair<const CDateAndTime, CWideString >, std::_Select1st<std::pair<const CDateAndTime, CWideString > >, std::less<CDateAndTime >, std::allocator<std::pair<const CDateAndTime, CWideString > > >::_Rb_tree(const std::less<CDateAndTime >&, const std::allocator<std::pair<const CDateAndTime, CWideString > >&);
+diff --git a/rebuild/tests/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee_test.cpp b/rebuild/tests/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee_test.cpp
+--- a/rebuild/tests/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee_test.cpp
++++ b/rebuild/tests/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee_test.cpp
+@@ -2,16 +2,16 @@
+ #include <stddef.h>
+ #include <new>
+ class CDefString { public: long TablePos; CDefString() : TablePos(-1) { } };
+-struct CCombatAbilityData_Retail {
++struct CCombatAbilityData {
+     virtual void v00() { }
+     long PercentageChance; float SecondsDuration; float SecondsToWaitBeforeRepeat; CDefString Anim; long InterfaceType;
+-    CCombatAbilityData_Retail(long t) : PercentageChance(100), SecondsDuration(-1.0f), SecondsToWaitBeforeRepeat(0.0f), Anim(), InterfaceType(t) { }
++    CCombatAbilityData(long t) : PercentageChance(100), SecondsDuration(-1.0f), SecondsToWaitBeforeRepeat(0.0f), Anim(), InterfaceType(t) { }
+ };
+ int main()
+ {
+-    unsigned char raw[sizeof(CCombatAbilityData_Retail)]; for (unsigned i = 0; i < sizeof(raw); ++i) raw[i] = 0xAA;
+-    CCombatAbilityData_Retail* d = new (raw) CCombatAbilityData_Retail(6);
++    unsigned char raw[sizeof(CCombatAbilityData)]; for (unsigned i = 0; i < sizeof(raw); ++i) raw[i] = 0xAA;
++    CCombatAbilityData* d = new (raw) CCombatAbilityData(6);
+     if (d->PercentageChance != 100 || d->SecondsDuration != -1.0f || d->SecondsToWaitBeforeRepeat != 0.0f || d->Anim.TablePos != -1 || d->InterfaceType != 6
+-        || offsetof(CCombatAbilityData_Retail, SecondsToWaitBeforeRepeat) != 0xc || offsetof(CCombatAbilityData_Retail, InterfaceType) != 0x14 || sizeof(*d) != 0x18) { std::printf("0044c3ee_TEST FAIL\n"); return 1; }
++        || offsetof(CCombatAbilityData, SecondsToWaitBeforeRepeat) != 0xc || offsetof(CCombatAbilityData, InterfaceType) != 0x14 || sizeof(*d) != 0x18) { std::printf("0044c3ee_TEST FAIL\n"); return 1; }
+     std::printf("0044c3ee_TEST PASS\n"); return 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/46/CCombatAbilityBlockingData_operator_00461bb7_test.cpp b/rebuild/tests/00/46/CCombatAbilityBlockingData_operator_00461bb7_test.cpp
+--- a/rebuild/tests/00/46/CCombatAbilityBlockingData_operator_00461bb7_test.cpp
++++ b/rebuild/tests/00/46/CCombatAbilityBlockingData_operator_00461bb7_test.cpp
+@@ -1,10 +1,10 @@
+ #include <cstdio>
+ #include <stddef.h>
+ static int g_setcopies = 0; static int g_setassign = 0;
+-struct CCombatAbilityData_Retail {
++struct CCombatAbilityData {
+     virtual void v00() { }
+     long PercentageChance; float SecondsDuration; float SecondsToWaitBeforeRepeat; long Anim_TablePos; long InterfaceType;
+-    CCombatAbilityData_Retail& operator=(const CCombatAbilityData_Retail& o) { PercentageChance = o.PercentageChance; SecondsDuration = o.SecondsDuration; SecondsToWaitBeforeRepeat = o.SecondsToWaitBeforeRepeat; Anim_TablePos = o.Anim_TablePos; InterfaceType = o.InterfaceType; return *this; }
++    CCombatAbilityData& operator=(const CCombatAbilityData& o) { PercentageChance = o.PercentageChance; SecondsDuration = o.SecondsDuration; SecondsToWaitBeforeRepeat = o.SecondsToWaitBeforeRepeat; Anim_TablePos = o.Anim_TablePos; InterfaceType = o.InterfaceType; return *this; }
+ };
+ struct CRetailSet_EWeaponClass {
+     void* head; unsigned long size; unsigned long comp;
+@@ -12,31 +12,31 @@ struct CRetailSet_EWeaponClass {
+     CRetailSet_EWeaponClass(const CRetailSet_EWeaponClass& o) : head(o.head), size(o.size), comp(o.comp) { ++g_setcopies; }
+     CRetailSet_EWeaponClass& operator=(const CRetailSet_EWeaponClass& o) { head = o.head; size = o.size; comp = o.comp; ++g_setassign; return *this; }
+ };
+-struct CCombatAbilityBlockingData_Retail : CCombatAbilityData_Retail {
++struct CCombatAbilityBlockingData : CCombatAbilityData {
+     float BlockAngle; bool BlockCanBeBroken; bool ForceRecoilWhenBlocking; CRetailSet_EWeaponClass ValidBlockWeaponTypes; long WeaponClass;
+     virtual void v00() { }
+-    CCombatAbilityBlockingData_Retail() { }
+-    CCombatAbilityBlockingData_Retail(const CCombatAbilityBlockingData_Retail& o) : CCombatAbilityData_Retail(o), BlockAngle(o.BlockAngle), BlockCanBeBroken(o.BlockCanBeBroken), ForceRecoilWhenBlocking(o.ForceRecoilWhenBlocking), ValidBlockWeaponTypes(o.ValidBlockWeaponTypes), WeaponClass(o.WeaponClass) { }
+-    CCombatAbilityBlockingData_Retail& operator=(const CCombatAbilityBlockingData_Retail& o) { CCombatAbilityData_Retail::operator=(o); BlockAngle = o.BlockAngle; BlockCanBeBroken = o.BlockCanBeBroken; ForceRecoilWhenBlocking = o.ForceRecoilWhenBlocking; ValidBlockWeaponTypes = o.ValidBlockWeaponTypes; WeaponClass = o.WeaponClass; return *this; }
++    CCombatAbilityBlockingData() { }
++    CCombatAbilityBlockingData(const CCombatAbilityBlockingData& o) : CCombatAbilityData(o), BlockAngle(o.BlockAngle), BlockCanBeBroken(o.BlockCanBeBroken), ForceRecoilWhenBlocking(o.ForceRecoilWhenBlocking), ValidBlockWeaponTypes(o.ValidBlockWeaponTypes), WeaponClass(o.WeaponClass) { }
++    CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData& o) { CCombatAbilityData::operator=(o); BlockAngle = o.BlockAngle; BlockCanBeBroken = o.BlockCanBeBroken; ForceRecoilWhenBlocking = o.ForceRecoilWhenBlocking; ValidBlockWeaponTypes = o.ValidBlockWeaponTypes; WeaponClass = o.WeaponClass; return *this; }
+ };
+-static void Fill(CCombatAbilityBlockingData_Retail& a)
++static void Fill(CCombatAbilityBlockingData& a)
+ {
+     a.PercentageChance = 42; a.SecondsDuration = 1.5f; a.SecondsToWaitBeforeRepeat = 2.5f; a.Anim_TablePos = 77; a.InterfaceType = 3;
+     a.BlockAngle = 120.0f; a.BlockCanBeBroken = true; a.ForceRecoilWhenBlocking = false; a.ValidBlockWeaponTypes.head = (void*)0x1234; a.ValidBlockWeaponTypes.size = 2; a.WeaponClass = 5;
+ }
+-static bool Same(const CCombatAbilityBlockingData_Retail& a, const CCombatAbilityBlockingData_Retail& b)
++static bool Same(const CCombatAbilityBlockingData& a, const CCombatAbilityBlockingData& b)
+ {
+     return a.PercentageChance == b.PercentageChance && a.SecondsDuration == b.SecondsDuration && a.SecondsToWaitBeforeRepeat == b.SecondsToWaitBeforeRepeat
+         && a.Anim_TablePos == b.Anim_TablePos && a.InterfaceType == b.InterfaceType && a.BlockAngle == b.BlockAngle && a.BlockCanBeBroken == b.BlockCanBeBroken
+         && a.ForceRecoilWhenBlocking == b.ForceRecoilWhenBlocking && a.ValidBlockWeaponTypes.head == b.ValidBlockWeaponTypes.head && a.ValidBlockWeaponTypes.size == b.ValidBlockWeaponTypes.size
+-        && a.WeaponClass == b.WeaponClass && offsetof(CCombatAbilityBlockingData_Retail, BlockAngle) == 0x18 && offsetof(CCombatAbilityBlockingData_Retail, ValidBlockWeaponTypes) == 0x20
+-        && offsetof(CCombatAbilityBlockingData_Retail, WeaponClass) == 0x2c && sizeof(a) == 0x30;
++        && a.WeaponClass == b.WeaponClass && offsetof(CCombatAbilityBlockingData, BlockAngle) == 0x18 && offsetof(CCombatAbilityBlockingData, ValidBlockWeaponTypes) == 0x20
++        && offsetof(CCombatAbilityBlockingData, WeaponClass) == 0x2c && sizeof(a) == 0x30;
+ }
+ int main()
+ {
+-    CCombatAbilityBlockingData_Retail a; Fill(a);
+-    CCombatAbilityBlockingData_Retail b; b.PercentageChance = 0; b.BlockAngle = 0.0f; b.WeaponClass = 0; b.BlockCanBeBroken = false; b.ForceRecoilWhenBlocking = true;
+-    CCombatAbilityBlockingData_Retail& r = (b = a);
++    CCombatAbilityBlockingData a; Fill(a);
++    CCombatAbilityBlockingData b; b.PercentageChance = 0; b.BlockAngle = 0.0f; b.WeaponClass = 0; b.BlockCanBeBroken = false; b.ForceRecoilWhenBlocking = true;
++    CCombatAbilityBlockingData& r = (b = a);
+     if (&r != &b || !Same(a, b) || g_setassign != 1 || g_setcopies != 0) { std::printf("00461bb7_TEST FAIL\n"); return 1; }
+     std::printf("00461bb7_TEST PASS\n"); return 0;
+ }
+\ No newline at end of file

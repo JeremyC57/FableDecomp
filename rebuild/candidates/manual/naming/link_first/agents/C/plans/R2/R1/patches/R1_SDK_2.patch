@@ -1,0 +1,2963 @@
+diff --git a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+--- a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
++++ b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+@@ -1,40 +1,5 @@
+-// CHashedItem::CHashedItem(unsigned long hash) -- EH-framed: vtable 0x012B3474, the hash kept at +0x4, the 8-byte member at +0x8 default-constructed out of line
++// Thin row of 0x00C20230: the constructors of the hashed item and of the named item over it.
+ // Leaf: ??0CHashedItem@@QAE@K@Z
+-// Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F640, oracle length 78 bytes (`ret 4`). Built under /EHsc.
+-// Naming (sweep1, 2026-10-25): was landed as CVtable_012b3474::CVtable_012b3474(void*); descriptive (no PDB covers this
+-//   library). Its callers are CItemAction::CItemAction 0x00C1EEE0 (landed: `new (0x10) CHashedItem(name.GetHash())`,
+-//   push GetHash 0x00C0DBB0's result, ecx = new block; the source declares CHashedItem(unsigned long hash) 0x00C1F640)
+-//   and 0x00C1F07C. The named item 0x00C20230 (CNamedItem, 0x14 bytes) builds this same base part inline (vtable
+-//   0x012B3474, hash +4, member +8 via 0x00C35170) before its own vtable 0x012B3600.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CHashedItem::`vftable' ; mov [esi+0x4],eax ; call CMember_00c35170::CMember_00c35170 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// The item root has an empty inline destructor (no code, but EH state 0 once it is constructed); this class installs
+-// its vtable (0x012B3474), stores the hash at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C35170
+-// (labelled CBaseIntelligentPointer; the landed relocation name CMember_00c35170 is kept, since a game-side
+-// constructor 0x00A01B10 also emits that name).
+-struct CItem {
+-    virtual void v00();
+-    CItem() { }
+-    ~CItem() { }
+-};
+-
+-struct CMember_00c35170 {
+-    void* m_data;
+-    CMember_00c35170();                    // 0x00C35170
+-    ~CMember_00c35170();
+-};
+-
+-struct CHashedItem : CItem {
+-    unsigned long m_hash;                  // +0x4
+-    CMember_00c35170 m_member;             // +0x8
+-    virtual void v00();
+-    CHashedItem(unsigned long hash);
+-};
+-
+-CHashedItem::CHashedItem(unsigned long hash)
+-    : CItem()
+-    , m_hash(hash)
+-    , m_member()
+-{
+-}
++// TU: VC7.1 emits this function in the unit of the row 0x00C20230, included below with no code of its own (Option S).
++#include "../src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp"
+diff --git a/rebuild/src/compiled/00/c2/C3DVector_operator_00c256f0.cpp b/rebuild/src/compiled/00/c2/C3DVector_operator_00c256f0.cpp
+--- a/rebuild/src/compiled/00/c2/C3DVector_operator_00c256f0.cpp
++++ b/rebuild/src/compiled/00/c2/C3DVector_operator_00c256f0.cpp
+@@ -1,5 +1,6 @@
+ // C3DVector::operator==(const C3DVector&) -- exact component-wise equality of two vectors (x, then y, then z; any unordered or unequal pair answers 0)
+-// Leaf: ??8C3DVector
++// Leaf: ??8C3DVector@@QBI_NABV0@@Z
++// Naming (R1, 2026-12-24): the self was ??8C3DVector@@QBIHABV0@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C256F0, length 52 bytes. Callers: 0x00C10E8F/0x00C10EA3/
+ // 0x00C10EB1 (the landed CEnginePrimitiveRenderer2D::SetLightingParameters calls it `__fastcall` on its
+ // three vector members), 0x00C10F7E, 0x00C20378.
+@@ -9,10 +10,10 @@
+ // `xor eax,eax` false tail and the true exit is `mov eax,1` (an int result, not bool).
+ class C3DVector { public:
+     float x, y, z;
+-    int __fastcall operator==(const C3DVector& other) const;
++    bool __fastcall operator==(const C3DVector& other) const;
+ };
+ 
+-int __fastcall C3DVector::operator==(const C3DVector& other) const
++bool __fastcall C3DVector::operator==(const C3DVector& other) const
+ {
+     return x == other.x && y == other.y && z == other.z;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CCodaPlayback_GetPlayProgress_00c27890.cpp b/rebuild/src/compiled/00/c2/CCodaPlayback_GetPlayProgress_00c27890.cpp
+--- a/rebuild/src/compiled/00/c2/CCodaPlayback_GetPlayProgress_00c27890.cpp
++++ b/rebuild/src/compiled/00/c2/CCodaPlayback_GetPlayProgress_00c27890.cpp
+@@ -17,9 +17,9 @@
+ extern PKCCriticalSection g_soundLock;                   // 0x0143BAFC the audio library's module lock
+ 
+ struct CODASource;                                       // opaque CODA source object
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ extern "C" {                                             // the CODA C API (__stdcall; nothrow under /EHsc)
+-long __stdcall CODA_IsSourcePlaying(CODASource* source);             // 0x00C35CA0
+-unsigned long __stdcall CODA_GetSourcePosition(CODASource* source);  // 0x00C35CC0
+ __declspec(dllimport) unsigned long __stdcall GetTickCount(void);    // IAT 0x0143FDFC
+ }
+ 
+@@ -56,9 +56,9 @@ struct CCodaPlayback {                          // vtable 0x012B4034
+ void CCodaPlayback::GetPlayProgress(CPanel* panel, SPlayProgress* progress)
+ {
+     PKCProtectionInstance lock(&g_soundLock);
+-    if (CODA_IsSourcePlaying(m_pSource)) {
++    if (CODA_SourceIsPlaying(m_pSource)) {
+         progress->m_loopsLeft = m_loopsLeft;
+-        unsigned long position = CODA_GetSourcePosition(m_pSource);
++        unsigned long position = CODA_SourceGetPlayCursor(m_pSource);
+         if (position == 0 && m_bStarted && m_loopsLeft == 0) {
+             unsigned long now = GetTickCount();
+             if (!m_bEndTimerRunning) {
+diff --git a/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourceProperty20_00c275e0.cpp b/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourceProperty20_00c275e0.cpp
+--- a/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourceProperty20_00c275e0.cpp
++++ b/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourceProperty20_00c275e0.cpp
+@@ -21,12 +21,13 @@
+ // Flags: /O2 /Oy /W3
+ // Descriptive: Playback table 012B4034 slot 0. See PROOF.md for old bindings.
+ #define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ #include "libpk/CCodaPlayback.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_soundLock;
+-extern "C" void __stdcall New_c35b10(CHANDLE, float);
+ void CCodaPlayback::SetSourceProperty20(float value)
+ {
+     PKCProtectionInstance lock(&g_soundLock);
+-    New_c35b10(m_pSource, value);
++    CODA_SourceSetPitch(m_pSource, value);
+ }
+diff --git a/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourcePropertyFC_00c27670.cpp b/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourcePropertyFC_00c27670.cpp
+--- a/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourcePropertyFC_00c27670.cpp
++++ b/rebuild/src/compiled/00/c2/CCodaPlayback_SetSourcePropertyFC_00c27670.cpp
+@@ -20,12 +20,13 @@
+ // Flags: /O2 /Oy /W3
+ // Descriptive: Playback table 012B4034 slot 6. See PROOF.md for old bindings.
+ #define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ #include "libpk/CCodaPlayback.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_soundLock;
+-extern "C" void __stdcall CodaSource_SetPropertyFCUnlessAccepted(CHANDLE, float);
+ void CCodaPlayback::SetSourcePropertyFC(float value)
+ {
+     PKCProtectionInstance lock(&g_soundLock);
+-    CodaSource_SetPropertyFCUnlessAccepted(m_pSource, value);
++    CODA_2DSourceSetPan(m_pSource, value);
+ }
+diff --git a/rebuild/src/compiled/00/c2/CCodaPlayback_SetVolume_00c27620.cpp b/rebuild/src/compiled/00/c2/CCodaPlayback_SetVolume_00c27620.cpp
+--- a/rebuild/src/compiled/00/c2/CCodaPlayback_SetVolume_00c27620.cpp
++++ b/rebuild/src/compiled/00/c2/CCodaPlayback_SetVolume_00c27620.cpp
+@@ -1,5 +1,5 @@
+ // CCodaPlayback::SetVolume(CPanel* panel, float volume) -- under the audio module lock, scale a non-3D source's volume by the panel's master volume and hand it to CODA
+-// Leaf: ?SetVolume@CCodaPlayback@@
++// Leaf: ?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C27620, 75 bytes (`ret 8`, no EH frame). Descriptive names (no PDB or RTTI
+@@ -14,9 +14,9 @@
+ extern PKCCriticalSection g_soundLock;             // 0x0143BAFC the audio library's module lock
+ 
+ struct CODASource;                              // opaque CODA source object
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ extern "C" {                                    // the CODA C API (__stdcall; nothrow under /EHsc)
+-void __stdcall CODA_SetSourceVolume(CODASource* source, float volume);              // 0x00C35AF0
+-unsigned long __stdcall CODA_GetSourcePosition(CODASource* source);                 // 0x00C35CC0
+ long __stdcall CODA_StopSource(CODASource* source, bool immediate);                 // 0x00C35DD0
+ }
+ 
+@@ -45,5 +45,5 @@ void CCodaPlayback::SetVolume(CPanel* panel, float volume)
+     PKCProtectionInstance lock(&g_soundLock);
+     if (!m_b3D)
+         volume *= panel->m_masterVolume;
+-    CODA_SetSourceVolume(m_pSource, volume);
++    CODA_SourceSetGain(m_pSource, volume);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CCodaPlayback_Update_00c276b0.cpp b/rebuild/src/compiled/00/c2/CCodaPlayback_Update_00c276b0.cpp
+--- a/rebuild/src/compiled/00/c2/CCodaPlayback_Update_00c276b0.cpp
++++ b/rebuild/src/compiled/00/c2/CCodaPlayback_Update_00c276b0.cpp
+@@ -1,5 +1,5 @@
+ // CCodaPlayback::Update() -- under the audio module lock: note that the source has started once CODA reports a play position, and for a looping source count a pass each time the position runs past the loop point again (stopping the source after the last pass)
+-// Leaf: ?Update@CCodaPlayback@@
++// Leaf: ?Update@CCodaPlayback@@QAEXXZ
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C276B0, 164 bytes (`ret`). Descriptive names (no PDB or RTTI covers the libpk
+@@ -18,9 +18,9 @@
+ extern PKCCriticalSection g_soundLock;             // 0x0143BAFC the audio library's module lock
+ 
+ struct CODASource;                              // opaque CODA source object
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ extern "C" {                                    // the CODA C API (__stdcall; nothrow under /EHsc)
+-void __stdcall CODA_SetSourceVolume(CODASource* source, float volume);              // 0x00C35AF0
+-unsigned long __stdcall CODA_GetSourcePosition(CODASource* source);                 // 0x00C35CC0
+ long __stdcall CODA_SourcePlay(CODASource* source, long looping);                      // 0x00C35DD0
+ }
+ 
+@@ -48,7 +48,7 @@ struct CCodaPlayback {                          // vtable 0x012B4034 (landed row
+ void CCodaPlayback::Update()
+ {
+     PKCProtectionInstance lock(&g_soundLock);
+-    unsigned long position = CODA_GetSourcePosition(m_pSource);
++    unsigned long position = CODA_SourceGetPlayCursor(m_pSource);
+     if (position)
+         m_bStarted = true;
+     if (!m_bLooping)
+diff --git a/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp b/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp
+--- a/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp
++++ b/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp
+@@ -1,21 +1,14 @@
+-// Leaf: ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z
+-// Name: StoreMembersReturnThis_00c2d0c0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (StoreMembersReturnThis) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Init@T@@QAEPAU1@HH@Z was a shared catalog label, also
+-//   defined at 0x0045036F, 0x0074F4B0, 0x00C1EE00, 0x00C38330, 0x00F285C0, 0x00F28E00 and 2 more. Callers resolve through the alias table: they keep their spelling (??0CDiceSeedPair@@QAE@JJ@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Store both stack arguments at this+0 / this+4 and return `this`.
+-// __fastcall this=ecx (ret 8).
+-struct T {
+-    int first;
+-    int second;
+-    T* StoreMembersReturnThis_00c2d0c0(int a, int b);
++// CAtmosLimits::CAtmosLimits(long, long) -- stores its two arguments; the constructor PKCDeferredBank::PKCDeferredBank 0x00C14E40 makes its member m_limits with it.
++// Leaf: ??0CAtmosLimits@@QAE@JJ@Z
++// Naming (R1, 2026-12-24): the self was ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D0C0.
++struct CAtmosLimits {
++    long m_first;                                   // +0x00
++    long m_second;                                  // +0x04
++    CAtmosLimits(long first, long second);
+ };
+-T* T::StoreMembersReturnThis_00c2d0c0(int a, int b) {
+-    this->first = a;
+-    this->second = b;
+-    return this;
+-}
+\ No newline at end of file
++CAtmosLimits::CAtmosLimits(long first, long second)
++{
++    m_first = first;
++    m_second = second;
++}
+diff --git a/rebuild/src/compiled/00/c2/CFontBankStateBlock_CreateCRC_00c2d1e0.cpp b/rebuild/src/compiled/00/c2/CFontBankStateBlock_CreateCRC_00c2d1e0.cpp
+--- a/rebuild/src/compiled/00/c2/CFontBankStateBlock_CreateCRC_00c2d1e0.cpp
++++ b/rebuild/src/compiled/00/c2/CFontBankStateBlock_CreateCRC_00c2d1e0.cpp
+@@ -1,20 +1,21 @@
+-// CFontBankStateBlock::CreateCRC(long status) -- set the bank-update status on both CBankFile members at +0x18 (0x180 bytes each)
++// CInstanceManager::SetGain: gives the gain to both instances. Descriptive.
++// Leaf: ?SetGain@CInstanceManager@@QAEXM@Z
++// Naming (R1, 2026-12-24): the self was ?SetBanksUpdateStatus@CFontBankStateBlock@@QAEXJ@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2D1E0, length 48 bytes.
+-// Callees: CBankFile::SetBankUpdateStatus @ 0x00C38850 (on each bank, the status). Shape: the loop strength-reduced to a running bank address in esi and a
+-// count-down in edi (two iterations, `nop`-aligned top), `ret 4`. The manifest label "CFontBankStateBlock::CreateCRC" is propagated (the body sets a status).
+-struct CBankFile_00c2d1e0 {
+-    unsigned char _body[0x180];
+-    void SetBankUpdateStatus(long status);         // 0x00C38850
++class CInstance { public:
++    unsigned char m_body[0x180];
++    CInstance();                                     // 0x00C39130
++    ~CInstance();                                    // 0x00C38B20
++    void SetScale(float scale);                      // 0x00C38850
+ };
+-
+-struct CFontBankStateBlock {
+-    unsigned char      _pad[0x18];
+-    CBankFile_00c2d1e0 m_banks[2];                 // +0x18
+-    void SetBanksUpdateStatus(long status);
++class CInstanceManager { public:
++    unsigned char m_pad00[0x18];
++    CInstance m_instances[2];                        // +0x18
++    void SetGain(float gain);
+ };
+ 
+-void CFontBankStateBlock::SetBanksUpdateStatus(long status)
++void CInstanceManager::SetGain(float gain)
+ {
+     for (int i = 0; i < 2; ++i)
+-        m_banks[i].SetBankUpdateStatus(status);
+-}
+\ No newline at end of file
++        m_instances[i].SetScale(gain);
++}
+diff --git a/rebuild/src/compiled/00/c2/CInputEvent_CompareEvents_00c25ce0.cpp b/rebuild/src/compiled/00/c2/CInputEvent_CompareEvents_00c25ce0.cpp
+--- a/rebuild/src/compiled/00/c2/CInputEvent_CompareEvents_00c25ce0.cpp
++++ b/rebuild/src/compiled/00/c2/CInputEvent_CompareEvents_00c25ce0.cpp
+@@ -1,5 +1,6 @@
+ // CInputEvent::CompareEvents(const SEventKey& a, const SEventKey& b) -- equality of two 16-byte event keys (static __fastcall)
+-// Leaf: CompareEvents
++// Leaf: ??8@YI_NABVCSampleRef@@0@Z
++// Naming (R1, 2026-12-24): the self was ?CompareEvents@SEventKey@@SI_NABU1@0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25CE0, length 112 bytes.
+ // Callees: the key's first-word getter @ 0x00C25C60 (`mov eax,[ecx] ; ret`, catalogued as CInputEvent::GetKey).
+ // Callers: the 0x00C24760 / 0x00C247A0 `__stdcall` wrappers pass `&x->key` (+0x18) of two records in ecx/edx.
+@@ -8,37 +9,33 @@
+ // Key layout: +0 a block pointer (its +4 word is the identity compared for low indices), +4 a reference pointer,
+ // +8 an index (below 0x8000 = compare the blocks' ids; 0 = compare the references, else the block pointers),
+ // +0xc the kind.
+-#pragma auto_inline(off)
+-struct SEventBlock {
+-    unsigned long m_0;
+-    unsigned long m_id;                            // +0x04
+-};
+-struct SEventKey {
+-    SEventBlock*  m_pBlock;                        // +0x00
+-    void*         m_pRef;                          // +0x04
+-    unsigned long m_index;                         // +0x08
+-    unsigned long m_kind;                          // +0x0c
+-    SEventBlock* GetBlock() const;                 // 0x00C25C60
+-    static bool __fastcall CompareEvents(const SEventKey& a, const SEventKey& b);
++#define FABLE_RETAIL_CSAMPLEREF_GETSAMPLE
++#include "libpk/CSampleRef.h"
++
++struct CSample {
++    void* m_vtable;                                  // +0x00
++    unsigned long m_id;                              // +0x04
+ };
+ 
+-SEventBlock* SEventKey::GetBlock() const
++#pragma auto_inline(off)                             // Fable.exe calls the accessor and keeps edx across it: its body is known here
++CSample* CSampleRef::GetSample() const
+ {
+-    return m_pBlock;
++    return reinterpret_cast<CSample*>(Sample);
+ }
+ 
+-bool __fastcall SEventKey::CompareEvents(const SEventKey& a, const SEventKey& b)
++// Key1 is the bank, Key2 the index of the sample in it, Key3 the kind.
++bool __fastcall operator==(const CSampleRef& a, const CSampleRef& b)
+ {
+-    if (a.m_kind != b.m_kind)
++    if (a.Key3 != b.Key3)
+         return false;
+-    if (a.m_index != b.m_index)
++    if (a.Key2 != b.Key2)
+         return false;
+-    if (a.m_index < 0x8000 && a.GetBlock()->m_id != b.GetBlock()->m_id)
++    if ((unsigned long)a.Key2 < 0x8000 && a.GetSample()->m_id != b.GetSample()->m_id)
+         return false;
+-    if (a.m_index == 0) {
+-        if (a.m_pRef && b.m_pRef)
+-            return a.m_pRef == b.m_pRef;
+-        return a.m_pBlock == b.m_pBlock;
++    if (a.Key2 == 0) {
++        if (a.Key1 && b.Key1)
++            return a.Key1 == b.Key1;
++        return a.Sample == b.Sample;
+     }
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CInputEvent_GetKey_00c25c60.cpp b/rebuild/src/compiled/00/c2/CInputEvent_GetKey_00c25c60.cpp
+--- a/rebuild/src/compiled/00/c2/CInputEvent_GetKey_00c25c60.cpp
++++ b/rebuild/src/compiled/00/c2/CInputEvent_GetKey_00c25c60.cpp
+@@ -1,15 +1,16 @@
+ // Member getter at this+0x0. __fastcall this=ecx. pack(1) keeps the field at
+-// Leaf: ?GetIntMember_00c25c60@T@@QAEHXZ
++// Leaf: ?GetSample@CSampleRef@@QBEPAUCSample@@XZ
++// Naming (R1, 2026-12-24): the self was ?GetIntMember_00c25c60@T@@QAEHXZ.
+ // Name: GetIntMember_00c25c60 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+ //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+ // the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    int field;
+-    int GetIntMember_00c25c60();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c25c60() { return this->field; }
+\ No newline at end of file
++#define FABLE_RETAIL_CSAMPLEREF_GETSAMPLE
++#include "libpk/CSampleRef.h"
++
++CSample* CSampleRef::GetSample() const
++{
++    return reinterpret_cast<CSample*>(Sample);
++}
+diff --git a/rebuild/src/compiled/00/c2/CInputEvent_LessThanComparator_00c25d50.cpp b/rebuild/src/compiled/00/c2/CInputEvent_LessThanComparator_00c25d50.cpp
+--- a/rebuild/src/compiled/00/c2/CInputEvent_LessThanComparator_00c25d50.cpp
++++ b/rebuild/src/compiled/00/c2/CInputEvent_LessThanComparator_00c25d50.cpp
+@@ -1,5 +1,6 @@
+ // CInputEvent::LessThanComparator(const SEventKey& a, const SEventKey& b) -- strict ordering of two 16-byte event keys (static __fastcall)
+-// Leaf: LessThanComparator
++// Leaf: ??M@YI_NABVCSampleRef@@0@Z
++// Naming (R1, 2026-12-24): the self was ?LessThanComparator@SEventKey@@SI_NABU1@0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25D50, length 136 bytes.
+ // Callees: the key's first-word getter @ 0x00C25C60 (`mov eax,[ecx] ; ret`, catalogued as CInputEvent::GetKey).
+ // Callers: the 0x00C24780 / 0x00C247C0 `__stdcall` wrappers pass `&x->key` (+0x18) of two records in ecx/edx.
+@@ -8,37 +9,33 @@
+ // Key layout: +0 a block pointer (its +4 word is the identity compared for low indices), +4 a reference pointer,
+ // +8 an index (below 0x8000 = compare the blocks' ids; 0 = compare the references, else the block pointers),
+ // +0xc the kind.
+-#pragma auto_inline(off)
+-struct SEventBlock {
+-    unsigned long m_0;
+-    unsigned long m_id;                            // +0x04
+-};
+-struct SEventKey {
+-    SEventBlock*  m_pBlock;                        // +0x00
+-    void*         m_pRef;                          // +0x04
+-    unsigned long m_index;                         // +0x08
+-    unsigned long m_kind;                          // +0x0c
+-    SEventBlock* GetBlock() const;                 // 0x00C25C60
+-    static bool __fastcall LessThanComparator(const SEventKey& a, const SEventKey& b);
++#define FABLE_RETAIL_CSAMPLEREF_GETSAMPLE
++#include "libpk/CSampleRef.h"
++
++struct CSample {
++    void* m_vtable;                                  // +0x00
++    unsigned long m_id;                              // +0x04
+ };
+ 
+-SEventBlock* SEventKey::GetBlock() const
++#pragma auto_inline(off)                             // Fable.exe calls the accessor and keeps edx across it: its body is known here
++CSample* CSampleRef::GetSample() const
+ {
+-    return m_pBlock;
++    return reinterpret_cast<CSample*>(Sample);
+ }
+ 
+-bool __fastcall SEventKey::LessThanComparator(const SEventKey& a, const SEventKey& b)
++// Key1 is the bank, Key2 the index of the sample in it, Key3 the kind.
++bool __fastcall operator<(const CSampleRef& a, const CSampleRef& b)
+ {
+-    if (a.m_kind != b.m_kind)
+-        return a.m_kind < b.m_kind;
+-    if (a.m_index != b.m_index)
+-        return a.m_index < b.m_index;
+-    if (a.m_index < 0x8000 && a.GetBlock()->m_id != b.GetBlock()->m_id)
+-        return a.GetBlock()->m_id < b.GetBlock()->m_id;
+-    if (a.m_index == 0) {
+-        if (a.m_pRef && b.m_pRef)
+-            return a.m_pRef < b.m_pRef;
+-        return a.m_pBlock < b.m_pBlock;
++    if (a.Key3 != b.Key3)
++        return (unsigned long)a.Key3 < (unsigned long)b.Key3;
++    if (a.Key2 != b.Key2)
++        return (unsigned long)a.Key2 < (unsigned long)b.Key2;
++    if ((unsigned long)a.Key2 < 0x8000 && a.GetSample()->m_id != b.GetSample()->m_id)
++        return a.GetSample()->m_id < b.GetSample()->m_id;
++    if (a.Key2 == 0) {
++        if (a.Key1 && b.Key1)
++            return (unsigned long)a.Key1 < (unsigned long)b.Key1;
++        return a.Sample < b.Sample;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CIsThingAlive_operator_00c21e90.cpp b/rebuild/src/compiled/00/c2/CIsThingAlive_operator_00c21e90.cpp
+--- a/rebuild/src/compiled/00/c2/CIsThingAlive_operator_00c21e90.cpp
++++ b/rebuild/src/compiled/00/c2/CIsThingAlive_operator_00c21e90.cpp
+@@ -1,13 +1,19 @@
+-// Leaf: ?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ
+-// Name: ForwardToMemberVirtual_00c21e90 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Op@C@@QAEXXZ was a shared catalog label, also
+-//   defined at 0x00C21EA0. Callers resolve through the alias table: they keep their spelling (?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token C is a pre-existing stand-in, kept because renaming it would move other symbols.
+-#include "rebuild_abi.h"
+-struct V { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); };
+-struct C { char p[0x228]; V s228; void ForwardToMemberVirtual_00c21e90(); };
+-void C::ForwardToMemberVirtual_00c21e90(){ this->s228.s9(); }
+\ No newline at end of file
++// CSoundEventSet::AddPlayer(CPhysicalPlayer*) -- hands the player to the list at +0x228 (its slot 9).
++// Leaf: ?AddPlayer@CSoundEventSet@@QAEXPAUCPhysicalPlayer@@@Z
++// Naming (R1, 2026-12-24): the self was ?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C21E90.
++struct CPhysicalPlayer;
++struct CPlayerListInterface {
++    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
++    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
++    virtual void Add(CPhysicalPlayer* player);
++};
++struct CSoundEventSet {
++    unsigned char        m_pad000[0x228];
++    CPlayerListInterface m_players;                 // +0x228
++    void AddPlayer(CPhysicalPlayer* player);
++};
++void CSoundEventSet::AddPlayer(CPhysicalPlayer* player)
++{
++    m_players.Add(player);
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
+@@ -1,13 +1,21 @@
+-// Leaf: ?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z
++// Leaf: ??_GCHashedTableItem@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c20090 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor held only by the RTTI-less vftable at 0x012B3570 (slot 8); the table's landed class name CVtable_012b3570 is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c1f5f0(); void* ScalarDeletingDestructor_00c20090(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c20090(unsigned flags) {
+-    this->Dtor_00c1f5f0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {
++CHashedTableItem* EmitCHashedTableItem()
++{
++    return new CHashedTableItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
+@@ -1,13 +1,21 @@
+-// Leaf: ?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z
++// Leaf: ??_GCNamedRowItem@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c200b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor held only by the RTTI-less vftable at 0x012B3594 (slot 8); the table's landed class name CIntelligentPointer_00c1fcc0 is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c200d0(); void* ScalarDeletingDestructor_00c200b0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c200b0(unsigned flags) {
+-    this->Dtor_00c200d0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {
++CNamedRowItem* EmitCNamedRowItem()
++{
++    return new CNamedRowItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
+@@ -1,13 +1,21 @@
+-// Leaf: ?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z
++// Leaf: ??_GCNamedListItem@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c20130 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor held only by the RTTI-less vftable at 0x012B35B8 (slot 8); the table's landed class name CIntelligentPointer_00c1fd60 is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c20150(); void* ScalarDeletingDestructor_00c20130(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c20130(unsigned flags) {
+-    this->Dtor_00c20150();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {
++CNamedListItem* EmitCNamedListItem()
++{
++    return new CNamedListItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
+@@ -1,13 +1,21 @@
+-// Leaf: ?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z
++// Leaf: ??_GCNamedTableItem@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c201b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor held only by the RTTI-less vftable at 0x012B35DC (slot 8); the table's landed class name CIntelligentPointer_00c1fe00 is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c201d0(); void* ScalarDeletingDestructor_00c201b0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c201b0(unsigned flags) {
+-    this->Dtor_00c201d0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {
++CNamedTableItem* EmitCNamedTableItem()
++{
++    return new CNamedTableItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
+@@ -1,15 +1,17 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c202f0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
++// Leaf: ??_GCNamedItem@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {
++CNamedItem* EmitCNamedItem()
+ {
+-    CLandscapeBackgroundPatch_dtor_00c202f0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    return new CNamedItem(static_cast<CItemEmitVftable*>(0));
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c259c0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c259c0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c259c0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c259c0.cpp
+@@ -1,15 +1,16 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c259c0@T@@QAEPAXI@Z
++// Leaf: ??_GCInputObject_00c48290@@QAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c259c0@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c259c0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c354a0(); void* ScalarDeletingDestructor_00c259c0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c259c0(unsigned flags) {
+-    this->Dtor_00c354a0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++struct CInputObject_00c48290 { public:
++    ~CInputObject_00c48290();                       // out of line in Fable.exe: 0x00C354A0
++};
++void DeleteCInputObject_00c48290(CInputObject_00c48290* object)
++{
++    delete object;
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aab0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aab0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aab0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aab0.cpp
+@@ -1,15 +1,16 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z
++// Leaf: ??_GCSoundResource@@QAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c2aab0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c37930(); void* ScalarDeletingDestructor_00c2aab0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2aab0(unsigned flags) {
+-    this->Dtor_00c37930();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++struct CSoundResource { public:
++    ~CSoundResource();                       // out of line in Fable.exe: 0x00C37930
++};
++void DeleteCSoundResource(CSoundResource* object)
++{
++    delete object;
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp
+@@ -1,15 +1,16 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2ef90@T@@QAEPAXI@Z
++// Leaf: ??_GSSampleHeader@@QAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c2ef90@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c2ef90 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c3b840(); void* ScalarDeletingDestructor_00c2ef90(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2ef90(unsigned flags) {
+-    this->Dtor_00c3b840();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++struct SSampleHeader { public:
++    ~SSampleHeader();                       // out of line in Fable.exe: 0x00C3B840
++};
++void DeleteSSampleHeader(SSampleHeader* object)
++{
++    delete object;
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp
+@@ -1,15 +1,16 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2efc0@T@@QAEPAXI@Z
++// Leaf: ??_GSDriverRecord@@QAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c2efc0@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c2efc0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c3b960(); void* ScalarDeletingDestructor_00c2efc0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2efc0(unsigned flags) {
+-    this->Dtor_00c3b960();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++struct SDriverRecord { public:
++    ~SDriverRecord();                       // out of line in Fable.exe: 0x00C3B960
++};
++void DeleteSDriverRecord(SDriverRecord* object)
++{
++    delete object;
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp
+@@ -1,15 +1,16 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2eff0@T@@QAEPAXI@Z
++// Leaf: ??_GCEventRecord@@QAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c2eff0@T@@QAEPAXI@Z.
+ // Name: ScalarDeletingDestructor_00c2eff0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c3b6b0(); void* ScalarDeletingDestructor_00c2eff0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2eff0(unsigned flags) {
+-    this->Dtor_00c3b6b0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++struct CEventRecord { public:
++    ~CEventRecord();                       // out of line in Fable.exe: 0x00C3B6B0
++};
++void DeleteCEventRecord(CEventRecord* object)
++{
++    delete object;
++}
+diff --git a/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp b/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp
+--- a/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp
++++ b/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp
+@@ -1,4 +1,6 @@
+-// CMailboxQueue_00c26cd0::PostMessage(CMailboxMessage_00c26cd0* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// CRequestWorker::Push(PKCRequest* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// Leaf: ?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z
++// Naming (R1, 2026-12-24): the self was ?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z.
+ // DEF62 insn (2026-12-09, RN62-1): the local VC6-style vector template is now std::vector<PKCRequest*> with its out-of-line
+ //   _Insert_n (0x00C14270), the one spelling that address has; the element base was the made-up CMailboxMessageBase_00c26cd0. The parameter type
+ //   and this self are unchanged (FLAGS: the self / Push binder split of this address stays).
+@@ -19,7 +21,7 @@
+ // element, a conversion temporary VC homes in the argument's own dead slot (`mov eax,[esp+1Ch] ; lea edx,[esp+1Ch] ; mov [esp+20h],eax`);
+ // the EH state-0 store is scheduled among the pushes; the semaphore member's Release, then the lock's destructor at state -1.
+ // Flags: /EHsc
+-struct CMailboxQueue_00c26cd0;
++struct CRequestWorker;
+ 
+ #include "libpk/PKCProtectionInstance.h"
+ 
+@@ -29,8 +31,6 @@ struct PKCRequest {                          // the queue element (was CMailboxM
+     long m_id;
+ };
+ 
+-struct CMailboxMessage_00c26cd0 : PKCRequest {
+-};
+ 
+ namespace std {
+ template <class T> class allocator;
+@@ -49,16 +49,16 @@ public:
+ };
+ }
+ 
+-struct CMailboxQueue_00c26cd0 {
++struct CRequestWorker {
+     unsigned char _pad[0x18];
+     std::vector<PKCRequest*> m_pending;   // +0x18
+     PKCSemaphore m_semaphore;                  // +0x28
+-    void PostMessage(CMailboxMessage_00c26cd0* message);
++    void Push(PKCRequest* message);
+ };
+ 
+-void CMailboxQueue_00c26cd0::PostMessage(CMailboxMessage_00c26cd0* message)
++void CRequestWorker::Push(PKCRequest* message)
+ {
+     PKCProtectionInstance lock((PKCCriticalSection*)this);
+-    m_pending.insert(m_pending.end(), message);
++    m_pending.insert(m_pending.end(), (PKCRequest*)(void*)message);
+     m_semaphore.Release();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp b/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp
+--- a/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp
++++ b/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp
+@@ -1,4 +1,6 @@
+-// CMailboxQueue_00c27130::PostMessage(CMailboxMessage_00c27130* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// CStreamRequestWorker::Push(PKCStreamRequest* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// Leaf: ?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z
++// Naming (R1, 2026-12-24): the self was ?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z.
+ // DEF62 insn (2026-12-09, RN62-1): the local VC6-style vector template is now std::vector<PKCStreamRequest*> with its out-of-line
+ //   _Insert_n (0x00C14080), the one spelling that address has; the element base was the made-up CMailboxMessageBase_00c27130. The parameter type
+ //   and this self are unchanged (FLAGS: the self / Push binder split of this address stays).
+@@ -19,7 +21,7 @@
+ // element, a conversion temporary VC homes in the argument's own dead slot (`mov eax,[esp+1Ch] ; lea edx,[esp+1Ch] ; mov [esp+20h],eax`);
+ // the EH state-0 store is scheduled among the pushes; the semaphore member's Release, then the lock's destructor at state -1.
+ // Flags: /EHsc
+-struct CMailboxQueue_00c27130;
++struct CStreamRequestWorker;
+ 
+ #include "libpk/PKCProtectionInstance.h"
+ 
+@@ -29,8 +31,6 @@ struct PKCStreamRequest {                          // the queue element (was CMa
+     long m_id;
+ };
+ 
+-struct CMailboxMessage_00c27130 : PKCStreamRequest {
+-};
+ 
+ namespace std {
+ template <class T> class allocator;
+@@ -49,16 +49,16 @@ public:
+ };
+ }
+ 
+-struct CMailboxQueue_00c27130 {
++struct CStreamRequestWorker {
+     unsigned char _pad[0x18];
+     std::vector<PKCStreamRequest*> m_pending;   // +0x18
+     PKCSemaphore m_semaphore;                  // +0x28
+-    void PostMessage(CMailboxMessage_00c27130* message);
++    void Push(PKCStreamRequest* message);
+ };
+ 
+-void CMailboxQueue_00c27130::PostMessage(CMailboxMessage_00c27130* message)
++void CStreamRequestWorker::Push(PKCStreamRequest* message)
+ {
+     PKCProtectionInstance lock((PKCCriticalSection*)this);
+-    m_pending.insert(m_pending.end(), message);
++    m_pending.insert(m_pending.end(), (PKCStreamRequest*)(void*)message);
+     m_semaphore.Release();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp b/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
+--- a/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
++++ b/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
+@@ -15,35 +15,16 @@
+ // funclet destroys it on `this` with no offset); the hashed-item base, whose own destructor is out of line too, so
+ // state 1's funclet destroys the whole base through it rather than the member; and the class itself (vtable,
+ // state 1, the name constructed from the first argument). `this` is kept in the frame for the unwind funclets.
+-class CString {
+-public:
+-    char* m_pchData;                       // +0
+-    CString(const CString& stringSrc);     // 0x00C0DAB0
+-    ~CString();                            // 0x00C0BA40
+-};
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
++#include "libpk/CItem.h"
+ 
+-namespace N_00c35170 { struct CMember8 {  // 8 bytes, default-constructed out of line (the landed 0x00C35170 is labelled
+-    unsigned char _body[0x8];              // CBaseIntelligentPointer::CBaseIntelligentPointer, a name a game-side
+-    CMember8();                            // 0x00C35170 constructor (0x00A01B10) also emits, so the landed
+-    ~CMember8();                           // relocation name is kept)
+-}; } using N_00c35170::CMember8;
+-
+-struct __declspec(novtable) CItem {        // polymorphic root at +0 (no vtable store of its own) with an out-of-line
+-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
+-    ~CItem();                              // destroys it on `this` (+0), which is why the root owns the vptr
+-};
+-
+-struct CHashedItem : CItem {               // 0x10 bytes, vtable 0x012B3474
+-    unsigned long m_hash;                  // +4
+-    CMember8 m_pointer;                    // +8
+-    CHashedItem(unsigned long hash) : m_hash(hash), m_pointer() { }
+-    ~CHashedItem();                        // out of line: the unwind funclet for state 1 destroys the whole base through it
+-};
+-
+-struct CNamedItem : CHashedItem {          // 0x14 bytes, vtable 0x012B3600
+-    CString m_name;                        // +0x10
+-    CNamedItem(const CString& name, unsigned long hash);
+-};
++// The hashed item's constructor (0x00C1F640) stands here too: VC7.1 expands it in the named item's, as Fable.exe has it.
++CHashedItem::CHashedItem(unsigned long hash)
++    : m_hash(hash)
++{
++}
+ 
+ CNamedItem::CNamedItem(const CString& name, unsigned long hash)
+     : CHashedItem(hash), m_name(name)
+diff --git a/rebuild/src/compiled/00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp b/rebuild/src/compiled/00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp
+--- a/rebuild/src/compiled/00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp
++++ b/rebuild/src/compiled/00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp
+@@ -1,6 +1,7 @@
+ // CPKSerialisedShaderGroup_00c2ee80::Transfer(PKSerialiseCParser& parser) -- libpk serialiser: check/write the record version (1), then transfer the three embedded sub-records in order, failing on the first that fails
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2EE80, length 76 bytes (80 with int3 padding).
+-// Leaf: Transfer
++// Leaf: ?Transfer@CBankData@@QAE_NAAVPKSerialiseCParser@@@Z
++// Naming (R1, 2026-12-24): the self was ?Transfer@CPKSerialisedShaderGroup_00c2ee80@@QAEHAAUPKSerialiseCParser@@@Z.
+ // Callees: PKSerialiseCParser version transfer @ 0x00C31D40 (thiscall on the parser, `push 1`: reading compares
+ // the stored dword with 1 via the 4-byte TransferSize 0x00C31B50, writing sends it), sub-record transfers
+ // @ 0x00C2F7D0 (+0x00), 0x00C2FA20 (+0x10), 0x00C2FC70 (+0x20) (each thiscall, parser by reference, `ret 4`, bool results tested with `test al,al`).
+@@ -13,29 +14,24 @@
+ // 0x00C31990) and calls this on its own `this`.
+ // Shape: a chain of nested ifs with one `return 1` and a shared `return 0` (an int result: `mov eax,1` /
+ // `xor eax,eax`, not the 8-bit bool form); the parser reference stays in edi.
+-struct PKSerialiseCParser {
+-    void*         m_pReader;                        // +0x00 (null when writing)
+-    void*         m_pStream;                        // +0x04
+-    bool TransferVersion(unsigned long version);    // 0x00C31D40
++#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
++#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
++#include "engine/PKSerialiseCParser.h"
++struct SSampleHeader;
++struct SDriverRecord;
++struct CEventRecord;
++template <class T> class CBankRecordList { public:
++    unsigned char _body[0x10];
++    bool Transfer(PKSerialiseCParser* parser);
+ };
+-
+-struct CPKSubRecordA { unsigned char _body[0x10]; bool Transfer(PKSerialiseCParser& parser); };   // 0x00C2F7D0
+-struct CPKSubRecordB { unsigned char _body[0x10]; bool Transfer(PKSerialiseCParser& parser); };   // 0x00C2FA20
+-struct CPKSubRecordC { unsigned char _body[0x10]; bool Transfer(PKSerialiseCParser& parser); };   // 0x00C2FC70
+-
+-struct CPKSerialisedShaderGroup_00c2ee80 {
+-    CPKSubRecordA m_first;     // +0x00
+-    CPKSubRecordB m_second;    // +0x10
+-    CPKSubRecordC m_third;     // +0x20
+-    int Transfer(PKSerialiseCParser& parser);
++struct CBankData {
++    CBankRecordList<SSampleHeader> m_samples;        // +0x00, 0x00C2F7D0
++    CBankRecordList<SDriverRecord> m_drivers;        // +0x10, 0x00C2FA20
++    CBankRecordList<CEventRecord> m_events;          // +0x20, 0x00C2FC70
++    bool Transfer(PKSerialiseCParser& parser);
+ };
+ 
+-int CPKSerialisedShaderGroup_00c2ee80::Transfer(PKSerialiseCParser& parser)
++bool CBankData::Transfer(PKSerialiseCParser& parser)
+ {
+-    if (parser.TransferVersion(1))
+-        if (m_first.Transfer(parser))
+-            if (m_second.Transfer(parser))
+-                if (m_third.Transfer(parser))
+-                    return 1;
+-    return 0;
+-}
+\ No newline at end of file
++    return parser.TransferVersion(1) && m_samples.Transfer(&parser) && m_drivers.Transfer(&parser) && m_events.Transfer(&parser);
++}
+diff --git a/rebuild/src/compiled/00/c2/CPanelFailedAllocationHandler_OnAllocationFailed_00c22080.cpp b/rebuild/src/compiled/00/c2/CPanelFailedAllocationHandler_OnAllocationFailed_00c22080.cpp
+--- a/rebuild/src/compiled/00/c2/CPanelFailedAllocationHandler_OnAllocationFailed_00c22080.cpp
++++ b/rebuild/src/compiled/00/c2/CPanelFailedAllocationHandler_OnAllocationFailed_00c22080.cpp
+@@ -17,13 +17,13 @@
+ //   `xor eax,eax` exit after the success epilogue, as retail (every early-return / `||` spelling put the zero exit
+ //   inline after the Covers() test).
+ 
+-struct CPanel;
++struct CSoundEventManager;
+ 
+ struct CStreamBuffer {                          // the stream buffer record of the panel's queues
+     unsigned char _pad00[0x10];
+     long          m_size;                       // +0x10
+     bool Covers(long key);                      // 0x00C26280
+-    void Release(CPanel* panel);                // 0x00C26390
++    void Release(CSoundEventManager* manager);                // 0x00C26390
+     ~CStreamBuffer();                           // 0x00C26400 (empty, out of line)
+ };
+ 
+@@ -34,7 +34,7 @@ struct CStreamBufferQueue {                     // polymorphic queue member of t
+     virtual CStreamBuffer* GetFirst();          // slot 11 (+0x2C)
+ };
+ 
+-struct CPanel {                                 // the event manager under this row's older name (its callees are bound with CPanel*)
++struct CSoundEventManager {                                 // the event manager under this row's older name (its callees are bound with CPanel*)
+     unsigned char      _pad000[0x2b4];
+     CStreamBufferQueue m_idleBuffers;           // +0x2B4
+     unsigned char      _pad2b8[0x2e4 - 0x2b8];
+@@ -48,15 +48,15 @@ struct CPanel {                                 // the event manager under this
+ 
+ int CPanelFailedAllocationHandler::HandleFailedAllocation(long)
+ {
+-    CStreamBuffer* buffer = ((CPanel*)m_pManager)->m_idleBuffers.GetFirst();
++    CStreamBuffer* buffer = ((CSoundEventManager*)m_pManager)->m_idleBuffers.GetFirst();
+     if (!buffer) {
+-        buffer = ((CPanel*)m_pManager)->m_busyBuffers.GetFirst();
++        buffer = ((CSoundEventManager*)m_pManager)->m_busyBuffers.GetFirst();
+         if (buffer && buffer->Covers(m_key))
+             buffer = 0;
+     }
+     if (buffer) {
+-        ((CPanel*)m_pManager)->DetachBuffer(buffer);
+-        buffer->Release(((CPanel*)m_pManager));
++        ((CSoundEventManager*)m_pManager)->DetachBuffer(buffer);
++        buffer->Release(((CSoundEventManager*)m_pManager));
+         delete buffer;
+         return 1;
+     }
+diff --git a/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp b/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp
+--- a/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp
++++ b/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp
+@@ -13,6 +13,7 @@
+ #include "libpk/PKCProtectionInstance.h"
+ #include "engine/C3DVector.h"
+ #define FABLE_RETAIL_CODA_API
++#define FABLE_RETAIL_CODA_SOURCE_API
+ #include "engine/CodaPositionApi.h"
+ 
+ extern PKCCriticalSection g_soundLock;             // 0x0143BAFC the audio library's module lock
+@@ -38,12 +39,6 @@ struct SCodaSampleDesc {                        // 28-byte sample description (f
+ };
+ typedef float (__stdcall* CODARangeCallback)(long, long, long, long);
+ extern "C" {                                    // the CODA C API (__stdcall; nothrow under /EHsc)
+-void __stdcall CODA_SetSourceEnvelope(CODASource* source, const SCodaEnvelope* envelope);   // 0x00C35B30
+-CODASample* __stdcall CODA_BufferCreate(const SCodaSampleDesc* desc);                // 0x00C36080 (landed self row _CODA_BufferCreate@4)
+-void __stdcall CODA_SetSourceRangeCallback(CODASource* source, CODARangeCallback callback, long user);   // 0x00C33F20
+-void __stdcall CODA_SetSourcePropertyFCUnlessAccepted(CODASource* source, float value);  // 0x00C35F20
+-void __stdcall CODA_SetSourceVolume(CODASource* source, float volume);              // 0x00C35AF0
+-void __stdcall CODA_SetSourcePitch(CODASource* source, float pitch);                // 0x00C35B10
+ void __stdcall CODA_SourceSetPlayCursor(CODASource* source, unsigned long cursor);  // 0x00C35E30
+ long __stdcall CODA_SourcePlay(CODASource* source, long looping);                   // 0x00C35DD0
+ }
+@@ -57,7 +52,7 @@ struct CAudioFormat {                           // +0x18 of the stream buffer
+     unsigned long GetBlockAlign();              // 0x00C2D7D0
+     long HasLoop();                             // 0x00C2D8E0
+     unsigned long GetLoopStart() const;         // 0x00C2D900
+-    unsigned long GetLoopEnd() const;           // 0x00C2D910
++    unsigned long GetLoopEnd(void);           // 0x00C2D910
+     float GetBytesPerSample();                  // 0x00C2D970
+ };
+ struct CSoundEventManager;
+@@ -73,12 +68,12 @@ struct CSoundEvent {
+     CStreamBuffer* m_pBuffer;                   // +0xA4
+ };
+ struct CPhysicalPlayer;
+-struct CPlayerList { void Add(CPhysicalPlayer* player); };   // 0x00C21E90
++struct CSoundEventSet { void AddPlayer(CPhysicalPlayer* player); };   // 0x00C21E90   // 0x00C21E90
+ #include "libpk/CAudioResources.h"
+          // 0x00C1C460
+ struct CSoundEventManager {
+     unsigned char _pad000[0x2c];
+-    CPlayerList m_players;                      // +0x2C
++    CSoundEventSet m_players;                      // +0x2C
+     unsigned char _pad030[0x7bc - 0x30];
+     CAudioResources* Resources;                    // +0x7BC
+     float m_masterVolume;                       // +0x7C0
+@@ -145,7 +140,7 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
+     envelope.m_startVolume = 0.0f;
+     envelope.m_holdA = 0.0f;
+     envelope.m_endVolume = 1.0f;
+-    CODA_SetSourceEnvelope(m_pSource, &envelope);
++    CODA_SourceSetLevelEnvelope(m_pSource, reinterpret_cast<const _CLEVELENVELOPE*>(&envelope));
+     SCodaSampleDesc sample;
+     switch (buffer->m_format.m_formatTag) {
+     case 0: sample.m_type = 1; break;
+@@ -175,11 +170,11 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
+     }
+     sample.m_length = buffer->m_format.m_length;
+     sample.m_data = buffer->GetData(manager);
+-    m_pSample = CODA_BufferCreate(&sample);
++    m_pSample = (CODASample*)CODA_BufferCreate(reinterpret_cast<const _CBUFFERDESC*>(&sample));
+     m_length = buffer->m_format.m_length;
+     m_bStarted = false;
+     m_bStopped = false;
+-    manager->m_players.Add(this);
++    manager->m_players.AddPlayer(this);
+     if (offset < m_length) {
+         if (desc->m_mode != 0) {
+             if (m_b3D) {
+@@ -189,20 +184,20 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
+                 CVECTOR location;
+                 memcpy(&location,&position,sizeof(location));
+                 CODA_3DSourceSetPosition(m_pSource,&location);
+-                CODA_SetSourceRangeCallback(m_pSource, FullRange, 0);
++                CODA_3DSourceSetDistanceCallback(m_pSource, reinterpret_cast<CDISTANCECALLBACK>(FullRange), 0);
+             }
+         } else {
+-            CODA_SetSourcePropertyFCUnlessAccepted(m_pSource, desc->m_distance);
++            CODA_2DSourceSetPan(m_pSource, desc->m_distance);
+         }
+         UpdateManagerTime(manager);
+-        CODA_SetSourceVolume(m_pSource, 0.0f);
+-        CODA_SetSourcePitch(m_pSource, pitch);
++        CODA_SourceSetGain(m_pSource, 0.0f);
++        CODA_SourceSetPitch(m_pSource, pitch);
+         CODA_SourceSetBuffer(m_pSource, m_pSample);
+         CODA_SourceSetPlayCursor(m_pSource, offset);
+         manager->Resources->UpdateSourcePositions();
+         CODA_SourcePlay(m_pSource, IsLooping());
+         if (!m_b3D)
+             gain *= manager->m_masterVolume;
+-        CODA_SetSourceVolume(m_pSource, gain);
++        CODA_SourceSetGain(m_pSource, gain);
+     }
+ }
+diff --git a/rebuild/src/compiled/00/c2/CQueueOwner00c279e0_Flush_00c279e0.cpp b/rebuild/src/compiled/00/c2/CQueueOwner00c279e0_Flush_00c279e0.cpp
+--- a/rebuild/src/compiled/00/c2/CQueueOwner00c279e0_Flush_00c279e0.cpp
++++ b/rebuild/src/compiled/00/c2/CQueueOwner00c279e0_Flush_00c279e0.cpp
+@@ -11,13 +11,15 @@
+ // Flags: /O2 /Oy /W3
+ // Descriptive: Playback table 012B4034 slot 4. See PROOF.md for old bindings.
+ #define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ #include "libpk/CCodaPlayback.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CNavigation_00c35c50;
+ extern PKCCriticalSection g_soundLock;
+-void __stdcall ProcessQueue_00c35c50(CHANDLE, long, long);
+ void CCodaPlayback::ResetPlayback()
+ {
+     m_loopsLeft = 0;
+     PKCProtectionInstance lock(&g_soundLock);
+-    ProcessQueue_00c35c50(m_pSource, 0, 0);
++    CODA_SourceReleaseEnvelopes(m_pSource, 0);
+ }
+diff --git a/rebuild/src/compiled/00/c2/CSampleRef_Release_00c25cb0.cpp b/rebuild/src/compiled/00/c2/CSampleRef_Release_00c25cb0.cpp
+--- a/rebuild/src/compiled/00/c2/CSampleRef_Release_00c25cb0.cpp
++++ b/rebuild/src/compiled/00/c2/CSampleRef_Release_00c25cb0.cpp
+@@ -6,13 +6,13 @@
+ // ?Release@CSampleRef@@QAEXXZ here. Was `CParticleHandle::~CParticleHandle` on a local model; now on the shared header.
+ // Shape: the pointer is loaded first and the zero stores are scheduled around it; no null test before the call.
+ #include "libpk/CSampleRef.h"
+-class CSoundSample { public: void Release(); };   // 0x00C1EA40
++struct CSample { void Release(); };   // 0x00C1EA40
+ 
+ void CSampleRef::Release()
+ {
+     Key1 = 0;
+     Key2 = 0;
+     Key3 = 0;
+-    Sample->Release();
++    reinterpret_cast<CSample*>(Sample)->Release();
+     Sample = 0;
+ }
+diff --git a/rebuild/src/compiled/00/c2/CScriptMailboxClient00c27a20_CancelPending_00c27a20.cpp b/rebuild/src/compiled/00/c2/CScriptMailboxClient00c27a20_CancelPending_00c27a20.cpp
+--- a/rebuild/src/compiled/00/c2/CScriptMailboxClient00c27a20_CancelPending_00c27a20.cpp
++++ b/rebuild/src/compiled/00/c2/CScriptMailboxClient00c27a20_CancelPending_00c27a20.cpp
+@@ -15,14 +15,16 @@
+ // Flags: /O2 /Oy /W3
+ // Descriptive: Playback table 012B4034 slot 5. See PROOF.md for old bindings.
+ #define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ #include "libpk/CCodaPlayback.h"
+ #include "libpk/PKCProtectionInstance.h"
++struct CStateObject;
+ extern PKCCriticalSection g_soundLock;
+ struct CMailboxTarget;
+-void __stdcall NotifyTarget(CMailboxTarget*, long, long);
+ void CCodaPlayback::Finish()
+ {
+     PKCProtectionInstance lock(&g_soundLock);
+-    NotifyTarget(static_cast<CMailboxTarget*>(m_pSource), 0, 0);
++    CODA_SourceStop(m_pSource, 0);
+     m_bLooping = false;
+ }
+diff --git a/rebuild/src/compiled/00/c2/CTCScriptedControl_IsActive_00c20370.cpp b/rebuild/src/compiled/00/c2/CTCScriptedControl_IsActive_00c20370.cpp
+--- a/rebuild/src/compiled/00/c2/CTCScriptedControl_IsActive_00c20370.cpp
++++ b/rebuild/src/compiled/00/c2/CTCScriptedControl_IsActive_00c20370.cpp
+@@ -1,15 +1,15 @@
+-class CTCScriptedControl { public:
+-    char pad[0xc];
+-    char m_field0c;
+-};
+-
+-extern bool __fastcall CTCScriptedControl_Compare(CTCScriptedControl* self, CTCScriptedControl* other);
+ 
+-int __fastcall CTCScriptedControl_IsActive(CTCScriptedControl* self, CTCScriptedControl* other)
++// Leaf: ??8@YI_NABUCSoundPosition@@0@Z
++// Naming (R1, 2026-12-24): the self was ?CTCScriptedControl_IsActive@@YIHPAVCTCScriptedControl@@0@Z.
++class C3DVector { public:
++    float x, y, z;
++    bool __fastcall operator==(const C3DVector& other) const;      // 0x00C256F0
++};
++struct CSoundPosition {
++    C3DVector m_position;                            // +0x00
++    bool m_relative;                                 // +0x0c
++};
++bool __fastcall operator==(const CSoundPosition& a, const CSoundPosition& b)
+ {
+-    if (self->m_field0c == other->m_field0c) {
+-        if (CTCScriptedControl_Compare(self, other))
+-            return 1;
+-    }
+-    return 0;
+-}
+\ No newline at end of file
++    return a.m_relative == b.m_relative && a.m_position == b.m_position;
++}
+diff --git a/rebuild/src/compiled/00/c2/CTCTavernGame_IsBetting_00c2d8e0.cpp b/rebuild/src/compiled/00/c2/CTCTavernGame_IsBetting_00c2d8e0.cpp
+--- a/rebuild/src/compiled/00/c2/CTCTavernGame_IsBetting_00c2d8e0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCTavernGame_IsBetting_00c2d8e0.cpp
+@@ -1,18 +1,14 @@
+-// Leaf: ?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z
+-// Name: IsAnyMemberNonZero_00c2d8e0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (IsAnyMemberNonZero) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?IsBetting@@YI_NPAVCTCTavernGame@@@Z was a shared catalog label, also
+-//   defined at 0x00C3C980. Callers resolve through the alias table: they keep their spelling (?HasLoop@CAudioFormat@@QAEJXZ), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: real name possible ?IsBetting@CTCTavernGame@@QAE_NXZ on ?IsBetting@@YI_NPAVCTCTavernGame@@@Z.
+-class CTCTavernGame { public:
+-    unsigned int pad0;   // +0
+-    unsigned int a;      // +4
+-    unsigned int b;      // +8
++// CAudioFormat::HasLoop() -- true when a loop start or a loop end is set.
++// Leaf: ?HasLoop@CAudioFormat@@QAEJXZ
++// Naming (R1, 2026-12-24): the self was ?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D8E0.
++struct CAudioFormat {
++    unsigned long m_length;                         // +0x00
++    unsigned long m_loopStart;                      // +0x04
++    unsigned long m_loopEnd;                        // +0x08
++    long HasLoop();
+ };
+-
+-bool __fastcall IsAnyMemberNonZero_00c2d8e0(CTCTavernGame *self)
++long CAudioFormat::HasLoop()
+ {
+-    return self->a > 0 || self->b > 0;
+-}
+\ No newline at end of file
++    return m_loopStart > 0 || m_loopEnd > 0;
++}
+diff --git a/rebuild/src/compiled/00/c2/CVectorulong00c29480_Ucopy_00c29480.cpp b/rebuild/src/compiled/00/c2/CVectorulong00c29480_Ucopy_00c29480.cpp
+--- a/rebuild/src/compiled/00/c2/CVectorulong00c29480_Ucopy_00c29480.cpp
++++ b/rebuild/src/compiled/00/c2/CVectorulong00c29480_Ucopy_00c29480.cpp
+@@ -1,32 +1,6 @@
+-// CVector_ulong_00c29480::_Ucopy(unsigned long* first, unsigned long* last, unsigned long* ptr) -- VC7-era Dinkumware vector<4-byte scalar>::_Ucopy: memmove [first, last) to the raw storage at ptr and return ptr advanced by the element count
+-// Leaf: _Ucopy
++// Thin row of 0x00C295B0: the vector insertion that calls this function.
++// Leaf: ??$_Ucopy@PAPAVCHeader@PKCHandleBasedMemoryPool@@@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV23@00@Z
++// Naming (R1, 2026-12-24): the self was ?_Ucopy@CVector_ulong_00c29480@@QAEPAKPAK00@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C29480, length 43 bytes (+ int3 padding), `ret 0Ch`.
+-// Callers: the vector<unsigned long> _Insert_n @ 0x00C295B0 (calls 0x00C29718 / 0x00C29764), the InsertRange of the landed
+-//   CVector_ulong_00c29b30::push_back @ 0x00C29B30 (its _Ufill neighbour 0x00C29840 carries the PDB label
+-//   `vector<unsigned int>::_Ufill`).
+-// Callees: memmove (MSVCR71 import, IAT 0x01440144).
+-// Shape: Dinkumware `template<class _Iter> pointer _Ucopy(_Iter _First, _Iter _Last, pointer _Ptr)` is a thiscall member
+-//   that never reads `this` (three stack arguments, `ret 0Ch`); `_Uninitialized_copy` on a scalar pointer range reduces
+-//   to `_Uninit_copy(..., _Scalar_ptr_iterator_tag)`: `count = _Last - _First; return (T*)memmove(_Ptr, _First, count *
+-//   sizeof(T)) + count;` -- the byte count is computed once into esi (`sar 2 ; lea esi,[eax*4]`) and re-added to
+-//   memmove's result.
+-// Layout: the VC7 vector<unsigned long> of the landed 0x00C29B30 (allocator word +0, first +4, last +8, end +0xC).
+-// Label correction: the catalog's `_Umove<NGameText::CDataBankEntry**>` is the FableWin (VC8) name of the byte-identical
+-//   NGameText instance; this one is the vector<unsigned long> of the 0x00C29B30 TU, and the VC7.1 member is `_Ucopy`.
+-typedef unsigned int size_t;
+-extern "C" __declspec(dllimport) void* __cdecl memmove(void* dest, const void* src, size_t count);   // IAT 0x01440144 (MSVCR71)
+-
+-class CVector_ulong_00c29480 {
+-public:
+-    long           _Alval;                     // +0x0 (the empty allocator padded to a word)
+-    unsigned long* _Myfirst;                   // +0x4
+-    unsigned long* _Mylast;                    // +0x8
+-    unsigned long* _Myend;                     // +0xC
+-    unsigned long* _Ucopy(unsigned long* first, unsigned long* last, unsigned long* ptr);
+-};
+-
+-unsigned long* CVector_ulong_00c29480::_Ucopy(unsigned long* first, unsigned long* last, unsigned long* ptr)
+-{
+-    size_t count = (size_t)(last - first);
+-    return (unsigned long*)memmove(ptr, first, count * sizeof(*first)) + count;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C295B0, included below with no code of its own (Option S).
++#include "../src/compiled/00/c2/stdvectorPKCHandleBasedMemoryPoolCHeader_Insertn_00c295b0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3420Derived00c202f0_CVtable012b3420Derived00c202f0_00c202f0.cpp b/rebuild/src/compiled/00/c2/CVtable012b3420Derived00c202f0_CVtable012b3420Derived00c202f0_00c202f0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3420Derived00c202f0_CVtable012b3420Derived00c202f0_00c202f0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3420Derived00c202f0_CVtable012b3420Derived00c202f0_00c202f0.cpp
+@@ -1,21 +1,5 @@
+-// CNamedItem::~CNamedItem() -- destroys the name, then the hash-keyed item
++// Thin row of 0x00C20230: the unit that stores the class table.
+ // Leaf: ??1CNamedItem@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C202F0, 74 bytes. Called by the deleting destructor 0x00C202D0 (slot 8 of table 0x012B3600).
+-// Shape: compiler-generated: the class declares no destructor (owner, 2026-12-23, for this address). A written-out body would store the class table 0x012B3600 first; retail does not.
+-//   ~CHashedItem 0x00C1FEA0 is expanded; the unwind funclet 0x012129F0 calls it.
+-// Flags: /EHsc
+-// Home: a pick-any COMDAT.
+-// Callee: CString::~CString 0x00C0BA40.
+-// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+-#define FABLE_RETAIL_CSTRING_BUILDERS
+-#define FABLE_RETAIL_CNAMEDITEM_CTOR
+-#define FABLE_RETAIL_CITEM_TABLES
+-#include "libpk/CItem.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail: calls the class's destructor, so that this file emits it as a pick-any copy, as every other unit does.
+-void DestroyCNamedItem(CNamedItem* object)
+-{
+-    object->CNamedItem::~CNamedItem();
+-}
+-}
++// TU: VC7.1 emits this function in the unit of the row 0x00C20230, included below with no code of its own (Option S).
++#include "../src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CWorld_DrawGetEnvironment_00c26280.cpp b/rebuild/src/compiled/00/c2/CWorld_DrawGetEnvironment_00c26280.cpp
+--- a/rebuild/src/compiled/00/c2/CWorld_DrawGetEnvironment_00c26280.cpp
++++ b/rebuild/src/compiled/00/c2/CWorld_DrawGetEnvironment_00c26280.cpp
+@@ -1,10 +1,12 @@
+-class CWorld { public:
++class CStreamBuffer { public:
++// Leaf: ?Covers@CStreamBuffer@@QAE_NJ@Z
++// Naming (R1, 2026-12-24): the self was ?DrawGetEnvironment@CWorld@@QAEHI@Z.
+     char pad[0x10];
+     unsigned int m_val;
+-    int DrawGetEnvironment(unsigned int threshold);
++    bool Covers(long size);
+ };
+ 
+-int CWorld::DrawGetEnvironment(unsigned int threshold)
++bool CStreamBuffer::Covers(long size)
+ {
+-    return this->m_val >= threshold ? 1 : 0;
++    return m_val >= (unsigned int)size;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FindLargestFreeArea_00c28050.cpp b/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FindLargestFreeArea_00c28050.cpp
+--- a/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FindLargestFreeArea_00c28050.cpp
++++ b/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FindLargestFreeArea_00c28050.cpp
+@@ -1,40 +1,6 @@
+-// Leaf: ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ
+-// Name: FindLargestFreeArea_00c28050 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (FindLargestFreeArea) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token PKCHandleBasedMemoryPool is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// PKCHandleBasedMemoryPool::FindLargestFreeArea() -- walk the free list of the bucket holding the largest-free-area size (+0x1c; bucket = size >> 9 capped at 255) and return the first area of exactly that size; null when none
++// Thin row of 0x00C28870: the pool class, whose defragmenter calls this function.
++// Leaf: ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ
++// Naming (R1, 2026-12-24): the self was ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28050, length 48 bytes.
+-// Shape: `shr eax,9 ; cmp eax,0FFh ; jb`, the aligned loop over `[eax+14h]`, `xor eax,eax`.
+-struct SFreeArea_00c28050 {                           // a pool area record: resource word, size, padding, the free-list links
+-    void*            m_pResource;                  // +0x00
+-    unsigned char    _pad04[4];
+-    long             m_size;                       // +0x08
+-    short            m_padding;                    // +0x0c
+-    unsigned char    m_state;                      // +0x0e ('T' = taken, 'N' = free)
+-    unsigned char    _pad0f;
+-    SFreeArea_00c28050** m_pPrevLink;                 // +0x10 (the link that points at this area)
+-    SFreeArea_00c28050*  m_pNext;                     // +0x14
+-};
+-
+-class PKCHandleBasedMemoryPool { public:
+-    unsigned char       _pad[0x1c];
+-    long                m_largestFreeArea;         // +0x1c
+-    unsigned char       _pad20[0x1c];
+-    SFreeArea_00c28050* m_freeLists[256];          // +0x3c
+-    SFreeArea_00c28050* FindLargestFreeArea_00c28050();
+-};
+-
+-SFreeArea_00c28050* PKCHandleBasedMemoryPool::FindLargestFreeArea_00c28050()
+-{
+-    long size = m_largestFreeArea;
+-    unsigned long bucket = (unsigned long)size >> 9;
+-    if (bucket >= 0xff)
+-        bucket = 0xff;
+-    for (SFreeArea_00c28050* area = m_freeLists[bucket]; area; area = area->m_pNext) {
+-        if (area->m_size == size)
+-            return area;
+-    }
+-    return 0;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C28870, included below with no code of its own (Option S).
++#include "../src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp"
+diff --git a/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FreeHandle_00c28610.cpp b/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FreeHandle_00c28610.cpp
+--- a/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FreeHandle_00c28610.cpp
++++ b/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_FreeHandle_00c28610.cpp
+@@ -1,5 +1,6 @@
+ // PKCHandleBasedMemoryPool::FreeHandle(long handle) -- clears a released handle's slot and pushes the handle onto the free-handle chain
+-// Leaf: FreeHandle
++// Leaf: ?FreeHandle@PKCHandleBasedMemoryPool@@QAEXJ@Z
++// Naming (R1, 2026-12-24): the self was ?FreeHandle@CHandleBasedMemoryPool_Retail@@QAEXJ@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28610, length 38 bytes (+10 int3 padding). The catalog label
+ // "CTCInventoryBase::GetCategoryWithIndex" is propagated and wrong: the only caller is PKCHandleBasedMemoryPool::FreeAllocation
+ // (0x00C28690, which reads the header pointer from the same table at +0x440 before calling this), so the body is the pool's
+@@ -13,14 +14,14 @@ union CHandleSlot {
+     CHeader* Header;                                             // a live handle's block header
+     long     NextFreeHandle;                                     // a free handle's link in the free-handle chain
+ };
+-struct CHandleBasedMemoryPool_Retail {
++class PKCHandleBasedMemoryPool { public:
+     unsigned char _pad_0x000[0x440];
+     CHandleSlot*  Handles;                                       // +0x440 (CArray<CHandleInfo> data pointer)
+     unsigned char _pad_0x444[0x8];
+     long          FirstUnusedHandle;                             // +0x44C
+     void FreeHandle(long handle);
+ };
+-void CHandleBasedMemoryPool_Retail::FreeHandle(long handle)
++void PKCHandleBasedMemoryPool::FreeHandle(long handle)
+ {
+     CHandleSlot& slot = Handles[handle];
+     slot.Header = 0;
+diff --git a/rebuild/src/compiled/00/c2/global_DrawGetEnvironment_00c2d900.cpp b/rebuild/src/compiled/00/c2/global_DrawGetEnvironment_00c2d900.cpp
+--- a/rebuild/src/compiled/00/c2/global_DrawGetEnvironment_00c2d900.cpp
++++ b/rebuild/src/compiled/00/c2/global_DrawGetEnvironment_00c2d900.cpp
+@@ -1,13 +1,13 @@
+-int __fastcall GetIntMember_00c2d900(const unsigned char* self)
+-// Leaf: ?GetIntMember_00c2d900@@YIHPBE@Z
+-// Name: GetIntMember_00c2d900 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?DrawGetEnvironment@@YIHPBE@Z was a shared catalog label, also
+-//   defined at 0x00C38870, 0x00C38880, 0x00C38890, 0x00C42AC0, 0x00C4C010, 0x00C4C020. Callers resolve through the alias table: they keep their spelling (?GetLoopStart@CAudioFormat@@QBEKXZ; ?GetLoopStart@CSampleInfo@@QBEKXZ), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
++// CAudioFormat::GetLoopStart() const -- the loop start at +0x04.
++// Leaf: ?GetLoopStart@CAudioFormat@@QBEKXZ
++// Naming (R1, 2026-12-24): the self was ?GetIntMember_00c2d900@@YIHPBE@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D900.
++struct CAudioFormat {
++    unsigned long m_length;                         // +0x00
++    unsigned long m_loopStart;                      // +0x04
++    unsigned long GetLoopStart() const;
++};
++unsigned long CAudioFormat::GetLoopStart() const
+ {
+-    return *reinterpret_cast<const int*>(self + 4);
+-}
+\ No newline at end of file
++    return m_loopStart;
++}
+diff --git a/rebuild/src/compiled/00/c2/global_OnInitialActivate_00c2d2d0.cpp b/rebuild/src/compiled/00/c2/global_OnInitialActivate_00c2d2d0.cpp
+--- a/rebuild/src/compiled/00/c2/global_OnInitialActivate_00c2d2d0.cpp
++++ b/rebuild/src/compiled/00/c2/global_OnInitialActivate_00c2d2d0.cpp
+@@ -1,3 +1,14 @@
+-struct OA { void h1(int a); void h2(); };
+-// Leaf: ?fn_00c2d2d0@@YIXPAUOA@@@Z
+-void __fastcall fn_00c2d2d0(OA* self){ self->h1(0); self->h2(); }
+\ No newline at end of file
++
++// Leaf: ?Update@CInstanceManager@@QAE_NXZ
++// Naming (R1, 2026-12-24): the self was ?fn_00c2d2d0@@YIXPAUOA@@@Z.
++class CInstanceManager { public:
++    void FadeOutAll(float time);                     // 0x00C2D210
++    bool StartIdleInstances();                       // 0x00C2D160
++    bool Update();
++};
++
++bool CInstanceManager::Update()
++{
++    FadeOutAll(0.0f);
++    return StartIdleInstances();
++}
+diff --git a/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp b/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp
+@@ -1,42 +1,38 @@
+-// C3DMeshVolume_00c2d2f0::C3DMeshVolume_00c2d2f0(void*, const C3DVector*, void*, void*, void*, void*) -- EH-framed constructor: the origin copied memberwise from the second argument, three words at +0xc..+0x14 from the third to fifth, an array of two 0x180-byte parts at +0x18 built through `__ehvec_ctor` (state 0), the word at +0x31c from the first argument and +0x318 zeroed, the member at +0x320 built out of line (@ 0x00C2D1A0, state 1), the byte at +0x33c cleared, then every part bound to the sixth argument (@ 0x00C38850)
+-// Vendor naming wave V1 (one address, one name): 0x00C2D1A0 ??0SPKVoiceSettings@@QAE@XZ (was ??0CVolumeData_00c2d2f0@@QAE@XZ)
++// CInstanceManager::CInstanceManager: the two streams a sound player fades between. The parts of the reader first, then what CInstance::Update is given. Descriptive.
++// Leaf: ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
++// Naming (R1, 2026-12-24): the self was ??0C3DMeshVolume_00c2d2f0@@QAE@PAXPBUC3DVector_00c2d2f0@@0000@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2D2F0, oracle length 192 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov eax,[esp+18h] ; mov edx,[eax] ; push ebx ; push ebp ; push esi ; mov esi,ecx ; push edi ; mov [ecx],edx ; mov edx,[eax+4] ; push offset ~CMeshPart ; mov [ecx+4],edx ; mov eax,[eax+8] ; mov edx,[esp+34h] ; push offset CMeshPart::CMeshPart ; push 2 ; mov [ecx+8],eax ; mov ecx,[esp+38h] ; mov eax,[esp+40h] ; push 180h ; lea edi,[esi+18h] ; push edi ; mov [esp+24h],esi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],eax ; call __ehvec_ctor ; mov ecx,[esp+24h] ; xor ebx,ebx ; mov [esi+31Ch],ecx ; lea ecx,[esi+320h] ; mov [esp+1Ch],ebx ; mov [esi+318h],ebx ; call CVolumeData::CVolumeData ; mov ebp,[esp+38h] ; mov [esi+33Ch],bl ; mov byte ptr [esp+1Ch],1 ; mov ebx,2 ; loop: push ebp ; mov ecx,edi ; call CMeshPart::Bind ; add edi,180h ; dec ebx ; jne loop ; ...
+-// The vector copy is a user copy constructor (dword moves); the bind loop is a counted pointer
+-// walk. The manifest label is a description; the classes are named by address.
+-struct C3DVector_00c2d2f0 {              // POD: the copy is a plain dword block move
+-    float x, y, z;
++struct SBufferedReaderSegment { unsigned long m_0, m_4, m_8; };
++class PKCFileManager;
++class CInstance { public:
++    unsigned char m_body[0x180];
++    CInstance();                                     // 0x00C39130
++    ~CInstance();                                    // 0x00C38B20
++    void SetScale(float scale);                      // 0x00C38850
+ };
+-
+-struct CMeshPart_00c2d2f0 {                // 0x180 bytes
+-    unsigned char _body[0x180];
+-    CMeshPart_00c2d2f0();                  // 0x00C39130
+-    ~CMeshPart_00c2d2f0();                 // 0x00C38B20
+-    void Bind(void* owner);                // 0x00C38850
+-};
+-
+-struct SPKVoiceSettings {              // +0x320
+-    unsigned char _body[0x1c];
+-    SPKVoiceSettings();                // 0x00C2D1A0
+-    ~SPKVoiceSettings();
++struct SThemeRequest {
++    unsigned char m_body[0x1C];
++    SThemeRequest();                              // 0x00C2D1A0
++    ~SThemeRequest();
+ };
+-
+-struct C3DMeshVolume_00c2d2f0 {
+-    C3DVector_00c2d2f0 m_origin;           // +0
+-    void* m_c;
+-    void* m_10;
+-    void* m_14;
+-    CMeshPart_00c2d2f0 m_parts[2];         // +0x18
++class CInstanceManager { public:
++    SBufferedReaderSegment m_segment;                // +0x000
++    unsigned long m_frames;                          // +0x00C
++    unsigned long m_frameSamples;                    // +0x010
++    unsigned long m_primeFrames;                     // +0x014
++    CInstance m_instances[2];                        // +0x018
+     long m_318;
+-    void* m_pOwner;                        // +0x31c
+-    SPKVoiceSettings m_data;           // +0x320
++    PKCFileManager* m_pFiles;                        // +0x31C
++    SThemeRequest m_request;                      // +0x320
+     bool m_33c;
+-    C3DMeshVolume_00c2d2f0(void* owner, const C3DVector_00c2d2f0* origin, void* a, void* b, void* c, void* binder);
++    CInstanceManager(PKCFileManager* files, const SBufferedReaderSegment& segment, unsigned long frames, unsigned long frameSamples,
++                     unsigned long primeFrames, float gain);
+ };
+ 
+-C3DMeshVolume_00c2d2f0::C3DMeshVolume_00c2d2f0(void* owner, const C3DVector_00c2d2f0* origin, void* a, void* b, void* c, void* binder)
+-    : m_origin(*origin), m_c(a), m_10(b), m_14(c), m_318(0), m_pOwner(owner), m_data(), m_33c(false)
++CInstanceManager::CInstanceManager(PKCFileManager* files, const SBufferedReaderSegment& segment, unsigned long frames, unsigned long frameSamples,
++                                   unsigned long primeFrames, float gain)
++    : m_segment(segment), m_frames(frames), m_frameSamples(frameSamples), m_primeFrames(primeFrames), m_318(0), m_pFiles(files), m_request(), m_33c(false)
+ {
+     for (long i = 0; i < 2; ++i)
+-        m_parts[i].Bind(binder);
+-}
+\ No newline at end of file
++        m_instances[i].SetScale(gain);
++}
+diff --git a/rebuild/src/compiled/00/c2/unattributed_CArtResourceSet00c2d3b0_00c2d3b0.cpp b/rebuild/src/compiled/00/c2/unattributed_CArtResourceSet00c2d3b0_00c2d3b0.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_CArtResourceSet00c2d3b0_00c2d3b0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CArtResourceSet00c2d3b0_00c2d3b0.cpp
+@@ -1,36 +1,38 @@
+-// CArtResourceSet_00c2d3b0::~CArtResourceSet_00c2d3b0() -- EH-framed destructor: an out-of-line reset with 0 (@ 0x00C2D210, state 1), the member at +0x324 destroyed (@ 0x00C167C0, state 0), then the two 0x180-byte elements at +0x18 destroyed through `__ehvec_dtor` (element destructor @ 0x00C38B20)
+-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C38B20 ??1CActivationReceptor_00c38b20@@QAE@XZ (was ??1CElement_00c2d3b0@@QAE@XZ)
++// CInstanceManager::~CInstanceManager() -- EH-framed destructor: an out-of-line reset with 0 (@ 0x00C2D210, state 1), the member at +0x324 destroyed (@ 0x00C167C0, state 0), then the two 0x180-byte elements at +0x18 destroyed through `__ehvec_dtor` (element destructor @ 0x00C38B20)
++// Leaf: ??1CInstanceManager@@QAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1CArtResourceSet_00c2d3b0@@QAE@XZ.
++// Vendor naming V2 (plan phase 1, one address, one name): 0x00C38B20 ??1CInstance@@QAE@XZ (was ??1CElement_00c2d3b0@@QAE@XZ)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2D3B0, oracle length 105 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; push 0 ; mov dword ptr [esp+14h],1 ; call Reset ; lea ecx,[esi+324h] ; mov byte ptr [esp+10h],0 ; call ~CMember ; push offset ~CElement ; push 2 ; push 180h ; add esi,18h ; push esi ; mov dword ptr [esp+20h],-1 ; call __ehvec_dtor ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
++// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; push 0 ; mov dword ptr [esp+14h],1 ; call FadeOutAll ; lea ecx,[esi+324h] ; mov byte ptr [esp+10h],0 ; call ~CMember ; push offset ~CElement ; push 2 ; push 180h ; add esi,18h ; push esi ; mov dword ptr [esp+20h],-1 ; call __ehvec_dtor ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+ // Members are destroyed last to first: the member at +0x324 under state 0 (the array alive), then
+ // the array (state -1: nothing else remains). The class stores no vtable. The manifest label is
+ // propagated garbage; the class is named by address.
+ // Funclet fix (2026-11-09, chunk 896): retail's unwind funclet 0x01213B0A is `mov ecx,[ebp-10h] ; add ecx,320h ; jmp 0x00C162A0`, and 0x00C162A0 is `add ecx,4 ; jmp 0x00C167C0`: the state-1 object is a holder at +0x320 whose implicit destructor destroys the member at +0x324. The member alone at +0x324 gave `add ecx,324h` (the parent body is unchanged).
+-struct CActivationReceptor_00c38b20 {                 // 0x180 bytes
++struct CInstance {                 // 0x180 bytes
+     unsigned char _body[0x180];
+-    ~CActivationReceptor_00c38b20();                  // 0x00C38B20
++    ~CInstance();                  // 0x00C38B20
+ };
+ 
+-struct CMember_00c2d3b0 {                  // +0x324
++struct PKCWideString {                  // +0x324
+     unsigned char _body[4];
+-    ~CMember_00c2d3b0();                   // 0x00C167C0
++    ~PKCWideString();                   // 0x00C167C0
+ };
+ 
+ struct CUnprovenHolder_00c162a0 {            // +0x320: its implicit destructor destroys the member at +4; the unwind funclet
+     unsigned char _pad[4];                 // calls the out-of-line copy (retail 0x00C162A0: add ecx,4 ; jmp 0x00C167C0)
+-    CMember_00c2d3b0 m_member;             // +0x324
++    PKCWideString m_member;             // +0x324
+ };
+ 
+-struct CArtResourceSet_00c2d3b0 {
++struct CInstanceManager {
+     unsigned char _pad[0x18];
+-    CActivationReceptor_00c38b20 m_items[2];          // +0x18
++    CInstance m_items[2];          // +0x18
+     unsigned char _pad2[0x8];
+     CUnprovenHolder_00c162a0 m_holder;       // +0x320 (the member at +0x324 is its +4)
+-    void Reset(long mode);                 // 0x00C2D210
+-    ~CArtResourceSet_00c2d3b0();
++    void FadeOutAll(float);                 // 0x00C2D210
++    ~CInstanceManager();
+ };
+ 
+-CArtResourceSet_00c2d3b0::~CArtResourceSet_00c2d3b0()
++CInstanceManager::~CInstanceManager()
+ {
+-    Reset(0);
++    FadeOutAll(0);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/unattributed_CPlaybackLogStatus00c27760_00c27760.cpp b/rebuild/src/compiled/00/c2/unattributed_CPlaybackLogStatus00c27760_00c27760.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_CPlaybackLogStatus00c27760_00c27760.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CPlaybackLogStatus00c27760_00c27760.cpp
+@@ -8,11 +8,11 @@
+ // Retail bytes:  ... sub esp,10h ; push ebx ; push esi ; mov esi,ecx ; push offset g_playbackSection ; lea ecx,[esp+14h] ; mov dword ptr [esp+10h],0 ; call CProfileLock::CProfileLock ; mov eax,[esi+0Ch] ; mov ebx,1 ; push eax ; mov [esp+24h],ebx ; call IsPlaying ; test eax,eax ; je idle ; mov ecx,[g_pchNil] ; push edi ; mov [esp+0Ch],ecx ; push offset "CODA reports source IS playing" ; lea ecx,[esp+10h] ; mov byte ptr [esp+28h],2 ; call CString::Assign ; mov edx,[esi+0Ch] ; push edx ; call GetPosition ; mov edx,offset "(" ; lea ecx,[esp+0Ch] ; mov edi,eax ; call Append ; mov edx,edi ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset "/" ; mov ecx,eax ; call Append ; mov edx,[esi+20h] ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset ")" ; mov ecx,eax ; call Append ; mov esi,[esp+2Ch] ; lea eax,[esp+0Ch] ; push eax ; mov ecx,esi ; call CString::CString(const CString&) ; lea ecx,[esp+0Ch] ; mov [esp+10h],ebx ; mov byte ptr [esp+24h],bl ; call ~CString ; lea ecx,[esp+14h] ; mov byte ptr [esp+24h],0 ; call ~CProfileLock ; pop edi ; mov eax,esi ; ... ret 4 ; idle: mov esi,[esp+28h] ; push offset "CODA reports source is NOT playing" ; mov ecx,esi ; call CString::CString(const char*) ; lea ecx,[esp+10h] ; mov [esp+0Ch],ebx ; mov byte ptr [esp+20h],0 ; call ~CProfileLock ; ... mov eax,esi ; ... ret 4
+ #define FABLE_RETAIL_CCODAPLAYBACK_GETSTATUS
+ #include "libpk/PKCProtectionInstance.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ #include "libpk/CCodaPlayback.h"
+ extern PKCCriticalSection g_soundLock;   // 0x0143BAFC
+ extern char* _afxPchNil;            // 0x0139C900
+-extern "C" long __stdcall CODA_IsSourcePlaying(void* source);             // 0x00C35CA0: +0x10 flags & 0x217
+-extern "C" unsigned long __stdcall CODA_GetSourcePosition(void* source);   // 0x00C35CC0
+ 
+ class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+     char* m_pchData;
+@@ -28,10 +28,10 @@ class CString { public:                  // MFC-style string: one word, the shar
+ CString CCodaPlayback::GetStatus()
+ {
+     PKCProtectionInstance lock(&g_soundLock);
+-    if (CODA_IsSourcePlaying(m_pSource)) {
++    if (CODA_SourceIsPlaying(m_pSource)) {
+         CString line;
+         line = "CODA reports source IS playing";
+-        unsigned long position = CODA_GetSourcePosition(m_pSource);
++        unsigned long position = CODA_SourceGetPlayCursor(m_pSource);
+         line << "(" << position << "/" << m_length << ")";
+         return line;
+     }
+diff --git a/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10.cpp b/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10.cpp
+@@ -1,16 +1,17 @@
+-// CPredicateChain_00c26c10::CPredicateChain_00c26c10(void*) -- EH-framed constructor: the base built out of line (@ 0x00C1C810, state 0), the member at +0x18 zeroed inline (words +4..+0xc, state 1), the member at +0x28 built with (0, 30000) (@ 0x00C29FC0, state 2), the node pointer at +0x2c zeroed, then a 0x20-byte node allocated (`new`, state 3) and built inline (base @ 0x00C2A230 with 0x3000, vtable 0x012B4010, the argument, the two members and `this` at +0x10..+0x1c), stored at +0x2c and registered (@ 0x00C2A270)
++// CRequestWorker::CRequestWorker(void*) -- EH-framed constructor: the base built out of line (@ 0x00C1C810, state 0), the member at +0x18 zeroed inline (words +4..+0xc, state 1), the member at +0x28 built with (0, 30000) (@ 0x00C29FC0, state 2), the node pointer at +0x2c zeroed, then a 0x20-byte node allocated (`new`, state 3) and built inline (base @ 0x00C2A230 with 0x3000, vtable 0x012B4010, the argument, the two members and `this` at +0x10..+0x1c), stored at +0x2c and registered (@ 0x00C2A270)
+ // Name: the member at +0x18 is the std::vector<PKCRequest*> whose destructor the clean-up code calls (0x00C14490).
+-// Leaf: ??0CPredicateChain_00c26c10@@QAE@PAX@Z
++// Leaf: ??0CRequestWorker@@QAE@PAUCLink_012b4018@@@Z
++// Naming (R1, 2026-12-24): the self was ??0CPredicateChain_00c26c10@@QAE@PAX@Z.
+ // Flags: /O2 /Oy /W3 /EHsc
+ // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CPredicateBase_00c26c10@@QAE@XZ)
+ // Naming (naming wave 21, DECISIONS_W20_RESOLVED): the member built out of line @ 0x00C29FC0 is the landed PKCSemaphore (PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount), file .\PKCSemaphore.cpp; dtor 0x00C29FB0); the stand-in spelling is gone.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26C10, oracle length 187 bytes. Built under /EHsc.
+-// Retail bytes:  ... call CBase::CBase ; xor esi,esi ; lea ebp,[edi+18h] ; mov [esp+20h],esi ; mov [ebp+4],esi ; mov [ebp+8],esi ; mov [ebp+0Ch],esi ; push 7530h ; lea ebx,[edi+28h] ; push esi ; mov ecx,ebx ; mov byte ptr [esp+28h],1 ; call CTimer::CTimer ; push 20h ; mov byte ptr [esp+24h],2 ; mov [edi+2Ch],esi ; call operator new ; mov esi,eax ; add esp,4 ; mov [esp+14h],esi ; test esi,esi ; mov byte ptr [esp+20h],3 ; je null ; push 3000h ; mov ecx,esi ; call CNodeBase::CNodeBase ; mov eax,[esp+28h] ; mov dword ptr [esi],012B4010h ; mov [esi+10h],eax ; mov [esi+14h],ebx ; mov [esi+18h],edi ; mov [esi+1Ch],ebp ; mov ecx,esi ; jmp reg ; null: xor ecx,ecx ; reg: mov byte ptr [esp+20h],2 ; mov [edi+2Ch],ecx ; call CNode::Register ; ...
++// Retail bytes:  ... call CBase::CBase ; xor esi,esi ; lea ebp,[edi+18h] ; mov [esp+20h],esi ; mov [ebp+4],esi ; mov [ebp+8],esi ; mov [ebp+0Ch],esi ; push 7530h ; lea ebx,[edi+28h] ; push esi ; mov ecx,ebx ; mov byte ptr [esp+28h],1 ; call CTimer::CTimer ; push 20h ; mov byte ptr [esp+24h],2 ; mov [edi+2Ch],esi ; call operator new ; mov esi,eax ; add esp,4 ; mov [esp+14h],esi ; test esi,esi ; mov byte ptr [esp+20h],3 ; je null ; push 3000h ; mov ecx,esi ; call CNodeBase::CNodeBase ; mov eax,[esp+28h] ; mov dword ptr [esi],012B4010h ; mov [esi+10h],eax ; mov [esi+14h],ebx ; mov [esi+18h],edi ; mov [esi+1Ch],ebp ; mov ecx,esi ; jmp reg ; null: xor ecx,ecx ; reg: mov byte ptr [esp+20h],2 ; mov [edi+2Ch],ecx ; call CNode::StartThread ; ...
+ // The class stores no vtable of its own (the base's store is the only one). The manifest label
+ // is a description; the classes are named by address.
+-struct CPredicateChain_00c26c10;
++struct CRequestWorker;
+ #include "libpk/PKCProtectionInstance.h"
+ 
+ struct PKCRequest;
+@@ -19,32 +20,32 @@ struct PKCRequest;
+ 
+ #include "libpk/PKCSemaphore.h"
+ 
+-struct CNodeBase_00c26c10 {                // 16 bytes, polymorphic
++class PKCThread { public:                // 16 bytes, polymorphic
+     virtual void v00();
+     unsigned char _body[0xc];
+-    CNodeBase_00c26c10(long capacity);     // 0x00C2A230
++    PKCThread(void* params);     // 0x00C2A230
+ };
+ 
+-struct CChainNode_00c26c10 : CNodeBase_00c26c10 {   // vtable 0x012B4010, 0x20 bytes
++struct CAsyncThreadLauncher : public PKCThread {   // vtable 0x012B4010, 0x20 bytes
+     void* m_pTarget;                       // +0x10
+     PKCSemaphore* m_pTimer;             // +0x14
+-    CPredicateChain_00c26c10* m_pOwner;    // +0x18
++    CRequestWorker* m_pOwner;    // +0x18
+     std::vector<PKCRequest*>* m_pSlots;          // +0x1c
+-    CChainNode_00c26c10(void* target, PKCSemaphore* timer, CPredicateChain_00c26c10* owner, std::vector<PKCRequest*>* slots)
+-        : CNodeBase_00c26c10(0x3000), m_pTarget(target), m_pTimer(timer), m_pOwner(owner), m_pSlots(slots) { }
+-    void Register();                       // 0x00C2A270
++    CAsyncThreadLauncher(void* target, PKCSemaphore* timer, CRequestWorker* owner, std::vector<PKCRequest*>* slots)
++        : PKCThread((void*)0x3000), m_pTarget(target), m_pTimer(timer), m_pOwner(owner), m_pSlots(slots) { }
++    void StartThread();                       // 0x00C2A270
+ };
+ 
+-struct CPredicateChain_00c26c10 : PKCCriticalSection {
++struct CRequestWorker : PKCCriticalSection {
+     std::vector<PKCRequest*> m_slots;            // +0x18
+     PKCSemaphore m_timer;               // +0x28
+-    CChainNode_00c26c10* m_pNode;          // +0x2c
+-    CPredicateChain_00c26c10(void* target);
++    CAsyncThreadLauncher* m_pNode;          // +0x2c
++    CRequestWorker(struct CLink_012b4018* target);
+ };
+ 
+-CPredicateChain_00c26c10::CPredicateChain_00c26c10(void* target)
++CRequestWorker::CRequestWorker(struct CLink_012b4018* target)
+     : PKCCriticalSection(), m_slots(), m_timer(0, 30000), m_pNode(0)
+ {
+-    m_pNode = new CChainNode_00c26c10(target, &m_timer, this, &m_slots);
+-    m_pNode->Register();
++    m_pNode = new CAsyncThreadLauncher(target, &m_timer, this, &m_slots);
++    m_pNode->StartThread();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c27070ctor_00c27070.cpp b/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c27070ctor_00c27070.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c27070ctor_00c27070.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c27070ctor_00c27070.cpp
+@@ -1,16 +1,17 @@
+-// CPredicateChain_00c27070::CPredicateChain_00c27070(void*) -- EH-framed constructor: the base built out of line (@ 0x00C1C810, state 0), the member at +0x18 zeroed inline (words +4..+0xc, state 1), the member at +0x28 built with (0, 30000) (@ 0x00C29FC0, state 2), the node pointer at +0x2c zeroed, then a 0x20-byte node allocated (`new`, state 3) and built inline (base @ 0x00C2A230 with 0x3000, vtable 0x012B4024, the argument, the two members and `this` at +0x10..+0x1c), stored at +0x2c and registered (@ 0x00C2A270)
++// CStreamRequestWorker::CStreamRequestWorker(void*) -- EH-framed constructor: the base built out of line (@ 0x00C1C810, state 0), the member at +0x18 zeroed inline (words +4..+0xc, state 1), the member at +0x28 built with (0, 30000) (@ 0x00C29FC0, state 2), the node pointer at +0x2c zeroed, then a 0x20-byte node allocated (`new`, state 3) and built inline (base @ 0x00C2A230 with 0x3000, vtable 0x012B4024, the argument, the two members and `this` at +0x10..+0x1c), stored at +0x2c and registered (@ 0x00C2A270)
+ // Name: the member at +0x18 is the std::vector<PKCStreamRequest*> whose destructor the clean-up code calls (0x00C14460).
+-// Leaf: ??0CPredicateChain_00c27070@@QAE@PAX@Z
++// Leaf: ??0CStreamRequestWorker@@QAE@PAUCLink_012b402c@@@Z
++// Naming (R1, 2026-12-24): the self was ??0CPredicateChain_00c27070@@QAE@PAX@Z.
+ // Flags: /O2 /Oy /W3 /EHsc
+ // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CPredicateBase_00c27070@@QAE@XZ)
+ // Naming (naming wave 21, DECISIONS_W20_RESOLVED): the member built out of line @ 0x00C29FC0 is the landed PKCSemaphore (PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount), file .\PKCSemaphore.cpp; dtor 0x00C29FB0); the stand-in spelling is gone.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C27070, oracle length 187 bytes. Built under /EHsc.
+-// Retail bytes:  ... call CBase::CBase ; xor esi,esi ; lea ebp,[edi+18h] ; mov [esp+20h],esi ; mov [ebp+4],esi ; mov [ebp+8],esi ; mov [ebp+0Ch],esi ; push 7530h ; lea ebx,[edi+28h] ; push esi ; mov ecx,ebx ; mov byte ptr [esp+28h],1 ; call CTimer::CTimer ; push 20h ; mov byte ptr [esp+24h],2 ; mov [edi+2Ch],esi ; call operator new ; mov esi,eax ; add esp,4 ; mov [esp+14h],esi ; test esi,esi ; mov byte ptr [esp+20h],3 ; je null ; push 3000h ; mov ecx,esi ; call CNodeBase::CNodeBase ; mov eax,[esp+28h] ; mov dword ptr [esi],012B4024h ; mov [esi+10h],eax ; mov [esi+14h],ebx ; mov [esi+18h],edi ; mov [esi+1Ch],ebp ; mov ecx,esi ; jmp reg ; null: xor ecx,ecx ; reg: mov byte ptr [esp+20h],2 ; mov [edi+2Ch],ecx ; call CNode::Register ; ...
++// Retail bytes:  ... call CBase::CBase ; xor esi,esi ; lea ebp,[edi+18h] ; mov [esp+20h],esi ; mov [ebp+4],esi ; mov [ebp+8],esi ; mov [ebp+0Ch],esi ; push 7530h ; lea ebx,[edi+28h] ; push esi ; mov ecx,ebx ; mov byte ptr [esp+28h],1 ; call CTimer::CTimer ; push 20h ; mov byte ptr [esp+24h],2 ; mov [edi+2Ch],esi ; call operator new ; mov esi,eax ; add esp,4 ; mov [esp+14h],esi ; test esi,esi ; mov byte ptr [esp+20h],3 ; je null ; push 3000h ; mov ecx,esi ; call CNodeBase::CNodeBase ; mov eax,[esp+28h] ; mov dword ptr [esi],012B4024h ; mov [esi+10h],eax ; mov [esi+14h],ebx ; mov [esi+18h],edi ; mov [esi+1Ch],ebp ; mov ecx,esi ; jmp reg ; null: xor ecx,ecx ; reg: mov byte ptr [esp+20h],2 ; mov [edi+2Ch],ecx ; call CNode::StartThread ; ...
+ // The twin of 0x00C26C10 (a different node vtable). The class stores no vtable of its own (the base's store is the only one). The manifest label
+ // is a description; the classes are named by address.
+-struct CPredicateChain_00c27070;
++struct CStreamRequestWorker;
+ #include "libpk/PKCProtectionInstance.h"
+ 
+ struct PKCStreamRequest;
+@@ -19,32 +20,32 @@ struct PKCStreamRequest;
+ 
+ #include "libpk/PKCSemaphore.h"
+ 
+-struct CNodeBase_00c27070 {                // 16 bytes, polymorphic
++class PKCThread { public:                // 16 bytes, polymorphic
+     virtual void v00();
+     unsigned char _body[0xc];
+-    CNodeBase_00c27070(long capacity);     // 0x00C2A230
++    PKCThread(void* params);     // 0x00C2A230
+ };
+ 
+-struct CChainNode_00c27070 : CNodeBase_00c27070 {   // vtable 0x012B4024, 0x20 bytes
++struct CAsyncThreadLauncher : public PKCThread {   // vtable 0x012B4024, 0x20 bytes
+     void* m_pTarget;                       // +0x10
+     PKCSemaphore* m_pTimer;             // +0x14
+-    CPredicateChain_00c27070* m_pOwner;    // +0x18
++    CStreamRequestWorker* m_pOwner;    // +0x18
+     std::vector<PKCStreamRequest*>* m_pSlots;          // +0x1c
+-    CChainNode_00c27070(void* target, PKCSemaphore* timer, CPredicateChain_00c27070* owner, std::vector<PKCStreamRequest*>* slots)
+-        : CNodeBase_00c27070(0x3000), m_pTarget(target), m_pTimer(timer), m_pOwner(owner), m_pSlots(slots) { }
+-    void Register();                       // 0x00C2A270
++    CAsyncThreadLauncher(void* target, PKCSemaphore* timer, CStreamRequestWorker* owner, std::vector<PKCStreamRequest*>* slots)
++        : PKCThread((void*)0x3000), m_pTarget(target), m_pTimer(timer), m_pOwner(owner), m_pSlots(slots) { }
++    void StartThread();                       // 0x00C2A270
+ };
+ 
+-struct CPredicateChain_00c27070 : PKCCriticalSection {
++struct CStreamRequestWorker : PKCCriticalSection {
+     std::vector<PKCStreamRequest*> m_slots;            // +0x18
+     PKCSemaphore m_timer;               // +0x28
+-    CChainNode_00c27070* m_pNode;          // +0x2c
+-    CPredicateChain_00c27070(void* target);
++    CAsyncThreadLauncher* m_pNode;          // +0x2c
++    CStreamRequestWorker(struct CLink_012b402c* target);
+ };
+ 
+-CPredicateChain_00c27070::CPredicateChain_00c27070(void* target)
++CStreamRequestWorker::CStreamRequestWorker(struct CLink_012b402c* target)
+     : PKCCriticalSection(), m_slots(), m_timer(0, 30000), m_pNode(0)
+ {
+-    m_pNode = new CChainNode_00c27070(target, &m_timer, this, &m_slots);
+-    m_pNode->Register();
++    m_pNode = new CAsyncThreadLauncher(target, &m_timer, this, &m_slots);
++    m_pNode->StartThread();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/unattributed_LookupMappedValue_00c2a340.cpp b/rebuild/src/compiled/00/c2/unattributed_LookupMappedValue_00c2a340.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_LookupMappedValue_00c2a340.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_LookupMappedValue_00c2a340.cpp
+@@ -1,4 +1,6 @@
+-// CMappedValueOwner_00c2a340::LookupMappedValue(const SKeyPair& key) -- resolves a key pair through the attached resolver's slot-1 virtual, then looks the handle up in the embedded map object (slot 17) -- 0 when no resolver is attached or the owner is disabled
++// CGridCursorWorld::FindTrack(const CGridCellKey& key) -- resolves a key pair through the attached resolver's slot-1 virtual, then looks the handle up in the embedded map object (slot 17) -- 0 when no resolver is attached or the owner is disabled
++// Leaf: ?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z
++// Naming (R1, 2026-12-24): the self was ?LookupMappedValue@CMappedValueOwner_00c2a340@@QAEJABUSKeyPair@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A340, length 75 bytes. No direct callees
+ // (two virtual calls: slot 1 of the resolver at +0xd0, slot 17 (+0x44) of the embedded object at +0x68).
+ // The manifest label "CAIBrain::GetCurrentStateGroupType" is propagated (CAIBrain is 0xb0 bytes;
+@@ -6,7 +8,8 @@
+ // to a two-dword pair pushed right to left (second, first); the resolver's long result is a
+ // temporary whose address goes to the map lookup -- VC7.1 homes it in the dead by-reference
+ // argument slot ([esp+0Ch]), exactly as retail. The disabled flag at +0xcc is a byte.
+-struct SKeyPair {
++struct CSequenceTrack;
++struct CGridCellKey {
+     long first;                             // +0x00
+     long second;                            // +0x04
+ };
+@@ -25,19 +28,19 @@ struct CHandleMap {
+     virtual long Lookup(const long& handle);         // slot 17 (+0x44)
+ };
+ 
+-struct CMappedValueOwner_00c2a340 {
++struct CGridCursorWorld {
+     unsigned char _pad0[0x68];
+     CHandleMap    m_map;                    // +0x68 (embedded, own vtable)
+     unsigned char _pad1[0x60];              // +0x6c..+0xcc
+     bool          m_bDisabled;              // +0xcc
+     unsigned char _pad2[3];
+     CKeyResolver* m_pResolver;              // +0xd0
+-    long LookupMappedValue(const SKeyPair& key);
++    CSequenceTrack* FindTrack(const CGridCellKey& key);
+ };
+ 
+-long CMappedValueOwner_00c2a340::LookupMappedValue(const SKeyPair& key)
++CSequenceTrack* CGridCursorWorld::FindTrack(const CGridCellKey& key)
+ {
+     if (m_pResolver != 0 && !m_bDisabled)
+-        return m_map.Lookup(m_pResolver->Resolve(key.first, key.second));
++        return (CSequenceTrack*)m_map.Lookup(m_pResolver->Resolve(key.first, key.second));
+     return 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp b/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp
+@@ -13,13 +13,13 @@
+ #define FABLE_RETAIL_PK_FRALLOC_FREE
+ #define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+ #define FABLE_RETAIL_CCODAPLAYBACK_UPDATE
++#define FABLE_RETAIL_CODA_SOURCE_API
+ #include "engine/CodaPositionApi.h"   // the CODA C API
+ #include "libpk/PKCProtectionInstance.h"
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/CCodaPlayback.h"
+ 
+ extern PKCCriticalSection g_soundLock;            // 0x0143BAFC
+-void __stdcall StdcallForward_00c3cde0(void* block);  // 0x00C36090
+ 
+ void CCodaPlayback::Detach(CSoundEventManager* manager)
+ {
+@@ -27,7 +27,7 @@ void CCodaPlayback::Detach(CSoundEventManager* manager)
+     Finish();
+     PKCProtectionInstance lock(&g_soundLock);
+     CODA_SourceRelease(m_pSource);
+-    StdcallForward_00c3cde0(PSample);
++    CODA_BufferRelease(PSample);
+     m_pSource = 0;
+     PSample = 0;
+     PEvent = 0;
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c31e80.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c31e80.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c31e80.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c31e80.cpp
+@@ -1,9 +1,10 @@
+ // Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
++// Leaf: ??1IDataStream@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1T@@QAE@XZ.
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
++struct IDataStream {
+     virtual void Method() {}
+-    ~T();
++    virtual ~IDataStream();
+ };
+-T::~T() {}
+\ No newline at end of file
++IDataStream::~IDataStream() {}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c33040.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c33040.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c33040.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c33040.cpp
+@@ -1,9 +1,10 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CDefaultAudioFile::~CDefaultAudioFile: nothing of its own; what is left is the table store of the base. The deleting destructor calls it.
++// Leaf: ??1CDefaultAudioFile@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C33040.
++#define FABLE_RETAIL_CAUDIOFILE_INLINE_DTOR
++#include "libpk/CDefaultAudioFile.h"
++
++CDefaultAudioFile::~CDefaultAudioFile()
++{
++}
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c330e0.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c330e0.cpp
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c330e0.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c330e0.cpp
+@@ -1,9 +1,10 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CForwardingAudioFile::~CForwardingAudioFile: nothing of its own; what is left is the table store of the base. The deleting destructor calls it.
++// Leaf: ??1CForwardingAudioFile@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C330E0.
++#define FABLE_RETAIL_CAUDIOFILE_INLINE_DTOR
++#include "libpk/CForwardingAudioFile.h"
++
++CForwardingAudioFile::~CForwardingAudioFile()
++{
++}
+diff --git a/rebuild/src/compiled/00/c3/CEmitterOwner00c33050_Validate_00c33050.cpp b/rebuild/src/compiled/00/c3/CEmitterOwner00c33050_Validate_00c33050.cpp
+--- a/rebuild/src/compiled/00/c3/CEmitterOwner00c33050_Validate_00c33050.cpp
++++ b/rebuild/src/compiled/00/c3/CEmitterOwner00c33050_Validate_00c33050.cpp
+@@ -1,25 +1,11 @@
+-// CEmitterOwner_00c33050::Validate() -- tell the object at +4 (virtual slot 3), then hand `this` to the emitter at +8 (0x00C1B930)
++// CForwardingAudioFile::Close: closes the file and gives this object back to its manager (table 0x012B4F60, slot 3). Descriptive.
++// Leaf: ?Close@CForwardingAudioFile@@UAEXXZ
++// Naming (R1, 2026-12-24): the self was ?Validate@CEmitterOwner_00c33050@@QAEXXZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C33050, length 32 bytes.
+-// Callees: virtual slot 3 (+0xc) of the object at +4, the emitter's frame update @ 0x00C1B930 (on +8, `this`; labelled "CTCDParticleEmitter::EditFrameUpdate", propagated).
+-// Shape: `this` in esi. The chunk label "CGameScriptInterface::Validate" is propagated; named by address.
+-struct CEmitterOwner_00c33050;
+-struct CValidatable_00c33050 {
+-    virtual void v00(); virtual void v01(); virtual void v02();
+-    virtual void Validate();                       // slot 3 (+0x0c)
+-};
+-struct CEmitter_00c33050 {
+-    void EditFrameUpdate(CEmitterOwner_00c33050* owner);   // 0x00C1B930
+-};
++#include "libpk/CForwardingAudioFile.h"
+ 
+-struct CEmitterOwner_00c33050 {
+-    long                   m_0;
+-    CValidatable_00c33050* m_pTarget;              // +0x04
+-    CEmitter_00c33050*     m_pEmitter;             // +0x08
+-    void Validate();
+-};
+-
+-void CEmitterOwner_00c33050::Validate()
++void CForwardingAudioFile::Close()
+ {
+-    m_pTarget->Validate();
+-    m_pEmitter->EditFrameUpdate(this);
+-}
+\ No newline at end of file
++    m_pFile->Close();
++    m_pOwner->ReleaseFileObject(this);
++}
+diff --git a/rebuild/src/compiled/00/c3/CInstanceOwner00c30840_CreateNewInstance_00c30840.cpp b/rebuild/src/compiled/00/c3/CInstanceOwner00c30840_CreateNewInstance_00c30840.cpp
+--- a/rebuild/src/compiled/00/c3/CInstanceOwner00c30840_CreateNewInstance_00c30840.cpp
++++ b/rebuild/src/compiled/00/c3/CInstanceOwner00c30840_CreateNewInstance_00c30840.cpp
+@@ -1,46 +1,33 @@
+-// CInstanceOwner_00c30840::CreateNewInstance() -- allocates a 12-byte instance record {active = 1, owner = the global debug buffer @ 0x0139C900, id = g_nextInstanceId++ @ 0x0143BB44}, registers it through virtual slot 9, clears the dirty byte at +0x30 and returns the record's entry part (+4)
++// CLoadLog::AddError: a new message marked as an error; the log is no longer clean. The error twin of CLoadLog::AddMessage 0x00C307E0.
++// Leaf: ?AddError@CLoadLog@@QAEAAVCString@@XZ
++// Naming (R1, 2026-12-24): the self was ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C30840, length 92 bytes.
+-// Callees: operator new @ 0x00BFEA1A; this->vtable slot 9 (`call [eax+0x24]`, one argument).
+-// The manifest label (C3DAnimFileXSequenceChunk::CreateNewInstance) does not fit (that class is
+-// 0x20 bytes, this one writes +0x30), so the class is named by what the body does. `new` is
+-// null-checked around the inlined constructor and VC duplicates the tail into both paths; the
+-// returned pointer is the address of the embedded entry (no null check: `lea eax,[esi+4]`).
+-// The id post-increment reloads the global after the store (the fresh object may alias it).
+-extern char* _afxPchNil;               // 0x0139C900
+-extern unsigned long g_nextInstanceId;     // 0x0143BB44
++extern char* _afxPchNil;                             // 0x0139C900
++extern long g_nextMessageSerial;                     // 0x0143BB44
+ 
+-struct SInstanceEntry {
+-    void* m_pOwner;                        // +0
+-    unsigned long m_id;                    // +4
+-    SInstanceEntry() : m_pOwner(_afxPchNil), m_id(g_nextInstanceId++) { }
++class CString { public:
++    char* m_pchData;
++    CString() { m_pchData = _afxPchNil; }
+ };
+-
+-struct SInstanceRecord {
+-    unsigned char m_active;                // +0
+-    SInstanceEntry m_entry;                // +4
+-    SInstanceRecord() : m_active(1) { }
++struct SLogMessage {
++    bool m_bError;                                   // +0x00
++    CString m_text;                                  // +0x04
++    long m_serial;                                   // +0x08
++    SLogMessage() : m_bError(true) { m_serial = g_nextMessageSerial++; }
+ };
+-
+-struct CInstanceOwner_00c30840 {
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void v08();
+-    virtual void Register(SInstanceRecord* record);   // slot 9
+-    unsigned char _pad[0x2c];
+-    unsigned char m_dirty;                 // +0x30
+-    SInstanceEntry* CreateNewInstance();
++class CLoadLog { public:
++    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
++    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
++    virtual void Add(SLogMessage* message);          // slot 9
++    unsigned char m_pad04[0x2C];
++    bool m_bClean;                                   // +0x30
++    CString& AddError();
+ };
+ 
+-SInstanceEntry* CInstanceOwner_00c30840::CreateNewInstance()
++CString& CLoadLog::AddError()
+ {
+-    SInstanceRecord* record = new SInstanceRecord;
+-    Register(record);
+-    m_dirty = 0;
+-    return &record->m_entry;
+-}
+\ No newline at end of file
++    SLogMessage* message = new SLogMessage;
++    Add(message);
++    m_bClean = false;
++    return message->m_text;
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_scalardeletingdestructor_00c32040.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_scalardeletingdestructor_00c32040.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_scalardeletingdestructor_00c32040.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_scalardeletingdestructor_00c32040.cpp
+@@ -1,14 +1,10 @@
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c31f00(CLandscapeBackgroundPatch* patch);
+-void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_scalar_deleting_destructor(CLandscapeBackgroundPatch* patch, int edx_unused, unsigned int flags)
++// Leaf: ??_GCMemoryStream@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CLandscapeBackgroundPatch_scalar_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++struct CMemoryStream { public:
++    CMemoryStream();
++    virtual ~CMemoryStream();                       // out of line in Fable.exe: 0x00C31F00
++};
++CMemoryStream::CMemoryStream()                                   // stores the class table, so VC7.1 writes the deleting destructor of its slot
+ {
+-    CLandscapeBackgroundPatch_dtor_00c31f00(patch);
+-    if (flags & 1)
+-        operator delete(patch);
+-    return patch;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp
+@@ -1,15 +1,10 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c33040(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++// Leaf: ??_GCDefaultAudioFile@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++class CDefaultAudioFile { public:
++    CDefaultAudioFile();
++    virtual ~CDefaultAudioFile();                       // out of line in Fable.exe: 0x00C33040
++};
++CDefaultAudioFile::CDefaultAudioFile()                                   // stores the class table, so VC7.1 writes the deleting destructor of its slot
+ {
+-    CLandscapeBackgroundPatch_dtor_00c33040(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp
+@@ -1,15 +1,10 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c330e0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++// Leaf: ??_GCForwardingAudioFile@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++class CForwardingAudioFile { public:
++    CForwardingAudioFile();
++    virtual ~CForwardingAudioFile();                       // out of line in Fable.exe: 0x00C330E0
++};
++CForwardingAudioFile::CForwardingAudioFile()                                   // stores the class table, so VC7.1 writes the deleting destructor of its slot
+ {
+-    CLandscapeBackgroundPatch_dtor_00c330e0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp
+--- a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp
++++ b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp
+@@ -1,4 +1,5 @@
+-// Leaf: ?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z
++// Leaf: ?TransferLong@PKSerialiseCParser@@QAE_NPAJ@Z
++// Naming (R1, 2026-12-24): the self was ?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z.
+ // Name: ForwardWithConstant_00c31b60 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ForwardWithConstant) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+@@ -7,6 +8,11 @@
+ //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+ //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): map proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWid is given to 4 addresses (at most one is right) and no binder proves it here: cheaper edit unless evidence turns up. Evidence seen: pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | class token CMainGameComponent on ?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z.
+ //   The class token CMainGameComponent is a pre-existing stand-in, kept because renaming it would move other symbols.
+-extern void __stdcall bil_helper(void* p, int n);
+-class CMainGameComponent { public: void ForwardWithConstant_00c31b60(void* a); };
+-void CMainGameComponent::ForwardWithConstant_00c31b60(void* a){ bil_helper(a, 4); }
+\ No newline at end of file
++#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
++#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
++#include "engine/PKSerialiseCParser.h"
++
++bool PKSerialiseCParser::TransferLong(long* value)
++{
++    return Transfer(value, 4);
++}
+diff --git a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b70.cpp b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b70.cpp
+--- a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b70.cpp
++++ b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b70.cpp
+@@ -1,4 +1,5 @@
+-// Leaf: ?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z
++// Leaf: ?TransferShort@PKSerialiseCParser@@QAE_NPAG@Z
++// Naming (R1, 2026-12-24): the self was ?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z.
+ // Name: ForwardWithConstant_00c31b70 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ForwardWithConstant) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+@@ -7,6 +8,11 @@
+ //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+ //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): map proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWid is given to 4 addresses (at most one is right) and no binder proves it here: cheaper edit unless evidence turns up. Evidence seen: pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | class token CMainGameComponent on ?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z.
+ //   The class token CMainGameComponent is a pre-existing stand-in, kept because renaming it would move other symbols.
+-extern void __stdcall bil_helper(void* p, int n);
+-class CMainGameComponent { public: void ForwardWithConstant_00c31b70(void* a); };
+-void CMainGameComponent::ForwardWithConstant_00c31b70(void* a){ bil_helper(a, 2); }
+\ No newline at end of file
++#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
++#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
++#include "engine/PKSerialiseCParser.h"
++
++bool PKSerialiseCParser::TransferShort(unsigned short* value)
++{
++    return Transfer(value, 2);
++}
+diff --git a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b80.cpp b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b80.cpp
+--- a/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b80.cpp
++++ b/rebuild/src/compiled/00/c3/CMainGameComponent_BeginInputLoading_00c31b80.cpp
+@@ -1,4 +1,5 @@
+-// Leaf: ?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z
++// Leaf: ?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z
++// Naming (R1, 2026-12-24): the self was ?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z.
+ // Name: ForwardWithConstant_00c31b80 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (ForwardWithConstant) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+@@ -7,6 +8,11 @@
+ //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+ //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): map proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWid is given to 4 addresses (at most one is right) and no binder proves it here: cheaper edit unless evidence turns up. Evidence seen: pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | pdb-set proposal ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z | class token CMainGameComponent on ?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z.
+ //   The class token CMainGameComponent is a pre-existing stand-in, kept because renaming it would move other symbols.
+-extern void __stdcall bil_helper(void* p, int n);
+-class CMainGameComponent { public: void ForwardWithConstant_00c31b80(void* a); };
+-void CMainGameComponent::ForwardWithConstant_00c31b80(void* a){ bil_helper(a, 4); }
+\ No newline at end of file
++#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
++#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
++#include "engine/PKSerialiseCParser.h"
++
++bool PKSerialiseCParser::TransferFloat(float* value)
++{
++    return Transfer(value, 4);
++}
+diff --git a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp
+--- a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp
++++ b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp
+@@ -1,21 +1,21 @@
+-// CScriptDefinitionManager::~CScriptDefinitionManager() -- EH-framed destructor: stores the vtable (0x012B4F84), shuts down out of line (@ 0x00C3C720), then the base destructor (out of line @ 0x00C33120)
++// CVtable_012b4f84::~CVtable_012b4f84() -- EH-framed destructor: stores the vtable (0x012B4F84), shuts down out of line (@ 0x00C3C720), then the base destructor (out of line @ 0x00C33120)
++// Leaf: ??1CSalBuffer@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1CScriptDefinitionManager@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C331A0, oracle length 79 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov dword ptr [esp+10h],0 ; call Shutdown ; mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call ~CBase ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+ // The derived vtable is stored, EH state 0 covers the body (the base is alive and its destructor is
+ // out of line), the out-of-line Shutdown runs on `this`, then the base destructor (state -1). `this`
+ // is kept in the frame for the unwind funclet, which destroys the base. The class comes from the
+ // manifest label; the base and the helper are descriptive. One of 4 bodies of this shape.
+-struct CScriptDefinitionManagerBase {
+-    virtual void v00();
+-    ~CScriptDefinitionManagerBase();                          // 0x00C33120
+-};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALOPENALBUFFER_IMPLICIT_DTOR
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#define FABLE_RETAIL_CSALBUFFER_METHODS
++#include "engine/CSalBuffer.h"
+ 
+-class CScriptDefinitionManager : public CScriptDefinitionManagerBase { public:                 // vtable 0x012B4F84
+-    void Shutdown_00c3c720();                       // 0x00C3C720
+-    ~CScriptDefinitionManager();
+-};
+-
+-CScriptDefinitionManager::~CScriptDefinitionManager()
++CSalBuffer::~CSalBuffer()
+ {
+-    Shutdown_00c3c720();
+-}
+\ No newline at end of file
++    CSalBuffer::Release();
++}
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp b/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp
+--- a/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp
+@@ -1,22 +1,20 @@
+ // CUnprovenBackendAudioSource_00C331A0::vector deleting destructor(flags) -- destroy the object or array and optionally release its allocation.
+-// Leaf: ??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z
++// Leaf: ??_ECSalBuffer@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z.
+ // Flags: /EHsc
+ // Identity: descriptive owner, proven compiler-helper role; Own vector deleting target flags2 array arm calls compiler EH-vector destructor00bfeed8 with exact stride64, own plain destructor00c331a0, array cookie count and adjusted allocation pointer; flags1 invokes original custom deallocator00c3c370. Exact target is compiler generated from ordinary virtual destructor plus array new; no hand-written flags/iteration wrapper. Complete original object5868 -> CPooledNode8778 chain proven node full dtor4cf40 final5868store. Additional counted-node5860/RefCount0c -> audio source4f74/seven-word descriptor10..28/Flags2c -> backend source4f84/token30..3f. Counted dtor3c5c0 tailcallsnode; resource33120 cleanup3c450 then counted dtor; backend331a0 cleanup3c720 then resource33120. Descriptor is not WAVEFORMATEX; Format full32-bit incl80000000 and Channels+4, Bytes+c, Data+18 are own observed. Token handle/flags proven OpenAL helper4d9b0.
+ // Deallocation: scalar and array class operators inline to the same observed custom allocator routine00c3c370; CodaFree is descriptive. This avoids giving one retail callee four incompatible class-operator identities. Original class ownership of allocator APIs remains unproven.
+ // Layout: complete observed bases and typed data preserve retail size. Every unrecovered library type/member name explicit; ordinary C++ new[] makes the actual helper materialize. No applicable shared engine header.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
+-class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+-class CUnprovenCountedPooledNode_00C3C590:public CPooledNode{public:unsigned int RefCount;CUnprovenCountedPooledNode_00C3C590();virtual ~CUnprovenCountedPooledNode_00C3C590();virtual void Cleanup();};
+-struct CUnprovenAudioDescriptor28{unsigned int Format,Channels,Rate,Bytes,Unproven10,Unproven14;void* Data;};
+-class CUnprovenAudioSource:public CUnprovenCountedPooledNode_00C3C590{public:CUnprovenAudioDescriptor28 Descriptor;unsigned int Flags;CUnprovenAudioSource();virtual ~CUnprovenAudioSource();virtual void Cleanup();virtual int Load(const CUnprovenAudioDescriptor28*);virtual int Read(void*);};
+-struct CUnprovenAudioBackendToken16{unsigned int Handle,Unproven04,Flags,Unproven0C;};
+-class CUnprovenBackendAudioSource_00C331A0:public CUnprovenAudioSource{public:CUnprovenAudioBackendToken16 BackendToken;CUnprovenBackendAudioSource_00C331A0();virtual ~CUnprovenBackendAudioSource_00C331A0();virtual void Cleanup();virtual int Load(const CUnprovenAudioDescriptor28*);static FABLE_FORCEINLINE void operator delete(void* p){CodaFree(p);}static FABLE_FORCEINLINE void operator delete[](void* p){CodaFree(p);}};
+-#ifdef _MSC_VER
+-typedef char ExactDescriptor[sizeof(CUnprovenAudioDescriptor28)==28?1:-1];typedef char ExactSource[sizeof(CUnprovenAudioSource)==48?1:-1];typedef char ExactBackendSource[sizeof(CUnprovenBackendAudioSource_00C331A0)==64?1:-1];
+-#endif
+-CUnprovenBackendAudioSource_00C331A0* ForceArray_00c33330(unsigned int n){return new CUnprovenBackendAudioSource_00C331A0[n];}
+\ No newline at end of file
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALOPENALBUFFER_IMPLICIT_DTOR
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#define FABLE_RETAIL_CSALBUFFER_METHODS
++#include "engine/CSalBuffer.h"
++
++// CODA_AllocateBufferMemory makes the only array of buffers, so VC7.1 writes the vector deleting destructor.
++CSalBuffer* NewBufferArray_00c33330(unsigned int nBuffers)
++{
++    return new CSalBuffer[nBuffers];
++}
+diff --git a/rebuild/src/compiled/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990.cpp b/rebuild/src/compiled/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990.cpp
+--- a/rebuild/src/compiled/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990.cpp
++++ b/rebuild/src/compiled/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990.cpp
+@@ -1,18 +1,14 @@
+-// CValueHolder_00c31990::CValueHolder_00c31990(void* value) -- one-argument constructor of a two-word record: clears the first word and keeps the argument at +4
++// PKSerialiseCParser::PKSerialiseCParser(IDataStream*) -- the writing form: no reader, the stream as the writer.
++// Leaf: ??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z
++// Naming (R1, 2026-12-24): the self was ??0CValueHolder_00c31990@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C31990, length 18 bytes.
+-// Leaf: ??0CValueHolder_00c31990
+-// Retail bytes: mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],0 ; mov [eax+4],ecx ; ret 4
+-// The manifest label "CSBAgents::CSBAgents" is propagated over byte-identical constructor bodies of many
+-// classes. The first store is an immediate zero (the retail image is fixed-base without a .reloc table,
+-// but no vtable can sit at address 0), so this is a plain two-word record: the first word zeroed and the
+-// argument at +4, both through the initialiser list in declaration order, `this` returned in eax.
+-struct CValueHolder_00c31990 {
+-    void* m_pFirst;                        // +0x00 cleared
+-    void* m_pValue;                        // +0x04
+-    CValueHolder_00c31990(void* value);
++struct IDataStream;
++class PKSerialiseCParser { public:
++    IDataStream* m_pReader;                         // +0x00
++    IDataStream* m_pWriter;                         // +0x04
++    PKSerialiseCParser(IDataStream* pWriter);
+ };
+-
+-CValueHolder_00c31990::CValueHolder_00c31990(void* value)
+-    : m_pFirst(0), m_pValue(value)
++PKSerialiseCParser::PKSerialiseCParser(IDataStream* pWriter)
++    : m_pReader(0), m_pWriter(pWriter)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVoiceParams_GetGain_00c34440.cpp b/rebuild/src/compiled/00/c3/CVoiceParams_GetGain_00c34440.cpp
+--- a/rebuild/src/compiled/00/c3/CVoiceParams_GetGain_00c34440.cpp
++++ b/rebuild/src/compiled/00/c3/CVoiceParams_GetGain_00c34440.cpp
+@@ -1,5 +1,6 @@
+-// CVoiceParams::GetGain(const CVoiceContext* context) const -- the voice's gain through the channel's parameter block, then (for a positioned voice with a non-zero gain) scaled by the distance falloff and reduced by the second falloff times its amount
+-// Leaf: ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z
++// CQuadHolder::GetGain(const CSoundEventManager* context) const -- the voice's gain through the channel's parameter block, then (for a positioned voice with a non-zero gain) scaled by the distance falloff and reduced by the second falloff times its amount
++// Leaf: ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
++// Naming (R1, 2026-12-24): the self was ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C34440, 138 bytes, __fastcall `ret 4`, result in st0. Descriptive name (no PDB
+ //   covers this library): the catalog's `CDraw2DText_CalculateAlpha` is propagated. Twin of the pitch row 0x00C34410.
+ // Callees: CAudioParamBlock::GetGain(float value, unsigned short mask) 0x00C0B420 (agent431 model), the distance to the
+@@ -20,20 +21,20 @@ struct CAudioChannel {
+     CAudioParamBlock* m_pParams;            // +0x34
+ };
+ 
+-struct CVector3 {
++class C3DVector { public:
+     float m_x, m_y, m_z;
+ };
+ 
+-struct CVoiceContext {
++struct CSoundEventManager {
+     void* m_field00;                        // +0x00
+     CAudioChannel* m_pChannel;              // +0x04
+-    CVector3 m_listener;                    // +0x08
++    C3DVector m_listener;                    // +0x08
+ };
+ 
+-struct CVoicePosition {                     // 0x10 bytes
+-    CVector3 m_position;                    // +0x00
++struct CSoundPosition {                     // 0x10 bytes
++    C3DVector m_position;                    // +0x00
+     unsigned char m_relative;               // +0x0C
+-    float GetDistance(const CVector3* listener) const;     // 0x00C20340
++    float GetDistance(const C3DVector& listener) const;     // 0x00C20340
+ };
+ 
+ struct CDistanceFalloff {
+@@ -42,8 +43,8 @@ struct CDistanceFalloff {
+     float GetAttenuation(float distance) const;            // 0x00C1BDA0
+ };
+ 
+-struct CVoiceParams {
+-    CVoicePosition m_position;              // +0x00
++struct CQuadHolder {
++    CSoundPosition m_position;              // +0x00
+     unsigned long m_positioned;             // +0x10
+     CDistanceFalloff m_falloff;             // +0x14
+     CDistanceFalloff m_secondFalloff;       // +0x1C
+@@ -55,15 +56,15 @@ struct CVoiceParams {
+     float m_pitchScale;                     // +0x38
+     unsigned short m_gainMask;              // +0x3C
+     unsigned short m_pitchMask;             // +0x3E
+-    float GetGain(const CVoiceContext* context) const;
++    float GetGain(const CSoundEventManager* context) const;
+ };
+ 
+-float CVoiceParams::GetGain(const CVoiceContext* context) const
++float CQuadHolder::GetGain(const CSoundEventManager* context) const
+ {
+     float gain = m_gainScale * m_gain;
+     float value = context->m_pChannel->m_pParams->GetGain(gain, m_gainMask);
+     if (value != 0.0f && m_positioned) {
+-        float distance = m_position.GetDistance(&context->m_listener);
++        float distance = m_position.GetDistance(context->m_listener);
+         float attenuation = m_falloff.GetAttenuation(distance);
+         float falloff = 1.0f - m_secondFalloff.GetAttenuation(distance) * m_secondAmount;
+         float scale = attenuation * value;
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f4c_CVtable012b4f4c_00c32fc0.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f4c_CVtable012b4f4c_00c32fc0.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f4c_CVtable012b4f4c_00c32fc0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f4c_CVtable012b4f4c_00c32fc0.cpp
+@@ -1,18 +1,10 @@
+-// CVtable_012b4f4c::CVtable_012b4f4c(void* first, void* second) -- two-argument constructor of a root polymorphic class: vtable, then the arguments at +4 and +8
++// CDefaultAudioFile::CDefaultAudioFile: keeps the manager and the key of the open file; table 0x012B4F4C. Descriptive.
++// Leaf: ??0CDefaultAudioFile@@QAE@PAVPKCDefaultFileManager@@K@Z
++// Naming (R1, 2026-12-24): the self was ??0CVtable_012b4f4c@@QAE@PAX0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C32FC0, length 25 bytes.
+-// Leaf: ??0CVtable_012b4f4c
+-// Retail bytes: mov edx,[esp+8] ; mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset vftable(0x012B4F4C) ; mov [eax+4],ecx ; mov [eax+8],edx ; ret 8
+-// The manifest label "CSBAgents::CSBAgents" is propagated over byte-identical constructor bodies; the vtable
+-// 0x012B4F4C (slots 0x00C32F40, 0x00C32F60, 0x00C32F30, ...) belongs to the no-RTTI 0x00C3xxxx module, so the
+-// class is named by its vtable. Shape: root class, vtable store first, the two arguments in declaration order.
+-struct CVtable_012b4f4c {
+-    virtual void v00();                    // slot 0 = 0x00C32F40
+-    void* m_pFirst;                        // +0x04
+-    void* m_pSecond;                       // +0x08
+-    CVtable_012b4f4c(void* first, void* second);
+-};
++#include "libpk/CDefaultAudioFile.h"
+ 
+-CVtable_012b4f4c::CVtable_012b4f4c(void* first, void* second)
+-    : m_pFirst(first), m_pSecond(second)
++CDefaultAudioFile::CDefaultAudioFile(PKCDefaultFileManager* manager, unsigned long key)
++    : m_pManager(manager), m_key(key)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f4c_GetSize_00c32f40.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f4c_GetSize_00c32f40.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f4c_GetSize_00c32f40.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f4c_GetSize_00c32f40.cpp
+@@ -1,23 +1,10 @@
+-// CVtable_012b4f4c::GetSize(unsigned long* size) -- ask the file manager (+4) for the size of this handle's file (key +8)
+-// Leaf: ?GetSize@CVtable_012b4f4c@@UAE_NPAK@Z
++// CDefaultAudioFile::GetSize(unsigned long*) -- slot 0 of the class table 0x012B4F4C: asks the manager with the file's key.
++// Leaf: ?GetSize@CDefaultAudioFile@@UAE_NPAK@Z
++// Naming (R1, 2026-12-24): the self was ?GetSize@CVtable_012b4f4c@@UAE_NPAK@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C32F40, 20 bytes, thiscall, `ret 4`, bool result.
+-// Identity (descriptive): slot 0 of the non-RTTI vtable 0x012B4F4C, stored only by its constructor 0x00C32FC0 (the
+-//   manager at +4, the file key at +8): the libpk file handle over the default file manager. Its slot 1 is
+-//   0x00C32F60 (read), slot 3 0x00C32FA0 (close through 0x00C1A870 / 0x00C19FA0). libpk has no PDB or RTTI.
+-// Callees: PKCDefaultFileManager::GetFileSize(unsigned long key, unsigned long* size) @ 0x00C1A070 (landed; the
+-//   default file manager's locked Win32 GetFileSize; its header names 0x00C32F4C as its caller).
+-struct PKCDefaultFileManager {
+-    bool GetFileSize(unsigned long key, unsigned long* size);   // 0x00C1A070
+-};
+-
+-class CVtable_012b4f4c {                        // vtable 0x012B4F4C
+-public:
+-    virtual bool GetSize(unsigned long* size);  // slot 0
+-    PKCDefaultFileManager* m_pManager;          // +0x04
+-    unsigned long          m_key;               // +0x08
+-};
+-
+-bool CVtable_012b4f4c::GetSize(unsigned long* size)
++#include "libpk/CDefaultAudioFile.h"
++#include "libpk/PKCDefaultFileManager.h"
++bool CDefaultAudioFile::GetSize(unsigned long* size)
+ {
+     return m_pManager->GetFileSize(m_key, size);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f4c_Read_00c32f60.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f4c_Read_00c32f60.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f4c_Read_00c32f60.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f4c_Read_00c32f60.cpp
+@@ -1,26 +1,10 @@
+-// CVtable_012b4f4c::Read(unsigned long count, long unused, void* a, void* b, void* c, void* d) -- queue a read of count units (count times the manager's unit size, this object's slot 2) of this handle's file (key +8) on the file manager (+4)
+-// Leaf: ?Read@CVtable_012b4f4c@@UAE_NKJPAX000@Z
++// CDefaultAudioFile::Read(...) -- slot 1 of the class table 0x012B4F4C: the count in units of GetUnitSize() becomes a size in bytes.
++// Leaf: ?Read@CDefaultAudioFile@@UAE_NKJPAX000@Z
++// Naming (R1, 2026-12-24): the self was ?Read@CVtable_012b4f4c@@UAE_NKJPAX000@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C32F60, 52 bytes, thiscall, `ret 18h`.
+-// Identity (descriptive): slot 1 of the non-RTTI vtable 0x012B4F4C (see 0x00C32F40); slot 2 is 0x00C32F30
+-//   (`mov ecx,[ecx+4] ; jmp 0x00C19F90`, the manager's unit-size getter). libpk has no PDB or RTTI.
+-// Callees: this object's slot 2 (+8), the default file manager's request call @ 0x00C1A110 (EH-framed, six arguments:
+-//   under its lock it looks the key up and posts a seven-word request to the mailbox at +0x58; not landed).
+-// Shape: right-to-left evaluation pushes the four pass-through arguments before the slot-2 call; the product
+-//   `GetUnitSize() * count` is `imul eax,[count]`.
+-struct PKCDefaultFileManager {
+-    bool QueueRead(unsigned long key, unsigned long size, void* a, void* b, void* c, void* d);   // 0x00C1A110
+-};
+-
+-class CVtable_012b4f4c {                        // vtable 0x012B4F4C
+-public:
+-    virtual bool GetSize(unsigned long* size);  // slot 0 (0x00C32F40)
+-    virtual bool Read(unsigned long count, long unused, void* a, void* b, void* c, void* d);   // slot 1
+-    virtual unsigned long GetUnitSize();        // slot 2 (0x00C32F30)
+-    PKCDefaultFileManager* m_pManager;          // +0x04
+-    unsigned long          m_key;               // +0x08
+-};
+-
+-bool CVtable_012b4f4c::Read(unsigned long count, long unused, void* a, void* b, void* c, void* d)
++#include "libpk/CDefaultAudioFile.h"
++#include "libpk/PKCDefaultFileManager.h"
++bool CDefaultAudioFile::Read(unsigned long count, long unused, void* a, void* b, void* c, void* d)
+ {
+     return m_pManager->QueueRead(m_key, GetUnitSize() * count, a, b, c, d);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0.cpp
+@@ -1,19 +1,10 @@
+-// CVtable_012b4f60::CVtable_012b4f60(void* first, void* second) -- two-argument constructor of a root polymorphic class: vtable, the SECOND argument at +4 and the first at +8
++// CForwardingAudioFile::CForwardingAudioFile (table 0x012B4F60). Descriptive.
++// Leaf: ??0CForwardingAudioFile@@QAE@PAVCForwardingFileManager@@PAVCAudioFile@@@Z
++// Naming (R1, 2026-12-24): the self was ??0CVtable_012b4f60@@QAE@PAX0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C330A0, length 25 bytes.
+-// Leaf: ??0CVtable_012b4f60
+-// Retail bytes: mov edx,[esp+4] ; mov eax,ecx ; mov ecx,[esp+8] ; mov dword ptr [eax],offset vftable(0x012B4F60) ; mov [eax+4],ecx ; mov [eax+8],edx ; ret 8
+-// The manifest label "CSBAgents::CSBAgents" is propagated over byte-identical constructor bodies; the vtable
+-// 0x012B4F60 (slots 0x00C33070, 0x00C33080, 0x00C33090, ...) belongs to the no-RTTI 0x00C3xxxx module, so the
+-// class is named by its vtable. Shape: as 0x00C32FC0 with the arguments crossed -- the member at +4 takes the
+-// second argument ([esp+8]) and the member at +8 the first ([esp+4]).
+-struct CVtable_012b4f60 {
+-    virtual void v00();                    // slot 0 = 0x00C33070
+-    void* m_pSecond;                       // +0x04 (second argument)
+-    void* m_pFirst;                        // +0x08 (first argument)
+-    CVtable_012b4f60(void* first, void* second);
+-};
++#include "libpk/CForwardingAudioFile.h"
+ 
+-CVtable_012b4f60::CVtable_012b4f60(void* first, void* second)
+-    : m_pSecond(second), m_pFirst(first)
++CForwardingAudioFile::CForwardingAudioFile(CForwardingFileManager* owner, CAudioFile* file)
++    : m_pFile(file), m_pOwner(owner)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f74_CVtable012b4f74_00c33120.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f74_CVtable012b4f74_00c33120.cpp
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f74_CVtable012b4f74_00c33120.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f74_CVtable012b4f74_00c33120.cpp
+@@ -1,6 +1,7 @@
+ // CVtable_012b4f74::~CVtable_012b4f74() -- EH-framed destructor: stores the class's vtable (0x012B4F74), closes out of
+ // line (slot 1 @ 0x00C3C450), then the base destructor ~CVtable_012b5860 (out of line @ 0x00C3C5C0)
+-// Leaf: ??1CVtable_012b4f74@@UAE@XZ
++// Leaf: ??1CSalBufferBase@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1CVtable_012b4f74@@UAE@XZ.
+ // Flags: /O2 /Oy /W3 /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C33120, oracle length 79 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov dword ptr [esp+10h],0 ; call Close ; mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call ~base ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+@@ -15,20 +16,14 @@
+ // The base is the CCodaObject of the GameCODA SDK (engine/CCodaObject.h), as in the row of 0x00C3C5C0: its operator delete is CodaFree
+ // 0x00C3C370, which the scalar deleting destructor 0x00C33170 calls.
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+-#include "engine/CCodaObject.h"
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALOPENALBUFFER_IMPLICIT_DTOR
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#define FABLE_RETAIL_CSALBUFFER_METHODS
++#include "engine/CSalBuffer.h"
+ 
+-class CVtable_012b5860 : public CCodaObject {
+-public:
+-    virtual ~CVtable_012b5860();                       // 0x00C3C5C0
+-};
+-
+-class CVtable_012b4f74 : public CVtable_012b5860 {
+-public:
+-    virtual ~CVtable_012b4f74();
+-    virtual void Close();                              // 0x00C3C450
+-};
+-
+-CVtable_012b4f74::~CVtable_012b4f74()
++CSalBufferBase::~CSalBufferBase()
+ {
+-    CVtable_012b4f74::Close();
++    CSalBufferBase::Release();
+ }
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c32f30_00c32f30.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c32f30_00c32f30.cpp
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c32f30_00c32f30.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c32f30_00c32f30.cpp
+@@ -1,17 +1,11 @@
+-// Leaf: ?ForwardToMember_00c32f30@T@@QAEXXZ
+-// Name: ForwardToMember_00c32f30 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00c19f90(); };
+-struct T {
+-    char pad[0x4];
+-    Sub* sub;
+-    void ForwardToMember_00c32f30();
+-};
+-#pragma pack(pop)
+-void T::ForwardToMember_00c32f30() { this->sub->Run_00c19f90(); }
+\ No newline at end of file
++// CDefaultAudioFile::GetUnitSize: slot 2 of table 0x012B4F4C, asks the file manager. Descriptive.
++// Leaf: ?GetUnitSize@CDefaultAudioFile@@UAEKXZ
++// Naming (R1, 2026-12-24): the self was ?ForwardToMember_00c32f30@T@@QAEXXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32F30.
++#include "libpk/CDefaultAudioFile.h"
++#include "libpk/PKCDefaultFileManager.h"
++
++unsigned long CDefaultAudioFile::GetUnitSize()
++{
++    return m_pManager->GetUnitSize();
++}
+diff --git a/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp b/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp
+--- a/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp
++++ b/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp
+@@ -1,18 +1,19 @@
+ // _global::AudioObject_Play(CAudioObject* object, long a, long b, long c) -- libpk audio API: forwards three words to the object's bool member and returns its result as a BOOL
+-// Leaf: ?AudioObject_Play@@YGHPAUCAudioObject@@JJJ@Z
++// Leaf: _CODA_SourceCreateQueue@16
++// Naming (R1, 2026-12-24): the self was ?AudioObject_Play@@YGHPAUCAudioObject@@JJJ@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C359E0, 33 bytes, __stdcall `ret 0x10`. Descriptive name (no PDB covers
+ //   libpk): the catalog's `CExclusiveAssert_OnQuestItemUsed_Bool` is propagated. Caller: 0x00C49A36.
+ // Callee: the object's member @ 0x00C43EC0, CCodaSource::CreateQueue(unsigned int, callback, unsigned int) (GameCODA SDK name, engine/
+ //   CCodaSource.h opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API; CX1_CODASRCQ_1 respelt it from the stand-in ?Play@CAudioObject@@QAE_NJJJ@Z,
+ //   which no row defined). The object parameter keeps this row's landed type (its self spelling names it).
+ // Shape: `r ? 1 : 0` gives `neg al ; sbb eax,eax ; neg eax`.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+ #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+ #include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ 
+-struct CAudioObject;
+-typedef void (FABLE_STDCALL *TCodaQueueCallback)(void*, const _CQUEUEDESC*, unsigned int);
+-
+-int __stdcall AudioObject_Play(CAudioObject* object, long a, long b, long c)
++extern "C" CBOOL FABLE_STDCALL CODA_SourceCreateQueue(CHANDLE hSource, unsigned int nBuffers, CQUEUECALLBACK pfnCallback, unsigned int nData)
+ {
+-    return reinterpret_cast<CCodaSource*>(object)->CreateQueue((unsigned int)a, (TCodaQueueCallback)b, (unsigned int)c) ? 1 : 0;
+-}
+\ No newline at end of file
++    return static_cast<CCodaSource*>(hSource)->CreateQueue(nBuffers, pfnCallback, nData) ? 1 : 0;
++}
+diff --git a/rebuild/src/compiled/00/c3/global_CODASetSourceVolume_00c35af0.cpp b/rebuild/src/compiled/00/c3/global_CODASetSourceVolume_00c35af0.cpp
+--- a/rebuild/src/compiled/00/c3/global_CODASetSourceVolume_00c35af0.cpp
++++ b/rebuild/src/compiled/00/c3/global_CODASetSourceVolume_00c35af0.cpp
+@@ -1,5 +1,6 @@
+ // CODA_SetSourceVolume(CAudioObject* source, float volume) -- the libpk `__stdcall` API wrapper that sets a CODA source's linear volume through CAudioObject::SetGain (0x00C42F50)
+-// Leaf: _CODA_SetSourceVolume@8
++// Leaf: _CODA_SourceSetGain@8
++// Naming (R1, 2026-12-24): the self was _CODA_SetSourceVolume@8.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C35AF0, 17 bytes: mov eax,[esp+8] ; mov ecx,[esp+4] ; push eax ;
+ //   call 0x00C42F50 ; ret 8
+ // Naming (sweep1, 2026-10-25): was landed as an `extern "C"` __stdcall New_c35af0(C* a, void* b) stand-in (catalog
+@@ -13,12 +14,13 @@
+ //   so, and under their /EHsc the scoped lock around the call needs no EH frame only because an extern "C" callee is
+ //   assumed not to throw. The parameter is typed with the callee's landed class (agent435's CODASource is the same
+ //   object).
+-class CAudioObject {
+-public:
+-    void SetGain(float gain);                   // 0x00C42F50
+-};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_PARAM_SETTERS
++#include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ 
+-extern "C" void __stdcall CODA_SetSourceVolume(CAudioObject* source, float volume)
++extern "C" void FABLE_STDCALL CODA_SourceSetGain(CHANDLE hSource, float fGain)
+ {
+-    source->SetGain(volume);
++    static_cast<CCodaSource*>(hSource)->SetGain(fGain);
+ }
+diff --git a/rebuild/src/compiled/00/c3/global_CODA_IsSourcePlaying_00c35ca0.cpp b/rebuild/src/compiled/00/c3/global_CODA_IsSourcePlaying_00c35ca0.cpp
+--- a/rebuild/src/compiled/00/c3/global_CODA_IsSourcePlaying_00c35ca0.cpp
++++ b/rebuild/src/compiled/00/c3/global_CODA_IsSourcePlaying_00c35ca0.cpp
+@@ -1,10 +1,15 @@
+ // CODA_IsSourcePlaying(source) -- the CODA C API wrapper: nonzero when the source's +0x10 state flags have any of 0x217
+-// Leaf: _CODA_IsSourcePlaying@4
++// Leaf: _CODA_SourceIsPlaying@4
++// Naming (R1, 2026-12-24): the self was _CODA_IsSourcePlaying@4.
+ // Name (chunk 586): LogStatus 0x00C27760 gates its "CODA reports source IS playing(" line on this call; a `__stdcall` CODA API
+ // wrapper (ret 4) like CODA_GetSourcePosition 0x00C35CC0 (& 0x216); 0x00C278BE tests the full eax, so it returns long.
+-struct CODASource { unsigned char pad[0x10]; unsigned int flags; };
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_PARAM_SETTERS
++#include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ 
+-extern "C" long __stdcall CODA_IsSourcePlaying(CODASource* source)
++extern "C" CBOOL FABLE_STDCALL CODA_SourceIsPlaying(CHANDLE hSource)
+ {
+-    return (source->flags & 0x217) != 0;
+-}
+\ No newline at end of file
++    return (static_cast<CCodaSource*>(hSource)->GetStatusBits() & 0x217) != 0;
++}
+diff --git a/rebuild/src/compiled/00/c3/global_DispatchNavigationUpdate00c35c50_00c35c50.cpp b/rebuild/src/compiled/00/c3/global_DispatchNavigationUpdate00c35c50_00c35c50.cpp
+--- a/rebuild/src/compiled/00/c3/global_DispatchNavigationUpdate00c35c50_00c35c50.cpp
++++ b/rebuild/src/compiled/00/c3/global_DispatchNavigationUpdate00c35c50_00c35c50.cpp
+@@ -1,26 +1,25 @@
+ // DispatchNavigationUpdate_00c35c50(CNavigation* navigation, void* a, void* b) -- when any of bits 0, 1 or 4 of the navigation's flags (+0x10) is set, calls its idle update @ 0x00C43980 while both pointers at +0x2c and +0x30 are null, else its busy update @ 0x00C43370, each with (a, b)
++// Leaf: _CODA_SourceReleaseEnvelopes@12
++// Naming (R1, 2026-12-24): the self was ?DispatchNavigationUpdate_00c35c50@@YGXPAUCNavigation_00c35c50@@PAX1@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C35C50, length 60 bytes.
+ // Callees: the two `this`-call (ecx) members @ 0x00C43980 and @ 0x00C43370 on the navigation object (two arguments each, callee cleanup; `ret 0Ch` pops this
+ // function's three). Shape: a free `__stdcall` function of the 0x00C3xxxx module: the object is loaded into ecx because it is `this` of both calls (so the
+ // argument loads use eax/edx in both arms), `test byte ptr [ecx+10h],13h` is the flag mask, the two pointer tests fall through to the idle arm.
+ // The chunk label (CEngineLandscapePatch::DeleteForegroundVertexBuffers) is propagated and wrong; the member labels are propagated too (0x00C43370 carries
+ // CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation, a two-argument `this`-call (ecx)), so the class is modelled locally.
+-struct CNavigation_00c35c50 {
+-    unsigned char _pad[0x10];
+-    unsigned long m_flags;                         // +0x10
+-    unsigned char _pad14[0x18];
+-    void*         m_pCurrent;                      // +0x2c
+-    void*         m_pPending;                      // +0x30
+-    void UpdateIdle(void* a, void* b);             // 0x00C43980
+-    void UpdateBusy(void* a, void* b);             // 0x00C43370
+-};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_PARAM_SETTERS
++#include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ 
+-void __stdcall DispatchNavigationUpdate_00c35c50(CNavigation_00c35c50* navigation, void* a, void* b)
++extern "C" void FABLE_STDCALL CODA_SourceReleaseEnvelopes(CHANDLE hSource, __int64 rtRelease)
+ {
+-    if (navigation->m_flags & 0x13) {
+-        if (navigation->m_pCurrent == 0 && navigation->m_pPending == 0)
+-            navigation->UpdateIdle(a, b);
++    CCodaSource* source = static_cast<CCodaSource*>(hSource);
++    if (source->GetStatusBits() & 0x13) {
++        if (!source->HasReleaseEnvelope())
++            source->Stop(rtRelease);
+         else
+-            navigation->UpdateBusy(a, b);
++            source->ReleaseEnvelopes(rtRelease);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/global_SetRangeOnAcceptingObject_00c33f20.cpp b/rebuild/src/compiled/00/c3/global_SetRangeOnAcceptingObject_00c33f20.cpp
+--- a/rebuild/src/compiled/00/c3/global_SetRangeOnAcceptingObject_00c33f20.cpp
++++ b/rebuild/src/compiled/00/c3/global_SetRangeOnAcceptingObject_00c33f20.cpp
+@@ -1,18 +1,21 @@
+ // SetRangeOnAcceptingObject(CRangedObject*, long, long) -- asks the object (virtual slot 1) whether it accepts, and calls the two-word setter @ 0x00C417A0 on the object or on null
++// Leaf: _CODA_3DSourceSetDistanceCallback@12
++// Naming (R1, 2026-12-24): the self was ?SetRangeOnAcceptingObject@@YGXPAUCRangedObject@@JJ@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C33F20, length 39 bytes. The chunk label ("CCreatureAction_TrollWhackGroundBase::Initialise") is propagated:
+ // the body is a free three-argument `__stdcall` function (`ret 0Ch`, ecx never read) in the 0x00C3xxxx module, not a creature action.
+ // Callees: the object's virtual slot 1 (bool result), the setter @ 0x00C417A0 (`mov [this+1D0h],a ; mov [this+1D4h],b ; or [this+1D8h],40000h`; its
+ // manifest label "CShaderRenderManager::SetProjectionTransform" is propagated).
+ // Shape: the bool is widened to a mask (`neg al ; sbb eax,eax ; and eax,esi`) and the setter's `this` is the masked pointer -- a conditional cast
+ // (`accepts ? object : 0`) whose result is then used as the call target; the second argument is pushed before the mask is formed.
+-struct CRangedObject {
+-    virtual void v00();
+-    virtual bool Accepts();                 // slot 1
+-    void SetRange(long first, long last);   // 0x00C417A0 (stores +0x1d0 / +0x1d4 and sets bit 18 of +0x1d8)
+-};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_SOUND_POSITION_WRAPPERS
++#define FABLE_RETAIL_CCODA3DSOURCE_DISTANCECALLBACK
++#include "engine/CCoda3DSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ 
+-void __stdcall SetRangeOnAcceptingObject(CRangedObject* object, long first, long last)
++extern "C" void FABLE_STDCALL CODA_3DSourceSetDistanceCallback(CHANDLE hSource, CDISTANCECALLBACK pfnCallback, unsigned int nData)
+ {
+-    CRangedObject* target = object->Accepts() ? object : 0;
+-    target->SetRange(first, last);
+-}
+\ No newline at end of file
++    CCoda3DSource* spatial = static_cast<CCodaSource*>(hSource)->Get3D();
++    spatial->SetDistanceCallback(pfnCallback, nData);
++}
+diff --git a/rebuild/src/compiled/00/c3/global_SetVectorB_00c34010.cpp b/rebuild/src/compiled/00/c3/global_SetVectorB_00c34010.cpp
+--- a/rebuild/src/compiled/00/c3/global_SetVectorB_00c34010.cpp
++++ b/rebuild/src/compiled/00/c3/global_SetVectorB_00c34010.cpp
+@@ -1,12 +1,17 @@
+ // global::SetVectorB(object, vector) -- Copy the supplied vector and dispatch to the accepting object.
+-// Leaf: ?SetVectorB@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z
++// Leaf: _CODA_3DSourceSetVelocity@8
++// Naming (R1, 2026-12-24): the self was ?SetVectorB@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z.
+ // Identity: own wrapper00c34010 calls setter00c41380; field0x164 and mask0x10000. Existing namespace/callee spelling from00c41c40 retained as descriptive binding only; no original camera identity claimed.
+-#ifndef _MSC_VER
+-#define __stdcall
+-#endif
+-// Layout: no active shared header. Own wrapper calls virtual slot1; real vptr0, vectors344/356/368 and dirty word472. Original libpk class/vector names unknown. Retain Row00c41c40::CameraConstants/Vec spellings only to preserve existing callee bindings; the camera label is unsupported.
+-namespace Row00c41c40{
+-struct Vec{float x,y,z;Vec(){}Vec(const Vec& v):x(v.x),y(v.y),z(v.z){} Vec& operator=(const Vec& v){x=v.x;y=v.y;z=v.z;return *this;}};
+-struct CameraConstants{virtual void UnusedSlot0();virtual bool Accepts();unsigned char Unmodeled04[340];Vec a,b,c;unsigned char Unmodeled17C[92];unsigned long dirty;void SetA(const Vec&);void SetB(const Vec&);void SetC(const Vec&);};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_SOUND_POSITION_WRAPPERS
++#define FABLE_RETAIL_CCODA3DSOURCE_DISTANCECALLBACK
++#include "engine/CCoda3DSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
++
++extern "C" void FABLE_STDCALL CODA_3DSourceSetVelocity(CHANDLE hSource, const CVECTOR* pcvVelocity)
++{
++    CCoda3DSource* spatial = static_cast<CCodaSource*>(hSource)->Get3D();
++    CCodaVector coords(*pcvVelocity);
++    spatial->SetVelocity(coords);
+ }
+-void __stdcall SetVectorB(Row00c41c40::CameraConstants* object,const Row00c41c40::Vec* vector){Row00c41c40::CameraConstants* accepting=object->Accepts()?object:0;Row00c41c40::Vec value=*vector;accepting->SetB(value);}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/global_SetVectorC_00c34140.cpp b/rebuild/src/compiled/00/c3/global_SetVectorC_00c34140.cpp
+--- a/rebuild/src/compiled/00/c3/global_SetVectorC_00c34140.cpp
++++ b/rebuild/src/compiled/00/c3/global_SetVectorC_00c34140.cpp
+@@ -1,12 +1,17 @@
+ // global::SetVectorC(object, vector) -- Copy the supplied vector and dispatch to the accepting object.
+-// Leaf: ?SetVectorC@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z
++// Leaf: _CODA_3DSourceSetConeDirection@8
++// Naming (R1, 2026-12-24): the self was ?SetVectorC@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z.
+ // Identity: own wrapper00c34140 calls setter00c413e0; field0x170 and mask0x80000. Existing namespace/callee spelling from00c41c40 retained as descriptive binding only; no original camera identity claimed.
+-#ifndef _MSC_VER
+-#define __stdcall
+-#endif
+-// Layout: no active shared header. Own wrapper calls virtual slot1; real vptr0, vectors344/356/368 and dirty word472. Original libpk class/vector names unknown. Retain Row00c41c40::CameraConstants/Vec spellings only to preserve existing callee bindings; the camera label is unsupported.
+-namespace Row00c41c40{
+-struct Vec{float x,y,z;Vec(){}Vec(const Vec& v):x(v.x),y(v.y),z(v.z){} Vec& operator=(const Vec& v){x=v.x;y=v.y;z=v.z;return *this;}};
+-struct CameraConstants{virtual void UnusedSlot0();virtual bool Accepts();unsigned char Unmodeled04[340];Vec a,b,c;unsigned char Unmodeled17C[92];unsigned long dirty;void SetA(const Vec&);void SetB(const Vec&);void SetC(const Vec&);};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_SOUND_POSITION_WRAPPERS
++#define FABLE_RETAIL_CCODA3DSOURCE_DISTANCECALLBACK
++#include "engine/CCoda3DSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
++
++extern "C" void FABLE_STDCALL CODA_3DSourceSetConeDirection(CHANDLE hSource, const CVECTOR* pcvDirection)
++{
++    CCoda3DSource* spatial = static_cast<CCodaSource*>(hSource)->Get3D();
++    CCodaVector coords(*pcvDirection);
++    spatial->SetConeDirection(coords);
+ }
+-void __stdcall SetVectorC(Row00c41c40::CameraConstants* object,const Row00c41c40::Vec* vector){Row00c41c40::CameraConstants* accepting=object->Accepts()?object:0;Row00c41c40::Vec value=*vector;accepting->SetC(value);}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/global_operator_00c334f0.cpp b/rebuild/src/compiled/00/c3/global_operator_00c334f0.cpp
+--- a/rebuild/src/compiled/00/c3/global_operator_00c334f0.cpp
++++ b/rebuild/src/compiled/00/c3/global_operator_00c334f0.cpp
+@@ -1,5 +1,9 @@
+-// CThingFilter_IsValid::operator() — forward to virtual slot 1 on the ARGUMENT.
+-// __fastcall this=ecx (unused), thing=stack (ret 4).
+-struct Thing { virtual void v0(); virtual bool IsValid(); };
+-struct T { bool Check(Thing* thing); };
+-bool T::Check(Thing* thing) { return thing->IsValid(); }
+\ No newline at end of file
++// CODA_Release(object) -- the library's exported release: slot 1 of the object.
++// Leaf: _CODA_Release@4
++// Naming (R1, 2026-12-24): the self was ?Check@T@@QAE_NPAUThing@@@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C334F0.
++struct CCodaObject { virtual void v0(); virtual void Release(); };
++extern "C" void __stdcall CODA_Release(void* object)
++{
++    static_cast<CCodaObject*>(object)->Release();
++}
+diff --git a/rebuild/src/compiled/00/c3/global_operatornew_00c35b10.cpp b/rebuild/src/compiled/00/c3/global_operatornew_00c35b10.cpp
+--- a/rebuild/src/compiled/00/c3/global_operatornew_00c35b10.cpp
++++ b/rebuild/src/compiled/00/c3/global_operatornew_00c35b10.cpp
+@@ -1,3 +1,13 @@
+-#include "rebuild_abi.h"
+-struct C { void Helper_00c42fe0(void* b); };
+-extern "C" void FABLE_STDCALL New_c35b10(C* a, void* b){ a->Helper_00c42fe0(b); }
+\ No newline at end of file
++
++// Leaf: _CODA_SourceSetPitch@8
++// Naming (R1, 2026-12-24): the self was _New_c35b10@8.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_PARAM_SETTERS
++#include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
++
++extern "C" void FABLE_STDCALL CODA_SourceSetPitch(CHANDLE hSource, float fPitch)
++{
++    static_cast<CCodaSource*>(hSource)->SetPitch(fPitch);
++}
+diff --git a/rebuild/src/compiled/00/c3/global_operatornew_00c35b30.cpp b/rebuild/src/compiled/00/c3/global_operatornew_00c35b30.cpp
+--- a/rebuild/src/compiled/00/c3/global_operatornew_00c35b30.cpp
++++ b/rebuild/src/compiled/00/c3/global_operatornew_00c35b30.cpp
+@@ -1,3 +1,13 @@
+-#include "rebuild_abi.h"
+-struct C { void Helper_00c43000(void* b); };
+-extern "C" void FABLE_STDCALL New_c35af0(C* a, void* b){ a->Helper_00c43000(b); }
+\ No newline at end of file
++
++// Leaf: _CODA_SourceSetLevelEnvelope@8
++// Naming (R1, 2026-12-24): the self was _New_c35af0@8.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_PARAM_SETTERS
++#include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
++
++extern "C" void FABLE_STDCALL CODA_SourceSetLevelEnvelope(CHANDLE hSource, const _CLEVELENVELOPE* pcEnvelope)
++{
++    static_cast<CCodaSource*>(hSource)->SetLevelEnvelope(pcEnvelope);
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_ForwardIfStateMask217_00c35c30.cpp b/rebuild/src/compiled/00/c3/unattributed_ForwardIfStateMask217_00c35c30.cpp
+--- a/rebuild/src/compiled/00/c3/unattributed_ForwardIfStateMask217_00c35c30.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_ForwardIfStateMask217_00c35c30.cpp
+@@ -1,5 +1,6 @@
+-// _unattributed::ForwardIfStateMask217(CStateObject* object, long first, long second) -- forward two values to the object's handler when any of its state bits 0x217 is set
+-// Leaf: ForwardIfStateMask217
++// _unattributed::ForwardIfStateMask217(CAudioObject* object, long first, long second) -- forward two values to the object's handler when any of its state bits 0x217 is set
++// Leaf: _CODA_SourceStop@12
++// Naming (R1, 2026-12-24): the self was ?ForwardIfStateMask217@@YGXPAUCStateObject@@JJ@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C35C30, length 31 bytes (`ret 0Ch`; callers 0x00C27A3C, 0x00C496A2).
+ // Callees: the object's handler @ 0x00C43980 (manifest "CCombatRenderState_OnActionComplete", unverified: it forwards
+ // both values to a virtual slot 11 of the member at +0x50 and then switches on the low 7 bits of the word at +0x10).
+@@ -7,14 +8,15 @@
+ // module (no `this`, three stack arguments, the object loaded into ecx), the catalogue's 0x00C3 null-object-call
+ // family shape (GOTCHAS wave 24c), so it is attributed descriptively.
+ // Shape: `ret 0Ch` with no `this` = `__stdcall`; the two values are re-pushed in right-to-left order.
+-struct CStateObject {
+-    unsigned char _pad[0x10];
+-    unsigned long m_state;                                  // +0x10
+-    void Handle(long first, long second);                   // 0x00C43980
+-};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_PARAM_SETTERS
++#include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_SOURCE_API
++#include "engine/CodaPositionApi.h"
+ 
+-void __stdcall ForwardIfStateMask217(CStateObject* object, long first, long second)
++extern "C" void FABLE_STDCALL CODA_SourceStop(CHANDLE hSource, __int64 rtStop)
+ {
+-    if (object->m_state & 0x217)
+-        object->Handle(first, second);
+-}
+\ No newline at end of file
++    CCodaSource* source = static_cast<CCodaSource*>(hSource);
++    if (source->GetStatusBits() & 0x217)
++        source->Stop(rtStop);
++}
+diff --git a/rebuild/tests/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0_test.cpp b/rebuild/tests/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0_test.cpp
+--- a/rebuild/tests/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0_test.cpp
++++ b/rebuild/tests/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0_test.cpp
+@@ -1,14 +1,14 @@
+ #include <cstdio>
+ // Behaviour model of 0x00C330A0: the second argument lands in the first member, the first in the second.
+-struct CVtable_012b4f60 {
++struct CForwardingAudioFile {
+     virtual long Kind() const { return 3; }
+     void* m_pSecond; void* m_pFirst;
+-    CVtable_012b4f60(void* first, void* second) : m_pSecond(second), m_pFirst(first) {}
++    CForwardingAudioFile(void* first, void* second) : m_pSecond(second), m_pFirst(first) {}
+ };
+ int main()
+ {
+     int a = 1, b = 2;
+-    CVtable_012b4f60 o(&a, &b);
++    CForwardingAudioFile o(&a, &b);
+     if (o.m_pSecond != &b || o.m_pFirst != &a || o.Kind() != 3) { std::printf("00c330a0_TEST FAIL\n"); return 1; }
+     std::printf("00c330a0_TEST PASS\n");
+     return 0;

@@ -1,0 +1,7 @@
+address	symbol	basis	note
+00c5db30	??0CDSoundAccelerationQuery@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?M@C00c5db30@@QAEPAU1@XZ
+00c5eef0	??1CVtable_012b9174@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CActionParamCountedPointer_00c5eef0@@QAE@XZ
+00c73eb0	?GetLength@CTestToneAudioStream@@UAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetLength@CVtable_012bf014@@UAEJXZ
+00c73ec0	?Seek@CTestToneAudioStream@@UAEJK_N@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Seek@CVtable_012bf014@@UAEJK_N@Z
+00c73f10	?Read@CTestToneAudioStream@@UAEJPAUSAudioBuffer@@K@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Read@CVtable_012bf014@@UAEJPAUSAudioBuffer@@K@Z
+00c88780	??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z

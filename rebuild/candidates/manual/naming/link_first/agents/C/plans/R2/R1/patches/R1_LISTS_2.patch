@@ -1,0 +1,2890 @@
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c227d0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c227d0.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c227d0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c227d0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::~PKCTRKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C227D0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25190 in slot 4 of the table 0x012B3DF0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25550 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c22eb0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c22eb0.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c22eb0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c22eb0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::~PKCTRMultiKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22EB0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25090 in slot 4 of the table 0x012B3CD0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25410 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ec0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ec0.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ec0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ec0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::~PKCTRKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22EC0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C250D0 in slot 4 of the table 0x012B3D18.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25460 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ed0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ed0.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ed0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ed0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::~PKCTRMultiKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22ED0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25110 in slot 4 of the table 0x012B3D60.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C254B0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ee0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ee0.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ee0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ee0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::~PKCTRKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22EE0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25150 in slot 4 of the table 0x012B3DA8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25500 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c24310.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c24310.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c24310.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c24310.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::~PKCTRKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24310, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C24DA0 in slot 4 of the table 0x012B3BF8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25230 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c243c0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c243c0.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c243c0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c243c0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::~PKCTRKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C243C0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C24F00 in slot 4 of the table 0x012B3C40.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C252D0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c24470.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c24470.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c24470.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c24470.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::~PKCTRMultiKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24470, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25050 in slot 4 of the table 0x012B3C88.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25370 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c24990.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c24990.cpp
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c24990.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c24990.cpp
+@@ -1,12 +1,12 @@
+-// PKCTRItemAdapter<CSoundEventEntry>::~PKCTRItemAdapter() -- empty destructor: only the base vtable store is left
+-// Leaf: ??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ
++// PKCTRItemAdapter<CCodaPlayback>::~PKCTRItemAdapter() -- empty destructor: only the base vtable store is left
++// Leaf: ??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C24990, 7 bytes, thiscall, plain `ret`.
+-// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): called by the deleting destructor 0x00C249C0 in slot 1 of vtable 0x012B3BA0, the adapter that the landed PKCTRList<CSoundEventEntry>::ForEach 0x00C24940 builds.
++// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): called by the deleting destructor 0x00C249C0 in slot 1 of vtable 0x012B3BA0, the adapter that the landed PKCTRList<CCodaPlayback>::ForEach 0x00C24940 builds.
+ // Shape: the own vtable store is dead before the inlined base destructor, so only the store of the base vtable 0x012B1C90 is left.
+ // Naming (GEN5, 2026-12-22, kit GEN_GDP_B): the self was ??1T@@QAE@XZ.
+ #define FABLE_RETAIL_ITEM_ADAPTERS
+ #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+ 
+-struct CSoundEventEntry;           // the item type: that of the landed PKCTRList<CSoundEventEntry>::ForEach 0x00C24940, which stores the table 0x012B3BA0
+-template struct PKCTRItemAdapter<CSoundEventEntry>;
++struct CCodaPlayback;           // the item type: that of the landed PKCTRList<CCodaPlayback>::ForEach 0x00C24940, which stores the table 0x012B3BA0
++template struct PKCTRItemAdapter<CCodaPlayback>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c22ef0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c22ef0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CIdleBufferList's deleting destructor
++// Leaf: ??_GCIdleBufferList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C234D0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3860.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C25550 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp
+@@ -1,12 +1,12 @@
+-// PKCTRItemAdapter<CSoundEventEntry>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C24990, then operator delete when bit 0 of the flags is set; returns this
+-// Leaf: ??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z
++// PKCTRItemAdapter<CCodaPlayback>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C24990, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_G?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C249C0, 30 bytes, thiscall `ret 4`.
+-// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): slot 1 of vtable 0x012B3BA0, the adapter that the landed PKCTRList<CSoundEventEntry>::ForEach 0x00C24940 builds; the item type is that of the ForEach.
++// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): slot 1 of vtable 0x012B3BA0, the adapter that the landed PKCTRList<CCodaPlayback>::ForEach 0x00C24940 builds; the item type is that of the ForEach.
+ // Shape: the explicit instantiation emits the vtable and with it this function; /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+ // Naming (GEN5, 2026-12-22, kit GEN_GDP_B): the self was ?ScalarDeletingDestructor_00c249c0@T@@QAEPAXI@Z.
+ #define FABLE_RETAIL_ITEM_ADAPTERS
+ #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+ 
+-struct CSoundEventEntry;           // the item type: that of the landed PKCTRList<CSoundEventEntry>::ForEach 0x00C24940, which stores the table 0x012B3BA0
+-template struct PKCTRItemAdapter<CSoundEventEntry>;
++struct CCodaPlayback;           // the item type: that of the landed PKCTRList<CCodaPlayback>::ForEach 0x00C24940, which stores the table 0x012B3BA0
++template struct PKCTRItemAdapter<CCodaPlayback>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24be0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24be0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24be0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24be0.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c24520(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c24520(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEventPriorityList's deleting destructor
++// Leaf: ??_GCEventPriorityList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24BE0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3AC8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C25410 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c24680(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c24680(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CListeningEventList's deleting destructor
++// Leaf: ??_GCListeningEventList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24C00, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3B10.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C25460 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c247e0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c247e0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CPlaybackPriorityList's deleting destructor
++// Leaf: ??_GCPlaybackPriorityList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24C20, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3B58.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C254B0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c40.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c40.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c40.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c40.cpp
+@@ -1,9 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c249e0(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c249e0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CCachedBufferList's deleting destructor
++// Leaf: ??_GCCachedBufferList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24C40, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3BA8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?VecDel@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C25500 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24da0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24da0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24da0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24da0.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c24da0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c24da0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3BF8 (slot 4); the table's landed class name PKCTRKeyedList<CPooledResource> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c24310(); void* ScalarDeletingDestructor_00c24da0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c24da0(unsigned flags) {
+-    this->Dtor_00c24310();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'s deleting destructor
++// Leaf: ??_G?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24DA0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3BF8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c24da0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C25230 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24f00.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24f00.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24f00.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24f00.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c24f00@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c24f00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3C40 (slot 4); the table's landed class name PKCTRKeyedList<CSoundControl> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c243c0(); void* ScalarDeletingDestructor_00c24f00(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c24f00(unsigned flags) {
+-    this->Dtor_00c243c0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'s deleting destructor
++// Leaf: ??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24F00, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3C40.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c24f00@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C252D0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25050.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25050.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25050.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25050.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c25050@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c25050 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3C88 (slot 4); the table's landed class name CEventSampleList is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c24470(); void* ScalarDeletingDestructor_00c25050(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c25050(unsigned flags) {
+-    this->Dtor_00c24470();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'s deleting destructor
++// Leaf: ??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25050, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3C88.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c25050@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C25370 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25090.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25090.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25090.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25090.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c25090@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c25090 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3CD0 (slot 4); the table's landed class name CEventPriorityList is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c22eb0(); void* ScalarDeletingDestructor_00c25090(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c25090(unsigned flags) {
+-    this->Dtor_00c22eb0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'s deleting destructor
++// Leaf: ??_G?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25090, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3CD0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c25090@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C25410 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c250d0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c250d0.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c250d0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c250d0.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c250d0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c250d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3D18 (slot 4); the table's landed class name CListeningEventList is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c22ec0(); void* ScalarDeletingDestructor_00c250d0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c250d0(unsigned flags) {
+-    this->Dtor_00c22ec0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'s deleting destructor
++// Leaf: ??_G?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C250D0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3D18.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c250d0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C25460 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25110.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25110.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25110.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25110.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c25110@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c25110 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3D60 (slot 4); the table's landed class name CSoundEventEntryQueue is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c22ed0(); void* ScalarDeletingDestructor_00c25110(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c25110(unsigned flags) {
+-    this->Dtor_00c22ed0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'s deleting destructor
++// Leaf: ??_G?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25110, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3D60.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c25110@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C254B0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25150.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25150.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25150.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25150.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c25150@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c25150 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3DA8 (slot 4); the table's landed class name CCachedBufferList is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c22ee0(); void* ScalarDeletingDestructor_00c25150(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c25150(unsigned flags) {
+-    this->Dtor_00c22ee0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'s deleting destructor
++// Leaf: ??_G?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25150, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3DA8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c25150@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C25500 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25190.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25190.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25190.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25190.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c25190@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c25190 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3DF0 (slot 4); the table's landed class name PKCTRList<CStreamBuffer> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c227d0(); void* ScalarDeletingDestructor_00c25190(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c25190(unsigned flags) {
+-    this->Dtor_00c227d0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'s deleting destructor
++// Leaf: ??_G?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25190, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3DF0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c25190@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C25550 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25640.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25640.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25640.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25640.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c25280(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c25280(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CPooledResourceList's deleting destructor
++// Leaf: ??_GCPooledResourceList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25640, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3EC8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C25230 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25660.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25660.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25660.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25660.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c25320(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c25320(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CSoundControlList's deleting destructor
++// Leaf: ??_GCSoundControlList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25660, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3F10.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C252D0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25680.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25680.cpp
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25680.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25680.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c253c0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c253c0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEventSampleList's deleting destructor
++// Leaf: ??_GCEventSampleList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25680, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3F58.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C25370 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp
+--- a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp
++++ b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c24740@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c24740 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c24740(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c24740(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::FindByKey -- asks the container (+4, its slot 8) for the first sound event with this sample reference
++// Leaf: ?FindByKey@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAUCSoundEvent@@ABVCSampleRef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24740, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B3B10 (CListeningEventList) and 0x012B3D18, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c24740@T@@QAEXH@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CSoundEvent* PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::FindByKey(const CSampleRef& key);
+diff --git a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp
+--- a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c248a0@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c248a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c248a0(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c248a0(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::FindByKey -- asks the container (+4, its slot 8) for the first playback with this priority
++// Leaf: ?FindByKey@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAUCCodaPlayback@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C248A0, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B3B58 (CPlaybackPriorityList) and 0x012B3D60, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c248a0@T@@QAEXH@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CCodaPlayback* PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::FindByKey(const unsigned long& key);
+diff --git a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp
+--- a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c24aa0@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c24aa0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c24aa0(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c24aa0(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::FindByKey -- asks the container (+4, its slot 8) for the first stream buffer with this sample
++// Leaf: ?FindByKey@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAUCStreamBuffer@@ABQAUCSample@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24AA0, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B3BA8 (CCachedBufferList) and 0x012B3DA8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c24aa0@T@@QAEXH@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CStreamBuffer* PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::FindByKey(CSample* const& key);
+diff --git a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp
+--- a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c24cf0@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c24cf0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c24cf0(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c24cf0(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::FindByKey -- asks the container (+4, its slot 8) for the first pooled resource with this index
++// Leaf: ?FindByKey@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAVCPooledResource@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24CF0, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c24cf0@T@@QAEXH@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CPooledResource* PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::FindByKey(const unsigned long& key);
+diff --git a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp
+--- a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp
++++ b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c24e50@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c24e50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c24e50(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c24e50(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::FindByKey -- asks the container (+4, its slot 8) for the first sound control with this index
++// Leaf: ?FindByKey@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAVCSoundControl@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24E50, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c24e50@T@@QAEXH@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CSoundControl* PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::FindByKey(const unsigned long& key);
+diff --git a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp
+--- a/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c24fb0@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c24fb0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c24fb0(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c24fb0(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::FindByKey -- asks the container (+4, its slot 8) for the first sound event with this sample
++// Leaf: ?FindByKey@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAUCSoundEvent@@ABQAVCSoundSample@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24FB0, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c24fb0@T@@QAEXH@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CSoundEvent* PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::FindByKey(CSoundSample* const& key);
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60.cpp b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60.cpp
+@@ -1,18 +1,14 @@
+-// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHABKPAVCPooledResource@@@Z
+-// Retail 0x00C24D60. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3bf8 and 012b3ec8 slot 2 perform probe equality against an item key. CSoundEventSet.h models 012b3ec8 as PKCTRList<CPooledResource>. Activate 00c26560 inserts into that set. Slot 0 of CPooledResource is GetIndexSlot at 00c26740.
+-#include "libpk/CPooledResource.h"
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyEqual -- whether the pooled resource has the index given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24D60, 27 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsKeyEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHABKPAVCPooledResource@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-template <class T, class V, long* (T::*Getter)()>
+-class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(T* a, T* b) const;     // slot 0 (family L118)
+-    virtual int IsLess(T* a, T* b) const;      // slot 1 (family L119)
+-    virtual int IsKeyEqual(const V& value, T* b) const;   // slot 2
+-};
+-template <class T, class V, long* (T::*Getter)()>
+-int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const V& value, T* b) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
+ {
+-    return value == static_cast<unsigned long>(*(b->*Getter)());
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
+ }
+-template class PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>;
+\ No newline at end of file
++
++template int PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Equal_00c24d10.cpp b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Equal_00c24d10.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Equal_00c24d10.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Equal_00c24d10.cpp
+@@ -1,18 +1,16 @@
+-// Leaf: ?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+-// Retail 0x00C24D10. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3bf8 and 012b3ec8 slot 0 perform equality of two stored keys. CSoundEventSet.h models 012b3ec8 as PKCTRList<CPooledResource>. Activate 00c26560 inserts into that set. Slot 0 of CPooledResource is GetIndexSlot at 00c26740.
+-#include "libpk/CPooledResource.h"
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsEqual -- whether two of the pooled resources have the same index
++// Leaf: ?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24D10, 36 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-template <class T, class V, long* (T::*Getter)()>
+-class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(T* a, T* b) const;
+-};
+-template <class T, class V, long* (T::*Getter)()>
+-int PKCTRKeyedList<T, V, Getter>::IsEqual(T* a, T* b) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
+ {
+-    V x = static_cast<unsigned long>(*(a->*Getter)());
+-    V y = static_cast<unsigned long>(*(b->*Getter)());
++    V x = (static_cast<const T*>(a)->*Getter)();      // the getter is virtual: both keys are copied before the comparison
++    V y = (static_cast<const T*>(b)->*Getter)();
+     return x == y;
+ }
+-template class PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>;
+\ No newline at end of file
++
++template int PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Less_00c24d40.cpp b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Less_00c24d40.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Less_00c24d40.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24d10_Less_00c24d40.cpp
+@@ -1,18 +1,16 @@
+-// Leaf: ?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+-// Retail 0x00C24D40. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3bf8 and 012b3ec8 slot 1 perform unsigned ordering of two stored keys. CSoundEventSet.h models 012b3ec8 as PKCTRList<CPooledResource>. Activate 00c26560 inserts into that set. Slot 0 of CPooledResource is GetIndexSlot at 00c26740.
+-#include "libpk/CPooledResource.h"
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsLess -- whether the index of the first pooled resource is below that of the second
++// Leaf: ?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24D40, 31 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-template <class T, class V, long* (T::*Getter)()>
+-class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(T* a, T* b) const;     // slot 0 (family L118)
+-    virtual int IsLess(T* a, T* b) const;      // slot 1
+-};
+-template <class T, class V, long* (T::*Getter)()>
+-int PKCTRKeyedList<T, V, Getter>::IsLess(T* a, T* b) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+ {
+-    V x = static_cast<unsigned long>(*(a->*Getter)());
+-    return x < static_cast<unsigned long>(*(b->*Getter)());
++    V x = (static_cast<const T*>(a)->*Getter)();      // the getter is virtual: both keys are copied before the comparison
++    V y = (static_cast<const T*>(b)->*Getter)();
++    return x < y;
+ }
+-template class PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>;
+\ No newline at end of file
++
++template int PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0.cpp b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0.cpp
+@@ -1,21 +1,14 @@
+-// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHABKPBVCSoundControl@@@Z
+-// Retail 0x00C24EC0. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3c40 and 012b3f10 slot 2 perform probe equality against an item key. CSoundEventSet.h places 012b3f10 at +0xd8. Both CSoundEvent::Initialise 00c21c20 and CSoundEventGroup::Initialise 00c29f70 insert there. CSoundControl describes their shared GetIndexSlot protocol.
+-class CSoundControl {
+-public:
+-    virtual const unsigned long& GetIndexSlot() const;
+-};
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsKeyEqual -- whether the sound control has the index given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24EC0, 27 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHABKPBVCSoundControl@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+ template <class T, class V, const V& (T::*Getter)() const>
+-class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(const T* a, const T* b) const;     // slot 0 (family L118)
+-    virtual int IsLess(const T* a, const T* b) const;      // slot 1 (family L119)
+-    virtual int IsKeyEqual(const V& value, const T* b) const;   // slot 2
+-};
+-template <class T, class V, const V& (T::*Getter)() const>
+-int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const V& value, const T* b) const
++int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
+ {
+-    return value == (b->*Getter)();
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
+ }
+-template class PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>;
+\ No newline at end of file
++
++template int PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Equal_00c24e70.cpp b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Equal_00c24e70.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Equal_00c24e70.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Equal_00c24e70.cpp
+@@ -1,21 +1,16 @@
+-// Leaf: ?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z
+-// Retail 0x00C24E70. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3c40 and 012b3f10 slot 0 perform equality of two stored keys. CSoundEventSet.h places 012b3f10 at +0xd8. Both CSoundEvent::Initialise 00c21c20 and CSoundEventGroup::Initialise 00c29f70 insert there. CSoundControl describes their shared GetIndexSlot protocol.
+-class CSoundControl {
+-public:
+-    virtual const unsigned long& GetIndexSlot() const;
+-};
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsEqual -- whether two of the sound controls have the same index
++// Leaf: ?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24E70, 36 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+ template <class T, class V, const V& (T::*Getter)() const>
+-class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(const T* a, const T* b) const;
+-};
+-template <class T, class V, const V& (T::*Getter)() const>
+-int PKCTRKeyedList<T, V, Getter>::IsEqual(const T* a, const T* b) const
++int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
+ {
+-    V x = (a->*Getter)();
+-    V y = (b->*Getter)();
++    V x = (static_cast<const T*>(a)->*Getter)();      // the getter is virtual: both keys are copied before the comparison
++    V y = (static_cast<const T*>(b)->*Getter)();
+     return x == y;
+ }
+-template class PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>;
+\ No newline at end of file
++
++template int PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Less_00c24ea0.cpp b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Less_00c24ea0.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Less_00c24ea0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenCompare00c24e70_Less_00c24ea0.cpp
+@@ -1,21 +1,16 @@
+-// Leaf: ?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z
+-// Retail 0x00C24EA0. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3c40 and 012b3f10 slot 1 perform unsigned ordering of two stored keys. CSoundEventSet.h places 012b3f10 at +0xd8. Both CSoundEvent::Initialise 00c21c20 and CSoundEventGroup::Initialise 00c29f70 insert there. CSoundControl describes their shared GetIndexSlot protocol.
+-class CSoundControl {
+-public:
+-    virtual const unsigned long& GetIndexSlot() const;
+-};
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsLess -- whether the index of the first sound control is below that of the second
++// Leaf: ?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24EA0, 31 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+ template <class T, class V, const V& (T::*Getter)() const>
+-class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(const T* a, const T* b) const;     // slot 0 (family L118)
+-    virtual int IsLess(const T* a, const T* b) const;      // slot 1
+-};
+-template <class T, class V, const V& (T::*Getter)() const>
+-int PKCTRKeyedList<T, V, Getter>::IsLess(const T* a, const T* b) const
++int PKCTRKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+ {
+-    V x = (a->*Getter)();
+-    return x < (b->*Getter)();
++    V x = (static_cast<const T*>(a)->*Getter)();      // the getter is virtual: both keys are copied before the comparison
++    V y = (static_cast<const T*>(b)->*Getter)();
++    return x < y;
+ }
+-template class PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>;
+\ No newline at end of file
++
++template int PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760.cpp b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760.cpp
+@@ -1,37 +1,14 @@
+-// CUnprovenKeyedList_00c24760::IsEqual(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const -- libpk keyed-list comparator: equality of the two items' keys (the key member at +0x18), through the key's own operator==
+-// Leaf: ?IsEqual@CUnprovenKeyedList_00c24760@@UBEHPAVCUnprovenItem_00c24760@@0@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C24760, 25 bytes (+ int3 padding to 32), thiscall (`this` unused), `ret 8`.
+-// Identity (descriptive): CUnprovenKeyedList_00c24760::IsEqual(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const; evidence: entry 0 of the comparator group {0x00C24760 equal, 0x00C24780 less, 0x00C247A0 key-equal, 0x00C247C0 key-less} referenced from .rdata at 0x012B3B10 and 0x012B3D18 (two list vtables, each group followed by its own deleting destructor 0x00C24C00 / 0x00C250D0); the equal pair calls 0x00C25CE0, the less pair 0x00C25D50; the body passes the key at +0x18
+-// Label: the manifest's "sub_00c24760" is a gap-scan placeholder (families J030 / J031: the item-item and key-item comparators of
+-//   three libpk keyed lists whose key is a member object compared by out-of-line operators).
+-// Callees: operator==(const CUnprovenKey_00c24760&, const CUnprovenKey_00c24760&) 0x00C25CE0 (`__fastcall`-shaped: the two key addresses in ecx / edx, a bool in al).
+-// Naming: libpk (no PDB, no RTTI; trace strings name PKCTRList.h) -- the list, item and key classes and the member names are
+-//   descriptive CUnproven*_<addr> stand-ins keyed by the group's first comparator; the vtable order of the comparator group
+-//   (equal, less, key equal, key less) is the J029 one. The key compare helpers are register-argument (`__fastcall`) here, the
+-//   form libpk's LTCG build gives them.
+-// Shape: `return a->Key == b->Key;` -- the key at +0x18 of the item, the bool result widened to the int return (`movzx eax,al`).
+-class CUnprovenKey_00c24760 {                       // descriptive: 16-byte key; operator== / operator< 0x00C25CE0 / 0x00C25D50 compare +0x0C, +0x08, then +0x04
+-public:
+-    unsigned long Data[4];                  // +0x00..+0x0c (the operators compare +0x0c, +0x08, +0x04)
+-};
+-bool __fastcall operator==(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);   // 0x00C25CE0
+-bool __fastcall operator<(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);    // 0x00C25D50
++// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsEqual -- whether two of the sound events have the same sample reference
++// Leaf: ?IsEqual@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24760, 25 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B3B10 (CListeningEventList) and 0x012B3D18, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsEqual@CUnprovenKeyedList_00c24760@@UBEHPAVCUnprovenItem_00c24760@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CUnprovenItem_00c24760 {
+-public:
+-    unsigned char _pad00[0x18];                // descriptive
+-    CUnprovenKey_00c24760 Key;                       // +0x18
+-};
+-
+-class CUnprovenKeyedList_00c24760 {
+-public:
+-    virtual int IsEqual(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                       // 0x00C24760
+-    virtual int IsLess(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                        // 0x00C24780
+-    virtual int IsKeyEqual(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;      // 0x00C247A0
+-    virtual int IsKeyLess(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;       // 0x00C247C0
+-};
+-
+-int CUnprovenKeyedList_00c24760::IsEqual(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
+ {
+-    return a->Key == b->Key;
+-}
+\ No newline at end of file
++    return (static_cast<const T*>(a)->*Getter)() == (static_cast<const T*>(b)->*Getter)();
++}
++
++template int PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0.cpp b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0.cpp
+@@ -1,37 +1,14 @@
+-// CUnprovenKeyedList_00c24760::IsKeyEqual(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const -- libpk keyed-list comparator: equality of the probe key and the item's key (at +0x18), through the key's own operator==
+-// Leaf: ?IsKeyEqual@CUnprovenKeyedList_00c24760@@UBEHPBVCUnprovenKey_00c24760@@PAVCUnprovenItem_00c24760@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C247A0, 22 bytes (+ int3 padding to 32), thiscall (`this` unused), `ret 8`.
+-// Identity (descriptive): CUnprovenKeyedList_00c24760::IsKeyEqual(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const; evidence: entry 2 of the comparator group {0x00C24760 equal, 0x00C24780 less, 0x00C247A0 key-equal, 0x00C247C0 key-less} referenced from .rdata at 0x012B3B10 and 0x012B3D18 (two list vtables, each group followed by its own deleting destructor 0x00C24C00 / 0x00C250D0); the equal pair calls 0x00C25CE0, the less pair 0x00C25D50; the body passes the key at +0x18
+-// Label: the manifest's "sub_00c247a0" is a gap-scan placeholder (families J030 / J031: the item-item and key-item comparators of
+-//   three libpk keyed lists whose key is a member object compared by out-of-line operators).
+-// Callees: operator==(const CUnprovenKey_00c24760&, const CUnprovenKey_00c24760&) 0x00C25CE0 (`__fastcall`-shaped: the two key addresses in ecx / edx, a bool in al).
+-// Naming: libpk (no PDB, no RTTI; trace strings name PKCTRList.h) -- the list, item and key classes and the member names are
+-//   descriptive CUnproven*_<addr> stand-ins keyed by the group's first comparator; the vtable order of the comparator group
+-//   (equal, less, key equal, key less) is the J029 one. The key compare helpers are register-argument (`__fastcall`) here, the
+-//   form libpk's LTCG build gives them.
+-// Shape: `return *key == item->Key;` -- the key at +0x18 of the item, the bool result widened to the int return (`movzx eax,al`).
+-class CUnprovenKey_00c24760 {                       // descriptive: 16-byte key; operator== / operator< 0x00C25CE0 / 0x00C25D50 compare +0x0C, +0x08, then +0x04
+-public:
+-    unsigned long Data[4];                  // +0x00..+0x0c (the operators compare +0x0c, +0x08, +0x04)
+-};
+-bool __fastcall operator==(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);   // 0x00C25CE0
+-bool __fastcall operator<(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);    // 0x00C25D50
++// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsKeyEqual -- whether the sound event has the sample reference given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C247A0, 22 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B3B10 (CListeningEventList) and 0x012B3D18, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsKeyEqual@CUnprovenKeyedList_00c24760@@UBEHPBVCUnprovenKey_00c24760@@PAVCUnprovenItem_00c24760@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CUnprovenItem_00c24760 {
+-public:
+-    unsigned char _pad00[0x18];                // descriptive
+-    CUnprovenKey_00c24760 Key;                       // +0x18
+-};
+-
+-class CUnprovenKeyedList_00c24760 {
+-public:
+-    virtual int IsEqual(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                       // 0x00C24760
+-    virtual int IsLess(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                        // 0x00C24780
+-    virtual int IsKeyEqual(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;      // 0x00C247A0
+-    virtual int IsKeyLess(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;       // 0x00C247C0
+-};
+-
+-int CUnprovenKeyedList_00c24760::IsKeyEqual(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
+ {
+-    return *key == item->Key;
+-}
+\ No newline at end of file
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0.cpp b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0.cpp
+@@ -1,37 +1,14 @@
+-// CUnprovenKeyedList_00c24760::IsKeyLess(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const -- libpk keyed-list comparator: ordering of the probe key and the item's key (at +0x18), through the key's own operator<
+-// Leaf: ?IsKeyLess@CUnprovenKeyedList_00c24760@@UBEHPBVCUnprovenKey_00c24760@@PAVCUnprovenItem_00c24760@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C247C0, 22 bytes (+ int3 padding to 32), thiscall (`this` unused), `ret 8`.
+-// Identity (descriptive): CUnprovenKeyedList_00c24760::IsKeyLess(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const; evidence: entry 3 of the comparator group {0x00C24760 equal, 0x00C24780 less, 0x00C247A0 key-equal, 0x00C247C0 key-less} referenced from .rdata at 0x012B3B10 and 0x012B3D18 (two list vtables, each group followed by its own deleting destructor 0x00C24C00 / 0x00C250D0); the equal pair calls 0x00C25CE0, the less pair 0x00C25D50; the body passes the key at +0x18
+-// Label: the manifest's "sub_00c247c0" is a gap-scan placeholder (families J030 / J031: the item-item and key-item comparators of
+-//   three libpk keyed lists whose key is a member object compared by out-of-line operators).
+-// Callees: operator<(const CUnprovenKey_00c24760&, const CUnprovenKey_00c24760&) 0x00C25D50 (`__fastcall`-shaped: the two key addresses in ecx / edx, a bool in al).
+-// Naming: libpk (no PDB, no RTTI; trace strings name PKCTRList.h) -- the list, item and key classes and the member names are
+-//   descriptive CUnproven*_<addr> stand-ins keyed by the group's first comparator; the vtable order of the comparator group
+-//   (equal, less, key equal, key less) is the J029 one. The key compare helpers are register-argument (`__fastcall`) here, the
+-//   form libpk's LTCG build gives them.
+-// Shape: `return *key < item->Key;` -- the key at +0x18 of the item, the bool result widened to the int return (`movzx eax,al`).
+-class CUnprovenKey_00c24760 {                       // descriptive: 16-byte key; operator== / operator< 0x00C25CE0 / 0x00C25D50 compare +0x0C, +0x08, then +0x04
+-public:
+-    unsigned long Data[4];                  // +0x00..+0x0c (the operators compare +0x0c, +0x08, +0x04)
+-};
+-bool __fastcall operator==(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);   // 0x00C25CE0
+-bool __fastcall operator<(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);    // 0x00C25D50
++// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsKeyLess -- whether the key is below the sound event's sample reference
++// Leaf: ?IsKeyLess@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C247C0, 22 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3B10 (CListeningEventList) and 0x012B3D18, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsKeyLess@CUnprovenKeyedList_00c24760@@UBEHPBVCUnprovenKey_00c24760@@PAVCUnprovenItem_00c24760@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CUnprovenItem_00c24760 {
+-public:
+-    unsigned char _pad00[0x18];                // descriptive
+-    CUnprovenKey_00c24760 Key;                       // +0x18
+-};
+-
+-class CUnprovenKeyedList_00c24760 {
+-public:
+-    virtual int IsEqual(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                       // 0x00C24760
+-    virtual int IsLess(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                        // 0x00C24780
+-    virtual int IsKeyEqual(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;      // 0x00C247A0
+-    virtual int IsKeyLess(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;       // 0x00C247C0
+-};
+-
+-int CUnprovenKeyedList_00c24760::IsKeyLess(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
+ {
+-    return *key < item->Key;
+-}
+\ No newline at end of file
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780.cpp b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780.cpp
+@@ -1,37 +1,14 @@
+-// CUnprovenKeyedList_00c24760::IsLess(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const -- libpk keyed-list comparator: ordering of the two items' keys (the key member at +0x18), through the key's own operator<
+-// Leaf: ?IsLess@CUnprovenKeyedList_00c24760@@UBEHPAVCUnprovenItem_00c24760@@0@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C24780, 25 bytes (+ int3 padding to 32), thiscall (`this` unused), `ret 8`.
+-// Identity (descriptive): CUnprovenKeyedList_00c24760::IsLess(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const; evidence: entry 1 of the comparator group {0x00C24760 equal, 0x00C24780 less, 0x00C247A0 key-equal, 0x00C247C0 key-less} referenced from .rdata at 0x012B3B10 and 0x012B3D18 (two list vtables, each group followed by its own deleting destructor 0x00C24C00 / 0x00C250D0); the equal pair calls 0x00C25CE0, the less pair 0x00C25D50; the body passes the key at +0x18
+-// Label: the manifest's "sub_00c24780" is a gap-scan placeholder (families J030 / J031: the item-item and key-item comparators of
+-//   three libpk keyed lists whose key is a member object compared by out-of-line operators).
+-// Callees: operator<(const CUnprovenKey_00c24760&, const CUnprovenKey_00c24760&) 0x00C25D50 (`__fastcall`-shaped: the two key addresses in ecx / edx, a bool in al).
+-// Naming: libpk (no PDB, no RTTI; trace strings name PKCTRList.h) -- the list, item and key classes and the member names are
+-//   descriptive CUnproven*_<addr> stand-ins keyed by the group's first comparator; the vtable order of the comparator group
+-//   (equal, less, key equal, key less) is the J029 one. The key compare helpers are register-argument (`__fastcall`) here, the
+-//   form libpk's LTCG build gives them.
+-// Shape: `return a->Key < b->Key;` -- the key at +0x18 of the item, the bool result widened to the int return (`movzx eax,al`).
+-class CUnprovenKey_00c24760 {                       // descriptive: 16-byte key; operator== / operator< 0x00C25CE0 / 0x00C25D50 compare +0x0C, +0x08, then +0x04
+-public:
+-    unsigned long Data[4];                  // +0x00..+0x0c (the operators compare +0x0c, +0x08, +0x04)
+-};
+-bool __fastcall operator==(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);   // 0x00C25CE0
+-bool __fastcall operator<(const CUnprovenKey_00c24760& a, const CUnprovenKey_00c24760& b);    // 0x00C25D50
++// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsLess -- whether the sample reference of the first sound event is below that of the second
++// Leaf: ?IsLess@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24780, 25 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3B10 (CListeningEventList) and 0x012B3D18, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsLess@CUnprovenKeyedList_00c24760@@UBEHPAVCUnprovenItem_00c24760@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CUnprovenItem_00c24760 {
+-public:
+-    unsigned char _pad00[0x18];                // descriptive
+-    CUnprovenKey_00c24760 Key;                       // +0x18
+-};
+-
+-class CUnprovenKeyedList_00c24760 {
+-public:
+-    virtual int IsEqual(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                       // 0x00C24760
+-    virtual int IsLess(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const;                        // 0x00C24780
+-    virtual int IsKeyEqual(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;      // 0x00C247A0
+-    virtual int IsKeyLess(const CUnprovenKey_00c24760* key, CUnprovenItem_00c24760* item) const;       // 0x00C247C0
+-};
+-
+-int CUnprovenKeyedList_00c24760::IsLess(CUnprovenItem_00c24760* a, CUnprovenItem_00c24760* b) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+ {
+-    return a->Key < b->Key;
+-}
+\ No newline at end of file
++    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const T*>(b)->*Getter)();
++}
++
++template int PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80.cpp b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80.cpp
+@@ -1,20 +1,14 @@
+-// Leaf: ?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBKPAVCPooledResource@@@Z
+-// Retail 0x00C24D80. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3bf8 and 012b3ec8 slot 3 perform unsigned probe ordering against an item key. CSoundEventSet.h models 012b3ec8 as PKCTRList<CPooledResource>. Activate 00c26560 inserts into that set. Slot 0 of CPooledResource is GetIndexSlot at 00c26740.
+-#include "libpk/CPooledResource.h"
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyLess -- whether the key is below the pooled resource's index
++// Leaf: ?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24D80, 24 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBKPAVCPooledResource@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-template <class T, class K, long* (T::*GetKeyFn)()> class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(T* a, T* b) const;                  // 0x00C24D10
+-    virtual int IsLess(T* a, T* b) const;                   // 0x00C24D40
+-    virtual int IsKeyEqual(const K* key, T* item) const;    // 0x00C24D60
+-    virtual int IsKeyLess(const K* key, T* item) const;     // 0x00C24D80
+-};
+-
+-template <class T, class K, long* (T::*GetKeyFn)()>
+-int PKCTRKeyedList<T, K, GetKeyFn>::IsKeyLess(const K* key, T* item) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
+ {
+-    return *key < static_cast<unsigned long>(*(item->*GetKeyFn)());
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
+ }
+ 
+-template class PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>;
+\ No newline at end of file
++template int PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0.cpp b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0.cpp
+--- a/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0.cpp
+@@ -1,23 +1,14 @@
+-// Leaf: ?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBKPAVCSoundControl@@@Z
+-// Retail 0x00C24EE0. Descriptive keyed comparator, getter selected through the vcall thunk.
+-// 012b3c40 and 012b3f10 slot 3 perform unsigned probe ordering against an item key. CSoundEventSet.h places 012b3f10 at +0xd8. Both CSoundEvent::Initialise 00c21c20 and CSoundEventGroup::Initialise 00c29f70 insert there. CSoundControl describes their shared GetIndexSlot protocol.
+-class CSoundControl {
+-public:
+-    virtual const unsigned long& GetIndexSlot() const;
+-};
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsKeyLess -- whether the key is below the sound control's index
++// Leaf: ?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24EE0, 24 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBKPAVCSoundControl@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-template <class T, class K, const K& (T::*GetKeyFn)() const> class PKCTRKeyedList {
+-public:
+-    virtual int IsEqual(T* a, T* b) const;                  // 0x00C24E70
+-    virtual int IsLess(T* a, T* b) const;                   // 0x00C24EA0
+-    virtual int IsKeyEqual(const K* key, T* item) const;    // 0x00C24EC0
+-    virtual int IsKeyLess(const K* key, T* item) const;     // 0x00C24EE0
+-};
+-
+-template <class T, class K, const K& (T::*GetKeyFn)() const>
+-int PKCTRKeyedList<T, K, GetKeyFn>::IsKeyLess(const K* key, T* item) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
+ {
+-    return *key < (item->*GetKeyFn)();
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
+ }
+ 
+-template class PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>;
+\ No newline at end of file
++template int PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c22ef0.cpp b/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c22ef0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c22ef0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c22ef0.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3860::~CVtable_012b3860() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C22EF0, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3860::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3860), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3860 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3860();
+-};
+-
+-CVtable_012b3860::~CVtable_012b3860()
+-{
+-}
+\ No newline at end of file
++// CIdleBufferList::~CIdleBufferList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CIdleBufferList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22EF0, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C234D0 in slot 4 of the table 0x012B3860.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3860@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25550 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp b/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3860::CVtable_012b3860(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25550, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3860::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3860, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CIdleBufferList::CIdleBufferList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25550, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3860. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3860@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C22EF0, the deleting destructor 0x00C234D0 and, of the keyed list below it (table 0x012B3DF0), the destructor 0x00C227D0 and the deleting destructor 0x00C25190: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3860_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3860_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3860_Base() { }
+-};
+-
+-struct CVtable_012b3860 : CVtable_012b3860_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3860(void* argument);
+-};
+-
+-CVtable_012b3860::CVtable_012b3860(void* argument)
+-    : CVtable_012b3860_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCIdleBufferList()
+ {
+-}
+\ No newline at end of file
++    CIdleBufferList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c24520.cpp b/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c24520.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c24520.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c24520.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3ac8::~CVtable_012b3ac8() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C24520, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3ac8::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3AC8), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3ac8 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3ac8();
+-};
+-
+-CVtable_012b3ac8::~CVtable_012b3ac8()
+-{
+-}
+\ No newline at end of file
++// CEventPriorityList::~CEventPriorityList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CEventPriorityList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24520, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C24BE0 in slot 4 of the table 0x012B3AC8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3ac8@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25410 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp b/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3ac8::CVtable_012b3ac8(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25410, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3ac8::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3AC8, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CEventPriorityList::CEventPriorityList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25410, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3AC8. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3ac8@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C24520, the deleting destructor 0x00C24BE0 and, of the keyed list below it (table 0x012B3CD0), the destructor 0x00C22EB0 and the deleting destructor 0x00C25090: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3ac8_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3ac8_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3ac8_Base() { }
+-};
+-
+-struct CVtable_012b3ac8 : CVtable_012b3ac8_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3ac8(void* argument);
+-};
+-
+-CVtable_012b3ac8::CVtable_012b3ac8(void* argument)
+-    : CVtable_012b3ac8_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCEventPriorityList()
+ {
+-}
+\ No newline at end of file
++    CEventPriorityList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c24680.cpp b/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c24680.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c24680.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c24680.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3b10::~CVtable_012b3b10() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C24680, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3b10::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3B10), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3b10 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3b10();
+-};
+-
+-CVtable_012b3b10::~CVtable_012b3b10()
+-{
+-}
+\ No newline at end of file
++// CListeningEventList::~CListeningEventList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CListeningEventList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24680, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C24C00 in slot 4 of the table 0x012B3B10.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3b10@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25460 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp b/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3b10::CVtable_012b3b10(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25460, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3b10::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3B10, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CListeningEventList::CListeningEventList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25460, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3B10. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3b10@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C24680, the deleting destructor 0x00C24C00 and, of the keyed list below it (table 0x012B3D18), the destructor 0x00C22EC0 and the deleting destructor 0x00C250D0: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3b10_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3b10_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3b10_Base() { }
+-};
+-
+-struct CVtable_012b3b10 : CVtable_012b3b10_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3b10(void* argument);
+-};
+-
+-CVtable_012b3b10::CVtable_012b3b10(void* argument)
+-    : CVtable_012b3b10_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCListeningEventList()
+ {
+-}
+\ No newline at end of file
++    CListeningEventList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c247e0.cpp b/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c247e0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c247e0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c247e0.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3b58::~CVtable_012b3b58() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C247E0, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3b58::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3B58), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3b58 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3b58();
+-};
+-
+-CVtable_012b3b58::~CVtable_012b3b58()
+-{
+-}
+\ No newline at end of file
++// CPlaybackPriorityList::~CPlaybackPriorityList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CPlaybackPriorityList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C247E0, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C24C20 in slot 4 of the table 0x012B3B58.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3b58@@QAE@XZ.
++// Option S thin row: the unit of 0x00C254B0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp b/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3b58::CVtable_012b3b58(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C254B0, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3b58::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3B58, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CPlaybackPriorityList::CPlaybackPriorityList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C254B0, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3B58. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3b58@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C247E0, the deleting destructor 0x00C24C20 and, of the keyed list below it (table 0x012B3D60), the destructor 0x00C22ED0 and the deleting destructor 0x00C25110: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3b58_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3b58_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3b58_Base() { }
+-};
+-
+-struct CVtable_012b3b58 : CVtable_012b3b58_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3b58(void* argument);
+-};
+-
+-CVtable_012b3b58::CVtable_012b3b58(void* argument)
+-    : CVtable_012b3b58_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCPlaybackPriorityList()
+ {
+-}
+\ No newline at end of file
++    CPlaybackPriorityList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c249e0.cpp b/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c249e0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c249e0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c249e0.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3ba8::~CVtable_012b3ba8() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C249E0, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3ba8::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3BA8), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3ba8 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3ba8();
+-};
+-
+-CVtable_012b3ba8::~CVtable_012b3ba8()
+-{
+-}
+\ No newline at end of file
++// CCachedBufferList::~CCachedBufferList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CCachedBufferList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C249E0, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C24C40 in slot 4 of the table 0x012B3BA8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3ba8@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25500 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp b/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3ba8::CVtable_012b3ba8(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25500, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3ba8::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3BA8, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CCachedBufferList::CCachedBufferList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CCachedBufferList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25500, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3BA8. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3ba8@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C249E0, the deleting destructor 0x00C24C40 and, of the keyed list below it (table 0x012B3DA8), the destructor 0x00C22EE0 and the deleting destructor 0x00C25150: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3ba8_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3ba8_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3ba8_Base() { }
+-};
+-
+-struct CVtable_012b3ba8 : CVtable_012b3ba8_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3ba8(void* argument);
+-};
+-
+-CVtable_012b3ba8::CVtable_012b3ba8(void* argument)
+-    : CVtable_012b3ba8_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCCachedBufferList()
+ {
+-}
+\ No newline at end of file
++    CCachedBufferList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp b/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3ec8::CVtable_012b3ec8(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25230, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3ec8::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3EC8, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CPooledResourceList::CPooledResourceList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CPooledResourceList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25230, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3EC8. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3ec8@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C25280, the deleting destructor 0x00C25640 and, of the keyed list below it (table 0x012B3BF8), the destructor 0x00C24310 and the deleting destructor 0x00C24DA0: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3ec8_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3ec8_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3ec8_Base() { }
+-};
+-
+-struct CVtable_012b3ec8 : CVtable_012b3ec8_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3ec8(void* argument);
+-};
+-
+-CVtable_012b3ec8::CVtable_012b3ec8(void* argument)
+-    : CVtable_012b3ec8_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCPooledResourceList()
+ {
+-}
+\ No newline at end of file
++    CPooledResourceList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25280.cpp b/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25280.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25280.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25280.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3ec8::~CVtable_012b3ec8() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25280, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3ec8::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3EC8), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3ec8 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3ec8();
+-};
+-
+-CVtable_012b3ec8::~CVtable_012b3ec8()
+-{
+-}
+\ No newline at end of file
++// CPooledResourceList::~CPooledResourceList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CPooledResourceList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25280, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25640 in slot 4 of the table 0x012B3EC8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3ec8@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25230 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp b/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3f10::CVtable_012b3f10(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C252D0, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3f10::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3F10, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CSoundControlList::CSoundControlList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C252D0, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3F10. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3f10@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C25320, the deleting destructor 0x00C25660 and, of the keyed list below it (table 0x012B3C40), the destructor 0x00C243C0 and the deleting destructor 0x00C24F00: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3f10_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3f10_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3f10_Base() { }
+-};
+-
+-struct CVtable_012b3f10 : CVtable_012b3f10_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3f10(void* argument);
+-};
+-
+-CVtable_012b3f10::CVtable_012b3f10(void* argument)
+-    : CVtable_012b3f10_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCSoundControlList()
+ {
+-}
+\ No newline at end of file
++    CSoundControlList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c25320.cpp b/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c25320.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c25320.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c25320.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3f10::~CVtable_012b3f10() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25320, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3f10::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3F10), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3f10 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3f10();
+-};
+-
+-CVtable_012b3f10::~CVtable_012b3f10()
+-{
+-}
+\ No newline at end of file
++// CSoundControlList::~CSoundControlList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CSoundControlList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25320, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25660 in slot 4 of the table 0x012B3F10.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3f10@@QAE@XZ.
++// Option S thin row: the unit of 0x00C252D0 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp b/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b3f58::CVtable_012b3f58(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25370, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b3f58::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B3F58, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CEventSampleList::CEventSampleList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25370, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B3F58. Class: libpk/CSoundEventLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b3f58@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C253C0, the deleting destructor 0x00C25680 and, of the keyed list below it (table 0x012B3C88), the destructor 0x00C24470 and the deleting destructor 0x00C25050: they are Option S thin rows of it.
++#include "libpk/CSoundEventLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b3f58_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b3f58_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b3f58_Base() { }
+-};
+-
+-struct CVtable_012b3f58 : CVtable_012b3f58_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b3f58(void* argument);
+-};
+-
+-CVtable_012b3f58::CVtable_012b3f58(void* argument)
+-    : CVtable_012b3f58_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCEventSampleList()
+ {
+-}
+\ No newline at end of file
++    CEventSampleList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c253c0.cpp b/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c253c0.cpp
+--- a/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c253c0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c253c0.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b3f58::~CVtable_012b3f58() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C253C0, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b3f58::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B3F58), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b3f58 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3f58();
+-};
+-
+-CVtable_012b3f58::~CVtable_012b3f58()
+-{
+-}
+\ No newline at end of file
++// CEventSampleList::~CEventSampleList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CEventSampleList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C253C0, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C25680 in slot 4 of the table 0x012B3F58.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b3f58@@QAE@XZ.
++// Option S thin row: the unit of 0x00C25370 emits this function.
++#include "../src/compiled/00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp"
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c248c0_00c248c0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c248c0_00c248c0.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c248c0_00c248c0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c248c0_00c248c0.cpp
+@@ -1,4 +1,14 @@
+-// Leaf: ?PKCTRList_IsEqual_00c248c0@@YG_NPAX0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 0 of the libpk list tables 0x012B3B58 and 0x012B3D60.
+-// Free pointer comparison, __stdcall (`ret 8`): returns a == b.
+-bool __stdcall PKCTRList_IsEqual_00c248c0(void* a, void* b) { return a == b; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsEqual -- whether the two are one object
++// Leaf: ?IsEqual@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C248C0, 18 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B3B58 (CPlaybackPriorityList) and 0x012B3D60, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsEqual_00c248c0@@YG_NPAX0@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
++{
++    return a == b;
++}
++
++template int PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c24900_00c24900.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c24900_00c24900.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c24900_00c24900.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c24900_00c24900.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyEqual_00c24900@@YG_NPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 2 of the libpk list tables 0x012B3B58 and 0x012B3D60.
+-// Free __stdcall comparison: a->[0x0] == b->[0x1c].
+-#pragma pack(push,1)
+-struct A {
+-    int field;
+-};
+-struct B {
+-    char pad_0[0x1c];
+-    int field;
+-};
+-#pragma pack(pop)
+-bool __stdcall PKCTRList_IsKeyEqual_00c24900(A* a, B* b) { return a->field == b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyEqual -- whether the playback has the priority given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24900, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B3B58 (CPlaybackPriorityList) and 0x012B3D60, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyEqual_00c24900@@YG_NPAUA@@PAUB@@@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c24920_00c24920.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c24920_00c24920.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c24920_00c24920.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c24920_00c24920.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyLess_00c24920@@YGHPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 3 of the libpk list tables 0x012B3B58 and 0x012B3D60.
+-// Free __stdcall comparison: a->[0x0] < b->[0x1c].
+-#pragma pack(push,1)
+-struct A {
+-    unsigned int field;
+-};
+-struct B {
+-    char pad_0[0x1c];
+-    unsigned int field;
+-};
+-#pragma pack(pop)
+-int __stdcall PKCTRList_IsKeyLess_00c24920(A* a, B* b) { return a->field < b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyLess -- whether the key is below the playback's priority
++// Leaf: ?IsKeyLess@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24920, 20 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3B58 (CPlaybackPriorityList) and 0x012B3D60, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyLess_00c24920@@YGHPAUA@@PAUB@@@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c249a0_00c249a0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c249a0_00c249a0.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c249a0_00c249a0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c249a0_00c249a0.cpp
+@@ -1,16 +1,16 @@
+-// PKCTRItemAdapter<CSoundEventEntry>::Visit(void* item) -- the list hands over a reference to its entry; the typed visitor gets the item itself
+-// Leaf: ?Visit@?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEXPAX@Z
++// PKCTRItemAdapter<CCodaPlayback>::Visit(void* item) -- the list hands over a reference to its entry; the typed visitor gets the item itself
++// Leaf: ?Visit@?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEXPAX@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C249A0, thiscall, tail jump through slot 0 of the visitor at +0x4.
+-// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): slot 0 of vtable 0x012B3BA0, the adapter that the landed PKCTRList<CSoundEventEntry>::ForEach 0x00C24940 builds; the item type is that of the ForEach.
++// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): slot 0 of vtable 0x012B3BA0, the adapter that the landed PKCTRList<CCodaPlayback>::ForEach 0x00C24940 builds; the item type is that of the ForEach.
+ // Naming (GEN5, 2026-12-22, kit GEN_GDP_B): the self was ?ForwardToMemberVirtual_00c249a0@T@@QAEXPAH@Z (generated, link only).
+ #define FABLE_RETAIL_ITEM_ADAPTERS
+ #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+ 
+-struct CSoundEventEntry;           // the item type: that of the landed PKCTRList<CSoundEventEntry>::ForEach 0x00C24940, which stores the table 0x012B3BA0
++struct CCodaPlayback;           // the item type: that of the landed PKCTRList<CCodaPlayback>::ForEach 0x00C24940, which stores the table 0x012B3BA0
+ 
+ template <class T> void PKCTRItemAdapter<T>::Visit(void* item)
+ {
+     m_value->Visit(*static_cast<T**>(item));
+ }
+ 
+-template void PKCTRItemAdapter<CSoundEventEntry>::Visit(void* item);
++template void PKCTRItemAdapter<CCodaPlayback>::Visit(void* item);
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c24ac0_00c24ac0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c24ac0_00c24ac0.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c24ac0_00c24ac0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c24ac0_00c24ac0.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?PKCTRList_IsEqual_00c24ac0@@YG_NPAUT@@0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 0 of the libpk list tables 0x012B3BA8 and 0x012B3DA8.
+-// Free __stdcall comparison of the member at +0x0 of two objects: a == b.
+-#pragma pack(push,1)
+-struct T {
+-    int field;
+-};
+-#pragma pack(pop)
+-bool __stdcall PKCTRList_IsEqual_00c24ac0(T* a, T* b) { return a->field == b->field; }
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsEqual -- whether two of the stream buffers have the same sample
++// Leaf: ?IsEqual@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24AC0, 20 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B3BA8 (CCachedBufferList) and 0x012B3DA8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsEqual_00c24ac0@@YG_NPAUT@@0@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
++{
++    return (static_cast<const T*>(a)->*Getter)() == (static_cast<const T*>(b)->*Getter)();
++}
++
++template int PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c24ae0_00c24ae0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c24ae0_00c24ae0.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c24ae0_00c24ae0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c24ae0_00c24ae0.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?PKCTRList_IsLess_00c24ae0@@YGHPAUT@@0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 1 of the libpk list tables 0x012B3BA8 and 0x012B3DA8.
+-// Free __stdcall unsigned comparison of the member at +0x0: a < b.
+-#pragma pack(push,1)
+-struct T {
+-    unsigned int field;
+-};
+-#pragma pack(pop)
+-int __stdcall PKCTRList_IsLess_00c24ae0(T* a, T* b) { return a->field < b->field; }
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsLess -- whether the sample of the first stream buffer is below that of the second
++// Leaf: ?IsLess@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24AE0, 19 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3BA8 (CCachedBufferList) and 0x012B3DA8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsLess_00c24ae0@@YGHPAUT@@0@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
++{
++    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const T*>(b)->*Getter)();
++}
++
++template int PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c24b00_00c24b00.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c24b00_00c24b00.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c24b00_00c24b00.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c24b00_00c24b00.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyEqual_00c24b00@@YG_NPAUT@@0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 2 of the libpk list tables 0x012B3BA8 and 0x012B3DA8.
+-// Free __stdcall comparison of the member at +0x0 of two objects: a == b.
+-#pragma pack(push,1)
+-struct T {
+-    int field;
+-};
+-#pragma pack(pop)
+-bool __stdcall PKCTRList_IsKeyEqual_00c24b00(T* a, T* b) { return a->field == b->field; }
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsKeyEqual -- whether the stream buffer has the sample given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24B00, 20 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B3BA8 (CCachedBufferList) and 0x012B3DA8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyEqual_00c24b00@@YG_NPAUT@@0@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c24b20_00c24b20.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c24b20_00c24b20.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c24b20_00c24b20.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c24b20_00c24b20.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyLess_00c24b20@@YGHPAUT@@0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 3 of the libpk list tables 0x012B3BA8 and 0x012B3DA8.
+-// Free __stdcall unsigned comparison of the member at +0x0: a < b.
+-#pragma pack(push,1)
+-struct T {
+-    unsigned int field;
+-};
+-#pragma pack(pop)
+-int __stdcall PKCTRList_IsKeyLess_00c24b20(T* a, T* b) { return a->field < b->field; }
+\ No newline at end of file
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsKeyLess -- whether the key is below the stream buffer's sample
++// Leaf: ?IsKeyLess@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24B20, 19 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3BA8 (CCachedBufferList) and 0x012B3DA8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyLess_00c24b20@@YGHPAUT@@0@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c24fd0_00c24fd0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c24fd0_00c24fd0.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c24fd0_00c24fd0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c24fd0_00c24fd0.cpp
+@@ -1,4 +1,14 @@
+-// Leaf: ?PKCTRList_IsEqual_00c24fd0@@YG_NPAX0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 0 of the libpk list tables 0x012B3C88 and 0x012B3F58.
+-// Free pointer comparison, __stdcall (`ret 8`): returns a == b.
+-bool __stdcall PKCTRList_IsEqual_00c24fd0(void* a, void* b) { return a == b; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsEqual -- whether the two are one object
++// Leaf: ?IsEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24FD0, 18 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsEqual_00c24fd0@@YG_NPAX0@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
++{
++    return a == b;
++}
++
++template int PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c25010_00c25010.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c25010_00c25010.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c25010_00c25010.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c25010_00c25010.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyEqual_00c25010@@YG_NPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 2 of the libpk list tables 0x012B3C88 and 0x012B3F58.
+-// Free __stdcall comparison: a->[0x0] == b->[0x18].
+-#pragma pack(push,1)
+-struct A {
+-    int field;
+-};
+-struct B {
+-    char pad_0[0x18];
+-    int field;
+-};
+-#pragma pack(pop)
+-bool __stdcall PKCTRList_IsKeyEqual_00c25010(A* a, B* b) { return a->field == b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyEqual -- whether the sound event has the sample given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25010, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyEqual_00c25010@@YG_NPAUA@@PAUB@@@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c25030_00c25030.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c25030_00c25030.cpp
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c25030_00c25030.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c25030_00c25030.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyLess_00c25030@@YGHPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 3 of the libpk list tables 0x012B3C88 and 0x012B3F58.
+-// Free __stdcall comparison: a->[0x0] < b->[0x18].
+-#pragma pack(push,1)
+-struct A {
+-    unsigned int field;
+-};
+-struct B {
+-    char pad_0[0x18];
+-    unsigned int field;
+-};
+-#pragma pack(pop)
+-int __stdcall PKCTRList_IsKeyLess_00c25030(A* a, B* b) { return a->field < b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyLess -- whether the key is below the sound event's sample
++// Leaf: ?IsKeyLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25030, 20 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyLess_00c25030@@YGHPAUA@@PAUB@@@Z.
++#include "libpk/CSoundEventLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c2/unattributed_Call00c24940_00c24940.cpp b/rebuild/src/compiled/00/c2/unattributed_Call00c24940_00c24940.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_Call00c24940_00c24940.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_Call00c24940_00c24940.cpp
+@@ -1,13 +1,13 @@
+-// Leaf: ?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
++// Leaf: ?ForEach@?$PKCTRList@UCCodaPlayback@@@@UAEXPAX@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// Retail 0x00C24940. Slot 10 at 012b3b58 and 012b3d60 wraps the typed visitor and passes it to implementation slot 13. FindEntry 00c21eb0 gets the first CSoundEventEntry at set +0x228 and compares its +0x1c key against the supplied limit. Constructor 00c222d0 builds the queue.
++// Retail 0x00C24940. Slot 10 at 012b3b58 and 012b3d60 wraps the typed visitor and passes it to implementation slot 13. FindEntry 00c21eb0 gets the first CCodaPlayback at set +0x228 and compares its +0x1c key against the supplied limit. Constructor 00c222d0 builds the queue.
+ #define FABLE_RETAIL_ITEM_ADAPTERS
+ #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+ 
+-struct CSoundEventEntry;
++struct CCodaPlayback;
+ 
+-template<> void PKCTRList<CSoundEventEntry>::ForEach(void* visitor)
++template<> void PKCTRList<CCodaPlayback>::ForEach(void* visitor)
+ {
+-    PKCTRItemAdapter<CSoundEventEntry> parameter(visitor);
++    PKCTRItemAdapter<CCodaPlayback> parameter(visitor);
+     m_pImpl->ForEach(&parameter);
+ }
+diff --git a/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0.cpp b/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0.cpp
+@@ -1,18 +1,18 @@
+-// Leaf: ?LessByEntryKeyThenAddress@CSoundEventEntryQueue@@SG_NPBUSKeyed@@0@Z
+-// Retail 0x00C248E0. Slot 1 at 012b3b58 and 012b3d60 compares unsigned keys and breaks ties by address. FindEntry 00c21eb0 gets the first CSoundEventEntry at set +0x228 and compares its +0x1c key against the supplied limit. Constructor 00c222d0 builds the queue.
+-struct SKeyed {
+-    unsigned char _pad[0x1c];
+-    unsigned long m_key;                   // +0x1c
+-};
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsLess -- the order of two of the playbacks: by priority, then by their own addresses
++// Leaf: ?IsLess@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C248E0, 29 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3B58 (CPlaybackPriorityList) and 0x012B3D60, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?LessByEntryKeyThenAddress@CSoundEventEntryQueue@@SG_NPBUSKeyed@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CSoundEventEntryQueue {
+-public:
+-    static bool __stdcall LessByEntryKeyThenAddress(const SKeyed* a, const SKeyed* b);
+-};
+-
+-bool __stdcall CSoundEventEntryQueue::LessByEntryKeyThenAddress(const SKeyed* a, const SKeyed* b)
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+ {
+-    if (a->m_key != b->m_key)
+-        return a->m_key < b->m_key;
+-    return a < b;
++    const T* x = static_cast<const T*>(a);
++    const T* y = static_cast<const T*>(b);
++    if ((x->*Getter)() == (y->*Getter)())
++        return x < y;
++    return (x->*Getter)() < (y->*Getter)();
+ }
++
++template int PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0.cpp b/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0.cpp
+@@ -1,18 +1,18 @@
+-// Leaf: ?LessBySampleThenAddress@CEventSampleList@@SG_NPBUSKeyed@@0@Z
+-// Retail 0x00C24FF0. Slot 1 at 012b3c88 and 012b3f58 compares unsigned keys and breaks ties by address. CSoundEventSet.h places WaitingForData at +0x108, built at 00c222d0. The comparator uses the sample pointer at event +0x18 and StopWaitingForData 00c20920 removes the event.
+-struct SKeyed {
+-    unsigned char _pad[0x18];
+-    unsigned long m_key;                   // +0x18
+-};
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsLess -- the order of two of the sound events: by sample, then by their own addresses
++// Leaf: ?IsLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24FF0, 29 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?LessBySampleThenAddress@CEventSampleList@@SG_NPBUSKeyed@@0@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CEventSampleList {
+-public:
+-    static bool __stdcall LessBySampleThenAddress(const SKeyed* a, const SKeyed* b);
+-};
+-
+-bool __stdcall CEventSampleList::LessBySampleThenAddress(const SKeyed* a, const SKeyed* b)
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+ {
+-    if (a->m_key != b->m_key)
+-        return a->m_key < b->m_key;
+-    return a < b;
++    const T* x = static_cast<const T*>(a);
++    const T* y = static_cast<const T*>(b);
++    if ((x->*Getter)() == (y->*Getter)())
++        return x < y;
++    return (x->*Getter)() < (y->*Getter)();
+ }
++
++template int PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830.cpp b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830.cpp
+@@ -1,18 +1,18 @@
+-// Leaf: ?TransferAllFrom@CSoundEventEntryQueue@@UAEXPAV?$PKCTRList@UCSoundEventEntry@@@@@Z
+-// Retail 0x00C24830. Slot 16 at 012b3b58 and 012b3d60 reserves the combined count and moves each item using list slots 11, 8 and 9. FindEntry 00c21eb0 gets the first CSoundEventEntry at set +0x228 and compares its +0x1c key against the supplied limit. Constructor 00c222d0 builds the queue.
+-#include "libpk/PKCTRList.h"
+-struct CSoundEventEntry;
++// PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCCodaPlayback@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24830, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3B58 (CPlaybackPriorityList) and 0x012B3D60, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CSoundEventEntryQueue@@UAEXPAV?$PKCTRList@UCSoundEventEntry@@@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CSoundEventEntryQueue : public PKCTRList<CSoundEventEntry> {
+-public:
+-    virtual void TransferAllFrom(PKCTRList<CSoundEventEntry>* source);
+-};
+-
+-void CSoundEventEntryQueue::TransferAllFrom(PKCTRList<CSoundEventEntry>* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+-    for (CSoundEventEntry* item = source->GetFirst(); item; item = source->GetFirst()) {
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+ }
++
++template void PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::TransferAllFrom(PKCTRList<CCodaPlayback>* source);
+diff --git a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30.cpp b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30.cpp
+@@ -1,18 +1,18 @@
+-// Leaf: ?TransferAllFrom@CCachedBufferList@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z
+-// Retail 0x00C24A30. Slot 16 at 012b3ba8 and 012b3da8 reserves the combined count and moves each item using list slots 11, 8 and 9. CSoundEventSet.h models CachedBuffers at +0x258. Constructor 00c222d0 installs this list there and CStreamBuffer::Release 00c26390 removes the buffer.
+-#include "libpk/PKCTRList.h"
+-struct CStreamBuffer;
++// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24A30, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3BA8 (CCachedBufferList) and 0x012B3DA8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CCachedBufferList@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CCachedBufferList : public PKCTRList<CStreamBuffer> {
+-public:
+-    virtual void TransferAllFrom(PKCTRList<CStreamBuffer>* source);
+-};
+-
+-void CCachedBufferList::TransferAllFrom(PKCTRList<CStreamBuffer>* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+-    for (CStreamBuffer* item = source->GetFirst(); item; item = source->GetFirst()) {
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+ }
++
++template void PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::TransferAllFrom(PKCTRList<CStreamBuffer>* source);
+diff --git a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80.cpp b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80.cpp
+@@ -1,18 +1,18 @@
+-// Leaf: ?TransferAllFrom@CPooledResourceList@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z
+-// Retail 0x00C24C80. Slot 16 at 012b3bf8 and 012b3ec8 reserves the combined count and moves each item using list slots 11, 8 and 9. CSoundEventSet.h types the first list as PKCTRList<CPooledResource>. Activate 00c26560 inserts into it, with GetIndexSlot 00c26740 supplying the key.
+-#include "libpk/PKCTRList.h"
+-class CPooledResource;
++// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24C80, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CPooledResourceList@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CPooledResourceList : public PKCTRList<CPooledResource> {
+-public:
+-    virtual void TransferAllFrom(PKCTRList<CPooledResource>* source);
+-};
+-
+-void CPooledResourceList::TransferAllFrom(PKCTRList<CPooledResource>* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+-    for (CPooledResource* item = source->GetFirst(); item; item = source->GetFirst()) {
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+ }
++
++template void PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::TransferAllFrom(PKCTRList<CPooledResource>* source);
+diff --git a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0.cpp b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0.cpp
+@@ -1,18 +1,18 @@
+-// Leaf: ?TransferAllFrom@CSoundControlList@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z
+-// Retail 0x00C24DE0. Slot 16 at 012b3c40 and 012b3f10 reserves the combined count and moves each item using list slots 11, 8 and 9. At set +0xd8, CSoundEvent 00c21c20 and CSoundEventGroup 00c29f70 insert into the same list. CSoundControl describes the shared slot getter used by the comparator 00c24e70.
+-#include "libpk/PKCTRList.h"
+-class CSoundControl;
++// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24DE0, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CSoundControlList@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CSoundControlList : public PKCTRList<CSoundControl> {
+-public:
+-    virtual void TransferAllFrom(PKCTRList<CSoundControl>* source);
+-};
+-
+-void CSoundControlList::TransferAllFrom(PKCTRList<CSoundControl>* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+-    for (CSoundControl* item = source->GetFirst(); item; item = source->GetFirst()) {
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+ }
++
++template void PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::TransferAllFrom(PKCTRList<CSoundControl>* source);
+diff --git a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40.cpp b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40.cpp
+@@ -1,18 +1,18 @@
+-// Leaf: ?TransferAllFrom@CEventSampleList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+-// Retail 0x00C24F40. Slot 16 at 012b3c88 and 012b3f58 reserves the combined count and moves each item using list slots 11, 8 and 9. CSoundEventSet.h places WaitingForData at +0x108, built at 00c222d0. The comparator uses the sample pointer at event +0x18 and StopWaitingForData 00c20920 removes the event.
+-#include "libpk/PKCTRList.h"
+-struct CSoundEvent;
++// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24F40, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CEventSampleList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z.
++#include "libpk/CSoundEventLists.h"
+ 
+-class CEventSampleList : public PKCTRList<CSoundEvent> {
+-public:
+-    virtual void TransferAllFrom(PKCTRList<CSoundEvent>* source);
+-};
+-
+-void CEventSampleList::TransferAllFrom(PKCTRList<CSoundEvent>* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+-    for (CSoundEvent* item = source->GetFirst(); item; item = source->GetFirst()) {
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+ }
++
++template void PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::TransferAllFrom(PKCTRList<CSoundEvent>* source);
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213050_01213050.cpp b/rebuild/src/compiled/01/21/global_Unwind01213050_01213050.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213050_01213050.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213050_01213050.cpp
+@@ -5,6 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213050, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
++// Leaf: ?ForEach@?$PKCTRList@UCCodaPlayback@@@@UAEXPAX@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/unattributed_Call00c24940_00c24940.cpp"
+\ No newline at end of file
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c24990_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c24990_test.cpp
+--- a/rebuild/tests/00/c2/CBase_CBase_00c24990_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c24990_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x00C24990 (PKCTRItemAdapter<CSoundEventEntry>, the adapter of PKCTRList<CSoundEventEntry>::ForEach): one destructor run, no free
++// Behaviour test for 0x00C24990 (PKCTRItemAdapter<CCodaPlayback>, the adapter of PKCTRList<CCodaPlayback>::ForEach): one destructor run, no free
+ #include <cstdio>
+ #include <cstdlib>
+ #include <new>
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0_test.cpp
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x00C249C0 (PKCTRItemAdapter<CSoundEventEntry>, the adapter of PKCTRList<CSoundEventEntry>::ForEach): one destructor run and one free
++// Behaviour test for 0x00C249C0 (PKCTRItemAdapter<CCodaPlayback>, the adapter of PKCTRList<CCodaPlayback>::ForEach): one destructor run and one free
+ #include <cstdio>
+ #include <cstdlib>
+ #include <new>
+diff --git a/rebuild/tests/00/c2/gapscan_sub00c249a0_00c249a0_test.cpp b/rebuild/tests/00/c2/gapscan_sub00c249a0_00c249a0_test.cpp
+--- a/rebuild/tests/00/c2/gapscan_sub00c249a0_00c249a0_test.cpp
++++ b/rebuild/tests/00/c2/gapscan_sub00c249a0_00c249a0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x00C249A0 (PKCTRItemAdapter<CSoundEventEntry>, the adapter of PKCTRList<CSoundEventEntry>::ForEach): the visitor gets the item, not the entry
++// Behaviour test for 0x00C249A0 (PKCTRItemAdapter<CCodaPlayback>, the adapter of PKCTRList<CCodaPlayback>::ForEach): the visitor gets the item, not the entry
+ #include <cstdio>
+ #include <cstdlib>
+ #include <new>

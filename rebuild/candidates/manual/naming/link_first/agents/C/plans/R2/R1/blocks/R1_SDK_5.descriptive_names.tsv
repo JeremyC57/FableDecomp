@@ -1,0 +1,13 @@
+address	symbol	basis	note
+00c70040	?CopyHistory128MMX@@YAXPAFPBF@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z
+00c70a60	?CopyHistory128SSE@@YAXPAFPBF@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z
+00c73a00	?ClassifyAudioExtension@@YIJABVCString@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ
+00c73ea0	??1CTestToneAudioStream@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1T@@QAE@XZ
+00c73ef0	??0CTestToneAudioStream@@QAE@M@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CVtable_012bf014@@QAE@J@Z
+00c73f80	??_GCTestToneAudioStream@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z
+00c77780	?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?M@C_00c77780@@QAEXK@Z
+00c88890	??1CNullAudioStream@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1T@@QAE@XZ
+00c888f0	??0CNullAudioStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CVtable_012bf1dc@@QAE@PAXABUSStreamSegment@@@Z
+00c88900	??_GCNullAudioStream@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScalarDeletingDestructor_00c88900@T@@QAEPAXI@Z
+00c8db80	@_v_writestring@12	best-guess:see-note	descriptive; no PDB name set has this spelling; old name __v_writestring
+00c8dbb0	@_v_readstring@12	best-guess:see-note	descriptive; no PDB name set has this spelling; old name __v_readstring

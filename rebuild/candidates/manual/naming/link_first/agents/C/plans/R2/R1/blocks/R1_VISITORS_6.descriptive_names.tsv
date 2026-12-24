@@ -1,0 +1,20 @@
+address	symbol	basis	note
+00c2cfe0	??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CVtable_012b46b8@@QAE@PAX@Z
+00c2d7b0	?CheckPlayable@CSoundFormat@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CTCInventory_CheckSlotTypeNegative@@YIHPAVCTCInventory@@@Z
+00c2ed90	?Visit@CUnprovenTransferVisitor_00C2ED90@@UAEXPAUSSampleHeader@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Visit@CUnprovenTransferVisitor_00C2ED90@@UAEXPAVCUnprovenTransferRecord_00C3B850@@@Z
+00c2edc0	?Visit@CUnprovenTransferVisitor_00C2EDC0@@UAEXPAUSDriverRecord@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Visit@CUnprovenTransferVisitor_00C2EDC0@@UAEXPAVCUnprovenTransferRecord_00C3B970@@@Z
+00c2edf0	?Visit@CUnprovenTransferVisitor_00C2EDF0@@UAEXPAUCEventRecord@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Visit@CUnprovenTransferVisitor_00C2EDF0@@UAEXPAVCUnprovenTransferRecord_00C3B7A0@@@Z
+00c2f3b0	??1CUnprovenTransferVisitor_00C2ED90@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1T@@QAE@XZ
+00c2f3c0	??_GCUnprovenTransferVisitor_00C2ED90@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2f3e0	??1CUnprovenTransferVisitor_00C2EDC0@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1T@@QAE@XZ
+00c2f3f0	??_GCUnprovenTransferVisitor_00C2EDC0@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2f410	??1CUnprovenTransferVisitor_00C2EDF0@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1T@@QAE@XZ
+00c2f420	??_GCUnprovenTransferVisitor_00C2EDF0@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScalarDeletingDestructor_00c2f420@T@@QAEPAXI@Z
+00c2f4a0	??0?$PKCTRList@USSampleHeader@@@@QAE@PAVPKCContainer@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCTRList@USSampleHeader@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00c2f5b0	??0?$PKCTRList@USDriverRecord@@@@QAE@PAVPKCContainer@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCTRList@USDriverRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00c2f6c0	??0?$PKCTRList@UCEventRecord@@@@QAE@PAVPKCContainer@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCTRList@UCEventRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00c2f7d0	?Transfer@?$CBankRecordList@USSampleHeader@@@@QAE_NPAVPKSerialiseCParser@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Transfer@CUnprovenRecordList_00c2f7d0@@QAE_NPAVPKSerialiseCParser@@@Z
+00c2fa20	?Transfer@?$CBankRecordList@USDriverRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Transfer@CUnprovenRecordList_00c2fa20@@QAE_NPAVPKSerialiseCParser@@@Z
+00c2fc70	?Transfer@?$CBankRecordList@UCEventRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Transfer@CUnprovenRecordList_00c2fc70@@QAE_NPAVPKSerialiseCParser@@@Z
+00c30a70	??_GCLoadLogVisitor@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCVtable_012b4c20@@UAEPAXI@Z
+00c30ac0	??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer_00c17b70@@@Z

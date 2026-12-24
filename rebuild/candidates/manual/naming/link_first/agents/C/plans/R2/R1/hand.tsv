@@ -1,0 +1,134 @@
+00c14f90	*	NOEDIT	the landed name is right: the function is the body the row names, the plan took the name from the class table that the function stores; the class behind that table has its own class in the shared header now
+00c222d0	*	NOEDIT	the landed name is right: the function is the body the row names, the plan took the name from the class table that the function stores; the class behind that table has its own class in the shared header now
+00c0a5c0	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c0a610	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c0a6b0	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c0a6d0	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c0a9a0	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c0b200	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c17b10	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c21ba0	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c26550	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c266e0	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c32ba0	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c4bb00	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c4be80	*	NOEDIT	the landed name stands (descriptive, libpk has no PDB); the class of the table is the class the row names, so the plan has no other name
+00c102b0	*	NOEDIT	landed since the plan by NE3_VALIDATE_ITEMS_1: engine/CItemVisitor.h has the visitor classes, row and callers agree
+00c107e0	*	NOEDIT	landed since the plan by NE3_VALIDATE_ITEMS_1: engine/CItemVisitor.h has the visitor classes, row and callers agree
+00c10800	*	NOEDIT	landed since the plan by NE3_VALIDATE_ITEMS_1: engine/CItemVisitor.h has the visitor classes, row and callers agree
+012240c0	*	NOEDIT	per-file number name of a dynamic initializer (RS6: such names wait)
+00cb2b90	*	NOEDIT	the landed name is the one of the DirectX SDK source (ImeUi.cpp); the plan named a variable
+00c09110	012b1aa0	COMPILED	class table: all three rows that store it spell IDataStream now
+00c09860	012b1aa0	COMPILED	class table: all three rows that store it spell IDataStream now
+00c09ad0	012b1aa0	COMPILED	class table: all three rows that store it spell IDataStream now
+00c2ab70	012b4150	COMPILED	class table: all rows that store it spell CSoundResourceVisitor (libpk/CResourceVisitors.h)
+00c34710	012b4f9c	COMPILED	class table: all three rows that store it spell StreamReader now
+00c34780	012b4f9c	COMPILED	class table: all three rows that store it spell StreamReader now
+00c347b0	012b4f9c	COMPILED	class table: all three rows that store it spell StreamReader now
+00c592c0	012b8f64	COMPILED	class table: all three rows that store it spell CSalLimiter (GameCODA SDK) now
+00c59570	012b8f64	COMPILED	class table: all three rows that store it spell CSalLimiter (GameCODA SDK) now
+00c595a0	012b8f64	COMPILED	class table: all three rows that store it spell CSalLimiter (GameCODA SDK) now
+00c166b0	0143bb34	COMPILED	all five rows that use the variable spell g_DefaultAllocator now
+00c166d0	0143bb34	COMPILED	all five rows that use the variable spell g_DefaultAllocator now
+01229015	013b8bc0	NOEDIT	file static AUGMENTATIONS_MENU_ENTRY_NAME (Ego_d.pdb): the content agrees in all five rows; only the spelling of a file static in an initializer row differs, which no link sees
+012246a0	01436ec8	NOEDIT	file static WaterStaticMapBankFileName (Ego_d.pdb): the content agrees in all three rows; only the spelling of a file static in an initializer row differs, which no link sees
+0122ace0	01436ec8	NOEDIT	file static WaterStaticMapBankFileName (Ego_d.pdb): the content agrees in all three rows; only the spelling of a file static in an initializer row differs, which no link sees
+00c69660	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69680	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c696a0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69720	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69740	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69780	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c697a0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c697c0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69800	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69870	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69880	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c698a0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c698b0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c698d0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69930	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69990	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c699f0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c69a10	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a280	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a2e0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a340	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a3b0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a3d0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a650	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a780	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a8b0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6a9f0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c6afc0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c744e0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c74ce0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c74d30	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75530	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75590	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75670	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75980	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75a00	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75a20	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75c30	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75ca0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c75e90	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c76b60	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c77410	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c77430	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c77440	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c77470	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c774a0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c774f0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c77590	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c775a0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c775e0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c77650	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c89110	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c891a0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c896c0	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+00c89b60	*	NOEDIT	the landed name is right since NE3; only the test still has the old name, and B_REVERB_4 (holder B) changes the tests
+0121a630	*	NOEDIT	per-file number name of a dynamic initializer (RS6: such names wait)
+01221840	*	NOEDIT	per-file number name of a dynamic initializer (RS6: such names wait)
+012240a0	*	NOEDIT	per-file number name of a dynamic initializer (RS6: such names wait)
+01224b60	*	NOEDIT	per-file number name of a dynamic initializer (RS6: such names wait)
+00811380	00811e20	OPEN	not finished. The use calls __find_if over CListIterator (one PDB form), the home 0x00811E20 is landed as __find_if over STLport _List_iterator. Question: which list class holds the entity events in retail? Next step: respell 0x00811380 with std::list (as the home) and compile
+00859a70	0085ae20	OPEN	not finished: the use names push_back of the class CStrikeEventList, the home is std::list<CCountedPointer<CStrikeEvent> >::push_back. Next step: declare the member of CCombatActionBase as std::list (shared header) and compile
+00859a70	00859a70	NOEDIT	own name right as landed
+005938b1	005927f4	OPEN	not finished: the row is _M_create_node of _Rb_tree<CDateAndTime, pair<CDateAndTime const, CWideString> >; the local class CRetailList_node0x30 must become the STLport tree so that the copy constructor of the pair 0x005927F4 is called by its name. Next step: row with FABLE_RETAIL_STLP_MAP and engine/CDateAndTime
+005938b1	005938b1	NOEDIT	own name right as landed
+00451763	*	NOEDIT	landed ~_Rb_tree is right: under /Os the destructor of the package class would only be a jmp to it; the caller 0x00458B9D is changed instead
+009e3820	*	OPEN	the edit is drafted and was equal once (?GetColourDepth@CPixelFormat@@QBEKXZ from engine/CPixelFormat.h, GD3DFormats[FormatIndex].BitDepth), but the shared header changed after that compile; compile once more, then the user 0x009F9EE0 takes the new name. Draft: drafts/<row>.cpp.
+009f9ee0	*	OPEN	the edit is drafted and was equal once (?GetColourDepth@CPixelFormat@@QBEKXZ from engine/CPixelFormat.h, GD3DFormats[FormatIndex].BitDepth), but the shared header changed after that compile; compile once more, then the user 0x009F9EE0 takes the new name. Draft: drafts/<row>.cpp.
+006c1be0	*	OPEN	not finished: destructor as virtual (??1CTCBuyableHouse@@UAE@XZ) from engine/CTCBuyableHouse.h with FABLE_RETAIL_CTCBUYABLEHOUSE_FRAMEUPDATE; it needs an opt-in "virtual ~CTCBuyableHouse();". No text compiled yet
+006c1bc0	*	OPEN	not finished: destructor as virtual (??1CTCBuyableHouse@@UAE@XZ) from engine/CTCBuyableHouse.h with FABLE_RETAIL_CTCBUYABLEHOUSE_FRAMEUPDATE; it needs an opt-in "virtual ~CTCBuyableHouse();". No text compiled yet
+0081b160	*	HAND	tried once with engine/CTCHeroMorph.h (CParticleMorphs, CVectorMap): differs only where the default entry is made, retail zeroes all nine words and then stores the name -1. Next shape: resize(count, CBlankEntry().Entry) with the landed scaffolding struct over CParticleMorphs::CEntry. Draft: drafts/<row>.cpp.
+00eeed20	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00be21f0	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00be25f0	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00bacdb0	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00bc5b70	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00bbea70	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00bd1f30	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00b4b720	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00b0a210	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00d16180	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+00b829d0	*	NOEDIT	the landed name is the settled one; the list has no other name for the row
+009c7d90	*	NOEDIT	the landed name (UBE, as the shared text of the class says) stays; tried the plan name QBE (function in no class table): the function no longer comes out equal, and so does the constructor 0x009C8250
+00add160	*	OPEN	not finished. Names by the slots 0-3 of ??_7CLHFile@@6B@ 0x0129F094 and the PDB: GetLength(unsigned int*), GetBlockSize() returning unsigned int, BlockRead(..., CFile::CCallback*), DeleteMe(). Next step: one new shared header for LHA::CFile / CLHFile (slots in the order GetLength, BlockRead, GetBlockSize, DeleteMe, destructor), the four rows and the rows 00add1f0 00add380 00add4a0 00add5f0 from it
+00add190	*	OPEN	not finished. Names by the slots 0-3 of ??_7CLHFile@@6B@ 0x0129F094 and the PDB: GetLength(unsigned int*), GetBlockSize() returning unsigned int, BlockRead(..., CFile::CCallback*), DeleteMe(). Next step: one new shared header for LHA::CFile / CLHFile (slots in the order GetLength, BlockRead, GetBlockSize, DeleteMe, destructor), the four rows and the rows 00add1f0 00add380 00add4a0 00add5f0 from it
+00add240	*	OPEN	not finished. Names by the slots 0-3 of ??_7CLHFile@@6B@ 0x0129F094 and the PDB: GetLength(unsigned int*), GetBlockSize() returning unsigned int, BlockRead(..., CFile::CCallback*), DeleteMe(). Next step: one new shared header for LHA::CFile / CLHFile (slots in the order GetLength, BlockRead, GetBlockSize, DeleteMe, destructor), the four rows and the rows 00add1f0 00add380 00add4a0 00add5f0 from it
+00add330	*	OPEN	not finished. Names by the slots 0-3 of ??_7CLHFile@@6B@ 0x0129F094 and the PDB: GetLength(unsigned int*), GetBlockSize() returning unsigned int, BlockRead(..., CFile::CCallback*), DeleteMe(). Next step: one new shared header for LHA::CFile / CLHFile (slots in the order GetLength, BlockRead, GetBlockSize, DeleteMe, destructor), the four rows and the rows 00add1f0 00add380 00add4a0 00add5f0 from it
+00712bb0	*	OPEN	not finished: name by slot 1 of the class table 0x01265838 (NTCScriptedControl::CActionDoCreatureAction, base CActionBase). engine/CActionDoCreatureAction.h has only the flat struct outside the namespace; it needs an opt-in with the namespace and the base. No text compiled yet
+009d3a20	*	NOEDIT	landed name kept: protected (IAE) is what STLport declares and what the one caller 0x009D4010 names; the plan name (QAE) has no source beside other landed rows
+009d4010	*	NOEDIT	landed name kept: protected (IAE) is what STLport declares and what the one caller 0x009D4010 names; the plan name (QAE) has no source beside other landed rows
+00a0fd90	*	NOEDIT	the landed name stands (descriptive); four users name it the same; the list gives no other name (its wide characters belong to C_WIDETEXT_1)
+007e7e40	*	OPEN	the edit is drafted and was equal once: thin row on the constructor 0x007E71D0 (??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z, slot 0 of 0x0127091C). Open: compile once more, and the call to 0x0099A300 is spelled ??1CActionBase@CTCScriptedControl, the home is ??1CBaseClassNonCopyable (equal bodies). Draft: drafts/<row>.cpp.
+005dbda0	*	HAND	tried once with FABLE_RETAIL_ANIMCOMPONENT (real class): does not compile, a size assertion of the header fails because the row also needs the defines of its base (see a row that already uses the macro). Next shape: those defines, C2DVector from engine/C2DVector.h. Draft: drafts/<row>.cpp.
+00711d70	*	OPEN	Question: is the copy constructor the one of std::list<CAnimSet> (landed) or of the class CAnimSetList (plan)? CAnimSetList is in no PDB record I found; if no second source exists the landed name stands
+00923b60	*	HAND	tried twice (thin row on 0x00922EE0: that model has no destructor; local classes derived from CCreatureActionBase with new: the deleting destructor calls ??1CCreatureAction_RemoveFoodFromTable instead of holding it inline). Next shape: a shared header with both classes, implicit destructor and an inline constructor. Draft: drafts/<row>.cpp.
+00982550	*	HAND	tried twice (thin row on 0x00982210; local class with new): the member destructors are called and not expanded inline. Next shape: as 0x00923B60, with CDefPointer (FORCEINLINE destructor) at +0xA8. Draft: drafts/<row>.cpp.
+00d8f6d0	*	OPEN	not finished: ?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ (Ego_r.pdb, FableWin.pdb; slot 22 counted from the table before it, 0x012D599C). Next step: put the class in its namespaces and make Main private virtual
+00bdf6d0	*	OPEN	not finished: ?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBV...: slot 4 of the tables 0x012A7DB0, 0x012A7E04, 0x012A82AC; the row has five int arguments, the PDB types must replace them
+00b1b470	*	OPEN	not finished: ?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ, slot 6 of the table 0x012A0934; make the member virtual const
+009d87f0	013ca8a0	NOEDIT	landed name = the name in three PDB sets; only a variable, no edit

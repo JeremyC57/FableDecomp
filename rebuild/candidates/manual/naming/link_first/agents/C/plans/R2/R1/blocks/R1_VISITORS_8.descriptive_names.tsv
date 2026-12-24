@@ -1,0 +1,15 @@
+address	symbol	basis	note
+00c3b260	??0?$PKCTRList@USSampleIndexNode@@@@QAE@PAVPKCContainer@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCTRList@USSampleIndexNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00c3f660	??0CSalMixerLimiterMMX@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0C3DAnimationUtil@@QAE@XZ
+00c3f690	??_GCSalMixerLimiterMMX@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?VecDel@T@@QAEPAXI@Z
+00c3f7b0	??0CSalMixerLimiterSSE2@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0C3DAnimationUtil@@QAE@XZ
+00c3f7d0	??_GCSalMixerLimiterSSE2@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c44b50	?AddCell@CAmbientEmitter@@QAEXK@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?InputEvent_CheckKeyAndGetFrames@InputEventOwner@@QAEXK@Z
+00c45070	??1CSoundResourceVisitor@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1T@@QAE@XZ
+00c450d0	??_GCPKVoiceHandleVisitor@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCVtable_012b7bac@@UAEPAXI@Z
+00c47540	??_GCAmbientChannelVisitor@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCVtable_012b7e40@@UAEPAXI@Z
+00c47590	??_GCAmbientTriggerVisitor@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCVtable_012b7e48@@UAEPAXI@Z
+00c47600	??0?$PKCTRList@VCAmbientTrigger@@@@QAE@PAVPKCContainer@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCTRList@VCAmbientTrigger@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00c47710	??0?$PKCTRList@VCAmbientChannel@@@@QAE@PAVPKCContainer@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0?$PKCTRList@VCAmbientChannel@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00ca36e0	_floor0_map_lazy_init@12	best-guess:see-note	descriptive; no PDB name set has this spelling; old name @floor0_map_lazy_init@12
+00ca8090	?CompleteConnect@CBasePin@@UAEJPAUIPin@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?M@C_00b38810@@QAEHH@Z

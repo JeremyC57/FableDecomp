@@ -1,0 +1,23 @@
+address	symbol	basis	note
+0088b870	?FindNextStateGroupToUse@CAIBrain_Methods@@QAEPAVCAIStateGroupBase@@J@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?FindNextStateGroupToUse@CAIBrain_Methods@@QAEPAUCAIStateGroupBaseCalls@@J@Z
+00c10f40	?Update@CPhysicalPrimitiveMesh_00c10f40@@QAEXABVC3DVector@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Update@CPhysicalPrimitiveMesh_00c10f40@@QAEXABUC3DVector_00c10f40@@@Z
+00c16050	??0CSoundPlayer@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z
+00c161a0	?LoadVolumeData@CMesh_00c161a0@@QAEXPBGPBUCVolumeSource_00c161a0@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z
+00c16820	?Assign@PKCWideString@@QAEXPBG@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Assign@PKCWideString_00c16820@@QAEXPBG@Z
+00c16c10	?HasBankSegments@@YAJPAVCSegmentFile@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?HasBankSegments@@YA_NPAVCSegmentFile@@@Z
+00c1abb0	?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCDefaultAudioFile@@PAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCSBAgents@@PAX@Z
+00c1ee30	?GetDriverCount@CItemAction@@QAEKXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetDriverCount@CEventTriggerRef@@QAEKXZ
+00c1eee0	??0CItemAction@@QAE@PAVCNamedSet@@VCString@@_N@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z
+00c1efc0	?Create@CFactory@@SIPAUCItem@@KPAU2@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z
+00c25a20	??0PKCTimerManager@@QAE@MJPAUPKCTimerTarget@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?OnPost@C@@QAEPAU1@HHH@Z
+00c26670	?GetPositionFlag@CPooledResource@@UAE_NPAUCSoundEventManager@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Get@T@@QAEDH@Z
+00c29580	?_Ufill@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV34@IABQAV34@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?_Ufill@?$vector@VCUnprovenFillWord_00C29580@@V?$allocator@VCUnprovenFillWord_00C29580@@@std@@@std@@IAEPAVCUnprovenFillWord_00C29580@@PAV3@IABV3@@Z
+00c2a230	??0PKCThread@@QAE@PAX@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CVtable_012b4148@@QAE@PAX@Z
+00c2a460	?Visit@CSoundResourceUpdateVisitor@@UAEXPAVCSoundResource@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Visit@CSoundResourceUpdateVisitor@@UAEXPAUCSoundResource@@@Z
+00c2a580	?Visit@CAllocateEmitterVisitor@@UAEXPAUCResourceEntry@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Visit@CAllocateEmitterVisitor@@UAEXPAUCResourceWorld@@@Z
+00c2a5a0	?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceEntry@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceWorld@@@Z
+00c2a600	?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CEngineResourceManager_Render@@YIXPAVCEngineResourceManager@@HPAUParam@@@Z
+00c2d1a0	??0SThemeRequest@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0SPKVoiceSettings@@QAE@XZ
+00c2d920	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetPCMBufferSize@CSoundFormat@@QAEKXZ
+00c2f030	??1?$PKCAutoDelete@USSampleHeader@@@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B850@@@@QAE@XZ
+00c2f150	??1?$PKCAutoDelete@USDriverRecord@@@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B970@@@@QAE@XZ

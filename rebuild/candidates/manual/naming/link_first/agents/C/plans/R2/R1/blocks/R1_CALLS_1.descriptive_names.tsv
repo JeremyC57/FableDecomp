@@ -1,0 +1,5 @@
+address	symbol	basis	note
+00c31e90	??_GIDataStream@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCVtable_012b4e00@@UAEPAXI@Z
+00c33000	??_GCAudioFile@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??_GCVtable_012b4f38@@UAEPAXI@Z
+00c3cea0	??0CCodaEnvironment@@QAE@XZ	sdk:GameCODA SDK 2.10, bytes equal	old name ??0CVtable_012b5a84@@QAE@XZ
+00c5dfd0	??0CSalFile@@QAE@XZ	sdk:GameCODA SDK 2.10, bytes equal	old name ??0CKsObject@@QAE@XZ

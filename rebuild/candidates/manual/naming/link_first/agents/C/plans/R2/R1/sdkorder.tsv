@@ -1,0 +1,196 @@
+00c33330	??_I@YGXPAXIHP6EX0@Z@Z	order-skip	84	49	??_GCUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z	
+00c333e0	_CODA_DebugSetMessages@4	order	3	3	_CODA_DebugSetMessages@4	same
+00c33470	_CODA_GetPlatformDefaults@4	order-skip	14	14	_CODA_GetPlatformDefaults@4	same
+00c334f0	_CODA_SetPlayCallback@8	order-skip	12	10	_CODA_Release@4	
+00c33dc0	_CODA_SourceSetBuffer@8	order-skip	89	110	_CODA_3DSourceCreate@4	
+00c33f20	_CODA_SourceSetBufferCallback@12	order-skip	39	39	?SetRangeOnAcceptingObject@@YGXPAUCRangedObject@@JJ@Z	
+00c33fd0	_CODA_SourceStop@12	order-skip	64	48	_CODA_3DSourceSetPosition@8	
+00c34010	_CODA_SourceReleaseEnvelopes@12	order-skip	64	77	?SetVectorB@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z	
+00c34050	_CODA_SourceIsPlaying@4	order-skip	34	36	_CODA_3DSourceSetMaxDistance@8	
+00c34140	_CODA_SourceGetPlayCursor@4	order-skip	64	46	?SetVectorC@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z	
+00c34180	_CODA_SourceSetPlayCallback@12	order-skip	46	39	_CODA_3DSourceSetConeAngles@12	
+00c3c450	?Release@CSalBufferBase@@UAEXXZ	order	70	75	?Close@CVtable_012b4f74@@UAEXXZ	
+00c3c4b0	?SetData@CSalBufferBase@@QAEHPBU_CBUFFERDESC@@@Z	order	18	18	?SetDesc@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z	
+00c3c4d0	?SetRemoteDesc@CSalBufferBase@@MAEHABU_CBUFFERDESC@@@Z	order	8	8	?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z	
+00c3c9a0	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ	order	4	4	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ	same
+00c3cec0	??1CCodaEnvironment@@UAE@XZ	order-skip	79	22	??1CCodaEnvironment@@UAE@XZ	same
+00c3cf30	??1CCodaBufferQueue@@QAE@XZ	order-skip	5	5	??1CCodaBufferQueue@@QAE@XZ	same
+00c3cf40	??1CCodaSource@@UAE@XZ	order-skip	92	30	??1CCodaSource@@UAE@XZ	same
+00c3cfa0	?Is3D@CCodaSource@@UBE_NXZ	order-skip	3	3	?Is3D@CCodaSource@@UBE_NXZ	same
+00c3cfb0	?IsCreated@CCodaSource@@UBE_NXZ	order-skip	8	8	?IsCreated@CCodaSource@@UBE_NXZ	same
+00c3cfc0	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	order-skip	30	18	??_GCCodaSource@@UAEPAXI@Z	
+00c3d030	?SetError@CCodaContext@@QAEXH@Z	order-skip	94	38	?GetResourceCounts@CCodaContext@@QBEPAU_CRESOURCEDESC@@PAU2@@Z	
+00c3d090	??_H@YGXPAXIHP6EPAX0@Z@Z	order-skip	35	48	?SetError@CCodaContext@@QAEXH@Z	
+00c3d0d0	??1CCoda2DSource@@UAE@XZ	order-skip	5	30	??1CCoda2DSource@@UAE@XZ	same
+00c3d0e0	??_I@YGXPAXIHP6EX0@Z@Z	order-skip	5	49	??1CCoda3DSource@@UAE@XZ	
+00c3d0f0	??1CCoda3DSource@@UAE@XZ	order-skip	87	30	??_GCCodaEnvironment@@UAEPAXI@Z	
+00c3d160	?Release@CCodaContext@@UAEXXZ	order-skip	301	303	?Release@CCodaContext@@UAEXXZ	same
+00c3d290	?GetReferenceTime@CCodaContext@@QAE_JXZ	order-skip	60	67	?GetElapsedTicks@CTimedOwner_00c3d290@@QAE_JXZ	
+00c3d2d0	?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z	order-skip	27	27	?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z	
+00c3d2f0	?SetHFReference@CCodaContext@@QAEXI@Z	order-skip	31	31	?SetWord88@CVtable_012B5870@@QAEXJ@Z	
+00c3d310	?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z	order-skip	69	69	?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z	same
+00c3d360	?SetDistanceUnits@CCodaContext@@QAEXM@Z	order-skip	42	42	?SetFloat90@CLibpkStateA4@@QAEXM@Z	
+00c3d390	?SetDopplerFactor@CCodaContext@@QAEXM@Z	order-skip	65	65	?SetFloat94@CLibpkStateA4@@QAEXM@Z	
+00c3d3e0	?SetMacroFxFactor@CCodaContext@@QAEXM@Z	order-skip	42	42	?SetMacroFxFactor@CCodaContext@@QAEXM@Z	same
+00c3d410	?SetRolloffFactor@CCodaContext@@QAEXM@Z	order-skip	42	42	?SetFloatA0@CLibpkStateA4@@QAEXM@Z	
+00c3d440	?SetPlayCallback@CCodaContext@@QAEXP6GXPAXII@ZI@Z	order-skip	23	23	?SetDefaultStateCallback@CVtable_012B5870@@QAEXP6GXPAVCAudioObject@@KPAX@Z1@Z	
+00c3d460	?Commit@CCodaContext@@QAEXXZ	order-skip	11	11	?Commit@CCodaContext@@QAEXXZ	same
+00c3d470	?Process@CCodaContext@@QAEXXZ	order-skip	408	464	?Process@CCodaContext@@QAEXXZ	same
+00c3d610	?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z	order-skip	75	75	?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z	same
+00c3d660	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z	order-skip	62	62	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z	same
+00c3d6a0	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	order-skip	66	62	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	same
+00c3e3c0	??1CSalOutputConfig@@UAE@XZ	order-skip	7	7	??1CSalOutputConfig@@UAE@XZ	same
+00c3e3e0	??_GCSalOutputConfig@@UAEPAXI@Z	order-skip	30	31	??_GCSalOutputConfig@@UAEPAXI@Z	same
+00c3e4b0	??1CSalVoice@@UAE@XZ	order-skip	5	5	??1CSalVoice@@UAE@XZ	same
+00c3e4c0	??1CSalSwBuffer@@UAE@XZ	order-skip	7	7	??1CSalSwBuffer@@UAE@XZ	same
+00c3e580	?Release@CSalPlatform@@UAEXXZ	order	191	201	?Release@CSalPlatform@@UAEXXZ	same
+00c3e640	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	order	229	145	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	same
+00c3e730	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	order	44	44	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	same
+00c3e760	?ReadyToProcess@CSalPlatform@@QAE_NXZ	order	157	144	?BeginFrame@CAudioDevice_00c3e760@@QAE_NXZ	
+00c3e800	?ProcessXtc@CSalPlatform@@QAEXXZ	order	142	139	?UpdateMeters@CAudioDevice_00c3e800@@QAEXXZ	
+00c3e890	?ProcessOutput@CSalPlatform@@QAEHXZ	order	464	264	?RenderFrame@CAudioDevice_00c3e760@@QAEJXZ	
+00c3ea90	?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z	order	8	8	?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z	same
+00c3eaa0	?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	order	84	84	?Count@CThingStateCounter_00c3eaa0@@QAEXPAUCThing_Retail@@@Z	
+00c3eb00	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	order	84	84	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	same
+00c40370	??4CCodaVector@@QAEAAV0@ABV0@@Z	order	57	25	?OrthogonalRight@CCodaVector@@QAEXABV1@0@Z	
+00c41060	?IsHeadRelative@CCoda3DSource@@ABE_NXZ	order-skip	621	10	?Create@CCoda3DSource@@UAE_NI@Z	
+00c412d0	?IsMaxDistanceMuted@CCoda3DSource@@ABE_NXZ	order-skip	49	10	?GetEffectiveGain@CLibpkObject1D8@@UAEMXZ	
+00c41310	?SetHrtfMode@CCoda3DSource@@QAEXW4CHRTFMODE@@@Z	order-skip	13	13	?SetIntMember_00c41310@T@@QAEXH@Z	
+00c418c0	?AllocateVoice@CCoda3DSource@@MAEPAVCSalVoice@@PBVCSalBuffer@@@Z	order	35	29	?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	
+00c41a70	?CalcConeGain@CCoda3DSource@@ABEMXZ	order	308	318	?CalcConeGain@CCoda3DSource@@ABEMXZ	same
+00c43530	?CanPlayRemote@CCodaSource@@AAE_NXZ	order	61	61	?CanPlayRemote@CCodaSource@@AAE_NXZ	same
+00c436c0	?SetNotPlaying@CCodaSource@@AAEXXZ	order-skip	160	160	?SetNotPlaying@CCodaSource@@AAEXXZ	same
+00c44270	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	order	73	76	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	same
+00c442c0	?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z	order	12	12	?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z	same
+00c443d0	?Flush@CCodaBufferQueue@@AAEXXZ	order-skip	83	86	?Flush@CCodaBufferQueue@@AAEXXZ	same
+00c44460	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z	order	228	229	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z	same
+00c448a0	?AllocateVoice@CCoda2DSource@@MAEPAVCSalVoice@@PBVCSalBuffer@@@Z	order	35	29	?AttachBackend@CUnprovenCurveAudioObject_00C3D8B0@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	
+00c4d000	??0CSalContext@@IAE@XZ	order-skip	108	45	??0CSalContext@@IAE@XZ	same
+00c4d070	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	order-skip	328	313	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	same
+00c4d240	?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z	order-skip	256	268	?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z	same
+00c4d340	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	order-skip	245	140	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	same
+00c557f0	??1CSalHw@@UAE@XZ	order-skip	7	7	??1CSalHw@@UAE@XZ	same
+00c55800	?ProcessStart@CSalHw@@UAEXXZ	order-skip	1	1	?ProcessStart@CSalHw@@UAEXXZ	same
+00c55810	?ProcessEnd@CSalHw@@UAEXXZ	order-skip	1	1	?ProcessEnd@CSalHw@@UAEXXZ	same
+00c55820	??_GCSalHw@@UAEPAXI@Z	order-skip	30	31	??_GCSalHw@@UAEPAXI@Z	same
+00c558f0	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	order-skip	67	64	?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	
+00c55940	?CheckDLL@CSalOpenAL@@AAE_NXZ	order-skip	64	53	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	
+00c55980	?DestroyContext@CSalOpenAL@@AAEXXZ	order-skip	53	63	?CheckDLL@CSalOpenAL@@AAE_NXZ	
+00c559c0	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z	order-skip	71	67	?DestroyContext@CSalOpenAL@@AAEXXZ	
+00c55a10	?GetALCString@CSalOpenAL@@AAEPAEH@Z	order-skip	67	50	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z	
+00c55a60	?OpenDevice@CSalOpenAL@@AAE_NPBD@Z	order-skip	50	82	?GetALCString@CSalOpenAL@@AAEPAEH@Z	
+00c55aa0	?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ	order-skip	82	107	?OpenDevice@CSalOpenAL@@AAE_NPBD@Z	
+00c55b00	?Resume@CSalOpenAL@@AAEXXZ	order-skip	107	43	?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ	
+00c55b70	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z	order-skip	268	262	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z	same
+00c55c80	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ	order-skip	65	59	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ	same
+00c55cd0	??0CSalOpenAL@@QAE@XZ	order-skip	147	91	??0CSalOpenAL@@QAE@XZ	same
+00c55d70	?SetHeadroom@CSalOpenAL@@UAEXH@Z	order-skip	40	40	?SetHeadroom@CSalOpenAL@@UAEXH@Z	same
+00c55da0	?FindDefaultAudioDevice@CSalOpenAL@@AAEPADPA_N@Z	order-skip	348	392	?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z	
+00c55f00	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	order-skip	89	27	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	same
+00c55f60	?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z	order-skip	127	127	?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z	same
+00c55fe0	?ProcessStart@CSalOpenAL@@UAEXXZ	order-skip	50	43	?ProcessStart@CSalOpenAL@@UAEXXZ	same
+00c56020	?ProcessEnd@CSalOpenAL@@UAEXXZ	order-skip	60	53	?ProcessEnd@CSalOpenAL@@UAEXXZ	same
+00c56290	?OpenDevice@CSalOpenAL@@AAE_NPBD@Z	order-skip	82	82	?CloseDevice@CSalOpenAL@@AAEXXZ	
+00c562f0	?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ	order-skip	126	107	?IsCreativeHW@CSalOpenAL@@AAE_NXZ	
+00c56370	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z	order-skip	175	262	??1CSalOpenAL@@UAE@XZ	
+00c56420	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ	order-skip	112	59	?UnloadDLL@CSalOpenAL@@QAEXXZ	
+00c56490	?IsCreated@CSalBaseVoice@@UBE_NXZ	order-skip	22	12	?Release@CSalOpenAL@@UAEXXZ	
+00c564b0	??1CSalVoice@@UAE@XZ	order-skip	5	5	??1CSalOpenALVoice@@UAE@XZ	
+00c564c0	?SetHeadroom@CSalOpenAL@@UAEXH@Z	order-skip	18	40	??0CSalOpenAL3DVoice@@QAE@XZ	
+00c564e0	?Release@CSalOpenAL@@UAEXXZ	order-skip	3	11	?Is3D@CSalOpenAL3DVoice@@UBE_NXZ	
+00c592c0	??1CSalLimiter@@UAE@XZ	order	7	7	??1CLimiter@@UAE@XZ	
+00c596a0	??0CSalVoice@@QAE@XZ	order-skip	18	18	??0CSalVoice@@QAE@XZ	same
+00c596c0	??_GCSalVoice@@UAEPAXI@Z	order-skip	30	30	??_GCSalVoice@@UAEPAXI@Z	same
+00c596e0	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	order-skip	38	11	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	same
+00c59710	?Release@CSalBaseVoice@@UAEXXZ	order-skip	8	8	?Release@CSalBaseVoice@@UAEXXZ	same
+00c59720	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	order-skip	74	74	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	same
+00c597e0	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	order	55	8	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	same
+00c59820	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	order	55	8	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	same
+00c59880	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	order	10	10	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	same
+00c59960	?PanToGains@CSalBaseVoice@@KAXMAAM0@Z	order	89	71	?ComputePanGains@@YAXMPAM0@Z	
+00c599c0	?CalcAzimuthElevation@CSalBaseVoice@@KAXAAM0ABVCCodaVector@@@Z	order	318	296	?CalcAzimuthElevation@CSalBaseVoice@@KAXAAM0ABVCCodaVector@@@Z	same
+00c59bc0	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	order-skip	89	89	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	same
+00c5a1d0	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	order-skip	29	29	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	same
+00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	order-skip	29	29	?Release@CSalSwBaseVoice@@UAEXXZ	same
+00c5a250	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	order	72	72	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	same
+00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	order	49	49	?InitPlay@CSalSwBaseVoice@@MAEXXZ	same
+00c5a2e0	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z	order	222	222	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z	same
+00c5a3c0	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z	order	187	187	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z	same
+00c5a500	?SetPitch@CSalSwBaseVoice@@IAEXMABUCODASOURCE@@@Z	order-skip	171	171	?SetPitch@CSalSwBaseVoice@@IAEXMABUCODASOURCE@@@Z	same
+00c5a5b0	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	order-skip	250	235	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	same
+00c5a6b0	?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z	order-skip	13	13	?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z	same
+00c5a700	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z	order-skip	715	661	?UpdatePitchEnvelopeStages@CCodaVoice@@QAE_NPBUSPitchEnvelopeParams@@_N@Z	
+00c5a9d0	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	order-skip	382	382	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	same
+00c5ab50	?CalcMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	order-skip	294	294	?UpdateModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	
+00c5ca00	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z	order	89	89	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z	same
+00c5ca60	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	order	858	858	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	same
+00c5cea0	?Invalidate@CSalSwBuffer@@QAEXXZ	order	12	12	?Invalidate@CSalSwBuffer@@QAEXXZ	same
+00c5ceb0	?Validate@CSalSwBuffer@@QAEXXZ	order	15	15	?Validate@CSalSwBuffer@@QAEXXZ	same
+00c5d570	??1CSalMutex@@UAE@XZ	order-skip	17	17	??1CSalMutex@@UAE@XZ	same
+00c5dfe0	?IsOpen@CSalFile@@QBE_NXZ	order-skip	12	12	?IsValid@CKsObject@@QAEHXZ	
+00c5dff0	??BCSalFile@@QAEPAXXZ	order-skip	4	4	?GetHandle@CKsObject@@QAEPAXXZ	
+00c5e130	?Close@CSalEvent@@QAEXXZ	order-skip	26	26	?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ	
+00c5e1c0	?Close@CSalThread@@QAEXXZ	order	26	26	?Close@CThread@@QAEXXZ	
+00c5e220	__GUID_00000000_0000_0000_0000_000000000000	order	126	16	?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	
+00c5e2a0	?FrameIsReady@CSalOutputKS@@UAE_NXZ	order	11	11	?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ	
+00c5e2b0	?FrameLock@CSalOutputKS@@UAEPAXXZ	order	14	14	?FrameLock@CSalOutputKS@@UAEPAXXZ	same
+00c5e2c0	?FrameUnlock@CSalOutputKS@@UAEXPAX@Z	order	102	102	?FrameUnlock@CSalOutputKS@@UAEXPAX@Z	same
+00c5e330	?NotifyProc@CSalOutputKS@@CGKPAX@Z	order	96	92	?NotifyProc@CSalOutputKS@@CGKPAX@Z	same
+00c5e420	??1CSalEvent@@UAE@XZ	order-skip	32	32	??1CSalEvent@@UAE@XZ	same
+00c5e440	??_GCSalEvent@@UAEPAXI@Z	order-skip	52	52	??_GCSalEvent@@UAEPAXI@Z	same
+00c5e480	??1CSalThread@@UAE@XZ	order-skip	32	32	??1CSalThread@@UAE@XZ	same
+00c5e4a0	??_GCSalThread@@UAEPAXI@Z	order-skip	52	52	??_GCSalThread@@UAEPAXI@Z	same
+00c5e4e0	?Create@CSalOutputKS@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	order-skip	332	296	?Create@CSalOutputKS@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	same
+00c5e630	?Release@CSalOutputKS@@UAEXXZ	order-skip	32	32	?Shutdown@CHandleOwner_00c5e630@@QAEXXZ	
+00c5e650	?CreateBuffer@CSalOutputKS@@UAE_NII@Z	order-skip	1144	1047	?CreateBuffer@CSalOutputKS@@UAE_NII@Z	same
+00c5ebd0	??1CSalFile@@UAE@XZ	order	33	33	??1CSalFile@@UAE@XZ	same
+00c5ec00	??_GCSalFile@@UAEPAXI@Z	order	53	53	??_GCSalFile@@UAEPAXI@Z	same
+00c69660	??0CFloatFilter@@QAE@XZ	order-skip	18	18	??0CFloatFilter@@QAE@XZ	same
+00c69680	??1CFloatFilter@@UAE@XZ	order-skip	11	11	??1CFloatFilter@@UAE@XZ	same
+00c696a0	??_GCFloatFilter@@UAEPAXI@Z	order-skip	30	36	??_GCFloatFilter@@UAEPAXI@Z	same
+00c69720	??0CFloatEcho@@QAE@XZ	order-skip	18	18	??0CFloatEcho@@QAE@XZ	same
+00c69740	??1CFloatEcho@@UAE@XZ	order-skip	11	11	??1CFloatEcho@@UAE@XZ	same
+00c69780	?Clear@CFloatEcho@@QAEXXZ	order-skip	30	30	??_GCFloatEcho@@UAEPAXI@Z	
+00c697a0	??0CFloatPitch@@QAE@XZ	order-skip	18	18	??0CFloatPitch@@QAE@XZ	same
+00c697c0	??1CFloatPitch@@UAE@XZ	order-skip	11	11	??1CFloatPitch@@UAE@XZ	same
+00c69800	?Clear@CFloatPitch@@QAEXXZ	order-skip	30	30	??_GCFloatPitch@@UAEPAXI@Z	
+00c69870	??1CFloatReverbConstants@@UAE@XZ	order-skip	7	7	??1CFloatReverbConstants@@UAE@XZ	same
+00c69880	??0CFloatReflection@@QAE@XZ	order-skip	18	18	??0CFloatReflection@@QAE@XZ	same
+00c698a0	??1CFloatReflection@@UAE@XZ	order-skip	5	5	??1CFloatReflection@@UAE@XZ	same
+00c698b0	??_I@YGXPAXIHP6EX0@Z@Z	order-skip	30	49	??_GCFloatReverbConstants@@UAEPAXI@Z	
+00c698d0	??_GCFloatReverbConstants@@UAEPAXI@Z	order-skip	84	31	??0CFloatShortReverbModule@@QAE@XZ	
+00c69930	??0CFloatShortReverbModule@@QAE@XZ	order-skip	82	36	??1CFloatShortReverbModule@@UAE@XZ	
+00c69990	??1CFloatShortReverbModule@@UAE@XZ	order-skip	82	25	??1CFloatLongReverbModule@@UAE@XZ	
+00c699f0	??1CFloatLongReverbModule@@UAE@XZ	order-skip	30	25	??_GCFloatReflection@@UAEPAXI@Z	
+00c69a10	??_GCFloatReflection@@UAEPAXI@Z	order-skip	30	30	??_GCFloatShortReverbModule@@UAEPAXI@Z	
+00c6a280	??0CFloatShortReverb@@QAE@XZ	order	89	74	??0CFloatShortReverb@@QAE@XZ	same
+00c6a2e0	??1CFloatShortReverb@@UAE@XZ	order	86	53	??1CFloatShortReverb@@UAE@XZ	same
+00c6a340	??1CFloatLongReverb@@UAE@XZ	order	109	80	??1CFloatLongReverb@@UAE@XZ	same
+00c6a3b0	??_GCFloatShortReverb@@UAEPAXI@Z	order	30	30	??_GCFloatShortReverb@@UAEPAXI@Z	same
+00c6a650	??0CFloatReverbDspEngine@@QAE@XZ	order	304	231	??0CFloatReverbDspEngine@@QAE@XZ	same
+00c6a780	??1CFloatReverbDspEngine@@UAE@XZ	order	294	199	??1CFloatReverbDspEngine@@UAE@XZ	same
+00c6afc0	??0CFloatReverbEngine@@QAE@XZ	order	143	99	??0CFloatReverbEngine@@QAE@XZ	same
+00c6cc60	?Process@CSalRenderPanDelay@@UAEXPBFAAY03PAH@Z	order	648	646	?Process@CSalRenderPanDelay@@UAEXPBFAAY03PAH@Z	same
+00c6e780	??1CSalRenderDisable@@UAE@XZ	order-skip	11	11	??1CSalRenderDisable@@UAE@XZ	same
+00c6e790	?MixFadeIn@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	order-skip	139	139	?MixFadeIn@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	same
+00c6e820	?MixFadeOut@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	order-skip	139	139	?MixFadeOut@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	same
+00c6e8f0	?Process@CSalRenderDisable@@UAEXPBFAAY03PAH@Z	order-skip	673	671	?Process@CSalRenderDisable@@UAEXPBFAAY03PAH@Z	same
+00c6ebe0	?UpdateFilters@CSalRenderDisable@@AAEX_N@Z	order	106	106	?UpdateFilters@CSalRenderDisable@@AAEX_N@Z	same
+00c6ec50	?SetGain@CSalRenderDisable@@UAEXMPBM_N@Z	order	36	36	?SetGain@CSalRenderDisable@@UAEXMPBM_N@Z	same
+00c71430	?Create@CSalSysMixerCtrl@@QAE_NPBD@Z	order	404	364	?Create@CSalSysMixerCtrl@@QAE_NPBD@Z	same
+00c74360	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	order-skip	138	86	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	same
+00c74ee0	??0CFloatAllpassSection@@QAE@XZ	order	95	17	?isPrime@@YA_NI@Z	
+00c74f60	?Release@CFloatAllpassSection@@QAEXXZ	order	17	9	??0CFloatAllpassSection@@QAE@XZ	
+00c75050	?Create@CFloatDiffuser@@QAEXIAAPAXPAH@Z	order	232	198	?Create@CFloatDiffuser@@QAEXIAAPAXPAH@Z	same
+00c75400	??1CFloatAllpassSection@@UAE@XZ	order	15	15	??1CFloatAllpassSection@@UAE@XZ	same
+00c75410	??0CFloatDiffuser@@QAE@XZ	order	36	41	??0CFloatDiffuser@@QAE@XZ	same
+00c75440	??1CFloatDiffuser@@UAE@XZ	order	39	51	??1CFloatDiffuser@@UAE@XZ	same
+00c75530	??_I@YGXPAXIHP6EX0@Z@Z	order-skip	84	49	??0CFloatLongReverbModule@@QAE@XZ	
+00c75590	??1CFloatLongReverbModule@@UAE@XZ	order-skip	30	25	??_GCFloatLongReverbModule@@UAEPAXI@Z	
+00c75980	??0CFloatLongReverb@@QAE@XZ	order-skip	127	116	??0CFloatLongReverb@@QAE@XZ	same
+00c75a00	??_GCFloatLongReverb@@UAEPAXI@Z	order-skip	30	30	??_GCFloatLongReverb@@UAEPAXI@Z	same
+00c77430	?StopFading@CReverbDspEngine@@AAEXXZ	order	14	14	?StopFading@CReverbDspEngine@@AAEXXZ	same
+00c77590	?Clear@CReverbDspEngine@@UAEXXZ	order	1	1	?Clear@CReverbDspEngine@@UAEXXZ	same
+00c77ae0	?UpdateReflectionsOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	order	72	76	?UpdateReflectionsOutputGain@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	same
+00c88a30	??0CReverbFnsSSE@@QAE@XZ	order-skip	9	9	??0CReverbFnsSSE@@QAE@XZ	same
+00c88a40	?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ	order-skip	6	6	?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ	same

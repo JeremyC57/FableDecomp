@@ -1,0 +1,418 @@
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp
+@@ -5,7 +5,7 @@
+ // NF63 (round 7): moved onto libpk/CSoundEventManager.h (the header's virtual StopEventsWithField10, EVENT_POSITION_PASS23 slot 21 =
+ // 0x012B2748 + 0x54), CSoundEventSet.h (overlay _EVENTPOOL, _FINDWITHFIELD), CSoundEventGroup.h (CSoundEvent, overlay _KEYFIELDS /
+ // _ISACTIVE) and CPooledResource.h (overlay _DEACTIVATE); the callees bind ?IsActive@CSoundEvent@@QAEJXZ,
+-// ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z, ?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z,
++// ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z, ?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z,
+ // ?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z and ?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z (were the
+ // address-named CInventory_ / CEntity_ / CEntityArray_ / CObservable_ / CObserver_00c12460 stand-ins). Names of libpk members are
+ // descriptive (no PDB covers libpk); the self was the propagated catalog label Save_WriteInventoryState.
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField18_00c120a0.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField18_00c120a0.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField18_00c120a0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField18_00c120a0.cpp
+@@ -8,7 +8,7 @@
+ // NF63 (round 7): moved onto libpk/CSoundEventManager.h (STREAMED_PASS23 layout: the event set at +0x2C), CSoundEventSet.h (overlay
+ // FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL: PKCFrallocStatic<CSoundEvent> at set+0x30) and CSoundEventGroup.h (CSoundEvent, overlay
+ // _KEYFIELDS / _ISACTIVE); the callees bind ?IsActive@CSoundEvent@@QAEJXZ, ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z and
+-// ?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z (were the address-named CInventory_ / CEntity_ / CEntityArray_00c120a0
++// ?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z (were the address-named CInventory_ / CEntity_ / CEntityArray_00c120a0
+ // stand-ins). The self name is descriptive (libpk has no PDB), in the header's StopEventsWithField<offset> spelling; it was the
+ // propagated catalog label Inventory_ProcessKeyboardBinding.
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp
+@@ -5,7 +5,7 @@
+ // NF63 (round 7): moved onto libpk/CSoundEventManager.h (the header's virtual StopEventsWithField24, EVENT_POSITION_PASS23 slot 20 =
+ // 0x012B2748 + 0x50), CSoundEventSet.h (overlay _EVENTPOOL, _FINDWITHFIELD), CSoundEventGroup.h (CSoundEvent, overlay _KEYFIELDS /
+ // _ISACTIVE) and CPooledResource.h (overlay _DEACTIVATE); the callees bind ?IsActive@CSoundEvent@@QAEJXZ,
+-// ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z, ?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z,
++// ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z, ?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z,
+ // ?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z and ?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z (were the
+ // address-named CInventory_ / CEntity_ / CEntityArray_ / CObservable_ / CObserver_00c12520 stand-ins). Names of libpk members are
+ // descriptive (no PDB covers libpk); the self was the propagated catalog label Save_WriteEquipmentState.
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_TracePlaybacks_00c127c0.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_TracePlaybacks_00c127c0.cpp
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_TracePlaybacks_00c127c0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_TracePlaybacks_00c127c0.cpp
+@@ -41,7 +41,7 @@ inline void TraceOutput(const CString&, const CString&) { }   // the release bui
+ 
+ struct CSoundEventManager;
+ 
+-class CSoundEvent { public:                  // 0xb4 bytes
++struct CSoundEvent { public:                  // 0xb4 bytes
+     CString Describe(CSoundEventManager* manager);   // 0x00C21040
+ };
+ 
+diff --git a/rebuild/src/compiled/00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointb_00c23c00.cpp b/rebuild/src/compiled/00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointb_00c23c00.cpp
+--- a/rebuild/src/compiled/00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointb_00c23c00.cpp
++++ b/rebuild/src/compiled/00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointb_00c23c00.cpp
+@@ -1,7 +1,7 @@
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit respell/00c23c00 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+-// Leaf: ?GetReadIndex@?$PKCFrallocStatic@VCSoundEvent@@@@QBEJXZ
++// Leaf: ?GetReadIndex@?$PKCFrallocStatic@UCSoundEvent@@@@QBEJXZ
+ // Flags: /O2 /Oy /W3
+ #define FABLE_RETAIL_CSOUNDEVENTGROUP
+ #define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+diff --git a/rebuild/src/compiled/00/c2/CEngineVSConstantBlockSet_CEngineVSConstantBlockSet_00c22520.cpp b/rebuild/src/compiled/00/c2/CEngineVSConstantBlockSet_CEngineVSConstantBlockSet_00c22520.cpp
+--- a/rebuild/src/compiled/00/c2/CEngineVSConstantBlockSet_CEngineVSConstantBlockSet_00c22520.cpp
++++ b/rebuild/src/compiled/00/c2/CEngineVSConstantBlockSet_CEngineVSConstantBlockSet_00c22520.cpp
+@@ -26,25 +26,12 @@
+ #include "libpk/PKCHandleBasedMemoryPool.h"
+ #include "libpk/PKCTRRedblackTree.h"
+ #include "libpk/PKCFrallocStatic.h"   // the seven node pools: ~PKCFrallocStatic<PKCTRRedblackNode> 0x00C22A00, declared throw()
+-class CSoundEvent;
++struct CSoundEvent;
+ struct CCodaPlayback;                          // libpk/CCodaPlayback.h
+ class CSoundEventGroup;
+-struct CVSConstantBase { virtual ~CVSConstantBase() { } long Register; };   // vtable 0x012B1AB0
+-struct CVSConstantMain : CVSConstantBase { virtual ~CVSConstantMain() { } PKCTRRedblackTree Param; };
+-struct CVSConstantAmbient : CVSConstantBase { virtual ~CVSConstantAmbient() { } PKCTRRedblackTree Param; };
+-struct CVSConstantDirectional : CVSConstantBase { virtual ~CVSConstantDirectional() { } PKCTRRedblackTree Param; };
+-struct CVSConstantPointA : CVSConstantBase { virtual ~CVSConstantPointA() { } PKCTRRedblackTree Param; };
+-struct CVSConstantPointB : CVSConstantBase { virtual ~CVSConstantPointB() { } PKCTRRedblackTree Param; };
+-struct CVSConstantPointC : CVSConstantBase { virtual ~CVSConstantPointC() { } PKCTRRedblackTree Param; };
+-struct CVSConstantSpot : CVSConstantBase { virtual ~CVSConstantSpot() { } PKCTRRedblackTree Param; };
+-struct CVSConstantShadow : CVSConstantBase { virtual ~CVSConstantShadow() { } PKCTRRedblackTree Param; };
+-struct CVSConstantFog : CVSConstantBase { virtual ~CVSConstantFog() { } PKCTRRedblackTree Param; };
+-struct CVSConstantColour : CVSConstantBase { virtual ~CVSConstantColour() { } PKCTRRedblackTree Param; };
+-struct CVSConstantBump : CVSConstantBase { virtual ~CVSConstantBump() { } PKCTRRedblackTree Param; };
+-struct CVSConstantEnv : CVSConstantBase { virtual ~CVSConstantEnv() { } PKCTRRedblackTree Param; };
+-struct CVSConstantSpecular : CVSConstantBase { virtual ~CVSConstantSpecular() { } PKCTRRedblackTree Param; };
++#include "libpk/CSoundEventLists.h"
+ struct CSoundEventSet {
+-    CVSConstantMain Main;
++    CPooledResourceList Main;
+     PKCFrallocStatic<CSoundEvent> ResA;             // ~ 0x00C23BA0
+     PKCFrallocStatic<PKCTRRedblackNode> Bank0;
+     PKCFrallocStatic<PKCTRRedblackNode> Bank1;
+@@ -52,19 +39,19 @@ struct CSoundEventSet {
+     PKCFrallocStatic<PKCTRRedblackNode> Bank3;
+     PKCFrallocStatic<PKCTRRedblackNode> Bank4;
+     PKCFrallocStatic<PKCTRRedblackNode> Bank5;
+-    CVSConstantAmbient Ambient;
+-    CVSConstantDirectional Directional;
+-    CVSConstantPointA Point0;
+-    CVSConstantPointA Point1;
+-    CVSConstantPointA Point2;
+-    CVSConstantPointB PointB;
++    CSoundControlList Ambient;
++    CEventSampleList Directional;
++    CEventPriorityList Point0;
++    CEventPriorityList Point1;
++    CEventPriorityList Point2;
++    CListeningEventList PointB;
+     PKCFrallocStatic<CCodaPlayback> ResC;           // ~ 0x00C23FE0
+     PKCFrallocStatic<PKCTRRedblackNode> Bank6;
+-    CVSConstantSpot Spot;
+-    CVSConstantShadow Shadow;
+-    CVSConstantFog Fog;
+-    CVSConstantColour Colour;
+-    CVSConstantBump Bump;
++    CPlaybackPriorityList Spot;
++    CCachedBufferList Shadow;
++    CIdleBufferList Fog;
++    CBusyBufferList Colour;
++    CLoadingBufferList Bump;
+     PKCFrallocStatic<CSoundEventGroup> ResD;        // ~ 0x00C24240
+     long Unrecovered330;
+     PKCHandleBasedMemoryPool ResE;                       // the set's pool, destructor 0x00C287E0
+diff --git a/rebuild/src/compiled/00/c2/CRegistryOwner00c21ee0_Lookup_00c21ee0.cpp b/rebuild/src/compiled/00/c2/CRegistryOwner00c21ee0_Lookup_00c21ee0.cpp
+--- a/rebuild/src/compiled/00/c2/CRegistryOwner00c21ee0_Lookup_00c21ee0.cpp
++++ b/rebuild/src/compiled/00/c2/CRegistryOwner00c21ee0_Lookup_00c21ee0.cpp
+@@ -4,7 +4,7 @@
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit respell/00c21ee0 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+-// Leaf: ?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z
++// Leaf: ?FindWaitingForData@CSoundEventSet@@QAEPAUCSoundEvent@@PAUCSample@@@Z
+ // Flags: /O2 /Oy /W3
+ // Descriptive: libpk method. See PROOF.md.
+ #define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+diff --git a/rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp b/rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp
+--- a/rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp
++++ b/rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp
+@@ -17,61 +17,10 @@
+ #include "libpk/PKCHandleBasedMemoryPool.h"
+ #include "libpk/PKCFrallocStatic.h"
+ 
+-struct PKCTRAllocator;
+-class PKCTRRedblackTree {                          // libpk red-black tree, 0x28 bytes
+-public:
+-    unsigned char _body[0x28];
+-    PKCTRRedblackTree(PKCTRAllocator* allocator);  // 0x00C194F0
+-    ~PKCTRRedblackTree();                          // 0x00C19250
+-};
+-struct CKeyedTreeBase {                            // the keyed-tree interface: handed the derived tree's address
+-    virtual void v00();
+-    PKCTRRedblackTree* m_pTree;                    // +0x04
+-    CKeyedTreeBase(PKCTRRedblackTree* tree) : m_pTree(tree) { }
+-    ~CKeyedTreeBase() { }
+-};
+-struct CVtable_012b3ec8 : CKeyedTreeBase {         // 0x30 bytes
+-    PKCTRRedblackTree m_tree;                      // +0x08
+-    CVtable_012b3ec8() : CKeyedTreeBase(&m_tree), m_tree(0) { }
+-    virtual void v00();
+-    ~CVtable_012b3ec8();
+-};
+-struct CVtable_012b3ba8 : CKeyedTreeBase {
+-    PKCTRRedblackTree m_tree;
+-    CVtable_012b3ba8() : CKeyedTreeBase(&m_tree), m_tree(0) { }
+-    virtual void v00();
+-    ~CVtable_012b3ba8();                           // 0x00C249E0
+-};
+-struct CVtable_012b3860 : CKeyedTreeBase {
+-    PKCTRRedblackTree m_tree;
+-    CVtable_012b3860() : CKeyedTreeBase(&m_tree), m_tree(0) { }
+-    virtual void v00();
+-    ~CVtable_012b3860();
+-};
+-struct CVtable_012b38a8 : CKeyedTreeBase {
+-    PKCTRRedblackTree m_tree;
+-    CVtable_012b38a8() : CKeyedTreeBase(&m_tree), m_tree(0) { }
+-    virtual void v00();
+-    ~CVtable_012b38a8();
+-};
+-struct CVtable_012b38f0 : CKeyedTreeBase {
+-    PKCTRRedblackTree m_tree;
+-    CVtable_012b38f0() : CKeyedTreeBase(&m_tree), m_tree(0) { }
+-    virtual void v00();
+-    ~CVtable_012b38f0();
+-};
+-
+-class CSoundEvent;
+-struct CCodaPlayback;                          // libpk/CCodaPlayback.h
+-class CSoundEventGroup;
+-struct CVtable_012b3f10 { unsigned char _body[0x30]; CVtable_012b3f10(void* nodes); ~CVtable_012b3f10(); };   // 0x00C252D0
+-struct CVtable_012b3f58 { unsigned char _body[0x30]; CVtable_012b3f58(void* nodes); ~CVtable_012b3f58(); };   // 0x00C25370
+-struct CVtable_012b3ac8 { unsigned char _body[0x30]; CVtable_012b3ac8(void* nodes); ~CVtable_012b3ac8(); };   // 0x00C25410
+-struct CVtable_012b3b10 { unsigned char _body[0x30]; CVtable_012b3b10(void* nodes); ~CVtable_012b3b10(); };   // 0x00C25460
+-struct CVtable_012b3b58 { unsigned char _body[0x30]; CVtable_012b3b58(void* nodes); ~CVtable_012b3b58(); };   // 0x00C254B0
++#include "libpk/CSoundEventLists.h"
+ 
+ struct CSoundEventSet {
+-    CVtable_012b3ec8 m_eventTree;                  // +0x000
++    CPooledResourceList m_eventTree;                  // +0x000
+     PKCFrallocStatic<CSoundEvent>  m_events;                     // +0x030
+     PKCFrallocStatic<PKCTRRedblackNode>  m_table48;                    // +0x048 (2 x events)
+     PKCFrallocStatic<PKCTRRedblackNode>  m_table60;                    // +0x060
+@@ -79,19 +28,19 @@ struct CSoundEventSet {
+     PKCFrallocStatic<PKCTRRedblackNode>  m_table90;                    // +0x090
+     PKCFrallocStatic<PKCTRRedblackNode>  m_tableA8;                    // +0x0a8
+     PKCFrallocStatic<PKCTRRedblackNode>  m_tableC0;                    // +0x0c0
+-    CVtable_012b3f10   m_viewD8;                     // +0x0d8 over +0x48
+-    CVtable_012b3f58   m_view108;                    // +0x108 over +0x60
+-    CVtable_012b3ac8   m_view138;                    // +0x138 over +0x78
+-    CVtable_012b3ac8   m_view168;                    // +0x168 over +0x90
+-    CVtable_012b3ac8   m_view198;                    // +0x198 over +0xa8
+-    CVtable_012b3b10   m_view1C8;                    // +0x1c8 over +0xc0
++    CSoundControlList   m_viewD8;                     // +0x0d8 over +0x48
++    CEventSampleList   m_view108;                    // +0x108 over +0x60
++    CEventPriorityList   m_view138;                    // +0x138 over +0x78
++    CEventPriorityList   m_view168;                    // +0x168 over +0x90
++    CEventPriorityList   m_view198;                    // +0x198 over +0xa8
++    CListeningEventList   m_view1C8;                    // +0x1c8 over +0xc0
+     PKCFrallocStatic<CCodaPlayback>  m_playbacks;                     // +0x1f8
+     PKCFrallocStatic<PKCTRRedblackNode>  m_table210;                   // +0x210
+-    CVtable_012b3b58   m_view228;                    // +0x228 over +0x210
+-    CVtable_012b3ba8 m_tree258;                    // +0x258
+-    CVtable_012b3860 m_tree288;                    // +0x288
+-    CVtable_012b38a8 m_tree2B8;                    // +0x2b8
+-    CVtable_012b38f0 m_tree2E8;                    // +0x2e8
++    CPlaybackPriorityList   m_view228;                    // +0x228 over +0x210
++    CCachedBufferList m_tree258;                    // +0x258
++    CIdleBufferList m_tree288;                    // +0x288
++    CBusyBufferList m_tree2B8;                    // +0x2b8
++    CLoadingBufferList m_tree2E8;                    // +0x2e8
+     PKCFrallocStatic<CSoundEventGroup>  m_eventGroups;                      // +0x318
+     long             m_330;                        // +0x330
+     PKCHandleBasedMemoryPool m_pool;        // +0x334
+@@ -99,22 +48,27 @@ struct CSoundEventSet {
+ };
+ 
+ CSoundEventSet::CSoundEventSet(long eventCount, long playbackCount, long poolSize)
+-    : m_events(eventCount),
++    : m_eventTree(0),
++      m_events(eventCount),
+       m_table48(eventCount * 2),
+       m_table60(eventCount),
+       m_table78(eventCount),
+       m_table90(eventCount),
+       m_tableA8(eventCount),
+       m_tableC0(eventCount),
+-      m_viewD8(&m_table48),
+-      m_view108(&m_table60),
+-      m_view138(&m_table78),
+-      m_view168(&m_table90),
+-      m_view198(&m_tableA8),
+-      m_view1C8(&m_tableC0),
++      m_viewD8(reinterpret_cast<PKCTRAllocator*>(&m_table48)),
++      m_view108(reinterpret_cast<PKCTRAllocator*>(&m_table60)),
++      m_view138(reinterpret_cast<PKCTRAllocator*>(&m_table78)),
++      m_view168(reinterpret_cast<PKCTRAllocator*>(&m_table90)),
++      m_view198(reinterpret_cast<PKCTRAllocator*>(&m_tableA8)),
++      m_view1C8(reinterpret_cast<PKCTRAllocator*>(&m_tableC0)),
+       m_playbacks(playbackCount),
+       m_table210(playbackCount),
+-      m_view228(&m_table210),
++      m_view228(reinterpret_cast<PKCTRAllocator*>(&m_table210)),
++      m_tree258(0),
++      m_tree288(0),
++      m_tree2B8(0),
++      m_tree2E8(0),
+       m_eventGroups(eventCount),
+       m_330(0)
+ {
+diff --git a/rebuild/src/compiled/00/c2/CSoundEvent_StopPhysical_00c20b50.cpp b/rebuild/src/compiled/00/c2/CSoundEvent_StopPhysical_00c20b50.cpp
+--- a/rebuild/src/compiled/00/c2/CSoundEvent_StopPhysical_00c20b50.cpp
++++ b/rebuild/src/compiled/00/c2/CSoundEvent_StopPhysical_00c20b50.cpp
+@@ -91,7 +91,7 @@ struct CSoundParams {                       // +0x38
+     SEventRecord GetRecord() const;         // 0x00C34600 (hidden result)
+ };
+ 
+-class CSoundEvent { public:                 // 0xB4 bytes, vtable 0x012B3674 (no RTTI)
++struct CSoundEvent { public:                 // 0xB4 bytes, vtable 0x012B3674 (no RTTI)
+     void* __vftable;                        // +0x00
+     SEventLevel m_level;                    // +0x04
+     unsigned char _pad0c[0x14 - 0x0c];
+diff --git a/rebuild/src/compiled/00/c2/CSteeringGroup_RemoveAgent_00c29ee0.cpp b/rebuild/src/compiled/00/c2/CSteeringGroup_RemoveAgent_00c29ee0.cpp
+--- a/rebuild/src/compiled/00/c2/CSteeringGroup_RemoveAgent_00c29ee0.cpp
++++ b/rebuild/src/compiled/00/c2/CSteeringGroup_RemoveAgent_00c29ee0.cpp
+@@ -1,5 +1,5 @@
+ // CSoundEventGroup::RemoveEvent(CSoundEventManager* manager, CSoundEvent* event) -- unlink an event from the group's singly linked list; when the last one has left, take the group off the active groups, clear its index and give it back to the pool
+-// Leaf: ?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z
++// Leaf: ?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAUCSoundEvent@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C29EE0, length 112 bytes (101 + int3 padding), `ret 8`.
+ // Caller: CSoundEvent::Stop 0x00C21620 (call 0x00C2165B: `if (Group) Group->RemoveEvent(manager, this)`), whose landed text uses this name.
+ // Callees: Remove, slot 8 of the list of active groups at set +0xD8 (manager +0x104), and CSoundEventSet::ReturnGroup 0x00C222B0 on the manager's set (+0x2C).
+diff --git a/rebuild/src/compiled/00/c2/CTCInventoryAbilities_AddLearnedExpression_00c21f30.cpp b/rebuild/src/compiled/00/c2/CTCInventoryAbilities_AddLearnedExpression_00c21f30.cpp
+--- a/rebuild/src/compiled/00/c2/CTCInventoryAbilities_AddLearnedExpression_00c21f30.cpp
++++ b/rebuild/src/compiled/00/c2/CTCInventoryAbilities_AddLearnedExpression_00c21f30.cpp
+@@ -1,5 +1,5 @@
+ // CSoundEventSet::ReturnEvent(CSoundEvent* event) -- give a sound event back to its pool
+-// Leaf: ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z
++// Leaf: ?ReturnEvent@CSoundEventSet@@QAEXPAUCSoundEvent@@@Z
+ // Naming (NE3, 2026-12-22): was AddLearnedExpression(CTCInventoryAbilities*, void*, long), a propagated catalog label; the landed caller 0x00C21620 binds this name.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C21F30, 24 bytes (`ret 4`).
+ // Identity: the pool at set +0x30 holds the events (constructor 0x00C239B0). Its siblings are 0x00C22040 for the playbacks (+0x1F8) and 0x00C222B0 for the groups (+0x318).
+diff --git a/rebuild/src/compiled/00/c2/CTexture_GetNoLevels_00c22820.cpp b/rebuild/src/compiled/00/c2/CTexture_GetNoLevels_00c22820.cpp
+--- a/rebuild/src/compiled/00/c2/CTexture_GetNoLevels_00c22820.cpp
++++ b/rebuild/src/compiled/00/c2/CTexture_GetNoLevels_00c22820.cpp
+@@ -1,5 +1,5 @@
+ // PKCFrallocStatic<CSoundEvent>::Free(CSoundEvent*& object) -- give the object back through slot 0 and clear the caller's pointer
+-// Leaf: ?Free@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z
++// Leaf: ?Free@?$PKCFrallocStatic@UCSoundEvent@@@@QAEXAAPAUCSoundEvent@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C22820, 22 bytes (`ret 4`).
+ // Identity: called by 0x00C21F30 on the event set's event pool (+0x30, constructor 0x00C239B0); the same body stands at 0x00C22A20 for the playback pool and at 0x00C22B20 for the group pool, one instantiation per element type.
+ // Name: descriptive (libpk has no PDB and no RTTI); the pool class is the library header that its messages name, "libpk\PKCFrallocStatic.h".
+@@ -8,5 +8,5 @@
+ #define FABLE_RETAIL_PK_FRALLOC_FREE_BODY
+ #include "libpk/PKCFrallocStatic.h"
+ 
+-class CSoundEvent;
++struct CSoundEvent;
+ template void PKCFrallocStatic<CSoundEvent>::Free(CSoundEvent*&);
+diff --git a/rebuild/src/compiled/00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23be0.cpp b/rebuild/src/compiled/00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23be0.cpp
+--- a/rebuild/src/compiled/00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23be0.cpp
++++ b/rebuild/src/compiled/00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23be0.cpp
+@@ -5,7 +5,7 @@
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit respell/00c23be0 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+-// Leaf: ?Take@?$PKCFrallocStatic@VCSoundEvent@@@@UAEPAVCSoundEvent@@XZ
++// Leaf: ?Take@?$PKCFrallocStatic@UCSoundEvent@@@@UAEPAUCSoundEvent@@XZ
+ // Descriptive: libpk event allocator, from the ring in the event array constructor and the PKCFrallocStatic.h diagnostics.
+ // Flags: /O2 /Oy /W3
+ #define FABLE_RETAIL_CSOUNDEVENTGROUP
+diff --git a/rebuild/src/compiled/00/c2/PKCFrallocStatic_Return_00c22840.cpp b/rebuild/src/compiled/00/c2/PKCFrallocStatic_Return_00c22840.cpp
+--- a/rebuild/src/compiled/00/c2/PKCFrallocStatic_Return_00c22840.cpp
++++ b/rebuild/src/compiled/00/c2/PKCFrallocStatic_Return_00c22840.cpp
+@@ -1,5 +1,5 @@
+ // PKCFrallocStatic<CSoundEvent>::Return(object) -- return a pool object to the free-pointer ring and report overflow.
+-// Leaf: ?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z
++// Leaf: ?Return@?$PKCFrallocStatic@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+ // NF188 (2026-11-20, q12165): the element is CSoundEvent (forward-declared only; the class key V of the shared libpk/LHAudioEventPosition.h
+ //   and libpk/CSoundEventGroup.h). Its pool constructor 0x00C239B0 (warnings from libpk\PKCFrallocStatic.h lines 63/65) builds the
+ //   0xB4-byte element table with __ehvec_ctor over 0x00C21BA0 / 0x00C207F0 (CSoundEvent ctor / ~CSoundEvent: vtable 0x012B3674, which
+@@ -13,5 +13,5 @@
+ #endif
+ extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
+ class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
+-class CSoundEvent;template<class T>class PKCFrallocStatic{public:unsigned long Capacity,AvailableCount,WriteIndex;T* Storage;T** FreeList;virtual void Return(T*);virtual T* Take();};template<class T>void PKCFrallocStatic<T>::Return(T* object){if(AvailableCount>=Capacity){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h" << "(" << (long)85 << ") : " << "Overflow" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}FreeList[WriteIndex]=object;WriteIndex=(WriteIndex+1)%Capacity;++AvailableCount;}
++struct CSoundEvent;template<class T>class PKCFrallocStatic{public:unsigned long Capacity,AvailableCount,WriteIndex;T* Storage;T** FreeList;virtual void Return(T*);virtual T* Take();};template<class T>void PKCFrallocStatic<T>::Return(T* object){if(AvailableCount>=Capacity){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h" << "(" << (long)85 << ") : " << "Overflow" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}FreeList[WriteIndex]=object;WriteIndex=(WriteIndex+1)%Capacity;++AvailableCount;}
+ template void PKCFrallocStatic<CSoundEvent>::Return(CSoundEvent*);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp b/rebuild/src/compiled/00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp
+--- a/rebuild/src/compiled/00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp
+@@ -1,5 +1,5 @@
+ // PKCFrallocStatic<CSoundEvent>::PKCFrallocStatic(unsigned long count) -- the array of 0xB4-byte elements, the ring of free pointers, every element returned to the ring; a count of 0 leaves both empty
+-// Leaf: ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
++// Leaf: ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C239B0, 489 bytes, EH-framed.
+ // Identity: the class table 0x012B3A94; the event set's constructor 0x00C222D0 builds this pool at set +0x30 and its destructor 0x00C22520 destroys it. The element constructor 0x00C21BA0 and destructor 0x00C207F0 are the landed ones of CSoundEvent.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp b/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp
+@@ -5,6 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212EE0, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
++// Leaf: ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp b/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp
+@@ -5,6 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212EEB, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
++// Leaf: ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp b/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp
+@@ -5,6 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212EF3, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x13) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
++// Leaf: ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/tests/00/c2/CSoundEventGroup_GetPositionFlag_00c29dc0_test.cpp b/rebuild/tests/00/c2/CSoundEventGroup_GetPositionFlag_00c29dc0_test.cpp
+--- a/rebuild/tests/00/c2/CSoundEventGroup_GetPositionFlag_00c29dc0_test.cpp
++++ b/rebuild/tests/00/c2/CSoundEventGroup_GetPositionFlag_00c29dc0_test.cpp
+@@ -22,7 +22,7 @@ struct CSoundPosition;
+ #ifdef FABLE_RETAIL_CSOUNDEVENTGROUP
+ // Layout: native C21BA0 table012B3674; C23A1E array stride0xB4.
+ // The first nine virtual slots are declared; later unused slots are not modeled.
+-class CSoundEvent {
++struct CSoundEvent {
+ public:
+     virtual long* GetIndexSlot();
+     virtual void EventStop(CSoundEventManager* manager);
+diff --git a/rebuild/tests/00/c2/PKCFrallocStatic_Return_00c22840_test.cpp b/rebuild/tests/00/c2/PKCFrallocStatic_Return_00c22840_test.cpp
+--- a/rebuild/tests/00/c2/PKCFrallocStatic_Return_00c22840_test.cpp
++++ b/rebuild/tests/00/c2/PKCFrallocStatic_Return_00c22840_test.cpp
+@@ -5,6 +5,6 @@
+ #endif
+ extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
+ class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
+-class CSoundEvent;template<class T>class PKCFrallocStatic{public:unsigned long Capacity,AvailableCount,WriteIndex;T* Storage;T** FreeList;virtual void Return(T*);virtual T* Take();};template<class T>void PKCFrallocStatic<T>::Return(T* object){if(AvailableCount>=Capacity){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h" << "(" << (long)85 << ") : " << "Overflow" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}FreeList[WriteIndex]=object;WriteIndex=(WriteIndex+1)%Capacity;++AvailableCount;}
++struct CSoundEvent;template<class T>class PKCFrallocStatic{public:unsigned long Capacity,AvailableCount,WriteIndex;T* Storage;T** FreeList;virtual void Return(T*);virtual T* Take();};template<class T>void PKCFrallocStatic<T>::Return(T* object){if(AvailableCount>=Capacity){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h" << "(" << (long)85 << ") : " << "Overflow" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}FreeList[WriteIndex]=object;WriteIndex=(WriteIndex+1)%Capacity;++AvailableCount;}
+ template void PKCFrallocStatic<CSoundEvent>::Return(CSoundEvent*);
+ char* _afxPchNil=(char*)"";AssertHook g_pfnAssertHook;static int bad,logged,destroyed,broken;static char text[512];CString& CString::operator<<(const char* p){if(m_pchData==_afxPchNil)text[0]=0;strcat(text,p);m_pchData=text;return *this;}CString& CString::operator<<(long value){char b[32];sprintf(b,"%ld",value);return (*this)<<b;}CString::~CString(){++destroyed;}CDebugBreak::CDebugBreak(){if(destroyed!=broken+1)bad=1;++broken;}static void __fastcall Log(const char* p){++logged;if(strcmp(p,"d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h(85) : Overflow\n"))bad=1;}template<class T>T* PKCFrallocStatic<T>::Take(){return 0;}int main(){PKCFrallocStatic<CSoundEvent> pool;unsigned char object[4];CSoundEvent* freeList[3]={0,0,0};pool.Capacity=3;pool.AvailableCount=0;pool.WriteIndex=2;pool.Storage=0;pool.FreeList=freeList;g_pfnAssertHook=Log;pool.Return((CSoundEvent*)&object[0]);if(pool.AvailableCount!=1 || pool.WriteIndex || freeList[2]!=(CSoundEvent*)&object[0] || logged || broken)goto fail;pool.Return((CSoundEvent*)&object[1]);if(pool.AvailableCount!=2 || pool.WriteIndex!=1 || freeList[0]!=(CSoundEvent*)&object[1])goto fail;pool.AvailableCount=3;pool.Return((CSoundEvent*)&object[2]);if(pool.AvailableCount!=4 || pool.WriteIndex!=2 || freeList[1]!=(CSoundEvent*)&object[2] || logged!=1 || broken!=1 || destroyed!=1 || bad)goto fail;g_pfnAssertHook=0;pool.Return((CSoundEvent*)&object[3]);if(pool.AvailableCount!=5 || pool.WriteIndex || freeList[2]!=(CSoundEvent*)&object[3] || logged!=1 || broken!=2 || destroyed!=2 || bad)goto fail;puts("00c22840_TEST PASS");return 0;fail:puts("00c22840_TEST FAIL");return 1;}
+\ No newline at end of file

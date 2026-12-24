@@ -1,0 +1,5 @@
+question	rows	proposal	basis
+Name of the lock at 0x0143BB14 (now g_lock_0143bb14, an address in the name)	142 rows use it, 135 lines of the list	g_soundSystemLock, once for all rows, with a line in descriptive_names.tsv	best guess: it is constructed by PKCCriticalSection::PKCCriticalSection 0x00C1C810 and entered round the calls of the sound system; no PDB or SDK names it. My patches still spell g_lock_0143bb14
+Name of the hook at 0x0143BB2C (g_pfnAssertHook)	187 rows use it, 170 lines of the list	keep g_pfnAssertHook (99 of 187 rows spell it so)	best guess: called with a string in ecx; no PDB or SDK names it
+Names "PKCTRList<T>" and the other list classes of libpk	rows of the LISTS kits	keep, as descriptive names	best guess in the style of the library (PKC prefix of the strings and thread class); no PDB, no RTTI
+One spelling for 0x013D28D4 / 0x013D28D8	not on my list	CMemoryAllocatorBase::CurrentAlignment / CurrentAlignmentShift	some users spell these, others g_LastAllocator...; I did not check the PDB record again

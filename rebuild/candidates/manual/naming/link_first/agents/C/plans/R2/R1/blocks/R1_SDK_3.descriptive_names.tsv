@@ -1,0 +1,66 @@
+address	symbol	basis	note
+00c35cc0	_CODA_SourceGetPlayCursor@4	best-guess:see-note	descriptive; no PDB name set has this spelling; old name _CODA_GetSourcePosition@4
+00c35d50	_CODA_SourceReleaseQueue@4	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Uninitialise@@YGXPAUCMarkedBufferOwner_00c43810@@@Z
+00c35f20	_CODA_2DSourceSetPan@8	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Enable2DSceneRenderingOnRejectingObject@@YGXPAVCRenderTarget@@_N@Z
+00c36090	_CODA_BufferRelease@4	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?StdcallForward_00c3cde0@@YGXPAX@Z
+00c36210	?ApplyFalloff@CResourceEntry@@QAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Learn@C@@QAEHXZ
+00c36270	??0CAllocateVisitor@@QAE@PAUCResourceEntry@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z
+00c362f0	?AllocateForAll@CResourceEntry@@QAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?AllocateForAll@CResourceWorld@@QAEXXZ
+01214425	?AllocateForAll@CResourceEntry@@QAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?AllocateForAll@CResourceWorld@@QAEXXZ
+00c37840	?Update@CSoundResource@@QAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Update@CSoundLoop_00c377f0@@QAEXXZ
+00c37930	??1CSoundResource@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CSoundLoop_00c377f0@@QAE@XZ
+00c38550	?Update@CSoundAtmosChannel@@QAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CAIStateGroupBase_PeekThingSearchTools@@YIPAVCThingSearchTools@@PAVCAIStateGroupBase@@@Z
+00c38830	?IsFinished@CInstance@@QBE_NXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?IsMemberEqualConstant_00c38830@@YI_NPAUS@@PAX@Z
+00c38840	?IsIdle@CInstance@@QBE_NXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?IsMemberNull_00c38840@@YI_NPAUS@@PAX@Z
+00c38890	?GetInfo170@CInstance@@QBEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?GetIntMember_00c38890@@YIHPBE@Z
+00c38a20	?Start@CInstance@@QAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CTCActivationReceptorBase_AddTrigger@@YIXPAVCTCActivationReceptorBase@@PAVCTCActivationTrigger@@@Z
+00c38a40	?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ReceiveStatus@CStreamPlayer_00c38a40@@QAE_NPA_NPAUCStreamRange_00c38a40@@@Z
+00c38ac0	?Current@CInstance@@QAEPAUSItem_00c38b20@@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ReceiveMessage@CMessageReceiver_00c38ac0@@QAEJXZ
+00c38af0	?Stop@CInstance@@QAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z
+00c39130	??0CInstance@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CActivationReceptor_00c38b20@@QAE@XZ
+00c39af0	?GetCount@CInstanceStopMailbox@@QAEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Query@CV_StatueMasterScript_00c39af0@@QAEJXZ
+00c3a7a0	??1CRampedParam@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?M@C00c3a7a0@@QAEXXZ
+00c3a8f0	?IsSettledAtZero@CRampedParam@@QBEJXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?IsSettledAtZero@CRampedParam_00c3a8f0@@QBEJXZ
+00c3b670	??0CEventRecord@@QAE@ABVCString@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CShaderResourceList_00c3b670@@QAE@ABU0@@Z
+00c3b690	??0CEventRecord@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name @FableRet_c3b690@4
+00c3b6b0	??1CEventRecord@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ
+00c3b840	??1SSampleHeader@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CUnprovenTransferRecord_00C3B850@@QAE@XZ
+00c3b930	??0SSampleHeader@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0SRecord_00c3b930@@QAE@XZ
+00c3b960	??1SDriverRecord@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CUnprovenTransferRecord_00C3B970@@QAE@XZ
+00c33170	??_GCSalBufferBase@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?VecDel@T@@QAEPAXI@Z
+00c3c3b0	??0CSalBufferBase@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CVtable_012b4f74@@QAE@XZ
+00c3c3e0	?Create@CSalBufferBase@@QAEHABU_CBUFFERDESC@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z
+00c3c450	?Release@CSalBufferBase@@UAEXXZ	sdk:GameCODA SDK 2.10, by the order of the functions in the object only	old name ?Close@CVtable_012b4f74@@UAEXXZ
+00c3c4a0	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ	sdk:GameCODA SDK 2.10, bytes equal	old name ?M@C_00c3c4a0@@QAEPAXXZ
+00c3c4b0	?SetData@CSalBufferBase@@QAEHPBU_CBUFFERDESC@@@Z	sdk:GameCODA SDK 2.10, by the order of the functions in the object only	old name ?SetDesc@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z
+00c3c4d0	?SetRemoteDesc@CSalBufferBase@@MAEHABU_CBUFFERDESC@@@Z	sdk:GameCODA SDK 2.10, by the order of the functions in the object only	old name ?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z
+00c3c4e0	?SetLocalDesc@CSalBufferBase@@MAEHABU_CBUFFERDESC@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z
+00c3c590	??0CCodaRefCounter@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CVtable_012b5860@@QAE@XZ
+00c3c600	??_GCCodaRefCounter@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?VecDel@T@@QAEPAXI@Z
+00c3c5c0	??1CCodaRefCounter@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CVtable_012b5860@@UAE@XZ
+00c3c660	??0CSalBuffer@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CAIStateGroupBase_00c3c660@@QAE@XZ
+00c3c6b0	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Setup@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z
+00c3c720	?Release@CSalBuffer@@UAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Close@CVtable_012b4f84@@UAEXXZ
+00c3c7a0	?SetLocalDesc@CSalBuffer@@UAEHABU_CBUFFERDESC@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z
+00c3cd00	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z
+00c3d090	?SetError@CCodaContext@@QAEXH@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetError@CAudioSystem@@QAEXJ@Z
+00c3eaa0	?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	sdk:GameCODA SDK 2.10, named by a relocation of a function with equal bytes	old name ?Count@CThingStateCounter_00c3eaa0@@QAEXPAUCThing_Retail@@@Z
+00c3efa0	??0CSalMixerLimiter@@QAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CLimitedMixBuffer@@QAE@XZ
+00c3f090	??_GCSalMixerLimiter@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?VecDel@T@@QAEPAXI@Z
+00c3f000	?Reset@CSalMixerLimiter@@UAEXXZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Reset@CLimitedMixBuffer@@UAEXXZ
+00c3f030	??1CSalMixerLimiter@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CLimitedMixBuffer@@UAE@XZ
+00c3f680	??1CSalMixerLimiterMMX@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name _Forward
+00c3f7f0	??1CSalMixerLimiterSSE2@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name _Forward
+00c40c70	?SetHFReference@CCodaEnvironment@@QAEXI@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetLong68@CLibpkObject78@@QAEXK@Z
+00c40cc0	?SetRolloff@CCodaEnvironment@@QAEXM@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetFloat70@CLibpkObject78@@QAEXM@Z
+00c40cf0	?SetAirAbsorptionHF@CCodaEnvironment@@QAEXH@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetLong74@CLibpkObject78@@QAEXK@Z
+00c40f50	?sal_gainToLevel@@YAHM@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?AmplitudeToMillibels@@YAJM@Z
+00c417a0	?SetDistanceCallback@CCoda3DSource@@QAEXP6GMPAX0MI@ZI@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetRange@CRangedObject@@QAEXJJ@Z
+00c42f50	?SetGain@CCodaSource@@QAEXM@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetGain@CAudioObject@@QAEXM@Z
+00c42fe0	?SetPitch@CCodaSource@@QAEXM@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?CEngine_Enable2DSceneRendering@@YIXPAVCEngine@@M@Z
+00c43000	?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetFilterParams@CAudioObject@@QAEXPBUSFilterParams@@@Z
+00c43370	?ReleaseEnvelopes@CCodaSource@@QAEX_J@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?StopVoice@CAudioObject@@QAEX_K@Z
+00c43570	?SetPlayMode@CCodaSource@@AAEXI@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetState@CAudioObject@@QAEXK@Z
+00c43980	?Stop@CCodaSource@@QAEX_J@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Stop@CAudioObject@@QAEXKK@Z
+00c43a10	?Process@CCodaSource@@QAEX_J@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Update@CAudioObject@@QAEX_J@Z
+00c445c0	?SetPan@CCoda2DSource@@QAEXM@Z	sdk:GameCODA SDK 2.10, bytes equal	old name ?SetValue@CRenderSetting_00c445c0@@QAEXM@Z

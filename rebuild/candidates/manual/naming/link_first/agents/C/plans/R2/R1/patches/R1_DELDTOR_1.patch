@@ -1,0 +1,1007 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseBase_scalardeletingdestructor_004dbf76.cpp b/rebuild/src/compiled/00/4d/CTCActionUseBase_scalardeletingdestructor_004dbf76.cpp
+--- a/rebuild/src/compiled/00/4d/CTCActionUseBase_scalardeletingdestructor_004dbf76.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseBase_scalardeletingdestructor_004dbf76.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004DA967 now binds its PDB spelling ??1CTCActionUseBase@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCActionUseBase_Destruct@@YIXPAX@Z.
+-class CTCActionUseBase { public: virtual ~CTCActionUseBase(); };
+-void* __fastcall CTCActionUseBase_ScalarDeletingDestructor(void* use, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCActionUseBase*>(use)->CTCActionUseBase::~CTCActionUseBase();
+-    if (flags & 1)
+-        operator delete(use);
+-    return use;
+-}
+\ No newline at end of file
++// Thin row of 0x004DA939: the unit that stores the class table.
++// Leaf: ??_GCTCActionUseBase@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CTCActionUseBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBF76.
++// TU: VC7.1 emits this function in the unit of the row 0x004DA939, included below with no code of its own (Option S).
++#include "../src/compiled/00/4d/CTCActionUseBase_CTCActionUseBase_004da939.cpp"
+diff --git a/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationBase_CTCCreatureItemLevitationBase_004de6b6.cpp b/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationBase_CTCCreatureItemLevitationBase_004de6b6.cpp
+--- a/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationBase_CTCCreatureItemLevitationBase_004de6b6.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationBase_CTCCreatureItemLevitationBase_004de6b6.cpp
+@@ -10,7 +10,6 @@
+ // Shape: a frame-pointer size TU with pass-through `push dword ptr [ebp+8]` = `#pragma optimize("y", off)` +
+ // `("s", on)`; the default allocator temporary bound to the list constructor's `const&` lands in the high byte of the
+ // dead parent-argument slot (`lea eax,[ebp+0Bh]`); the two zero words are initialisers (`and dword ptr [..],0`).
+-#pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+@@ -30,6 +29,7 @@ class CTCCreatureItemLevitationBase : public CTCBase { public:
+     long               m_count;              // +0x10
+     long               m_current;            // +0x14
+     CTCCreatureItemLevitationBase(CThing& parent);
++    virtual ~CTCCreatureItemLevitationBase();   // out of line: the deleting destructor 0x004E0968 calls it
+ };
+ 
+ CTCCreatureItemLevitationBase::CTCCreatureItemLevitationBase(CThing& parent)
+diff --git a/rebuild/src/compiled/00/4d/CTCExpression_scalardeletingdestructor_004dc7ac.cpp b/rebuild/src/compiled/00/4d/CTCExpression_scalardeletingdestructor_004dc7ac.cpp
+--- a/rebuild/src/compiled/00/4d/CTCExpression_scalardeletingdestructor_004dc7ac.cpp
++++ b/rebuild/src/compiled/00/4d/CTCExpression_scalardeletingdestructor_004dc7ac.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004DC7C8 now binds its PDB spelling ??1CTCExpression@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCExpression_Destruct@@YIXPAX@Z.
+-class CTCExpression { public: virtual ~CTCExpression(); };
+-void* __fastcall CTCExpression_ScalarDeletingDestructor(void* expression, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCExpression*>(expression)->CTCExpression::~CTCExpression();
+-    if (flags & 1)
+-        operator delete(expression);
+-    return expression;
+-}
+\ No newline at end of file
++// Thin row of 0x004DB050: the unit that stores the class table.
++// Leaf: ??_GCTCExpression@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CTCExpression_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DC7AC.
++// TU: VC7.1 emits this function in the unit of the row 0x004DB050, included below with no code of its own (Option S).
++#include "../src/compiled/00/4d/CTCExpression_CTCExpression_004db050.cpp"
+diff --git a/rebuild/src/compiled/00/4e/CTCCreatureItemLevitationBase_scalardeletingdestructor_004e0968.cpp b/rebuild/src/compiled/00/4e/CTCCreatureItemLevitationBase_scalardeletingdestructor_004e0968.cpp
+--- a/rebuild/src/compiled/00/4e/CTCCreatureItemLevitationBase_scalardeletingdestructor_004e0968.cpp
++++ b/rebuild/src/compiled/00/4e/CTCCreatureItemLevitationBase_scalardeletingdestructor_004e0968.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004DE6ED now binds its PDB spelling ??1CTCCreatureItemLevitationBase@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCCreatureItemLevitationBase_Destruct@@YIXPAX@Z.
+-class CTCCreatureItemLevitationBase { public: virtual ~CTCCreatureItemLevitationBase(); };
+-void* __fastcall CTCCreatureItemLevitationBase_ScalarDeletingDestructor(void* levitation, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCCreatureItemLevitationBase*>(levitation)->CTCCreatureItemLevitationBase::~CTCCreatureItemLevitationBase();
+-    if (flags & 1)
+-        operator delete(levitation);
+-    return levitation;
+-}
+\ No newline at end of file
++// Thin row of 0x004DE6B6: the unit that stores the class table.
++// Leaf: ??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CTCCreatureItemLevitationBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0968.
++// TU: VC7.1 emits this function in the unit of the row 0x004DE6B6, included below with no code of its own (Option S).
++#include "../src/compiled/00/4d/CTCCreatureItemLevitationBase_CTCCreatureItemLevitationBase_004de6b6.cpp"
+diff --git a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_CCreatureActionPlayerInteractionBribe_0062dd80.cpp b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_CCreatureActionPlayerInteractionBribe_0062dd80.cpp
+--- a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_CCreatureActionPlayerInteractionBribe_0062dd80.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_CCreatureActionPlayerInteractionBribe_0062dd80.cpp
+@@ -45,7 +45,6 @@ public:
+ class CCreatureAction_PlayerInteractionBribe : public CCreatureActionBase {  // vtable 0x01259664
+ public:
+     CIntelligentPointer<CThing> PTarget;                       // +0xa8
+-    virtual ~CCreatureAction_PlayerInteractionBribe();
+     CCreatureAction_PlayerInteractionBribe(CThingCreatureBase& owner, CThing* target);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_scalardeletingdestructor_0062de30.cpp b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_scalardeletingdestructor_0062de30.cpp
+--- a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_scalardeletingdestructor_0062de30.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_scalardeletingdestructor_0062de30.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-void* __fastcall CCreatureAction_PlayerInteractionBribe_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// Thin row of 0x0062DD80: the unit that stores the class table.
++// Leaf: ??_GCCreatureAction_PlayerInteractionBribe@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CCreatureAction_PlayerInteractionBribe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0062DE30.
++// TU: VC7.1 emits this function in the unit of the row 0x0062DD80, included below with no code of its own (Option S).
++#include "../src/compiled/00/62/CCreatureActionPlayerInteractionBribe_CCreatureActionPlayerInteractionBribe_0062dd80.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp
+@@ -15,7 +15,6 @@ class CActionEventBase : public CBaseClass {
+ protected:
+     CActionEventBase();
+ public:
+-    virtual ~CActionEventBase();
+     bool Finished;                                        // +0x04
+     long ActivationFrame;                                 // +0x08
+     CThingCreatureBase* PThing;                           // +0x0C
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp
+@@ -1,10 +1,6 @@
+-// Leaf: ?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CActionEventBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CActionEventBase::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Thin row of 0x006920F0: the unit that stores the class table.
++// Leaf: ??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006953C0.
++// TU: VC7.1 emits this function in the unit of the row 0x006920F0, included below with no code of its own (Option S).
++#include "../src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp
+@@ -15,7 +15,6 @@ class CActionEventBase : public CBaseClass {
+ protected:
+     CActionEventBase() : Finished(false) { }
+ public:
+-    virtual ~CActionEventBase();
+     bool Finished;                                        // +0x04
+     long ActivationFrame;                                 // +0x08
+     CThingCreatureBase* PThing;                           // +0x0C
+@@ -24,7 +23,6 @@ public:
+ class CActionEventCameraShake : public CActionEventBase {
+ public:
+     CActionEventCameraShake();
+-    virtual ~CActionEventCameraShake();
+ };
+ CActionEventCameraShake::CActionEventCameraShake()
+ {
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp
+@@ -1,10 +1,6 @@
+-// Leaf: ?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CActionEventCameraShake : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CActionEventCameraShake::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Thin row of 0x00692170: the unit that stores the class table.
++// Leaf: ??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006954D0.
++// TU: VC7.1 emits this function in the unit of the row 0x00692170, included below with no code of its own (Option S).
++#include "../src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp"
+diff --git a/rebuild/src/compiled/00/78/CTCProjectileTrap_CTCProjectileTrap_00787ddc.cpp b/rebuild/src/compiled/00/78/CTCProjectileTrap_CTCProjectileTrap_00787ddc.cpp
+--- a/rebuild/src/compiled/00/78/CTCProjectileTrap_CTCProjectileTrap_00787ddc.cpp
++++ b/rebuild/src/compiled/00/78/CTCProjectileTrap_CTCProjectileTrap_00787ddc.cpp
+@@ -16,7 +16,7 @@
+ class CThing;
+ 
+ struct CTCTrapBase {                                  // retail 0x60 bytes
+-    virtual void v00();
++    virtual ~CTCTrapBase();                                 // 0x007891F8
+     unsigned char _body[0x5c];                              // +0x04 CTCBase, HitThings .. TrapType
+     CTCTrapBase(CThing& thing);                       // 0x0078918D
+ };
+@@ -33,7 +33,6 @@ struct CTCProjectileTrap : CTCTrapBase {              // vtable 0x0126B90C
+     long                IdleTimer;                          // +0x64
+     long                NumShotsThisRound;                  // +0x68
+     CIntelligentPointer<CThing> PTarget;                            // +0x6c
+-    virtual void v00();
+     CTCProjectileTrap(CThing& thing);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/78/CTCProjectileTrap_scalardeletingdestructor_007894ef.cpp b/rebuild/src/compiled/00/78/CTCProjectileTrap_scalardeletingdestructor_007894ef.cpp
+--- a/rebuild/src/compiled/00/78/CTCProjectileTrap_scalardeletingdestructor_007894ef.cpp
++++ b/rebuild/src/compiled/00/78/CTCProjectileTrap_scalardeletingdestructor_007894ef.cpp
+@@ -1,17 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-// Naming (NF423 gen, 2026-11-25): the callee 0x007891F8 now binds its PDB spelling ??1CTCTrapBase@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCProjectileTrap_Destruct@@YIXPAX@Z.
+-class CTCTrapBase { public: virtual ~CTCTrapBase(); };
+-void* __fastcall CTCProjectileTrap_CompositeScalarDeletingDestructor(void* trap, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(trap) + 108))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    reinterpret_cast<CTCTrapBase*>(trap)->CTCTrapBase::~CTCTrapBase();
+-    if (flags & 1)
+-        operator delete(trap);
+-    return trap;
+-}
+\ No newline at end of file
++// Thin row of 0x00787DDC: the unit that stores the class table.
++// Leaf: ??_GCTCProjectileTrap@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CTCProjectileTrap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007894EF.
++// TU: VC7.1 emits this function in the unit of the row 0x00787DDC, included below with no code of its own (Option S).
++#include "../src/compiled/00/78/CTCProjectileTrap_CTCProjectileTrap_00787ddc.cpp"
+diff --git a/rebuild/src/compiled/00/78/CTCTrapBase_CTCTrapBase_0078918d.cpp b/rebuild/src/compiled/00/78/CTCTrapBase_CTCTrapBase_0078918d.cpp
+--- a/rebuild/src/compiled/00/78/CTCTrapBase_CTCTrapBase_0078918d.cpp
++++ b/rebuild/src/compiled/00/78/CTCTrapBase_CTCTrapBase_0078918d.cpp
+@@ -72,6 +72,7 @@ class CTCTrapBase : public CTCBase { public:
+     bool                LastTriggerOnProximity;  // +0x5A
+     long                TrapType;           // +0x5C ETrapType
+     CTCTrapBase(CThing& thing);
++    virtual ~CTCTrapBase();                 // out of line: the deleting destructor 0x007894B7 calls it
+ };
+ 
+ CTCTrapBase::CTCTrapBase(CThing& thing)
+diff --git a/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp b/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp
+--- a/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp
++++ b/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x007891F8 now binds its PDB spelling ??1CTCTrapBase@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCTrapBase_Destruct@@YIXPAX@Z.
+-class CTCTrapBase { public: virtual ~CTCTrapBase(); };
+-void* __fastcall CTCTrapBase_ScalarDeletingDestructor(void* trap, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCTrapBase*>(trap)->CTCTrapBase::~CTCTrapBase();
+-    if (flags & 1)
+-        operator delete(trap);
+-    return trap;
+-}
+\ No newline at end of file
++// Thin row of 0x0078918D: the unit that stores the class table.
++// Leaf: ??_GCTCTrapBase@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CTCTrapBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007894B7.
++// TU: VC7.1 emits this function in the unit of the row 0x0078918D, included below with no code of its own (Option S).
++#include "../src/compiled/00/78/CTCTrapBase_CTCTrapBase_0078918d.cpp"
+diff --git a/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_CCreatureActionOpenChest_007ee7e0.cpp b/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_CCreatureActionOpenChest_007ee7e0.cpp
+--- a/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_CCreatureActionOpenChest_007ee7e0.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_CCreatureActionOpenChest_007ee7e0.cpp
+@@ -25,21 +25,13 @@ class CSoundPair { public:                         // two sound ids, zeroed by t
+ 
+ CAnimationEntry* __fastcall GetRandomLoadedAnim(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CBaseObjectPointer;
++#include "engine/CIntelligentPointer.h"
+ 
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>: vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+ 
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
++    virtual ~CCreatureActionBase();                  // 0x00693EF0
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
+                         const CSoundPair& sound, long c, long d);                 // 0x00693B30
+@@ -47,12 +39,12 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
+ 
+ class CCreatureAction_OpenChest : public CCreatureActionBase { public:   // vtable 0x0127173C
+     CIntelligentPointer<CThing> PChest;     // +0xa8 (PDB +0xb4)
+-    virtual void v00();
+     CCreatureAction_OpenChest(CThingCreatureBase& owner, CThing& chest, const CCharString& animation);
+ };
+ 
+ CCreatureAction_OpenChest::CCreatureAction_OpenChest(CThingCreatureBase& owner, CThing& chest, const CCharString& animation)
+     : CCreatureActionBase(&owner, -1.0f, 1.0f, GetRandomLoadedAnim(&owner, animation), CSoundPair(), 0, 0)
+-    , PChest(&chest)
++    , PChest()
+ {
++    PChest.SetPItem((CBaseObject*)&chest);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_scalardeletingdestructor_007ee870.cpp b/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_scalardeletingdestructor_007ee870.cpp
+--- a/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_scalardeletingdestructor_007ee870.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionOpenChest_scalardeletingdestructor_007ee870.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-void* __fastcall CCreatureAction_OpenChest_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// Thin row of 0x007EE7E0: the unit that stores the class table.
++// Leaf: ??_GCCreatureAction_OpenChest@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CCreatureAction_OpenChest_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007EE870.
++// TU: VC7.1 emits this function in the unit of the row 0x007EE7E0, included below with no code of its own (Option S).
++#include "../src/compiled/00/7e/CCreatureActionOpenChest_CCreatureActionOpenChest_007ee7e0.cpp"
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp
+--- a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp
+@@ -1,6 +1,6 @@
+ // CCreatureAction_FillBucket::CCreatureAction_FillBucket(CThingCreatureBase*) -- base CCreatureActionBase(owner, -1.0, 1.0, the owner's random loaded "STANDARD_SCARED" animation, zeroed CSoundPair, 0, 0), own vtable (0x01274E2C), the creature pointer member at +0xa8 set to the owner
+ // Label: the manifest row says CCreatureAction_AddRealObjectToInventory (propagated); the stored vtable 0x01274E2C is CCreatureAction_FillBucket (rtti-vtables.tsv).
+-// Leaf: ??0CCreatureAction_FillBucket
++// Leaf: ??0CCreatureAction_FillBucket@@QAE@PAVCThingCreatureBase@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00843840, length 128 bytes.
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, the random-loaded-animation lookup @ 0x006924B0
+ // (`__fastcall`: ecx owner, edx name; a thunk onto CThingCreatureBase::GetRandomLoadedAnimFromName(name, true) @ 0x00662FA0),
+@@ -30,31 +30,25 @@ class CSoundPair { public:                         // two sound ids, zeroed by t
+ 
+ CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CBaseObjectPointer;
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+ 
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
++    virtual ~CCreatureActionBase();                  // 0x00693EF0
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+ };
+ 
+ class CCreatureAction_FillBucket : public CCreatureActionBase { public:   // vtable 0x01274E2C
+-    CIntelligentPointer PCreatureFilling;   // +0xa8: the owner again
+-    virtual void v00();
++    CIntelligentPointer<CThingCreatureBase> PCreatureFilling;   // +0xa8: the owner again
+     CCreatureAction_FillBucket(CThingCreatureBase* owner);
+ };
+ 
+ CCreatureAction_FillBucket::CCreatureAction_FillBucket(CThingCreatureBase* owner)
+     : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomLoadedAnimation(owner, "STANDARD_SCARED"), CSoundPair(), 0, 0)
+-    , PCreatureFilling(owner)
++    , PCreatureFilling()
+ {
++    PCreatureFilling.SetPItem((CBaseObject*)owner);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_scalardeletingdestructor_0084b430.cpp b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_scalardeletingdestructor_0084b430.cpp
+--- a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_scalardeletingdestructor_0084b430.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_scalardeletingdestructor_0084b430.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-void* __fastcall CCreatureAction_FillBucket_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// Thin row of 0x00843840: the unit that stores the class table.
++// Leaf: ??_GCCreatureAction_FillBucket@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CCreatureAction_FillBucket_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0084B430.
++// TU: VC7.1 emits this function in the unit of the row 0x00843840, included below with no code of its own (Option S).
++#include "../src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp"
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_CCreatureActionCastWillReclaimUndeadFollower_008bc5e0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_CCreatureActionCastWillReclaimUndeadFollower_008bc5e0.cpp
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_CCreatureActionCastWillReclaimUndeadFollower_008bc5e0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_CCreatureActionCastWillReclaimUndeadFollower_008bc5e0.cpp
+@@ -1,4 +1,5 @@
+ // CCreatureAction_CastWillReclaimUndeadFollower::CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase*, CThingGameObject*) -- will-spell combat action (action code 150, silent sound pair) holding the undead follower to reclaim, animation "WILL_CAST_FORCE_SPELL_DELIVER"
++// Leaf: ??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@PAVCThingCreatureBase@@PAVCThingGameObject@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BC5E0, length 123 bytes, `ret 8`. Vtable 0x0127D5BC.
+ // Callees: CCombatActionBase::CCombatActionBase(owner, actionCode, const CSoundPair&) @ 0x00858030,
+ //          CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, CBaseIntelligentPointer::SetPItem @ 0x00A01B90,
+@@ -25,21 +26,13 @@ class CSoundPair { public:                         // two sound ids, zeroed by t
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CBaseObjectPointer;
++#include "engine/CIntelligentPointer.h"
+ 
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingGameObject>: vtable 0x0127B4D8
+-    virtual void v00();
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+ 
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
++    virtual ~CCombatActionBase();                    // 0x0062E900
+     unsigned char _body[0x114 - 4];
+     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+@@ -49,14 +42,14 @@ public:
+ 
+ class CCreatureAction_CastWillReclaimUndeadFollower : public CCombatActionBase { public:   // vtable 0x0127D5BC
+     CIntelligentPointer<CThingGameObject> PUndeadFollower;   // +0x114 (PDB +0x12c)
+-    virtual void v00();
+     CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase* owner, CThingGameObject* follower);
+ };
+ 
+ CCreatureAction_CastWillReclaimUndeadFollower::CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase* owner, CThingGameObject* follower)
+     : CCombatActionBase(*owner, 150, CSoundPair())
+-    , PUndeadFollower(follower)
++    , PUndeadFollower()
+ {
++    PUndeadFollower.SetPItem((CBaseObject*)follower);
+     {
+         CCharString name("WILL_CAST_FORCE_SPELL_DELIVER", -1);
+         SetCombatAnimation(name);
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_scalardeletingdestructor_008bdfe0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_scalardeletingdestructor_008bdfe0.cpp
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_scalardeletingdestructor_008bdfe0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_scalardeletingdestructor_008bdfe0.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-void* __fastcall CCreatureAction_CastWillReclaimUndeadFollower_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// Thin row of 0x008BC5E0: the unit that stores the class table.
++// Leaf: ??_GCCreatureAction_CastWillReclaimUndeadFollower@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CCreatureAction_CastWillReclaimUndeadFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008BDFE0.
++// TU: VC7.1 emits this function in the unit of the row 0x008BC5E0, included below with no code of its own (Option S).
++#include "../src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_CCreatureActionCastWillReclaimUndeadFollower_008bc5e0.cpp"
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
+--- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
+@@ -1,4 +1,5 @@
+ // CCreatureAction_BriarRoseConcentrateInto::CCreatureAction_BriarRoseConcentrateInto(CThingCreatureBase*, CThing*, bool) -- base CCombatActionBase(owner, 50, zeroed CSoundPair), own vtable (0x01287904), Imposter from the argument, PTarget built on the target
++// Leaf: ??0CCreatureAction_BriarRoseConcentrateInto@@QAE@PAVCThingCreatureBase@@PAVCBaseObject@@_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E8BB0, length 96 bytes.
+ // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
+ // CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (the inline
+@@ -10,6 +11,7 @@
+ // PDB-derived engine headers also declare (#pragma pack(push, 1)); the pragma here reproduces that real layout.
+ class CThingCreatureBase;
+ class CBaseObject;
++class CThing;
+ 
+ class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (the register-zeroed
+     long FirstSound;                        //   stack stores before the base call: an embedded object's inline ctor)
+@@ -17,23 +19,13 @@ class CSoundPair { public:                         // two sound ids, zeroed by t
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +0x04
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    CBaseObject* GetPItem() const;          // 0x00A01B50
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CBaseObjectPointer;
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {         // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-};
+ 
+ class CCombatActionBase { public:                  // retail sizeof 0x114 (the PDB build is 0x12c: three containers are 4 bytes wider there)
+-    virtual void v00();
++    virtual ~CCombatActionBase();                    // 0x0062E900
+     unsigned char _body[0x114 - 4];
+     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+@@ -42,8 +34,7 @@ class CCombatActionBase { public:                  // retail sizeof 0x114 (the P
+ #pragma pack(push, 1)
+ class CCreatureAction_BriarRoseConcentrateInto : public CCombatActionBase { public:   // vtable 0x01287904; retail sizeof 0x11d
+     unsigned char       Imposter;           // +0x114 (engine header: bool at PDB +0x12c)
+-    CIntelligentPointer PTarget;            // +0x115 CIntelligentPointer<CThing> (byte-packed after the bool)
+-    virtual void v00();
++    CIntelligentPointer<CThing> PTarget;    // +0x115 CIntelligentPointer<CThing> (byte-packed after the bool)
+     CCreatureAction_BriarRoseConcentrateInto(CThingCreatureBase* owner, CBaseObject* target, bool imposter);
+     CCreatureAction_BriarRoseConcentrateInto(const CCreatureAction_BriarRoseConcentrateInto& other);
+ };
+@@ -52,6 +43,7 @@ class CCreatureAction_BriarRoseConcentrateInto : public CCombatActionBase { publ
+ CCreatureAction_BriarRoseConcentrateInto::CCreatureAction_BriarRoseConcentrateInto(CThingCreatureBase* owner, CBaseObject* target, bool imposter)
+     : CCombatActionBase(*owner, 50, CSoundPair())
+     , Imposter(imposter)
+-    , PTarget(target)
++    , PTarget()
+ {
++    PTarget.SetPItem(target);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_scalardeletingdestructor_008e8cd0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_scalardeletingdestructor_008e8cd0.cpp
+--- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_scalardeletingdestructor_008e8cd0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_scalardeletingdestructor_008e8cd0.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-void* __fastcall CCreatureAction_BriarRoseConcentrateInto_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 277))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// Thin row of 0x008E8BB0: the unit that stores the class table.
++// Leaf: ??_GCCreatureAction_BriarRoseConcentrateInto@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CCreatureAction_BriarRoseConcentrateInto_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008E8CD0.
++// TU: VC7.1 emits this function in the unit of the row 0x008E8BB0, included below with no code of its own (Option S).
++#include "../src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWatchFires_scalardeletingdestructor_008ff074.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionWatchFires_scalardeletingdestructor_008ff074.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWatchFires_scalardeletingdestructor_008ff074.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionWatchFires_scalardeletingdestructor_008ff074.cpp
+@@ -1,18 +1,7 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// Thin row of 0x008FF04D: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_MinionWatchFires@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_MinionWatchFires_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF074.
++// TU: VC7.1 emits this function in the unit of the row 0x008FF04D, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_MinionWatchFires_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/8f/CAIStateGroupMinionWatchFires_CAIStateGroupMinionWatchFires_008ff04d.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_scalardeletingdestructor_008ff5fa.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_scalardeletingdestructor_008ff5fa.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_scalardeletingdestructor_008ff5fa.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_scalardeletingdestructor_008ff5fa.cpp
+@@ -1,18 +1,7 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// Thin row of 0x008FF5D6: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_NonVillageGuardPatrol@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_NonVillageGuardPatrol_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF5FA.
++// TU: VC7.1 emits this function in the unit of the row 0x008FF5D6, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_NonVillageGuardPatrol_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_CAIStateGroupNonVillageGuardPatrol_008ff5d6.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskHorn_scalardeletingdestructor_008ffb3e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskHorn_scalardeletingdestructor_008ffb3e.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskHorn_scalardeletingdestructor_008ffb3e.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskHorn_scalardeletingdestructor_008ffb3e.cpp
+@@ -1,18 +1,7 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// Thin row of 0x008FFB1A: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_VillageTaskHorn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFB3E.
++// TU: VC7.1 emits this function in the unit of the row 0x008FFB1A, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_VillageTaskHorn_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 24))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/8f/CAIStateGroupVillageTaskHorn_CAIStateGroupVillageTaskHorn_008ffb1a.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_scalardeletingdestructor_008ffda8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_scalardeletingdestructor_008ffda8.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_scalardeletingdestructor_008ffda8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_scalardeletingdestructor_008ffda8.cpp
+@@ -1,18 +1,7 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// Thin row of 0x008FFD84: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_WorkSawingWood_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFDA8.
++// TU: VC7.1 emits this function in the unit of the row 0x008FFD84, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_WorkSawingWood_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 21))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/8f/CAIStateGroupWorkSawingWood_CAIStateGroupWorkSawingWood_008ffd84.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBanditKingThrowWeapons_scalardeletingdestructor_009012ea.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBanditKingThrowWeapons_scalardeletingdestructor_009012ea.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBanditKingThrowWeapons_scalardeletingdestructor_009012ea.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBanditKingThrowWeapons_scalardeletingdestructor_009012ea.cpp
+@@ -1,18 +1,7 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// Thin row of 0x009012C2: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_BanditKingThrowWeapons_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009012EA.
++// TU: VC7.1 emits this function in the unit of the row 0x009012C2, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_BanditKingThrowWeapons_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/90/CAIStateGroupBanditKingThrowWeapons_CAIStateGroupBanditKingThrowWeapons_009012c2.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBriarRoseWillUse_scalardeletingdestructor_00900937.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBriarRoseWillUse_scalardeletingdestructor_00900937.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBriarRoseWillUse_scalardeletingdestructor_00900937.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBriarRoseWillUse_scalardeletingdestructor_00900937.cpp
+@@ -1,18 +1,7 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// Thin row of 0x0090090F: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_BriarRoseWillUse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900937.
++// TU: VC7.1 emits this function in the unit of the row 0x0090090F, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_BriarRoseWillUse_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/90/CAIStateGroupBriarRoseWillUse_CAIStateGroupBriarRoseWillUse_0090090f.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp
+@@ -1,18 +1,7 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// Thin row of 0x0090181D: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_SleepOnFloor_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901841.
++// TU: VC7.1 emits this function in the unit of the row 0x0090181D, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_SleepOnFloor_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/90/CAIStateGroupSleepOnFloor_CAIStateGroupSleepOnFloor_0090181d.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902d03.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902d03.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902d03.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902d03.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_SummonerLightningAttack::CAIStateGroup_SummonerLightningAttack() -- default constructor: base, target pointer, null def
++// Leaf: ??0CAIStateGroup_SummonerLightningAttack@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00902D03, length 40 bytes.
+ // Callees: CAIStateGroupBase::CAIStateGroupBase() @ 0x008FD255, CBaseIntelligentPointer::
+@@ -33,7 +34,7 @@ struct CAIStateGroup_SummonerLightningAttack : CAIStateGroupBase {
+     CIntelligentPointer<CThing> PTarget;        // +0x14
+     CDefPointer<const CSummonerDef> PDef;       // +0x1c
+     long NextFrameForPreemptiveUse;                     // +0x20
+-    virtual void v01();                         // own vtable 0x0128D2A0
++    virtual ~CAIStateGroup_SummonerLightningAttack();   // out of line: the deleting destructor 0x00902ED3 calls it; table 0x0128D2A0
+     CAIStateGroup_SummonerLightningAttack();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_scalardeletingdestructor_00902ed3.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_scalardeletingdestructor_00902ed3.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_scalardeletingdestructor_00902ed3.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_scalardeletingdestructor_00902ed3.cpp
+@@ -1,11 +1,7 @@
++// Thin row of 0x00902D03: the unit that stores the class table.
++// Leaf: ??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CAIStateGroup_SummonerLightningAttack_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00902ED3.
++// TU: VC7.1 emits this function in the unit of the row 0x00902D03, included below with no code of its own (Option S).
+ #pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x00902EEF now binds its PDB spelling ??1CAIStateGroup_SummonerLightningAttack@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CAIStateGroup_SummonerLightningAttack_Destruct@@YIXPAX@Z.
+-class CAIStateGroup_SummonerLightningAttack { public: virtual ~CAIStateGroup_SummonerLightningAttack(); };
+-void* __fastcall CAIStateGroup_SummonerLightningAttack_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    reinterpret_cast<CAIStateGroup_SummonerLightningAttack*>(stateGroup)->CAIStateGroup_SummonerLightningAttack::~CAIStateGroup_SummonerLightningAttack();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902d03.cpp"
+diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_CCreatureActionDragonRearUpFull_00953120.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_CCreatureActionDragonRearUpFull_00953120.cpp
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_CCreatureActionDragonRearUpFull_00953120.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_CCreatureActionDragonRearUpFull_00953120.cpp
+@@ -38,14 +38,13 @@ class CCombatActionBase { public:                  // retail sizeof 0x114
+ protected:
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+-    virtual void v00();
++    virtual ~CCombatActionBase();                    // 0x0062E900
+     unsigned char _body[0x114 - 4];
+     CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DragonRearUpFull : public CCombatActionBase { public:   // vtable 0x01293404
+     CIntelligentPointer<CThing> PTarget;            // +0x114 CIntelligentPointer<...>
+-    virtual void v00();
+     CCreatureAction_DragonRearUpFull(CThingCreatureBase& owner, CThing& target);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_scalardeletingdestructor_009538b0.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_scalardeletingdestructor_009538b0.cpp
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_scalardeletingdestructor_009538b0.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_scalardeletingdestructor_009538b0.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-void* __fastcall CCreatureAction_DragonRearUpFull_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// Thin row of 0x00953120: the unit that stores the class table.
++// Leaf: ??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CCreatureAction_DragonRearUpFull_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009538B0.
++// TU: VC7.1 emits this function in the unit of the row 0x00953120, included below with no code of its own (Option S).
++#include "../src/compiled/00/95/CCreatureActionDragonRearUpFull_CCreatureActionDragonRearUpFull_00953120.cpp"
+diff --git a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp
+--- a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp
+@@ -1,5 +1,5 @@
+ // CJoystick::CJoystick(CInputManager& inputManager, bool exclusiveMode) -- base joystick constructor: vtable, the 64 stored input events, the owning input manager, an empty STLport list of maintained events, zero event counters and the exclusive-mode flag
+-// Leaf: ??0CJoystick
++// Leaf: ??0CJoystick@@QAE@AAVCInputManager@@_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E43B0, length 101 bytes.
+ // Label correction: the catalog's "CJoystickDX::Constructor" is the base class: the body stores CJoystick's vtable 0x0129C0EC
+ // and is called first by the CJoystickDX constructor @ 0x00AB7850 (which then stores 0x0129EA7C).
+@@ -33,7 +33,7 @@ struct CMaintainedEventList {                      // STLport list<CMaintainedEv
+ class CInputManager;
+ class CJoystick {
+ public:
+-    virtual void v00();
++    virtual ~CJoystick();                          // out of line: the deleting destructor 0x009E4980 calls it
+     CInputEvent          EventStore[64];           // +0x04
+     CInputManager*       InputManager;             // +0xd04
+     bool                 ExclusiveMode;            // +0xd08
+diff --git a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
+--- a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
+@@ -1,5 +1,6 @@
+ // CJoystick::~CJoystick() -- base joystick destructor: reset the vtable, destroy the maintained-event list (clear it, free its sentinel node) and then the 64 stored input events, last to first
+-// Leaf: ??1CJoystick
++// Leaf: ??1CJoystick@@UAE@XZ
++// Naming (R1, 2026-12-24): the self was ??1CJoystick@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E4420, length 65 bytes.
+ // Label correction: the catalog's "JoystickGui_Destructor" is CJoystick's destructor: it stores CJoystick's vtable 0x0129C0EC
+ //   (the landed constructor 0x009E43B0 stores the same one) and is called by the CJoystick deleting destructor 0x009E4980 and by
+@@ -22,14 +23,13 @@
+ class CInputManager;
+ class CJoystick {
+ public:
+-    virtual void v00();
+     CInputEvent          EventStore[64];           // +0x04
+     CInputManager*       InputManager;             // +0xd04
+     bool                 ExclusiveMode;            // +0xd08
+     std::list<CMaintainedEvent> MaintainedEventsList;     // +0xd0c
+     long                 NoStoredEvents;           // +0xd10
+     long                 NoEventScansRunning;      // +0xd14
+-    ~CJoystick();
++    virtual ~CJoystick();                          // slot 0
+ };
+ 
+ CJoystick::~CJoystick()
+diff --git a/rebuild/src/compiled/00/9e/CJoystick_scalardeletingdestructor_009e4980.cpp b/rebuild/src/compiled/00/9e/CJoystick_scalardeletingdestructor_009e4980.cpp
+--- a/rebuild/src/compiled/00/9e/CJoystick_scalardeletingdestructor_009e4980.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_scalardeletingdestructor_009e4980.cpp
+@@ -1,8 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CJoystick { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CJoystick::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Thin row of 0x009E43B0: the unit that stores the class table.
++// Leaf: ??_GCJoystick@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor@CJoystick@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009E4980.
++// TU: VC7.1 emits this function in the unit of the row 0x009E43B0, included below with no code of its own (Option S).
++#include "../src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp"
+diff --git a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
+@@ -1,14 +1,6 @@
+-struct CDeviceIndependent {
+-    void* vftable;
+-};
+-
+-void __fastcall CDeviceIndependent_dtor_00a98470(CDeviceIndependent* independent);
+-void operator delete(void*);
+-
+-void* __fastcall CDeviceIndependent_scalar_deleting_destructor(CDeviceIndependent* independent, int edx_unused, unsigned int flags)
+-{
+-    CDeviceIndependent_dtor_00a98470(independent);
+-    if (flags & 1)
+-        operator delete(independent);
+-    return independent;
+-}
+\ No newline at end of file
++// Thin row of 0x00A98100: the unit that stores the class table.
++// Leaf: ??_GCDeviceIndependent@N3DPrimitive@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?CDeviceIndependent_scalar_deleting_destructor@@YIPAXPAUCDeviceIndependent@@HI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A98450.
++// TU: VC7.1 emits this function in the unit of the row 0x00A98100, included below with no code of its own (Option S).
++#include "../src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_CDeviceIndependent_00a98100.cpp"
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileClothChunk_scalardeletingdestructor_00ac69d0.cpp
+@@ -1,8 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class C3DMeshFileClothChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* C3DMeshFileClothChunk::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Thin row of 0x00AC66A0: the unit that stores the class table.
++// Leaf: ??_GC3DMeshFileClothChunk@@UAEPAXI@Z
++// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor@C3DMeshFileClothChunk@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC69D0.
++// TU: VC7.1 emits this function in the unit of the row 0x00AC66A0, included below with no code of its own (Option S).
++#include "../src/compiled/00/ac/C3DMeshFileClothChunk_C3DMeshFileClothChunk_00ac66a0.cpp"

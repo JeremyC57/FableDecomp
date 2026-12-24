@@ -1,0 +1,7 @@
+address	symbol	basis	note
+00c478d0	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1T@@QAE@XZ
+00c47cf0	??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c47db0	??0CAmbientChannelList@@QAE@PAUPKCTRAllocator@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??0CVtable_012b7fd0@@QAE@PAX@Z
+00c47e00	??1CAmbientChannelList@@UAE@XZ	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ??1CVtable_012b7fd0@@QAE@XZ
+00c47e70	??_GCAmbientChannelList@@UAEPAXI@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?ScalarDeletingDestructor_00c47e70@T@@QAEPAXI@Z
+01210a12	?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z	best-guess:see-note	descriptive; no PDB name set has this spelling; old name ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z
