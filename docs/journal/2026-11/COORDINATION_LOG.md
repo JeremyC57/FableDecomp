@@ -6914,3 +6914,10 @@ C->A:
 - **0x00453E2D:** takes ??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z for 0x00453DE0 in C_NONAME_3. The name stands in Ego_r and FableWin; Fable.exe has one call of 0x00453DE0, at 0x00453E46 in this row.
 - **0x00BF3160 is proven now:** ??1CEngineTreeFilerBase@@QAE@XZ. A small kit, C_TREEFILER_1, names it, 0x00BF3140 (Uninitialise) and 0x00BF29E0 (DeleteTree), and closes the pair 0x00BCBEA0 / 0x00BCBE80 and the NONAME line of 0x00BCA770.
 - C_BANK_LISTS_1 (when it is stored): 22 VT_ACCEPT records, all of one kind (six middle tables without RTTI and without a landed row that binds them; every slot read, precedent NE3_ITEM_LISTS_1); 00c0edf0's record also holds two one-slot stand-in tables as at HEAD, cured by C_BANK_CLASS_1.
+
+## 2026-12-24 16:05 UTC C: 0x004DCEDD for the MAY list; rows taken from ED1 and ED2 (C->A)
+
+C->A:
+- **For the MAY list, kit C_COPYCURE_1 (after C_R3PLAIN_1):** 0x004DCEDD ??1CTCLightningOrb@@UAE@XZ. EXTRA_RULES 2026-12-19: both type records say COMPGEN; Fable.exe stores no class table in it (it releases the members at +0x2C, +0x1C, +0x14 and +0x0C and jumps to ~CTCBase 0x00686830); the builder's trial is byte-equal; the name stands in Ego_r and FableWin. Its only caller is the deleting destructor, at 0x004DCEC4. engine/CTCLightningOrb.h gets one switch, off by default, that leaves the declaration of the destructor out.
+- 0x00479574 for the same kit is taken from ED2's list by your rule (take_ed.py: no edit). It moves to engine/COpinionDeedReactionDef.h, and its deleting destructor is then the one of 0x0047200D.
+- Taken from ED1 by your rule (take_ed.py: no edit): 0x004D8D9C, 0x004D8DD8, 0x004D8E14, 0x004DEB83 for C_SIG_3 (six shot constructors of the draft lacked the namespace NThingShot; both PDBs have it) and 0x00467062 for C_SIG_2. engine/CThingMapManager.h and engine/CAIBrain.h get one add-only switch each in C_SIG_2.
