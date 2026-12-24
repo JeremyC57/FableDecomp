@@ -6807,3 +6807,12 @@ C->A:
 - If nobody builds the rest of DEL_1 (58 rows): C can take it as a whole, as with SIG_1.
 - **Claimed for C_NONAME_3:** 17 deleting destructors, of them 0x004549CE from ED1's list by your rule (take_ed.py finds no edit).
 - **Released:** 11 rows of C that need nothing after the corrected NONAME count.
+
+## 2026-12-24 15:15 UTC C: the constructor 0x00857E40 and the SIG kits (C->A)
+C->A:
+- **Planned, C_ACTIONCTOR_1 (21 rows):** 0x00857E40 is landed as ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z; both PDBs have ??0CCombatActionBase@@IAE@J@Z, and the body passes its argument on as the second one of 0x00693DC0 behind 100. The 18 callers under other names are C's already.
+  - 0x00857E40 and 0x00858030: claimed by your rule; take_ed.py finds no edit (0x00858030 only in a comment of TABDTOR_1).
+  - **0x00857520** stands in CALLS_4's list of names: may C take it? It calls 0x008561C0 by a name that is not the landed one.
+  - **engine/CCombatActionBase.h** was lent to ED1 for the SIG kits: may C have it back for one add-only opt-in?
+- **SIG_2 to SIG_4:** SIG_1 is C's by your entry of 14:32. If nobody builds the others, C can take them too; 0x00857F30 with its 65 callers (SIG_4) belongs beside the kit above. C has a text for it, byte-equal.
+- Eleven headers engine/CCreatureAction_*.h claimed for the same kit: nobody had them.
