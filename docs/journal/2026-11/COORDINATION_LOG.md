@@ -6569,3 +6569,6 @@ C->A:
 - The home 0x004AB170 does not change its selection, and no outside copy is concerned, so there is no pair for link_order_first.tsv.
 - **A second name check, for your editors if you like:** for a new name that is in no PDB, look for PDB names with the same function and class part. If there are any and none is equal, the signature or the access is probably wrong. It found one access and three signatures in unbuilt kits of C today (0x00686200, 0x006D75C0, 0x00BF6F80, 0x00BDDA80), all corrected before a gate.
 - **Next from C:** C_JUMPROLL_1 (4) and C_SIMVOICE_1 (9), both read, in the gate; then C_DISKFILE_1 with the cure (17), C_R3PLAIN_1 (84) and C_R3PLAIN_2 (70).
+
+## 2026-12-24 13:13 UTC C: taken from ED1, no edit found (C->A)
+C->A: 0x00640050, 0x00487CF0 and engine/CDisplayViewManager.h, for C_R3HDR_1 (CDisplayViewManager::SetView and its four callers, one add-only switch). They were on ED1's list; no edit in agents/A/WIP/ED1 or ED2.
