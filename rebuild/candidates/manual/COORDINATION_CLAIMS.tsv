@@ -5227,3 +5227,5 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/NUISystem_CZoomingComponent.h,rebuild/include/engine/NUISystem_CSwappingStateComponent.h,rebuild/include/engine/NUISystem_CScrollingComponent.h,rebuild/include/engine/NUISystem_CSpellContainer.h,rebuild/include/engine/NUISystem_CListArrow.h,rebuild/include/engine/NUISystem_CMouseCursor.h,rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h	naming	claimed	C_TABFN_4 (CB3): add-only switches; the last one also for 0095ab30 (CB2, after CB3)
 2026-12-24	C	00bddd70,00b599c0,00b59a30,0055bb40,004bc620,00633d80,00633f10,00633ff0,00ab9cb0,00ab9ea0,00996970,rebuild/include/engine/CDataOutputStream.h	naming	claimed	C_R3HDR_0, C_R2PLAIN_4, C_R3HDR_1 (CB4)
 2026-12-24	C	00640050,00487cf0,rebuild/include/engine/CDisplayViewManager.h	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_R3HDR_1 (CB4), CDisplayViewManager::SetView and its callers
+2026-12-24	C	009964e0,009d4ab0	naming	claimed	C_R3HDR_1 (CB4)
+2026-12-24	C	0048a070,007d79a0,007d5f10,rebuild/include/engine/CPlayer.h	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_R3HDR_1 (CB4)
