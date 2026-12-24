@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004aaee0   MATCH            PASS   MsgGetThingsKilled
+
+WINS: 1
+  004aaee0 MATCH CScriptThing::?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z

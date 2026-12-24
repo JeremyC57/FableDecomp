@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	007e7450	split_fixable	->	agree_pdb	1	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

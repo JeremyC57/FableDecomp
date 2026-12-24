@@ -30,8 +30,11 @@ public:
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
     ~CCharString();                                     // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    const char* GetAsCharArray() const { return PStringData == 0 ? "" : PStringData->PData; }
-    bool operator!=(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) != 0; }
+    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+protected:
+    static const char NullChar;                          // 0x0129AAF4 ?NullChar@CCharString@@1DB
+public:
+    bool EqualsCaseInsensitive(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) == 0; }
 };
 enum EScriptAIPriority { };
 #include "engine/CCountedPointer.h"
@@ -45,6 +48,7 @@ public:
     CScriptGameResourceObjectBase() { }
     virtual ~CScriptGameResourceObjectBase() { }
 };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase {   // vtable 0x0127094C, 0x10 bytes
 public:
     CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;   // +0x08
@@ -54,6 +58,10 @@ public:
         PImp = other.PImp;
         return *this;
     }
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 
 namespace std {
@@ -181,7 +189,7 @@ void CV_SickChildScript::PlayCutscene(CCharString name, CCharString arg)
     std::map<CCharString, CCharString> csargs;
     CScriptGameResourceObjectScriptedThingBase hero;
     Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
-    if (arg != "NULL")
+    if (!arg.EqualsCaseInsensitive("NULL"))
         csargs["$ARG1"] = arg;
     std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
     cast["WITCH"] = seh_Witch;

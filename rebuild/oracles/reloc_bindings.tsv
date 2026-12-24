@@ -28603,7 +28603,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?g_LightningBeamLargeEffect@@3JA	013bae14	007a09b0
 ?GetPullBackAmount@CTCHeroRangedAttacks@@QBEMXZ	00789a70	008ea220
 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	008e9950	008ea220
-?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	007e7450	00dd6440
 ?MakeRacerComment@CQ_PrisonRaceScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z	00ddcf50	00ddc980
 ?CreateCharacter@CPlayer_Methods@@QAE_NABVCCharString@@@Z	00489d40	0048a070
 ?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThing@@@Z	00487cf0	0048a070

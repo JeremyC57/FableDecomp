@@ -1,0 +1,4 @@
+00ece460	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z	listed: unbooked, unreached
+00ef5200	??0?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00ef5200	??A?$vector@KV?$allocator@K@std@@@std@@QAEAAKI@Z	listed: unbooked, unreached
+00ef5200	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ	listed: unbooked, unreached

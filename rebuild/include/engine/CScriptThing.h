@@ -446,4 +446,16 @@ inline CThing* CScriptThing::GetPThing() const
 // operator->, which leaves copies of these two in a TU that has no other use for them; the bytes of IsAlive are the same.
 inline bool CScriptThing::IsAlive() const { const CScriptThing* imp = PImp.Data; return imp != 0 && imp->IsAlive(); }
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTTHING_THINGSKILLED_INLINE
+// Per-TU opt-in (C_RESLOT_3, link-first; off by default): the one text of slot 55 (retail 0x004AAEE0, 20 bytes), inline. Fable.exe has it expanded
+// at 0x00EF5272 to 0x00EF5297 (CPersonalScript_EmptyScript::CheckForHeroActions), and both PDBs take it from global_console.obj, a source file that
+// has nothing to do with the class: it stood in the class's header.
+inline bool CScriptThing::MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >& killed) const
+{
+    const CScriptThing* imp = PImp.Data;
+    if (imp == 0)
+        return false;
+    return imp->MsgGetThingsKilled(killed);
+}
+#endif
 #endif // FABLE_ENGINE_CSCRIPTTHING_H

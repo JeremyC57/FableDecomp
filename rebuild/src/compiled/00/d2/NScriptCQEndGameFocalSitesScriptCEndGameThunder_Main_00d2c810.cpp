@@ -75,14 +75,16 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0
     ~CScriptGameResourceObjectBase() { }
 };
 enum EScriptEntityMoveType { };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
     CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
     CScriptGameResourceObjectScriptedThingBase() { }
     // implicit destructor (stores no vptr); out-of-line copy 0x007E74D0
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
-    virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType moveType, bool a, bool b);   // 0x007E72F0 (header slot 4; called directly on the local)
-    bool IsPerformingScriptTask() const;                // 0x007E7450
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 class CGameScriptInterface { public:

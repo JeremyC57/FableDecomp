@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 6016 landed candidate objects
+orphan check: preprocessor cache 1263 hits, 4902 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 6016 hits (149 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z: 1023 landed objects define or reference it, 1023 not cleared

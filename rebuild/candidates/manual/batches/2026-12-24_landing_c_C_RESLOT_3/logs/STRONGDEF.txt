@@ -1,0 +1,1 @@
+SAME	0x004AAEE0 selection 1 -> 2 (pickany) v 0x00EF5200 (pickany): ?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z [comdat_cmp IDENTICAL]

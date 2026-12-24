@@ -1,0 +1,36 @@
+addr       parity           behav  name
+00d2c810   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d2c810   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d2c810   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d2c810   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d2c810   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00d2c810   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d2c810   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c810   RELOCATION_MATCH PASS   Main
+00ef5200   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00ef5200   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00ef5200   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef5200   RELOCATION_MATCH PASS   CheckForHeroActions
+
+WINS: 2
+  00d2c810 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameThunder::?Main@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+  00ef5200 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::?CheckForHeroActions@CPersonalScript_EmptyScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00dd6440   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00dd6440   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00dd6440   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dd6440   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00dd6440   WARN SHARED_HEADER_AVAILABLE CQ_PrisonEscapeRescueMotherScript (engine/CQ_PrisonEscapeRescueMotherScript.h)
+00dd6440   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dd6440   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00dd6440 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CPrisonEscapeGuard::?Main@CPrisonEscapeGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ece460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00ece460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ece460   WARN SHARED_HEADER_AVAILABLE CV_SickChildScript (engine/CV_SickChildScript.h)
+00ece460   RELOCATION_MATCH PASS   PlayCutscene
+
+WINS: 1
+  00ece460 RELOCATION_MATCH NScript::CV_SickChildScript::?PlayCutscene@CV_SickChildScript@NScript@@QAEXVCCharString@@0@Z

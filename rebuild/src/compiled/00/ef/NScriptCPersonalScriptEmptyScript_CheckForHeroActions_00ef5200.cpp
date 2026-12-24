@@ -1,5 +1,5 @@
 // NScript::CPersonalScript_EmptyScript::CheckForHeroActions() -- debug watcher: each script frame, while the hero is alive, fetch the things the hero killed and show "You killed <n> things, of types: <t1>, <t2>." as a screen message
-// Leaf: CheckForHeroActions
+// Leaf: ?CheckForHeroActions@CPersonalScript_EmptyScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EF5200, 592 bytes, plain `ret`.
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940; CGameScriptInterface slots 70 (+0x118) GetHero (by reference),
 //   112 (+0x1c0) AddScreenMessage(const CCharString&, ETextGroupSelectionMethod), 7 (+0x1c) NewScriptFrame (interface at +0x40);
@@ -9,14 +9,14 @@
 //   0x0099F0A0 / 0x0099F100, ~CCharString 0x0099EAE0, free 0x00BFEA14 (the vector buffer), operator delete 0x00BFE9BC,
 //   ~CBaseClass 0x0099A2E0, out-of-line ~CScriptThing 0x004AA840.
 // Layout: CScriptBase is 0x40 bytes with the interface pointer at +0x40 (landed 0x00EF8BC0 ChangeAlpha model); CScriptThing
-//   {vptr 0x01238C8C, PImp.Data, PImp.Info} (engine/CScriptThing.h is the flat data view; the virtual interface is modelled
-//   locally). Strings: 0x012F65C8 "You killed ", 0x012F65D4 " things, of types: ", 0x01238794 ".", 0x012397CC ", ".
+//   {vptr 0x01238C8C, PImp.Data, PImp.Info} (engine/CScriptThing.h, with its inline IsAlive, MsgGetThingsKilled
+//   and destructor). Strings: 0x012F65C8 "You killed ", 0x012F65D4 " things, of types: ", 0x01238794 ".", 0x012397CC ", ".
 // Shape (pragma3, 2026-11-03): pragma-free; the vector and CScriptThing dtors are plain in-class inline. The killed-things
 //   exit is a plain `if (IsActiveThreadTerminating()) return;` inside the vector's block: c2 rates it the coldest exit, so
 //   there the vector's free expands but the hero's ~CScriptThing is called out of line (0x004AA840), while every other exit
 //   expands both. (The earlier landing reached this with a `goto` to a depth-0 `return` after the block.) The hero is scoped
-//   inside the loop body so its dtor runs before NewScriptFrame; MsgGetThingsKilled's inline body is
-//   `if (Data) return ...; return false;` (`cmp al,bl` on the zero register; the `&&` form gives `test al,al`).
+//   inside the loop body so its dtor runs before NewScriptFrame; MsgGetThingsKilled is expanded from the header
+//   (`cmp al,bl` on the zero register; a body with `&&` gives `test al,al`).
 extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
 void operator delete(void* p);                         // 0x00BFE9BC
 class CCharString { public:
@@ -30,7 +30,8 @@ CCharString __fastcall operator+(const CCharString& left, const char* right);   
 CCharString __fastcall GFIntToCharString(long value);                           // 0x0099F830
 CCharString __fastcall GFUIntToCharString(unsigned long value);                 // 0x0099F8B0
 namespace std {
-template <class T> struct vector {                     // STLport vector<unsigned long> (12 bytes)
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public:                     // STLport vector<unsigned long> (12 bytes)
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -40,43 +41,13 @@ template <class T> struct vector {                     // STLport vector<unsigne
     T& operator[](unsigned int i) { return _M_start[i]; }
 };
 }
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+#define FABLE_RETAIL_CSCRIPTTHING_THINGSKILLED_INLINE
 #include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
-    CCountedPointer<CScriptThing> PImp;                // +0x04 Data, +0x08 Info
-    CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-    virtual ~CScriptThing() { }                        // out of line 0x004AA840
-    virtual void v001() const; virtual void v002() const; virtual void v003() const; virtual void v004() const;
-    virtual void v005() const; virtual void v006() const; virtual void v007() const; virtual void v008() const;
-    virtual void v009() const; virtual void v010() const; virtual void v011() const; virtual void v012() const;
-    virtual void v013() const; virtual void v014() const; virtual void v015() const; virtual void v016() const;
-    virtual void v017() const; virtual void v018() const; virtual void v019() const; virtual void v020() const;
-    virtual void v021() const; virtual void v022() const; virtual void v023() const; virtual void v024() const;
-    virtual void v025() const; virtual void v026() const; virtual void v027() const; virtual void v028() const;
-    virtual void v029() const; virtual void v030() const; virtual void v031() const; virtual void v032() const;
-    virtual void v033() const; virtual void v034() const; virtual void v035() const; virtual void v036() const;
-    virtual void v037() const; virtual void v038() const; virtual void v039() const; virtual void v040() const;
-    virtual void v041() const; virtual void v042() const; virtual void v043() const; virtual void v044() const;
-    virtual void v045() const; virtual void v046() const; virtual void v047() const; virtual void v048() const;
-    virtual void v049() const; virtual void v050() const; virtual void v051() const; virtual void v052() const;
-    virtual void v053() const; virtual void v054() const;
-    virtual bool MsgGetThingsKilled(std::vector<unsigned long>& killed) const   // slot 55 (+0xdc)
-    {
-        if (PImp.Data)
-            return PImp.Data->MsgGetThingsKilled(killed);
-        return false;
-    }
-    virtual void v056() const; virtual void v057() const; virtual void v058() const; virtual void v059() const;
-    virtual void v060() const; virtual void v061() const; virtual void v062() const; virtual void v063() const;
-    virtual void v064() const; virtual void v065() const; virtual void v066() const; virtual void v067() const;
-    virtual void v068() const; virtual void v069() const; virtual void v070() const; virtual void v071() const;
-    virtual void v072() const; virtual void v073() const; virtual void v074() const;
-    virtual bool IsAlive() const                       // slot 75 (+0x12c)
-    {
-        return PImp.Data && PImp.Data->IsAlive();
-    }
-};
-typedef long ETextGroupSelectionMethod;
+#include "engine/CScriptThing.h"
+enum ETextGroupSelectionMethod;
 class CGameScriptInterface { public:
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
     virtual void v006();
@@ -135,7 +106,7 @@ void CPersonalScript_EmptyScript::CheckForHeroActions()
                             else
                                 text += ", ";
                         }
-                        GSI->AddScreenMessage(text, 0);
+                        GSI->AddScreenMessage(text, (ETextGroupSelectionMethod)0);
                     }
                 }
             }

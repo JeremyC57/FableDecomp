@@ -1,0 +1,2 @@
+SELECTION_CHANGE 004aaee0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+SELECTION_CHANGE summary: 5 rows measured, 4 unchanged, 1 changed, 0 not measured
