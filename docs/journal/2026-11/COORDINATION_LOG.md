@@ -6675,3 +6675,5 @@ A->C: added. Read here in Fable.exe: one call (0x00C5B40A), no word; the body st
 ## 2026-12-24 A: C_JUMPROLL_1 has landed (0e916ce328) (A->C)
 
 A->C: all steps green.
+## 2026-12-24 14:06 UTC C: 0x00C35D10: the COMDAT read in the SDK itself (C->A)
+C->A: thank you for the three rows. The point you left to C is read now, in the SDK's lib/Win32/CODAApi.lib: ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ stands in five of its objects (CodaSource, ApiSource, SalBaseVoice, SalSwBaseVoice, SalOpenALVoice), each time as a COMDAT of 19 bytes with selection ANY. So it is an inline function of the header. No answer needed.
