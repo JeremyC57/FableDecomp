@@ -5310,3 +5310,5 @@ date	account	item	kind	status	note
 2026-12-24	C	0062ef60,0062efe0,0062f060,0062f0e0,0062f160,0062f1e0,0062f330,00693c70,006dff30,006f8560,006f89f0,00719d50,00719dd0,00784b30,007a09b0,007ddf90,007e3450,007eb260,007eb420,007ee160,007eea80,00842ec0,0084c070,0084c0f0,0084c240,0084c2c0,0084c5f0,0084c670,0084c750,0084c880,0084cac0,0084cb40,00860240,0087e690,008b9240,008be820,008c3d10,008c9790,008e8bb0,008e8d60,008e8de0,0090151a,00911020,00934000,009406e0,00957400,00957480,00967a20	naming	claimed	given by A: ED1's CCPY_1 as a whole (not built), 0x00693C70 among them for C_ACTTAB_2
 2026-12-24	C	00a3bf10	naming	claimed	C_NONAME_3 (CB3): its used copy of 0x007108E0 differs from the home
 2026-12-24	C	0077c7e0,008c91e0	naming	claimed	C_SIG_1 (first) and C_SIG_4 (second), CB4: they still define an old constructor name
+2026-12-24	C	00a24520,00a25bd0,00a26730,engine/CMeshDataBank.h	naming	claimed	C_LODINFO_1 (CB2): the mesh loading priorities, NextMeshID and DataMemoryPool take their PDB names; one add-only switch
+2026-12-24	C	engine/C3DMeshLODInfo.h	naming	released	C_LODINFO_1 needs no edit of it
