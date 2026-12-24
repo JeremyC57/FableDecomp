@@ -1,0 +1,8 @@
+address	field	old	new
+0065f056	name	CNearestBuildingWithProperty::operator	CNearestBuildingWithProperty::operator()
+0065f5d2	name	std::for_each	std::for_each<std::_List_iterator<CIntelligentPointer<CThingBuilding>, std::_Nonconst_traits<CIntelligentPointer<CThingBuilding>>>, CNearestBuildingWithProperty>
+007100a0	name	std::for_each	std::for_each<std::_List_iterator<CAnimSet, std::_Nonconst_traits<CAnimSet>>, `anonymous namespace'::CMultiplyAnimSetAlphaBy>
+0071b590	name	std::for_each	std::for_each<std::_List_iterator<CIntelligentPointer<CThing>, std::_Nonconst_traits<CIntelligentPointer<CThing>>>, CKillThing>
+0071b690	name	std::for_each	std::for_each<std::_List_iterator<CIntelligentPointer<CThing>, std::_Nonconst_traits<CIntelligentPointer<CThing>>>, CSetThingInLimbo>
+0071b700	name	std::for_each	std::for_each<std::_List_iterator<CIntelligentPointer<CThing>, std::_Nonconst_traits<CIntelligentPointer<CThing>>>, CSetThingAsDrawable>
+0085a9c0	name	std::for_each	std::for_each<std::_List_iterator<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::_Nonconst_traits<CCountedPointer<CCombatActionBase::CStrikeEvent>>>, `anonymous namespace'::CGetActiveStrikeEventThatIsFirstToFinish>
