@@ -1,0 +1,9 @@
+address	from	to	rule
+004a8fb0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)
+004af240	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)
+004b65c0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)
+004fad50	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)
+00525df0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)
+00564890	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)
+006f8fc0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)
+00754b90	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list)

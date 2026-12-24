@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	??1CSymOther@@QAE@XZ	0099eae0	00566530	respell_batch C_STRINGS_3: every binder of this spelling is respelt (00566530)
+rewitness	?Release@Part@@QAEXXZ	0099eae0	00591f62	respell_batch C_STRINGS_3: the witness is respelt; 2 binders remain
+delete	?Release_0099b510@Part@@QAEXXZ	0099b510	004a8fb0	respell_batch C_STRINGS_3: every binder of this spelling is respelt (004a8fb0,004abc00,00564890,00566550)
+add	??1CAtmosCopyInfo@@QAE@XZ	004a8fb0	004a8fb0	respell_batch C_STRINGS_3: the PDB spelling, bound by 004a8fb0
+add	??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z	004abc00	004abc00	respell_batch C_STRINGS_3: the PDB spelling, bound by 004abc00
+add	??1CQuestCard@CQuestManager@@QAE@XZ	004af240	004af240	respell_batch C_STRINGS_3: the PDB spelling, bound by 004af240
+add	??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ	004b65c0	004b65c0	respell_batch C_STRINGS_3: the PDB spelling, bound by 004b65c0
+add	??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z	004b83b0	004b83b0	respell_batch C_STRINGS_3: the PDB spelling, bound by 004b83b0
+add	??1CThingTypeInit@@QAE@XZ	00525df0	00525df0	respell_batch C_STRINGS_3: the PDB spelling, bound by 00525df0
+add	??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ	00564890	00564890	respell_batch C_STRINGS_3: the PDB spelling, bound by 00564890
+add	??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z	00566530	00566530	respell_batch C_STRINGS_3: the PDB spelling, bound by 00566530
+add	??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z	00566550	00566550	respell_batch C_STRINGS_3: the PDB spelling, bound by 00566550
+add	??1CSymbolInfo@CSymbolMap@@QAE@XZ	006f8fc0	006f8fc0	respell_batch C_STRINGS_3: the PDB spelling, bound by 006f8fc0
+add	??1CEnginePrimitiveAttachmentInfo@@QAE@XZ	00754b90	00754b90	respell_batch C_STRINGS_3: the PDB spelling, bound by 00754b90
+add	??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z	007699e0	007699e0	respell_batch C_STRINGS_3: the PDB spelling, bound by 007699e0
+add	??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ	00cb6000	00cb6000	respell_batch C_STRINGS_3: the PDB spelling, bound by 00cb6000
+add	??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z	00cb6400	00cb6400	respell_batch C_STRINGS_3: the PDB spelling, bound by 00cb6400

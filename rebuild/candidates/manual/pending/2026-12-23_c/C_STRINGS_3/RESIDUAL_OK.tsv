@@ -1,0 +1,2 @@
+symbol	reason
+?Destroy@Pair@@QAEXXZ	thirteen rows of the kit lose this own name; the text hits are other rows: each has a `Pair::Destroy` of its own at another address, or names it in a comment (0x0042BEC0, 0x009D47C0). The binding table has no line with this spelling
