@@ -1,59 +1,40 @@
-// CVectorMap_Morph20::AddEntry(const SMorphEntry20& entry) -- CVectorMap<EHeroMorphType, 20-byte entry keyed by its first word>: appends {entry.key, entry}, marks the map dirty, then sorts the pair vector at once and clears the flag
-// Leaf: ?AddEntry@CVectorMap_Morph20
-// Retail: Fable.exe @ 0x0081B2A0, 93 bytes (+ int3 padding).
-// Callees: the pair vector's push_back @ 0x0081D620 (shared with the Add instantiation 0x0081D7D0), the SGI
-// sort(first, last, CKeyPairCompareLess) @ 0x0081E030 (a /Gr algorithm TU: first in ecx, last in edx, the 1-byte
-// comparator pushed; 0x2AAAAAAB / 4 = the 0x18-byte pair stride; manifest "std::make_heap_Sift").
-// Label: the manifest's "CTextureMorphs::Add" is propagated: this is a one-argument member of the same CVectorMap
-// instantiation as 0x0081D7D0 (vector +0, Compare +0xc, Dirty +0xd); the pair's key is the entry's first word
-// (`mov edx,ecx` stores the one load twice). Its neighbour 0x0081B240 has the same Add-then-sort tail. No caller
-// references it, so the member is named for what it does.
-// Shape: the inline Add (pair temporary, push_back, Dirty = true) followed by an inline Sort (sort over the vector with
-// the comparator byte zero-extended into a register, Dirty = false); the Dirty = true store is kept before the call.
-struct SMorphEntry20 {
-    long m_words[20 / 4];                          // m_words[0] = the morph type (key)
-};
+// CTextureMorphs::Add(const CTextureMorphEntry& entry) -- appends {entry's morph type, entry} to the map, then sorts it
+// Leaf: ?Add@CTextureMorphs@@QAEXABVCTextureMorphEntry@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0081B2A0, 93 bytes.
+// Name: Ego_r.pdb and FableWin.pdb, where it stands before TransferBinaryIn of the class, as here (0x0081B300). No caller in the exe.
+// Callees: push_back of the pair vector 0x0081D620; std::sort 0x0081E030 of the same pair.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 
-struct SMorphPair20 {
-    long          first;                           // EHeroMorphType
-    SMorphEntry20 second;
-    SMorphPair20(const long& key, const SMorphEntry20& value) : first(key), second(value) { }
-};
-
-struct CMorphPairVector20 {
-    SMorphPair20* m_pFirst;
-    SMorphPair20* m_pLast;
-    SMorphPair20* m_pEnd;
-    void PushBack(const SMorphPair20& pair);       // 0x0081D620
-};
-
-struct CKeyPairCompareLess { };
-
-void __fastcall SortMorphPairs(SMorphPair20* first, SMorphPair20* last, CKeyPairCompareLess compare);   // 0x0081E030
-
-struct CVectorMap_Morph20 {
-    CMorphPairVector20  m_vector;                  // +0x00
-    CKeyPairCompareLess Compare;                   // +0x0c (empty)
-    bool                Dirty;                     // +0x0d
-
-    void Add(const long& key, const SMorphEntry20& value)
-    {
-        {
-            SMorphPair20 pair(key, value);
-            m_vector.PushBack(pair);
-        }
-        Dirty = true;
-    }
-    void Sort()
-    {
-        SortMorphPairs(m_vector.m_pFirst, m_vector.m_pLast, Compare);
-        Dirty = false;
-    }
-    void AddEntry(const SMorphEntry20& entry);
-};
-
-void CVectorMap_Morph20::AddEntry(const SMorphEntry20& entry)
+void CTextureMorphs::Add(const CTextureMorphEntry& entry)
 {
-    Add(entry.m_words[0], entry);
-    Sort();
+    Morphs.Insert(EHeroMorphType(entry.MorphType), entry);
+    Morphs.Sort();
 }

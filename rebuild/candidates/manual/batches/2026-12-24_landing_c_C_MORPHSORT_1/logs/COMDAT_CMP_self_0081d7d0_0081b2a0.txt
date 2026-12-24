@@ -1,0 +1,7 @@
+selection	2	2	same
+size	77	77	same
+value	0	0	same
+bytes	35c681b6832d3e91351f1ec9d529d96d27e93f90	35c681b6832d3e91351f1ec9d529d96d27e93f90	same
+relocs	1	1	same
+  reloc	+3e	type 20	?push_back@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAEXABU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@@Z
+IDENTICAL

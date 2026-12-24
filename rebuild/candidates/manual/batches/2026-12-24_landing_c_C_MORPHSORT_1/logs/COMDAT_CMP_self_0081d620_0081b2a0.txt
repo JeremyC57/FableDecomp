@@ -1,0 +1,7 @@
+selection	2	2	same
+size	86	86	same
+value	0	0	same
+bytes	edb4c83ceed4ca3c4c0e1a3ae606cf274f6f62d6	edb4c83ceed4ca3c4c0e1a3ae606cf274f6f62d6	same
+relocs	1	1	same
+  reloc	+4f	type 20	?_M_insert_overflow@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@IAEXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

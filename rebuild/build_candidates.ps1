@@ -45568,7 +45568,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0081e150'
-        Module = 'CVectorMap<T_0081e150>'
+        Module = 'CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >'
         Source = '00/81/CVectorMap_T_0081e150_Sort_0081e150.cpp'
         TestSource = '00/81/CVectorMap_T_0081e150_Sort_0081e150_test.cpp'
         PassPattern = '0081e150_TEST PASS'
@@ -285175,6 +285175,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/81/global_CopyBackwardSElement2400819670_00819670.cpp'
         TestSource = '00/81/global_CopyBackwardSElement2400819670_00819670_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00819670_TEST PASS'
     }
     [pscustomobject]@{

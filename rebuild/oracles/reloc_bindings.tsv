@@ -1919,17 +1919,10 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ?LowerBound@CSkeletalMorphs@@QAEPAUSMorphPair@@ABK@Z	00819f70	0081ae50
 ?UpperBound@CSkeletalMorphs@@QAEPAUSMorphPair@@ABK@Z	00819fd0	0081ae50
 ?resize@CEntryVector@@QAEXK@Z	0081df50	0081ae50
-?PushBack@CMorphPairVector20@@QAEXABUSMorphPair20@@@Z	0081d620	0081b2a0
-?SortMorphPairs@@YIXPAUSMorphPair20@@0UCKeyPairCompareLess@@@Z	0081e030	0081b2a0
 ?__copy_backward@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	00819670	0081bda0
-?InsertGrow@CRetailVector_SPair24@@QAEXPAUSPair24@@ABU2@ABUSScalarTag@@K_N@Z	0081c890	0081d620
-?FinalInsertionSort_0081d340@@YIXPAUSElement24@@0USCompare@@@Z	0081d340	0081e030
-?IntrosortLoop_0081db70@@YIXPAUSElement24@@00JUSCompare@@@Z	0081db70	0081e030
 ?FinalInsertionSort_0081d3a0@@YIXPAUSElement40@@0USCompare@@@Z	0081d3a0	0081e090
 ?IntrosortLoop_0081dc80@@YIXPAUSElement40@@00JUSCompare@@@Z	0081dc80	0081e090
-?CGuiVarTransferBool_helper@@YIXPAUGuiObjA@@PAUGuiObjB@@E@Z	0081e030	0081e150
 ?GuiVarStore@@YIXPAUCGuiTarget@@PAX_N@Z	0081e090	0081e170
-?Callee@@YIXPAUTarget@@PAXE@Z	0081e030	0081e1b0
 @Sub81E090@12	0081e090	0081e1d0
 ??_7CIDrawMap@@6B@	01272494	0081e250
 __snprintf	00bfeb96	0081e4f0
@@ -4938,8 +4931,6 @@ __CIacos	00bfeba2	0084cdf0
 ?RelocateData@CPatchTesselationEdgeStrip@@QAE_NPAX0@Z	00bfc590	00be65a0
 ?LowerBound@CControlMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z	00447c80	00445cb0
 ?UpperBound@CControlMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z	00447ce0	00445cb0
-?SortExpressionPairs@@YIXPAUSExpressionPair@@0USExpressionCompare@@@Z	0081e030	0081b300
-?resize@CExpressionPairVector@@QAEXKABUSExpressionPair@@@Z	0081d920	0081b300
 ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAUCThing_Retail@@@Z	008abba0	008a0260
 ?GetFollowers@CTCFollowed_Retail@@QAEXAAUCThingVector@@@Z	006d5850	008a80f0
 ?reserve@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXI@Z	008acd30	008a8570
@@ -6062,7 +6053,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?LinearInsert_00720cb0@@YIXPAUSPair@@0U1@USCompare@@@Z	00720cb0	00721360
 ?LinearInsert_0076aae0@@YIXPAUSPair@@0U1@USCompare@@@Z	0076aae0	0076aec0
 ?LinearInsert_00818240@@YIXPAUSPair@@0U1@USCompare@@@Z	00818240	008183e0
-?LinearInsert_0081bda0@@YIXPAUSPair@@0U1@USCompare@@@Z	0081bda0	0081c490
 ??$__linear_insert@PAU?$pair@KVCSoundPair@@@std@@U12@V?$CKeyPairCompareLess@KVCSoundPair@@@@@std@@YIXPAU?$pair@KVCSoundPair@@@0@0U10@V?$CKeyPairCompareLess@KVCSoundPair@@@@@Z	00470e08	00470dbc
 ?__copy_backward@@YIPAUCMeshInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	004c2070	004c5190
 ??_7?$CParticleUpdateParamDesc@KK@@6B@	0125fee4	0076bb70
@@ -6544,7 +6534,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$__introsort_loop@PAUTHitLocationIntersectionElement@?A0xea9d3e6a@@U12@HUTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0xea9d3e6a@@00HUTHitLocationIntersectionElementPred@2@@Z	00818b00	00818b00
 ??$__partial_sort@PAUTHitLocationIntersectionElement@?A0xea9d3e6a@@U12@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0xea9d3e6a@@000UTHitLocationIntersectionElementPred@2@@Z	00818450	00818b00
 ??$__unguarded_partition@PAUTHitLocationIntersectionElement@?A0xea9d3e6a@@U12@UTHitLocationIntersectionElementPred@2@@std@@YIPAUTHitLocationIntersectionElement@?A0xea9d3e6a@@PAU12@0U12@UTHitLocationIntersectionElementPred@2@@Z	00817840	00818b00
-??$__unguarded_linear_insert@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	00819940	0081a8b0
 ??$__push_heap@PAUSKeyedBlock40@@HU1@UCKeyPairCompareLess@@@std@@YIXPAUSKeyedBlock40@@HHU1@UCKeyPairCompareLess@@@Z	00819bc0	0081ab40
 ?_M_erase@CIdleStateMap@@QAEXPAUSIdleNode@@@Z	004da468	008018b0
 ?_M_erase@CIdleWeightMap@@QAEXPAUSIdleNode@@@Z	004da43b	008018b0
@@ -32586,8 +32575,6 @@ _Unlink_0042a34e	0042a34e	006e6e50
 ??0CElement12_00788d88@@QAE@ABU0@@Z	00788d88	00789515
 ??$GetSubDef@VCFishingRodDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFishingRodDef@@@@@Z	007e2390	007e2450
 ??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	00806ea0	008085c0
-?__copy_backward_00819670@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	00819670	0081bda0
-?__unguarded_linear_insert_00819940@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	00819940	0081bda0
 ??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ	008bfa40	006f5ac0
 ??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z	008ec850	007710d0
 ??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ	008fe95b	008fef8b
@@ -47340,3 +47327,12 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ	007bee10	007bdcfc
 ?InitMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ	007c2ce0	007c2ce0
 ?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ	0084c4e0	0084c4e0
+??$__unguarded_linear_insert@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	00819940	00819940
+?Add@CTextureMorphs@@QAEXABVCTextureMorphEntry@@@Z	0081b2a0	0081b2a0
+?push_back@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAEXABU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@@Z	0081d620	0081b2a0
+??$sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	0081e030	0081b2a0
+??$__linear_insert@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	0081bda0	0081bda0
+?Insert@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXABW4EHeroMorphType@@ABVCTextureMorphEntry@@@Z	0081d7d0	0081d7d0
+??$__final_insertion_sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	0081d340	0081e030
+?Sort@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ	0081e150	0081e150
+?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ	0081e1b0	0081e1b0

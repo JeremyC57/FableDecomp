@@ -6448,7 +6448,7 @@ address	name	length	bytes
 007e8140	CTCActionUseReadable::OnCreate	25	568bf1e8c82a00008b4e048b49708d461450e8a90000005ec3
 007f5050	CTCStockItem::OnInitialActivate	25	568bf1e868ffffff85c074078a460c84c07504c6460c005ec3
 007fd3d0	CTCDPhysicalObstruction::SetLifeTimeSeconds	25	db0550553701568bf1d84c2408e88e1640008946245ec20400
-0081e150	CVectorMap<T_0081e150>::Sort	25	568bf18b56048b0e33c08a460c50e8cdfeffffc6460d005ec3
+0081e150	CVectorMap<EHeroMorphType, CTextureMorphEntry>::Sort	25	568bf18b56048b0e33c08a460c50e8cdfeffffc6460d005ec3
 0081e170	CVectorMap<T_40_0081e170>::Sort	25	568bf18b56048b0e33c08a460c50e80dffffffc6460d005ec3
 0081e190	CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> >::Sort	25	568bf18b56048b0e33c08a460c50e84dffffffc6460d005ec3
 00827830	CVectorMap<T_00827830>::Sort	25	568bf18b56048b0e33c08a460c50e8cdfeffffc6460d005ec3

@@ -1,0 +1,8 @@
+# leaf ??$__linear_insert@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@QBE_NABU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@QAE@ABU01@@Z
+EQ	EQ	00819670	a,b,c	pickany	95	95	y	y	??$__copy_backward@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@H@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$copy_backward@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@@std@@YAPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00@Z

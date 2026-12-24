@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0081b300   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+0081b300   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+0081b300   WARN STANDIN_LEAF ?TransferBinaryIn@CTextureMorphs@@QAEXAAVCMemoryDataInputStream@@@Z (catalog CExpressionSet::TransferBinaryIn; names another function)
+0081b300   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 1
+  0081b300 RELOCATION_MATCH CExpressionSet::?TransferBinaryIn@CTextureMorphs@@QAEXAAVCMemoryDataInputStream@@@Z
+addr       parity           behav  name
+0081e1b0   WARN STANDIN_LEAF ?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ (catalog CTCVillage::OnInitialActivate; names another function)
+0081e1b0   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 1
+  0081e1b0 RELOCATION_MATCH CTCVillage::?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ

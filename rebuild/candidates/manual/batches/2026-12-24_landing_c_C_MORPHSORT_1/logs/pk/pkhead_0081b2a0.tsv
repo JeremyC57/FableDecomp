@@ -1,0 +1,4 @@
+# leaf ?AddEntry@CVectorMap_Morph20@@QAEXABUSMorphEntry20@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??0SMorphPair20@@QAE@ABJABUSMorphEntry20@@@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	?Add@CVectorMap_Morph20@@QAEXABJABUSMorphEntry20@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?Sort@CVectorMap_Morph20@@QAEXXZ

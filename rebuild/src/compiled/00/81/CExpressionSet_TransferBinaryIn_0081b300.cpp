@@ -15,7 +15,34 @@
 // with the value-initialised pair as a 6-dword frame temporary, the inlined block read into GetData()
 // (the vector's own address when empty), the re-sort of a dirty map, then a trailing marker read whose
 // unused result drops the fast-path copy (as in the landed COpinionSet 0x007020D0 / CSimVoice 0x00680950).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_CTEXTUREMORPHS_TRANSFERBINARYIN
 #include "fable_compiler.h"
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
 
@@ -64,45 +91,19 @@ class CMemoryDataInputStream { public:
     FABLE_FORCEINLINE unsigned long ReadULong() { unsigned long value; Read(&value, sizeof(value)); return value; }
 };
 
-struct SExpressionValue {                  // 20-byte mapped value
-    long m_words[5];
-};
-struct SExpressionPair {                   // 24-byte pair<key, value>
-    long first;
-    SExpressionValue second;
-    SExpressionPair() : first(long()), second(SExpressionValue()) {}
-};
-struct SExpressionCompare {};              // empty comparator
-
-void __fastcall SortExpressionPairs(SExpressionPair* first, SExpressionPair* last, SExpressionCompare comp);  // 0x0081E030
-
-struct CExpressionPairVector {
-    SExpressionPair* m_begin; SExpressionPair* m_end; SExpressionPair* m_capacity;
-    unsigned long size() const { return (unsigned long)(m_end - m_begin); }
-    void resize(unsigned long n, const SExpressionPair& value);         // 0x0081D920
-};
-inline SExpressionPair* GetData(CExpressionPairVector& a)
+typedef std::pair<EHeroMorphType, CTextureMorphEntry> TMorphPair;
+inline TMorphPair* GetData(std::vector<TMorphPair>& a)
 {
     if (a.size() > 0)
-        return a.m_begin;
-    return reinterpret_cast<SExpressionPair*>(&a);
+        return &a[0];
+    return reinterpret_cast<TMorphPair*>(&a);
 }
-
-class CTextureMorphs { public:
-    CExpressionPairVector Pairs;           // +0x00
-    SExpressionCompare Compare;            // +0x0C
-    bool Dirty;                            // +0x0D
-    void TransferBinaryIn(CMemoryDataInputStream& stream);
-};
 
 void CTextureMorphs::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
     unsigned long count = stream.ReadULong();
-    Pairs.resize(count, SExpressionPair());
-    stream.ReadBlock(GetData(Pairs), Pairs.size() * sizeof(SExpressionPair));
-    if (Dirty) {
-        SortExpressionPairs(Pairs.m_begin, Pairs.m_end, Compare);
-        Dirty = false;
-    }
+    Morphs.resize(count, TMorphPair());                       // 0x0081D920
+    stream.ReadBlock(GetData(Morphs), Morphs.size() * sizeof(TMorphPair));
+    Morphs.Update();                                          // the re-sort of a dirty map: std::sort 0x0081E030, then Dirty = false
     stream.ReadULong();
 }

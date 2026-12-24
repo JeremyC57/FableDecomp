@@ -1,37 +1,33 @@
-// std::__unguarded_linear_insert(SKeyedRecord* last, SKeyedRecord val, SKeyLess comp) -- STLport insertion-sort sink step over 24-byte (long key, 20-byte POD) pairs: shift larger keys up one slot, then drop val in the hole
-// Leaf: ??$__unguarded_linear_insert@
-// Retail: Fable.exe @ 0x00819940, 112 bytes, `ret 1Ch`: __fastcall (the algorithm TUs are /Gr), last in ecx; the
-// 24-byte value and the empty 4-byte predicate on the stack (24 + 4 = 0x1C).
-// Callers: the landed __linear_insert 0x0081BDA0 and __unguarded_insertion_sort_aux 0x0081A8B0 (this chunk).
-// Label: catalogued `std_InsertionSort_6Elements` (descriptive). The element is the 24-byte STLport pair<long, 20-byte
-// POD> of the landed 0x0081BDA0 / 0x0081B910 neighbours (signed key compare `cmp edx,[eax] ; jge`); its real
-// second type is not recoverable from these bytes.
-// Shape: STLport `__unguarded_linear_insert` -- `next = last; --next; while (comp(val, *next)) { *last = *next;
-// last = next; --next; } *last = val;` -- the moves are the trivial implicit assignment (six dword pairs), the key
-// of val stays in edx.
-struct SRecordInfo {                              // 20 bytes, POD
-    long m_words[5];
-};
-struct SKeyedRecord {                             // STLport std::pair<long, SRecordInfo>, 24 bytes
-    long        first;                            // +0x00 key
-    SRecordInfo second;                           // +0x04
-    SKeyedRecord(const SKeyedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
-};
-struct SKeyLess {                                 // CKeyPairCompareLess<long, SRecordInfo>, empty
-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
-};
-namespace std {
-template <class RandomAccessIter, class Tp, class Compare>
-void __fastcall __unguarded_linear_insert(RandomAccessIter last, Tp val, Compare comp)
-{
-    RandomAccessIter next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    *last = val;
-}
-template void __fastcall __unguarded_linear_insert(SKeyedRecord*, SKeyedRecord, SKeyLess);
-}
+// std::__unguarded_linear_insert<pair<EHeroMorphType, CTextureMorphEntry>*>(last, value, comp) -- shifts the pairs above value up and stores it
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819940, 112 bytes, __fastcall, `ret 1Ch`.
+// Identity: called by __linear_insert 0x0081BDA0 and __unguarded_insertion_sort_aux 0x0081A8B0 only, both of the sort chain of this pair.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
+typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
+template void __fastcall std::__unguarded_linear_insert(TElem*, TElem, TLess);

@@ -1,41 +1,37 @@
-// CVectorMap_Morph20::Add(const EHeroMorphType& key, const SMorphEntry20& value) -- CVectorMap<EHeroMorphType, 20-byte entry>: appends a {key, entry} pair to the vector at +0 and marks the map dirty (+0xd, re-sorted on the next lookup)
-// Leaf: ?Add@CVectorMap_Morph20
-// Retail: Fable.exe @ 0x0081D7D0, 77 bytes (+ int3 padding). Callee: the pair vector's push_back @ 0x0081D620 (manifest "OnInitLeaf" labels are propagated).
-// Label: the manifest's "CTextureMorphs::Add" is propagated: the body is a CVectorMap<K,V>::Add instantiation (family
-// 0x006FCF40 / 0x0077F270: vector at +0, empty CKeyPairCompareLess +0xc, Dirty +0xd); no caller references it. The value
-// type is a 20-byte record (PDB CVectorMap<EHeroMorphType, CTextureMorphEntry> is CTextureMorphs::Morphs; the entry
-// type here is named by its size because the instantiation could not be tied to one map).
-// Shape: the pair temporary (key + entry) is built by an inline pair constructor with a POD entry copied dword by dword
-// through two alternating registers, interleaved with the push_back set-up; no destructor, then the Dirty store.
-struct SMorphEntry20 {
-    long m_words[20 / 4];
-};
+// CVectorMap<EHeroMorphType, CTextureMorphEntry>::Insert(const EHeroMorphType& key, const CTextureMorphEntry& value) -- appends the {key, value} pair and marks the map dirty (+0x0D)
+// Leaf: ?Insert@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXABW4EHeroMorphType@@ABVCTextureMorphEntry@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0081D7D0, 77 bytes (+ int3 padding), no caller in the image. Callee: the push_back of the pair vector 0x0081D620.
+// Identity: the callee is push_back of vector<pair<EHeroMorphType, CTextureMorphEntry> >; the member is FableWin.pdb 0x027B91B0
+//   ?Insert@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@..@@QAEXABW4EHeroMorphType@@ABVCTextureMorphEntry@@@Z.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 
-struct SMorphPair20 {
-    long             first;                       // EHeroMorphType
-    SMorphEntry20   second;
-    SMorphPair20(const long& key, const SMorphEntry20& value) : first(key), second(value) { }
-};
-
-struct CMorphPairVector20 {
-    SMorphPair20* m_pFirst;
-    SMorphPair20* m_pLast;
-    SMorphPair20* m_pEnd;
-    void PushBack(const SMorphPair20& pair);   // 0x0081D620
-};
-
-struct CVectorMap_Morph20 {
-    CMorphPairVector20 m_vector;             // +0x00
-    unsigned char      Compare;                    // +0x0c (empty CKeyPairCompareLess)
-    bool               Dirty;                      // +0x0d
-    void Add(const long& key, const SMorphEntry20& value);
-};
-
-void CVectorMap_Morph20::Add(const long& key, const SMorphEntry20& value)
-{
-    {
-        SMorphPair20 pair(key, value);
-        m_vector.PushBack(pair);
-    }
-    Dirty = true;
-}
+template void CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >::Insert(const EHeroMorphType&, const CTextureMorphEntry&);

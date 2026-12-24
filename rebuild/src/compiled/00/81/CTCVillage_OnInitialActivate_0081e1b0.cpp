@@ -1,28 +1,35 @@
-// CTCVillage::OnInitialActivate reconstruction
+// CVectorMap<EHeroMorphType, CTextureMorphEntry>::Update() -- when Dirty is set: std::sort over [begin, end) with the stored Compare, then clears Dirty
+// Leaf: ?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E1B0, thiscall, no caller in the image.
+// Identity: its callee 0x0081E030 is std::sort of pair<EHeroMorphType, CTextureMorphEntry>; the member is FableWin.pdb 0x027B9180
+//   ?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@..@@QAEXXZ. 0x0081E150 is Sort of the same map, expanded here.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#define FABLE_RETAIL_CVECTORMAP_SORT
 
-struct Target;
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 
-// callee at 0x81e030: __fastcall on Target*, takes a byte-sized arg.
-// ecx=[esi], edx=[esi+4]. Model as __fastcall(ecx, edx, arg).
-void __fastcall Callee(Target* ecxObj, void* edxArg, unsigned char arg);
-
-class CTCVillage
-{ public:
-    Target* field0;   // +0 -> ecx
-    void*   ParentThing;   // +4 -> edx
-    char    pad8;      // +8
-    char    pad9;
-    char    padA;
-    char    padB;
-    unsigned char fieldC; // +0xc
-    unsigned char fieldD; // +0xd flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->fieldD)
-    {
-        Callee(self->field0, self->ParentThing, self->fieldC);
-        self->fieldD = 0;
-    }
-}
+template void CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >::Update();

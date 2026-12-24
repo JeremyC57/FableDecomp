@@ -1,0 +1,26 @@
+orphan check: 21 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13845 live self addresses added)
+orphan check: 21 symbols lose their last address
+orphan check: 32102 landed candidate objects
+orphan check: preprocessor cache 32871 hits, 102 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32068 hits (871 of them thin rows read from their unit), 34 compiled ($S/orphan_cache)
+  ??$__unguarded_insertion_sort_aux@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@00USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_linear_insert@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CVectorMap_Morph20@@QAEXABJABUSMorphEntry20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddEntry@CVectorMap_Morph20@@QAEXABUSMorphEntry20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_helper@@YIXPAUGuiObjA@@PAUGuiObjB@@E@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Callee@@YIXPAUTarget@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_0081d340@@YIXPAUSElement24@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_SPair24@@QAEXPAUSPair24@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_0081c490@@YIXPAUSPair@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_0081db70@@YIXPAUSElement24@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_0081bda0@@YIXPAUSPair@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack@CMorphPairVector20@@QAEXABUSMorphPair20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_SPair24_0081d620@CRetailVector_SPair24@@QAEXABUSPair24@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_0081e150@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SortExpressionPairs@@YIXPAUSExpressionPair@@0USExpressionCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortMorphPairs@@YIXPAUSMorphPair20@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement24_0081e030@@YIXPAUSElement24@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward_00819670@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert_00819940@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CExpressionPairVector@@QAEXKABUSExpressionPair@@@Z: 0 landed objects define or reference it, 0 not cleared

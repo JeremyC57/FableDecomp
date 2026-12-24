@@ -1,35 +1,32 @@
-// std::__unguarded_insertion_sort_aux(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord*, SKeyLess comp) -- STLport unguarded insertion sort over 24-byte (long key, 20-byte POD) pairs: sink every element of [first, last) with __unguarded_linear_insert
-// Leaf: ??$__unguarded_insertion_sort_aux@
-// Retail: Fable.exe @ 0x0081A8B0, 80 bytes, `ret 8`: __fastcall (the algorithm TUs are /Gr), first in ecx, last in edx;
-// the value-type tag pointer and the empty 4-byte predicate on the stack.
-// Callers: 0x0081B7F7 and 0x0081D376 (the __final_insertion_sort front ends of this element, landed relative 0x0081D400).
-// Callee: __unguarded_linear_insert 0x00819940 (this chunk).
-// Label: catalogued `_Copy_impl<CNavigationPosition*,CNavigationPosition*>`, a propagated name (CNavigationPosition is
-// 12 bytes in Ego_r.pdb; this stride is 0x18). The element is the 24-byte STLport pair<long, 20-byte POD> of the
-// landed 0x0081BDA0 / 0x0081B910 neighbours; its real second type is not recoverable from these bytes.
-// Shape: STLport `__unguarded_insertion_sort_aux` -- `for (i = first; i != last; ++i) __unguarded_linear_insert(i,
-// Tp(*i), comp);` -- the by-value Tp(*i) is built in the argument area by STLport's explicit pair copy constructor
-// (the key, then the POD second as one struct copy through re-based pointers: `add eax,4 ; lea edx,[esi+4]`).
-struct SRecordInfo {                              // 20 bytes, POD
-    long m_words[5];
-};
-struct SKeyedRecord {                             // STLport std::pair<long, SRecordInfo>, 24 bytes
-    long        first;                            // +0x00 key
-    SRecordInfo second;                           // +0x04
-    SKeyedRecord(const SKeyedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
-};
-struct SKeyLess {                                 // CKeyPairCompareLess<long, SRecordInfo>, empty
-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
-};
-namespace std {
-template <class RandomAccessIter, class Tp, class Compare>
-void __fastcall __unguarded_linear_insert(RandomAccessIter last, Tp val, Compare comp);   // 0x00819940
-
-template <class RandomAccessIter, class Tp, class Compare>
-void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, Tp*, Compare comp)
-{
-    for (RandomAccessIter i = first; i != last; ++i)
-        __unguarded_linear_insert(i, Tp(*i), comp);
-}
-template void __fastcall __unguarded_insertion_sort_aux(SKeyedRecord*, SKeyedRecord*, SKeyedRecord*, SKeyLess);
-}
+// std::__unguarded_insertion_sort_aux<pair<EHeroMorphType, CTextureMorphEntry>*>(first, last, T*, comp) -- __unguarded_linear_insert 0x00819940 of each pair
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081A8B0, 80 bytes, __fastcall, `ret 8`.
+// Identity: the landed __final_insertion_sort 0x0081D340 of this pair binds it under this name.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
+typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
+template void __fastcall std::__unguarded_insertion_sort_aux(TElem*, TElem*, TElem*, TLess);

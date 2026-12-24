@@ -1,40 +1,34 @@
-// SGI sort<SElement24*, Compare>(24-byte elements) -- introsort loop @ 0x0081DB70 to depth 2*lg(n), then the final insertion sort @ 0x0081D340
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E030, oracle length 83 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 24) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push ebx ; mov edx,esi ; mov ecx,edi ; call __final_insertion_sort ; pop ebx ; E: pop edi ; pop esi ; ret 4
-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
-// `__final_insertion_sort` out of line @ 0x0081D340.
-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
-// propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
-struct SElement24 {
-    unsigned char _body[0x18];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_0081db70(SElement24* first, SElement24* last, SElement24* valueType, long depthLimit, SCompare comp);   // 0x0081DB70
-
-
-void __fastcall FinalInsertionSort_0081d340(SElement24* first, SElement24* last, SCompare comp);   // 0x0081D340
-
-void __fastcall Sort_SElement24_0081e030(SElement24* first, SElement24* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_0081db70(first, last, (SElement24*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_0081d340(first, last, comp);
-    }
-}
+// std::sort<pair<EHeroMorphType, CTextureMorphEntry>*>(first, last, comp) -- the introsort loop 0x0081DB70, then the final insertion sort 0x0081D340
+// Leaf: ??$sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E030, 83 bytes, __fastcall, `ret 4`.
+// Identity: its two callees are landed with this element; the callers are CVectorMap<EHeroMorphType, CTextureMorphEntry>::Sort 0x0081E150 and the two CTextureMorphs members 0x0081B2A0 and 0x0081B300.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
+typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
+template void __fastcall std::sort(TElem*, TElem*, TLess);
