@@ -5321,3 +5321,4 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/CCreatureAction_PlayerInteractionViewQuests.h	naming	claimed	C_HDRDECL_4 (CB2): constructor declaration, PTarget with its real type; add-only switch
 2026-12-24	C	00465c54	naming	claimed	C_MAPCTOR_1 (CB4): its used copy of the tree constructor 0x00451ADD differed; cured
 2026-12-24	C	008ff98e,008ff9c0,0090233c,00900b81,009019ea,00902c55	naming	claimed	C_R2PLAIN_4 (CB4): used copies of three destructors; the ED2 draft for these rows has landed as E2_HOME_4
+2026-12-24	C	007bed30,008c89d0	naming	claimed	C_R3HDR_0 (CB4): CTCShotDefinitionBase::SetKnockDown and a caller that bound it by a navigator name
