@@ -1,0 +1,10 @@
+??$_Destroy@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YAXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0@Z
+??$_Destroy@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YAXPAUTeleportData@CQ_AmbushTradersScript@NScript@@@Z
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@0@Z
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+??$__destroy_aux@PAVCCharString@@@std@@YIXPAVCCharString@@0ABU__false_type@0@@Z
+??1?$_Vector_base@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
+?deallocate@?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@QAEXPAUTeleportData@CQ_AmbushTradersScript@NScript@@I@Z
+?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z

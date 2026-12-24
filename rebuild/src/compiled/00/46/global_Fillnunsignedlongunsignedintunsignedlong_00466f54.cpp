@@ -1,20 +1,12 @@
-#pragma optimize("s",on)
-#include <string.h>
-
-// _Fill_n<unsigned long*, unsigned int, unsigned long> @ retail 0x00466f54 (32 bytes).
-// __fastcall(ecx=dest, edx=count, [esp+4]=src ptr), ret 4.
-// Size-optimised STL fill_n of a 12-byte value: per-iteration copies the 12-byte
-// value out with movsd x3, advances dest by 0xc, decrements count. Returns the
-// advanced output iterator (kept in eax), matching STL fill_n semantics.
-
-struct V12 { unsigned long a, b, c; };
-
-V12* __fastcall _Fill_n_v12(V12* _First, unsigned int _Count, const V12* _Val)
-{
-    for (; 0 < _Count; --_Count, ++_First)
-    {
-        if (_First)
-            memcpy(_First, _Val, 12);
-    }
-    return _First;
-}
+// std::uninitialized_fill_n<CBrainUpdateZone*, unsigned int, CBrainUpdateZone >(first, n, x) -- copy-construct n elements from x, a null place skipped; returns first + n
+// Leaf: ??$uninitialized_fill_n@PAVCBrainUpdateZone@@IV1@@std@@YIPAVCBrainUpdateZone@@PAV1@IABV1@@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00466F54, 32 bytes, size-optimised /Gr TU (first in ecx, n in edx, `ret 4`).
+// Identity: its only caller is std::vector<CBrainUpdateZone>::_M_fill_insert 0x00466E1E, which names this instance.
+// Body: the STLport 4.6 template of the shared stlport/fable_containers.h, explicitly instantiated (form of landed 0x00470BCD / 0x00476505).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_FLIGHT_PASS29
+#include "stlport/fable_containers.h"
+#include "engine/CBrainUpdateZone.h"
+template CBrainUpdateZone* std::uninitialized_fill_n<CBrainUpdateZone*,unsigned int,CBrainUpdateZone >(CBrainUpdateZone*, unsigned int, const CBrainUpdateZone&);

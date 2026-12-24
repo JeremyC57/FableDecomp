@@ -1,15 +1,15 @@
 #ifndef FABLE_ENGINE_CFIREHEARTPATTERNDEF_H
 #define FABLE_ENGINE_CFIREHEARTPATTERNDEF_H
-// Original Ego_r and FableWin class records; retail member offsets verified by
-// CScriptDef construction and reverse array destruction at 00f28f90/00f29530.
+// Original Ego_r and FableWin class records; retail member offsets verified by CScriptDef construction and reverse array destruction at 00f28f90/00f29530.
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefString.h"
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
-class CFireHeartPatternDef : public CSubDefClassBase {
-public:
+class CFireHeartPatternDef : public CSubDefClassBase { public:
     CFireHeartPatternDef();
+#ifndef FABLE_RETAIL_CFIREHEARTPATTERNDEF_IMPLICIT_COPY
     CFireHeartPatternDef(const CFireHeartPatternDef&);
+#endif  // Opt-in (kit C_FILLN_1, row 0x00D34EC0 std::_Construct): the implicit copy constructor, which that row expands.
     CFireHeartPatternDef& operator=(const CFireHeartPatternDef&);
     virtual ~CFireHeartPatternDef();
     virtual void Copy(const CDefClassBase*);

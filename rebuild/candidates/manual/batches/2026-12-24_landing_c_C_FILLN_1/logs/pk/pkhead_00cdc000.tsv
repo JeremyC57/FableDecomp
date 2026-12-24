@@ -1,0 +1,6 @@
+# leaf ?DestroyAux_SStringListRecord1C_00cdc000@@YIXPAUSStringListRecord1C@@0ABUSFalseType@@@Z  source_a=yes  
+EQ	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$DestroyRange@VCCharString@@@@YAXPAVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CRetailVector@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??1SStringListRecord1C@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GSStringListRecord1C@@QAEPAXI@Z

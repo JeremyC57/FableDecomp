@@ -1,5 +1,5 @@
 // CGPUScratchBufferTextureManager::CResourceEntry::CResourceEntry(const CResourceEntry&) -- memberwise copy constructor of the 44-byte scratch-buffer resource entry
-// Leaf: ??0CResourceEntry
+// Leaf: ??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F37970, length 73 bytes.
 // Callees: none.
 // Identity: the manifest label CPreTransposedBoneMatrix::Set is propagated (that class is 48 bytes). The only
@@ -8,39 +8,8 @@
 // Ego_r.pdb CResourceEntry is 0x2c bytes: ResourceType, Texture, Surface, PageIndex, Dimensions (C2DExtentsI),
 // NoLevels, PixelFormat, MultiSampleType, UseageFlags, MemoryPool.
 // Shape: `mov eax,ecx` (returns this) then eleven dword moves through edx in member order.
-class CTexture;
-class CSurface;
-enum EResourceType { RESOURCE_TYPE_0 };
-enum ESurfaceMultisampleType { SURFACE_MULTISAMPLE_NONE };
-enum ESurfacePool { SURFACE_POOL_0 };
-
-class C2DExtentsI { public:
-    long Width;
-    long Height;
-};
-
-#include "engine/CPixelFormat.h"                           // FormatIndex, 4 bytes
-
-class CGPUScratchBufferTextureManager { public:
-    struct CResourceEntry {                                 // 44 bytes (PDB layout = retail)
-        EResourceType           ResourceType;               // +0x00
-        CTexture*               Texture;                    // +0x04
-        CSurface*               Surface;                    // +0x08
-        long                    PageIndex;                  // +0x0c
-        C2DExtentsI             Dimensions;                 // +0x10
-        long                    NoLevels;                   // +0x18
-        CPixelFormat            PixelFormat;                // +0x1c
-        ESurfaceMultisampleType MultiSampleType;            // +0x20
-        unsigned long           UseageFlags;                // +0x24
-        ESurfacePool            MemoryPool;                 // +0x28
-        CResourceEntry(const CResourceEntry& other);
-    };
-};
-
-CGPUScratchBufferTextureManager::CResourceEntry::CResourceEntry(const CResourceEntry& other)
-    : ResourceType(other.ResourceType), Texture(other.Texture), Surface(other.Surface),
-      PageIndex(other.PageIndex), Dimensions(other.Dimensions), NoLevels(other.NoLevels),
-      PixelFormat(other.PixelFormat), MultiSampleType(other.MultiSampleType),
-      UseageFlags(other.UseageFlags), MemoryPool(other.MemoryPool)
-{
-}
+// TU: the class records of Ego_r.pdb and FableWin.pdb flag this constructor as compiler-generated, so the class declares none and the compiler writes the
+//   member-wise copy (member by member, since C2DExtentsI has a user-declared copy constructor in the PDB), a pick-any COMDAT that each user emits. This row is an
+//   Option S thin row of the unit std::uninitialized_fill_n<CResourceEntry*> 0x00F37AD0, whose object emits it out of line (73 bytes, equal to
+//   retail). The former standalone model spelled it out as an ordinary (strong) definition, which clashes with that copy (LNK2005).
+#include "../src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp"

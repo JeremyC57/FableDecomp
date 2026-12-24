@@ -1,11 +1,10 @@
-// _Uninit_copy<pair<u64-ish 8B stride, refcounted 2nd dword>>. __fastcall first=ecx,last=edx,
-// dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
-struct Elem { void* a; long* b; };
-struct Tag {};
-Elem* __fastcall Uninit_copy(Elem* first, Elem* last, Elem* dest, Tag t) {
-    while (first != last) {
-        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
-        ++first; ++dest;
-    }
-    return dest;
-}
+// std::__uninitialized_copy for CCombatAction -- STLport 4.6
+// Leaf: ??$__uninitialized_copy@PBVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B2580, __fastcall, `ret 8`.
+// Identity: called by the landed vector<CCombatAction>::operator= 0x008B3180, which binds it under this name.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CCombatAction.h"
+template CCombatAction* __fastcall std::__uninitialized_copy(const CCombatAction*, const CCombatAction*, CCombatAction*, const std::__false_type&);

@@ -101,6 +101,9 @@ typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsc
 //   declares it, as the landed 0x00D67890 does.
 template<> std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector();   // 0x00CD319B
 template<> std::vector<CScreenFilterSThingByPass>::~vector();                    // 0x00CD3C8B, for the same reason
+// The same for _M_clear of both, which their _M_insert_overflow calls: the header body gives copies of 38 and 28 bytes, the homes have 35.
+template<> void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_clear();   // 0x00CD325F
+template<> void std::vector<CScreenFilterSThingByPass>::_M_clear();                    // 0x00CD3D0B
 
 extern template long& std::map<CCharString, long>::operator[](const CCharString&);   // 0x00519230, called out of line
 CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0

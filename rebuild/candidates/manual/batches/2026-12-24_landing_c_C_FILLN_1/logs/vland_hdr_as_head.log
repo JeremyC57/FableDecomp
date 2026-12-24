@@ -1,0 +1,48 @@
+addr       parity           behav  name
+0040f470   RELOCATION_MATCH PASS   ~_Deque_base
+008b2140   RELOCATION_MATCH PASS   __copy<CCombatAction const *, CCombatAction *, int>
+00cd36df   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z (catalog _global::CActiveFile_ReadBodyPartMeshArray; names another function)
+00cd36df   RELOCATION_MATCH PASS   CActiveFile_ReadBodyPartMeshArray
+00cd3e7b   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z -> 00cd3dcd labelled '_global::CActiveFile_OnReadFinished_InitElement'
+00cd3e7b   RELOCATION_MATCH PASS   push_back
+00d35020   RELOCATION_MATCH PASS   _M_allocate_and_copy<CFireHeartPatternDef const *>
+00f381f0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00f381f0   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00f381f0   WARN RELOC_NAME: ??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z -> 00f37d30 labelled 'std::__copy_backward_ptrs<CGPUScratchBufferTextureManager::CResourceEntry>'
+00f381f0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 6
+  0040f470 RELOCATION_MATCH std::_Deque_base<ETutorialCategory>::??1?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
+  008b2140 RELOCATION_MATCH std::??$__copy@PBVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  00cd36df RELOCATION_MATCH std::vector<CScriptGameResourceObjectScriptedThingBase>::?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z
+  00cd3e7b RELOCATION_MATCH vector<CScreenFilterSThingByPass>::?push_back@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXABUCScreenFilterSThingByPass@@@Z
+  00d35020 RELOCATION_MATCH std::vector<CFireHeartPatternDef>::??$_M_allocate_and_copy@PBVCFireHeartPatternDef@@@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEPAVCFireHeartPatternDef@@IPBV2@0@Z
+  00f381f0 RELOCATION_MATCH std::vector<CGPUScratchBufferTextureManager::CResourceEntry>::?_M_fill_insert@?$vector@UCResourceEntry@CGPUScratchBufferTextureManager@@V?$allocator@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXPAUCResourceEntry@CGPUScratchBufferTextureManager@@IABU34@@Z
+addr       parity           behav  name
+0049d380   MATCH            PASS   CCamera
+008b3180   RELOCATION_MATCH PASS   operator=
+00cd378d   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z -> 00cd36df labelled '_global::CActiveFile_ReadBodyPartMeshArray'
+00cd378d   RELOCATION_MATCH PASS   _M_fill_insert
+00cdd0d0   RELOCATION_MATCH PASS   ~vector
+00f0d600   RELOCATION_MATCH PASS   _M_clear
+
+WINS: 5
+  0049d380 MATCH CCamera::??0CCamera@@QAE@ABV0@@Z
+  008b3180 RELOCATION_MATCH std::vector<CCombatAction>::??4?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00cd378d RELOCATION_MATCH vector<CScriptGameResourceObjectScriptedThingBase>::?_M_fill_insert@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@IABV3@@Z
+  00cdd0d0 RELOCATION_MATCH std::vector::??1?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ
+  00f0d600 RELOCATION_MATCH std::vector::?_M_clear@?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@IAEXXZ
+addr       parity           behav  name
+00656a40   RELOCATION_MATCH PASS   _M_fill_insert
+00cd2ae2   RELOCATION_MATCH PASS   CScreenFilterSThingByPass
+00cd3dcd   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z (catalog _global::CActiveFile_OnReadFinished_InitElement; names another function)
+00cd3dcd   RELOCATION_MATCH PASS   CActiveFile_OnReadFinished_InitElement
+00d34ec0   RELOCATION_MATCH PASS   _Construct<CFireHeartPatternDef, CFireHeartPatternDef>
+00f37970   MATCH            PASS   CResourceEntry
+
+WINS: 5
+  00656a40 RELOCATION_MATCH std::vector<C2DCoordI>::?_M_fill_insert@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z
+  00cd2ae2 RELOCATION_MATCH CScreenFilterSThingByPass::??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+  00cd3dcd RELOCATION_MATCH std::vector<CScreenFilterSThingByPass>::?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z
+  00d34ec0 RELOCATION_MATCH std::??$_Construct@VCFireHeartPatternDef@@V1@@std@@YIXPAVCFireHeartPatternDef@@ABV1@@Z
+  00f37970 MATCH CGPUScratchBufferTextureManager::CResourceEntry::??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z

@@ -1,6 +1,16 @@
 #include <stdio.h>
 
-void __fastcall Fill_n_unsigned_long(unsigned long *_First, unsigned int _Count, unsigned long &_Val);
+enum ECreatureGeneratorGenerateType { };
+namespace std {
+template <class I, class N, class T> I __fastcall uninitialized_fill_n(I first, N n, const T& x);   // the row, 0x004699C9
+}
+
+typedef ECreatureGeneratorGenerateType TElem;
+static void Fill_n_unsigned_long(unsigned long* first, unsigned int count, unsigned long& value)
+{
+    TElem* last = std::uninitialized_fill_n(reinterpret_cast<TElem*>(first), count, reinterpret_cast<const TElem&>(value));
+    if (last != reinterpret_cast<TElem*>(first) + count) printf("FILLN_FAIL return\n");
+}
 
 int main()
 {

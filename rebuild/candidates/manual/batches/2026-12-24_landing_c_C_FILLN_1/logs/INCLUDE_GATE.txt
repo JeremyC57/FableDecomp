@@ -1,0 +1,4 @@
+includer	00cd2ae2	rebuild/src/compiled/00/cd/CScreenFilterSThingByPass_CScreenFilterSThingByPass_00cd2ae2.cpp	../src/compiled/00/cd/global_UninitCopyCElement1600cd2ae200cd2e65_00cd2e65.cpp	rebuild/src/compiled/00/cd/global_UninitCopyCElement1600cd2ae200cd2e65_00cd2e65.cpp	carried
+includer	00cdbc50	rebuild/src/compiled/00/cd/NScriptCQAmbushTradersScriptTeleportData_TeleportData_00cdbc50.cpp	../src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp	rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp	carried
+includer	00f37970	rebuild/src/compiled/00/f3/CGPUScratchBufferTextureManagerCResourceEntry_CResourceEntry_00f37970.cpp	../src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp	rebuild/src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp	carried
+include_gate: 53 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 103 file(s)

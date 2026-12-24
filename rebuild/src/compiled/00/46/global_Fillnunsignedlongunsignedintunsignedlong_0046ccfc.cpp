@@ -1,14 +1,11 @@
-#pragma optimize("s",on)
-// Leaf: ?Fill_n_unsigned_long@@YIXPAKIAAK@Z
-// std::_Fill_n<unsigned long*, unsigned int, unsigned long>
-// __fastcall(dest in ecx, count in edx, const val& on stack); ret 4.
-// Writes _Val into _Count consecutive slots starting at _First, skipping a
-// store when the slot address is null. VC7.1 /O2 with size-favoring reaches
-// byte parity (index form pins dest into eax + per-iteration value reload).
-void __fastcall Fill_n_unsigned_long(unsigned long *_First, unsigned int _Count, unsigned long &_Val)
-{
-    unsigned int i;
-    for (i = 0; i < _Count; ++i)
-        if (_First + i != 0)
-            _First[i] = _Val;
-}
+// std::uninitialized_fill_n<EActionRegisteredType*, unsigned int, EActionRegisteredType >(first, n, x) -- copy-construct n elements from x, a null place skipped; returns first + n
+// Leaf: ??$uninitialized_fill_n@PAW4EActionRegisteredType@@IW41@@std@@YIPAW4EActionRegisteredType@@PAW41@IABW41@@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046CCFC, 27 bytes, size-optimised /Gr TU (first in ecx, n in edx, `ret 4`).
+// Identity: its only caller is std::vector<EActionRegisteredType>::_M_fill_insert 0x0046CBF1, which names this instance.
+// Body: the STLport 4.6 template of the shared stlport/fable_containers.h, explicitly instantiated (form of landed 0x00470BCD / 0x00476505).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#include "stlport/fable_containers.h"
+#include "engine/EActionRegisteredType.h"
+template EActionRegisteredType* std::uninitialized_fill_n<EActionRegisteredType*,unsigned int,EActionRegisteredType >(EActionRegisteredType*, unsigned int, const EActionRegisteredType&);

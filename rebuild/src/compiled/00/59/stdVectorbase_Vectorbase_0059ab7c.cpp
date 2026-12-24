@@ -1,8 +1,8 @@
-// std::_Vector_base::_Vector_base(size_t n, const allocator_type& a) -- (_Vector_base<CUnprovenElement_0059ab7c >) STLport vector base sized constructor: null the three pointers, malloc n elements (none for zero), finish = start, end of storage = start + n
-// Leaf: ??0?$_Vector_base@
+// std::_Vector_base<CCountedPointer<NUISystem::CComponent> >::_Vector_base(size_t n, const allocator_type& a) -- STLport vector base sized constructor: null the three pointers, malloc n elements (none for zero), finish = start, end of storage = start + n
+// Leaf: ??0?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@IABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059AB7C, 52 bytes (unaligned entry, size TU), thiscall, `ret 8` (n and the
 //   allocator reference; returns this).
-// Identity: element CUnprovenElement_0059ab7c (8 bytes: `shl eax,3` / `lea [eax+edi*8]`) -- descriptive; evidence: DESCRIPTIVE element: an 8-byte element (`sar eax,3` in the caller); its only caller is the vector copy constructor 0x0059AE54, which NUISystem::CFrontEndManager::RefreshAvailableSavedGamesForProfile 0x00598463 applies to the vector returned by a front-end component's virtual slot 0xD4; the element is not named.
+// Identity: its only caller, the copy constructor of vector<CCountedPointer<NUISystem::CComponent> > 0x0059AE54, binds it under this name; the element is 8 bytes (`shl eax,3`).
 //   Family G010 (10 bodies, 4- and 8-byte elements, each its own COMDAT: retail has no ICF, so each address is one element
 //   type); the manifest label "Vector_Reserve" is propagated/behavioural.
 // Callees: malloc 0x00BFEA0E (`__cdecl`, `pop ecx`) through the inline allocator::allocate (`n ? malloc(n * size) : 0`; the
@@ -12,8 +12,9 @@
 //     { _M_start = _M_end_of_storage.allocate(__n); _M_finish = _M_start; _M_end_of_storage._M_data = _M_start + __n; }
 #pragma optimize("s", on)
 #include <stddef.h>
+namespace NUISystem { class CComponent; }
+#include "engine/CCountedPointer.h"
 extern "C" void* __cdecl malloc(size_t size);              // 0x00BFEA0E
-class CUnprovenElement_0059ab7c { public: unsigned long Word0, Word1; };
 namespace std {
 template <class _T1, class _T2> struct pair {
     _T1 first;
@@ -44,6 +45,6 @@ public:
     T* _M_finish;                                          // +0x04
     _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;     // +0x08
 };
-typedef CUnprovenElement_0059ab7c _Elem;
+typedef CCountedPointer<NUISystem::CComponent> _Elem;
 template class _Vector_base<_Elem, allocator<_Elem> >;
 }

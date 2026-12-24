@@ -1,0 +1,49 @@
+orphan check: 45 symbols to census (--symbols)
+orphan check: 40434 landed candidate objects
+orphan check: preprocessor cache 42026 hits, 48 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40423 hits (1640 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ??$_Construct@VCFireHeartPatternDef@@V1@@std@@YIXPAVCFireHeartPatternDef@@ABV1@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$_M_allocate_and_copy@PBVCFireHeartPatternDef@@@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEPAVCFireHeartPatternDef@@IPBV2@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy@PBVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAUCScreenFilterSThingByPass@@PAU1@@std@@YIPAUCScreenFilterSThingByPass@@PAU1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_fill_n@PAUCScreenFilterSThingByPass@@IU1@@std@@YIPAUCScreenFilterSThingByPass@@PAU1@IABU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCCamera@@IV1@@std@@YIPAVCCamera@@PAV1@IABV1@ABU__false_type@0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__uninitialized_fill_n@PAVCPlayerPositionInfo@CWorldMap@@IV12@@std@@YIPAVCPlayerPositionInfo@CWorldMap@@PAV12@IABV12@ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@PAVCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_fill_n@PAVCAbilityTrackDef@@IV1@@std@@YIPAVCAbilityTrackDef@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCBrainBehaviour@@IV1@@std@@YIPAVCBrainBehaviour@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCBrainUpdateZone@@IV1@@std@@YIPAVCBrainUpdateZone@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCDefString@@IV1@@std@@YIPAVCDefString@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCExplosionRing@@IV1@@std@@YIPAVCExplosionRing@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCMusicEntry@@IV1@@std@@YIPAVCMusicEntry@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCOpinionDeedReactionDef@@IV1@@std@@YIPAVCOpinionDeedReactionDef@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCParticleAttachmentInfo@NParticleAttachment@@IV12@@std@@YIPAVCParticleAttachmentInfo@NParticleAttachment@@PAV12@IABV12@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_fill_n@PAW4EActionRegisteredType@@IW41@@std@@YIPAW4EActionRegisteredType@@PAW41@IABW41@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAW4ECreatureGeneratorGenerateType@@IW41@@std@@YIPAW4ECreatureGeneratorGenerateType@@PAW41@IABW41@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAW4EVillageTaskType@@IW41@@std@@YIPAW4EVillageTaskType@@PAW41@IABW41@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAW4EWeaponClass@@IW41@@std@@YIPAW4EWeaponClass@@PAW41@IABW41@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@IABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCamera@@QAE@ABV0@@Z: 13 landed objects define or reference it, 13 not cleared
+  ??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CScreenFilterSThingByPass@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??4?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAEAAV01@ABV01@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PhaseTwo@CQ_AmbushTradersScript@NScript@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_destroy_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z: 3 landed objects define or reference it, 3 not cleared
+  ?_M_fill_insert@?$vector@UCResourceEntry@CGPUScratchBufferTextureManager@@V?$allocator@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXPAUCResourceEntry@CGPUScratchBufferTextureManager@@IABU34@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_fill_insert@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Ufill@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV34@IABQAV34@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?push_back@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXABVCScriptGameResourceObjectScriptedThingBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXIABVC2DCoordI@@@Z: 2 landed objects define or reference it, 2 not cleared

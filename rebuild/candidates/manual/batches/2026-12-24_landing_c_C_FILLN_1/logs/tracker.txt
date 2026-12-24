@@ -1,0 +1,50 @@
+moves 47 expected 47
+
+MOVE	0040e130	split_unknown	->	agree_std	1	?_M_destroy_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z
+MOVE	0040f470	agree_unverified	->	agree_std	1	??1?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
+MOVE	0046420b	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAW4EWeaponClass@@IW41@@std@@YIPAW4EWeaponClass@@PAW41@IABW41@@Z
+MOVE	00465a57	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCDefString@@IV1@@std@@YIPAVCDefString@@PAV1@IABV1@@Z
+MOVE	00466f54	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCBrainUpdateZone@@IV1@@std@@YIPAVCBrainUpdateZone@@PAV1@IABV1@@Z
+MOVE	00467445	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCBrainBehaviour@@IV1@@std@@YIPAVCBrainBehaviour@@PAV1@IABV1@@Z
+MOVE	004699c9	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAW4ECreatureGeneratorGenerateType@@IW41@@std@@YIPAW4ECreatureGeneratorGenerateType@@PAW41@IABW41@@Z
+MOVE	0046b81d	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCMusicEntry@@IV1@@std@@YIPAVCMusicEntry@@PAV1@IABV1@@Z
+MOVE	0046ccfc	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAW4EActionRegisteredType@@IW41@@std@@YIPAW4EActionRegisteredType@@PAW41@IABW41@@Z
+MOVE	00471f60	split_fixable	->	agree_pdb	1	??0COpinionDeedReactionDef@@QAE@ABV0@@Z
+MOVE	004786cf	split_fixable	->	agree_pdb	1	??0CAbilityTrackDef@@QAE@ABV0@@Z
+MOVE	00479875	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCOpinionDeedReactionDef@@IV1@@std@@YIPAVCOpinionDeedReactionDef@@PAV1@IABV1@@Z
+MOVE	0047a6e7	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCAbilityTrackDef@@IV1@@std@@YIPAVCAbilityTrackDef@@PAV1@IABV1@@Z
+MOVE	004e887d	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAW4EVillageTaskType@@IW41@@std@@YIPAW4EVillageTaskType@@PAW41@IABW41@@Z
+MOVE	004ea0e3	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCParticleAttachmentInfo@NParticleAttachment@@IV12@@std@@YIPAVCParticleAttachmentInfo@NParticleAttachment@@PAV12@IABV12@@Z
+MOVE	004eb5bb	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCExplosionRing@@IV1@@std@@YIPAVCExplosionRing@@PAV1@IABV1@@Z
+MOVE	00513a00	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCPlayerPositionInfo@CWorldMap@@IV12@@std@@YIPAVCPlayerPositionInfo@CWorldMap@@PAV12@IABV12@ABU__false_type@0@@Z
+MOVE	00515c20	split_unknown	->	agree_std	1	?erase@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@PAV3@0@Z
+MOVE	005790fc	standin	->	agree_unverified	1	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z
+MOVE	0059ab7c	split_unknown	->	agree_std	1	??0?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@IABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@@Z
+MOVE	00656a40	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z
+MOVE	00656fab	split_unknown	->	agree_std	1	?resize@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXIABVC2DCoordI@@@Z
+MOVE	008abd10	split_fixable	->	agree_pdb	1	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+MOVE	008b2140	split_unknown	->	agree_std	1	??$__copy@PBVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	008b2580	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABU__false_type@0@@Z
+MOVE	00905330	split_fixable	->	agree_pdb	1	??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+MOVE	00b28f60	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCCamera@@IV1@@std@@YIPAVCCamera@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00b82cc0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00c29580	split_unknown	->	agree_std	1	?_Ufill@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV34@IABQAV34@@Z
+MOVE	00cd25e8	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z
+MOVE	00cd2613	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00cd26d7	standin	->	agree_std	1	??$uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@@Z
+MOVE	00cd2725	split_unknown	->	agree_descriptive	1	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z
+MOVE	00cd2ae2	split_fixable	->	agree_pdb	1	??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+MOVE	00cd2afd	split_unknown	->	agree_std	1	??$fill@PAVCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABV1@@Z
+MOVE	00cd2e65	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAUCScreenFilterSThingByPass@@PAU1@@std@@YIPAUCScreenFilterSThingByPass@@PAU1@00ABU__false_type@0@@Z
+MOVE	00cd2e90	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAUCScreenFilterSThingByPass@@IU1@@std@@YIPAUCScreenFilterSThingByPass@@PAU1@IABU1@ABU__false_type@0@@Z
+MOVE	00cd325f	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ
+MOVE	00cd3625	split_unknown	->	agree_std	1	??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z
+MOVE	00cd36df	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00cd3a79	split_fixable	->	agree_pdb	1	?push_back@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXABVCScriptGameResourceObjectScriptedThingBase@@@Z
+MOVE	00cd3d0b	split_unknown	->	agree_std	1	?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXXZ
+MOVE	00cdc000	split_unknown	->	agree_std	1	??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z
+MOVE	00d34ec0	split_unknown	->	agree_std	1	??$_Construct@VCFireHeartPatternDef@@V1@@std@@YIXPAVCFireHeartPatternDef@@ABV1@@Z
+MOVE	00d34f00	split_fixable	->	agree_pdb	1	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@ABV01@@Z
+MOVE	00f37ad0	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z
+MOVE	012ccc50	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

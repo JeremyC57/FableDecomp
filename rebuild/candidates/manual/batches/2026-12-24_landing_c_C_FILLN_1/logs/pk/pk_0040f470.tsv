@@ -1,0 +1,9 @@
+# leaf ??1?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAW4ETutorialCategory@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAW4ETutorialCategory@@@std@@QAEXPAPAW4ETutorialCategory@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@W4ETutorialCategory@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4ETutorialCategory@@@std@@QAEXPAW4ETutorialCategory@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAW4ETutorialCategory@@PAW41@V?$allocator@PAW4ETutorialCategory@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@IW4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
+EQ	EQ	0040e130	a,b,c	pickany	43	43	y	y	?_M_destroy_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z

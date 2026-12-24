@@ -1,16 +1,11 @@
+// std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_clear() -- STLport 4.6, explicit instantiation of the shared template
+// Leaf: ?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD325F.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #pragma optimize("s", on)
-// Leaf: OnReadFinished
-struct AutoTinyActiveFile
-{
-    void* resource;
-    void* reader;
-};
-extern void __fastcall AutoTinyFinishRead_00cd2725(void* resource, void* reader, char* status);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
-{
-    char status;
-    AutoTinyFinishRead_00cd2725(self->resource, self->reader, &status);
-    if (self->resource != 0)
-        free(self->resource);
-}
+template void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_clear();

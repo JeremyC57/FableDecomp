@@ -1,7 +1,14 @@
-// std::vector<CUnprovenFillWord_00C29580>::_Ufill(first,count,value) -- fill uninitialized trivial values and return the first element after the range.
-// Leaf: ?_Ufill@?$vector@VCUnprovenFillWord_00C29580@@V?$allocator@VCUnprovenFillWord_00C29580@@@std@@@std@@IAEPAVCUnprovenFillWord_00C29580@@PAV3@IABV3@@Z
-// Identity: descriptive; own thiscall three-argument42-byte helper ignores this, fills count stride4 elements from constreference via dword assignments then returns first+count; own vector reallocation callers00C29698/00C29732 establish Dinkumware vector _Ufill role. No source/PDB element identity proven. Distinct four-byte descriptive trivial value class per address preserves unique instantiation without assigning one original template symbol to multiple non-ICF bodies; original element identity remains model debt.
-// Layout: libpk uses original Dinkumware std::vector/_Vector_val/allocator rather than game STLport. No vector fields or sizeof used. Genuine typed fill_n assignment for trivial scalar storage; four-byte element is an explicit unknown-value projection, not a claimed recovered game class or original overload. No shared libpk header exists.
-struct TestAccess;class CUnprovenFillWord_00C29580{public:unsigned int Value;};namespace std{template<class T>class allocator{};template<class T,class Al>class _Vector_val{public:T* _Myfirst;T* _Mylast;T* _Myend;Al _Alval;};template<class Out,class Size,class T>Out fill_n(Out first,Size count,const T& value){for(;0<count;--count,++first)*first=value;return first;}template<class T,class Al=allocator<T> >class vector:public _Vector_val<T,Al>{public:typedef unsigned int size_type;protected:T* _Ufill(T* first,size_type count,const T& value){std::fill_n(first,count,value);return first+count;}friend struct ::TestAccess;};}
-template class std::vector<CUnprovenFillWord_00C29580>;
-struct TestAccess{static CUnprovenFillWord_00C29580* Fill(std::vector<CUnprovenFillWord_00C29580>& owner,CUnprovenFillWord_00C29580* first,unsigned int count,const CUnprovenFillWord_00C29580& value){return owner._Ufill(first,count,value);}};
+// std::vector<PKCHandleBasedMemoryPool::CHeader*>::_Ufill(first, count, value) -- fill count uninitialised pointers with value and return the first element after them
+// Leaf: ?_Ufill@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV34@IABQAV34@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C29580, 42 bytes, thiscall (this unused).
+// Identity: its only caller, _Insert_n of the same vector 0x00C295B0 (calls at 0x00C29698 and 0x00C29732), binds it under this name; _Xlen 0x00C28E50 and
+//   0x00C28FC0 are the same vector.
+// Flags: /EHsc /Gr /MD
+// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1); in the lane
+//   default's WinDDK 3790.1830 <vector> the member returns void.
+// Shape: libpk uses the Dinkumware std::vector of VC7.1; explicit instantiation of the member, as the landed _Xlen 0x00C28E50.
+#define FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+#include "libpk/PKCHandleBasedMemoryPool.h"
+
+template PKCHandleBasedMemoryPool::CHeader** std::vector<PKCHandleBasedMemoryPool::CHeader*>::_Ufill(
+    PKCHandleBasedMemoryPool::CHeader**, unsigned int, PKCHandleBasedMemoryPool::CHeader* const&);

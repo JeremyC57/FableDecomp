@@ -1,0 +1,11 @@
+??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z
+??$_Destroy@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YAXPAUTeleportData@CQ_AmbushTradersScript@NScript@@@Z
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z
+??$__destroy_aux@PAVCCharString@@@std@@YIXPAVCCharString@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??1?$allocator@VCCharString@@@std@@QAE@XZ
+??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
+?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z

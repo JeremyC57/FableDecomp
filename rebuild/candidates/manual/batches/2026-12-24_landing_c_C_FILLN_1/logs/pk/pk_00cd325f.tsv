@@ -1,0 +1,5 @@
+# leaf ?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@0@Z

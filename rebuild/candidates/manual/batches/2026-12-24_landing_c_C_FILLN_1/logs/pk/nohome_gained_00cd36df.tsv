@@ -1,0 +1,7 @@
+??$_Destroy@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@0@Z
+??$__destroy@PAVCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@00@Z
+?_M_set@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@00@Z
+?allocate@?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@IPBX@Z
+?deallocate@?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@I@Z
+??$_Construct@VCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@ABV1@@Z
+??$max@I@std@@YAABIABI0@Z

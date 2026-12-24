@@ -1,0 +1,10 @@
+# leaf ?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?allocate@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@SAPAVCScriptGameResourceObjectScriptedThingBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@ABV1@@Z
+NEQ	NEQ	00cd2613	a,b,c	pickany	41	38	y	y	??$__uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@ABU__false_type@0@@Z
+NEQ	NEQ	00cd25e8	a,b,c	pickany	46	43	y	y	??$__uninitialized_copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z

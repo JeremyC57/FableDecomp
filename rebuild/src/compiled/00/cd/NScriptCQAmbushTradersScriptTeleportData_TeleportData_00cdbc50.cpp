@@ -11,23 +11,6 @@
 // Body: the compiler-generated member-by-member destructor, emitted out of line under its PDB name: STLport 4.6 ~vector
 //   (`_Destroy(_M_start, _M_finish)`: the inline __destroy_aux loop over the strings) and ~_Vector_base (free the block when
 //   non-null), then the two strings in reverse declaration order.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYMEMBER
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CCountedPointer.h"
-#include "engine/CScriptThing.h"
-#include "engine/CGameScriptInterfaceBase.h"
-#include "engine/CQ_SunnyvaleMasterData.h"
-#include "engine/CEntityScriptBase.h"
-#include "engine/CQ_AmbushTradersScript.h"
-
-namespace NScript {
-CQ_AmbushTradersScript::TeleportData::~TeleportData()
-{
-}
-}
+// Option S: compiler-generated in the class records of Ego_r.pdb and FableWin.pdb, so no source defines it. This row is a thin row of
+//   std::__destroy_aux<TeleportData*> 0x00CDC000, which expands the destructor and whose object emits it out of line.
+#include "../src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp"

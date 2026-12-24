@@ -1,0 +1,7 @@
+selection	2	2	same
+size	31	31	same
+value	0	0	same
+bytes	7f0514b14d9116b616ee311afbb66e68b40e572b	7f0514b14d9116b616ee311afbb66e68b40e572b	same
+relocs	1	1	same
+  reloc	+f	type 20	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+IDENTICAL

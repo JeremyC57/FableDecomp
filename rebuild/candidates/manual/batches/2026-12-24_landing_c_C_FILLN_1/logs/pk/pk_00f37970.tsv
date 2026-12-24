@@ -1,0 +1,7 @@
+# leaf ??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DExtentsI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??$_Construct@UCResourceEntry@CGPUScratchBufferTextureManager@@U12@@std@@YAXPAUCResourceEntry@CGPUScratchBufferTextureManager@@ABU12@@Z
+EQ	EQ	00f37ad0	b,c	pickany	94	94	n	n	??$__uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Call@?$Emit@UCResourceEntry@CGPUScratchBufferTextureManager@@@?A0xc65e1e99@@SAPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU34@IABU34@@Z

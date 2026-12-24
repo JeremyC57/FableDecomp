@@ -1,22 +1,12 @@
-#pragma optimize("s",on)
-// Leaf: ?Destroy_range@@YIXPAUPair@@0PAUAlloc@@@Z
-// Byte-exact reconstruction of _Destroy_range<allocator<pair<unsigned long,CAnimationEntry> > >
-// retail 0x00cd2afd
-
-struct Alloc { char dummy; };
-
-struct Pair {
-    unsigned long a;   // +0
-    unsigned long b;   // +4
-    unsigned long c;   // +8
-    unsigned long d;   // +0xc  -> total 0x10 bytes
-    // this-call destroy: ecx=this(element ptr), one stack arg (allocator)
-    void destroy(Alloc* al);
-};
-
-// _Destroy_range(pair* _First (ecx), pair* _Last (edx), allocator* _Al (stack))
-void __fastcall Destroy_range(Pair* _First, Pair* _Last, Alloc* _Al)
-{
-    for (; _First != _Last; ++_First)
-        _First->destroy(_Al);
-}
+// std::fill(CScriptGameResourceObjectScriptedThingBase*, ..) -- STLport 4.6, explicit instantiation of the shared template
+// Leaf: ??$fill@PAVCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD2AFD.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+template void __fastcall std::fill(CScriptGameResourceObjectScriptedThingBase*, CScriptGameResourceObjectScriptedThingBase*, const CScriptGameResourceObjectScriptedThingBase&);

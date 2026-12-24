@@ -1,0 +1,7 @@
+??1?$_STLP_alloc_proxy@IW4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAW4ETutorialCategory@@PAW41@V?$allocator@PAW4ETutorialCategory@@@std@@@std@@QAE@XZ
+??1?$allocator@PAW4ETutorialCategory@@@std@@QAE@XZ
+??1?$allocator@W4ETutorialCategory@@@std@@QAE@XZ
+?buffer_size@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@SAIXZ
+?deallocate@?$allocator@PAW4ETutorialCategory@@@std@@QAEXPAPAW4ETutorialCategory@@I@Z
+?deallocate@?$allocator@W4ETutorialCategory@@@std@@QAEXPAW4ETutorialCategory@@I@Z

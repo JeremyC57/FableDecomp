@@ -1,0 +1,4 @@
+??$_Ptr_cat@VCHeader@PKCHandleBasedMemoryPool@@@std@@YI?AU_Scalar_ptr_iterator_tag@0@PAPAVCHeader@PKCHandleBasedMemoryPool@@0@Z
+??$_Uninit_fill_n@PAVCHeader@PKCHandleBasedMemoryPool@@IPAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@IABQAV12@AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@U_Scalar_ptr_iterator_tag@0@@Z
+??$_Uninitialized_fill_n@PAPAVCHeader@PKCHandleBasedMemoryPool@@IPAV12@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@IABQAV12@AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@@Z
+??$fill_n@PAPAVCHeader@PKCHandleBasedMemoryPool@@IPAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@IABQAV12@@Z

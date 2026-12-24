@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/40/Global_Vector_FreeElements_0040e130_test.cpp: new local class Probe (no shared header)
+NOTE	rebuild/src/compiled/00/51/std_uninitializedfilln_00513a00.cpp: new local class CElementName (no shared header)
+NOTE	rebuild/src/compiled/00/f3/std_uninitializedfilln_00f37ad0.cpp: new local class Emit (no shared header)

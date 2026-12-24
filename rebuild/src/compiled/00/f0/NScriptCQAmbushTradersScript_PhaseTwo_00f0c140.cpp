@@ -35,6 +35,8 @@ template<class T> __declspec(noinline) long __fastcall CBasicString<T>::Compare(
     }
     return 0;
 }
+// ~vector<TeleportData> is declared only: its body is 0x00CDD0D0, and a copy from this unit differs.
+extern template std::vector<NScript::CQ_AmbushTradersScript::TeleportData>::~vector();
 inline CScriptThing::CScriptThing() { }
 inline CScriptThing::~CScriptThing() { }
 inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return NullCoord; return PImp->GetPos(); }

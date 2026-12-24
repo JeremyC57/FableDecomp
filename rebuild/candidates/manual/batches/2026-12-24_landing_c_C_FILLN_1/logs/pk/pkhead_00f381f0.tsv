@@ -1,0 +1,10 @@
+# leaf ?_M_fill_insert@?$vector@UCResourceEntry@CGPUScratchBufferTextureManager@@V?$allocator@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXPAUCResourceEntry@CGPUScratchBufferTextureManager@@IABU34@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@UCResourceEntry@CGPUScratchBufferTextureManager@@U12@@std@@YAXPAUCResourceEntry@CGPUScratchBufferTextureManager@@ABU12@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	y	??$__copy_backward@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@H@std@@YAPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NEQ	NEQ	00f37ad0	a,b,c	pickany	42	94	y	y	??$__uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z
+NEQ	NEQ	00f37cc0	a,b	pickany	46	98	y	y	??$__uninitialized_copy@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z
+NEQ	NEQ	00f37d30	a,b	pickany	25	62	y	y	??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YAPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@@Z

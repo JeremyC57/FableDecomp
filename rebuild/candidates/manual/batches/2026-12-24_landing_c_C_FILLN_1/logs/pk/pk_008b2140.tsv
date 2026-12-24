@@ -1,0 +1,5 @@
+# leaf ??$__copy@PBVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+EQ	EQ	0085a640	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+EQ	EQ	008b16f0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCCombatActionBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4CCombatAction@@QAEAAV0@ABV0@@Z

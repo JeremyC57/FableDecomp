@@ -1,0 +1,4 @@
+HOME_CHANGE 0049d380 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23)
+HOME_CHANGE 00cd2ae2 NODUPLICATES -> ANY, as measured (compiler-generated copy constructor in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, extended to copy constructors 2026-12-22, four conditions in the README); MAY list, coordinator 2026-12-23)
+HOME_CHANGE 00f37970 NODUPLICATES -> ANY, as measured (compiler-generated copy constructor in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, extended to copy constructors 2026-12-22, four conditions in the README); MAY list, coordinator 2026-12-23)
+HOME_CHANGE 00cdbc50 NODUPLICATES -> ANY, as measured (compiler-generated destructor in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23)

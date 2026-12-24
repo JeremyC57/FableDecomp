@@ -1,0 +1,95 @@
+addr       parity           behav  name
+0040e130   RELOCATION_MATCH PASS   _M_destroy_nodes
+00466f54   MATCH            PASS   uninitialized_fill_n<CBrainUpdateZone *, unsigned int, CBrainUpdateZone>
+0046b81d   MATCH            PASS   uninitialized_fill_n<CMusicEntry *, unsigned int, CMusicEntry>
+0047a6e7   RELOCATION_MATCH PASS   uninitialized_fill_n<CAbilityTrackDef *, unsigned int, CAbilityTrackDef>
+004eb5bb   MATCH            PASS   uninitialized_fill_n<CExplosionRing *, unsigned int, CExplosionRing>
+00656fab   RELOCATION_MATCH PASS   resize
+00b82cc0   MATCH            PASS   __uninitialized_copy<CCountedPointer<CParticleSimulation> *, CCountedPointer<CParticleSimulation> *>
+00cd25e8   RELOCATION_MATCH PASS   __uninitialized_copy<CScriptGameResourceObjectScriptedThingBase *, CScriptGameResourceObjectScriptedThingBase *>
+00cd2afd   RELOCATION_MATCH PASS   fill<CScriptGameResourceObjectScriptedThingBase *, CScriptGameResourceObjectScriptedThingBase>
+00cd325f   RELOCATION_MATCH PASS   _M_clear
+00cdbc50   RELOCATION_MATCH PASS   ~TeleportData
+00f37ad0   MATCH            PASS   CResourceEntry>
+
+WINS: 12
+  0040e130 RELOCATION_MATCH std::_Deque_base<ETutorialCategory>::?_M_destroy_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z
+  00466f54 MATCH std::??$uninitialized_fill_n@PAVCBrainUpdateZone@@IV1@@std@@YIPAVCBrainUpdateZone@@PAV1@IABV1@@Z
+  0046b81d MATCH std::??$uninitialized_fill_n@PAVCMusicEntry@@IV1@@std@@YIPAVCMusicEntry@@PAV1@IABV1@@Z
+  0047a6e7 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCAbilityTrackDef@@IV1@@std@@YIPAVCAbilityTrackDef@@PAV1@IABV1@@Z
+  004eb5bb MATCH std::??$uninitialized_fill_n@PAVCExplosionRing@@IV1@@std@@YIPAVCExplosionRing@@PAV1@IABV1@@Z
+  00656fab RELOCATION_MATCH std::vector<C2DCoordI>::?resize@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXIABVC2DCoordI@@@Z
+  00b82cc0 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABU__false_type@0@@Z
+  00cd25e8 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z
+  00cd2afd RELOCATION_MATCH std::??$fill@PAVCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABV1@@Z
+  00cd325f RELOCATION_MATCH std::vector<CScriptGameResourceObjectScriptedThingBase>::?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ
+  00cdbc50 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::TeleportData::??1TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ
+  00f37ad0 MATCH std::??$__uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z
+addr       parity           behav  name
+0046420b   MATCH            PASS   uninitialized_fill_n<EWeaponClass *, unsigned int, EWeaponClass>
+00467445   MATCH            PASS   uninitialized_fill_n<CBrainBehaviour *, unsigned int, CBrainBehaviour>
+0046ccfc   MATCH            PASS   uninitialized_fill_n<EActionRegisteredType *, unsigned int, EActionRegisteredType>
+004e887d   MATCH            PASS   uninitialized_fill_n<EVillageTaskType *, unsigned int, EVillageTaskType>
+00513a00   MATCH            PASS   CPlayerPositionInfo>
+008b2580   MATCH            PASS   __uninitialized_copy<CCombatAction const *, CCombatAction *>
+00c29580   MATCH            PASS   _Ufill
+00cd2613   RELOCATION_MATCH PASS   __uninitialized_fill_n<CScriptGameResourceObjectScriptedThingBase *, unsigned int, CScriptGameResourceObjectScriptedThingBase>
+00cd2e65   RELOCATION_MATCH PASS   __uninitialized_copy<CScreenFilterSThingByPass *, CScreenFilterSThingByPass *>
+00cd3a79   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z -> 00cd36df labelled '_global::CActiveFile_ReadBodyPartMeshArray'
+00cd3a79   RELOCATION_MATCH PASS   push_back
+00cdc000   RELOCATION_MATCH PASS   TeleportData *>
+00cd2ae2   RELOCATION_MATCH PASS   CScreenFilterSThingByPass
+
+WINS: 12
+  0046420b MATCH std::??$uninitialized_fill_n@PAW4EWeaponClass@@IW41@@std@@YIPAW4EWeaponClass@@PAW41@IABW41@@Z
+  00467445 MATCH std::??$uninitialized_fill_n@PAVCBrainBehaviour@@IV1@@std@@YIPAVCBrainBehaviour@@PAV1@IABV1@@Z
+  0046ccfc MATCH std::??$uninitialized_fill_n@PAW4EActionRegisteredType@@IW41@@std@@YIPAW4EActionRegisteredType@@PAW41@IABW41@@Z
+  004e887d MATCH std::??$uninitialized_fill_n@PAW4EVillageTaskType@@IW41@@std@@YIPAW4EVillageTaskType@@PAW41@IABW41@@Z
+  00513a00 MATCH std::??$__uninitialized_fill_n@PAVCPlayerPositionInfo@CWorldMap@@IV12@@std@@YIPAVCPlayerPositionInfo@CWorldMap@@PAV12@IABV12@ABU__false_type@0@@Z
+  008b2580 MATCH std::??$__uninitialized_copy@PBVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00c29580 MATCH std::vector<PKCHandleBasedMemoryPool::CHeader *>::?_Ufill@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV34@IABQAV34@@Z
+  00cd2613 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@ABU__false_type@0@@Z
+  00cd2e65 RELOCATION_MATCH std::??$__uninitialized_copy@PAUCScreenFilterSThingByPass@@PAU1@@std@@YIPAUCScreenFilterSThingByPass@@PAU1@00ABU__false_type@0@@Z
+  00cd3a79 RELOCATION_MATCH std::vector<CScriptGameResourceObjectScriptedThingBase>::?push_back@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXABVCScriptGameResourceObjectScriptedThingBase@@@Z
+  00cdc000 RELOCATION_MATCH std::??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z
+  00cd2ae2 RELOCATION_MATCH CScreenFilterSThingByPass::??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+addr       parity           behav  name
+00465a57   MATCH            PASS   uninitialized_fill_n<CDefString *, unsigned int, CDefString>
+004699c9   MATCH            PASS   uninitialized_fill_n<ECreatureGeneratorGenerateType *, unsigned int, ECreatureGeneratorGenerateType>
+00479875   RELOCATION_MATCH PASS   uninitialized_fill_n<COpinionDeedReactionDef *, unsigned int, COpinionDeedReactionDef>
+004ea0e3   MATCH            PASS   CParticleAttachmentInfo>
+0059ab7c   RELOCATION_MATCH PASS   _Vector_base
+00b28f60   MATCH            PASS   __uninitialized_fill_n<CCamera *, unsigned int, CCamera>
+00cbfb7d   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+00cbfb7d   WARN RELOC_NAME: ?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ -> 00cd3ef0 labelled '_global::GetGlobal_0143e920_00cd3ef0'
+00cbfb7d   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00cbfb7d   WARN RELOC_NAME: ?find@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@ABVCCharString@@@Z -> 00cd3187 labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+00cbfb7d   WARN RELOC_NAME: ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z -> 0041c820 labelled 'CPixelFormat::IsEquivalent'
+00cbfb7d   WARN RELOC_NAME: ?HACK_GameInfoString@@3VCWideString@@A -> 0143e908 labelled 'g_ScriptFormattedText'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z -> 00414de0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@ABV?$allocator@UCScreenFilterSThingByPass@@@1@@Z -> 00cd2d28 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z -> 008ac5a0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ?begin@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@XZ -> 00cd2790 labelled 'operator--'
+00cbfb7d   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ -> 00cd2410 labelled '_global::RbTreeIterator_PreIncrement_00cd2410'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ -> 007adb50 labelled 'CRetailTree_erase007acc50::~CRetailTree_erase007acc50'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+00cbfb7d   RELOCATION_MATCH PASS   RunCutsceneMacro
+00cd26d7   RELOCATION_MATCH PASS   uninitialized_fill_n<CScriptGameResourceObjectScriptedThingBase *, unsigned int, CScriptGameResourceObjectScriptedThingBase>
+00cd2e90   RELOCATION_MATCH PASS   __uninitialized_fill_n<CScreenFilterSThingByPass *, unsigned int, CScreenFilterSThingByPass>
+00cd3d0b   RELOCATION_MATCH PASS   _M_clear
+00f0c140   RELOCATION_MATCH PASS   PhaseTwo
+00f37970   MATCH            PASS   CResourceEntry
+
+WINS: 12
+  00465a57 MATCH std::??$uninitialized_fill_n@PAVCDefString@@IV1@@std@@YIPAVCDefString@@PAV1@IABV1@@Z
+  004699c9 MATCH std::??$uninitialized_fill_n@PAW4ECreatureGeneratorGenerateType@@IW41@@std@@YIPAW4ECreatureGeneratorGenerateType@@PAW41@IABW41@@Z
+  00479875 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCOpinionDeedReactionDef@@IV1@@std@@YIPAVCOpinionDeedReactionDef@@PAV1@IABV1@@Z
+  004ea0e3 MATCH std::??$uninitialized_fill_n@PAVCParticleAttachmentInfo@NParticleAttachment@@IV12@@std@@YIPAVCParticleAttachmentInfo@NParticleAttachment@@PAV12@IABV12@@Z
+  0059ab7c RELOCATION_MATCH std::_Vector_base<CCountedPointer<NUISystem::CComponent>>::??0?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@IABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@@Z
+  00b28f60 MATCH std::??$__uninitialized_fill_n@PAVCCamera@@IV1@@std@@YIPAVCCamera@@PAV1@IABV1@ABU__false_type@0@@Z
+  00cbfb7d RELOCATION_MATCH _global::?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
+  00cd26d7 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@@Z
+  00cd2e90 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAUCScreenFilterSThingByPass@@IU1@@std@@YIPAUCScreenFilterSThingByPass@@PAU1@IABU1@ABU__false_type@0@@Z
+  00cd3d0b RELOCATION_MATCH std::vector<CScreenFilterSThingByPass>::?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXXZ
+  00f0c140 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?PhaseTwo@CQ_AmbushTradersScript@NScript@@QAEXXZ
+  00f37970 MATCH CGPUScratchBufferTextureManager::CResourceEntry::??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	5928e5001451896f66cfd0a234a6037ad449db40	5928e5001451896f66cfd0a234a6037ad449db40	same
+relocs	2	2	same
+  reloc	+18	type 20	?_M_destroy_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z
+  reloc	+25	type 20	_free
+IDENTICAL

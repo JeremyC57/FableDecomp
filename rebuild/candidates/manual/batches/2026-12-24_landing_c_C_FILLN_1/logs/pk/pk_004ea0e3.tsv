@@ -1,0 +1,5 @@
+# leaf ??$uninitialized_fill_n@PAVCParticleAttachmentInfo@NParticleAttachment@@IV12@@std@@YIPAVCParticleAttachmentInfo@NParticleAttachment@@PAV12@IABV12@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@VCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YIXPAVCParticleAttachmentInfo@NParticleAttachment@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__uninitialized_fill_n@PAVCParticleAttachmentInfo@NParticleAttachment@@IV12@@std@@YIPAVCParticleAttachmentInfo@NParticleAttachment@@PAV12@IABV12@ABU__false_type@0@@Z

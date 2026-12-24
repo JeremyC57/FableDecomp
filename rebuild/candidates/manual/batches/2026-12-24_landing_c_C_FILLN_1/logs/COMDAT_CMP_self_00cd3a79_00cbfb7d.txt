@@ -1,0 +1,8 @@
+selection	2	2	same
+size	56	56	same
+value	0	0	same
+bytes	5a22be217f645bcb4bf3615602fd5f988ce21c0f	5a22be217f645bcb4bf3615602fd5f988ce21c0f	same
+relocs	2	2	same
+  reloc	+16	type 20	??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+  reloc	+2f	type 20	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	37	37	same
+value	0	0	same
+bytes	f400e5285b83d81a6d93ec617ce558b7cb4c0321	f400e5285b83d81a6d93ec617ce558b7cb4c0321	same
+relocs	2	2	same
+  reloc	+f	type 20	??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z
+  reloc	+1b	type 20	_free
+IDENTICAL

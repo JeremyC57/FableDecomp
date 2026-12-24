@@ -1,0 +1,5 @@
+# leaf ?_Ufill@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV34@IABQAV34@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??$_Ptr_cat@VCHeader@PKCHandleBasedMemoryPool@@@std@@YI?AU_Scalar_ptr_iterator_tag@0@PAPAVCHeader@PKCHandleBasedMemoryPool@@0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$fill_n@PAPAVCHeader@PKCHandleBasedMemoryPool@@IPAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@IABQAV12@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$_Uninit_fill_n@PAVCHeader@PKCHandleBasedMemoryPool@@IPAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@IABQAV12@AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@U_Scalar_ptr_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$_Uninitialized_fill_n@PAPAVCHeader@PKCHandleBasedMemoryPool@@IPAV12@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@IABQAV12@AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@@Z

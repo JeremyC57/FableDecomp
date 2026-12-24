@@ -55,6 +55,23 @@ public:
     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
 };
 template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+// Fidelity: scaffolding, not retail: the memberwise copy of 0x00F37970 written out, so that the two helpers below equal their homes
+// while the copy constructor itself stays opaque to _M_fill_insert (see Shape above).
+FABLE_FORCEINLINE void _Construct(CGPUScratchBufferTextureManager::CResourceEntry* __p, const CGPUScratchBufferTextureManager::CResourceEntry& __val)
+{
+    if (__p) {
+        __p->ResourceType = __val.ResourceType;
+        __p->Texture = __val.Texture;
+        __p->Surface = __val.Surface;
+        __p->PageIndex = __val.PageIndex;
+        __p->Dimensions = __val.Dimensions;
+        __p->NoLevels = __val.NoLevels;
+        __p->PixelFormat = __val.PixelFormat;
+        __p->MultiSampleType = __val.MultiSampleType;
+        __p->UseageFlags = __val.UseageFlags;
+        __p->MemoryPool = __val.MemoryPool;
+    }
+}
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)   // 0x00F37CC0
 {
@@ -77,7 +94,7 @@ inline _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const 
     return __uninitialized_fill_n(__first, __n, __x, __false_type());
 }
 template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
-inline _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
+FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
                                           const random_access_iterator_tag&, _Distance*)
 {
     for (_Distance __n = __last - __first; __n > 0; --__n)

@@ -1,0 +1,41 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13793 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 35356 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @Fill_n_0047a6e7@12 @fill_C3DClothQuad@12
+orphan check: preprocessor cache 35332 hits, 1076 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35345 hits (1052 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ??$__uninitialized_fill_n@PAUSRecord44@@IU1@@std@@YIPAUSRecord44@@PAU1@IABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Vector_base@VCUnprovenElement_0059ab7c@@V?$allocator@VCUnprovenElement_0059ab7c@@@std@@@std@@QAE@IABV?$allocator@VCUnprovenElement_0059ab7c@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CByteVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement16_00905330@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement16_00cd2ae2@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4Elem@N_00471f60@@QAEAAU01@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4Elem@N_004786cf@@QAEAAU01@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDefWithByteVector@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_00cd2725@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_00cd3625@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBankFileAsyncData_FreeBuffer@@YIXPAVCBankFileAsyncData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct_DefWithByteVector_00d34ec0@@YIXPAUCDefWithByteVector@@ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyAux_SStringListRecord1C_00cdc000@@YIXPAUSStringListRecord1C@@0ABUSFalseType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Inner@CBankFileAsyncData@@QAEXPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement16_00905330@@QAEXPAUCElement16_00905330@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_008b2140@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement16_00905330_00cd3a79@CRetailVector_CElement16_00905330@@QAEXABUCElement16_00905330@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement16_00905330_00cd25e8@@YIPAUCElement16_00905330@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement16_00cd2ae2_00cd2e65@@YIPAUCElement16_00cd2ae2@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement16_00905330_00cd2613@@YIPAUCElement16_00905330@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement16_00cd2ae2_00cd2e90@@YIPAUCElement16_00cd2ae2@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Vector_FreeElements@@YGXPAPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Fill_n_v12@@YIPAUV12@@PAU1@IPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_00656a40@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?construct_00cd2613@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?destroy@Pair@@QAEXPAUAlloc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_00515c20@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  @Fill_n_0047a6e7@12: 0 landed objects define or reference it, 0 not cleared
+  @fill_C3DClothQuad@12: 0 landed objects define or reference it, 0 not cleared

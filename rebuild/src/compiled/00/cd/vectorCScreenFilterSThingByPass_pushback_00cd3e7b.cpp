@@ -1,5 +1,4 @@
 // vector<CScreenFilterSThingByPass>::push_back(const CScreenFilterSThingByPass& x) -- STLport push_back: copy-construct at the finish pointer while capacity remains, else the out-of-line overflow insert
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 // Leaf: ?push_back@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXABUCScreenFilterSThingByPass@@@Z
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
@@ -15,35 +14,12 @@
 // Shape: frame-pointer size TU; `_Construct(finish, x)` is the placement new with VC's null test on the pointer;
 //   finish is re-read and advanced by 16; the overflow call gets (finish, x, a __false_type tag temporary homed in the
 //   dead argument slot [ebp+0Bh], 1, true).
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY           // 0x00CD3DCD
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-struct CScreenFilterSThingByPass {                      // 16 bytes
-    CScriptThing Thing;                                 // +0x00
-    bool         BypassSet;                             // +0x0c
-};
-inline void* operator new(unsigned int, void* where) { return where; }
-namespace std {
-struct __false_type { __false_type() { } };             // empty tag with a user constructor (no byte store)
-template <class T> class allocator { };
-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
-template <class T, class A = allocator<T> > class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-protected:
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x00CD3DCD
-public:
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            _Construct(_M_finish, x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
-template class vector<CScreenFilterSThingByPass>;
-}
+#include "engine/CScreenFilterSThingByPass.h"
+template void std::vector<CScreenFilterSThingByPass>::push_back(const CScreenFilterSThingByPass&);

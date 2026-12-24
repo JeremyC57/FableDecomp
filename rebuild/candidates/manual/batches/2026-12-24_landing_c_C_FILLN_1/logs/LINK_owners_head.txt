@@ -1,0 +1,16 @@
+rc=145 LNK2005/LNK1169 lines=15
+00465a57.obj : error LNK2005: "void __fastcall Fill_n_unsigned_long(unsigned long *,unsigned int,unsigned long &)" (?Fill_n_unsigned_long@@YIXPAKIAAK@Z) already defined in 0046420b.obj
+00467445.obj : error LNK2005: "struct V12 * __fastcall _Fill_n_v12(struct V12 *,unsigned int,struct V12 const *)" (?_Fill_n_v12@@YIPAUV12@@PAU1@IPBU1@@Z) already defined in 00466f54.obj
+004699c9.obj : error LNK2005: "void __fastcall Fill_n_unsigned_long(unsigned long *,unsigned int,unsigned long &)" (?Fill_n_unsigned_long@@YIXPAKIAAK@Z) already defined in 0046420b.obj
+0046ccfc.obj : error LNK2005: "void __fastcall Fill_n_unsigned_long(unsigned long *,unsigned int,unsigned long &)" (?Fill_n_unsigned_long@@YIXPAKIAAK@Z) already defined in 0046420b.obj
+0047a6e7.obj : error LNK2005: @Fill_n_0047a6e7@12 already defined in 00479875.obj
+004e887d.obj : error LNK2005: "void __fastcall Fill_n_unsigned_long(unsigned long *,unsigned int,unsigned long &)" (?Fill_n_unsigned_long@@YIXPAKIAAK@Z) already defined in 0046420b.obj
+004ea0e3.obj : error LNK2005: @fill_C3DClothQuad@12 already defined in 0046b81d.obj
+004eb5bb.obj : error LNK2005: @fill_C3DClothQuad@12 already defined in 0046b81d.obj
+00b28f60.obj : error LNK2005: "struct SElem * __fastcall std::__uninitialized_fill_n(struct SElem *,unsigned long,struct SElem const &,struct __false_type const &)" (?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z) already defined in 00513a00.obj
+00b82cc0.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 008b2580.obj
+00cd2ae2.obj : error LNK2005: "public: __thiscall CScreenFilterSThingByPass::CScreenFilterSThingByPass(struct CScreenFilterSThingByPass const &)" (??0CScreenFilterSThingByPass@@QAE@ABU0@@Z) already defined in 00cbfb7d.obj
+00cd3d0b.obj : error LNK2005: "void __fastcall OnReadFinished(struct AutoTinyActiveFile *)" (?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) already defined in 00cd325f.obj
+00cdd0d0.obj : error LNK2005: "public: __thiscall NScript::CQ_AmbushTradersScript::TeleportData::~TeleportData(void)" (??1TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ) already defined in 00cdbc50.obj
+00f0d600.obj : error LNK2005: "public: __thiscall NScript::CQ_AmbushTradersScript::TeleportData::~TeleportData(void)" (??1TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ) already defined in 00cdbc50.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_FILLN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

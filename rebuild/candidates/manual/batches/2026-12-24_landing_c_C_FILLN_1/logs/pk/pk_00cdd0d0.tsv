@@ -1,0 +1,8 @@
+# leaf ??1?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@QAEXPAUTeleportData@CQ_AmbushTradersScript@NScript@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAUTeleportData@CQ_AmbushTradersScript@NScript@@U123@@std@@YAXPAUTeleportData@CQ_AmbushTradersScript@NScript@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAUTeleportData@CQ_AmbushTradersScript@NScript@@U123@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YAXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ

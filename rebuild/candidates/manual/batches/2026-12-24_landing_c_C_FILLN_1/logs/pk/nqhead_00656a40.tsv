@@ -1,0 +1,5 @@
+00405c10	??2@YAPAXIPAX@Z
+00612830	??$__uninitialized_copy@PAVC2DCoordI@@PAV1@@std@@YIPAVC2DCoordI@@PAV1@00ABU__false_type@0@@Z
+00612860	??$__uninitialized_fill_n@PAVC2DCoordI@@IV1@@std@@YIPAVC2DCoordI@@PAV1@IABV1@ABU__false_type@0@@Z
+00654e67	??$fill@PAVC2DCoordI@@V1@@std@@YIXPAVC2DCoordI@@0ABV1@@Z
+00654ef4	??$__copy_backward@PAVC2DCoordI@@PAV1@H@std@@YIPAVC2DCoordI@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

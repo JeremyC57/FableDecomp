@@ -1,7 +1,6 @@
 #ifndef FABLE_ENGINE_CQ_AMBUSHTRADERSSCRIPT_H
 #define FABLE_ENGINE_CQ_AMBUSHTRADERSSCRIPT_H
-// Original Ego_r TPI 0x1142e; FableWin independently confirms all fields.
-// Layout: native base0x48, QuestFailed+0x48, six vectors+0xa8, CSFlagMap+0x1b8, TeleportInfo+0x1c4; total0x1d0.
+// Original Ego_r TPI 0x1142e; FableWin independently confirms all fields. Layout: native base0x48, QuestFailed+0x48, six vectors+0xa8, CSFlagMap+0x1b8, TeleportInfo+0x1c4; total0x1d0.
 #include "engine/CLevelScriptBase.h"
 #include "engine/CTimer.h"
 #include "fable_string.h"
@@ -17,8 +16,7 @@ class CQ_AmbushTradersScript:public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
 #ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYMEMBER
     // Retail opt-in (chunk 797): the TeleportData record CAT_ConvoyMember::Main 0x00F0CAA0 builds and pushes onto TeleportInfo.
-    // Ego_r.pdb CQ_AmbushTradersScript::TeleportData (32 bytes, struct key U: ??0TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ /
-    // ??1..@@QAE@XZ / ??0..@@QAE@ABU012@@Z): defName +0, appearanceSeed +4, health +8, scriptName +0xc, itemsCarried +0x10 (the retail
+    // Ego_r.pdb CQ_AmbushTradersScript::TeleportData (32 bytes, struct key U: ??0TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ / ??1..@@QAE@XZ / ??0..@@QAE@ABU012@@Z): defName +0, appearanceSeed +4, health +8, scriptName +0xc, itemsCarried +0x10 (the retail
     // STLport vector is 12 bytes: 0x1c). Retail bytes: the out-of-line ctor 0x00F0D470 (CCharString() at +0 / +0xc, zero words
     // +0x10..+0x18, +4 / +8 left unset) and dtor 0x00CDBC50 (the vector<CCharString> at +0x10, then +0xc and +0); Main writes
     // +4 (EntityGetAppearanceSeed), +0 (GetDefName), +8 (GetHealth), +0xc and +0x10. Both declared only (out of line in retail).
@@ -29,7 +27,9 @@ public:
         // (Ego_r.pdb ??0TeleportData@CQ_AmbushTradersScript@NScript@@QAE@ABU012@@Z; the COMDAT 0x00F0CA60 right after PhaseTwo's TU body).
         TeleportData(const TeleportData&);                               // 0x00F0CA60
 #endif
+#ifndef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR
         ~TeleportData();                                                 // 0x00CDBC50
+#endif  // Opt-in (C_FILLN_1, row 0x00CDC000 std::__destroy_aux): the implicit destructor, which that range destroy expands.
         CCharString defName;                                             // +0x00
         unsigned long appearanceSeed;                                    // +0x04
         float health;                                                    // +0x08

@@ -270,3 +270,4 @@ symbol	shape	source	note
 ??_GCTCTavernGameShoveHaPenny@@UAEPAXI@Z	addr:007d2240	C_IPTR_1	slot 0 of the CTCTavernGameShoveHaPenny vftable 0x0126F2F4 that 0x007D09C0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
 ??_GCTCTavernGameCoinGolf@@UAEPAXI@Z	addr:007d4d90	C_IPTR_1	slot 0 of the CTCTavernGameCoinGolf vftable 0x0126F49C that 0x007D49E0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
 ??1CRetailTree_erase00bd8a10@@QAE@XZ	addr:00bd9200	C_LAST_1	unused inline copy in 0x00BD9250, whose local model keeps the old name of the map around 0x00BD8A10; equal to retail at 0x00BD9200, which takes its real name in this kit
+??_GCFireHeartPatternDef@@UAEPAXI@Z	addr:00d34f60	C_FILLN_1	slot 0 of the CFireHeartPatternDef vftable 0x012CCC50 that 0x00D34EC0 stores (reached by the leaf through its class table); 30 bytes, equal to retail

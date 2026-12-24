@@ -1,14 +1,11 @@
-// std::_Fill_n<unsigned long*, unsigned int, unsigned long>
-// Leaf: ?Fill_n_unsigned_long@@YIXPAKIAAK@Z
-// __fastcall(dest in ecx, count in edx, const val& on stack); ret 4.
-// Writes _Val into _Count consecutive slots starting at _First, skipping a
-// store when the slot address is null. VC7.1 /O2 with size-favoring reaches
-// byte parity (index form pins dest into eax + per-iteration value reload).
-#pragma optimize("s",on)
-void __fastcall Fill_n_unsigned_long(unsigned long *_First, unsigned int _Count, unsigned long &_Val)
-{
-    unsigned int i;
-    for (i = 0; i < _Count; ++i)
-        if (_First + i != 0)
-            _First[i] = _Val;
-}
+// std::uninitialized_fill_n<ECreatureGeneratorGenerateType*, unsigned int, ECreatureGeneratorGenerateType >(first, n, x) -- copy-construct n elements from x, a null place skipped; returns first + n
+// Leaf: ??$uninitialized_fill_n@PAW4ECreatureGeneratorGenerateType@@IW41@@std@@YIPAW4ECreatureGeneratorGenerateType@@PAW41@IABW41@@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004699C9, 27 bytes, size-optimised /Gr TU (first in ecx, n in edx, `ret 4`).
+// Identity: its only caller is std::vector<ECreatureGeneratorGenerateType>::_M_fill_insert 0x004698BE, which names this instance.
+// Body: the STLport 4.6 template of the shared stlport/fable_containers.h, explicitly instantiated (form of landed 0x00470BCD / 0x00476505).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#include "stlport/fable_containers.h"
+enum ECreatureGeneratorGenerateType { };                 // enumerators not needed (as 0x00469851, 0x0046988F)
+template ECreatureGeneratorGenerateType* std::uninitialized_fill_n<ECreatureGeneratorGenerateType*,unsigned int,ECreatureGeneratorGenerateType >(ECreatureGeneratorGenerateType*, unsigned int, const ECreatureGeneratorGenerateType&);

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	38	38	same
+value	0	0	same
+bytes	b0eebee55efefa05e98b4839d1187eea774625b0	b0eebee55efefa05e98b4839d1187eea774625b0	same
+relocs	1	1	same
+  reloc	+15	type 20	??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+IDENTICAL

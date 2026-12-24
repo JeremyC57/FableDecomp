@@ -1,0 +1,12 @@
+008b3180 no-home debt copy changed: ??$_Construct@VCCombatAction@@V1@@std@@YAXPAVCCombatAction@@ABV1@@Z
+008b3180 no-home debt copy changed: ??$_Destroy@VCCombatAction@@@std@@YAXPAVCCombatAction@@@Z
+008b3180 no-home debt copy changed: ??0CCombatAction@@QAE@ABV0@@Z
+008b3180 no-home debt copy changed: ??1CCombatAction@@QAE@XZ
+008b3180 no-home debt copy changed: ??4CCombatAction@@QAEAAV0@ABV0@@Z
+008b3180 no-home debt copy changed: ??_GCCombatAction@@QAEPAXI@Z
+00cd36df no-home debt copy changed: ??$_Construct@VCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@ABV1@@Z
+00cd36df no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00cd378d no-home debt copy changed: ??$_Construct@VCScriptGameResourceObjectScriptedThingBase@@V1@@std@@YAXPAVCScriptGameResourceObjectScriptedThingBase@@ABV1@@Z
+00cd3dcd no-home debt copy changed: ??$_Construct@UCScreenFilterSThingByPass@@U1@@std@@YAXPAUCScreenFilterSThingByPass@@ABU1@@Z
+00cd3dcd no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00cd3e7b no-home debt copy changed: ??$_Construct@UCScreenFilterSThingByPass@@U1@@std@@YAXPAUCScreenFilterSThingByPass@@ABU1@@Z

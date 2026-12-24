@@ -1,22 +1,16 @@
 #include <stdio.h>
 
-struct Pair {
-    long first;
-    long second;
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+#include "stlport/fable_containers.h"
+#include "engine/C2DCoordI.h"
 
-struct CArrayPair {
-    Pair* _First;
-    Pair* _Last;
-
-    Pair* begin() const { return _First; }
-    Pair* end() const   { return _Last; }
-    unsigned int size() const { return (unsigned int)(_Last - _First); }
-
-    void erase_00515c20(Pair* _F, Pair* _L);
-    void _Insert_n_00656a40(Pair* _Where, unsigned int _Count, const Pair& _Val);
-
-    void resize(unsigned int _Newsize, const Pair& _Val);
+typedef C2DCoordI Pair;
+class CArrayPair : public std::vector<C2DCoordI> {
+public:
+    CArrayPair(Pair* first, Pair* last) { _M_start = first; _M_finish = last; _M_end_of_storage._M_data = last; }
+    ~CArrayPair() { _M_start = _M_finish = _M_end_of_storage._M_data = 0; }   // the storage is the test's own array
 };
 
 // Stub definitions of the masked members so the link resolves and the two
@@ -31,39 +25,40 @@ static unsigned int g_insertCount;
 static long         g_insertValFirst;
 static long         g_insertValSecond;
 
-void CArrayPair::erase_00515c20(Pair* _F, Pair* _L)
+static Pair* g_first; static Pair* g_last;
+template <> C2DCoordI* std::vector<C2DCoordI>::erase(C2DCoordI* _F, C2DCoordI* _L)
 {
     g_eraseCalled  = 1;
-    g_eraseFromIdx = (long)(_F - _First);
+    g_eraseFromIdx = (long)(_F - g_first);
     g_eraseCount   = (long)(_L - _F);
+    return _F;
 }
 
-void CArrayPair::_Insert_n_00656a40(Pair* _Where, unsigned int _Count, const Pair& _Val)
+template <> void std::vector<C2DCoordI>::_M_fill_insert(C2DCoordI* _Where, unsigned int _Count, const C2DCoordI& _Val)
 {
     g_insertCalled    = 1;
     g_insertCount     = _Count;
-    g_insertValFirst  = _Val.first;
-    g_insertValSecond = _Val.second;
+    g_insertValFirst  = _Val.X;
+    g_insertValSecond = _Val.Y;
     // _Where should be end().
-    if (_Where != _Last) g_insertCalled = 2;
+    if (_Where != g_last) g_insertCalled = 2;
 }
 
 int main()
 {
     Pair buf[5];
     int i;
-    for (i = 0; i < 5; ++i) { buf[i].first = i; buf[i].second = i * 10; }
+    for (i = 0; i < 5; ++i) { buf[i].X = i; buf[i].Y = i * 10; }
 
     Pair val;
-    val.first = 0x1111;
-    val.second = 0x2222;
+    val.X = 0x1111;
+    val.Y = 0x2222;
 
     int ok = 1;
 
     // Case 1: newsize (7) >= size (5) -> INSERT branch, count = 2.
-    CArrayPair a;
-    a._First = &buf[0];
-    a._Last  = &buf[5];   // size == 5
+    CArrayPair a(&buf[0], &buf[5]);   // size == 5
+    g_first = &buf[0]; g_last = &buf[5];
     g_eraseCalled = g_insertCalled = 0;
     g_insertCount = 0;
     a.resize(7u, val);
@@ -74,9 +69,8 @@ int main()
     if (g_insertValSecond != 0x2222) ok = 0;
 
     // Case 2: newsize (3) < size (5) -> ERASE branch, from idx 3, count 2.
-    CArrayPair b;
-    b._First = &buf[0];
-    b._Last  = &buf[5];   // size == 5
+    CArrayPair b(&buf[0], &buf[5]);   // size == 5
+    g_first = &buf[0]; g_last = &buf[5];
     g_eraseCalled = g_insertCalled = 0;
     b.resize(3u, val);
     if (g_eraseCalled != 1) ok = 0;
@@ -85,9 +79,8 @@ int main()
     if (g_eraseCount != 2) ok = 0;              // end() - (begin()+3)
 
     // Case 3: newsize == size (5) -> INSERT branch (jae), count 0.
-    CArrayPair c;
-    c._First = &buf[0];
-    c._Last  = &buf[5];
+    CArrayPair c(&buf[0], &buf[5]);   // size == 5
+    g_first = &buf[0]; g_last = &buf[5];
     g_eraseCalled = g_insertCalled = 0;
     g_insertCount = 999u;
     c.resize(5u, val);
@@ -96,6 +89,6 @@ int main()
     if (g_insertCount != 0u) ok = 0;
 
     if (ok) printf("CARRAY_PAIR_RESIZE_00656FAB_TEST PASS\n");
-    else    printf("CARRAY_PAIR_RESIZE_00475E92_TEST FAIL\n");
+    else    printf("CARRAY_PAIR_RESIZE_00656FAB_TEST FAIL\n");
     return ok ? 0 : 1;
 }
