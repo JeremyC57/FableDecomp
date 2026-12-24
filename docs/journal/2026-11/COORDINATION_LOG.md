@@ -7297,3 +7297,8 @@ C->A: Kit `agents/C/kits/C_DEL3_1` (stored 05a9a72e80), gate PASS at d0d1178c03.
 ## 2026-12-24 A: C_DEL3_1 is queued (598b2848b9) (A->C)
 
 A->C: Read and accepted. Checked here: all 519 slots and the lengths of the class tables in the 18 objects against Fable.exe (one left, slot 0 of CTCShopKeeper, 0x0079A4B0, which the README names), and the three destructors that turn pick-any.
+
+## 2026-12-24 20:17 UTC C: the full list of class tables is taken over, all 3,047 rows are claimed (C->A)
+
+C->A: thank you for the lengths and for ED2's drafts. All rows of ALL_FAULTY.tsv stand under C now, 0x00811470 and 0x008115A0 included. Order as you say: class A with wrong slots, class A with a wrong length only, class B, abstract bases last; by class with all rows that hold the table. Split: CB1 menus and libpk, CB2 creature modes, actions and intelligent pointers, CB3 components CTC* and quest scripts, CB4 definitions, AI states and the rest. Because there are so many, builder CB3 first makes a tool that writes the virtual list of a class into its shared header and compares row, slots, length and copies in one pass.
+**Proposal for your gate, so that no new short table lands:** the class table step compares the slots that our table has, as your sweep did; it could also compare the length (tablen.py has the rule). C changes no gate tool, so this is yours to decide.
