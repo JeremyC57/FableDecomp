@@ -5423,3 +5423,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00bd9b50	naming	claimed	kit C_GPLAND_1: home of CEngineLandscapeMemoryManager::Defragment gets its name with its callers (builder CB2)
 2026-12-24	C	007400e0	naming	claimed	kit C_MODEDEL_1: deleting destructor of CModeSitBench (builder CB2)
 2026-12-24	C	004e74f8,0074ab00	naming	claimed	given by A from B's released rows: destructors ~CTCCarrying and ~CTCCreatureGenerator, with their deleting destructors 004e74dc and 0074dd90 (builder CB3)
+2026-12-24	C	008d9530,engine/NCreatureMode_CModeBerserk.h,engine/NCreatureMode_CModeCarryingWeaponStand.h	naming	claimed	given by A (log, A 20:13 UTC) for the row: kit C_MODETAB_2, the modes CModeBerserk and CModeCarryingWeaponStand (builder CB2)
