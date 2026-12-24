@@ -5223,3 +5223,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00668ab0,00945e70,00a5d7c0,00bac320	naming	claimed	C_R2PLAIN_4 / C_R2PLAIN_1-5 (CB4)
 2026-12-24	C	005df610,005df710,005df840,005db200,005db320,005db430,005dbda0,0054a5d0,0054c250,005540f0	naming	claimed	C_TABFN_4 (CB3): animation components, table slots
 2026-12-24	C	00456903,004dd924	naming	claimed	C_R3PLAIN_1 (CB2): twin of 004568bc, and its last caller
+2026-12-24	C	006d7640,006d7f20,006d80e0	naming	claimed	C_R3PLAIN_2 (CB4): signature of 006d75c0 and its callers
