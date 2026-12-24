@@ -1,0 +1,4 @@
+# leaf ??_GCCreatureAction_DragonSwoop@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	008f57f0	b	pickany	81	81	n	n	??0CCreatureAction_DragonSwoop@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?CopyDragonSwoop@?A0x3fec215c@@YAPAVCCreatureActionBase@@ABVCCreatureAction_DragonSwoop@@@Z

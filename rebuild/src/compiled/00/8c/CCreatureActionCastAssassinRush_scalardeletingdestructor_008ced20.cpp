@@ -1,18 +1,7 @@
-#pragma optimize("t", on)
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();   // 0x0062E900
-};
-// Naming (NF423, 2026-11-25): the member release 0x0048C5C0 now binds its PDB spelling ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ (FableWin.pdb name set; the self row's
-//   Leaf), called on the member through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?DestructMember_0048c5c0@@YIXPAX@Z. Object otherwise unchanged.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
-#include "engine/CCountedPointer.h"
-class CCreatureActionBase;
-void* __fastcall CCreatureAction_CastAssassinRush_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
-{
-    reinterpret_cast<CCountedPointer<CCreatureActionBase>*>(static_cast<unsigned char*>(action) + 300)->CCountedPointer<CCreatureActionBase>::~CCountedPointer();
-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// CCreatureAction_CastAssassinRush::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_CastAssassinRush
+// Leaf: ??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008CED20, 43 bytes, thiscall.
+// Name: Ego_r.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008CEF50 stores proves the class.
+// The compiler writes this function together with the class table: it is a copy in the object of 0x008CEF50, equal to Fable.exe here in bytes and calls.
+//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+#include "../src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008cef50.cpp"

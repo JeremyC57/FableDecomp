@@ -1,0 +1,85 @@
+addr       parity           behav  name
+0062ed20   WARN STANDIN_LEAF ??_GCCreatureActionBase@@UAEPAXI@Z (catalog CCreatureActionBase::`scalar_deleting_destructor'; names another function)
+0062ed20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007ed4e0   WARN STANDIN_LEAF ??_GCCreatureAction_GiveMoneyToThing@@UAEPAXI@Z (catalog CCreatureAction_GiveMoneyToThing::`scalar_deleting_destructor'; names another function)
+007ed4e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084ac40   WARN STANDIN_LEAF ??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z (catalog CCreatureAction_ShopkeeperGetOut::`scalar_deleting_destructor'; names another function)
+0084ac40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008550c0   WARN STANDIN_LEAF ??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z (catalog CCreatureAction_SpiritHitResponse::`scalar_deleting_destructor'; names another function)
+008550c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c00e0   WARN STANDIN_LEAF ??_GCCreatureAction_Ambush@@UAEPAXI@Z (catalog CCreatureAction_Ambush::`scalar_deleting_destructor'; names another function)
+008c00e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cc450   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z (catalog CCreatureAction_SummonerLightningOrbInto::`scalar_deleting_destructor'; names another function)
+008cc450   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008d60f0   WARN STANDIN_LEAF ??_GCCreatureAction_FireMissileTest@@UAEPAXI@Z (catalog CCreatureAction_FireMissileTest::`scalar_deleting_destructor'; names another function)
+008d60f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008f56e0   WARN STANDIN_LEAF ??_GCCreatureAction_DragonSwoop@@UAEPAXI@Z (catalog CCreatureAction_DragonSwoop::`scalar_deleting_destructor'; names another function)
+008f56e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c9690   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingStuck@@UAEPAXI@Z (catalog CCreatureAction_BanditKingStuck::`scalar_deleting_destructor'; names another function)
+008c9690   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  0062ed20 RELOCATION_MATCH CCreatureActionBase::??_GCCreatureActionBase@@UAEPAXI@Z
+  007ed4e0 RELOCATION_MATCH CCreatureAction_GiveMoneyToThing::??_GCCreatureAction_GiveMoneyToThing@@UAEPAXI@Z
+  0084ac40 RELOCATION_MATCH CCreatureAction_ShopkeeperGetOut::??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z
+  008550c0 RELOCATION_MATCH CCreatureAction_SpiritHitResponse::??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z
+  008c00e0 RELOCATION_MATCH CCreatureAction_Ambush::??_GCCreatureAction_Ambush@@UAEPAXI@Z
+  008cc450 RELOCATION_MATCH CCreatureAction_SummonerLightningOrbInto::??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z
+  008d60f0 RELOCATION_MATCH CCreatureAction_FireMissileTest::??_GCCreatureAction_FireMissileTest@@UAEPAXI@Z
+  008f56e0 RELOCATION_MATCH CCreatureAction_DragonSwoop::??_GCCreatureAction_DragonSwoop@@UAEPAXI@Z
+  008c9690 RELOCATION_MATCH CCreatureAction_BanditKingStuck::??_GCCreatureAction_BanditKingStuck@@UAEPAXI@Z
+addr       parity           behav  name
+00693c70   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00693c70   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00693c70   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00693c70   RELOCATION_MATCH PASS   CCreatureActionBase
+007ed700   RELOCATION_MATCH PASS   CCreatureAction_GiveMoneyToThing
+0084b540   WARN STANDIN_LEAF ??_GCCreatureAction_PickUpThingAtTable@@UAEPAXI@Z (catalog CCreatureAction_PickUpThingAtTable::`scalar_deleting_destructor'; names another function)
+0084b540   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00855d20   WARN STANDIN_LEAF ??_GCCreatureAction_BlockBase@@UAEPAXI@Z (catalog CCreatureAction_BlockBase::`scalar_deleting_destructor'; names another function)
+00855d20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c96f0   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingStuckGetHit@@UAEPAXI@Z (catalog CCreatureAction_BanditKingStuckGetHit::`scalar_deleting_destructor'; names another function)
+008c96f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ced20   WARN STANDIN_LEAF ??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z (catalog CCreatureAction_CastAssassinRush::`scalar_deleting_destructor'; names another function)
+008ced20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4c80   WARN STANDIN_LEAF ??_GCCreatureAction_ScorpionTailWithdraw@@UAEPAXI@Z (catalog CCreatureAction_ScorpionTailWithdraw::`scalar_deleting_destructor'; names another function)
+008e4c80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00916610   WARN STANDIN_LEAF ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z (catalog CCreatureAction_PickUpGoods::`scalar_deleting_destructor'; names another function)
+00916610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 8
+  00693c70 RELOCATION_MATCH CCreatureActionBase::??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z
+  007ed700 RELOCATION_MATCH CCreatureAction_GiveMoneyToThing::??0CCreatureAction_GiveMoneyToThing@@QAE@ABV0@@Z
+  0084b540 RELOCATION_MATCH CCreatureAction_PickUpThingAtTable::??_GCCreatureAction_PickUpThingAtTable@@UAEPAXI@Z
+  00855d20 RELOCATION_MATCH CCreatureAction_BlockBase::??_GCCreatureAction_BlockBase@@UAEPAXI@Z
+  008c96f0 RELOCATION_MATCH CCreatureAction_BanditKingStuckGetHit::??_GCCreatureAction_BanditKingStuckGetHit@@UAEPAXI@Z
+  008ced20 RELOCATION_MATCH CCreatureAction_CastAssassinRush::??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z
+  008e4c80 RELOCATION_MATCH CCreatureAction_ScorpionTailWithdraw::??_GCCreatureAction_ScorpionTailWithdraw@@UAEPAXI@Z
+  00916610 RELOCATION_MATCH CCreatureAction_PickUpGoods::??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z
+addr       parity           behav  name
+006a0880   WARN STANDIN_LEAF ??_GCCreatureAction_UseObject@@UAEPAXI@Z (catalog CCreatureAction_UseObject::`scalar_deleting_destructor'; names another function)
+006a0880   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084aae0   WARN STANDIN_LEAF ??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z (catalog CCreatureAction_PlayIntoLoopOutOfAnimation::`scalar_deleting_destructor'; names another function)
+0084aae0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084c9a0   RELOCATION_MATCH PASS   CCreatureAction_PickUpThingAtTable
+0085bc40   WARN STANDIN_LEAF ??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z (catalog CCreatureActionHero180RunningTurn::`scalar_deleting_destructor'; names another function)
+0085bc40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c9860   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c9860   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BanditKingStuck (engine/CCreatureAction_BanditKingStuck.h)
+008c9860   RELOCATION_MATCH PASS   CCreatureAction_BanditKingStuck
+008ced50   WARN STANDIN_LEAF ??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z (catalog CCreatureAction_CastBattleCharge::`scalar_deleting_destructor'; names another function)
+008ced50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4ca0   WARN STANDIN_LEAF ??_GCCreatureAction_ScorpionTailPlunge@@UAEPAXI@Z (catalog CCreatureAction_ScorpionTailPlunge::`scalar_deleting_destructor'; names another function)
+008e4ca0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009538b0   WARN STANDIN_LEAF ??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z (catalog CCreatureAction_DragonRearUpFull::`scalar_deleting_destructor'; names another function)
+009538b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 8
+  006a0880 RELOCATION_MATCH CCreatureAction_UseObject::??_GCCreatureAction_UseObject@@UAEPAXI@Z
+  0084aae0 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z
+  0084c9a0 RELOCATION_MATCH CCreatureAction_PickUpThingAtTable::??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z
+  0085bc40 RELOCATION_MATCH CCreatureActionHero180RunningTurn::??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z
+  008c9860 RELOCATION_MATCH CCreatureAction_BanditKingStuck::??0CCreatureAction_BanditKingStuck@@QAE@ABV0@@Z
+  008ced50 RELOCATION_MATCH CCreatureAction_CastBattleCharge::??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z
+  008e4ca0 RELOCATION_MATCH CCreatureAction_ScorpionTailPlunge::??_GCCreatureAction_ScorpionTailPlunge@@UAEPAXI@Z
+  009538b0 RELOCATION_MATCH CCreatureAction_DragonRearUpFull::??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z

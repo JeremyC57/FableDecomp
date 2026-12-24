@@ -1,0 +1,20 @@
+# leaf ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CCreaturePointer@@QAE@PAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreaturePointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThingPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimationEntryPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CCutSceneEventMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCActionEventPointer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCThingPointer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCActionEventPointer@@@@QAE@ABU?$CAllocator@UCActionEventPointer@@@@PAUCActionEventPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCThingPointer@@@@QAE@ABU?$CAllocator@UCThingPointer@@@@PAUCThingPointer@@@Z
+EQ_AMBIG	NEQ	004d6915	t	pickany	30	28	n	y	??_GCCreaturePointer@@UAEPAXI@Z
+EQ_AMBIG	EQ	00668c50	t	pickany	30	30	n	y	??_GCCreaturePointer@@UAEPAXI@Z
+EQ	EQ	004a9710	t	pickany	30	30	n	y	??_GCThingPointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCActionEventPointer@@@@QAE@ABU?$CAllocator@UCActionEventPointer@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCThingPointer@@@@QAE@ABU?$CAllocator@UCThingPointer@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@UCActionEventPointer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@UCThingPointer@@@@QAE@XZ
+NEQ	NEQ	0062ed20	b,c	pickany	48	30	n	y	??_GCCreatureActionBase@@UAEPAXI@Z

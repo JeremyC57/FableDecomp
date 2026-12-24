@@ -1,0 +1,27 @@
+orphan check: 23 symbols to census (--symbols)
+orphan check: 24520 landed candidate objects
+orphan check: preprocessor cache 25178 hits, 20 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24500 hits (678 of them thin rows read from their unit), 20 compiled ($S/orphan_cache)
+  ??_GCCreatureActionBase@@UAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_Ambush@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BanditKingStuck@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_BanditKingStuckGetHit@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BattleChargeImpact@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BattleChargeMiss@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BlockBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_DragonSwoop@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_FireMissileTest@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_GiveMoneyToThing@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_PickUpThingAtTable@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCCreatureAction_ScorpionTailPlunge@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_ScorpionTailWithdraw@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_UseObject@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

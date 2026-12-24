@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693c70.cpp: 68 declarations added to the local model of CCreatureActionBase, which has a shared header

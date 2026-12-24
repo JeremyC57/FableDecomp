@@ -1,0 +1,3 @@
+0084ac40.obj ??_7CCreatureAction_ShopkeeperGetOut@@6B@ retail 01273fcc slots 70 OK notes 0
+  0 OK 0084ac40 ??_ECCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

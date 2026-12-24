@@ -1,0 +1,2 @@
+stand-in 00693c70 -> 00696830 ?Reset@CAnimationEntryPointer@@QAEXPAVCAnimationEntry@@@Z | home self ?Reset@CCountedPointer_00696560@@QAEXPAX@Z
+CALLTARGETS C_ACTTAB_2: 105 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

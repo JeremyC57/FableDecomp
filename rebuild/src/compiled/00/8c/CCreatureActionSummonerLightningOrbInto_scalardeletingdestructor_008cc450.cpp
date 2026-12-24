@@ -1,18 +1,7 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#pragma optimize("t", on)
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();   // 0x0062E900
-};
-void* __fastcall CCreatureAction_SummonerLightningOrbInto_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// CCreatureAction_SummonerLightningOrbInto::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of the class table of CCreatureAction_SummonerLightningOrbInto
+// Leaf: ??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008CC450, 43 bytes, thiscall.
+// Name: Ego_d.pdb (FableWin.pdb has the ??_E form of the same function). The class table that 0x008CC5A0 stores proves the class.
+// The compiler writes this function together with the class table: it is a copy in the object of 0x008CC5A0, equal to Fable.exe here in bytes and calls.
+//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+#include "../src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_Clone_008cc5a0.cpp"

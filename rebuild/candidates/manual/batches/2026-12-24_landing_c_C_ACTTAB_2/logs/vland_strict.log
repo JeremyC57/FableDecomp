@@ -1,0 +1,20 @@
+addr       parity           behav  name
+006a0d50   RELOCATION_MATCH PASS   CCreatureAction_UseObject
+008cedd0   WARN STANDIN_LEAF ??_GCCreatureAction_BattleChargeMiss@@UAEPAXI@Z (catalog CCreatureAction_BattleChargeMiss::`scalar_deleting_destructor'; names another function)
+008cedd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  006a0d50 RELOCATION_MATCH CCreatureAction_UseObject::??0CCreatureAction_UseObject@@QAE@ABV0@@Z
+  008cedd0 RELOCATION_MATCH CCreatureAction_BattleChargeMiss::??_GCCreatureAction_BattleChargeMiss@@UAEPAXI@Z
+addr       parity           behav  name
+008c9690   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingStuck@@UAEPAXI@Z (catalog CCreatureAction_BanditKingStuck::`scalar_deleting_destructor'; names another function)
+008c9690   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  008c9690 RELOCATION_MATCH CCreatureAction_BanditKingStuck::??_GCCreatureAction_BanditKingStuck@@UAEPAXI@Z
+addr       parity           behav  name
+008ced90   WARN STANDIN_LEAF ??_GCCreatureAction_BattleChargeImpact@@UAEPAXI@Z (catalog CCreatureAction_BattleChargeImpact::`scalar_deleting_destructor'; names another function)
+008ced90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  008ced90 RELOCATION_MATCH CCreatureAction_BattleChargeImpact::??_GCCreatureAction_BattleChargeImpact@@UAEPAXI@Z

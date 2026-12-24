@@ -1,0 +1,2 @@
+  CURED ??_7CCreatureActionBase@@6B@ 01259d24
+VTBETTER 00693c70 tables compared: HEAD 2 of 3, now 2 of 3; cured or new 1, gone 0, stopping 0

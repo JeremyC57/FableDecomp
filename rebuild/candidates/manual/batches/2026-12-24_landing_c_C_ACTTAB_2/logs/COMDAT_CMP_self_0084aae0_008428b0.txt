@@ -1,0 +1,10 @@
+selection	2	2	same
+size	54	54	same
+value	0	0	same
+bytes	b18ffd05c46e1dda4fad525900e05b2cf9fd204b	b18ffd05c46e1dda4fad525900e05b2cf9fd204b	same
+relocs	4	4	same
+  reloc	+a	type 20	??1CCharString@@QAE@XZ
+  reloc	+15	type 20	??1CCharString@@QAE@XZ
+  reloc	+1c	type 20	??1CCreatureActionBase@@UAE@XZ
+  reloc	+29	type 20	??3@YAXPAX@Z
+IDENTICAL

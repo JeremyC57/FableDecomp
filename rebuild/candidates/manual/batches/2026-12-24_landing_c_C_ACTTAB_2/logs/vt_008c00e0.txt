@@ -1,0 +1,3 @@
+008c00e0.obj ??_7CCreatureAction_Ambush@@6B@ retail 0127ff14 slots 81 OK notes 0
+  0 OK 008c00e0 ??_ECCreatureAction_Ambush@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

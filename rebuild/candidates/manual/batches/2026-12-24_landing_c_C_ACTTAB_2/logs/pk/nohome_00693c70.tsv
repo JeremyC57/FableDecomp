@@ -1,0 +1,15 @@
+??0?$CAllocProxy@UCActionEventPointer@@@@QAE@ABU?$CAllocator@UCActionEventPointer@@@@PAUCActionEventPointer@@@Z
+??0?$CAllocProxy@UCThingPointer@@@@QAE@ABU?$CAllocator@UCThingPointer@@@@PAUCThingPointer@@@Z
+??0?$CAllocator@UCActionEventPointer@@@@QAE@XZ
+??0?$CAllocator@UCThingPointer@@@@QAE@XZ
+??0?$CVector@UCActionEventPointer@@@@QAE@XZ
+??0?$CVector@UCThingPointer@@@@QAE@XZ
+??0?$CVectorBase@UCActionEventPointer@@@@QAE@ABU?$CAllocator@UCActionEventPointer@@@@@Z
+??0?$CVectorBase@UCThingPointer@@@@QAE@ABU?$CAllocator@UCThingPointer@@@@@Z
+??0C3DVector@@QAE@XZ
+??0CAnimationEntryPointer@@QAE@XZ
+??0CCreaturePointer@@QAE@PAVCThingCreatureBase@@@Z
+??0CCutSceneEventMap@@QAE@XZ
+??0CThingPointer@@QAE@XZ
+??1CCreaturePointer@@UAE@XZ
+??1CThingPointer@@UAE@XZ

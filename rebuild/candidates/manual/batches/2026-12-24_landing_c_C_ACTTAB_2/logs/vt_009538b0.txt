@@ -1,0 +1,3 @@
+009538b0.obj ??_7CCreatureAction_DragonRearUpFull@@6B@ retail 01293404 slots 81 OK notes 0
+  0 OK 009538b0 ??_ECCreatureAction_DragonRearUpFull@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

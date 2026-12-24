@@ -1,0 +1,5 @@
+# leaf ??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@ABV0@@Z
+EQ	EQ	0048c5c0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	008cef50	b	strong	153	153	n	n	??0CCreatureAction_CastAssassinRush@@QAE@ABV0@@Z

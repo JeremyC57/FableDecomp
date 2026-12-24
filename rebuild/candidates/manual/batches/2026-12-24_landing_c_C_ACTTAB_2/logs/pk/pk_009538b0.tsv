@@ -1,0 +1,4 @@
+# leaf ??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCreatureAction_DragonRearUpFull@@QAE@ABV0@@Z
+EQ	EQ	00953a80	c	strong	65	65	n	n	?Clone@CCreatureAction_DragonRearUpFull@@UBEPAVCCreatureActionBase@@XZ

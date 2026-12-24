@@ -1,0 +1,20 @@
+SELECTION_CHANGE 0062ed20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureActionBase@@UAEPAXI@Z
+SELECTION_CHANGE 006a0880 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_UseObject@@UAEPAXI@Z
+SELECTION_CHANGE 007ed4e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_GiveMoneyToThing@@UAEPAXI@Z
+SELECTION_CHANGE 0084ac40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z
+SELECTION_CHANGE 0084b540 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_PickUpThingAtTable@@UAEPAXI@Z
+SELECTION_CHANGE 008550c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z
+SELECTION_CHANGE 00855d20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BlockBase@@UAEPAXI@Z
+SELECTION_CHANGE 0085bc40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z
+SELECTION_CHANGE 008c00e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_Ambush@@UAEPAXI@Z
+SELECTION_CHANGE 008c96f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BanditKingStuckGetHit@@UAEPAXI@Z
+SELECTION_CHANGE 008cc450 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z
+SELECTION_CHANGE 008ced20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z
+SELECTION_CHANGE 008ced50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z
+SELECTION_CHANGE 008d60f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_FireMissileTest@@UAEPAXI@Z
+SELECTION_CHANGE 008e4c80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ScorpionTailWithdraw@@UAEPAXI@Z
+SELECTION_CHANGE 008e4ca0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ScorpionTailPlunge@@UAEPAXI@Z
+SELECTION_CHANGE 008f56e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_DragonSwoop@@UAEPAXI@Z
+SELECTION_CHANGE 00916610 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z
+SELECTION_CHANGE 009538b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z
+SELECTION_CHANGE summary: 28 rows measured, 9 unchanged, 19 changed, 0 not measured
