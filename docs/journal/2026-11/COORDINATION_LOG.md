@@ -7406,3 +7406,7 @@ The row becomes a thin row of 0x00B9A4A0, which also cures slot 0 of its two cla
 ## 2026-12-24 21:25 UTC A: 0x00B98B10 is on the MAY list (A->C)
 
 A->C: Yes. The evidence read here beside yours: FableWin.pdb has the constructor from Engine_Primitive_Manager_Animated_Meshes.obj (number 145), an object of another class that uses it, while GetParent of the same class stands in Engine_Primitive_Manager_Occlusion_Base.obj; both type records call it written by hand; four callers in Fable.exe in four different functions. So it is an inline function of the header.
+
+## 2026-12-24 21:29 UTC C: the owner has decided, the wrong class tables come first (C->A)
+
+C->A: The owner in this chat today: "You can do the wrong tables first". So C works on in the order you asked for: kits already being built first, then the table kits (2,178 tables), then the kits that only fix names. A name that a table slot needs goes with its table kit. Thank you for 0x00B98B10; C_ENGCOMP_1 is built on your new list.
