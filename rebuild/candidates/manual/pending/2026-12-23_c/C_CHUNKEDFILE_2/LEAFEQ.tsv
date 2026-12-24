@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+00aa5b30	?CreateNewInstance@C3DMeshFileXUVTangentChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ
+00aa6a60	?ReadFromFile@C3DMeshFileXUVTangentChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?Resize@?$CArray@VC3DVector@@@@QAEXKABVC3DVector@@@Z	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z
+00aa9e10	??0C3DMeshFileDummyObjectChunk@@QAE@XZ	??0C3DMeshFileDummyObjectChunk@@QAE@XZ
+00abc780	??0C3DMeshFileVerticesChunk@@QAE@XZ	??0C3DMeshFileVerticesChunk@@QAE@XZ
+00abc7b0	??1C3DMeshFileVerticesChunk@@UAE@XZ	??1C3DMeshFileVerticesChunk@@UAE@XZ
+00abc800	?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ
+00abd150	?ReadFromFile@C3DMeshFileVerticesChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?Erase@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@0@Z	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z
+00abd150	?ReadFromFile@C3DMeshFileVerticesChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?Insert@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@KABV2@@Z	?_M_fill_insert@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXPAVC3DVertex2@@IABV3@@Z
+00abec70	?GetChunkDescription@C3DMeshFileVerticesChunk_Methods@@QBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ
+00abee10	??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z	??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z
+00ac2920	?WriteToFile@C3DMeshFilePartitionChunk_Methods@@QAEXPAXH@Z	?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	?N@C3DMeshPartitionElement@@QAEXPAX@Z	?WriteToFile@C3DMeshPartitionElement@@QBEXAAVCDataOutputStream@@@Z
+00ac2970	?ReadFromFile@C3DMeshFilePartitionChunk_Methods@@QAEXAAVCDataInputStream@@JAAVCChunkedFileLoader@@@Z	?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00ac29c0	?CreateNewInstance@C3DMeshFilePartitionChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ	??_7C3DMeshFilePartitionChunkRetail@@6B@	??_7C3DMeshFilePartitionChunk@@6B@

@@ -1,0 +1,1008 @@
+diff --git a/rebuild/include/engine/C3DMeshFilePartitionChunk.h b/rebuild/include/engine/C3DMeshFilePartitionChunk.h
+index b02e17a7c7..6b5a462560 100644
+--- a/rebuild/include/engine/C3DMeshFilePartitionChunk.h
++++ b/rebuild/include/engine/C3DMeshFilePartitionChunk.h
+@@ -11,6 +11,23 @@
+ class C3DMeshPartitionElement;
+ class CCPPointerInfo;
+ 
++#ifdef FABLE_RETAIL_C3DMESHFILEPARTITIONCHUNK
++// Add-only opt-in (row 0x00AC29C0): the class with its base and its virtual functions, as both PDBs give them, in the slot order of the class
++// table that 0x00AC29C0 stores. The layout is the one below: the counted pointer PartitionTree stands at +0x10.
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#include "fable_string.h"
++#include "engine/CChunkedFileChunk.h"
++#include "engine/CCountedPointer.h"
++class C3DMeshFilePartitionChunk : public CChunkedFileChunk {
++public:
++    CCountedPointer<C3DMeshPartitionElement> PartitionTree;                                 // +0x10
++    C3DMeshFilePartitionChunk() : CChunkedFileChunk("MPRT") { }                             // inline in 0x00AC29C0
++    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7
++    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8
++    virtual CChunkedFileChunk* CreateNewInstance() const;                                   // slot 9 0x00AC29C0
++};
++FABLE_STATIC_ASSERT(sizeof(C3DMeshFilePartitionChunk) == 0x18);
++#else
+ #pragma pack(push, 1)
+ class C3DMeshFilePartitionChunk {
+ public:
+@@ -23,9 +40,10 @@ public:
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(C3DMeshFilePartitionChunk) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFilePartitionChunk, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFilePartitionChunk, PartitionTree_Data) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFilePartitionChunk, PartitionTree_Info) == 0x14);
++FABLE_STATIC_ASSERT_AT(26, sizeof(C3DMeshFilePartitionChunk) == 0x18);
++FABLE_STATIC_ASSERT_AT(27, offsetof(C3DMeshFilePartitionChunk, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(28, offsetof(C3DMeshFilePartitionChunk, PartitionTree_Data) == 0x10);
++FABLE_STATIC_ASSERT_AT(29, offsetof(C3DMeshFilePartitionChunk, PartitionTree_Info) == 0x14);
++#endif
+ 
+ #endif // FABLE_ENGINE_C3DMESHFILEPARTITIONCHUNK_H
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp
+index d379fb8a06..381d3c459f 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp
+@@ -1,4 +1,5 @@
+ // C3DMeshFileDummyObjectChunk::C3DMeshFileDummyObjectChunk() -- inlined helper-point base ctor with chunk type "HDMY", then zero Direction and UseLocalOrigin
++// Leaf: ??0C3DMeshFileDummyObjectChunk@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA9E10, length 80 bytes.
+ // Callees: 0x00AA8360 CChunkedFileSuperChunk ctor, 0x0099E4B0 CCharString::CCharString()
+ // Two vtable stores: the inlined C3DMeshFileHelperPointChunk(const char*) base constructor installs its own
+@@ -9,13 +10,17 @@
+ // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
+ // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
+ // with the PDB member names and says so here instead of including the disagreeing header.
+-class CCharString { public:
+-    CCharString();                                      // 0x0099E4B0 default
+-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
+-    CCharString(const CCharString& other);              // 0x0099EC30 copy
+-    ~CCharString();                                     // 0x0099EAE0
+-    void* m_pStringData;                                // CCharStringData*
+-};
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#include "engine/CChunkedFileChunk.h"
++#include "engine/CChunkedFileSuperChunk.h"
++class CCharString;
++class CChunkedFileChunk;
++class CChunkedFileLoader;
++class CChunkedFileSaver;
++class CDataInputStream;
++class CDataOutputStream;
++
+ CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+ CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
+ CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
+@@ -34,21 +39,6 @@ class CDataOutputStream { public:
+ };
+ 
+ // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
+-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
+-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
+-    virtual void v1();
+-    virtual CCharString GetChunkInfo() const;                    // slot 2
+-    virtual void v3();
+-    virtual void v4();
+-    virtual void v5();
+-    virtual void v6();
+-    virtual void v7();
+-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
+-    protected:
+-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
+-    public:
+-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
+-};
+ 
+ // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
+ struct CChunkedFileChunkFactory {
+@@ -58,7 +48,15 @@ struct CChunkedFileChunkFactory {
+ };
+ // ------------------------------------------------------------------------------------------------
+ 
+-class C3DMeshFileHelperPointChunk : public CChunkedFileSuperChunk { public:
++class C3DMeshFileHelperPointChunk : public CChunkedFileSuperChunk {
++public:
++    // slot 0: the implicit destructor, 0x00AAB150
++    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAB130
++    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA96B0
++    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA9BA0
++    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA98B0
++    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA9DA0
++private: public:
+     C3DVector   Position;      // +0x2c (PDB +0x34)
+     long        SubMeshIndex;  // +0x38 (PDB +0x40)
+     long        BoneIndex;     // +0x3c (PDB +0x44)
+@@ -68,16 +66,22 @@ protected:
+     // used by the derived dummy-object chunk, which passes its own chunk type
+     C3DMeshFileHelperPointChunk(const char* chunkType)
+         : CChunkedFileSuperChunk(chunkType), SubMeshIndex(-1), BoneIndex(-1) {}
+-public:
+-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
+ };
+ 
+-class C3DMeshFileDummyObjectChunk : public C3DMeshFileHelperPointChunk { public:
++class C3DMeshFileDummyObjectChunk : public C3DMeshFileHelperPointChunk {
++public:
++    // slot 0: the implicit destructor, 0x00AAB1A0
++    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAB180
++    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA9910
++    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA9E60
++    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA9A70
++    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAA0C0
++private: public:
+     C3DVector   Direction;       // +0x44 (PDB +0x4c)
+     CMatrix3x4  Transform;       // +0x50 (PDB +0x58)  left uninitialised by the constructor
+     bool        UseLocalOrigin;  // +0x80 (PDB +0x88)  sizeof == 0x84
+     C3DMeshFileDummyObjectChunk();
+-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
++    
+ };
+ 
+ C3DMeshFileDummyObjectChunk::C3DMeshFileDummyObjectChunk()
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_CreateNewInstance_00aaa0c0.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_CreateNewInstance_00aaa0c0.cpp
+index 71382cf7d8..1e4d0935ec 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_CreateNewInstance_00aaa0c0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_CreateNewInstance_00aaa0c0.cpp
+@@ -1,20 +1,19 @@
+-// C3DMeshFileDummyObjectChunkFactory::CreateNewInstance() -- registers `new C3DMeshFileDummyObjectChunk` (out-of-line ctor @ 0x00AA9E10, 0x84 bytes) through factory slot 10
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAA0C0, length 64 bytes.
+-// Callees: 0x00BFEA1A operator new, 0x00AA9E10 C3DMeshFileDummyObjectChunk ctor, vslot +0x28
+-//
+-// ---- shared retail model for the C3DMeshFile*Chunk family (TLC Fable.exe) -----------------------
+-// The PDB header rebuild/include/engine/<Class>.h comes from Ego_r.pdb, a later build in which the
+-// C3DMeshFileChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
+-// lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
+-// with the PDB member names and says so here instead of including the disagreeing header.
+-class CCharString { public:
+-    CCharString();                                      // 0x0099E4B0 default
+-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
+-    CCharString(const CCharString& other);              // 0x0099EC30 copy
+-    ~CCharString();                                     // 0x0099EAE0
+-    void* m_pStringData;                                // CCharStringData*
+-};
++// C3DMeshFileDummyObjectChunk::CreateNewInstance() const: hands `new C3DMeshFileDummyObjectChunk` (constructor 0x00AA9E10, 0x84 bytes) to InitNewInstance (slot 10)
++// Leaf: ?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ
++// Name: Ego_r.pdb and FableWin.pdb; slot 9 of the class table 0x0129E5F4.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAA0C0, 64 bytes.
++// Layout: retail's CChunkedFileSuperChunk base has 0x2c bytes, 8 fewer than in Ego_r.pdb. The class stands here with the PDB's member names, as in 0x00AA9E10.
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#include "engine/CChunkedFileChunk.h"
++#include "engine/CChunkedFileSuperChunk.h"
++class CCharString;
++class CChunkedFileChunk;
++class CChunkedFileLoader;
++class CChunkedFileSaver;
++class CDataInputStream;
++class CDataOutputStream;
++
+ CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+ CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
+ CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
+@@ -32,30 +31,25 @@ class CDataOutputStream { public:
+     void WriteNullTerminatedString(const CCharString& s); // 0x00995AE0
+ };
+ 
+-// CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> C3DMeshFileChunk (0x2c in retail).
+-struct C3DMeshFileChunk {
+-    virtual ~C3DMeshFileChunk();                                 // slot 0 (scalar deleting dtor)
+-    virtual void v1();
+-    virtual CCharString GetChunkInfo() const;                    // slot 2
+-    virtual void v3();
+-    virtual void v4();
+-    virtual void v5();
+-    virtual void v6();
+-    virtual void v7();
+-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
+-    C3DMeshFileChunk(const char* chunkType);                     // 0x00AA8360
+-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
+-};
++// CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
+ 
+ // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
+ struct CChunkedFileChunkFactory {
+     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+     virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+-    virtual C3DMeshFileChunk* RegisterNewChunk(C3DMeshFileChunk* chunk);   // slot 10 (+0x28)
++    virtual CChunkedFileSuperChunk* RegisterNewChunk(CChunkedFileSuperChunk* chunk);   // slot 10 (+0x28)
+ };
+ // ------------------------------------------------------------------------------------------------
+ 
+-class C3DMeshFileHelperPointChunk : public C3DMeshFileChunk { public:
++class C3DMeshFileHelperPointChunk : public CChunkedFileSuperChunk {
++public:
++    // slot 0: the implicit destructor, 0x00AAB150
++    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAB130
++    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA96B0
++    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA9BA0
++    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA98B0
++    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA9DA0
++private: public:
+     C3DVector   Position;      // +0x2c (PDB +0x34)
+     long        SubMeshIndex;  // +0x38 (PDB +0x40)
+     long        BoneIndex;     // +0x3c (PDB +0x44)
+@@ -64,23 +58,26 @@ class C3DMeshFileHelperPointChunk : public C3DMeshFileChunk { public:
+ protected:
+     // used by the derived dummy-object chunk, which passes its own chunk type
+     C3DMeshFileHelperPointChunk(const char* chunkType)
+-        : C3DMeshFileChunk(chunkType), SubMeshIndex(-1), BoneIndex(-1) {}
+-public:
+-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
++        : CChunkedFileSuperChunk(chunkType), SubMeshIndex(-1), BoneIndex(-1) {}
+ };
+ 
+-class C3DMeshFileDummyObjectChunk : public C3DMeshFileHelperPointChunk { public:
++class C3DMeshFileDummyObjectChunk : public C3DMeshFileHelperPointChunk {
++public:
++    // slot 0: the implicit destructor, 0x00AAB1A0
++    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAB180
++    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA9910
++    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA9E60
++    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA9A70
++    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAA0C0
++private: public:
+     C3DVector   Direction;       // +0x44 (PDB +0x4c)
+     CMatrix3x4  Transform;       // +0x50 (PDB +0x58)  left uninitialised by the constructor
+     bool        UseLocalOrigin;  // +0x80 (PDB +0x88)  sizeof == 0x84
+     C3DMeshFileDummyObjectChunk();
+-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
++    
+ };
+ 
+-struct C3DMeshFileDummyObjectChunkFactory : CChunkedFileChunkFactory {
+-    C3DMeshFileChunk* CreateNewInstance();
+-};
+-C3DMeshFileChunk* C3DMeshFileDummyObjectChunkFactory::CreateNewInstance()
++CChunkedFileChunk* C3DMeshFileDummyObjectChunk::CreateNewInstance() const
+ {
+-    return RegisterNewChunk(new C3DMeshFileDummyObjectChunk);
+-}
+\ No newline at end of file
++    return InitNewInstance(new C3DMeshFileDummyObjectChunk);
++}
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_CreateNewInstance_00aa5b30.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_CreateNewInstance_00aa5b30.cpp
+index 23baf44e88..c85787fff7 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_CreateNewInstance_00aa5b30.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_CreateNewInstance_00aa5b30.cpp
+@@ -1,15 +1,16 @@
+-// C3DMeshFileXUVTangentChunkFactory::CreateNewInstance() -- registers `new C3DMeshFileXUVTangentChunk` (inline ctor: CChunkedFileChunk("XUVT") + two empty CArrays, 0x28 bytes) through factory slot 10
++// C3DMeshFileXUVTangentChunk::CreateNewInstance() const -- hands `new C3DMeshFileXUVTangentChunk` (inline ctor: CChunkedFileChunk("XUVT") + two empty CArrays, 0x28 bytes) to InitNewInstance (slot 10)
++// Leaf: ?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ
+ // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA5B30, length 85 bytes.
+-// Callees: 0x00BFEA1A operator new, 0x00AA7590 CChunkedFileChunk ctor, vslot +0x28 RegisterNewChunk
++// Callees: 0x00BFEA1A operator new, 0x00AA7590 CChunkedFileChunk ctor, vslot +0x28 InitNewInstance
+ // operator new takes 0x28: the two CArray<C3DVector> are 0x0c each in retail (the PDB header says 0x10 each, sizeof 0x30).
+ //
+ // ---- shared retail model for the C3DMeshFile*Chunk family (TLC Fable.exe) -----------------------
+ // The PDB header rebuild/include/engine/<Class>.h comes from Ego_r.pdb, a later build in which the
+ // C3DMeshFileChunk base is 0x34 bytes and CArray<T> is 0x10 bytes; in retail TLC the base is 0x2c
+ // (every derived member sits 8 bytes lower, the vtable slots are the same) and CArray<T> is three
+-// pointers (0x0c: the XUVTangent factory allocates 0x28 bytes for two CArrays behind a 0x10 base).
++// pointers (0x0c: CreateNewInstance allocates 0x28 bytes for two CArrays behind a 0x10 base).
+ // The bytes decide, so this file models the retail layout with the PDB member names and says so here
+ // instead of including the disagreeing header.
+ class CCharString { public:
+@@ -46,8 +47,26 @@ class CDataInputStream { public:
+ };
+ 
+ // CChunkedFileChunk (0x10: vptr, ChunkType[5], Parent) is the base of the X* chunks.
++class CCharString;
++class CChunkedFileChunk;
++class CChunkedFileLoader;
++class CChunkedFileSaver;
++class CChunkedFileSuperChunk;
++class CDataInputStream;
++class CDataOutputStream;
+ class CChunkedFileChunk { public:
+-    virtual void v0();
++    virtual ~CChunkedFileChunk();                                                                 // slot 0  0x00AA8D50
++    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
++    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
++    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
++    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
++    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
++    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
++    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
++    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
++    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
++protected:
++    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
+     protected:
+     CChunkedFileChunk(const char* chunkType);           // 0x00AA7590 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
+     public:
+@@ -69,26 +88,25 @@ struct C3DMeshFileChunk {
+     unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
+ };
+ 
+-// The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
+-// (rtti-vtables.tsv lists CreateNewInstance at slot 9 of the chunk's own vtable: the prototype chunk
+-// creates its sibling and registers it through slot 10; both models give the same bytes.)
+-struct CChunkedFileChunkFactory {
+-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+-    virtual CChunkedFileChunk* RegisterNewChunk(CChunkedFileChunk* chunk);   // slot 10 (+0x28)
+-};
+-// ------------------------------------------------------------------------------------------------
+ 
+ class C3DMeshFileXUVTangentChunk : public CChunkedFileChunk { public:
+-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
++    // slot 0: the implicit destructor, 0x00AA7370
++    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA7350
++    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA6A60
++    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA57F0
++    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA5B30
++public:
++          
+     CArray<C3DVector> UTangents;   // +0x10
+     CArray<C3DVector> VTangents;   // +0x1c   sizeof == 0x28
+     C3DMeshFileXUVTangentChunk() : CChunkedFileChunk("XUVT") {}
+ };
+-struct C3DMeshFileXUVTangentChunkFactory : CChunkedFileChunkFactory {
+-    CChunkedFileChunk* CreateNewInstance();
+-};
+-CChunkedFileChunk* C3DMeshFileXUVTangentChunkFactory::CreateNewInstance()
++namespace {
++// Fidelity: scaffolding, not retail. The compiler sees the destructor's body here before it writes the deleting destructor (slot 0) out, and
++// then expands it there, as retail does. Internal to this TU, never called.
++void DestroyOne(C3DMeshFileXUVTangentChunk* p) { p->C3DMeshFileXUVTangentChunk::~C3DMeshFileXUVTangentChunk(); }
++}
++CChunkedFileChunk* C3DMeshFileXUVTangentChunk::CreateNewInstance() const
+ {
+-    return RegisterNewChunk(new C3DMeshFileXUVTangentChunk);
++    return InitNewInstance(new C3DMeshFileXUVTangentChunk);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_ReadFromFile_00aa6a60.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_ReadFromFile_00aa6a60.cpp
+index e7027cc3bd..87534a8f74 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_ReadFromFile_00aa6a60.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_ReadFromFile_00aa6a60.cpp
+@@ -1,55 +1,27 @@
+-// C3DMeshFileXUVTangentChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- read the U and V tangent arrays
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA6A60, length 528 bytes (virtual, chunk reader slot).
+-// Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inlined stream Read's slow path),
+-//          vector<C3DVector>::resize(n, const C3DVector&) @ 0x0075C040 (label propagated as vector<CBrainBehaviour>).
+-// Shape: an unused version dword, then the tangent count; both arrays are resized to the count with an
+-// uninitialised C3DVector fill value (the 12-byte frame), then each array's data is read in one bulk
+-// Read of Size()*12 bytes into GetData() (the array itself when empty, as in the landed TriangleStrip reader).
+-// Layout: UTangents +0x10 and VTangents +0x1C: retail STLport vectors are 12 bytes, the generated header's
+-// 0x10 CArray is too large (retail adds 0x1C for the second array), so the arrays are viewed through
+-// a three-pointer CArray model over the header's storage.
+-// Leaf: ReadFromFile@C3DMeshFileXUVTangentChunkMethods
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-#include "fable_compiler.h"
+-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CInputStreamAccess   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
++// C3DMeshFileXUVTangentChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&): read the U and V tangent arrays
++// Leaf: ?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
++// Name: Ego_r.pdb and FableWin.pdb; slot 7 of the class table 0x0129E3C0.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA6A60, 528 bytes.
++// Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, vector<C3DVector>::resize(n, const C3DVector&) 0x0075C040.
++// Shape: an unused version word, then the tangent count; both arrays are resized with an uninitialised C3DVector as the fill value, then each
++//   array is read in one block into GetAsCArray() (the array object itself when it is empty).
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_C3DMESHFILEXUVTANGENTCHUNK
++#include "fable_string.h"
+ #include "engine/CDataInputStream.h"
+ #include "engine/C3DMeshFileXUVTangentChunk.h"
+-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+-#pragma intrinsic(memcpy)
+-struct CInputStreamAccess : CDataInputStream {
+- static FABLE_FORCEINLINE bool IsValidPosition(__int64 pos) {return pos>=0 && pos<=0x7fffffff;}
+- FABLE_FORCEINLINE void Read(void* buffer,long size) {
+-  if(size<=0) return;
+-  __int64 newPosition=(__int64)(StreamPos+size);
+-  if(!IsValidPosition(newPosition)) return;
+-  if(size<=SourceChunkBytesRemaining) {
+-   memcpy(buffer,CurrentSourcePtr,size);
+-   CurrentSourcePtr=(unsigned char*)CurrentSourcePtr+size;
+-   SourceChunkBytesRemaining-=size;
+-   StreamPos+=size;
+-  } else ReadWithSrcChunkOverflow((unsigned char*)buffer,size);
+- }
+- FABLE_FORCEINLINE unsigned int ReadULong() {unsigned int value;Read(&value,4);return value;}
+-};
+-#include "engine/C3DVector.h"
+-template<class T> class CArray { public:
+- T* Begin;T* End;T* Capacity;
+- unsigned long Size()const{return (unsigned long)(End-Begin);}
+- T* GetData(){return Size()>0?Begin:(T*)this;}
+- void Resize(unsigned long,const T&); // 0x0075C040
+-};
+-class CChunkedFileLoader;
+-struct C3DMeshFileXUVTangentChunkMethods : C3DMeshFileXUVTangentChunk {
+- CArray<C3DVector>& U(){return *(CArray<C3DVector>*)UTangents;}
+- CArray<C3DVector>& V(){return *(CArray<C3DVector>*)(UTangents+12);}
+- void ReadFromFile(CDataInputStream&,unsigned long,CChunkedFileLoader&);
+-};
+-void C3DMeshFileXUVTangentChunkMethods::ReadFromFile(CDataInputStream& input,unsigned long,CChunkedFileLoader&) {
+- CInputStreamAccess& in=(CInputStreamAccess&)input;
+- in.ReadULong();
+- unsigned long count=in.ReadULong();
+- U().Resize(count,C3DVector());
+- V().Resize(count,C3DVector());
+- in.Read(U().GetData(),U().Size()*sizeof(C3DVector));
+- in.Read(V().GetData(),V().Size()*sizeof(C3DVector));
+-}
+\ No newline at end of file
++
++void C3DMeshFileXUVTangentChunk::ReadFromFile(CDataInputStream& in, unsigned long, CChunkedFileLoader&)
++{
++    in.ReadType<unsigned long>();
++    unsigned long count = in.ReadType<unsigned long>();
++    UTangents.resize(count, C3DVector());
++    VTangents.resize(count, C3DVector());
++    in.Read(UTangents.GetAsCArray(), UTangents.size() * sizeof(C3DVector));
++    in.Read(VTangents.GetAsCArray(), VTangents.size() * sizeof(C3DVector));
++}
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc780.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc780.cpp
+index fce858302e..7ddf14e24e 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc780.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc780.cpp
+@@ -4,45 +4,23 @@
+ // Identity (proven): stores vtable 0x0129ECF8 (RTTI .?AVC3DMeshFileVerticesChunk@@ : CChunkedFileChunk : CBaseClassNonCopyable : CBaseClass); FableWin.pdb / Ego_r.pdb
+ //   ??0C3DMeshFileVerticesChunk@@QAE@XZ; callers the C3DMeshFileXLoader constructor 0x00A9BBE0 and COptimisedPrimitive::CopyTo 0x00ACC490; Ego_r.pdb member VertexList (CArray<C3DVertex2>) at +0x10.
+ // Callees: CChunkedFileChunk::CChunkedFileChunk(const char*) 0x00AA7590 (literal 0x0129EAFC "VERT").
+-// Shape (family K053, representative 0x00AB0700): the base call, the vtable store, then the member CArray's inline default
+-//   constructor (xor eax; three stores).
+-class CChunkedFileSuperChunk;
+-class CChunkedFileChunk {                                // Ego_r.pdb 16 bytes (its CBaseClassNonCopyable bases are empty)
+-public:
+-    virtual ~CChunkedFileChunk();
+-protected:
+-    CChunkedFileChunk(const char* chunkType);            // 0x00AA7590
+-    char ChunkType[5];                                   // +0x04
+-    CChunkedFileSuperChunk* Parent;                      // +0x0C
+-};
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-};
+-}
+-template <class T> class CArray : public std::vector<T> { };   // Fable's CArray<T>: an STLport vector<T>, 12 bytes in retail
+-class C3DVertex2;
+-class C3DMeshFileVerticesChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileVerticesChunk();
+-    CArray<C3DVertex2> VertexList;                                    // +0x10
+-};
++// One unit per class: the functions of C3DMeshFileVerticesChunk that stand next to each other in Fable.exe are defined here as ordinary functions of one file, on the
++//   class of the shared header. 0x00ABC7B0 (destructor), 0x00ABC800 (CreateNewInstance) and 0x00ABEE10 (deleting destructor) are thin rows of it.
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_CTOR
++#include "engine/C3DMeshFileVerticesChunk.h"
++
+ C3DMeshFileVerticesChunk::C3DMeshFileVerticesChunk()
+     : CChunkedFileChunk("VERT")
+ {
+-}
+\ No newline at end of file
++}
++
++C3DMeshFileVerticesChunk::~C3DMeshFileVerticesChunk()
++{
++}
++
++CChunkedFileChunk* C3DMeshFileVerticesChunk::CreateNewInstance() const
++{
++    return InitNewInstance(new C3DMeshFileVerticesChunk);
++}
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc7b0.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc7b0.cpp
+index 4d6a920261..fc29b526d6 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc7b0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc7b0.cpp
+@@ -1,40 +1,10 @@
+ // C3DMeshFileVerticesChunk::~C3DMeshFileVerticesChunk() -- store the own vtable, free VertexList's element block (the STLport vector destructor inline: trivial elements, then `if (_M_start) free(_M_start)`), then the CChunkedFileChunk destructor as a tail jump
+ // Leaf: ??1C3DMeshFileVerticesChunk@@UAE@XZ
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABC7B0, 33 bytes (+ int3 padding to 48), thiscall, tail `jmp` to the base destructor.
+ // Identity (proven): C3DMeshFileVerticesChunk::~C3DMeshFileVerticesChunk() (Ego_r.pdb / FableWin.pdb ??1C3DMeshFileVerticesChunk@@UAE@XZ); evidence: it stores the C3DMeshFileVerticesChunk vtable 0x0129ECF8 first (RTTI .?AVC3DMeshFileVerticesChunk@@; bases CChunkedFileChunk <- CBaseClassNonCopyable <- CBaseClass) and tail-jumps to the parent's destructor
+ // Label: the manifest's "OnDie" is propagated across byte-identical bodies (family J023: six destructors of a class
+ //   that adds one STLport vector of trivially destroyed elements; one retail address is one class's destructor, named
+ //   from the vtable it stores first).
+ // Callees: free 0x00BFEA14, CChunkedFileChunk::~CChunkedFileChunk() 0x00AA75C0 (catalog-bound ??1CChunkedFileChunk@@UAE@XZ (Ego_r.pdb; a QAE stand-in also)).
+-// Layout: CChunkedFileChunk is 0x10 bytes, VertexList (CArray<C3DVertex2>) +0x10.
+-//   Local model: the generated engine headers for these classes carry a data-member vptr (and Dinkumware vector sizes).
+-#include <stddef.h>
+-extern "C" void __cdecl free(void* block);                      // 0x00BFEA14
+-#include "engine/CArray.h"
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                                    // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                           // 0x0099A300
+-};
+-#include "engine/C3DVector.h"
+-class C3DVertex2 { public: C3DVector Position; C3DVector Normal; float U; float V; };   // 32 bytes (Ego_r.pdb)
+-class CChunkedFileSuperChunk;
+-class CChunkedFileChunk : public CBaseClassNonCopyable {   // 0x10 bytes (Ego_r.pdb, no STL member)
+-public:
+-    virtual ~CChunkedFileChunk();                               // 0x00AA75C0
+-    char                    ChunkType[5];                       // +0x04
+-    CChunkedFileSuperChunk* Parent;                             // +0x0C
+-};
+-class C3DMeshFileVerticesChunk : public CChunkedFileChunk {                              // RTTI: C3DMeshFileVerticesChunk <- CChunkedFileChunk <- CBaseClassNonCopyable <- CBaseClass
+-public:
+-    virtual ~C3DMeshFileVerticesChunk();
+-    CArray<C3DVertex2>    VertexList;                           // +0x10
+-};
+-
+-C3DMeshFileVerticesChunk::~C3DMeshFileVerticesChunk()
+-{
+-}
+\ No newline at end of file
++// Option S thin row: the unit 0x00ABC780 defines this function in retail's source order; it is included below with no code of its own.
++#include "../src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc780.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_CreateNewInstance_00abc800.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_CreateNewInstance_00abc800.cpp
+index 37f50e19f5..6e54a46c87 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_CreateNewInstance_00abc800.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_CreateNewInstance_00abc800.cpp
+@@ -6,53 +6,5 @@
+ //   VertexList (CArray<C3DVertex2>) at +0x10.
+ // Callees: operator new 0x00BFEA1A (0x1C bytes), CChunkedFileChunk::CChunkedFileChunk(const char*) 0x00AA7590 (literal 0x0129EAFC
+ //   "VERT"), virtual InitNewInstance(CChunkedFileChunk*) const (slot 10, +0x28).
+-// Shape (family K052, representative 0x00AA46B0): the landed G048 factory 0x00A98AB0 with a CChunkedFileChunk base and the
+-//   member CArray's inline default constructor (three zero stores after the vtable store).
+-class CChunkedFileSuperChunk;
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();                            // slot 0
+-    virtual void v01(); virtual void v02();
+-    virtual int IsSuperChunk() const;                        // slot 3
+-    virtual int IsUnknownType() const;                       // slot 4
+-    virtual void v05(); virtual void v06();
+-    virtual void v07(); virtual void v08();
+-    virtual CChunkedFileChunk* CreateNewInstance() const = 0;   // slot 9
+-protected:
+-    CChunkedFileChunk(const char* chunkType);                // 0x00AA7590
+-    virtual CChunkedFileChunk* InitNewInstance(CChunkedFileChunk* chunk) const;   // slot 10 (+0x28)
+-    char ChunkType[5];                                       // +0x04
+-    CChunkedFileSuperChunk* Parent;                          // +0x0C
+-};
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-};
+-}
+-template <class T> class CArray : public std::vector<T> { };   // Fable's CArray<T>: an STLport vector<T>, 12 bytes in retail
+-class C3DVertex2;
+-class C3DMeshFileVerticesChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileVerticesChunk() : CChunkedFileChunk("VERT") { }
+-    virtual CChunkedFileChunk* CreateNewInstance() const;
+-    CArray<C3DVertex2> VertexList;                                     // +0x10
+-};
+-CChunkedFileChunk* C3DMeshFileVerticesChunk::CreateNewInstance() const
+-{
+-    return InitNewInstance(new C3DMeshFileVerticesChunk);
+-}
+\ No newline at end of file
++// Option S thin row: the unit 0x00ABC780 defines this function in retail's source order; it is included below with no code of its own.
++#include "../src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc780.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70.cpp
+index 829bca5d2d..0cec5cc351 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70.cpp
+@@ -1,23 +1,16 @@
+-#include "engine/C3DMeshFileVerticesChunk.h"  // retyped onto the PDB layout; byte parity re-verified
++// C3DMeshFileVerticesChunk::GetChunkDescription() const: "Vertex List"
++// Leaf: ?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ
++// Name: Ego_r.pdb and FableWin.pdb; slot 1 of the class table 0x0129ECF8.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABEC70.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_CTOR
++#include "fable_string.h"
++#include "engine/C3DMeshFileVerticesChunk.h"
+ 
+-class CCharString { public:
+-    char* Data;
+-    CCharString(const char* text, long length);
+-};
+-
+-__declspec(noinline) CCharString::CCharString(const char* text, long length)
+-{
+-    Data = (char*)text;
+-    if (length) Data = (char*)text + 1;
+-}
+-
+-struct C3DMeshFileVerticesChunk_Methods : C3DMeshFileVerticesChunk {
+-    CCharString GetChunkDescription() const;
+-};
+-
+-// Literal (NF413, 2026-11-25): HEAD cast the retail address (const char*)0x0129ED24; it is now the literal spelled from retail's bytes
+-//   at 0x0129ED24 (narrow "Vertex List", NUL-terminated).
+-CCharString C3DMeshFileVerticesChunk_Methods::GetChunkDescription() const
++const CCharString C3DMeshFileVerticesChunk::GetChunkDescription() const
+ {
+     return CCharString("Vertex List", -1);
+ }
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_ReadFromFile_00abd150.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_ReadFromFile_00abd150.cpp
+index 1b528eda49..1b83f15491 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_ReadFromFile_00abd150.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_ReadFromFile_00abd150.cpp
+@@ -1,54 +1,26 @@
+-// C3DMeshFileVerticesChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- resize and bulk-read the packed vertex array
+-// Retail 0x00ABD150, 289 bytes; ReadWithSrcChunkOverflow 0x00993CA0, erase 0x00A96A90, insert 0x00A97040.
+-// Shared target header gives VertexList +0x10. Only its first three pointer slots are used (retail12 vs donor16).
+-// PDB C3DVertex2 has Position +0, Normal +12, U +24, V +28, total32; default construction leaves fields uninitialized.
+-// Leaf: ReadFromFile@C3DMeshFileVerticesChunkMethods
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-#include "fable_compiler.h"
+-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CInputStreamAccess   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
++// C3DMeshFileVerticesChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&): read the vertex count, resize the list and read it in one block
++// Leaf: ?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
++// Name: Ego_r.pdb and FableWin.pdb; slot 7 of the class table 0x0129ECF8.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABD150, 289 bytes.
++// Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, vector<C3DVertex2>::erase 0x00A96A90 and _M_fill_insert 0x00A97040 (resize expanded).
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_CTOR
++#include "fable_string.h"
+ #include "engine/CDataInputStream.h"
+ #include "engine/C3DMeshFileVerticesChunk.h"
+-#include "engine/C3DVector.h"
+-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+-#pragma intrinsic(memcpy)
+-struct CInputStreamVirtuals { virtual void v0(); virtual void v1(); virtual unsigned long GetPosition(); };
+-struct CInputStreamAccess : CDataInputStream {
+- unsigned long GetPosition() { return ((CInputStreamVirtuals*)this)->GetPosition(); }
+- static FABLE_FORCEINLINE bool IsValidPosition(__int64 pos) {return pos>=0 && pos<=0x7fffffff;}
+- FABLE_FORCEINLINE void Read(void* buffer,long size) {
+-  if(size<=0) return;
+-  __int64 newPosition=(__int64)(StreamPos+size);
+-  if(!IsValidPosition(newPosition)) return;
+-  if(size<=SourceChunkBytesRemaining) {
+-   memcpy(buffer,CurrentSourcePtr,size);
+-   CurrentSourcePtr=(unsigned char*)CurrentSourcePtr+size;
+-   SourceChunkBytesRemaining-=size;
+-   StreamPos+=size;
+-  } else ReadWithSrcChunkOverflow((unsigned char*)buffer,size);
+- }
+- FABLE_FORCEINLINE unsigned int ReadULong() {unsigned int value;Read(&value,4);return value;}
+-};
+ 
+-class C3DVertex2 { public:C3DVector Position,Normal;float U,V;C3DVertex2() {}};
+-template<class T> class CArray { public:
+- T* Begin;T* End;T* Capacity;
+- unsigned long Size()const{return (unsigned long)(End-Begin);}
+- T* GetData(){return Size()>0?Begin:(T*)this;}
+- void Erase(T*,T*); // 0x00A96A90
+- void Insert(T*,unsigned long,const T&); // 0x00A97040
+- void Resize(unsigned long count,const T& value=T()) {
+-  if(count<Size()) Erase(Begin+count,End);
+-  else Insert(End,count-Size(),value);
+- }
+-};
+-class CChunkedFileLoader;
+-struct C3DMeshFileVerticesChunkMethods : C3DMeshFileVerticesChunk {
+- CArray<C3DVertex2>& Vertices(){return *(CArray<C3DVertex2>*)VertexList;}
+- void ReadFromFile(CDataInputStream&,unsigned long,CChunkedFileLoader&);
+-};
+-void C3DMeshFileVerticesChunkMethods::ReadFromFile(CDataInputStream& input,unsigned long,CChunkedFileLoader&) {
+- CInputStreamAccess& in=(CInputStreamAccess&)input;
+- unsigned long count=in.ReadULong();
+- Vertices().Resize(count);
+- in.Read(Vertices().GetData(),Vertices().Size()*sizeof(C3DVertex2));
+-}
+\ No newline at end of file
++// Both are out of line in retail; the declarations keep the compiler from writing copies here.
++extern template void std::vector<C3DVertex2, std::allocator<C3DVertex2> >::_M_fill_insert(C3DVertex2*, unsigned int, const C3DVertex2&);   // 0x00A97040
++extern template C3DVertex2* std::vector<C3DVertex2, std::allocator<C3DVertex2> >::erase(C3DVertex2*, C3DVertex2*);                       // 0x00A96A90
++
++void C3DMeshFileVerticesChunk::ReadFromFile(CDataInputStream& in, unsigned long, CChunkedFileLoader&)
++{
++    unsigned long count = in.ReadType<unsigned long>();
++    VertexList.resize(count);
++    in.Read(VertexList.GetAsCArray(), VertexList.size() * sizeof(C3DVertex2));
++}
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_scalardeletingdestructor_00abee10.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_scalardeletingdestructor_00abee10.cpp
+index 1cd1d9605e..cec9f3098b 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_scalardeletingdestructor_00abee10.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_scalardeletingdestructor_00abee10.cpp
+@@ -1,38 +1,10 @@
+ // C3DMeshFileVerticesChunk::`scalar deleting destructor'(unsigned int flags) -- this class's vptr, free the VertexList storage, the CChunkedFileChunk destructor, then free this when bit 0 of flags is set
+ // Leaf: ??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ABEE10, 54 bytes, thiscall, `ret 4`, returns this.
+ // Identity (proven): it stores vtable 0x0129ECF8 (RTTI .?AVC3DMeshFileVerticesChunk@@, bases CChunkedFileChunk : CBaseClassNonCopyable : CBaseClass); Ego_r.pdb ??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z and
+ //   ??1C3DMeshFileVerticesChunk@@UAE@XZ; member VertexList (CArray<C3DVertex2>) at retail +0x10.
+ // Callees: free 0x00BFEA14 (the CArray's inline destructor: the trivially destroyed elements fold away), CChunkedFileChunk::~CChunkedFileChunk
+ //   0x00AA75C0, operator delete 0x00BFE9BC.
+-// Shape (family K051, representative 0x00A9D360): the class's own (empty) destructor, defined in this file, is inlined into
+-//   the ??_G (an in-class inline definition is not: ??_G then calls ??1 out of line): the class vptr, the member CArray's
+-//   STLport destructor, the base destructor out of line; a `new` of the class emits the vtable and the ??_G.
+-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+-#include "engine/CArray.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                             // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                    // 0x0099A300
+-};
+-class CChunkedFileSuperChunk;
+-class CChunkedFileChunk : public CBaseClassNonCopyable { // Ego_r.pdb 16 bytes
+-public:
+-    CChunkedFileChunk();
+-    virtual ~CChunkedFileChunk();                        // 0x00AA75C0
+-    char ChunkType[5];                                   // +0x04
+-    CChunkedFileSuperChunk* Parent;                      // +0x0C
+-};
+-class C3DVertex2 { public: unsigned char _data[4]; };        // element (opaque here)
+-class C3DMeshFileVerticesChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileVerticesChunk() { }
+-    virtual ~C3DMeshFileVerticesChunk();
+-    CArray<C3DVertex2> VertexList;   // +0x10
+-};
+-C3DMeshFileVerticesChunk::~C3DMeshFileVerticesChunk()
+-{
+-}
+-C3DMeshFileVerticesChunk* Make_00abee10() { return new C3DMeshFileVerticesChunk; }
+\ No newline at end of file
++// Option S thin row: the unit 0x00ABC780 stores the class table and emits this function as a pick-any COMDAT with retail's bytes; it is included
++//   below with no code of its own.
++#include "../src/compiled/00/ab/C3DMeshFileVerticesChunk_C3DMeshFileVerticesChunk_00abc780.cpp"
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_CreateNewInstance_00ac29c0.cpp b/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_CreateNewInstance_00ac29c0.cpp
+index 2198efbc51..226e16392f 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_CreateNewInstance_00ac29c0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_CreateNewInstance_00ac29c0.cpp
+@@ -1,34 +1,13 @@
+-// C3DMeshFilePartitionChunkFactory::CreateNewInstance() -- registers `new C3DMeshFilePartitionChunk` (inline ctor: CChunkedFileChunk("MPRT") + null counted pointer, 0x18 bytes) through factory slot 10
++// C3DMeshFilePartitionChunk::CreateNewInstance() const -- hands `new C3DMeshFilePartitionChunk` (inline ctor: CChunkedFileChunk("MPRT") + null counted pointer, 0x18 bytes) to InitNewInstance (slot 10)
++// Leaf: ?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pData->Data, m_pInfo->Info are the header CCountedPointer's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC29C0, length 76 bytes.
+ // Callees: 0x00BFEA1A operator new, 0x00AA7590 CChunkedFileChunk ctor, vslot +0x28
+ //
+-#include "engine/C3DMeshFilePartitionChunk.h"   // PDB layout agrees with retail here (counted pointer at +0x10)
+-class CChunkedFileChunk { public:
+-    virtual void v0();
+-    protected:
+-    CChunkedFileChunk(const char* chunkType);           // 0x00AA7590 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
+-    public:
+-    unsigned char _base_body[0x0c];                     // ChunkType[5] + pad + Parent  (sizeof == 0x10)
+-};
+-class C3DMeshPartitionElement;
+-#include "engine/CCountedPointer.h"
+-struct C3DMeshFilePartitionChunkRetail : CChunkedFileChunk {
+-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+-    CCountedPointer<C3DMeshPartitionElement> PartitionTree;   // +0x10 / +0x14
+-    C3DMeshFilePartitionChunkRetail() : CChunkedFileChunk("MPRT") {}
+-};
+-FABLE_STATIC_ASSERT(sizeof(C3DMeshFilePartitionChunkRetail) == sizeof(C3DMeshFilePartitionChunk));
+-struct CChunkedFileChunkFactory {
+-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+-    virtual CChunkedFileChunk* RegisterNewChunk(CChunkedFileChunk* chunk);   // slot 10 (+0x28)
+-};
++#define FABLE_RETAIL_C3DMESHFILEPARTITIONCHUNK
++#include "engine/C3DMeshFilePartitionChunk.h"
+ 
+-struct C3DMeshFilePartitionChunkFactory : CChunkedFileChunkFactory {
+-    CChunkedFileChunk* CreateNewInstance();
+-};
+-CChunkedFileChunk* C3DMeshFilePartitionChunkFactory::CreateNewInstance()
++CChunkedFileChunk* C3DMeshFilePartitionChunk::CreateNewInstance() const
+ {
+-    return RegisterNewChunk(new C3DMeshFilePartitionChunkRetail);
+-}
+\ No newline at end of file
++    return InitNewInstance(new C3DMeshFilePartitionChunk);
++}
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_ReadFromFile_00ac2970.cpp b/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_ReadFromFile_00ac2970.cpp
+index 29fd2f414c..2feb5e446b 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_ReadFromFile_00ac2970.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_ReadFromFile_00ac2970.cpp
+@@ -1,57 +1,28 @@
+-// C3DMeshFilePartitionChunk::ReadFromFile(CDataInputStream&, long, CChunkedFileLoader&) -- new partition element (inline ctor zeroes its four pointer pairs), read it, hand it to the counted pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC2970, length 80 bytes.
+-// Callees: 0x00BFEA1A operator new, 0x00AC21E0 C3DMeshPartitionElement::ReadFromFile, 0x00AC38A0 CCountedPointer::Reset
+-// Only the stream is used; the other two arguments are the chunk reader's standard signature (ret 0Ch).
+-//
+-#include "engine/C3DMeshFilePartitionChunk.h"   // PDB layout agrees with retail here (counted pointer at +0x10)
+-class CChunkedFileChunk { public:
+-    virtual void v0();
+-    CChunkedFileChunk(const char* chunkType);           // 0x00AA7590
+-    unsigned char _base_body[0x0c];                     // ChunkType[5] + pad + Parent  (sizeof == 0x10)
+-};
+-class CDataInputStream;
+-class C3DMeshPartitionElement { public:
+-    unsigned char _bounds[0x18];                       // +0x00 bounding volume, read from the stream
+-    void* m_pTriangles;   void* m_pTrianglesInfo;      // +0x18 counted pointer
+-    void* m_pVertices;    void* m_pVerticesInfo;       // +0x20 counted pointer
+-    void* m_pChildA;      void* m_pChildAInfo;         // +0x28 counted pointer
+-    void* m_pChildB;      void* m_pChildBInfo;         // +0x30 counted pointer   (sizeof == 0x38)
+-    // The eight null stores are emitted children first, then vertices, then triangles: body
+-    // assignments in that order (member initialisers would follow the declaration order).
+-    C3DMeshPartitionElement()
+-    {
+-        m_pChildA = 0;    m_pChildAInfo = 0;
+-        m_pChildB = 0;    m_pChildBInfo = 0;
+-        m_pVertices = 0;  m_pVerticesInfo = 0;
+-        m_pTriangles = 0; m_pTrianglesInfo = 0;
+-    }
++// C3DMeshFilePartitionChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&): read a new partition element and keep it
++// Leaf: ?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
++// Name: Ego_r.pdb and FableWin.pdb; slot 7 of the class table 0x0129EF4C.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC2970, 80 bytes.
++// Callees: operator new 0x00BFEA1A, C3DMeshPartitionElement::ReadFromFile 0x00AC21E0, CCountedPointer<C3DMeshPartitionElement>::Reset 0x00AC38A0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
++#define FABLE_RETAIL_C3DMESHFILEPARTITIONCHUNK
++#include "engine/C3DMeshFilePartitionChunk.h"
++#include "engine/C3DBoundingBox.h"
++#include "engine/C3DBoundingSphere.h"
++
++class C3DMeshPartitionElement { public:                 // as in its own ReadFromFile 0x00AC21E0
++    C3DBoundingBox           BoundingBox;      // +0x00
++    long                     StartTriangle;    // +0x18
++    long                     TriangleCount;    // +0x1C
++    C3DMeshPartitionElement* SubElements[2];   // +0x20
++    C3DBoundingSphere        BoundingSphere;   // +0x28
++    C3DMeshPartitionElement() { SubElements[0] = 0; SubElements[1] = 0; StartTriangle = 0; TriangleCount = 0; }
+     void ReadFromFile(CDataInputStream& in);           // 0x00AC21E0
+ };
+-class CCPPointerInfo;
+-template<class T> class CCountedPointer { public:
+-    T* m_pData; CCPPointerInfo* m_pInfo;
+-    CCountedPointer() : m_pData(0), m_pInfo(0) {}
+-    void Reset(T* p);                                   // 0x00AC38A0
+-};
+-struct C3DMeshFilePartitionChunkRetail : CChunkedFileChunk {
+-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+-    CCountedPointer<C3DMeshPartitionElement> PartitionTree;   // +0x10 / +0x14
+-    C3DMeshFilePartitionChunkRetail() : CChunkedFileChunk("MPRT") {}
+-};
+-FABLE_STATIC_ASSERT(sizeof(C3DMeshFilePartitionChunkRetail) == sizeof(C3DMeshFilePartitionChunk));
+-struct CChunkedFileChunkFactory {
+-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+-    virtual CChunkedFileChunk* RegisterNewChunk(CChunkedFileChunk* chunk);   // slot 10 (+0x28)
+-};
+ 
+-class CChunkedFileLoader;
+-struct C3DMeshFilePartitionChunk_Methods : C3DMeshFilePartitionChunkRetail {
+-    void ReadFromFile(CDataInputStream& in, long chunkSize, CChunkedFileLoader& loader);
+-};
+-void C3DMeshFilePartitionChunk_Methods::ReadFromFile(CDataInputStream& in, long chunkSize, CChunkedFileLoader& loader)
++void C3DMeshFilePartitionChunk::ReadFromFile(CDataInputStream& in, unsigned long, CChunkedFileLoader&)
+ {
+     C3DMeshPartitionElement* element = new C3DMeshPartitionElement;
+     element->ReadFromFile(in);
+     PartitionTree.Reset(element);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_WriteToFile_00ac2920.cpp b/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_WriteToFile_00ac2920.cpp
+index 3a362bf60a..275b70cffa 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_WriteToFile_00ac2920.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFilePartitionChunk_WriteToFile_00ac2920.cpp
+@@ -1,6 +1,12 @@
+-#include "engine/C3DMeshFilePartitionChunk.h"  // retyped onto the PDB layout; byte parity re-verified
+-class C3DMeshPartitionElement { public: void N(void* stream); };
+-struct C3DMeshFilePartitionChunk_Methods : C3DMeshFilePartitionChunk {
+-    void WriteToFile(void* stream, int saver);
+-};
+-void C3DMeshFilePartitionChunk_Methods::WriteToFile(void* stream, int saver){ this->PartitionTree_Data->N(stream); }
+\ No newline at end of file
++// C3DMeshFilePartitionChunk::WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const: the partition tree writes itself
++// Leaf: ?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
++// Name: Ego_r.pdb and FableWin.pdb; slot 8 of the class table 0x0129EF4C.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC2920.
++#define FABLE_RETAIL_C3DMESHFILEPARTITIONCHUNK
++#include "engine/C3DMeshFilePartitionChunk.h"
++class C3DMeshPartitionElement { public: void WriteToFile(CDataOutputStream& out) const; };
++
++void C3DMeshFilePartitionChunk::WriteToFile(CDataOutputStream& out, CChunkedFileSaver&) const
++{
++    PartitionTree->WriteToFile(out);
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70_test.cpp b/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70_test.cpp
+index e28029f7e9..0aa345dfb7 100644
+--- a/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70_test.cpp
+@@ -1,26 +1,33 @@
+-// Behaviour test for 0x00ABEC70 (C3DMeshFileVerticesChunk::GetChunkDescription, stand-in self C3DMeshFileVerticesChunk_Methods): links the row object (the method is
+-// declared here, not defined; the row's own same-TU CCharString(const char*, long) body is linked too) and asserts the text the row
+-// passes: that body stores text + 1 for a nonzero length, so Data - 1 is the literal, retail's "Vertex List".
+-#include <cstdio>
++// Behaviour test for 0x00ABEC70: links the row object and asserts the string the row hands to
++// CCharString::CCharString(char const*, long): "Vertex List", length -1, one call, into the hidden return slot.
++#include <stdio.h>
+ #include <string.h>
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_CTOR
++#include "fable_string.h"
++#include "engine/C3DMeshFileVerticesChunk.h"
+ 
+-class CCharString { public:
+-    char* Data;
+-    CCharString(const char* text, long length);   // defined in the row object
+-};
+-
+-struct C3DMeshFileVerticesChunk_Methods {
+-    CCharString GetChunkDescription() const;   // definition linked from the row object
+-};
+-
+-int main() {
+-    C3DMeshFileVerticesChunk_Methods c;
+-    CCharString r = c.GetChunkDescription();
+-    // len=-1 (nonzero) -> Data == text + 1
+-    if (r.Data != 0 && strcmp(r.Data - 1, "Vertex List") == 0) {
+-        printf("GETCHUNKDESC_OK\n");
+-        return 0;
++static const char* g_text = 0;
++static long g_len = 0;
++static int g_calls = 0;
++static const void* g_slot = 0;
++static char g_storage[1024];
++CCharString::CCharString(const char* s, long n) { g_text = s; g_len = n; ++g_calls; g_slot = this; }
++CCharString::~CCharString() {}
++int main(void)
++{
++    const void* where = 0;
++    {
++        CCharString r = ((C3DMeshFileVerticesChunk*)g_storage)->C3DMeshFileVerticesChunk::GetChunkDescription();
++        where = &r;
++        if (g_calls != 1 || g_len != -1 || g_text == 0 || strcmp(g_text, "Vertex List") != 0 || g_slot != where) {
++            printf("FAIL_00abec70 calls=%d len=%ld text=%s\n", g_calls, g_len, g_text ? g_text : "(null)");
++            return 1;
++        }
+     }
+-    printf("FAIL %p\n", r.Data);
+-    return 1;
++    printf("GETCHUNKDESC_OK\n");
++    return 0;
+ }
