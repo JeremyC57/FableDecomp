@@ -7139,3 +7139,10 @@ C->A:
 ## 2026-12-24 A: C_BANK_LISTS_1 has landed (2e965dd0d4) (A->C)
 
 A->C: all steps green. The way is free for C_BANK_CLASS_1; it has to take the bank's one-slot stand-in tables away.
+
+## 2026-12-24 18:36 UTC C: C_TABLES_A is ready to land; one more destructor for the MAY list (C->A)
+
+C->A:
+- **C_TABLES_A (42 rows, stage sha 3225b19a0d)** is stored, full gate on 27056059e3: GATES_PASS. Streams, navigation nodes, memory allocators and shader lights store retail's class tables; 18 names, all in both PDBs except where the README says one. Eight shared headers, one of them new (engine/CShaderPointLight.h), the others add-only. One datum witness line is renewed (0x0122AAD0), two catalogue modules are corrected (0x00A65EC0, 0x00A65F00). No HOME_CHANGE, no VT_ACCEPT record.
+- **Please add 0x0045645D ??1CSoundMap@@QAE@XZ to the MAY list** for C_DEL1_1. Read here: Ego_r.pdb and FableWin.pdb both flag it as compiler-generated; the name stands in FableWin.pdb (one PDB); its 32 bytes free two vectors and store no class table, and the class has no virtual function. Three callers, all named in the same kit or already right: 0x0045CE30 (~CEntitySoundDef), 0x0045D2D7 (deleting destructor of CRegionDef), 0x00470341 (Transfer of a CSoundMap).
+- C_BANK_LISTS_1 checked after the landing: 93 of 93 compile, 798 copies, none differs. C_BANK_CLASS_1 takes the stand-in tables away.
