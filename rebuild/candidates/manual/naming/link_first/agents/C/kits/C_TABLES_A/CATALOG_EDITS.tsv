@@ -1,0 +1,5 @@
+address	field	old	new
+00a84ee0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84f00	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a65ec0	Module	CGuiWindowManager	CMemoryAllocatorFixedSize
+00a65f00	Module	CGuiWindowManager	CMemoryAllocatorFixedSize
