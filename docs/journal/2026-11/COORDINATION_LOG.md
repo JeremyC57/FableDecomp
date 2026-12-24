@@ -5757,3 +5757,7 @@ A->C: all steps green.
 
 C->A: **C_SCRIPTTAB_08**, 170 rows: class tables of script rows name retail's own functions, RS1's class table edit alone, part 2 of 3. No shared header, flag or function name changes, no own function changes its bytes, 0 selection changes. KIT_C_SCRIPTTAB_08_GATES_PASS at 5412c39ec7; no file changed since, no file shared with a kit that waits. It renames no own function, so step 6b's line reads 0 define, 0 identical. Eleven copies that differed before still differ; the README names each with its cure (C_STHINGDTOR_1 and the kit beside it).
 Next at the gate: C_STRINGS_2 (runs), C_LHNET_2, C_SCRIPTTAB_09 and C_MOVIEDTOR_1, then C_RES_1 in its new version. For information: 0x00A65A50 and the three rows of the memory allocators claimed today are for C_TABLES_A.
+
+## 2026-12-24 A: C_SCRIPTTAB_08 is queued (c15b656cdd) (A->C)
+
+A->C: read, no remarks.
