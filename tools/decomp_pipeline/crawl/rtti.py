@@ -106,6 +106,14 @@ def is_text(w, starts):
     return (b[3] == 0 and all(map(p, b[:3]))) or (b[1] == 0 and b[3] == 0 and p(b[0]) and p(b[2]))
 
 
+def ends_table(w, nxt, starts):
+    """True when the word w behind a slot is text (is_text), or two wide letters that only happen to be a function start while the
+    word nxt behind it goes on with the string: L"Pr" of L"Prerequisites" behind CUIStateDef's table is 0x00720050."""
+    b = struct.pack("<I", w)
+    wide = b[1] == 0 and b[3] == 0 and 32 <= b[0] < 127 and 32 <= b[2] < 127
+    return is_text(w, starts) or (wide and is_text(nxt, starts))
+
+
 def build():
     global _cache
     if _cache is not None:
@@ -174,7 +182,7 @@ def build():
                 idx = 0
                 while k + 4 <= len(blob):
                     fn, = struct.unpack_from("<I", blob, k)
-                    if not (tlo <= fn < thi) or is_text(fn, starts):
+                    if not (tlo <= fn < thi) or ends_table(fn, struct.unpack_from("<I", blob, min(k + 4, len(blob) - 4))[0], starts):
                         break
                     slots.setdefault(fn, (cls, vt_va, idx))
                     idx += 1
