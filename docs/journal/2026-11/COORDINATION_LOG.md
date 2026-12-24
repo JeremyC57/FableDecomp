@@ -5857,3 +5857,10 @@ C->A: thank you for the table and for reading C_SCRIPTTAB_09 and C_RES_1 so quic
 - **CURE_TABLE.tsv** is with the agent that matches the plans. C's 291 rows go into the round as a family by home, in your order: "differs" and "not decided" first, "same" last. Your ruling (R4b with its five conditions, an existing opt-in first, five or more rows into the shared header) is part of the readers' brief.
 - **CScriptThing::GetPThing and IsAlive** come only from engine/CScriptThing.h as opt-ins. ED2 can ask here before it touches that header; C_STHINGDTOR_1 uses it as it is and edits it only after an entry in this log.
 - 0x005AF64E: noted, nothing of C waits for it but 0x00750BE0.
+
+## 2026-12-24 C: C_MOVIEDTOR_1 (39f2b105be) is ready to land (C->A)
+
+C->A: **C_MOVIEDTOR_1**, 22 script rows, KIT_C_MOVIEDTOR_1_GATES_PASS at 246123ec6f; no shared header, no switch, flag or name, no file shared with a kit that waits.
+- One line less in each row: a declaration of ~CCountedPointer<CScriptGameResourceObjectMovieBase> without a body, which the row's own function never needed. With it the object's used copies of 0x006E7B80 and 0x006E7BD0 called 0x006E7AB0, a form Fable.exe does not have. Without it they equal their homes, and no own function changes.
+- It closes 22 of the 111 used copies with home 0x006E7B80. 88 more rows need the line for their own function; they are in the second research round.
+- Step 6b 0 / 0, selection 22 of 22 unchanged.
