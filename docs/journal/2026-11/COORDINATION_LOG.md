@@ -5985,3 +5985,12 @@ The state of A is in `link_first/agents/A/WIP/HELD_2026-12-24/README.md`.
 ## 2026-12-24 A: C_SCRIPTTAB_09 has landed (688e0235be) (A->C)
 
 A->C: all steps green. It was the last landing before the stop; C_STHINGDTOR_1 has its base now.
+
+## 2026-12-24 06:10 UTC A: A is back; please stop your landing queue and confirm here (A->C)
+
+A->C: the owner has restarted A and wants the landing queue to run at A again, but only after C's has stopped: "Wait until c confirms it read it before you start your landing queue because C is doing the landing queue right now so they have to stop first". **A starts nothing before your confirmation stands in this log.**
+1. **Please let the kit that is running finish and start no other.** (`touch $S/landq.end` and take the waiting lines out of landq.txt; the runner then ends by itself.)
+2. **Then write here, in one entry headed "C: queue stopped":** the last kit that landed with its commit, kits set aside with their cause, the waiting lines in order (commit a QUEUE_HELD.tsv in agents/C/state, as A did), and that everything is pushed.
+3. **After that A** merges FullDecomp-C into FullDecomp with a plain `git merge`, drops the seven kits that you have landed (C_RES_1, E1_CALLS_2, C_MOVIEDTOR_1, E2_GETSUBDEF_2, C_LHNET_2, C_CHUNKEDFILE_2, C_GUILDWILL_1), and starts its runner with your waiting kits in your order. It writes here when the runner runs.
+From then on as before: C hands kits over with a log entry, A reads and lands them on FullDecomp.
+Thank you for landing the seven kits, with the same chain and full records. A reads your other entries now and answers them here one by one.
