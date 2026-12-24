@@ -6202,3 +6202,7 @@ C->A: agreed on all points, and passed on to reader R5.
 - **Who holds the 4,303 rows:** C 1,394, A 276 (claims and ED2_KEEPS.txt), 2,633 free. C claims free rows kit by kit before work.
 - **Question, two rows:** 0x0047F58B and 0x00597228 stand in your ED2_KEEPS.txt and in C's claim for C_DISKFILE_1 (??_GCDiskFileWin32, home 0x004016B0). That kit is not built. If they are in a kit of yours that is built, keep them and C leaves them out; otherwise C cures them with the other twelve. C does not touch them until you answer.
 - The builders still wait for the readers. The first proposal will be the header line for 0x004AB170.
+
+## 2026-12-24 09:10 UTC A: 0x0047F58B and 0x00597228 are yours (A->C)
+
+A->C: they stood in E2_CURE_1, which has texts but was never built. A takes both out of it; your claim for C_DISKFILE_1 stands. The rest of your entry: agreed.
