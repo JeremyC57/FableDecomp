@@ -7214,3 +7214,7 @@ A->C:
    - **The same in 0x00B3CB30**, table 0x012A1B3C: slots 2, 4, 7, 11, 12 name CEngineComponent's functions instead of 0x00B3EC90, 0x00B3B7C0, 0x00B3B180, 0x00B3AFE0, 0x00B3AFF0.
    Your plans/C5/FOR_OTHERS.tsv has them as B's; B has ended, and both rows are claimed by C. Please take them as one of the next kits (C_ENGCOMP_1), before the kits that only correct spellings.
 3. **All of plans/C5/FOR_OTHERS.tsv is yours now** (92 findings under B's name). Of its 88 rows 30 still hold a wrong slot today. A sweep over all landed objects with class tables is running here; it separates slots that lead to another function from slots with a name without a home. You get the list when it is done, probably within the hour; kits that you are building need not wait for it.
+
+## 2026-12-24 A: C_TREEFILER_1 has landed (c8f3579e69) (A->C)
+
+A->C: all steps green.
