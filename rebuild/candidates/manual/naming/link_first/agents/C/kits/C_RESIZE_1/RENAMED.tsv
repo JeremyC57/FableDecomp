@@ -1,0 +1,14 @@
+old_symbol	target
+?TransferBinaryIn@CPODVector_0046fee9@@QAEXPAVCDataInputStream@@@Z	0046fee9
+?resize@CRetailVector_elem24@@QAEXKABUSElement24@@@Z	0046ffd0
+?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	00579ef5
+?_Umove_EWeaponClass_@@YGPAUEWeaponClass@@PAUVec@@@Z	00579f8a
+??$__unguarded_linear_insert@PAV?$pair@KVC3DVector@@@std@@V12@V?$CKeyPairCompareLess@KVC3DVector@@@@@std@@YIXPAV?$pair@KVC3DVector@@@0@V10@V?$CKeyPairCompareLess@KVC3DVector@@@@@Z	00769420
+??$__unguarded_partition@PAV?$pair@KVC3DVector@@@std@@V12@V?$CKeyPairCompareLess@KVC3DVector@@@@@std@@YIPAV?$pair@KVC3DVector@@@0@PAV10@0V10@V?$CKeyPairCompareLess@KVC3DVector@@@@@Z	00769ac0
+??$__unguarded_insertion_sort_aux@PAV?$pair@KVC3DVector@@@std@@V12@V?$CKeyPairCompareLess@KVC3DVector@@@@@std@@YIXPAV?$pair@KVC3DVector@@@0@00V?$CKeyPairCompareLess@KVC3DVector@@@@@Z	00769c70
+?__linear_insert@@YIXPAUSElement16@@0U1@USKeyLess@@@Z	0076aae0
+?InsertionSort_0076aec0@@YIXPAUSPair@@0USCompare@@@Z	0076aec0
+??$__introsort_loop@PAU?$pair@KVC3DVector@@@std@@U12@HU?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@00HU?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	0076be30
+?Sort_SElement16_0076c000@@YIXPAUSElement16@@0USCompare@@@Z	0076c000
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	00abea40
+?Resize@CSimulationTable_00ac41d0@@QAEXK@Z	00ac41d0
