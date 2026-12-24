@@ -17,6 +17,10 @@ public:
     bool HasDef() const { return !PDef.IsNull(); }
     const CExpressionDef& PeekDef() const { return *PDef; }
     CDefPointer<const CExpressionDef> GetPDef() const { return PDef; }
+#ifdef FABLE_RETAIL_CTCEXPRESSION_ONCREATE_DECL
+    // Opt-in (ED2, 2026-12-23): declaration only, no layout change; overrides CTCBase::OnCreate (slot 4), retail 0x007EEFE0.
+    virtual void OnCreate();                                             // Ego_r.pdb ?OnCreate@CTCExpression@@UAEXXZ
+#endif
 private:
     CDefPointer<const CExpressionDef> PDef;                              // +0x0c
 };

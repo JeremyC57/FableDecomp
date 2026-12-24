@@ -1,0 +1,10 @@
+addr       parity           behav  name
+005f4c8f   RELOCATION_MATCH PASS   GetExpressionsListUIComponent
+
+WINS: 1
+  005f4c8f RELOCATION_MATCH CTCInventoryAbilities::?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+addr       parity           behav  name
+00774c60   RELOCATION_MATCH PASS   StockDisplay
+
+WINS: 1
+  00774c60 RELOCATION_MATCH CTCShop::?StockDisplay@CTCShop@@QAEXXZ

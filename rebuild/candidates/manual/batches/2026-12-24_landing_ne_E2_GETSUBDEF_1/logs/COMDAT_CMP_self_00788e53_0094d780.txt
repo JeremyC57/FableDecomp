@@ -1,0 +1,10 @@
+selection	2	2	same
+size	162	162	same
+value	0	0	same
+bytes	e396d83139dbd5b6e1cb05d19e2882fb8e940d85	e396d83139dbd5b6e1cb05d19e2882fb8e940d85	same
+relocs	4	4	same
+  reloc	+b	type 6	??_C@_08HMFNOBN@CTrapDef?$AA@
+  reloc	+13	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+28	type 20	??1CCharString@@QAE@XZ
+  reloc	+3a	type 20	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+IDENTICAL

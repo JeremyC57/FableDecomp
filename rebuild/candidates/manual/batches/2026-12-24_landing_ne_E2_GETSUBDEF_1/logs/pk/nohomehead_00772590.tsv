@@ -1,0 +1,12 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??$SetDynamicCast@VCDefClassBase@@@?$CDefPointer@$$CBVCShopDef@@@@QAEXABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCShopDef@@@@QAE@W4ENullDef@@@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCShopDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCShopDef@@@@QBEPBVCShopDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ

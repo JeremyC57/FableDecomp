@@ -1,0 +1,4 @@
+00485ff3	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+00777430	??0?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAE@ABV01@@Z
+00777a90	?erase@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEPAUGoodsPlace@CTCShop@@PAU34@0@Z
+00777fe0	?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z

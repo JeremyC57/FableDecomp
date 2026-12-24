@@ -1,0 +1,29 @@
+addr       parity           behav  name
+005da240   RELOCATION_MATCH PASS   GetSubDef<CExpressionSubDef>
+00772490   RELOCATION_MATCH PASS   IsBarberShop
+00788e53   RELOCATION_MATCH PASS   GetSubDef<CTrapDef>
+
+WINS: 3
+  005da240 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+  00772490 RELOCATION_MATCH CTCShop::?IsBarberShop@CTCShop@@QBE_NXZ
+  00788e53 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z
+addr       parity           behav  name
+0074e860   WARN SHARED_HEADER_AVAILABLE CObjectFamilyDef (engine/CObjectFamilyDef.h)
+0074e860   WARN RELOC_NAME: ?erase@?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAEPAU?$pair@JVCCharString@@@2@PAU32@0@Z -> 0074fb20 labelled 'std::std::vector_CopyAssignSegment'
+0074e860   RELOCATION_MATCH PASS   GetRewardItems
+00772510   RELOCATION_MATCH PASS   IsTattooShop
+007eefe0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 3
+  0074e860 RELOCATION_MATCH CTCContainerRewardHero::?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z
+  00772510 RELOCATION_MATCH CTCShop::?IsTattooShop@CTCShop@@QBE_NXZ
+  007eefe0 RELOCATION_MATCH CTCExpression::?OnCreate@CTCExpression@@UAEXXZ
+addr       parity           behav  name
+0074f6a0   RELOCATION_MATCH PASS   GetSubDef<CContainerRewardHeroDef>
+00772590   RELOCATION_MATCH PASS   IsTitleShop
+0094d780   RELOCATION_MATCH PASS   Initialise
+
+WINS: 3
+  0074f6a0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCContainerRewardHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@@Z
+  00772590 RELOCATION_MATCH CTCShop::?IsTitleShop@CTCShop@@QBE_NXZ
+  0094d780 RELOCATION_MATCH CAIStateGroup_TrollBase::?Initialise@CAIStateGroup_TrollBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z

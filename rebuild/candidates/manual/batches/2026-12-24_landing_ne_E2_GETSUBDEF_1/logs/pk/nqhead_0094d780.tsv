@@ -1,0 +1,6 @@
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+004d6ad8	?Release@?$CDefPointer@$$CBVCExplosionDef@@@@QAEXXZ
+004d9a7f	??1?$CDefPointer@$$CBVCExplosionDef@@@@QAE@XZ
+00788dbe	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTrapDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00788e53	??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z

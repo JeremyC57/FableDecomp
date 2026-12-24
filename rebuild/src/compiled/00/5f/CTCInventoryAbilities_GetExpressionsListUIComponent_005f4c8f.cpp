@@ -6,6 +6,8 @@
 //   map clear 0x00593235, GetAllItems 0x005BF482, GetDef<CThingBaseDef> 0x0042AF3C, GetSubDef<CExpressionSubDef> 0x005DA240,
 //   GetDef(long, CDefPointer<CExpressionDef>*) 0x005F81BE, vector<pair<long,long> >::push_back 0x005947B6), plus the console
 //   category builder ConstructExpressionCategoryList 0x005F3F7B (x4).
+#define FABLE_RETAIL_CDEFCLASSBASE_EXPRESSION_SPEED_INSTANCE_PASS26
+#define FABLE_RETAIL_CEXPRESSIONSUBDEF_STATGETTYPENAME
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY   // GetDef<T>(long, ...) from the shared header (PLAN3 S2_TBD1; was a same-TU copy of the template)
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
@@ -68,27 +70,18 @@
 #include "engine/NUISystem_CViewport.h"
 #include "engine/NUISystem_CDeletion.h"
 #include "engine/CTCInventoryStats.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #pragma optimize("s", on)   // the TU's optimize pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
 
 
 namespace { extern CCharString TITLE_NAME; }                  // 0x013B8C60 ("EXPRESSIONS TITLE")
 
-// Same-TU bodies of the def lookups the row calls (retail instantiates / emits them in this TU and calls them out of line:
+// Shared bodies of the def lookups the row calls (retail instantiates / emits them in this TU and calls them out of line:
 // CDefinitionManager::GetDef<CThingBaseDef> 0x0042AF3C, GetDef<CExpressionDef> 0x005F81BE (FableWin.pdb template),
 // CDefClassBase::GetSubDef<CExpressionSubDef> 0x005DA240, CTCInventoryAbilities::GetMiscThingsDef 0x005EE3B3). With the
 // bodies visible VC7.1 knows the handles' addresses do not escape, so their scope-end releases are the fused `dec [ecx+4] ;
 // jne` with the null store dropped, as retail's are (see hdr/README.md, CDefPointer release shapes). Only the row is graded.
 #pragma auto_inline(off)
-template <> bool CDefClassBase::GetSubDef<CExpressionSubDef>(CDefPointer<const CExpressionSubDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CExpressionSubDef"));
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 // The console category builder 0x005F3F7B, defined just above this function in retail's TU (its landed row is
 // CTCInventoryAbilities_ConstructExpressionCategoryList_005f3f7b.cpp); VC7.1 reads its body and sees that the references it gets
 // are never stored. Only GetExpressionsListUIComponent is graded here.

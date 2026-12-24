@@ -1,0 +1,4 @@
+SELECTION_CHANGE 005da240 NODUPLICATES -> ANY NOT STATED (template) ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+SELECTION_CHANGE 0074f6a0 NODUPLICATES -> ANY NOT STATED (template) ??$GetSubDef@VCContainerRewardHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@@Z
+SELECTION_CHANGE 00788e53 NODUPLICATES -> ANY NOT STATED (template) ??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z
+SELECTION_CHANGE summary: 11 rows measured, 8 unchanged, 3 changed, 0 not measured

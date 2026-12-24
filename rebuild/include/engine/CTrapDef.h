@@ -10,6 +10,11 @@
 enum ETrapTriggerType { TRAP_TRIGGER_MANUAL, TRAP_TRIGGER_PROXIMITY };
 class CTrapDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CTRAPDEF_STATGETTYPENAME
+    // Opt-in (ED2, 2026-12-23): inline, as GetSubDef<CTrapDef> 0x00788E53 builds the name in place.
+    // Name: FableWin.pdb ?StatGetTypeName@CTrapDef@@SI?AVCCharString@@XZ. No layout change.
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CTrapDef", -1); }
+#endif
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();

@@ -21,11 +21,10 @@
 //   reused for the sub-def handle.
 // Headers: overlay opt-ins FABLE_RETAIL_CAISTATEGROUP_TROLLBASE (engine/CAIStateGroup_TrollBase.h: the class on its real base) and
 //   FABLE_RETAIL_CEXPLOSIONDEF_MEMBERS (engine/CExplosionDef.h: ExplosionRadius +0x2C, StatGetTypeName). CAreaOfEffectAttackDef and
-//   CTrapDef have no shared header: modelled here as the landed GetSubDef rows do, plus the Ego_r.pdb members read at retail offset =
-//   PDB offset - 4. CDefClassBase is 0x25 in both; the shift is the STLport container: CAreaOfEffectAttackDef's base
-//   CParentDefClassBase is 0x39 retail (SubDefInfoMap CVectorMap 0x10, engine/CParentDefClassBase.h) v 0x3D in Ego_r (Dinkumware
-//   0x14 vector), so its members start at +0x3C, not +0x40; CTrapDef's Sound map is 12 bytes retail v 16 in Ego_r (as the landed
-//   CTCTrapBase::Trigger 0x00788229: ExplosionDefIndex +0x50).
+//   CTrapDef are the shared headers. GetSubDef<CTrapDef> 0x00788E53 is a size-mode copy in retail, the other two are speed-mode copies.
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTRAPDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -47,7 +46,7 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // NF349: GetDef<T> copies = retail (the re-reading SetDynamicCast, owner 0x0066C340; as 0x0066B370)
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTRAPDEF_SIZE_BODY
 #define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
 #define FABLE_RETAIL_CTCPERCEIVETHING_AWAREOFTHING
 #define FABLE_RETAIL_CEXPLOSIONDEF_MEMBERS
@@ -67,27 +66,9 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
 #include "engine/CAIStateGroup_TrollBase.h"
-
-class CAreaOfEffectAttackDef : public CParentDefClassBase {      // RTTI .?AVCAreaOfEffectAttackDef@@ : CParentDefClassBase; no shared header
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CAreaOfEffectAttackDef", -1); }
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    long TrapIndex;                                               // +0x3C (Ego_r +0x40)
-    long ExplosionIndex;                                          // +0x40 (Ego_r +0x44)
-    float ObstructionRadius;                                      // +0x44
-    float ObstructionLifeTime;                                    // +0x48
-};
-class CTrapDef : public CSubDefClassBase {                        // RTTI .?AVCTrapDef@@ : CSubDefClassBase; no shared header
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTrapDef", -1); }
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    unsigned char _pad_0x25[0x2b];                                // Sound .. UntriggeredCollisionMesh
-    long ExplosionDefIndex;                                       // +0x50 (Ego_r +0x54)
-};
+#include "engine/CAreaOfEffectAttackDef.h"
+#include "engine/CTrapDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 
 void CAIStateGroup_TrollBase::Initialise(CAIBrain& brain, CThingAICreature& creature, long priority,
                                          EScriptAIPriority scriptPriority, const CCharString& name)

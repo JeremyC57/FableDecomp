@@ -16,7 +16,10 @@
 //   FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY, both noinline, as the retail calls show): VC7.1 then knows the out handles do not escape,
 //   keeps each def in esi / ebx, drops the handles' dead `Object = 0` stores and shares the thing-def / gold-def slot [esp+18h]
 //   (declaration-only templates: 1119 bytes). ContainerItems.clear() (STLport's inline erase(begin(), end()) through the `this` of
-//   clear, i.e. esi) for the final erase. CContainerRewardHeroDef / CObjectFamilyDef: local models (their engine headers are quarantined).
+//   clear, i.e. esi) for the final erase. CContainerRewardHeroDef is the shared header; CObjectFamilyDef a local model.
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_REWARD_PICKUP_PASS27
+#define FABLE_RETAIL_CCONTAINERREWARDHERODEF_STATGETTYPENAME_INLINE
 #define FABLE_RETAIL_CGOLDDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CGoldDef> pick-any copy equals the home 0x006AE320 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
@@ -50,12 +53,8 @@
 #include "engine/GFRandom.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCContainerRewardHero.h"
+#include "engine/CContainerRewardHeroDef.h"
 
-class CContainerRewardHeroDef : public CSubDefClassBase {      // RTTI .?AVCContainerRewardHeroDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName();
-    CArray<CDefIndex> ObjectFamilies;                           // +0x28 (Ego_r CArray<CDefIndex> ObjectFamilies)
-};
 class CObjectFamilyDef : public CDefClassBase {
 public:
     long GetRandomObject() const;                               // 0x008ED590 ?GetRandomObject@CObjectFamilyDef@@QBEJXZ

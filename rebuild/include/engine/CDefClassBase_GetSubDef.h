@@ -306,4 +306,29 @@ bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* d
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTRAPDEF_SIZE_BODY
+// Opt-in (ED2, 2026-12-23): the CTrapDef twin of the NF357 CWeaponDef block above, same device, same conditions and same ordering rule;
+// needs FABLE_RETAIL_CTRAPDEF_STATGETTYPENAME (the inline StatGetTypeName). Fidelity: scaffolding, not retail. Home 0x00788E53 (162 B;
+// optimize("y", off) / optimize("s", on)). The body is the template body above with T = CTrapDef, token for token.
+#include "engine/CTrapDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CTrapDef>(CDefPointer<const CTrapDef>* def)const {
+ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CTrapDef::StatGetTypeName());
+ if(psub_def_info){
+  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+  def->SetDynamicCast(pbase);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
 #endif

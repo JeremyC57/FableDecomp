@@ -1,0 +1,44 @@
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x005D9830 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x005F4C8F (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x005F59C7 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x00627BE0 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x00628000 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x007EEFE0 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x0121AE9C (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005DA240 selection 1 -> 2 (pickany) v 0x0122917A (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x005D9830 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x005DA240 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x005F59C7 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x00627BE0 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x00628000 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x007EEFE0 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x0121AE9C (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005F4C8F selection 1 -> 2 (pickany) v 0x0122917A (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0074F6A0 selection 1 -> 2 (pickany) v 0x0074E860 (pickany): ??$GetSubDef@VCContainerRewardHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@@ [comdat_cmp IDENTICAL]
+SAME	0x0074F6A0 selection 1 -> 2 (pickany) v 0x0074EC50 (pickany): ??$GetSubDef@VCContainerRewardHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@@ [comdat_cmp IDENTICAL]
+SAME	0x00788E53 selection 1 -> 2 (pickany) v 0x0094D780 (pickany): ??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x005F4C8F (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x005F59C7 (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x005F81BE (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x00627BE0 (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x00628000 (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x006AC430 (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x0121AE9C (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x0122917A (pickany): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x005D9830 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x005DA240 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x005F4C8F (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x005F59C7 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x00627BE0 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x00628000 (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x0121AE9C (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007EEFE0 selection 1 -> 2 (pickany) v 0x0122917A (pickany): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [comdat_cmp IDENTICAL]
+HEAD	005f4c8f (strong) v 0x005F3F7B (strong): ?ConstructExpressionCategoryList@CTCInventoryAbilities@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?
+HEAD	0074e860 (pickany) v 0x006AE320 (strong): ??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@Z
+HEAD	00772490 (pickany) v 0x005130A0 (strong): ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+HEAD	00772510 (pickany) v 0x005130A0 (strong): ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+HEAD	00772590 (pickany) v 0x005130A0 (strong): ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+HEAD	00774c60 (pickany) v 0x005130A0 (strong): ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+HEAD	00774c60 (pickany) v 0x0059350C (strong): ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+HEAD	00774c60 (strong) v 0x00774B40 (strong): ?GetFreeSaleItemPlaces@CTCShop@@QAE?AV?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@s
+HEAD	00774c60 (strong) v 0x00773EE0 (strong): ?GetSaleItemsToPlace@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ

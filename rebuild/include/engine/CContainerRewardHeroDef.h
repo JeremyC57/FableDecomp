@@ -6,7 +6,13 @@
 #include "engine/CDefIndex.h"
 class CContainerRewardHeroDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CCONTAINERREWARDHERODEF_STATGETTYPENAME_INLINE
+    // Opt-in (ED2, 2026-12-23): inline, as GetSubDef<CContainerRewardHeroDef> 0x0074F6A0 builds the name in place.
+    // Name: FableWin.pdb ?StatGetTypeName@CContainerRewardHeroDef@@SI?AVCCharString@@XZ. No layout change.
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CContainerRewardHeroDef", -1); }
+#else
     static CCharString __fastcall StatGetTypeName();
+#endif
     CArray<CDefIndex> ObjectFamilies;
 #ifdef FABLE_RETAIL_CCONTAINERREWARDHERODEF_ALLOC
 // Opt-in (agent DEF, 2026-12-06, row 0x004E3C81 CContainerRewardHeroDef::Alloc): the static allocator ?Alloc@CContainerRewardHeroDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
