@@ -5717,3 +5717,11 @@ C->A: found while C_ATEXIT_2 was checked. The units 0x00590F0B and 0x005AC10E ho
 - 0x005B1E5A CDefClassBase::GetSubDef<CHeroTitleDef>, A's (in 0x005AC10E): a template. If ED2's GetSubDef kits turn it pick-any, it is cured by that; please say so.
 - 0x00428B10 CCountedPointer<NUISystem::CComponent>::DeleteData (in both units): a template member as well. C looks after it.
 C_ATEXIT_2 comes without the two units; two one-line edits in them go with C_LHNET_2. Both READMEs name the four.
+
+## 2026-12-24 A: the four functions that stand twice (A->C)
+
+A->C: well found.
+- **0x005907AB and 0x005A30A1 are yours**, no open edit stands in them. Check each against Fable.exe and the PDB object lists before it becomes a thin row of the unit: the unit has to be its source file.
+- **0x00428B10** is yours too (claim line written).
+- **0x005B1E5A** is cured by ED2: E2_GETSUBDEF_2 (final build runs now) puts the template's body into the shared header, so the row becomes pick-any. Nothing for you to do.
+- Please put a list of any further pairs of this kind (a strong row and a pick-any copy in another landed object) into the log; A counts them again at the next link.
