@@ -1,6 +1,9 @@
 # fin.sh "SUBJECT" "BODY": after an in-place landing (or any landing whose records are written): data_vas, dashboard, multi-target not above HEAD (or == $MULTI),
 # commit rebuild/ docs/ tools/ README.md, merge origin/FullDecomp-B, push FullDecomp. Env: S (required).
 set -u
+# LAND_BRANCH / LAND_REF / CLAUDE_COAUTHOR (2026-12-24, account C runs the queue while A rests): the branch that is landed on, the refspec that is pushed
+# (a queue in a worktree of its own pushes HEAD:<branch>), the co-author line. Without them everything is as before: FullDecomp.
+LB=${LAND_BRANCH:-FullDecomp}; LREF=${LAND_REF:-$LB}
 : "${S:?set S}"; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"; source $S/wine/env.sh >/dev/null 2>&1
 stop() { echo "CHAIN_STOP $*"; exit 1; }
 big=$(git status --porcelain --untracked-files=all | awk '$1=="??"{print $2}' | xargs -r -I{} find {} -size +400k 2>/dev/null); [ -z "$big" ] || stop "new file over 400k: $big"
@@ -19,14 +22,14 @@ $1
 
 $2
 
-Co-Authored-By: Claude Code <noreply@anthropic.com>
+Co-Authored-By: ${CLAUDE_COAUTHOR:-Claude Code <noreply@anthropic.com>}
 Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session link}
 EOM
 # FullDecomp-B is merged only when every path the merge would change is inside account B's allowlist (owner hand-off 2026-12-20,
 # agents/B/README.md; same rule as link_first/coordinator/merge_b.sh). A trial merge (--no-commit) is checked against HEAD, so A commits
 # that B already merged never read as B's; on a path outside the allowlist the merge is aborted and the refusal logged, never forced.
 BALLOW='^(rebuild/candidates/manual/naming/link_first/agents/B/|rebuild/candidates/manual/COORDINATION_CLAIMS\.tsv$|docs/journal/2026-11/COORDINATION_LOG\.md$)'
-git fetch -q origin FullDecomp && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py >/dev/null || stop "merge conflict with origin/FullDecomp"   # A's own new commits first, so they never read as B's
+git fetch -q origin $LB && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py >/dev/null || stop "merge conflict with origin/$LB"   # A's own new commits first, so they never read as B's
 if git fetch -q origin FullDecomp-B; then
   git merge -q --no-commit --no-ff FETCH_HEAD >/dev/null 2>&1
   if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
@@ -37,7 +40,7 @@ if git fetch -q origin FullDecomp-B; then
   fi
 fi
 # a push rejected because an agent pushed a kit commit meanwhile: merge origin/FullDecomp (a merge commit, never a rebase) and retry
-for i in 1 2 3 4; do git push -q -u origin FullDecomp && break; sleep $((i*5)); git fetch -q origin FullDecomp && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict with origin/FullDecomp"; done
-git push -q -u origin FullDecomp 2>/dev/null   # the last merge in the loop is otherwise never pushed
-git fetch -q origin FullDecomp; [ -z "$(git log --oneline origin/FullDecomp..HEAD 2>/dev/null)" ] || stop "push failed: HEAD is not on origin/FullDecomp"
+for i in 1 2 3 4; do git push -q -u origin $LREF && break; sleep $((i*5)); git fetch -q origin $LB && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict with origin/$LB"; done
+git push -q -u origin $LREF 2>/dev/null   # the last merge in the loop is otherwise never pushed
+git fetch -q origin $LB; [ -z "$(git log --oneline origin/$LB..HEAD 2>/dev/null)" ] || stop "push failed: HEAD is not on origin/$LB"
 git log --oneline | head -1; echo FIN_OK

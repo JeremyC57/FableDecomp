@@ -49,7 +49,7 @@ cat > $B/README.md <<EOF
 # Landing ${T}_$G ($DAY): ${TITLE:-naming follow-on group} $G
 
 Prepared and gated by the agent (\`${N#rebuild/candidates/manual/}/\`, copied here as AGENT_README.md). Landed by the coordinator
-(account A) with \`coordinator/c32/land_followon.sh\`, which runs that folder's \`land_check.sh\` in the shared tree. Its output is \`land_check.log\`.
+(account ${LAND_ACCOUNT:-A}) with \`coordinator/c32/land_followon.sh\`, which runs that folder's \`land_check.sh\` in the shared tree. Its output is \`land_check.log\`.
 Its gates (regrade of ROWS.txt with includers, residual-binder census with the lane env, pk_all, link, tracker against EXPECTED_MOVES) are summarised there.
 
 $(grep -vE '^(rows:|  )' $S/land_${T}_$G.log | sed 's|^|    |' | tail -20)
