@@ -1,0 +1,16 @@
+address	leaf
+0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ
+0099a310	??0CInitBaseClass@@QAE@XZ
+0099a330	?IsValid@CInitBaseClass@@QBE_NXZ
+0099a340	?Validate@CInitBaseClass@@UBEXXZ
+0099a350	?Initialise@CInitBaseClass@@IAE_NXZ
+0099a360	?Uninitialise@CInitBaseClass@@IAEXXZ
+0099a380	??0CBaseObject@@IAE@XZ
+0099a390	??0CBaseObject@@IAE@ABV0@@Z
+0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z
+0099a3c0	?ClearIntelligentPointers@CBaseObject@@QAEXXZ
+0099a400	?Validate@CBaseObject@@UBEXXZ
+0099a410	??1CInitBaseClass@@UAE@XZ
+0099a430	??1CBaseObject@@MAE@XZ
+0099a490	??_GCInitBaseClass@@UAEPAXI@Z
+0099a4d0	??_GCBaseObject@@MAEPAXI@Z

@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?g_initBaseClassCount_013bca18@@3JA	013bca18	0099a310	respell_batch C_BASECLASS_1: every binder of this spelling is respelt (0099a310)
+add	?GNoInitClassesInstantiated@@3KA	013bca18	0099a310	respell_batch C_BASECLASS_1: the PDB spelling, bound by 0099a310
+add	?ClearIntelligentPointers@CBaseObject@@QAEXXZ	0099a3c0	0099a3c0	respell_batch C_BASECLASS_1: the PDB spelling, bound by 0099a3c0
+add	??_GCInitBaseClass@@UAEPAXI@Z	0099a490	0099a490	respell_batch C_BASECLASS_1: the PDB spelling, bound by 0099a490
+add	??_GCBaseObject@@MAEPAXI@Z	0099a4d0	0099a4d0	respell_batch C_BASECLASS_1: the PDB spelling, bound by 0099a4d0
