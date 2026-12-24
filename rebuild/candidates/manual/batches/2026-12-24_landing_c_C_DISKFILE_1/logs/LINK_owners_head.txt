@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+0055d070.obj : error LNK2005: "public: __thiscall CAFile::CAFile(void)" (??0CAFile@@QAE@XZ) already defined in 00415c10.obj
+0099ae00.obj : error LNK2005: "public: __thiscall CDiskFileWin32::CDiskFileWin32(class CDiskFileWin32 const &)" (??0CDiskFileWin32@@QAE@ABV0@@Z) already defined in 0099adc0.obj
+009a3460.obj : error LNK2005: "public: __thiscall CAFile::CAFile(void)" (??0CAFile@@QAE@XZ) already defined in 00415c10.obj
+009e97b0.obj : error LNK2005: "public: __thiscall CAFile::CAFile(void)" (??0CAFile@@QAE@XZ) already defined in 00415c10.obj
+009f5bd0.obj : error LNK2005: "public: __thiscall CAFile::CAFile(void)" (??0CAFile@@QAE@XZ) already defined in 00415c10.obj
+01224100.obj : error LNK2005: "public: __thiscall CAFile::CAFile(void)" (??0CAFile@@QAE@XZ) already defined in 00415c10.obj
+0122a790.obj : error LNK2005: "public: __thiscall CAFile::CAFile(void)" (??0CAFile@@QAE@XZ) already defined in 00415c10.obj
+0122a790.obj : error LNK2005: "class CDiskFileWin32 NProfileTimer::LogFile" (?LogFile@NProfileTimer@@3VCDiskFileWin32@@A) already defined in 01224100.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_DISKFILE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

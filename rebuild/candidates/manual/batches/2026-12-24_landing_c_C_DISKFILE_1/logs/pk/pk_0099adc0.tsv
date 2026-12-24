@@ -1,0 +1,6 @@
+# leaf ??0CDiskFileWin32@@QAE@ABV0@@Z  source_a=yes  
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+EQ	EQ	00415c10	c	pickany	18	18	n	n	??0CAFile@@QAE@XZ
+EQ	EQ	004192b0	c	pickany	30	30	n	n	??_GCAFile@@UAEPAXI@Z
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+EQ	EQ	004016b0	b,c	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z

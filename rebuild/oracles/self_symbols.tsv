@@ -32,7 +32,7 @@ address	symbol	status	leaf_given
 00401670	?GetLength@CDiskFileWin32@@UBEJXZ	MATCH	?GetLength@CDiskFileWin32@@UBEJXZ
 00401680	?IsOpen@CDiskFileWin32@@UBE_NXZ	MATCH	?IsOpen@CDiskFileWin32@@UBE_NXZ
 00401690	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
-004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+004016b0	??_GCDiskFileWin32@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDiskFileWin32@@UAEPAXI@Z
 004016f0	??0CDisplayManagerInit@@QAE@XZ	RELOCATION_MATCH	??0CDisplayManagerInit
 004017b0	?GFConfigDetection@@YI_NXZ	RELOCATION_MATCH	?GFConfigDetection@@YI_NXZ
 00401b20	?GFFreeConfigDetection@@YI_NXZ	RELOCATION_MATCH	GFFreeConfigDetection

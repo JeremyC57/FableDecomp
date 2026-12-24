@@ -47294,3 +47294,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCInputProcessCombat@@UAEPAXI@Z	0048d680	0048d680
 ?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b2e0	0068b2e0
 ?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00691130	00691130
+??_GCDiskFileWin32@@UAEPAXI@Z	004016b0	004016b0

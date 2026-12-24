@@ -1,5 +1,5 @@
 // CInputManager::CInputManager -- initialize input queues, devices, package recorder and counters
-// Leaf: ??0CInputManager
+// Leaf: ??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z
 // Retail009F5BD0 length161. Actual donor manager/event headers do not exist.
 // Native vector12 versus donor16 gives manager0x80 versus0x90. Vector end pointer
 // uses the genuine allocator-proxy representation; native file size0x1C unchanged.
@@ -9,12 +9,9 @@
 // All fixed-width int members project native32-bit long storage on the full-width host.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-#define CDiskFileWin32 DonorCDiskFileWin32
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
 #include "engine/CDiskFileWin32.h"
-#undef CDiskFileWin32
-#define CAFile DonorCAFile
-#include "fable_filesystem.h"
-#undef CAFile
 #ifdef _MSC_VER
 #define NATIVE_ONLY(x) FABLE_STATIC_ASSERT(x)
 #else
@@ -54,56 +51,6 @@ class CInputEvent { public:
     unsigned long GetChecksum() const; // 00A04160
 };
 
-class CASuspendableProcess;
-class CFileInformation;
-enum FileAccessType { FILE_READ=1,FILE_WRITE=2 };
-#ifdef _MSC_VER
-#define NATIVE_NOVTABLE __declspec(novtable)
-#else
-#define NATIVE_NOVTABLE
-#endif
-struct CBaseClassNonCopyable : CBaseClass { protected: CBaseClassNonCopyable(); public: virtual ~CBaseClassNonCopyable(); };
-struct NATIVE_NOVTABLE CAFile : CBaseClassNonCopyable {
-    virtual ~CAFile();
-    virtual void Open(const CWideString&,FileAccessType,unsigned long)=0;
-    virtual void Close()=0;
-    virtual void Read(void*,long,CASuspendableProcess*)=0;
-    virtual void Write(const void*,long,CASuspendableProcess*)=0;
-    virtual void SetPosition(long)=0;
-    virtual void MovePosition(long)=0;
-    virtual long GetPosition() const=0;
-    virtual void SetLength(long)=0;
-    virtual long GetLength()const=0;
-    virtual bool IsOpen()const=0;
-    virtual CWideString GetPathname()const=0;
-    virtual bool IsIOFinished()const;
-    virtual long GetAlignment()const;
-    virtual CAFile* Clone()const=0;
-    virtual CFileInformation GetFileInformation()=0;
-};
-class CDiskFileWin32 : public CAFile { public:
-    FileAccessType AccessType;
-    int Position,Length;
-    void* WinFileHandle;
-    bool Opened;
-    CWideString Pathname;
-    CDiskFileWin32(){Opened=false;}
-    virtual ~CDiskFileWin32();
-    virtual void Open(const CWideString&,FileAccessType,unsigned long);
-    virtual void Close();
-    virtual void Read(void*,long,CASuspendableProcess*);
-    virtual void Write(const void*,long,CASuspendableProcess*);
-    virtual void SetPosition(long);
-    virtual void MovePosition(long);
-    virtual long GetPosition()const;
-    virtual void SetLength(long);
-    virtual long GetLength()const;
-    virtual bool IsOpen()const;
-    virtual CWideString GetPathname()const;
-    virtual CAFile* Clone()const;
-    virtual CFileInformation GetFileInformation();
-};
-NATIVE_ONLY(sizeof(CDiskFileWin32)==sizeof(DonorCDiskFileWin32));
 class CInputManagerInit { public: bool UseMouse,UseJoystick,UseKeyboard; };
 class CInputManager : public CBaseClass { public:
     CInputManager(const CInputManagerInit&,bool);

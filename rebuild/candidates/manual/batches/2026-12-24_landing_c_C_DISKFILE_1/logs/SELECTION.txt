@@ -1,0 +1,3 @@
+SELECTION_CHANGE 004016b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDiskFileWin32@@UAEPAXI@Z
+SELECTION_CHANGE 00415c10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAFile@@QAE@XZ
+SELECTION_CHANGE summary: 18 rows measured, 16 unchanged, 2 changed, 0 not measured

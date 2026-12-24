@@ -1,0 +1,9 @@
+# leaf ?PostInit@CMainGameComponent@@MAEXXZ  source_a=yes  
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCDisplayEngine@@@boost@@QBEAAVCDisplayEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+EQ	EQ	00401630	a,b,c	pickany	30	30	y	y	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+NEQ	NEQ	004016b0	b,c	pickany	31	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

@@ -1,0 +1,5 @@
+009e97b0	??$__destroy@PAEE@std@@YAXPAE00@Z	listed: unbooked, unreached
+009e97b0	??0?$allocator@E@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+009e97b0	??1?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@XZ	listed: unbooked, unreached
+009e97b0	??1?$allocator@E@std@@QAE@XZ	listed: unbooked, unreached
+009e97b0	?deallocate@?$allocator@E@std@@QAEXPAEI@Z	listed: unbooked, unreached

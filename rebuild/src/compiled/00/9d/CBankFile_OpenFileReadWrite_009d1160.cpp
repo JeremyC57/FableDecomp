@@ -10,33 +10,9 @@
 // Shape: the resets are written ReadOnly, OpenFlags, Alignment (the order that schedules retail's 0x98 / 0x8d / 0x78 stores; three
 //          other orders move a store or the flags load); the flag test re-reads the argument
 //          (`test byte ptr [esp+18h],1`); the two open arms differ only in the access mode and the trailing flag stores.
-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-};
-class CAFile {
-public:
-    static bool __fastcall PathExists(const CWideString&);   // 0x00999230
-};   // 0x00999230
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                    // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    CWideString Pathname;                          // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual void Open(const CWideString& pathname, long access, unsigned long flags);   // slot 1 (+0x04)
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual long GetLength();                      // slot 9 (+0x24)
-};
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "engine/CDiskFileWin32.h"
 #include "engine/CCountedPointer.h"
 
 class CBankFile {
@@ -76,10 +52,10 @@ void CBankFile::OpenFileReadWrite(const CWideString& filename, unsigned long fla
     Filename = filename;
     BankFile.Reset(new CDiskFileWin32);
     if (!(flags & 1) && CAFile::PathExists(Filename)) {
-        BankFile->Open(Filename, 1, 4);
+        BankFile->Open(Filename, FILE_ACCESS_READ, 4);
         Solid = false;
     } else {
-        BankFile->Open(Filename, 4, 4);
+        BankFile->Open(Filename, FILE_ACCESS_CREATE, 4);
         WrittenToFile = true;
         Solid = true;
     }

@@ -1,0 +1,3 @@
+# leaf ?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ  source_a=yes  
+EQ	EQ	0099adc0	c	pickany	51	51	n	n	??0CDiskFileWin32@@QAE@ABV0@@Z
+NEQ	NEQ	004016b0	b,c	pickany	30	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z

@@ -1,0 +1,44 @@
+addr       parity           behav  name
+00415c10   RELOCATION_MATCH PASS   CAFile
+0099ae00   RELOCATION_MATCH PASS   Clone
+009d1160   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009d1160   RELOCATION_MATCH PASS   OpenFileReadWrite
+01224100   WARN RELOC_NAME: _$E2 -> 0122a790 labelled 'NProfileTimer::`dynamic atexit destructor for 'LogFile'''
+01224100   RELOCATION_MATCH PASS   $E_LogFile
+0122a790   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'LogFile''
+
+WINS: 5
+  00415c10 RELOCATION_MATCH CAFile::??0CAFile@@QAE@XZ
+  0099ae00 RELOCATION_MATCH CDiskFileWin32::?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ
+  009d1160 RELOCATION_MATCH CBankFile::?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z
+  01224100 RELOCATION_MATCH NProfileTimer::_$E1
+  0122a790 RELOCATION_MATCH NProfileTimer::_$E2
+addr       parity           behav  name
+0099ad80   RELOCATION_MATCH PASS   CDiskFileWin32
+009ce8d0   WARN SHARED_HEADER_AVAILABLE CChecksumCacheFile (engine/CChecksumCacheFile.h)
+009ce8d0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009ce8d0   RELOCATION_MATCH PASS   BeginUpdateEntries
+009e97b0   RELOCATION_MATCH PASS   CMemoryFile
+004192b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  0099ad80 RELOCATION_MATCH CDiskFileWin32::??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+  009ce8d0 RELOCATION_MATCH CBankFile::?BeginUpdateEntries@CBankFile@@QAEXXZ
+  009e97b0 RELOCATION_MATCH CMemoryFile::??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+  004192b0 RELOCATION_MATCH CAFile::??_GCAFile@@UAEPAXI@Z
+addr       parity           behav  name
+0099adc0   RELOCATION_MATCH PASS   CDiskFileWin32
+009d1090   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009d1090   RELOCATION_MATCH PASS   OpenFileReadOnly
+009f5bd0   WARN SHARED_HEADER_AVAILABLE CChecksum (engine/CChecksum.h)
+009f5bd0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+009f5bd0   WARN SHARED_HEADER_AVAILABLE CInputManagerInit (engine/CInputManagerInit.h)
+009f5bd0   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f5bd0   RELOCATION_MATCH PASS   CInputManager
+009f6fc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  0099adc0 RELOCATION_MATCH CDiskFileWin32::??0CDiskFileWin32@@QAE@ABV0@@Z
+  009d1090 RELOCATION_MATCH CBankFile::?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z
+  009f5bd0 RELOCATION_MATCH CInputManager::??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z
+  009f6fc0 RELOCATION_MATCH CInputManager::??_GCInputManager@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+# leaf ?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z  source_a=yes  
+EQ	EQ	00415c30	b,c	pickany	30	30	n	n	??0CDiskFileWin32@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDiskFileWin32@@@@QBEPAVCDiskFileWin32@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCDiskFileWin32@@@@QAEXXZ
+EQ	EQ	009a9030	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z
+NEQ	NEQ	004016b0	b,c	pickany	30	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+EQ	EQ	009d1ee0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@@Z

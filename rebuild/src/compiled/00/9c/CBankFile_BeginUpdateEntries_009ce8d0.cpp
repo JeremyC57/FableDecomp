@@ -1,3 +1,4 @@
+// Leaf: ?BeginUpdateEntries@CBankFile@@QAEXXZ
 // CBankFile::BeginUpdateEntries() -- start an update pass: a retail-mode bank reopens its file for writing at the end, pads it to the bank alignment and marks it solid; otherwise open the side-by-side ".cks" checksum cache (once) and write the file information block
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
@@ -18,46 +19,10 @@
 //        path parts are locals in SplitPath's argument order (drive, directory, name, extension) inside the `if`.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-typedef unsigned short wchar16;
-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
-
-struct CBaseClassNonCopyable {
-    protected:
-    virtual ~CBaseClassNonCopyable();
-    public:
-    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
-};
-
-class CWideString {
-public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-    CWideString(const CWideString& other);
-    ~CWideString();                                // 0x0099B510
-    long GetLength() const;                        // 0x0099B220
-};
-class CAFile {
-public:
-    static void __fastcall SplitPath(const CWideString&, CWideString*, CWideString*, CWideString*, CWideString*);   // 0x00997620
-};   // 0x00997620
-CWideString __fastcall operator+(const CWideString& a, const CWideString& b);   // 0x0099BE70
-CWideString __fastcall operator+(const CWideString& a, const wchar16* b);       // 0x0099BF30
-
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:    // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    CWideString Pathname;                          // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual void Open(const CWideString& pathname, long access, unsigned long flags);   // slot 1 (+0x04)
-    virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void Seek(long position);              // slot 5 (+0x14)
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual long GetLength();                      // slot 9 (+0x24)
-};
-
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
+#include "engine/CDiskFileWin32.h"
 #include "engine/CCountedPointer.h"
 
 struct CChecksumCacheFile {
@@ -95,10 +60,10 @@ void CBankFile::BeginUpdateEntries()
 {
     if (RetailMode) {
         BankFile.Reset(new CDiskFileWin32);
-        BankFile->Open(Filename, 2, 4);
+        BankFile->Open(Filename, FILE_ACCESS_READ_WRITE, 4);
         WrittenToFile = true;
         long length = BankFile->GetLength();
-        BankFile->Seek(length);
+        BankFile->SetPosition(length);
         WritePadding(Align(length) - length);
         BankFile->GetLength();
         Solid = true;

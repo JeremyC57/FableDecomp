@@ -1,0 +1,5 @@
+0122a790.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+0122a790.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK

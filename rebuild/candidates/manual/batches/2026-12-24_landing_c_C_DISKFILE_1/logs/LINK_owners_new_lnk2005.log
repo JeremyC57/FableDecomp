@@ -1,0 +1,1 @@
+0099ae00.obj : error LNK2005: "public: __thiscall CDiskFileWin32::CDiskFileWin32(class CDiskFileWin32 const &)" (??0CDiskFileWin32@@QAE@ABV0@@Z) already defined in 0099adc0.obj

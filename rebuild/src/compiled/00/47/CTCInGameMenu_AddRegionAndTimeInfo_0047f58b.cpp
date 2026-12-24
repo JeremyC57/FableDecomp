@@ -37,6 +37,7 @@
 #define FABLE_RETAIL_CTCINGAMEMENU
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DTOR_DECL_ONLY   // retail calls ~CDiskFileWin32 0x00401630 here; without its body this object has no class table and no deleting destructor of the class
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CFILEDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM

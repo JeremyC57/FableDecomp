@@ -1,0 +1,11 @@
+selection	2	2	same
+size	51	51	same
+value	0	0	same
+bytes	70d7b996a26c55d426c7f07319f816d4335cdda2	70d7b996a26c55d426c7f07319f816d4335cdda2	same
+relocs	5	5	same
+  reloc	+5	type 6	??_7CDiskFileWin32@@6B@
+  reloc	+a	type 20	?Close@CDiskFileWin32@@UAEXXZ
+  reloc	+12	type 20	??1CWideString@@QAE@XZ
+  reloc	+19	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+26	type 20	??3@YAXPAX@Z
+IDENTICAL

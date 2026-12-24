@@ -1,22 +1,16 @@
-// Leaf: ?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
 // CDiskFileWin32::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004016B0, 51 bytes, slot 0 of the class table 0x0122D06C. Callees: CDiskFileWin32::Close 0x0099A920, ~CWideString 0x0099B510,
-//   ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
-// Shape: the inline ~CDiskFileWin32 of engine/CDiskFileWin32.h is expanded here: store the class table, Close(), destroy Pathname (+0x18), run the base destructor
-//   (~CAFile is implicit and expanded; its own function is 0x00401620). `flags` is tested after it. `edx` is the unused second register of __fastcall, so `flags` stands on the stack.
-// Name: retail's is ??_GCDiskFileWin32@@UAEPAXI@Z; the row keeps its name until every copy of that function in the landed objects is equal.
+// Leaf: ??_GCDiskFileWin32@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004016B0, 51 bytes. Callees: CDiskFileWin32::Close 0x0099A920, ~CWideString 0x0099B510, ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+// Identity: slot 0 of the class table 0x0122D06C in Fable.exe, whose type descriptor names this class; the name is in Ego_r.pdb and FableWin.pdb.
+// Unit: the compiler generates this function beside the class table. The helper below runs the inline destructor of engine/CDiskFileWin32.h, which stores the table, so this unit
+//   emits both. The unit of 0x009A3460, which 0x00401630 includes, is not used: it holds a copy of CAFile::CAFile() that differs from 0x00415C10.
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CDISKFILEWIN32
 #include "engine/CDiskFileWin32.h"
-void operator delete(void*);
-
-void* __fastcall CDiskFileWin32_scalar_deleting_destructor(CDiskFileWin32* win32, int edx, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail. Destroys one file in place, so that this unit has the class table and with it the function above. Never called.
+void DestroyDiskFile(CDiskFileWin32& file)
 {
-    (void)edx;
-    win32->CDiskFileWin32::~CDiskFileWin32();
-    // Bit 0: the caller used `delete`, so release the storage as well.
-    if (flags & 1) {
-        operator delete(win32);
-    }
-    return win32;
+    file.CDiskFileWin32::~CDiskFileWin32();
+}
 }

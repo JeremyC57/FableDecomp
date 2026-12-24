@@ -1,5 +1,4 @@
-// Leaf: ?ReadTextFileIntoArray@?A0x
-#define FABLE_RETAIL_CAFILE_NOVTABLE
+// Leaf: ?ReadTextFileIntoArray@?A0xcd77839d@@YIKABVCWideString@@AAV?$CArray@G@@@Z
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CAFILE

@@ -1,0 +1,30 @@
+addr       parity           behav  name
+004016b0   WARN STANDIN_LEAF ??_GCDiskFileWin32@@UAEPAXI@Z (catalog CDiskFileWin32::`scalar_deleting_destructor'; names another function)
+004016b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0055d070   RELOCATION_MATCH PASS   GetDescription
+009a3460   RELOCATION_MATCH PASS   ReadTextFileIntoArray
+00415c30   RELOCATION_MATCH PASS   CDiskFileWin32
+
+WINS: 4
+  004016b0 RELOCATION_MATCH CDiskFileWin32::??_GCDiskFileWin32@@UAEPAXI@Z
+  0055d070 RELOCATION_MATCH CTCPhotojournalCapture::?GetDescription@CTCPhotojournalCapture@@SI?AVCWideString@@ABV2@@Z
+  009a3460 RELOCATION_MATCH `anonymous namespace::?ReadTextFileIntoArray@?A0xcd77839d@@YIKABVCWideString@@AAV?$CArray@G@@@Z
+  00415c30 RELOCATION_MATCH CDiskFileWin32::??0CDiskFileWin32@@QAE@XZ
+addr       parity           behav  name
+00416953   RELOCATION_MATCH PASS   PostInit
+00597228   RELOCATION_MATCH PASS   AddRegionAndTimeInfo
+0122a790   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'LogFile''
+
+WINS: 3
+  00416953 RELOCATION_MATCH CMainGameComponent::?PostInit@CMainGameComponent@@MAEXXZ
+  00597228 RELOCATION_MATCH NUISystem::CFrontEndManager::?AddRegionAndTimeInfo@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z
+  0122a790 RELOCATION_MATCH NProfileTimer::_$E2
+addr       parity           behav  name
+0047f58b   RELOCATION_MATCH PASS   AddRegionAndTimeInfo
+00598463   RELOCATION_MATCH PASS   RefreshAvailableSavedGamesForProfile
+00401630   RELOCATION_MATCH PASS   ~CDiskFileWin32
+
+WINS: 3
+  0047f58b RELOCATION_MATCH CTCInGameMenu::?AddRegionAndTimeInfo@CTCInGameMenu@@AAEXABVCWideString@@@Z
+  00598463 RELOCATION_MATCH NUISystem::CFrontEndManager::?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ
+  00401630 RELOCATION_MATCH CDiskFileWin32::??1CDiskFileWin32@@UAE@XZ

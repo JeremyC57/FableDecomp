@@ -8,44 +8,13 @@
 //   ~CWideString 0x0099B510, ~CBaseClassNonCopyable 0x0099A300), as the landed ~CDiskFileWin32 0x00401630.
 // Label: the manifest's "sub_01224100" is a gap-scan placeholder.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() 0x0099A2F0, CWideString::CWideString() 0x0099AED0, _atexit 0x004012BC.
-// Layout: Ego_r.pdb CDiskFileWin32 (0x1c): AccessType +4, Position +8, Length +0xc, WinFileHandle +0x10, Opened +0x14,
-//   CWideString Pathname +0x18; CAFile adds no vtable store of its own (novtable, as the landed 0x00401630).
+// Layout: engine/CDiskFileWin32.h, retail branch (Ego_r.pdb, 0x1c bytes).
 // Shape: the landed CDiskFileWin32() 0x00415C30 inline: Opened is a body assignment after the pathname constructor.
-class CWideString {
-public:
-    CWideString();                                    // 0x0099AED0
-    ~CWideString();                                   // 0x0099B510
-    void* PStringData;
-};
-
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();                          // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                 // 0x0099A300
-};
-
-enum FileAccessType { };
-
-class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
-public:
-    CAFile() { }
-    virtual ~CAFile() { }
-    virtual void Close() = 0;
-};
-
-class CDiskFileWin32 : public CAFile {               // vtable 0x0122D06C
-public:
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Close();                             // 0x0099A920
-
-    FileAccessType AccessType;                        // +0x04
-    long           Position;                          // +0x08
-    long           Length;                            // +0x0C
-    void*          WinFileHandle;                     // +0x10
-    bool           Opened;                            // +0x14
-    CWideString    Pathname;                          // +0x18
-};
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "engine/CDiskFileWin32.h"
 
 namespace NProfileTimer {
 CDiskFileWin32 LogFile;                               // 0x013CA878

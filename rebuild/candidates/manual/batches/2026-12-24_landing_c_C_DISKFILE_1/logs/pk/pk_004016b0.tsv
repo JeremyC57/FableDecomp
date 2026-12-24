@@ -1,0 +1,5 @@
+# leaf ??_GCDiskFileWin32@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+NOADDR	NOADDR	-	-	strong	34	-	n	n	?DestroyDiskFile@?A0x32a334c4@@YAXAAVCDiskFileWin32@@@Z

@@ -40,6 +40,7 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DTOR_DECL_ONLY   // retail calls ~CDiskFileWin32 0x00401630 here; without its body this object has no class table and no deleting destructor of the class
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_SAVENAMES

@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	004016b0	rtti_identified	->	agree_pdb	1	??_GCDiskFileWin32@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

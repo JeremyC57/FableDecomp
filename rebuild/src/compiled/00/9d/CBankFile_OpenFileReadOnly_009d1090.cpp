@@ -13,31 +13,9 @@
 // Layout: the landed retail CBankFile model (0x009CC240): OpenFlags +0x78, BankFile (CCountedPointer<CDiskFileWin32>) +0x7c,
 // Filename +0x84, RetailMode +0x8c, ReadOnly +0x8d, WrittenToFile +0x8e, Solid +0x8f, ChangeCount +0x90, FileValid +0x94,
 // UpdatingFlag +0x95.
-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-};
-class CAFile {
-public:
-    static bool __fastcall PathExists(const CWideString&);   // 0x00999230
-};   // 0x00999230
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                    // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    CWideString Pathname;                          // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual void Open(const CWideString& pathname, long access, unsigned long flags);   // slot 1 (+0x04)
-};
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "engine/CDiskFileWin32.h"
 #include "engine/CCountedPointer.h"
 
 class CBankFile {
@@ -77,7 +55,7 @@ bool CBankFile::OpenFileReadOnly(const CWideString& filename, unsigned long flag
     if (!CAFile::PathExists(filename))
         return false;
     BankFile.Reset(new CDiskFileWin32);
-    BankFile->Open(filename, 1, 4);
+    BankFile->Open(filename, FILE_ACCESS_READ, 4);
     Filename = filename;
     if (!ReadFileInformation(!(flags & 2))) {
         ((CBankFile*)this)->CloseEntries();

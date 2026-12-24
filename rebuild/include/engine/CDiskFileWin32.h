@@ -11,6 +11,13 @@ public:
     // operator new(0x1C) (0x009A886E: base ctor 0x0099A2F0, vtable 0x0122D06C, Pathname() 0x0099AED0, then Opened = false).
     CDiskFileWin32() { Opened = false; }
 #endif
+#ifdef FABLE_RETAIL_CDISKFILEWIN32_COPYCTOR
+    // Opt-in (C_DISKFILE_1, row 0x0099AE00 Clone; off by default): ??0CDiskFileWin32@@QAE@ABV0@@Z (Ego_r.pdb, FableWin.pdb), expanded in Clone after
+    // operator new(0x1C). The out-of-line copy is the row 0x0099ADC0, which has the declaration below and the same body.
+    CDiskFileWin32(const CDiskFileWin32& other) : Opened(false) { Open(other.Pathname, FILE_ACCESS_READ, 2); }
+#elif defined(FABLE_RETAIL_CDISKFILEWIN32_COPYCTOR_DECL)
+    CDiskFileWin32(const CDiskFileWin32& other);             // 0x0099ADC0
+#endif
 #if defined(FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR_OUTOFLINE) && !defined(FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR)
     // NF275 opt-in (row 0x00418DCA CMainGameComponent ctor): the same ??0CDiskFileWin32@@QAE@XZ (Ego_r.pdb / FableWin.pdb), called out of
     // line in that TU (0x00418E6B `call 0x00415C30`, ecx = this + 0x16154; the landed row 0x00415C30 is its body). Declaration only.
