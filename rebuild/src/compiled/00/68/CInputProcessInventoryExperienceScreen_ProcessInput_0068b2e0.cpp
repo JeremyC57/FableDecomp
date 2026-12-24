@@ -1,10 +1,11 @@
 // CInputProcessInventoryExperienceScreen::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- route input to the front end and the hero's inventory map (component 0x1B): pressed / held / released menu actions become front-end events (the page actions 0x27/0x28 and the held close action 0x48 only while the front end is not busy, slot 8), held action 0x48 queues a close-inventory game event, released d-pad actions zoom (front-end slot 38) or pan the map, mouse moves update the cursor and the wheel scrolls the menu
-// Leaf: ProcessInput
+// Leaf: ?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 // NF64 (round 7, q10652): the local IsEventButtonPressed / Held / Released redeclarations on the derived class are gone; the calls bind
-//   the Ego_r.pdb + FableWin.pdb protected const CInputProcessGameBase members (overlay opt-in FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISEVENTBUTTON).
+//   the Ego_r.pdb + FableWin.pdb protected const CInputProcessGameBase members (opt-ins of the header's retail view).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Flags: /GS
+// Name (C_JUMPROLL_1): virtual, as in Ego_r.pdb and FableWin.pdb: slot 4 of the class table, declared by the base class in the header's retail view.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0068B2E0, length 1168 bytes, `ret 8`.
 // Callees: CPlayer::GetPControlledCreature @ 0x00487DC0, CVectorMap LowerBound @ 0x0040F020, CInputProcessGameBase::
 //   IsEventButtonPressed @ 0x00687A90 / IsEventButtonReleased @ 0x00687BD0 / IsEventButtonHeld @ 0x00687B30 /
@@ -18,9 +19,13 @@
 //   CInputProcessInventoryMapScreen::ProcessInput 0x0068AE30 plus the three busy tests; CInputProcessQuestCompletionUI::ProcessInput 0x00691130 and
 //   CTCInventoryBase::AddCloseInventoryEvent 0x005BC527.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_INPUTPROCESS_GAMEACTIONS   // NF37: the base-class queries (Ego_r/FableWin spellings), hdr/README.md
+#define FABLE_RETAIL_INPUTPROCESS                      // the retail view: the class table with its nine slots (ProcessInput is slot 4)
+#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+#define FABLE_RETAIL_CAINPUTPROCESS_INIT
+#define FABLE_RETAIL_INPUTPROCESS_VTABLE
+#define FABLE_RETAIL_INPUTPROCESS_ZTARGET              // IsEventGameAction, IsEventButtonPressed, IsEventButtonReleased
+#define FABLE_RETAIL_INPUTPROCESS_MOVEMENT             // IsEventButtonHeld
 #include "engine/EGameAction.h"
-#define FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISEVENTBUTTON   // NF64 (q10652): protected const base button queries, hdr/README.md
 #include "engine/CInputProcessGameBase.h"
 struct CMousePosition {
     float X, Y;
@@ -121,7 +126,7 @@ public:
 class CInputProcessInventoryExperienceScreen : public CInputProcessGameBase {
 public:
     CMousePosition GetMousePosition(const CInputEvent& event) const { return event.Position; }
-    void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
+    virtual void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
 };
 
 void CInputProcessInventoryExperienceScreen::ProcessInput(const CInputEvent& event, CProcessedInput& processed)

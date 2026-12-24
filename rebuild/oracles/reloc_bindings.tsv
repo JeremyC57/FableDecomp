@@ -47291,3 +47291,6 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCFrameRateSmoother@@UAEPAXI@Z	0041977d	0041977d
 ??_GCSimVoice@@UAEPAXI@Z	00455e90	00455e90
 ??_GCSimVoicesDef@@UAEPAXI@Z	0045c523	0045c523
+??_GCInputProcessCombat@@UAEPAXI@Z	0048d680	0048d680
+?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b2e0	0068b2e0
+?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00691130	00691130

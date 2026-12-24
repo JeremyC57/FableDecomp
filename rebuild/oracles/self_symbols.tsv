@@ -2035,7 +2035,7 @@ address	symbol	status	leaf_given
 0048d490	??$_Destroy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@0@Z	RELOCATION_MATCH	??$_Destroy@U?$_Deque_iterator@VC2DVector@@
 0048d520	??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$deque@VC2DVector@@
 0048d5c0	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@@@std@@YI?AVCFillListIfPlayerStart@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V1@@Z	RELOCATION_MATCH	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@@@std@@YI?AVCFillListIfPlayerStart@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V1@@Z
-0048d680	?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+0048d680	??_GCInputProcessCombat@@UAEPAXI@Z	RELOCATION_MATCH	??_GCInputProcessCombat@@UAEPAXI@Z
 0048d6e0	??1?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE@XZ
 0048d730	??0_Rb_tree_T_node0x20_0048d730@std@@QAE@XZ	RELOCATION_MATCH	??0_Rb_tree_T_node0x20_0048d730@std@@
 0048d770	??1?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE@XZ
@@ -7547,7 +7547,7 @@ address	symbol	status	leaf_given
 00689c40	?ProcessInput@CInputProcessInventoryStatsScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
 00689df0	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 0068ad90	?Init@CInputProcessHeroAbilitiesScreen@@UAEXXZ	RELOCATION_MATCH	Init
-0068b2e0	?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
+0068b2e0	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 0068b7c0	?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 0068bc20	?Init@CInputProcessInventoryQuestsScreen@@UAEXXZ	RELOCATION_MATCH	Init
 0068c6e0	?ProcessInput@CInputProcessClickPastText@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
@@ -7597,7 +7597,7 @@ address	symbol	status	leaf_given
 00690e70	?ProcessInput@CInputProcessBoastUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
 00690fc0	?Init@CInputProcessQuickAccessMenu@@UAEXXZ	MATCH	Init
 00690fd0	?ProcessInput@CInputProcessQuickAccessMenu@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
-00691130	?ProcessInput@CInputProcessQuestCompletionUI@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
+00691130	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 00691460	?Init@CInputProcessCreditsUI@@UAEXXZ	MATCH	Init
 00691470	?ProcessInput@CInputProcessCreditsUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
 00691550	?Init@CInputProcessBetting@@UAEXXZ	MATCH	Init
@@ -34136,3 +34136,4 @@ address	symbol	status	leaf_given
 00c46ca0	?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
 00c5c130	?sal_levelToGain@@YAMH@Z	RELOCATION_MATCH	?sal_levelToGain@@YAMH@Z
 00455e72	??0CSimVoicesDef@@QAE@XZ	RELOCATION_MATCH	??0CSimVoicesDef@@QAE@XZ
+00488d10	?InitInterfaces@CPlayer@@AAEXXZ	RELOCATION_MATCH	?InitInterfaces@CPlayer@@AAEXXZ

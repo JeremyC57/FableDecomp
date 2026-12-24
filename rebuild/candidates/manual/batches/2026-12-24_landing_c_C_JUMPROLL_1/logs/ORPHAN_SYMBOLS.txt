@@ -1,0 +1,3 @@
+?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	0048d680
+?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b2e0
+?ProcessInput@CInputProcessQuestCompletionUI@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00691130

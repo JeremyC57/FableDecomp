@@ -1,0 +1,8 @@
+stand-in 0068b2e0 -> 005fb140 ?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z | home self ?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z
+stand-in 0068b2e0 -> 005fb140 ?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z | home self ?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z
+stand-in 0068b2e0 -> 005fb140 ?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z | home self ?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z
+stand-in 0068b2e0 -> 005fb140 ?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z | home self ?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z
+stand-in 0068b2e0 -> 00a03bb0 ?GetWheelDelta@CInputEvent@@QBEMXZ | home self ?GetMouseWheelMovement@CInputEvent@@QBEMXZ
+stand-in 0068f470 -> 00687d50 ?IsGameActionEventInQueue@CInputProcessGameBase@@IBE_NW4EGameAction@@W | home self ?IsGameActionEventInQueue@CInputProcessGameBase_Methods@@QAE_NJJ@Z
+stand-in 00691130 -> 00a03bb0 ?GetWheelDelta@CInputEvent@@QBEMXZ | home self ?GetMouseWheelMovement@CInputEvent@@QBEMXZ
+CALLTARGETS C_JUMPROLL_1: 568 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

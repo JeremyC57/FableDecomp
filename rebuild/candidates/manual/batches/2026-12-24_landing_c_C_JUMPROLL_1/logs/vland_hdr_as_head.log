@@ -1,0 +1,30 @@
+addr       parity           behav  name
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0068b2e0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryExperienceScreen (engine/CInputProcessInventoryExperienceScreen.h)
+0068b2e0   WARN RELOC_NAME: ?GetWheelDelta@CInputEvent@@QBEMXZ -> 00a03bb0 labelled 'CInputEvent::GetMouseWheelMovement'
+0068b2e0   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 1
+  0068b2e0 RELOCATION_MATCH CInputProcessInventoryExperienceScreen::?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+addr       parity           behav  name
+00691130   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00691130   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00691130   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00691130   WARN SHARED_HEADER_AVAILABLE CTCQuestCompletionUI (engine/CTCQuestCompletionUI.h)
+00691130   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00691130   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00691130   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00691130   WARN SHARED_HEADER_AVAILABLE CInputProcessQuestCompletionUI (engine/CInputProcessQuestCompletionUI.h)
+00691130   WARN RELOC_NAME: ?GetWheelDelta@CInputEvent@@QBEMXZ -> 00a03bb0 labelled 'CInputEvent::GetMouseWheelMovement'
+00691130   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 1
+  00691130 RELOCATION_MATCH CInputProcessQuestCompletionUI::?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z

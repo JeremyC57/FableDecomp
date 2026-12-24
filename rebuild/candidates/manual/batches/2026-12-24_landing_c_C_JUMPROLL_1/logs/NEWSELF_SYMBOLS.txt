@@ -1,0 +1,4 @@
+??_GCInputProcessCombat@@UAEPAXI@Z
+?InitInterfaces@CPlayer@@AAEXXZ
+?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z

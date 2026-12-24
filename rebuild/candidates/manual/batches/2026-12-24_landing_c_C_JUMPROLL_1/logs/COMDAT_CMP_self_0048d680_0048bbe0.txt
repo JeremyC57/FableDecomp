@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	c008f10c314c7fddf374558ede084e31692621fb	c008f10c314c7fddf374558ede084e31692621fb	same
+relocs	3	3	same
+  reloc	+7	type 20	??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+  reloc	+e	type 20	??1CAInputProcess@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

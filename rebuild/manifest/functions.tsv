@@ -4063,7 +4063,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0048d490	_Destroy	std	__fastcall	CGetBestIciclePointForTarget	3	_Vector_iterator<std::_Vector_val<C3DVector,std::allocator<C3DVector>_>_>,_Vector_iterator<std::_Vector_val<C3DVector,std::allocator<C3DVector>_>_>,CGetBestIciclePointForTarget	1	yes	accepted									
 0048d520	FreeBuffer	CBankFileAsyncData	__thiscall	void	1	CBankFileAsyncData *	1	yes	accepted									
 0048d5c0	CopyFlaggedThings	_global	unknown	undefined	0		0	yes	accepted									
-0048d680	`scalar_deleting_destructor'	CInputProcessCombat	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CEngineSubPrimitiveText_scalardeletingdestructor_0048d680.cpp
+0048d680	`scalar deleting destructor'	CInputProcessCombat	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CEngineSubPrimitiveText_scalardeletingdestructor_0048d680.cpp
 0048d6e0	~_Rb_tree	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 0048d730	_Rb_tree	std::_Rb_tree<T_node0x20_0048d730>	unknown	undefined	0		0	yes	accepted									
 0048d770	~map	std::map	unknown	undefined	0		0	yes	accepted									
