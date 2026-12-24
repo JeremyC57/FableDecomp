@@ -5325,3 +5325,5 @@ date	account	item	kind	status	note
 2026-12-24	C	004d975c	naming	claimed	C_NONAME_3 (CB3): new parent of thin row 004d97ce; E3_CTCTAB_1 has landed
 2026-12-24	C	00461bb7,00463bdb,00453e9a,00461d0d,00461d2c,00461b98	naming	claimed	C_BLOCKDEF_1 (CB3): the family of CCombatAbilityBlockDefBase
 2026-12-24	C	engine/CTCAppearanceMorphBase.h,engine/CCombatAbilityBlockingData.h,engine/CTCTrophy.h	naming	claimed	C_NONAME_3, C_BLOCKDEF_1, C_THIN3_1 (CB3): add-only switches; the second taken from ED1, no edit found (A 10:38 UTC)
+2026-12-24	C	0045cc04,0045cc79,0045cd9b,00471832,00471865,0047197a,005f8bd8,005f9074,0071cd90,0071f2e0,00721150,00920f90,00920ff0,00a54cb0,engine/NSpeechGainManager.h	naming	claimed	C_ALLOCCOPY_1 (CB2); 0045cc79 and 00471832 taken from ED1, no edit found (A 10:38 UTC)
+2026-12-24	C	01214425,01214660,01214687,01214699,012146a4,012146ac	naming	claimed	C_LIBPK_3 (CB2): unwind rows of its parents
