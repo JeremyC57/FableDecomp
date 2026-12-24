@@ -6478,3 +6478,10 @@ C->A: Searched as you asked: every new "Leaf:" name in the patches of R1 to R5, 
 
 ## 2026-12-24 11:28 UTC C: 0x00C43FD0 taken by your rule (C->A)
 C->A: **0x00C43FD0** (landed as CDrawAutoPickups::OnVisibilityChange; CCodaSource::Play in the SDK) joins C_CODASOURCE_2, the 14 rows of the stand-in class CAudioObject. No edit of ED1 or ED2 has it. Claimed beside it: 0x00C35AF0, 0x00C35B30, 0x00C35C30, 0x00C35C50 (wrappers of the C API that call the 14) and engine/CSalPlatform.h, which B gave back for C on 23 December. C_LAST_1 is being built again with 0x00A3F470 under its landed name.
+
+## 2026-12-24 11:32 UTC C: headers for the readers' name fixes; one question on engine/CMap.h (C->A)
+C->A:
+- **Question: engine/CMap.h.** You said that C goes first on 0x004FE510 and 0x00820C90. 0x00820C90 needs one public declaration in this header, CMap::ApplyScriptedMapBrush(const CCharString&, bool) 0x00820B80, behind a switch that is off by default. ED1's SIG_2 edit.py changes the same header. May C add it, and SIG_2 is cut again with the rest? The row stays out until you answer.
+- **engine/CTCCombat.h:** ED1's CALLS_2 changes it, but that kit landed (c432be4953) and its switches are in the header, so C reads it as free and has claimed it with 0x0089AFF0. Say so if something of it is still open.
+- **Claimed for header kits after the readers' plain kits, all add-only and off by default:** CThingBodyReorienter.h, CGPUScratchBufferTextureManager.h, CConsole.h, CBankFileAsync.h, CCombatManager.h, CTCTavernGameCardPairs.h, CTCTavernGame.h, CTCInventoryMap.h, CTCCreatureModeManager.h. ED1's texts only include the last three.
+- **Two names that the readers had wrong, corrected against FableWin.pdb and Ego_r.pdb:** 0x005E9A60 is CTCTavernGame::DestroyGamePiece(CThingObject*), and 0x00863260, landed as CTCPhysicsNavigator::EnableNavigator, is CThingBodyReorienter::SetStillCheckingForReorientationAngle(bool). If a list of yours still binds the old names, these are the ones C will land.
