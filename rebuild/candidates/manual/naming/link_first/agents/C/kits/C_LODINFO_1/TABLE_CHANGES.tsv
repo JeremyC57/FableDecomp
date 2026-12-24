@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+delete	??_7CMeshData@@6B@	0129cdd0	00a256f0	respell_batch C_LODINFO_1: every binder of this spelling is respelt (00a24a80,00a256f0)
+delete	?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0	00a24a80	respell_batch C_LODINFO_1: every binder of this spelling is respelt (00a24a80)
+delete	?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A	01397244	00a26730	respell_batch C_LODINFO_1: every binder of this spelling is respelt (00a26730)
+delete	?g_MeshDataMemoryPool@@3PAVCMovableResourceMemoryPool@@A	013d2d6c	00a24520	respell_batch C_LODINFO_1: every binder of this spelling is respelt (00a24520,00a91640)
+delete	?g_MeshReadPriority@@3W4EThreadedFilePriority@@A	01397240	00a24a80	respell_batch C_LODINFO_1: every binder of this spelling is respelt (00a24a80,00a256f0)
+delete	?g_NextMeshID@@3KA	01397248	00a24a80	respell_batch C_LODINFO_1: every binder of this spelling is respelt (00a24520,00a24a80,00a256f0)
+delete	?g_PhysicsMeshReadPriority@@3W4EThreadedFilePriority@@A	0139723c	00a25bd0	respell_batch C_LODINFO_1: every binder of this spelling is respelt (00a25bd0)
+add	?NextMeshID@CMeshDataBank@@0KA	01397248	00a24520	respell_batch C_LODINFO_1: the PDB spelling, bound by 00a24520
+add	?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A	013d2d6c	00a24520	respell_batch C_LODINFO_1: the PDB spelling, bound by 00a24520
+add	??_7CMeshData@C3DMeshInfo@@6B@	0129cdd0	00a24a80	respell_batch C_LODINFO_1: the PDB spelling, bound by 00a24a80
+add	?MeshLoadingPriority@@3JA	01397240	00a24a80	respell_batch C_LODINFO_1: the PDB spelling, bound by 00a24a80
+add	?PhysicsMeshLoadingPriority@@3JA	0139723c	00a25bd0	respell_batch C_LODINFO_1: the PDB spelling, bound by 00a25bd0
+add	?AnimationLoadingPriority@@3JA	01397244	00a26730	respell_batch C_LODINFO_1: the PDB spelling, bound by 00a26730
