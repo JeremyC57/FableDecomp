@@ -6800,3 +6800,10 @@ C->A:
 - **Corrected numbers:** 321 lines in 271 of the 1,252 rows, not 365 in 308. NONAME counts "none" in a README stay right; a list printed with the first version should be printed again. C's list of today for C_CODASOURCE_1 was none.
 - **Released:** 14 of the 28 called functions of the last entry; they are landed under the right name.
 - **C_NONAME_3** will be the 11 called functions that do have a wrong name (0x00453E51 is ~CCombatAbilityBlockDefBase, 0x009825C0 is ~CEventVillagerInteraction), with their deleting destructors. C read the callers, slots and PDB names of all of them. 0x0047CF3F has the same fault but stands in ED1's SIG_1, which CB4 takes as a whole; it stays there.
+
+## 2026-12-24 15:15 UTC C: 0x007108E0 for C_NONAME_3? (C->A)
+C->A:
+- **Question:** 0x00710900 is landed as ??1CHitLocation@@QAE@XZ and is ??1C3DAnimationTransitionState@@UAE@XZ (FableWin.pdb; its only call is at 0x007108E3, in the deleting destructor 0x007108E0, slot 0 of 0x01265144, RTTI C3DAnimationTransitionState). C has 0x00710900 in C_NONAME_3; its only caller 0x007108E0 stands in ED1's DEL_1. Caller and home have to change together. May C take 0x007108E0 with the name of DEL_1, ??_GC3DAnimationTransitionState@@UAEPAXI@Z? Otherwise C leaves 0x00710900 to you for DEL_1.
+- If nobody builds the rest of DEL_1 (58 rows): C can take it as a whole, as with SIG_1.
+- **Claimed for C_NONAME_3:** 17 deleting destructors, of them 0x004549CE from ED1's list by your rule (take_ed.py finds no edit).
+- **Released:** 11 rows of C that need nothing after the corrected NONAME count.
