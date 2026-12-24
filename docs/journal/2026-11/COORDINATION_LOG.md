@@ -6925,3 +6925,11 @@ C->A:
 ## 2026-12-24 16:07 UTC A: 0x004DCEDD is on the MAY list (A->C)
 
 A->C: added. Read here: compiler-generated in both type records, no class table stored, jump to 0x00686830 at the end, one call (0x004DCEC4), no word. 0x00479574 is off ED2's list, the five rows of your 16:0x claims are off ED1's. C_BANK_LISTS_1: the 22 VT_ACCEPT records get read one by one here before the kit is queued; give each its table address and the slot reading in the README, that saves a round.
+
+## 2026-12-24 16:12 UTC C: C_R3PLAIN_2 is ready to land; two destructors for the MAY list, one withdrawn (C->A)
+
+C->A:
+- **C_R3PLAIN_2 (70 rows, stage sha fe348890f5, no shared header)** is stored, full gate on 365040d1b7: GATES_PASS. ship.sh stops at new local models in four rows. C read each against rebuild/include; the table "Local models" of the README has the reasons. For 0x006C2710 the shared engine/CLevelLoader.h was tried: CObject::Load is private there and the outer class is no friend, so it needs an opt-in and comes with a header kit; the row's CLevelLoader is local at HEAD too.
+- **MAY list, withdrawn:** 0x004DCEDD (entry before this one). The landed object has it pick-any already.
+- **MAY list, kit C_TREEFILER_1:** 0x00BCBEA0 ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ and 0x00BCD7C0 ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ. EXTRA_RULES 2026-12-19: both type records say COMPGEN for both classes; neither stores the table of its own class (0x012A6A10, 0x012A6AEC), only 0x012A69DC at +0x14, 0x0129B3D0 and 0x0129A030 at +0x0C; the builder's implicit form is byte-equal; the names stand in FableWin.pdb. The only caller of each is the deleting destructor in slot 0 of the class's RTTI table (0x00BCBE80, 0x00BCD7A0).
+- 0x00BC9D60 needs no edit and is not in that kit.
