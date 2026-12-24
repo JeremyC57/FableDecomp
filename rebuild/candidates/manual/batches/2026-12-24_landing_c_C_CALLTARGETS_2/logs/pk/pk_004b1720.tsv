@@ -1,0 +1,18 @@
+# leaf ?AddBoast@CQuestManager@@QAEXABVCCharString@@0JJJ_NJ@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPBDXZ
+EQ	EQ	00404310	b,c	pickany	46	46	n	n	?GetCRC@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CTextEntry@NGameText@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??0CBoast@CQuestManager@@QAE@JJJABVCCharString@@ABVCWideString@@1_NJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CBoastList@CQuestManager@@QAE@PAUCBoastNode@2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CBoastList@CQuestManager@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?_M_create_node@CBoastList@CQuestManager@@QAEPAUCBoastNode@2@ABVCBoast@2@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?insert@CBoastList@CQuestManager@@QAEXUiterator@12@ABVCBoast@2@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?push_back@CBoastList@CQuestManager@@QAEXABVCBoast@2@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1CBoast@CQuestManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ

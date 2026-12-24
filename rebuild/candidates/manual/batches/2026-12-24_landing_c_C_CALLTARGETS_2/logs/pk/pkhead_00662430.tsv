@@ -1,0 +1,2 @@
+# leaf ?IsInMeleeAsAttacked@CThingCreatureBase@@QBE_NXZ  source_a=yes  
+EQ	EQ	00661ec0	b,c	pickany	9	9	n	n	?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ

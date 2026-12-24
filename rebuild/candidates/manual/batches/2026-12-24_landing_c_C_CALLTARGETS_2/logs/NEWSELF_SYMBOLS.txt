@@ -1,0 +1,12 @@
+??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z
+??$GFSerialiseVectorBinaryIn@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
+??$GetAllThings@VCThingMarker@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+??$TransferVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@CPersistContext@@QAEXPBDAAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
+??1CNullAudioStream@@UAE@XZ
+??1CTestToneAudioStream@@UAE@XZ
+?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z
+?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ
+?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ
+?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ
+?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z

@@ -4,6 +4,8 @@
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail0x00693030 length259; real primary vtable0x01259D24 slots0 dtor,1Validate,2EditUpdate,3PerformAction,
 // 4FinishAction,5IsPlayingAnimation,6GetAnimDelayTime. Native action prefix matches actual donor header.
+#define FABLE_RETAIL_CTHING_PEEKWORLD_FRIEND_CREATUREACTIONBASE   // CThing::PeekWorld is protected
+#include "engine/CThing.h"
 #define CCreatureActionBase CCreatureActionBase_PDB
 #include "engine/CCreatureActionBase.h"
 #undef CCreatureActionBase
@@ -25,7 +27,6 @@ class CMeshDataBank:public CMeshDataBank_PDB { public:const C3DAnimationInfo* Pe
 class CWorld { public:unsigned char _beforeMainMeshBank[0x3c];CMeshDataBank* PMainMeshBank;};
 class CThingCreatureBase { public:
     float GetAnimDuration(long) const; //0x006627F0 (NF115, PRIORITY q3885: the PDB const member ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z)
-    CWorld* GetWorld(); //0x004C7AB0
 };
 class CBaseObject;
 class CBaseObjectPointer;
@@ -110,8 +111,8 @@ void CCreatureActionBase::SetAnimation(const CAnimationEntry& entry,float durati
     long totalDelay=GetAnimDelayTime();
     TotalTime=totalDelay+TotalTime;
     CAnimationEntry* anim=PAnimEntry.operator->();
-    CWorld* world=PCreature.GetPItem()->GetWorld();
-    CMeshDataBank* manager=world->PMainMeshBank;
+    const CWorld& world=((const CThing*)PCreature.GetPItem())->PeekWorld(); //0x004C7AB0
+    CMeshDataBank* manager=world.PMainMeshBank;
     manager->PeekAnimation(anim->BankIndex)->BeginLoading(false);
     if(TotalTime<1) TotalTime=1;
     if(ActionTime<0) ActionTime=0;

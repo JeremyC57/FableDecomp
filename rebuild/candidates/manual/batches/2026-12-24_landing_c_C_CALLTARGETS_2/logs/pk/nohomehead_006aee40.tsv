@@ -1,0 +1,9 @@
+??0SScalarTag@@QAE@XZ
+??0iterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QAE@PAU?$SListNode@V?$CIntelligentPointer@VCThing@@@@@@@Z
+??9iterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBE_NABU01@@Z
+??Diterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+??Eiterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QAEAAU01@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?begin@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBE?AUiterator@1@XZ
+?end@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBE?AUiterator@1@XZ
+?push_back@?$CRetailVector@PAVCThing@@@@QAEXABQAVCThing@@@Z

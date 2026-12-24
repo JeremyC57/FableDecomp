@@ -1,0 +1,2 @@
+# leaf ?SetMoveToPos@CCreatureActionBase@@IAEXABVC3DVector@@@Z  source_a=yes  
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

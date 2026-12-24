@@ -1,0 +1,15 @@
+??0CBoast@CQuestManager@@QAE@JJJABVCCharString@@ABVCWideString@@1_NJ@Z
+??0iterator@CBoastList@CQuestManager@@QAE@PAUCBoastNode@2@@Z
+??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+??1CBoast@CQuestManager@@QAE@XZ
+??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetLength@CCharString@@QBEKXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?GetString@CCharString@@QBEPBDXZ
+?ReleaseTemporary@CTextEntry@NGameText@@QBEXXZ
+?_M_create_node@CBoastList@CQuestManager@@QAEPAUCBoastNode@2@ABVCBoast@2@@Z
+?end@CBoastList@CQuestManager@@QAE?AUiterator@12@XZ
+?insert@CBoastList@CQuestManager@@QAEXUiterator@12@ABVCBoast@2@@Z
+?push_back@CBoastList@CQuestManager@@QAEXABVCBoast@2@@Z

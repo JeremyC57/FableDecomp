@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/4b/CQuestManager_AddBoast_004b1720.cpp: 3 declarations added to the local model of CQuestManager, which has a shared header
+NOTE	rebuild/src/compiled/00/66/CTCCoopSpirit_UpdateScreenRestrictingForces_0066fc90.cpp: 1 declarations added to the local model of CThingPlayerCreature, which has a shared header

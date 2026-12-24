@@ -122850,14 +122850,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73ea0'
-        Module = '_global'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/CBase_CBase_00c73ea0.cpp'
         TestSource = '00/c7/CBase_CBase_00c73ea0_test.cpp'
         PassPattern = 'PASS_00c73ea0'
     }
     [pscustomobject]@{
         Address = '00c88890'
-        Module = '_global'
+        Module = 'CNullAudioStream'
         Source = '00/c8/CBase_CBase_00c88890.cpp'
         TestSource = '00/c8/CBase_CBase_00c88890_test.cpp'
         PassPattern = 'PASS_00c88890'
@@ -166344,7 +166344,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056cb60'
-        Module = '_unattributed'
+        Module = 'std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>'
         Source = '00/56/unattributed_SPairLongCSecond004b73a0_0056cb60.cpp'
         TestSource = '00/56/unattributed_SPairLongCSecond004b73a0_0056cb60_test.cpp'
         PassPattern = '0056cb60_TEST PASS'
@@ -251098,7 +251098,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00778b30'
-        Module = 'CPointerListOwner_00778b30'
+        Module = 'CTCFamilyMember'
         Source = '00/77/CPointerListOwner00778b30_Add_00778b30.cpp'
         TestSource = '00/77/CPointerListOwner00778b30_Add_00778b30_test.cpp'
         PassPattern = '00778b30_TEST PASS'
@@ -266689,6 +266689,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operator_0099b9a0.cpp'
         TestSource = '00/99/CWideString_operator_0099b9a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b9a0_TEST PASS'
     }
     [pscustomobject]@{

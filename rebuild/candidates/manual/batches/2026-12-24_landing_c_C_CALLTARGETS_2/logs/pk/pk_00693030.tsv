@@ -1,0 +1,7 @@
+# leaf ?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CAnimComponentPointer@@QAE@ABU0@@Z
+EQ	EQ	00471954	b	pickany	38	38	n	n	??0CAnimationEntry@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4CAnimationEntryPointer@@QAEAAU0@PAVCAnimationEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCAnimationEntryPointer@@QBEPAVCAnimationEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ

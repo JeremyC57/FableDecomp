@@ -1,28 +1,26 @@
-// C3DAnimationInfo::IsCombinationAnimation()
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A23F00, oracle length 38 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-//
-// Retail bytes:  mov eax,ecx ; mov ecx,[eax+4] ; mov eax,[eax+8] ; push eax ; call CBankFile::GetEntryDataType ; and eax,0Fh ; cmp eax,7 ; je T ; cmp eax,8 ; je T ; cmp eax,9 ; je T ; xor al,al ; ret ; T: mov al,1 ; ret
-// engine/C3DAnimationInfo.h leaves +0x04 and +0x08 unnamed; retail uses them as the owning bank
-// (a CBankFile, whose GetEntryDataType @ 0x009CC210 is called on it) and this animation's bank
-// entry index. Data types 7, 8 and 9 (low nibble) are the combination-animation kinds.
+// C3DAnimationInfo::IsCombinationAnimation() const -- true for the three combination kinds of animation, by the entry's data type in the mesh bank
+// Leaf: ?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A23F00, 38 bytes. Caller: CThingCreatureBase::IsAnimCombinationAnim 0x00662820.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Callee: CBankFile::GetEntryDataType 0x009CC210, on Bank (+0x04) with Index (+0x08), through the inline CMeshDataBankEntry::GetDataType.
+// Data types 7, 8 and 9 (low nibble) are the combination kinds.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST
 #include "engine/C3DAnimationInfo.h"
 
-class CBankFile { public:
-public:
-    unsigned long GetEntryDataType(unsigned long) const;   // 0x009CC210
-};
-
-struct C3DAnimationInfo_Methods : C3DAnimationInfo {
-    bool IsCombinationAnimation();
-};
-
-bool C3DAnimationInfo_Methods::IsCombinationAnimation()
+bool C3DAnimationInfo::IsCombinationAnimation() const
 {
-    CBankFile* bank  = *(CBankFile**)&this->_pad_0x04[0];   // +0x04 owning bank
-    unsigned long   entry = *(unsigned long*)&this->_pad_0x08[0];     // +0x08 bank entry index
-    unsigned long   type  = bank->GetEntryDataType(entry) & 0xF;
+    unsigned long type = GetDataType() & 0xF;
     if (type == 7 || type == 8 || type == 9)
         return true;
     return false;

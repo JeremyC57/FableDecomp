@@ -24,6 +24,10 @@ public:
 class CNullAudioStream:public IAudioStream {
 public:
  CNullAudioStream(void*,const PKCBufferedReaderParams&);
+#ifdef FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
+ // Opt-in (row 0x00C88890): the destructor declared, so that the row defines it. Declaration only.
+ virtual ~CNullAudioStream();
+#endif
  virtual long GetLength();
  virtual long Seek(unsigned long,bool);
  virtual long Read(SAudioBuffer*,unsigned long);
@@ -46,6 +50,10 @@ public:
 class CTestToneAudioStream:public IAudioStream {
 public:
  CTestToneAudioStream(float frequency);
+#ifdef FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
+ // Opt-in (row 0x00C73EA0): the destructor declared, so that the row defines it. Declaration only.
+ virtual ~CTestToneAudioStream();
+#endif
  virtual long GetLength();
  virtual long Seek(unsigned long,bool);
  virtual long Read(SAudioBuffer*,unsigned long);
@@ -59,14 +67,14 @@ public:
 long __fastcall ClassifyAudioExtension(const CString& name);
 void __fastcall WideToMultiByte(const unsigned short*,char*,int);
 IAudioStream* __fastcall CreateDecoderStream(void*,const unsigned short*,const PKCBufferedReaderParams&);
-FABLE_STATIC_ASSERT(sizeof(IAudioStream)==4);
-FABLE_STATIC_ASSERT(sizeof(CNullAudioStream)==4);
-FABLE_STATIC_ASSERT(sizeof(PKCBufferedReader)==0x70);
-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_reader)==4);
-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_valid)==0x74);
-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_opened)==0x78);
-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_vf)==0x80);
-FABLE_STATIC_ASSERT(sizeof(COggVorbisStream)==0x340);
-FABLE_STATIC_ASSERT(sizeof(CTestToneAudioStream)==0x10);
+FABLE_STATIC_ASSERT_AT(62, sizeof(IAudioStream)==4);
+FABLE_STATIC_ASSERT_AT(63, sizeof(CNullAudioStream)==4);
+FABLE_STATIC_ASSERT_AT(64, sizeof(PKCBufferedReader)==0x70);
+FABLE_STATIC_ASSERT_AT(65, offsetof(COggVorbisStream,m_reader)==4);
+FABLE_STATIC_ASSERT_AT(66, offsetof(COggVorbisStream,m_valid)==0x74);
+FABLE_STATIC_ASSERT_AT(67, offsetof(COggVorbisStream,m_opened)==0x78);
+FABLE_STATIC_ASSERT_AT(68, offsetof(COggVorbisStream,m_vf)==0x80);
+FABLE_STATIC_ASSERT_AT(69, sizeof(COggVorbisStream)==0x340);
+FABLE_STATIC_ASSERT_AT(70, sizeof(CTestToneAudioStream)==0x10);
 #endif
 #endif

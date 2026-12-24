@@ -32,6 +32,13 @@ public:
     bool IsCreatureAllowedInRegionAt(const class CThingAICreature&, const C3DVector&) const;   // 0x006AEBF0
     void RemoveFollower(CThing&);                                        // 0x006AEBA0
 #endif // FABLE_RETAIL_CTCREGIONFOLLOWER_REGIONLOAD
+#ifdef FABLE_RETAIL_CTCREGIONFOLLOWER_FOLLOWERLIST
+    // Opt-in (row 0x006AEE40 GetFollowers): the follower list (Ego_r.pdb Followers, retail +0x0C) and the member that drops its dead entries
+    // (?CullNullFollowers@CTCRegionFollower@@, 0x006AECF0).
+protected:
+    void CullNullFollowers();                                            // 0x006AECF0
+    std::list<CIntelligentPointer<CThing> > Followers;                   // +0x0C
+#endif
 };
 #endif
 #if defined(FABLE_RETAIL_CTCREGIONFOLLOWER_FOLLOWERS_ONLY) && !defined(FABLE_RETAIL_CTCREGIONFOLLOWER)

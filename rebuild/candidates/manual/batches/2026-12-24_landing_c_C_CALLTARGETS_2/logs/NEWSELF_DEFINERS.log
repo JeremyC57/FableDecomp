@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 30634 landed candidate objects
+orphan check: preprocessor cache 31468 hits, 27 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30634 hits (861 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GFSerialiseVectorBinaryIn@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingMarker@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@CPersistContext@@QAEXPBDAAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CNullAudioStream@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTestToneAudioStream@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ: 9 landed objects define or reference it, 9 not cleared
+  ?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
