@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
+@@ -21,7 +21,8 @@
+     CShaderConstantRange(long firstRegister, long registerCount) : CBaseClass(), m_firstRegister(firstRegister), m_registerCount(registerCount) { }
+ };
+ 
+-namespace N_00bdbb70 { struct CVertexShaderConstantLayout {               // 0x150 bytes
++class CEngineVSConstantLayoutBasic {               // 0x150 bytes
++public:
+     virtual void v00();
+     unsigned char        _pad04[0xc];                          // +0x04 Reserved
+     CShaderConstantRange User;                                 // +0x10
+@@ -35,16 +36,16 @@
+     CShaderConstantRange ShadowedSpotlightAttenuation;         // +0x110
+     CShaderConstantRange ShadowedSpotlightColour;              // +0x11c
+     unsigned char        _pad128[0x150 - 0x128];               // +0x128 screen-space transforms, ReservedPresets
+-    CVertexShaderConstantLayout();                             // 0x00BDBB70
+-}; } using N_00bdbb70::CVertexShaderConstantLayout;
++    CEngineVSConstantLayoutBasic();                             // 0x00BDBB70
++};
+ 
+-struct CEngineVSConstantLayoutLights : CVertexShaderConstantLayout {   // vtable 0x012A7D24
++struct CEngineVSConstantLayoutLights : CEngineVSConstantLayoutBasic {   // vtable 0x012A7D24
+     virtual void v00();
+     CEngineVSConstantLayoutLights();
+ };
+ 
+ CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights()
+-    : CVertexShaderConstantLayout()
++    : CEngineVSConstantLayoutBasic()
+ {
+     ShadowedSpotlightFalloffTransform = CShaderConstantRange(0xf, 3);
+     ShadowedSpotlightAttenuation = CShaderConstantRange(0x24, 1);
+@@ -54,4 +55,4 @@
+     LightGlobals = CShaderConstantRange(0x23, 1);
+     LightSize = 2;
+     User = CShaderConstantRange(0x26, 0x3a);
+-}
+\ No newline at end of file
++}

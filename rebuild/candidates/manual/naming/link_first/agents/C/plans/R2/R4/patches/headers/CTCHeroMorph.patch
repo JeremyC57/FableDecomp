@@ -1,0 +1,18 @@
+diff --git a/rebuild/include/engine/CTCHeroMorph.h b/rebuild/include/engine/CTCHeroMorph.h
+--- a/rebuild/include/engine/CTCHeroMorph.h
++++ b/rebuild/include/engine/CTCHeroMorph.h
+@@ -70,6 +70,14 @@
+         float EndAtMorphStrength;                       // +0x20
+     };
+     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CEntry>& entries) const;               // 0x0081B160
++#ifdef FABLE_RETAIL_CPARTICLEMORPHS_ADD
++    // Opt-in (row 0x0081B490): declaration only.
++    void Add(const CEntry& entry);
++#endif
++#ifdef FABLE_RETAIL_CPARTICLEMORPHS_TRANSFERBINARYIN
++    // Opt-in (row 0x0081B510): declaration only.
++    void TransferBinaryIn(class CMemoryDataInputStream& stream);
++#endif
+ private:
+     CVectorMap<EHeroMorphType, CEntry, CKeyPairCompareLess<EHeroMorphType, CEntry> > Morphs;
+ #ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL

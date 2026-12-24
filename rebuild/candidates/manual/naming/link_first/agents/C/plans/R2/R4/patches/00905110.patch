@@ -1,8 +1,22 @@
-diff --git a/00/90/NTCScriptedControlCActionDropGenericBox_scalardeletingdestructor_00905110.cpp b/00/90/NTCScriptedControlCActionDropGenericBox_scalardeletingdestructor_00905110.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/90/NTCScriptedControlCActionDropGenericBox_scalardeletingdestructor_00905110.cpp
-@@ -0,0 +1,6 @@
+diff --git a/rebuild/src/compiled/00/90/NTCScriptedControlCActionDropGenericBox_scalardeletingdestructor_00905110.cpp b/rebuild/src/compiled/00/90/NTCScriptedControlCActionDropGenericBox_scalardeletingdestructor_00905110.cpp
+--- a/rebuild/src/compiled/00/90/NTCScriptedControlCActionDropGenericBox_scalardeletingdestructor_00905110.cpp
++++ b/rebuild/src/compiled/00/90/NTCScriptedControlCActionDropGenericBox_scalardeletingdestructor_00905110.cpp
+@@ -1,14 +1,6 @@
+-struct CActionDropGenericBox {
+-    void* vftable;
+-};
+-
+-void __fastcall CActionDropGenericBox_dtor(CActionDropGenericBox* action);
+-void operator delete(void*);
+-
+-void* __fastcall CActionDropGenericBox_scalar_deleting_destructor(CActionDropGenericBox* action, int edx_unused, unsigned int flags)
+-{
+-    CActionDropGenericBox_dtor(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
 +// public: virtual void * __thiscall NTCScriptedControl::CActionDropGenericBox::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00905110.

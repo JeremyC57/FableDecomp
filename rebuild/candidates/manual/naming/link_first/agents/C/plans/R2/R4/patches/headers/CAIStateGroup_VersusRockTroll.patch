@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_VersusRockTroll.h b/rebuild/include/engine/CAIStateGroup_VersusRockTroll.h
+--- a/rebuild/include/engine/CAIStateGroup_VersusRockTroll.h
++++ b/rebuild/include/engine/CAIStateGroup_VersusRockTroll.h
+@@ -2,6 +2,10 @@
+ #define FABLE_ENGINE_CAISTATEGROUP_VERSUSROCKTROLL_H
+ #include "engine/CAIStateGroup_VersusEnemyBase.h"
+ class CAIStateGroup_VersusRockTroll : public CAIStateGroup_VersusEnemyBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSROCKTROLL_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x00902B86
++public: virtual ~CAIStateGroup_VersusRockTroll();
++private:
++#endif
+ protected:
+     virtual void Update();
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSROCKTROLL_R1_DECLS

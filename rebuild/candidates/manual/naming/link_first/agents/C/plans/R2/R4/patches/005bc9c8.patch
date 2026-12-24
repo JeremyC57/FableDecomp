@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
+@@ -1,5 +1,7 @@
+-// CTCInventoryBase::OnKill() -- marks the inventory as dying and passes the kill on to every category (virtual, NInventory::CTCInventoryBase vtable 0x01253DBC slot 14)
+-// Leaf: ?OnKill@CTCInventoryBase_Retail@@QAEXXZ
++// public: virtual void __thiscall NInventory::CTCInventoryBase::OnKill(void)
++// Leaf: ?OnKill@CTCInventoryBase@NInventory@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BC9C8.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s", on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC9C8, length 61 bytes.
+ // Callees: CCategory::OnKill() @ 0x005BC754 (same TU; its real body is reproduced below and grades MATCH from this
+@@ -54,17 +56,20 @@
+     CCategory& operator[](unsigned long n) { return first[n]; }
+ };
+ 
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
++namespace NInventory {
++class CTCInventoryBase {
++public:
++    unsigned char   _pad_0x04[0x1c];
+     CCategoryVector Categories;                   // +0x20 (PDB +0x24)
+     unsigned char   _pad_0x2c[0x88 - 0x2C];
+     bool            Dying;                        // +0x88 (PDB +0x90)
+-    void OnKill();
++    virtual void OnKill();
+ };
++}
+ 
+-void CTCInventoryBase_Retail::OnKill()
++void NInventory::CTCInventoryBase::OnKill()
+ {
+     Dying = true;
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+         Categories[i].OnKill();
+-}
+\ No newline at end of file
++}

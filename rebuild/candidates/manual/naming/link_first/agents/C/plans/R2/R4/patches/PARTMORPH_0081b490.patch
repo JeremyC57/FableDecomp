@@ -1,0 +1,329 @@
+diff --git a/rebuild/src/compiled/00/81/CParticleMorphs_Add_0081b490.cpp b/rebuild/src/compiled/00/81/CParticleMorphs_Add_0081b490.cpp
+--- a/rebuild/src/compiled/00/81/CParticleMorphs_Add_0081b490.cpp
++++ b/rebuild/src/compiled/00/81/CParticleMorphs_Add_0081b490.cpp
+@@ -13,80 +13,38 @@
+ //   _M_insert_overflow with the empty __false_type homed in the dead `entry` slot), then `Dirty = true` and the map's inline
+ //   Sort -- `if (Dirty) { sort(begin, end, Compare); Dirty = false; }`, the test folded -- which passes the 1-byte comparator
+ //   by value (`xor edx,edx ; mov dl,[ebx+0Ch] ; push edx`).
+-enum EHeroMorphType { EHeroMorphType_FIRST };
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ 
+-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+-
+-class CDefString { public:                                         // 4 bytes: the definition string-table position
+-    long TablePos;
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-
+-template <class A, class B> struct pair {
+-    A first;                                     // +0x00
+-    B second;                                    // +0x04
+-    pair(const A& a, const B& b) : first(a), second(b) {}
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                 // +0x00
+-    T* _M_finish;                                // +0x04
+-    T* _M_end_of_storage;                        // +0x08
+-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);   // 0x0081C990
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) T(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-};
++void CParticleMorphs::Add(const CParticleMorphs::CEntry& entry)
++{
++    Morphs.Insert(EHeroMorphType(entry.MorphType), entry);
++    Morphs.Sort();
+ }
+-
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-template <class K, class V, class C> class CVectorMap : public std::vector<std::pair<K, V> > {
+-public:
+-    C    Compare;                                // +0x0C
+-    bool Dirty;                                  // +0x0D
+-};
+-
+-class CParticleMorphs {
+-public:
+-    class CEntry {                               // Ego_r.pdb, 36 bytes
+-    public:
+-        EHeroMorphType MorphType;                // +0x00
+-        bool       Blending;                     // +0x04
+-        long       Location;                     // +0x08 EMeshLocationPoint
+-        CDefString LocationName;                 // +0x0c
+-        long       LocationIndex;                // +0x10
+-        long       ParticleIndex;                // +0x14
+-        long       SecondParticleIndex;          // +0x18
+-        float      StartAtMorphStrength;         // +0x1c
+-        float      EndAtMorphStrength;           // +0x20
+-    };
+-    typedef CKeyPairCompareLess<EHeroMorphType, CEntry> TCompare;
+-    typedef std::pair<EHeroMorphType, CEntry> TPair;
+-    CVectorMap<EHeroMorphType, CEntry, TCompare> Morphs;   // +0x00
+-    void Add(const CEntry& entry);
+-};
+-
+-void __fastcall sort(CParticleMorphs::TPair* first, CParticleMorphs::TPair* last, CParticleMorphs::TCompare comp);   // 0x0081E090
+-
+-void CParticleMorphs::Add(const CEntry& entry)
+-{
+-    Morphs.push_back(TPair(entry.MorphType, entry));
+-    Morphs.Dirty = true;
+-    if (Morphs.Dirty) {
+-        sort(Morphs._M_start, Morphs._M_finish, Morphs.Compare);
+-        Morphs.Dirty = false;
+-    }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/global_SortSElement400081e090_0081e090.cpp b/rebuild/src/compiled/00/81/global_SortSElement400081e090_0081e090.cpp
+--- a/rebuild/src/compiled/00/81/global_SortSElement400081e090_0081e090.cpp
++++ b/rebuild/src/compiled/00/81/global_SortSElement400081e090_0081e090.cpp
+@@ -1,40 +1,42 @@
+-// SGI sort<SElement40*, Compare>(40-byte elements) -- introsort loop @ 0x0081DC80 to depth 2*lg(n), then the final insertion sort @ 0x0081D3A0
++// void std::sort<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>)
++// Leaf: ??$sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E090, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 40) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push ebx ; mov edx,esi ; mov ecx,edi ; call __final_insertion_sort ; pop ebx ; E: pop edi ; pop esi ; ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort` out of line @ 0x0081D3A0.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
+-struct SElement40 {
+-    unsigned char _body[0x28];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_0081dc80(SElement40* first, SElement40* last, SElement40* valueType, long depthLimit, SCompare comp);   // 0x0081DC80
+-
+-
+-void __fastcall FinalInsertionSort_0081d3a0(SElement40* first, SElement40* last, SCompare comp);   // 0x0081D3A0
+-
+-void __fastcall Sort_SElement40_0081e090(SElement40* first, SElement40* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_0081dc80(first, last, (SElement40*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_0081d3a0(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::sort(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/rebuild/src/compiled/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp b/rebuild/src/compiled/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp
+--- a/rebuild/src/compiled/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp
++++ b/rebuild/src/compiled/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp
+@@ -1,27 +1,34 @@
+-// CVectorMap<T_40_0081e170>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_40_0081e170@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/81/CGuiVarTransferBool_TransferToGui_0081e170.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement40_0081e090` (element size 40); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_40_0081e170::Sort  @ 0x0081e170
+-// __fastcall void Sort(CVectorMap_T_40_0081e170* this)
++// public: void __thiscall CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E170.
++// Name: the CVectorMap / CParticleMorphs member of FableWin.pdb and Ego_r.pdb; it reaches the sort of the particle morphs
++//   (0x0081E090).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ 
+-struct CGuiTarget;
+-
+-// Callee at 0x0081e090: __fastcall(ecx=obj, edx=field, stackarg=bool)
+-void __fastcall GuiVarStore(CGuiTarget* obj, void* field, bool value);
+-
+-struct CVectorMap_T_40_0081e170
+-{
+-    CGuiTarget* m_obj;   // +0x00
+-    void*       m_field; // +0x04
+-    void*       m_pad08; // +0x08
+-    bool        m_value; // +0x0c
+-    bool        m_dirty; // +0x0d
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_40_0081e170::Sort()
+-{
+-    GuiVarStore(this->m_obj, this->m_field, this->m_value);
+-    this->m_dirty = false;
+-}
+\ No newline at end of file
++template void CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::Sort();
+diff --git a/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp b/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp
+--- a/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp
++++ b/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp
+@@ -1,22 +1,35 @@
+-// CTCVillage::OnInitialActivate @ 0x0081e1d0
+-// Leaf: OnInitialActivate
+-struct Target;
++// public: void __thiscall CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E1D0.
++// Name: the CVectorMap / CParticleMorphs member of FableWin.pdb and Ego_r.pdb; it reaches the sort of the particle morphs
++//   (0x0081E090).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
+ 
+-class CTCVillage { public:
+-    Target* obj;       // +0
+-    int     arg2;      // +4
+-    char    pad8[4];   // +8
+-    unsigned char b;   // +0xc  byte pushed
+-    unsigned char flag;// +0xd  guard/reset flag
+-};
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ 
+-// callee at 0x81e090: __fastcall(ecx=obj, edx=arg2, stack=byteval)
+-extern "C" void __fastcall Sub81E090(Target* obj, int arg2, unsigned char byteval);
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->flag) {
+-        Sub81E090(self->obj, self->arg2, self->b);
+-        self->flag = 0;
+-    }
+-}
+\ No newline at end of file
++template void CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::Update();

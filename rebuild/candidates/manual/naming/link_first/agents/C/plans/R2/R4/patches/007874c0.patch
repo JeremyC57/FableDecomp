@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/78/CTCSkeletalMorph_scalardeletingdestructor_007874c0.cpp b/rebuild/src/compiled/00/78/CTCSkeletalMorph_scalardeletingdestructor_007874c0.cpp
+--- a/rebuild/src/compiled/00/78/CTCSkeletalMorph_scalardeletingdestructor_007874c0.cpp
++++ b/rebuild/src/compiled/00/78/CTCSkeletalMorph_scalardeletingdestructor_007874c0.cpp
+@@ -32,18 +32,23 @@
+     virtual ~CTCBase();                                    // 0x00686830
+ };
+ 
+-struct CSkeletalMorphArray {                       // CArray<CTCSkeletalMorph::CSkeletalMorph>, 0x0c bytes
+-    void* m_pData;
+-    long  m_size;
+-    long  m_capacity;
+-    CSkeletalMorphArray();
+-    ~CSkeletalMorphArray();                        // 0x00787340
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    T* _M_start;                                    // +0x00
++    T* _M_finish;                                   // +0x04
++    T* _M_end_of_storage;                           // +0x08
++    vector();
++    ~vector();                                      // 0x00787340
+ };
++}
+ 
+ 
+ class CTCSkeletalMorph : public CTCBase { public:                // vtable 0x0126B6F4
+     bool                         Changed;          // +0x0c
+-    CSkeletalMorphArray          Morphs;           // +0x10
++    class CSkeletalMorph;
++    std::vector<CSkeletalMorph>          Morphs;           // +0x10
+     CCountedPointer<C3DSkeletalMorph> PSkeletalMorph; // +0x1c
+     CTCSkeletalMorph(CThing& owner) : CTCBase(owner) { }
+     FABLE_FORCEINLINE virtual ~CTCSkeletalMorph() { }
+@@ -52,4 +57,4 @@
+ CTCSkeletalMorph* Create_CTCSkeletalMorph(CThing& owner)
+ {
+     return new CTCSkeletalMorph(owner);
+-}
+\ No newline at end of file
++}

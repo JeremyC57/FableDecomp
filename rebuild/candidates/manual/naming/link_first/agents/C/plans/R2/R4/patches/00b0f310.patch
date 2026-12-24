@@ -1,15 +1,33 @@
-diff --git a/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp b/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp
-@@ -0,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp b/rebuild/src/compiled/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp
+--- a/rebuild/src/compiled/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp
++++ b/rebuild/src/compiled/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp
+@@ -1,23 +1,12 @@
+-// CParticleUpdateParamDesc::CParticleUpdateParamDesc(void* name, void* param) -- CBase, the name at +4, own vtable, the parameter at +8
 +// public: __thiscall NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::CParticleUpdateParamDesc<unsigned long, unsigned long>(NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long> *, unsigned long)
 +// Leaf: ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F310, length 34 bytes.
-+// Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125FEE4 = CParticleUpdateParamDesc (rtti-vtables.tsv); the
-+// chunk label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical shell.
-+// Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), the
-+// second at +8 after it; `ret 8`.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F310, length 34 bytes.
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125FEE4 = CParticleUpdateParamDesc (rtti-vtables.tsv); the
+ // chunk label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical shell.
+ // Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), the
+ // second at +8 after it; `ret 8`.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-struct __declspec(novtable) CParticleUpdateParamDescBase : CBaseClass {
+-    void* m_pName;                            // +0x04
+-    CParticleUpdateParamDescBase(void* name) : CBaseClass(), m_pName(name) { }
+-};
+-
+-struct CParticleUpdateParamDesc : CParticleUpdateParamDescBase {   // vtable 0x0125FEE4
+-    void* m_pParam;                           // +0x08
+-    virtual void v00();
+-    CParticleUpdateParamDesc(void* name, void* param);
+-};
+-
+-CParticleUpdateParamDesc::CParticleUpdateParamDesc(void* name, void* param)
+-    : CParticleUpdateParamDescBase(name), m_pParam(param)
+-{
+-}
+\ No newline at end of file
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30
 +#include "engine/CPSCBase.h"

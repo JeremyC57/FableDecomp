@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00.cpp b/rebuild/src/compiled/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00.cpp
+--- a/rebuild/src/compiled/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00.cpp
++++ b/rebuild/src/compiled/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00.cpp
+@@ -32,10 +32,11 @@
+ class CMessageEventFilter_CanBeSeenOrHeard { public: const CThing* PPerceiver; CMessageEventFilter_CanBeSeenOrHeard(const CThing* perceiver) : PPerceiver(perceiver) { } };
+ template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+ 
++class CThingCreatureBase;
+ class CGameScriptThing { public:
+-    CThing* GetPThing();                        // 0x006AF520
+ };
+ class CMessageEvent : public CGameScriptThing { public:
++    template <class T> T* GetPTarget() const;               // 0x006AF520
+     unsigned char _pad[0x48];
+     CIntelligentPointer<CThing> PSender;        // +0x48
+ };
+@@ -70,7 +71,7 @@
+         if (sender.Get() != 0 && IsThingOfType<CThing>(sender.Get())) {
+             CThing* thing = sender.Get();
+             if (thing != 0 && !thing->IsDead() && CTCEnemy::AreThingsAllies(*(thing), *(owner))) {
+-                CThing* perceived = const_cast<CMessageEvent*>(ev)->GetPThing();
++                CThing* perceived = (CThing*) ev->GetPTarget<CThingCreatureBase>();
+                 if (PerceivedThing.Get() == perceived)
+                     SetAsDirectlyAwareOfPerceivedThing();
+             }

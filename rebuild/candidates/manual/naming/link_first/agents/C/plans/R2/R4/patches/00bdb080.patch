@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp
+@@ -19,15 +19,16 @@
+     CShaderConstantRange(long firstRegister, long registerCount) : CBaseClass(), m_firstRegister(firstRegister), m_registerCount(registerCount) { }
+ };
+ 
+-namespace N_00bdbb70 { struct CVertexShaderConstantLayout {               // retail 0x14c bytes
++class CEngineVSConstantLayoutBasic {               // retail 0x14c bytes
++public:
+     virtual void v00();
+     unsigned char        _pad04[0xc];              // +0x04 Reserved
+     CShaderConstantRange User;                     // +0x10
+     unsigned char        _pad1c[0x14c - 0x1c];     // +0x1c the remaining ranges
+-    CVertexShaderConstantLayout();                 // 0x00BDBB70
+-}; } using N_00bdbb70::CVertexShaderConstantLayout;
++    CEngineVSConstantLayoutBasic();                 // 0x00BDBB70
++};
+ 
+-class CEngineVSConstantLayoutRepeatedMesh : public CVertexShaderConstantLayout { public:   // vtable 0x012A7CE4
++class CEngineVSConstantLayoutRepeatedMesh : public CEngineVSConstantLayoutBasic { public:   // vtable 0x012A7CE4
+     CShaderConstantRange LightingResults;          // +0x14c
+     CShaderConstantRange MainLightLightingResults; // +0x158
+     CShaderConstantRange ObjectMatricies;          // +0x164
+@@ -37,11 +38,11 @@
+ };
+ 
+ CEngineVSConstantLayoutRepeatedMesh::CEngineVSConstantLayoutRepeatedMesh()
+-    : CVertexShaderConstantLayout()
++    : CEngineVSConstantLayoutBasic()
+ {
+     LightingResults = CShaderConstantRange(0x33, 0x10);
+     MainLightLightingResults = CShaderConstantRange(0x43, 0x10);
+     ObjectMatricies = CShaderConstantRange(0x13, 0x10);
+     ObjectOffsets = CShaderConstantRange(0x23, 0x10);
+     User = CShaderConstantRange(0x53, 0xd);
+-}
+\ No newline at end of file
++}

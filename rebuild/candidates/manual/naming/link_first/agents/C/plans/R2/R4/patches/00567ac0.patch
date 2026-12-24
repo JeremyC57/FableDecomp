@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/56/CByteVector00567ac0_Clear_00567ac0.cpp b/rebuild/src/compiled/00/56/CByteVector00567ac0_Clear_00567ac0.cpp
+--- a/rebuild/src/compiled/00/56/CByteVector00567ac0_Clear_00567ac0.cpp
++++ b/rebuild/src/compiled/00/56/CByteVector00567ac0_Clear_00567ac0.cpp
+@@ -1,36 +1,35 @@
+-// CByteVector_00567ac0::Clear() -- erase(begin(), end()) of a byte vector: the copy-down of the (empty) tail and the new end pointer
++// public: void __thiscall std::vector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::allocator<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>>::clear(void)
++// Leaf: ?clear@?$vector@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$allocator@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00567AC0, length 41 bytes (+ int3 padding).
+-// Callees: memmove @ 0x00BFEAE6 (__cdecl, three arguments popped together; its result is the new end
+-// pointer base). The manifest's "CComponent::SetParentColour" label is propagated; the only caller is
+-// a persist-style switch @ 0x00569F3B that clears the vector passed as its second argument, and the
+-// class is not recoverable from the body, so it is named by its address.
+-// Shape: Dinkumware erase(first, last) = `last_ = copy(last, end(), first)` with the copy-down
+-// helper written as an early-out (`if (src == srcEnd) return dest;`, GOTCHAS wave 17): both `last`
+-// and `end()` are the same load, giving the retail `cmp eax,eax ; jne`; the never-taken slow path
+-// moves `end - last` (zero) bytes and adds that count to memmove's result. One-byte elements: the
+-// count is not scaled.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include <string.h>
+ 
+-struct CByteVector_00567ac0 {                                   // {first, last, end} of unsigned char
+-    unsigned char* first;
+-    unsigned char* last;
+-    unsigned char* end_of_storage;
++class CTCHeroOnlineScoreboard { public: enum EOnlineScoreboardActivity { }; };   // engine/CTCHeroOnlineScoreboard.h has the full list
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:                                   // {first, last, end} of T
++    T* first;
++    T* last;
++    T* end_of_storage;
+ 
+-    static unsigned char* CopyDown(unsigned char* src, unsigned char* srcEnd, unsigned char* dest)
++    static T* CopyDown(T* src, T* srcEnd, T* dest)
+     {
+         if (src == srcEnd)
+             return dest;
+-        unsigned long count = srcEnd - src;
+-        return (unsigned char*)memmove(dest, src, count) + count;
++        unsigned long count = (unsigned char*)srcEnd - (unsigned char*)src;
++        return (T*)((unsigned char*)memmove(dest, src, count) + count);
+     }
+-    void Erase(unsigned char* eraseFirst, unsigned char* eraseLast)
++    void erase(T* eraseFirst, T* eraseLast)
+     {
+         last = CopyDown(eraseLast, last, eraseFirst);
+     }
+-    void Clear();
++    void clear();
+ };
+ 
+-void CByteVector_00567ac0::Clear()
++template <class T, class A> void vector<T, A>::clear()
+ {
+-    Erase(first, last);
+-}
+\ No newline at end of file
++    erase(first, last);
++}
++}
++template class std::vector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>;

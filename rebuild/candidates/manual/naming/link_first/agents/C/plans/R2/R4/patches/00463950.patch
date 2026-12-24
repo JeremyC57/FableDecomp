@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp b/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp
+--- a/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp
++++ b/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp
+@@ -16,13 +16,12 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
+-struct CThingComponentSetEntry;
+-struct CSmallVectorComponentEntries {                            // CSmallVector<CThingComponentSet::CEntry,8>
+-    CThingComponentSetEntry* Start;                              // +0x00
++template <class T, int N> class CSmallVector { public:
++    T* Start;                              // +0x00
+     signed char Size;                                            // +0x04
+     unsigned char _pad05[3];
+-    void Copy(const CSmallVectorComponentEntries& other);        // 0x00463AE0
+-    CSmallVectorComponentEntries& operator=(const CSmallVectorComponentEntries& other)
++    void Copy(const CSmallVector& other);        // 0x00463AE0
++    CSmallVector& operator=(const CSmallVector& other)
+     {
+         if (&other != this)
+             Copy(other);
+@@ -31,7 +30,8 @@
+ };
+ 
+ class CThingComponentSet { public:
+-    CSmallVectorComponentEntries Entries;                        // +0x00
++    class CEntry;
++    CSmallVector<CEntry, 8> Entries;                        // +0x00
+ };
+ 
+ class CDefString { public: long Index; };
+@@ -76,4 +76,4 @@
+ void AssignThingBaseDef(CThingBaseDef& to, const CThingBaseDef& from)
+ {
+     to = from;
+-}
+\ No newline at end of file
++}

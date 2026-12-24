@@ -1,0 +1,104 @@
+diff --git a/rebuild/src/compiled/00/44/global_BufferMoveData_00440550.cpp b/rebuild/src/compiled/00/44/global_BufferMoveData_00440550.cpp
+--- a/rebuild/src/compiled/00/44/global_BufferMoveData_00440550.cpp
++++ b/rebuild/src/compiled/00/44/global_BufferMoveData_00440550.cpp
+@@ -1,21 +1,27 @@
++// public: float * __thiscall std::vector<float, std::allocator<float>>::erase(float *, float *)
++// Leaf: ?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00440550.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include <string.h>
+-// Leaf: Buffer_MoveData
+-
+-struct BufferOverlay
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:
++    T* _M_start;                                           // +0x00
++    T* _M_finish;                                          // +0x04
++    T* _M_end_of_storage;                                  // +0x08
++    T* erase(T* first, T* last);
++};
++template <class T, class A> T* vector<T, A>::erase(T* first, T* last)
+ {
+-    unsigned char unused[4];
+-    void* tail;
+-};
+-
+-void* __fastcall Buffer_MoveData(BufferOverlay* self, void*, void* dst, void* src)
+-{
+-    register int size = (int)self->tail;
+-    if ((void*)size == src) {
+-        self->tail = dst;
+-        return dst;
++    int size = (int)_M_finish;
++    if ((T*)size == last) {
++        _M_finish = first;
++        return first;
+     }
+-    size -= (int)src;
+-    void* moved = memmove(dst, src, size);
+-    self->tail = (char*)moved + size;
+-    return dst;
+-}
+\ No newline at end of file
++    size -= (int)last;
++    void* moved = memmove(first, last, size);
++    _M_finish = (T*)((char*)moved + size);
++    return first;
++}
++template float* vector<float>::erase(float*, float*);
++}
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_SetGuardsHealth_00d766c0.cpp b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_SetGuardsHealth_00d766c0.cpp
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_SetGuardsHealth_00d766c0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_SetGuardsHealth_00d766c0.cpp
+@@ -20,7 +20,9 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+ 
+-template <class T> struct vector {                     // STLport vector (retail 12 bytes)
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:                     // STLport vector (retail 12 bytes)
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+@@ -28,9 +30,10 @@
+     T& operator[](unsigned int n) { return *(_M_start + n); }
+     T* begin() { return _M_start; }
+     T* end() { return _M_finish; }
+-    T* erase(T* first, T* last);                       // vector<float>: 0x00440550
++    T* erase(T* first, T* last);                       // std::vector<float>: 0x00440550
+     void clear() { erase(begin(), end()); }
+ };
++}
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+@@ -47,9 +50,9 @@
+     CGameScriptInterface* m_pInterface;              // +0x40
+     void*                 m_pOwner;                  // +0x44
+     unsigned char         _pad48[0x64];
+-    vector<CScriptThing>  CurrentGuardVector;        // +0xac
++    std::vector<CScriptThing>  CurrentGuardVector;        // +0xac
+     unsigned char         _padb8[0x18];              // RegionsWhereSpawned, AreasSpawnedIn
+-    vector<float>         GuardsHealthVector;        // +0xd0
++    std::vector<float>         GuardsHealthVector;        // +0xd0
+     void SetGuardsHealth();
+ };
+ } // namespace NScript
+@@ -57,7 +60,7 @@
+ 
+ void NScript::CQ_HangingTreeGoodScript::SetGuardsHealth()
+ {
+-    vector<float>& health = GuardsHealthVector;
++    std::vector<float>& health = GuardsHealthVector;
+     if (health.size() == 0)
+         return;
+     for (unsigned int i = 0; i < CurrentGuardVector.size(); ++i) {
+@@ -74,4 +77,4 @@
+     if (IsActiveThreadTerminating())
+         return;
+     health.clear();
+-}
+\ No newline at end of file
++}

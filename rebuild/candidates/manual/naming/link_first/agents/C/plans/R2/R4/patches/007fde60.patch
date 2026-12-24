@@ -1,13 +1,15 @@
-diff --git a/00/7f/CountReferences_CountReferences_007fde60.cpp b/00/7f/CountReferences_CountReferences_007fde60.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7f/CountReferences_CountReferences_007fde60.cpp
-@@ -0,0 +1,8 @@
+diff --git a/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp b/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp
+--- a/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp
++++ b/rebuild/src/compiled/00/7f/CountReferences_CountReferences_007fde60.cpp
+@@ -1,4 +1,8 @@
 +// public: long __thiscall CTCAISummon::GetNumberMySummonLimit(void) const
 +// Leaf: ?GetNumberMySummonLimit@CTCAISummon@@QBEJXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x007FDE60.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+struct I_007fde60 { char pad[0x38]; unsigned long f; };
-+// Leaf: ?M@C_007fde60@@QAEKXZ
+ struct I_007fde60 { char pad[0x38]; unsigned long f; };
+ // Leaf: ?M@C_007fde60@@QAEKXZ
+-struct C_007fde60 { char pad[0xc]; I_007fde60* p; unsigned long M(); };
+-unsigned long C_007fde60::M(){ return this->p->f; }
+\ No newline at end of file
 +class CTCAISummon { public: char pad[0xc]; I_007fde60* p; long GetNumberMySummonLimit() const; };
 +long CTCAISummon::GetNumberMySummonLimit() const{ return this->p->f; }

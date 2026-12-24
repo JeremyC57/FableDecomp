@@ -1,14 +1,17 @@
-diff --git a/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp b/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
-@@ -0,0 +1,9 @@
+diff --git a/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp b/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
+--- a/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
++++ b/rebuild/src/compiled/00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp
+@@ -1,5 +1,9 @@
+-bool __fastcall fn_operator()
+-// Leaf: ?fn_operator@@YI_NXZ
 +// public: bool __thiscall CTCCreatureGenerator::AreAllCreaturesAlive(void) const
 +// Leaf: ?AreAllCreaturesAlive@CTCCreatureGenerator@@QBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00749DC0.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +class CTCCreatureGenerator { public: bool AreAllCreaturesAlive() const; };  // PDB declaration (bodiless)
 +bool CTCCreatureGenerator::AreAllCreaturesAlive() const
-+{
-+    return false;
+ {
+     return false;
+-}
+\ No newline at end of file
 +}

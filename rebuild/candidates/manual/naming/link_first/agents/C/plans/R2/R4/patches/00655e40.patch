@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/65/unattributed_ForwardCForwarder00655e40_00655e40.cpp b/rebuild/src/compiled/00/65/unattributed_ForwardCForwarder00655e40_00655e40.cpp
+--- a/rebuild/src/compiled/00/65/unattributed_ForwardCForwarder00655e40_00655e40.cpp
++++ b/rebuild/src/compiled/00/65/unattributed_ForwardCForwarder00655e40_00655e40.cpp
+@@ -1,25 +1,19 @@
+-#pragma optimize("s",on)
+-// CForwarder_00655e40::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x00655884 with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00655E40, oracle length 21 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
+-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
+-// are passed to the __fastcall helper @ 0x00655884 together with a 1-byte empty tag
+-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
+-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
+-// One of 46 bodies of this shape.
+-#pragma optimize("y", off)              // frame pointer kept in this TU
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CForwarder_00655e40 {
+-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x00655884
+-    void* Forward_CForwarder_00655e40(void* first, void* unused);
+-};
+-
+-void* CForwarder_00655e40::Forward_CForwarder_00655e40(void* first, void* unused)
++// CIntelligentPointer<CThing> * std::__copy_backward_ptrs<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, std::__false_type const &)
++// Leaf: ??$__copy_backward_ptrs@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00655E40.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++class CThing;
++template <class T> class CIntelligentPointer;
++namespace std {
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++struct __false_type;
++template <class RandomAccessIter, class OutputIter, class Distance>
++OutputIter __fastcall __copy_backward(RandomAccessIter first, RandomAccessIter last, OutputIter result, const random_access_iterator_tag&, Distance*);   // 0x00655884
++template <class InputIter, class OutputIter>
++OutputIter __fastcall __copy_backward_ptrs(InputIter first, InputIter last, OutputIter result, const __false_type&)
+ {
+-    return Helper(first, SScalarTag(), 0);
+-}
+\ No newline at end of file
++    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
++}
++template CIntelligentPointer<CThing>* __fastcall __copy_backward_ptrs(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, const __false_type&);
++}

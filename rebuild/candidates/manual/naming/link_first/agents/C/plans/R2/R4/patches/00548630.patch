@@ -1,8 +1,9 @@
-diff --git a/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp b/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp
-@@ -0,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp b/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp
+--- a/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp
++++ b/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp
+@@ -1 +1,13 @@
+-char __fastcall fn_00548630(char* self){ if(self[0xc]) return self[0xf0]; return self[0x30]; }
+\ No newline at end of file
 +// public: bool __thiscall CUserProfileManager::IsUsingHeadPhones(void) const
 +// Leaf: ?IsUsingHeadPhones@CUserProfileManager@@QBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00548630.

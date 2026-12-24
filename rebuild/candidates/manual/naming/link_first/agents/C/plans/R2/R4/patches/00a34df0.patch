@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/a3/STLvectorC3DGeneratorObject_resize_00a34df0.cpp b/rebuild/src/compiled/00/a3/STLvectorC3DGeneratorObject_resize_00a34df0.cpp
+--- a/rebuild/src/compiled/00/a3/STLvectorC3DGeneratorObject_resize_00a34df0.cpp
++++ b/rebuild/src/compiled/00/a3/STLvectorC3DGeneratorObject_resize_00a34df0.cpp
+@@ -1,18 +1,7 @@
+-// std::vector<C3DGeneratorObject>::resize(unsigned int new_size) -- grow or shrink the mesh-generator array to new_size, new slots copied from a default generator object (identity transform, empty name)
+-// Leaf: ?resize@?$vector@VC3DGeneratorObject@@@std@@QAEXI@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// public: void __thiscall std::vector<C3DGeneratorObject, std::allocator<C3DGeneratorObject>>::resize(unsigned int)
++// Leaf: ?resize@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A34DF0, 206 bytes, thiscall `ret 4`.
+-// Identity: C3DMeshStats::MeshGenerators (Ego_r.pdb CArray<C3DGeneratorObject>, an STLport vector in retail); the only
+-//   caller is 0x00A2F6F2 (the mesh-stats loader sizing the array before reading it). The catalog's
+-//   "Vector_InsertReserve" is descriptive. Callees: CCharString::CCharString() @ 0x0099E4B0, erase(first, last)
+-//   @ 0x00A33510, _M_fill_insert(pos, n, x) @ 0x00A33F80, CCharString::~CCharString @ 0x0099EAE0.
+-// Element: C3DGeneratorObject (64 bytes): a C3DDummyObject base (CMatrix3x4 Transform, long BoneIndex), CCharString
+-//   ObjectName +0x34, BankIndex +0x38, bool UseLocalOrigin +0x3c. Its default constructor leaves BoneIndex, BankIndex and
+-//   UseLocalOrigin unset: the only stores are the matrix's identity and the string's constructor.
+-// Shape: STLport `void resize(size_type n) { resize(n, T()); }` over `if (n < size()) erase(begin() + n, end()); else
+-//   insert(end(), n - size(), x);` -- the T() temporary is the 0x40-byte frame (CMatrix3x4's chained SetIdentity: nine
+-//   zero stores in descending address order, then the 1.0f diagonal from ZAxis.Z down to XAxis.X, the landed 0x00B32100
+-//   model), size() recomputed on the insert path, the temporary's string destroyed on both returns.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ class CCharString {
+ public:
+     void* PStringData;
+@@ -47,7 +36,8 @@
+ 
+ namespace std {
+ 
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
+ public:
+     T* _M_start;                                        // +0x00
+     T* _M_finish;                                       // +0x04
+@@ -70,4 +60,4 @@
+ 
+ template void vector<C3DGeneratorObject>::resize(unsigned int new_size);
+ 
+-}
+\ No newline at end of file
++}

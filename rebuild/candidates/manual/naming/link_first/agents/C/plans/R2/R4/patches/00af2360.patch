@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleUpdateParamCallbackunsignedlongunsignedlong_scalardeletingdestructor_00af2360.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleUpdateParamCallbackunsignedlongunsignedlong_scalardeletingdestructor_00af2360.cpp
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleUpdateParamCallbackunsignedlongunsignedlong_scalardeletingdestructor_00af2360.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleUpdateParamCallbackunsignedlongunsignedlong_scalardeletingdestructor_00af2360.cpp
+@@ -1,10 +1,11 @@
+-// Leaf: ?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z
++// public: virtual void * __thiscall NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2360.
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "engine/CBaseClassNonCopyable.h"
+-struct CParticleUpdateParamCallback : public CBaseClassNonCopyable { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CParticleUpdateParamCallback::ScalarDeletingDestructor(unsigned flags) {
+-    this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++namespace NParticleEngine {
++template <class A, class B> class CParticleUpdateParamCallback : public CBaseClassNonCopyable { };
++}
++
++void* MakeOne_00af2360() { return new NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>; }   // forces the vtable and with it the deleting destructor; not part of the retail body

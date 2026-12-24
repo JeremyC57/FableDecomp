@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/90/unattributed_CAggregate00903456_00903456.cpp b/rebuild/src/compiled/00/90/unattributed_CAggregate00903456_00903456.cpp
+--- a/rebuild/src/compiled/00/90/unattributed_CAggregate00903456_00903456.cpp
++++ b/rebuild/src/compiled/00/90/unattributed_CAggregate00903456_00903456.cpp
+@@ -10,10 +10,17 @@
+ // destructor (@ 0x008FD288) is reached by tail call. Member types are named from the destructor
+ // labels when unique, else by the destructor address. The manifest label (`_Dest_val<...>` /
+ // `~allocator<CMacro>,CMacro>`) is propagated. One of 13 bodies of this shape.
+-struct CMember_004406d0 {
+-    unsigned char _body[0x8];
+-    ~CMember_004406d0();                            // 0x004406D0
++class CThing;
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    T* _M_start;                                    // +0x00
++    T* _M_finish;                                   // +0x04
++    T* _M_end_of_storage;                           // +0x08
++    ~vector();                                      // 0x004406D0
+ };
++}
+ 
+ class CAIStateGroupBase { public:
+     virtual ~CAIStateGroupBase();                            // 0x008FD288
+@@ -26,12 +33,12 @@
+     CAIStateGroupBase m_first;            // +0 (its destructor is the tail call)
+     unsigned char _gap0[0x10];
+     CBaseIntelligentPointer m_14;            // +0x14
+-    CMember_004406d0 m_1c;            // +0x1c
+-    unsigned char _gap2[0xc];
++    std::vector<CIntelligentPointer<CThing> > m_1c;   // +0x1c
++    unsigned char _gap2[0x8];
+     CBaseIntelligentPointer m_30;            // +0x30
+     ~CAggregate_00903456();
+ };
+ 
+ CAggregate_00903456::~CAggregate_00903456()
+ {
+-}
+\ No newline at end of file
++}

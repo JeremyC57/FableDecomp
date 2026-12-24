@@ -1,0 +1,17 @@
+diff --git a/rebuild/include/engine/CStockItemDef.h b/rebuild/include/engine/CStockItemDef.h
+--- a/rebuild/include/engine/CStockItemDef.h
++++ b/rebuild/include/engine/CStockItemDef.h
+@@ -9,7 +9,12 @@
+ #include "engine/CSubDefClassBase.h"
+ class CStockItemDef:public CSubDefClassBase {public:
+     static CCharString __fastcall StatGetTypeName() { return CCharString("CStockItemDef", -1); }
+-    long DefaultPrice;bool DefaultIsStealable,CanOnlyBeSoldToPlayer;unsigned long SellersBanter,BuyersPhrase;float ChanceOfBecomingAvailable;bool CanBeDisplayedInShop;};
++    long DefaultPrice;bool DefaultIsStealable,CanOnlyBeSoldToPlayer;unsigned long SellersBanter,BuyersPhrase;float ChanceOfBecomingAvailable;bool CanBeDisplayedInShop;
++#ifdef FABLE_RETAIL_CSTOCKITEMDEF_GETSIZEOFCLASS
++public:
++    virtual unsigned long GetSizeofClass();   // 0x004D4110
++#endif
++};
+ FABLE_STATIC_ASSERT(sizeof(CStockItemDef)==0x40);
+ FABLE_STATIC_ASSERT(offsetof(CStockItemDef, DefaultPrice)==0x28);
+ #elif defined(FABLE_RETAIL_CLOTHING_DEFS)

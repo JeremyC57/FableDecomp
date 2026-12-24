@@ -1,8 +1,12 @@
-diff --git a/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp b/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp
-@@ -0,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp
+--- a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp
+@@ -1,5 +1,10 @@
+-// Leaf: @CCreatureAction_WaspQueenDie_HasFrameUpdate@4
+-#include "rebuild_abi.h"
+-struct C { char d; };
+-extern "C" char FABLE_FASTCALL CCreatureAction_WaspQueenDie_HasFrameUpdate(C *action){ return 1; }
+-// Stand-in (owner rule 2026-11-05): CCreatureAction_WaspQueenDie_HasFrameUpdate for CCreatureAction_WaspQueenDie::HasFrameUpdate; RTTI vtable slot ?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ + PDB name set (fablewin).
 +// public: virtual bool __thiscall CCreatureAction_WaspQueenDie::HasFrameUpdate(void) const
 +// Leaf: ?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x008C5B70.

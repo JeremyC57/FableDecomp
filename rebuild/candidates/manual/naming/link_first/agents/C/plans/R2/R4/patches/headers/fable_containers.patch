@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -3473,10 +3473,12 @@
+ template<class _RandomAccessIter,class _Tp,class _Compare>
+ void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first,_RandomAccessIter __last,_Tp*,_Compare __comp);
+ #endif
++#ifndef FABLE_RETAIL_STLP_SORT_FASTCALL_BODY   // which has the same forwarder
+ template<class _RandomAccessIter,class _Compare>
+ inline void __unguarded_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
+     __unguarded_insertion_sort_aux(__first,__last,(typename iterator_traits<_RandomAccessIter>::value_type*)0,__comp);
+ }
++#endif
+ template<class _RandomAccessIter,class _Compare>
+ void __fastcall __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
+     if(__last-__first>16) {

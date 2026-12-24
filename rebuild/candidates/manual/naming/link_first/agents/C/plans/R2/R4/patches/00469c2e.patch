@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/46/CTextureReplacementDef_Transfer_00469c2e.cpp b/rebuild/src/compiled/00/46/CTextureReplacementDef_Transfer_00469c2e.cpp
+--- a/rebuild/src/compiled/00/46/CTextureReplacementDef_Transfer_00469c2e.cpp
++++ b/rebuild/src/compiled/00/46/CTextureReplacementDef_Transfer_00469c2e.cpp
+@@ -1,5 +1,10 @@
+ // Leaf: ?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z
+-class CPersistContext { public: void Xfer_00469c3e(void* sub); };
+-struct CTextureReplacementDef { char pad[0x28 - 4]; virtual void Transfer(CPersistContext& ctx); };   // the vptr takes +0x00
+-void CTextureReplacementDef::Transfer(CPersistContext& ctx){ ctx.Xfer_00469c3e(reinterpret_cast<char*>(this) + 0x28); }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.
++namespace std { template <class T> class allocator; template <class T, class A = allocator<T> > class vector { T* _M_start; T* _M_finish; T* _M_end_of_storage; }; }
++class CPersistContext { public: template <class T> void TransferVector(std::vector<T>& value); };   // 0x00469C3E
++class CTextureReplacementDef { public:
++    class CEntry;
++    char pad[0x28 - 4];                                     // the vptr takes +0x00
++    std::vector<CEntry> Entries;                            // +0x28 (descriptive)
++    virtual void Transfer(CPersistContext& ctx);
++};
++void CTextureReplacementDef::Transfer(CPersistContext& ctx) { ctx.TransferVector(Entries); }

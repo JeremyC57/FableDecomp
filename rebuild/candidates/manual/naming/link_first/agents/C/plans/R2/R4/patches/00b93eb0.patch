@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/b9/CEngineSceneGrid_CEngineSceneGrid_00b93eb0.cpp b/rebuild/src/compiled/00/b9/CEngineSceneGrid_CEngineSceneGrid_00b93eb0.cpp
+--- a/rebuild/src/compiled/00/b9/CEngineSceneGrid_CEngineSceneGrid_00b93eb0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneGrid_CEngineSceneGrid_00b93eb0.cpp
+@@ -34,4 +34,4 @@
+ {
+     Size = 1 << level;
+     GridCells.resize(Size * Size, 0);
+-}
+\ No newline at end of file
++}

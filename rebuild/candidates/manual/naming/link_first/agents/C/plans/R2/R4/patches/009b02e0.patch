@@ -1,203 +1,92 @@
-diff --git a/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp b/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp
-@@ -0,0 +1,130 @@
+diff --git a/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp b/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp
+--- a/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp
++++ b/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp
+@@ -1,18 +1,7 @@
+-// CDefinitionManager::~CDefinitionManager() -- the definition manager destructor: set the vtable, ClearInstantiatedDefs, then destroy the members in reverse order (the recompiled-defs tree, the two strings, the three arrays / POD vector maps, the CDefClassInfo vector map, the two counted symbol maps, the two CWideString path vectors) and run the CResourceList base destructor
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+-// Leaf: ??1CDefinitionManager@@QAE@XZ
 +// public: virtual __thiscall CDefinitionManager::~CDefinitionManager(void)
 +// Leaf: ??1CDefinitionManager@@UAE@XZ
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B02E0, length 387 bytes (+ int3 padding), `ret`. Vtable 0x0129B28C (CDefinitionManager).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B02E0, length 387 bytes (+ int3 padding), `ret`. Vtable 0x0129B28C (CDefinitionManager).
+-// Label: the manifest calls this `CDefinitionManager::Cleanup`; the body stores the vtable first, destroys every member in reverse
+-// declaration order and chains to the CResourceList destructor @ 0x009FC5C0, i.e. it is the (non-deleting) destructor.
+-// Callees: CDefinitionManager::ClearInstantiatedDefs @ 0x009AD950, CRetailTree::Erase @ 0x009B40F0 (the recompiled-defs map),
+-// free @ 0x00BFEA14, ~CWideString @ 0x0099B510, ~CCharString @ 0x0099EAE0, STLport __destroy_range<CDefClassInfo> @ 0x009B8070
+-// (`__fastcall` first/last + the __false_type tag by reference), operator delete @ 0x00BFE9BC (count blocks), ~CResourceList @ 0x009FC5C0.
+-// Layout (retail = engine/CDefinitionManager.h minus 4 per 16-byte PDB vector): SymbolPathList +0x40, CompilePathList +0x4c, PSymbolMap
+-// +0x58, PDefinitionSymbolMap +0x60, NameCRCToIndexMap +0x68, DefClassInfo +0x78, CompressedDefData +0x88, CompressedOffsets +0x94,
+-// InstantiatedDefs +0xa4, CurrentFilename +0xb4, CompiledFileName +0xb8, RecompiledDefs +0xc4.
+-// Shape: all member destructors inline with one ebp zero register: the tree dtor (erase root, reset head, zero count, free head), the
+-// CArray dtor (free Data when set), the POD vector dtor (free start when set), the non-POD vector dtor (destroy range, free), the
+-// CCountedPointer dtor (decrement the block, destroy + delete on zero, zero both words).
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
-+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux 0x009B8070 is called
-+#include "stlport/fable_containers.h"
-+class CCharString { public:
-+    void* PStringData;
-+    ~CCharString();                                           // 0x0099EAE0
-+};
-+class CWideString { public:
-+    void* PStringData;
-+    ~CWideString();                                           // 0x0099B510
-+};
-+template <class T> struct CRetailVector {                     // STLport vector (12 bytes)
-+    T* _M_start;
-+    T* _M_finish;
-+    T* _M_end_of_storage;
-+    ~CRetailVector()
-+    {
-+        T* last = _M_finish;
-+        for (T* p = _M_start; p != last; ++p)
-+            p->~T();
-+        if (_M_start)
-+            free(_M_start);
-+    }
-+};
-+template <> struct CRetailVector<unsigned long> {             // the POD instantiation: nothing to destroy
-+    unsigned long* _M_start;
-+    unsigned long* _M_finish;
-+    unsigned long* _M_end_of_storage;
-+    ~CRetailVector()
-+    {
-+        if (_M_start)
-+            free(_M_start);
-+    }
-+};
-+template <class K, class V> struct CRetailVector<std::pair<K, V> > {   // the non-POD instantiation goes through the out-of-line destroy range
-+    std::pair<K, V>* _M_start;
-+    std::pair<K, V>* _M_finish;
-+    std::pair<K, V>* _M_end_of_storage;
-+    ~CRetailVector()
-+    {
-+        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
-+        if (_M_start)
-+            free(_M_start);
-+    }
-+};
-+template <class T> class CVectorMap { public:                        // 16 bytes
-+    CRetailVector<T> Entries;
-+    bool Locked;
-+    bool Sorted;
-+};
-+template <class T> class CArray { public:                            // 12 bytes
-+    T* Data;
-+    long Count;
-+    long Capacity;
-+    ~CArray()
-+    {
-+        if (Data)
-+            free(Data);
-+    }
-+};
-+struct CRecompiledDefNode {
-+    unsigned char _M_color;
-+    CRecompiledDefNode* _M_parent;
-+    CRecompiledDefNode* _M_left;
-+    CRecompiledDefNode* _M_right;
-+    unsigned long _M_key;
-+    void* _M_value;
-+};
-+template <class Node> struct CRetailMap {                     // STLport _Rb_tree (12 bytes: header, node count, compare)
-+    Node* _M_header;
-+    unsigned long _M_node_count;
-+    unsigned char _M_compare[4];
-+    void Erase(Node* root);                                   // 0x009B40F0
-+    ~CRetailMap()
-+    {
-+        if (_M_node_count) {
-+            Erase(_M_header->_M_parent);
-+            _M_header->_M_left = _M_header;
-+            _M_header->_M_parent = 0;
-+            _M_header->_M_right = _M_header;
-+            _M_node_count = 0;
-+        }
-+        if (_M_header)
-+            free(_M_header);
-+    }
-+};
-+class CSymbolMap;
-+#include "engine/CCountedPointer.h"
-+class CResourceList { public:                                        // the manager's base (0x40 bytes with the vptr)
-+    unsigned char _body[0x40 - 4];
+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux 0x009B8070 is called
+ #include "stlport/fable_containers.h"
+@@ -102,9 +91,8 @@
+ class CSymbolMap;
+ #include "engine/CCountedPointer.h"
+ class CResourceList { public:                                        // the manager's base (0x40 bytes with the vptr)
+-    virtual void v00();
+     unsigned char _body[0x40 - 4];
+-    ~CResourceList();                                         // 0x009FC5C0
 +    virtual ~CResourceList();                                         // 0x009FC5C0
-+};
-+struct CInstantiatedDefInfo;
-+class CDefinitionManager : public CResourceList {             // vtable 0x0129B28C
-+public:
-+    class CDefClassInfo { public:                             // 20 bytes: the name, the allocation function, the indices
-+        void* Name;                                           // +0x00 CCharString
-+        void* AllocFunc;                                      // +0x04
-+        unsigned char GlobalIndices[0xc];                     // +0x08 CArray<unsigned long>
-+    };
-+    CRetailVector<CWideString>                 SymbolPathList;        // +0x40
-+    CRetailVector<CWideString>                 CompilePathList;       // +0x4c
-+    CCountedPointer<CSymbolMap>                PSymbolMap;            // +0x58
-+    CCountedPointer<CSymbolMap>                PDefinitionSymbolMap;  // +0x60
-+    CVectorMap<unsigned long>                  NameCRCToIndexMap;     // +0x68
-+    CVectorMap<std::pair<unsigned long, CDefClassInfo> > DefClassInfo;          // +0x78
-+    CArray<unsigned char>                      CompressedDefData;     // +0x88
-+    CVectorMap<unsigned long>                  CompressedOffsets;     // +0x94
-+    CArray<CInstantiatedDefInfo>               InstantiatedDefs;      // +0xa4
-+    void (__cdecl* ErrorCallback)(CCharString*);                      // +0xb0
-+    CCharString                                CurrentFilename;       // +0xb4
-+    CWideString                                CompiledFileName;      // +0xb8
-+    unsigned long                              DependencyCheckCRC;    // +0xbc
-+    bool                                       UseSafeBinaryFormat;   // +0xc0
-+    CRetailMap<CRecompiledDefNode>             RecompiledDefs;        // +0xc4
-+protected:
-+    // NF386 (2026-11-24): ?ClearInstantiatedDefs@CDefinitionManager@@IAEXXZ (Ego_r.pdb + FableWin.pdb; landed self 0x009AD950): protected.
-+    void ClearInstantiatedDefs();                                     // 0x009AD950
-+public:
+ };
+ struct CInstantiatedDefInfo;
+ class CDefinitionManager : public CResourceList {             // vtable 0x0129B28C
+@@ -133,10 +121,10 @@
+     // NF386 (2026-11-24): ?ClearInstantiatedDefs@CDefinitionManager@@IAEXXZ (Ego_r.pdb + FableWin.pdb; landed self 0x009AD950): protected.
+     void ClearInstantiatedDefs();                                     // 0x009AD950
+ public:
+-    ~CDefinitionManager();
 +    virtual ~CDefinitionManager();
-+};
-+
-+CDefinitionManager::~CDefinitionManager()
-+{
-+    ClearInstantiatedDefs();
+ };
+ 
+ CDefinitionManager::~CDefinitionManager()
+ {
+     ClearInstantiatedDefs();
+-}
+\ No newline at end of file
 +}
-diff --git a/00/9f/CResourceList_CResourceList_009fc5c0.cpp b/00/9f/CResourceList_CResourceList_009fc5c0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/9f/CResourceList_CResourceList_009fc5c0.cpp
-@@ -0,0 +1,63 @@
+diff --git a/rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc5c0.cpp b/rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc5c0.cpp
+--- a/rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc5c0.cpp
++++ b/rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc5c0.cpp
+@@ -1,5 +1,5 @@
+-// CResourceList::~CResourceList() -- unhook the embedded list-head resource from its owning list, then unwind the CResource / CIVCountedPointeeBase / CFailedAllocationHandler vtables
+-// Leaf: ??1CResourceList
 +// public: virtual __thiscall CResourceList::~CResourceList(void)
 +// Leaf: ??1CResourceList@@UAE@XZ
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC5C0, 47 bytes (+ int3 padding).
-+// Callee: CResourceList::RemoveResource(CResource*) @ 0x009FC020 (landed; manifest "CResourceBank").
-+// Vtables: CResourceList 0x0129C808, CResource 0x012354A4, CIVCountedPointeeBase 0x012354D0,
-+// CFailedAllocationHandler 0x0129B874 (rtti-vtables.tsv).  Callers: 0x009B0458, 0x00A6A4AF,
-+// 0x00A6BE36, 0x00A6BFE5.
-+// Layout (Ego_r.pdb, engine/CResourceList.h + engine/CResource.h): CResourceList (60 bytes) = vptr
-+// +0, CResource Head +0x04 (vptr, IVRefCount, ResourceList +8, PrevResource +0xc, NextResource
-+// +0x10, ResourceSize, LastUsedFrame), ResourceCount +0x20 ... UnloadedThisFrame +0x38.  The engine
-+// headers are flattened PODs (`void* __vftable`), unusable as polymorphic bases, so the classes are
-+// modelled locally with the header's member names.
-+// Shape: user destructors at every level: CResourceList's vtable store, then the Head member's
-+// ~CResource (vtable store; `if (ResourceList) ResourceList->RemoveResource(this)`), its base
-+// ~CIVCountedPointeeBase (vtable store), and finally the base ~CFailedAllocationHandler (store).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC5C0, 47 bytes (+ int3 padding).
+ // Callee: CResourceList::RemoveResource(CResource*) @ 0x009FC020 (landed; manifest "CResourceBank").
+ // Vtables: CResourceList 0x0129C808, CResource 0x012354A4, CIVCountedPointeeBase 0x012354D0,
+@@ -13,12 +13,12 @@
+ // Shape: user destructors at every level: CResourceList's vtable store, then the Head member's
+ // ~CResource (vtable store; `if (ResourceList) ResourceList->RemoveResource(this)`), its base
+ // ~CIVCountedPointeeBase (vtable store), and finally the base ~CFailedAllocationHandler (store).
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+class CResourceList;
-+
-+class CFailedAllocationHandler {                // vtable 0x0129B874
-+public:
+ class CResourceList;
+ 
+ class CFailedAllocationHandler {                // vtable 0x0129B874
+ public:
+-    virtual void v00();
+-    ~CFailedAllocationHandler() { }
 +    virtual ~CFailedAllocationHandler() { }
-+};
-+
-+class CIVCountedPointeeBase {                   // vtable 0x012354D0
-+public:
-+    virtual void v00();
-+    unsigned long IVRefCount;                   // +0x04
-+    ~CIVCountedPointeeBase() { }
-+};
-+
-+class CResource : public CIVCountedPointeeBase {   // vtable 0x012354A4, 28 bytes
-+public:
-+    CResourceList* ResourceList;                // +0x08
-+    CResource* PrevResource;                    // +0x0c
-+    CResource* NextResource;                    // +0x10
-+    unsigned long ResourceSize;                 // +0x14
-+    unsigned long LastUsedFrame;                // +0x18
-+    inline ~CResource();
-+};
-+
-+class CResourceList : public CFailedAllocationHandler {   // vtable 0x0129C808, 60 bytes
-+public:
-+    CResource Head;                             // +0x04
-+    unsigned long ResourceCount;                // +0x20
-+    long AllocatedMemory;                       // +0x24
-+    long MaximumMemory;                         // +0x28
-+    unsigned long CurrentFrame;                 // +0x2c
-+    unsigned long DebugStatsFrame;              // +0x30
-+    unsigned long UnloadDelay;                  // +0x34
-+    unsigned long UnloadedThisFrame;            // +0x38
-+    void RemoveResource(CResource&a0);   // 0x009FC020
+ };
+ 
+ class CIVCountedPointeeBase {                   // vtable 0x012354D0
+@@ -49,7 +49,7 @@
+     unsigned long UnloadDelay;                  // +0x34
+     unsigned long UnloadedThisFrame;            // +0x38
+     void RemoveResource(CResource&a0);   // 0x009FC020
+-    ~CResourceList();
 +    virtual ~CResourceList();
-+};
-+
-+inline CResource::~CResource()
-+{
-+    if (ResourceList)
-+        ResourceList->RemoveResource(*this);
-+}
-+
-+CResourceList::~CResourceList()
-+{
+ };
+ 
+ inline CResource::~CResource()
+@@ -60,4 +60,4 @@
+ 
+ CResourceList::~CResourceList()
+ {
+-}
+\ No newline at end of file
 +}

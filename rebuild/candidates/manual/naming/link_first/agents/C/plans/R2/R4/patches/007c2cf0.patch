@@ -1,23 +1,26 @@
-diff --git a/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp b/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp
-@@ -0,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp b/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp
+--- a/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp
++++ b/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp
+@@ -1,14 +1,18 @@
 +#include "engine/NThingShot_CTCShotDefinitionBase.h"
-+struct CTCShotDefinitionBase {
+ struct CTCShotDefinitionBase {
 +public:
 +    virtual ~CTCShotDefinitionBase();   // 0x007BF2B0
 +public:
-+    void* vftable;
-+};
+     void* vftable;
+ };
+ 
+-void __fastcall CTCShotDefinitionBase_dtor(CTCShotDefinitionBase* definition);
 +
-+
-+void operator delete(void*);
-+
-+void* __fastcall CTCShotDefinitionBase_scalar_deleting_destructor(CTCShotDefinitionBase* definition, int edx_unused, unsigned int flags)
-+{
+ void operator delete(void*);
+ 
+ void* __fastcall CTCShotDefinitionBase_scalar_deleting_destructor(CTCShotDefinitionBase* definition, int edx_unused, unsigned int flags)
+ {
+-    CTCShotDefinitionBase_dtor(definition);
 +    ((NThingShot::CTCShotDefinitionBase*)definition)->CTCShotDefinitionBase::~CTCShotDefinitionBase();
-+    if (flags & 1)
-+        operator delete(definition);
-+    return definition;
+     if (flags & 1)
+         operator delete(definition);
+     return definition;
+-}
+\ No newline at end of file
 +}

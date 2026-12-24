@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenLowAttackInto_scalardeletingdestructor_00925af0.cpp b/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenLowAttackInto_scalardeletingdestructor_00925af0.cpp
+--- a/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenLowAttackInto_scalardeletingdestructor_00925af0.cpp
++++ b/rebuild/src/compiled/00/92/A0x29922355CCreatureActionKrakenLowAttackInto_scalardeletingdestructor_00925af0.cpp
+@@ -1,17 +1,16 @@
++// public: virtual void * __thiscall CCreatureAction_KrakenLowAttackInto::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCCreatureAction_KrakenLowAttackInto@?A0x00000000@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00925AF0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ class CCombatActionBase {
+ public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
++    CCombatActionBase();
++    virtual ~CCombatActionBase();                             // 0x0062E900
+ };
+-struct CCreatureAction_KrakenLowAttackInto {
+-    void* vftable;
++namespace {
++class CCreatureAction_KrakenLowAttackInto : public CCombatActionBase {
++public:
+ };
++}
+ 
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_KrakenLowAttackInto_scalar_deleting_destructor(CCreatureAction_KrakenLowAttackInto* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++void* MakeOne_00925af0() { return new CCreatureAction_KrakenLowAttackInto; }   // forces the vtable and with it the deleting destructor; not part of the retail body

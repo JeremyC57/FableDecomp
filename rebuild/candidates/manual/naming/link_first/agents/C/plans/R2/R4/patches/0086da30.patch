@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/86/STL_introsortloop_0086da30.cpp b/rebuild/src/compiled/00/86/STL_introsortloop_0086da30.cpp
+--- a/rebuild/src/compiled/00/86/STL_introsortloop_0086da30.cpp
++++ b/rebuild/src/compiled/00/86/STL_introsortloop_0086da30.cpp
+@@ -1,25 +1,33 @@
+-// 0086da30 std::__introsort_loop
++// void std::__introsort_loop<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, int, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>(std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorp
++// Leaf: ??$__introsort_loop@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@HV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@00HV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0086DA30.
+ // Flags: /Gr
+-// Leaf: __introsort_loop
+ // Layout: 12byte value, unsigned key+0 and8byte trivially copied payload+4;4byte comparator; actual payload aliases unknown.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include "fable_compiler.h"
+-namespace FableSort_0086da30 {
++class CRandomAppearanceMorph { public:
++    class CTextureMorph { public: unsigned long NewTexture; unsigned long GroupID; };
++};
++template <class K, class V> class CKeyPairCompareLess { public:
++    template <class P> bool operator()(const P& a, const P& b) const { return a.first < b.first; }
++};
++namespace std {
+ template<class K,class V> struct pair {K first;V second;pair(){}pair(const pair& p):first(p.first),second(p.second){}};
+-typedef pair<unsigned int,pair<unsigned int,unsigned int> > CSortValue;
+-struct CKeyPairCompareLess {int State;bool operator()(const CSortValue&a,const CSortValue&b)const{return a.first<b.first;}};
++typedef pair<unsigned long,CRandomAppearanceMorph::CTextureMorph> CSortValue;
++typedef CKeyPairCompareLess<unsigned long,CRandomAppearanceMorph::CTextureMorph> CSortCompare;
+ template<class T,class C> FABLE_FORCEINLINE const T& __median(const T&a,const T&b,const T&c,C comp){
+  if(comp(a,b)){if(comp(b,c))return b;else if(comp(a,c))return c;else return a;}
+  else if(comp(a,c))return a;else if(comp(b,c))return c;else return b;
+ }
+-CSortValue* __fastcall __unguarded_partition(CSortValue*,CSortValue*,CSortValue,CKeyPairCompareLess);
+-void __fastcall __partial_sort(CSortValue*,CSortValue*,CSortValue*,CSortValue*,CKeyPairCompareLess);
+-template<class T,class C> void __introsort_loop(T* first,T* last,T*,int depth,C comp){
++template<class I,class T,class C> I __fastcall __unguarded_partition(I first,I last,T pivot,C comp);                      // 0x0086B320
++template<class I,class T,class C> void __fastcall __partial_sort(I first,I middle,I last,T*,C comp);                     // 0x0086D0C0
++template<class I,class T,class S,class C> void __introsort_loop(I first,I last,T*,S depth,C comp){
+  while(last-first>16){
+   if(depth==0){__partial_sort(first,last,last,(T*)0,comp);return;}
+   --depth;
+-  T* cut=__unguarded_partition(first,last,T(__median(*first,*(first+(last-first)/2),*(last-1),comp)),comp);
++  I cut=__unguarded_partition(first,last,T(__median(*first,*(first+(last-first)/2),*(last-1),comp)),comp);
+   __introsort_loop(cut,last,(T*)0,depth,comp);last=cut;
+  }
+ }
+-template void __introsort_loop<CSortValue,CKeyPairCompareLess>(CSortValue*,CSortValue*,CSortValue*,int,CKeyPairCompareLess);
+-}
+\ No newline at end of file
++template void __introsort_loop(CSortValue*,CSortValue*,CSortValue*,int,CSortCompare);
++}

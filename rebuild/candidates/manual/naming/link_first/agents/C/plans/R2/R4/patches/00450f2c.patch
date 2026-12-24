@@ -1,0 +1,136 @@
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantD_00450f2c.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantD_00450f2c.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantD_00450f2c.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantD_00450f2c.cpp
+@@ -1,11 +1,10 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_D(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree_base<std::pair<CCharString const, EGameAction>, std::allocator<std::pair<CCharString const, EGameAction>>>::_Rb_tree_base<std::pair<CCharString const, EGameAction>, std::allocator<std::pair<CCharString const, EGameAction>>>(std::allocator<std::pair<CCharString const,
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00450F2C.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++enum EGameAction { };
++template std::_Rb_tree_base<std::pair<CCharString const, EGameAction>, std::allocator<std::pair<CCharString const, EGameAction> > >::_Rb_tree_base(const std::allocator<std::pair<CCharString const, EGameAction> >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitD_004517bb.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitD_004517bb.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitD_004517bb.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitD_004517bb.cpp
+@@ -1,5 +1,10 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_D(unsigned long variant);
+-struct ListNodeOwner_004517bb { ListNodeEntry* node; unsigned long count; ListNodeOwner_004517bb* ListNode_Init_D(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_004517bb* ListNodeOwner_004517bb::ListNode_Init_D(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_D(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction>>>::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, st
++// Leaf: ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004517BB.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++enum EGameAction { };
++template std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction> > >::_Rb_tree(const std::less<CCharString>&, const std::allocator<std::pair<CCharString const, EGameAction> >&);
+diff --git a/rebuild/src/compiled/00/45/std_map_T_00454aef_map_00454aef.cpp b/rebuild/src/compiled/00/45/std_map_T_00454aef_map_00454aef.cpp
+--- a/rebuild/src/compiled/00/45/std_map_T_00454aef_map_00454aef.cpp
++++ b/rebuild/src/compiled/00/45/std_map_T_00454aef_map_00454aef.cpp
+@@ -1,31 +1,11 @@
+-// std::map<T_00454aef>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004517BB); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_00454aef@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00454aef.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004517BB (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_00454aef {
+-    void _Rb_tree_004517bb(char* a, char* b);
+-    map_T_00454aef* map();
+-};
+-}
+-
+-std::map_T_00454aef* std::map_T_00454aef::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_004517bb(p, q);
+-    return (map_T_00454aef*)this;
+-}
+\ No newline at end of file
++// public: __thiscall std::map<CCharString, EGameAction, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction>>>::map<CCharString, EGameAction, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction>>>(void)
++// Leaf: ??0?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00454AEF.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_MAP
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++enum EGameAction { };
++template std::map<CCharString, EGameAction, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction> > >::map<CCharString, EGameAction, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction> > >();
+diff --git a/rebuild/src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp b/rebuild/src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp
+--- a/rebuild/src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp
++++ b/rebuild/src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp
+@@ -44,12 +44,17 @@
+     long  _M_key_compare;
+     CScriptSpriteMap();                                // 0x00430345
+ };
+-struct CGameActionMap {                                // map<CCharString, EGameAction>, 12 bytes
+-    void* _M_header;
+-    long  _M_node_count;
+-    long  _M_key_compare;
+-    CGameActionMap();                                  // 0x00454AEF
+-};
++enum EGameAction { };
++namespace std {
++template <class T> struct less;
++template <class T1, class T2> struct pair;
++template <class T> class allocator;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public:
++    void* _M_header;                               // word-aligned: the map starts at +0x940
++    unsigned long _M_reserved[2];
++    map();                                         // 0x00454AEF
++};
++}
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+@@ -458,7 +463,7 @@
+     vector<CCharString>          TutorialLogBookText;                        // +0x91c
+     vector<long>                 TutorialGuildSealGraphics;                  // +0x928
+     CScriptSpriteMap             ScriptSprites;                              // +0x934
+-    CGameActionMap               GameActionValues;                           // +0x940
++    std::map<CCharString, EGameAction>               GameActionValues;                           // +0x940
+     CScriptSpriteMap             MiniMapGraphics;                            // +0x94c
+     vector<long>                 MiniMapMarkerGraphics;                      // +0x958
+     C2DVector                    MiniMapScreenOrigin;                        // +0x964
+@@ -526,4 +531,4 @@
+ 
+ CPlayerGuiDef::CPlayerGuiDef()
+ {
+-}
+\ No newline at end of file
++}

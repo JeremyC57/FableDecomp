@@ -1,0 +1,112 @@
+diff --git a/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b84e0.cpp b/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b84e0.cpp
+--- a/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b84e0.cpp
++++ b/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b84e0.cpp
+@@ -1,4 +1,5 @@
+-// CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const CRadialBlurParams& params) -- push a radial-blur entry onto the screen-effect priority stack with a default (world-tracked, origin) blur position
++// public: void * __thiscall CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float, NScreenEffect::ScreenEffectPriority, CEnvironmentSpellEffectInterface::CRadialBlurParams const &)
++// Leaf: ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABUCRadialBlurParams@CEnvironmentSpellEffectInterface@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B84E0, 101 bytes (+ int3 padding).
+ // Callees: NScreenEffect::CScreenEffectPriorityStack::InsertRadialBlurEntry(float, const CRadialBlurParams*,
+ //          const CRadialBlurPositionParams*, ScreenEffectPriority) @ 0x00881690.
+@@ -7,6 +8,7 @@
+ // Shape: the position block is a 0x20-byte frame local; its two track words (1 = world position) are stored before the
+ //   argument pushes and the six zero coordinates after them -- the C3DVector members have their own inline constructors
+ //   while the track words are plain initialisers of the outer constructor.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ class C3DVector { public:
+     float x, y, z;
+     C3DVector() : x(0.0f), y(0.0f), z(0.0f) {}
+@@ -18,11 +20,14 @@
+     ENVIRONMENT_RADIAL_BLUR_TRACK_SCREEN_POS = 2
+ };
+ 
+-enum ScreenEffectPriority { SCREEN_EFFECT_PRIORITY_DEFAULT = 0 };
++namespace NScreenEffect { enum ScreenEffectPriority { SCREEN_EFFECT_PRIORITY_DEFAULT = 0 }; }
++using NScreenEffect::ScreenEffectPriority;
+ 
+-struct CRadialBlurParams;
++class CEnvironmentSpellEffectInterface { public: struct CRadialBlurParams; struct CRadialBlurPositionParams; };
++typedef CEnvironmentSpellEffectInterface::CRadialBlurParams CRadialBlurParams;
++typedef CEnvironmentSpellEffectInterface::CRadialBlurPositionParams CRadialBlurPositionParams;
+ 
+-struct CRadialBlurPositionParams {
++struct CEnvironmentSpellEffectInterface::CRadialBlurPositionParams {
+     C3DVector AreaCenter;                                     // +0x00
+     C3DVector BlurCenter;                                     // +0x0c
+     ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION AreaTrackPos;      // +0x18
+@@ -31,24 +36,25 @@
+         : AreaTrackPos(ENVIRONMENT_RADIAL_BLUR_TRACK_WORLD_POS), BlurTrackPos(ENVIRONMENT_RADIAL_BLUR_TRACK_WORLD_POS) {}
+ };
+ 
+-struct CScreenEffectPriorityStack {
+-    void InsertRadialBlurEntry(float duration, const CRadialBlurParams* params,
+-                               const CRadialBlurPositionParams* position, ScreenEffectPriority priority);   // 0x00881690
++namespace NScreenEffect {
++class CScreenEffectPriorityStack { public:
++    void* InsertRadialBlurEntry(float duration, const CRadialBlurParams& params,
++                               const CRadialBlurPositionParams& position, ScreenEffectPriority priority);   // 0x00881690
+ };
++}
+ 
+ class CEnvironment;
+-class CEnvironmentSpellEffectInterface;
+ 
+ class CEnvironmentSpellEffectInterpolator { public:
+     CEnvironment*                     Environment;           // +0x00
+     CEnvironmentSpellEffectInterface* SpellInterface;        // +0x04
+     unsigned char                     _pad8[0x90 - 0x8];     // radial-blur fade and theme-transition state
+-    CScreenEffectPriorityStack        ScreenEffectPriorityStack;   // +0x90
+-    void RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const CRadialBlurParams& params);
++    NScreenEffect::CScreenEffectPriorityStack        ScreenEffectPriorityStack;   // +0x90
++    void* RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const CRadialBlurParams& params);
+ };
+ 
+-void CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const CRadialBlurParams& params)
++void* CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const CRadialBlurParams& params)
+ {
+     CRadialBlurPositionParams position;
+-    ScreenEffectPriorityStack.InsertRadialBlurEntry(duration, &params, &position, priority);
+-}
+\ No newline at end of file
++    return ScreenEffectPriorityStack.InsertRadialBlurEntry(duration, params, position, priority);
++}
+diff --git a/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8550.cpp b/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8550.cpp
+--- a/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8550.cpp
++++ b/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8550.cpp
+@@ -21,11 +21,10 @@
+     CRGBFloatColour(float r, float g, float b, float a) : R(r), G(g), B(b), A(a) { }
+ };
+ 
+-enum ScreenEffectPriority { SCREEN_EFFECT_PRIORITY_DEFAULT = 0 };   // the landed callee 0x006B84E0 binding keeps this spelling
+-namespace NScreenEffect { enum ScreenEffectPriority; }               // MS forward enum (Ego_r + FableWin, this row's own parameter)
++namespace NScreenEffect { enum ScreenEffectPriority { SCREEN_EFFECT_PRIORITY_DEFAULT = 0 }; }               // MS forward enum (Ego_r + FableWin, this row's own parameter)
+ 
+ // CEnvironmentSpellEffectInterface::CRadialBlurParams (0x30 bytes, PDB layout Ego_r.pdb)
+-struct CRadialBlurParams {
++class CEnvironmentSpellEffectInterface { public: struct CRadialBlurParams {
+     CRGBFloatColour ThresholdColour;   // +0x00
+     CRGBFloatColour IntensityColour;   // +0x10
+     float           Length;            // +0x20
+@@ -33,10 +32,11 @@
+     float           Range;             // +0x28
+     float           Twist;             // +0x2c
+     CRadialBlurParams() { }
+-};
++}; };
++typedef CEnvironmentSpellEffectInterface::CRadialBlurParams CRadialBlurParams;
+ 
+ class CEnvironmentSpellEffectInterpolator { public:
+-    void* RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const CRadialBlurParams& params);   // 0x006B84E0
++    void* RadialBlurFadeTo(float duration, NScreenEffect::ScreenEffectPriority priority, const CRadialBlurParams& params);   // 0x006B84E0
+     void* RadialBlurFadeTo(float duration, NScreenEffect::ScreenEffectPriority priority, const C3DVector& thresholdColour, float length,
+                            const C3DVector& intensityColour, float fade, float range, float twist);
+ };
+@@ -58,5 +58,5 @@
+     params.ThresholdColour.G = thresholdColour.Y;
+     params.ThresholdColour.B = thresholdColour.Z;
+     params.ThresholdColour.A = 1.0f;
+-    return RadialBlurFadeTo(duration, (ScreenEffectPriority)priority, params);
+-}
+\ No newline at end of file
++    return RadialBlurFadeTo(duration, priority, params);
++}

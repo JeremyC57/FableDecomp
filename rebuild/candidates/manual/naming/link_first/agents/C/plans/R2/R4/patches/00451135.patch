@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
+@@ -1,11 +1,23 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_J(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree_base<std::pair<EOpinionReactionType const, bool>, std::allocator<std::pair<EOpinionReactionType const, bool>>>::_Rb_tree_base<std::pair<EOpinionReactionType const, bool>, std::allocator<std::pair<EOpinionReactionType const, bool>>>(std::allocator<std::pair<EOpinionRe
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451135.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
++enum EOpinionReactionType { };
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class V> struct _Rb_tree_node { bool _M_color; _Rb_tree_node* _M_parent; _Rb_tree_node* _M_left; _Rb_tree_node* _M_right; V _M_value_field; };
++template <class T> class allocator { public: allocator() { } T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; } };
++template <class V, class T, class A> class _STLP_alloc_proxy : public A {
++public:
++    V _M_data;
++    _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
++};
++template <class V, class A> struct _Rb_tree_base {
++    _STLP_alloc_proxy<_Rb_tree_node<V>*, _Rb_tree_node<V>, allocator<_Rb_tree_node<V> > > _M_header;
++    _Rb_tree_base(const A& a) : _M_header(allocator<_Rb_tree_node<V> >(), 0) { _M_header._M_data = _M_header.allocate(1); }
++};
++typedef pair<const EOpinionReactionType, bool> TValue;
++template _Rb_tree_base<TValue, allocator<TValue> >::_Rb_tree_base(const allocator<TValue>&);
++}

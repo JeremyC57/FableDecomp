@@ -1,17 +1,20 @@
-diff --git a/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp b/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
-@@ -0,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
+@@ -1,8 +1,13 @@
+-// Leaf: ?CAIStateGroup_MinionGuardReactToCriminal_IsStillValid@@YI_NPAUS@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 +// public: virtual bool __thiscall CAIStateGroup_MinionGuardReactToCriminal::IsStillValid(void) const
 +// Leaf: ?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00932980.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+class CBaseObject;
-+class CBaseObjectPointer;
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#include "engine/CIntelligentPointer.h"
-+struct S { char pad[0x14]; char sub[4]; };
+ class CBaseObject;
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ struct S { char pad[0x14]; char sub[4]; };
+-bool __fastcall CAIStateGroup_MinionGuardReactToCriminal_IsStillValid(S* stateGroup){ return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(stateGroup)+0x14))->GetPItem())) ? true : false; }
+\ No newline at end of file
 +class CAIStateGroup_MinionGuardReactToCriminal { public: virtual bool IsStillValid() const; };  // PDB declaration (bodiless)
 +bool CAIStateGroup_MinionGuardReactToCriminal::IsStillValid() const
 +{

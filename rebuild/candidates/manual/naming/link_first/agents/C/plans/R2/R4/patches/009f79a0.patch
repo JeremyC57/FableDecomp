@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/9f/CRetailListOd009f79a0_end_009f79a0.cpp b/rebuild/src/compiled/00/9f/CRetailListOd009f79a0_end_009f79a0.cpp
+--- a/rebuild/src/compiled/00/9f/CRetailListOd009f79a0_end_009f79a0.cpp
++++ b/rebuild/src/compiled/00/9f/CRetailListOd009f79a0_end_009f79a0.cpp
+@@ -8,14 +8,17 @@
+ // Callees: the list iterator's constructor from a node pointer @ 0x0041C780 (`mov eax,ecx ; mov [eax],arg ; ret 4`).
+ // Pragma: #pragma optimize("", off) -- `this` homed at [ebp-8] and reloaded, the head node homed at [ebp-4] (a named
+ //   local), the iterator built in the hidden result pointer ([ebp+8]) and that pointer returned in eax.
++namespace std {
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++struct _List_iterator_base {
++    _List_node_base* _M_node;
++    _List_iterator_base(_List_node_base* x);      // 0x0041C780
++};
++}
+ struct CRetailListOd_009f79a0 {
+-    struct SNode {
+-        SNode* m_pNext;
+-        SNode* m_pPrev;
+-    };
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node);                               // 0x0041C780
++    typedef std::_List_node_base SNode;
++    struct iterator : std::_List_iterator_base {
++        iterator(SNode* node) : std::_List_iterator_base(node) { }
+     };
+     SNode* m_pHead;                                          // +0x00 sentinel node
+     iterator end();
+@@ -25,4 +28,4 @@
+ {
+     SNode* head = m_pHead;
+     return iterator(head);
+-}
+\ No newline at end of file
++}

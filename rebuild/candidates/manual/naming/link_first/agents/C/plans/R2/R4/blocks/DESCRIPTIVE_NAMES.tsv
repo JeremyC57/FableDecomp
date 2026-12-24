@@ -1,0 +1,10 @@
+address	symbol	basis	note
+009d81e0	?DisableVTuneCollection@@YIXXZ	one-source:caller-binding	the landed caller 0x00402510 (GFMain) names it so; no PDB name set lists it; the calling convention is that of the body and its caller
+00aad060	?SetPos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z	best-evidence:style	slot 1 of the table of CSoundReceiverLH: stores the position (+0x04) and commits it; named after SetPos of CASoundEmitter
+00aacf90	?MovePos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z	best-evidence:style	slot 2: passes its argument to slot 1; SetPos and MovePos stand in the same order in CASoundEmitter
+00aad090	?SetOrientation@CSoundReceiverLH@@UAEXABVC3DVector@@0@Z	best-evidence:style	slot 3: stores up (+0x1c) and forward (+0x10) and commits them
+00aacfa0	?GetPos@CSoundReceiverLH@@UAEABVC3DVector@@XZ	best-evidence:style	slot 4: returns the position (+0x04); GetPos follows MovePos in CASoundEmitter too
+00b28e40	??$GetDef@VCEngineVideoOptionsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@@Z	best-evidence:template of a PDB class	template GetDef of CDefinitionManager on a PDB class; this instance is in no PDB name set
+0129d25c	?INVALID_SAMPLE_ID@@3KB	best-evidence:style	constant returned where no sample exists; users 0x006DDCD0 0x0066BC10 0x007A09B0 0x00929B10
+01436e54	?GPWaterRenderer@NEngineInternal@@3PAVCEngineWaterRenderer@@A	best-evidence:style	global pointer to the water renderer; users 0x00B23F00 0x00B24690 0x00BFD290
+01436e44	?GPWeatherRenderer@NEngineInternal@@3PAVCEngineWeatherRenderer@@A	best-evidence:style	global pointer to the weather renderer; users 0x00B23F00 0x00B24690 0x00BFD290

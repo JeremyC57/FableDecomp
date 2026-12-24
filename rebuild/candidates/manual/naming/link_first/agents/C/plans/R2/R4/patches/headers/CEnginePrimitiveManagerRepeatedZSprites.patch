@@ -1,0 +1,18 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+@@ -163,6 +163,14 @@
+                                const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);     // 0x00BAA780
+ #endif
+     C3DMeshInfo*  CurrentRenderedMesh;                       // +0xc0
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_CONSTRUCT
++public:
++    void Construct();   // 0x00BACDD0
++#endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_ADDREPEATEDZSPRITE
++public:
++    CEnginePrimitiveHandle AddRepeatedZSprite(NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc const&);   // 0x00BABA70
++#endif
+ };
+ #pragma pack(pop)
+ 

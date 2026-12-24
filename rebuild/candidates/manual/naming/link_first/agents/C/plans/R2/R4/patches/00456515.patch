@@ -1,8 +1,7 @@
-diff --git a/00/45/CFactionDef_scalardeletingdestructor_00456515.cpp b/00/45/CFactionDef_scalardeletingdestructor_00456515.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/45/CFactionDef_scalardeletingdestructor_00456515.cpp
-@@ -0,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/45/CFactionDef_scalardeletingdestructor_00456515.cpp b/rebuild/src/compiled/00/45/CFactionDef_scalardeletingdestructor_00456515.cpp
+--- a/rebuild/src/compiled/00/45/CFactionDef_scalardeletingdestructor_00456515.cpp
++++ b/rebuild/src/compiled/00/45/CFactionDef_scalardeletingdestructor_00456515.cpp
+@@ -1,15 +1,12 @@
 +// public: virtual void * __thiscall CFactionDef::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCFactionDef@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00456515.
@@ -12,5 +11,21 @@ new file mode 100644
 +#define FABLE_RETAIL_CWIDESTRING
 +#include "fable_string.h"
 +#include "engine/CFactionDef.h"
-+#pragma optimize("s",on)
++namespace std { template <> vector<CCharString>::vector(const vector<CCharString>&); }   // 0x007ACEA0
+ #pragma optimize("s",on)
+-class CFactionDef { public:
+-    int f0;
+-    int Parent;
+-    void* f8;
+-    void CFactionDef_dtor();
+-    void* CFactionDef_scalar_deleting_destructor(unsigned int flags);
+-};
+-void* CFactionDef::CFactionDef_scalar_deleting_destructor(unsigned int flags)
+-{
+-    this->CFactionDef_dtor();
+-    if (flags & 1)
+-        operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
 +CFactionDef* MakeCopy_00456515(const CFactionDef& other) { return new CFactionDef(other); }

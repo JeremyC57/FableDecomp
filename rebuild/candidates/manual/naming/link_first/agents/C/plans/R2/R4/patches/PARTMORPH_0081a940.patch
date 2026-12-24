@@ -1,0 +1,88 @@
+diff --git a/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a940.cpp b/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a940.cpp
+--- a/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a940.cpp
++++ b/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a940.cpp
+@@ -1,5 +1,5 @@
+-// std::__unguarded_insertion_sort_aux(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp) -- STLport unguarded insertion sort over 40-byte (long key, 36-byte POD) pairs with the sink step inlined
+-// Leaf: ??$__unguarded_insertion_sort_aux@
++// void std::__unguarded_insertion_sort_aux<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMo
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@00V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe @ 0x0081A940, 98 bytes, `ret 8`: __fastcall (the algorithm TUs are /Gr), first in ecx, last in edx;
+ // the value-type tag pointer and the empty 4-byte predicate on the stack.
+ // Callers: 0x0081B877 and 0x0081D3D6 (the __final_insertion_sort front ends of this element).
+@@ -9,36 +9,42 @@
+ // Shape: STLport `__unguarded_insertion_sort_aux` with `__unguarded_linear_insert(i, Tp(*i), comp)` inlined: the
+ // value is rebuilt in the frame by the pair's user copy constructor (key, then `rep movsd` x9), the shifts and the
+ // final drop are the trivial 10-dword `rep movsd` assignment.
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-struct SKeyedBlock40 {                      // std::pair<long, payload> (0x28 bytes)
+-    long       first;                       // +0x00 sort key (signed compare)
+-    SPayload36 second;                      // +0x04
+-    SKeyedBlock40(const SKeyedBlock40& other) : first(other.first), second(other.second) { }
+-};
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-namespace std {
+-template <class RandomAccessIter, class Tp, class Compare>
+-void __fastcall __unguarded_linear_insert(RandomAccessIter last, Tp val, Compare comp)
+-{
+-    RandomAccessIter next = last;
+-    --next;
+-    while (comp(val, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
+-    }
+-    *last = val;
+-}
+-
+-template <class RandomAccessIter, class Tp, class Compare>
+-void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, Tp*, Compare comp)
+-{
+-    for (RandomAccessIter i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, Tp(*i), comp);
+-}
+-template void __fastcall __unguarded_insertion_sort_aux(SKeyedBlock40*, SKeyedBlock40*, SKeyedBlock40*, CKeyPairCompareLess);
+-}
+\ No newline at end of file
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::__unguarded_insertion_sort_aux(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);

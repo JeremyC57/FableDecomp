@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp
+@@ -1,6 +1,7 @@
+-// Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-//   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
++// public: virtual void __thiscall NInventory::CTCInventoryBase::CloseInventory(void)
++// Leaf: ?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BD597.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s", on)
+ // NInventory::CTCInventoryBase::CloseInventory() -- clears InventoryOpen, notifies the global GUI owner, walks the categories (an inlined empty per-category hook) and resets the two animation def indices
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BD597, length 68 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
+@@ -33,18 +34,21 @@
+     CCategory_Retail& operator[](unsigned long n) { return first[n]; }
+ };
+ 
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
++namespace NInventory {
++class CTCInventoryBase {
++public:
++    unsigned char   _pad_0x04[0x1c];
+     CCategoryVector Categories;                  // +0x20
+     unsigned char   _pad_0x2c[0x2C];
+     bool            InventoryOpen;               // +0x58
+     unsigned char   _pad_0x59[0xCB];
+     long            InventoryAnimThingDefIndex;  // +0x124
+     long            RHSetInvItemDefIndex;        // +0x128
+-    void CloseInventory();
++    virtual void CloseInventory();
+ };
++}
+ 
+-void CTCInventoryBase_Retail::CloseInventory()
++void NInventory::CTCInventoryBase::CloseInventory()
+ {
+     InventoryOpen = false;
+     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Open();
+@@ -52,4 +56,4 @@
+         Categories[i].CloseInventory();
+     InventoryAnimThingDefIndex = 0;
+     RHSetInvItemDefIndex = 0;
+-}
+\ No newline at end of file
++}

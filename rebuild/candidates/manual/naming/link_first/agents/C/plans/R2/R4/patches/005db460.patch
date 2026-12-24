@@ -1,19 +1,24 @@
-diff --git a/00/5d/CAnimComponentFollowingOnAnimFilter_Clone_005db460.cpp b/00/5d/CAnimComponentFollowingOnAnimFilter_Clone_005db460.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/5d/CAnimComponentFollowingOnAnimFilter_Clone_005db460.cpp
-@@ -0,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnimFilter_Clone_005db460.cpp b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnimFilter_Clone_005db460.cpp
+--- a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnimFilter_Clone_005db460.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnimFilter_Clone_005db460.cpp
+@@ -1,10 +1,14 @@
+-// Leaf: ?CAnimComponentFollowingOnAnimFilter_Clone@@YIPAVCAnimComponentFollowingOnAnimFilter@@PAV1@@Z
 +// public: virtual CAnimComponentBase * __thiscall CAnimComponentFollowingOnAnimFilter::Clone(void) const
 +// Leaf: ?Clone@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB460.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#define FABLE_RETAIL_CANIMCOMPONENTFOLLOWINGONANIMFILTER_FLAT_CLONE
-+#include "engine/CAnimComponentFollowingOnAnimFilter.h"  // retyped onto the PDB layout; byte parity re-verified
-+typedef CAnimComponentFollowingOnAnimFilter* (__fastcall* CloneFollowingFilterFn)(CAnimComponentFollowingOnAnimFilter*);
+ #include "engine/CAnimComponentFollowingOnAnimFilter.h"  // retyped onto the PDB layout; byte parity re-verified
+ typedef CAnimComponentFollowingOnAnimFilter* (__fastcall* CloneFollowingFilterFn)(CAnimComponentFollowingOnAnimFilter*);
+-CAnimComponentFollowingOnAnimFilter* __fastcall CAnimComponentFollowingOnAnimFilter_Clone(CAnimComponentFollowingOnAnimFilter* component)
 +CAnimComponentBase* CAnimComponentFollowingOnAnimFilter::Clone() const
-+{
+ {
+-    CloneFollowingFilterFn* vtable = (CloneFollowingFilterFn*)component->__vftable;
+-    CAnimComponentFollowingOnAnimFilter* copy = vtable[0x10 / 4](component);
+-    copy->NextFilter_TablePos = component->NextFilter_TablePos;
+-    return copy;
 +    CloneFollowingFilterFn* vtable = *(CloneFollowingFilterFn**)this;
 +    CAnimComponentFollowingOnAnimFilter* copy = vtable[0x10 / 4](const_cast<CAnimComponentFollowingOnAnimFilter*>(this));
 +    copy->NextFilter_TablePos = NextFilter_TablePos;
 +    return (CAnimComponentBase*)copy;
-+}
+ }

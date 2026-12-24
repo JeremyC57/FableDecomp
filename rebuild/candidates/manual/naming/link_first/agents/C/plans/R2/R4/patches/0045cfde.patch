@@ -1,0 +1,100 @@
+diff --git a/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp b/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp
+--- a/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp
++++ b/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp
+@@ -1,21 +1,27 @@
+-// 0045cfde Vector<Record12_0045cfde>::Assign
++// public: std::vector<std::pair<unsigned long, CSoundPair>, std::allocator<std::pair<unsigned long, CSoundPair>>> & __thiscall std::vector<std::pair<unsigned long, CSoundPair>, std::allocator<std::pair<unsigned long, CSoundPair>>>::operator=(std::vector<std::pair<unsigned long, CSoundPair>, std::alloc
++// Leaf: ??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045CFDE.
+ // Flags: /O1 /Oy-
+-// Leaf: Assign
+ // Layout: retail 0045cfde reads vector pointers at +0,+4,+8; signed pointer differences divide by 12. Element identity remains uncertain.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "fable_compiler.h"
+ #include <stddef.h>
+ #include <new>
+-struct Payload_0045cfde {unsigned word[2];};
+-struct Record12_0045cfde {
+- unsigned first; Payload_0045cfde payload;
+- Record12_0045cfde() {}
+- Record12_0045cfde(const Record12_0045cfde& other):first(other.first),payload(other.payload) {}
++class CSoundPair { public: unsigned long Words[2]; };   // 8 bytes, engine/CSoundMap.h
++namespace std {
++template <class T1, class T2> struct pair {
++ T1 first; T2 second;
++ pair() { }
++ pair(const pair& other) : first(other.first), second(other.second) { }
+ };
+-template<class T> class Vector {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
+ public:
+  T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
++ T* _M_allocate_and_copy(unsigned n, const T* first, const T* last);   // 0x0045D125
++protected:
++ void _M_clear();   // 0x0045D175
++public:
+  static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+   for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+   return result;
+@@ -25,11 +31,11 @@
+   for(;first!=last;++first,++current) if(current) new(current) T(*first);
+   return current;
+  }
+- Vector& Assign(const Vector& other) {
++ vector& operator=(const vector& other) {
+   if(&other!=this) {
+    const unsigned n=other.end_-other.begin_;
+    if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
++    T* fresh=_M_allocate_and_copy(n,(const T*)other.begin_,(const T*)other.end_); _M_clear(); begin_=fresh;limit_=begin_+n;
+    } else if(unsigned(end_-begin_)>=n) {
+     Copy(other.begin_,other.end_,begin_);
+    } else {
+@@ -41,4 +47,6 @@
+   return *this;
+  }
+ };
+-template Vector<Record12_0045cfde>& Vector<Record12_0045cfde>::Assign(const Vector<Record12_0045cfde>&);
+\ No newline at end of file
++typedef pair<unsigned long, CSoundPair> TValue;
++template vector<TValue>& vector<TValue>::operator=(const vector<TValue>&);
++}
+diff --git a/rebuild/src/compiled/00/45/stdvectorstdpairunsignedlongCSoundPair_Mallocateandcopy_0045d125.cpp b/rebuild/src/compiled/00/45/stdvectorstdpairunsignedlongCSoundPair_Mallocateandcopy_0045d125.cpp
+--- a/rebuild/src/compiled/00/45/stdvectorstdpairunsignedlongCSoundPair_Mallocateandcopy_0045d125.cpp
++++ b/rebuild/src/compiled/00/45/stdvectorstdpairunsignedlongCSoundPair_Mallocateandcopy_0045d125.cpp
+@@ -1,5 +1,5 @@
+-// std::vector<std::pair<unsigned long, CSoundPair> >::_M_allocate_and_copy(unsigned int n, const pair* first, const pair* last) -- STLport: malloc n 12-byte (key, sound pair) entries (none for zero), placement-copy [first, last) into them, return the new block
+-// Leaf: _M_allocate_and_copy
++// public: std::pair<unsigned long, CSoundPair> * __thiscall std::vector<std::pair<unsigned long, CSoundPair>, std::allocator<std::pair<unsigned long, CSoundPair>>>::_M_allocate_and_copy(unsigned int, std::pair<unsigned long, CSoundPair> const *, std::pair<unsigned long, CSoundPair> const *)
++// Leaf: ?_M_allocate_and_copy@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEPAU?$pair@KVCSoundPair@@@2@IPBU32@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045D125, length 80 bytes, `ret 0Ch` (thiscall: n, first, last).
+ // Callees: malloc @ 0x00BFEA0E.
+ // Label: the catalog "CActiveFile_AssignVector12" is behavioural. The single caller is the vector's operator= @ 0x0045CFDE,
+@@ -10,6 +10,7 @@
+ // _Construct inlined (`new (p) T(value)`: the null test); STLport's pair has an explicit memberwise copy ctor, so the
+ // element copies as three dword moves through one register instead of a `rep movsd` block.
+ // Shape: `pop ecx` after malloc = size TU (#pragma optimize("s", on)), no frame pointer.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)), no frame pointer.
+ #pragma optimize("s", on)
+@@ -47,7 +48,8 @@
+     return cur;
+ }
+ 
+-template <class T> struct allocator {
++template <class T> class allocator {
++public:
+     FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+ };
+ 
+@@ -67,4 +69,4 @@
+ }
+ 
+ template class vector<pair<unsigned long, CSoundPair>, allocator<pair<unsigned long, CSoundPair> > >;
+-}
+\ No newline at end of file
++}

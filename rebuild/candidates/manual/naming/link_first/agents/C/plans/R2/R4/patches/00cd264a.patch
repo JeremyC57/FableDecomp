@@ -1,12 +1,15 @@
-diff --git a/00/cd/global_RBTreeGetMaxNodePtr_00cd264a.cpp b/00/cd/global_RBTreeGetMaxNodePtr_00cd264a.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/cd/global_RBTreeGetMaxNodePtr_00cd264a.cpp
-@@ -0,0 +1,9 @@
-+// Leaf: ?Decrement_00cd264a@@YIPAPAXPAPAX@Z
-+// Name: Decrement_00cd264a is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-+//   <stem>_<address>; the stem (Decrement) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+diff --git a/rebuild/src/compiled/00/cd/global_RBTreeGetMaxNodePtr_00cd264a.cpp b/rebuild/src/compiled/00/cd/global_RBTreeGetMaxNodePtr_00cd264a.cpp
+--- a/rebuild/src/compiled/00/cd/global_RBTreeGetMaxNodePtr_00cd264a.cpp
++++ b/rebuild/src/compiled/00/cd/global_RBTreeGetMaxNodePtr_00cd264a.cpp
+@@ -1,7 +1,9 @@
+-#pragma optimize("s",on)
+ // Leaf: ?Decrement_00cd264a@@YIPAPAXPAPAX@Z
+ // Name: Decrement_00cd264a is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (Decrement) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-extern void* __cdecl RBTree__GetMaxNode(void* node);
+-void** __fastcall Decrement_00cd264a(void** iterator){*iterator=RBTree__GetMaxNode(*iterator);return iterator;}
+\ No newline at end of file
 +#define FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
 +#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
 +#include "stlport/fable_map.h"

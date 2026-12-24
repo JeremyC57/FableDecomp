@@ -1,0 +1,79 @@
+diff --git a/rebuild/src/compiled/00/a8/stdListbase_clear_00a84110.cpp b/rebuild/src/compiled/00/a8/stdListbase_clear_00a84110.cpp
+--- a/rebuild/src/compiled/00/a8/stdListbase_clear_00a84110.cpp
++++ b/rebuild/src/compiled/00/a8/stdListbase_clear_00a84110.cpp
+@@ -11,8 +11,14 @@
+ // ?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ
+ // (nf41 e175). The landed callers 0x00A7A7F0 / 0x00A84640 / 0x00A84BE0 still bind three stand-in spellings (NF50 NOTES).
+ // Leaf: ?clear@?$_List_base@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@QAEXXZ
++// TU: one unit with 0x00A84640, 0x00A84BE0 (Option S thin rows): caller and function carry the same names, as in one retail
++//   object file.
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFCLASS
++#include "stlport/fable_containers.h"
+ #include "engine/CNavRegion.h"
+-namespace std {
+-template void _List_base<CNavRegion, allocator<CNavRegion> >::clear();
+-}
++
++typedef CNavRegion Element;
++template void std::_List_base<Element, std::allocator<Element> >::clear();
++template std::_List_base<Element, std::allocator<Element> >::~_List_base();
++template std::list<Element, std::allocator<Element> >::~list();
+diff --git a/rebuild/src/compiled/00/a8/std_list_T_00a84640_dtor_00a84640.cpp b/rebuild/src/compiled/00/a8/std_list_T_00a84640_dtor_00a84640.cpp
+--- a/rebuild/src/compiled/00/a8/std_list_T_00a84640_dtor_00a84640.cpp
++++ b/rebuild/src/compiled/00/a8/std_list_T_00a84640_dtor_00a84640.cpp
+@@ -1,19 +1,7 @@
+-// std::list<T_00a84640>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00A84110) then free the sentinel node
+-// Leaf: ??1list_T_00a84640@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/a8/CActiveFile_OnReadFinished_00a84640.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00A84110) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
++// public: __thiscall std::_List_base<CNavRegion, std::allocator<CNavRegion>>::~_List_base<CNavRegion, std::allocator<CNavRegion>>(void)
++// Leaf: ??1?$_List_base@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A84640, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00a84640 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00A84110 (_List_base::clear, out of line)
+-    ~list_T_00a84640();
+-};
+-}
+-std::list_T_00a84640::~list_T_00a84640()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x00A84110, its retail object file.
++#include "../src/compiled/00/a8/stdListbase_clear_00a84110.cpp"
+diff --git a/rebuild/src/compiled/00/a8/std_list_T_00a84be0_dtor_00a84be0.cpp b/rebuild/src/compiled/00/a8/std_list_T_00a84be0_dtor_00a84be0.cpp
+--- a/rebuild/src/compiled/00/a8/std_list_T_00a84be0_dtor_00a84be0.cpp
++++ b/rebuild/src/compiled/00/a8/std_list_T_00a84be0_dtor_00a84be0.cpp
+@@ -1,19 +1,7 @@
+-// std::list<T_00a84be0>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00A84110) then free the sentinel node
+-// Leaf: ??1list_T_00a84be0@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/a8/CActiveFile_OnReadFinished_00a84be0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00A84110) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
++// public: __thiscall std::list<CNavRegion, std::allocator<CNavRegion>>::~list<CNavRegion, std::allocator<CNavRegion>>(void)
++// Leaf: ??1?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A84BE0, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00a84be0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00A84110 (_List_base::clear, out of line)
+-    ~list_T_00a84be0();
+-};
+-}
+-std::list_T_00a84be0::~list_T_00a84be0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x00A84110, its retail object file.
++#include "../src/compiled/00/a8/stdListbase_clear_00a84110.cpp"

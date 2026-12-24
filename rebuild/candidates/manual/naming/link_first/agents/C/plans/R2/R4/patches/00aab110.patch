@@ -1,23 +1,18 @@
-diff --git a/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp b/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
-@@ -0,0 +1,18 @@
-+class CChunkedFileSuperChunk {
-+public:
-+    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
-+};
-+class C3DMeshFileHelpersChunk { public:
-+    void* vftable;
-+};
-+
-+void operator delete(void*);
-+
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
+@@ -8,10 +8,11 @@
+ 
+ void operator delete(void*);
+ 
 +class CChunkedFileSuperChunk_Retail { public: virtual  ~CChunkedFileSuperChunk_Retail(); };  // PDB declaration (bodiless)
-+void* __fastcall C3DMeshFileHelpersChunk_scalar_deleting_destructor(C3DMeshFileHelpersChunk* chunk, int edx_unused, unsigned int flags)
-+{
+ void* __fastcall C3DMeshFileHelpersChunk_scalar_deleting_destructor(C3DMeshFileHelpersChunk* chunk, int edx_unused, unsigned int flags)
+ {
+-    ((CChunkedFileSuperChunk*)(chunk))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
 +    ((CChunkedFileSuperChunk_Retail*)(((CChunkedFileSuperChunk*)(chunk))))->CChunkedFileSuperChunk_Retail::~CChunkedFileSuperChunk_Retail();
-+    if (flags & 1)
-+        operator delete(chunk);
-+    return chunk;
+     if (flags & 1)
+         operator delete(chunk);
+     return chunk;
+-}
+\ No newline at end of file
 +}

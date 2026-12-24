@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_AddToBoundingSphere_00b075d0.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_AddToBoundingSphere_00b075d0.cpp
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_AddToBoundingSphere_00b075d0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_AddToBoundingSphere_00b075d0.cpp
+@@ -139,4 +139,4 @@
+     return valid;
+ }
+ 
+-}
+\ No newline at end of file
++}

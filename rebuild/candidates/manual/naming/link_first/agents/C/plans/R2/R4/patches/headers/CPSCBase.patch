@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/CPSCBase.h b/rebuild/include/engine/CPSCBase.h
+--- a/rebuild/include/engine/CPSCBase.h
++++ b/rebuild/include/engine/CPSCBase.h
+@@ -18,6 +18,9 @@
+ template<class K,class V>class CParticleUpdateParamCallback:public CBaseClassNonCopyable {
+ public:
+  virtual bool GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long);
++#ifdef FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_CTOR
++ CParticleUpdateParamCallback(); // opt-in: ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ, 0x00AF2330
++#endif
+ #ifndef FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
+  virtual ~CParticleUpdateParamCallback();
+ #endif // NF158 opt-in: no user destructor, so the implicit one (no vptr store of its own) chains straight to

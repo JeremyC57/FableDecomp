@@ -1,30 +1,30 @@
-diff --git a/00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp b/00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp
-@@ -0,0 +1,25 @@
-+#include "engine/CAIStateGroup_HoverHornetQueen.h"
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp
+@@ -1,12 +1,17 @@
+ #include "engine/CAIStateGroup_HoverHornetQueen.h"
 +#include "stlport/fable_map.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CIntelligentPointer.h"
 +#include "engine/CThing.h"
+ 
+ struct CircleMarkerStorage {
+-    void Method(unsigned int first, unsigned int last);
 +
-+struct CircleMarkerStorage {
-+
-+};
-+struct CAIStateGroup_HoverHornetQueen_Methods : CAIStateGroup_HoverHornetQueen {
-+    void OnReplaceBase();
-+    void OnReplace();
-+};
+ };
+ struct CAIStateGroup_HoverHornetQueen_Methods : CAIStateGroup_HoverHornetQueen {
+     void OnReplaceBase();
+     void OnReplace();
+ };
 +template <> CIntelligentPointer<CThing> * std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::erase(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *);  // 0x004AC0F0
-+void CAIStateGroup_HoverHornetQueen_Methods::OnReplace() {
-+    OnReplaceBase();
-+    CAIStateGroup_HoverHornetQueen* state =
-+        reinterpret_cast<CAIStateGroup_HoverHornetQueen*>(this);
-+    // retail STLport 4.6 layout: CircleMarkers (12-byte vector) is at +0x50, so the two words passed are its
-+    // begin/end pointers and the call goes to the vector itself (the Ego_r layout had read them as
-+    // CurrentCirclePoint +0x50 / CircleMarkers +0x54).
-+    unsigned int markersBegin = reinterpret_cast<unsigned int*>(state->CircleMarkers)[0];
-+    unsigned int markersEnd = reinterpret_cast<unsigned int*>(state->CircleMarkers)[1];
+ void CAIStateGroup_HoverHornetQueen_Methods::OnReplace() {
+     OnReplaceBase();
+     CAIStateGroup_HoverHornetQueen* state =
+@@ -16,6 +21,5 @@
+     // CurrentCirclePoint +0x50 / CircleMarkers +0x54).
+     unsigned int markersBegin = reinterpret_cast<unsigned int*>(state->CircleMarkers)[0];
+     unsigned int markersEnd = reinterpret_cast<unsigned int*>(state->CircleMarkers)[1];
+-    reinterpret_cast<CircleMarkerStorage*>(state->CircleMarkers)->Method(
+-        markersBegin, markersEnd);
 +    ((std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >*)(reinterpret_cast<CircleMarkerStorage*>(state->CircleMarkers)))->erase((CIntelligentPointer<CThing> *)(markersBegin), (CIntelligentPointer<CThing> *)(markersEnd));
-+}
+ }

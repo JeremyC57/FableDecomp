@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp b/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp
+--- a/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp
+@@ -48,4 +48,4 @@
+ CEngineVertexBufferPool::CEngineVertexBufferPool(long sizeGranularity)
+     : SizeGranularity(sizeGranularity)
+ {
+-}
+\ No newline at end of file
++}

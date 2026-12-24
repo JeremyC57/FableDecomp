@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740.cpp b/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740.cpp
+--- a/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740.cpp
++++ b/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740.cpp
+@@ -11,9 +11,10 @@
+ // and the assignment both after it, the throw's temporary built at [ebp-2] and copied byte-wise into the throw object at [ebp-1],
+ // `mov eax,[g] ; add eax,1 ; mov [g],eax` for the increment, `mov esp,ebp ; pop ebp ; ret 0Ch`.
+ #pragma optimize("", off)
+-struct MicroThreadInfo;
+-MicroThreadInfo* __fastcall CreateMicroThread(void (*entry)(void*), void* param);   // 0x009D8710
+-void MicrothreadEntry(void* param);        // 0x00A446A0: the fibre body that runs the process
++namespace MicroThread {
++class MicroThreadInfo;
++MicroThreadInfo* __fastcall CreateMicroThread(void (__cdecl* const entry)(void*), void* const param);   // 0x009D8710
++}
+ extern long g_NumMicrothreads;             // 0x013D283C
+ 
+ #define FABLE_RETAIL_CGENERICEXCEPTION_TEXT_CTOR_DECL
+@@ -34,17 +35,19 @@
+ };
+ 
+ class CSuspendableProcessMicrothread : public CASuspendableProcess { public:   // vtable 0x0129D440
+-    MicroThreadInfo* PMicrothread;          // +0x10
++    MicroThread::MicroThreadInfo* PMicrothread;          // +0x10
+     virtual void v00();
+     CSuspendableProcessMicrothread(bool terminateUsingExceptions, long unused, long timesliceLength);
++private:
++    static void __cdecl ThreadEntry(void*);         // 0x00A446A0
+ };
+ 
+ CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool terminateUsingExceptions, long unused, long timesliceLength)
+     : CASuspendableProcess(terminateUsingExceptions, unused, timesliceLength)
+ {
+     PMicrothread = 0;
+-    PMicrothread = CreateMicroThread(MicrothreadEntry, this);
++    PMicrothread = MicroThread::CreateMicroThread(ThreadEntry, this);
+     if (PMicrothread == 0)
+         throw CGenericException("Failed to create fibre");
+     g_NumMicrothreads = g_NumMicrothreads + 1;
+-}
+\ No newline at end of file
++}

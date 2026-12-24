@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/NUISystem_CSwappingStateComponent.h b/rebuild/include/engine/NUISystem_CSwappingStateComponent.h
+--- a/rebuild/include/engine/NUISystem_CSwappingStateComponent.h
++++ b/rebuild/include/engine/NUISystem_CSwappingStateComponent.h
+@@ -32,6 +32,11 @@
+     float LastSwapTime;                          // +0x168 (Ego_r +412)
+     unsigned long Seed;                          // +0x16c (Ego_r +416)
+ #endif
++#ifdef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_INITIALISE
++    // Opt-in (row 0x00547360): declarations only; no layout change.
++public:
++    virtual void Initialise();                                      // 0x00547360
++#endif
+ };
+ }
+ #ifdef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_MEMBERS

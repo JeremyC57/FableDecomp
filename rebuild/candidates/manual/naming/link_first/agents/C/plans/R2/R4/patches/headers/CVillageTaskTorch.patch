@@ -1,0 +1,28 @@
+diff --git a/rebuild/include/engine/CVillageTaskTorch.h b/rebuild/include/engine/CVillageTaskTorch.h
+--- a/rebuild/include/engine/CVillageTaskTorch.h
++++ b/rebuild/include/engine/CVillageTaskTorch.h
+@@ -50,7 +50,14 @@
+ #pragma pack(push, 1)
+ class CVillageTaskTorch {
+ public:
++#ifdef FABLE_RETAIL_CVILLAGETASKTORCH_FLAT_VIRTUALS
++    // Opt-in (rows 0x0065ED8E 0x0065EDAC): declarations only, in the place of the flattened vptr; no layout change.
++    virtual bool IsAnyCreatureAssignedToTask() const;             // 0x0065ED8E
++    virtual bool IsTaskAvailable() const;                         // 0x0065EDAC
++public:
++#else
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char _pad_0x04[0x4];                            // +0x04
+     unsigned char Torch[0x8];                                // +0x08 CIntelligentPointer<CThing>
+     unsigned char CreatureAssignedToTask[0x8];               // +0x10 CIntelligentPointer<CThing_const_>
+@@ -58,7 +65,9 @@
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(51, sizeof(CVillageTaskTorch) == 0x18);
++#ifndef FABLE_RETAIL_CVILLAGETASKTORCH_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(52, offsetof(CVillageTaskTorch, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(53, offsetof(CVillageTaskTorch, Torch) == 0x8);
+ FABLE_STATIC_ASSERT_AT(54, offsetof(CVillageTaskTorch, CreatureAssignedToTask) == 0x10);
+ 

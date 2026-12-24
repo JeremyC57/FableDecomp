@@ -1,0 +1,72 @@
+diff --git a/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp b/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp
+--- a/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp
++++ b/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp
+@@ -1,19 +1,8 @@
+-// CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThing, TContainer = std::list<CThing*>, TFilter = CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook] -- append every scan-visible thing passing the filter to the result list
+-// Leaf: GetAllThings
+-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
+-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
+-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
+-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
++// public: void __thiscall CThingSearchTools::GetAllThings<CThing, std::list<CThing const *, std::allocator<CThing const *>>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>>(CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook> const &, std::list<CThing const *, std::allocator<CThing const *>>
++// Leaf: ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00618E60, 133 bytes (+ int3 padding to 144) (`ret 8`).
+-// Callees: PeekClassList() 0x0049C770, malloc 0x00BFEA0E (list node), CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook::operator() 0x00518DC0.
+-// Shape: the thing-list pointer is spilled to the `push ecx` slot (esi is reused for the list end node);
+-// the list insert reads end()->prev once into a local (`mov ecx,[esi+4]` before the node stores).
+-// Model: CThingSearchTools from engine/CThingSearchTools.h (`this` is only passed through to the list getter);
+-// CThing, the thing lists, the result container and the filters are local retail-layout models.
+-// Shape: scan test, then the type-mask test (mask copied into a local), then the filter on the thing reference.
+-// A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
+-// __true_type tag: the same-TU noinline overflow stand-in shows VC7.1 the tag is never read); a list push
+-// inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGS_DECL
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+ #include "engine/CThingSearchTools.h"
+ #include <stdlib.h>
+@@ -72,7 +61,10 @@
+ };
+ 
+ // The result: STLport list<T*>; push_back is insert(end(), x), the node comes from the CRT malloc 0x00BFEA0E.
+-template <class T> struct CResultList {
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class list {
++public:
+     struct SNode { SNode* _M_next; SNode* _M_prev; T _M_data; };
+     struct iterator {
+         SNode* _M_node;
+@@ -100,19 +92,19 @@
+     }
+     void push_back(const T& x) { insert(end(), x); }
+ };
++}
+ 
+-struct CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook {
++class CTCActionUseScriptedHook;
++template <class T> class CThingFilter_HasTCOfLeafType {
++public:
+     long Data;
+-    bool operator()(const CThing& thing) const;       // 0x00518DC0
++    bool operator()(CThing& thing) const;       // 0x00518DC0
+ };
+ 
+-struct CThingSearchToolsMethods : CThingSearchTools {
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-};
+ 
+ // Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+ template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
++void CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) const
+ {
+     CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
+     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+@@ -123,4 +115,4 @@
+     }
+ }
+ 
+-template void CThingSearchToolsMethods::GetAllThings<CThing, CResultList<CThing*>, CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook >(const CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook&, CResultList<CThing*>&);
+\ No newline at end of file
++template void CThingSearchTools::GetAllThings<CThing, std::list<const CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook> >(const CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>&, std::list<const CThing*>&) const;

@@ -1,0 +1,63 @@
+diff --git a/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WatchUpdate_00984a20.cpp b/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WatchUpdate_00984a20.cpp
+--- a/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WatchUpdate_00984a20.cpp
++++ b/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_WatchUpdate_00984a20.cpp
+@@ -1,26 +1,7 @@
+-// CAIStateGroup_OpinionReactionRoot::WatchUpdate() -- keep looking at the thing reacted to for 30 + random(0..44)
+-// Leaf: ?WatchUpdate@CAIStateGroup_OpinionReactionRoot@@QAEJXZ
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+-// frames: 1 when the look action finishes (4) or the time is up, 0 on any other result (a long result).
++// private: bool __thiscall CAIStateGroup_OpinionReactionRoot::WatchUpdate(void)
++// Leaf: ?WatchUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00984A20, length 149 bytes.
+-// Callees: CAIStateGroupBase::GetPWorldSeed @ 0x008FCFD0, GFROR13 @ 0x00497890, CWorld::GetFrame @ 0x0049D870
+-// (twice), CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @
+-// 0x00A01B90 (the by-value CIntelligentPointer<const CThing> argument, vtable 0x01237F1C, converted in its argument
+-// slot from the member at +0x6b: the landed 0x0095EDF0 TurnToFace shape), CAIStateGroupBase::AIAction_LookAtThing
+-// @ 0x0097D6F0 (repeat 1, flags 0x21, turn speed 0.0027777f).
+-// Shape: the random step with the RANGE PASSED BY CONST REFERENCE (`mov ecx,2Dh ; div ecx`), the end frame in
+-// ebp (`lea ebp,[eax+esi+1Eh]`), the member address in ebx; a `do { r = LookAtThing(...); if (r != 2) return
+-// r == 4 ...; } while (GFGetCurrentFrame() < end); return true;` loop with the full-register results
+-// (`mov eax,1` / `xor eax,eax`). The member is unaligned at +0x6b (engine header, pack 1), so the class is
+-// modelled packed.
+-// NF175 (2026-11-20, q4968): AIAction_LookAtThing 0x0097D6F0 respelled from the CAIStateGroupBaseL stand-in
+-//   (?AIAction_LookAtThing@CAIStateGroupBaseL@@QAEJJUCIntelligentPointerConstThing@@JM@Z) to the PDB
+-//   ?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z (Ego_r.pdb
+-//   0x008484A0, protected), declared on the row-local CAIStateGroupBase. The local CBaseIntelligentPointer / CBaseIntelligentPointerCtor /
+-//   CIntelligentPointerThing / CIntelligentPointerConstThing stand-ins are replaced by the shared engine/CIntelligentPointer.h (retail
+-//   branch, converting constructor inline), so 0x00A01B10 / 0x00A01B50 / 0x00A01B90 now bind the shared CBaseIntelligentPointer spellings;
+-//   the enums are engine/EAIAction.h.
+-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "fable_compiler.h"
+ class CTCBase;
+ class CThing;
+@@ -103,20 +84,17 @@
+     long CurrentReactionType;                   // +0x18
+     bool ReactionFlags[79];                     // +0x1c
+     CIntelligentPointer<CThing> ThingReactingTo;   // +0x6b
+-    long WatchUpdate();                         // full-register 1 / 0 result (`mov eax,1` / `xor eax,eax`)
++    private:
++    bool WatchUpdate();                         // full-register 1 / 0 result (`mov eax,1` / `xor eax,eax`)
+ };
+ #pragma pack(pop)
+ 
+-long CAIStateGroup_OpinionReactionRoot::WatchUpdate()
++bool CAIStateGroup_OpinionReactionRoot::WatchUpdate()
+ {
+     long endFrame = CWorld::GetFrame() + RandomFrames(45) + 30;
++    long result;
+     do {
+-        long result = AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, ThingReactingTo, 0x21, 0.0027777f);
+-        if (result != 2) {
+-            if (result != 4)
+-                return 0;
+-            break;                              // shares the `mov eax,1` exit of the timed-out loop
+-        }
+-    } while (CWorld::GetFrame() < endFrame);
+-    return 1;
+-}
+\ No newline at end of file
++        result = AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, ThingReactingTo, 0x21, 0.0027777f);
++    } while (result == 2 && CWorld::GetFrame() < endFrame);
++    return result == 2 || result == 4;
++}

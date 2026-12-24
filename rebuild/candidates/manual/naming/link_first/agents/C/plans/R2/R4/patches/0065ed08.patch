@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
+@@ -7,22 +7,16 @@
+ // Callees: CBaseObject::CBaseObject() 0x0099A380, CIntelligentPointer<CThing>(CThing*) 0x004A96F0, CBaseIntelligentPointer::
+ //   CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer<const CThing> vtable 0x01237F1C, inline).
+ // Shape (family M181, representative 0x0065ED08): base, vptr, then the members in declaration order. Size TU (`push [esp+0Ch]`).
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_CONST_SPEED_DELETE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_SPEED_DELETE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#include "engine/CIntelligentPointer.h"
+ #pragma optimize("s", on)
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                            // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();
+-    CBaseObjectPointer* PData;                            // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item);                         // out of line
+-    virtual ~CIntelligentPointer();
+-};
+ class CThing;
+ class CVillageTask : public CBaseObject {
+ public:
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp
+@@ -7,15 +7,4 @@
+ //   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+ //   ??_GCVillageTaskTorch@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+ //   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskTorch {
+-public:
+-    CVillageTaskTorch() { }
+-    virtual ~CVillageTaskTorch();                                  // 0x0065ED59
+-};
+-
+-CVillageTaskTorch* Create_CVillageTaskTorch()
+-{
+-    return new CVillageTaskTorch;
+-}
++#include "../src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp"

@@ -1,36 +1,9 @@
-diff --git a/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp b/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp
-@@ -0,0 +1,31 @@
-+// Leaf: ??0CActionSummonerLightningAttackTarget@NTCScriptedControl@@QAE@ABVCThing@@@Z
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ??0CActionSummonerLightningAttackTarget@NTCScriptedControl@@QAE@ABVCThing@@@Z
 +#define FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR
-+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
-+#define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
-+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHING_STATEACCESS
-+#define FABLE_RETAIL_NSCRIPT
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
-+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
-+#include "fable_string.h"
-+#include "engine/CThing.h"
-+#include "engine/CCountedPointer.h"
-+#include "engine/CScriptThing.h"
-+#include "engine/NTCScriptedControl_CActionMoveTo.h"
-+#include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
-+inline CScriptThing::CScriptThing() : CBaseClass() { }
-+inline CScriptThing::~CScriptThing() { }
-+
-+
-+inline NTCScriptedControl::CActionTurnToFacePosition::CActionTurnToFacePosition(const C3DVector& position, float requiredFOV)
-+    : Position(position), RequiredFOV(requiredFOV) { }
-+NTCScriptedControl::CActionSummonerLightningAttackTarget::CActionSummonerLightningAttackTarget(const CThing& target)
-+    : PTarget(target.GetScriptThing()), StartedAttack(false), TurnedToFace(false), TurnToFaceAction(target.GetPos(), 0.013888889f)
-+{
-+}
+ #define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+ #define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+ #define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS

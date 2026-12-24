@@ -1,14 +1,16 @@
-diff --git a/00/a5/CStreamingFontDataBank_GetDataFormatVersion_00a5ee90.cpp b/00/a5/CStreamingFontDataBank_GetDataFormatVersion_00a5ee90.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a5/CStreamingFontDataBank_GetDataFormatVersion_00a5ee90.cpp
-@@ -0,0 +1,9 @@
+diff --git a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetDataFormatVersion_00a5ee90.cpp b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetDataFormatVersion_00a5ee90.cpp
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetDataFormatVersion_00a5ee90.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetDataFormatVersion_00a5ee90.cpp
+@@ -1,4 +1,9 @@
+-int __fastcall CStreamingFontDataBank_GetDataFormatVersion()
 +// protected: virtual unsigned long __thiscall CStreamingFontDataBank::GetDataFormatVersion(void)
 +// Leaf: ?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5EE90.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +class CStreamingFontDataBank { protected: virtual unsigned long GetDataFormatVersion(); };  // PDB declaration (bodiless)
 +unsigned long CStreamingFontDataBank::GetDataFormatVersion()
-+{
-+    return 109;
+ {
+     return 109;
+-}
+\ No newline at end of file
 +}

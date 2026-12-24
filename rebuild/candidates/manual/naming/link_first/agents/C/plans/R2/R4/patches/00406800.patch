@@ -1,8 +1,10 @@
-diff --git a/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp b/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp
-@@ -0,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp
+@@ -1,2 +1,11 @@
+-// Leaf: ?CUserProfileManager_OnPostDeviceReset@@YADXZ
+-char CUserProfileManager_OnPostDeviceReset(){ return 1; }
+\ No newline at end of file
 +// protected: virtual bool __thiscall CUserProfileManager::OnPostDeviceReset(void)
 +// Leaf: ?OnPostDeviceReset@CUserProfileManager@@MAE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00406800.

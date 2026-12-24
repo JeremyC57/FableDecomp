@@ -1,28 +1,34 @@
-diff --git a/00/a5/CStreamingFontDataBank_GetLastModifiedTime_00a5f9d0.cpp b/00/a5/CStreamingFontDataBank_GetLastModifiedTime_00a5f9d0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a5/CStreamingFontDataBank_GetLastModifiedTime_00a5f9d0.cpp
-@@ -0,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetLastModifiedTime_00a5f9d0.cpp b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetLastModifiedTime_00a5f9d0.cpp
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetLastModifiedTime_00a5f9d0.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_GetLastModifiedTime_00a5f9d0.cpp
+@@ -1,10 +1,12 @@
+-// CStreamingFontDataBank::GetLastModifiedTime(const CCharString&) -- streaming font banks keep no entry timestamps: returns the fixed date CDateAndTime(1, 1, 1, 1, 1, 0, 0)
+-// Leaf: ?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5F9D0, 32 bytes; slot 18 of the CStreamingFontDataBank vtable
 +// protected: virtual CDateAndTime __thiscall CStreamingFontDataBank::GetLastModifiedTime(CCharString const &)
 +// Leaf: ?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5F9D0, 32 bytes.
-+// 0x0129D5CC (?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z). Callee:
-+// CDateAndTime::CDateAndTime(long x7) @ 0x009E9A70 (landed). Byte-identical to the landed 0x009CB710 body (same
-+// source): the result is built in the caller's hidden slot (first stack slot, kept in esi) and returned in eax.
-+// Layout: no member is read; the class is modelled through engine/CStreamingFontDataBank.h.
+ // 0x0129D5CC (?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z). Callee:
+ // CDateAndTime::CDateAndTime(long x7) @ 0x009E9A70 (landed). Byte-identical to the landed 0x009CB710 body (same
+ // source): the result is built in the caller's hidden slot (first stack slot, kept in esi) and returned in eax.
+ // Layout: no member is read; the class is modelled through engine/CStreamingFontDataBank.h.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#define FABLE_RETAIL_CSTREAMINGFONTDATABANK_FLAT_VIRTUALS
-+#include "engine/CStreamingFontDataBank.h"
-+
-+class CCharString;
-+
-+class CDateAndTime { public:
-+    unsigned char _raw[0x10];
-+    CDateAndTime(long year, unsigned long month, unsigned long day, unsigned long hour, unsigned long minute, unsigned long second, unsigned long millisecond);   // 0x009E9A70
-+};
-+
-+
+ #include "engine/CStreamingFontDataBank.h"
+ 
+ class CCharString;
+@@ -14,11 +16,8 @@
+     CDateAndTime(long year, unsigned long month, unsigned long day, unsigned long hour, unsigned long minute, unsigned long second, unsigned long millisecond);   // 0x009E9A70
+ };
+ 
+-struct CStreamingFontDataBank_Methods : CStreamingFontDataBank {
+-    CDateAndTime GetLastModifiedTime(const CCharString& entryName);
+-};
+ 
+-CDateAndTime CStreamingFontDataBank_Methods::GetLastModifiedTime(const CCharString& entryName)
 +CDateAndTime CStreamingFontDataBank::GetLastModifiedTime(const CCharString& entryName)
-+{
-+    return CDateAndTime(1, 1, 1, 1, 1, 0, 0);
+ {
+     return CDateAndTime(1, 1, 1, 1, 1, 0, 0);
+-}
+\ No newline at end of file
 +}

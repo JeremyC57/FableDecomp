@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/72/CTCVillage_OnInitialActivate_007220c0.cpp b/rebuild/src/compiled/00/72/CTCVillage_OnInitialActivate_007220c0.cpp
+--- a/rebuild/src/compiled/00/72/CTCVillage_OnInitialActivate_007220c0.cpp
++++ b/rebuild/src/compiled/00/72/CTCVillage_OnInitialActivate_007220c0.cpp
+@@ -1,28 +1,30 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_00721fe0(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
++// public: void __thiscall CVectorMap<long, CTCHeroMorph::CTextureLayer, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007220C0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CVECTORMAP_SORT_INLINE_FORCE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++enum ECompositeBlendType { };
++class CRGBColour {
++public:
++    unsigned long Colour;                                 // +0x00
+ };
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_00721fe0(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++class CCompositeBlendDesc {                                // Ego_r.pdb, 16 bytes
++public:
++    unsigned long TextureIndex;                           // +0x00
++    ECompositeBlendType BlendType;                        // +0x04
++    CRGBColour DiffuseColour;                             // +0x08
++    CRGBColour SpecularColour;                            // +0x0C
++};
++class CTCHeroMorph {
++public:
++    class CTextureLayer {                                  // Ego_r.pdb, 20 bytes
++    public:
++        long TextureID;                                   // +0x00
++        CCompositeBlendDesc Blend;                        // +0x04
++    };
++};
++#include "engine/CVectorMap.h"
++namespace std { template <class I, class C> void __fastcall sort(I first, I last, C comp); }   // 0x00721FE0
++template void CVectorMap<long, CTCHeroMorph::CTextureLayer>::Update();

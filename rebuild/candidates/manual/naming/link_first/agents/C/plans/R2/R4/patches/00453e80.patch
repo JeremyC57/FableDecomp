@@ -1,17 +1,19 @@
-diff --git a/00/45/CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass_00453e80.cpp b/00/45/CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass_00453e80.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/45/CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass_00453e80.cpp
-@@ -0,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/45/CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass_00453e80.cpp b/rebuild/src/compiled/00/45/CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass_00453e80.cpp
+--- a/rebuild/src/compiled/00/45/CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass_00453e80.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass_00453e80.cpp
+@@ -1,6 +1,12 @@
 +// public: virtual unsigned long __thiscall CCombatAbilityBlockUnarmedAttackDef::GetSizeofClass(void)
 +// Leaf: ?GetSizeofClass@CCombatAbilityBlockUnarmedAttackDef@@UAEKXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00453E80.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+#pragma optimize("s",on)
+ #pragma optimize("s",on)
+-unsigned long __fastcall CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass(void* self)
 +class CCombatAbilityBlockUnarmedAttackDef { public: virtual unsigned long GetSizeofClass(); };  // PDB declaration (bodiless)
 +unsigned long CCombatAbilityBlockUnarmedAttackDef::GetSizeofClass()
-+{
+ {
 +    void* self = (void*)this;
-+    (void)self;
-+    return 0x58;
+     (void)self;
+     return 0x58;
+-}
+\ No newline at end of file
 +}

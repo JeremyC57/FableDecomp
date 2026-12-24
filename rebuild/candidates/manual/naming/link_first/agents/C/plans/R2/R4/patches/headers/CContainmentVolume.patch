@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CContainmentVolume.h b/rebuild/include/engine/CContainmentVolume.h
+--- a/rebuild/include/engine/CContainmentVolume.h
++++ b/rebuild/include/engine/CContainmentVolume.h
+@@ -109,6 +109,10 @@
+ public:
+     bool Initialise(class CPlane const * planes, unsigned long count, class CMovableResourceMemoryPool * pool);
+ #endif
++#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SAVEBINARY
++public:
++    void SaveBinary(CDataOutputStream&);   // 0x00A75400
++#endif
+ };
+ #pragma pack(pop)
+ 

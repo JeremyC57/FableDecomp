@@ -1,0 +1,1278 @@
+diff --git a/rebuild/src/compiled/00/9c/CompareDataOffset_operator_009cc640.cpp b/rebuild/src/compiled/00/9c/CompareDataOffset_operator_009cc640.cpp
+--- a/rebuild/src/compiled/00/9c/CompareDataOffset_operator_009cc640.cpp
++++ b/rebuild/src/compiled/00/9c/CompareDataOffset_operator_009cc640.cpp
+@@ -1,5 +1,5 @@
+-// CompareDataOffset::operator()(unsigned long a, unsigned long b) -- sort predicate of CBankFile entry indices by their data offset in the bank (packed offsets when present, else the runtime-data array)
+-// Leaf: ??RCompareDataOffset
++// public: bool __thiscall CBankFile::CompareDataOffset::operator()(unsigned long, unsigned long)
++// Leaf: ??RCompareDataOffset@CBankFile@@QAE_NKK@Z
+ // Retail: Fable.exe @ 0x009CC640, 94 bytes, `__fastcall`, `ret 8`. Ego_r.pdb ??RCompareDataOffset@CBankFile@@QAE_NKK@Z (the
+ // nested CBankFile::CompareDataOffset { CBankFile* BankFile; }, used by std::sort over the entry indices; it is modelled at
+ // namespace scope here because the shared header's CBankFile cannot take a nested class). Six callers in the sort helpers
+@@ -10,43 +10,7 @@
+ // Shape: the per-index offset is an inline helper whose array members come from inline reference accessors (a reference
+ // local hoists the `lea ecx,[eax+38h]` above the test); packed offsets are indexed 1-based (`index - 1`); the unsigned
+ // compare returns through `cmp ; sbb ; neg`.
+-#define FABLE_RETAIL_BANK_FILE
+-#include "engine/CBankFile.h"
+-
+-struct CRuntimeData {                       // CBankFile::CRuntimeData, Ego_r.pdb 12 bytes
+-    unsigned long DataOffset;               // +0x00
+-    unsigned long DataSize;                 // +0x04
+-    unsigned char DataType;                 // +0x08
+-    bool          Valid;                    // +0x09
+-};
+-struct CPackedUIntArray {                   // Ego_r.pdb 16 bytes
+-    unsigned long* PackedInts;              // +0x00
+-    unsigned long  Size;                    // +0x04
+-    unsigned char  Bits;                    // +0x08
+-    unsigned long  Bias;                    // +0x0C
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0 (Ego_r / FableWin ??ACPackedUIntArray@@QBEKK@Z)
+-};
+-struct CRuntimeDataArray {                  // CArray<CBankFile::CRuntimeData>: first / last / end
+-    CRuntimeData* First;
+-    CRuntimeData* Last;
+-    CRuntimeData* End;
+-};
+-
+-inline CPackedUIntArray& PackedDataOffsetOf(CBankFile* bank) { return *(CPackedUIntArray*)bank->PackedDataOffset; }
+-inline CRuntimeDataArray& RuntimeDataOf(CBankFile* bank) { return *(CRuntimeDataArray*)bank->RuntimeData; }
+-inline unsigned long GetEntryDataOffset(CBankFile* bank, unsigned long index)
+-{
+-    if (PackedDataOffsetOf(bank).Size != 0)
+-        return PackedDataOffsetOf(bank)[index - 1];
+-    return RuntimeDataOf(bank).First[index].DataOffset;
+-}
+-
+-struct CompareDataOffset {                  // CBankFile::CompareDataOffset
+-    CBankFile* BankFile;                    // +0x00
+-    bool operator()(unsigned long a, unsigned long b);
+-};
+-
+-bool CompareDataOffset::operator()(unsigned long a, unsigned long b)
+-{
+-    return GetEntryDataOffset(BankFile, a) < GetEntryDataOffset(BankFile, b);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp b/rebuild/src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp
+--- a/rebuild/src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp
++++ b/rebuild/src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp
+@@ -1,75 +1,72 @@
+-// Leaf: ?RebuildFreeList@CPackedBlockAllocator@@QAEXXZ
+-// Link-first (strong-copy rows, 2026-12-22): the growth path is STLport's own vector<unsigned long>::_M_insert_overflow 0x00464ACE from the shared
+-//   headers (called out of line), where the row had a stand-in.
+-// CPackedBlockAllocator::RebuildFreeList() -- when the free list is empty, collect the index of every active block that still has free slots, then sort the list with the allocator's block comparator
++// private: void __thiscall CBankFile::InitBlockOrder(void)
++// Leaf: ?InitBlockOrder@CBankFile@@AAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D0630, length 192 bytes (manifest label correct).
+-// Callees: the STLport vector<long> reallocating insert @ 0x00464ACE (push_back's grow path; landed as
+-//          CRetailVector_dword::InsertGrow), the SGI sort pieces __introsort_loop @ 0x009D48C0 and
+-//          __final_insertion_sort @ 0x009D3ED0 (both __fastcall: first in ecx, last in edx; labels
+-//          "introsort_partial_uint_quicksort" / "CBankFile_IntroSort" are propagated).
+-// Layout (no PDB record): +0x04 block count, +0x20 the 12-byte block records (+0x04 free-slot count,
+-// +0x09 active flag), +0xe0 the free-block index vector (12-byte STLport vector).
+-// Shape: an inline SGI sort(first, last, comp) -- the __lg shift loop, then introsort with depth 2*lg and the
+-// final insertion sort -- with a 4-byte comparator that holds the allocator. The block index is
+-// address-taken by push_back(const long&), so it is homed in a frame slot each iteration; the comparison
+-// against the unsigned block count is unsigned (`jb`).
+-#include "fable_compiler.h"
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: one unit with 0x009CC640, 0x009D2E40, 0x009D2ED0, 0x009D2FC0, 0x009D3040, 0x009D3750, 0x009D3B90, 0x009D3ED0, 0x009D42B0,
++//   0x009D4620, 0x009D48C0 (Option S thin rows): caller and function carry the same names, as in one retail object file.
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_BLOCKORDER
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30
+ #define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
+ #include "engine/CArray.h"
+-class CPackedBlockAllocator;
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
+ 
+-struct CFreeBlockCompare {                         // orders free-block indices through the allocator
+-    CPackedBlockAllocator* Allocator;
+-    CFreeBlockCompare(CPackedBlockAllocator* allocator) : Allocator(allocator) { }
+-};
+-
+-void __fastcall IntrosortLoop_009d48c0(long* first, long* last, long* valueType, long depthLimit, CFreeBlockCompare comp);   // 0x009D48C0
+-void __fastcall FinalInsertionSort_009d3ed0(long* first, long* last, CFreeBlockCompare comp);                                 // 0x009D3ED0
+-
+-template<class Size> inline Size Lg(Size n)
++void CBankFile::InitBlockOrder()
+ {
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-inline void Sort(unsigned long* first, unsigned long* last, CFreeBlockCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_009d48c0((long*)first, (long*)last, (long*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_009d3ed0((long*)first, (long*)last, comp);
++    if (BlockOrder.empty()) {
++        for (unsigned long index = 0; index < Size; ++index) {
++            const CRuntimeData& data = RuntimeData[index];
++            if (data.Valid && data.DataSize > 0)
++                BlockOrder.push_back(index);
++        }
++        std::sort(BlockOrder.begin(), BlockOrder.end(), CompareDataOffset(*this));
+     }
+ }
+-
+-class CPackedBlockAllocator {
+-public:
+-    struct CBlock {                                // 12 bytes
+-        void*          Data;                       // +0x00
+-        unsigned long  NumFreeSlots;               // +0x04
+-        unsigned char  _pad08;                     // +0x08
+-        bool           Active;                     // +0x09
+-    };
+-    void*               _vtable_or_owner;          // +0x00
+-    unsigned long       NumBlocks;                 // +0x04
+-    unsigned char       _pad08[0x18];              // +0x08
+-    CBlock*             Blocks;                    // +0x20
+-    unsigned char       _pad24[0xbc];              // +0x24
+-    std::vector<unsigned long> FreeBlocks;                // +0xe0
+-    void RebuildFreeList();
+-};
+-
+-void CPackedBlockAllocator::RebuildFreeList()
+-{
+-    if (FreeBlocks.empty()) {
+-        for (unsigned long i = 0; i < NumBlocks; ++i) {
+-            CBlock& block = Blocks[i];
+-            if (block.Active && block.NumFreeSlots > 0)
+-                FreeBlocks.push_back(i);
+-        }
+-        Sort(FreeBlocks.begin(), FreeBlocks.end(), CFreeBlockCompare(this));
+-    }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9d/CBankFile_FindEmptyBlockOffset_009d0ef0.cpp b/rebuild/src/compiled/00/9d/CBankFile_FindEmptyBlockOffset_009d0ef0.cpp
+--- a/rebuild/src/compiled/00/9d/CBankFile_FindEmptyBlockOffset_009d0ef0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFile_FindEmptyBlockOffset_009d0ef0.cpp
+@@ -1,92 +1,46 @@
+-// CBankFile::FindEmptyBlockOffset(unsigned long size) -- first aligned file offset after the header where `size` bytes fit between the blocks (walking the entries in offset order), else the aligned end of the last block
+-// Leaf: FindEmptyBlockOffset
+-// Plan phase 5 (2026-11-05), CArray wave: the local CArray stand-in replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>). Also: the local CArray's pointer members m_pFirst/m_pLast are the header CArray's (public STLport vector<T>) begin() / end() (STLport vector start +0 / finish +4).
++// private: unsigned long __thiscall CBankFile::FindEmptyBlockOffset(unsigned long)
++// Leaf: ?FindEmptyBlockOffset@CBankFile@@AAEKK@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D0EF0, length 203 bytes (+5 int3), ret 4.
+-// Callees: CBankFile::UpdateBlockOrder @ 0x009D0630 (sorts BlockOrder), CPackedUIntArray::operator[] @ 0x00A629F0 (inline
+-// GetEntryDataOffset / GetEntryDataSize, as the landed 0x009CC270 / 0x009CC240).
+-// Shape: an inline AlignOffset (`(v + Alignment - 1) / Alignment * Alignment`, unsigned div) for the header size and each
+-// block end; the iterator lives in ebp, the entry index is a named local read once (ebx), the end pointer is re-read after the calls, the block offset spills to the frame.
+-// Layout: the landed retail CBankFile model (0x009CC240) plus Alignment +0x98, HeaderSize +0xa0 (PDB +0xb0), BlockOrder +0xe0.
+-struct CDiskFileCalls;
+-class CBankFileEntryUpdateData;
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_BLOCKORDER
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
+ 
+-struct CRuntimeData {                   // CBankFile::CRuntimeData, 12 bytes, RuntimeData[0] is unused
+-    unsigned long DataOffset;           // +0x00
+-    unsigned long DataSize;             // +0x04
+-    unsigned char DataType;             // +0x08
+-    bool          Valid;                // +0x09
+-    unsigned char _pad[2];
+-};
+-
+-struct CPackedUIntArray {               // 16 bytes; m_pData == 0 means "not packed, use RuntimeData"
+-    unsigned long  m_bitsPerValue;      // +0x00
+-    unsigned long* m_pData;             // +0x04
+-    unsigned long  m_count;             // +0x08
+-    unsigned long  m_capacity;          // +0x0c
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return m_pData != 0; }
+-};
+-
+-#include "engine/CArray.h"
+-
+-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
+-    void*                     __vftable;            // +0x00
+-    unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
+-    unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
+-    unsigned char             Checksums[0x0c];      // +0x14 CArray<unsigned long>
+-    CArray<CRuntimeData>      RuntimeData;          // +0x20 1-based: entry i is RuntimeData[i]
+-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c 0-based
+-    CPackedUIntArray          PackedDataOffset;     // +0x38 0-based: entry i is [i-1]
+-    CPackedUIntArray          PackedDataSize;       // +0x48
+-    CPackedUIntArray          PackedDataType;       // +0x58
+-    CPackedUIntArray          PackedValid;          // +0x68
+-    unsigned long             OpenFlags;            // +0x78
+-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
+-    void*                     BankFile_Info;        // +0x80
+-    void*                     Filename_PStringData; // +0x84 CWideString
+-    void*                     BankHandle_PStringData; // +0x88 CCharString
+-    bool                      RetailMode;           // +0x8c
+-    bool                      ReadOnly;             // +0x8d
+-    bool                      WrittenToFile;        // +0x8e
+-    bool                      Solid;                // +0x8f
+-    unsigned long             ChangeCount;          // +0x90
+-    bool                      FileValid;            // +0x94
+-    bool                      UpdatingFlag;         // +0x95
+-    unsigned long             Alignment;            // +0x98
+-    unsigned long             BankFormatVersion;    // +0x9c
+-    unsigned long             HeaderSize;           // +0xa0
+-    unsigned long             FileInformationSize;  // +0xa4
+-    unsigned long             FileSize;             // +0xa8
+-    unsigned char             _padac[0x34];         // +0xac .. +0xdf (symbol maps / CRC vector map)
+-    CArray<unsigned long>     BlockOrder;           // +0xe0 entry indices sorted by data offset
+-    unsigned long GetEntryDataSize(unsigned long index) const
+-    {
+-        if (PackedDataSize.IsPacked())
+-            return PackedDataSize[index - 1];
+-        return RuntimeData[index].DataSize;
+-    }
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-    unsigned long AlignOffset(unsigned long value) const { return (value + Alignment - 1) / Alignment * Alignment; }
+-    void UpdateBlockOrder();                        // 0x009D0630
+-    unsigned long FindEmptyBlockOffset(unsigned long size);
+-};
+-
+-unsigned long CBankFile_Retail::FindEmptyBlockOffset(unsigned long size)
++unsigned long CBankFile::FindEmptyBlockOffset(unsigned long size)
+ {
+-    UpdateBlockOrder();
+-    unsigned long offset = AlignOffset(HeaderSize);
++    InitBlockOrder();
++    unsigned long offset = Align(HeaderSize);
+     for (unsigned long* it = BlockOrder.begin(); it != BlockOrder.end(); ++it) {
+         unsigned long entry = *it;
+-        unsigned long blockOffset = GetEntryDataOffset(entry);
+-        unsigned long blockSize = GetEntryDataSize(entry);
+-        if (blockOffset - offset >= size)
++        unsigned long block_offset = GetEntryDataOffset(entry);
++        unsigned long block_size = GetEntryDataSize(entry);
++        if (block_offset - offset >= size)
+             break;
+-        offset = AlignOffset(blockSize + blockOffset);
++        offset = Align(block_size + block_offset);
+     }
+     return offset;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9d/CBankFile_GetAllocatedBlockSize_009d0fc0.cpp b/rebuild/src/compiled/00/9d/CBankFile_GetAllocatedBlockSize_009d0fc0.cpp
+--- a/rebuild/src/compiled/00/9d/CBankFile_GetAllocatedBlockSize_009d0fc0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFile_GetAllocatedBlockSize_009d0fc0.cpp
+@@ -1,88 +1,41 @@
+-// CBankFile::GetAllocatedBlockSize(unsigned long index) -- the file space an entry owns: from its offset up to the next block in offset order, or its data size when it is the last block (0 for an entry without data)
+-// Leaf: GetAllocatedBlockSize
+-// Plan phase 5 (2026-11-05), CArray wave: the local CArray stand-in replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>). Also: the local CArray's pointer members m_pFirst/m_pLast are the header CArray's (public STLport vector<T>) begin() / end() (STLport vector start +0 / finish +4).
++// private: unsigned long __thiscall CBankFile::GetAllocatedBlockSize(unsigned long)
++// Leaf: ?GetAllocatedBlockSize@CBankFile@@AAEKK@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D0FC0, length 196 bytes (+12 int3), ret 4.
+-// Callees: CBankFile::UpdateBlockOrder @ 0x009D0630, CPackedUIntArray::operator[] @ 0x00A629F0 (inline
+-// GetEntryDataOffset / GetEntryDataSize, as the landed 0x009CC270 / 0x009CC240).
+-// Shape: the entry offset is homed in the index-argument slot (index stays in edi); `found` is an int register flag (`mov ebx,1`;
+-// a bool gives `bl`) set when the walk passes the entry; each block index is read once into a local before the `found` test, and
+-// the next block's offset minus ours replaces the size with a `break` to the single `return size` (the size stays in ebp).
+-// Layout: the landed retail CBankFile model (0x009CC240) plus BlockOrder +0xe0.
+-struct CDiskFileCalls;
+-class CBankFileEntryUpdateData;
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_BLOCKORDER
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
+ 
+-struct CRuntimeData {                   // CBankFile::CRuntimeData, 12 bytes, RuntimeData[0] is unused
+-    unsigned long DataOffset;           // +0x00
+-    unsigned long DataSize;             // +0x04
+-    unsigned char DataType;             // +0x08
+-    bool          Valid;                // +0x09
+-    unsigned char _pad[2];
+-};
+-
+-struct CPackedUIntArray {               // 16 bytes; m_pData == 0 means "not packed, use RuntimeData"
+-    unsigned long  m_bitsPerValue;      // +0x00
+-    unsigned long* m_pData;             // +0x04
+-    unsigned long  m_count;             // +0x08
+-    unsigned long  m_capacity;          // +0x0c
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return m_pData != 0; }
+-};
+-
+-#include "engine/CArray.h"
+-
+-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
+-    void*                     __vftable;            // +0x00
+-    unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
+-    unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
+-    unsigned char             Checksums[0x0c];      // +0x14 CArray<unsigned long>
+-    CArray<CRuntimeData>      RuntimeData;          // +0x20 1-based: entry i is RuntimeData[i]
+-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c 0-based
+-    CPackedUIntArray          PackedDataOffset;     // +0x38 0-based: entry i is [i-1]
+-    CPackedUIntArray          PackedDataSize;       // +0x48
+-    CPackedUIntArray          PackedDataType;       // +0x58
+-    CPackedUIntArray          PackedValid;          // +0x68
+-    unsigned long             OpenFlags;            // +0x78
+-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
+-    void*                     BankFile_Info;        // +0x80
+-    void*                     Filename_PStringData; // +0x84 CWideString
+-    void*                     BankHandle_PStringData; // +0x88 CCharString
+-    bool                      RetailMode;           // +0x8c
+-    bool                      ReadOnly;             // +0x8d
+-    bool                      WrittenToFile;        // +0x8e
+-    bool                      Solid;                // +0x8f
+-    unsigned long             ChangeCount;          // +0x90
+-    bool                      FileValid;            // +0x94
+-    bool                      UpdatingFlag;         // +0x95
+-    unsigned long             Alignment;            // +0x98
+-    unsigned long             BankFormatVersion;    // +0x9c
+-    unsigned long             HeaderSize;           // +0xa0
+-    unsigned long             FileInformationSize;  // +0xa4
+-    unsigned long             FileSize;             // +0xa8
+-    unsigned char             _padac[0x34];         // +0xac .. +0xdf (symbol maps / CRC vector map)
+-    CArray<unsigned long>     BlockOrder;           // +0xe0 entry indices sorted by data offset
+-    unsigned long GetEntryDataSize(unsigned long index) const
+-    {
+-        if (PackedDataSize.IsPacked())
+-            return PackedDataSize[index - 1];
+-        return RuntimeData[index].DataSize;
+-    }
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-    unsigned long AlignOffset(unsigned long value) const { return (value + Alignment - 1) / Alignment * Alignment; }
+-    void UpdateBlockOrder();                        // 0x009D0630
+-    unsigned long GetAllocatedBlockSize(unsigned long index);
+-};
+-
+-unsigned long CBankFile_Retail::GetAllocatedBlockSize(unsigned long index)
++unsigned long CBankFile::GetAllocatedBlockSize(unsigned long index)
+ {
+     unsigned long offset = GetEntryDataOffset(index);
+     if (offset == 0)
+         return 0;
+-    UpdateBlockOrder();
++    InitBlockOrder();
+     int found = 0;
+     unsigned long size = GetEntryDataSize(index);
+     for (unsigned long* it = BlockOrder.begin(); it != BlockOrder.end(); ++it) {
+@@ -95,4 +48,4 @@
+             found = 1;
+     }
+     return size;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9d/std_median_009d2e40.cpp b/rebuild/src/compiled/00/9d/std_median_009d2e40.cpp
+--- a/rebuild/src/compiled/00/9d/std_median_009d2e40.cpp
++++ b/rebuild/src/compiled/00/9d/std_median_009d2e40.cpp
+@@ -1,5 +1,5 @@
+-// std::__median(unsigned long const& a, unsigned long const& b, unsigned long const& c, CompareDataOffset comp) -- STLport median-of-three pivot choice of a bank's entry indices by data offset
+-// Leaf: ??$__median@KUCompareDataOffset@@@std@@YIABKABK00UCompareDataOffset@@@Z
++// unsigned long const & std::__median<unsigned long, CBankFile::CompareDataOffset>(unsigned long const &, unsigned long const &, unsigned long const &, CBankFile::CompareDataOffset)
++// Leaf: ??$__median@KVCompareDataOffset@CBankFile@@@std@@YIABKABK00VCompareDataOffset@CBankFile@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D2E40, 132 bytes (+int3 pad to 144), `__fastcall` `ret 8` (&a in ecx, &b in
+ //   edx; &c and the 4-byte comparator by value on the stack); returns the chosen reference in eax.
+ // Callee: CBankFile::CompareDataOffset::operator()(unsigned long, unsigned long) 0x009CC640 (landed; PDB ??RCompareDataOffset@CBankFile@@QAE_NKK@Z, non-const).
+@@ -9,31 +9,7 @@
+ //   one instantiation. The manifest label "CBankFile_CompareDataOffset_Median" is descriptive.
+ // Shape: STLport 4.6 _algo.c __median verbatim (nested if/else returning a, b or c); each compare pushes the two element
+ //   values and calls the comparator out of line on `lea ecx,[esp+..]`, its own argument slot.
+-class CBankFile;
+-// CBankFile::CompareDataOffset (Ego_r.pdb, nested, 4 bytes); modelled at namespace scope as the landed caller 0x009D48C0 and
+-// callee 0x009CC640 do (engine/CBankFile.h cannot take a nested class), so this defines the catalog's binding name.
+-struct CompareDataOffset {
+-    CBankFile* BankFile;                            // +0x00
+-    bool operator()(unsigned long a, unsigned long b);   // 0x009CC640
+-};
+-
+-namespace std {
+-template <class _Tp, class _Compare>
+-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
+-{
+-    if (__comp(__a, __b))
+-        if (__comp(__b, __c))
+-            return __b;
+-        else if (__comp(__a, __c))
+-            return __c;
+-        else
+-            return __a;
+-    else if (__comp(__a, __c))
+-        return __a;
+-    else if (__comp(__b, __c))
+-        return __c;
+-    else
+-        return __b;
+-}
+-template unsigned long const& __fastcall __median<unsigned long, CompareDataOffset >(unsigned long const&, unsigned long const&, unsigned long const&, CompareDataOffset);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/STL_unguardedpartition_009d2ed0.cpp b/rebuild/src/compiled/00/9d/STL_unguardedpartition_009d2ed0.cpp
+--- a/rebuild/src/compiled/00/9d/STL_unguardedpartition_009d2ed0.cpp
++++ b/rebuild/src/compiled/00/9d/STL_unguardedpartition_009d2ed0.cpp
+@@ -1,82 +1,7 @@
+-// std::__unguarded_partition(unsigned long* first, unsigned long* last, unsigned long pivot, CBankFile::CompareDataOffset comp) -- STLport quicksort partition of a bank's entry indices around a pivot index, ordered by each entry's data offset (packed array or runtime record); returns the split point
+-// Leaf: __unguarded_partition
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D2ED0, 234 bytes (+ int3 padding), `ret 8` (__fastcall: first in ecx,
+-// last in edx, the pivot index and the one-pointer comparator by value on the stack -- the SGI/STLport algorithm TUs
+-// are /Gr). Caller: 0x009D490A (__introsort_loop of the CBankFile entry sort; __final_insertion_sort is 0x009D3ED0).
+-// Callee: 0x00A629F0 CPackedUIntArray::operator[](unsigned long) (four inlined GetEntryDataOffset reads).
+-// Identity: catalogued as "CBankFile_QuicksortPartition" (descriptive); the body is STLport's __unguarded_partition
+-// (Hoare partition, single iterator result) instantiated for CBankFile::CompareDataOffset.
+-// Layout: retail CBankFile model of the landed siblings 0x009D2FC0 / 0x009D3B90 / 0x009D3750 (RuntimeData +0x20,
+-// 12-byte records with DataOffset +0; PackedDataOffset +0x38, packed when its Size word, +4, is non-zero);
+-// engine/CBankFile.h's default layout disagrees with the bytes.
+-// Shape: `first` and `last` live in the two `sub esp,8` frame words, the bank in esi, the pivot in ebp; each comparison
+-// inlines GetEntryDataOffset twice (left operand first); the `--last` loop reads *last before the pivot's offset;
+-// iter_swap moves both elements through eax/edi; unsigned `<` (`jae` / `jb`).
+-#include "engine/CArray.h"
+-
+-struct CRuntimeData {                              // CBankFile::CRuntimeData, 12 bytes
+-    unsigned long DataOffset;                      // +0x00
+-    unsigned long DataSize;                        // +0x04
+-    unsigned char DataType;                        // +0x08
+-    bool          Valid;                           // +0x09
+-};
+-
+-struct CPackedUIntArray {                          // 16 bytes
+-    unsigned long* PackedInts;                     // +0x00
+-    unsigned long  Size;                           // +0x04 (0: not packed, use RuntimeData)
+-    unsigned char  Bits;                           // +0x08
+-    unsigned long  Bias;                           // +0x0C
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return Size != 0; }
+-};
+-
+-struct CBankFile_Retail {                          // the retail layout (engine/CBankFile.h disagrees with the bytes)
+-    void*                     __vftable;           // +0x00
+-    unsigned long             Size;                // +0x04
+-    unsigned char             Symbols[0x0c];       // +0x08
+-    unsigned char             Checksums[0x0c];     // +0x14
+-    CArray<CRuntimeData>      RuntimeData;         // +0x20
+-    unsigned char             UpdateData[0x0c];    // +0x2c
+-    CPackedUIntArray          PackedDataOffset;    // +0x38
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-};
+-
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
+-    const CBankFile_Retail* m_pBank;
+-    bool operator()(unsigned long a, unsigned long b) const
+-    {
+-        return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+-    }
+-};
+-
+-template <class _ForwardIter1, class _ForwardIter2>
+-inline void iter_swap(_ForwardIter1 __i1, _ForwardIter2 __i2)
+-{
+-    unsigned long __tmp = *__i1;
+-    *__i1 = *__i2;
+-    *__i2 = __tmp;
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
+-{
+-    for (;;) {
+-        while (__comp(*__first, __pivot))
+-            ++__first;
+-        --__last;
+-        while (__comp(__pivot, *__last))
+-            --__last;
+-        if (!(__first < __last))
+-            return __first;
+-        iter_swap(__first, __last);
+-        ++__first;
+-    }
+-}
+-
+-template unsigned long* __fastcall __unguarded_partition<unsigned long*, unsigned long, CompareDataOffset>(unsigned long*, unsigned long*, unsigned long, CompareDataOffset);
+\ No newline at end of file
++// unsigned long * std::__unguarded_partition<unsigned long *, unsigned long, CBankFile::CompareDataOffset>(unsigned long *, unsigned long *, unsigned long, CBankFile::CompareDataOffset)
++// Leaf: ??$__unguarded_partition@PAKKVCompareDataOffset@CBankFile@@@std@@YIPAKPAK0KVCompareDataOffset@CBankFile@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D2ED0, 234 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/global_unguardedlinearinsert_009d2fc0.cpp b/rebuild/src/compiled/00/9d/global_unguardedlinearinsert_009d2fc0.cpp
+--- a/rebuild/src/compiled/00/9d/global_unguardedlinearinsert_009d2fc0.cpp
++++ b/rebuild/src/compiled/00/9d/global_unguardedlinearinsert_009d2fc0.cpp
+@@ -1,69 +1,7 @@
+-// _global::__unguarded_linear_insert(unsigned long* last, unsigned long value, CEntryDataOffsetLess comp) -- SGI insertion-sort step over a bank's entry indices, ordered by each entry's data offset (packed or from the runtime record)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009D2FC0, 127 bytes (+1 int3), __fastcall (/Gr algorithm TU: `last` in ecx,
+-// `value` in edx, the one-pointer comparator by value on the stack), ret 4.
+-// Leaf: __unguarded_linear_insert
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// The catalog label (CBankFile::InsertionSort_PackedEntry) describes it; the body is the SGI STL helper
+-// instantiated for the CBankFile entry sort (GOTCHAS: the retail algorithms are SGI and their TUs use /Gr).
+-// Callee: CPackedUIntArray::operator[] 0x00A629F0.
+-// Layout: the comparator holds the bank; retail CBankFile layout of the landed rows: RuntimeData +0x20
+-// (12-byte records, DataOffset +0), PackedDataOffset +0x38 (packed when its Size word, +4, is non-zero).
+-// Shape: `next = last - 1` in ebx, `last` and `value` spilled to the frame (two words), the comparator's
+-// GetEntryDataOffset inlined twice (value first, then *next, read into edi before the packed test), the
+-// unsigned `<` (`jae` exits), the element moved through eax and `last` re-pointed via the frame slot.
+-#include "engine/CArray.h"
+-
+-struct CRuntimeData {                              // CBankFile::CRuntimeData, 12 bytes
+-    unsigned long DataOffset;                      // +0x00
+-    unsigned long DataSize;                        // +0x04
+-    unsigned char DataType;                        // +0x08
+-    bool          Valid;                           // +0x09
+-};
+-
+-struct CPackedUIntArray {                          // 16 bytes
+-    unsigned long* PackedInts;                     // +0x00
+-    unsigned long  Size;                           // +0x04 (0: not packed, use RuntimeData)
+-    unsigned char  Bits;                           // +0x08
+-    unsigned long  Bias;                           // +0x0C
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return Size != 0; }
+-};
+-
+-struct CBankFile_Retail {                          // the retail layout (engine/CBankFile.h disagrees with the bytes)
+-    void*                     __vftable;           // +0x00
+-    unsigned long             Size;                // +0x04
+-    unsigned char             Symbols[0x0c];       // +0x08
+-    unsigned char             Checksums[0x0c];     // +0x14
+-    CArray<CRuntimeData>      RuntimeData;         // +0x20
+-    unsigned char             UpdateData[0x0c];    // +0x2c
+-    CPackedUIntArray          PackedDataOffset;    // +0x38
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-};
+-
+-struct CEntryDataOffsetLess {
+-    const CBankFile_Retail* m_pBank;
+-    bool operator()(unsigned long a, unsigned long b) const
+-    {
+-        return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+-    }
+-};
+-
+-template <class RandomIt, class T, class Compare>
+-void __fastcall __unguarded_linear_insert(RandomIt last, T value, Compare comp)
+-{
+-    RandomIt next = last;
+-    --next;
+-    while (comp(value, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
+-    }
+-    *last = value;
+-}
+-
+-template void __fastcall __unguarded_linear_insert<unsigned long*, unsigned long, CEntryDataOffsetLess>(unsigned long*, unsigned long, CEntryDataOffsetLess);
+\ No newline at end of file
++// void std::__unguarded_linear_insert<unsigned long *, unsigned long, CBankFile::CompareDataOffset>(unsigned long *, unsigned long, CBankFile::CompareDataOffset)
++// Leaf: ??$__unguarded_linear_insert@PAKKVCompareDataOffset@CBankFile@@@std@@YIXPAKKVCompareDataOffset@CBankFile@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D2FC0, 127 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/std_Pushheap_009d3040.cpp b/rebuild/src/compiled/00/9d/std_Pushheap_009d3040.cpp
+--- a/rebuild/src/compiled/00/9d/std_Pushheap_009d3040.cpp
++++ b/rebuild/src/compiled/00/9d/std_Pushheap_009d3040.cpp
+@@ -1,7 +1,7 @@
+-// std::_Push_heap(unsigned long* first, int hole, int top, unsigned long val, CBankFile::CompareDataOffset pred) -- percolate a bank entry index up a max-heap ordered by each entry's data offset (packed or from the runtime record)
++// void std::__push_heap<unsigned long *, int, unsigned long, CBankFile::CompareDataOffset>(unsigned long *, int, int, unsigned long, CBankFile::CompareDataOffset)
++// Leaf: ??$__push_heap@PAKHKVCompareDataOffset@CBankFile@@@std@@YIXPAKHHKVCompareDataOffset@CBankFile@@@Z
+ // Flags: /Gr
+-// Leaf: _Push_heap
+-// Retail: Fable.exe @ 0x009D3040, 192 bytes incl. int3 padding (/O2). Called from the landed _Adjust_heap
++// Retail: Fable.exe @ 0x009D3040, 192 bytes.
+ // @ 0x009D3750 (same instantiation). Callee: CPackedUIntArray::operator[] 0x00A629F0 (landed).
+ // Shape: STLport `__push_heap` (catalog `_Push_heap`) (`hole > top` test, rotated loop) over plain entry indices; the
+ // comparator (Ego_r.pdb CBankFile::CompareDataOffset { CBankFile* BankFile; }) is inlined: each side's
+@@ -12,50 +12,7 @@
+ // RuntimeData +0x20 (12-byte CRuntimeData, DataOffset first), PackedDataOffset +0x38 (CPackedUIntArray:
+ // PackedInts +0, Size +4); the accessors are those of the landed CompareDataOffset::operator() 0x009CC640.
+ // /Gr: first=ecx, hole=edx; `ret 0Ch` = top + val + the one-pointer comparator.
+-#define FABLE_RETAIL_BANK_FILE
+-#include "engine/CBankFile.h"
+-struct CPackedUIntArray {                                 // Ego_r.pdb 16 bytes (global class: Ego_r / FableWin ??ACPackedUIntArray@@QBEKK@Z)
+-    unsigned long* PackedInts;                            // +0x00
+-    unsigned long  Size;                                  // +0x04
+-    unsigned char  Bits;                                  // +0x08
+-    unsigned long  Bias;                                  // +0x0C
+-    unsigned long operator[](unsigned long index) const;  // 0x00A629F0
+-};
+-namespace N009d3040 {
+-struct CRuntimeData {                                     // CBankFile::CRuntimeData, Ego_r.pdb 12 bytes
+-    unsigned long DataOffset;                             // +0x00
+-    unsigned long DataSize;                               // +0x04
+-    unsigned char DataType;                               // +0x08
+-    bool          Valid;                                  // +0x09
+-};
+-struct CRuntimeDataArray {                                // CArray<CBankFile::CRuntimeData>: first / last / end
+-    CRuntimeData* First;
+-    CRuntimeData* Last;
+-    CRuntimeData* End;
+-};
+-inline CPackedUIntArray& PackedDataOffsetOf(CBankFile* bank) { return *(CPackedUIntArray*)bank->PackedDataOffset; }
+-inline CRuntimeDataArray& RuntimeDataOf(CBankFile* bank) { return *(CRuntimeDataArray*)bank->RuntimeData; }
+-inline unsigned long GetEntryDataOffset(CBankFile* bank, unsigned long index)
+-{
+-    if (PackedDataOffsetOf(bank).Size != 0)
+-        return PackedDataOffsetOf(bank)[index - 1];
+-    return RuntimeDataOf(bank).First[index].DataOffset;
+-}
+-struct CompareDataOffset {                                // CBankFile::CompareDataOffset
+-    CBankFile* BankFile;                                  // +0x00
+-    bool operator()(unsigned long a, unsigned long b) const
+-    {
+-        return GetEntryDataOffset(BankFile, a) < GetEntryDataOffset(BankFile, b);
+-    }
+-};
+-template<class _RanIt, class _Diff, class _Ty, class _Pr>
+-inline void _Push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred)
+-{
+-    for (_Diff _Idx = (_Hole - 1) / 2; _Hole > _Top && _Pred(*(_First + _Idx), _Val); _Idx = (_Hole - 1) / 2) {
+-        *(_First + _Hole) = *(_First + _Idx);
+-        _Hole = _Idx;
+-    }
+-    *(_First + _Hole) = _Val;
+-}
+-template void _Push_heap<unsigned long*, int, unsigned long, CompareDataOffset>(unsigned long*, int, int, unsigned long, CompareDataOffset);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/global_Adjustheap_009d3750.cpp b/rebuild/src/compiled/00/9d/global_Adjustheap_009d3750.cpp
+--- a/rebuild/src/compiled/00/9d/global_Adjustheap_009d3750.cpp
++++ b/rebuild/src/compiled/00/9d/global_Adjustheap_009d3750.cpp
+@@ -1,6 +1,6 @@
+-// _global::_Adjust_heap(unsigned long*, long, long, unsigned long, CBankFile::CompareDataOffset) -- Dinkumware heap sift-down of a bank's entry indices ordered by each entry's data offset (packed or from the runtime record), then _Push_heap @ 0x009D3040
++// void std::__adjust_heap<unsigned long *, int, unsigned long, CBankFile::CompareDataOffset>(unsigned long *, int, int, unsigned long, CBankFile::CompareDataOffset)
++// Leaf: ??$__adjust_heap@PAKHKVCompareDataOffset@CBankFile@@@std@@YIXPAKHHKVCompareDataOffset@CBankFile@@@Z
+ // Flags: /Gr
+-// Leaf: _Adjust_heap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009d3750, 186 bytes (`ret 0Ch`).
+ // Callees: CPackedUIntArray::operator[] 0x00A629F0, _Push_heap 0x009D3040 (manifest:
+ // _Push_heap<unsigned long*,int,unsigned long,CBankFile::CompareDataOffset>).
+@@ -14,71 +14,7 @@
+ // Shape: VC7.1 <algorithm> `_Adjust_heap`; GetEntryDataOffset inlined twice (right child first, its
+ // result parked in the comparator's own argument slot `[esp+24h]`), the unsigned `jae`; `top` and
+ // `hole` live in the two `sub esp,8` frame words.
+-struct CPackedUIntArray {                          // 16 bytes (global class: Ego_r / FableWin ??ACPackedUIntArray@@QBEKK@Z)
+-    unsigned long* PackedInts;                     // +0x00
+-    unsigned long  Size;                           // +0x04 (0: not packed, use RuntimeData)
+-    unsigned char  Bits;                           // +0x08
+-    unsigned long  Bias;                           // +0x0C
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return Size != 0; }
+-};
+-namespace FableHeap_009d3750 {
+-
+-template <class T> struct CArray {                 // retail CArray: 12 bytes
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](unsigned long index) const { return m_pFirst[index]; }
+-};
+-
+-struct CRuntimeData {                              // CBankFile::CRuntimeData, 12 bytes
+-    unsigned long DataOffset;                      // +0x00
+-    unsigned long DataSize;                        // +0x04
+-    unsigned char DataType;                        // +0x08
+-    bool          Valid;                           // +0x09
+-};
+-
+-
+-struct CBankFile_Retail {                          // the retail layout (engine/CBankFile.h disagrees with the bytes)
+-    void*                     __vftable;           // +0x00
+-    unsigned long             Size;                // +0x04
+-    unsigned char             Symbols[0x0c];       // +0x08
+-    unsigned char             Checksums[0x0c];     // +0x14
+-    CArray<CRuntimeData>      RuntimeData;         // +0x20
+-    unsigned char             UpdateData[0x0c];    // +0x2c
+-    CPackedUIntArray          PackedDataOffset;    // +0x38
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-};
+-
+-struct CompareDataOffset {
+-    const CBankFile_Retail* m_pBank;
+-    bool operator()(unsigned long a, unsigned long b) const
+-    {
+-        return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+-    }
+-};
+-
+-void __fastcall _Push_heap(unsigned long* first, long hole, long top, unsigned long value, CompareDataOffset pred);   // 0x009D3040
+-
+-void __fastcall _Adjust_heap(unsigned long* first, long hole, long bottom, unsigned long value, CompareDataOffset pred)
+-{
+-    long top = hole;
+-    long idx = 2 * hole + 2;
+-    for (; idx < bottom; idx = 2 * idx + 2) {
+-        if (pred(first[idx], first[idx - 1]))
+-            --idx;
+-        first[hole] = first[idx], hole = idx;
+-    }
+-    if (idx == bottom) {
+-        first[hole] = first[idx - 1];
+-        hole = idx - 1;
+-    }
+-    _Push_heap(first, hole, top, value, pred);
+-}
+-
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/STL_insertionsort_009d3b90.cpp b/rebuild/src/compiled/00/9d/STL_insertionsort_009d3b90.cpp
+--- a/rebuild/src/compiled/00/9d/STL_insertionsort_009d3b90.cpp
++++ b/rebuild/src/compiled/00/9d/STL_insertionsort_009d3b90.cpp
+@@ -1,91 +1,7 @@
+-// std::__insertion_sort(unsigned long* first, unsigned long* last, CBankFile::CompareDataOffset comp) -- STLport insertion sort of a bank's entry indices by each entry's data offset (packed array or runtime record), __linear_insert inlined: an index whose data comes first shifts the run up one slot with memmove and goes first, anything else goes through the out-of-line __unguarded_linear_insert
+-// Leaf: __insertion_sort
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D3B90, 217 bytes, `ret 4` (__fastcall: first in ecx, last in edx, the
+-// one-pointer comparator on the stack -- the SGI/STLport algorithm TUs are /Gr).
+-// Callees: 0x00A629F0 CPackedUIntArray::operator[](unsigned long), 0x00BFEAE6 memmove, 0x009D2FC0
+-// __unguarded_linear_insert(last, value, comp) (landed as global_unguardedlinearinsert_009d2fc0, whose retail CBankFile
+-// model -- RuntimeData +0x20, PackedDataOffset +0x38, packed when its Size word is non-zero -- this source reuses;
+-// engine/CBankFile.h's default donor layout disagrees with the bytes and its FABLE_RETAIL_BANK_FILE view is opaque).
+-// Label: catalogued as `_Insertion_sort1<unsigned long*, CBankFile::CompareDataOffset, unsigned long>` (Dinkumware
+-// name); the code is STLport's `__insertion_sort` with `__linear_insert(first, i, *i, comp)` inlined.
+-// Shape: the comparator's bank pointer lives in edi and its dead argument slot is reused for the running byte count
+-// `(i - first) * 4` (strength-reduced, `add edx,4` per pass); GetEntryDataOffset is inlined twice (value first, the
+-// first element read into ebp up front); unsigned `<` (`jae`); copy_backward of a scalar element is STLport's
+-// __copy_trivial_backward over void*, counted in BYTES (`n = (char*)last - (char*)first ; if (n > 0) memmove((char*)
+-// result - n, first, n)` -- an element count adds `sar eax,2 ; shl eax,2`); `*first = val` re-reads `first`.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-
+-#include "engine/CArray.h"
+-
+-struct CRuntimeData {                              // CBankFile::CRuntimeData, 12 bytes
+-    unsigned long DataOffset;                      // +0x00
+-    unsigned long DataSize;                        // +0x04
+-    unsigned char DataType;                        // +0x08
+-    bool          Valid;                           // +0x09
+-};
+-
+-struct CPackedUIntArray {                          // 16 bytes
+-    unsigned long* PackedInts;                     // +0x00
+-    unsigned long  Size;                           // +0x04 (0: not packed, use RuntimeData)
+-    unsigned char  Bits;                           // +0x08
+-    unsigned long  Bias;                           // +0x0C
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return Size != 0; }
+-};
+-
+-struct CBankFile_Retail {                          // the retail layout (as the landed 0x009D2FC0)
+-    void*                     __vftable;           // +0x00
+-    unsigned long             Size;                // +0x04
+-    unsigned char             Symbols[0x0c];       // +0x08
+-    unsigned char             Checksums[0x0c];     // +0x14
+-    CArray<CRuntimeData>      RuntimeData;         // +0x20
+-    unsigned char             UpdateData[0x0c];    // +0x2c
+-    CPackedUIntArray          PackedDataOffset;    // +0x38
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-};
+-
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
+-    const CBankFile_Retail* m_pBank;
+-    bool operator()(unsigned long a, unsigned long b) const
+-    {
+-        return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+-    }
+-};
+-
+-void __fastcall __unguarded_linear_insert(unsigned long* last, unsigned long value, CompareDataOffset comp);   // 0x009D2FC0
+-
+-FABLE_FORCEINLINE void* __copy_trivial_backward(const void* first, const void* last, void* result)
+-{
+-    const int num = (const char*)last - (const char*)first;   // STLport counts the trivial copy in bytes
+-    return (num > 0) ? memmove((char*)result - num, first, num) : result;
+-}
+-
+-FABLE_FORCEINLINE unsigned long* copy_backward(unsigned long* first, unsigned long* last, unsigned long* result)
+-{
+-    return (unsigned long*)__copy_trivial_backward(first, last, result);
+-}
+-
+-FABLE_FORCEINLINE void __linear_insert(unsigned long* first, unsigned long* last, unsigned long value, CompareDataOffset comp)
+-{
+-    if (comp(value, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = value;
+-    }
+-    else
+-        __unguarded_linear_insert(last, value, comp);
+-}
+-
+-void __fastcall __insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp)
+-{
+-    if (first == last)
+-        return;
+-    for (unsigned long* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
+-}
+\ No newline at end of file
++// void std::__insertion_sort<unsigned long *, CBankFile::CompareDataOffset>(unsigned long *, unsigned long *, CBankFile::CompareDataOffset)
++// Leaf: ??$__insertion_sort@PAKVCompareDataOffset@CBankFile@@@std@@YIXPAK0VCompareDataOffset@CBankFile@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D3B90, 217 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/STL_finalinsertionsort_009d3ed0.cpp b/rebuild/src/compiled/00/9d/STL_finalinsertionsort_009d3ed0.cpp
+--- a/rebuild/src/compiled/00/9d/STL_finalinsertionsort_009d3ed0.cpp
++++ b/rebuild/src/compiled/00/9d/STL_finalinsertionsort_009d3ed0.cpp
+@@ -1,43 +1,7 @@
+-// std::__final_insertion_sort(unsigned long* first, unsigned long* last, CBankFile::CompareDataOffset comp) -- STLport introsort tail over a bank's entry indices: more than 16 elements -> insertion-sort the first 16, then unguarded linear inserts for the rest; otherwise one insertion sort
+-// Leaf: __final_insertion_sort
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D3ED0, 75 bytes, `ret 4` (__fastcall: first in ecx, last in edx, the
+-// one-pointer comparator by value on the stack -- the SGI/STLport algorithm TUs are /Gr).
+-// Callers: 0x009D06E4 and 0x009D498A (the CBankFile entry sort by data offset).
+-// Callees: 0x009D3B90 __insertion_sort (landed STL_insertionsort_009d3b90) and 0x009D2FC0 __unguarded_linear_insert
+-// (landed global_unguardedlinearinsert_009d2fc0), both instantiated for CBankFile::CompareDataOffset.
+-// Identity: catalogued as "CBankFile_IntroSort" (descriptive); the shape is STLport's __final_insertion_sort with
+-// __stl_threshold = 16 and __unguarded_insertion_sort(_aux) inlined (the `_Tp*` value-type tag vanishes).
+-// Shape: the element count test `last - first > 16` is strength-reduced to the byte difference `and eax,-4 ; cmp eax,40h`;
+-// the loop is a for (test before the first pass); the comparator is re-pushed from its own argument slot.
+-// Layout: the comparator holds the bank (retail CBankFile model of the landed siblings; only its pointer is passed here).
+-struct CBankFile_Retail;
+-
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
+-    const CBankFile_Retail* m_pBank;
+-};
+-
+-void __fastcall __insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp);                // 0x009D3B90
+-void __fastcall __unguarded_linear_insert(unsigned long* last, unsigned long value, CompareDataOffset comp);   // 0x009D2FC0
+-
+-static const int __stl_threshold = 16;
+-
+-inline void __unguarded_insertion_sort_aux(unsigned long* first, unsigned long* last, unsigned long*, CompareDataOffset comp)
+-{
+-    for (unsigned long* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, *i, comp);
+-}
+-
+-inline void __unguarded_insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp)
+-{
+-    __unguarded_insertion_sort_aux(first, last, (unsigned long*)0, comp);
+-}
+-
+-void __fastcall __final_insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp)
+-{
+-    if (last - first > __stl_threshold) {
+-        __insertion_sort(first, first + __stl_threshold, comp);
+-        __unguarded_insertion_sort(first + __stl_threshold, last, comp);
+-    }
+-    else
+-        __insertion_sort(first, last, comp);
+-}
+\ No newline at end of file
++// void std::__final_insertion_sort<unsigned long *, CBankFile::CompareDataOffset>(unsigned long *, unsigned long *, CBankFile::CompareDataOffset)
++// Leaf: ??$__final_insertion_sort@PAKVCompareDataOffset@CBankFile@@@std@@YIXPAK0VCompareDataOffset@CBankFile@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D3ED0, 75 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/std_sortheap_009d42b0.cpp b/rebuild/src/compiled/00/9d/std_sortheap_009d42b0.cpp
+--- a/rebuild/src/compiled/00/9d/std_sortheap_009d42b0.cpp
++++ b/rebuild/src/compiled/00/9d/std_sortheap_009d42b0.cpp
+@@ -1,5 +1,5 @@
+-// std::sort_heap(unsigned long* first, unsigned long* last, CompareDataOffset comp) -- STLport heap-sort tail of a bank's entry indices by data offset: pop the heap root to the back until one element remains
+-// Leaf: ??$sort_heap@PAKUCompareDataOffset@@@std@@YIXPAK0UCompareDataOffset@@@Z
++// void std::sort_heap<unsigned long *, CBankFile::CompareDataOffset>(unsigned long *, unsigned long *, CBankFile::CompareDataOffset)
++// Leaf: ??$sort_heap@PAKVCompareDataOffset@CBankFile@@@std@@YIXPAK0VCompareDataOffset@CBankFile@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D42B0, 78 bytes (+ int3 padding to 80), `__fastcall` (/Gr algorithm TU: first in
+ //   ecx, last in edx, the 4-byte comparator on the stack), `ret 4`.
+ // Identity (proven): _RandomAccessIterator = unsigned long*, _Compare = CompareDataOffset. its callee 0x009D3750 is the landed __adjust_heap over entry indices with CBankFile::CompareDataOffset and its caller the __partial_sort 0x009D4620 of the same sort (whose __introsort_loop 0x009D48C0 is landed); catalog binding ??$sort_heap@PAKUCompareDataOffset@@@std@@..., which this source defines.
+@@ -9,42 +9,7 @@
+ // Shape: STLport 4.6 `while (last - first > 1) pop_heap(first, last--, comp);` with pop_heap / __pop_heap_aux / __pop_heap
+ //   inline (the landed sort_heap 0x0097B2C0 model): `*(last - 1)` is read into the value before `*(last - 1) = *first`, the
+ //   comparator word is cached in ebx and pushed straight from it.
+-class CBankFile;
+-// CBankFile::CompareDataOffset (Ego_r.pdb, nested, 4 bytes), at namespace scope as in the landed relatives (catalog spelling).
+-struct CompareDataOffset {
+-    CBankFile* BankFile;                            // +0x00
+-    bool operator()(unsigned long a, unsigned long b);   // 0x009CC640
+-};
+-typedef CompareDataOffset TComp;
+-namespace std {
+-
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);   // 0x009D3750
+-
+-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
+-                       _Tp __val, _Compare __comp, _Distance*)
+-{
+-    *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+-}
+-template <class _RandomAccessIterator, class _Tp, class _Compare>
+-inline void __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
+-{
+-    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
+-}
+-template <class _Tp> inline _Tp* __value_type(_Tp* const&) { return (_Tp*)0; }
+-template <class _RandomAccessIterator, class _Compare>
+-inline void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    __pop_heap_aux(__first, __last, __value_type(__first), __comp);
+-}
+-template <class _RandomAccessIterator, class _Compare>
+-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    while (__last - __first > 1)
+-        pop_heap(__first, __last--, __comp);
+-}
+-template void __fastcall sort_heap<unsigned long*, TComp>(unsigned long*, unsigned long*, TComp);
+-}   // namespace std
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/STL_partialsort_009d4620.cpp b/rebuild/src/compiled/00/9d/STL_partialsort_009d4620.cpp
+--- a/rebuild/src/compiled/00/9d/STL_partialsort_009d4620.cpp
++++ b/rebuild/src/compiled/00/9d/STL_partialsort_009d4620.cpp
+@@ -1,93 +1,7 @@
+-// std::__partial_sort(unsigned long* first, unsigned long* middle, unsigned long* last, unsigned long*, CBankFile::CompareDataOffset comp) -- introsort depth-limit fallback of a bank's entry-index sort: heap the prefix, pop every index whose data offset is lower from the rest into it, then heap-sort the prefix
+-// Leaf: ??$__partial_sort@
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4620, 168 bytes (+ int3 padding), `ret 0Ch` (/Gr algorithm TU: first
+-//   in ecx, middle in edx; last, the value-type tag pointer and the one-pointer comparator on the stack).
+-// Identity: called by the __introsort_loop @ 0x009D48C0 (`partial_sort(first, last, last, comp)`) of the CBankFile entry
+-//   sort (CBankFile::CompareDataOffset, Ego_r.pdb; landed relatives __unguarded_partition 0x009D2ED0, __adjust_heap
+-//   0x009D3750, __push_heap 0x009D3040, __insertion_sort 0x009D3B90, __final_insertion_sort 0x009D3ED0). The catalog
+-//   label "heapsort_and_extract_min" is descriptive.
+-// Callees: __make_heap(first, middle, comp, _Tp*, _Distance*) @ 0x009D3CF0 (`push 0` x2), CPackedUIntArray::operator[]
+-//   @ 0x00A629F0 (the inlined GetEntryDataOffset), __adjust_heap @ 0x009D3750, sort_heap @ 0x009D42B0.
+-// Layout: the retail CBankFile model of the landed siblings (RuntimeData +0x20, 12-byte records with DataOffset +0;
+-//   PackedDataOffset +0x38, packed when its Size word, +4, is non-zero); engine/CBankFile.h's default layout disagrees.
+-// Shape: STLport make_heap / __pop_heap inline; the comparator inline (left offset parked in the comparator's dead
+-//   argument slot, the bank in esi); `middle` spilled to the `push ecx` word because `i` takes ebx.
+-#include "engine/CArray.h"
+-
+-struct CRuntimeData {                              // CBankFile::CRuntimeData, 12 bytes
+-    unsigned long DataOffset;                      // +0x00
+-    unsigned long DataSize;                        // +0x04
+-    unsigned char DataType;                        // +0x08
+-    bool          Valid;                           // +0x09
+-};
+-
+-struct CPackedUIntArray {                          // 16 bytes
+-    unsigned long* PackedInts;                     // +0x00
+-    unsigned long  Size;                           // +0x04 (0: not packed, use RuntimeData)
+-    unsigned char  Bits;                           // +0x08
+-    unsigned long  Bias;                           // +0x0C
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return Size != 0; }
+-};
+-
+-struct CBankFile_Retail {                          // the retail layout (engine/CBankFile.h disagrees with the bytes)
+-    void*                     __vftable;           // +0x00
+-    unsigned long             Size;                // +0x04
+-    unsigned char             Symbols[0x0c];       // +0x08
+-    unsigned char             Checksums[0x0c];     // +0x14
+-    CArray<CRuntimeData>      RuntimeData;         // +0x20
+-    unsigned char             UpdateData[0x0c];    // +0x2c
+-    CPackedUIntArray          PackedDataOffset;    // +0x38
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-};
+-
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
+-    const CBankFile_Retail* m_pBank;
+-    bool operator()(unsigned long a, unsigned long b) const
+-    {
+-        return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+-    }
+-};
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);   // 0x009D3750
+-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
+-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*,
+-                            _Distance*);   // 0x009D3CF0
+-template <class _RandomAccessIterator, class _Compare>
+-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp);   // 0x009D42B0
+-
+-template <class _RandomAccessIterator, class _Compare>
+-inline void make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    __make_heap(__first, __last, __comp, (unsigned long*)0, (int*)0);
+-}
+-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
+-                       _Tp __val, _Compare __comp, _Distance*)
+-{
+-    *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+-}
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*,
+-                               _Compare __comp)
+-{
+-    make_heap(__first, __middle, __comp);
+-    for (_RandomAccessIter __i = __middle; __i < __last; ++__i)
+-        if (__comp(*__i, *__first))
+-            __pop_heap(__first, __middle, __i, _Tp(*__i), __comp, (int*)0);
+-    sort_heap(__first, __middle, __comp);
+-}
+-template void __fastcall __partial_sort<unsigned long*, unsigned long, CompareDataOffset>(unsigned long*, unsigned long*,
+-                                                                                       unsigned long*, unsigned long*,
+-                                                                                       CompareDataOffset);
+-}
+\ No newline at end of file
++// void std::__partial_sort<unsigned long *, unsigned long, CBankFile::CompareDataOffset>(unsigned long *, unsigned long *, unsigned long *, unsigned long *, CBankFile::CompareDataOffset)
++// Leaf: ??$__partial_sort@PAKKVCompareDataOffset@CBankFile@@@std@@YIXPAK000VCompareDataOffset@CBankFile@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4620, 168 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"
+diff --git a/rebuild/src/compiled/00/9d/STL_introsortloop_009d48c0.cpp b/rebuild/src/compiled/00/9d/STL_introsortloop_009d48c0.cpp
+--- a/rebuild/src/compiled/00/9d/STL_introsortloop_009d48c0.cpp
++++ b/rebuild/src/compiled/00/9d/STL_introsortloop_009d48c0.cpp
+@@ -1,94 +1,7 @@
+-// std::__introsort_loop(unsigned long* first, unsigned long* last, unsigned long*, int depth_limit, CBankFile::CompareDataOffset comp) -- introsort recursion of a bank's entry-index sort by data offset: median-of-three partition until 16 indices remain, partial (heap) sort when the depth budget runs out
+-// Leaf: ??$__introsort_loop@
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D48C0, 136 bytes, `ret 0Ch` (/Gr algorithm TU: first in ecx, last in
+-//   edx; the value-type tag pointer, the depth limit and the one-pointer comparator on the stack).
+-// Identity: called by the CBankFile entry sort 0x009D06DA (`__lg(n) * 2`) and recursively by itself; comparator
+-//   CBankFile::CompareDataOffset (Ego_r.pdb; the landed relatives 0x009D2ED0 / 0x009D3750 / 0x009D3ED0 hold the model).
+-//   The catalog label "introsort_partial_uint_quicksort" is descriptive.
+-// Callees: __median(a, b, c, comp) @ 0x009D2E40 (out of line: the inlined GetEntryDataOffset is too big for six
+-//   copies), __unguarded_partition(first, last, *median, comp) @ 0x009D2ED0 (landed), __partial_sort(first, last,
+-//   last, (_Tp*)0, comp) @ 0x009D4620 (this chunk), itself.
+-// Shape: the shape of the turning-animation loop 0x0087E530: `while (last - first > 16)`, the comparator push hoisted
+-//   above the depth test, `--depth_limit` written back to its argument slot, `last = cut`.
+-#include "engine/CArray.h"
+-
+-struct CRuntimeData {                              // CBankFile::CRuntimeData, 12 bytes
+-    unsigned long DataOffset;                      // +0x00
+-    unsigned long DataSize;                        // +0x04
+-    unsigned char DataType;                        // +0x08
+-    bool          Valid;                           // +0x09
+-};
+-
+-struct CPackedUIntArray {                          // 16 bytes
+-    unsigned long* PackedInts;                     // +0x00
+-    unsigned long  Size;                           // +0x04 (0: not packed, use RuntimeData)
+-    unsigned char  Bits;                           // +0x08
+-    unsigned long  Bias;                           // +0x0C
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return Size != 0; }
+-};
+-
+-struct CBankFile_Retail {                          // the retail layout (engine/CBankFile.h disagrees with the bytes)
+-    void*                     __vftable;           // +0x00
+-    unsigned long             Size;                // +0x04
+-    unsigned char             Symbols[0x0c];       // +0x08
+-    unsigned char             Checksums[0x0c];     // +0x14
+-    CArray<CRuntimeData>      RuntimeData;         // +0x20
+-    unsigned char             UpdateData[0x0c];    // +0x2c
+-    CPackedUIntArray          PackedDataOffset;    // +0x38
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-};
+-
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
+-    const CBankFile_Retail* m_pBank;
+-    bool operator()(unsigned long a, unsigned long b) const
+-    {
+-        return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+-    }
+-};
+-
+-namespace std {
+-const int __stl_threshold = 16;
+-
+-template <class _Tp, class _Compare>
+-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp);   // 0x009D2E40
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot,
+-                                                   _Compare __comp);   // 0x009D2ED0
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*,
+-                               _Compare __comp);   // 0x009D4620
+-template <class _RandomAccessIter, class _Compare>
+-inline void partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Compare __comp)
+-{
+-    __partial_sort(__first, __middle, __last, (unsigned long*)0, __comp);
+-}
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit,
+-                                 _Compare __comp)
+-{
+-    while (__last - __first > __stl_threshold) {
+-        if (__depth_limit == 0) {
+-            partial_sort(__first, __last, __last, __comp);
+-            return;
+-        }
+-        --__depth_limit;
+-        _RandomAccessIter __cut =
+-            __unguarded_partition(__first, __last,
+-                                  _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
+-                                  __comp);
+-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
+-        __last = __cut;
+-    }
+-}
+-template void __fastcall __introsort_loop<unsigned long*, unsigned long, int, CompareDataOffset>(unsigned long*,
+-                                                                                               unsigned long*,
+-                                                                                               unsigned long*, int,
+-                                                                                               CompareDataOffset);
+-}
+\ No newline at end of file
++// void std::__introsort_loop<unsigned long *, unsigned long, int, CBankFile::CompareDataOffset>(unsigned long *, unsigned long *, unsigned long *, int, CBankFile::CompareDataOffset)
++// Leaf: ??$__introsort_loop@PAKKHVCompareDataOffset@CBankFile@@@std@@YIXPAK00HVCompareDataOffset@CBankFile@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D48C0, 136 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D0630, its retail object file.
++#include "../src/compiled/00/9d/CPackedBlockAllocator_RebuildFreeList_009d0630.cpp"

@@ -1,14 +1,16 @@
-diff --git a/00/74/CCreatureActionUndeadRiseUp_IsBlockable_0074dcd0.cpp b/00/74/CCreatureActionUndeadRiseUp_IsBlockable_0074dcd0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/74/CCreatureActionUndeadRiseUp_IsBlockable_0074dcd0.cpp
-@@ -0,0 +1,9 @@
+diff --git a/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_IsBlockable_0074dcd0.cpp b/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_IsBlockable_0074dcd0.cpp
+--- a/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_IsBlockable_0074dcd0.cpp
++++ b/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_IsBlockable_0074dcd0.cpp
+@@ -1,4 +1,9 @@
+-bool __fastcall CCreatureAction_UndeadRiseUp_IsBlockable()
 +// public: virtual bool __thiscall CCreatureAction_UndeadRiseUp::IsBlockable(void) const
 +// Leaf: ?IsBlockable@CCreatureAction_UndeadRiseUp@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0074DCD0.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +class CCreatureAction_UndeadRiseUp { public: virtual bool IsBlockable() const; };  // PDB declaration (bodiless)
 +bool CCreatureAction_UndeadRiseUp::IsBlockable() const
-+{
-+    return true;
+ {
+     return true;
+-}
+\ No newline at end of file
 +}

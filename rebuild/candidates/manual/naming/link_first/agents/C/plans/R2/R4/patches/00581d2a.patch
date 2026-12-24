@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitiveFadeAlpha_00581d2a.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitiveFadeAlpha_00581d2a.cpp
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitiveFadeAlpha_00581d2a.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitiveFadeAlpha_00581d2a.cpp
+@@ -1,3 +1,7 @@
++// public: float __thiscall CTCInventory::GetContextSensitiveFadeAlpha(long) const
++// Leaf: ?GetContextSensitiveFadeAlpha@CTCInventory@@QBEMJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00581D2A.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s",on)
+ // CTCInventory::GetContextSensitiveFadeAlpha(long)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581D2A, oracle length 36 bytes.
+@@ -25,9 +29,9 @@
+         iterator operator+(long n) const { return iterator(p + n); }
+         T& operator*() const { return *p; }
+     };
+-    iterator begin() { return iterator(first); }
++    iterator begin() const { return iterator(first); }
+     unsigned long size() const { return (unsigned long)(last - first); }
+-    T& operator[](unsigned long n) { return *(begin() + n); }
++    T& operator[](unsigned long n) const { return *(begin() + n); }
+ };
+ 
+ // Call-surface view of CFadeInFadeOutBase (0x1C-byte element of the vector).
+@@ -38,17 +42,17 @@
+ 
+ // Retail CTCInventory view: the vector sits at +0x160 (PDB +0x188; every container member
+ // ahead of it is 4 bytes smaller in retail -- see the batch README container-size rule).
+-struct CTCInventory_Retail {
++class CTCInventory { public:
+     unsigned char                          _pad_0x000[0x160];
+     CRetailVector<CFadeInFadeOutBaseCalls> ContextSensitiveFadeTimes;   // +0x160
+-    float GetContextSensitiveFadeAlpha(long index);
++    float GetContextSensitiveFadeAlpha(long index) const;
+ };
+ 
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x004348D0 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ (was ?GetAlpha@CFadeInFadeOutBaseCalls@@QAEMXZ)
+ class CFadeInFadeOutBase { public: float GetFadeInOutAlpha() const; };
+-float CTCInventory_Retail::GetContextSensitiveFadeAlpha(long index)
++float CTCInventory::GetContextSensitiveFadeAlpha(long index) const
+ {
+     // Inactive fader => fully opaque (1.0f from the .rdata constant pool), else the fader's alpha.
+     // Retail shares one `ret 4` between the two arms: that is the size-optimised layout, which
+@@ -56,4 +60,4 @@
+     if (!this->ContextSensitiveFadeTimes[index].Active)
+         return 1.0f;
+     return reinterpret_cast<const CFadeInFadeOutBase*>(&(this->ContextSensitiveFadeTimes[index]))->GetFadeInOutAlpha();
+-}
+\ No newline at end of file
++}

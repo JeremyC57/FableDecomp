@@ -1,0 +1,230 @@
+diff --git a/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp b/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp
+--- a/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp
++++ b/rebuild/src/compiled/00/4c/std_unguardedlinearinsert_004c1ec0.cpp
+@@ -1,5 +1,5 @@
+-// std::__unguarded_linear_insert(NGraphicAppearance::CMeshInfo* last, NGraphicAppearance::CMeshInfo value, CSortPrimaryMeshesFirst comp) -- STLport insertion step: shift elements up while comp(value, *next) holds, then drop value into the hole
+-// Leaf: __unguarded_linear_insert
++// void std::__unguarded_linear_insert<NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesFirst>(NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesFirst)
++// Leaf: ??$__unguarded_linear_insert@PAVCMeshInfo@NGraphicAppearance@@V12@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@V12@VCSortPrimaryMeshesFirst@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C1EC0, length 66 bytes, `ret 10h` (__fastcall /Gr algorithm TU: last in
+ // ecx, the 12-byte value and the 4-byte comparator on the stack).
+ // Callers: the inlined __linear_insert of __insertion_sort<CMeshInfo*, CSortPrimaryMeshesFirst> (0x004C4AC0, 0x004C516D).
+@@ -9,20 +9,24 @@
+ // so the loop condition is invariant: VC7.1 evaluates it once (the bit, spilled to a dead frame byte) and the
+ // "true" arm becomes an unconditional backward copy loop (no exit, so esi is used without being saved); the
+ // "false" arm stores value at last.
+-struct CMeshInfo {                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++namespace NGraphicAppearance {
++class CMeshInfo { public:                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
+     long Index;                           // +0x00
+     float SizeX;                          // +0x04
+     unsigned char PrimaryMesh : 1;        // +0x08 bit 0
+ };
++}
++using NGraphicAppearance::CMeshInfo;
+ 
+ class CSortPrimaryMeshesFirst { public:          // 4-byte comparator slot passed by value
+-    void* m_context;
+     bool operator()(const CMeshInfo& a, const CMeshInfo& b) const { return a.PrimaryMesh; }
+ };
+ 
+-void __fastcall __unguarded_linear_insert(CMeshInfo* last, CMeshInfo value, CSortPrimaryMeshesFirst comp)
++namespace std {
++template <class RandomAccessIter, class T, class Compare> void __fastcall __unguarded_linear_insert(RandomAccessIter last, T value, Compare comp)
+ {
+-    CMeshInfo* next = last;
++    RandomAccessIter next = last;
+     --next;
+     while (comp(value, *next)) {
+         *last = *next;
+@@ -30,4 +34,6 @@
+         --next;
+     }
+     *last = value;
+-}
+\ No newline at end of file
++}
++template void __fastcall __unguarded_linear_insert(CMeshInfo*, CMeshInfo, CSortPrimaryMeshesFirst);
++}
+diff --git a/rebuild/src/compiled/00/4c/std_unguardedinsertionsortaux_004c2b90.cpp b/rebuild/src/compiled/00/4c/std_unguardedinsertionsortaux_004c2b90.cpp
+--- a/rebuild/src/compiled/00/4c/std_unguardedinsertionsortaux_004c2b90.cpp
++++ b/rebuild/src/compiled/00/4c/std_unguardedinsertionsortaux_004c2b90.cpp
+@@ -1,5 +1,5 @@
+-// std::__unguarded_insertion_sort_aux(NGraphicAppearance::CMeshInfo* first, NGraphicAppearance::CMeshInfo* last, NGraphicAppearance::CMeshInfo*, CSortPrimaryMeshesFirst comp) -- STLport: unguarded linear insert of every element of [first, last)
+-// Leaf: __unguarded_insertion_sort_aux
++// void std::__unguarded_insertion_sort_aux<NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesFirst>(NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo *, CSortPrimaryMeshesFirst)
++// Leaf: ??$__unguarded_insertion_sort_aux@PAVCMeshInfo@NGraphicAppearance@@V12@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@00VCSortPrimaryMeshesFirst@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2B90, length 105 bytes, `ret 8` (__fastcall /Gr algorithm TU: first in
+ // ecx, last in edx, the value-type tag pointer and the 4-byte comparator on the stack).
+ // Callers: the two __final_insertion_sort<CMeshInfo*, CSortPrimaryMeshesFirst> tails (0x004C38E7, 0x004C5755).
+@@ -10,17 +10,21 @@
+ // Comparator: CSortPrimaryMeshesFirst reads only its left operand (`a.PrimaryMesh`): a primary value enters the
+ // unconditional (exit-less) backward copy loop, any other value is stored back into its own slot.
+ // Shape: last is spilled to the frame (`mov [esp+4],edx`), the hoisted predicate bit to a dead frame byte.
+-struct CMeshInfo {                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++namespace NGraphicAppearance {
++class CMeshInfo { public:                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
+     long Index;                           // +0x00
+     float SizeX;                          // +0x04
+     unsigned char PrimaryMesh : 1;        // +0x08 bit 0
+ };
++}
++using NGraphicAppearance::CMeshInfo;
+ 
+ class CSortPrimaryMeshesFirst { public:          // 4-byte comparator slot passed by value
+-    void* m_context;
+     bool operator()(const CMeshInfo& a, const CMeshInfo& b) const { return a.PrimaryMesh; }
+ };
+ 
++namespace std {
+ inline void __unguarded_linear_insert(CMeshInfo* last, CMeshInfo value, CSortPrimaryMeshesFirst comp)   // out of line: 0x004C1EC0
+ {
+     CMeshInfo* next = last;
+@@ -33,8 +37,10 @@
+     *last = value;
+ }
+ 
+-void __fastcall __unguarded_insertion_sort_aux(CMeshInfo* first, CMeshInfo* last, CMeshInfo*, CSortPrimaryMeshesFirst comp)
++template <class RandomAccessIter, class T, class Compare> void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
+ {
+-    for (CMeshInfo* i = first; i != last; ++i)
++    for (RandomAccessIter i = first; i != last; ++i)
+         __unguarded_linear_insert(i, CMeshInfo(*i), comp);
+-}
+\ No newline at end of file
++}
++template void __fastcall __unguarded_insertion_sort_aux(CMeshInfo*, CMeshInfo*, CMeshInfo*, CSortPrimaryMeshesFirst);
++}
+diff --git a/rebuild/src/compiled/00/4c/STL_insertionsort_004c5100.cpp b/rebuild/src/compiled/00/4c/STL_insertionsort_004c5100.cpp
+--- a/rebuild/src/compiled/00/4c/STL_insertionsort_004c5100.cpp
++++ b/rebuild/src/compiled/00/4c/STL_insertionsort_004c5100.cpp
+@@ -1,36 +1,23 @@
+-// std::__insertion_sort(CMeshInfo* first, CMeshInfo* last, CSortPrimaryMeshesFirst comp) -- STLport insertion sort over NGraphicAppearance::CMeshInfo with __linear_insert inlined: a primary mesh info shifts the run up one slot (out-of-line __copy_backward) and goes first, a non-primary one goes through the out-of-line __unguarded_linear_insert
+-// Leaf: ?__insertion_sort@@YIXPAUCMeshInfo@@0VCSortPrimaryMeshesFirst@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5100, 135 bytes, `ret 4` (__fastcall: first in ecx, last in edx, the
+-// 4-byte comparator on the stack -- the SGI/STLport algorithm TUs are /Gr).
+-// Callees: 0x004C2070 __copy_backward(first, last, result, const random_access_iterator_tag&, ptrdiff_t*) (landed as
+-// global_CopyBackwardSElement12004c2070), 0x004C1EC0 __unguarded_linear_insert(last, value, comp) (`ret 10h`).
+-// Callers: the landed __final_insertion_sort 0x004C5720 (twice). Sibling: 0x004C5190 (CSortPrimaryMeshesLast, landed; this
+-// row is its recipe with the comparator's sense flipped -- retry pass agent901).
+-// Element (Ego_r.pdb): NGraphicAppearance::CMeshInfo { long Index; float SizeX; uchar PrimaryMesh:1; } -- 12-byte POD.
+-// Comparator: CSortPrimaryMeshesFirst tests only the left operand's bit (`test bl,1`), i.e. `a.PrimaryMesh`; the
+-// out-of-line unguarded insert tests the same single bit.
+-// Label: catalogued as `_Insertion_sort1<CMeshInfo*, CSortPrimaryMeshesFirst>` (Dinkumware name); the code is STLport's
+-// `__insertion_sort` with `__linear_insert(first, i, *i, comp)` inlined.
+-// Shape: the by-value `*i` is a POD block copy held in edi/ebp/ebx (`mov eax,esi` first); `*first = val` is three dword
+-// stores; copy_backward's empty iterator tag is a const-reference temporary that VC7.1 homes over the LIVE comparator
+-// slot (`lea eax,[esp+20h]`) -- only when the real __copy_backward body is defined out of line in the TU (GOTCHAS
+-// "empty tag over a LIVE argument slot"; an extern declaration gives the tag its own frame dword).
+-struct random_access_iterator_tag {
+-    random_access_iterator_tag() { }
+-};
+-
+-struct CMeshInfo {                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
++// void std::__insertion_sort<NGraphicAppearance::CMeshInfo *, CSortPrimaryMeshesFirst>(NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo *, CSortPrimaryMeshesFirst)
++// Leaf: ??$__insertion_sort@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0VCSortPrimaryMeshesFirst@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5100, 135 bytes.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++namespace NGraphicAppearance {
++class CMeshInfo { public:                        // NGraphicAppearance::CMeshInfo (Ego_r.pdb, 12 bytes, POD)
+     long Index;                           // +0x00
+     float SizeX;                          // +0x04
+     unsigned char PrimaryMesh : 1;        // +0x08 bit 0
+ };
++}
++using NGraphicAppearance::CMeshInfo;
+ 
+ class CSortPrimaryMeshesFirst { public:           // 4-byte comparator slot passed by value
+-    void* m_context;
+     bool operator()(const CMeshInfo& a, const CMeshInfo& b) const { return a.PrimaryMesh; }
+ };
+ 
+ // The real __copy_backward body (0x004C2070), out of line in the TU.
++namespace std {
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ #pragma auto_inline(off)
+ __declspec(noinline) CMeshInfo* __fastcall __copy_backward(CMeshInfo* first, CMeshInfo* last, CMeshInfo* result,
+                                                            const random_access_iterator_tag&, int*)
+@@ -41,7 +28,7 @@
+ }
+ #pragma auto_inline(on)
+ 
+-void __fastcall __unguarded_linear_insert(CMeshInfo* last, CMeshInfo value, CSortPrimaryMeshesFirst comp);   // 0x004C1EC0
++template <class RandomAccessIter, class T, class Compare> void __fastcall __unguarded_linear_insert(RandomAccessIter last, T value, Compare comp);   // 0x004C1EC0
+ 
+ inline CMeshInfo* copy_backward(CMeshInfo* first, CMeshInfo* last, CMeshInfo* result)
+ {
+@@ -58,10 +45,12 @@
+         __unguarded_linear_insert(last, value, comp);
+ }
+ 
+-void __fastcall __insertion_sort(CMeshInfo* first, CMeshInfo* last, CSortPrimaryMeshesFirst comp)
++template <class RandomAccessIter, class Compare> void __fastcall __insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp)
+ {
+     if (first == last)
+         return;
+-    for (CMeshInfo* i = first + 1; i != last; ++i)
++    for (RandomAccessIter i = first + 1; i != last; ++i)
+         __linear_insert(first, i, *i, comp);
+-}
+\ No newline at end of file
++}
++template void __fastcall __insertion_sort(CMeshInfo*, CMeshInfo*, CSortPrimaryMeshesFirst);
++}
+diff --git a/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5720_004c5720.cpp b/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5720_004c5720.cpp
+--- a/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5720_004c5720.cpp
++++ b/rebuild/src/compiled/00/4c/global_FinalInsertionSortSElement12004c5720_004c5720.cpp
+@@ -1,32 +1,23 @@
+-// SGI __final_insertion_sort<SElement12*, Compare>(12-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
++// void std::__final_insertion_sort<NGraphicAppearance::CMeshInfo *, CSortPrimaryMeshesFirst>(NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo *, CSortPrimaryMeshesFirst)
++// Leaf: ??$__final_insertion_sort@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0VCSortPrimaryMeshesFirst@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5720, oracle length 80 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; cmp eax,10h ; jle S ; push ebx ; mov ebx,[comp] ; push edi ; lea edi,[ecx+0xc0] ; push ebx ; mov edx,edi ; call __insertion_sort ; push ebx ; push 0 ; mov edx,esi ; mov ecx,edi ; call __unguarded_insertion_sort_aux ; pop edi ; pop ebx ; pop esi ; ret 4 ; S: mov edx,[comp] ; push edx ; mov edx,esi ; call __insertion_sort ; pop esi ; ret 4
+-// SGI-STL `__final_insertion_sort(first, last, comp)`: ranges longer than __stl_threshold (16)
+-// get `__insertion_sort(first, first + 16, comp)` @ 0x004C5100 followed by
+-// `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)` @ 0x004C2B90; shorter
+-// ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+-// (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+-// is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-void __fastcall InsertionSort_004c5100(SElement12* first, SElement12* last, SCompare comp);   // 0x004C5100
+-void __fastcall UnguardedInsertionSortAux_004c2b90(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x004C2B90
+-
+-void __fastcall FinalInsertionSort_SElement12_004c5720(SElement12* first, SElement12* last, SCompare comp)
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++namespace NGraphicAppearance { class CMeshInfo { public: long Index; float SizeX; unsigned char PrimaryMesh : 1; }; }
++class CSortPrimaryMeshesFirst { };
++namespace std {
++template <class RandomAccessIter, class Compare>
++void __fastcall __insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp);                          // 0x004C5100
++template <class RandomAccessIter, class T, class Compare>
++void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, T*, Compare comp);        // 0x004C2B90
++template <class RandomAccessIter, class Compare>
++void __fastcall __final_insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_004c5100(first, first + 16, comp);
+-        UnguardedInsertionSortAux_004c2b90(first + 16, last, (SElement12*)0, comp);
++        __insertion_sort(first, first + 16, comp);
++        __unguarded_insertion_sort_aux(first + 16, last, (NGraphicAppearance::CMeshInfo*)0, comp);
+     }
+     else
+-        InsertionSort_004c5100(first, last, comp);
+-}
+\ No newline at end of file
++        __insertion_sort(first, last, comp);
++}
++}
++template void __fastcall std::__final_insertion_sort(NGraphicAppearance::CMeshInfo*, NGraphicAppearance::CMeshInfo*, CSortPrimaryMeshesFirst);

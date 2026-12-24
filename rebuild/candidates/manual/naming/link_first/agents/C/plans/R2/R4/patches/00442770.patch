@@ -1,0 +1,103 @@
+diff --git a/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp b/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
+--- a/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
++++ b/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
+@@ -1,5 +1,5 @@
+-// std::vector<unsigned int>::resize(unsigned int new_size, const unsigned int& x) -- STLport resize: erase the tail, or fill-insert copies of x at the end
+-// Leaf: ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
++// public: void __thiscall std::vector<float, std::allocator<float>>::resize(unsigned int, float const &)
++// Leaf: ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z
+ // Retail: Fable.exe @ 0x00442770, 87 bytes, `ret 8`; 11 callers (0x0043A43C ... 0x00BCD702) -- the body is shared
+ // (COMDAT-folded) by every vector of a 4-byte trivially assignable element; unsigned int per the catalog label.
+ // Body: if (new_size < size()) erase(begin() + new_size, end()) inline, its copy through STLport __copy_trivial
+@@ -9,6 +9,7 @@
+ //   const T&) take it by reference -- the caller 0x0049BA82 pushes the address of its local (`lea eax,[esp+8] ; push eax`)
+ //   and this body forwards that word unchanged to 0x00441020. Bytes unchanged; the graded symbol is now ...QAEXIABI@Z.
+ // Shape: /O2 (16-aligned entry).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include <string.h>
+ namespace std {
+ template <class T> class allocator {};
+@@ -42,5 +43,5 @@
+             insert(end(), new_size - size(), x);
+     }
+ };
+-template void vector<unsigned int>::resize(unsigned int, const unsigned int&);
+-}
+\ No newline at end of file
++template void vector<float>::resize(unsigned int, const float&);
++}
+diff --git a/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp b/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp
+--- a/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp
++++ b/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp
+@@ -11,6 +11,7 @@
+ // Layout: retail CArray<T> is three pointers (begin/end/capacity); OpinionValues at +0.
+ // Leaf: TransferBinaryIn@COpinionSet
+ #include "fable_compiler.h"
++#include "stlport/fable_containers.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -67,20 +68,16 @@
+     FABLE_FORCEINLINE bool ReadBool() { unsigned char value; Read(&value, sizeof(value)); return value != 0; }
+ };
+ 
+-template<class T> class CArray { public:                       // retail CArray<T>: begin/end/capacity
+-    T* m_begin; T* m_end; T* m_capacity;
+-    unsigned long size() const { return (unsigned long)(m_end - m_begin); }
+-    void resize(unsigned long n, const T& value);       // 0x00442770
+-};
+-template<class T> inline T* GetData(CArray<T>& a)
++
++template<class T> inline T* GetData(std::vector<T>& a)
+ {
+     if (a.size() > 0)
+-        return a.m_begin;
++        return a.begin();
+     return reinterpret_cast<T*>(&a);
+ }
+ 
+ class COpinionSet { public:
+-    CArray<float> OpinionValues;           // +0x00
++    std::vector<float> OpinionValues;           // +0x00
+     void TransferBinaryIn(CMemoryDataInputStream& stream);
+ };
+ 
+@@ -89,4 +86,4 @@
+     unsigned long count = stream.ReadULong();
+     OpinionValues.resize(count, 0.0f);
+     stream.ReadBlock(GetData(OpinionValues), OpinionValues.size() * sizeof(float));
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp b/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp
+--- a/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp
++++ b/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp
+@@ -7,18 +7,10 @@
+ // Layout: Ego_r.pdb CIDrawEnvironmentTextureSet {CArray<long> Textures, CArray<float> Blends}; retail CArrays are 12-byte
+ //   STLport vectors (Blends at +0xC, not the PDB's +0x10).
+ // Shape: the loop is VC7.1's 4x unroll of the plain per-index body; 1 - blend is hoisted.
+-template <class T> class CArray { public:             // retail STLport vector, 12 bytes
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long n) { return _M_start[n]; }
+-    const T& operator[](long n) const { return _M_start[n]; }
+-    void resize(unsigned long n, const T& value);   // 0x004428F0 (long) / 0x00442770 (float)
+-};
++#include "stlport/fable_containers.h"
+ struct CIDrawEnvironmentTextureSet {
+-    CArray<long>  Textures;                    // +0x00
+-    CArray<float> Blends;                      // +0x0c
++    std::vector<long>  Textures;                    // +0x00
++    std::vector<float> Blends;                      // +0x0c
+ };
+ // NF479 (Codex pass 29 name fixes): the class is NEnvironmentInternal::CBlendedEnvironmentTheme and both members are const (Ego_r / FableWin
+ //   ?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z and
+@@ -44,4 +36,4 @@
+         result.Blends[i] = from.Blends[i] * (1.0f - blend);
+     }
+     CompactTextureSet(result, count);
+-}
+\ No newline at end of file
++}

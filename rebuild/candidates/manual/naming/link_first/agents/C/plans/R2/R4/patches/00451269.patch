@@ -1,0 +1,105 @@
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp
+@@ -1,11 +1,23 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_N(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree_base<std::pair<EObjectAugmentationType const, float>, std::allocator<std::pair<EObjectAugmentationType const, float>>>::_Rb_tree_base<std::pair<EObjectAugmentationType const, float>, std::allocator<std::pair<EObjectAugmentationType const, float>>>(std::allocator<std:
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451269.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
++enum EObjectAugmentationType { };
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class V> struct _Rb_tree_node { bool _M_color; _Rb_tree_node* _M_parent; _Rb_tree_node* _M_left; _Rb_tree_node* _M_right; V _M_value_field; };
++template <class T> class allocator { public: allocator() { } T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; } };
++template <class V, class T, class A> class _STLP_alloc_proxy : public A {
++public:
++    V _M_data;
++    _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
++};
++template <class V, class A> struct _Rb_tree_base {
++    _STLP_alloc_proxy<_Rb_tree_node<V>*, _Rb_tree_node<V>, allocator<_Rb_tree_node<V> > > _M_header;
++    _Rb_tree_base(const A& a) : _M_header(allocator<_Rb_tree_node<V> >(), 0) { _M_header._M_data = _M_header.allocate(1); }
++};
++typedef pair<const EObjectAugmentationType, float> TValue;
++template _Rb_tree_base<TValue, allocator<TValue> >::_Rb_tree_base(const allocator<TValue>&);
++}
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitN_00451a5b.cpp
+@@ -1,5 +1,10 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_N(unsigned long variant);
+-struct ListNodeOwner_00451a5b { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451a5b* ListNode_Init_N(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451a5b* ListNodeOwner_00451a5b::ListNode_Init_N(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_N(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, float>, std::_Select1st<std::pair<EObjectAugmentationType const, float>>, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, float>>>::_Rb_tree<EObjectAugmentat
++// Leaf: ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451A5B.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EObjectAugmentationType { };
++typedef std::pair<const EObjectAugmentationType, float> TValue;
++template std::_Rb_tree<EObjectAugmentationType, TValue, std::_Select1st<TValue>, std::less<EObjectAugmentationType>, std::allocator<TValue> >::_Rb_tree(const std::less<EObjectAugmentationType>&, const std::allocator<TValue>&);
+diff --git a/rebuild/src/compiled/00/45/stdmapEObjectAugmentationTypefloatstdlessEObjectAugmentationTypestdallocatorstdp_map_00453536.cpp b/rebuild/src/compiled/00/45/stdmapEObjectAugmentationTypefloatstdlessEObjectAugmentationTypestdallocatorstdp_map_00453536.cpp
+--- a/rebuild/src/compiled/00/45/stdmapEObjectAugmentationTypefloatstdlessEObjectAugmentationTypestdallocatorstdp_map_00453536.cpp
++++ b/rebuild/src/compiled/00/45/stdmapEObjectAugmentationTypefloatstdlessEObjectAugmentationTypestdallocatorstdp_map_00453536.cpp
+@@ -1,31 +1,10 @@
+-// std::map<T_00453536>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451A5B); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_00453536@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00453536.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451A5B (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_00453536 {
+-    void _Rb_tree_00451a5b(char* a, char* b);
+-    map_T_00453536* map();
+-};
+-}
+-
+-std::map_T_00453536* std::map_T_00453536::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_00451a5b(p, q);
+-    return (map_T_00453536*)this;
+-}
+\ No newline at end of file
++// public: __thiscall std::map<EObjectAugmentationType, float, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, float>>>::map<EObjectAugmentationType, float, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, float>>>(v
++// Leaf: ??0?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00453536.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#include "stlport/fable_map.h"
++enum EObjectAugmentationType { };
++template std::map<EObjectAugmentationType, float, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, float> > >::map();

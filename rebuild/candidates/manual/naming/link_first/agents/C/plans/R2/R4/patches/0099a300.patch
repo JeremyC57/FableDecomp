@@ -1,35 +1,11 @@
-diff --git a/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a300.cpp b/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a300.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a300.cpp
-@@ -0,0 +1,30 @@
-+// Leaf: ??1CBaseClassNonCopyable@@MAE@XZ
-+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHING_STATEACCESS
-+#define FABLE_RETAIL_NSCRIPT
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
-+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
-+#include "fable_string.h"
-+#include "engine/CThing.h"
-+#include "engine/CCountedPointer.h"
-+#include "engine/CScriptThing.h"
-+#include "engine/NTCScriptedControl_CActionMoveTo.h"
-+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
-+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+diff --git a/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a300.cpp b/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a300.cpp
+--- a/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a300.cpp
++++ b/rebuild/src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a300.cpp
+@@ -17,6 +17,7 @@
+ #include "engine/NTCScriptedControl_CActionMoveTo.h"
+ #include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+ #include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
 +class CBaseClassNonCopyable;
-+CBaseClass::~CBaseClass()
-+{
-+}
-+
-+CBaseClassNonCopyable::~CBaseClassNonCopyable()
-+{
-+}
-+inline CTCScriptedControl::CActionBase::~CActionBase() { }
-+NTCScriptedControl::CActionDropGenericBox::~CActionDropGenericBox() { }
-+NTCScriptedControl::CActionTurnToFacePosition::~CActionTurnToFacePosition() { }
+ CBaseClass::~CBaseClass()
+ {
+ }

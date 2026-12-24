@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp
+--- a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp
+@@ -68,7 +68,12 @@
+ 
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
+ #include "engine/CIntelligentPointer.h"
++
+ 
+ struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
+     virtual void v00();
+@@ -196,14 +201,9 @@
+ bool __fastcall IsThingInRangeOfPound(const CThing& creature, const CThing& target);                // 0x00961B90
+ }
+ 
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>
+-    virtual void v00();
+-    CIntelligentPointerConstThing(CThing* item);                    // 0x004A96F0
+-    FABLE_FORCEINLINE CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ struct CAIStateGroup_IceTrollPoundGroundAttack : CAIStateGroupBase {
+-    CIntelligentPointerConstThing PTarget;      // +0x14
++    CIntelligentPointer<CThing> PTarget;      // +0x14
+     protected:
+     virtual bool IsRunnable();
+     public:
+@@ -217,11 +217,11 @@
+         if (enemy && !(((CThingEnemy*)enemy)->m_flags91 & 1) && (((CThingEnemy*)enemy)->m_flags6c & 8)) {
+             GetPredictedTargetPosForThing(*PBrain->PCreature, *enemy);
+             if (IsThingInRangeOfPound(*PBrain->PCreature, *enemy)) {
+-                CIntelligentPointerConstThing target(enemy);
++                CIntelligentPointer<CThing> target(enemy);
+                 PTarget = target;
+                 return true;
+             }
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}

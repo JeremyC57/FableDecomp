@@ -1,0 +1,89 @@
+diff --git a/rebuild/src/compiled/00/6b/CArraypairlongCRegisteredMusicEntry_pushback_006bf410.cpp b/rebuild/src/compiled/00/6b/CArraypairlongCRegisteredMusicEntry_pushback_006bf410.cpp
+--- a/rebuild/src/compiled/00/6b/CArraypairlongCRegisteredMusicEntry_pushback_006bf410.cpp
++++ b/rebuild/src/compiled/00/6b/CArraypairlongCRegisteredMusicEntry_pushback_006bf410.cpp
+@@ -1,17 +1,7 @@
+-// CArray<pair<long,CRegisteredMusicEntry>>::push_back(const value_type& x) -- STLport push_back: copy-construct x at the end, or grow through _M_insert_overflow
+-// Leaf: ?push_back@?$CArray@
++// public: void __thiscall CArray<std::pair<long, CMusicManager::CRegisteredMusicEntry>>::push_back(std::pair<long, CMusicManager::CRegisteredMusicEntry> const &)
++// Leaf: ?push_back@?$CArray@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@@QAEXABU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006BF410, 105 bytes (+ int3 padding), thiscall `ret 4`.
+-// Callers: CMusicManager::RegisterMusic 0x006BE080 (landed: `Entries.push_back(CRegisteredMusicPair(key, value))`).
+-// Callees: CWideString::CWideString(const CWideString&) @ 0x0099B720 (twice, SrcFileName and DstFileName),
+-//   vector<pair<long, CRegisteredMusicEntry>>::_M_insert_overflow(pos, x, const __false_type&, 1, true) @ 0x006BF1A0 (landed).
+-// Layout: STLport vector {_M_start, _M_finish, _M_end_of_storage} (12 bytes); pair<long, CRegisteredMusicEntry> is
+-//   24 bytes: first +0, SrcFileName +4, DstFileName +8, Gain +0xC, Offset +0x10, CacheToHD +0x14 (Ego_r.pdb).
+-// Shape: the STLport 4.x vector::push_back body written in the CArray member (a CArray wrapper calling an in-class
+-//   vector::push_back is not inlined: VC emits a 5-byte `jmp`): `if (_M_finish != _M_end_of_storage._M_data) { _Copy_Construct(_M_finish, x);
+-//   ++_M_finish; } else _M_insert_overflow(_M_finish, x, _IsPODType(), 1UL, true);` -- the implicit pair and entry
+-//   copy constructors inline under the placement null test; the empty tag temporary takes the `x` argument slot.
+-// Label correction: the catalog `Vector_PushBackMusicEntry` is descriptive; Ego_r.pdb names
+-//   ?push_back@?$CArray@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@@QAEXABU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@Z (the CArray member).
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
+ class CWideString {
+@@ -37,8 +27,7 @@
+ 
+ struct __false_type { __false_type() { } };
+ 
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+ };
+@@ -94,4 +83,4 @@
+ }
+ 
+ template void CArray<std::pair<long, CMusicManager::CRegisteredMusicEntry> >::push_back(
+-    const std::pair<long, CMusicManager::CRegisteredMusicEntry>&);
+\ No newline at end of file
++    const std::pair<long, CMusicManager::CRegisteredMusicEntry>&);
+diff --git a/rebuild/src/compiled/00/6b/CLongKeyedWideRecordMap006bf500_Add_006bf500.cpp b/rebuild/src/compiled/00/6b/CLongKeyedWideRecordMap006bf500_Add_006bf500.cpp
+--- a/rebuild/src/compiled/00/6b/CLongKeyedWideRecordMap006bf500_Add_006bf500.cpp
++++ b/rebuild/src/compiled/00/6b/CLongKeyedWideRecordMap006bf500_Add_006bf500.cpp
+@@ -9,6 +9,9 @@
+ // Callees: CWideString copy ctor @ 0x0099B720 (x2), the pair vector's push_back @ 0x006BF410 (manifest
+ // "Vector_PushBackMusicEntry"), ~CWideString @ 0x0099B510 (x2).
+ // Shape: the pair temporary copies the key word, then the value memberwise (two string copies out of line).
++template <class T0> class CArray;
++namespace std { template <class T0, class T1> class pair; }
++class CMusicManager { public: class CRegisteredMusicEntry; };
+ class CWideString { public:
+     void* m_pData;
+     CWideString(const CWideString& other);          // 0x0099B720
+@@ -21,17 +24,23 @@
+     long        m_0c;                               // +0x0c
+     bool        m_10;                               // +0x10
+ };
+-struct SWideRecord {                                // 24 bytes
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++namespace std {
++template <> class pair<long, CMusicManager::CRegisteredMusicEntry > { public:                                // 24 bytes
+     long             Key;                           // +0x00
+     SWideRecordValue Value;                         // +0x04
+-    SWideRecord(const long& key, const SWideRecordValue& value) : Key(key), Value(value) { }
++    pair(const long& key, const SWideRecordValue& value) : Key(key), Value(value) { }
+ };
+-struct CWideRecordVector {
++}
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry > SWideRecord;
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++template <> class CArray<std::pair<long, CMusicManager::CRegisteredMusicEntry> > { public:
+     SWideRecord* m_pFirst;                          // +0x00
+     SWideRecord* m_pLast;                           // +0x04
+     SWideRecord* m_pEnd;                            // +0x08
+-    void push_back(const SWideRecord& record);      // 0x006BF410
++    void push_back(std::pair<long, CMusicManager::CRegisteredMusicEntry> const&);      // 0x006BF410
+ };
++typedef CArray<std::pair<long, CMusicManager::CRegisteredMusicEntry> > CWideRecordVector;
+ struct CLongKeyedWideRecordMap006bf500 {
+     CWideRecordVector m_Pairs;                      // +0x00
+     unsigned char     m_flag0C;                     // +0x0c
+@@ -43,4 +52,4 @@
+ {
+     m_Pairs.push_back(SWideRecord(key, value));
+     m_NeedsSort = true;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerDie_OnActivate_008d6920.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerDie_OnActivate_008d6920.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerDie_OnActivate_008d6920.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerDie_OnActivate_008d6920.cpp
+@@ -6,7 +6,6 @@
+ class CThingAICreature { public:
+     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+ };
+-namespace NCreatureMode {
+ struct CModeBase;
+ struct CThing {
+     unsigned char _pad00[0x10];
+@@ -20,8 +19,9 @@
+ 
+ struct CModeStandBase : CModeBase {
+     unsigned char _pad08[0x60];                    // +0x08 .. +0x68
+-    void OnActivate();                             // 0x008621A0
++    virtual void OnActivate();                             // 0x008621A0
+ };
++namespace NCreatureMode {
+ }
+ 
+ class CMainGameComponent {
+@@ -45,4 +45,4 @@
+         ((CThingAICreature*)m_pThing)->SuspendAI(true, 0);
+     m_framesToDie = (long)(CMainGameComponent::GetConstantFPS() * 2.0f);
+ }
+-}
+\ No newline at end of file
++}

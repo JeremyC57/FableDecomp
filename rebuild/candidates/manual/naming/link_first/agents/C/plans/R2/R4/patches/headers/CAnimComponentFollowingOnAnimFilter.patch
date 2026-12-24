@@ -1,0 +1,26 @@
+diff --git a/rebuild/include/engine/CAnimComponentFollowingOnAnimFilter.h b/rebuild/include/engine/CAnimComponentFollowingOnAnimFilter.h
+--- a/rebuild/include/engine/CAnimComponentFollowingOnAnimFilter.h
++++ b/rebuild/include/engine/CAnimComponentFollowingOnAnimFilter.h
+@@ -76,14 +76,22 @@
+ #pragma pack(push, 1)
+ class CAnimComponentFollowingOnAnimFilter {
+ public:
++#ifdef FABLE_RETAIL_CANIMCOMPONENTFOLLOWINGONANIMFILTER_FLAT_CLONE
++    // Opt-in (row 0x005DB460): declarations only, in the place of the flattened vptr; no layout change.
++    virtual class CAnimComponentBase* Clone() const;               // 0x005DB460
++public:
++#else
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char _pad_0x04[0x4];                            // +0x04
+     long          NextFilter_TablePos;                       // +0x08 CDefString::TablePos
+ };
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(72, sizeof(CAnimComponentFollowingOnAnimFilter) == 0xc);
++#ifndef FABLE_RETAIL_CANIMCOMPONENTFOLLOWINGONANIMFILTER_FLAT_CLONE
+ FABLE_STATIC_ASSERT_AT(73, offsetof(CAnimComponentFollowingOnAnimFilter, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(74, offsetof(CAnimComponentFollowingOnAnimFilter, NextFilter_TablePos) == 0x8);
+ 
+ #endif // FABLE_RETAIL_CANIMCOMPONENTFOLLOWINGONANIMFILTER

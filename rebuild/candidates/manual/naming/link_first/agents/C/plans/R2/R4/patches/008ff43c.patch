@@ -1,11 +1,34 @@
-diff --git a/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_scalardeletingdestructor_008ff43c.cpp b/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_scalardeletingdestructor_008ff43c.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_scalardeletingdestructor_008ff43c.cpp
-@@ -0,0 +1,6 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_scalardeletingdestructor_008ff43c.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_scalardeletingdestructor_008ff43c.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_scalardeletingdestructor_008ff43c.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_scalardeletingdestructor_008ff43c.cpp
+@@ -1,18 +1,12 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 +// public: virtual void * __thiscall CAIStateGroup_MinionGuardReactToPlayerWithWeapon::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF43C.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+#pragma optimize("s", on)
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGPLAYERCREATURE_SPEED_DELETE   // the pointer's scalar deleting destructor stays in the speed form of its home
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CBaseObjectPointer;
++#pragma pack(push, 1)
++#include "engine/CIntelligentPointer.h"
++#pragma pack(pop)
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_MinionGuardReactToPlayerWithWeapon_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 32))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
 +#include "../src/compiled/00/8f/CAIStateGroupMinionGuardReactToPlayerWithWeapon_CAIStateGroupMinionGuardReactToPlayerWithWeapon_008ff418.cpp"

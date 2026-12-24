@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b800.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b800.cpp
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b800.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b800.cpp
+@@ -56,4 +56,4 @@
+ {
+     GetDataFromDef();
+ }
+-}
+\ No newline at end of file
++}

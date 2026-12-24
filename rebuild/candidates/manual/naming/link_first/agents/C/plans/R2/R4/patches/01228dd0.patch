@@ -1,16 +1,19 @@
-diff --git a/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp b/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
-new file mode 100644
---- /dev/null
-+++ b/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
-@@ -0,0 +1,11 @@
-+struct AutoTinyThunkTarget
-+// Leaf: ?GlobalMethodTailThunk_01228dd0@@YIXXZ
-+{
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
+@@ -1,10 +1,11 @@
+ struct AutoTinyThunkTarget
+ // Leaf: ?GlobalMethodTailThunk_01228dd0@@YIXXZ
+ {
+-    void Invoke_004d1d50();
 +
-+};
-+extern AutoTinyThunkTarget g_AutoTinyThunkObject_013b8a54;
+ };
+ extern AutoTinyThunkTarget g_AutoTinyThunkObject_013b8a54;
 +class CCRCSymbolMap { public: virtual  ~CCRCSymbolMap(); };  // PDB declaration (bodiless)
-+void __fastcall GlobalMethodTailThunk_01228dd0()
-+{
+ void __fastcall GlobalMethodTailThunk_01228dd0()
+ {
+-    g_AutoTinyThunkObject_013b8a54.Invoke_004d1d50();
+-}
+\ No newline at end of file
 +    ((CCRCSymbolMap*)&g_AutoTinyThunkObject_013b8a54)->CCRCSymbolMap::~CCRCSymbolMap();
 +}

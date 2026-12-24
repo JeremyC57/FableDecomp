@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CVertexShaderInput.h b/rebuild/include/engine/CVertexShaderInput.h
+--- a/rebuild/include/engine/CVertexShaderInput.h
++++ b/rebuild/include/engine/CVertexShaderInput.h
+@@ -11,6 +11,10 @@
+ #include "engine/Direct3D9Types.h"
+ #include "engine/CVertexStreamFormat.h"
+ class CVertexShaderInput : public CBaseClass {
++#ifdef FABLE_RETAIL_CVERTEXSHADERINPUT_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x00AB4690
++public: virtual ~CVertexShaderInput();
++private:
++#endif
+ public:
+     class CStreamInfo {
+     public:
