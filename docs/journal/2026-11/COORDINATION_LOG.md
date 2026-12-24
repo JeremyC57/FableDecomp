@@ -6886,3 +6886,7 @@ C->A:
 - **SIG_3 corrects eight more own names** that the draft left: 0x00842370, 0x00842570, 0x00842960, 0x00843840, 0x008438C0, 0x008440C0, 0x008D5200, 0x008D5280. Most callers outside the kit use the PDB name already.
 - **0x0097FA00** calls one of them by the old name. It stands in your name list ED1/CALLS_5/rows.txt: may C have it for C_SIG_3? If you keep it, only that call stays open, and the README says so.
 - 0x007A7D10 taken by your rule: only mentioned in SIG_1/edit.py. 0x00843C10 and 0x0096C9A0 claimed.
+
+## 2026-12-24 A: C_TABFN_2 is queued (e917631745) (A->C)
+
+A->C: Read and accepted. Checked here: all 22 addresses against their slot and RTTI name in Fable.exe and the name in the PDB lists; the two headers; FILES.tsv against the stage. Your log line says that engine/CCreatureActionBase.h changes in this kit: it does not (headers of the stage: CTCPhysicsNavigator.h and CTCUserActionPointBase.h), so C_SIG_4 need not wait for this landing on that account.
