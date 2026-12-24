@@ -1,0 +1,37 @@
+// CPlayerGui::PeekGuiDef() -- the player GUI definition; loaded by name on first use
+// Leaf: ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+// Name: Ego_r.pdb and FableWin.pdb, public static.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
+// Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
+//   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/CGameDefinitionManager.h"
+
+const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+{
+    if (PGuiDef.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
+    return *PGuiDef;
+}

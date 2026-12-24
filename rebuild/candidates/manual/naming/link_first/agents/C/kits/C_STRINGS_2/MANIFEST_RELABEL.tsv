@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+009a0550	CBasicString<char>	CBasicString<char>	CBasicString_char	CBasicString_char
+009a07a0	CCharStringData	CCharStringData	CBasicString_009a07a0	CBasicString_009a07a0
+009a07f0	CCharStringData	CCharStringData	CBasicString_009a07f0	CBasicString_009a07f0
+009e6fa0	std	__linear_insert<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, CCompareString<CSymbolMap::CSymbolInfo>>	AddGossip	CGameScriptInterface
+009e7d30	std	__introsort_loop<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, int, CCompareString<CSymbolMap::CSymbolInfo>>	__introsort_loop<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, long, CCompareString<CSymbolMap::CSymbolInfo>>	std

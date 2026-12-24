@@ -1,0 +1,6 @@
+coordinator/objeq_rename.py, object of HEAD v object with the changed headers; the map holds the renames that are allowed
+00ab7c20 (no rename): OBJEQ_RENAME PASS (0 map lines, 18 sections, 26 symbols)
+009a1140 (no rename): OBJEQ_RENAME PASS (0 map lines, 6 sections, 16 symbols)
+009a2000 (no rename): OBJEQ_RENAME PASS (0 map lines, 20 sections, 37 symbols)
+009a3c20 (no rename): OBJEQ_RENAME FAIL (0 map lines, 40 sections, 74 symbols)
+009a3c20 (GetStringExtents _W -> G): OBJEQ_RENAME PASS (1 map lines, 40 sections, 74 symbols)

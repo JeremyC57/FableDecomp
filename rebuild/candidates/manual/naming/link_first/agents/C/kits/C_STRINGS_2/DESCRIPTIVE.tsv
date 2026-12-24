@@ -1,0 +1,5 @@
+action	address	symbol	basis	note
+delete	009a0b00	?dtor_CInputProcessManager@CInputProcessManager@@QAEXXZ	retired	was:?dtor_CInputProcessManager@CInputProcessManager@@QAEXXZ
+add	0099b070	?FindCharPos@CWideString@@QBEJG@Z	best-evidence:pdb-name-wchar-mangling	PDB name CWideString::FindCharPos in VC7.1's default wchar_t mangling: the PDB sets spell the parameter `_W`, the lane builds `unsigned short` `G` (as 0x00540320)
+add	009a14e0	?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z	best-evidence:pdb-name-wchar-mangling	PDB name CStreamingFontBank::GetStringExtents (Ego_r.pdb, FableWin.pdb) in VC7.1's default wchar_t mangling: the PDB sets spell the parameter `_W`, the lane builds `unsigned short` `G` (as 0x00540320)
+add	00ab7b00	?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z	best-evidence:pdb-name-wchar-mangling	PDB name CStaticFontBank::GetStringExtents (Ego_r.pdb, FableWin.pdb) in VC7.1's default wchar_t mangling: the PDB sets spell the parameter `_W`, the lane builds `unsigned short` `G` (as 0x00540320)
