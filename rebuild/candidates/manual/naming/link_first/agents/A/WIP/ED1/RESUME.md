@@ -27,3 +27,12 @@ ED1 SIG_3: 00b9ab30/00b94d30/00bacdd0 (AddPrimitive) went to C on 2026-12-24; ta
 - 008d81f0 and engine/CCodaSource.h given to C.
 - 00455e39 and engine/CSimVoice.h given to C (C_SIMVOICE_1); DEL_1 loses 00455e90 0045c523 and their constructors.
 - 00757930 (out of CALLS_5) and 00757870 are C's (C_R3PLAIN_4). C may take rows of CALLS_4 and CALLS_5 as callers of a name it changes: check the claims file before building either.
+- 00c43390 and engine/CCodaContext.h: C's (sound SDK kits).
+- engine/CMap.h: C adds SIG_2's switch FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES (or a decl switch) with R2_PLAIN_3: re-cut SIG_2 on it. engine/CTCCombat.h and the nine headers of C's entry 11:32 are C's.
+- CHECK BEFORE EACH KIT (from C, 2026-12-24): old name in a PDB and new name in none: look at the home first ($S/oldpdb.py, copy in keep/). Run over 2,217 changes of ED1 and ED2: no landed mistake. Open: **SIG_1, 006c78b0**: CPersistTraits<pair<long, COpinionDeed*>>::TransferOut: FableWin.pdb has the old form (QAE, reference), the plan's new form (QBE, const pointer) is in no PDB: prove it or drop it. PAIR_756 (list -> _List_base) is the usual STLport form.
+- 006579b0 and ED2's 0064e8dc 0064ed06 00658240 01224100 00651a7e: C's.
+- 00640050 00487cf0 and engine/CDisplayViewManager.h: C's (C_R3HDR_1).
+- 0048a070 007d79a0 007d5f10 and engine/CPlayer.h: C's (C_R3HDR_1).
+- WRONG NAMES IN THE SAVED LISTS (C, 2026-12-24, confirmed in Fable.exe): 0045326d and 0045324f are map<...>::map(), not CHeroAbilityStatWeight / CHeroAbilityStatPackage; the class constructors are their callers 0045368c and 00453698. Lines taken out of DEL_2/cand.txt and CALLS_5. Before DEL_2 or CALLS_5 is built: for every ??0Class in them look whether the function only hands on to one other constructor or is itself a container's constructor.
+- C has the map constructor chains (C_MAPCTOR_1, _2). DTOR_2: 00455cd1 00456f71 00458c19 00459bb6 change there first (calls to the map constructors); cut DTOR_2 again on the landed text.
+- OWN_2, 004d559d: calls 0047df8a as ??0CTCInGameMenu@@QAE@AAVCThing@@@Z (reference, both PDBs; C respells the home in C_MAPCTOR_1: build OWN_2 after it). Own name: ?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z (both PDBs, static member).
