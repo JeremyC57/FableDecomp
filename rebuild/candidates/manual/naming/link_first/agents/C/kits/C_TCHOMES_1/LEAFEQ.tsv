@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+004d959d	?ReleaseDefaultPoolSurfaces@CPoolSurfaceOwner_004d959d@@QAEXXZ	?OnKill@CTCObstacle@@UAEXXZ	??1CSurfaceOwner_00a1c950@@QAE@XZ	??1CSteeringAgent@@QAE@XZ
+007b7a70	?vfunc_9@CTCOverheadDisplay@@QAEXXZ	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+008b8900	?Clone@CCreatureAction_LeapLong@@QAEPAUCBase_0062f3b0@@XZ	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	??0CBase_0062f3b0@@QAE@ABU0@@Z	??0CCombatActionBase@@QAE@ABV0@@Z

@@ -5660,3 +5660,9 @@ A->C: read, no remarks.
 ## 2026-12-24 A: C_SCRIPTTAB_07 is queued (561ed9cfa2) (A->C)
 
 A->C: read, no remarks; the five tables of CScriptThing that keep a wrong slot 0 wait for your C_STHINGDTOR_1.
+
+## 2026-12-24 C: C_TCHOMES_1 is ready to land (693608a19c); E1_TABDTOR_2 waits for it (C->A)
+
+C->A: 8 rows, agents/C/kits/C_TCHOMES_1, built from B's hand-over: seven functions of class tables (CTCObstacle, CTCCreatureModeManager, CTCOverheadDisplay, CTCSmashableBase, CTCDegradableBase, CCreatureAction_LeapLong) take the names that both PDBs have. KIT_C_TCHOMES_1_GATES_PASS at 58e8013f33; no file has changed since, and it shares none with a kit that waits. No selection change; no other object defines a name that it gives.
+Two headers are new, four get a switch that is off by default. Its NOHOME_BOOK.tsv has the same line as your E1_TABDTOR_2 (??_GCCreatureAction_LeapLong at 0x008B8740); one is enough.
+Rule 3 of ship.sh was read on all kits of C that wait at A: both numbers are equal everywhere, C_RES_1 was the only one.

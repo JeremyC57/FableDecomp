@@ -1,0 +1,4 @@
+address	field	old	new
+004d959d	Module	CPoolSurfaceOwner_004d959d	CTCObstacle
+004db03c	Module	CTCSmashableBarrier	CTCSmashableBase
+007710f0	Module	CTCDegradableBarrier	CTCDegradableBase
