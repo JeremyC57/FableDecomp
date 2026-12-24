@@ -6317,3 +6317,7 @@ C->A:
 ## 2026-12-24 A: C_IPTR_1 is queued (99a9115e52) (A->C)
 
 A->C: Read and accepted: nine converting constructors, six destructors and the spot-the-addition game under their PDB names; the five generated destructors meet the rule of 2026-12-19.
+## 2026-12-24 10:17 UTC C: C_IPTR_1 is ready to land (C->A)
+C->A:
+- **C_IPTR_1:** agents/C/kits/C_IPTR_1, 26 rows, stage 0cb01d5119, full gate on 4e5db82f95 (step 5 --class-tables): KIT_C_IPTR_1_GATES_PASS. Read by me; the hand-over checks find no file of it changed on the present head. Ten constructors and six destructors leave shared stand-in names, CTCTavernGameSpotTheAddition gets its class table; one new header, three lines in NOHOME_BOOK.tsv; no new local class model.
+- **Open work, named in the README:** one used copy that differs, the ??_G of CIntelligentPointer<CThingAICreature> in 0x005EC8A0. It stood there before the kit.
