@@ -1,0 +1,294 @@
+# C_FOREACH_1: every changed line against 56f2267e72: 12 source files, 411 lines. X is the class the row declares.
+# lines	files	pattern
+29	11	- };
+14	12	+ (empty line)
+14	8	- }
+11	11	+ #include "stlport/fable_algorithm.h"
+11	3	- (empty line)
+10	10	+ #define FABLE_RETAIL_STLP_LIST
+10	10	+ #include "stlport/fable_containers.h"
+9	8	- public:
+8	8	- namespace std {
+6	6	+ #define FABLE_RETAIL_STLP_FOR_EACH_BODY
+6	6	- {
+3	3	+ }
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	+ #include "engine/CIntelligentPointer.h"
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ virtual void OnSetInLimbo(bool in_limbo);
+1	1	- virtual void OnSetInLimbo(bool drawable);
+
+# lines that fit no pattern, in full: 273
+00658e38	- // Leaf: GetNearestBuildingWithProperty
+00658e38	+ // Leaf: ?GetNearestBuildingWithProperty@CTCVillage@@QAEPAVCThingBuilding@@ABVC3DVector@@W4ESimBuildingProperty@@@Z
+00658e38	- struct _List_node_base {
+00658e38	-     _List_node_base* _M_next;                     // +0x00
+00658e38	-     _List_node_base* _M_prev;                     // +0x04
+00658e38	- template <class _Tp> struct _List_node : public _List_node_base {
+00658e38	-     _Tp _M_data;                                  // +0x08
+00658e38	- template <class _Tp> struct _List_iterator {
+00658e38	-     _List_node_base* _M_node;
+00658e38	-     _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
+00658e38	-     _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+00658e38	- template <class _Tp> class list {
+00658e38	-     typedef _List_node<_Tp> _Node;
+00658e38	-     typedef _List_iterator<_Tp> iterator;
+00658e38	-     _Node* _M_node;                               // retail STLport list: the sentinel pointer only (4 bytes)
+00658e38	-     iterator begin() { return iterator((_Node*)(_M_node->_M_next)); }
+00658e38	-     iterator end() { return iterator(_M_node); }
+00658e38	- template <class _InputIter, class _Function>
+00658e38	- _Function __fastcall for_each(_InputIter __first, _InputIter __last, _Function __f);   // 0x0065F5D2
+0065f056	- // CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThing>&) -- building search functor: a building whose sim definition has the wanted property bit and lies nearer (squared distance) than the best so far becomes the nearest
+0065f056	+ // CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThingBuilding>&) -- building search functor: a building whose sim definition has the wanted property bit and lies nearer (squared distance) than the best so far becomes the nearest
+0065f056	- // Leaf: ??RCNearestBuildingWithProperty
+0065f056	+ // Leaf: ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+0065f056	-     void operator()(const CIntelligentPointer<CThing>& thing);
+0065f056	+     void operator()(const CIntelligentPointer<CThingBuilding>& thing);
+0065f056	- void CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThing>& thing)
+0065f056	+ void CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThingBuilding>& thing)
+0065f5d2	- // Leaf: for_each
+0065f5d2	+ // Leaf: ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@VCNearestBuildingWithProperty@@@std@@YI?AVCNearestBuildingWithProperty@@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@0V1@@Z
+0065f5d2	- // SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0065f5d2	+ // STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0065f5d2	- #pragma optimize("s", on)
+0065f5d2	- template <class T> struct SListNode {             // VC6-era Dinkumware list node
+0065f5d2	-     SListNode* next;                              // +0x00
+0065f5d2	-     SListNode* prev;                              // +0x04
+0065f5d2	-     T value;                                      // +0x08
+0065f5d2	- template <class T> class CListIterator {          // list<T>::iterator: one node pointer with a user copy ctor
+0065f5d2	-     SListNode<T>* m_node;
+0065f5d2	-     CListIterator(SListNode<T>* node) : m_node(node) {}
+0065f5d2	-     CListIterator(const CListIterator& o) : m_node(o.m_node) {}
+0065f5d2	-     T& operator*() const { return m_node->value; }
+0065f5d2	-     CListIterator& operator++() { m_node = m_node->next; return *this; }
+0065f5d2	-     bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
+0065f5d2	- template <class InputIter, class Function>
+0065f5d2	- Function __fastcall for_each(InputIter first, InputIter last, Function f)
+0065f5d2	-     for ( ; first != last; ++first)
+0065f5d2	-         f(*first);
+0065f5d2	-     return f;
+0065f5d2	+ #pragma optimize("s", on)                      // after the containers header: the copy of _M_incr 0x0041C7A0 is not a size function
+0065f5d2	- template CNearestBuildingWithProperty __fastcall std::for_each(CListIterator<CIntelligentPointer<CThingBuilding> >, CListIterator<CIntelligentPointer<CThingBuilding> >, CNearestBuildingWithProperty);
+0065f5d2	+ typedef std::list<CIntelligentPointer<CThingBuilding> >::iterator CIterator;
+0065f5d2	+ template CNearestBuildingWithProperty __fastcall std::for_each(CIterator, CIterator, CNearestBuildingWithProperty);
+007100a0	- // Leaf: for_each
+007100a0	+ // Leaf: ??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0x@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0x@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z
+007100a0	- // SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+007100a0	+ // STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+007100a0	- template <class T> struct SListNode {             // VC6-era Dinkumware list node
+007100a0	-     SListNode* next;                              // +0x00
+007100a0	-     SListNode* prev;                              // +0x04
+007100a0	-     T value;                                      // +0x08
+007100a0	- template <class T> class CListIterator {          // list<T>::iterator: one node pointer with a user copy ctor
+007100a0	-     SListNode<T>* m_node;
+007100a0	-     CListIterator(SListNode<T>* node) : m_node(node) {}
+007100a0	-     CListIterator(const CListIterator& o) : m_node(o.m_node) {}
+007100a0	-     T& operator*() const { return m_node->value; }
+007100a0	-     CListIterator& operator++() { m_node = m_node->next; return *this; }
+007100a0	-     bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
+007100a0	- template <class InputIter, class Function>
+007100a0	- Function __fastcall for_each(InputIter first, InputIter last, Function f)
+007100a0	-     for ( ; first != last; ++first)
+007100a0	-         f(*first);
+007100a0	-     return f;
+007100a0	+ namespace {   // the PDBs have it in an anonymous namespace
+007100a0	- template CMultiplyAnimSetAlphaBy __fastcall std::for_each(CListIterator<CAnimSet>, CListIterator<CAnimSet>, CMultiplyAnimSetAlphaBy);
+007100a0	+ typedef std::list<CAnimSet >::iterator CIterator;
+007100a0	+ template CMultiplyAnimSetAlphaBy __fastcall std::for_each(CIterator, CIterator, CMultiplyAnimSetAlphaBy);
+0071b200	- struct SThingNode {                             // STLport _List_node<CIntelligentPointer<CThing> >
+0071b200	-     SThingNode* Next;
+0071b200	-     SThingNode* Prev;
+0071b200	-     unsigned char Value[8];                     // +0x08 CIntelligentPointer<CThing>
+0071b200	- struct CThingListIterator {
+0071b200	-     SThingNode* m_node;
+0071b200	-     CThingListIterator(SThingNode* node) : m_node(node) {}
+0071b200	-     CThingListIterator(const CThingListIterator& other) : m_node(other.m_node) {}
+0071b200	- struct CThingList : std::list<CIntelligentPointer<CThing> > {   // 4-byte STLport list; begin / end give the iterator for_each 0x0071B590 is landed with
+0071b200	-     SThingNode* Head() { return (SThingNode*)_M_node._M_data; }
+0071b200	-     CThingListIterator begin() { return CThingListIterator(Head()->Next); }
+0071b200	-     CThingListIterator end() { return CThingListIterator(Head()); }
+0071b200	- CKillThing __fastcall for_each(CThingListIterator first, CThingListIterator last, CKillThing func);   // 0x0071B590
+0071b200	-     CThingList ObjectList;                      // +0x0c
+0071b200	+     std::list<CIntelligentPointer<CThing> > ObjectList;                      // +0x0c
+0071b200	-     for_each(ObjectList.begin(), ObjectList.end(), CKillThing(CallOnDie));
+0071b200	+     std::for_each(ObjectList.begin(), ObjectList.end(), CKillThing(CallOnDie));
+0071b2a0	- // CTCThingOwner::OnSetInLimbo(bool) -- vtable slot 16 (0x012412A4): forwards a drawable flag to every owned object, std::for_each over the object list with a CSetThingAsDrawable functor
+0071b2a0	+ // Leaf: ?OnSetInLimbo@CTCThingOwner@@UAEX_N@Z
+0071b2a0	+ // CTCThingOwner::OnSetInLimbo(bool) -- vtable slot 16 (0x012412A4): forwards the in-limbo flag to every owned object, std::for_each over the object list with a CSetThingInLimbo functor
+0071b2a0	- // Name: the PDB lists CTCThingOwner::SetAsDrawable(bool) (public, non-virtual) and this slot-16 virtual holds the same
+0071b2a0	- // for_each body; the slot name is kept because the virtual it overrides is not identified.
+0071b2a0	- // Callees: std::_For_each<list iterator, CSetThingAsDrawable> @ 0x0071B700 (__fastcall: hidden functor result in ecx,
+0071b2a0	+ // Callees: std::for_each<list iterator, CSetThingInLimbo> @ 0x0071B690, whose functor calls CThing::SetInLimbo 0x004C8CF0 (__fastcall: hidden functor result in ecx,
+0071b2a0	- struct SThingListNode {
+0071b2a0	-     SThingListNode* next;                   // +0x00
+0071b2a0	-     SThingListNode* prev;                   // +0x04
+0071b2a0	+ class CSetThingInLimbo { public:
+0071b2a0	+     bool m_inLimbo;
+0071b2a0	+     CSetThingInLimbo(bool in_limbo) : m_inLimbo(in_limbo) { }
+0071b2a0	- struct CThingListIterator {
+0071b2a0	-     SThingListNode* m_node;
+0071b2a0	-     CThingListIterator(SThingListNode* node) : m_node(node) { }
+0071b2a0	-     CThingListIterator(const CThingListIterator& other) : m_node(other.m_node) { }
+0071b2a0	- struct CThingList {                         // retail std::list<CIntelligentPointer<CThing> >, sentinel pointer only
+0071b2a0	-     SThingListNode* m_head;
+0071b2a0	-     CThingListIterator begin() { return CThingListIterator(m_head->next); }
+0071b2a0	-     CThingListIterator end() { return CThingListIterator(m_head); }
+0071b2a0	- class CSetThingAsDrawable { public:
+0071b2a0	-     bool m_drawable;
+0071b2a0	-     CSetThingAsDrawable(bool drawable) : m_drawable(drawable) { }
+0071b2a0	- CSetThingAsDrawable __fastcall ForEachSetThingAsDrawable(CThingListIterator first, CThingListIterator last,
+0071b2a0	-                                                    CSetThingAsDrawable func);   // 0x0071B700
+0071b2a0	-     CThingList ObjectList;                  // +0x0C
+0071b2a0	+     std::list<CIntelligentPointer<CThing> > ObjectList;                  // +0x0C
+0071b2a0	- void CTCThingOwner::OnSetInLimbo(bool drawable)
+0071b2a0	+ void CTCThingOwner::OnSetInLimbo(bool in_limbo)
+0071b2a0	-     ForEachSetThingAsDrawable(ObjectList.begin(), ObjectList.end(), CSetThingAsDrawable(drawable));
+0071b2a0	+     std::for_each(ObjectList.begin(), ObjectList.end(), CSetThingInLimbo(in_limbo));
+0071b2d0	- //   SetAsDrawable, as in retail. The callee and functor keep their landed stand-in spellings (FableWin pairs SetAsDrawable with
+0071b2d0	- //   for_each<CSetThingAsDrawable>, so the two for_each stand-ins at 0x0071B690 / 0x0071B700 are swapped: NAME_FIXES). Same bytes.
+0071b2d0	+ //   SetAsDrawable, as in retail. FableWin pairs SetAsDrawable with
+0071b2d0	+ //   for_each<CSetThingAsDrawable>. Same bytes.
+0071b2d0	- // Callees: std::_For_each<list iterator, CSetThingInLimbo> @ 0x0071B690 (__fastcall: hidden functor result in ecx,
+0071b2d0	+ // Callees: std::for_each<list iterator, CSetThingAsDrawable> @ 0x0071B700, whose functor calls the virtual slot 28 (__fastcall: hidden functor result in ecx,
+0071b2d0	- struct SThingListNode {
+0071b2d0	-     SThingListNode* next;                   // +0x00
+0071b2d0	-     SThingListNode* prev;                   // +0x04
+0071b2d0	+ class CSetThingAsDrawable { public:
+0071b2d0	+     bool m_drawable;
+0071b2d0	+     CSetThingAsDrawable(bool drawable) : m_drawable(drawable) { }
+0071b2d0	- struct CThingListIterator {
+0071b2d0	-     SThingListNode* m_node;
+0071b2d0	-     CThingListIterator(SThingListNode* node) : m_node(node) { }
+0071b2d0	-     CThingListIterator(const CThingListIterator& other) : m_node(other.m_node) { }
+0071b2d0	- struct CThingList {                         // retail std::list<CIntelligentPointer<CThing> >, sentinel pointer only
+0071b2d0	-     SThingListNode* m_head;
+0071b2d0	-     CThingListIterator begin() { return CThingListIterator(m_head->next); }
+0071b2d0	-     CThingListIterator end() { return CThingListIterator(m_head); }
+0071b2d0	- class CSetThingInLimbo { public:
+0071b2d0	-     bool m_inLimbo;
+0071b2d0	-     CSetThingInLimbo(bool inLimbo) : m_inLimbo(inLimbo) { }
+0071b2d0	- CSetThingInLimbo __fastcall ForEachSetThingInLimbo(CThingListIterator first, CThingListIterator last,
+0071b2d0	-                                                    CSetThingInLimbo func);   // 0x0071B690
+0071b2d0	-     CThingList ObjectList;                  // +0x0C
+0071b2d0	+     std::list<CIntelligentPointer<CThing> > ObjectList;                  // +0x0C
+0071b2d0	-     ForEachSetThingInLimbo(ObjectList.begin(), ObjectList.end(), CSetThingInLimbo(drawable));
+0071b2d0	+     std::for_each(ObjectList.begin(), ObjectList.end(), CSetThingAsDrawable(drawable));
+0071b590	- // Leaf: for_each
+0071b590	+ // Leaf: ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCKillThing@@@std@@YI?AVCKillThing@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+0071b590	- // SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0071b590	+ // STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0071b590	- template <class T> struct SListNode {             // VC6-era Dinkumware list node
+0071b590	-     SListNode* next;                              // +0x00
+0071b590	-     SListNode* prev;                              // +0x04
+0071b590	-     T value;                                      // +0x08
+0071b590	- template <class T> class CListIterator {          // list<T>::iterator: one node pointer with a user copy ctor
+0071b590	-     SListNode<T>* m_node;
+0071b590	-     CListIterator(SListNode<T>* node) : m_node(node) {}
+0071b590	-     CListIterator(const CListIterator& o) : m_node(o.m_node) {}
+0071b590	-     T& operator*() const { return m_node->value; }
+0071b590	-     CListIterator& operator++() { m_node = m_node->next; return *this; }
+0071b590	-     bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
+0071b590	- template <class InputIter, class Function>
+0071b590	- Function __fastcall for_each(InputIter first, InputIter last, Function f)
+0071b590	-     for ( ; first != last; ++first)
+0071b590	-         f(*first);
+0071b590	-     return f;
+0071b590	- template CKillThing __fastcall std::for_each(CListIterator<CIntelligentPointer<CThing> >, CListIterator<CIntelligentPointer<CThing> >, CKillThing);
+0071b590	+ typedef std::list<CIntelligentPointer<CThing> >::iterator CIterator;
+0071b590	+ template CKillThing __fastcall std::for_each(CIterator, CIterator, CKillThing);
+0071b690	- // Leaf: for_each
+0071b690	+ // Leaf: ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingInLimbo@@@std@@YI?AVCSetThingInLimbo@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+0071b690	- // SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0071b690	+ // STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0071b690	- template <class T> struct SListNode {             // VC6-era Dinkumware list node
+0071b690	-     SListNode* next;                              // +0x00
+0071b690	-     SListNode* prev;                              // +0x04
+0071b690	-     T value;                                      // +0x08
+0071b690	- template <class T> class CListIterator {          // list<T>::iterator: one node pointer with a user copy ctor
+0071b690	-     SListNode<T>* m_node;
+0071b690	-     CListIterator(SListNode<T>* node) : m_node(node) {}
+0071b690	-     CListIterator(const CListIterator& o) : m_node(o.m_node) {}
+0071b690	-     T& operator*() const { return m_node->value; }
+0071b690	-     CListIterator& operator++() { m_node = m_node->next; return *this; }
+0071b690	-     bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
+0071b690	- template <class InputIter, class Function>
+0071b690	- Function __fastcall for_each(InputIter first, InputIter last, Function f)
+0071b690	-     for ( ; first != last; ++first)
+0071b690	-         f(*first);
+0071b690	-     return f;
+0071b690	- template CSetThingInLimbo __fastcall std::for_each(CListIterator<CIntelligentPointer<CThing> >, CListIterator<CIntelligentPointer<CThing> >, CSetThingInLimbo);
+0071b690	+ typedef std::list<CIntelligentPointer<CThing> >::iterator CIterator;
+0071b690	+ template CSetThingInLimbo __fastcall std::for_each(CIterator, CIterator, CSetThingInLimbo);
+0071b700	- // Leaf: for_each
+0071b700	+ // Leaf: ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingAsDrawable@@@std@@YI?AVCSetThingAsDrawable@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+0071b700	- // SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0071b700	+ // STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0071b700	- template <class T> struct SListNode {             // VC6-era Dinkumware list node
+0071b700	-     SListNode* next;                              // +0x00
+0071b700	-     SListNode* prev;                              // +0x04
+0071b700	-     T value;                                      // +0x08
+0071b700	- template <class T> class CListIterator {          // list<T>::iterator: one node pointer with a user copy ctor
+0071b700	-     SListNode<T>* m_node;
+0071b700	-     CListIterator(SListNode<T>* node) : m_node(node) {}
+0071b700	-     CListIterator(const CListIterator& o) : m_node(o.m_node) {}
+0071b700	-     T& operator*() const { return m_node->value; }
+0071b700	-     CListIterator& operator++() { m_node = m_node->next; return *this; }
+0071b700	-     bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
+0071b700	- template <class InputIter, class Function>
+0071b700	- Function __fastcall for_each(InputIter first, InputIter last, Function f)
+0071b700	-     for ( ; first != last; ++first)
+0071b700	-         f(*first);
+0071b700	-     return f;
+0071b700	- template CSetThingAsDrawable __fastcall std::for_each(CListIterator<CIntelligentPointer<CThing> >, CListIterator<CIntelligentPointer<CThing> >, CSetThingAsDrawable);
+0071b700	+ typedef std::list<CIntelligentPointer<CThing> >::iterator CIterator;
+0071b700	+ template CSetThingAsDrawable __fastcall std::for_each(CIterator, CIterator, CSetThingAsDrawable);
+00856e50	- // Leaf: ?GetPActiveStrikeEvent@CCombatActionBase@@
+00856e50	+ // Leaf: ?GetPActiveStrikeEvent@CCombatActionBase@@IAEPAVCStrikeEvent@1@XZ
+00856e50	- struct _List_node_base {
+00856e50	-     _List_node_base* _M_next;
+00856e50	-     _List_node_base* _M_prev;
+00856e50	- template <class T> struct _List_iterator {
+00856e50	-     _List_node_base* _M_node;
+00856e50	-     _List_iterator(_List_node_base* x) : _M_node(x) { }
+00856e50	-     _List_iterator(const _List_iterator& x) : _M_node(x._M_node) { }
+00856e50	- template <class T> class allocator { };
+00856e50	- template <class T, class A = allocator<T> > class list {     // STLport: one pointer to the sentinel node
+00856e50	-     typedef _List_iterator<T> iterator;
+00856e50	-     iterator begin() { return iterator(_M_node->_M_next); }
+00856e50	-     iterator end() { return iterator(_M_node); }
+00856e50	-     _List_node_base* _M_node;
+00856e50	- template <class I, class F> F __fastcall for_each(I first, I last, F f);   // 0x0085A9C0
+00856e50	+ namespace {   // the PDBs have it in an anonymous namespace
+0085a9c0	- // std::for_each(std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::const_iterator first, std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::const_iterator last, CGetActiveStrikeEventThatIsFirstToFinish f) -- among the strike events active on a frame, keeps the one that ends first
+0085a9c0	- // Leaf: for_each
+0085a9c0	+ // std::for_each(std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::iterator first, std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::iterator last, CGetActiveStrikeEventThatIsFirstToFinish f) -- among the strike events active on a frame, keeps the one that ends first
+0085a9c0	+ // Leaf: ??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V12@@Z
+0085a9c0	- // SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0085a9c0	+ // STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+0085a9c0	- template <class T> struct SListNode {             // VC6-era Dinkumware list node
+0085a9c0	-     SListNode* next;                              // +0x00
+0085a9c0	-     SListNode* prev;                              // +0x04
+0085a9c0	-     T value;                                      // +0x08
+0085a9c0	- template <class T> class CListIterator {          // list<T>::const_iterator: one node pointer with a user copy ctor
+0085a9c0	-     SListNode<T>* m_node;
+0085a9c0	-     CListIterator(SListNode<T>* node) : m_node(node) {}
+0085a9c0	-     CListIterator(const CListIterator& o) : m_node(o.m_node) {}
+0085a9c0	-     T& operator*() const { return m_node->value; }
+0085a9c0	-     CListIterator& operator++() { m_node = m_node->next; return *this; }
+0085a9c0	-     bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
+0085a9c0	- template <class T> class CCountedPointer {
+0085a9c0	-     T* m_pObject;                                 // +0x00
+0085a9c0	-     void* m_pInfo;                                // +0x04
+0085a9c0	-     T* operator->() const { return m_pObject; }
+0085a9c0	-     T* GetPtr() const { return m_pObject; }
+0085a9c0	- template <class InputIter, class Function>
+0085a9c0	- Function __fastcall for_each(InputIter first, InputIter last, Function f)
+0085a9c0	-     for ( ; first != last; ++first)
+0085a9c0	-         f(*first);
+0085a9c0	-     return f;
+0085a9c0	+ namespace {   // the PDBs have it in an anonymous namespace
+0085a9c0	-             m_pBest = ev.GetPtr();
+0085a9c0	+             m_pBest = ev.Data;
+0085a9c0	- template CGetActiveStrikeEventThatIsFirstToFinish __fastcall std::for_each(CListIterator<CCountedPointer<CCombatActionBase::CStrikeEvent> >, CListIterator<CCountedPointer<CCombatActionBase::CStrikeEvent> >, CGetActiveStrikeEventThatIsFirstToFinish);
+0085a9c0	+ typedef std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::iterator CIterator;
+0085a9c0	+ template CGetActiveStrikeEventThatIsFirstToFinish __fastcall std::for_each(CIterator, CIterator, CGetActiveStrikeEventThatIsFirstToFinish);
