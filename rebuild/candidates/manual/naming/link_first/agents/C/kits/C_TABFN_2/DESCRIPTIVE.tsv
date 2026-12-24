@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+delete	00725000	?SetForcedMoveToPos@CTCPhysicsControlled@@QAEXABVC3DVector@@_N@Z	both PDBs name the function	was:?SetForcedMoveToPos@CTCPhysicsControlled@@QAEXABVC3DVector@@_N@Z
+delete	00744f90	?AddCombinationBlend@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z	both PDBs name the function	was:?AddCombinationBlend@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z
+delete	007feaf0	?IsActionPointOccupied@CTCSingleUserActionPoints@@QAE_NPAVCThing@@PAVC3DVector@@PAVCRightHandedSet@@J@Z	both PDBs name the function	was:?IsActionPointOccupied@CTCSingleUserActionPoints@@QAE_NPAVCThing@@PAVC3DVector@@PAVCRightHandedSet@@J@Z

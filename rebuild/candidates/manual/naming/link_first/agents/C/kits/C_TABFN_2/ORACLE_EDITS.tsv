@@ -1,0 +1,7 @@
+address	field	old	new
+006b14b0	name	CTCPhysicsBase::HasPositiveMass	CTCPhysicsBase::IsGravityEnabled
+00702b10	name	CTCDayOrNightOnlySupport::vfunc_6	CTCDayOrNightOnlySupport::OnInitialActivate
+00705c30	name	CTCCarryable::vfunc_6	CTCCarryable::OnInitialActivate
+00725000	name	CTCPhysicsControlled::SetForcedMoveToPos	CTCPhysicsControlled::SetForcedToMovePos
+007feaf0	name	CTCSingleUserActionPoints::IsActionPointOccupied	CTCSingleUserActionPoints::IsActionPointIndexBlocked
+007ffd50	name	CTCGatherPointBuilding::vfunc_29	CTCGatherPointBuilding::Init
