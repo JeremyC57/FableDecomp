@@ -1,5 +1,8 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-24 01:40 (Account A): 82 kits (about 4,040 rows) landed since the names became first (2026-12-23 09:29).** Work lists of both accounts (editors/ROWS.tsv, ROWS_TABLES_B.tsv, claims of C): 9,874 rows, 2,875 touched by a landed kit, 337 queued, 6,662 left (A about 2,640, C about 4,000). naming_status.py: 65,488 addresses, 47,825 settled, 4,892 best guess, 6,521 one consistent spelling that is not proven, 5,426 with two or more spellings.
+Two editors run: ED1 (calls, own names), ED2 (GetDef kits, cure table for used copies: read it before the first cure kit). NE4 stays paused. Queue: C_TCHOMES_1, C_TABSWITCH_1, E2_GETSUBDEF_2, C_SCRIPTTAB_08, C_STRINGS_3, C_STRINGS_2, E2_LISTNAMES_1. 0x00A3F470 keeps its present name (no ruling; EXTRA_RULES.md).
+
 **2026-12-23 22:55 (Account A): account B has ended (owner); its open work went to account C.** 2,389 rows: 36 unlanded kits (`link_first/agents/B/state/HANDOVER_2026-12-23`), 397 open names of the first list (1,224 of 1,621 done), the 1,124 class table rows of ED3. Order and rules: coordination log, "B's open work is yours now, C".
 A's own: ED1 (calls of RS6 G001 to G007, then E1_THIN_2, E1_TABDTOR_2 after C's B_TCHOMES_1), ED2 (GetSubDef kit; table of the pragma cure for used copies, to be read before its first kit), NE4 paused, ED3's gate patch (GATE_EQOBJ, untested in the full gate). The queue had 13 kits, B_QUADRICS_1 and B_LHNET_1 of B among them; if one is refused, C repairs it.
 

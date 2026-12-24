@@ -1,49 +1,41 @@
-// Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test exercises a hand-written stand-in, not the candidate)
-// CTCOverheadDisplay::vfunc_9() -- age the damage/repair/renown overhead values one frame and erase the expired ones
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007B7A70, 240 bytes; slot 9 of vtable 0x0126DA94 = CTCOverheadDisplay (rtti-vtables.tsv).
-// Each list is an STLport list<pair<long,float> > (one header-node pointer; node = next, prev, pair); erased nodes go to
-//   the CRT free import thunk 0x00BFEA14 (GOTCHAS: wave 25). The expiry threshold is an unnamed float global in .bss
-//   at 0x013BAE68 (no label); a value is erased once its frame count is <= -threshold.
-// Layout: PDB (Ego_r) CTCOverheadDisplay names: DamageValues +0x0c, RepairValues +0x10, RenownValues +0x14 (retail lists
-//   are 4 bytes, PDB 12). Local model: no engine/ header exists for CTCOverheadDisplay.
-#include <stddef.h>
-extern "C" void __cdecl free(void*);                    // 0x00BFEA14
-struct CLongFloatPair { long first; float second; };
-struct CLongFloatListNode { CLongFloatListNode* next; CLongFloatListNode* prev; CLongFloatPair value; };
-struct CLongFloatList { CLongFloatListNode* node; };    // STLport list<pair<long,float> >: the header node
-class CTCOverheadDisplay { public:
-    virtual void VFunc00();
-    unsigned char _base04[8];                           // CTCBase: +0x04..+0x0b
-    CLongFloatList DamageValues;                        // +0x0c
-    CLongFloatList RepairValues;                        // +0x10
-    CLongFloatList RenownValues;                        // +0x14
-    void vfunc_9();
-};
+// CTCOverheadDisplay::FrameUpdate() -- age the damage, repair and renown values shown over the thing by one frame and erase the expired ones
+// Leaf: ?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007B7A70, 226 bytes, thiscall, slot 9 of the class table 0x0126DA94 (RTTI .?AVCTCOverheadDisplay@@).
+// Name: Ego_r.pdb and FableWin.pdb. Members: Ego_r.pdb, at retail's offsets (engine/CTCOverheadDisplay.h).
+// Callees: free 0x00BFEA14 (the erased list node). Data: 0x013BAE68, the number of frames that a value stays on the screen. Retail keeps it in an anonymous namespace
+//   (VALUE_DISPLAY_DURATION, see 0x0121F220), so no other unit can name it; the name used here is made up and shared with 0x007B7C30.
+// Shape: `--value->first` stands inside the comparison: retail converts the new count from the stack before it stores it in the node.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CTCOverheadDisplay.h"
 extern float g_OverheadValueExpiryFrames;               // 0x013BAE68
-void CTCOverheadDisplay::vfunc_9()
+
+typedef std::list<std::pair<long, float> > CValueList;
+
+void CTCOverheadDisplay::FrameUpdate()
 {
-    CLongFloatListNode* n = DamageValues.node->next;
-    while (n != DamageValues.node) {
-        --n->value.first;
-        if ((float)n->value.first <= -g_OverheadValueExpiryFrames) {
-            CLongFloatListNode* next = n->next; CLongFloatListNode* prev = n->prev;
-            prev->next = next; next->prev = prev; free(n); n = next;
-        } else n = n->next;
+    CValueList::iterator value = DamageValues.begin();
+    while (value != DamageValues.end()) {
+        if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+            value = DamageValues.erase(value);
+        else
+            ++value;
     }
-    n = RepairValues.node->next;
-    while (n != RepairValues.node) {
-        --n->value.first;
-        if ((float)n->value.first <= -g_OverheadValueExpiryFrames) {
-            CLongFloatListNode* next = n->next; CLongFloatListNode* prev = n->prev;
-            prev->next = next; next->prev = prev; free(n); n = next;
-        } else n = n->next;
+    value = RepairValues.begin();
+    while (value != RepairValues.end()) {
+        if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+            value = RepairValues.erase(value);
+        else
+            ++value;
     }
-    n = RenownValues.node->next;
-    while (n != RenownValues.node) {
-        --n->value.first;
-        if ((float)n->value.first <= -g_OverheadValueExpiryFrames) {
-            CLongFloatListNode* next = n->next; CLongFloatListNode* prev = n->prev;
-            prev->next = next; next->prev = prev; free(n); n = next;
-        } else n = n->next;
+    value = RenownValues.begin();
+    while (value != RenownValues.end()) {
+        if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+            value = RenownValues.erase(value);
+        else
+            ++value;
     }
 }

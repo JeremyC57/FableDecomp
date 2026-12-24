@@ -64,6 +64,10 @@ public:
  float GetProximityForDirectApproach() const { return NavigatorInterface->GetProximityForDirectApproach(); }
  void SetPathFailed() { FailPath = true; }
 #endif
+#ifdef FABLE_RETAIL_CSTEERINGAGENT_DTOR_DECL
+ // Opt-in (row 0x004D959D): the destructor, out of line in retail (Ego_r.pdb, FableWin.pdb ??1CSteeringAgent@@QAE@XZ). Declaration only.
+ ~CSteeringAgent();                                                    // 0x00A1C950
+#endif
  bool HasFailedPath() {return FailPath;}
  void Reset() {TimeSinceBestApproach=0;HasWanderedDuringThisSection=false;AvoidDynamicObstaclesUntilNextWaypoint=true;FailPath=false;}
  float GetProximityForArrival() {return ProximityForArrival;}

@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/4d/CPoolSurfaceOwner004d959d_ReleaseDefaultPoolSurfaces_004d959d_test.cpp: new local class Table (no shared header)
+NOTE	rebuild/tests/00/73/CTCCreatureModeManager_OnCreate_0073b110_test.cpp: new local class Caller (no shared header)
+NOTE	rebuild/tests/00/73/CTCCreatureModeManager_InitialActivate_0073b120_test.cpp: new local class Caller (no shared header)
+NOTE	rebuild/tests/00/7b/CTCOverheadDisplay_vfunc9_007b7a70_test.cpp: new local class Node (no shared header)

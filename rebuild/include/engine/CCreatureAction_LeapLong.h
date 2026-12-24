@@ -18,7 +18,13 @@ class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
+#ifdef FABLE_RETAIL_CCREATUREACTION_LEAPLONG_NATURAL_TAIL
+// Opt-in (row 0x008B8900, Clone): retail's implicit copy constructor copies the base (0x0062F3B0) and the one byte Landed at +0x114; the three bytes behind it are alignment,
+// not a member. Same size and offsets. Name as in engine/CCreatureAction_BanditKingAttack.h.
+#pragma pack(push, 4)
+#else
 #pragma pack(push, 1)
+#endif
 class CCreatureAction_LeapLong : public CCombatActionBase {
 public:
     virtual void PerformAction();                                         // slot 3 0x008B7470 ?PerformAction@CCreatureAction_LeapLong@@UAEXXZ
@@ -36,12 +42,16 @@ public:
 #endif
 public:
     bool          Landed;                                    // +0x114
+#ifndef FABLE_RETAIL_CCREATUREACTION_LEAPLONG_NATURAL_TAIL
     unsigned char _pad_0x115[0x3];                           // +0x115
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(37, sizeof(CCreatureAction_LeapLong) == 0x118);   // pinned at its old line (BEH47)
 FABLE_STATIC_ASSERT_AT(38, offsetof(CCreatureAction_LeapLong, Landed) == 0x114);   // pinned at its old line (BEH47)
+#ifndef FABLE_RETAIL_CCREATUREACTION_LEAPLONG_NATURAL_TAIL
 FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_LeapLong, _pad_0x115) == 0x115);   // pinned at its old line (BEH47)
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_LeapLong {

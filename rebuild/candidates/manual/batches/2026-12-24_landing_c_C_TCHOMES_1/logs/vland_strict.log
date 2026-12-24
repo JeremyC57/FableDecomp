@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004d959d   RELOCATION_MATCH PASS   OnKill
+0073b110   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 2
+  004d959d RELOCATION_MATCH CTCObstacle::?OnKill@CTCObstacle@@UAEXXZ
+  0073b110 RELOCATION_MATCH CTCCreatureModeManager::?OnCreate@CTCCreatureModeManager@@MAEXXZ
+addr       parity           behav  name
+004db03c   MATCH            PASS   GetInterfaceType
+0073b120   RELOCATION_MATCH PASS   InitialActivate
+
+WINS: 2
+  004db03c MATCH CTCSmashableBase::?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
+  0073b120 RELOCATION_MATCH CTCCreatureModeManager::?InitialActivate@CTCCreatureModeManager@@MAEXXZ
+addr       parity           behav  name
+004dc6fe   RELOCATION_MATCH PASS   Alloc
+007710f0   MATCH            PASS   GetInterfaceType
+
+WINS: 2
+  004dc6fe RELOCATION_MATCH CTCSmashableBarrier::?Alloc@CTCSmashableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z
+  007710f0 MATCH CTCDegradableBase::?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ

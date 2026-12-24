@@ -26,6 +26,11 @@ public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_DEGRADABLE;}
     bool IsFullyDegraded() const;
 #endif
+#ifdef FABLE_RETAIL_CTCDEGRADABLEBASE_GETINTERFACETYPE_DECL
+// Opt-in (row 0x007710F0): slot 21 of this class's own table 0x01287F2C; Ego_r.pdb and FableWin.pdb. Declaration only.
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 0x007710F0
+#endif
 protected:
     virtual void OnCreate();                                             // slot 4 0x008EC870
 private:

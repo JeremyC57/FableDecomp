@@ -1,0 +1,11 @@
+addr       parity           behav  name
+007b7a70   WARN RELOC_NAME: ?g_OverheadValueExpiryFrames@@3MA -> 013bae68 labelled 'VALUE_DISPLAY_DURATION (anonymous namespace const float of the CTCOverheadDisplay TU; internal `_VALUE_DISPLAY_DURATION` in its own TU, `?VALUE_DISPLAY_DURATION@?A0x<TU hash>@@3MB` from a referencing TU)'
+007b7a70   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  007b7a70 RELOCATION_MATCH CTCOverheadDisplay::?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+addr       parity           behav  name
+008b8900   RELOCATION_MATCH PASS   Clone
+
+WINS: 1
+  008b8900 RELOCATION_MATCH CCreatureAction_LeapLong::?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ

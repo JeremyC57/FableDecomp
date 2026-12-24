@@ -3176,7 +3176,7 @@ address	symbol	status	leaf_given
 004d952b	?CTCDestroyThingOnActionFinish_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d9564	?CTCDestroyThingOnSpecialAbilityFinish_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d9580	?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z
-004d959d	?ReleaseDefaultPoolSurfaces@CPoolSurfaceOwner_004d959d@@QAEXXZ	RELOCATION_MATCH	ReleaseDefaultPoolSurfaces
+004d959d	?OnKill@CTCObstacle@@UAEXXZ	RELOCATION_MATCH	?OnKill@CTCObstacle@@UAEXXZ
 004d95cf	?CTCObstacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d96a7	?GetClassTypeName@CTCFlourishTarget@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCFlourishTarget@@UBE?AVCCharString@@XZ
 004d96b7	?CTCFlourishTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -9539,8 +9539,8 @@ address	symbol	status	leaf_given
 0073a9f0	?IsHoldWeaponWithBothHands@CModeBase@CTCCreatureModeManager@@UBE_NXZ	RELOCATION_MATCH	IsHoldWeaponWithBothHands
 0073af60	?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ	RELOCATION_MATCH	SetupDefaultMode
 0073afc0	?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ	RELOCATION_MATCH	SetupInitialMode
-0073b110	_CTCCreatureModeManager_OnCreate	RELOCATION_MATCH	OnCreate
-0073b120	_CTCCreatureModeManager_InitialActivate	RELOCATION_MATCH	InitialActivate
+0073b110	?OnCreate@CTCCreatureModeManager@@MAEXXZ	RELOCATION_MATCH	?OnCreate@CTCCreatureModeManager@@MAEXXZ
+0073b120	?InitialActivate@CTCCreatureModeManager@@MAEXXZ	RELOCATION_MATCH	?InitialActivate@CTCCreatureModeManager@@MAEXXZ
 0073cc90	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z
 0073d0e0	?LowerBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	MATCH	?LowerBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z
 0073d180	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z
@@ -10880,7 +10880,7 @@ address	symbol	status	leaf_given
 007b6c70	?GetClassTypeName@CTCCrateStack@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCrateStack@@UBE?AVCCharString@@XZ
 007b6ef0	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV3@ABU__false_type@2@I_N@Z
 007b7140	??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@2@VIsCrateStackOfType@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@0@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@0@0V10@VIsCrateStackOfType@@@Z	RELOCATION_MATCH	??$copy_if@
-007b7a70	?vfunc_9@CTCOverheadDisplay@@QAEXXZ	RELOCATION_MATCH	vfunc_9
+007b7a70	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
 007b7d20	?Transfer@COverheadDisplayDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@COverheadDisplayDef@@UAEXAAVCPersistContext@@@Z
 007b7de0	?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 007b7e50	??0list_T_0x8_007b7e50@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_007b7e50@std@@
@@ -14035,7 +14035,7 @@ address	symbol	status	leaf_given
 008b8800	??_GCCreatureAction_ChargeStrike@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ChargeStrike@@UAEPAXI@Z
 008b8820	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
 008b88a0	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
-008b8900	?Clone@CCreatureAction_LeapLong@@QAEPAUCBase_0062f3b0@@XZ	RELOCATION_MATCH	Clone
+008b8900	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ
 008b8940	?Clone@CCreatureAction_MidAttackSide@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008b8970	?Clone@CCreatureAction_GoUnderground@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008b89e0	?Clone@CCreatureAction_ProjectileCrouch@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
@@ -33976,3 +33976,5 @@ address	symbol	status	leaf_given
 006e68a0	??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z
 008cfe00	?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ
 005e3e70	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ	RELOCATION_MATCH	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ
+004db03c	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ	RELOCATION_MATCH	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
+007710f0	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ	RELOCATION_MATCH	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ

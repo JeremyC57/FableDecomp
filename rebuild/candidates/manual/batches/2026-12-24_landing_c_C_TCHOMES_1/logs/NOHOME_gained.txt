@@ -1,0 +1,12 @@
+004d959d	??_GCSteeringAgent@@QAEPAXI@Z	listed: unbooked, unreached
+007b7a70	??$_Destroy@U?$pair@JM@std@@@std@@YAXPAU?$pair@JM@0@@Z	listed: unbooked, unreached
+007b7a70	??0?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+007b7a70	??0?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z	listed: unbooked, unreached
+007b7a70	??C?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QBEPAU?$pair@JM@1@XZ	listed: unbooked, unreached
+007b7a70	??D?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QBEAAU?$pair@JM@1@XZ	listed: unbooked, unreached
+007b7a70	??E?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QAEAAU01@XZ	listed: unbooked, unreached
+007b7a70	?begin@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@XZ	listed: unbooked, unreached
+007b7a70	?deallocate@?$allocator@U?$_List_node@U?$pair@JM@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@JM@std@@@2@I@Z	listed: unbooked, unreached
+007b7a70	?end@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@XZ	listed: unbooked, unreached
+007b7a70	?erase@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@U32@@Z	listed: unbooked, unreached
+008b8900	??_GCCreatureAction_LeapLong@@UAEPAXI@Z	booked addr EQ (008b8740, reached)

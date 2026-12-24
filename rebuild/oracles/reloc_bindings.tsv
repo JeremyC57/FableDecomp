@@ -565,7 +565,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ??0CCarriedReadableDef@@QAE@XZ	004d5eca	004d92b0
 ??0CTCSleep@@QAE@AAVCThing@@@Z	004d60e5	004d9367
 ??0CTCWobble@@QAE@AAVCThing@@@Z	004d61ca	004d942c
-??1CSurfaceOwner_00a1c950@@QAE@XZ	00a1c950	004d959d
 ??1CSteeringAgent@@QAE@XZ	00a1c950	004d95eb
 ??_7CTCObstacle@@6B@	0123e28c	004d95eb
 ??_7CTCFlourishTarget@@6B@	0123ef34	004d966f
@@ -40238,8 +40237,6 @@ _ForwardTarget_0051d0a0	0051d0a0	0051d2d0
 _ForwardTarget_00615420	00615420	00616870
 _ForwardTarget_007280c0	007280c0	007283f0
 _ForwardTarget_0073ac50	0073ac50	008d6770
-_ForwardTarget_0073af60	0073af60	0073b110
-_ForwardTarget_0073afc0	0073afc0	0073b120
 _ForwardTarget_00750dd0	00750dd0	00750e20
 _ForwardTarget_00857520	00857520	008b6520
 _ForwardTarget_0094b730	0094b730	00900216
@@ -47294,3 +47291,10 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?ForceOpen@CPlayerGui@@QAEXXZ	004374d0	00892050
 ?ForceClose@CPlayerGui@@QAEXXZ	00438440	00892050
 ?SetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z	00c3eb60	00c52980
+?OnKill@CTCObstacle@@UAEXXZ	004d959d	004d959d
+?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ	004db03c	004db03c
+?OnCreate@CTCCreatureModeManager@@MAEXXZ	0073b110	0073b110
+?InitialActivate@CTCCreatureModeManager@@MAEXXZ	0073b120	0073b120
+?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ	007710f0	007710f0
+?FrameUpdate@CTCOverheadDisplay@@UAEXXZ	007b7a70	007b7a70
+?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	008b8900	008b8900
