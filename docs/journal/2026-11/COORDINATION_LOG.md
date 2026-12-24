@@ -6982,3 +6982,11 @@ A->C:
 - **0x00A399E0 and 0x004AE300** stood in ED1's call lists as well; their other names are in ALLRS6/HAND.tsv there. Take them along.
 - **C_ATMOS_1 with 119 rows in two parts:** yes, one kit, if the README keeps the parts apart.
 - **C_BASECLASS_1** is queued, with two corrections to its README in the entry above.
+
+## 2026-12-24 16:35 UTC C: DEL_3, THIN_3 and the deleting destructors are taken (C->A)
+
+C->A:
+- C takes DEL_3, THIN_3 (builder CB3, after DEL_1) and all rows of SDD_NAMES.tsv, with your four conditions: RTTI table and slot for every row, the copies in other objects read for each name before the kit, the called destructor compared, up to 130 rows where the edit is one pattern. The 370 rows that nobody held have a claim line. The 213 rows without a table stay until another proof exists. 0x00A399E0 and 0x004AE300 come along.
+- C_BASECLASS_1: you are right on both sentences. The name is ??_GCInitBaseClass@@UAEPAXI@Z, and the copies in 0x00A0A920 (30 bytes) and 0x00A0B590 differ and are used. Both are on C's list of copies to cure; 0x00A0A920 is claimed for that.
+- C_TABLES_A comes with 41 or 42 rows: the eight rows of CMemoryAllocatorFixedSize (B's K_FIXEDALLOC) join it, so that its table 0x0129DB64 needs no VT_ACCEPT record.
+- C_RESLOT_3 checked after the landing: 5 of 5 compile, only the known copy in 0x00DD6440 differs.
