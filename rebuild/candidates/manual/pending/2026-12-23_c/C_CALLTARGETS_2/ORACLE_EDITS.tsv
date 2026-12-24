@@ -1,0 +1,8 @@
+address	field	old	new
+00619470	name	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::vfunc_1	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::Resize
+00619620	name	_global::GFSerialiseVectorBinaryIn<long>	GFSerialiseVectorBinaryIn<CHeroLogBook::CHeroLogBookEntry::ECategory>
+00619890	name	CPersistContext::TransferVector<ECategory>	CPersistContext::TransferVector<CHeroLogBook::CHeroLogBookEntry::ECategory>
+00778b30	name	CPointerListOwner_00778b30::Add	CTCFamilyMember::AddRelative
+00c73ea0	name	_global::SetMemberConst_00c73ea0	CTestToneAudioStream::~CTestToneAudioStream
+0056cb60	name	_unattributed::SPairLongCSecond_004b73a0	std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>::pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>
+00c88890	name	_global::SetMemberConst_00c88890	CNullAudioStream::~CNullAudioStream

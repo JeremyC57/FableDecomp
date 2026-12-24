@@ -1,0 +1,6 @@
+address	field	old	new
+00778b30	Module	CPointerListOwner_00778b30	CTCFamilyMember
+00c73ea0	Module	_global	CTestToneAudioStream
+0056cb60	Module	_unattributed	std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>
+00c88890	Module	_global	CNullAudioStream
+0099b9a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
