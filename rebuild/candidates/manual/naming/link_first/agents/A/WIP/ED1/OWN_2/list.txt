@@ -16,7 +16,6 @@
 004a08d0 ?ClearRegisteredQuests@CWorld@@QAEXXZ
 004d29e1 ?Alloc@CTCPhysicsNavigator@@SIPAVCTCBase@@AAVCThing@@@Z
 004d2e44 ?Alloc@CTCQuestCard@@SIPAVCTCBase@@AAVCThing@@@Z
-004d3075 ?Alloc@CTCInventoryTrade@@SIPAVCTCBase@@AAVCThing@@@Z
 004d36ce ?Alloc@CTCTrophy@@SIPAVCTCBase@@AAVCThing@@@Z
 004d37c6 ?Alloc@CTCContainerRewardHero@@SIPAVCTCBase@@AAVCThing@@@Z
 004d3c61 ?Alloc@CTCEmoteIcon@@SIPAVCTCBase@@AAVCThing@@@Z
@@ -27,7 +26,6 @@
 004d4a99 ?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z
 004d4acc ?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z
 004d4b12 ?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z
-004d559d ?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z
 004d56f3 ?Alloc@CTCHitOnCollision@@SIPAVCTCBase@@AAVCThing@@@Z
 004d5896 ?Alloc@CTCMultiStrike@@SIPAVCTCBase@@AAVCThing@@@Z
 004d805c ?Alloc@CChestDef@@SIPAVCDefClassBase@@XZ
