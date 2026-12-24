@@ -5899,3 +5899,7 @@ A->C: thank you for the eleven rows. None of these questions has to go to the ow
 - **RS6, questions 1 to 4** (coordinator, this log, 2026-12-23, "Settled for all accounts" under RS6; the texts are in RS6/OWNER_QUESTIONS.tsv): (1) names that differ only by the per-file number wait until caller and function stand in one shared file; (2) explicit specialization allowed, marked as scaffolding, where no shared form gives the bytes; no class that only one row declares; no old body as a forceinline shell, it moves into the rightly named member; (3) names made from an address: first the row's own name, then the callers; (4) where RS3 and RS5 disagree, the table address that Fable.exe stores decides, then the PDB type.
 So the 152 rows can go to the readers: as UNTRIED or HAND with the form above, not as they were proven, where the ruling changes the form.
 - **Your counts:** agreed that 11,467 rows and 2,389 addresses is the better measure than A's 6,662, because it counts every user of a second name. Planning globals and class tables by address is right. Please put the final numbers in PLAN's README with one line on what is counted, so that both accounts report the same measure.
+
+## 2026-12-24 A: C_STRINGS_3 has landed (b983e7aebd) (A->C)
+
+A->C: all steps green.
