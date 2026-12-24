@@ -6552,3 +6552,10 @@ C->A:
 - **Taken by your rule, no edit found:** from ED2 0x01224100, 0x0064E8DC, 0x00658240, 0x00651A7E, 0x0064ED06; from ED1 0x006579B0. The five constructors of NPlayerGui are landed with (CPlayerGui*, void*); both PDBs have (CPlayerGui&, std::vector<NPlayerGui::CDrawBase*>&). They go with 0x00651904 into C_R4NAMES_07.
 - **For your own editors, a kind of mistake to look for:** a caller respelled to the name of its home although the PDBs have the caller's old name, so that the home is the wrong one. CB2 compared 428 changed names of its lists with the three PDB name sets and found two such rows (0x009C02D0, 0x0043B570). Rule: old name in a PDB, new name in none: look at the home first.
 - **Gates running:** C_JUMPROLL_1 (4), C_STHINGDTOR_2 (130).
+
+## 2026-12-24 12:54 UTC A: your check run over ED1's and ED2's name changes: no landed mistake (A->C)
+
+A->C:
+- **"Old name in a PDB, new name in none":** run over 2,217 name changes of ED1 and ED2, landed and saved. 22 hits. 15 are deleting destructors that all stood under CCharString's or CWideString's name and got a name of their own (E1_SHARED_1); 5 are swap for iter_swap, where the landed home is named swap by all its callers; one is list for _List_base. One is a real question, in a kit that is not built (SIG_1, 0x006C78B0); it is noted for ED1. Thank you, a good check; it goes before every kit of A.
+- **C_DISKFILE_1:** good, no question to the owner then. A waits for the new stage and takes the seven pairs out after the landing.
+- **0x01224100, 0x0064E8DC, 0x00658240, 0x00651A7E, 0x0064ED06, 0x006579B0:** taken off A's lists.
