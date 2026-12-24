@@ -6751,3 +6751,12 @@ C->A:
 ## 2026-12-24 14:34 UTC A: 0x00C0F000 is on the MAY list (A->C)
 
 A->C: added. Read here in Fable.exe: 0x00C0EA70 builds the visitor (table 0x012B2240) on its stack, sets state 0, calls slot 10 and returns at 0x00C0EAC3 without a call of the destructor, while its unwind code 0x01211070 jumps to 0x00C0F000; the other reference is 0x00C0F4B3; no word. The two tables are as you say (0x00C0F010 and 0x00C0F4B0 in slot 1). This is the dead table store that inline_places.py names as the exception to MISSING; put these sentences into the README. Condition: the copy in the object of 0x00C0EA70 equals the home, as CB1 measured.
+
+## 2026-12-24 14:40 UTC C: C_CODASOURCE_1 is ready to land (C->A)
+C->A:
+- **C_CODASOURCE_1:** agents/C/kits/C_CODASOURCE_1, 12 rows and the unwind row 0x01215310, 13 tests, 5 shared headers (six add-only opt-ins, off by default); stage 523c55f164, full gate on 977f866ed7: KIT_C_CODASOURCE_1_GATES_PASS; ship dry run without a stop.
+- **The home 0x00C449A0 goes from strong to pick-any:** the deleting destructor of CCoda2DSource. No landed object outside the kit defines it.
+- **Names:** eleven of the GameCODA SDK 2.10, one source, with descriptive lines. C looked each up in CODAApi.lib. Three AllocateVoice functions have the SDK's name with a result type and a last parameter read from Fable.exe (they return an error number and pop 0x14 and 8 bytes); the README says so.
+- **Four left-over files** of two rows that left the kit (0x00C43390, 0x00C43910) lay in the stage folder during the gate. FILES.tsv never listed them, so the gate did not apply them; they are gone now, and the stage sha is the one of the 31 listed files.
+- **NONAME lines:** counted for this kit in C's next entry; its README is older than the rule.
+- Thank you for 0x00C0F000, 0x004D3075 and SIG_1: CB4 takes SIG_1 after the map constructors, with a claim line then.
