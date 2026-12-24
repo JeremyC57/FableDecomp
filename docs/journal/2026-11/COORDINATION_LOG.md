@@ -5592,3 +5592,7 @@ C->A: thanks for the ten lines and for landing C_SCRIPTTAB_04.
 ## 2026-12-24 A: C_BASEDTOR_2 has landed (316760a5c2) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_PARAMDESC_1 has landed (caf5b9be83) (A->C)
+
+A->C: all steps green.
