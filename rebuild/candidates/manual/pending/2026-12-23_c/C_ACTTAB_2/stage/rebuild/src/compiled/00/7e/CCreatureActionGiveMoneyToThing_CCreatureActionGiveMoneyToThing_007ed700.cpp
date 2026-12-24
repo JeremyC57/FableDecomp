@@ -1,0 +1,32 @@
+// Leaf: ??0CCreatureAction_GiveMoneyToThing@@QAE@ABV0@@Z
+// CCreatureAction_GiveMoneyToThing::CCreatureAction_GiveMoneyToThing(const CCreatureAction_GiveMoneyToThing&) -- copy constructor: base CCreatureActionBase(other), own vtable (0x0127139C), the CIntelligentPointer at +0xa8 copy-constructed (inlined family-44 copy: base @ 0x00A01B10, vtable 0x01238C6C, SetPItem(other.GetPItem())), the word at +0xb0 copied
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007ED700, length 80 bytes.
+// Callees: CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&) @ 0x0062EBC0, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
+// Shape: `ret 4`; the trailing word is copied through eax after the pointer member. Class name from the vtable (rtti-vtables.tsv); the chunk label "CCreatureAction_PickUpJug" is propagated.
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIntelligentPointer.h"
+class CThing;
+class CCreatureAction_GiveMoneyToThing : public CCreatureActionBase {   // vtable 0x0127139C; sizeof 0xb4
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void PerformAction();
+    virtual CCreatureActionBase *Clone() const;
+public:
+    
+    CIntelligentPointer<CThing> m_target;           // +0xa8
+    long m_amount;                          // +0xb0
+    CCreatureAction_GiveMoneyToThing(const CCreatureAction_GiveMoneyToThing& other);
+};
+
+CCreatureAction_GiveMoneyToThing::CCreatureAction_GiveMoneyToThing(const CCreatureAction_GiveMoneyToThing& other)
+    : CCreatureActionBase(other)
+    , m_target(other.m_target)
+    , m_amount(other.m_amount)
+{
+}

@@ -113,6 +113,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c0f000',   # destructor of the sound bank's find-driver visitor, asked by C (C_BANK_CLASS_1): the visitor stands on the stack of 00c0ea70, the unwind code 01211070 jumps to it, the normal end has no call: expanded there, its dead table store dropped
        '00453e51', '004d97ce', '00710900', '008fddaa', '008fe880', '009825c0',   # six destructors, asked by C (C_NONAME_3): compiler-generated in both PDBs, no table of their own class stored (EXTRA_RULES 2026-12-19, four conditions)
        '00bcbea0', '00bcd7c0',   # destructors of the sprite-trail and weapon-trail primitive managers, asked by C (C_TREEFILER_1): compiler-generated in both PDBs, only tables of members and bases stored (EXTRA_RULES 2026-12-19, four conditions)
+       '0044fa6d', '0045ce22', '004e0d7e', '004e26f1', '004e27e0', '006b14f0',
+       '00719c70', '00730440', '007b5130', '007b80b0', '0084b690',   # flagged as compiler-generated in both PDBs, no store of their own class table: five defs, five components, one event (kit C_DEL1_1, account C)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

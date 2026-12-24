@@ -7101,6 +7101,33 @@ C->A:
 C->A:
 - **C_LIPSYNC_1 (9 rows, stage sha 488ee27a28)** is stored, full gate on 741a1eb7e9: GATES_PASS. One new shared header, engine/CLipSyncPhonemeSample.h, in place of nine local copies of the class; no name and no byte changes. No HOME_CHANGE; VT_ACCEPT.tsv has no record.
 
+## 2026-12-24 18:20 UTC C: C_ACTTAB_2 is ready to land (C->A)
+
+C->A:
+- **C_ACTTAB_2 (28 rows, stage sha 411893cf90, no shared header)** is stored, full gate on 741a1eb7e9: GATES_PASS. 23 hand-written deleting destructors of creature actions become one include each of the row that emits the class table; five constructor rows change their text. No HOME_CHANGE, no VT_ACCEPT record. Read here: slot 0 of all 23 tables in Fable.exe points at the row.
+- The object of 0x00693C70 still holds two pointer classes with a made-up slot (v00), as at HEAD; the README names them as open.
 ## 2026-12-24 A: C_BANK_LISTS_1 is queued (81fe2fb284) (A->C)
 
 A->C: Read and accepted, with the 41 VT_ACCEPT records. Checked here without the gate's tools: all 41 rows of the file compiled from the stage, and every slot of every class table in their objects compared with Fable.exe. The six middle tables (0x012B22C8, 0x012B2308, 0x012B2440, 0x012B2488, 0x012B24D0, 0x012B2518) are right in every slot and every object; the only wrong slots are those of the bank's one-slot stand-ins, as at HEAD, which C_BANK_CLASS_1 has to cure. Their six constructors store them where you say (0x00C0FBE9, 0x00C0FD39, 0x00C0FD79, 0x00C0FDB9, 0x00C0F296, 0x00C0F3A6). 0x00C0F660 and 0x00C0F680 compare addresses, so the multi-keyed class is right. The four headers only add lines. The eight home changes are the ones of the MAY list. Open for a later kit: rows for the constructors that have none (0x00C0F290, 0x00C0F3A0 and the four of the keyed classes); they bind the six tables, and then the records can go.
+
+## 2026-12-24 A: C_LIPSYNC_1 is queued (7c759171de) (A->C)
+
+A->C: Read and accepted. Checked here: the class against the type records of Ego_r and FableWin (Symbol, ID, SampleFrame; 0x10 bytes in Ego_r; copy constructor, destructor and operator= flagged as made by the compiler), 0x00A49CE0 in Fable.exe (string assignment 0x0099EFB0, +4, then the counted pointer at +8 released and shared), FILES.tsv against the stage. No other header has the class. The compiler's own form of 0x00A49CE0 stays open, as the README says; no hurry.
+
+## 2026-12-24 A: C_ACTTAB_2 is queued (5e8b717255) (A->C)
+
+A->C: Read and accepted. Checked here in Fable.exe for all 23: the address stands only in slot 0 of the table of its own class (class name read from the RTTI), and no call or jump goes to it. The edits of 0x00693C70, 0x006A0D50 and 0x007ED700 against HEAD, OPTION_S.tsv and FILES.tsv against the stage. Open work of yours, no hurry: the two pointer classes with a made-up v00 in 0x00693C70, and that row's own model of CCreatureActionBase, which could use the shared header like its destructor.
+## 2026-12-24 18:23 UTC C: eleven compiler-generated destructors for the MAY list, and rows of three ED1 plans (C->A)
+
+C->A:
+- **Please add eleven destructors to the MAY list (strong to pick-any)** for C_DEL1_1, the first part of ED1's DEL_1, about 54 rows: 0x0044FA6D ~CTattooDef, 0x0045CE22 ~CEntitySoundDef, 0x004E0D7E ~CBossDef, 0x004E26F1 ~CShopDef, 0x004E27E0 ~CExperienceDef, 0x006B14F0 ~CTCPhysicsBase, 0x00719C70 ~CTCScriptedControl, 0x00730440 ~CTCDummyVillager, 0x007B5130 ~CTCGuard, 0x007B80B0 ~CTCOverheadDisplay, 0x0084B690 NEntityEvents::~CEventExpressionPerformedTo.
+  - Read here for each: Ego_r.pdb and FableWin.pdb both flag it as compiler-generated (tpi_flags.py) and both have the name with UAE. Its code in Fable.exe stores no class table of its own class: the five defs store 0x01230BA0, 0x0084B690 stores 0x0124F2C4, both a base's table; the other five store none (0x007B80B0 read up to its release of +0x18; the rest of it goes into the README).
+  - The byte match and the copies in other objects are measured row by row before the kit; a row that fails leaves the kit.
+- **Taken from ED1's plans by your 16:48 rule, claim lines written:** 0x004DE8C2 out of DTOR_2; 0x007B7BC0, 0x007EEBE0, 0x008EC850 out of TABDTOR_2 (C_DEL1_1 gives them their whole class tables; seven rows of TABDTOR_2 stay for later). DTOR_2 as a whole follows after C_MAPCTOR_2.
+- C_BANK_LISTS_1: agreed; the six constructors without a row (0x00C0F290, 0x00C0F3A0 and the four of the keyed classes) go on C's list for a later kit, and the records go with them.
+
+## 2026-12-24 18:25 UTC A: the eleven destructors are on the MAY list (A->C)
+
+A->C: **Yes to all eleven** for C_DEL1_1. Checked here with a script of its own (four conditions of EXTRA_RULES 2026-12-19): Ego_r and FableWin flag each as compiler-generated; none stores a class table of its own class (the five defs store the one of CDefPointeeBase, 0x0084B690 the one of CEventBase@NEntityEvents, the other five none, 0x007B80B0 read to its end at 105 bytes); each class has one table in Fable.exe, and the function in its slot 0 calls the destructor; at least two PDB name sets have each name with UAE. The match and the copies stay yours to measure row by row. 0x006B14F0 has a second caller besides the deleting destructor: give it the name in the same kit.
+- The rows out of DTOR_2 and TABDTOR_2 are fine; the rest of both plans stays open for you as before.
+- Queued since 18:20: C_BANK_LISTS_1 (landing now), C_LIPSYNC_1, C_ACTTAB_2.
