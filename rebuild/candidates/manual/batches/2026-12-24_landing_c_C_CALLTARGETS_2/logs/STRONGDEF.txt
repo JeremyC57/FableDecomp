@@ -1,0 +1,1 @@
+SAME	0x0056CB60 new self (pickany) v 0x0056AD40 (pickany): ??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@ [comdat_cmp IDENTICAL]

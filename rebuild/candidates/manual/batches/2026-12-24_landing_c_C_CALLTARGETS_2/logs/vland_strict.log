@@ -1,0 +1,26 @@
+addr       parity           behav  name
+0056cb60   WARN STANDIN_LEAF ??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z (catalog std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>::pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>; names another function)
+0056cb60   RELOCATION_MATCH PASS   CBoast>
+0099b940   RELOCATION_MATCH PASS   operator+=
+00c73ea0   RELOCATION_MATCH PASS   ~CTestToneAudioStream
+
+WINS: 3
+  0056cb60 RELOCATION_MATCH std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>::??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z
+  0099b940 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@PBG@Z
+  00c73ea0 RELOCATION_MATCH CTestToneAudioStream::??1CTestToneAudioStream@@UAE@XZ
+addr       parity           behav  name
+00619470   RELOCATION_MATCH PASS   Resize
+0099b9a0   RELOCATION_MATCH PASS   operator+=
+00c88890   RELOCATION_MATCH PASS   ~CNullAudioStream
+
+WINS: 3
+  00619470 RELOCATION_MATCH CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z
+  0099b9a0 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@G@Z
+  00c88890 RELOCATION_MATCH CNullAudioStream::??1CNullAudioStream@@UAE@XZ
+addr       parity           behav  name
+00778b30   RELOCATION_MATCH PASS   AddRelative
+0099cc40   RELOCATION_MATCH PASS   CWideStringData
+
+WINS: 2
+  00778b30 RELOCATION_MATCH CTCFamilyMember::?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z
+  0099cc40 RELOCATION_MATCH CWideStringData::??0CWideStringData@@QAE@PBGJ@Z

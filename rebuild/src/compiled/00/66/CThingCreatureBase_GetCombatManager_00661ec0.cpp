@@ -1,40 +1,46 @@
-// CThingCreatureBase::GetCombatManager @ 0x00661ec0  (retail: e8eb5be6ff 8b404c c3)
-//
-// Retail disasm:
-//   call   <helper>          ; rel32, relocation-masked -> returns object ptr in eax
-//   mov    eax,[eax+0x4c]    ; load CombatManager* from returned object +0x4c
-//   ret
-//
-// The accessor forwards through a helper (a tail-of-this-only call whose result
-// lands in eax), then dereferences +0x4c on that result. Modeled as __fastcall so
-// 'this' arrives in ecx exactly as thiscall; the helper is declared extern so the
-// call/rel32 is relocation-masked.
-//
-// VC7.1 (MSVC 2003) constraints honored: no C++11, plain scalars, 0 not nullptr.
-
-class CCombatManager;
-
-// Helper that arrives at 'this' (ecx) and returns some engine object pointer in eax.
-// Declared extern; the call target is relocation-masked in parity. Using __fastcall
-// keeps 'this' in ecx for the forwarded call so the emitted 'call' + eax-return
-// dereference matches byte-for-byte.
-struct CThingCreatureHelperResult
+// CThingCreatureBase::GetCombatManager() const -- the world's combat manager, read only.
+// Leaf: ?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ
+// TU: Option S owner of 0x00662410 IsInMeleeAsAttacker and 0x00662430 IsInMeleeAsAttacked (thin rows), which have it expanded; thing_creature_base.obj.
+#define FABLE_RETAIL_GROUP_ACTION_FACING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_COMBATMANAGER
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ISINMELEEASATTACKED
+#define FABLE_RETAIL_CCOMBATMANAGER
+#define FABLE_RETAIL_CCOMBATMANAGER_ISATTACKER
+#define FABLE_RETAIL_CCOMBATMANAGER_ISATTACKED
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CTCBase.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CWorld.h"
+#include "engine/CCombatManager.h"
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00661EC0, 9 bytes: `call 0x004C7AB0 ; mov eax,[eax+4Ch] ; ret`.
+// Name: Ego_r.pdb 0x0053CD10 and FableWin.pdb 0x01D8B230, the const overload; the other one is 0x00661ED0, next to it in both images.
+// Callee: CThing::PeekWorld 0x004C7AB0 (protected). FableWin.pdb reads the member through the inline CWorld::PeekCombatManager.
+const CCombatManager& CThingCreatureBase::GetCombatManager() const                  // 0x00661EC0
 {
-    char _pad[0x4c];
-    CCombatManager *pCombatManager; // +0x4c
-};
+    return *PeekWorld().PThingCombatManager_ptr;
+}
 
-extern CThingCreatureHelperResult * __fastcall CThingCreatureBase_GetCombatManagerHelper(void *pThis);
-
-class CThingCreatureBase
-{ public:
-    // opaque; layout irrelevant to this accessor (result comes from helper call)
-    char _opaque[4];
-};
-
-CCombatManager * __fastcall CThingCreatureBase__GetCombatManager(CThingCreatureBase *pThis)
+bool CThingCreatureBase::IsInMeleeAsAttacker() const                                 // 0x00662410
 {
-    // call helper (result in eax), then load [eax+0x4c]
-    CThingCreatureHelperResult *pObj = CThingCreatureBase_GetCombatManagerHelper(pThis);
-    return pObj->pCombatManager;
+    return GetCombatManager().IsAttacker(*this);
+}
+
+bool CThingCreatureBase::IsInMeleeAsAttacked() const                                 // 0x00662430
+{
+    return GetCombatManager().IsAttacked(*this);
 }

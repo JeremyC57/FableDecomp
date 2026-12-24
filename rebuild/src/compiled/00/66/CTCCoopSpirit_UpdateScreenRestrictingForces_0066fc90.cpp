@@ -66,9 +66,10 @@ class CThing { public:
     unsigned char   _pad64[0x90 - 0x64];
     char            PlayerNumber;                            // +0x90
     const C3DVector& GetPos() const;                    // 0x004C73D0
-    float GetCurrentRelativeMovementAngleXY() const;         // 0x006A9640 (CThingPlayerCreature)
 };
-class CThingPlayerCreature : public CThing { };
+class CThingPlayerCreature : public CThing { public:
+    float GetCurrentRelativeMovementAngleXY() const;         // 0x006A9640
+};
 class CCreatureActionBase { public:
     virtual void v00();
     unsigned char _body[0xa8 - 4];
@@ -104,7 +105,6 @@ class CTCCoopSpirit : public CTCBase { public:
 };
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x00434B50 ?GetMainWindow@CDisplayEngine@@QBE?AVC2DBoxF@@XZ (was ?GetScreenArea@CDisplay@@QBE?AVC2DBoxF@@XZ)
 class CDisplayEngine { public: C2DBoxF GetMainWindow() const; };
 void CTCCoopSpirit::UpdateScreenRestrictingForces()
@@ -139,7 +139,7 @@ void CTCCoopSpirit::UpdateScreenRestrictingForces()
     }
     if ((float)fabs(forceX) > 0.0001f || (float)fabs(forceY) > 0.0001f) {
         long player = ParentThing->PlayerNumber;
-        CThing* hero = (&GetPlayerManager().GetPlayer(player))->GetPControlledCreature();
+        CThingPlayerCreature* hero = (&GetPlayerManager().GetPlayer(player))->GetPControlledCreature();
         float angle = hero->GetCurrentRelativeMovementAngleXY();
         C3DVector force(forceX, forceY, 0.0f);
         force.RotateXY(angle);

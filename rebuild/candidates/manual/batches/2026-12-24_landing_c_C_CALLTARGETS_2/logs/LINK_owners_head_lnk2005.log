@@ -1,0 +1,1 @@
+00c88890.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c73ea0.obj

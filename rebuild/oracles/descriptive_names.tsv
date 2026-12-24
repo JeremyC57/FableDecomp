@@ -6001,3 +6001,5 @@ address	symbol	basis	note
 00c4bf90	??1CRACBuffer@@QAE@XZ	one-source:caller-binding	the landed caller 0x00C3BF30 destroys its CRACBuffer here; the class name is in no PDB name set
 00c61c90	??1CPKVoiceHandle@@QAE@XZ	one-source:caller-binding	the landed caller 0x00C44D30 deletes a CPKVoiceHandle here; the class name is in no PDB name set
 00c62a20	??1C16BitSamplePtr@@QAE@XZ	one-source:caller-binding	the landed caller 0x00C47F10 destroys a C16BitSamplePtr here; the class name is in no PDB name set
+00c73ea0	??1CTestToneAudioStream@@UAE@XZ	style	destructor of the descriptive class of libpk/IAudioStream.h, by its only caller 0x00C73F80; no PDB name
+00c88890	??1CNullAudioStream@@UAE@XZ	style	destructor of the descriptive class of libpk/IAudioStream.h, by its only caller 0x00C88900; no PDB name

@@ -1,0 +1,3 @@
+SELECTION_CHANGE 0056cb60 NODUPLICATES -> ANY NOT STATED (template) ??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z
+SELECTION_CHANGE 00619470 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z
+SELECTION_CHANGE summary: 22 rows measured, 20 unchanged, 2 changed, 0 not measured

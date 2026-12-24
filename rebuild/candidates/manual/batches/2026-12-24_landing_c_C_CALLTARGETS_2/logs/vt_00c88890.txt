@@ -1,0 +1,5 @@
+00c88890.obj ??_7IAudioStream@@6B@ retail 012beffc slots 6 OK notes 0
+  BOUND 012beffc from the landed bindings; stored by the instruction at 00c73e60, 00c73e78, 00c73e92
+  0 OK 00c73e70 ??_EIAudioStream@@UAEPAXI@Z ??_G by name
+  END next table 012bf014 starts here, stored by the instruction at 00c73ef2
+GATE2 OK

@@ -1,0 +1,3 @@
+# leaf ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ  source_a=yes  
+EQ	EQ	00661ec0	b,c	strong	9	9	n	n	?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ
+EQ	EQ	00662430	b	strong	21	21	n	n	?IsInMeleeAsAttacked@CThingCreatureBase@@QBE_NXZ

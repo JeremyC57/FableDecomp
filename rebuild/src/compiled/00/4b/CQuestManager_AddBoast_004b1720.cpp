@@ -1,5 +1,5 @@
 // CQuestManager::AddBoast(const CCharString& scriptName, const CCharString& textTag, long id, long cost, long reward, bool evil, long groupIndex) -- offer a boast: look up its text (tag) and title (tag + "_TITLE") in the game-text bank (falling back to the widened tag), append it to Boasts and stamp the boast frame
-// Leaf: AddBoast
+// Leaf: ?AddBoast@CQuestManager@@QAEXABVCCharString@@0JJJ_NJ@Z
 // Naming wave 18: the global stand-in g_pEngine (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail 0x004B1720, 576 bytes, `ret 0x1c` (Ego_r.pdb ?AddBoast@CQuestManager@@QAEXABVCCharString@@0JJJ_NJ@Z).
@@ -8,7 +8,7 @@
 // 0x009C7A40, CCharString::ToWideString 0x0099E480, operator+(const CCharString&, const char*) 0x0099F600 (`__fastcall`,
 // hidden result in ecx), CCharString copy 0x0099EC30 / dtor 0x0099EAE0, malloc 0x00BFEA0E, CBoast(const CBoast&)
 // 0x004B73A0, CWorld::GetWorldFrame 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated).
-// Globals: the engine 0x013B86A0 (+0x14 the game-text bank), "" 0x0129AAF4, "_TITLE" 0x0122E240.
+// Globals: the engine 0x013B86A0 (+0x14 the game-text bank), CCharString::NullChar 0x0129AAF4, "_TITLE" 0x0122E240.
 // Layout: retail STLport CQuestManager (Boasts list header +0x68, FrameBoastsLastUpdated +0x64; landed ctor 0x004B4590).
 // Shape: the bank is read once into a local; each lookup assigns GetPGroupEntry(tag)->GetText() (the counted group
 // entry released inline through its +4 count) or the widened tag (the title fallback widens the text tag, not the
@@ -34,7 +34,9 @@ public:
     CCharString(const CCharString& other);              // 0x0099EC30
     ~CCharString();                                     // 0x0099EAE0
     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
-    const char* GetString() const { return PStringData == 0 ? "" : PStringData->PData; }
+    // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
+    protected: static const char NullChar; public:
+    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
     unsigned long GetCRC() const { return CCRC::Calc(0, GetString(), GetLength()); }
     CWideString ToWideString() const;                   // 0x0099E480
 };
@@ -87,58 +89,58 @@ private: public:
 };
 class CWorld { public: static long __fastcall GetFrame(); };         // 0x0049D870
 
-struct CBoast {                                         // CQuestManager::CBoast (PDB, 32 bytes)
-    long        ID;                                     // +0x00
-    long        Cost;                                   // +0x04
-    long        Reward;                                 // +0x08
-    CCharString ScriptName;                             // +0x0c
-    CWideString Text;                                   // +0x10
-    CWideString Title;                                  // +0x14
-    bool        Evil;                                   // +0x18
-    bool        Failed;                                 // +0x19
-    bool        Completed;                              // +0x1a
-    long        GroupIndex;                             // +0x1c
-    CBoast(long id, long cost, long reward, const CCharString& scriptName, const CWideString& text,
-           const CWideString& title, bool evil, long groupIndex)
-        : ID(id), Cost(cost), Reward(reward), ScriptName(scriptName), Text(text), Title(title), Evil(evil),
-          Failed(false), Completed(false), GroupIndex(groupIndex)
-    {
-    }
-    CBoast(const CBoast& other);                        // 0x004B73A0
-};
-struct CBoastNode {
-    CBoastNode* next;
-    CBoastNode* prev;
-    CBoast      value;                                  // +0x08
-};
-struct CBoastList {                                     // STLport list<CBoast>
-    struct iterator {
-        CBoastNode* _M_node;
-        iterator(CBoastNode* n) : _M_node(n) {}
-        iterator(const iterator& o) : _M_node(o._M_node) {}
-    };
-    CBoastNode* m_node;
-    iterator end() { return iterator(m_node); }
-    CBoastNode* _M_create_node(const CBoast& x)
-    {
-        CBoastNode* tmp = static_cast<CBoastNode*>(malloc(sizeof(CBoastNode)));
-        new (&tmp->value) CBoast(x);
-        return tmp;
-    }
-    void insert(iterator position, const CBoast& x)
-    {
-        CBoastNode* tmp = _M_create_node(x);
-        CBoastNode* pos = position._M_node;
-        CBoastNode* prev = pos->prev;
-        tmp->next = pos;
-        tmp->prev = prev;
-        prev->next = tmp;
-        pos->prev = tmp;
-    }
-    void push_back(const CBoast& x) { insert(end(), x); }
-};
-
 class CQuestManager { public:
+    class CBoast { public:                                         // CQuestManager::CBoast (PDB, 32 bytes)
+        long        ID;                                     // +0x00
+        long        Cost;                                   // +0x04
+        long        Reward;                                 // +0x08
+        CCharString ScriptName;                             // +0x0c
+        CWideString Text;                                   // +0x10
+        CWideString Title;                                  // +0x14
+        bool        Evil;                                   // +0x18
+        bool        Failed;                                 // +0x19
+        bool        Completed;                              // +0x1a
+        long        GroupIndex;                             // +0x1c
+        CBoast(long id, long cost, long reward, const CCharString& scriptName, const CWideString& text,
+               const CWideString& title, bool evil, long groupIndex)
+            : ID(id), Cost(cost), Reward(reward), ScriptName(scriptName), Text(text), Title(title), Evil(evil),
+              Failed(false), Completed(false), GroupIndex(groupIndex)
+        {
+        }
+        CBoast(const CBoast& other);                        // 0x004B73A0
+    };
+    struct CBoastNode {
+        CBoastNode* next;
+        CBoastNode* prev;
+        CBoast      value;                                  // +0x08
+    };
+    struct CBoastList {                                     // STLport list<CBoast>
+        struct iterator {
+            CBoastNode* _M_node;
+            iterator(CBoastNode* n) : _M_node(n) {}
+            iterator(const iterator& o) : _M_node(o._M_node) {}
+        };
+        CBoastNode* m_node;
+        iterator end() { return iterator(m_node); }
+        CBoastNode* _M_create_node(const CBoast& x)
+        {
+            CBoastNode* tmp = static_cast<CBoastNode*>(malloc(sizeof(CBoastNode)));
+            new (&tmp->value) CBoast(x);
+            return tmp;
+        }
+        void insert(iterator position, const CBoast& x)
+        {
+            CBoastNode* tmp = _M_create_node(x);
+            CBoastNode* pos = position._M_node;
+            CBoastNode* prev = pos->prev;
+            tmp->next = pos;
+            tmp->prev = prev;
+            prev->next = tmp;
+            pos->prev = tmp;
+        }
+        void push_back(const CBoast& x) { insert(end(), x); }
+    };
+
     unsigned char _pad00[0x64];
     unsigned long FrameBoastsLastUpdated;               // +0x64
     CBoastList    Boasts;                               // +0x68

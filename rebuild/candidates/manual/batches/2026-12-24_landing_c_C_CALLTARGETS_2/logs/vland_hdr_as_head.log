@@ -1,0 +1,71 @@
+addr       parity           behav  name
+004b1720   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+004b1720   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+004b1720   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004b1720   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b1720   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b1720   RELOCATION_MATCH PASS   AddBoast
+00661ec0   RELOCATION_MATCH PASS   GetCombatManager
+00662820   RELOCATION_MATCH PASS   IsAnimCombinationAnim
+00693030   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+00693030   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00693030   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00693030   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00693030   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00693030   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00693030   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00693030   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00693030   RELOCATION_MATCH PASS   SetAnimation
+00799fb0   RELOCATION_MATCH PASS   GetAllThings
+
+WINS: 5
+  004b1720 RELOCATION_MATCH CQuestManager::?AddBoast@CQuestManager@@QAEXABVCCharString@@0JJJ_NJ@Z
+  00661ec0 RELOCATION_MATCH CThingCreatureBase::?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ
+  00662820 RELOCATION_MATCH CThingCreatureBase::?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z
+  00693030 RELOCATION_MATCH CCreatureActionBase::?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z
+  00799fb0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingMarker@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+addr       parity           behav  name
+00619620   RELOCATION_MATCH PASS   ECategory>
+00662410   RELOCATION_MATCH PASS   IsInMeleeAsAttacker
+0066fc90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SpiritReturnToHero (engine/CCreatureAction_SpiritReturnToHero.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CTCCoopSpirit (engine/CTCCoopSpirit.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0066fc90   RELOCATION_MATCH PASS   UpdateScreenRestrictingForces
+006a9640   RELOCATION_MATCH PASS   GetCurrentRelativeMovementAngleXY
+00a23f00   RELOCATION_MATCH PASS   IsCombinationAnimation
+
+WINS: 5
+  00619620 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
+  00662410 RELOCATION_MATCH CThingCreatureBase::?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ
+  0066fc90 RELOCATION_MATCH CTCCoopSpirit::?UpdateScreenRestrictingForces@CTCCoopSpirit@@AAEXXZ
+  006a9640 RELOCATION_MATCH CThingPlayerCreature::?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ
+  00a23f00 RELOCATION_MATCH C3DAnimationInfo::?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ
+addr       parity           behav  name
+00619890   WARN RELOC_NAME: ?clear@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXXZ -> 00618170 labelled 'NUISystem::CComponent::SetParentColour'
+00619890   WARN RELOC_NAME: ??$GFSerialiseVectorBinaryIn@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z -> 00619620 labelled '_global::GFSerialiseVectorBinaryIn<CHeroLogBook::CHeroLogBookEntry::ECategory>'
+00619890   RELOCATION_MATCH PASS   ECategory>
+00662430   RELOCATION_MATCH PASS   IsInMeleeAsAttacked
+006929e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006929e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006929e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006929e0   RELOCATION_MATCH PASS   SetMoveToPos
+006aee40   RELOCATION_MATCH PASS   GetFollowers
+
+WINS: 4
+  00619890 RELOCATION_MATCH CPersistContext::??$TransferVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@CPersistContext@@QAEXPBDAAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
+  00662430 RELOCATION_MATCH CThingCreatureBase::?IsInMeleeAsAttacked@CThingCreatureBase@@QBE_NXZ
+  006929e0 RELOCATION_MATCH CCreatureActionBase::?SetMoveToPos@CCreatureActionBase@@IAEXABVC3DVector@@@Z
+  006aee40 RELOCATION_MATCH CTCRegionFollower::?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
