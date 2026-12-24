@@ -5353,3 +5353,4 @@ date	account	item	kind	status	note
 2026-12-24	C	0099a5a0	naming	claimed	kit C_CWADFILE_1: takes CFileInformation from the shared header (builder CB2)
 2026-12-24	C	engine/CDateAndTime.h	naming	claimed	kit C_CWADFILE_1: one add-only opt-in (builder CB2)
 2026-12-24	C	005e1020,005e10b0,005e16f0,005e1740,005e1cb0,005e2100,005e21f0,005e2320,005e2770,005e2c20,005e2e50,005e2fb0,005e32f0,005e3550,005e36b0,005e38c0,005e3b50,0067c370,0067c4d0,0067c520,0067c6d0,0067c7e0,0067cb20,0067d610,0067d6b0,0069ef80,0069f0f0,0069ffd0,006a0150,006a08b0,006a08f0,00722bd0,00792550,007979b0,007f3fb0,00806c80,0084aac0,00938380	naming	claimed	kit C_COPYHOMES_1: copies that differ from their homes (builder CB2)
+2026-12-24	C	004e4082,008f55f0	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): TABDTOR_2 rest (builder CB3)
