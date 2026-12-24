@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	??0CByteVector@@QAE@ABU0@@Z	00d34f00	00d34ec0	respell_batch C_FILLN_1: every binder of this spelling is respelt (00d34ec0)
+delete	??0CElement16_00905330@@QAE@ABU0@@Z	00905330	00cd25e8	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd25e8,00cd2613,00cd3a79)
+delete	??0CElement16_00cd2ae2@@QAE@ABU0@@Z	00cd2ae2	00cd2e65	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd2e65,00cd2e90)
+delete	??4Elem@N_00471f60@@QAEAAU01@K@Z	00471f60	00479875	respell_batch C_FILLN_1: every binder of this spelling is respelt (00479875)
+delete	??4Elem@N_004786cf@@QAEAAU01@K@Z	004786cf	0047a6e7	respell_batch C_FILLN_1: every binder of this spelling is respelt (0047a6e7)
+delete	??_7CDefWithByteVector@@6B@	012ccc50	00d34ec0	respell_batch C_FILLN_1: every binder of this spelling is respelt (00d34ec0)
+delete	?AutoTinyFinishRead_00cd2725@@YIXPAX0PAD@Z	00cd2725	00cd325f	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd325f)
+delete	?AutoTinyFinishRead_00cd3625@@YIXPAX0PAD@Z	00cd3625	00cd3d0b	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd3d0b)
+delete	?Inner@CBankFileAsyncData@@QAEXPAXI@Z	0040e130	0040f470	respell_batch C_FILLN_1: every binder of this spelling is respelt (0040f470)
+delete	?InsertGrow@CRetailVector_CElement16_00905330@@QAEXPAUCElement16_00905330@@ABU2@ABUSScalarTag@@K_N@Z	00cd36df	00cd3a79	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd3a79)
+delete	?_Insert_n_00656a40@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00656a40	00656fab	respell_batch C_FILLN_1: every binder of this spelling is respelt (00656fab)
+delete	?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXXZ	00cd3d0b	00cd3dcd	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd3dcd)
+delete	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXXZ	00cd325f	00cd36df	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd36df)
+delete	?_M_insert_overflow@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	00618550	00656a40	respell_batch C_FILLN_1: every binder of this spelling is respelt (00656a40)
+delete	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	00cd36df	00cd378d	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd378d)
+delete	?construct_00cd2613@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	00cd2613	00cd26d7	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd26d7)
+delete	?destroy@Pair@@QAEXPAUAlloc@@@Z	008abd10	00cd2afd	respell_batch C_FILLN_1: every binder of this spelling is respelt (00cd2afd)
+delete	?erase_00515c20@CArrayPair@@QAEXPAUPair@@0@Z	00515c20	00656fab	respell_batch C_FILLN_1: every binder of this spelling is respelt (00656fab)
+add	??1?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ	0040f470	0040f470	respell_batch C_FILLN_1: the PDB spelling, bound by 0040f470
+add	?_M_fill_insert@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z	00656a40	00656a40	respell_batch C_FILLN_1: the PDB spelling, bound by 00656a40
+add	?erase@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@PAV3@0@Z	00515c20	00656fab	respell_batch C_FILLN_1: the PDB spelling, bound by 00656fab
+add	??$uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@@Z	00cd26d7	00cd26d7	respell_batch C_FILLN_1: the PDB spelling, bound by 00cd26d7
+add	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ	00cd325f	00cd325f	respell_batch C_FILLN_1: the PDB spelling, bound by 00cd325f
+add	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	00cd36df	00cd378d	respell_batch C_FILLN_1: the PDB spelling, bound by 00cd378d
+add	?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXXZ	00cd3d0b	00cd3d0b	respell_batch C_FILLN_1: the PDB spelling, bound by 00cd3d0b
