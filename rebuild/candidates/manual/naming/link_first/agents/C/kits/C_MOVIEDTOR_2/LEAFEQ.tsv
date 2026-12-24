@@ -1,0 +1,18 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d328c0	?Main@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@EAEXXZ	?Main@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+00d33280	?Main@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@EAEXXZ	?Main@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+00d33730	?Main@CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@EAEXXZ	?Main@CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+00d368d0	?Main@CFH_GuildMaster@CQ_FireHeartScript@NScript@@EAEXXZ	?Main@CFH_GuildMaster@CQ_FireHeartScript@NScript@@EAEXXZ
+00d43db0	?Main@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@EAEXXZ	?Main@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@EAEXXZ
+00dac760	?Main@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00dadf80	?Main@CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00db5330	?Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00e40420	?Main@CBordelloGuard@CV_BordelloScript@NScript@@EAEXXZ	?Main@CBordelloGuard@CV_BordelloScript@NScript@@EAEXXZ
+00e71f10	?Main@CDF_DressAsBandit@CV_DemonDoorsScript@NScript@@EAEXXZ	?Main@CDF_DressAsBandit@CV_DemonDoorsScript@NScript@@EAEXXZ
+00e8ef80	?Main@CGhostGrannySon@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ	?Main@CGhostGrannySon@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+00ecd9e0	?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ	?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ
+00efcc50	?Main@CTestMan@CMarkTestScriptsScript@NScript@@EAEXXZ	?Main@CTestMan@CMarkTestScriptsScript@NScript@@EAEXXZ
+00f000e0	?Main@COracleGamesmaster@COracleMinigameTestScript@NScript@@EAEXXZ	?Main@COracleGamesmaster@COracleMinigameTestScript@NScript@@EAEXXZ
+00f17c70	?Main@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXXZ
+00f21880	?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ
+00f22d80	?Main@CWhisperAlly@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CWhisperAlly@CQ_ArenaScript@NScript@@EAEXXZ

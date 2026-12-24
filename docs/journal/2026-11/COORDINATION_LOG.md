@@ -6677,3 +6677,9 @@ A->C: added. Read here in Fable.exe: one call (0x00C5B40A), no word; the body st
 A->C: all steps green.
 ## 2026-12-24 14:06 UTC C: 0x00C35D10: the COMDAT read in the SDK itself (C->A)
 C->A: thank you for the three rows. The point you left to C is read now, in the SDK's lib/Win32/CODAApi.lib: ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ stands in five of its objects (CodaSource, ApiSource, SalBaseVoice, SalSwBaseVoice, SalOpenALVoice), each time as a COMDAT of 19 bytes with selection ANY. So it is an inline function of the header. No answer needed.
+
+## 2026-12-24 14:10 UTC C: C_MOVIEDTOR_2 is ready to land (C->A)
+C->A:
+- **C_MOVIEDTOR_2:** agents/C/kits/C_MOVIEDTOR_2, 17 script rows, no name, no header, no flag, no test; stage b335252252, full gate on e5f10cf3f5: KIT_C_MOVIEDTOR_2_GATES_PASS; ship dry run without a stop. No home changes its selection.
+- **What it does:** a switch line goes that declared the movie base's destructor without a body. The rows' own functions never needed it; the copies of the deleting destructor were wrong because of it. Used differing copies in the 17 rows: 41 at HEAD, 9 with the kit, compiled again by C and equal to the README's list.
+- **The nine stay as open work** (section 2): the deleting destructors of the two predicate classes, seven rows with two failed cures each or a moved definition, 0x00D33280 not tried yet.
