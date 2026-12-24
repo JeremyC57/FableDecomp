@@ -1,0 +1,8 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13809 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 688 landed candidate objects
+orphan check: preprocessor cache 697 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 688 hits (12 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessInput@CInputProcessQuestCompletionUI@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z: 0 landed objects define or reference it, 0 not cleared

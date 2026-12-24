@@ -1,7 +1,8 @@
 // CInputProcessQuestCompletionUI::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- route input to the front end while the hero's quest-completion screen (component 0xFC) is up: pressed / held / released confirm, back, page-left and page-right actions become front-end events, action 0x48 closes the screen, mouse moves update the cursor and the wheel scrolls the menu
-// Leaf: ProcessInput
+// Leaf: ?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 // NF64 (round 7, q10652): the local IsEventButtonPressed / Held / Released redeclarations on the derived class are gone; the calls bind
-//   the Ego_r.pdb + FableWin.pdb protected const CInputProcessGameBase members (overlay opt-in FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISEVENTBUTTON).
+//   the Ego_r.pdb + FableWin.pdb protected const CInputProcessGameBase members (opt-ins of the header's retail view).
+// Name (C_JUMPROLL_1): virtual, as in Ego_r.pdb and FableWin.pdb: slot 4 of the class table, declared by the base class in the header's retail view.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00691130, 755 bytes, `ret 8`.
 // Shape: the action-0x47 arm copies the event's mouse position (a C2DVector, floats, inside UInputEventData at +0x0c)
 //   into the front-end manager's MousePosition (+0xB0) through an 8-byte frame temporary that lives across the
@@ -13,9 +14,13 @@
 //   CInputProcessPhotojournalCapture::ProcessInput 0x00691AE0. Float members are required: with longs the same form
 //   stays in registers.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_INPUTPROCESS_GAMEACTIONS   // NF37: the base-class queries (Ego_r/FableWin spellings), hdr/README.md
+#define FABLE_RETAIL_INPUTPROCESS                      // the retail view: the class table with its nine slots (ProcessInput is slot 4)
+#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+#define FABLE_RETAIL_CAINPUTPROCESS_INIT
+#define FABLE_RETAIL_INPUTPROCESS_VTABLE
+#define FABLE_RETAIL_INPUTPROCESS_ZTARGET              // IsEventGameAction, IsEventButtonPressed, IsEventButtonReleased
+#define FABLE_RETAIL_INPUTPROCESS_MOVEMENT             // IsEventButtonHeld
 #include "engine/EGameAction.h"
-#define FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISEVENTBUTTON   // NF64 (q10652): protected const base button queries, hdr/README.md
 #include "engine/CInputProcessGameBase.h"
 struct CMousePosition {
     float X, Y;
@@ -86,7 +91,7 @@ public:
 class CInputProcessQuestCompletionUI : public CInputProcessGameBase {
 public:
     CMousePosition GetMousePosition(const CInputEvent& event) const { return event.Position; }
-    void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
+    virtual void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
 };
 
 void CInputProcessQuestCompletionUI::ProcessInput(const CInputEvent& event, CProcessedInput& processed)

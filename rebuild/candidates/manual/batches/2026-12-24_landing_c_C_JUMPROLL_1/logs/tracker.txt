@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0048d680	rtti_identified	->	agree_pdb	1	??_GCInputProcessCombat@@UAEPAXI@Z
+MOVE	0068b2e0	rtti_identified	->	agree_pdb	1	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+MOVE	00691130	rtti_identified	->	agree_pdb	1	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

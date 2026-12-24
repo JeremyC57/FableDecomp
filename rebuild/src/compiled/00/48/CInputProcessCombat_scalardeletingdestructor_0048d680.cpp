@@ -1,19 +1,21 @@
-#pragma optimize("t", on)
-// Leaf: ?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-// wfr3 C01 (u1): the +0x28 member is the STLport std::deque<C2DVector> (stlport/fable_deque.h; FableWin.pdb
-//   ??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ, the landed 0x0048D520 self); its destructor is called out of
-//   line, kept so by a declaration-only explicit specialization (RHP23-2), where a free __fastcall stand-in DestructMember_0048d520
-//   named it before. The base destructor is engine/CAInputProcess.h's ~CAInputProcess (0x00A0D3D0).
+// CInputProcessCombat::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the implicit destructor written out (the deque of the position
+//   tracker, then ~CAInputProcess), then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCInputProcessCombat@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0048D680, 40 bytes, thiscall, `ret 4`; reached only through slot 0 of the class table 0x012380B4.
+// Identity: the RTTI locator before that table names .?AVCInputProcessCombat@@. FableWin.pdb: PositionTracker.RecentPositions at +0x28 is a deque<C2DVector>.
+// Callees: ~deque<C2DVector> 0x0048D520 (+0x28), CAInputProcess::~CAInputProcess 0x00A0D3D0, operator delete 0x00BFE9BC.
+// Class table: engine/CInputProcessCombat.h declares the nine slots (FABLE_RETAIL_INPUTPROCESS_VTABLE).
 #define FABLE_RETAIL_INPUTPROCESS
-#include "stlport/fable_deque.h"
-#include "engine/C2DVector.h"
-#include "engine/CAInputProcess.h"
-template<> std::deque<C2DVector>::~deque();         // 0x0048D520
-void* __fastcall CInputProcessCombat_CompositeScalarDeletingDestructor(void* process, int, unsigned int flags)
+#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+#define FABLE_RETAIL_CAINPUTPROCESS_INIT
+#define FABLE_RETAIL_INPUTPROCESS_VTABLE
+#define FABLE_RETAIL_CJOYSTICKPOSITIONTRACKER_DEQUE_MEMBER
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+#include "engine/CInputProcessCombat.h"
+namespace {
+// Fidelity: scaffolding, not retail: builds the class, so that VC7.1 emits its table and with it the row's leaf. Never called.
+CInputProcessCombat* EmitTable_0048d680(const CInputProcessGameBaseInit& init)
 {
-    reinterpret_cast<std::deque<C2DVector>*>(static_cast<unsigned char*>(process) + 40)->std::deque<C2DVector>::~deque();
-    ((CAInputProcess*)(process))->CAInputProcess::~CAInputProcess();
-    if (flags & 1)
-        operator delete(process);
-    return process;
+    return new CInputProcessCombat(init);
+}
 }

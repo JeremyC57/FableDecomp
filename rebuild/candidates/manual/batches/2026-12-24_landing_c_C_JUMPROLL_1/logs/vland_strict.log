@@ -1,0 +1,161 @@
+addr       parity           behav  name
+00486c20   MATCH            PASS   HasFrameUpdate
+0048b3d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b4a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b500   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b5c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b680   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b6e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b740   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b7a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b860   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b9c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048ba20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048ba80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bae0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bb40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bc00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048cec0   RELOCATION_MATCH PASS   ~CInputProcessZTarget
+006338d0   MATCH            PASS   InitModeBerserk
+00636b70   RELOCATION_MATCH PASS   InitModePCProjectileWeaponThirdPersonAiming
+
+WINS: 25
+  00486c20 MATCH CInputProcessPhotojournalCapture::?HasFrameUpdate@CInputProcessPhotojournalCapture@@UBE_NXZ
+  0048b3d0 RELOCATION_MATCH CInputProcessMain::??_GCInputProcessMain@@UAEPAXI@Z
+  0048b440 RELOCATION_MATCH CInputProcessControlCreatureActivateZTargetOnPress::??_GCInputProcessControlCreatureActivateZTargetOnPress@@UAEPAXI@Z
+  0048b4a0 RELOCATION_MATCH CInputProcessTargetLockCycleTargets::??_GCInputProcessTargetLockCycleTargets@@UAEPAXI@Z
+  0048b500 RELOCATION_MATCH CInputProcessInventory::??_GCInputProcessInventory@@UAEPAXI@Z
+  0048b560 RELOCATION_MATCH CInputProcessHeroAbilitiesScreen::??_GCInputProcessHeroAbilitiesScreen@@UAEPAXI@Z
+  0048b5c0 RELOCATION_MATCH CInputProcessInventoryTradeScreen::??_GCInputProcessInventoryTradeScreen@@UAEPAXI@Z
+  0048b620 RELOCATION_MATCH CInputProcessInventoryStatsScreen::??_GCInputProcessInventoryStatsScreen@@UAEPAXI@Z
+  0048b680 RELOCATION_MATCH CInputProcessYesNoQuestion::??_GCInputProcessYesNoQuestion@@UAEPAXI@Z
+  0048b6e0 RELOCATION_MATCH CInputProcessFirstPerson::??_GCInputProcessFirstPerson@@UAEPAXI@Z
+  0048b740 RELOCATION_MATCH CInputProcessCameraLookAround::??_GCInputProcessCameraLookAround@@UAEPAXI@Z
+  0048b7a0 RELOCATION_MATCH CInputProcessCycleSpecialCameraModes::??_GCInputProcessCycleSpecialCameraModes@@UAEPAXI@Z
+  0048b860 RELOCATION_MATCH CInputProcessUseEnvironment::??_GCInputProcessUseEnvironment@@UAEPAXI@Z
+  0048b900 RELOCATION_MATCH CInputProcessQuickAccessItems::??_GCInputProcessQuickAccessItems@@UAEPAXI@Z
+  0048b960 RELOCATION_MATCH CInputProcessSetRangedWeaponThirdPersonMode::??_GCInputProcessSetRangedWeaponThirdPersonMode@@UAEPAXI@Z
+  0048b9c0 RELOCATION_MATCH CInputProcessUseRangedWeaponZLock::??_GCInputProcessUseRangedWeaponZLock@@UAEPAXI@Z
+  0048ba20 RELOCATION_MATCH CInputProcessLightning::??_GCInputProcessLightning@@UAEPAXI@Z
+  0048ba80 RELOCATION_MATCH CInputProcessInGameMenu::??_GCInputProcessInGameMenu@@UAEPAXI@Z
+  0048bae0 RELOCATION_MATCH CInputProcessFishing::??_GCInputProcessFishing@@UAEPAXI@Z
+  0048bb40 RELOCATION_MATCH CInputProcessBoastUI::??_GCInputProcessBoastUI@@UAEPAXI@Z
+  0048bba0 RELOCATION_MATCH CInputProcessCreditsUI::??_GCInputProcessCreditsUI@@UAEPAXI@Z
+  0048bc00 RELOCATION_MATCH CInputProcessFireheartMinigame::??_GCInputProcessFireheartMinigame@@UAEPAXI@Z
+  0048cec0 RELOCATION_MATCH CInputProcessZTarget::??1CInputProcessZTarget@@UAE@XZ
+  006338d0 MATCH CPlayer::?InitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00636b70 RELOCATION_MATCH CPlayer::?InitModePCProjectileWeaponThirdPersonAiming@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+addr       parity           behav  name
+00488d10   RELOCATION_MATCH PASS   InitInterfaces
+0048b400   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b4c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b580   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b5e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b6a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b700   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b760   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b7f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b880   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b9e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048ba40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048baa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bbc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bc20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048d680   WARN RELOC_NAME: ??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ -> 0048d520 labelled 'CBankFileAsyncData::FreeBuffer'
+0048d680   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006339b0   RELOCATION_MATCH PASS   UninitModeBerserk
+0068f470   WARN RELOC_NAME: ?IsRequireAttackButtonHeldForFlourish@CGamePlayerInterface@@QBE_NXZ -> 00445bc0 labelled '_global::GetMember_dword0x7a0_derefbyte0x4d_00445bc0'
+0068f470   RELOCATION_MATCH PASS   ProcessCombatInput
+
+WINS: 25
+  00488d10 RELOCATION_MATCH CPlayer::?InitInterfaces@CPlayer@@AAEXXZ
+  0048b400 RELOCATION_MATCH CInputProcessControlCreature::??_GCInputProcessControlCreature@@UAEPAXI@Z
+  0048b460 RELOCATION_MATCH CInputProcessDead::??_GCInputProcessDead@@UAEPAXI@Z
+  0048b4c0 RELOCATION_MATCH CInputProcessTargetLockRightStickTargetSelect::??_GCInputProcessTargetLockRightStickTargetSelect@@UAEPAXI@Z
+  0048b520 RELOCATION_MATCH CInputProcessInventoryClothing::??_GCInputProcessInventoryClothing@@UAEPAXI@Z
+  0048b580 RELOCATION_MATCH CInputProcessInventoryMapScreen::??_GCInputProcessInventoryMapScreen@@UAEPAXI@Z
+  0048b5e0 RELOCATION_MATCH CInputProcessInventoryQuestsScreen::??_GCInputProcessInventoryQuestsScreen@@UAEPAXI@Z
+  0048b640 RELOCATION_MATCH CInputProcessHeroInformationScreens::??_GCInputProcessHeroInformationScreens@@UAEPAXI@Z
+  0048b6a0 RELOCATION_MATCH CInputProcessBButtonExitMode::??_GCInputProcessBButtonExitMode@@UAEPAXI@Z
+  0048b700 RELOCATION_MATCH CInputProcessFreezeControls::??_GCInputProcessFreezeControls@@UAEPAXI@Z
+  0048b760 RELOCATION_MATCH CInputProcessFirstPersonLookAround::??_GCInputProcessFirstPersonLookAround@@UAEPAXI@Z
+  0048b7f0 RELOCATION_MATCH CInputProcessCreatureMovement::??_GCInputProcessCreatureMovement@@UAEPAXI@Z
+  0048b880 RELOCATION_MATCH CInputProcessBlock::??_GCInputProcessBlock@@UAEPAXI@Z
+  0048b920 RELOCATION_MATCH CInputProcessUseRangedWeapon::??_GCInputProcessUseRangedWeapon@@UAEPAXI@Z
+  0048b980 RELOCATION_MATCH CInputProcessWatchForRangedWeaponThirdPersonModeTermination::??_GCInputProcessWatchForRangedWeaponThirdPersonModeTermination@@UAEPAXI@Z
+  0048b9e0 RELOCATION_MATCH CInputProcessProjectileTargetingAnalogueZoom::??_GCInputProcessProjectileTargetingAnalogueZoom@@UAEPAXI@Z
+  0048ba40 RELOCATION_MATCH CInputProcessRebootGame::??_GCInputProcessRebootGame@@UAEPAXI@Z
+  0048baa0 RELOCATION_MATCH CInputProcessTavernGame::??_GCInputProcessTavernGame@@UAEPAXI@Z
+  0048bb00 RELOCATION_MATCH CInputProcessDigging::??_GCInputProcessDigging@@UAEPAXI@Z
+  0048bb60 RELOCATION_MATCH CInputProcessQuickAccessMenu::??_GCInputProcessQuickAccessMenu@@UAEPAXI@Z
+  0048bbc0 RELOCATION_MATCH CInputProcessBetting::??_GCInputProcessBetting@@UAEPAXI@Z
+  0048bc20 RELOCATION_MATCH CInputProcessPhotojournalCapture::??_GCInputProcessPhotojournalCapture@@UAEPAXI@Z
+  0048d680 RELOCATION_MATCH CInputProcessCombat::??_GCInputProcessCombat@@UAEPAXI@Z
+  006339b0 RELOCATION_MATCH CPlayer::?UninitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  0068f470 RELOCATION_MATCH CInputProcessCombat::?ProcessCombatInput@CInputProcessCombat@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+addr       parity           behav  name
+0048b3b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b420   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b4e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b540   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b5a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b6c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b840   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b8d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048b9a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048ba00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048ba60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bac0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bb20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048bbe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048cea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00633420   RELOCATION_MATCH PASS   UninitModeControlCreature
+00633a60   RELOCATION_MATCH PASS   UninitModeQuickAccessMenu
+00691ad0   MATCH            PASS   FrameUpdate
+
+WINS: 25
+  0048b3b0 RELOCATION_MATCH CInputProcessConsole::??_GCInputProcessConsole@@UAEPAXI@Z
+  0048b420 RELOCATION_MATCH CInputProcessControlCreatureActivateZTarget::??_GCInputProcessControlCreatureActivateZTarget@@UAEPAXI@Z
+  0048b480 RELOCATION_MATCH CInputProcessStrafe::??_GCInputProcessStrafe@@UAEPAXI@Z
+  0048b4e0 RELOCATION_MATCH CInputProcessInventoryBase::??_GCInputProcessInventoryBase@@UAEPAXI@Z
+  0048b540 RELOCATION_MATCH CInputProcessInventoryWeapons::??_GCInputProcessInventoryWeapons@@UAEPAXI@Z
+  0048b5a0 RELOCATION_MATCH CInputProcessInventoryExperienceScreen::??_GCInputProcessInventoryExperienceScreen@@UAEPAXI@Z
+  0048b600 RELOCATION_MATCH CInputProcessInventoryMagicScreen::??_GCInputProcessInventoryMagicScreen@@UAEPAXI@Z
+  0048b660 RELOCATION_MATCH CInputProcessClickPastText::??_GCInputProcessClickPastText@@UAEPAXI@Z
+  0048b6c0 RELOCATION_MATCH CInputProcessToggleViewHeroMode::??_GCInputProcessToggleViewHeroMode@@UAEPAXI@Z
+  0048b720 RELOCATION_MATCH CInputProcessControlFreeCamera::??_GCInputProcessControlFreeCamera@@UAEPAXI@Z
+  0048b780 RELOCATION_MATCH CInputProcessControlCreatureRightStick::??_GCInputProcessControlCreatureRightStick@@UAEPAXI@Z
+  0048b840 RELOCATION_MATCH CInputProcessCreatureMovementWatchForControlAngleChange::??_GCInputProcessCreatureMovementWatchForControlAngleChange@@UAEPAXI@Z
+  0048b8d0 RELOCATION_MATCH CInputProcessDebugControls::??_GCInputProcessDebugControls@@UAEPAXI@Z
+  0048b940 RELOCATION_MATCH CInputProcessSetRangedWeaponMode::??_GCInputProcessSetRangedWeaponMode@@UAEPAXI@Z
+  0048b9a0 RELOCATION_MATCH CInputProcessWatchForWillChargeUpThirdPersonModeTermination::??_GCInputProcessWatchForWillChargeUpThirdPersonModeTermination@@UAEPAXI@Z
+  0048ba00 RELOCATION_MATCH CInputProcessSpecialAbilities::??_GCInputProcessSpecialAbilities@@UAEPAXI@Z
+  0048ba60 RELOCATION_MATCH CInputProcessFirstPersonTargeting::??_GCInputProcessFirstPersonTargeting@@UAEPAXI@Z
+  0048bac0 RELOCATION_MATCH CInputProcessCutScene::??_GCInputProcessCutScene@@UAEPAXI@Z
+  0048bb20 RELOCATION_MATCH CInputProcessParalysed::??_GCInputProcessParalysed@@UAEPAXI@Z
+  0048bb80 RELOCATION_MATCH CInputProcessQuestCompletionUI::??_GCInputProcessQuestCompletionUI@@UAEPAXI@Z
+  0048bbe0 RELOCATION_MATCH CInputProcessOracleMinigame::??_GCInputProcessOracleMinigame@@UAEPAXI@Z
+  0048cea0 RELOCATION_MATCH CInputProcessZTarget::??_GCInputProcessZTarget@@UAEPAXI@Z
+  00633420 RELOCATION_MATCH CPlayer::?UninitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633a60 RELOCATION_MATCH CPlayer::?UninitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00691ad0 MATCH CInputProcessPhotojournalCapture::?FrameUpdate@CInputProcessPhotojournalCapture@@UAEXXZ

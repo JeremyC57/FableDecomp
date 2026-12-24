@@ -1,0 +1,6 @@
+??0CMousePosition@@QAE@ABU0@@Z
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCQuestCompletionUI@@J@Z
+?GetMousePosition@CInputProcessQuestCompletionUI@@QBE?AUCMousePosition@@ABVCInputEvent@@@Z
+?GetTC@CThing@@QAEPAVCTCQuestCompletionUI@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?SetMousePosition@CManager@NUISystem@@QAEXAAUCMousePosition@@@Z

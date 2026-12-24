@@ -17,8 +17,15 @@
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_SCOPED_PTR_RESET
 #define FABLE_RETAIL_INPUTPROCESS
+#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+#define FABLE_RETAIL_CAINPUTPROCESS_INIT
+#define FABLE_RETAIL_INPUTPROCESS_VTABLE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINPUTPROCESSJUMPINGANDROLLING_IMPLICIT_DTOR   // the deleting destructor 0x0048D390 has the destructor expanded
+#define FABLE_RETAIL_CJOYSTICKPOSITIONTRACKER_DEQUE_MEMBER   // the deleting destructor 0x0048D680 destroys the deque at +0x28
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY           // ~_List_base: 0x0048CA00, 0x0048CA60
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY               // ~deque<C2DVector>: 0x0048D520
 #include "engine/CPlayer.h"
 #include "engine/CInputProcessBButtonExitMode.h"
 #include "engine/CInputProcessBetting.h"

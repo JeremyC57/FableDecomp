@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 804 landed candidate objects
+orphan check: preprocessor cache 816 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 804 hits (13 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_GCInputProcessCombat@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitInterfaces@CPlayer@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z: 0 landed objects define or reference it, 0 not cleared

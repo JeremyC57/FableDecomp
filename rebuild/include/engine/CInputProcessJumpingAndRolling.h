@@ -19,7 +19,9 @@ class CProcessedInput;
 class CInputProcessJumpingAndRolling : public CInputProcessGameBase {
 public:
     CInputProcessJumpingAndRolling(const CInputProcessGameBaseInit& init) : CInputProcessGameBase(init) { }
+#ifndef FABLE_RETAIL_CINPUTPROCESSJUMPINGANDROLLING_IMPLICIT_DTOR   // on: the compiler writes the destructor; ??_G 0x0048D390 (48 bytes) has it expanded
     virtual ~CInputProcessJumpingAndRolling();   // out of line (Ego_r.pdb)
+#endif
     C2DVector PulseVector;                                          // +0x28
     long PulseStartTimer;                                           // +0x30
     long PulseEndTimer;                                             // +0x34

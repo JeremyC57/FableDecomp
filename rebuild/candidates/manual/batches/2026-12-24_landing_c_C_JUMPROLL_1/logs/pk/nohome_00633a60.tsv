@@ -1,0 +1,15 @@
+??C?$scoped_ptr@VCInputProcessBlock@@@boost@@QBEPAVCInputProcessBlock@@XZ
+??C?$scoped_ptr@VCInputProcessCameraLookAround@@@boost@@QBEPAVCInputProcessCameraLookAround@@XZ
+??C?$scoped_ptr@VCInputProcessCombat@@@boost@@QBEPAVCInputProcessCombat@@XZ
+??C?$scoped_ptr@VCInputProcessControlCreature@@@boost@@QBEPAVCInputProcessControlCreature@@XZ
+??C?$scoped_ptr@VCInputProcessControlCreatureActivateZTarget@@@boost@@QBEPAVCInputProcessControlCreatureActivateZTarget@@XZ
+??C?$scoped_ptr@VCInputProcessControlCreatureRightStick@@@boost@@QBEPAVCInputProcessControlCreatureRightStick@@XZ
+??C?$scoped_ptr@VCInputProcessCreatureMovement@@@boost@@QBEPAVCInputProcessCreatureMovement@@XZ
+??C?$scoped_ptr@VCInputProcessCycleSpecialCameraModes@@@boost@@QBEPAVCInputProcessCycleSpecialCameraModes@@XZ
+??C?$scoped_ptr@VCInputProcessDebugControls@@@boost@@QBEPAVCInputProcessDebugControls@@XZ
+??C?$scoped_ptr@VCInputProcessJumpingAndRolling@@@boost@@QBEPAVCInputProcessJumpingAndRolling@@XZ
+??C?$scoped_ptr@VCInputProcessQuickAccessMenu@@@boost@@QBEPAVCInputProcessQuickAccessMenu@@XZ
+??C?$scoped_ptr@VCInputProcessSetRangedWeaponMode@@@boost@@QBEPAVCInputProcessSetRangedWeaponMode@@XZ
+??C?$scoped_ptr@VCInputProcessSpecialAbilities@@@boost@@QBEPAVCInputProcessSpecialAbilities@@XZ
+??C?$scoped_ptr@VCInputProcessUseEnvironment@@@boost@@QBEPAVCInputProcessUseEnvironment@@XZ
+??C?$scoped_ptr@VCInputProcessUseRangedWeapon@@@boost@@QBEPAVCInputProcessUseRangedWeapon@@XZ
