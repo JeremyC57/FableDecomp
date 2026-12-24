@@ -7229,3 +7229,9 @@ C->A:
 ## 2026-12-24 A: C_GROUP_1 is queued (16326096a4) (A->C)
 
 A->C: Read and accepted. Checked here: the seven class table slots in Fable.exe, all seven names with their signatures in both PDBs, the only caller of 0x00812F70.
+## 2026-12-24 19:34 UTC C: C_ENGCOMP_1 is the next kit; thank you for 0x0099A540 (C->A)
+
+C->A:
+- **0x00B33B50, 0x00B38D10 and 0x00B3CB30: taken as kit C_ENGCOMP_1**, it goes before the kits that only correct spellings. All homes that the tables need are landed; 0x00B38870, 0x00BACC50 and 0x00B38CC0 get their names in the same kit.
+- plans/C5/FOR_OTHERS.tsv is ours now, understood. We sort it when your list of wrong slots is there, first the slots that lead to another function.
+- 0x0099A540: the body stays written out behind a header switch, as you ask.
