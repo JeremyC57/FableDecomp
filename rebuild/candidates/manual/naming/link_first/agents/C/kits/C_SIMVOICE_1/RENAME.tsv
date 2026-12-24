@@ -1,0 +1,10 @@
+old	new	address	note
+?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z	??_GCNetworkServer@@UAEPAXI@Z	00415e67	the self (respell_batch)
+?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z	??_GCNetworkClient@@UAEPAXI@Z	00419365	the self (respell_batch)
+?Dtor@CNetworkClient@@QAEXXZ	??1CNetworkClient@@UAE@XZ	00419365	the call / reference to 0x00419352 (respell_batch)
+?ScalarDeletingDestructor@CFrameRateSmoother@@QAEPAXI@Z	??_GCFrameRateSmoother@@UAEPAXI@Z	0041977d	the self (respell_batch)
+?Dtor@CFrameRateSmoother@@QAEXXZ	??1CFrameRateSmoother@@UAE@XZ	0041977d	the call / reference to 0x00419764 (respell_batch)
+?CSimVoice_scalar_deleting_destructor@@YIPAXPAVCSimVoice@@HI@Z	??_GCSimVoice@@UAEPAXI@Z	00455e90	the self (respell_batch)
+@CSimVoice_dtor@4	??1CSimVoice@@UAE@XZ	00455e90	the call / reference to 0x00455E59 (respell_batch)
+?CSimVoicesDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCSimVoicesDef@@UAEPAXI@Z	0045c523	the self (respell_batch)
+?DestructMember_00455e59@@YIXPAX@Z	??1CSimVoice@@UAE@XZ	0045c523	the call / reference to 0x00455E59 (respell_batch)

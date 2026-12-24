@@ -1,0 +1,6 @@
+address	field	old	new
+00415e67	name	CNetworkServer::`scalar_deleting_destructor'	CNetworkServer::`scalar deleting destructor'
+00419365	name	CNetworkClient::`scalar_deleting_destructor'	CNetworkClient::`scalar deleting destructor'
+0041977d	name	CFrameRateSmoother::`scalar_deleting_destructor'	CFrameRateSmoother::`scalar deleting destructor'
+00455e90	name	CSimVoice::`scalar_deleting_destructor'	CSimVoice::`scalar deleting destructor'
+0045c523	name	CSimVoicesDef::`scalar_deleting_destructor'	CSimVoicesDef::`scalar deleting destructor'

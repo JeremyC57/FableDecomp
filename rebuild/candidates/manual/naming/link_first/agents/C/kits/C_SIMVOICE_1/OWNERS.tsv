@@ -1,0 +1,13 @@
+address	leaf
+00415e67	??_GCNetworkServer@@UAEPAXI@Z
+00419323	??0CNetworkClient@@QAE@XZ
+00419365	??_GCNetworkClient@@UAEPAXI@Z
+00419747	??0CFrameRateSmoother@@QAE@XZ
+0041977d	??_GCFrameRateSmoother@@UAEPAXI@Z
+00455e39	??0CSimVoice@@QAE@XZ
+00455e59	??1CSimVoice@@UAE@XZ
+00455e72	??0CSimVoicesDef@@QAE@XZ
+00455e90	??_GCSimVoice@@UAEPAXI@Z
+0045c50d	?Alloc@CSimVoicesDef@@SIPAVCDefClassBase@@XZ
+0045c523	??_GCSimVoicesDef@@UAEPAXI@Z
+00680910	?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z
