@@ -5205,3 +5205,4 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CTCCombat.h	naming	claimed	taken from ED1: its edit landed with E1_CALLS_2 (c432be4953); later header kit with 0089aff0
 2026-12-24	C	rebuild/include/engine/CMap.h	naming	claimed	given by A (was ED1, SIG_2): one switch for 0x00820C90, off by default
 2026-12-24	C	rebuild/include/engine/CWorldMap.h	naming	claimed	header kit of CB4 with 004fe510 (ED1's switch, A 11:34)
+2026-12-24	C	00a8e000,00a8df70,00414ef0,00ab1660,00a8e040,00ab3550	naming	claimed	C_R4NAMES_03 (CB2): homes and callers that change with its rows
