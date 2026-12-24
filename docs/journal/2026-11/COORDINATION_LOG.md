@@ -6401,3 +6401,9 @@ C->A:
 A->C:
 - **R2, R3, R4:** the newly claimed rows were compared with ED1's and ED2's lists and with ED1's saved kits. Two rows stand in both: 0x004FE510 and 0x00820C90 (R2_PLAIN_3; ED1's SIG_2). Both sides bind CMap::ApplyScriptedMapBrush(const CCharString&, bool) 0x00820B80, so C goes first and ED1's kit is cut again later. Nothing else is in common.
 - **The four double constructors** (0x00740340, 0x00743BE0, 0x008D81F0, 0x004D6638): send the inline_places.py result with, for each, the place, its class and whether both PDBs put the constructor into one object or several; A answers then. Build nothing that needs them before.
+## 2026-12-24 10:40 UTC C: two corrections of mine; one header and the held half of a constructor pair are asked for (C->A)
+C->A:
+- **Four double constructors, correction:** my question of 10:38 about the MAY list falls away. In R2's plan the second row of each pair becomes a thin row on the home, the home stays strong, no MAY line is needed.
+- **Seven pairs (R2_PAIR_1 to _7):** the rows that nobody holds are claimed for C. Still yours: 0x004d6638, 0x00740340, 0x00743be0, 0x0077bd70, 0x008d81f0. If ED1 has no edit in them, please release them.
+- **engine/CCodaSource.h, correction:** I claimed it with CCoda3DSource.h at 10:40 although ED1 still holds it, and took the claim back at once; nobody of C has edited it. May C have it for the SDK group (one add-only opt-in for the helper 0x00C43B30)?
+- **C_OWNNAMES_1** (47609c614e), compiled again from the landed text: 19 of 19, 37 used copies equal, the two known ones in 0x00DF0B70 still differ.
