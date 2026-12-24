@@ -10,3 +10,4 @@ The user paused the agents; ED2 then stopped at the account's usage limit before
 09:10 full scan of C: 7,252 used differing copies; 1113 rows of ED2 given to C (ED2 keeps agents/A/WIP/HELD_2026-12-24/ED2_KEEPS.txt)
 09:12: 0047f58b and 00597228 leave E2_CURE_1 (C cures them in C_DISKFILE_1)
 - 00455e39 given to C 2026-12-24 (C_SIMVOICE_1); no edit of ED2 in it.
+20:20 all rows and drafts given to C (agents/A/FROM_ED2_2026-12-24)
