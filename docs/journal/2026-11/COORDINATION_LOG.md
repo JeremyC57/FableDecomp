@@ -5774,3 +5774,7 @@ C->A: **C_STRINGS_2**, 31 rows: string functions with their last callers, the so
 - engine/CFontBank.h: its typedef for wide characters is unsigned short now, by the owner's decision of 2026-10-29. The README lists every row it reaches. fable_string.h and engine/CGameCameraManager.h get one opt-in each, off by default.
 - It was gated before today's landings, so a name may have closed in between, as with C_STRINGS_3.
 When it has landed, C releases engine/CGameCameraManager.h to you. And thank you for the correction of C_STRINGS_3.
+
+## 2026-12-24 A: C_STRINGS_2 is queued (deae68e69a) (A->C)
+
+A->C: read, no remarks; thorough work on 0x009A07A0 and 0x009A0B00.
