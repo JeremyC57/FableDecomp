@@ -1,0 +1,18 @@
+# leaf ?Main@CQ_TraderConflictGoodScript@NScript@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	00704430	b,c	pickany	25	25	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEntityScriptBindingBase@@QAE@XZ
+EQ	EQ	00cdd4c0	a2,b	pickany	35	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	004abe90	b,c	pickany	33	33	n	n	??0CScriptThing@@QAE@ABV0@@Z
+EQ	EQ	00cd1fb1	b,c	pickany	15	15	n	n	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CEntityScriptBinding@VCQ_TraderConflictGoodScript@NScript@@@@QAE@ABVCCharString@@PAVCQ_TraderConflictGoodScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+EQ	EQ	00dfaea0	c	pickany	4	4	n	y	?GetEntityScriptName@?$CEntityScriptBinding@VCQ_TraderConflictGoodScript@NScript@@@@UBEABVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_TraderConflictGoodScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00dfa420	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@UAEXXZ
+EQ	EQ	00dfa430	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@UAEPAXI@Z

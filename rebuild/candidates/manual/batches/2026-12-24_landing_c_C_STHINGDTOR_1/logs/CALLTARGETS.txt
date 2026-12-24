@@ -1,0 +1,12 @@
+stand-in 00d2d930 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d2d930 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d2d930 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d2d930 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d973d0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d973d0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e0b160 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e0b160 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e0b160 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00ec4a00 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00ed8680 -> 00ed99d0 ?GetRandomSpeech@CTB_Bard@CV_TalentlessBardScript@NScript@@AAE?AVCChar | home self ?GetRandomSpeech@CTB_Bard@@QAE?AVCCharString@@XZ
+CALLTARGETS C_STHINGDTOR_1: 4940 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

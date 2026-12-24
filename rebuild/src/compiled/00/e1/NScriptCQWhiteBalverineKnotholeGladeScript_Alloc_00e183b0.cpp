@@ -8,6 +8,7 @@
 // Layout: Ego_r.pdb CQ_WhiteBalverineKnotholeGladeScript (0x78; retail 0x64 = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
 //   retail +0x40 / +0x44, KG_Chief (CScriptThing) Ego_r +0x68 -> retail +0x54.
 // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;

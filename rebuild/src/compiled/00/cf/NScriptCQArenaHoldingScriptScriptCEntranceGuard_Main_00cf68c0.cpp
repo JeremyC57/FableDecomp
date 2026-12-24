@@ -7,6 +7,7 @@
 // Identity (proven): slot 1 (Main) of the entity vtable 0x012C6158 that the landed CEntranceGuard::Alloc 0x00CF0B60 stores (slot 0
 //   ??_G 0x00CF0C20, 2 Init 0x00CF0C10, 3 GetParentScript 0x00CF0C00, 4 OnPersist 0x00CF6890); Ego_r.pdb / FableWin.pdb hold
 //   ?Main@CEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ; IntroDone / DoneArena (+0x1c / +0x1d) are the bools the landed Init clears.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT

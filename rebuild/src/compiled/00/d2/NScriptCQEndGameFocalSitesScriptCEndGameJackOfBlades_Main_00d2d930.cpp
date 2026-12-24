@@ -9,6 +9,7 @@
 //   0x00D2D830). CScriptThing::operator= forced inline over the out-of-line CCountedPointer<CScriptThing>::operator= 0x00704580
 //   (all four HeroMarker sites expand and tail-merge as retail; plain inline expands only the first). Layout:
 //   engine/CQ_EndGameFocalSitesScript.h opt-in FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_JACKOFBLADES (hdr overlay).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS

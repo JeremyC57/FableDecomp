@@ -5,6 +5,7 @@
 //   ?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
 // Was: CPersistable_00d69450::PersistTransfer_QuestStartScreenShown_00d69450(CPersistContext* context) -- persists the "QuestStartScreenShown" flag at +0x54 Retail: Fable.exe (TLC, VC7.1) function @ 0x00D69450, oracle length... (catalog stand-in _unattributed).
 // Class: the class model of the landed constructor row 0x00D68F00 (rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_CQHangingTreeEvilScript_00d68f00.cpp); the PDB OnPersist declaration added; its bool QuestStartScreenShown. CPersistContext: engine/CPersistContext.h. Only this member is graded.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "engine/CPersistContext.h"
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"

@@ -15,6 +15,7 @@
 //   ParentClass.TalkedToAssassin, and the tail is if (hired || attacked) { clear information; release; idle } else { idle }.
 // Leaf: ?Main@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D04AE0, 3623 bytes; entity vtable 0x012C8B9C slot 1.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE

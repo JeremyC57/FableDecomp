@@ -18,7 +18,8 @@ extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 static long __stdcall Crash(void*) { printf("FAIL crash\n"); ExitProcess(3); return 0; }
 extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap call\n"); ExitProcess(3); }
 #pragma comment(linker, "/alternatename:??_GCBaseClass@@UAEPAXI@Z=_VirtualTrap")
-#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_VirtualTrap")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@BaseDtor@8")
+#pragma comment(linker, "/alternatename:??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectBase@@UAEPAXI@Z=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@BODtor@8")
@@ -104,7 +105,6 @@ extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap c
 #pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_GCScriptThing@@UAEPAXI@Z=_VirtualTrap")
-#pragma comment(linker, "/alternatename:??1CScriptThing@@UAE@XZ=@ThingDtor@8")
 #pragma comment(linker, "/alternatename:??1CSuspendableProcessMicrothread@@MAE@XZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StrDtor@8")
 #pragma comment(linker, "/alternatename:?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z=_VirtualTrap")
@@ -220,11 +220,14 @@ static int liveHandles, deletes; static long nextData = 0x7000;
 extern "C" void __fastcall DelFunc(void* data) { ++deletes; --liveHandles; Ev('X'); (void)data; }   // the row frees the block after this
 static Info* NewInfo() { Info* i = (Info*)malloc(sizeof(Info)); i->RefCount = 1; i->DeleteFunc = (void*)DelFunc; i->Data = (void*)(nextData += 0x10); ++liveHandles; return i; }
 
-// things {vptr, Data, Info}: the row destroys its argument temporaries through ~CScriptThing
-extern "C" void __fastcall ThingDtor(void** t, void*)
+// things {vptr, Data, Info}: the row destroys its argument temporaries through ~CScriptThing, which runs as compiled: it gives back one
+// reference of the handle and calls ~CBaseClass. A temporary is a copy of Me when it gives back one of Me's references.
+static long meRefsAtBase;      // Me's references when the spawned function is constructed: the argument temporary holds one of them, Par1 takes another
+extern "C" void __fastcall BaseDtor(void** t, void*)
 {
-    check(t[0] == (void*)&g_STVtbl && t[2] == (void*)&meInfo && t[1] == meInfo.Data, "destroyed temporary is a copy of Me", 0);
-    --meInfo.RefCount; Ev('x');
+    check(t[0] == (void*)&g_STVtbl && t[1] == 0 && t[2] == 0, "~CBaseClass: a CScriptThing whose handle is released", 0);
+    check(meInfo.RefCount == meRefsAtBase, "destroyed temporary is a copy of Me", 0);
+    Ev('x');
 }
 
 // ScriptedThingBase {vptr, IntelligentPointer, Data, Info}
@@ -303,7 +306,7 @@ extern "C" void* __fastcall SFBaseCtor(unsigned char* o, void*, const char* cons
 {
     int i = o == spawnBuf[0] ? 0 : o == spawnBuf[1] ? 1 : -1; check(i >= 0, "spawn base this", 0);
     if (i >= 0) { sfName[i] = *name; sfId[i] = id; }
-    Ev('B'); return o;
+    meRefsAtBase = meInfo.RefCount; Ev('B'); return o;
 }
 extern "C" void __fastcall AddSpawned(void* p, void*, void* f, const char* const* name)
 {

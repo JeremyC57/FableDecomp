@@ -1,0 +1,14 @@
+# leaf ?SpringAmbush@CV_AmbushScamScript@NScript@@QAEXXZ  source_a=yes  
+EQ	EQ	00e95380	c	pickany	1	1	n	n	?Return@TRetVoid@@QAEXXZ
+NEQ	NEQ	004ab130	b,c	pickany	30	28	n	y	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	004aa980	b,c	pickany	18	18	n	y	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_AmbushScamScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00e2ad20	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@UAEXXZ
+EQ	EQ	00e2ad30	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@UAEPAXI@Z

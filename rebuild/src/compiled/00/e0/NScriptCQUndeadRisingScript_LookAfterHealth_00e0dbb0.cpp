@@ -8,6 +8,7 @@ class CCharString { public:
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
     ~CCharString();                                     // 0x0099EAE0
 };
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 
 #include "engine/CCountedPointer.h"
 

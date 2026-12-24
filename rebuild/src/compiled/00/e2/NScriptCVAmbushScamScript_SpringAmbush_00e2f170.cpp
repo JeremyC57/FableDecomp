@@ -19,10 +19,12 @@
 //   CreateCreatureNearby, 264 GetHealth, 364..366 AddNewConversation / AddPersonToConversation / AddLineToConversation;
 //   thing slots 6 GetPos, 75 IsAlive; pGlobalScriptDef 0x0143E90C (AmbushScamAmbushTriggerProximity +0x290); 0.0001f
 //   0x0129BA3C.
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
@@ -35,7 +37,6 @@
 #include "engine/fable_script_distance.h"
 #include "engine/fable_script_def_global.h"
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
 

@@ -18,6 +18,7 @@
 //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptBase.h"
 

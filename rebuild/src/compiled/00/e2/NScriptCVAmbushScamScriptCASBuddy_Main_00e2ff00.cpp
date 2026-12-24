@@ -7,6 +7,7 @@
 // Name: slot 1 of the entity vtable 0x012E286C (0 scalar deleting dtor 0x00E2BF80, 2 Init 0x00E2BFA0, 3 GetParentScript 0x00E2BF60,
 //   4 OnPersist 0x00E2FEA0, 5 OnPredicateFail 0x00E2BF70) that Alloc 0x00E2BEC0 stores; Ego_r.pdb and FableWin.pdb both hold
 //   ?Main@CAS_Buddy@CV_AmbushScamScript@NScript@@EAEXXZ.
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
@@ -18,6 +19,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRGBCOLOUR
@@ -52,7 +54,6 @@ inline CScriptThing::CScriptThing() { }
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing::~CScriptThing() { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { CBaseClass::operator=(other); PImp = other.PImp; return *this; }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return NullCoord; return PImp->GetPos(); }
 #ifdef _MSC_VER
 #pragma inline_depth(0)

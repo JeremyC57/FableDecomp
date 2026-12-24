@@ -1,0 +1,2 @@
+HEAD	00d2d930 (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+HEAD	00ec4a00 (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z

@@ -1,7 +1,7 @@
 // CGameScriptInterface::CGameScriptInterface(CMainGameComponent&, const CGameDefinitionManager&, CWorld&,
 // CPlayerManager&, CDisplayEngine&) -- the script API object: store the engine services, reset the script state, build
 // the empty hero script thing and timer map, and publish itself
-// Leaf: ??0CGameScriptInterface
+// Leaf: ??0CGameScriptInterface@@QAE@AAVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCDisplayEngine@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E7740, length 176 bytes, `ret 14h`.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CBaseClass::CBaseClass @ 0x0099A2D0 (the hero
@@ -32,6 +32,7 @@ class CWorld { public:
     unsigned char _pad00[0x20];
     CThingSearchTools* ThingSearchTools;  // +0x20
 };
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 struct CBaseClassNonCopyable : CBaseClass {

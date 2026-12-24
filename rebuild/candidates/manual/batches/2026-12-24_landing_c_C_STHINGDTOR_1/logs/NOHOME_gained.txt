@@ -1,0 +1,4 @@
+00d16460	??0?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z	listed: unbooked, unreached
+00e0daa0	??0?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_UndeadRisingScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z	listed: unbooked, unreached
+00f09420	??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z	listed: unbooked, unreached
+00f09530	??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z	listed: unbooked, unreached

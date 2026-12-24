@@ -20,7 +20,7 @@ extern "C" __declspec(dllimport) void* __stdcall SetUnhandledExceptionFilter(voi
 extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 static long __stdcall Crash(void* x) { unsigned long* rec = *(unsigned long**)x; printf("FAIL crash code %lx at %lx\n", rec[0], rec[3]); fflush(stdout); ExitProcess(3); return 0; }
 extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap call\n"); fflush(stdout); exit(3); }
-#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_VirtualTrap")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@StubBaseClassDtor@8")
 #pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_ECBaseClass@@UAEPAXI@Z=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_ECIsThingAlive@NScript@@UAEPAXI@Z=_VirtualTrap")
@@ -140,7 +140,6 @@ extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap c
 #pragma comment(linker, "/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=@StubBaseCtor@8")
 #pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@StubBaseDtor@8")
-#pragma comment(linker, "/alternatename:??1CScriptThing@@UAE@XZ=@StubThingDtor@8")
 #pragma comment(linker, "/alternatename:?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ=@StubIsValid@8")
 #pragma comment(linker, "/alternatename:?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ=@StubRelease@8")
 #pragma comment(linker, "/alternatename:?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z=@StubPlayAnimation@40")
@@ -223,7 +222,10 @@ static void* sehMeAddr;
 extern "C" {
 void __fastcall StubBaseCtor(void* self, void*) { ((void**)self)[1] = 0; ++baseLive; }
 void __fastcall StubBaseDtor(void*, void*) { --baseLive; }
-void __fastcall StubThingDtor(void* self, void*) { Thing* t = (Thing*)self; if (t->info) --t->info->RefCount; if (t->data != &meImpl) --liveThings; memset(self, 0xDD, 12); }
+// ~CScriptThing runs as compiled: it releases the reference (a named thing's info block has one, so its DeleteFunc counts the thing) and calls ~CBaseClass
+void __fastcall ThingGone(void* data) { if (data != &kingImpl && data != &villageImpl) Bad("DeleteFunc argument"); --liveThings; }
+static Info* NamedInfo(Impl* data) { Info* i = (Info*)malloc(sizeof(Info)); i->RefCount = 1; i->DeleteFunc = (void*)&ThingGone; i->Data = data; return i; }
+void __fastcall StubBaseClassDtor(void* self, void*) { Thing* t = (Thing*)self; if (t->data || t->info) Bad("~CBaseClass: the handle is released first"); memset(self, 0xDD, 12); }
 bool __fastcall StubIsValid(const void* self, void*) { return ((const Handle*)self)->data != 0; }
 void __fastcall StubRelease(void* self, void*)
 { Handle* h = (Handle*)self; if (self != sehMeAddr) Bad("Release receiver"); if (h->info) --h->info->RefCount; h->data = 0; h->info = 0; Ev("R"); }
@@ -285,9 +287,9 @@ static bool __fastcall G_StartScripting(void* self, void*, const void* who, void
 }
 static void __fastcall G_RemoveThing(void* self, void*, const void* t, bool a, bool b) { CheckGame(self); char s[32]; sprintf(s, "REMOVE:%s/%d%d", Who(t), a, b); Ev(s); }
 static Thing* __fastcall G_GetThing(void* self, void*, Thing* ret, const CCharString* name)
-{ CheckGame(self); if (strcmp(name->Text, "BanditKing")) Bad("thing name"); ret->vtbl = thingVtbl; ret->data = &kingImpl; ret->info = 0; ++liveThings; Ev("G:BanditKing"); return ret; }
+{ CheckGame(self); if (strcmp(name->Text, "BanditKing")) Bad("thing name"); ret->vtbl = thingVtbl; ret->data = &kingImpl; ret->info = NamedInfo(&kingImpl); ++liveThings; Ev("G:BanditKing"); return ret; }
 static Thing* __fastcall G_Nearest(void* self, void*, Thing* ret, const void* t, const CCharString* def)
-{ CheckGame(self); ret->vtbl = thingVtbl; ret->data = &villageImpl; ret->info = 0; ++liveThings; char s[64]; sprintf(s, "NEAREST:%s/%s", Who(t), def->Text); Ev(s); return ret; }
+{ CheckGame(self); ret->vtbl = thingVtbl; ret->data = &villageImpl; ret->info = NamedInfo(&villageImpl); ++liveThings; char s[64]; sprintf(s, "NEAREST:%s/%s", Who(t), def->Text); Ev(s); return ret; }
 static Thing* __fastcall G_GetHero(void* self, void*) { CheckGame(self); return &heroThing; }
 static long convIndex;
 static long __fastcall G_NewConv(void* self, void*, const void* t, bool a, bool b) { CheckGame(self); char s[48]; sprintf(s, "CONV:%s/%d%d", Who(t), a, b); Ev(s); return ++convIndex; }

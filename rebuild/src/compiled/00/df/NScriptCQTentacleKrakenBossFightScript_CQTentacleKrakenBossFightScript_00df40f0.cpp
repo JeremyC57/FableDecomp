@@ -8,6 +8,7 @@
 // Layout: Ego_r.pdb CQ_TentacleKrakenBossFightScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
 //   TheKraken (CScriptThing) Ego_r +0x60 -> retail +0x4C (quest-script members sit 0x14 lower in retail).
 // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;

@@ -1,0 +1,13 @@
+# leaf ?Init@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SpawnFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+EQ	EQ	00704430	b,c	pickany	25	25	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	00cdd4c0	a2,b	pickany	35	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+EQ	EQ	004aa840	a,a2,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	004abe90	a,b,c	pickany	33	33	y	y	??0CScriptThing@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	141	-	n	n	??0?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+EQ	EQ	00d16780	c	pickany	50	50	n	y	?SuspendableProcess@?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEXXZ
+EQ	EQ	00d172e0	c	pickany	40	40	n	y	??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z

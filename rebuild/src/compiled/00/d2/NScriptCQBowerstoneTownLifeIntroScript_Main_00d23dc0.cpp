@@ -13,6 +13,7 @@
 //   CScriptThing::IsAlive 0x004AB130 (called at the last two sites, expanded over PImp at the first two);
 //   CGameScriptInterfaceBase slots 7 NewScriptFrame, 12 IsRegionLoaded, 64 PostAddScriptedEntities, 72 GetThingWithScriptName,
 //   108 RemoveThing, 281 DeactivateQuestLater, 374 FadeScreenIn, 567 SetRegionExitAsActive.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT

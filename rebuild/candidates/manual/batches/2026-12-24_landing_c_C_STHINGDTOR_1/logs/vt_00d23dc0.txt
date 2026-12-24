@@ -1,0 +1,5 @@
+00d23dc0.obj ??_7?$CEntityScriptBinding@VCQ_BowerstoneTownLifeIntroScript@NScript@@@@6B@ retail 012cb5a4 slots 2 OK notes 0
+  BOUND 012cb5a4 from the landed bindings; stored by the instruction at 00d23dff, 00d23e6f
+00d23dc0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

@@ -1,0 +1,12 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_BeardyBaldyScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?GetTime@CTimer@@QBEJXZ
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ

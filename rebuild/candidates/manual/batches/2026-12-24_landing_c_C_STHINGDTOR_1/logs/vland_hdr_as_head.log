@@ -1,0 +1,182 @@
+addr       parity           behav  name
+006e7740   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e7740   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+006e7740   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+006e7740   RELOCATION_MATCH PASS   CGameScriptInterface
+00d04a60   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d04a60   RELOCATION_MATCH PASS   Init
+00d072c0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d072c0   RELOCATION_MATCH PASS   Init
+00d16460   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00d16460   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16460   RELOCATION_MATCH PASS   Init
+00d23dc0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d23dc0   RELOCATION_MATCH PASS   Main
+00d34440   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d34440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6ed40   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6ed40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d900e0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d900e0   RELOCATION_MATCH PASS   Init
+00daed30   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00daed30   RELOCATION_MATCH PASS   Init
+00dc24e0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00dc24e0   WARN SHARED_HEADER_AVAILABLE CQ_OakValeBanditRaidScript (engine/CQ_OakValeBanditRaidScript.h)
+00dc24e0   RELOCATION_MATCH PASS   Alloc
+00de0290   WARN SHARED_HEADER_AVAILABLE CQ_PrisonWardenGameScript (engine/CQ_PrisonWardenGameScript.h)
+00de0290   RELOCATION_MATCH PASS   Alloc
+00de25d0   WARN SHARED_HEADER_AVAILABLE CQ_RansomVictimScript (engine/CQ_RansomVictimScript.h)
+00de25d0   RELOCATION_MATCH PASS   Init
+00df5c00   WARN SHARED_HEADER_AVAILABLE CQ_TentacleKrakenBossFightScript (engine/CQ_TentacleKrakenBossFightScript.h)
+00df5c00   RELOCATION_MATCH PASS   Alloc
+00dfb1b0   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictGoodScript (engine/CQ_TraderConflictGoodScript.h)
+00dfb1b0   RELOCATION_MATCH PASS   Init
+00e0b160   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0b160   RELOCATION_MATCH PASS   Main
+00e0de50   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0de50   RELOCATION_MATCH PASS   SuspendableProcess
+00e183b0   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e183b0   RELOCATION_MATCH PASS   Alloc
+00e1a770   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineWWScript (engine/CQ_WhiteBalverineWWScript.h)
+00e1a770   RELOCATION_MATCH PASS   Alloc
+00f09530   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00f09530   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f09530   RELOCATION_MATCH PASS   Init
+
+WINS: 19
+  006e7740 RELOCATION_MATCH CGameScriptInterface::??0CGameScriptInterface@@QAE@AAVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCDisplayEngine@@@Z
+  00d04a60 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassin1::?Init@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d072c0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CGate2Guard1::?Init@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d16460 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::?Init@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d23dc0 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::?Main@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEXXZ
+  00d34440 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::??_GCQ_EndGameBossBattleScript@NScript@@UAEPAXI@Z
+  00d6ed40 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??_GCQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d900e0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJames::?Init@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00daed30 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Bully::?Init@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00dc24e0 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::?Alloc@CQ_OakValeBanditRaidScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00de0290 RELOCATION_MATCH NScript::CQ_PrisonWardenGameScript::?Alloc@CQ_PrisonWardenGameScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00de25d0 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CVictimsFatherGuard::?Init@CVictimsFatherGuard@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00df5c00 RELOCATION_MATCH NScript::CQ_TentacleKrakenBossFightScript::?Alloc@CQ_TentacleKrakenBossFightScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dfb1b0 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::CTraderToRescue::?Init@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+  00e0b160 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::?Main@CQ_UndeadRisingScript@NScript@@UAEXXZ
+  00e0de50 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_UndeadRisingScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e183b0 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::?Alloc@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e1a770 RELOCATION_MATCH NScript::CQ_WhiteBalverineWWScript::?Alloc@CQ_WhiteBalverineWWScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00f09530 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_Phase3Guard::?Init@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00cfa660   WARN SHARED_HEADER_AVAILABLE CQ_ArenaScript (engine/CQ_ArenaScript.h)
+00cfa660   RELOCATION_MATCH PASS   CQ_ArenaScript
+00d059e0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d059e0   RELOCATION_MATCH PASS   Init
+00d07410   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d07410   RELOCATION_MATCH PASS   Init
+00d16780   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16780   RELOCATION_MATCH PASS   SuspendableProcess
+00d2d530   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2d530   RELOCATION_MATCH PASS   SuspendableProcess
+00d68f00   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d68f00   RELOCATION_MATCH PASS   CQ_HangingTreeEvilScript
+00d6ef20   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6ef20   RELOCATION_MATCH PASS   CQ_HangingTreeGoodScript
+00d9e210   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00d9e210   RELOCATION_MATCH PASS   CQ_MinionCampScript
+00db8290   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db8290   RELOCATION_MATCH PASS   Init
+00dddc90   WARN SHARED_HEADER_AVAILABLE CQ_PrisonWardenGameScript (engine/CQ_PrisonWardenGameScript.h)
+00dddc90   RELOCATION_MATCH PASS   CQ_PrisonWardenGameScript
+00de02f0   WARN SHARED_HEADER_AVAILABLE CQ_PrisonWardenGameScript (engine/CQ_PrisonWardenGameScript.h)
+00de02f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00df40f0   WARN SHARED_HEADER_AVAILABLE CQ_TentacleKrakenBossFightScript (engine/CQ_TentacleKrakenBossFightScript.h)
+00df40f0   RELOCATION_MATCH PASS   CQ_TentacleKrakenBossFightScript
+00df5c60   WARN SHARED_HEADER_AVAILABLE CQ_TentacleKrakenBossFightScript (engine/CQ_TentacleKrakenBossFightScript.h)
+00df5c60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e04b50   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e04b50   RELOCATION_MATCH PASS   Init
+00e0daa0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00e0daa0   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0daa0   RELOCATION_MATCH PASS   Init
+00e13c20   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e13c20   RELOCATION_MATCH PASS   CQ_WhiteBalverineKnotholeGladeScript
+00e18410   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e18410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e1a7d0   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineWWScript (engine/CQ_WhiteBalverineWWScript.h)
+00e1a7d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 18
+  00cfa660 RELOCATION_MATCH NScript::CQ_ArenaScript::??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d059e0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassin2::?Init@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d07410 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CGate3Guard::?Init@CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d16780 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_BountyHuntScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00d2d530 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_EndGameFocalSitesScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00d68f00 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
+  00d6ef20 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d9e210 RELOCATION_MATCH NScript::CQ_MinionCampScript::??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00db8290 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::COVI_DeadFather::?Init@COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00dddc90 RELOCATION_MATCH NScript::CQ_PrisonWardenGameScript::??0CQ_PrisonWardenGameScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00de02f0 RELOCATION_MATCH NScript::CQ_PrisonWardenGameScript::??_GCQ_PrisonWardenGameScript@NScript@@UAEPAXI@Z
+  00df40f0 RELOCATION_MATCH NScript::CQ_TentacleKrakenBossFightScript::??0CQ_TentacleKrakenBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00df5c60 RELOCATION_MATCH NScript::CQ_TentacleKrakenBossFightScript::??_GCQ_TentacleKrakenBossFightScript@NScript@@UAEPAXI@Z
+  00e04b50 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CEndTrader::?Init@CEndTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e0daa0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::?Init@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e13c20 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::??0CQ_WhiteBalverineKnotholeGladeScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e18410 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::??_GCQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEPAXI@Z
+  00e1a7d0 RELOCATION_MATCH NScript::CQ_WhiteBalverineWWScript::??_GCQ_WhiteBalverineWWScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d01590   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampScript (engine/CQ_BanditCampScript.h)
+00d01590   RELOCATION_MATCH PASS   Init
+00d060b0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d060b0   RELOCATION_MATCH PASS   Init
+00d0c390   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0c390   RELOCATION_MATCH PASS   Init
+00d1e1b0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1e1b0   RELOCATION_MATCH PASS   Init
+00d2f6b0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2f6b0   RELOCATION_MATCH PASS   CQ_EndGameBossBattleScript
+00d69450   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69450   RELOCATION_MATCH PASS   OnPersist
+00d8fd90   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8fd90   RELOCATION_MATCH PASS   Init
+00da77f0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da77f0   RELOCATION_MATCH PASS   SuspendableProcess
+00dbf190   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00dbf190   WARN SHARED_HEADER_AVAILABLE CQ_OakValeBanditRaidScript (engine/CQ_OakValeBanditRaidScript.h)
+00dbf190   RELOCATION_MATCH PASS   CQ_OakValeBanditRaidScript
+00dddcd0   WARN SHARED_HEADER_AVAILABLE CQ_PrisonWardenGameScript (engine/CQ_PrisonWardenGameScript.h)
+00dddcd0   MATCH            PASS   OnPersist
+00de1b60   WARN SHARED_HEADER_AVAILABLE CQ_RansomVictimScript (engine/CQ_RansomVictimScript.h)
+00de1b60   RELOCATION_MATCH PASS   Init
+00df4210   WARN SHARED_HEADER_AVAILABLE CQ_TentacleKrakenBossFightScript (engine/CQ_TentacleKrakenBossFightScript.h)
+00df4210   RELOCATION_MATCH PASS   OnPersist
+00dfa450   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictGoodScript (engine/CQ_TraderConflictGoodScript.h)
+00dfa450   RELOCATION_MATCH PASS   Main
+00e05130   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e05130   RELOCATION_MATCH PASS   SuspendableProcess
+00e0dbb0   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0dbb0   RELOCATION_MATCH PASS   LookAfterHealth
+00e13ee0   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e13ee0   RELOCATION_MATCH PASS   OnPersist
+00e18440   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineWWScript (engine/CQ_WhiteBalverineWWScript.h)
+00e18440   RELOCATION_MATCH PASS   CQ_WhiteBalverineWWScript
+00f09420   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00f09420   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f09420   RELOCATION_MATCH PASS   Init
+
+WINS: 18
+  00d01590 RELOCATION_MATCH NScript::CQ_BanditCampScript::CGate1GuardOuter::?Init@CGate1GuardOuter@CQ_BanditCampScript@NScript@@EAEXXZ
+  00d060b0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassin3::?Init@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d0c390 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBanditForger::?Init@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d1e1b0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CImprisonedBanditLeader::?Init@CImprisonedBanditLeader@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00d2f6b0 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::??0CQ_EndGameBossBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d69450 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00d8fd90 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CGranny::?Init@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00da77f0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00dbf190 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::??0CQ_OakValeBanditRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dddcd0 MATCH NScript::CQ_PrisonWardenGameScript::?OnPersist@CQ_PrisonWardenGameScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00de1b60 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CVictim::?Init@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00df4210 RELOCATION_MATCH NScript::CQ_TentacleKrakenBossFightScript::?OnPersist@CQ_TentacleKrakenBossFightScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00dfa450 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::?Main@CQ_TraderConflictGoodScript@NScript@@UAEXXZ
+  00e05130 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_TraderEscortScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e0dbb0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::?LookAfterHealth@CQ_UndeadRisingScript@NScript@@QAEXVCScriptThing@@@Z
+  00e13ee0 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::?OnPersist@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00e18440 RELOCATION_MATCH NScript::CQ_WhiteBalverineWWScript::??0CQ_WhiteBalverineWWScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00f09420 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_Phase3Archer::?Init@CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ

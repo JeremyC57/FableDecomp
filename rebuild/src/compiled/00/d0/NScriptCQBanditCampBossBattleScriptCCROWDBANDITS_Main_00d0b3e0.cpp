@@ -14,6 +14,7 @@
 //   0x00D0C200), the last loop is `while (true) { frame; test }` (0x00D0C278, no leading test). The arena loop's `if (BanditKingFightEnded)
 //   break;` sits at the end of the distance-over && timer block: retail skips it on the attack path and when that test fails
 //   (jumps to 0x00D0BD7A from 0x00D0B786 / 0x00D0B7A6 / 0x00D0B7BD); the drafts tested it on every non-attack frame.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE

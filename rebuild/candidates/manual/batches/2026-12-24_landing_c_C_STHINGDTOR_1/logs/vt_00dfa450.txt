@@ -1,0 +1,10 @@
+00dfa450.obj ??_7?$CEntityScriptBinding@VCQ_TraderConflictGoodScript@NScript@@@@6B@ retail 012dec50 slots 2 OK notes 0
+  BOUND 012dec50 from the landed bindings; stored by the instruction at 00dfa48e, 00dfa4f1, 00dfa559
+00dfa450.obj ??_7?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@6B@ retail 012deb2c slots 7 OK notes 0
+  BOUND 012deb2c from the landed bindings; stored by the instruction at 00dfa3d1, 00dfa8d2, 00dfaab0
+  0 OK 00dfa430 ??_E?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@UAEPAXI@Z ??_G by name
+00dfa450.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00dfa450.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

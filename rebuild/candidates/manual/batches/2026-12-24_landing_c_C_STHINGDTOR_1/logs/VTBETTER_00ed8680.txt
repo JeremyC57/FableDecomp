@@ -1,0 +1,2 @@
+  CURED ??_7CScriptThing@@6B@ 01238c8c
+VTBETTER 00ed8680 tables compared: HEAD 7 of 7, now 7 of 7; cured or new 1, gone 0, stopping 0

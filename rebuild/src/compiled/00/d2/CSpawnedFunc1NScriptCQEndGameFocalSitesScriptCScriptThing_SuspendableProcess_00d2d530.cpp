@@ -7,6 +7,7 @@
 //   Was a stand-in (old file unattributed_FireCDispatcher00d2d530_00d2d530.cpp, Leaf -).
 // Shape: engine/CSpawnedFunc1.h's in-class slot 4 body, emitted out of line by an explicit instantiation of the member; T is
 //   complete with single inheritance, so Func is the 4-byte member pointer (`mov ecx,PClass ; call Func`).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT

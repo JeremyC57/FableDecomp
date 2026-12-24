@@ -1,0 +1,7 @@
+??0?$CEntityScriptBinding@VCQ_TraderConflictGoodScript@NScript@@@@QAE@ABVCCharString@@PAVCQ_TraderConflictGoodScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+??0?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_TraderConflictGoodScript@NScript@@P823@AEXXZ@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??0CEntityScriptBindingBase@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

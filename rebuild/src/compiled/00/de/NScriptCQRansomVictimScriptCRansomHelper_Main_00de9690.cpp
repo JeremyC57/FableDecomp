@@ -28,6 +28,7 @@
 // Pick-any (every emitted copy v Fable.exe, relocations masked): EQ ??0/??1CTimer, ??1 / ??_G ScriptedThingBase (0x007E74D0 / 0x007E7520,
 //   the implicit dtor -- no OUTOFLINE_DTOR opt-in), ??_GCBaseClass, ??_GCScriptGameResourceObjectBase and the reloc_bindings set; NEQ only
 //   ??_GCScriptThing / ??_GCIsThingAlive / ??1CIsThingAlive (vtable-only, not leaf-referenced), byte-identical to 0x00ED8680's and landed rows'.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR

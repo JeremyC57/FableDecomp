@@ -13,6 +13,7 @@
 //   12-byte steps) and the Y product is spilled while X is forwarded; operator* there gives the right frame but drops the
 //   (float)i lifetime (fxch / fmul mem). The hit-score ladder is "damage<0.25 / <0.5 / <0.75 / else" (fcomp; test ah,5),
 //   the static-mode test "damage>0.5 -> break" (test ah,0x41; je), and i=0 precedes EntitySetTargetable(Me,false).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
