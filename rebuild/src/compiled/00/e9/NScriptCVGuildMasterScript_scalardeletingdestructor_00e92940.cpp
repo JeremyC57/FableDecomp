@@ -26,8 +26,12 @@ class CV_GuildMasterScript : public CScriptObject {
 public:       // vtable 0x012EC138
     unsigned char _pad[0x50 - 0x48];        // +0x48..+0x50
     CCharString   m_name;                   // +0x50
-    virtual void v00();
+    
     CV_GuildMasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 }
 using NScript::CV_GuildMasterScript;

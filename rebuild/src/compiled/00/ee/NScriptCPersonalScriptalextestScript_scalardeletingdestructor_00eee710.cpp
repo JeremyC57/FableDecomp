@@ -24,6 +24,8 @@ public:
     CPersonalScript_alextestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual void RegisterMain();
     virtual void Main();
+public:
+    virtual void Init();
 };
 CPersonalScript_alextestScript::CPersonalScript_alextestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CalextestData>(data, game)

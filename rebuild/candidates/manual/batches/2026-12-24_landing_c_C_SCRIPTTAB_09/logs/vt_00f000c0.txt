@@ -1,0 +1,7 @@
+00f000c0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00f000c0.obj ??_7COracleGamesmaster@COracleMinigameTestScript@NScript@@6B@ retail 012f7100 slots 7 OK notes 0
+  BOUND 012f7100 from the landed bindings; stored by the instruction at 00f00034
+  0 OK 00f000c0 ??_ECOracleGamesmaster@COracleMinigameTestScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

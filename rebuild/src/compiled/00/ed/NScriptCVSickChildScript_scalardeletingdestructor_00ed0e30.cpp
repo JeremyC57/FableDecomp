@@ -31,8 +31,13 @@ class CV_SickChildScript : public CScriptObject {
 public:          // vtable 0x012F17DC
     CScriptGameResourceObjectScriptedThingBase m_first;    // +0x48
     CScriptGameResourceObjectScriptedThingBase m_second;   // +0x58
-    virtual void v00();
+    
     CV_SickChildScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 }
 using NScript::CV_SickChildScript;

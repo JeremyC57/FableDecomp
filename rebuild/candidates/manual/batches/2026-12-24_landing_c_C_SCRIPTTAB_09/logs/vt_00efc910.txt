@@ -1,0 +1,8 @@
+00efc910.obj ??_7?$CLevelScriptBase@VCDanyalTestScriptsData@NScript@@@@6B@ retail 012c2f3c slots 5 OK notes 0
+  BOUND 012c2f3c from the landed bindings; stored by the instruction at 00cdd233
+  0 OK 00cdd2d0 ??_E?$CLevelScriptBase@VCDanyalTestScriptsData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f50 starts here, stored by the instruction at 00cdd2ff
+00efc910.obj ??_7CPersonalScript_AardvarkScript@NScript@@6B@ retail 012f6ca8 slots 5 OK notes 0
+  BOUND 012f6ca8 from the landed bindings; stored by the instruction at 00efc4d6, 00efc8f5
+  0 OK 00efc910 ??_ECPersonalScript_AardvarkScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

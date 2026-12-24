@@ -1,0 +1,7 @@
+00efeb40.obj ??_7CBalvMarker@CBenTestScriptsScript@NScript@@6B@ retail 012f6f4c slots 7 OK notes 0
+  BOUND 012f6f4c from the landed bindings; stored by the instruction at 00efeab4
+  0 OK 00efeb40 ??_ECBalvMarker@CBenTestScriptsScript@NScript@@UAEPAXI@Z ??_G by name
+00efeb40.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

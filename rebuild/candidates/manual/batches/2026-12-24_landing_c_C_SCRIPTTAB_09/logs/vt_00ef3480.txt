@@ -1,0 +1,7 @@
+00ef3480.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00ef3480.obj ??_7CUndeadDude@CPersonalScript_EmptyScript@NScript@@6B@ retail 012f6388 slots 7 OK notes 0
+  BOUND 012f6388 from the landed bindings; stored by the instruction at 00ef33f4
+  0 OK 00ef3480 ??_ECUndeadDude@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK
