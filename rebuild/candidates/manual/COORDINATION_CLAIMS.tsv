@@ -5118,3 +5118,5 @@ date	account	item	kind	status	note
 2026-12-24	C	00a23f00	naming	claimed	C_CALLTARGETS_2: C3DAnimationInfo::IsCombinationAnimation, on the shared class
 2026-12-24	A	engine/CTCTargetingAI.h,engine/CCombatSequenceBase.h	naming	claimed	E1_CALLS_2 (queued): one opt-in declaration each
 2026-12-24	A	0066c2f0,006ca760,007b2720,009005ec,0090190f,00903456	naming	claimed	ED1: homes for E1_THIN_3 and its constructor kit
+2026-12-24	C	00457a83,0066ac80,00684420,006c9fe0,00785110,00798e70,007b0800,007fec60,0090059c,009018b8,00903177	naming	released	to A (ED1, constructor rows with their class tables and the thin rows of the deleting destructors)
+2026-12-24	A	00457a83,0066ac80,00684420,006c9fe0,00785110,00798e70,007b0800,007fec60,0090059c,009018b8,00903177	naming	claimed	ED1: constructors with their class tables, released by C
