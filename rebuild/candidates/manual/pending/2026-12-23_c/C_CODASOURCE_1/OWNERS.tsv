@@ -1,0 +1,14 @@
+address	leaf
+00c3c4a0	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+00c3d2d0	?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z
+00c3d2f0	?SetHFReference@CCodaContext@@QAEXI@Z
+00c3f510	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ
+00c418c0	?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+00c42dd0	?Create@CCodaSource@@UAE_NI@Z
+00c43b30	?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z
+00c44580	??0CCoda2DSource@@QAE@XZ
+00c448a0	?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+00c448d0	?CreateParams@CCoda2DSource@@AAE_NXZ
+00c449a0	??_GCCoda2DSource@@UAEPAXI@Z
+00c449c0	?Create@CCoda2DSource@@UAE_NI@Z
+01215310	?Create@CCodaSource@@UAE_NI@Z

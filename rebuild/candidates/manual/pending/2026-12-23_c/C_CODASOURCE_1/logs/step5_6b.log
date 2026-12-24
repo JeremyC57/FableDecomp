@@ -1,0 +1,17 @@
+step4 regrade 14 / 14
+CALLTARGETS C_CODASOURCE_1: 53 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 1 funclet rows left out
+ROWDATA C_CODASOURCE_1: 13 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_CODASOURCE_1 13 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 11 new selves (orphan cache census)
+strong-definition pre-check: 13 row objects, 11 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 12 new selves (0 homes define no copy, 0 anonymous-namespace), 153 candidate objects read (11 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c449a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCoda2DSource@@UAEPAXI@Z
+SELECTION_CHANGE 01215310 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE summary: 12 rows measured, 11 unchanged, 1 changed, 1 not measured
+ 
+step6 C_CODASOURCE_1: 2 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

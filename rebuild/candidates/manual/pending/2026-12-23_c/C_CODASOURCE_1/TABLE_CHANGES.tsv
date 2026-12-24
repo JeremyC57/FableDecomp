@@ -1,0 +1,23 @@
+action	symbol	target	witness	note
+delete	??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88	00c44580	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c44580)
+delete	?AcquireVoiceA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d520	00c43b30	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c43b30)
+delete	?AcquireVoiceB@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d5f0	00c43b30	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c43b30)
+delete	?Allocate@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d520	00c449c0	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c449c0)
+delete	?ApplySlotA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d440	00c43b30	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c43b30)
+delete	?ApplySlotB@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d4b0	00c43b30	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c43b30)
+delete	?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z	00c43b30	00c418c0	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c418c0,00c43b30,00c448a0)
+delete	?CLandscapeBackgroundPatch_dtor_00c3d0d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3d0d0	00c449a0	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c449a0)
+delete	?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ	00c3c4a0	00c3f510	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c3f510)
+delete	?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z	00c3d2d0	00c42dd0	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c3d2d0,00c42dd0,01215310)
+delete	?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ	00c448d0	00c449c0	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c448d0,00c449c0)
+delete	?Open@CAudioObject@@UAE_NK@Z	00c42dd0	00c449c0	respell_batch C_CODASOURCE_1: every binder of this spelling is respelt (00c42dd0,00c449c0)
+add	?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z	00c3d2d0	00c3d2d0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c3d2d0
+add	?SetHFReference@CCodaContext@@QAEXI@Z	00c3d2f0	00c3d2f0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c3d2f0
+add	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	00c3f510	00c3f510	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c3f510
+add	?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z	00c418c0	00c418c0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c418c0
+add	?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z	00c43b30	00c418c0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c418c0
+add	??_7CCoda2DSource@@6B@	012b7b88	00c44580	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c44580
+add	?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z	00c448a0	00c448a0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c448a0
+add	?CreateParams@CCoda2DSource@@AAE_NXZ	00c448d0	00c448d0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c448d0
+add	??_GCCoda2DSource@@UAEPAXI@Z	00c449a0	00c449a0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c449a0
+add	?Create@CCoda2DSource@@UAE_NI@Z	00c449c0	00c449c0	respell_batch C_CODASOURCE_1: the PDB spelling, bound by 00c449c0
