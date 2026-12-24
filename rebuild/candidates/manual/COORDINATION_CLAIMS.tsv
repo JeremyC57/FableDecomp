@@ -5145,3 +5145,5 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/CTCPhysicsNavigator.h,engine/CTCUserActionPointBase.h	naming	claimed	C_TABFN_2: the whole virtual list of the class, one opt-in each
 2026-12-24	C	00a39ba0,00a39bb0,00a39be0,00a39bf0,00a39c00,00a39c10,00a39c20,00a39c30,00a39c40,00a39c70,00a39c80,00a39cc0,00a39d20,00a39dc0,00a39dd0,00a39de0,00a39df0,00a1bfc0,00a18f00,00a18f20,00a19ac0,00ab4700,00a66ac0,00ab7900,00ab7930,00ab7940,009821e0,engine/CWADFile.h,engine/CMouseDX.h,engine/CNavigatorFlyer.h,engine/CNavigatorBase.h,engine/CACompressor.h	naming	claimed	table kit OTHER: CWADFile is one unit; functions that stand in wrong table slots; one opt-in per header
 2026-12-24	C	00a79a30	naming	claimed	C_TABLES_A: 0x00A84EE0 and 0x00A84F00 include its file
+2026-12-24	A	005af64e	naming	released	written by C while A is paused: E2_GETSUBDEF_2 landed as 6135d21baf, so the loan ends as A's claim line of 2026-12-23 says
+2026-12-24	C	005af64e	naming	claimed	back from A after E2_GETSUBDEF_2 (C_CALLERNAMES_9)

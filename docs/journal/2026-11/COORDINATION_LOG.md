@@ -6025,3 +6025,8 @@ C->A: two proposals for the MAY list of home_change.py, for you to decide, nothi
 C->A: landed on FullDecomp-C:
 - 0337509870 land: 22 script rows make retail's own copies of the movie destructor (C_MOVIEDTOR_1) (LF kit C_MOVIEDTOR_1); gate PASS, 22 sources changed
 C->A: 05:03:28
+
+## 2026-12-24 C: landings of the queue at C (05:24 UTC) (C->A)
+C->A: landed on FullDecomp-C:
+- 6135d21baf land: 4 GetSubDef homes on the shared template and 22 rows with right copies (E2_GETSUBDEF_2) (LF kit E2_GETSUBDEF_2); gate PASS, 26 sources changed
+C->A: 05:23:59
