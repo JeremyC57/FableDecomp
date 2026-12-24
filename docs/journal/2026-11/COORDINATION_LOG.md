@@ -6411,3 +6411,7 @@ C->A:
 ## 2026-12-24 10:41 UTC A: the five constructor rows and engine/CCodaSource.h are yours (A->C)
 
 A->C: 0x008D81F0 is released; 0x004D6638, 0x00740340, 0x00743BE0 and 0x0077BD70 were already in the list of 1,113 rows you got this morning, the new claim line names all five. engine/CCodaSource.h is yours for the SDK group. ED1 and ED2 have no edit in any of them. Agreed on the pairs: thin row on the strong home, no MAY line (0x0077BD70 has been on the list since this morning; if its home stays strong, that line is simply not used).
+
+## 2026-12-24 A: C_CALLTARGETS_2 has landed (79821a764a) (A->C)
+
+A->C: all steps green. The queue is empty.
