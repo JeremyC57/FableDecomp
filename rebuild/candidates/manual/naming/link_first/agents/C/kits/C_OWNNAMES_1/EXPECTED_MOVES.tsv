@@ -1,0 +1,14 @@
+address	from	to
+00af2330	agree_descriptive	agree_pdb
+00af2360	agree_unverified	agree_pdb
+00af8620	split_fixable	agree_pdb
+00b0f3a0	agree_unverified	agree_pdb
+00b4b6c0	rtti_identified	agree_pdb
+00bb1df0	rtti_identified	agree_pdb
+00bb6cc0	rtti_identified	agree_pdb
+00bbbdb0	split_fixable	agree_pdb
+00bbd480	rtti_identified	agree_pdb
+00cbd510	split_fixable	agree_pdb
+00df0b70	split_fixable	agree_pdb
+00e00660	standin	agree_pdb
+0129f3e4	rtti_conflict	agree_pdb

@@ -1,0 +1,286 @@
+# C_OWNNAMES_1: every changed line against d5c26b169f: 18 source files, 353 lines. X is the class the row declares.
+# lines	files	pattern
+16	10	- };
+8	7	+ (empty line)
+7	4	- virtual ~X();
+6	6	+ #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+6	6	- #include "engine/CBaseClassNonCopyable.h"
+6	4	- {
+6	6	- }
+5	5	- (empty line)
+5	5	- protected:
+4	4	+ }
+3	3	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+3	3	+ #include "engine/CEngineSubPrimitiveBase.h"
+3	3	- class CEnginePrimitiveManager;
+3	3	- public:
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_GETSUPPORTEDTYPES_DECL
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_IMPLICIT_DTOR
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_RENDERPRIMITIVE_DECL
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_VIRTUALS
+2	2	+ #define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_SETTERS_ALPHAFLOAT
+2	2	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+2	2	- class CEngineInternalPrimitiveBase;
+2	1	- virtual void v00();
+2	2	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_MANAGER
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERWEATHERMASK_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D_CONSOLENAME_DECL // ...
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D_RENDER_PASS23 // ...
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D_RTTI_DECLS // ...
+1	1	+ #define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_CTOR
+1	1	+ #define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_CTOR
+1	1	+ #define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+1	1	+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+1	1	+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+1	1	+ #include "../src/compiled/00/af/CParticleUpdateParamCallback_CParticleUpdateParamCallback_00af2330.cpp"
+1	1	+ #include "../src/compiled/00/b0/NParticleEngineCRandomAcceleration_CRandomAcceleration_00b0a210.cpp"
+1	1	+ #include "../src/compiled/00/bb/CEnginePrimitiveManagerWeatherMask_CEnginePrimitiveManagerWeatherMask_00bb6a30.cpp"
+1	1	+ #include "../src/compiled/00/bb/CEngineSubPrimitiveParticleGroup_CEngineSubPrimitiveParticleGroup_00bbbdb0.cpp"
+1	1	+ #include "../src/compiled/00/bb/CParticleSimulationRenderData_CParticleSimulationRenderData_00bb1db0.cpp"
+1	1	+ #include "../src/compiled/00/df/NScriptCQTraderConflictGoodScript_CQTraderConflictGoodScript_00dfa0b0.cpp"
+1	1	+ #include "engine/CBaseClassNonCopyable.h"
+1	1	+ #include "engine/CEnginePrimitiveManager2DParticleGroup.h"
+1	1	+ #include "engine/CEnginePrimitiveManagerWeatherMask.h"
+1	1	+ #include "engine/CPSCBase.h"
+1	1	+ #include "engine/CParticleSimulationRenderData.h"
+1	1	+ namespace NParticleEngine {
+1	1	+ namespace NScript {
+1	1	+ {
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- class CEngineScene;
+
+# lines that fit no pattern, in full: 231
+00af2330	- // CParticleUpdateParamCallback::CParticleUpdateParamCallback() -- base CBase() then this class's vtable
+00af2330	- // Leaf: ??0CParticleUpdateParamCallback@
+00af2330	+ // NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::CParticleUpdateParamCallback() -- base CBaseClassNonCopyable(), then this class's vtable
+00af2330	+ // Leaf: ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
+00af2330	- class CBaseClassNonCopyable {
+00af2330	-     CBaseClassNonCopyable();                           // 0x0099A2F0
+00af2330	+ // Name: FableWin.pdb; the type descriptor of the class table 0x0129F3E4 is .?AV?$CParticleUpdateParamCallback@KK@NParticleEngine@@.
+00af2330	- struct CParticleUpdateParamCallback : CBaseClassNonCopyable {
+00af2330	-     CParticleUpdateParamCallback();
+00af2330	- CParticleUpdateParamCallback::CParticleUpdateParamCallback()
+00af2330	-     : CBaseClassNonCopyable()
+00af2330	+ template <class K, class V> CParticleUpdateParamCallback<K, V>::CParticleUpdateParamCallback() : CBaseClassNonCopyable()
+00af2330	+ template CParticleUpdateParamCallback<unsigned long, unsigned long>::CParticleUpdateParamCallback();
+00af2360	- // Leaf: ?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z
+00af2360	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00af2360	- struct CParticleUpdateParamCallback : public CBaseClassNonCopyable { void* ScalarDeletingDestructor(unsigned flags); };
+00af2360	- void __cdecl operator delete(void* p);
+00af2360	- void* CParticleUpdateParamCallback::ScalarDeletingDestructor(unsigned flags) {
+00af2360	-     this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00af2360	-     if (flags & 1) ::operator delete(this);
+00af2360	-     return this;
+00af2360	+ // NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00af2360	+ // Leaf: ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+00af2360	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2360, 30 bytes. Callees: ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+00af2360	+ // Identity: slot 0 of the class table 0x0129F3E4 in Fable.exe, whose type descriptor names this class; the name is in FableWin.pdb.
+00af2360	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00AF2330 emits it.
+00b0a210	- // Leaf: ??0CRandomAcceleration
+00b0a210	+ // Leaf: ??0CRandomAcceleration@NParticleEngine@@QAE@AAK@Z
+00b0a210	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00b0a210	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00b0a210	- struct CBaseClassNonCopyable {
+00b0a210	-     protected: CBaseClassNonCopyable(); public:                             // 0x0099A2F0
+00b0a210	+     static void __fastcall operator delete(void*);       // 0x00AF8620; the destructor is the generated one (retail's slot 0, 0x00B0F3A0, calls ~CBaseClassNonCopyable 0x0099A300)
+00b0f3a0	- // Leaf: ?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z
+00b0f3a0	- // NParticleEngine::CRandomAcceleration::`scalar deleting destructor'(unsigned int flags) -- run the base destructor, then free the object when bit 0 of flags is set
+00b0f3a0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00B0F3A0, slot 0 of the class table 0x0129FC08. Callees: ~CBaseClassNonCopyable 0x0099A300, the class's operator delete 0x00AF8620.
+00b0f3a0	- struct CRandomAcceleration : public CBaseClassNonCopyable
+00b0f3a0	-     void FreeSelf();                // 0x00AF8620
+00b0f3a0	-     void *ScalarDeletingDestructor(unsigned int flags);
+00b0f3a0	+ // NParticleEngine::CRandomAcceleration::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00b0f3a0	+ // Leaf: ??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z
+00b0f3a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B0F3A0, 28 bytes. Callees: ~CBaseClassNonCopyable 0x0099A300, NParticleEngine::CRandomAcceleration::operator delete 0x00AF8620.
+00b0f3a0	+ // Identity: slot 0 of the class table 0x0129FC08 in Fable.exe, whose type descriptor names this class; the name is in Ego_r.pdb and FableWin.pdb.
+00b0f3a0	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00B0A210 emits it.
+00b0f3a0	- void *CRandomAcceleration::ScalarDeletingDestructor(unsigned int flags)
+00b0f3a0	-     CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00b0f3a0	-     if (flags & 1)
+00b0f3a0	-         FreeSelf();
+00b0f3a0	-     return this;
+00b4ac10	+ // The range helpers of vector<CCountedPointer<CEnginePrimitiveManager> > as retail has them: out of line, __fastcall (0x00B384C0, 0x00B38500,
+00b4ac10	+ // 0x00B38930). The unit's copy of _M_insert_overflow equals 0x00B38BB0 with them.
+00b4b6c0	- // Leaf: ?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z
+00b4b6c0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00b4b6c0	- class CEnginePrimitiveManager2DParticleGroup : public CBaseClassNonCopyable { public: void* ScalarDeletingDestructor(unsigned flags); };
+00b4b6c0	- void __cdecl operator delete(void* p);
+00b4b6c0	- void* CEnginePrimitiveManager2DParticleGroup::ScalarDeletingDestructor(unsigned flags) {
+00b4b6c0	-     this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00b4b6c0	-     if (flags & 1) ::operator delete(this);
+00b4b6c0	-     return this;
+00b4b6c0	+ // CEnginePrimitiveManager2DParticleGroup::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00b4b6c0	+ // Leaf: ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z
+00b4b6c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B4B6C0, 30 bytes. Callees: ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+00b4b6c0	+ // Identity: slot 0 of the class table 0x012A22D0 in Fable.exe, whose type descriptor names this class; the name is in FableWin.pdb.
+00b4b6c0	+ // Unit: the compiler generates this function beside the class table, and it has no text of its own. The helper below runs the inline constructor of the shared header, which stores the table,
+00b4b6c0	+ //   so this unit emits both. The unit of the CEnginePrimitiveRenderer2D constructor 0x00B4AC10, which makes the object in retail, is not used: it also defines AddPrimitiveManager 0x00B4ABB0.
+00b4b6c0	+ namespace {
+00b4b6c0	+ // Fidelity: scaffolding, not retail. Makes one manager, so that this unit has the class table and with it the function above. Never called.
+00b4b6c0	+ CEnginePrimitiveManager2DParticleGroup* MakeManager(CArray<CEngineScene*>& scenes)
+00b4b6c0	+     return new CEnginePrimitiveManager2DParticleGroup(scenes);
+00bb1db0	- class CBaseClassNonCopyable {
+00bb1db0	-     CBaseClassNonCopyable();                           // 0x0099A2F0
+00bb1db0	- class CParticleSimulationRenderData : public CBaseClassNonCopyable { public:
+00bb1db0	-     CParticleSimulationRenderData();
+00bb1df0	- // Leaf: ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z
+00bb1df0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00bb1df0	- class CParticleSimulationRenderData : public CBaseClassNonCopyable { public: void* ScalarDeletingDestructor(unsigned flags); };
+00bb1df0	- void __cdecl operator delete(void* p);
+00bb1df0	- void* CParticleSimulationRenderData::ScalarDeletingDestructor(unsigned flags) {
+00bb1df0	-     this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00bb1df0	-     if (flags & 1) ::operator delete(this);
+00bb1df0	-     return this;
+00bb1df0	+ // CParticleSimulationRenderData::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00bb1df0	+ // Leaf: ??_GCParticleSimulationRenderData@@UAEPAXI@Z
+00bb1df0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BB1DF0, 30 bytes. Callees: ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+00bb1df0	+ // Identity: slot 0 of the class table 0x012A56B0 in Fable.exe, whose type descriptor names this class; the name is in FableWin.pdb.
+00bb1df0	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00BB1DB0 emits it.
+00bb6a30	- template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+00bb6a30	- class CEnginePrimitiveManager { public:
+00bb6a30	-     CEnginePrimitiveManager(CArray<CEngineScene*>& argument);            // 0x00BACDB0
+00bb6a30	- class CEnginePrimitiveManagerWeatherMask : public CEnginePrimitiveManager { public:
+00bb6a30	-     CEnginePrimitiveManagerWeatherMask(CArray<CEngineScene*>& argument);
+00bb6cc0	- // Leaf: ?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z
+00bb6cc0	- class CEnginePrimitiveManagerWeatherMask : public CBaseClassNonCopyable {
+00bb6cc0	-     friend void* __fastcall CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor(CEnginePrimitiveManagerWeatherMask* mask, int edx_unused, unsigned int flags);   // the base destructor is protected
+00bb6cc0	+ // CEnginePrimitiveManagerWeatherMask::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00bb6cc0	+ // Leaf: ??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z
+00bb6cc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BB6CC0, 30 bytes. Callees: ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+00bb6cc0	+ // Identity: slot 0 of the class table 0x012A5780 in Fable.exe, whose type descriptor names this class; the name is in FableWin.pdb.
+00bb6cc0	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00BB6A30 emits it.
+00bb6cc0	- void operator delete(void*);
+00bb6cc0	- void* __fastcall CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor(CEnginePrimitiveManagerWeatherMask* mask, int edx_unused, unsigned int flags)
+00bb6cc0	-     mask->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00bb6cc0	-     if (flags & 1)
+00bb6cc0	-         operator delete(mask);
+00bb6cc0	-     return mask;
+00bbbdb0	- class CBaseClassNonCopyable : public CBaseClass {
+00bbbdb0	-     CBaseClassNonCopyable();                             // 0x0099A2F0
+00bbbdb0	- class CEngineInternalPrimitiveBase { };
+00bbbdb0	- class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
+00bbbdb0	-     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
+00bbbdb0	-     unsigned long RenderFlags;                           // +0x04
+00bbbdb0	-     unsigned char Alpha;                                 // +0x08
+00bbbdb0	-     CEngineInternalPrimitiveBase* Parent;                // +0x0C
+00bbbdb0	-     CEngineSubPrimitiveBase* NextSubPrimitive;           // +0x10
+00bbbdb0	-     CEnginePrimitiveManager* Manager;                    // +0x14
+00bbbdb0	+ // The base class comes from the shared header, with its generated destructor: retail's slot 0 of the class table 0x012A5BB0, 0x00BBD480, calls ~CBaseClassNonCopyable 0x0099A300
+00bbbdb0	+ // itself and frees through CEngineSubPrimitiveBase::operator delete 0x00BEB550.
+00bbbdb0	+ // Inline, as in retail: 0x00BBBF70 and 0x00BE0CD0 have this constructor expanded at their first `new` and call it at their second.
+00bbbdb0	-     CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent);
+00bbbdb0	+     CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent) : CEngineSubPrimitiveBase(parent) { }
+00bbbdb0	- CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent)
+00bbbdb0	-     : CEngineSubPrimitiveBase(parent)
+00bbbdb0	+ // Fidelity: scaffolding, not retail. The call in it may not be expanded, so this unit emits the constructor. Never called.
+00bbbdb0	+ namespace {
+00bbbdb0	+ #pragma inline_depth(0)
+00bbbdb0	+ CEngineSubPrimitiveParticleGroup* MakeParticleGroup(CEngineInternalPrimitiveBase* parent)
+00bbbdb0	+     return new CEngineSubPrimitiveParticleGroup(parent);
+00bbbdb0	+ #pragma inline_depth()
+00bbbf70	- // CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase&) @ 0x00BBBDB0 (second
+00bbbf70	+ // CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase*) @ 0x00BBBDB0 (second
+00bbbf70	- class CBaseClassNonCopyable {
+00bbbf70	-     CBaseClassNonCopyable();                                       // 0x0099A2F0
+00bbbf70	- class __declspec(novtable) CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // PDB, 0x18 bytes
+00bbbf70	-     unsigned long                 RenderFlags;      // +0x04
+00bbbf70	-     unsigned char                 Alpha;            // +0x08
+00bbbf70	-     CEngineInternalPrimitiveBase* Parent;           // +0x0c
+00bbbf70	-     CEngineSubPrimitiveBase*      NextSubPrimitive; // +0x10
+00bbbf70	-     CEnginePrimitiveManager*      Manager;          // +0x14
+00bbbf70	-     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& parent) : Parent(&parent), NextSubPrimitive(0) { }
+00bbbf70	-     static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (sub-primitive pool)
+00bbbf70	+ // The base class comes from the shared header, with its generated destructor: retail's slot 0 of the class table 0x012A5BB0, 0x00BBD480, calls ~CBaseClassNonCopyable 0x0099A300
+00bbbf70	+ // itself and frees through CEngineSubPrimitiveBase::operator delete 0x00BEB550.
+00bbbf70	-     CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase& parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
+00bbbf70	+     CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
+00bbbf70	-     CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(primitive);
+00bbbf70	-     subPrimitive->RenderFlags = 0;
+00bbbf70	-     subPrimitive->Alpha = 0xff;
+00bbbf70	+     CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(&primitive);
+00bbbf70	+     subPrimitive->SetRenderFlags(0);
+00bbbf70	+     subPrimitive->SetAlpha(0xff);
+00bbbf70	-             CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(primitive);
+00bbbf70	-             displacement->RenderFlags = 0;
+00bbbf70	-             displacement->Alpha = 0xff;
+00bbbf70	+             CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(&primitive);
+00bbbf70	+             displacement->SetRenderFlags(0);
+00bbbf70	+             displacement->SetAlpha(0xff);
+00bbd480	- // Leaf: ?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z
+00bbd480	- // CEngineSubPrimitiveParticleGroup::`scalar deleting destructor'(unsigned int flags) -- run the base destructor, then free the object when bit 0 of flags is set
+00bbd480	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00BBD480, slot 0 of the class table 0x012A5BB0. Callees: ~CBaseClassNonCopyable 0x0099A300, CEngineSubPrimitiveBase's operator delete 0x00BEB550.
+00bbd480	- struct CEngineSubPrimitiveParticleGroup : public CBaseClassNonCopyable
+00bbd480	-     void FreeSelf();                // 0x00BEB550
+00bbd480	-     void *ScalarDeletingDestructor(unsigned int flags);
+00bbd480	+ // CEngineSubPrimitiveParticleGroup::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00bbd480	+ // Leaf: ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z
+00bbd480	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BBD480, 28 bytes. Callees: ~CBaseClassNonCopyable 0x0099A300, CEngineSubPrimitiveBase::operator delete 0x00BEB550.
+00bbd480	+ // Identity: slot 0 of the class table 0x012A5BB0 in Fable.exe, whose type descriptor names this class; the name is in FableWin.pdb.
+00bbd480	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00BBBDB0 emits it.
+00bbd480	- void *CEngineSubPrimitiveParticleGroup::ScalarDeletingDestructor(unsigned int flags)
+00bbd480	-     CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00bbd480	-     if (flags & 1)
+00bbd480	-         FreeSelf();
+00bbd480	-     return this;
+00be0cd0	- // Retry 10b (B-12 sweep): the first sub-primitive is a const REFERENCE to the new-expression's pointer (`CEngineSubPrimitiveParticleGroup* const& subPrimitive = new ...`): the layer-enable byte load then encodes retail's `[eax+ecx+320h]` (layer as the SIB base); a value local gives `[ecx+eax+320h]`.
+00be0cd0	- // CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase&) @ 0x00BBBDB0 (the second
+00be0cd0	+ // CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase*) @ 0x00BBBDB0 (the second
+00be0cd0	- class CBaseClassNonCopyable {
+00be0cd0	-     CBaseClassNonCopyable();                                       // 0x0099A2F0
+00be0cd0	- class __declspec(novtable) CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // PDB, 0x18 bytes
+00be0cd0	-     unsigned long                 RenderFlags;      // +0x04
+00be0cd0	-     unsigned char                 Alpha;            // +0x08
+00be0cd0	-     CEngineInternalPrimitiveBase* Parent;           // +0x0c
+00be0cd0	-     CEngineSubPrimitiveBase*      NextSubPrimitive; // +0x10
+00be0cd0	-     CEnginePrimitiveManager*      Manager;          // +0x14
+00be0cd0	-     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& parent) : Parent(&parent), NextSubPrimitive(0) { }
+00be0cd0	-     static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (sub-primitive pool)
+00be0cd0	+ // The base class comes from the shared header, with its generated destructor: retail's slot 0 of the class table 0x012A5BB0, 0x00BBD480, calls ~CBaseClassNonCopyable 0x0099A300
+00be0cd0	+ // itself and frees through CEngineSubPrimitiveBase::operator delete 0x00BEB550.
+00be0cd0	-     CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase& parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
+00be0cd0	+     CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
+00be0cd0	-     CEngineSubPrimitiveParticleGroup* const& subPrimitive = new CEngineSubPrimitiveParticleGroup(primitive);
+00be0cd0	-     subPrimitive->Alpha = 0xff;
+00be0cd0	-     subPrimitive->RenderFlags = 1;
+00be0cd0	+     CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(&primitive);
+00be0cd0	+     subPrimitive->SetAlpha(0xff);
+00be0cd0	+     subPrimitive->SetRenderFlags(1);
+00be0cd0	-         CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(primitive);
+00be0cd0	-         displacement->Alpha = 0xff;
+00be0cd0	-         displacement->RenderFlags = 0x80;
+00be0cd0	+         CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(&primitive);
+00be0cd0	+         displacement->SetAlpha(0xff);
+00be0cd0	+         displacement->SetRenderFlags(0x80);
+00df0b70	- // CQ_SecretPassageScript::PrisonEscape() -- once the secret passage is loaded and the hero reaches the cutscene marker: stop the mother following, play the "Jack captures" cutscene (hero + mother cast) and fade out, remove every live follower, make the tortured mother follow the hero by region, remove her and hand the hero the prison escape quest card
+00df0b70	- // Leaf: ?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ
+00df0b70	+ // NScript::CQ_SecretPassageScript::PrisonEscape() -- once the secret passage is loaded and the hero reaches the cutscene marker: stop the mother following, play the "Jack captures" cutscene (hero + mother cast) and fade out, remove every live follower, make the tortured mother follow the hero by region, remove her and hand the hero the prison escape quest card
+00df0b70	+ // Leaf: ?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ
+00df0b70	- void CQ_SecretPassageScript::PrisonEscape()
+00df0b70	+ void NScript::CQ_SecretPassageScript::PrisonEscape()
+00dfa0b0	- namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game);virtual void RegisterMain();virtual void Main();virtual void Init();virtual void OnPersist(CPersistContext&);static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+00dfa0b0	+ namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game);virtual void RegisterMain();virtual void Main();virtual void Init();static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+00e00610	- namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}virtual void RegisterMain();virtual void Main();virtual void Init();virtual void OnPersist(CPersistContext&);static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+00e00610	+ namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}virtual void RegisterMain();virtual void Main();virtual void Init();static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+00e00660	- #pragma optimize("t", on)
+00e00660	- // Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+00e00660	- extern void __fastcall AutoTinyMemberDestructor_008ac970(void* member);
+00e00660	- extern void __fastcall AutoTinyCompositeDestructor_00cbd510(void* self);
+00e00660	- void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+00e00660	-     AutoTinyMemberDestructor_008ac970(static_cast<unsigned char*>(self) + 72);
+00e00660	-     AutoTinyCompositeDestructor_00cbd510(self);
+00e00660	-     if (flags & 1)
+00e00660	-         operator delete(self);
+00e00660	-     return self;
+00e00660	+ // NScript::CQ_TraderConflictGoodScript::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00e00660	+ // Leaf: ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+00e00660	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E00660, 40 bytes. Callees: ~vector<CScriptThing> 0x008AC970, ~CScriptBase 0x00CBD510, operator delete 0x00BFE9BC.
+00e00660	+ // Identity: slot 0 of the class table 0x012DEAC8 in Fable.exe, whose type descriptor names this class; the name is in Ego_d.pdb.
+00e00660	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00DFA0B0 emits it.
+CEnginePrimitiveManager2DParticleGroup.h	(header) see README
+CEnginePrimitiveManagerWeatherMask.h	(header) see README
+CEnginePrimitiveRenderer2D.h	(header) see README
+CPSCBase.h	(header) see README
+CParticleSimulationRenderData.h	(header) see README

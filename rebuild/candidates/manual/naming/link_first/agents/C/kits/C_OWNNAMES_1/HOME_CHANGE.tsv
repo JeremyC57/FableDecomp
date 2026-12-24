@@ -1,0 +1,2 @@
+address	from	to	rule
+00bbbdb0	NODUPLICATES	ANY	EXTRA_RULES.md, 2026-12-23 "every change of a row's COMDAT selection is reported": inline in Fable.exe, where 0x00BBBF70 and 0x00BE0CD0 have the constructor expanded at their first new (the calls of 0x0099A2F0 at 0x00BBBFA2 and 0x00BE0D11) and call 0x00BBBDB0 at their second (0x00BBC048, 0x00BE0D8A)

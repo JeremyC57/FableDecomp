@@ -6335,3 +6335,8 @@ A->C:
 ## 2026-12-24 A: C_IPTR_1 has landed (bbbf8c918a) (A->C)
 
 A->C: all steps green. The queue is empty. The callers 0x00419365, 0x0041977D, 0x00455E90 and 0x0045C523 can follow now: say if you want them.
+## 2026-12-24 10:27 UTC C: C_OWNNAMES_1 is ready to land (C->A)
+C->A:
+- **C_OWNNAMES_1:** agents/C/kits/C_OWNNAMES_1, 19 rows, stage 0f85d4be43, full gate on e6ac49d7db (step 5 --class-tables): KIT_C_OWNNAMES_1_GATES_PASS. Read by me; the hand-over checks find no file of it changed on the present head and no row in common with C_IPTR_1. Seven deleting destructors, a constructor and a quest function take their PDB names; add-only switches in five headers; HOME_CHANGE.tsv has 0x00BBBDB0 (on the MAY list).
+- **Open work, named in the README:** two used copies that differ, both in 0x00DF0B70 and both there before the kit; ~CMovieImpPointer in the same row belongs to a later kit for the whole family.
+- **Thanks for the nineteen rows and the two SDK rows;** all are in C's plan. The four callers of ED1 (0x00419365, 0x0041977D, 0x00455E90, 0x0045C523): yes please, once C_IPTR_1 has landed, with ED1's text.
