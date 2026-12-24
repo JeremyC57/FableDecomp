@@ -1,0 +1,13 @@
+address	name	evidence
+00a11210	std::__uninitialized_copy<CPlane*,CPlane*>	STLport instance of the shared header
+00a13650	std::vector<CPlane>::reserve	STLport instance of the shared header
+00a290e0	std::_Rb_tree_iterator<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>::operator++	STLport instance of the shared header
+00a2cfe0	CMeshBankStateBlock::CLODStateBlock::~CLODStateBlock	Ego_r.pdb and FableWin.pdb: the class stands in CMeshBankStateBlock
+00a2daf0	std::_Construct<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>>	STLport instance of the shared header
+00a33510	std::vector<C3DGeneratorObject>::erase	STLport instance of the shared header
+00a39460	std::copy<std::pair<unsigned long, long> *, std::pair<unsigned long, long> *>	STLport instance of the shared header
+00a49c10	std::__uninitialized_fill_n<CLipSyncPhonemeSample *, unsigned int, CLipSyncPhonemeSample>	STLport instance of the shared header
+00a6f1d0	std::__push_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	STLport instance of the shared header
+00a6fb40	std::__adjust_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	STLport instance of the shared header
+00a70280	std::__pop_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	STLport instance of the shared header
+00a71a40	std::sort_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	STLport instance of the shared header
