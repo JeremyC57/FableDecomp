@@ -27,10 +27,17 @@ for f in (W+'/rebuild/oracles/reloc_bindings.tsv',K+'/stage/rebuild/oracles/relo
 for l in open(K+'/VT_ACCEPT.tsv'):
     for m in re.finditer(r'(\?\?_7\S+?@@6B@) 0x([0-9A-F]{8})',l): bind.setdefault(m[1],int(m[2],16))
 for x in os.environ.get('TAB','').split(): bind[x.split('=')[0]]=int(x.split('=')[1],16)
+# (2026-12-24) a table name without a binding: the class records of Fable.exe (RTTI manifest) give the address when the class has exactly one table
+RT={}
+for l in open(W+'/rebuild/manifest/rtti-vtables-full.tsv',errors='replace'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)>5 and p[5].startswith('.?A') and re.fullmatch('0[01][0-9a-f]{6}',p[1]): RT.setdefault('??_7'+p[5][4:]+'6B@',set()).add(int(p[1],16))
+for k,v in RT.items():
+    if len(v)==1: bind.setdefault(k,next(iter(v)))
 def leaf(a,w):
     for f in glob.glob(W+'/rebuild/src/compiled/%s/%s/*_%08x*.cpp'%(('%08x'%a)[:2],('%08x'%a)[2:4],a)):
         m=re.search(r'Leaf: (\S+)',open(f,errors='replace').read())
-        if m and m[1]==w: return True
+        if m and norm(m[1])==norm(w): return True   # a slot names ??_E, the landed row ??_G
     return False
 norm=lambda x:x.replace('??_E','??_G',1) if x.startswith('??_E') else x
 cl=S+'/wine/vc71rtm/bin/cl.exe'; tot=bad=0

@@ -2,7 +2,7 @@
 is compared with Fable.exe. Kinds: OTHER = the name in our slot belongs to another landed address; PURE = our slot is __purecall, Fable.exe has a function;
 NOHOME = the name in our slot belongs to no landed row; STUB = we name a function, Fable.exe has __purecall. Output out_PART.tsv, one line per table and object."""
 import os,sys,struct,subprocess,re,glob,collections,shutil
-S=os.environ['S']; T=S+'/tabsweep'; W=T+'/snap'; part,of=int(sys.argv[1]),int(sys.argv[2])
+S=os.environ['S']; T=os.environ.get('TS',S+'/tabsweep'); W=T+'/snap'; part,of=int(sys.argv[1]),int(sys.argv[2])
 d=open(S+'/dl/game/Fable The Lost Chapters/Fable.exe','rb').read(); pe=struct.unpack_from('<I',d,0x3c)[0]; n=struct.unpack_from('<H',d,pe+6)[0]; o=pe+24+struct.unpack_from('<H',d,pe+20)[0]
 SEC=[struct.unpack_from('<IIII',d,o+40*k+8) for k in range(n)]
 def rd(v):
@@ -15,6 +15,13 @@ for l in open(W+'/oracles/self_symbols.tsv',errors='replace'):
 for l in open(W+'/oracles/reloc_bindings.tsv',errors='replace'):
     p=l.rstrip('\n').split('\t')
     if len(p)>1 and re.fullmatch('0[01][0-9a-f]{6}',p[1]): bind[p[0]].add(int(p[1],16))
+# (2026-12-24) a table name without a binding: the class records of Fable.exe (RTTI manifest) give the address when the class has exactly one table
+RT={}
+for l in open(W+'/oracles/rtti-vtables-full.tsv',errors='replace'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)>5 and p[5].startswith('.?A') and re.fullmatch('0[01][0-9a-f]{6}',p[1]): RT.setdefault('??_7'+p[5][4:]+'6B@',set()).add(int(p[1],16))
+for k,v in RT.items():
+    if len(v)==1 and k not in bind: bind[k]=set(v)
 rows=[]
 for b in re.split(r'\[pscustomobject\]@\{',open(W+'/build_candidates.ps1',encoding='utf-8-sig').read())[1:]:
     a=re.search(r"\bAddress = '(\w{8})'",b); s=re.search(r"\bSource = '([^']+)'",b); f=re.search(r"CompilerFlags = '([^']+)'",b)
