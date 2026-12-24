@@ -1,0 +1,22 @@
+# leaf ?Main@CFH_GuildMaster@CQ_FireHeartScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+EQ	EQ	00cbe09a	b	pickany	25	25	n	n	??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00cbe0b3	b,c	pickany	13	13	n	n	??1CWideScreenMagicPauseEntities@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CTimer@@QBEJXZ
+EQ	EQ	004aa980	b,c	pickany	18	18	n	n	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4CScriptGameResourceObjectBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+NEQ	NEQ	008ab1e0	b	pickany	27	72	n	n	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e7ab0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e7b60	b,c	pickany	26	26	n	n	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+NEQ	NEQ	006e7bd0	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+NEQ	NEQ	008abd10	b	pickany	37	80	n	n	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+EQ	EQ	007e7520	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z

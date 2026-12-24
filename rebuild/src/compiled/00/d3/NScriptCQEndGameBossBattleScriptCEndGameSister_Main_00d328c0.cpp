@@ -4,7 +4,7 @@
 // Identity (proven): Ego_r.pdb ?Main@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@EAEXXZ; slot 1 of the CEndGameSister entity
 //   vtable stored by the landed Alloc 0x00D2FC00.
 // Shape: the class model is the new engine/CQ_EndGameBossBattleScript.h (opt-in FABLE_RETAIL_CQ_ENDGAMEBOSSBATTLESCRIPT_CENDGAMESISTER);
-//   MOVIEBASE_FORCEINLINE_CTOR + _OUTOFLINE_DTOR (both movie ctors expanded, both dtors call 0x006E7B80), STB OUTOFLINE_DTOR / _ASSIGN
+//   MOVIEBASE_FORCEINLINE_CTOR (both movie ctors expanded) with the implicit movie dtor (both sites call 0x006E7B80), STB OUTOFLINE_ASSIGN
 //   (seh_me / seh_Hero dtors and the map value assignments are calls), the declared-only map<CCharString, STB> ctor / dtor; the final
 //   idle loop in the chunk 817 else-wait form `if (T) return; for (;;) { NSF; if (T) return; }`, which VC7.1 tail-merges into the
 //   loop test (`jmp test`) with the seh_Hero return pad before the loop, as retail.
@@ -14,11 +14,10 @@
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
 #define FABLE_RETAIL_CQ_ENDGAMEBOSSBATTLESCRIPT_CENDGAMESISTER
 // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
 //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy

@@ -14,8 +14,8 @@
 //   interface slots 7, 8, 70, 72, 309 KickOffQuestStartScreen, 360, 364, 365, 366, 370, 379, 472, 517, 526, 655, 745, 749, 844 and
 //   235 EntitySetAsAllowedToFollowHero; CScriptThing slots 21, 27, 41, 42, 67 SetFriendsWithEverythingFlag.
 // Data: engine/CQ_EndGameBossBattleScript.h (opt-in CTHEREALGUILDMASTER): ParentClass GuildmasterChat +0x4c.
-// Shape: generated entity script (TRetVoid returns, T-check at each nested block head). Levers: MOVIEBASE_FORCEINLINE_CTOR +
-//   OUTOFLINE_DTOR (retail expands every movie ctor and calls every movie dtor); the CTimer and its loop in a block of their own so the
+// Shape: generated entity script (TRetVoid returns, T-check at each nested block head). Levers: MOVIEBASE_FORCEINLINE_CTOR,
+//   implicit movie dtor (retail expands every movie ctor and calls every movie dtor); the CTimer and its loop in a block of their own so the
 //   timer overlays the prologue CCharString temporary at 0x10 (chunk 816 / 818); the loop as for (;; NSF) { if (T) return; ... } (the
 //   loop-entry check then serves retail's expanded natural-exit ~CTimer and the seh_hero ctors stay calls).
 #include "fable_compiler.h"
@@ -24,10 +24,10 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CQ_ENDGAMEBOSSBATTLESCRIPT_CTHEREALGUILDMASTER
 // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
 //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy
@@ -43,8 +43,6 @@
 #include "engine/CQ_SunnyvaleMasterData.h"
 #include "engine/CQ_EndGameBossBattleScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-class CScriptGameResourceObjectMovieBase;
-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00d368d0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d368d0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d368d0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_GuildMaster::?Main@CFH_GuildMaster@CQ_FireHeartScript@NScript@@EAEXXZ

@@ -30,7 +30,6 @@
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/TRetVoid.h"

@@ -6,8 +6,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"   // header contract: CCountedPointer<T> before CScriptThing (our CV_BordelloScript.h)
 #include "engine/CV_BordelloScript.h"

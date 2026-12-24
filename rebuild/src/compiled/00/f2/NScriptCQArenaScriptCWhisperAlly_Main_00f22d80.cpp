@@ -37,8 +37,8 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "engine/EHeroAbility.h"
 #include "engine/EScriptingStateGroups.h"
 #include "engine/ETextGroupSelectionMethod.h"

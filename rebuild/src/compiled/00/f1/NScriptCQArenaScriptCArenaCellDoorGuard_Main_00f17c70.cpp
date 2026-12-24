@@ -22,7 +22,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "engine/C3DVector.h"
 #include "engine/CQ_ArenaScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"

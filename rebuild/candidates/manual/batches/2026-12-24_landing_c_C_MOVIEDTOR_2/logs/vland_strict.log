@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00d328c0   RELOCATION_MATCH PASS   Main
+00d43db0   RELOCATION_MATCH PASS   Main
+00db5330   RELOCATION_MATCH PASS   Main
+00e8ef80   RELOCATION_MATCH PASS   Main
+00f000e0   RELOCATION_MATCH PASS   Main
+00f22d80   RELOCATION_MATCH PASS   Main
+
+WINS: 6
+  00d328c0 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CEndGameSister::?Main@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+  00d43db0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CPreMeleeMaze::?Main@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00db5330 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_BarrelMan::?Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e8ef80 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::CGhostGrannySon::?Main@CGhostGrannySon@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+  00f000e0 RELOCATION_MATCH NScript::COracleMinigameTestScript::COracleGamesmaster::?Main@COracleGamesmaster@COracleMinigameTestScript@NScript@@EAEXXZ
+  00f22d80 RELOCATION_MATCH NScript::CQ_ArenaScript::CWhisperAlly::?Main@CWhisperAlly@CQ_ArenaScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d33280   RELOCATION_MATCH PASS   Main
+00dac760   RELOCATION_MATCH PASS   Main
+00e40420   RELOCATION_MATCH PASS   Main
+00ecd9e0   RELOCATION_MATCH PASS   Main
+00f17c70   RELOCATION_MATCH PASS   Main
+
+WINS: 5
+  00d33280 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CSwordVoid::?Main@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+  00dac760 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Guard::?Main@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e40420 RELOCATION_MATCH NScript::CV_BordelloScript::CBordelloGuard::?Main@CBordelloGuard@CV_BordelloScript@NScript@@EAEXXZ
+  00ecd9e0 RELOCATION_MATCH NScript::CV_SickChildScript::CSickChildsMother::?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ
+  00f17c70 RELOCATION_MATCH NScript::CQ_ArenaScript::CArenaCellDoorGuard::?Main@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d33730   RELOCATION_MATCH PASS   Main
+00dadf80   RELOCATION_MATCH PASS   Main
+00e71f10   RELOCATION_MATCH PASS   Main
+00efcc50   RELOCATION_MATCH PASS   Main
+00f21880   RELOCATION_MATCH PASS   Main
+
+WINS: 5
+  00d33730 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CTheRealGuildmaster::?Main@CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+  00dadf80 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Villager::?Main@CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e71f10 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_DressAsBandit::?Main@CDF_DressAsBandit@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00efcc50 RELOCATION_MATCH NScript::CMarkTestScriptsScript::CTestMan::?Main@CTestMan@CMarkTestScriptsScript@NScript@@EAEXXZ
+  00f21880 RELOCATION_MATCH NScript::CQ_ArenaScript::CRoth::?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ

@@ -1,6 +1,5 @@
 // NScript::CQ_GuildTrainingScript::CPreMeleeMaze::Main() -- Handle the guild warning, marker approach and paused movie responses.
 // Leaf: ?Main@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@EAEXXZ
-// Flags: default
 // Grade: RELOCATION_MATCH
 // Inline-budget: Only the hit-movie declaration uses scoped inline_depth(0). PROBES.md records ordinary code and threshold trials.
 // Inferred: The outer frame loop tests termination with an in-body break. The four movie timeout checks use one return after scope unwinding.
@@ -13,7 +12,6 @@
 #define FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_PREMELEEMAZE
 #define FABLE_RETAIL_PHASE1_ARCHER_PASS26
 #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "engine/TRetVoid.h"
 #include "engine/CQ_GuildTrainingScript.h"
 #include "engine/CQ_SunnyvaleMasterData.h"

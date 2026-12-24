@@ -7,8 +7,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "engine/COracleMinigameTestScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CScriptGameResourceObjectMovieBase.h"

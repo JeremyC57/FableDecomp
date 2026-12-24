@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ECD9E0, 2679 bytes, thiscall, plain `ret` (eight epilogue copies), frame 0xa4.
 // Identity (proven): Ego_r.pdb ?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ; slot 1 of the CSickChildsMother entity vtable.
 // Shape: the Codex pass-13 body (rebuild/candidates/manual/pending/2026-11-02_codex_pass13/unmatched/00ecd9e0) on the current headers;
-//   MOVIEBASE_OUTOFLINE_DTOR (all ten movie dtor sites call 0x006E7B80) with the implicit movie ctor (VC7.1 calls 0x006E7B60 at the
+//   the implicit movie dtor (all ten sites call 0x006E7B80) and the implicit movie ctor (VC7.1 calls 0x006E7B60 at the
 //   intro and hit sites and expands the talk site, as retail); the plain-inline CIsThingAlive ctor with no inline dtor (retail calls
 //   ~CIsThingAlive 0x00E241B0); both seh_Mother releases through a `parent` reference (`mov eax,[esi+14h]; lea edi,[eax+48h]`, chunk 808).
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
@@ -11,7 +11,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "engine/C3DVector.h"
 #include "engine/CV_SickChildScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"

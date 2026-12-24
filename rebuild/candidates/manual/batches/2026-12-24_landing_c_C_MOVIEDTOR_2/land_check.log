@@ -1,0 +1,105 @@
+[step 0] 14:12:37 +1s
+[step 0b] 14:12:50 +14s
+[step 0e] 14:12:59 +23s
+header snapshot: 17 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 14:12:59 +23s
+include_gate: 17 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 34 file(s)
+placeholder_gate: 17 staged files, 0 new placeholder identifiers
+[step 1e] 14:13:03 +27s
+header policy: 17 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 14:13:04 +28s
+oracle edits 0
+rows: 0; owners: 17
+[step 2] 14:13:04 +28s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 14:13:06 +30s
+strict headers: 17 rows, 1 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 17 owners, 0 the regrade refuses
+[step 3] 14:13:08 +32s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 14:13:09 +33s
+orphan check: 0 symbols lose their last address
+[step 3b] 14:13:10 +34s
+# residual binders: 0
+[step 4] 14:13:10 +34s
+regrade 17 / 17 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 14:13:32 +56s
+CALLTARGETS C_MOVIEDTOR_2: 3209 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 14:13:32 +56s
+ROWDATA C_MOVIEDTOR_2: 17 rows read, 580 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 14:13:32 +56s
+[step 4w] 14:13:32 +56s
+datum witnesses: none
+[step 4p] 14:13:32 +56s
+einit proc anchors: none; einit thunks: none
+[step 5] 14:13:32 +56s
+00d328c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d33280 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d33730 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d368d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d43db0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dac760 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dadf80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00db5330 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e40420 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e71f10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e8ef80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ecd9e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00efcc50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00f000e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00f17c70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00f21880 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00f22d80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 292 NOADDR 241 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 26; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 14:14:00 +84s
+vtgate2: 17 objects with a vftable, 17 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 14:14:20 +104s
+strong-definition pre-check: 17 row objects, 308 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 14:14:30 +114s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 14:14:30 +114s
+[step 7d] 14:14:31 +115s
+SELECTION_CHANGE summary: 17 rows measured, 17 unchanged, 0 changed, 0 not measured
+leaf equality 00d328c0: LEAFEQ PASS (2484 bytes, 131 relocations, map 1 lines)
+leaf equality 00d33280: LEAFEQ PASS (1190 bytes, 66 relocations, map 1 lines)
+leaf equality 00d33730: LEAFEQ PASS (3292 bytes, 186 relocations, map 1 lines)
+leaf equality 00d368d0: LEAFEQ PASS (2147 bytes, 104 relocations, map 1 lines)
+leaf equality 00d43db0: LEAFEQ PASS (1799 bytes, 87 relocations, map 1 lines)
+leaf equality 00dac760: LEAFEQ PASS (5867 bytes, 270 relocations, map 1 lines)
+leaf equality 00dadf80: LEAFEQ PASS (2787 bytes, 120 relocations, map 1 lines)
+leaf equality 00db5330: LEAFEQ PASS (6148 bytes, 275 relocations, map 3 lines)
+leaf equality 00e40420: LEAFEQ PASS (2647 bytes, 139 relocations, map 1 lines)
+leaf equality 00e71f10: LEAFEQ PASS (1605 bytes, 77 relocations, map 1 lines)
+leaf equality 00e8ef80: LEAFEQ PASS (5996 bytes, 303 relocations, map 1 lines)
+leaf equality 00ecd9e0: LEAFEQ PASS (2679 bytes, 119 relocations, map 1 lines)
+leaf equality 00efcc50: LEAFEQ PASS (2517 bytes, 132 relocations, map 1 lines)
+leaf equality 00f000e0: LEAFEQ PASS (2343 bytes, 112 relocations, map 1 lines)
+leaf equality 00f17c70: LEAFEQ PASS (7740 bytes, 386 relocations, map 2 lines)
+leaf equality 00f21880: LEAFEQ PASS (5364 bytes, 263 relocations, map 12 lines)
+leaf equality 00f22d80: LEAFEQ PASS (10936 bytes, 439 relocations, map 7 lines)
+[step 7b] 14:14:39 +123s
+owner link: 17 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 14:14:41 +125s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 14:14:54 +138s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 14:14:54 +138s
+[step end] 14:14:54 +138s
+steps (s): 0=13 0b=9 0e=0 1=4 1e=1 1b=0 2=2 2b=2 3=1 3d=1 3b=0 4=22 4c=0 4d=0 4b=0 4w=0 4p=0 5=28 6=20 6b=10 7=0 7c=1 7d=8 7b=2 8=13 9=0 10=0 total=138
+KIT_C_MOVIEDTOR_2_GATES_PASS
