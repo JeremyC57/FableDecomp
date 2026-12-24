@@ -1,0 +1,742 @@
+# C_TABFN_2: every changed line against dbbca45a58: 22 source files, 954 lines. X is the class the row declares.
+# lines	files	pattern
+25	17	+ (empty line)
+23	12	- };
+12	9	+ }
+12	7	- (empty line)
+10	10	+ #define FABLE_RETAIL_CTCBASE
+9	9	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+9	9	+ {
+8	8	+ #define FABLE_RETAIL_BASE_OBJECT
+8	8	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+8	8	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+8	7	- }
+7	7	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+7	5	+ public:
+6	6	+ #define FABLE_RETAIL_CCHARSTRING
+6	6	+ #include "engine/CIntelligentPointer.h"
+6	6	- {
+5	5	+ #define FABLE_RETAIL_EXPRESSION_FRAME
+5	5	+ #include "engine/CExpressionDef.h"
+5	5	+ #include "fable_string.h"
+5	4	+ private:
+5	5	+ virtual CCharString GetClassTypeName() const;
+4	4	+ #include "stlport/fable_containers.h"
+4	2	+ protected:
+4	4	- #include "engine/C3DVector.h"
+3	3	+ #define FABLE_RETAIL_C3DVECTOR
+3	3	+ #define FABLE_RETAIL_CTHING
+3	3	+ #include "engine/CRightHandedSet.h"
+3	3	+ #include "engine/CTCBase.h"
+3	3	+ #include "engine/CTCPhysicsBase.h"
+3	3	+ #include "engine/NCreatureActionEvents.h"
+3	3	- virtual void v00();
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD
+2	2	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+2	2	+ #include "engine/C2DBoxI.h"
+2	2	+ #include "engine/C3DVector.h"
+2	2	+ #include "engine/CCreatureAction_PerformExpression.h"
+2	2	+ #include "engine/CThing.h"
+2	2	+ #include "engine/CThingBaseDef.h"
+2	2	+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+2	2	+ namespace NCreatureAction {
+2	2	+ virtual C2DBoxI GetPossibleCollidedWithArea() const;
+2	2	+ virtual ETCInterfaceType GetInterfaceType() const;
+2	2	+ virtual void FillPhysicsDebugInfoForSelf(CPhysicsDebugInfo &) const;
+2	2	+ virtual void Move();
+2	2	+ virtual void OnCreate();
+2	2	+ virtual void UpdateOnSurface(std::vector<CThing *,std::allocator<CThing *> > &, C3DVector &);
+2	2	- #include "rebuild_abi.h"
+2	2	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+2	2	- virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+2	2	- virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017();
+2	2	- virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+2	2	- virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+1	1	+ #define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_ANGLE_BODIES
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_ROTATE_ANGLES
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
+1	1	+ #define FABLE_RETAIL_CARRYABLE_POSE_PASS29 // ...
+1	1	+ #define FABLE_RETAIL_CBASECLASS
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERBASE_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_STABBEDTODEATH_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+1	1	+ #define FABLE_RETAIL_CDEFSTRING_EQUALS
+1	1	+ #define FABLE_RETAIL_CGAMECOMPONENT
+1	1	+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+1	1	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST
+1	1	+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+1	1	+ #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR
+1	1	+ #define FABLE_RETAIL_CTCCARRYABLE_VSLOTS3
+1	1	+ #define FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FORCERESEND
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+1	1	+ #define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE_LASTPOSITION
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE_SETASMOVING
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSNAVIGATOR
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSNAVIGATOR_VTABLE
+1	1	+ #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+1	1	+ #define FABLE_RETAIL_CTCSINGLEUSERACTIONPOINTS_VTABLE
+1	1	+ #define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+1	1	+ #define FABLE_RETAIL_CTHINGBASEDEF
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_CTHING_MOREACCESS
+1	1	+ #define FABLE_RETAIL_CTHING_STATEACCESS
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_CWORLDMAP
+1	1	+ #define FABLE_RETAIL_CWORLDMAP_HEIGHTZ
+1	1	+ #define FABLE_RETAIL_HEARING
+1	1	+ #define FABLE_RETAIL_IS_THING_ALIVE
+1	1	+ #define FABLE_RETAIL_SCOPED_PTR
+1	1	+ #define FABLE_RETAIL_VISITED_CTCUSERACTIONPOINTBASE_PASS32
+1	1	+ #include "engine/C2DVector.h"
+1	1	+ #include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
+1	1	+ #include "engine/CCreatureAction_PerformExpressionExtended.h"
+1	1	+ #include "engine/CCreatureAction_StabbedToDeath.h"
+1	1	+ #include "engine/CDefString.h"
+1	1	+ #include "engine/CGameDefinitionManager.h"
+1	1	+ #include "engine/CMainGameComponent.h"
+1	1	+ #include "engine/CTCCarryable.h"
+1	1	+ #include "engine/CTCDExplosion.h"
+1	1	+ #include "engine/CTCDParticleEmitter.h"
+1	1	+ #include "engine/CTCGatherPointBase.h"
+1	1	+ #include "engine/CTCLightningNode.h"
+1	1	+ #include "engine/CTCLightningOrb.h"
+1	1	+ #include "engine/CTCPerceiveThing.h"
+1	1	+ #include "engine/CTCUserActionPointBase.h"
+1	1	+ #include "engine/CThingCreatureBase.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "engine/CWorldMap.h"
+1	1	+ #include "engine/GFFloatRandom.h"
+1	1	+ #include "engine/ThingAlive.h"
+1	1	+ class CThingBuilding;
+1	1	+ virtual C2DVector GetOffsetVector() const;
+1	1	+ virtual C3DVector GetFacingVector() const;
+1	1	+ virtual C3DVector GetFacingVector(float) const;
+1	1	+ virtual C3DVector GetImpulse() const;
+1	1	+ virtual C3DVector GetOffsetVector3D() const;
+1	1	+ virtual CRightHandedSet GetRHSet(float) const;
+1	1	+ virtual bool CanCollideWithLandscape() const;
+1	1	+ virtual bool CanCollideWithThings() const;
+1	1	+ virtual bool CanCollideWithThingsOneWay() const;
+1	1	+ virtual bool CanInteractWithThings() const;
+1	1	+ virtual bool HasNavigationLayers() const;
+1	1	+ virtual bool IsAffectedByAir() const;
+1	1	+ virtual bool IsAffectedByGravity() const;
+1	1	+ virtual bool IsAffectedByWind() const;
+1	1	+ virtual bool IsAlwaysFacingMovementDirection() const;
+1	1	+ virtual bool IsAngledWithGround() const;
+1	1	+ virtual bool IsComponentSerialisable() const;
+1	1	+ virtual bool IsExcludingCreatures() const;
+1	1	+ virtual bool IsGravityEnabled() const;
+1	1	+ virtual bool IsImmoveable() const;
+1	1	+ virtual bool IsOnAnyStationarySurface() const;
+1	1	+ virtual bool IsOnAnySurface() const;
+1	1	+ virtual bool IsOnGroundSurface() const;
+1	1	+ virtual bool IsOnMeshSurface() const;
+1	1	+ virtual bool IsPhysicsEnabled() const;
+1	1	+ virtual bool IsPhysicsMeshImpassable() const;
+1	1	+ virtual bool IsPointInside(const C3DVector &) const;
+1	1	+ virtual bool IsPushableByHero() const;
+1	1	+ virtual const CRightHandedSet &GetLastRHSet() const;
+1	1	+ virtual const CRightHandedSet &GetRHSet() const;
+1	1	+ virtual const CThingPhysicsMeshInfo *GetPhysicsMeshInfo() const;
+1	1	+ virtual float GetFacingAngleXY() const;
+1	1	+ virtual float GetFacingAngleXZ() const;
+1	1	+ virtual float GetFacingAngleYZ() const;
+1	1	+ virtual float GetRenderZOffset(float) const;
+1	1	+ virtual void ApplyControlledAcceleration(const C3DVector &, float);
+1	1	+ virtual void ApplyControlledImpulse(const C3DVector &);
+1	1	+ virtual void ConstructFromParams(const CTCParamsBase &);
+1	1	+ virtual void EnableGravity(bool);
+1	1	+ virtual void EnablePhysics(bool);
+1	1	+ virtual void Init();
+1	1	+ virtual void OnInitialActivate();
+1	1	+ virtual void OnSerialise(CPersistContext &, bool);
+1	1	+ virtual void OnSerialise(X &, bool);
+1	1	+ virtual void ResetInterpolation();
+1	1	+ virtual void ResetMovementState();
+1	1	+ virtual void ResetRHSet(const CRightHandedSet &);
+1	1	+ virtual void ReturnToDefaultInteractionFlags();
+1	1	+ virtual void SetAsPushableByHero(bool);
+1	1	+ virtual void SetFacingAngleXY(float);
+1	1	+ virtual void SetFacingAngleXZ(float);
+1	1	+ virtual void SetFacingAngleYZ(float);
+1	1	+ virtual void SetFacingAnglesFromRHSet(const CRightHandedSet &);
+1	1	+ virtual void SetForcedToMovePos(const C3DVector &, bool);
+1	1	+ virtual void SetInteractionFlags(long);
+1	1	+ virtual void SetPhysicsMeshBankIndex(long);
+1	1	+ virtual void SetRHSet(const CRightHandedSet &);
+1	1	+ virtual void SetRHSetAsFlushOnGround();
+1	1	+ virtual void SetRHSetAsFlushOnNormal(const C3DVector &);
+1	1	+ virtual void SetScaleFromOwner();
+1	1	+ virtual void UpdateInterpolation();
+1	1	+ virtual void UpdateOldRHSet();
+1	1	+ virtual ~X();
+1	1	- #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+1	1	- #define FABLE_RETAIL_CRESOURCELIST
+1	1	- #define FABLE_RETAIL_CTHING
+1	1	- #define FABLE_RETAIL_CTHING_MOREACCESS
+1	1	- #include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h" // ...
+1	1	- #include "engine/CCreatureAction_StabbedToDeath.h" // ...
+1	1	- #include "engine/CDefClassBase.h"
+1	1	- #include "engine/CThing.h"
+1	1	- #include "engine/CVectorMap.h"
+1	1	- #include "engine/_quarantine/CThing.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #undef CThing
+1	1	- class C3DAnimationStateAlpha;
+1	1	- class CTCBase;
+1	1	- class CThing;
+1	1	- namespace NGraphicAppearance {
+1	1	- protected:
+1	1	- public:
+1	1	- virtual CCharString GetStrikeEventHelperName() const; // ...
+1	1	- virtual CCreatureActionBase* Clone() const = 0;
+1	1	- virtual bool IsActionWithStrikeEventHelperName() const;
+1	1	- virtual bool IsBlockCounter() const;
+1	1	- virtual bool IsKnockdownStrike() const;
+1	1	- virtual bool IsMeleeFlourish() const;
+1	1	- virtual bool IsPartOfComboChain() const;
+1	1	- virtual bool IsPlayingAnimation() const;
+1	1	- virtual bool IsStrikeAction() const;
+1	1	- virtual bool IsStrikeEvent(long event) const;
+1	1	- virtual bool IsStrikeEventActive() const;
+1	1	- virtual bool IsStrikeEventFinishedBeingActive() const;
+1	1	- virtual bool IsVitalStrike() const;
+1	1	- virtual long GetAnimDelayTime() const;
+1	1	- virtual long GetAnimationIndex() const;
+1	1	- virtual long GetAnimationTransitionInTime() const;
+1	1	- virtual long GetAnimationTransitionOutTime() const;
+1	1	- virtual unsigned long GetAnimExtraFlags() const;
+1	1	- virtual void EditUpdate(float elapsed);
+1	1	- virtual void FinishAction();
+1	1	- virtual void Initialise();
+1	1	- virtual void PerformAction() = 0;
+1	1	- virtual void SetInteractionFlags(unsigned long flags);
+1	1	- virtual void SetInteractionFlags(unsigned long flags); // ...
+1	1	- virtual void SetPhysicsEnabled(bool enabled); // ...
+1	1	- virtual void SetPosition(const C3DVector& pos); // ...
+1	1	- virtual void Validate() const;
+1	1	- virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
+1	1	- virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042();
+1	1	- virtual ~X();
+
+# lines that fit no pattern, in full: 501
+006b01d0	- // CTCPhysicsBase::ResetPosition(const C3DVector& pos) -- SetPosition(pos) through the vtable, then OldPosition = pos (no interpolation), flag the thing frame-updated and set Moving
+006b01d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x006B01D0, 54 bytes, CTCPhysicsBase vtable slot 31.
+006b01d0	- // Callees: virtual SetPosition (slot 30, +0x78; CTCPhysicsBase 0x006B0C10), CThing::SetAsFrameUpdated @ 0x004C7C40.
+006b01d0	- // Layout: engine/CTCPhysicsBase.h (OldPosition +0x18, the parent thing +0x04, Moving = bit 0 of +0x3c through a bit-field view).
+006b01d0	+ // CTCPhysicsBase::ResetPosition(const C3DVector&) -- sets the position and the old one (no interpolation), and marks the thing as moved
+006b01d0	+ // Leaf: ?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+006b01d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B01D0, 54 bytes, thiscall; slot 31 of the class tables of the physics components.
+006b01d0	+ // Name: Ego_r.pdb and FableWin.pdb. The row had a derived class of its own.
+006b01d0	+ // Callees: SetPosition (slot 30, here 0x006B0C10) through the class table, CThing::SetAsFrameUpdated @ 0x004C7C40.
+006b01d0	- // Leaf: ResetPosition
+006b01d0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+006b01d0	+ void CTCPhysicsBase::ResetPosition(const C3DVector& pos)
+006b01d0	+     SetPosition(pos);
+006b01d0	+     OldPosition = pos;
+006b01d0	+     ParentThing->SetAsFrameUpdated();
+006b01d0	+     Moving = true;
+006b01d0	- struct SPhysicsBaseFlags {                  // CTCPhysicsBase +0x3c bool:1 group
+006b01d0	-     bool Moving : 1;                        // bit 0
+006b01d0	-     bool OldMoving : 1;                     // bit 1
+006b01d0	- struct CTCPhysicsBaseVirtuals {                    // vtable-shaped view of `this` (slot = offset / 4)
+006b01d0	- struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+006b01d0	-     CThing* GetThing() { return reinterpret_cast<CThing*>(sub); }
+006b01d0	-     C3DVector& OldPositionVector() { return *reinterpret_cast<C3DVector*>(&OldPosition_X); }
+006b01d0	-     SPhysicsBaseFlags& Flags()     { return *reinterpret_cast<SPhysicsBaseFlags*>(OldMoving); }
+006b01d0	-     void ResetPosition(const C3DVector& pos);
+006b01d0	- void CTCPhysicsBase_Methods::ResetPosition(const C3DVector& pos)
+006b01d0	-     reinterpret_cast<CTCPhysicsBaseVirtuals*>(this)->SetPosition(pos);
+006b01d0	-     OldPositionVector() = pos;
+006b01d0	-     GetThing()->SetAsFrameUpdated();
+006b01d0	-     Flags().Moving = true;
+006b14b0	- // CTCPhysicsBase::HasPositiveMass() -- whether the physics def's value at +0x38 (mass) is greater than zero
+006b14b0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x006B14B0, 28 bytes, CTCPhysicsBase vtable slot 39 (catalogued as vfunc_39). No callees.
+006b14b0	- // Layout: engine/CTCPhysicsBase.h (PhysicsDef_Object +0x38 = CDefPointer<CPhysicsDef>::Object); CPhysicsDef +0x38 float.
+006b14b0	- //   0x0129BA3C is the 0.0f pool constant (also compared in CTCPhysicsLight::OnCreate against GetAirResistance()).
+006b14b0	- // Shape: `fcomp [zero] ; test ah,41h ; jne` = `value > zero`; a long 0/1 result (`mov eax,1` / `xor eax,eax`).
+006b14b0	- // Leaf: HasPositiveMass
+006b14b0	- // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+006b14b0	+ // CTCPhysicsBase::IsGravityEnabled() const -- whether the physics def's mass is greater than zero
+006b14b0	+ // Leaf: ?IsGravityEnabled@CTCPhysicsBase@@UBE_NXZ
+006b14b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B14B0, 28 bytes, slot 39 of the CTCPhysicsBase class table. No callees.
+006b14b0	+ // Name: Ego_r.pdb and FableWin.pdb. The row was landed as HasPositiveMass, a made-up name.
+006b14b0	+ // Layout: engine/CTCPhysicsBase.h (PhysicsDef +0x38), engine/CPhysicsDef.h (Mass +0x38).
+006b14b0	+ // Shape: `fcomp [zero] ; test ah,41h ; jne` = `value > zero`; both exits load the whole register.
+006b14b0	+ // Naming wave 18: the shared const float at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record).
+006b14b0	- class CPhysicsDef { public:
+006b14b0	-     unsigned char _pad00[0x38];
+006b14b0	-     float         Mass;                     // +0x38
+006b14b0	+ extern const float DELTA_NOTIONAL_ZERO;   // 0x0129BA3C
+006b14b0	- extern const float DELTA_NOTIONAL_ZERO; // 0x0129BA3C (0.0f)
+006b14b0	+ bool CTCPhysicsBase::IsGravityEnabled() const
+006b14b0	+     return PhysicsDef->Mass > DELTA_NOTIONAL_ZERO;
+006b14b0	- struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+006b14b0	-     const CPhysicsDef* GetDef() const { return reinterpret_cast<const CPhysicsDef*>(PhysicsDef_Object); }
+006b14b0	-     long HasPositiveMass() const;
+006b14b0	- long CTCPhysicsBase_Methods::HasPositiveMass() const
+006b14b0	-     return GetDef()->Mass > DELTA_NOTIONAL_ZERO;
+00702b10	- // CTCDayOrNightOnlySupport::vfunc_6() -- on initial activation read the day/night-only suffix of the thing's section name: "DayOnly" -> 1, "NightOnly" -> 2, anything else -> 0
+00702b10	- // Leaf: ?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ
+00702b10	+ // CTCDayOrNightOnlySupport::OnInitialActivate() -- on initial activation read the day/night-only suffix of the thing's section name: "DayOnly" -> 1, "NightOnly" -> 2, anything else -> 0
+00702b10	+ // Leaf: ?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ
+00702b10	+ // Name: Ego_r.pdb and FableWin.pdb. The row was called vfunc_6.
+00702b10	- class CTCDayOrNightOnlySupport { public:
+00702b10	+ class CTCDayOrNightOnlySupport : public CTCBase { public:
+00702b10	-     CThing* ParentThing;                                // +0x04 (CTCBase)
+00702b10	-     unsigned char _pad08[0x0c - 0x08];
+00702b10	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00702b10	-     void vfunc_6();
+00702b10	- void CTCDayOrNightOnlySupport::vfunc_6()
+00702b10	+ void CTCDayOrNightOnlySupport::OnInitialActivate()
+00705c30	- // CTCCarryable::vfunc_6() -- take the carry offset from the thing's carryable def and normalise it when it is not (nearly) zero
+00705c30	+ // CTCCarryable::OnInitialActivate() -- take the carry offset from the thing's carryable def and normalise it when it is not (nearly) zero
+00705c30	+ // Leaf: ?OnInitialActivate@CTCCarryable@@UAEXXZ
+00705c30	+ // Name: Ego_r.pdb and FableWin.pdb. The row was called vfunc_6.
+00705c30	- class CTCCarryable { public:
+00705c30	-     CThing*       ParentThing;                  // +0x04 (CTCBase)
+00705c30	-     unsigned char _pad08[4];
+00705c30	-     bool          ForceFragility;               // +0x0c
+00705c30	-     unsigned char _pad0d[3];
+00705c30	-     void*         PCarryingTC;                  // +0x10
+00705c30	-     C3DVector     OffsetCoordRelativeToAttachToDummy;   // +0x14
+00705c30	-     float         OffsetAmount;                 // +0x20
+00705c30	-     void vfunc_6();
+00705c30	- void CTCCarryable::vfunc_6()
+00705c30	+ void CTCCarryable::OnInitialActivate()
+007234c0	- // CTCPhysicsStandard::SetInteractionFlags(unsigned long flags) -- copy the physics-interaction flag word into the sixteen bool:1 flags; dropping Immoveable re-enables physics
+007234c0	- // Leaf: SetInteractionFlags
+007234c0	+ // CTCPhysicsStandard::SetInteractionFlags(long flags) -- copy the physics-interaction flag word into the sixteen bool:1 flags; dropping Immoveable re-enables physics
+007234c0	+ // Leaf: ?SetInteractionFlags@CTCPhysicsStandard@@UAEXJ@Z
+007234c0	+ // Name: Ego_r.pdb and FableWin.pdb. The row had an unsigned long argument.
+007234c0	- // Callees: virtual SetPhysicsEnabled(bool) slot 36 (+0x90, landed 0x00723630).
+007234c0	+ // Callee: EnablePhysics(bool), slot 36 (here 0x00723630), called through the class table.
+007234c0	- //   (CollidesWithThingsOneWay .. Impassable). engine/CTCPhysicsStandard.h flattens those bytes and carries no virtuals, so the
+007234c0	- //   hierarchy is modelled locally with the same offsets (as the landed SetPhysicsEnabled 0x00723630).
+007234c0	+ //   (CollidesWithThingsOneWay .. Impassable). engine/CTCPhysicsStandard.h does not declare this function, so the class stands here.
+007234c0	- class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+007234c0	- class CTCPhysicsBase { public:
+007234c0	-     void*     ParentThing;                      // +0x04 (CTCBase)
+007234c0	-     unsigned char _pad08[0x4];
+007234c0	-     C3DVector Position;                         // +0x0c
+007234c0	-     C3DVector OldPosition;                      // +0x18
+007234c0	-     long      OldPositionLastFrameSet;          // +0x24
+007234c0	-     C3DVector Velocity;                         // +0x28
+007234c0	-     float     Radius;                           // +0x34
+007234c0	-     void*     PhysicsDef;                       // +0x38 CDefPointer<CPhysicsDef const>::Object
+007234c0	-     bool Moving : 1;                            // +0x3c bit 0
+007234c0	-     bool OldMoving : 1;                         // +0x3c bit 1
+007234c0	- struct CTCPhysicsStandard : CTCPhysicsBase {
+007234c0	+ class CTCPhysicsStandard : public CTCPhysicsBase {
+007234c0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007234c0	- void CTCPhysicsStandard::SetInteractionFlags(unsigned long flags)
+007234c0	+ void CTCPhysicsStandard::SetInteractionFlags(long flags)
+007234c0	-     AlwaysFacingMovementDirection = (flags >> 6) & 1;
+007234c0	-     AngledWithGround = (flags >> 8) & 1;
+007234c0	-     InteractsWithThings = (flags >> 4) & 1;
+007234c0	-     CollidesWithThings = (flags >> 2) & 1;
+007234c0	-     CollidesWithThingsOneWay = (flags >> 3) & 1;
+007234c0	-     CollidesWithLandscape = (flags >> 1) & 1;
+007234c0	-     ExcludingCreatures = (flags >> 10) & 1;
+007234c0	-     Impassable = (flags >> 11) & 1;
+007234c0	+     AlwaysFacingMovementDirection = (flags & 0x40) != 0;
+007234c0	+     AngledWithGround = (flags & 0x100) != 0;
+007234c0	+     InteractsWithThings = (flags & 0x10) != 0;
+007234c0	+     CollidesWithThings = (flags & 0x4) != 0;
+007234c0	+     CollidesWithThingsOneWay = (flags & 0x8) != 0;
+007234c0	+     CollidesWithLandscape = (flags & 0x2) != 0;
+007234c0	+     ExcludingCreatures = (flags & 0x400) != 0;
+007234c0	+     Impassable = (flags & 0x800) != 0;
+007234c0	-     Immoveable = (flags >> 5) & 1;
+007234c0	+     Immoveable = (flags & 0x20) != 0;
+007234c0	-         SetPhysicsEnabled(true);
+007234c0	+         EnablePhysics(true);
+00725000	- // CTCPhysicsControlled::SetForcedMoveToPos(const C3DVector& pos, bool usePhysics) -- copy the target position, store the use-physics bit and set ForcedMoveToPosSet
+00725000	+ // CTCPhysicsControlled::SetForcedToMovePos(const C3DVector& pos, bool usePhysics) -- copy the target position, store the use-physics bit and set ForcedMoveToPosSet
+00725000	+ // Leaf: ?SetForcedToMovePos@CTCPhysicsControlled@@UAEXABVC3DVector@@_N@Z
+00725000	+ // Name: Ego_r.pdb and FableWin.pdb. The row was called SetForcedMoveToPos, after the member, and was not virtual.
+00725000	- // Layout: CTCPhysicsStandard (engine/CTCPhysicsStandard.h, 0x88) -> CTCPhysicsControlled (PDB 0xac, no engine header):
+00725000	+ // Layout: CTCPhysicsStandard (engine/CTCPhysicsStandard.h, 0x88) -> CTCPhysicsControlled (0xac; no engine header has it):
+00725000	- //   RenderZOffset +0xa4, LastRenderZOffset +0xa8 (PDB names; C3DVector modelled locally with its inline +=).
+00725000	+ //   RenderZOffset +0xa4, LastRenderZOffset +0xa8 (PDB names).
+00725000	- // Leaf: SetForcedMoveToPos
+00725000	- struct CTCPhysicsControlled : CTCPhysicsStandard {
+00725000	+ class CTCPhysicsControlled : public CTCPhysicsStandard {
+00725000	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00725000	-     unsigned char ForcedMoveToPosSet : 1;   // +0xa0 bit 0
+00725000	-     unsigned char ForcedMoveToPosUsePhysics : 1; // +0xa0 bit 1
+00725000	+     bool ForcedMoveToPosSet : 1;            // +0xa0 bit 0
+00725000	+     bool ForcedMoveToPosUsePhysics : 1;     // +0xa0 bit 1
+00725000	-     void AddImpulseVelocity(const C3DVector& v);
+00725000	-     void ClearMovement();
+00725000	-     void SetForcedMoveToPos(const C3DVector& pos, bool usePhysics);
+00725000	- void CTCPhysicsControlled::SetForcedMoveToPos(const C3DVector& pos, bool usePhysics)
+00725000	+ void CTCPhysicsControlled::SetForcedToMovePos(const C3DVector& pos, bool usePhysics)
+00726700	- // CTCPhysicsNavigator::ResetPosition(const C3DVector& pos) -- CTCPhysicsBase::ResetPosition, then the navigation target and the forced-move position both become pos and ForcedMoveToPosSet is cleared
+00726700	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00726700, 79 bytes, CTCPhysicsNavigator vtable 0x01266314 slot 31 (catalogued as vfunc_31;
+00726700	- //   slot 31 is ResetPosition in CTCPhysicsBase 0x006B01D0 and CTCPhysicsLight 0x00723320).
+00726700	- // Callees: CTCPhysicsBase::ResetPosition @ 0x006B01D0 (CTCPhysicsStandard does not override it).
+00726700	- // Layout: engine/CTCPhysicsNavigator.h (packed 1): PositionToNavigateTo +0x89, ForcedMoveToPos +0xa1, the PDB bool:1 group at +0xad
+00726700	- //   (ForcedMoveToPosSet bit 0, ForcedMoveToPosUsePhysics bit 1; the header names the opaque byte after the last bit) through a view.
+00726700	- // Shape: two whole-vector assignments from the argument kept in edi (the first copied through `mov ecx,edi`), the bit cleared as
+00726700	- //   `mov al ; and al,0FEh ; mov`.
+00726700	- // Leaf: ResetPosition
+00726700	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00726700	+ // CTCPhysicsNavigator::ResetPosition(const C3DVector&) -- the base function, then the target of the navigation and the forced position become the same
+00726700	+ // Leaf: ?ResetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+00726700	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00726700, 79 bytes, thiscall; slot 31 of the class table 0x01266314.
+00726700	+ // Name: Ego_r.pdb and FableWin.pdb. The row had a derived class of its own.
+00726700	+ // Callee: CTCPhysicsBase::ResetPosition @ 0x006B01D0 (CTCPhysicsStandard does not override it).
+00726700	+ // Shape: two whole-vector assignments from the argument kept in edi; the bit cleared as `mov al ; and al,0FEh ; mov`.
+00726700	+ void CTCPhysicsNavigator::ResetPosition(const C3DVector& pos)
+00726700	+     CTCPhysicsBase::ResetPosition(pos);
+00726700	+     PositionToNavigateTo = pos;
+00726700	+     ForcedMoveToPos = pos;
+00726700	+     ForcedMoveToPosSet = false;
+00726700	- struct SNavigatorFlags {                    // CTCPhysicsNavigator +0xad bool:1 group
+00726700	-     bool ForcedMoveToPosSet : 1;            // bit 0
+00726700	-     bool ForcedMoveToPosUsePhysics : 1;     // bit 1
+00726700	- struct CTCPhysicsBase_Calls {
+00726700	-     void ResetPosition(const C3DVector& pos);   // CTCPhysicsBase::ResetPosition 0x006B01D0
+00726700	- struct CTCPhysicsNavigator_Methods : CTCPhysicsNavigator {
+00726700	-     C3DVector& PositionToNavigateToVector() { return *reinterpret_cast<C3DVector*>(&PositionToNavigateTo_X); }
+00726700	-     C3DVector& ForcedMoveToPosVector()      { return *reinterpret_cast<C3DVector*>(&ForcedMoveToPos_X); }
+00726700	-     SNavigatorFlags& Flags()                { return *reinterpret_cast<SNavigatorFlags*>(ForcedMoveToPosUsePhysics); }
+00726700	-     void ResetPosition(const C3DVector& pos);
+00726700	- void CTCPhysicsNavigator_Methods::ResetPosition(const C3DVector& pos)
+00726700	-     reinterpret_cast<CTCPhysicsBase_Calls*>(this)->ResetPosition(pos);
+00726700	-     PositionToNavigateToVector() = pos;
+00726700	-     ForcedMoveToPosVector() = pos;
+00726700	-     Flags().ForcedMoveToPosSet = false;
+00744f90	+ // CTCPerceiveThing::OnSetInLimbo(bool) -- forgets what was perceived, then the base
+00744f90	+ // Leaf: ?OnSetInLimbo@CTCPerceiveThing@@UAEX_N@Z
+00744f90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00744F90, 24 bytes, thiscall; slot 16 of the class table 0x012688CC.
+00744f90	+ // Name: Ego_r.pdb and FableWin.pdb. The row was called AddCombinationBlend, with an animation state as argument.
+00744f90	+ // Callees: ResetPerceptionVariables @ 0x00744DB0, CTCBase::OnSetInLimbo @ 0x00686910.
+00744f90	- class CTCPerceiveThing { public:
+00744f90	-     void helperB(C3DAnimationStateAlpha* a); // @0x686910 __fastcall(this, a on stack)
+00744f90	-     void AddCombinationBlend(C3DAnimationStateAlpha* a);
+00744f90	-     void ResetPerceptionVariables();   // 0x00744DB0
+00744f90	- void CTCPerceiveThing::AddCombinationBlend(C3DAnimationStateAlpha* a)
+00744f90	+ void CTCPerceiveThing::OnSetInLimbo(bool in_limbo)
+00744f90	-     this->helperB(a);
+00744f90	+     CTCBase::OnSetInLimbo(in_limbo);
+007b2800	- // CTCStealableItemLocation::OnSerialise(CPersistContext* context, long unused) -- persist the two radii (zero defaults)
+007b2800	- // Leaf: OnSerialise
+007b2800	+ // CTCStealableItemLocation::OnSerialise(CPersistContext&, bool) -- persist the two radii (zero defaults)
+007b2800	+ // Leaf: ?OnSerialise@CTCStealableItemLocation@@UAEXAAVCPersistContext@@_N@Z
+007b2800	+ // Name: Ego_r.pdb and FableWin.pdb. The row had a pointer and a long as arguments.
+007b2800	- class CTCStealableItemLocation { public:
+007b2800	-     void*   __vftable;                                      // +0x00 (virtuals below)
+007b2800	-     void*   ParentThing;                                    // +0x04
+007b2800	-     bool    ToBeRemoved;                                    // +0x08
+007b2800	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007b2800	+ class CTCStealableItemLocation : public CTCBase {
+007b2800	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007b2800	-     void OnSerialise(CPersistContext* context, long unused);
+007b2800	- void CTCStealableItemLocation::OnSerialise(CPersistContext* context, long)
+007b2800	+ void CTCStealableItemLocation::OnSerialise(CPersistContext& context, bool)
+007b2800	-     context->Transfer("RadiusToBeWithin", RadiusToBeWithin, defaultWithin);
+007b2800	+     context.Transfer("RadiusToBeWithin", RadiusToBeWithin, defaultWithin);
+007b2800	-     context->Transfer("RadiusToTakeItemsBackTo", RadiusToTakeItemsBackTo, defaultBack);
+007b2800	+     context.Transfer("RadiusToTakeItemsBackTo", RadiusToTakeItemsBackTo, defaultBack);
+007f2410	- // CTCLightningOrb::OnDie() -- when the orb dies, spawns its definition's LIGHTNING_ORB_HIT special effect at the orb's position (when the def's special-effects sub-def maps that name)
+007f2410	- // Leaf: OnDie
+007f2410	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+007f2410	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F2410, length 208 bytes (+ int3 padding); speed TU (no frame pointer).
+007f2410	- // Callees: CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>&) @ 0x00669580, CCharString(const char*, long)
+007f2410	- // @ 0x0099EBF0 ("LIGHTNING_ORB_HIT" 0x01271D48) and ~CCharString @ 0x0099EAE0, CSpecialEffectsDef::GetEffectFromString(const CCharString&,
+007f2410	- // long&) const @ 0x00669D30 (catalog "CCRC::CalcAndLookup"), CThing::GetPos @ 0x004C73D0, CreateEffectThing(long, const C3DVector*,
+007f2410	- // bool) @ 0x006E0880 (`__fastcall`), the defs' virtual slot 1 on release. CThing::PDef +0x70; ParentThing +0x04.
+007f2410	- // Shape: the thing's definition taken by value (CThing::GetPDef: the copy's addref and its release at the end of the condition) and
+007f2410	- // the `&&` string temporary; the effects sub-def is a zeroed out slot released by hand (null-tested) after the spawn. GetSubDef and
+007f2410	- // GetEffectFromString get same-TU stand-in bodies that write only the out slot / the `long&`, so VC7.1 knows neither address
+007f2410	- // escapes; that orders the zero stores of the effect-type word and the out slot as in retail.
+007f2410	- // NF49 (round 7): the def classes come from the shared headers (were local CDefPointerSlot / CCharString / CDefBase / CDefPointer / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up Find_CSpecialEffectsDef_GetEffectFromString / Find_CDefClassBase_GetSubDef callees): the call at
+007f2410	- // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+007f2410	- // (Ego_r.pdb / FableWin.pdb), its body visible and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10
+007f2410	- // idiom), and CSpecialEffectsDef::GetEffectFromString 0x00669D30 is the header's same-TU noinline body
+007f2410	- // (FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY, the 0x007941D0 idiom).
+007f2410	+ // CTCLightningOrb::OnDie() -- makes the definition's LIGHTNING_ORB_HIT effect at the orb's position
+007f2410	+ // Leaf: ?OnDie@CTCLightningOrb@@UAEXXZ
+007f2410	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007F2410, 208 bytes, thiscall; slot 13 of the class table 0x01240A2C.
+007f2410	+ // Name: Ego_r.pdb and FableWin.pdb. The row had a class of its own in which OnDie was not virtual.
+007f2410	+ // Callees: CDefClassBase::GetSubDef<CSpecialEffectsDef> @ 0x00669580 and CSpecialEffectsDef::GetEffectFromString @ 0x00669D30, both with their
+007f2410	+ // bodies in this unit and out of line, so that VC7.1 knows that neither address escapes (the order of the two zero stores);
+007f2410	+ // CCharString(const char*, long) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0, CThing::GetPos @ 0x004C73D0, CTCDParticleEmitter::Create @ 0x006E0880.
+007f2410	- class CThing { public:
+007f2410	-     unsigned char _pad00[0x70];
+007f2410	-     CDefPointer<CDefClassBase> PDef;             // +0x70
+007f2410	-     CDefPointer<CDefClassBase> GetPDef() const { return PDef; }
+007f2410	-     const C3DVector& GetPos() const;        // 0x004C73D0
+007f2410	- class CTCDParticleEmitter { public:
+007f2410	-     static CThing* __fastcall Create(long a0, C3DVector const&a1, bool a2);   // 0x006E0880 (Ego_r.pdb ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z)
+007f2410	- class CTCLightningOrb { public:
+007f2410	-     unsigned char _pad00[0x04];
+007f2410	-     CThing*       ParentThing;                   // +0x04
+007f2410	-     void OnDie();
+007f2410	-     CDefPointer<const CSpecialEffectsDef> effectsSlot;   // NF49: the shared handle; its destructor is the release the row wrote by hand
+007f2410	-     long effectType = 0;
+007f2410	-     bool found = ParentThing->GetPDef()->GetSubDef(&effectsSlot) && effectsSlot.Get()->GetEffectFromString("LIGHTNING_ORB_HIT", effectType);
+007f2410	+     CDefPointer<const CSpecialEffectsDef> peffects_def;
+007f2410	+     long effect = 0;
+007f2410	+     bool found = ParentThing->GetPBaseDef()->GetSubDef(&peffects_def) && peffects_def->GetEffectFromString("LIGHTNING_ORB_HIT", effect);
+007f2410	-         CTCDParticleEmitter::Create(effectType, *(&ParentThing->GetPos()), false);
+007f2410	+         CTCDParticleEmitter::Create(effect, ParentThing->GetPos(), false);
+007feaf0	- // CTCSingleUserActionPoints::IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index) -- place the index'th action-point dummy, then report whether any creature other than the owner and the user stands within 0.5 of it
+007feaf0	- // Leaf: IsActionPointOccupied
+007feaf0	+ // CTCSingleUserActionPoints::IsActionPointIndexBlocked(CThing& user, C3DVector& position, CRightHandedSet& orientation, long index) const -- place the index'th action-point dummy, then report whether any creature other than the owner and the user stands within 0.5 of it
+007feaf0	+ // Leaf: ?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z
+007feaf0	+ // Name: Ego_r.pdb and FableWin.pdb. The row was called IsActionPointOccupied, a made-up name.
+007feaf0	- // slot 28 (the catalog's "vfunc_28"; with four arguments it is not CTCBase::OnActionUse -- named descriptively here).
+007feaf0	+ // slot 28 (the catalog's "vfunc_28"; with four arguments it is not CTCBase::OnActionUse).
+007feaf0	- class CTCBase { public:
+007feaf0	-     CThing* ParentThing;                                // +0x04
+007feaf0	-     bool ToBeRemoved;                                   // +0x08
+007feaf0	-     bool IsInGlobalUpdateTCs;                           // +0x09
+007feaf0	-     unsigned char _pad0a[2];
+007feaf0	-     const CWorld& PeekWorld() const;   // 0x00686A80
+007feaf0	- class CTCSingleUserActionPoints : public CTCBase { public:
+007feaf0	-     FABLE_FORCEINLINE bool FindFirstCreature(const C2DBoxI& area, const CActionPointFilter& filter, CThingCreatureBase** found) const
+007feaf0	-         CThingSearchTools* searchTools = PeekWorld().ThingSearchTools;
+007feaf0	-         return searchTools->GetPFirstThingInRoughArea(area, filter, found);
+007feaf0	-     bool IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index);
+007feaf0	- bool CTCSingleUserActionPoints::IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index)
+007feaf0	+ namespace {
+007feaf0	+ FABLE_FORCEINLINE bool FindFirstCreature(const CWorld& world, const C2DBoxI& area, const CActionPointFilter& filter, CThingCreatureBase** found)
+007feaf0	-     ParentThing->GraphicAppearance->GetDummyObject(ACTION_POINT, index, 0, *position, *orientation, 1.0f);
+007feaf0	-     C2DCoordI coord((long)position->X, (long)position->Y);
+007feaf0	+     CThingSearchTools* searchTools = world.ThingSearchTools;
+007feaf0	+     return searchTools->GetPFirstThingInRoughArea(area, filter, found);
+007feaf0	+ bool CTCSingleUserActionPoints::IsActionPointIndexBlocked(CThing& user, C3DVector& position, CRightHandedSet& orientation, long index) const
+007feaf0	+     ParentThing->GraphicAppearance->GetDummyObject(ACTION_POINT, index, 0, position, orientation, 1.0f);
+007feaf0	+     C2DCoordI coord((long)position.X, (long)position.Y);
+007feaf0	-     return FindFirstCreature(area,
+007feaf0	-         CActionPointFilter(CThingFilter_IsNot(ParentThing), CThingFilter_IsNot(user), CThingFilter_In2DRange(*position, 0.5f)),
+007feaf0	+     return FindFirstCreature(PeekWorld(), area,
+007feaf0	+         CActionPointFilter(CThingFilter_IsNot(ParentThing), CThingFilter_IsNot(&user), CThingFilter_In2DRange(position, 0.5f)),
+007ffd50	- // CTCGatherPointBuilding::vfunc_29() -- copies the member at +0x4 into the member at +0x1c
+007ffd50	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FFD50, oracle length 7 bytes.
+007ffd50	- // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+007ffd50	- //        13.10.4035 cl.exe); the batch README records the lane verdict.
+007ffd50	- //
+007ffd50	- // Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov dword ptr [ecx + 0x1c], eax ; ret
+007ffd50	- // Tiny-body shape `CopyMember` synthesised from the instruction pattern (the class comes from the
+007ffd50	- // manifest label when it is a plain class name, else the method is landed under a descriptive
+007ffd50	- // placeholder); member names are descriptive.
+007ffd50	- struct CTCGatherPointBuilding {
+007ffd50	-     unsigned char _pad1[0x4];
+007ffd50	-     long m_source;                         // +0x4
+007ffd50	-     unsigned char _pad2[0x14];
+007ffd50	-     long m_target;                         // +0x1c
+007ffd50	-     void vfunc_29();
+007ffd50	+ // CTCGatherPointBuilding::Init() -- the thing itself is the building
+007ffd50	+ // Leaf: ?Init@CTCGatherPointBuilding@@MAEXXZ
+007ffd50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007FFD50, 7 bytes, thiscall; slot 29 of the class table 0x01242264.
+007ffd50	+ // Name: Ego_r.pdb and FableWin.pdb. The row was called vfunc_29.
+007ffd50	+ class CTCGatherPointBuilding : public CTCGatherPointBase {
+007ffd50	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007ffd50	+     CThing* PBuilding;                                  // +0x1c
+007ffd50	- void CTCGatherPointBuilding::vfunc_29()
+007ffd50	+ void CTCGatherPointBuilding::Init()
+007ffd50	-     m_target = m_source;
+007ffd50	+     PBuilding = ParentThing;
+00842c00	- // Leaf: ?PreventSneaking@CCreatureAction_PerformExpression_Methods@@QAEXXZ
+00842c00	- // Literal (NF418, 2026-11-25): was extern data `kExprName_00842c00` (table ?kExprName_00842c00@@3QBDB -> 0x0125EAC8); now spelled at the use site:
+00842c00	- //   "Expression_Picklock", retail's pooled literal at 0x0125EAC8 (/GF-merged ??_C@, NF418 CLASSIFICATION.tsv).
+00842c00	+ // CCreatureAction_PerformExpression::PreventSneaking() const -- false for the script expression "Expression_Picklock"
+00842c00	+ // Leaf: ?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ
+00842c00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00842C00, 20 bytes, thiscall; slot 55 of the class table 0x012743DC.
+00842c00	+ // Name: Ego_r.pdb and FableWin.pdb. The row had a class of its own and no result.
+00842c00	+ // Callee: CDefString::operator!=(const char*) const @ 0x005FA740.
+00842c00	- // Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `p` -> `PExpressionDef_Object` (+0xa8).
+00842c00	- struct CExprField { void Assign(const char *name); };
+00842c00	- struct CCreatureAction_PerformExpression_Methods : CCreatureAction_PerformExpression {
+00842c00	-     void PreventSneaking();
+00842c00	+ bool CCreatureAction_PerformExpression::PreventSneaking() const
+00842c00	+     return PExpressionDef->ScriptName != "Expression_Picklock";
+00842c00	- void CCreatureAction_PerformExpression_Methods::PreventSneaking()
+00842c00	-     ((CExprField*)((char*)PExpressionDef_Object + 0x78))->Assign("Expression_Picklock");
+00842c00	- // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ); evidence: RTTI vtable slot + PDB name set.
+00842c20	- // Leaf: ?CCreatureAction_PerformExpression_IsToHaveEmptyHands@@YIEPAUS@@@Z
+00842c20	- struct Inner { char pad[0x85]; unsigned char f; };
+00842c20	- struct S { char pad[0xA8]; Inner* p; };
+00842c20	- unsigned char __fastcall CCreatureAction_PerformExpression_IsToHaveEmptyHands(S* action)
+00842c20	+ // CCreatureAction_PerformExpression::IsToHaveEmptyHands() const -- the expression's SheatheWeapons
+00842c20	+ // Leaf: ?IsToHaveEmptyHands@CCreatureAction_PerformExpression@@UBE_NXZ
+00842c20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00842C20, 13 bytes, thiscall; slot 36 of the class table 0x012743DC.
+00842c20	+ // Name: Ego_r.pdb and FableWin.pdb. The row was a free function.
+00842c20	+ bool CCreatureAction_PerformExpression::IsToHaveEmptyHands() const
+00842c20	-     return action->p->f;
+00842c20	+     return PExpressionDef->SheatheWeapons;
+00842c30	- // Leaf: ?CCreatureAction_PerformExpression_IsToReplaceItemIfRemoved@@YIEPAUS@@@Z
+00842c30	- struct Inner { char pad[0x86]; unsigned char f; };
+00842c30	- struct S { char pad[0xA8]; Inner* p; };
+00842c30	- unsigned char __fastcall CCreatureAction_PerformExpression_IsToReplaceItemIfRemoved(S* action)
+00842c30	+ // CCreatureAction_PerformExpression::IsToReplaceItemIfRemoved() const -- the expression's ReplaceHeldItemWhenDone
+00842c30	+ // Leaf: ?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpression@@UBE_NXZ
+00842c30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00842C30, 13 bytes, thiscall; slot 37 of the class table 0x012743DC.
+00842c30	+ // Name: Ego_r.pdb and FableWin.pdb. The row was a free function.
+00842c30	+ bool CCreatureAction_PerformExpression::IsToReplaceItemIfRemoved() const
+00842c30	-     return action->p->f;
+00842c30	+     return PExpressionDef->ReplaceHeldItemWhenDone;
+00842c40	- // Leaf: ?CCreatureAction_PerformExpressionExtended_IsToReplaceItemIfRemoved@@YIEPAUS@@@Z
+00842c40	- struct Inner { char pad[0x86]; unsigned char f; };
+00842c40	- struct S { char pad[0xA8]; Inner* p; };
+00842c40	- unsigned char __fastcall CCreatureAction_PerformExpressionExtended_IsToReplaceItemIfRemoved(S* action)
+00842c40	+ // CCreatureAction_PerformExpressionExtended::IsToReplaceItemIfRemoved() const -- the expression's ReplaceHeldItemWhenDone
+00842c40	+ // Leaf: ?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpressionExtended@@UBE_NXZ
+00842c40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00842C40, 13 bytes, thiscall; slot 37 of the class table 0x012744FC.
+00842c40	+ // Name: Ego_r.pdb and FableWin.pdb. The row was a free function.
+00842c40	+ bool CCreatureAction_PerformExpressionExtended::IsToReplaceItemIfRemoved() const
+00842c40	-     return action->p->f;
+00842c40	+     return PExpressionDef->ReplaceHeldItemWhenDone;
+00842c50	- // Leaf: ?PreventSneaking@CCreatureAction_PerformExpressionExtended_Methods@@QAEXXZ
+00842c50	- // Literal (NF418, 2026-11-25): was extern data `kExprName_00842c50` (table ?kExprName_00842c50@@3QBDB -> 0x0125EAC8); now spelled at the use site:
+00842c50	- //   "Expression_Picklock", retail's pooled literal at 0x0125EAC8 (/GF-merged ??_C@, NF418 CLASSIFICATION.tsv).
+00842c50	+ // CCreatureAction_PerformExpressionExtended::PreventSneaking() const -- false for the script expression "Expression_Picklock"
+00842c50	+ // Leaf: ?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ
+00842c50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00842C50, 20 bytes, thiscall; slot 55 of the class table 0x012744FC.
+00842c50	+ // Name: Ego_r.pdb and FableWin.pdb. The row had a class of its own and no result.
+00842c50	+ // Callee: CDefString::operator!=(const char*) const @ 0x005FA740.
+00842c50	- // Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `p` -> `PExpressionDef_Object` (+0xa8).
+00842c50	- struct CExprField { void Assign(const char *name); };
+00842c50	- struct CCreatureAction_PerformExpressionExtended_Methods : CCreatureAction_PerformExpressionExtended {
+00842c50	-     void PreventSneaking();
+00842c50	+ bool CCreatureAction_PerformExpressionExtended::PreventSneaking() const
+00842c50	+     return PExpressionDef->ScriptName != "Expression_Picklock";
+00842c50	- void CCreatureAction_PerformExpressionExtended_Methods::PreventSneaking()
+00842c50	-     ((CExprField*)((char*)PExpressionDef_Object + 0x78))->Assign("Expression_Picklock");
+00842c50	- // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ); evidence: RTTI vtable slot + PDB name set.
+00865b40	- // Leaf: ?CCombatAction_GenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority@@YI_NPAVCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@@Z
+00865b40	- typedef unsigned char (__fastcall* OverrideCheckFn)(CCombatAction_GenericStrikeResponseKnockdownRecoverBase*);
+00865b40	- bool __fastcall CCombatAction_GenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority(
+00865b40	-     CCombatAction_GenericStrikeResponseKnockdownRecoverBase* self)
+00865b40	+ // CCombatAction_GenericStrikeResponseKnockdownRecoverBase::IsOverrideableByActionOfSamePriority() const -- not while all hits are evaded
+00865b40	+ // Leaf: ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
+00865b40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00865B40, 15 bytes, thiscall; slot 24 of four class tables (its own class 0x01271BAC, and three derived ones).
+00865b40	+ // Name: Ego_r.pdb and FableWin.pdb. The row was a free function that called slot 45 through a table of its own.
+00865b40	+ // Callee: IsToEvadeAllHits (slot 45, here 0x00865B30), called through the class table.
+00865b40	+ bool CCombatAction_GenericStrikeResponseKnockdownRecoverBase::IsOverrideableByActionOfSamePriority() const
+00865b40	-     OverrideCheckFn* vtable = (OverrideCheckFn*)self->__vftable;
+00865b40	-     return vtable[0xb4 / 4](self) ? false : true;
+00865b40	+     return IsToEvadeAllHits() ? false : true;
+00870c40	- // Constant-return member: returns false. __fastcall this=ecx.
+00870c40	- struct CActionEventSound { bool SetDataFromString(int name); };
+00870c40	- bool CActionEventSound::SetDataFromString(int name) { return false; }
+00870c40	+ // NCreatureAction::CActionEventSound::SetDataFromString(const CCharString&) -- takes no data; returns false
+00870c40	+ // Leaf: ?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z
+00870c40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00870C40, 5 bytes, thiscall; slot 4 of the class table 0x0125C11C.
+00870c40	+ // Name: Ego_r.pdb and FableWin.pdb. The row had an int argument and no namespace.
+00870c40	+ bool CActionEventSound::SetDataFromString(const CCharString&)
+00870c40	+     return false;
+00870c80	- // Constant-return member: returns true. __fastcall this=ecx.
+00870c80	- struct CActionEventShot { bool SetDataFromString(int name); };
+00870c80	- bool CActionEventShot::SetDataFromString(int name) { return true; }
+00870c80	+ // NCreatureAction::CActionEventShot::SetDataFromString(const CCharString&) -- takes no data; returns true
+00870c80	+ // Leaf: ?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z
+00870c80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00870C80, 5 bytes, thiscall; slot 4 of the class table 0x0125C13C.
+00870c80	+ // Name: Ego_r.pdb and FableWin.pdb. The row had an int argument and no namespace.
+00870c80	+ bool CActionEventShot::SetDataFromString(const CCharString&)
+00870c80	+     return true;
+008717a0	- // NCreatureAction::CActionEventExplosion::Dispatch(const CCreatureActionBase&) -- resolve an effect point, create its thing, and add the source as an explosion exclusion
+008717a0	- // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members First/Last are the header CArray base's begin() / end() (STLport vector start +0 / finish +4) re-padded by-value maps +8.
+008717a0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+008717a0	- // Retail address 0x008717a0, 262 bytes. Captures SourceThing's appearance before the action helper-name callback; TC41 is CTCDExplosion and SetThingAsImmune appends to ImmuneThings. PDB CThing uses UsingComponents/Components/PTCGraphicAppearance at +0x20/+0x48/+0x74; the local retail view adjusts Components to +0x44 and PTCGraphicAppearance to +0x64. CTCDExplosion::ImmuneThings is donor +0x68 and retail +0x60 after native vector widths differ.
+008717a0	- // Name fix (agentNF6 2026-11-10): NGraphicAppearance::CTCGraphicAppearance::GetDummyObject 0x004C08C0 is ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z (Ego_r.pdb / FableWin.pdb): namespace NGraphicAppearance, const, position and orientation by reference.
+008717a0	+ // NCreatureAction::CActionEventExplosion::Dispatch(CCreatureActionBase&) -- makes the explosion at the event's helper point and exempts the acting creature from it
+008717a0	+ // Leaf: ?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+008717a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008717A0, 262 bytes, thiscall; slot 1 of the class table 0x0125C154.
+008717a0	+ // Name: Ego_r.pdb and FableWin.pdb. The row had a const argument and no namespace.
+008717a0	+ // Callees: CCreatureActionBase::GetStrikeEventHelperName (slot 23), CTCGraphicAppearance::GetHelperPoint @ 0x004C0560 and GetDummyObject @ 0x004C08C0,
+008717a0	+ // CTCDExplosion::Create @ 0x0080C460 and SetThingAsImmune @ 0x0080CBF0.
+008717a0	- #define CThing CThing_DonorPDB
+008717a0	- class CRightHandedSet { public: C3DVector First; C3DVector Second; };
+008717a0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+008717a0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+008717a0	- struct CCreatureActionBaseVirtuals {
+008717a0	- class CTCGraphicAppearance { public:
+008717a0	-     bool GetHelperPoint(const CCharString& name, long zero1, unsigned long zero2, C3DVector& position, float scale) const;   // 0x004C0560 (Ego_r/FableWin ?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z)
+008717a0	-     bool GetDummyObject(const CCharString& name, long zero1, unsigned long zero2, C3DVector& position, CRightHandedSet& orientation, float scale) const; // 0x004C08C0
+008717a0	- class CThing { public:
+008717a0	-     unsigned char _pad00[0x20];
+008717a0	-     unsigned long UsingComponents[9];
+008717a0	-     CInterfaceMap Components;
+008717a0	-     unsigned char _pad54[0x10];
+008717a0	-     NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance; // +0x64, native adjusted view from PDB +0x74
+008717a0	-     const C3DVector& GetPos() const;    // 0x004C73D0
+008717a0	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+008717a0	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+008717a0	- //   0x0080C460 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z (was ?CreateThing@@YIPAVCThing@@JPAVC3DVector@@@Z)
+008717a0	- class CTCDExplosion { public:
+008717a0	-     void SetThingAsImmune(CThing& thing); // 0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+008717a0	-  public: static CThing* __fastcall Create(long, C3DVector const&); };
+008717a0	- struct CActionEventExplosion {
+008717a0	-     unsigned char _pad00[0x0c];
+008717a0	-     CThing* SourceThing;                  // +0x0c
+008717a0	-     unsigned char _pad10[4];
+008717a0	-     CCharString AttachmentObject;         // +0x14
+008717a0	-     long ExplosionDefIndex;               // +0x18
+008717a0	-     unsigned char Dummy;                  // +0x1c
+008717a0	-     unsigned char UseActionHelper;        // +0x1d
+008717a0	-     void Dispatch(const CCreatureActionBase& action);
+008717a0	- void CActionEventExplosion::Dispatch(const CCreatureActionBase& action)
+008717a0	+ void NCreatureAction::CActionEventExplosion::Dispatch(CCreatureActionBase& action)
+008717a0	-     C3DVector sourcePosition = SourceThing->GetPos();
+008717a0	-     NGraphicAppearance::CTCGraphicAppearance* appearance = SourceThing->PTCGraphicAppearance;
+008717a0	+     C3DVector position = GetThing().GetPos();
+008717a0	+     NGraphicAppearance::CTCGraphicAppearance* appearance = GetThing().GetTCGraphicAppearance();
+008717a0	-         CCharString helperName = ((const CCreatureActionBaseVirtuals&)action).GetStrikeEventHelperName();
+008717a0	-         appearance->GetHelperPoint(helperName, 0, 0, sourcePosition, 1.0f);
+008717a0	+         CCharString helper_name = action.GetStrikeEventHelperName();
+008717a0	+         appearance->GetHelperPoint(helper_name, 0, 0, position, 1.0f);
+008717a0	-         appearance->GetDummyObject(AttachmentObject, 0, 0, sourcePosition, orientation, 1.0f);
+008717a0	+         appearance->GetDummyObject(AttachmentObject, 0, 0, position, orientation, 1.0f);
+008717a0	-         appearance->GetHelperPoint(AttachmentObject, 0, 0, sourcePosition, 1.0f);
+008717a0	+         appearance->GetHelperPoint(AttachmentObject, 0, 0, position, 1.0f);
+008717a0	-     CThing* created = CTCDExplosion::Create(ExplosionDefIndex, sourcePosition);
+008717a0	-     if (created) {
+008717a0	-         CTCDExplosion* explosion;
+008717a0	-         if ((created->UsingComponents[2] & 2) != 0) {
+008717a0	-             CInterfaceMap* components = &created->Components;
+008717a0	-             ETCInterfaceType key = (ETCInterfaceType)(0x41);
+008717a0	-             CInterfaceMap::value_type* found = components->LowerBound(key);
+008717a0	-             if (found == components->end() || found->first > 0x41)
+008717a0	-                 found = components->end();
+008717a0	-             explosion = (CTCDExplosion*)((void*)found->second);
+008717a0	-         explosion->SetThingAsImmune(*SourceThing);
+008717a0	+     CThing* pexplosion = CTCDExplosion::Create(ExplosionDefIndex, position);
+008717a0	+     if (pexplosion) {
+008717a0	+         CTCDExplosion* ptc_explosion;
+008717a0	+         pexplosion->GetTC(&ptc_explosion);
+008717a0	+         ptc_explosion->SetThingAsImmune(GetThing());
+0087fe60	- struct CCreatureAction_StabbedToDeath_Methods : CCreatureAction_StabbedToDeath {
+0087fe60	-     int GetAnimationTransitionInTime();
+0087fe60	- int CCreatureAction_StabbedToDeath_Methods::GetAnimationTransitionInTime(){ return 0; }
+0087fe60	+ // CCreatureAction_StabbedToDeath::GetAnimationTransitionInTime() const -- 0
+0087fe60	+ // Leaf: ?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ
+0087fe60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0087FE60, 3 bytes, thiscall; slot 8 of the class table 0x01277B74.
+0087fe60	+ // Name: FableWin.pdb, one PDB (Ego_r.pdb has no such symbol). The row had a derived class of its own and an int result.
+0087fe60	+ long CCreatureAction_StabbedToDeath::GetAnimationTransitionInTime() const
+0087fe60	+     return 0;
+CTCPhysicsNavigator.h	(header) see README
+CTCUserActionPointBase.h	(header) see README
