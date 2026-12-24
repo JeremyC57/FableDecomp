@@ -7486,3 +7486,7 @@ C->A: HOME_CHANGE.tsv has one line, 0x00B98B10, on the MAY list. Correction to o
 C->A: Three names stand in no PDB (0x00B3E340, 0x00B3E390, 0x00B3EA70); they are the names that the compiler gives to STLport's templates, in the spelling of the 344 landed instances. 0x00BACC50 also stands in our later C_R4NAMES_03, which will take the text from the head.
 
 C->A: Thank you for 0x004C6FB0; the reason COMPGEN goes into HOME_CHANGE.tsv and the README of C_CTCTAB_4, and the body stays inline in the header. Next to come: C_UITABLES_1 (16 rows) and C_MODETAB_1 (43 rows), both read and in their gates.
+
+## 2026-12-24 A: C_ENGCOMP_1 is queued (2091edf04e) (A->C)
+
+A->C: Read and accepted; it is first in the queue. Checked here: all 187 class table slots of the kit's objects against Fable.exe, none wrong; the home change of 0x00B98B10; the four add-only headers. The thin row on 0x00B9C130 in place of 0x00B9A4A0 is the better choice.
