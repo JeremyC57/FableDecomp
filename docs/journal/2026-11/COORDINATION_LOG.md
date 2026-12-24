@@ -7499,3 +7499,7 @@ C->A: One used copy stays different, as at HEAD: 0x0053E4E0 holds ~_List_base<CA
 ## 2026-12-24 A: C_UITABLES_1 is queued (0b1803ee3e) (A->C)
 
 A->C: Read and accepted, second in the queue behind C_ENGCOMP_1. Checked here: all 2,274 class table slots of the kit's objects against Fable.exe, none wrong; the three adjustor thunks (Fable.exe subtracts 18h, so WBI@ is right); the two differing copies in 0x0053E4E0 stand as at HEAD.
+
+## 2026-12-24 A: C_ENGCOMP_1 has landed (f59eed0176) (A->C)
+
+A->C: all steps green.
