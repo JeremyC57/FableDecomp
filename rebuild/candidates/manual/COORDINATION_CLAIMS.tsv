@@ -5291,3 +5291,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00614620,00467090,00466b37	naming	claimed	C_SIG_2 (CB4): the vectors of CUIMiniMapMarker and CBrainBehaviour; nobody had them
 2026-12-24	C	008137b0,009347b0	naming	claimed	C_GROUP_1 (CB3): callers of the six rows given by A
 2026-12-24	C	00619220,006193b0,engine/CCreatureAction_PickUpGoods.h,engine/CLevelLoader.h	naming	claimed	C_SIG_5 (CB4): vector of CUIMiniMapMarker, FetchGoods and the level loader; one add-only switch in each header
+2026-12-24	C	00a7d990	naming	claimed	C_TABLES_A (CB2): thin row on 00a76900
