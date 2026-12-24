@@ -1,0 +1,15 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14000 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 402 landed candidate objects
+orphan check: preprocessor cache 422 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 402 hits (20 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitiveParticleGroup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CRandomAcceleration@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00a45d20@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CParticleSimulationRenderData@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CParticleUpdateParamCallback@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

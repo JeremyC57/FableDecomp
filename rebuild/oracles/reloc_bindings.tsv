@@ -11666,8 +11666,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DestructFirstMember_004ad4a0@@YIXPAX@Z	004ad4a0	009e7bd0
 ?DestructSecondMember_006fcf10@@YIXPAX@Z	006fcf10	009e7bd0
 ?AutoTinyCompositeDestructor_00a376a0@@YIXPAX@Z	00a376a0	00a37850
-?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z	0099a300	00a46420
-?DestructMember_00a45d20@@YIXPAX@Z	00a45d20	00a46420
 ??1CVtable_012b5860@@UAE@XZ	00c3c5c0	00c33120
 ?SetupEventNotification@CVtable_012b4f74@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	00c3c4e0	00c3c7a0
 ??1CBase@NCameraModes@@UAE@XZ	0056e0e0	0056e2d0
@@ -39272,7 +39270,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00	00bc99e0
 ?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z	00bcbea0	00bcbe80
 ?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z	00bcd7c0	00bcd7a0
-?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z	0099a300	00bb6cc0
 ?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z	00b38590	00b38870
 ?CEnginePrimitiveRendererSharedData_dtor@@YIXPAUCEnginePrimitiveRendererSharedData@@@Z	00b36ec0	00b37410
 ?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	0098d710	00bdb060
@@ -39524,9 +39521,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?DeleteData@?$CCountedPointer@VCRandomAppearanceMorph@@@@SIXPAX@Z	00676720	00676840
 ?DeleteOcclusionGroup@CEngineSceneGridCell@@AAEXW4EEngineOcclusionLayer@@_N@Z	00b92450	00b92950
 ?Destroy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ	008ac970	00d19af0
-?Destroy@CEngineSubPrimitiveParticleGroup@@QAEXXZ	0099a300	00bbd480
 ?Destroy@CMemoryAllocatorVariableSize@@QAEXXZ	00a65690	00a65c60
-?Destroy@CRandomAcceleration@@QAEXXZ	0099a300	00b0f3a0
 ?Destroy@CThingAICreature@@QAEXXZ	008320c0	008359c0
 ?Destroy@CThingDeadCreature@@QAEXXZ	00835b10	00836680
 ?Destroy@CThingMarker@@QAEXXZ	00838a00	00529c30
@@ -39582,8 +39577,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineInternalPrimitiveStaticMesh@@QAEXXZ	00bebc50	00ba80f0
 ?Dtor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEXXZ	00bebc50	00ba8210
 ?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0
-?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ	0099a300	00b4b6c0
-?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300	00b8b600
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
 ?Dtor@CEngineSkyRenderer@@QAEXXZ	00b621a0	00b66e70
 ?Dtor@CEngineStateBlocks@@QAEXXZ	00b59730	00b28cf0
@@ -39613,8 +39606,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CObject@@QAEXXZ	005195b0	0051a3d0
 ?Dtor@COptimisedPrimitive@@QAEXXZ	00ad84d0	00ad8770
 ?Dtor@CPSCRenderMesh@@QAEXXZ	00b017f0	00b05ad0
-?Dtor@CParticleSimulationRenderData@@QAEXXZ	0099a300	00bb1df0
-?Dtor@CParticleUpdateParamCallback@@QAEXXZ	0099a300	00af2360
 ?Dtor@CRegion@@QAEXXZ	0051a110	0051adc0
 ?Dtor@CScreenEffectPriorityStack@@QAEXXZ	008814c0	00884be0
 ?Dtor@CScriptModuleDollyThing@@QAEXXZ	005ed120	008aaf30
@@ -47397,3 +47388,5 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ	0083ea10	0083ea10
 ?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	0083ecf0	0083ecf0
 ??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00579a1c	00579c35
+??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	00a45d20	00a45d20
+??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	00a46420	00a46420

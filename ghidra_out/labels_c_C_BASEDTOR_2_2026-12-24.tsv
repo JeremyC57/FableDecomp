@@ -1,0 +1,3 @@
+address	name	evidence
+00a45d20	CCountedPointer<C3DSkeletalMorphParameter::CShared>::~CCountedPointer	FableWin.pdb; destroys the member +0x0C in the deleting destructor 0x00A46420 of C3DSkeletalMorphParameter
+00a46420	C3DSkeletalMorphParameter::`scalar deleting destructor'	Ego_r.pdb and FableWin.pdb; slot 0 of the class table 0x0129D490

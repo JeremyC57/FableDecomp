@@ -1,0 +1,4 @@
+00a46420	??0?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	listed: unbooked, unreached
+00a46420	??4?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00a46420	?ReleaseData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXXZ	listed: unbooked, unreached
+00a46420	?ShareData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached

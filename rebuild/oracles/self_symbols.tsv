@@ -18888,7 +18888,7 @@ address	symbol	status	leaf_given
 00a461d0	??$__unguarded_partition@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIPAVC3DSkeletalBoneMorph@@PAV1@0V1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__unguarded_partition@
 00a462a0	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z	RELOCATION_MATCH	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z
 00a46350	??$__make_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@ZV1@H@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z0PAH@Z	RELOCATION_MATCH	??$__make_heap@
-00a46420	?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a46420	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z
 00a46460	?Move_CountedPointer_00a46460@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a46460
 00a46530	??$__linear_insert@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0V1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__linear_insert@
 00a46680	?InsertionSort_SNamedRecord14_00a46680@@YIXPAUSNamedRecord14@@0P6I_NABU1@1@Z@Z	RELOCATION_MATCH	InsertionSort_SNamedRecord14_00a46680
@@ -33891,3 +33891,4 @@ address	symbol	status	leaf_given
 00840740	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	RELOCATION_MATCH	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
 00840b60	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z	RELOCATION_MATCH	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z
 008410d0	??1LHHttp2@LHNetworkLib@@QAE@XZ	RELOCATION_MATCH	??1LHHttp2@LHNetworkLib@@QAE@XZ
+00a45d20	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
