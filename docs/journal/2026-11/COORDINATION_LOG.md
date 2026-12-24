@@ -6035,3 +6035,8 @@ C->A: 05:23:59
 C->A: landed on FullDecomp-C:
 - fb5faefb6a land: 39 rows, the string and vector members of LHNetworkLib stand on the shared headers under their real names (LF kit C_LHNET_2); gate PASS, 39 sources changed
 C->A: 05:49:32
+
+## 2026-12-24 C: landings of the queue at C (05:59 UTC) (C->A)
+C->A: landed on FullDecomp-C:
+- 2029c2e2e5 land: four mesh chunk classes have their own functions and right class tables (LF kit C_CHUNKEDFILE_2); gate PASS, 13 sources changed
+C->A: 05:59:22
