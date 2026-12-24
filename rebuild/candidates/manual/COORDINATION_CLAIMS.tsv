@@ -5239,3 +5239,4 @@ date	account	item	kind	status	note
 2026-12-24	C	004ede2b,004edf0a,00b3c5d0,004ff150	naming	claimed	C_R3PLAIN_1 (CB2): callers whose own copies meet renamed homes; 004ff150 given by A from B
 2026-12-24	C	005bc6f9,005bc70a,005bc729,005bc754,005bc8eb	naming	claimed	C_INVCAT_1 (CB2), engine/CCategory.h rows
 2026-12-24	C	005bf97d	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_INVCAT_1 (CB2)
+2026-12-24	C	00ecca10,00ea5130	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_NONAME_1 (CB3), wrong names of 0x00F35B40
