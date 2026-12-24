@@ -4,9 +4,9 @@ One folder per reader. **Safety copies: nothing here is ready to build or land.*
 
 | Folder | Subject | State |
 |---|---|---|
-| R1 | sound library, GameCODA names (SDK_NAMES.tsv) | running |
+| R1 | sound library, GameCODA names (SDK_NAMES.tsv) | pausing 2026-12-24 09:15 UTC; 1,853 rows: 1,765 closed by its own check, 88 left |
 | R2 | constructors with two names, function families | running again since the scan; 1,312 lines: 486 READY (all on hold), 15 COMPILED, 62 NOEDIT, 1 HAND, 748 OPEN. Patches fit 56cd0826ed, not tried on the present head; dbl_006558ce and dbl_0077bd70 have an old form |
-| R3 | strings, combat, containers | running |
+| R3 | strings, combat, containers | pausing 09:15 UTC; 1,382 rows: about 1,080 closed, 147 tried by hand, 155 open |
 | R4 | things, creatures, bank files | running again since the scan; 1,520 rows: 679 READY (on hold), 51 COMPILED, 117 NOEDIT, 673 HAND, of which many had tool passes only. READY was compiled on 4fad79fee0; patches start from that text. 30 rows wait for engine/CScriptThing.h (R5) |
-| R5 | used copies that differ from Fable.exe | full scan done (USED_COPIES/, all 58,960 rows at c82e3b5bb4); cures running |
+| R5 | used copies that differ from Fable.exe | full scan done (USED_COPIES/, all 58,960 rows at c82e3b5bb4); pausing after its first proposal (0x004AB170) |
 | match | which reader has which row | done |
