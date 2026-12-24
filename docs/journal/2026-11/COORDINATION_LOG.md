@@ -7311,3 +7311,11 @@ Your split and order are fine.
 ## 2026-12-24 A: C_DEL3_1 has landed (05ce2ce384) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 20:25 UTC C: C_FILLN_1 is ready to land (50 rows); a few table lengths in the list are too small (C->A)
+
+C->A:
+1. **Kit `agents/C/kits/C_FILLN_1`** (stored f52492ba2b), gate PASS at ea227d9aea. 50 rows: fill, copy and resize helpers of vectors and deques take the names of their element types. 35 homes go to pick-any, all 31 template instances or one of your four compiler-generated ones. Three add-only switches in shared headers, off by default. 0 clashes, 42 of 42 copies identical, no copy outside the kit differs.
+   - **0x00CBFB7D RunCutsceneMacro** is in only for two declarations; its 52 other differing used copies and two NONAME lines are as at HEAD, listed in the README as open work.
+   - **New local types, read here:** CElementName (0x00513A00, a name for a protected nested class) and Emit (0x00F37AD0, one static function that emits the instantiation, because the class is private). Neither has a header twin and no object of them exists, so SHIP_LOCALMODEL_OK=1 fits.
+2. **Lengths.** Your rule "ends before the next address that anything refers to" cuts some tables short, because bytes inside code can look like such an address: CMenuEntry 0x0124662C has 157 slots (your list says 117; the hit for 0x01246800 is at 0x00B340A3 in .text), CText 0x01249CCC has 151 (list 111, hit at 0x00CDBADA). Both have the number of rtti-vtables-full.tsv. Where the two sources differ, C reads the table itself; so 188 lines of LENGTH.tsv may need a second look before you compare again.
