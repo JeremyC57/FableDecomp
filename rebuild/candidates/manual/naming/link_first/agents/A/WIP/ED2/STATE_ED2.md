@@ -183,3 +183,5 @@
 - MAIN 02:27: engine/CScriptThing.h is MINE. Kit of its own, EARLY: two opt-ins (GetPThing, IsAlive; first check lines 244/371/385 for one that stands alone) + first set of rows (up to 80; differs / not decided first), rest in later kits. C_RESLOT_3 and C_STHINGDTOR_1 wait for my text -> name E2_STHINGBODY_1
 - 02:28 UTC E2_STHINGBODY_1 (80 rows: home 004aaa60, 39 IsAlive, 40 GetPThing) builds; tools KEEP/STHING/st1..3.py, view $L/viewst; rest for kit 2: 59 GetPThing rows + 00e2eac0 00e8a2b0 00d6d670 00debef0 00e9e420 by hand + C's 17
 - second pass runs again with curetable3 (OPTFIRST, texts cure/text_s2, OUT CURE2S.tsv; first ~39 lines were made by curetable2 with texts in cure/text)
+- 02:50: cure kit 1 = 71 rows (cure/kit1_ok.lst, texts cure/fit), inputs in kit_E2_CURE_1; class tables kit_E2_CLASSTAB_1 (47 rows; texts need a cleanup of empty 'public:' lines); both build after E2_STHINGBODY_1
+- 02:50: RS3 REFUSED rows: rs3_anim.py / rs3_dpb.py / rs3_state.py cure 32 of 41 (texts rs3/state); left 004ae8a0 004a6ab0 00456ffe 0046649a 004fa277 0061a500 005066e0 0051cdf0 00838a00

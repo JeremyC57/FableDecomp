@@ -1,0 +1,179 @@
+004798ab	004799c6	leaf: call at 0x0047996C	74	72	gone	?resize@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEXIABVCEngineLocalDetailLayerDef@@@Z
+004798ab	ROW	own same, tables same	gone 14	helpers 13 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00507650	0051d0a0	leaf: call at 0x00507846	295	289	gone	?_M_fill_insert@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXPAVCRegion@@IABV3@@Z
+00507650	ROW	own same, tables same	gone 24	helpers 23 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+006562e7	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 4, new 0, wrong now 2, without a landed home 1	??$_Construct@V?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CInte	other new undefined 0 
+00738d70	ROW	own same, tables same	gone 1	helpers 1 (used elsewhere 0: )	other functions changed 2, new 0, wrong now 0, without a landed home 0		other new undefined 2 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+00a3ede0	00a3ff60	leaf: call at 0x00A3EE3B	58	62	gone	??1?$_List_base@PAVCSoundObjectLH@@V?$allocator@PAVCSoundObjectLH@@@std@@@std@@QAE@XZ
+00a3ede0	ROW	own same, tables same	gone 4	helpers 3 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00a7af60	00516180	leaf: call at 0x00A7AFD1	129	114	gone	??$ReadVar@H@CAFile@@QAEXAAHPAVCASuspendableProcess@@@Z
+00a7af60	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00afcc30	00440f00	via 0x004428F0 (its copy = its home, called at 0x00AFDA51; calls the home at 0x0044293D)	481	276	gone	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+00afcc30	ROW	own same, tables same	gone 9	helpers 8 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00afe9b0	00440f00	via 0x004428F0 (its copy = its home, called at 0x00AFEA2F; calls the home at 0x0044293D)	282	276	gone	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+00afe9b0	ROW	own same, tables same	gone 9	helpers 8 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00b03ca0	00440f00	via 0x004428F0 (its copy = its home, called at 0x00B04EC1; calls the home at 0x0044293D)	481	276	gone	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+00b03ca0	ROW	own same, tables same	gone 9	helpers 8 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00b3c5d0	00464931	leaf: call at 0x00B3C8CA	87	62	gone	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z
+00b3c5d0	ROW	own same, tables same	gone 19	helpers 18 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00476e3e	00476f9b	via 0x00476F4F (its copy = its home, called at 0x00476F15; calls the home at 0x00476F77)	111	92	gone	?erase@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEPAVCEnvironmentThemeDef@@PAV3@0@Z
+00476e3e	ROW	own same, tables same	gone 12	helpers 11 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0047f58b	00440990	via 0x00485FF3 (its copy = its home, called at 0x0047FE54; calls the home at 0x0048601B)	142	216	gone	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0047f58b	0044bff0	leaf: call at 0x0047FE36	56	59	gone	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+0047f58b	004861df	leaf: call at 0x0047F785	24	24	gone	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+0047f58b	ROW	own same, tables same	gone 34	helpers 31 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0047fe83	00411b00	leaf: call at 0x0047FEB5	37	38	gone	?erase@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEPAVCDateAndTime@@PAV3@0@Z
+0047fe83	00412450	leaf: call at 0x0047FEA3	51	104	gone	?erase@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@PAV3@0@Z
+0047fe83	004128a0	leaf: call at 0x004800CC	56	59	gone	?push_back@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXABVCWideString@@@Z
+0047fe83	00412970	leaf: call at 0x004800E4	55	?	gone	?push_back@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXABVCDateAndTime@@@Z
+0047fe83	00412b70	leaf: call at 0x0048020E	39	101	gone	?resize@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXI@Z
+0047fe83	00440590	leaf: call at 0x0047FEEB	34	58	gone	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z
+0047fe83	00440990	via 0x00485FF3 (its copy = its home, called at 0x0047FFFF; calls the home at 0x0048601B)	142	216	gone	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0047fe83	0044bff0	leaf: call at 0x0047FFC8	56	59	gone	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+0047fe83	0048623f	leaf: call at 0x00480216	33	33	gone	?resize@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXI@Z
+0047fe83	ROW	own same, tables same	gone 66	helpers 57 (used elsewhere 0: )	other functions changed 1, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004861df	00486189	leaf: call at 0x004861EE	55	53	gone	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+004861df	ROW	own same, tables same	gone 11	helpers 10 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0051fd80	ROW	own same, tables same	gone 1	helpers 1 (used elsewhere 0: )	other functions changed 2, new 0, wrong now 0, without a landed home 1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDe	other new undefined 0 
+0053b321	00428928	leaf: call at 0x0053B33C	28	25	gone	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@ABV0@@Z
+0053b321	0053c7d9	leaf: call at 0x0053B5A2	24	22	gone	?pop_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+0053b321	0053cd05	leaf: call at 0x0053B3F0	54	52	gone	?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@PAV32@@Z
+0053b321	ROW	own same, tables same	gone 22	helpers 19 (used elsewhere 0: )	other functions changed 6, new 0, wrong now 0, without a landed home 5	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISys ?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@ ??0?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@N ??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V ?begin@?$list@PA	other new undefined 0 
+005813bc	004428f0	leaf: call at 0x005813CE	62	87	gone	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+005813bc	ROW	own same, tables same	gone 11	helpers 10 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00597228	00440990	via 0x00485FF3 (its copy = its home, called at 0x00597AF1; calls the home at 0x0048601B)	142	216	gone	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00597228	0044bff0	leaf: call at 0x00597AD3	56	59	gone	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+00597228	004861df	leaf: call at 0x00597422	24	24	gone	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+00597228	ROW	own same, tables same	gone 34	helpers 31 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+005bedcb	00410de0	leaf: call at 0x005BEDE2	31	63	gone	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+005bedcb	00440590	leaf: call at 0x005BEE94	34	58	gone	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z
+005bedcb	ROW	own same, tables same	gone 10	helpers 8 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+005c19a3	004428f0	leaf: call at 0x005C1A7F	62	87	gone	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+005c19a3	ROW	own same, tables same	gone 6	helpers 5 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+005c2118	004428f0	leaf: call at 0x005C22C5	62	87	gone	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+005c2118	ROW	own same, tables same	gone 6	helpers 5 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+005c7452	004428f0	leaf: call at 0x005C7505	62	87	gone	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+005c7452	ROW	own same, tables same	gone 5	helpers 4 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+005fe840	006182f0	via 0x00618CA0 (its copy = its home, called at 0x005FECB0; calls the home at 0x00618D05)	306	299	gone	?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV34@ABU__false_type@2@I_N@Z
+005fe840	ROW	own same, tables same	gone 14	helpers 13 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00621a20	004ac940	leaf: call at 0x00621B01	266	265	gone	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+00621a20	ROW	own same, tables same	gone 7	helpers 6 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+006bc510	00440f00	leaf: call at 0x006BC67C	282	276	gone	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+006bc510	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+007677e0	0076b850	via 0x0076BCB0 (its copy = its home, called at 0x0076796A; calls the home at 0x0076BD0D)	245	242	gone	?_M_insert_overflow@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@IAEXPAUParticleAndEndPoints@@ABU3@ABU__false_type@2@I_N@Z
+007677e0	ROW	own same, tables same	gone 5	helpers 4 (used elsewhere 0: )	other functions changed 2, new 0, wrong now 0, without a landed home 1	??E?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObject	other new undefined 0 
+0076eb00	00440f00	leaf: call at 0x0076EEB9	287	276	gone	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+0076eb00	004676ef	leaf: call at 0x0076EE69	267	287	gone	?_M_fill_insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXPA_NIAB_N@Z
+0076eb00	ROW	own same, tables same	gone 24	helpers 22 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0079d360	006a3950	via 0x006A3C70 (its copy = its home, called at 0x0079D6B0; calls the home at 0x006A3CC2)	284	282	gone	?_M_insert_overflow@?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEXPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@ABU345@ABU__false_type@2@I_N@Z
+0079d360	ROW	own same, tables same	gone 8	helpers 7 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0079d7e0	006a3950	via 0x006A3C70 (its copy = its home, called at 0x0079D9D4; calls the home at 0x006A3CC2)	284	282	gone	?_M_insert_overflow@?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEXPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@ABU345@ABU__false_type@2@I_N@Z
+0079d7e0	ROW	own same, tables same	gone 8	helpers 7 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0080cc40	004ac940	leaf: call at 0x0080CCBE	266	265	gone	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+0080cc40	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00863ca0	004ac940	leaf: call at 0x00863DBF	266	265	gone	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+00863ca0	ROW	own same, tables same	gone 12	helpers 11 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+008dd7e0	004ac940	via 0x004AD520 (its copy = its home, called at 0x008DDA6F; calls the home at 0x004AD568)	266	265	gone	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+008dd7e0	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+008ddad0	004ac940	leaf: call at 0x008DDD2D	218	265	gone	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+008ddad0	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00970f30	004ac940	leaf: call at 0x00971051	266	265	gone	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+00970f30	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+009710d0	004ac940	leaf: call at 0x00971196	266	265	gone	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+009710d0	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00e7f330	00440f00	via 0x004428F0 (its copy = its home, called at 0x00E7F3F0; calls the home at 0x0044293D)	282	276	gone	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+00e7f330	ROW	own same, tables same	gone 13	helpers 12 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0042ba13	004294e2	leaf: call at 0x0042BA5A	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0042ba13	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0042bb21	004294e2	leaf: call at 0x0042BB68	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0042bb21	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0042bc2f	004294e2	leaf: call at 0x0042BC76	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0042bc2f	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0042cee3	004294e2	leaf: call at 0x0042CF2A	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0042cee3	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00431363	004294e2	leaf: call at 0x004313AA	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00431363	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0045ca09	004294e2	leaf: call at 0x0045CA50	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0045ca09	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0045dbf2	004294e2	leaf: call at 0x0045DC39	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0045dbf2	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0045e074	004294e2	leaf: call at 0x0045E0BB	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0045e074	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0045e42e	004294e2	leaf: call at 0x0045E475	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0045e42e	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0045ed88	004294e2	leaf: call at 0x0045EDCF	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0045ed88	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0045f477	004294e2	leaf: call at 0x0045F4BE	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0045f477	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00461786	004294e2	leaf: call at 0x004617CD	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00461786	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004619ba	004294e2	leaf: call at 0x00461A01	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004619ba	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00463e2e	004294e2	leaf: call at 0x00463E75	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00463e2e	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00464733	004294e2	leaf: call at 0x0046477A	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00464733	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00465d36	004294e2	leaf: call at 0x00465D7D	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00465d36	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00466939	004294e2	leaf: call at 0x00466980	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00466939	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004695b3	004294e2	leaf: call at 0x004695FA	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004695b3	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0046fb43	004294e2	leaf: call at 0x0046FB8A	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0046fb43	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0047297f	004294e2	leaf: call at 0x004729C6	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0047297f	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0047da50	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 1, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0047dc69	0040f020	leaf: call at 0x0047DD7A	64	60	gone	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0047dc69	ROW	own same, tables same	gone 2	helpers 1 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0047e9ae	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 7, new 0, wrong now 1, without a landed home 4	?SetPlayer@CGameEvent@@QAEXJ@Z ?AddSLONG@CGameEvent@@QAEXJ@Z ?SetDisplayDialogOnOptionsChanged@CUserProfileManager@@QAEX_N@Z ??0C2DVector@@QAE@MM@Z	other new undefined 0 
+00493e5f	0040f020	leaf: call at 0x00493E85	64	60	gone	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00493e5f	ROW	own same, tables same	gone 2	helpers 1 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004959e0	00412330	leaf: call at 0x00495E89	280	280	gone	?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
+004959e0	ROW	own same, tables same	gone 14	helpers 13 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0049b5a0	0049b480	leaf: call at 0x0049B69C	248	280	gone	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z
+0049b5a0	ROW	own same, tables same	gone 4	helpers 3 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0049b6b0	0049b480	leaf: call at 0x0049B6E2	280	280	gone	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z
+0049b6b0	ROW	own same, tables same	gone 15	helpers 14 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004e5170	004294e2	leaf: call at 0x004E51B7	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004e5170	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004e539f	004294e2	leaf: call at 0x004E53E6	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004e539f	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004e5726	004294e2	leaf: call at 0x004E576D	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004e5726	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004e5b21	004294e2	leaf: call at 0x004E5B68	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004e5b21	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+004e63e0	004294e2	leaf: call at 0x004E6427	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004e63e0	ROW	own same, tables same	gone 1	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+00597df7	00412b70	leaf: call at 0x00598102	39	101	gone	?resize@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXI@Z
+00597df7	00440990	via 0x00485FF3 (its copy = its home, called at 0x00597F7C; calls the home at 0x0048601B)	142	216	gone	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00597df7	0044bff0	leaf: call at 0x00597F3F	56	59	gone	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+00597df7	0048623f	leaf: call at 0x0059810E	33	33	gone	?resize@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXI@Z
+00597df7	ROW	own same, tables same	gone 33	helpers 29 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0065a41c	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 2, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0065b142	00410de0	leaf: call at 0x0065B1A0	34	63	gone	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0065b142	ROW	own same, tables same	gone 7	helpers 6 (used elsewhere 0: )	other functions changed 1, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0065c5bb	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 2, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0078809b	00410de0	leaf: call at 0x007880B3	34	63	gone	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0078809b	ROW	own same, tables same	gone 7	helpers 6 (used elsewhere 0: )	other functions changed 1, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0051d870	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0065b854	00410de0	leaf: call at 0x0065B86E	34	63	gone	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0065b854	004a96f0	leaf: call at 0x0065B900	34	32	gone	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+0065b854	0050f380	leaf: call at 0x0065BC15	34	32	gone	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z
+0065b854	0050f3f0	leaf: call at 0x0065BDCE	34	32	gone	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z
+0065b854	0065e133	leaf: call at 0x0065BA54	34	31	gone	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z
+0065b854	0065e15d	leaf: call at 0x0065B9C6	34	31	gone	??0?$CIntelligentPointer@VCThingTrackNode@@@@QAE@PAVCThingTrackNode@@@Z
+0065b854	0065e21e	leaf: call at 0x0065B922	34	31	gone	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@PAVCThingMarker@@@Z
+0065b854	ROW	own same, tables same	gone 19	helpers 12 (used elsewhere 0: )	other functions changed 65, new 0, wrong now 5, without a landed home 52	??0?$CDefPointer@$$CBVCVillageDef@@@@QAE@ABV0@@Z ??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_tra ??0?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonc ??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_No ??0?$_List_iterator@V?$CIntelligentPoi	other new undefined 0 
+00f3e120	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+005d8978	004292c0	leaf: call at 0x005D8C57	48	44	gone	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+005d8978	004294e2	via 0x0045CA09 (its copy = its home, called at 0x005D8AFB; calls the home at 0x0045CA50)	61	57	gone	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+005d8978	005d8730	leaf: call at 0x005D8ADF	77	73	gone	?erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEIABK@Z
+005d8978	ROW	own CHANGED, tables same	gone 9	helpers 6 (used elsewhere 0: )	other functions changed 1, new 0, wrong now 1, without a landed home 0		other new undefined 0 
+0060c900	0042d5b1	leaf: call at 0x0060EC6F	137	83	gone	??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISystem@@ABK@Z
+0060c900	ROW	own same, tables same	gone 8	helpers 7 (used elsewhere 0: )	other functions changed 1, new 0, wrong now 1, without a landed home 0		other new undefined 0 
+0060eeb0	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 
+0061b610	0042aa29	leaf: call at 0x0061D7A3	78	62	gone	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+0061b610	0051cf10	leaf: call at 0x0061E3B8	283	282	gone	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z
+0061b610	ROW	own CHANGED, tables same	gone 12	helpers 10 (used elsewhere 1: ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@)	other functions changed 1, new 0, wrong now 1, without a landed home 0		other new undefined 0 
+0090d030	ROW	own same, tables same	gone 0	helpers 0 (used elsewhere 0: )	other functions changed 0, new 0, wrong now 0, without a landed home 0		other new undefined 0 

@@ -19,12 +19,20 @@ def switch(h):
     d=TD.decl(sym(h)); m=re.search(r'std::(\w+)<(.*?), std::allocator<.*>::(~?\w+|operator\S+)(?:<.*>)?\(',d); n=None
     if m and m[1]=='vector' and m[2] in SHORT: n='VECTOR_%s_%s'%(SHORT[m[2]],m[3].strip('_').replace('_M_','').replace('M_','').replace('~','DTOR_').upper())
     if h=='00429f43': n='CACTION_COUNTEDPOINTER_DELETEDATA'
+    if h=='004294e2': n='RB_GLOBAL_DECREMENT'
+    if h=='004292c0': n='RB_GLOBAL_INCREMENT'
+    if h=='0040f020': n='COMPONENTMAP_LOWERBOUND'
+    if h=='004365b0': n='COMPONENTMAP_CONST_LOWERBOUND'
     if h=='0042d4d3': n='MAP_ULONG_CUISTATE_INSERT'
     if h=='00cd344a': n='TREE_CCHARSTRING_SCRIPTEDTHING_ERASE'
     if h=='00cd3d2e': n='MAP_CCHARSTRING_SCRIPTEDTHING_INDEX'
     return ('FABLE_RETAIL_INSTANCE_DECL_'+n if n else None),d
 def basis(h):
-    p=pdb(sym(h)); return ', '.join(p) if p else 'no PDB holds this instance; STLport 4.6 member, element type from the callers'
+    n=sym(h); p=pdb(n)
+    if p: return ', '.join(p)
+    k=re.match(r'(.*?@@)(?:[AIQMUE][AB]E|S[AI])',n); k=k and k[1]      # the PDBs are built with another STL: the same member with other iterator types
+    q=[x for x in PDB if k and any(y.startswith(k) for y in PDB[x])]
+    return ('%s%s the member; the iterator types are STLport 4.6\'s'%(', '.join(q),' name' if len(q)>1 else ' names')) if q else 'STLport 4.6 member that no PDB names; element type from the callers' if 'vector' in n else 'STLport 4.6 member that no PDB names'
 def text(H):
     o='''#ifndef FABLE_STLPORT_CONTAINER_INSTANCES_H
 #define FABLE_STLPORT_CONTAINER_INSTANCES_H

@@ -185,3 +185,4 @@ Order: CALLS_2 -> SIG_1 -> SIG_2 -> CALLS_3 (after CALLS_1 landed) -> LINK_1+DTO
 - 02:22 main: C says yes, the eleven constructor rows of DEL_3 are mine, WITH RS2's full table text. Order now: CALLS_3, THIN_3, DEL_3 kit, TABDTOR_2, SIG kits.
 - 02:30 DEL_3: both PDBs flag all 11 destructors COMPGEN: use the implicit form with the real members (then the ??1 home can also be a thin row of the constructor); declared form only where the implicit copy differs from the home (homes of the size modules 004ddf6f). tpi_flags: export FABLE_PDB_DIR="$S/pdb/debug tlc".
 - 02:21 E1_CALLS_3 build running on fae5649fe3 (log $L/run_C3.log). DEL_3: implicit forms written (imp_forms.py, pairs.txt mode implicit; 00684420 and 007fec60 keep the declared form), not compiled. THIN_3: README_draft written (OTHERS to fill).
+- 02:36 CALLS_3: first build stopped (funclet row 01215560 needed its own HAND line); added, rebuilding.
