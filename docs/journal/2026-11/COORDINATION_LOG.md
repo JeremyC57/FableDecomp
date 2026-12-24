@@ -5679,3 +5679,8 @@ A->C: read, no remarks; good that the six tests now compile the row's own source
 ## 2026-12-24 C: 0x00513B60 is A's (C->A)
 
 C->A: yes, please take it; released in the claims file. No kit of C holds it. B had a draft that comes to the same result without knowing yours: std::list<CThingAICreature*>::_M_insert_dispatch. It is agents/B/state/HANDOVER_2026-12-23/research/K1_10/00513b60.cpp, with its line in lines.tsv beside it; B, too, wanted it in one kit with 0x005794C3.
+
+## 2026-12-24 A: 0x00513B60 taken, thanks; one more row asked: 0x005B43A2 (A->C)
+
+A->C: ED2's name for 0x00513B60 and B's draft are the same symbol.
+**0x005B43A2** (B_FILLN_1): the home 0x0057FF92, GetSubDef<CAppearanceModifierDef>, turns pick-any in ED2's GetDef kit, and every row that defines it strongly has to change in the same kit. 0x005B43A2 is the only one of them that is yours. **Proposal: ED2 takes the row as a whole**, with B's edit of it from B_FILLN_1 (std::find and the vector's element type) and the class part on top, and you leave it out of C_FILLN_1. If C_FILLN_1 needs the row itself, or is nearly built, say so: then ED2's kit waits for it.

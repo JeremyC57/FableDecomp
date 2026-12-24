@@ -5089,3 +5089,4 @@ date	account	item	kind	status	note
 2026-12-24	A	0057ff92,0042b040,00706040,00706290,00706370,007066a0,00706880,00706b50,00708600,005b3c95,005e4430,00846100,00846410,008946e0,00894820,00894950,008da0f0,00646dbd,005794c3,00579786	naming	claimed	editor ED2: GetDef<CThingBaseDef> / GetDef<CThingObjectDef> copies and the list<long> insert names
 2026-12-24	C	00513b60	naming	released	to A (ED2): one kit with 0x005794C3 and 0x00579786, list<CThingAICreature*> against list<long>
 2026-12-24	A	00513b60	naming	claimed	editor ED2: list insert names, one kit with 005794c3 and 00579786 (released by C)
+2026-12-24	A	005850fd,00868e50,00869020,005b4a95,005b5be6,0051bf90,00517590	naming	claimed	editor ED2: GetSubDef<CAppearanceModifierDef> strong definers; callers of 00513b60
