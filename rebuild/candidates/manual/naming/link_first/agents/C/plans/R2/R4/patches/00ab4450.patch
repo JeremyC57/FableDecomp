@@ -1,0 +1,54 @@
+diff --git a/00/ab/global_UninitCopyCStreamInfo00ab4450_00ab4450.cpp b/00/ab/global_UninitCopyCStreamInfo00ab4450_00ab4450.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/ab/global_UninitCopyCStreamInfo00ab4450_00ab4450.cpp
+@@ -0,0 +1,49 @@
++// CVertexShaderInput::CStreamInfo * std::__uninitialized_copy<CVertexShaderInput::CStreamInfo *, CVertexShaderInput::CStreamInfo *>(CVertexShaderInput::CStreamInfo *, CVertexShaderInput::CStreamInfo *, CVertexShaderInput::CStreamInfo *, std::__false_type const &)
++// Leaf: ??$__uninitialized_copy@PAVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB4450, length 61 bytes (+3 int3 pad), `ret 8`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
++
++namespace std {
++struct __false_type { __false_type() { } };
++}     // STLport empty tag; passed by const reference (one stack slot)
++
++#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++
++template <class T> class CArray { public:              // retail 12-byte array: start, finish, end of storage
++    T* start;
++    T* finish;
++    T* end;
++    CArray(const CArray& other);                // 0x00A5E0A0 (for CDataElement)
++};
++
++class CVertexStreamFormat : public CBaseClass { // vtable 0x0129D578, 16 bytes
++public:
++    class CDataElement { public:                       // 8 bytes
++        unsigned int Register;
++        int          DataType;
++    };
++    CArray<CDataElement> DataElements;          // +0x04
++    FABLE_FORCEINLINE CVertexStreamFormat(const CVertexStreamFormat& o) : CBaseClass(o), DataElements(o.DataElements) { }
++    virtual ~CVertexStreamFormat() { }
++};
++
++class CVertexShaderInput { public:
++class CStreamInfo { public:                            // CVertexShaderInput::CStreamInfo, 20 bytes
++    unsigned int        StreamIndex;            // +0x00
++    CVertexStreamFormat StreamFormat;           // +0x04
++    FABLE_FORCEINLINE CStreamInfo(const CStreamInfo& o) : StreamIndex(o.StreamIndex), StreamFormat(o.StreamFormat) { }
++};
++};
++
++namespace std {
++template <class T0, class T1> T0 __fastcall __uninitialized_copy(T0, T0, T0, std::__false_type const&);
++template <> CVertexShaderInput::CStreamInfo* __fastcall __uninitialized_copy<CVertexShaderInput::CStreamInfo*, CVertexShaderInput::CStreamInfo* >(CVertexShaderInput::CStreamInfo* first, CVertexShaderInput::CStreamInfo* last, CVertexShaderInput::CStreamInfo* result, std::__false_type const&)
++{
++    CVertexShaderInput::CStreamInfo* cur = result;
++    for (; first != last; ++first, ++cur)
++        new (cur) CVertexShaderInput::CStreamInfo(*first);
++    return cur;
++}
++}

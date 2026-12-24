@@ -1,0 +1,25 @@
+diff --git a/00/7b/CTCShotDefinitionBase_IsToDie_007bed10.cpp b/00/7b/CTCShotDefinitionBase_IsToDie_007bed10.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7b/CTCShotDefinitionBase_IsToDie_007bed10.cpp
+@@ -0,0 +1,20 @@
++// public: bool __thiscall NThingShot::CTCShotDefinitionBase::IsToDie(void) const
++// Leaf: ?IsToDie@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007BED10.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
++#define FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISTODIE
++#include "rebuild_abi.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/NThingShot_CTCShotDefinitionBase.h"
++class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
++
++bool NThingShot::CTCShotDefinitionBase::IsToDie() const
++{
++    return DieOnFrame > 0 && CWorld::GetFrame() > DieOnFrame;
++}

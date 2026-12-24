@@ -1,0 +1,34 @@
+diff --git a/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp b/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
+@@ -0,0 +1,29 @@
++// public: virtual void * __thiscall CMediaSample::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCMediaSample@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB6D0, length 41 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++void __cdecl operator delete(void* block);         // 0x00BFE9BC
++
++class CMediaSample { public:                  // vtable 0x012BF6E0
++    virtual void v00();
++    unsigned char _pad04[0x38];
++    void*         m_pBuffer;                       // +0x3c
++    void FreeBuffer(void* buffer);                 // 0x00CB1F20
++    FABLE_FORCEINLINE virtual ~CMediaSample()
++    {
++        if (m_pBuffer != 0)
++            FreeBuffer(m_pBuffer);
++    }
++};
++
++// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
++// unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne()
++{
++    return new CMediaSample;
++}
++}

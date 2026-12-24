@@ -1,0 +1,23 @@
+diff --git a/00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073cf70.cpp b/00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073cf70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073cf70.cpp
+@@ -0,0 +1,18 @@
++// public: void __thiscall Pair::DestroyPairMembers_0073cf70(void)
++// Leaf: ?DestroyPairMembers_0073cf70@Pair@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073CF70.
++// (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma pack(push,1)
++struct Part { void Release_00a01c10(); };
++struct Pair {
++    Part first;
++    char pad[0x7];
++    Part second;
++    void DestroyPairMembers_0073cf70();
++};
++#pragma pack(pop)
++void Pair::DestroyPairMembers_0073cf70() {
++    this->second.Release_00a01c10();
++    this->first.Release_00a01c10();
++}

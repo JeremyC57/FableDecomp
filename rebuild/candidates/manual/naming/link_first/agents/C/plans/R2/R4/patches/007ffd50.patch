@@ -1,0 +1,22 @@
+diff --git a/00/7f/CTCGatherPointBuilding_vfunc29_007ffd50.cpp b/00/7f/CTCGatherPointBuilding_vfunc29_007ffd50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7f/CTCGatherPointBuilding_vfunc29_007ffd50.cpp
+@@ -0,0 +1,17 @@
++// protected: virtual void __thiscall CTCGatherPointBuilding::Init(void)
++// Leaf: ?Init@CTCGatherPointBuilding@@MAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007FFD50, oracle length 7 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CTCGatherPointBuilding {
++protected:
++    virtual void Init();
++public:
++    long m_source;                         // +0x4
++    unsigned char _pad2[0x14];
++    long m_target;                         // +0x1c
++};
++
++void CTCGatherPointBuilding::Init()
++{
++    m_target = m_source;
++}

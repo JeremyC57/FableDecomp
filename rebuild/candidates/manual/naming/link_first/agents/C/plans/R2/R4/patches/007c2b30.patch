@@ -1,0 +1,16 @@
+diff --git a/00/7c/stdRbtreeCUnprovenKey007c2b30CUnprovenValue007c2b30CUnprovenKeyOfValue007c2b30st_find_007c2b30.cpp b/00/7c/stdRbtreeCUnprovenKey007c2b30CUnprovenValue007c2b30CUnprovenKeyOfValue007c2b30st_find_007c2b30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7c/stdRbtreeCUnprovenKey007c2b30CUnprovenValue007c2b30CUnprovenKeyOfValue007c2b30st_find_007c2b30.cpp
+@@ -0,0 +1,11 @@
++// public: std::_Rb_tree_iterator<std::pair<EObjectAugmentationType const, long>, std::_Const_traits<std::pair<EObjectAugmentationType const, long>>> __thiscall std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const
++// Leaf: ??$find@W4EObjectAugmentationType@@@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@1@ABW4EObjectAugmentationType@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007C2B30, 71 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
++#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_REVERSE
++#define FABLE_RETAIL_STLP_MAP_REVERSE
++#include "engine/EObjectAugmentationType.h"
++#include "stlport/fable_map.h"
++template std::_Rb_tree_iterator<std::pair<EObjectAugmentationType const, long>, std::_Const_traits<std::pair<EObjectAugmentationType const, long> > > std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::find<EObjectAugmentationType>(EObjectAugmentationType const &) const;

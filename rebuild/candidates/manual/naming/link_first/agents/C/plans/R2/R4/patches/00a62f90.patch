@@ -1,0 +1,21 @@
+diff --git a/00/a6/CMovableResourceMemoryPool_scalardeletingdestructor_00a62f90.cpp b/00/a6/CMovableResourceMemoryPool_scalardeletingdestructor_00a62f90.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a6/CMovableResourceMemoryPool_scalardeletingdestructor_00a62f90.cpp
+@@ -0,0 +1,16 @@
++#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
++#include "engine/CHandleBasedMemoryPool.h"
++class CMovableResourceMemoryPool { public:
++    void* vftable;
++};
++
++
++void operator delete(void*);
++
++void* __fastcall CMovableResourceMemoryPool_scalar_deleting_destructor(CMovableResourceMemoryPool* pool, int edx_unused, unsigned int flags)
++{
++    ((CHandleBasedMemoryPool*)pool)->CHandleBasedMemoryPool::~CHandleBasedMemoryPool();
++    if (flags & 1)
++        operator delete(pool);
++    return pool;
++}

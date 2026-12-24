@@ -1,0 +1,217 @@
+diff --git a/00/6b/global_CopyBackwardPairLongMusicEntry006beaa0_006beaa0.cpp b/00/6b/global_CopyBackwardPairLongMusicEntry006beaa0_006beaa0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/global_CopyBackwardPairLongMusicEntry006beaa0_006beaa0.cpp
+@@ -0,0 +1,15 @@
++// std::pair<long, CMusicManager::CRegisteredMusicEntry> * std::__copy_backward<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, int>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusic
++// Leaf: ??$__copy_backward@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BEAA0, length 134 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template std::pair<long, CMusicManager::CRegisteredMusicEntry>* __fastcall std::__copy_backward(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::random_access_iterator_tag const&, int*);
+diff --git a/00/6b/global_InsertionSort006bf2c0_006bf2c0.cpp b/00/6b/global_InsertionSort006bf2c0_006bf2c0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/global_InsertionSort006bf2c0_006bf2c0.cpp
+@@ -0,0 +1,15 @@
++// void std::__insertion_sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManag
++// Leaf: ??$__insertion_sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF2C0, length 118 bytes (`ret 4`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::__insertion_sort(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/00/6b/global_FinalInsertionSortSElement24006bf480_006bf480.cpp b/00/6b/global_FinalInsertionSortSElement24006bf480_006bf480.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/global_FinalInsertionSortSElement24006bf480_006bf480.cpp
+@@ -0,0 +1,15 @@
++// void std::__final_insertion_sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusi
++// Leaf: ??$__final_insertion_sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF480, oracle length 81 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::__final_insertion_sort(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/00/6b/global_SortSElement24006bf6a0_006bf6a0.cpp b/00/6b/global_SortSElement24006bf6a0_006bf6a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/global_SortSElement24006bf6a0_006bf6a0.cpp
+@@ -0,0 +1,17 @@
++// void std::sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegiste
++// Leaf: ??$sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF6A0, oracle length 83 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::sort(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/00/6b/std_Pushheap_006be9d0.cpp b/00/6b/std_Pushheap_006be9d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/std_Pushheap_006be9d0.cpp
+@@ -0,0 +1,26 @@
++// void std::__push_heap<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, int, std::pair<long, CMusicManager::CRegisteredMusicEntry>, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, int, int, std::pair<long, CMusicManager
++// Leaf: ??$__push_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
++// Flags: /Gr
++// Retail: Fable.exe @ 0x006BE9D0, 208 bytes.
++// 0x0099B7D0, CWideString::~CWideString 0x0099B510.
++// Shape: STLport `__push_heap` (catalog `_Push_heap`) (`hole > top` test, rotated loop) over a 24-byte element
++// (`lea eax,[ebx+ebx*2]` * 8): long key +0, CMusicManager::CRegisteredMusicEntry +4 (Ego_r.pdb, 20
++// bytes: CWideString SrcFileName, DstFileName, float Gain, Offset, bool CacheToHD), as labelled.
++// The implicit pair/entry operator= is the key move, two out-of-line CWideString assignments, then
++// Gain/Offset as dword moves and the bool as a byte move; the key test is SIGNED (`jge`). The
++// by-value argument's strings are destroyed in reverse order at the end.
++// /Gr: first=ecx, hole=edx; `ret 20h` = top + 24-byte pair + the empty comparator.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::__push_heap(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, int, int, std::pair<long, CMusicManager::CRegisteredMusicEntry>, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/00/6b/AdjustheapstdpairlongCMusicManagerCRegisteredMusicEntryintstdpairlongclassCMusic_CRegisteredMusicEntry_006bebf0.cpp b/00/6b/AdjustheapstdpairlongCMusicManagerCRegisteredMusicEntryintstdpairlongclassCMusic_CRegisteredMusicEntry_006bebf0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/AdjustheapstdpairlongCMusicManagerCRegisteredMusicEntryintstdpairlongclassCMusic_CRegisteredMusicEntry_006bebf0.cpp
+@@ -0,0 +1,18 @@
++// void std::__adjust_heap<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, int, std::pair<long, CMusicManager::CRegisteredMusicEntry>, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, int, int, std::pair<long, CMusicManag
++// Leaf: ??$__adjust_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006BEBF0.
++// Flags: /O2 /Oy /W3 /Gr
++// Layout: PDB19267-19276 CRegisteredMusicEntry20 has two WideStrings0/4, Gain8, Offset12, CacheToHD16; pair24 places it at4. Retail99b758/99b7f5 increments shared DWORD+12.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::__adjust_heap(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, int, int, std::pair<long, CMusicManager::CRegisteredMusicEntry>, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/00/6b/std_sortheap_006bf0e0.cpp b/00/6b/std_sortheap_006bf0e0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/std_sortheap_006bf0e0.cpp
+@@ -0,0 +1,27 @@
++// void std::sort_heap<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRe
++// Leaf: ??$sort_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF0E0, length 162 bytes, `ret 4`.
++// Identity: the catalog label `_Sort_heap<pair<unsigned long,CSmallVector<NAnimationEvents::CEvent,32>>*,...>` is
++// propagated over the byte-identical skeleton. Stride 0x18 (0x2AAAAAAB / sar 2); the callee 0x006BEDC0 (manifest
++// "pair<long,CMusicManager::CRegisteredMusicEntry>") is the SGI `__pop_heap` of that pair (two CWideString assignments,
++// copies and destructors, `ret 24h`) feeding the manifest's `_Adjust_heap<pair<long,CMusicManager::CRegisteredMusicEntry>
++// *,...>` @ 0x006BEBF0. Ego_r.pdb CRegisteredMusicEntry (20 bytes): CWideString SrcFileName, DstFileName, float Gain,
++// float Offset, bool CacheToHD.
++// Callees: __pop_heap @ 0x006BEDC0 (out of line, __fastcall), CWideString copy constructor @ 0x0099B720 (x2).
++// Shape: /Gr SGI algorithm TU -- `while (last - first > 1) pop_heap(first, last--, comp)` with pop_heap and
++// __pop_heap_aux inline. The value copy in the argument area is the implicit pair copy: the key, then the entry's
++// implicit copy off its own address (`lea edi,[eax+4]`: two wide-string copies, Gain/Offset as dword moves, the
++// CacheToHD byte).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::sort_heap(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/00/6b/std_iterswap_006be870.cpp b/00/6b/std_iterswap_006be870.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/std_iterswap_006be870.cpp
+@@ -0,0 +1,15 @@
++// void std::swap<std::pair<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> &, std::pair<long, CMusicManager::CRegisteredMusicEntry> &)
++// Leaf: ??$swap@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YIXAAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BE870, 185 bytes (+ int3 padding), plain `ret`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::swap(std::pair<long, CMusicManager::CRegisteredMusicEntry> &, std::pair<long, CMusicManager::CRegisteredMusicEntry> &);
+diff --git a/00/6b/std_unguardedpartition_006bed50.cpp b/00/6b/std_unguardedpartition_006bed50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/std_unguardedpartition_006bed50.cpp
+@@ -0,0 +1,24 @@
++// std::__unguarded_partition(pair<long, CMusicManager::CRegisteredMusicEntry>* first, pair<..>* last, pair<..> pivot, CKeyPairCompareLess comp) -- STLport quicksort partition of the registered-music map by ID; returns the split point
++// Leaf: ??$__unguarded_partition@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BED50, 89 bytes, `ret 1Ch`.
++// Callers: the CMusicManager registered-music __introsort_loop.
++// Callees: iter_swap<pair*, pair*> @ 0x006BE870 (out of line, `__fastcall`), CWideString::~CWideString() @ 0x0099B510
++//   (the by-value pivot's two strings).
++// Types (Ego_r.pdb): pair<long, CMusicManager::CRegisteredMusicEntry> (24 bytes: key +0, SrcFileName +4, DstFileName +8,
++//   Gain +0xC, Offset +0x10, CacheToHD +0x14) and the empty CKeyPairCompareLess<long, CRegisteredMusicEntry> (signed).
++// Shape: STLport 4.x `__unguarded_partition(first, last, _Tp pivot, comp)` from a /Gr TU (`__fastcall`: first in ecx,
++//   last in edx, the 24-byte pivot and the comparator slot on the stack, `ret 1Ch`): `for (;;) { while (comp(*first,
++//   pivot)) ++first; --last; while (comp(pivot, *last)) --last; if (!(first < last)) return first; iter_swap(first,
++//   last); ++first; }` -- the pivot key reloaded at the loop head after the swap call; the pivot's strings destroyed on
++//   the way out (DstFileName first). Same source as the CFaction twin 0x006BA100.
++// Label correction: the catalog `Heap_PartitionScriptInfo` is descriptive.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
++
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template std::pair<long, CMusicManager::CRegisteredMusicEntry>* __fastcall std::__unguarded_partition(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);

@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/CModeDragonBase.h b/rebuild/include/engine/CModeDragonBase.h
+--- a/rebuild/include/engine/CModeDragonBase.h
++++ b/rebuild/include/engine/CModeDragonBase.h
+@@ -49,7 +49,9 @@
+ #ifdef FABLE_RETAIL_CMODEDRAGONBASE_VSLOTS
+     virtual const CAnimFilterBase& GetAnimFilter() const;   // vptr +0x00; slot 4, 0x00741D50
+ #else
++#ifndef FABLE_RETAIL_CMODEDRAGONBASE_DTOR
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+ #endif
+     long          holder;                                    // +0x04 retail-only long (previous header)
+     unsigned char _pad_0x08[0x4];                            // +0x08

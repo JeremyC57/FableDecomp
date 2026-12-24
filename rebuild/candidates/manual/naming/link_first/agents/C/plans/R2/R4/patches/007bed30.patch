@@ -1,0 +1,14 @@
+diff --git a/00/7b/EnableNavigator_EnableNavigator_007bed30.cpp b/00/7b/EnableNavigator_EnableNavigator_007bed30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7b/EnableNavigator_EnableNavigator_007bed30.cpp
+@@ -0,0 +1,9 @@
++// public: void __thiscall NThingShot::CTCShotDefinitionBase::SetKnockDown(bool)
++// Leaf: ?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007BED30.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++namespace NThingShot {
++class CTCShotDefinitionBase { public: char pad[0x66]; unsigned char f; void SetKnockDown(bool); };
++}
++// Leaf: ?M@C_007bed30@@QAEXE@Z
++void NThingShot::CTCShotDefinitionBase::SetKnockDown(bool v){ this->f = v; }

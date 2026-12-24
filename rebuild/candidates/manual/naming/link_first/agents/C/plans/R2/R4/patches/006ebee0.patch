@@ -1,0 +1,150 @@
+diff --git a/00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp b/00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp
+@@ -0,0 +1,80 @@
++// private: void __thiscall CDefendingCombatantInfo::CCombatRing::AssignAttackerToProng(CDefendingCombatantInfo::CProng *, CThingCreatureBase *, CAttackingCombatantInfo *, bool)
++// Leaf: ?AssignAttackerToProng@CCombatRing@CDefendingCombatantInfo@@AAEXPAVCProng@2@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006EBEE0, 141 bytes (144 with padding).
++// Callees: CProng::SetPOccupyingAttacker 0x006F17A0, CThingCreatureBase::GetCombatTypeDef 0x00666D10,
++//          CThingCreatureBase::GetCombatManager 0x00661ED0, CCombatManager::CreatureUnsheathWeapon 0x006EBDD0.
++//          Float pool 0x0125AADC = 1.5f.
++//
++// Shape: PDB CCombatRing (Index +8, RingThickness +0xc) and CAttackingCombatantInfo (CombatWheelRingIndex
++// +8). An inner ring (Index != 0) is sized by twice the attacker's collision radius (the record at
++// attacker +0x60, radius at +0x34: `fld ; fadd st,st`) times 1.5, the innermost ring by the combat type
++// def's distance (+0x6c); both only grow the ring (`fcom ; test ah,41h ; jne` = `size > RingThickness`,
++// the comparand kept on the FPU stack for the store). The weapon call is written in each arm (retail
++// duplicates the whole call and return); its arguments are pushed before the GetCombatManager call.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CCombatTypeDef { public:
++    unsigned char _pad[0x6c];
++    float m_ringDistance;                  // +0x6c
++};
++
++struct SCollisionData {
++    unsigned char _pad[0x34];
++    float m_radius;                        // +0x34
++};
++
++class CCombatManager;
++
++class CThingCreatureBase { public:
++    unsigned char _pad[0x60];
++    SCollisionData* m_pCollision;          // +0x60
++    const CCombatTypeDef& GetCombatTypeDef() const;    // 0x00666D10
++    CCombatManager& GetCombatManager();    // 0x00661ED0
++};
++
++#include "engine/EUnsheatheWeaponType.h"   // NF315: the PDB parameter enum of CreatureUnsheathWeapon
++
++class CCombatManager { public:
++    void CreatureUnsheathWeapon(CThingCreatureBase& creature, EUnsheatheWeaponType type);   // 0x006EBDD0 (NF315: ?CreatureUnsheathWeapon@CCombatManager@@QAEXAAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z, Ego_r + FableWin; engine/CCombatManager.h)
++};
++
++class CThingCreatureBase; class CAttackingCombatantInfo;
++class CDefendingCombatantInfo { public:
++class CProng { public:
++    void SetPOccupyingAttacker(CThingCreatureBase& attacker);   // 0x006F17A0
++};
++class CCombatRing;
++};
++
++class CAttackingCombatantInfo { public:
++    CThingCreatureBase* Attacked;          // +0x00
++    long AttackerNumber;                   // +0x04
++    long CombatWheelRingIndex;             // +0x08
++};
++
++class CDefendingCombatantInfo::CCombatRing { public:
++    float RotationAngle;                   // +0x00
++    float DeltaRotation;                   // +0x04
++    long Index;                            // +0x08
++    float RingThickness;                   // +0x0c
++private:
++    void AssignAttackerToProng(CProng* prong, CThingCreatureBase* attacker, CAttackingCombatantInfo* info, bool outerRing);
++};
++
++void CDefendingCombatantInfo::CCombatRing::AssignAttackerToProng(CProng* prong, CThingCreatureBase* attacker, CAttackingCombatantInfo* info, bool outerRing)
++{
++    info->CombatWheelRingIndex = Index;
++    prong->SetPOccupyingAttacker(*attacker);
++    if (Index != 0) {
++        float size = attacker->m_pCollision->m_radius + attacker->m_pCollision->m_radius;
++        if (size > RingThickness)
++            RingThickness = size * 1.5f;
++    } else {
++        float size = attacker->GetCombatTypeDef().m_ringDistance;
++        if (size > RingThickness)
++            RingThickness = size;
++    }
++    if (outerRing)
++        attacker->GetCombatManager().CreatureUnsheathWeapon(*attacker, UNSHEATHE_RANGED_WEAPON);
++    else
++        attacker->GetCombatManager().CreatureUnsheathWeapon(*attacker, UNSHEATHE_MELEE_WEAPON);
++}
+diff --git a/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp b/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
+@@ -0,0 +1,60 @@
++// public: void __thiscall CDefendingCombatantInfo::CProng::SetPOccupyingAttacker(CThingCreatureBase &)
++// Leaf: ?SetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QAEXAAVCThingCreatureBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F17A0, length 127 bytes.
++// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
++// ~CBaseIntelligentPointer @ 0x00A01C10 (temporary vtable 0x0123E7D8 = CIntelligentPointer<CThingCreatureBase>).
++// Layout: Ego_r.pdb CProng: POccupier +0x14.
++// Shape: two copies of the landed SetPTarget temporary-pointer shape (0x007A7150): a null item, then the attacker.
++// Shape: the helper names the temporary's GetPItem() CALL result (`occupier = pointer.GetPItem(); POccupier.SetPItem(occupier);`),
++//   which keeps `add esi,14h` (this of SetPItem) after the GetPItem call as retail; the inline expression form hoists it.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++class CBaseObject;
++
++struct CBaseIntelligentPointer {
++    virtual void v00();
++    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
++    CBaseIntelligentPointer();                              // 0x00A01B10
++    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
++    CBaseObject* GetPItem() const;                                // 0x00A01B50
++    void SetPItem(CBaseObject* item);                       // 0x00A01B90
++};
++
++struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
++    virtual void v00();
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
++};
++
++class CThingCreatureBase { public:                                 // only the dead bit is read here
++    unsigned char _pad00[0x91];
++    unsigned char m_dead : 1;                               // +0x91 bit 0
++    unsigned char m_91_1 : 7;
++};
++
++extern long g_framesPerSecond;                              // 0x01375550
++
++class CDefendingCombatantInfo { public:
++class CProng { public:
++    bool                    Blocked;                        // +0x00
++    unsigned char           Prong[0xc];                     // +0x01 C3DVector (packed in the PDB)
++    unsigned char           _pad0d[3];
++    long                    ProngBlockageTimer;             // +0x10
++    CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
++    FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
++    {                                                       // item, read back into the member, destroyed
++        CIntelligentPointer pointer;
++        pointer.SetPItem(item);
++        CBaseObject* occupier = pointer.GetPItem();
++        POccupier.SetPItem(occupier);
++    }
++    CThingCreatureBase* GetPOccupier() { return (CThingCreatureBase*)POccupier.GetPItem(); }
++    void SetBlocked(bool blocked);
++    void SetPOccupyingAttacker(CThingCreatureBase& attacker);
++};
++};
++
++void CDefendingCombatantInfo::CProng::SetPOccupyingAttacker(CThingCreatureBase& attacker)
++{
++    SetPOccupierItem(0);
++    SetPOccupierItem((CBaseObject*)&attacker);
++}

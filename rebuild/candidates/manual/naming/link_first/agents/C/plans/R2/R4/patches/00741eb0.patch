@@ -1,0 +1,11 @@
+diff --git a/00/74/NCreatureModeCModeIntangible_scalardeletingdestructor_00741eb0.cpp b/00/74/NCreatureModeCModeIntangible_scalardeletingdestructor_00741eb0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/NCreatureModeCModeIntangible_scalardeletingdestructor_00741eb0.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall NCreatureMode::CModeIntangible::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCModeIntangible@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00741EB0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CMODEINTANGIBLE_VIRTUAL_DTOR
++#include "../src/compiled/00/74/NCreatureModeCModeIntangible_CModeIntangible_00741db0.cpp"

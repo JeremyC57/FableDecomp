@@ -1,0 +1,47 @@
+diff --git a/00/a7/unattributed_UpperBoundCVectorMap00a7dda0_00a7dda0.cpp b/00/a7/unattributed_UpperBoundCVectorMap00a7dda0_00a7dda0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a7/unattributed_UpperBoundCVectorMap00a7dda0_00a7dda0.cpp
+@@ -0,0 +1,42 @@
++// public: std::pair<long, CCountedPointer<CNavConnectorNode>> * __thiscall CVectorMap<long, CCountedPointer<CNavConnectorNode>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode>>>::UpperBound(long const &)
++// Leaf: ?UpperBound@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@ABJ@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7DDA0, oracle length 82 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++template <class T0, class T1, class T2> class CVectorMap;
++template <class T0, class T1> class CKeyPairCompareLess;
++namespace std { template <class T0, class T1> struct pair; }
++template <class T0> class CCountedPointer;
++class CNavConnectorNode;
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++namespace std {
++template <> struct pair<long, CCountedPointer<CNavConnectorNode> > {
++    long m_key;                            // +0 signed key
++    unsigned char _payload[0xc - 4];
++};
++}
++typedef std::pair<long, CCountedPointer<CNavConnectorNode> > SEntry;
++
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++template <> class CVectorMap<long, CCountedPointer<CNavConnectorNode>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode> > > { public:
++    SEntry* m_begin;
++    SEntry* m_end;
++    std::pair<long, CCountedPointer<CNavConnectorNode> >* UpperBound(long const&);
++};
++typedef CVectorMap<long, CCountedPointer<CNavConnectorNode>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode> > > CVectorMap_00a7dda0;
++
++SEntry* CVectorMap_00a7dda0::UpperBound(const long& key)
++{
++    SEntry* first = m_begin;
++    long count = m_end - m_begin;
++    while (0 < count) {
++        long half = count / 2;
++        SEntry* mid = first + half;
++        if (!(key < mid->m_key)) {
++            first = ++mid;
++            count -= half + 1;
++        }
++        else
++            count = half;
++    }
++    return first;
++}

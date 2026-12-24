@@ -1,0 +1,38 @@
+diff --git a/00/57/CPersistContextTransferableComponentEHeroTrainingStatus_TransferOut_0057f95e.cpp b/00/57/CPersistContextTransferableComponentEHeroTrainingStatus_TransferOut_0057f95e.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/57/CPersistContextTransferableComponentEHeroTrainingStatus_TransferOut_0057f95e.cpp
+@@ -0,0 +1,33 @@
++// private: virtual void __thiscall CPersistContext_TransferableComponent<EHeroTrainingStatus>::TransferOut(CPersistContext &, CCharString &)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0057F95E.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s",on)
++// Byte-exact reconstruction of
++// CPersistContext_TransferableComponent<NUISystem::ETextAlignement>::TransferOut @ 0x0057f95e
++
++class CPersistContext;
++class CCharString;
++enum EHeroTrainingStatus { HERO_TRAINING_STATUS_FORCE_DWORD = 0x7fffffff };
++template <class T> class CPersistContext_TransferableComponent {
++private:
++    virtual void TransferOut(CPersistContext& context, CCharString& name);
++public:
++    T* pValue;                                      // +0x04: pointer to the transferable value
++};
++
++// callee @ 0x9e2560 : __fastcall(CPersistContext* ctx, CCharString* name, ETextAlignement* pval)
++// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
++//   the value pushed by reference). Was the free stand-in `Transfer_9e2560`; bytes unchanged.
++#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#include "engine/CPersistTraits.h"
++
++// this in ecx, ctx+name on stack, ret 8. Model with __fastcall + dummy edx so the
++// two real args land on the stack and get cleaned by the callee (retN).
++template <class T> void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& name)
++{
++    long v = *pValue;
++    CPersistTraitsSLONG::TransferOut(context, name, v);
++}
++template void CPersistContext_TransferableComponent<EHeroTrainingStatus>::TransferOut(CPersistContext&, CCharString&);

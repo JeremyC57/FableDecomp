@@ -1,0 +1,40 @@
+diff --git a/00/64/CDrawMiniMap_SetAsActive_00643e2e.cpp b/00/64/CDrawMiniMap_SetAsActive_00643e2e.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/64/CDrawMiniMap_SetAsActive_00643e2e.cpp
+@@ -0,0 +1,35 @@
++// public: void __thiscall NPlayerGui::CDrawMiniMap::SetAsActive(bool)
++// Leaf: ?SetAsActive@CDrawMiniMap@NPlayerGui@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00643E2E.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s",on)
++struct Sub {
++    char present;   // +0x00 (this+0x100)
++    char pad[0xb];  // +0x01..0x0b
++    char f_c;       // +0x0c
++    char f_d;       // +0x0d
++};
++
++namespace NPlayerGui { 
++class CDrawMiniMap { public:
++    char pad0[0xe9];   // 0x00..0xe8
++    char active;       // 0xe9
++    char pad1[0x16];   // 0xea..0xff
++    Sub sub;           // 0x100
++
++    public: void SetAsActive(bool);
++};
++}
++using namespace NPlayerGui;
++
++void NPlayerGui::CDrawMiniMap::SetAsActive(bool active)
++{
++    this->active = active;
++    if (!active) {
++        Sub* p = &this->sub;
++        if (p->present != 0) {
++            p->f_d = 0;
++            p->f_c = 1;
++        }
++    }
++}

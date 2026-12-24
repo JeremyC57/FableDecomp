@@ -1,0 +1,51 @@
+diff --git a/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp b/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp
+@@ -0,0 +1,22 @@
++// std::_List_base<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache> > >::clear() -- release every
++//   node's counted pointer (count block decrement, DeleteFunc + delete at zero, both words cleared), free the node, re-link the sentinel to itself
++// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2EA90, 89 bytes, thiscall.
++// Identity (chunk c681 queue row ?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@...): STLport 4.6 _List_base::clear of the
++//   CEngineSurfaceCompositionManager cache list (~CEngineSurfaceCompositionManager 0x00B2D1B0 binds it); the element destructor is the
++//   engine/CCountedPointer.h ~CCountedPointer (count block at +4, DeleteFunc slot +4 of the block, operator delete).
++// Callees: CCPPointerInfo::DeleteFunc (indirect), operator delete 0x00BFE9BC, free 0x00BFEA14 (allocator<_Node>::deallocate).
++// Shape: the real STLport 4.6 _list.c clear() text (the landed 0x00510D40 row), explicitly instantiated for the proven element type.
++// Naming wave 18: landed as the descriptive CRetailList_CountedPointer::clear() on a local CCountedPointer / SCountBlock model; re-authored on the
++//   STLport instantiation over the shared CCountedPointer header (name-only: the bytes are unchanged).
++// TU: one unit with 0x00B2EBB0, 0x00B2EC50 (Option S thin rows): caller and function carry the same names, as in one retail
++//   object file.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFCLASS
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++class CCompositeSurfaceCache;
++typedef CCountedPointer<CCompositeSurfaceCache> Element;
++template void std::_List_base<Element, std::allocator<Element> >::clear();
++template std::_List_base<Element, std::allocator<Element> >::~_List_base();
++template std::list<Element, std::allocator<Element> >::~list();
+diff --git a/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp b/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp
+@@ -0,0 +1,7 @@
++// public: __thiscall std::_List_base<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>::~_List_base<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>(void)
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EBB0, 25 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x00B2EA90, its retail object file.
++#include "../src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp"
+diff --git a/00/b2/std_list_T_00b2ec50_dtor_00b2ec50.cpp b/00/b2/std_list_T_00b2ec50_dtor_00b2ec50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b2/std_list_T_00b2ec50_dtor_00b2ec50.cpp
+@@ -0,0 +1,7 @@
++// public: __thiscall std::list<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>::~list<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>(void)
++// Leaf: ??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EC50, 25 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x00B2EA90, its retail object file.
++#include "../src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp"

@@ -1,0 +1,10 @@
+diff --git a/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp b/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp
+@@ -0,0 +1,5 @@
++// public: virtual void * __thiscall C3DMeshFileDummyObjectChunk::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAB1A0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp"

@@ -1,0 +1,18 @@
+diff --git a/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp b/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/54/CUserProfileManager_IsCameraResetting_00548630.cpp
+@@ -0,0 +1,13 @@
++// public: bool __thiscall CUserProfileManager::IsUsingHeadPhones(void) const
++// Leaf: ?IsUsingHeadPhones@CUserProfileManager@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00548630.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_SETTING_QUERIES
++#include "engine/CUserProfileManager.h"
++
++bool CUserProfileManager::IsUsingHeadPhones() const
++{
++    if (UseNewProfileValues)
++        return UsingHeadPhonesNewProfile;
++    return UsingHeadPhones;
++}

@@ -1,0 +1,11 @@
+diff --git a/00/90/CAIStateGroupReactToDeadLeader_scalardeletingdestructor_00900fd4.cpp b/00/90/CAIStateGroupReactToDeadLeader_scalardeletingdestructor_00900fd4.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/90/CAIStateGroupReactToDeadLeader_scalardeletingdestructor_00900fd4.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall CAIStateGroup_ReactToDeadLeader::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_ReactToDeadLeader@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900FD4.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#include "../src/compiled/00/90/CAIStateGroupReactToDeadLeader_CAIStateGroupReactToDeadLeader_00900fac.cpp"

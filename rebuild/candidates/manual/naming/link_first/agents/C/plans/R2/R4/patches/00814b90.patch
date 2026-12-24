@@ -1,0 +1,14 @@
+diff --git a/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryIn_00814b90.cpp b/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryIn_00814b90.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryIn_00814b90.cpp
+@@ -0,0 +1,9 @@
++// public: virtual void __thiscall NHitLocations::CPhysicalPrimitiveMesh::TransferBinaryIn(CMemoryDataInputStream &)
++// Leaf: ?TransferBinaryIn@CPhysicalPrimitiveMesh@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00814B90.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CMemoryDataInputStream;
++namespace NHitLocations {
++class CPhysicalPrimitiveMesh { public: virtual void TransferBinaryIn(CMemoryDataInputStream&); };
++}
++void NHitLocations::CPhysicalPrimitiveMesh::TransferBinaryIn(CMemoryDataInputStream& stream) {}

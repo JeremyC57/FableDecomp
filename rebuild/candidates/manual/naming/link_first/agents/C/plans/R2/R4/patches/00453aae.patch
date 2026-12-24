@@ -1,0 +1,22 @@
+diff --git a/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp b/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp
+@@ -0,0 +1,17 @@
++// public: virtual void __thiscall CSpecialAbilitiesDrainLifeDataDef::Copy(CDefClassBase const *)
++// Leaf: ?Copy@CSpecialAbilitiesDrainLifeDataDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00453AAE.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDATADEF_DEF_VIRTUALS
++#define FABLE_RETAIL_DRAIN_PULSE_PASS29
++#include "fable_string.h"
++#include "engine/CSpecialAbilitiesDrainLifeDataDef.h"
++
++void CSpecialAbilitiesDrainLifeDataDef::Copy(const CDefClassBase* src)
++{
++    CDefClassBase::operator=(*src);
++    *(unsigned long*)&Damage = *(const unsigned long*)&((const CSpecialAbilitiesDrainLifeDataDef*)src)->Damage;
++}

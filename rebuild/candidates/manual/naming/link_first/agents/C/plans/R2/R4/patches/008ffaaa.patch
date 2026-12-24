@@ -1,0 +1,11 @@
+diff --git a/00/8f/CAIStateGroupVillageTaskSecuritySweep_scalardeletingdestructor_008ffaaa.cpp b/00/8f/CAIStateGroupVillageTaskSecuritySweep_scalardeletingdestructor_008ffaaa.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/8f/CAIStateGroupVillageTaskSecuritySweep_scalardeletingdestructor_008ffaaa.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall CAIStateGroup_VillageTaskSecuritySweep::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFAAA.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#include "../src/compiled/00/8f/CAIStateGroupVillageTaskSecuritySweep_CAIStateGroupVillageTaskSecuritySweep_008ffa86.cpp"

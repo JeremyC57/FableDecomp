@@ -1,0 +1,69 @@
+diff --git a/00/7c/CTCHitOnCollision_CTCHitOnCollision_007c81b0.cpp b/00/7c/CTCHitOnCollision_CTCHitOnCollision_007c81b0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7c/CTCHitOnCollision_CTCHitOnCollision_007c81b0.cpp
+@@ -0,0 +1,51 @@
++// CTCHitOnCollision::CTCHitOnCollision(CThing*) -- CTCBase(thing), own vtable, an empty collided list, the hit flags (pass through if blocked set, the rest clear), damage 2.0
++// Leaf: ??0CTCHitOnCollision
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007C81B0, length 55 bytes (+ int3 padding).
++// Callees: CTCBase::CTCBase(CThing*) @ 0x00686800 (the manifest label "CEngineSubPrimitive2DClockSprite"
++// is propagated). Vtable 0x0126E7A4 = CTCHitOnCollision (rtti-vtables.tsv): the chunk label
++// "CTCCreatureFlyOnSpline::CTCCreatureFlyOnSpline" is propagated.
++// Layout = Ego_r.pdb CTCHitOnCollision less 4 bytes from +0x18 (the retail std::vector is 12 bytes):
++// CollidedList +0xc, DontHitWhenCombatAction +0x18, Blockable +0x19, PassThroughIfBlocked +0x1a,
++// PushSideways +0x1b, Damage +0x1c.
++// Shape: every store follows the vtable store (the vector is a member object with an inline
++// constructor); the zero bytes share al and are scheduled before the `1` byte store.
++class CThing;
++class CThingGameObject;
++
++struct CTCBase_Calls {                                      // engine/CTCBase.h layout (0xc bytes)
++    virtual void v00();
++    CThing* ParentThing;                                    // +0x04
++    bool    ToBeRemoved;                                    // +0x08
++    bool    IsInGlobalUpdateTCs;                            // +0x09
++    CTCBase_Calls(CThing* thing);                           // 0x00686800
++};
++
++struct CRetailVector_GameObjectPtr {                        // retail std::vector<CThingGameObject*>: 12 bytes
++    CThingGameObject** First;
++    CThingGameObject** Last;
++    CThingGameObject** End;
++    CRetailVector_GameObjectPtr() : First(0), Last(0), End(0) { }
++};
++
++class CTCHitOnCollision : public CTCBase_Calls { public:
++    virtual ~CTCHitOnCollision();                  // vtable 0x0126E7A4
++    CRetailVector_GameObjectPtr CollidedList;               // +0x0c
++    bool                        DontHitWhenCombatAction;    // +0x18
++    bool                        Blockable;                  // +0x19
++    bool                        PassThroughIfBlocked;       // +0x1a
++    bool                        PushSideways;               // +0x1b
++    float                       Damage;                     // +0x1c
++    virtual void v00();
++    CTCHitOnCollision(CThing* thing);
++};
++
++CTCHitOnCollision::CTCHitOnCollision(CThing* thing)
++    : CTCBase_Calls(thing)
++    , CollidedList()
++    , DontHitWhenCombatAction(false)
++    , Blockable(false)
++    , PassThroughIfBlocked(true)
++    , PushSideways(false)
++    , Damage(2.0f)
++{
++}
+diff --git a/00/7c/CTCHitOnCollision_scalardeletingdestructor_007c8540.cpp b/00/7c/CTCHitOnCollision_scalardeletingdestructor_007c8540.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7c/CTCHitOnCollision_scalardeletingdestructor_007c8540.cpp
+@@ -0,0 +1,8 @@
++// CTCHitOnCollision::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
++// Leaf: ??_GCTCHitOnCollision@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007C8540, 30 bytes, thiscall, `ret 4`.
++// Identity (proven, chunk c671): slot 0 of vtable 0x0126E7A4 (rtti-vtables.tsv); Ego_r.pdb ??_GCTCHitOnCollision@@UAEPAXI@Z; calls 0x007C8560.
++// Callees: CTCHitOnCollision::~CTCHitOnCollision 0x007C8560 (??1CTCHitOnCollision@@UAE@XZ), operator delete 0x00BFE9BC.
++// Naming wave 16: landed as the free __fastcall CTCHitOnCollision_scalar_deleting_destructor
++//   calling CTCHitOnCollision_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
++#include "../src/compiled/00/7c/CTCHitOnCollision_CTCHitOnCollision_007c81b0.cpp"

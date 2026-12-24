@@ -1,0 +1,52 @@
+diff --git a/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp b/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp
+@@ -0,0 +1,47 @@
++// public: void __thiscall std::vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker>>::push_back(CTCInventoryMap::CUIMiniMapMarker const &)
++// Leaf: ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXABVCUIMiniMapMarker@CTCInventoryMap@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00618CA0, length 111 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++namespace std { template <class T0, class T1> class vector; }
++namespace std { template <class T0> class allocator; }
++class CCharString { public:
++    void* m_pData;
++    CCharString(const CCharString& other);  // 0x0099EC30
++};
++class CTCInventoryMap { public:
++class CUIMiniMapMarker { public:                  // 28 bytes
++    long          m_00;                     // +0x00
++    CCharString   m_name;                   // +0x04
++    long          m_08;                     // +0x08
++    long          m_0c;                     // +0x0c
++    long          m_10;                     // +0x10
++    long          m_14;                     // +0x14
++    long          m_18;                     // +0x18
++    FABLE_FORCEINLINE CUIMiniMapMarker(const CUIMiniMapMarker& o)
++        : m_00(o.m_00), m_name(o.m_name), m_08(o.m_08), m_0c(o.m_0c), m_10(o.m_10), m_14(o.m_14), m_18(o.m_18) {}
++};
++};
++struct __false_type { __false_type() {} };  // empty tag with a user constructor (no byte store)
++inline void* operator new(unsigned int, void* where) { return where; }
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++namespace std {
++template <> class vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker> > { public:
++    CTCInventoryMap::CUIMiniMapMarker* m_start;             // +0x00
++    CTCInventoryMap::CUIMiniMapMarker* m_finish;            // +0x04
++    CTCInventoryMap::CUIMiniMapMarker* m_end_of_storage;    // +0x08
++    void _M_insert_overflow(CTCInventoryMap::CUIMiniMapMarker* position, const CTCInventoryMap::CUIMiniMapMarker& x, const __false_type&,
++                            unsigned long fill_len, bool atend);   // 0x006182F0
++    void push_back(CTCInventoryMap::CUIMiniMapMarker const&);
++};
++}
++typedef std::vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker> > CRegionExitMarkerVector;
++void CRegionExitMarkerVector::push_back(const CTCInventoryMap::CUIMiniMapMarker& x)
++{
++    if (m_finish != m_end_of_storage) {
++        new (m_finish) CTCInventoryMap::CUIMiniMapMarker(x);
++        ++m_finish;
++    }
++    else
++        _M_insert_overflow(m_finish, x, __false_type(), 1, true);
++}

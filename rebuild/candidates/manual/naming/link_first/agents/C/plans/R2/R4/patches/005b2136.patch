@@ -1,0 +1,10 @@
+diff --git a/00/5b/global_RenderInitializeNode24ByteVar_005b2136.cpp b/00/5b/global_RenderInitializeNode24ByteVar_005b2136.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/5b/global_RenderInitializeNode24ByteVar_005b2136.cpp
+@@ -0,0 +1,5 @@
++#pragma optimize("s",on)
++struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
++void __stdcall Allocate_24Byte_Variant(unsigned long variant);
++struct ListNodeOwner_005b2136 { ListNodeEntry* node; unsigned long count; ListNodeOwner_005b2136* Render_InitializeNode_24Byte_Var(unsigned long unused,unsigned long variant); };
++ListNodeOwner_005b2136* ListNodeOwner_005b2136::Render_InitializeNode_24Byte_Var(unsigned long,unsigned long variant){Allocate_24Byte_Variant(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}

@@ -1,0 +1,10 @@
+diff --git a/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp b/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp
+@@ -0,0 +1,5 @@
++// public: virtual void * __thiscall CTCAvoidRegionExit::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCTCAvoidRegionExit@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D97B2.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/4d/CTCAvoidRegionExit_CTCAvoidRegionExit_004d975c.cpp"

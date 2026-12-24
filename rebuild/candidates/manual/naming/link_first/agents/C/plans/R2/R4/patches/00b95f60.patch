@@ -1,0 +1,29 @@
+diff --git a/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp b/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
+@@ -0,0 +1,24 @@
++// CCountedPointer<CUnprovenPointee_00b97cb0> * std::__uninitialized_copy<CCountedPointer<CUnprovenPointee_00b97cb0> *, CCountedPointer<CUnprovenPointee_00b97cb0> *>(CCountedPointer<CUnprovenPointee_00b97cb0> *, CCountedPointer<CUnprovenPointee_00b97cb0> *, CCountedPointer<CUnprovenPointee_00b97cb0> *,
++// Leaf: ??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B95F60.
++// dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++template <class T0> class CCountedPointer;
++class CUnprovenPointee_00b97cb0;
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++template <> class CCountedPointer<CUnprovenPointee_00b97cb0 > { public: void* a; long* b; };
++typedef CCountedPointer<CUnprovenPointee_00b97cb0 > Elem;
++namespace std {
++struct __false_type {};
++}
++namespace std {
++template <class T0, class T1> T0 __fastcall __uninitialized_copy(T0, T0, T0, std::__false_type const&);
++template <> CCountedPointer<CUnprovenPointee_00b97cb0>* __fastcall __uninitialized_copy<CCountedPointer<CUnprovenPointee_00b97cb0>*, CCountedPointer<CUnprovenPointee_00b97cb0>* >(CCountedPointer<CUnprovenPointee_00b97cb0>* first, CCountedPointer<CUnprovenPointee_00b97cb0>* last, CCountedPointer<CUnprovenPointee_00b97cb0>* dest, std::__false_type const& t)
++{
++    while (first != last) {
++        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
++        ++first; ++dest;
++    }
++    return dest;
++}
++}

@@ -1,0 +1,36 @@
+diff --git a/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp b/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp
+@@ -0,0 +1,31 @@
++// public: __thiscall CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase &)
++// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x00000000@@QAE@AAVCThingCreatureBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00970370, oracle length 53 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CThingCreatureBase;
++
++class CSoundPair { public:
++    long m_first;
++    long m_second;
++    CSoundPair() : m_first(0), m_second(0) { }
++};
++
++class CCombatActionBase { public:
++    virtual void v00();
++    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
++    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
++};
++
++namespace {
++class CCreatureAction_SummonerChargeSuccess : public CCombatActionBase {
++public:
++    virtual void v00();
++    CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& owner);
++};
++
++CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& owner)
++    : CCombatActionBase(owner, 150, CSoundPair())
++{
++}
++}
++void* EmitConstructor_00970370(CThingCreatureBase& owner) { return new CCreatureAction_SummonerChargeSuccess(owner); }   // keeps the unnamed-namespace constructor in the object; not part of the retail body

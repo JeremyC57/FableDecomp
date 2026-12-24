@@ -1,0 +1,30 @@
+diff --git a/00/81/unattributed_UpperBoundCVectorMap00819db0_00819db0.cpp b/00/81/unattributed_UpperBoundCVectorMap00819db0_00819db0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/unattributed_UpperBoundCVectorMap00819db0_00819db0.cpp
+@@ -0,0 +1,25 @@
++// public: std::pair<EHeroMorphType, CTextureMorphEntry> const * __thiscall CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry>>::UpperBound(EHeroMorphType const &) const
++// Leaf: ?UpperBound@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QBEPBU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@ABW4EHeroMorphType@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819DB0, oracle length 83 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++template std::pair<EHeroMorphType, CTextureMorphEntry> const * CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >::UpperBound(EHeroMorphType const &) const;

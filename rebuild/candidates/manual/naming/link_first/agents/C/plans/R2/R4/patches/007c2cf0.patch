@@ -1,0 +1,23 @@
+diff --git a/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp b/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7c/NThingShotCTCShotDefinitionBase_scalardeletingdestructor_007c2cf0.cpp
+@@ -0,0 +1,18 @@
++#include "engine/NThingShot_CTCShotDefinitionBase.h"
++struct CTCShotDefinitionBase {
++public:
++    virtual ~CTCShotDefinitionBase();   // 0x007BF2B0
++public:
++    void* vftable;
++};
++
++
++void operator delete(void*);
++
++void* __fastcall CTCShotDefinitionBase_scalar_deleting_destructor(CTCShotDefinitionBase* definition, int edx_unused, unsigned int flags)
++{
++    ((NThingShot::CTCShotDefinitionBase*)definition)->CTCShotDefinitionBase::~CTCShotDefinitionBase();
++    if (flags & 1)
++        operator delete(definition);
++    return definition;
++}

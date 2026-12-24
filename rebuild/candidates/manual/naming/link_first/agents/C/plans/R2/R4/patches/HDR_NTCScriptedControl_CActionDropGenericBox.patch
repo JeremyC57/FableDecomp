@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/NTCScriptedControl_CActionDropGenericBox.h b/rebuild/include/engine/NTCScriptedControl_CActionDropGenericBox.h
+--- a/rebuild/include/engine/NTCScriptedControl_CActionDropGenericBox.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionDropGenericBox.h
+@@ -14,7 +14,9 @@
+ class CActionDropGenericBox : public CTCScriptedControl::CActionBase {
+ public:
+     CActionDropGenericBox();                                             // 0x009036A0
++#ifndef FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR
+     virtual ~CActionDropGenericBox();
++#endif // opt-in: Fable.exe has no destructor of its own here, ??_G 0x00905110 destroys the members in line
+     virtual void Update();                                               //  1 0x00715560
+     virtual CCharString GetActionName() const;                           //  4 0x009036D0
+ private:

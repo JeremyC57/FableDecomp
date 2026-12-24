@@ -1,0 +1,45 @@
+diff --git a/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_scalardeletingdestructor_00850670.cpp b/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_scalardeletingdestructor_00850670.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_scalardeletingdestructor_00850670.cpp
+@@ -0,0 +1,40 @@
++// public: virtual void * __thiscall NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelGotoOutsideSimple, NCameraModes::CPhysicsCoordCartesian>::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00850670, length 57 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++void __cdecl operator delete(void* block);                                          // 0x00BFE9C0
++#define FABLE_RETAIL_SCOPED_PTR
++#include "boost/scoped_ptr.h"
++namespace NCameraModes {
++class CPhysicsForceModelBase;
++enum ESubComponentType;
++class CPhysicsTargetModelGoTo;
++class CPhysicsForceModelGotoOutsideSimple;
++class CPhysicsCoordCartesian;
++class CSubComponentBase { public:                                                   // vtable 0x012758F4
++    virtual void FrameUpdate() = 0;
++    virtual void Reset();                                                           // 0x0084FBF0
++    virtual ESubComponentType GetType() const = 0;
++    virtual ~CSubComponentBase() { }                                                // 0x0084FC20 (scalar deleting)
++};
++template <class TTarget, class TForce, class TCoord> class CPhysicsLeaf;
++template <> class CPhysicsLeaf<CPhysicsTargetModelGoTo, CPhysicsForceModelGotoOutsideSimple, CPhysicsCoordCartesian> : public CSubComponentBase {   // vtable 0x01275974 (RTTI)
++public:
++    virtual void FrameUpdate();
++    virtual void Reset();
++    virtual ESubComponentType GetType() const;
++    long m_4;
++    long m_8;
++    boost::scoped_ptr<CPhysicsForceModelBase> m_asyncData;                          // +0xC
++    char* m_pBuffer;                                                                // +0x10
++    FABLE_FORCEINLINE virtual ~CPhysicsLeaf()
++    {
++        delete m_pBuffer;
++    }
++};
++}
++void* MakeOne_00850670()
++{
++    return new NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelGotoOutsideSimple, NCameraModes::CPhysicsCoordCartesian>;
++}

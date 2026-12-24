@@ -1,0 +1,478 @@
+diff --git a/00/97/anonymousnamespaceCThingCompareInDirectionOfAndNearestToHeuristicBitch_operator_00978790.cpp b/00/97/anonymousnamespaceCThingCompareInDirectionOfAndNearestToHeuristicBitch_operator_00978790.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/anonymousnamespaceCThingCompareInDirectionOfAndNearestToHeuristicBitch_operator_00978790.cpp
+@@ -0,0 +1,13 @@
++// 00978790 CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const -- order two things by how well they lie in the comparator's direction, weighted down with distance (anonymous-namespace comparator)
++// Leaf: ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xda29697a@@QBE_NPBVCThing@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978790, 286 bytes, `ret 8`; one of two anonymous-namespace TU copies.
++// Identity: Ego_r.pdb / FableWin.pdb ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x<tu>@@QBE_NPBVCThing@@0@Z
++//   (anonymous namespace, one per TU: ?A0xeaff0e08 / ?A0xffab493a; the comparator of a std sort), with the member
++//   ?GetWeightFromParams@CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x<tu>@@QBEMMM@Z (expanded here).
++// Callees: CThing::GetPos() const @ 0x004C73D0, _ftol2 @ 0x00BFEA70, _CIpow @ 0x00BFEB40 (the `pow` intrinsic). 1.0f 0x0122DED8.
++// Layout: PDB CThingCompare_InDirectionOfAndNearestToHeuristicBitch { C2DVector Pos +0; C2DVector Dir +8; } (16 bytes).
++// Shape: per thing the 2D offset from Pos, its length (sqrt intrinsic, homed in the dead argument slot), the offset divided by
++//   that length (`1.0 / len` then two multiplies), the dot with Dir, and GetWeightFromParams(dot, length) = pow((double)dot,
++//   float((long)len / 4 * 2 + 1)) through the math.h float overload; the first weight is spilled.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/std_median_00978920.cpp b/00/97/std_median_00978920.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/std_median_00978920.cpp
+@@ -0,0 +1,13 @@
++// std::__median(CThing* const& a, CThing* const& b, CThing* const& c, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- STLport median-of-three pivot choice of the advance-in-cover candidates
++// Leaf: ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00978920, 132 bytes (+int3 pad to 144), `__fastcall` `ret 14h` (&a in ecx, &b in
++//   edx; &c and the 16-byte comparator by value on the stack); returns the chosen reference in eax.
++// Callee: (anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing*, const CThing*) const 0x00978790 (AdvanceInCover's own copy).
++// Identity (proven): _Tp = CThing*, _Compare = CThingCompare_InDirectionOfAndNearestToHeuristicBitch. Its only caller is the __introsort_loop 0x00979760 of std::sort 0x00979870 (landed), called by CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList 0x00979260; the comparator lives in that TU's anonymous namespace (Ego_r.pdb ?A0xffab493a, two TUs define the class) and its operator() is 0x00978790; `ret 14h` is &c plus the 16-byte comparator.
++//   Family H005: 7 bodies that differ only in the `ret` immediate (the comparator's size) and, for a comparator returning
++//   the nearer pointer, `test eax,eax` for `test al,al`; retail has no identical-code folding, so each address is exactly
++//   one instantiation. The manifest label "std_sort_Median3_HeuristicBitch" is descriptive.
++// Shape: STLport 4.6 _algo.c __median verbatim (nested if/else returning a, b or c); each compare pushes the two element
++//   values and calls the comparator out of line on `lea ecx,[esp+..]`, its own argument slot.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/std_unguardedlinearinsert_009789b0.cpp b/00/97/std_unguardedlinearinsert_009789b0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/std_unguardedlinearinsert_009789b0.cpp
+@@ -0,0 +1,10 @@
++// std::__unguarded_linear_insert(CThing** last, CThing* val, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- STLport insertion-sort step: shift the elements that sort after val up by one, then drop val into the hole
++// Flags: /Gr
++// Leaf: ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009789B0, 67 bytes, __fastcall (last ecx, val edx, the 16-byte comparator by value on the stack), `ret 16`.
++// Identity (proven): reloc_bindings ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd814b277@@@std@@YI... (the CAIStateGroup_CreatureAdvanceInCover TU's anonymous-namespace comparator; the hash is TU-specific); caller the landed __linear_insert 0x00978C50.
++// Callee: CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator() 0x00978790 (thiscall on the comparator's argument slot).
++// Shape (family K128, representative 0x00514050): STLport 4.6 `__next = __last; --__next; while (__comp(__val, *__next)) {
++//   *__last = *__next; __last = __next; --__next; } *__last = __val;` with the comparator out of line.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/std_pushheap_00978a00.cpp b/00/97/std_pushheap_00978a00.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/std_pushheap_00978a00.cpp
+@@ -0,0 +1,11 @@
++// std::__push_heap(CThing** first, int holeIndex, int topIndex, CThing* val, (anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- STLport heap sift-up: while the hole is below the top and comp(parent, val) holds, move the parent down; then store val in the hole
++// Leaf: ??$__push_heap@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978A00, 97 bytes, /Gr __fastcall (first ecx, holeIndex edx; topIndex, val and the
++//   comparator on the stack), `ret 18h`.
++// Identity (proven): only caller std::__adjust_heap 0x00978B90 of the advance-in-cover sort std::sort<CThing**, CThingCompare_InDirectionOfAndNearestToHeuristicBitch> (landed siblings 0x00978A80 __unguarded_partition / 0x00978C50 __linear_insert / 0x00978D00 __make_heap); comparator 0x00978790, the 16-byte anonymous-namespace functor of CAIStateGroup_CreatureAdvanceInCover.cpp (Ego_r.pdb) -> `ret 18h`.
++// Shape (family K019, representative 0x00748880): STLport 4.6 _heap.c `parent = (hole - 1) / 2; while (hole > top &&
++//   comp(*(first + parent), val)) { *(first + hole) = *(first + parent); hole = parent; parent = (hole - 1) / 2; }
++//   *(first + hole) = val;` (SGI `hole > top`, signed divides by 2 through cdq/sub/sar).
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_unguardedpartition_00978a80.cpp b/00/97/STL_unguardedpartition_00978a80.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_unguardedpartition_00978a80.cpp
+@@ -0,0 +1,19 @@
++// std::__unguarded_partition(CThing** first, CThing** last, CThing* pivot, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- quicksort partition step of the advance-in-cover candidate sort: walk both ends towards the pivot and swap each out-of-place pair, returning the cut
++// Leaf: ??$__unguarded_partition@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978A80, 126 bytes (+ int3 padding to 128), __fastcall (/Gr algorithm TU: first
++//   in ecx, last in edx, pivot and the comparator on the stack), `ret 14h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator() @ 0x00978790.
++// Shape: STLport 4.x `__unguarded_partition` with an inline `iter_swap`; the comparator is copied into the argument
++//   area for each call. The model compiles operator() as a same-TU stand-in (auto_inline(off) + noinline); with it
++//   VC7.1 reproduces retail's comparator-copy scheduling (copies loaded two words ahead) and slot sharing.
++// Label: catalog "std_sort_Partition_HeuristicBitch" -> the STLport 4.x std::__unguarded_partition instantiation for
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
++//   are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_unguardedinsertionsortaux_00978b00.cpp b/00/97/STL_unguardedinsertionsortaux_00978b00.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_unguardedinsertionsortaux_00978b00.cpp
+@@ -0,0 +1,19 @@
++// std::__unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing** valueType, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- unguarded insertion sort of the tail of the advance-in-cover candidate sort (every element is moved left until the comparator stops it; the sorted 16-element head is the sentinel)
++// Leaf: ??$__unguarded_insertion_sort_aux@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978B00, 130 bytes (+ int3 padding to 144), __fastcall (/Gr algorithm TU: first
++//   in ecx, last in edx, the value-type tag and the comparator on the stack), `ret 14h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator() @ 0x00978790.
++// Shape: STLport `for (i = first; i != last; ++i) __unguarded_linear_insert(i, T(*i), comp)` with the insert inlined.
++//   Here operator() is only DECLARED: with the same-TU stand-in body of the sibling rows VC7.1 hoists the
++//   loop-invariant comparator copy out of the loop (retail rebuilds it per call).
++// Label: catalog "std_sort_InsertionSort_HeuristicBitch" -> the STLport 4.x std::__unguarded_insertion_sort_aux
++//   instantiation for CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware
++//   names in Ego_r.pdb are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/std_adjustheap_00978b90.cpp b/00/97/std_adjustheap_00978b90.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/std_adjustheap_00978b90.cpp
+@@ -0,0 +1,18 @@
++// std::__adjust_heap(CThing** first, int holeIndex, int len, CThing* val, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- sift a hole down to a leaf, then push_heap the value back up
++// Leaf: ??$__adjust_heap@PAPAVCThing@@
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978B90, 142 bytes, __fastcall (first in ecx, holeIndex in edx,
++//   len, val and the 16-byte comparator on the stack), `ret 18h`.
++// PDB: Ego_r 0x0099FF00 and FableWin 0x02C176F0 both spell the Dinkumware
++//   ??$_Adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xffab493a@@@std@@YIX...
++//   The bytes are the STLport 4.6 __adjust_heap body, same as the landed twin 0x0097AF70.
++// Callees: comparator operator() 0x00978790, __push_heap 0x00978A00.
++// Shape: STLport 4.6 `__adjust_heap` (_heap.c). The comparator is copied by value into __push_heap's argument area;
++//   retail loads its words two ahead of the stores (`mov ecx,[c+0] ; mov edx,[c+4] ; sub esp,10h ; mov eax,esp ...`).
++//   That pipelined copy needs (1) C2DVector with the engine's memberwise user copy constructor and (2) operator()
++//   compiled in this TU as a stand-in under auto_inline(off) + noinline, so VC7.1 sees the call neither writes nor
++//   leaks the comparator. Declaration-only operator() gave `fld/fstp` and late word loads (the parked residue).
++//   The stand-in and the comparator model are copied from the landed sibling 0x0097B0E0 (__make_heap).
++// Label: catalog "_Adjust_heap<...>" is the Dinkumware spelling; retail links STLport 4.6 (std::__adjust_heap).
++// Build: lane defaults (/O2 /Oy /W3); the stand-in uses `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_linearinsert_00978c50.cpp b/00/97/STL_linearinsert_00978c50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_linearinsert_00978c50.cpp
+@@ -0,0 +1,21 @@
++// std::__linear_insert(CThing** first, CThing** last, CThing* val, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- insertion step of the advance-in-cover candidate sort: an element that sorts before the first is moved to the front with one memmove, any other goes through the unguarded insert
++// Leaf: ??$__linear_insert@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978C50, 107 bytes, __fastcall (/Gr algorithm TU: first in ecx, last in edx,
++//   val and the comparator on the stack), `ret 14h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator() @ 0x00978790, memmove (import thunk) @
++//   0x00BFEAE6, __unguarded_linear_insert @ 0x009789B0.
++// Shape: STLport `if (comp(val, *first)) { copy_backward(first, last, last + 1); *first = val; } else
++//   __unguarded_linear_insert(last, val, comp);` -- copy_backward over CThing* is `__copy_trivial_backward` = one
++//   memmove behind a `> 0` test. The model compiles operator() as a same-TU stand-in (auto_inline(off) + noinline);
++//   with it VC7.1 reproduces retail's comparator-copy scheduling (copies loaded two words ahead) and slot sharing.
++// Label: catalog "std_sort_InsertionPoint_HeuristicBitch" -> the STLport 4.x std::__linear_insert instantiation for
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
++//   are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_makeheap_00978d00.cpp b/00/97/STL_makeheap_00978d00.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_makeheap_00978d00.cpp
+@@ -0,0 +1,19 @@
++// std::__make_heap(CThing** first, CThing** last, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp, CThing** valueType, int* distanceType) -- heapify step of the advance-in-cover candidate sort: sift each parent down from (len-2)/2 to 0
++// Leaf: ??$__make_heap@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978D00, 91 bytes, __fastcall (/Gr algorithm TU: first in ecx, last in edx, the
++//   comparator and the two type tags on the stack), `ret 18h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: __adjust_heap @ 0x00978B90.
++// Shape: STLport `__make_heap` loop (`if (parent == 0) return; parent--;`). The model compiles operator() as a
++//   same-TU stand-in (auto_inline(off) + noinline); with it VC7.1 reproduces retail's comparator-copy scheduling
++//   (copies loaded two words ahead) and slot sharing.
++// Label: catalog "std_make_heap_helper_HeuristicBitch" -> the STLport 4.x std::__make_heap instantiation for
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
++//   are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_insertionsort_00978da0.cpp b/00/97/STL_insertionsort_00978da0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_insertionsort_00978da0.cpp
+@@ -0,0 +1,20 @@
++// std::__insertion_sort(CThing** first, CThing** last, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- guarded insertion sort of the advance-in-cover candidate sort (each element goes through __linear_insert)
++// Leaf: ??$__insertion_sort@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00978DA0, 75 bytes, __fastcall (/Gr algorithm TU: first in ecx, last in edx, the
++//   comparator on the stack), `ret 10h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: __linear_insert @ 0x00978C50.
++// Shape: STLport `if (first == last) return; for (i = first + 1; i != last; ++i) __linear_insert(first, i, *i,
++//   comp);` with __linear_insert out of line. The model compiles operator() as a same-TU stand-in (auto_inline(off) +
++//   noinline); with it VC7.1 reproduces retail's comparator-copy scheduling (copies loaded two words ahead) and slot
++//   sharing.
++// Label: catalog "std_for_each" -> the STLport 4.x std::__insertion_sort instantiation for
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
++//   are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp b/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp
+@@ -0,0 +1,137 @@
++// CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList(std::vector<CThing*>& coverThings) -- sorts the candidate cover things by how well they lie in the direction from the creature to its threat
++// Leaf: ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
++// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00979260, length 130 bytes, `ret 4`.
++// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the target pointer at +0x14), CThing::GetPos @ 0x004C73D0 (three times:
++// creature, target, creature again), C2DVector::Normalise @ 0x00A14540 (thiscall on the comparator's direction member), the STLport
++// std::sort instantiation @ 0x00979870 (__fastcall under the algorithm TUs' /Gr: first in ecx, last in edx, the 16-byte comparator
++// by value on the stack).
++// Shape: the creature is read into a named local before the target's GetPItem (edi), both positions are fetched
++// before the direction `target - creature` is computed as a full C3DVector local through the inline operator-
++// (its dead Z subtraction is dropped but the 12-byte frame slot stays: `sub esp,0Ch`, a C2DVector local gives 8);
++// the comparator {origin (the creature position's x/y, re-fetched), direction} is constructed in place in the argument area
++// (`sub esp,10h ; mov ecx,esp`, four dword moves) and its constructor normalises the direction (`add ecx,8`);
++// the sort arguments are `end()` then `begin()` (right to left). The comparator needs a user copy constructor
++// to be built in place in the argument area (else it is built in the frame and copied).
++// NF567 (2026-12-01, NF563-1 / RN563-1): moved onto engine/CAIStateGroup_CreatureAdvanceInCover.h (VIRTUAL_MODEL branch: the PDB public
++//   slot-22 override ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@...@Z, Ego_r + FableWin; was
++//   the row-local CThingVector stand-in) and the shared C2DVector / CAIBrain / CThing chain headers. The sort callee is the
++//   anonymous-namespace std::sort<CThing**, CThingCompare_InDirectionOfAndNearestToHeuristicBitch> instance, declaration only (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_FASTCALL; was the
++//   ?SortCoverThings@@ stand-in): its ?A0x token is this TU's own, which the tracker and pk_all --merge-anon merge with the sort row's
++//   self (naming_status.py 481-491). Comparator: the shared engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h (FableWin.pdb ctor opt-in, F567-1); name: Ego_r.pdb / FableWin.pdb (anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp).
++//   HP36 (F567-1, RN567-1): PTargetThing (+0x14) is read through its Ego_r.pdb type CIntelligentPointer<CThingCreatureBase>, declared by
++//   engine/CAIStateGroup_EnemyCreatureBase.h's new FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING (no cast of the opaque member).
++// TU: one unit with 0x00978790, 0x00978920, 0x009789B0, 0x00978A00, 0x00978A80, 0x00978B00, 0x00978B90, 0x00978C50, 0x00978D00,
++//   0x00978DA0, 0x009792F0, 0x00979370, 0x00979650, 0x00979760, 0x00979870 (Option S thin rows): caller and function carry the
++//   same names, as in one retail object file.
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++// CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList(std::vector<CThing*>& coverThings) -- sorts the candidate cover things by how well they lie in the direction from the creature to its threat
++// Leaf: ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
++// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00979260, length 130 bytes, `ret 4`.
++// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the target pointer at +0x14), CThing::GetPos @ 0x004C73D0 (three times:
++// creature, target, creature again), C2DVector::Normalise @ 0x00A14540 (thiscall on the comparator's direction member), the STLport
++// std::sort instantiation @ 0x00979870 (__fastcall under the algorithm TUs' /Gr: first in ecx, last in edx, the 16-byte comparator
++// by value on the stack).
++// Shape: the creature is read into a named local before the target's GetPItem (edi), both positions are fetched
++// before the direction `target - creature` is computed as a full C3DVector local through the inline operator-
++// (its dead Z subtraction is dropped but the 12-byte frame slot stays: `sub esp,0Ch`, a C2DVector local gives 8);
++// the comparator {origin (the creature position's x/y, re-fetched), direction} is constructed in place in the argument area
++// (`sub esp,10h ; mov ecx,esp`, four dword moves) and its constructor normalises the direction (`add ecx,8`);
++// the sort arguments are `end()` then `begin()` (right to left). The comparator needs a user copy constructor
++// to be built in place in the argument area (else it is built in the frame and copied).
++// NF567 (2026-12-01, NF563-1 / RN563-1): moved onto engine/CAIStateGroup_CreatureAdvanceInCover.h (VIRTUAL_MODEL branch: the PDB public
++//   slot-22 override ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@...@Z, Ego_r + FableWin; was
++//   the row-local CThingVector stand-in) and the shared C2DVector / CAIBrain / CThing chain headers. The sort callee is the
++//   anonymous-namespace std::sort<CThing**, CThingCompare_InDirectionOfAndNearestToHeuristicBitch> instance, declaration only (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_FASTCALL; was the
++//   ?SortCoverThings@@ stand-in): its ?A0x token is this TU's own, which the tracker and pk_all --merge-anon merge with the sort row's
++//   self (naming_status.py 481-491). Comparator: the shared engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h (FableWin.pdb ctor opt-in, F567-1); name: Ego_r.pdb / FableWin.pdb (anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp).
++//   HP36 (F567-1, RN567-1): PTargetThing (+0x14) is read through its Ego_r.pdb type CIntelligentPointer<CThingCreatureBase>, declared by
++//   engine/CAIStateGroup_EnemyCreatureBase.h's new FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING (no cast of the opaque member).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DVECTOR_FROM3D
++#define FABLE_RETAIL_C2DVECTOR_NORMALISE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING
++#define FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_CREATUREADVANCEINCOVER_VIRTUAL_MODEL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CTHINGCOMPARE_INDIRECTIONOFANDNEARESTTOHEURISTICBITCH_CTOR
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include <math.h>
++#include "rebuild_abi.h"
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/C2DVector.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_CreatureAdvanceInCover.h"
++
++#include "engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h"
++
++bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
++{
++        C2DVector offsetA = C2DVector(a->GetPos()) - Pos;
++        float distanceA = offsetA.GetMagnitude();
++        offsetA *= 1.0f / distanceA;
++        float dotA = offsetA.Dot(Dir);
++        float weightA = GetWeightFromParams(dotA, distanceA);
++        C2DVector offsetB = C2DVector(b->GetPos()) - Pos;
++        float distanceB = offsetB.GetMagnitude();
++        offsetB *= 1.0f / distanceB;
++        float dotB = offsetB.Dot(Dir);
++        if (GetWeightFromParams(dotB, distanceB) < weightA)
++            return true;
++        return false;
++    }
++
++void CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList(std::vector<CThing*>& coverThings)
++{
++    CThing* creature = &GetCreature();
++    CThing* target = PTargetThing.Get();
++    const C3DVector* creaturePos = &creature->GetPos();
++    const C3DVector* targetPos = &target->GetPos();
++    C3DVector direction = *targetPos - *creaturePos;
++    std::sort(coverThings.begin(), coverThings.end(),
++              CThingCompare_InDirectionOfAndNearestToHeuristicBitch(GetCreature().GetPos(), direction));
++}
+diff --git a/00/97/STL_finalinsertionsort_009792f0.cpp b/00/97/STL_finalinsertionsort_009792f0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_finalinsertionsort_009792f0.cpp
+@@ -0,0 +1,20 @@
++// std::__final_insertion_sort(CThing** first, CThing** last, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- final pass of the advance-in-cover candidate sort: a guarded insertion sort of the first 16 elements, then the unguarded one for the rest
++// Leaf: ??$__final_insertion_sort@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009792F0, 118 bytes (+ int3 padding to 128), __fastcall (/Gr algorithm TU: first
++//   in ecx, last in edx, the comparator on the stack), `ret 10h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: __insertion_sort @ 0x00978DA0, __unguarded_insertion_sort_aux @ 0x00978B00.
++// Shape: STLport `__final_insertion_sort` (threshold 16); `__unguarded_insertion_sort` is the inline front end
++//   passing the value-type tag `(CThing**)0`. The model compiles operator() as a same-TU stand-in (auto_inline(off) +
++//   noinline); with it VC7.1 reproduces retail's comparator-copy scheduling (copies loaded two words ahead) and slot
++//   sharing.
++// Label: catalog "make_heap<CThing**,CThingCompare_BestForTargeting2>" -> the STLport 4.x
++//   std::__final_insertion_sort instantiation for CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail
++//   links STLport; the Dinkumware names in Ego_r.pdb are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_sortheap_00979370.cpp b/00/97/STL_sortheap_00979370.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_sortheap_00979370.cpp
+@@ -0,0 +1,19 @@
++// std::sort_heap(CThing** first, CThing** last, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- heap-sort tail of the advance-in-cover candidate sort: pop the heap root to the back until one element remains
++// Leaf: ??$sort_heap@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00979370, 96 bytes, __fastcall (/Gr algorithm TU: first in ecx, last in edx, the
++//   comparator on the stack), `ret 10h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: __adjust_heap @ 0x00978B90.
++// Shape: STLport `while (last - first > 1) pop_heap(first, last--, comp);` with pop_heap / __pop_heap_aux /
++//   __pop_heap inline. The model compiles operator() as a same-TU stand-in (auto_inline(off) + noinline); with it
++//   VC7.1 reproduces retail's comparator-copy scheduling (copies loaded two words ahead) and slot sharing.
++// Label: catalog "_Sort_heap<long*>" -> the STLport 4.x std::sort_heap instantiation for
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
++//   are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_partialsort_00979650.cpp b/00/97/STL_partialsort_00979650.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_partialsort_00979650.cpp
+@@ -0,0 +1,21 @@
++// std::__partial_sort(CThing** first, CThing** middle, CThing** last, CThing** valueType, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- partial sort of the advance-in-cover candidate sort: heapify [first, middle), push every better element of [middle, last) through the heap, then sort the heap
++// Leaf: ??$__partial_sort@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00979650, 194 bytes, __fastcall (/Gr algorithm TU: first in ecx, middle in edx,
++//   last, the value-type tag and the comparator on the stack), `ret 18h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator() @ 0x00978790, __make_heap @ 0x00978D00,
++//   __adjust_heap @ 0x00978B90, sort_heap @ 0x00979370.
++// Shape: STLport `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first))
++//   __pop_heap(first, middle, i, T(*i), comp, (int*)0); sort_heap(first, middle, comp);` with make_heap the inline
++//   front end of __make_heap. The model compiles operator() as a same-TU stand-in (auto_inline(off) + noinline); with
++//   it VC7.1 reproduces retail's comparator-copy scheduling (copies loaded two words ahead) and slot sharing.
++// Label: catalog "std_sort_HeapSortFinalize_HeuristicBitch" -> the STLport 4.x std::__partial_sort instantiation for
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
++//   are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/std_introsortloop_00979760.cpp b/00/97/std_introsortloop_00979760.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/std_introsortloop_00979760.cpp
+@@ -0,0 +1,18 @@
++// std::__introsort_loop(CThing** first, CThing** last, CThing**, int depth_limit, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- STLport introsort recursion of the advance-in-cover candidate sort: median-of-three partition until 16 elements remain, partial (heap) sort when the depth budget runs out
++// Leaf: ??$__introsort_loop@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00979760, 272 bytes (+ int3 padding), __fastcall (/Gr algorithm TU: first in ecx,
++//   last in edx; the _Tp* tag, the depth limit and the 16-byte comparator on the stack), `ret 18h`.
++// Instantiation: std::sort<CThing**, CThingCompare_InDirectionOfAndNearestToHeuristicBitch> of
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870 (landed) -> here);
++//   called by that sort (0x009798BA) and recursively by itself (0x00979818). The catalog "std_sort_QuickSort" is
++//   descriptive.
++// Callees: __median(a, b, c, comp) @ 0x00978920 (out of line in this TU, returns a reference), __unguarded_partition
++//   @ 0x00978A80 (landed), __partial_sort(first, middle, last, _Tp*, comp) @ 0x00979650 (landed; STLport's partial_sort
++//   inlined around it), itself.
++// Shape: STLport 4.x `__introsort_loop` verbatim. The comparator (two C2DVectors with user copy constructors, so it is
++//   built dword by dword in the argument area) is copied for each callee; the `sub esp,10h` both arms begin with is
++//   hoisted above the `depth_limit == 0` test; the partition's comparator is built before the median's (right-to-left
++//   argument evaluation). The model (operator() as a same-TU noinline stand-in) is the landed sort 0x00979870's.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/00/97/STL_sort_00979870.cpp b/00/97/STL_sort_00979870.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/97/STL_sort_00979870.cpp
+@@ -0,0 +1,20 @@
++// std::sort(CThing** first, CThing** last, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- entry of the advance-in-cover candidate sort: introsort to depth 2*lg(n), then the final insertion sort
++// Leaf: ??$sort@
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00979870, 125 bytes, __fastcall (/Gr algorithm TU: first in ecx, last in edx,
++//   the comparator on the stack), `ret 10h`.
++// Instantiation: the advance-in-cover candidate sort: std::sort<CThing**,
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch> called from
++//   CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList (0x00979260 -> sort 0x00979870); the Ego_r.pdb
++//   symbols carry the anonymous namespace ?A0xffab493a of CAIStateGroup_CreatureAdvanceInCover.cpp.
++// Callees: __introsort_loop @ 0x00979760, __final_insertion_sort @ 0x009792F0.
++// Shape: STLport `if (first != last) { __introsort_loop(first, last, (T*)0, __lg(last - first) * 2, comp);
++//   __final_insertion_sort(first, last, comp); }`; `__lg` is the shift-count loop. The model compiles operator() as a
++//   same-TU stand-in (auto_inline(off) + noinline); with it VC7.1 reproduces retail's comparator-copy scheduling
++//   (copies loaded two words ahead) and slot sharing.
++// Label: catalog "std_sort_Introsort_HeuristicBitch" -> the STLport 4.x std::sort instantiation for
++//   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
++//   are a different build).
++// Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"

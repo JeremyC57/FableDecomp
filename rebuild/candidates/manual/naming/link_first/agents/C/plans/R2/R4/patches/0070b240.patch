@@ -1,0 +1,15 @@
+diff --git a/00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp b/00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp
+@@ -0,0 +1,10 @@
++// protected: void __thiscall std::vector<CEngineTextureDecal, std::allocator<CEngineTextureDecal>>::_M_insert_overflow(CEngineTextureDecal *, CEngineTextureDecal const &, std::__false_type const &, unsigned int, bool)
++// Leaf: ?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B240, length 218 bytes (+ int3 padding). __fastcall (this in ecx), `ret 14h`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CEngineTextureDecal.h"
++template void std::vector<CEngineTextureDecal, std::allocator<CEngineTextureDecal> >::_M_insert_overflow(CEngineTextureDecal *, CEngineTextureDecal const &, std::__false_type const &, unsigned int, bool);

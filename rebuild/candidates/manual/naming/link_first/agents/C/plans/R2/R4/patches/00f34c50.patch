@@ -1,0 +1,16 @@
+diff --git a/00/f3/CRetailVectorelem56_resize_00f34c50.cpp b/00/f3/CRetailVectorelem56_resize_00f34c50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/f3/CRetailVectorelem56_resize_00f34c50.cpp
+@@ -0,0 +1,11 @@
++// public: void __thiscall std::vector<CArenaRoundDef, std::allocator<CArenaRoundDef>>::resize(unsigned int, CArenaRoundDef const &)
++// Leaf: ?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXIABVCArenaRoundDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34C50, oracle length 105 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CArenaRoundDef.h"
++#include "stlport/fable_containers.h"
++template <> CArenaRoundDef * std::vector<CArenaRoundDef, std::allocator<CArenaRoundDef> >::erase(CArenaRoundDef *, CArenaRoundDef *);  // 0x00F34CC0
++template void std::vector<CArenaRoundDef, std::allocator<CArenaRoundDef> >::resize(unsigned int, CArenaRoundDef const &);

@@ -1,0 +1,24 @@
+diff --git a/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp b/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp
+@@ -0,0 +1,9 @@
++// public: __thiscall std::vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::~vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>(void)
++// Leaf: ??1?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007B9830.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++class CThingObject;
++template std::vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::~vector();
+diff --git a/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp b/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp
+@@ -0,0 +1,5 @@
++// public: virtual void * __thiscall CTCTavernBar::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCTCTavernBar@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007BAB30.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/7b/CTCTavernBar_CTCTavernBar_007b9fc0.cpp"

@@ -1,0 +1,10 @@
+diff --git a/01/22/global_GlobalMethodTailThunk0122a680_0122a680.cpp b/01/22/global_GlobalMethodTailThunk0122a680_0122a680.cpp
+new file mode 100644
+--- /dev/null
++++ b/01/22/global_GlobalMethodTailThunk0122a680_0122a680.cpp
+@@ -0,0 +1,5 @@
++// _$E2
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122A680.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/01/22/staticinit_GSystemManager_01223ff0.cpp"

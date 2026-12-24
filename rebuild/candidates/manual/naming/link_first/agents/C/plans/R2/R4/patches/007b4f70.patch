@@ -1,0 +1,115 @@
+diff --git a/00/7b/STLdequeCCrimeWaitingForBribe_Mpushbackauxv_007b4f70.cpp b/00/7b/STLdequeCCrimeWaitingForBribe_Mpushbackauxv_007b4f70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7b/STLdequeCCrimeWaitingForBribe_Mpushbackauxv_007b4f70.cpp
+@@ -0,0 +1,21 @@
++// protected: void __thiscall std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>::_M_push_back_aux_v(CCrimeWaitingForBribe const &)
++// Leaf: ?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXABVCCrimeWaitingForBribe@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007B4F70, 111 bytes (+1 int3), thiscall `ret 4`.
++// Callees: deque::_M_reallocate_map(size_type nodes_to_add, bool add_at_front) 0x007B4980, malloc 0x00BFEA0E.
++// Identity: called from the inline deque::push_back of back_insert_iterator<deque<CCrimeWaitingForBribe> >::operator=
++//   0x007B5270 and __copy 0x007B5400 (and a tail jump at 0x007B5108); the deque is CTCGuard::PendingCrimes.
++//   Catalog label "StdVector_PushBack" is descriptive.
++// Shape: STLport 4.5 `value_type __t_copy = __t; _M_reserve_map_at_back(); *(_M_finish._M_node + 1) =
++//   _M_map_size.allocate(buffer_size()); _Construct(_M_finish._M_cur, __t_copy); _M_finish._M_set_node(_M_finish._M_node
++//   + 1); _M_finish._M_cur = _M_finish._M_first;` (no EH: the TU is built without exceptions). The copy lives in
++//   edi/ebx from the entry; `_M_reserve_map_at_back(1)` is `if (2 > _M_map_size - (_M_finish._M_node - _M_map))
++//   _M_reallocate_map(1, false)`; allocate(0x80 / 8 = 16) folds to `malloc(0x80)`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_STLPORT_DEQUE_PUSH_BACK
++#define FABLE_STLPORT_DEQUE_PUSH_BACK_AUX_NOINLINE
++#define FABLE_RETAIL_TUTORIAL_CATEGORIES_PASS26
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_deque.h"
++#include "engine/CCrimeWaitingForBribe.h"
++template void std::deque<CCrimeWaitingForBribe>::_M_push_back_aux_v(CCrimeWaitingForBribe const &);
+diff --git a/00/7b/STL_copy_007b5400.cpp b/00/7b/STL_copy_007b5400.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7b/STL_copy_007b5400.cpp
+@@ -0,0 +1,84 @@
++// std::back_insert_iterator<std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>> std::__copy<CCrimeWaitingForBribe const *, std::back_insert_iterator<std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>>, int>(CCrimeWaitingForBribe const *, CCrimeWaitingForBrib
++// Leaf: ??$__copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007B5400, 105 bytes (+7 int3), `ret 10h`: /Gr __fastcall returning the 4-byte
++//   back_insert_iterator through the hidden pointer in ecx (it has a user constructor), `first` in edx, then last, the
++//   inserter by value, the tag reference and the distance pointer on the stack.
++// Callees: deque<CCrimeWaitingForBribe>::_M_push_back_aux_v 0x007B4F70 (the inline deque::push_back's slow path).
++// Identity: called by the CTCGuard transfer 0x007B3760 (call 0x007B381A: `copy(records.begin(), records.end(),
++//   back_inserter(PendingCrimes))` after the vector was loaded) and twice from 0x007B5546 / 0x007B5576. Catalog label
++//   "Vector_InsertRange_8byte_StdVector" is descriptive.
++// Shape: STLport `for (_Distance __n = __last - __first; __n > 0; --__n) { *__result = *__first; ++__first;
++//   ++__result; } return __result;` with the inserter's operator= (deque::push_back) inline: the container stays in
++//   esi, the count in ebx, the hidden result pointer in ecx (spilled to the `push ecx` word around the call); the
++//   empty range stores the inserter straight from its argument slot.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++inline void* operator new(unsigned int, void* p) { return p; }
++
++class CCrimeWaitingForBribe {                               // 8 bytes
++public:
++    long DeedHandle;                                        // +0x00
++    long Type;                                              // +0x04 EOpinionDeedType
++};
++
++namespace std {
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++
++template <class T> struct _Deque_iterator {
++    T*  _M_cur;                                             // +0x00
++    T*  _M_first;                                           // +0x04
++    T*  _M_last;                                            // +0x08
++    T** _M_node;                                            // +0x0c
++};
++
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class deque {
++public:
++    typedef T value_type;
++    _Deque_iterator<T> _M_start;                            // +0x00
++    _Deque_iterator<T> _M_finish;                           // +0x10
++    T**                _M_map;                              // +0x20
++    unsigned int       _M_map_size;                         // +0x24
++    void _M_push_back_aux_v(const value_type& __t);         // 0x007B4F70
++    void push_back(const value_type& __t)
++    {
++        if (this->_M_finish._M_cur != this->_M_finish._M_last - 1) {
++            _Construct(this->_M_finish._M_cur, __t);
++            ++this->_M_finish._M_cur;
++        }
++        else
++            _M_push_back_aux_v(__t);
++    }
++};
++
++template <class _Container> class back_insert_iterator {
++protected:
++    _Container* container;
++public:
++    explicit back_insert_iterator(_Container& __x) : container(&__x) { }
++    back_insert_iterator<_Container>& operator=(const typename _Container::value_type& __value)
++    {
++        container->push_back(__value);
++        return *this;
++    }
++    back_insert_iterator<_Container>& operator*() { return *this; }
++    back_insert_iterator<_Container>& operator++() { return *this; }
++};
++
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
++                              const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n) {
++        *__result = *__first;
++        ++__first;
++        ++__result;
++    }
++    return __result;
++}
++
++template back_insert_iterator<deque<CCrimeWaitingForBribe> > __fastcall
++__copy<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> >, int>(
++    const CCrimeWaitingForBribe*, const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> >,
++    const random_access_iterator_tag&, int*);
++}

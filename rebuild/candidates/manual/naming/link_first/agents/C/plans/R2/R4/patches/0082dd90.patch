@@ -1,0 +1,83 @@
+diff --git a/00/82/CTCBuyableHouse_CountMoneyBags_0082dd90.cpp b/00/82/CTCBuyableHouse_CountMoneyBags_0082dd90.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/82/CTCBuyableHouse_CountMoneyBags_0082dd90.cpp
+@@ -0,0 +1,78 @@
++// public: bool __thiscall CThingBuilding::IsLockable(void) const
++// Leaf: ?IsLockable@CThingBuilding@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0082DD90.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CTCBase;
++class CBaseObject;
++
++struct CBaseIntelligentPointer
++{
++    virtual void v00();
++    CBaseObject* m_pItem;                           // +0x04
++    CBaseObject* GetPItem() const;                  // 0x00A01B50
++};
++
++class CThingBuilding;
++
++template <class T>
++class CIntelligentPointer : public CBaseIntelligentPointer
++{ public:
++    T* Get() const { return (T*)GetPItem(); }
++};
++
++enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
++#include "engine/CVectorMap.h"
++typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++
++struct SThingNode {                                 // list<CIntelligentPointer<CThingBuilding>> node
++    SThingNode* next;
++    SThingNode* prev;
++    CIntelligentPointer<CThingBuilding> thing;              // +0x08
++};
++
++struct CTCThingList_0x21 {                          // the interface-0x21 component
++    unsigned char _pad_0x00[0xc];
++    SThingNode*   m_head;                           // +0x0c list header node
++};
++
++class CThingBuilding { public:
++    unsigned char _pad0[0x20];
++    unsigned long m_presentBits[9];                 // +0x20 interface-present bitset
++    CInterfaceMap m_interfaces;                     // +0x44
++    unsigned char _pad_0x54[0x3d];
++    unsigned char m_stateFlags;                     // +0x91 (bit 0 = dead)
++
++    unsigned long HasInterface(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
++    template<class T> bool GetInterface(T** ppOut, long interfaceType)
++    {
++        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
++            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
++            const CInterfaceMap* map = &m_interfaces;
++            const CInterfaceMap::value_type* it = map->LowerBound(type);
++            if (it == map->end() || interfaceType < it->first)
++                it = map->end();
++            *ppOut = (T*)it->second;
++            return true;
++        }
++        return false;
++    }
++    public: bool IsLockable() const;
++};
++
++inline bool IsThingAlive(const CIntelligentPointer<CThingBuilding>& p)
++{
++    return p.Get() && !(p.Get()->m_stateFlags & 1);
++}
++
++bool CThingBuilding::IsLockable() const
++{
++    CTCThingList_0x21* list;
++    if (const_cast<CThingBuilding*>(this)->GetInterface(&list, 0x21)) {
++        long count = 0;
++        for (SThingNode* node = list->m_head->next; node != list->m_head; node = node->next)
++            if (IsThingAlive(node->thing) && node->thing.Get()->HasInterface(0x26))
++                ++count;
++        return count > 0;
++    }
++    return false;
++}

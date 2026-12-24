@@ -1,0 +1,446 @@
+diff --git a/00/76/STL_unguardedlinearinsert_00769d00.cpp b/00/76/STL_unguardedlinearinsert_00769d00.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/STL_unguardedlinearinsert_00769d00.cpp
+@@ -0,0 +1,22 @@
++// void std::__unguarded_linear_insert<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, NParticleEngine::CParticleUpdateParameters<unsigned long, unsign
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@U10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00769D00, 77 bytes (+int3 pad to 80), `ret 14h`.
++// Callers: 0x0076A3DF (__unguarded_insertion_sort_aux 0x0076A3B0) and 0x0076B631 (__linear_insert 0x0076B5D0).
++// Callee: CBaseClass::~CBaseClass 0x0099A2E0 (the by-value val is destroyed by the callee, `lea ecx,[esp+0Ch]`).
++// Element: the landed siblings' 16-byte pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<ul,ul> > (0x00769EA0
++//   __copy_backward, 0x00769E20 __push_heap, 0x0076A4E0 __adjust_heap, 0x0076BB70 __insertion_sort): the descriptor is
++//   polymorphic (vtable 0x0125FEE4 at +4 of the pair), so the implicit operator= skips that word, the implicit copy
++//   constructor stores the vtable immediate, and every by-value or local copy is destroyed through the
++//   compiler-generated destructor, which only calls CBaseClass::~CBaseClass 0x0099A2E0. Key compares are UNSIGNED.
++// Shape: STLport `__unguarded_linear_insert(last, val, comp)`, /Gr (__fastcall: last in ecx; val and the comparator
++//   on the stack). The copy loop strength-reduces a second pointer at next + 0xC for the two payload words.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__unguarded_linear_insert(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/global_CopyBackwardPairULongUpdateParamDesc00769ea0_00769ea0.cpp b/00/76/global_CopyBackwardPairULongUpdateParamDesc00769ea0_00769ea0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/global_CopyBackwardPairULongUpdateParamDesc00769ea0_00769ea0.cpp
+@@ -0,0 +1,12 @@
++// std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> * std::__copy_backward<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned lo
++// Leaf: ??$__copy_backward@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00769EA0, length 68 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >* __fastcall std::__copy_backward(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::random_access_iterator_tag const&, int*);
+diff --git a/00/76/STL_unguardedinsertionsortaux_0076a3b0.cpp b/00/76/STL_unguardedinsertionsortaux_0076a3b0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/STL_unguardedinsertionsortaux_0076a3b0.cpp
+@@ -0,0 +1,21 @@
++// void std::__unguarded_insertion_sort_aux<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, NParticleEngine::CParticleUpdateParameters<unsigned long, u
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@00V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076A3B0, 65 bytes, `ret 8`.
++// Callers: 0x0076AAD7, 0x0076BF3C, 0x0076C1F9 (the sort 0x0076C1A0's inlined __final_insertion_sort).
++// Callee: __unguarded_linear_insert 0x00769D00 (same instantiation, destroys its by-value argument itself).
++// Element: the landed siblings' 16-byte pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<ul,ul> > (0x00769EA0
++//   __copy_backward, 0x00769E20 __push_heap, 0x0076A4E0 __adjust_heap, 0x0076BB70 __insertion_sort): the descriptor is
++//   polymorphic (vtable 0x0125FEE4 at +4 of the pair), so the implicit operator= skips that word, the implicit copy
++//   constructor stores the vtable immediate, and every by-value or local copy is destroyed through the
++//   compiler-generated destructor, which only calls CBase::~CBase 0x0099A2E0. Key compares are UNSIGNED.
++// Shape: STLport `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)`, /Gr: the comparator is loaded once into
++//   ebx; `_Tp(*i)` is built in the argument area (key, vtable immediate, Callback, Index).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__unguarded_insertion_sort_aux(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/STL_unguardedpartition_0076aa30.cpp b/00/76/STL_unguardedpartition_0076aa30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/STL_unguardedpartition_0076aa30.cpp
+@@ -0,0 +1,22 @@
++// std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> * std::__unguarded_partition<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsig
++// Leaf: ??$__unguarded_partition@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@0U10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076AA30, 148 bytes, `ret 14h`.
++// Caller: 0x0076C10B (the introsort loop 0x0076C080 of the same instantiation).
++// Callee: CBaseClass::~CBaseClass 0x0099A2E0 (the swap temporary after every swap, then the by-value pivot on return).
++// Element: the landed siblings' 16-byte pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<ul,ul> > (0x00769EA0
++//   __copy_backward, 0x00769E20 __push_heap, 0x0076A4E0 __adjust_heap, 0x0076BB70 __insertion_sort): the descriptor is
++//   polymorphic (vtable 0x0125FEE4 at +4 of the pair), so the implicit operator= skips that word, the implicit copy
++//   constructor stores the vtable immediate, and every by-value or local copy is destroyed through the
++//   compiler-generated destructor, which only calls CBaseClass::~CBaseClass 0x0099A2E0. Key compares are UNSIGNED.
++// Shape: STLport `__unguarded_partition(first, last, pivot, comp)`, /Gr (__fastcall: first in ecx, last in edx, pivot
++//   and comparator on the stack), both scans rotated; `iter_swap(first, last)` is inlined with a real frame
++//   temporary (`_Tp tmp = *a; *a = *b; *b = tmp;`, destroyed at the end of each swap).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >* __fastcall std::__unguarded_partition(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/STL_makeheap_0076abe0.cpp b/00/76/STL_makeheap_0076abe0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/STL_makeheap_0076abe0.cpp
+@@ -0,0 +1,22 @@
++// void std::__make_heap<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>, std::pair<unsigned long, NParticleEngine::CParticleUpd
++// Leaf: ??$__make_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@U12@H@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@0PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076ABE0, 97 bytes, `ret 0Ch`.
++// Callers: 0x0076AFA9 (sort_heap/partial-sort path 0x0076AF10) and 0x0076BBD4 (__partial_sort 0x0076BBC0).
++// Callee: the landed __adjust_heap 0x0076A4E0 (same instantiation; it destroys its by-value argument).
++// Element: the landed siblings' 16-byte pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<ul,ul> > (0x00769EA0
++//   __copy_backward, 0x00769E20 __push_heap, 0x0076A4E0 __adjust_heap, 0x0076BB70 __insertion_sort): the descriptor is
++//   polymorphic (vtable 0x0125FEE4 at +4 of the pair), so the implicit operator= skips that word, the implicit copy
++//   constructor stores the vtable immediate, and every by-value or local copy is destroyed through the
++//   compiler-generated destructor, which only calls CBase::~CBase 0x0099A2E0. Key compares are UNSIGNED.
++// Shape: STLport `__make_heap(first, last, comp, _Tp*, _Distance*)` -- the byte twin of the landed-shape 0x0076A480
++//   except that `_Tp(first[parent])` stores the descriptor's vtable immediate instead of copying the word at +4.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__make_heap(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, int*);
+diff --git a/00/76/STL_linearinsert_0076b5d0.cpp b/00/76/STL_linearinsert_0076b5d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/STL_linearinsert_0076b5d0.cpp
+@@ -0,0 +1,24 @@
++// void std::__linear_insert<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::
++// Leaf: ??$__linear_insert@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0U10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076B5D0, 115 bytes (+int3 pad to 128), `ret 14h`.
++// Caller: the landed __insertion_sort 0x0076BB70 (0x0076BBAA).
++// Callees: the landed __copy_backward 0x00769EA0 (first, last, last + 1, random_access_iterator_tag&, null distance),
++//   __unguarded_linear_insert 0x00769D00, CBaseClass::~CBaseClass 0x0099A2E0 (the by-value val, once per branch).
++// Element: the landed siblings' 16-byte pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<ul,ul> > (0x00769EA0
++//   __copy_backward, 0x00769E20 __push_heap, 0x0076A4E0 __adjust_heap, 0x0076BB70 __insertion_sort): the descriptor is
++//   polymorphic (vtable 0x0125FEE4 at +4 of the pair), so the implicit operator= skips that word, the implicit copy
++//   constructor stores the vtable immediate, and every by-value or local copy is destroyed through the
++//   compiler-generated destructor, which only calls CBaseClass::~CBaseClass 0x0099A2E0. Key compares are UNSIGNED.
++// Shape: STLport `__linear_insert(first, last, val, comp)`, /Gr (__fastcall: first in ecx, last in edx). copy_backward
++//   resolves through the inline pointer dispatch to `__copy_backward(first, last, result, random_access_iterator_tag(),
++//   (ptrdiff_t*)0)`, the empty tag homed in the dead comparator slot (`lea eax,[esp+1Ch]`); `*first = val` copies
++//   key, Callback and Index. The else branch rebuilds `val` in the argument area for the unguarded insert.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__linear_insert(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/std_sortheap_0076b650.cpp b/00/76/std_sortheap_0076b650.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/std_sortheap_0076b650.cpp
+@@ -0,0 +1,24 @@
++// void std::sort_heap<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>>(std::pair<unsigned long, NParticleEngine::CParticleUpdat
++// Leaf: ??$sort_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076B650, length 171 bytes (+ int3 padding), `ret 4` (first/last in ecx/edx,
++//   the empty comparator on the stack -- the SGI algorithm TUs are /Gr).
++// Identity: the element is 16 bytes (`and eax,-10h ; cmp eax,10h`) = { unsigned long ; CParticleUpdateParamDesc<unsigned
++//   long,unsigned long> } (Ego_r.pdb: descriptor 12 bytes, vptr +0, Callback +4, Index +8; vtable 0x0125FEE4), the element
++//   model of the landed __pop_heap_aux 0x0076AC70 and __adjust_heap 0x0076A4E0 of the same instantiation. The catalog label
++//   `_Sort_heap<..., CParticleUpdateParameters<ul,ul>::CParticleUpdateCCompareParamDesc<ul> >` names the comparator; the
++//   function is the STLport sort_heap.
++// Callees: __adjust_heap @ 0x0076A4E0 (landed; ecx first, edx hole, then len, the 16-byte value and the comparator, `ret 18h`),
++//   CBaseClass::~CBaseClass @ 0x0099A2E0 (destroys the T(*(last - 1)) temporary).
++// Shape: `while (last - first > 1) pop_heap(first, last--, comp)` with pop_heap, __pop_heap_aux and __pop_heap all inline: the
++//   temporary is the 16-byte frame local (vptr immediate stored by the implicit copy ctor), the root goes to the back slot by
++//   the implicit pair assignment (three dwords, no vptr), the __adjust_heap value is built in the argument area by STLport's
++//   explicit pair copy constructor; `last - 1 - first` is kept as `-12 - first + esi` with esi = &(last - 1)->Index.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::sort_heap(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/STL_insertionsort_0076bb70.cpp b/00/76/STL_insertionsort_0076bb70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/STL_insertionsort_0076bb70.cpp
+@@ -0,0 +1,23 @@
++// void std::__insertion_sort<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>>(std::pair<unsigned long, NParticleEngine::CPartic
++// Leaf: ??$__insertion_sort@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076BB70, 80 bytes.
++// 4-byte comparator on the stack -- the SGI/STLport algorithm TUs are /Gr).
++// Callee: 0x0076B5D0 __linear_insert(first, last, value, comp) (manifest "Vector_Insert_ParticleUpdateParam_Backward";
++// only this body calls it; it destroys its by-value parameter with CBase::~CBase @ 0x0099A2E0).
++// Element: the vtable stored at +4 of the argument copy, 0x0125FEE4, is NParticleEngine::CParticleUpdateParamDesc's
++// (rtti-vtables.tsv); Ego_r.pdb gives CParticleUpdateParamDesc<unsigned long,unsigned long> 0x0C bytes = vptr +0,
++// Callback +4, Index +8 -- the same model as the landed sibling heap 0x0076A4E0.
++// Label: catalogued as `_Insertion_sort1<pair<long,long>*, CKeyPairCompareLess<long,long> >` (propagated); the code is
++// STLport's `__insertion_sort`.
++// Shape: STLport's explicit pair copy constructor builds the by-value `*i` in the argument area (`sub esp,10h ; mov
++// eax,esp`): the key, the descriptor's vtable immediate (its implicit copy constructor) and its two members, read
++// through a second induction pointer (`lea edi,[esi+0Ch]`, `[edi-4]`, `[edi]`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__insertion_sort(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/std_partialsort_0076bbc0.cpp b/00/76/std_partialsort_0076bbc0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/std_partialsort_0076bbc0.cpp
+@@ -0,0 +1,15 @@
++// void std::__partial_sort<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::C
++// Leaf: ??$__partial_sort@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@000V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076BBC0, 167 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__partial_sort(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/std_introsortloop_0076c080.cpp b/00/76/std_introsortloop_0076c080.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/std_introsortloop_0076c080.cpp
+@@ -0,0 +1,12 @@
++// void std::__introsort_loop<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, int, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned l
++// Leaf: ??$__introsort_loop@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@HV?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@00HV?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076C080, 213 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__introsort_loop(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, int, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/76/global_SortSElement160076c1a0_0076c1a0.cpp b/00/76/global_SortSElement160076c1a0_0076c1a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/global_SortSElement160076c1a0_0076c1a0.cpp
+@@ -0,0 +1,12 @@
++// void std::sort<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>>(std::pair<unsigned long, NParticleEngine::CParticleUpdatePara
++// Leaf: ??$sort@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076C1A0, oracle length 115 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::sort(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);
+diff --git a/00/af/NParticleEngineCParticleSystem_Update_00af59a0.cpp b/00/af/NParticleEngineCParticleSystem_Update_00af59a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/af/NParticleEngineCParticleSystem_Update_00af59a0.cpp
+@@ -0,0 +1,147 @@
++// NParticleEngine::CParticleSystem::Update(const CParticleUpdateParameters<unsigned long, unsigned long>& params) -- per-frame update: reset the global alpha, take the emitter's update parameters, let every component contribute its parameters, sort both parameter maps, then update the enabled components; when none reports live content the system is marked dead and its particles and decals are destroyed
++// Leaf: Update
++// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF59A0, 280 bytes, `ret 4`. PDB: ?Update@CParticleSystem@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@@Z.
++// Callees: vector<pair<unsigned long, C3DVector> >::operator= 0x006E2000 and vector<pair<unsigned long,
++//   CParticleUpdateParamDesc> >::operator= 0x006E22F0 (both catalogued as propagated std/CCombatWheel names), SGI
++//   sort<...>(first, last, comp) 0x0076C000 / 0x0076C1A0 (`__fastcall`, comparator by value), CParticleSystem::
++//   DeleteAllParticles 0x00AF56E0 and DeleteAllDecals 0x00AF5770; CPSCBase virtual slots 8 (+0x20, one-argument pre-update,
++//   descriptive name), 9 (+0x24) Update(CParticleSystem&, const CParticleUpdateParameters&, bool&) and 10 (+0x28)
++//   CollectUpdateParameters(CParticleUpdateParameters&, const unsigned long&) (PDB, CPSCUpdateNormal overrides).
++// Layout: CParticleUpdateParameters<ulong, ulong> (retail 0x24: vptr, VectorParams +4, UpdateParams +0x14, each a 0x10-byte
++//   CVectorMap {12-byte STLport vector, empty comparator +0x0C, Dirty +0x0D}); CPSCBase {vptr, ParticleSystem +4,
++//   UpdateStarted:1 / Initialised:1 +8}; CComponentInstance InstanceName +0x10; CParticleSystem as in 0x00AF4100
++//   (UpdateParameters +0x24, flag byte +0x50, GlobalAlpha +0x54).
++// Shape: the parameters are copied by the implicit operator= of the polymorphic CParticleUpdateParameters (no vptr copy:
++//   vector operator= out of line, then the Dirty byte); CVectorMap::Sort is inline (`if (Dirty) { sort(...); Dirty = false; }`);
++//   per-iteration instance references give the second induction pointer; `alive` is a frame byte passed by reference.
++//   After the copy a named reference to UpdateParameters carries every later use (the CollectUpdateParameters / PreUpdate /
++//   Update argument and both Sort calls), so its address stays in edi and params in ebx as retail.
++#include "stlport/fable_containers.h"
++namespace NParticleEngine {
++
++class CParticleSystem;
++struct C3DVector { float X, Y, Z; };
++
++
++template <class K, class V> struct pair { K first; V second; };
++
++template <class T> struct vector {
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    T* begin() const { return _M_start; }
++    T* end() const { return _M_finish; }
++    vector& operator=(const vector& other);        // 0x006E2000 / 0x006E22F0
++};
++
++template <class T, class Compare> void __fastcall sort(T* first, T* last, Compare comp);   // 0x0076C000 / 0x0076C1A0
++
++template <class K, class V, class C> class CVectorMap {
++public:
++    vector<pair<K, V> > Vector;                    // +0x00
++    C                   Compare;                   // +0x0c
++    bool                Dirty;                     // +0x0d
++    void Sort()
++    {
++        if (Dirty) {
++            sort(Vector.begin(), Vector.end(), Compare);
++            Dirty = false;
++        }
++    }
++};
++
++template <class A, class B> class CParticleUpdateParameters {   // retail 0x24 bytes
++public:
++    template <class K> struct CParticleUpdateCCompareVector {};
++    template <class K> struct CParticleUpdateCCompareParamDesc {};
++    virtual ~CParticleUpdateParameters();
++    CVectorMap<unsigned long, C3DVector, CParticleUpdateCCompareVector<unsigned long> > VectorParams;                       // +0x04
++    CVectorMap<unsigned long, std::vector<A, B>, CParticleUpdateCCompareParamDesc<unsigned long> > UpdateParams; // +0x14
++};
++typedef CParticleUpdateParameters<unsigned long, unsigned long> CUpdateParameters;
++
++class CPSCBase {
++public:
++    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
++    virtual void v05(); virtual void v06(); virtual void v07();
++    virtual void PreUpdate(const CUpdateParameters& params);                                         // slot 8
++    virtual void Update(CParticleSystem& system, const CUpdateParameters& params, bool& alive);      // slot 9
++    virtual void CollectUpdateParameters(CUpdateParameters& params, const unsigned long& name);      // slot 10
++    CParticleSystem* ParticleSystem;               // +0x04
++    bool             UpdateStarted : 1;            // +0x08
++    bool             Initialised : 1;
++};
++
++#include "engine/CCountedPointer.h"
++
++class CComponentInstance {                         // 0x14 bytes, vtable 0x0129F478
++public:
++    virtual ~CComponentInstance();
++    CCountedPointer<CPSCBase> Component;           // +0x04
++    bool                      Enabled;             // +0x0c
++    unsigned long             InstanceName;        // +0x10
++};
++
++struct SComponentEntry {                           // pair<EPSCType, CComponentInstance>, 0x18 bytes
++    unsigned long      first;
++    CComponentInstance second;
++};
++
++class CParticleSystem {
++public:
++    virtual ~CParticleSystem();
++    void*                    PParentEmitter;       // +0x04
++    void*                    PEngine;              // +0x08
++    vector<SComponentEntry>  Components;           // +0x0c CVectorMap<EPSCType, CComponentInstance>
++    bool                     ComponentsDirty;      // +0x18
++    void*                    Particles;            // +0x1c STLport list
++    void*                    Decals;               // +0x20 STLport list
++    CUpdateParameters        UpdateParameters;     // +0x24
++    long                     NoActiveParticles;    // +0x48
++    long                     NoActiveDecals;       // +0x4c
++    bool                     Initialised : 1;      // +0x50
++    bool                     Enabled : 1;
++    bool                     Dead : 1;
++    bool                     NormalisedTimeEnabled : 1;
++    bool                     UseAllAttractors : 1;
++    bool                     Visible : 1;
++    bool                     StayWithEmitter : 1;
++    bool                     ScaleParticles : 1;
++    float                    GlobalAlpha;          // +0x54
++    void DeleteAllParticles();                     // 0x00AF56E0
++    void DeleteAllDecals();                        // 0x00AF5770
++    void Update(const CUpdateParameters& params);
++};
++
++void CParticleSystem::Update(const CUpdateParameters& params)
++{
++    GlobalAlpha = 1.0f;
++    UpdateParameters = params;
++    CUpdateParameters& parameters = UpdateParameters;
++    SComponentEntry* it;
++    for (it = Components.begin(); it != Components.end(); ++it) {
++        CComponentInstance& instance = it->second;
++        instance.Component->CollectUpdateParameters(parameters, instance.InstanceName);
++        instance.Component->UpdateStarted = false;
++    }
++    parameters.VectorParams.Sort();
++    parameters.UpdateParams.Sort();
++    bool alive = false;
++    for (it = Components.begin(); it != Components.end(); ++it) {
++        CComponentInstance& instance = it->second;
++        if (instance.Enabled) {
++            if (!instance.Component->UpdateStarted)
++                instance.Component->PreUpdate(parameters);
++            instance.Component->Update(*this, parameters, alive);
++        }
++    }
++    if (!alive) {
++        Initialised = false;
++        DeleteAllParticles();
++        DeleteAllDecals();
++        Dead = true;
++    }
++}
++
++} // namespace NParticleEngine
+diff --git a/00/76/std_Pushheap_00769e20.cpp b/00/76/std_Pushheap_00769e20.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/76/std_Pushheap_00769e20.cpp
+@@ -0,0 +1,25 @@
++// void std::__push_heap<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, int, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>:
++// Leaf: ??$__push_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@HU12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@HHU10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Flags: /Gr
++// Retail: Fable.exe @ 0x00769E20, 128 bytes (/O2). Callee: 0x0099A2E0 (the CBase-style base destructor
++// that only restores the base vtable) on the by-value argument's descriptor.
++// Shape: STLport `__push_heap` (catalog `_Push_heap`) (`hole > top` test, rotated loop) over a 16-byte element with an
++// UNSIGNED key compare (`cmp [edi],ebp ; jae`). The element copy skips the word at +4: the pair's
++// second member is polymorphic (Ego_r.pdb CParticleUpdateParamDesc<ul,ul>, 12 bytes: vptr +0,
++// Callback +4, Index +8) and the implicit operator= never assigns a vptr. The callee destroys its
++// by-value argument at the end: the descriptor declares no destructor, so its compiler-generated one
++// drops the vtable reset and just calls the base destructor (0x0099A2E0) on `val.second` (`lea
++// ecx,[esp+18h]`). `ret 18h` = top + 16-byte pair + 4-byte empty comparator. The propagated label
++// pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> is wrong: this body sits beside
++// 0x00769EA0 (the landed __copy_backward over the same 16-byte particle-desc pairs).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > CKeyedDesc;
++template void __fastcall std::__push_heap(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, int, int, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>);

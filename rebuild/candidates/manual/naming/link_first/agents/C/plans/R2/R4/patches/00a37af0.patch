@@ -1,0 +1,65 @@
+diff --git a/00/a3/std_destroyaux_00a37af0.cpp b/00/a3/std_destroyaux_00a37af0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a3/std_destroyaux_00a37af0.cpp
+@@ -0,0 +1,60 @@
++// void std::__destroy_aux<CClassTypeInfo *>(CClassTypeInfo *, CClassTypeInfo *, std::__false_type const &)
++// Leaf: ??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A37AF0, length 88 bytes (padded to 96).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++extern "C" void __cdecl free(void* p);      // 0x00BFEA14
++class CCharString { public:
++    void* m_pData;
++    ~CCharString();                         // 0x0099EAE0
++};
++namespace std {
++struct __false_type { };
++template <class T> inline void _Destroy(T* p) { p->~T(); }
++struct _List_node_base {
++    _List_node_base* _M_next;
++    _List_node_base* _M_prev;
++};
++template <class T> struct _List_node : _List_node_base {
++    T _M_data;
++};
++template <class T> struct allocator {
++    void deallocate(T* p, unsigned int) { if (p) free(p); }
++};
++template <class T, class A> struct _STLP_alloc_proxy : A {
++    T _M_data;
++};
++template <class T> struct _List_base {
++    _STLP_alloc_proxy<_List_node<T>*, allocator<_List_node<T> > > _M_node;
++    void clear()
++    {
++        _List_node<T>* cur = (_List_node<T>*)_M_node._M_data->_M_next;
++        while (cur != _M_node._M_data) {
++            _List_node<T>* tmp = cur;
++            cur = (_List_node<T>*)cur->_M_next;
++            _M_node.deallocate(tmp, 1);
++        }
++        _M_node._M_data->_M_next = _M_node._M_data;
++        _M_node._M_data->_M_prev = _M_node._M_data;
++    }
++    ~_List_base()
++    {
++        clear();
++        _M_node.deallocate(_M_node._M_data, 1);
++    }
++};
++template <class T> struct list : _List_base<T> { };
++}
++class CClassTypeInfo { public:                        // 20-byte element
++    std::list<long> m_items;                // +0x00
++    long m_values[3];                       // +0x04
++    CCharString m_name;                     // +0x10
++};
++namespace std {
++template <class _ForwardIter>
++void __fastcall __destroy_aux(_ForwardIter first, _ForwardIter last, const __false_type&)
++{
++    for (; first != last; ++first)
++        _Destroy(&*first);
++}
++template void __fastcall __destroy_aux(CClassTypeInfo*, CClassTypeInfo*, const __false_type&);
++}

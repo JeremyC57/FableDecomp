@@ -1,0 +1,18 @@
+diff --git a/00/46/CRetailVectorelem24_resize_0046ffd0.cpp b/00/46/CRetailVectorelem24_resize_0046ffd0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/46/CRetailVectorelem24_resize_0046ffd0.cpp
+@@ -0,0 +1,13 @@
++// public: void __thiscall std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>::resize(unsigned int, CAppearanceModifierGraphics::CEntry const &)
++// Leaf: ?resize@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEXIABUCEntry@CAppearanceModifierGraphics@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046FFD0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#include "stlport/fable_containers.h"
++#include "engine/CAppearanceModifierGraphics.h"
++typedef CAppearanceModifierGraphics::CEntry TEntry;
++template <> TEntry* std::vector<TEntry>::erase(TEntry* first, TEntry* last);                              // 0x00470019
++template <> void std::vector<TEntry>::_M_fill_insert(TEntry* where, unsigned int count, const TEntry& value);   // 0x0047005B
++template void std::vector<TEntry>::resize(unsigned int n, const TEntry& value);

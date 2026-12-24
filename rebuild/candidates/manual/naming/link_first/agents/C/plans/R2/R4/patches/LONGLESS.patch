@@ -1,0 +1,30 @@
+diff --git a/00/77/global_Pushheap_00776750.cpp b/00/77/global_Pushheap_00776750.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/77/global_Pushheap_00776750.cpp
+@@ -0,0 +1,10 @@
++// void std::__push_heap<long *, int, long, std::less<long>>(long *, int, int, long, std::less<long>)
++// Leaf: ??$__push_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00776750, 75 bytes, `ret 0xc`.  No callees.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#include "stlport/fable_containers.h"
++template void __fastcall std::__push_heap(long*, int, int, long, std::less<long>);
+diff --git a/00/77/std_Sortheap_00777ee0.cpp b/00/77/std_Sortheap_00777ee0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/77/std_Sortheap_00777ee0.cpp
+@@ -0,0 +1,10 @@
++// void std::sort_heap<long *, std::less<long>>(long *, long *, std::less<long>)
++// Leaf: ??$sort_heap@PAJU?$less@J@std@@@std@@YIXPAJ0U?$less@J@0@@Z
++// Retail: Fable.exe @ 0x00777EE0, 123 bytes (/O2). Callee: STLport __push_heap<long*,int,long,less<long>> (catalog `_Push_heap<float*,...>`, propagated)
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#include "stlport/fable_containers.h"
++template void __fastcall std::sort_heap(long*, long*, std::less<long>);

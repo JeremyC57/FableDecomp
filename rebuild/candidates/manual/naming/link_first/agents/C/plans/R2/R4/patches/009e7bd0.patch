@@ -1,0 +1,23 @@
+diff --git a/00/9e/CSymbolMap_scalardeletingdestructor_009e7bd0.cpp b/00/9e/CSymbolMap_scalardeletingdestructor_009e7bd0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9e/CSymbolMap_scalardeletingdestructor_009e7bd0.cpp
+@@ -0,0 +1,18 @@
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++class CCharString;
++class CSymbolMap { public: class CSymbolInfo; };
++#pragma optimize("t", on)
++extern void __fastcall DestructFirstMember_004ad4a0(void* member);
++
++extern void __fastcall CSymbolMap_Destruct(void* map);
++template <> std::vector<std::pair<CCharString, CSymbolMap::CSymbolInfo>, std::allocator<std::pair<CCharString, CSymbolMap::CSymbolInfo> > >::~vector();  // 0x006FCF10
++void* __fastcall CSymbolMap_CompositeScalarDeletingDestructor(void* map, int, unsigned int flags)
++{
++    DestructFirstMember_004ad4a0(static_cast<unsigned char*>(map) + 20);
++    ((std::vector<std::pair<CCharString, CSymbolMap::CSymbolInfo>, std::allocator<std::pair<CCharString, CSymbolMap::CSymbolInfo> > >*)(static_cast<unsigned char*>(map) + 4))->~vector();
++    CSymbolMap_Destruct(map);
++    if (flags & 1)
++        operator delete(map);
++    return map;
++}

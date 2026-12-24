@@ -1,0 +1,10 @@
+diff --git a/00/48/RBTree_GetMaxNode_00485616.cpp b/00/48/RBTree_GetMaxNode_00485616.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/48/RBTree_GetMaxNode_00485616.cpp
+@@ -0,0 +1,5 @@
++#define FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#include "stlport/fable_map.h"
++#pragma optimize("s", on)
++void** __fastcall GetMaxNode(void** iterator){*iterator=std::_Rb_global<bool>::_M_decrement((std::_Rb_tree_node_base*)*iterator);return iterator;}

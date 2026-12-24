@@ -1,0 +1,38 @@
+diff --git a/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp b/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp
+@@ -0,0 +1,33 @@
++// CTCSkeletalMorph::CSkeletalMorph * std::__uninitialized_copy<CTCSkeletalMorph::CSkeletalMorph const *, CTCSkeletalMorph::CSkeletalMorph *>(CTCSkeletalMorph::CSkeletalMorph const *, CTCSkeletalMorph::CSkeletalMorph const *, CTCSkeletalMorph::CSkeletalMorph *, std::__false_type const &)
++// Leaf: ??$__uninitialized_copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00786E40, length 60 bytes, `ret 8`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
++
++namespace std {
++struct __false_type { __false_type() { } };
++}     // STLport empty tag; passed by const reference (one stack slot)
++
++class CCharString { public:
++    void* m_pStringData;                        // +0x00
++    CCharString(const CCharString& other);      // 0x0099EC30
++};
++
++class CTCSkeletalMorph { public:
++class CSkeletalMorph { public:                // 12 bytes
++    long        m_id;                           // +0x00
++    CCharString m_name;                         // +0x04
++    long        m_value;                        // +0x08
++};
++};
++
++namespace std {
++template <class T0, class T1> T1 __fastcall __uninitialized_copy(T0, T0, T1, std::__false_type const&);
++template <> CTCSkeletalMorph::CSkeletalMorph* __fastcall __uninitialized_copy<CTCSkeletalMorph::CSkeletalMorph const*, CTCSkeletalMorph::CSkeletalMorph* >(CTCSkeletalMorph::CSkeletalMorph const* first, CTCSkeletalMorph::CSkeletalMorph const* last, CTCSkeletalMorph::CSkeletalMorph* result, std::__false_type const&)
++{
++    CTCSkeletalMorph::CSkeletalMorph* cur = result;
++    for (; first != last; ++first, ++cur)
++        new (cur) CTCSkeletalMorph::CSkeletalMorph(*first);
++    return cur;
++}
++}

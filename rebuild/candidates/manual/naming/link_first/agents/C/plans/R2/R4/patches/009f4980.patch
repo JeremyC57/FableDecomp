@@ -1,0 +1,30 @@
+diff --git a/00/9f/CScratchBuffer_Lock_009f4980.cpp b/00/9f/CScratchBuffer_Lock_009f4980.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9f/CScratchBuffer_Lock_009f4980.cpp
+@@ -0,0 +1,25 @@
++// public: bool __thiscall CScratchBuffer::Lock(void **)
++// Leaf: ?Lock@CScratchBuffer@@QAE_NPAPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009F4980.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CNavRegion;
++
++class CScratchBuffer { public:
++    int field_0;
++    int field_4;
++    CNavRegion* region;   // +8
++    char flag;            // +0xc
++
++    public: bool Lock(void **);
++};
++
++bool CScratchBuffer::Lock(void ** out_)
++{
++    CNavRegion** out = (CNavRegion**)(out_);
++    if (!flag) {
++        *out = region;
++        flag = 1;
++        return true;
++    }
++    return false;
++}

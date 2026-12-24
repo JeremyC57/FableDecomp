@@ -1,0 +1,28 @@
+diff --git a/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp b/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
+@@ -0,0 +1,23 @@
++// public: virtual void * __thiscall CBBBSoundPhysicalAllocator::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F9E0, oracle length 31 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++namespace LHA {
++class CAllocator {                                          // vtable 0x0129D264 (RTTI .?AVCAllocator@LHA@@), slots 1 and 2 pure
++public:
++    virtual ~CAllocator() { }
++    virtual void* Allocate(void* argument) = 0;             // descriptive
++    virtual void Free(void* argument) = 0;                  // descriptive
++};
++}
++class CBBBSoundPhysicalAllocator : public LHA::CAllocator {          // vtable 0x0129D2A4 (RTTI)
++public:
++    virtual void* Allocate(void* argument);
++    virtual void Free(void* argument);
++};
++namespace {
++void* MakeOne()
++{
++    return new CBBBSoundPhysicalAllocator;
++}
++}

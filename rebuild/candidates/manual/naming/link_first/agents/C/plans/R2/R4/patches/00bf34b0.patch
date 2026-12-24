@@ -1,0 +1,14 @@
+diff --git a/00/bf/CEngineDynamic3DResourceCIndexBuffer3_scalardeletingdestructor_00bf34b0.cpp b/00/bf/CEngineDynamic3DResourceCIndexBuffer3_scalardeletingdestructor_00bf34b0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/bf/CEngineDynamic3DResourceCIndexBuffer3_scalardeletingdestructor_00bf34b0.cpp
+@@ -0,0 +1,9 @@
++// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
++struct CEngineDynamic3DResource { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++void __cdecl operator delete(void* p);
++class CIndexBuffer { public: virtual  ~CIndexBuffer(); };  // PDB declaration (bodiless)
++void* CEngineDynamic3DResource::ScalarDeletingDestructor(unsigned flags) {
++    ((CIndexBuffer*)this)->CIndexBuffer::~CIndexBuffer();
++    if (flags & 1) ::operator delete(this);
++    return this;
++}

@@ -1,0 +1,27 @@
+diff --git a/00/59/std_adjustheap_00593e3e.cpp b/00/59/std_adjustheap_00593e3e.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/59/std_adjustheap_00593e3e.cpp
+@@ -0,0 +1,22 @@
++// std::__adjust_heap(std::pair<long,CDefPointer<const CContextSensitiveItemDef> >*, long, long, pair, CContextSensitivePriorityCompare) -- Dinkumware heap sift-down of (priority, context-sensitive item def pointer) pairs with an out-of-line priority comparator, then _Push_heap @ 0x00593965; destroys the by-value pair
++// Flags: /Gr
++// Leaf: ??$__adjust_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@HU12@VCContextSensitivePriorityCompare@@@std@@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593e3e, 125 bytes (`ret 10h`).
++// Callees (all out of line in this size-optimised TU): CContextSensitivePriorityCompare::operator()
++// 0x005928A8 (thiscall on the comparator's stack slot), pair::operator= 0x0059308A, the pair copy
++// constructor 0x00592DFB (builds the by-value argument in its slot: `push ecx ; push ecx ; mov ecx,esp`),
++// _Push_heap 0x00593965, ~pair 0x005930F3 (the callee destroys its by-value parameter).
++// first in ecx, hole in edx (link-time __fastcall); bottom, the 8-byte pair and the comparator follow.
++// Shape: the unaligned address, the `ebp` frame with `leave`, the `jmp` to the loop test and the
++// out-of-line one-line helpers mark a /O1 TU: `// Names (agentNF20, 2026-11-11): STLport 4.6 std::__adjust_heap (the sibling of __push_heap 0x00593965 and the landed
++//   __unguarded_linear_insert 0x00593924) over the std::pair (U) whose dtor is FableWin.pdb
++//   ??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ 0x005930F3 (was the row-namespace FableHeap_00593e3e stand-in).
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++#include "engine/CContextSensitivePriorityCompare.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++#pragma optimize("s", on)
++template void __fastcall std::__adjust_heap<std::pair<long, CDefPointer<CContextSensitiveItemDef const> > *, int, std::pair<long, CDefPointer<CContextSensitiveItemDef const> >, CContextSensitivePriorityCompare>(std::pair<long, CDefPointer<CContextSensitiveItemDef const> > *, int, int, std::pair<long, CDefPointer<CContextSensitiveItemDef const> >, CContextSensitivePriorityCompare);

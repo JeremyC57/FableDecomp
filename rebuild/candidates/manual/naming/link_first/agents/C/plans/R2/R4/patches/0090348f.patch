@@ -1,0 +1,24 @@
+diff --git a/00/90/CAIStateGroupWhisperPotionCombat_scalardeletingdestructor_0090348f.cpp b/00/90/CAIStateGroupWhisperPotionCombat_scalardeletingdestructor_0090348f.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/90/CAIStateGroupWhisperPotionCombat_scalardeletingdestructor_0090348f.cpp
+@@ -0,0 +1,19 @@
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#pragma optimize("s", on)
++class CAIStateGroup_EnemyCreatureBase {
++public:
++    virtual ~CAIStateGroup_EnemyCreatureBase();   // 0x008FD769
++};
++
++template <> std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::~vector();  // 0x004406D0
++void* __fastcall CAIStateGroup_WhisperPotionCombat_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
++{
++    ((std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >*)(static_cast<unsigned char*>(stateGroup) + 28))->~vector();
++    ((CAIStateGroup_EnemyCreatureBase*)(stateGroup))->CAIStateGroup_EnemyCreatureBase::~CAIStateGroup_EnemyCreatureBase();
++    if (flags & 1)
++        operator delete(stateGroup);
++    return stateGroup;
++}

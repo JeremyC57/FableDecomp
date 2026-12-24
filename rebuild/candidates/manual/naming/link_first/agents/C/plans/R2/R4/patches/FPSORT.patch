@@ -1,0 +1,495 @@
+diff --git a/00/80/std_median_00807170.cpp b/00/80/std_median_00807170.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_median_00807170.cpp
+@@ -0,0 +1,20 @@
++// std::__median(const pair<C3DVector, long>& a, const pair<C3DVector, long>& b, const pair<C3DVector, long>& c, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport median-of-three for the first-person targeting position sort (the pivot by best-for-targeting score, larger first)
++// Comparator: the shared CVectorCompare_BestForTargeting header with its scoring bodies visible as inline (COMDAT) definitions
++//   (FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES, as the landed 0x00808AA0 / 0x00807250 rows of this TU): c2 then knows
++//   the comparator is not captured and loads c (`mov ebx,[esp+14h]`, retail 0x008071A5 and 0x008071FD) between the first
++//   GetCompareValueForPoint call and the `fstp` of its result; a local model with a declaration-only scorer loads it after.
++// Leaf: ??$__median@U?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xed80436b@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xed80436b@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00807170, 216 bytes (+ int3 padding), /Gr `__fastcall` (a in ecx, b in
++//   edx, c and the 0x2c-byte comparator by value on the stack), `ret 30h`; the chosen element's address in eax.
++// Name: STLport `__median`; Ego_r.pdb's Dinkumware counterparts are `_Med3`/`_Median<pair<C3DVector,long>*,
++//   `anonymous namespace'::CCompareTargetedPositionsForFirstPersonTargeting>` (donor 0x00802C20 / 0x00803660). The
++//   catalog's "std_introsort_Med3_TargetPoint" is descriptive.
++// Callees: CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) const 0x007F9660 (twice per compare,
++//   through the shared operator()).
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting { CVectorCompare_BestForTargeting VectorCompare; }
++//   (0x2c); pair<C3DVector, long> 16 bytes (the landed 0x008074A0 model).
++// Shape: STLport `if (comp(a, b)) { if (comp(b, c)) return b; else if (comp(a, c)) return c; else return a; } else if
++//   (comp(a, c)) return a; else if (comp(b, c)) return c; else return b;` -- comp(x, y) is VectorCompare(x.first, y.first),
++//   i.e. `value(x.first) > value(y.first)`: x's value parked in the `push ecx` frame word, then `fcomp ; fnstsw ; test ah,5 ; jp`.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/std_unguardedpartition_00807250.cpp b/00/80/std_unguardedpartition_00807250.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_unguardedpartition_00807250.cpp
+@@ -0,0 +1,17 @@
++// std::__unguarded_partition(pair<C3DVector, long>* first, pair<C3DVector, long>* last, pair<C3DVector, long> pivot, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport introsort partition step of the first-person targeting sort: move first up past entries that score better than the pivot and last down past entries that score worse, swap the two and repeat until they cross; returns the split point
++// Leaf: ??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x640b0e5e@@@std@@YIPAU?$pair@VC3DVector@@J@0@PAU10@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x640b0e5e@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00807250, 199 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx, last in
++//   edx), the 16-byte pivot and the 0x2c-byte comparator by value on the stack, `ret 3Ch`.
++// Name: STLport `__unguarded_partition` (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS); Ego_r.pdb's Dinkumware
++//   counterpart is `_Unguarded_partition<pair<C3DVector,long>*, `anonymous namespace'::CCompareTargetedPositionsForFirstPersonTargeting>`
++//   (donor 0x008041C0).
++// Callees: CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) const 0x007F9660 (twice per compare).
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting (anonymous namespace, 0x2c: the CVectorCompare_BestForTargeting
++//   it wraps); pair<C3DVector, long> 16 bytes.
++// Shape: comp(x, y) is CVectorCompare_BestForTargeting::operator()(x.first, y.first) (FableWin 0x024DF1C0, inline in retail):
++//   two named values with parenthesised initialisers -- the parentheses keep c2's no-code PAREN tuple on the first call's
++//   result, so the pivot `lea eax,[esp+24h]` (0x0080726A) issues between the call and the `fstp` as in retail; iter_swap is
++//   STLport's swap through a pair temporary (C3DVector's user copy constructor), the assignments the implicit four-dword copies.
++//   The TU sees the scoring bodies as inline definitions, as its sibling 0x00808AA0 needs (no change to this row).
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/global_UnguardedLinearInsertPairVectorLong008074a0_008074a0.cpp b/00/80/global_UnguardedLinearInsertPairVectorLong008074a0_008074a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/global_UnguardedLinearInsertPairVectorLong008074a0_008074a0.cpp
+@@ -0,0 +1,18 @@
++// _global::UnguardedLinearInsert_PairVectorLong_008074a0(pair<C3DVector,long>*, pair<C3DVector,long>, CCompareTargetedPositionsForFirstPersonTargeting) -- SGI __unguarded_linear_insert for the first-person targeting position sort
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x02fab400@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x02fab400@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008074A0, length 119 bytes (+ int3 padding).
++// Identity: the manifest's `_Copy_backward<CWaterSeaGenerator::CVertexDef*>` label is propagated and wrong -- the body
++// is the SGI `__unguarded_linear_insert(last, T val, Compare comp)` (`ret 3Ch` = the 16-byte value + the 0x2C-byte
++// comparator by value). Its TU neighbours are the std::pair<C3DVector,long> heap/sort helpers instantiated with the
++// anonymous-namespace CCompareTargetedPositionsForFirstPersonTargeting (0x00807620 _Push_heap, 0x008082C0
++// _Adjust_heap, 0x00808A30 _Insertion_sort, 0x00808BD0 _Pop_heap), and the two callers (0x0080819A, 0x00808B7A) are
++// the matching insertion-sort loops. The comparator wraps a CVectorCompare_BestForTargeting (0x2C bytes; landed
++// GetCompareValueForPoint @ 0x007F9660) and orders by the compare value of the pair's position, larger first.
++// Shape: /Gr TU (__fastcall, last in ecx). comp(val, *next) evaluates val's value first and parks it in the frame word
++// (`fstp [esp+8]`), then `fcomp ; fnstsw ; test ah,5 ; jp` is `a > b`. The pair's implicit operator= copies four
++// dwords through a pointer register (`mov ecx,esi`); the final `*last = val` reloads the value from its argument slot.
++// Callees: CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) @ 0x007F9660 (x2 per step).
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/std_pushheap_00807620.cpp b/00/80/std_pushheap_00807620.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_pushheap_00807620.cpp
+@@ -0,0 +1,19 @@
++// std::__push_heap(pair<C3DVector, long>* first, int holeIndex, int topIndex, pair<C3DVector, long> val, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport heap sift-up for the first-person targeting position sort (best-for-targeting score, larger first)
++// Leaf: ??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xefb6c488@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xefb6c488@@@Z
++//   (full: ??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x<tu-hash>@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x<tu-hash>@@@Z;
++//   the anonymous-namespace hash is per TU -- retail's is ?A0x58ed6966 -- so the Leaf stops before it, as the landed TU sibling 0x00807170)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00807620, 164 bytes, /Gr `__fastcall` (first in ecx, holeIndex in edx, topIndex,
++//   the 16-byte pair and the 0x2c-byte comparator by value on the stack), `ret 40h`.
++// Name: STLport 4.6 `__push_heap` (<stl/_heap.c>); Ego_r.pdb / FableWin.pdb name the Dinkumware counterpart
++//   std::_Push_heap<pair<C3DVector,long>*, int, pair<C3DVector,long>, `anonymous namespace'::CCompareTargetedPositionsForFirstPersonTargeting>
++//   (the catalog label). Only caller 0x008083EE (this sort TU's __adjust_heap).
++// Comparator: the shared CVectorCompare_BestForTargeting header with its inline operator() (parenthesised named values) and its
++//   scoring bodies visible (FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES), exactly as the landed TU siblings 0x00807170 /
++//   0x00807250 / 0x00808AA0: the second GetCompareValueForPoint argument (`lea ecx,[esp+1Ch] ; push ecx`, retail 0x00807652) then
++//   issues before the `fstp` of the first value. The October draft's local model with a declaration-only scorer and an
++//   unparenthesised compare pushed it after the store (2 lines).
++// Callee: CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) const 0x007F9660 (twice per compare).
++// Shape: STLport `__push_heap`: parent = (hole - 1) / 2; sift up while hole > top and comp(first[parent], val); the pair's
++//   implicit copy is four dword moves.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_unguardedinsertionsortaux_00808120.cpp b/00/80/STL_unguardedinsertionsortaux_00808120.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_unguardedinsertionsortaux_00808120.cpp
+@@ -0,0 +1,17 @@
++// std::__unguarded_insertion_sort_aux(pair<C3DVector, long>* first, pair<C3DVector, long>* last, pair<C3DVector, long>*, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport unguarded insertion sort of the first-person targeting positions (best score first)
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x64deb2ed@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0x64deb2ed@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808120, 140 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
++//   last in edx), the unused value-type pointer and the 0x2c-byte comparator by value on the stack, `ret 30h`.
++// Name: STLport `__unguarded_insertion_sort_aux`; the catalog's "_Copy_impl<CNavigationPosition*, CNavigationPosition*>"
++//   is propagated.
++// Callees: STLport __unguarded_linear_insert(last, pair<C3DVector, long> val, comp) 0x008074A0 (landed).
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting { CVectorCompare_BestForTargeting VectorCompare; }
++//   (0x2c: AnchorPos, PreferredLine, four floats, CompareInXYPlane); pair<C3DVector, long> 16 bytes.
++// Shape: STLport `for (i = first; i != last; ++i) __unguarded_linear_insert(i, _Tp(*i), comp);` -- the comparator is
++//   copied memberwise into its argument slot first (ten dwords and the CompareInXYPlane byte, hoisted into bl: the
++//   engine C3DVector's user copy constructor makes the implicit copies non-trivial), then the value through STLport's
++//   explicit pair copy constructor (four dwords).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/std_adjustheap_008082c0.cpp b/00/80/std_adjustheap_008082c0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_adjustheap_008082c0.cpp
+@@ -0,0 +1,18 @@
++// std::__adjust_heap(pair<C3DVector, long>* first, int holeIndex, int len, pair<C3DVector, long> val, CCompareTargetedPositionsForFirstPersonTargeting comp) -- sift a hole down to a leaf, then push_heap the value back up
++// Leaf: ??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xaa60fbe2@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xaa60fbe2@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008082C0, 317 bytes, __fastcall (first in ecx, holeIndex in edx;
++//   len, the 16-byte pair and the 0x2C-byte comparator on the stack), `ret 40h`.
++// PDB: Ego_r 0x00801CA0 and FableWin 0x024E24A0 both spell the Dinkumware
++//   ??$_Adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x58ed6966@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HH$$QAU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x58ed6966@@@Z
++//   The bytes are the STLport 4.6 __adjust_heap body. The landed __make_heap 0x00808CF0 of this family calls it.
++// Callees: CVectorCompare_BestForTargeting::GetCompareValueForPoint 0x007F9660 (twice per compare),
++//   std::__push_heap 0x00807620.
++// Shape: STLport 4.6 `__adjust_heap` (_heap.c). The by-value comparator copy into __push_heap pipelines
++//   (two words preloaded before `sub esp,2Ch`) only when the scoring bodies are visible in this TU
++//   (FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES), the same opt-in as the landed siblings
++//   0x00807620 and 0x00808AA0. operator() calls GetCompareValueForPoint with unparenthesised named
++//   values: parentheses put `add ebp,-10h` before the `fstp` (retail has the `fstp` first).
++// Label: catalog "_Adjust_heap<..._anon_58ED6966...>" is the Dinkumware spelling; retail links STLport
++//   4.6 (std::__adjust_heap). The anonymous-namespace hash is per TU.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_unguardedinsertionsort_00808a30.cpp b/00/80/STL_unguardedinsertionsort_00808a30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_unguardedinsertionsort_00808a30.cpp
+@@ -0,0 +1,17 @@
++// std::__unguarded_insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI/STLport front end: forwards the range and the 0x2C-byte comparator to __unguarded_insertion_sort_aux(first, last, (T*)0, comp)
++// Leaf: ??$__unguarded_insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x73f02787@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x73f02787@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808A30, 97 bytes, `ret 2Ch` (__fastcall: first in ecx, last in edx --
++// passed through untouched --, the 0x2C-byte comparator by value on the stack; the SGI/STLport algorithm TUs are /Gr).
++// Callee: 0x00808120 __unguarded_insertion_sort_aux(first, last, T*, comp) (manifest "_Copy_impl<CNavigationPosition*>"
++// is propagated; its loop calls the landed __unguarded_linear_insert 0x008074A0 per element). Caller: 0x00809F02.
++// Label: catalogued as `_Insertion_sort<pair<C3DVector,long>*, CCompareTargetedPositionsForFirstPersonTargeting>`; the
++// body is SGI's `__unguarded_insertion_sort(first, last, comp) { __unguarded_insertion_sort_aux(first, last,
++// __VALUE_TYPE(first), comp); }` emitted out of line.
++// Types (Ego_r.pdb): the comparator is one CVectorCompare_BestForTargeting (0x2C), the element std::pair<C3DVector,long>
++// -- the models of the landed TU neighbour 0x008074A0 and of 0x00809590.
++// Shape: arguments right to left: the comparator's implicit memberwise copy is built in the argument area (`sub esp,2Ch
++// ; mov eax,esp`, ten dword moves and the bool byte), then the null value-type pointer is pushed (`push 0`).
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/std_linearinsert_00808aa0.cpp b/00/80/std_linearinsert_00808aa0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_linearinsert_00808aa0.cpp
+@@ -0,0 +1,16 @@
++// std::__linear_insert(pair<C3DVector, long>* first, pair<C3DVector, long>* last, pair<C3DVector, long> val, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport insertion-sort step of the first-person targeting sort: if val scores better than *first, shift [first, last) up one slot and put val first, else insert it from the back
++// Leaf: ??$__linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3cdab998@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3cdab998@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808AA0, 229 bytes, /Gr `__fastcall` (first in ecx, last in edx), the 16-byte
++//   value and the 0x2c-byte comparator by value on the stack, `ret 3Ch`.
++// Name: STLport `__linear_insert` (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS); Ego_r.pdb's Dinkumware
++//   counterpart is `_Insertion_sort1<pair<C3DVector,long>*, ..>` (donor 0x00801B70).
++// Callees: CVectorCompare_BestForTargeting::GetCompareValueForPoint 0x007F9660 (twice), STLport __copy_backward 0x00806310,
++//   __unguarded_linear_insert 0x008074A0 (landed).
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting (anonymous namespace, 0x2c: the CVectorCompare_BestForTargeting
++//   it wraps); pair<C3DVector, long> 16 bytes (STLport's explicit pair copy constructor, C3DVector's user copy constructor).
++// Shape: the TU sees the scoring bodies as inline definitions (FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES), as retail's
++//   LTCG build did: the by-value comparator and value copies of the else arm then pipeline their loads one store ahead
++//   (0x00808B07..0x00808B5C) because c2 knows neither object's address is captured, while `last` stays in edi across the
++//   out-of-line score calls. The comparator's two values are named locals (the header's operator()).
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/global_popheap_00808bd0.cpp b/00/80/global_popheap_00808bd0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/global_popheap_00808bd0.cpp
+@@ -0,0 +1,18 @@
++// _global::__pop_heap(PairVectorLong* first, PairVectorLong* last, PairVectorLong* result, PairVectorLong value, CCompareTargetedPositionsForFirstPersonTargeting comp, long*) -- SGI pop_heap core for the first-person targeting position heap: *result = *first, then sift `value` down from the root
++// Leaf: ??$__pop_heap@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x7d379cc8@@H@std@@YIXPAU?$pair@VC3DVector@@J@0@00U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x7d379cc8@@PAH@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808BD0, length 165 bytes, `ret 44h` (result, the 16-byte value, the 0x2c-byte
++//   comparator and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
++// Identity: the manifest name `_Pop_heap<pair<C3DVector,long>*,int,pair<C3DVector,long>,CCompareTargetedPositionsForFirstPersonTargeting>`
++//   is right; callers 0x00808E28 (the __pop_heap_aux front end 0x00808DB0) and 0x0080AD16. TU neighbours: __adjust_heap
++//   0x008082C0, __unguarded_linear_insert 0x008074A0 (landed, same element and comparator model).
++// Callee: __adjust_heap<pair<C3DVector,long>*, int, pair<C3DVector,long>, CCompare...> @ 0x008082C0 (`ret 40h`).
++// Layout: pair<C3DVector, long> = 16 bytes; the comparator wraps the 0x2c-byte CVectorCompare_BestForTargeting (PDB:
++//   AnchorPos, PreferredLine, four floats, CompareInXYPlane).
++// Shape: `*result = *first` is the pair's implicit (trivial) assignment, four dwords through edi; the by-value comparator and
++//   value are rebuilt in the argument area member by member through ecx (C3DVector has a memberwise user copy constructor,
++//   so the implicit copy constructors of the comparator and STLport's explicit pair copy constructor are memberwise; the
++//   trailing bool goes through cl); the count is `(last - first) >> 4`.
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_makeheap_00808cf0.cpp b/00/80/STL_makeheap_00808cf0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_makeheap_00808cf0.cpp
+@@ -0,0 +1,18 @@
++// std::__make_heap(pair<C3DVector, long>* first, pair<C3DVector, long>* last, CCompareTargetedPositionsForFirstPersonTargeting comp, pair<C3DVector, long>*, int*) -- STLport make_heap of the first-person targeting positions (best score at the root): sift every parent down, last parent first
++// Leaf: ??$__make_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2604635f@@U12@H@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2604635f@@0PAH@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808CF0, 183 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
++//   last in edx), the 0x2c-byte comparator by value and the two type pointers on the stack, `ret 34h`.
++// Name: STLport `__make_heap`; Ego_r.pdb's Dinkumware counterpart is `_Make_heap<pair<C3DVector,long>*, int,
++//   pair<C3DVector,long>, `anonymous namespace'::CCompareTargetedPositionsForFirstPersonTargeting>` (donor 0x00802590).
++//   The catalog's "std_pop_heap_WithPredicate" is descriptive.
++// Callees: STLport __adjust_heap(first, hole, len, value, comp) 0x008082C0.
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting (0x2c, wraps CVectorCompare_BestForTargeting);
++//   pair<C3DVector, long> 16 bytes.
++// Shape: STLport `if (last - first < 2) return; len = last - first; parent = (len - 2) / 2; for (;;) {
++//   __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp); if (parent == 0) return; parent--; }` -- the
++//   comparator copied memberwise into its argument slot (ten dwords and the CompareInXYPlane byte), then the value via
++//   STLport's explicit pair copy constructor through the strength-reduced `first + parent` pointer (+8).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/global_popheapaux_00808db0.cpp b/00/80/global_popheapaux_00808db0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/global_popheapaux_00808db0.cpp
+@@ -0,0 +1,16 @@
++// _global::__pop_heap_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong*, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI pop_heap front end for the first-person targeting position heap: move the back element out and sift
++// Leaf: ??$__pop_heap_aux@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2c2d7e99@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2c2d7e99@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808DB0, length 129 bytes (+ int3 padding), `ret 30h` (the unused T* and the
++//   0x2c-byte comparator on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
++// Label correction: the manifest's `_Pop_heap_0<pair<unsigned long,CSoundPair>*,...>` is propagated; the callee is the
++//   pair<C3DVector,long> / CCompareTargetedPositionsForFirstPersonTargeting __pop_heap 0x00808BD0 (`ret 44h`), so this is
++//     __pop_heap_aux(first, last, T*, comp) { __pop_heap(first, last - 1, last - 1, T(*(last - 1)), comp, __DISTANCE_TYPE(first)); }
++//   of that instantiation (16-byte element: `add edx,-10h`).
++// Callee: __pop_heap @ 0x00808BD0.
++// Shape: arguments right to left: the null distance pointer (`push 0`), the comparator copied member by member into the
++//   argument area (trailing bool through cl), the element copy built in place from *(last - 1) by STLport's explicit pair copy
++//   constructor, then result = last - 1 pushed and also passed in edx, first in ecx.
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_insertionsort_00809590.cpp b/00/80/STL_insertionsort_00809590.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_insertionsort_00809590.cpp
+@@ -0,0 +1,17 @@
++// std::__insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport insertion sort over the first-person targeting (position, index) pairs with the 0x2C-byte comparator passed by value: every element after the first goes through the out-of-line __linear_insert(first, i, *i, comp)
++// Leaf: ??$__insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3369463d@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3369463d@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00809590, 159 bytes.
++// 0x2C-byte comparator by value on the stack -- the SGI/STLport algorithm TUs are /Gr).
++// Callee: 0x00808AA0 __linear_insert(first, last, value, comp) (`ret 3Ch` = the 16-byte value + the comparator).
++// Types (Ego_r.pdb): CCompareTargetedPositionsForFirstPersonTargeting (anonymous namespace, 0x2C) = one
++// CVectorCompare_BestForTargeting { C3DVector AnchorPos, PreferredLine; float AngleCompare, SqrDistCompare,
++// OverrideShortDistanceFactor, OverrideShortDistanceFalloff; bool CompareInXYPlane; }; the element is std::pair<C3DVector,
++// long> -- the models of the landed TU neighbour 0x008074A0 and of 0x0080AA60.
++// Label: catalogued as `_Insertion_sort1<NGraphicAppearance::CMeshInfo*, CSortPrimaryMeshesFirst>` (propagated).
++// Shape: arguments are built right to left, both in the argument area: the comparator first -- its implicit memberwise
++// copy (C3DVector has a user copy constructor, so ten direct dword moves re-read from the comparator slot each pass and
++// the bool byte, hoisted once into bl; the three pad bytes are not copied) -- then STLport's explicit pair copy of `*i`.
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_makeheap_008097d0.cpp b/00/80/STL_makeheap_008097d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_makeheap_008097d0.cpp
+@@ -0,0 +1,17 @@
++// std::make_heap(pair<C3DVector, long>* first, pair<C3DVector, long>* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport make_heap front end for the first-person targeting positions: forward to __make_heap with the value and distance type pointers
++// Leaf: ??$make_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2661d3cd@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2661d3cd@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008097D0, 99 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
++//   last in edx -- passed through untouched), the 0x2c-byte comparator by value, `ret 2Ch`.
++// Name: Ego_r.pdb `std::make_heap<pair<C3DVector,long>*, `anonymous namespace'::
++//   CCompareTargetedPositionsForFirstPersonTargeting>` (donor 0x00802B20); the catalog's
++//   "std_pop_heap_FirstPersonTargeting" is descriptive.
++// Callees: STLport __make_heap(first, last, comp, _Tp*, _Distance*) 0x00808CF0 (this chunk).
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting (0x2c, wraps CVectorCompare_BestForTargeting);
++//   pair<C3DVector, long> 16 bytes.
++// Shape: STLport `__make_heap(first, last, comp, _STLP_VALUE_TYPE(first, ..), _STLP_DISTANCE_TYPE(first, ..))` --
++//   the two null type pointers pushed first, then the comparator copied memberwise into its slot (ten dwords and the
++//   CompareInXYPlane byte through cl).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_popheap_00809840.cpp b/00/80/STL_popheap_00809840.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_popheap_00809840.cpp
+@@ -0,0 +1,18 @@
++// std::pop_heap(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI/STLport front end: forwards the range and the 0x2C-byte comparator to __pop_heap_aux(first, last, (T*)0, comp)
++// Leaf: ??$pop_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xd24fd367@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0xd24fd367@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00809840, 97 bytes, `ret 2Ch` (__fastcall: first in ecx, last in edx --
++// passed through untouched --, the 0x2C-byte comparator by value on the stack; the SGI/STLport algorithm TUs are /Gr).
++// Callee: 0x00808DB0 __pop_heap_aux(first, last, T*, comp) (`ret 30h`; manifest "_Pop_heap_0<pair<unsigned long,
++// CSoundPair>*>" is propagated; it builds T(*(last - 1)) and calls __pop_heap 0x00808BD0). No direct caller is
++// recorded for this body (an out-of-line COMDAT; the twin 0x00808A30 is the __unguarded_insertion_sort front end).
++// Label: catalogued as `_Insertion_sort<pair<C3DVector,long>*, CCompareTargetedPositionsForFirstPersonTargeting>`
++// (propagated over the byte-identical 0x00808A30); the body is SGI's `pop_heap(first, last, comp) {
++// __pop_heap_aux(first, last, __VALUE_TYPE(first), comp); }` emitted out of line.
++// Types (Ego_r.pdb): the comparator is one CVectorCompare_BestForTargeting (0x2C), the element std::pair<C3DVector,long>
++// -- the models of the landed TU neighbour 0x008074A0 and of 0x00809590.
++// Shape: arguments right to left: the comparator's implicit memberwise copy is built in the argument area (`sub esp,2Ch
++// ; mov eax,esp`, ten dword moves and the bool byte), then the null value-type pointer is pushed (`push 0`).
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_finalinsertionsort_00809e40.cpp b/00/80/STL_finalinsertionsort_00809e40.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_finalinsertionsort_00809e40.cpp
+@@ -0,0 +1,18 @@
++// std::__final_insertion_sort(pair<C3DVector, long>* first, pair<C3DVector, long>* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport introsort finish for the first-person targeting positions: a guarded insertion sort of the first 16 then an unguarded one of the rest (or one guarded pass when 16 or fewer)
++// Leaf: ??$__final_insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x44c56aeb@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x44c56aeb@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00809E40, 223 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
++//   last in edx), the 0x2c-byte comparator by value, `ret 2Ch`.
++// Name: STLport `__final_insertion_sort`; the catalog's "make_heap<CThing**, CThingCompare_BestForTargeting2>" is
++//   propagated.
++// Callees: STLport __insertion_sort(first, last, comp) 0x00809590 and __unguarded_insertion_sort(first, last, comp)
++//   0x00808A30 (both landed, out of line).
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting (0x2c, wraps CVectorCompare_BestForTargeting);
++//   pair<C3DVector, long> 16 bytes.
++// Shape: STLport `if (last - first > __stl_threshold) { __insertion_sort(first, first + 16, comp);
++//   __unguarded_insertion_sort(first + 16, last, comp); } else __insertion_sort(first, last, comp);` -- both arms open
++//   with the same comparator copy, so VC7.1 hoists its ten dwords above the branch and stores the CompareInXYPlane byte
++//   per arm (bl / dl).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/std_sortheap_0080a3f0.cpp b/00/80/std_sortheap_0080a3f0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_sortheap_0080a3f0.cpp
+@@ -0,0 +1,18 @@
++// std::sort_heap(SVectorLongPair* first, SVectorLongPair* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- heap sort of (C3DVector, long) first-person target positions under the 44-byte position comparator: pop the root to the back until one element remains
++// Leaf: ??$sort_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x8be9afa8@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x8be9afa8@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0080A3F0, length 143 bytes (+ int3 padding), `ret 2Ch`.
++// Identity: the catalog label `_Sort_heap<pair<long,CDefPointer<CContextSensitiveItemDef const>>*,
++// CContextSensitivePriorityCompare>` is propagated over the byte-identical skeleton. The stride is 16 (`and -16 ;
++// cmp 16`) and the callee 0x00808DB0 (manifest `_Pop_heap_0<pair<unsigned long,CSoundPair>*,...>`, also
++// propagated) copies the 44-byte comparator, then `*(last - 1)` (four dwords), and calls the manifest's
++// `_Pop_heap<pair<C3DVector,long>*,int,pair<C3DVector,long>,(anon)::CCompareTargetedPositionsForFirstPersonTargeting>`
++// @ 0x00808BD0 (`ret 30h`: the value-type pointer + the comparator). Ego_r.pdb:
++// CCompareTargetedPositionsForFirstPersonTargeting (44 bytes) = CVectorCompare_BestForTargeting VectorCompare.
++// Callees: __pop_heap_aux @ 0x00808DB0 (out of line, __fastcall: first/last in ecx/edx).
++// Shape: the 0x007FA980 shape -- `while (last - first > 1) pop_heap(first, last--, comp)` with pop_heap inline;
++// the comparator copy is member by member (ten dwords, the CompareInXYPlane byte from a bl hoisted out of the
++// loop) because C3DVector has a user copy constructor; then `push 0` for the value-type pointer.
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/std_partialsort_0080ac10.cpp b/00/80/std_partialsort_0080ac10.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_partialsort_0080ac10.cpp
+@@ -0,0 +1,19 @@
++// std::__partial_sort(pair<C3DVector,long>* first, pair<C3DVector,long>* middle, pair<C3DVector,long>* last, pair<C3DVector,long>*, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport partial sort of the first-person targeting positions: heapify [first, middle), pop every later position the comparator prefers into the heap, then sort the heap
++// Leaf: ??$__partial_sort@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x470a47cf@@@std@@YIXPAU?$pair@VC3DVector@@J@0@000VCCompareTargetedPositionsForFirstPersonTargeting@?A0x470a47cf@@@Z
++// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0080AC10, 374 bytes, /Gr `__fastcall` (first ecx, middle edx; last, the
++//   value-type pointer and the 0x2c-byte comparator by value on the stack, `ret 34h`).
++// Identity: the landed partial_sort front end 0x0080B1A0 names this address as its __partial_sort; the catalog's
++//   "std_sort_ContextItems" is wrong (no context items: pair<C3DVector, long> targeted positions).
++// Callees: make_heap(first, last, comp) 0x008097D0, CVectorCompare_BestForTargeting::GetCompareValueForPoint 0x007F9660
++//   (the inline comparator; its body and GetCompareValue 0x007F9480's are in the TU), __pop_heap(first, last, result, val, comp, int*) 0x00808BD0, sort_heap(first, last, comp)
++//   0x0080A3F0 (all __fastcall, out of line).
++// Shape: STLport `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first))
++//   __pop_heap(first, middle, i, _Tp(*i), comp, (int*)0); sort_heap(first, middle, comp);` -- the comparator inline
++//   (`aValue > bValue` over two GetCompareValueForPoint calls, the first result spilled to the `push ecx` word), every
++//   by-value comparator copied memberwise (CompareInXYPlane cached in bl), the pair temporary built in its slot.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// The comparator's two scorers come from the shared header (inline bodies kept out of line; both only read, so VC7.1 knows that the
++// inline comparator leaves the by-value comparator alone and caches its CompareInXYPlane byte in bl across the loop as retail does).
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_partialsort_0080b1a0.cpp b/00/80/STL_partialsort_0080b1a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_partialsort_0080b1a0.cpp
+@@ -0,0 +1,17 @@
++// std::partial_sort(pair<C3DVector, long>* first, pair<C3DVector, long>* middle, pair<C3DVector, long>* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport partial_sort front end for the first-person targeting positions: forward to __partial_sort with the value type pointer
++// Leaf: ??$partial_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xf6a51f4e@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xf6a51f4e@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0080B1A0, 102 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
++//   middle in edx -- passed through untouched), last and the 0x2c-byte comparator by value on the stack, `ret 30h`.
++// Name: STLport `partial_sort<pair<C3DVector,long>*, `anonymous namespace'::
++//   CCompareTargetedPositionsForFirstPersonTargeting>` (the depth-limit fallback of the position introsort); the
++//   catalog's "std_introsort_GateToDeeperSort" is descriptive.
++// Callees: STLport __partial_sort(first, middle, last, _Tp*, comp) 0x0080AC10.
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting (0x2c, wraps CVectorCompare_BestForTargeting);
++//   pair<C3DVector, long> 16 bytes.
++// Shape: STLport `__partial_sort(first, middle, last, _STLP_VALUE_TYPE(first, ..), comp)` -- the comparator copied
++//   memberwise into its slot first (ten dwords and the CompareInXYPlane byte through cl), then the null type pointer
++//   and last.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/std_introsortloop_0080b620.cpp b/00/80/std_introsortloop_0080b620.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_introsortloop_0080b620.cpp
+@@ -0,0 +1,18 @@
++// std::__introsort_loop(pair<C3DVector,long>* first, pair<C3DVector,long>* last, pair<C3DVector,long>*, int depth_limit, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport introsort recursion of the first-person targeting positions: partition around the median of three, recurse on the right part, loop on the left; partial_sort fallback when the depth runs out
++// Leaf: ??$__introsort_loop@PAU?$pair@VC3DVector@@J@std@@U12@HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f5ee5a0@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f5ee5a0@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0080B620, 492 bytes, /Gr `__fastcall` (first ecx, last edx; the value-type
++//   pointer, the depth limit and the 0x2c-byte comparator by value on the stack, `ret 34h`).
++// Identity: callers 0x0080B982 (the sort front end of this TU) and itself; the callees are the
++//   pair<C3DVector, long> / CCompareTargetedPositionsForFirstPersonTargeting instantiations (the landed partial_sort
++//   0x0080B1A0 names the element and comparator). The catalog's "std_introsort_TargetPointQuickSort" is descriptive.
++// Callees: __median(a, b, c, comp) 0x00807170, __unguarded_partition(first, last, pivot, comp) 0x00807250,
++//   partial_sort(first, middle, last, comp) 0x0080B1A0 (landed), itself.
++// Shape: STLport `while (last - first > __stl_threshold) { if (depth_limit == 0) { partial_sort(first, last, last,
++//   comp); return; } --depth_limit; cut = __unguarded_partition(first, last, _Tp(__median(*first, *(first + (last -
++//   first) / 2), *(last - 1), comp)), comp); __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp); last = cut; }`
++//   -- each by-value comparator is copied memberwise (ten dwords and the CompareInXYPlane byte, cached in bl), the pivot
++//   is copy-constructed in its argument slot from the median's reference.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x0080B900, its retail object file.
++#include "../src/compiled/00/80/STL_sort_0080b900.cpp"
+diff --git a/00/80/STL_sort_0080b900.cpp b/00/80/STL_sort_0080b900.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_sort_0080b900.cpp
+@@ -0,0 +1,59 @@
++// std::sort(pair<C3DVector, long>* first, pair<C3DVector, long>* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport introsort of the first-person targeting positions (best score first): introsort loop with depth 2*lg(n), then the final insertion sort
++// Leaf: ??$sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x20c3f093@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x20c3f093@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0080B900, 227 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
++//   last in edx), the 0x2c-byte comparator by value, `ret 2Ch`.
++// Name: Ego_r.pdb `std::sort<..pair<C3DVector,long>.., `anonymous namespace'::
++//   CCompareTargetedPositionsForFirstPersonTargeting>` (donor 0x00805520, Dinkumware iterators); the catalog's
++//   "std_introsort_setup" is descriptive.
++// Callees: STLport __introsort_loop(first, last, _Tp*, depth_limit, comp) 0x0080B620, __final_insertion_sort(first,
++//   last, comp) 0x00809E40 (this chunk).
++// Layout: Ego_r.pdb CCompareTargetedPositionsForFirstPersonTargeting (0x2c, wraps CVectorCompare_BestForTargeting);
++//   pair<C3DVector, long> 16 bytes.
++// Shape: STLport `if (first != last) { __introsort_loop(first, last, _STLP_VALUE_TYPE(first, ..), __lg(last - first)
++//   * 2, comp); __final_insertion_sort(first, last, comp); }` -- each comparator copy memberwise (the
++//   CompareInXYPlane byte hoisted into bl), `__lg` inlined as the shift-count loop.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
++// TU: one unit with 0x00807170, 0x00807250, 0x008074A0, 0x00807620, 0x00808120, 0x008082C0, 0x00808A30, 0x00808AA0, 0x00808BD0,
++//   0x00808CF0, 0x00808DB0, 0x00809590, 0x008097D0, 0x00809840, 0x00809E40, 0x0080A3F0, 0x0080AC10, 0x0080B1A0, 0x0080B620
++//   (Option S thin rows): caller and function carry the same names, as in one retail object file.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CVectorCompare_BestForTargeting.h"
++
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting {   // Ego_r.pdb, 0x2c
++public:
++    CVectorCompare_BestForTargeting VectorCompare;          // +0x00
++    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
++    {
++        float aValue = VectorCompare.GetCompareValueForPoint(a.first);
++        float bValue = VectorCompare.GetCompareValueForPoint(b.first);
++        return aValue > bValue;
++    }
++};
++}
++
++namespace std { template void FABLE_FASTCALL sort(pair<C3DVector, long>*, pair<C3DVector, long>*, CCompareTargetedPositionsForFirstPersonTargeting); }
++namespace std { template void FABLE_FASTCALL pop_heap(pair<C3DVector, long>*, pair<C3DVector, long>*, CCompareTargetedPositionsForFirstPersonTargeting); }

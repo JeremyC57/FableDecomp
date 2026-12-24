@@ -1,0 +1,17 @@
+diff --git a/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp b/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp
+@@ -0,0 +1,12 @@
++// public: __thiscall NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::CParticleUpdateParamDesc<unsigned long, unsigned long>(NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long> *, unsigned long)
++// Leaf: ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F310, length 34 bytes.
++// Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125FEE4 = CParticleUpdateParamDesc (rtti-vtables.tsv); the
++// chunk label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical shell.
++// Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), the
++// second at +8 after it; `ret 8`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30
++#include "engine/CPSCBase.h"
++template NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::CParticleUpdateParamDesc(
++    NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>*, unsigned long);

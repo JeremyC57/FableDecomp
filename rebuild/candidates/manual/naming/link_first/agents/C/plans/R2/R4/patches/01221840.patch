@@ -1,0 +1,33 @@
+diff --git a/01/22/staticinit_glist013bb664_01221840.cpp b/01/22/staticinit_glist013bb664_01221840.cpp
+new file mode 100644
+--- /dev/null
++++ b/01/22/staticinit_glist013bb664_01221840.cpp
+@@ -0,0 +1,18 @@
++// dynamic initializer for CRetailList_node0xc g_list_013bb664 @ 0x013BB664 -- allocates and self-links the sentinel node, registers the destructor
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01221840, oracle length 31 bytes.
++// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
++//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
++//
++// Retail bytes:  push 0xc ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13bb664],eax ; call _atexit ; add esp,8 ; ret
++// Compiler-generated `??__E` initializer of one static-storage retail std::list (sentinel node of
++// 0xc bytes, malloc @ 0x00BFEA0E) whose inline default constructor allocates the node and links it
++// to itself, then registers the destructor thunk @ 0x0122A230 with _atexit @ 0x004012BC. The
++// object's identifier is not recoverable; it is named by its address. One of 9 bodies.
++#include "stlport/fable_containers.h"
++namespace LHNetworkLib {
++class LSocketServer {
++public:
++    static std::list<LSocketServer*> ListOfSocketContainers;    // 0x013BB664
++};
++std::list<LSocketServer*> LSocketServer::ListOfSocketContainers;
++}
+diff --git a/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp b/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
+new file mode 100644
+--- /dev/null
++++ b/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
+@@ -0,0 +1,5 @@
++// _$E2
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122A230.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/01/22/staticinit_glist013bb664_01221840.cpp"

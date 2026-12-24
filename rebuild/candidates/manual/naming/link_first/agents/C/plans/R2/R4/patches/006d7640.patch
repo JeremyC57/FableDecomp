@@ -1,0 +1,167 @@
+diff --git a/00/6d/global_PlayCombatMultiplierSound_006d7640.cpp b/00/6d/global_PlayCombatMultiplierSound_006d7640.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6d/global_PlayCombatMultiplierSound_006d7640.cpp
+@@ -0,0 +1,162 @@
++// void PlayCombatMultiplierSound(CThing &, std::map<long, CDefString, std::less<long>, std::allocator<std::pair<long const, CDefString>>> const &, long)
++// Leaf: ?PlayCombatMultiplierSound@?A0x00000000@@YIXAAVCThing@@ABV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7640.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++class CCharString {
++public:
++    void* PStringData;
++    CCharString();                                          // 0x0099E4B0
++    const CCharString& operator=(const CCharString& other);       // 0x0099EFB0
++    ~CCharString();                                         // 0x0099EAE0
++};
++
++class CDefString;
++
++class CDefStringTable {
++public:
++    CCharString GetString(CDefString name);                 // 0x009D49B0
++};
++extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                    // 0x013CA828
++
++class CDefString {
++public:
++    long Index;
++    CCharString GetString() const { return GDefStringTable.GetString(*this); }
++};
++
++namespace std {
++
++struct _Rb_tree_node_base {
++    unsigned char       _M_color;                           // +0x00
++    _Rb_tree_node_base* _M_parent;                          // +0x04
++    _Rb_tree_node_base* _M_left;                            // +0x08
++    _Rb_tree_node_base* _M_right;                           // +0x0C
++};
++
++template <class K, class V> struct _Rb_tree_node : public _Rb_tree_node_base {
++    K first;                                                // +0x10
++    V second;                                               // +0x14
++};
++
++template <class K, class V> struct _Rb_tree_iterator {
++    _Rb_tree_node_base* _M_node;
++    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
++    _Rb_tree_iterator& operator--();                        // 0x006DA140
++    bool operator==(const _Rb_tree_iterator& x) const { return _M_node == x._M_node; }
++    _Rb_tree_node<K, V>* operator->() const { return (_Rb_tree_node<K, V>*)_M_node; }
++};
++
++#pragma auto_inline(off)
++template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::operator--()
++{
++    _Rb_tree_node_base* x = _M_node;
++    if (x->_M_color == 0 && x->_M_parent->_M_parent == x)
++        x = x->_M_right;
++    else if (x->_M_left != 0) {
++        _Rb_tree_node_base* y = x->_M_left;
++        while (y->_M_right != 0)
++            y = y->_M_right;
++        x = y;
++    }
++    else {
++        _Rb_tree_node_base* y = x->_M_parent;
++        while (x == y->_M_left) {
++            x = y;
++            y = y->_M_parent;
++        }
++        x = y;
++    }
++    _M_node = x;
++    return *this;
++}
++#pragma auto_inline(on)
++
++template <class T> struct less;
++template <class T1, class T2> struct pair;
++template <class T> class allocator;
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map {
++public:
++    typedef _Rb_tree_iterator<K, V> const_iterator;
++    _Rb_tree_node_base* _M_header;                          // +0x00
++    unsigned long       _M_node_count;                      // +0x04
++    unsigned char       _M_key_compare[4];                  // +0x08
++    const_iterator end() const { return const_iterator(_M_header); }
++    bool empty() const { return _M_node_count == 0; }
++    _Rb_tree_node_base* _M_lower_bound(const K& k) const
++    {
++        _Rb_tree_node_base* y = _M_header;
++        _Rb_tree_node_base* x = _M_header->_M_parent;
++        while (x != 0)
++            if (!(((_Rb_tree_node<K, V>*)x)->first < k))
++                y = x, x = x->_M_left;
++            else
++                x = x->_M_right;
++        return y;
++    }
++    const_iterator lower_bound(const K& k) const { return const_iterator(_M_lower_bound(k)); }
++};
++
++}
++
++namespace {
++
++#pragma auto_inline(off)
++bool __fastcall GetSoundCriteriaStringFromMap(const std::map<long, CDefString>& sounds, long multiplier, CCharString& sound)
++{
++    if (sounds.empty())
++        return false;
++    std::map<long, CDefString>::const_iterator it = sounds.lower_bound(multiplier);
++    if (it == sounds.end())
++        --it;
++    sound = it->second.GetString();
++    return true;
++}
++#pragma auto_inline(on)
++
++}
++
++class CTCSoundPlayer {
++public:
++    unsigned long PlayAttachedCriteria(const CCharString& name, bool attach, bool loop, bool b3, long d);   // 0x0066BD00
++};
++
++class CTCBase;
++
++enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
++#include "engine/CVectorMap.h"
++typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++
++class CThing {
++public:
++    unsigned char _pad0[0x20];
++    unsigned long m_presentBits[9];                         // +0x20 bitset of thing-component interface types
++    CInterfaceMap m_interfaces;                             // +0x44
++    template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
++    {
++        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
++            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
++            CInterfaceMap* map = &m_interfaces;
++            CInterfaceMap::value_type* it = map->LowerBound(type);
++            *ppOut = (T*)(it == map->end() || interfaceType < it->first ? map->end() : it)->second;
++            return true;
++        }
++        return false;
++    }
++};
++
++namespace {
++
++void __fastcall PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier)
++{
++    CTCSoundPlayer* player;
++    if (thing.GetInterface(&player, 0x10)) {
++        CCharString sound;
++        if (GetSoundCriteriaStringFromMap(sounds, multiplier, sound))
++            player->PlayAttachedCriteria(sound, true, false, false, -1);
++    }
++}
++
++}
++
++void (__fastcall* g_pPlayCombatMultiplierSound)(CThing&, const std::map<long, CDefString>&, long) = &PlayCombatMultiplierSound;

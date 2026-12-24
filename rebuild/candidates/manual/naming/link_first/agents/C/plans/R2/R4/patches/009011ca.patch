@@ -1,0 +1,10 @@
+diff --git a/00/90/CAIStateGroupDeedReactionRootFromSleep_scalardeletingdestructor_009011ca.cpp b/00/90/CAIStateGroupDeedReactionRootFromSleep_scalardeletingdestructor_009011ca.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/90/CAIStateGroupDeedReactionRootFromSleep_scalardeletingdestructor_009011ca.cpp
+@@ -0,0 +1,5 @@
++// public: virtual void * __thiscall CAIStateGroup_DeedReactionRootFromSleep::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009011CA.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/90/CAIStateGroupDeedReactionRootFromSleep_Alloc_00902acc.cpp"

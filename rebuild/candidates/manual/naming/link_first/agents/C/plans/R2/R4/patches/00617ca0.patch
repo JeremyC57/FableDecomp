@@ -1,0 +1,29 @@
+diff --git a/00/61/CThingSearchTools_GetAllThings_00617ca0.cpp b/00/61/CThingSearchTools_GetAllThings_00617ca0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/61/CThingSearchTools_GetAllThings_00617ca0.cpp
+@@ -0,0 +1,24 @@
++// public: void __thiscall CThingSearchTools::GetAllThings<CThing, std::list<CThing const *, std::allocator<CThing const *>>, CThingFilter_HasTC>(CThingFilter_HasTC const &, std::list<CThing const *, std::allocator<CThing const *>> &) const
++// Leaf: ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00617CA0, 133 bytes (+ int3 padding to 144) (`ret 8`).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/CThingFilter_HasTC.h"
++#include "engine/CThingFilter_InMap.h"
++#include "engine/CFilter_Bind2.h"
++template void CThingSearchTools::GetAllThings<CThing, std::list<CThing const *, std::allocator<CThing const *> >, CThingFilter_HasTC>(CThingFilter_HasTC const &, std::list<CThing const *, std::allocator<CThing const *> > &) const;

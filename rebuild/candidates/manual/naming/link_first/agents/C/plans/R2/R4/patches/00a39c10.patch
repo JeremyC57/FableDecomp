@@ -1,0 +1,16 @@
+diff --git a/00/a3/CWADFile_GetPosition_00a39c10.cpp b/00/a3/CWADFile_GetPosition_00a39c10.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a3/CWADFile_GetPosition_00a39c10.cpp
+@@ -0,0 +1,11 @@
++// public: virtual long __thiscall CWADFile::GetPosition(void) const
++// Leaf: ?GetPosition@CWADFile@@UBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C10.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CWADFILE
++#include "engine/CWADFile.h"
++
++long CWADFile::GetPosition() const
++{
++    return FilePos;
++}

@@ -1,0 +1,208 @@
+diff --git a/00/71/global_unguardedlinearinsert_0071ec60.cpp b/00/71/global_unguardedlinearinsert_0071ec60.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/global_unguardedlinearinsert_0071ec60.cpp
+@@ -0,0 +1,16 @@
++// void std::__unguarded_linear_insert<std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan)
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@U10@VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071EC60, 66 bytes, `ret 10h`.  No callees.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::__unguarded_linear_insert(std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan);
+diff --git a/00/71/global_Pushheap_0071ecf0.cpp b/00/71/global_Pushheap_0071ecf0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/global_Pushheap_0071ecf0.cpp
+@@ -0,0 +1,26 @@
++// void std::__push_heap<std::pair<CSkeletalMorphs::CEntry, float> *, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, int, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan)
++// Leaf: ??$__push_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@HU12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@HHU10@VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071ECF0, 108 bytes, `ret 0x14`.  No callees.
++// Called by the landed _Adjust_heap @ 0x0071F650 (same instantiation; its model is reused here).
++// CSkeletalMorphs::CEntry (PDB, 8 bytes): CDefString MorphName +0, short Priority +4, bool
++// SupressesLowerMorphs +6; the pair adds the float weight at +8.  The comparator is
++// `a.first.Priority < b.first.Priority` (`cmp word ptr [parent+4],bx ; jge`, signed): the value's
++// word at +4 is loaded once into ebx at entry and its whole dword is reused by the final drop.
++// Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the 12-byte pair by
++// value and the empty comparator (4 + 12 + 4 = 0x14).  Element assignment is three dword moves
++// (trivial operator=).
++// Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::__push_heap(std::pair<CSkeletalMorphs::CEntry, float>*, int, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan);
+diff --git a/00/71/global_Adjustheap_0071f650.cpp b/00/71/global_Adjustheap_0071f650.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/global_Adjustheap_0071f650.cpp
+@@ -0,0 +1,25 @@
++// void std::__adjust_heap<std::pair<CSkeletalMorphs::CEntry, float> *, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, int, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan)
++// Leaf: ??$__adjust_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@HU12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@HHU10@VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071F650, 152 bytes.
++// Callee: 0x0071ECF0 _Push_heap (same instantiation).  Link-time __fastcall: first in ecx, hole in
++// edx, then bottom, the 12-byte pair by value and the 4-byte comparator; `ret 0x14`.
++// CSkeletalMorphs::CEntry (PDB, 8 bytes): CDefString MorphName +0, short Priority +4, bool
++// SupressesLowerMorphs +6; the pair adds the float weight at +8.  The comparator is
++// `a.first.Priority < b.first.Priority` (signed word compare).  Element assignment is a 3-dword block
++// copy (trivial operator=), while the by-value pair is built in the _Push_heap slot word by word
++// through `mov eax,esp`: the copy constructor is user-provided (modelled on the pair).
++// Shape: VC7.1 <algorithm> `_Adjust_heap`; the bottom case reuses idx (`first[idx - 1]`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::__adjust_heap(std::pair<CSkeletalMorphs::CEntry, float>*, int, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan);
+diff --git a/00/71/global_makeheap_0071fe70.cpp b/00/71/global_makeheap_0071fe70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/global_makeheap_0071fe70.cpp
+@@ -0,0 +1,16 @@
++// void std::__make_heap<std::pair<CSkeletalMorphs::CEntry, float> *, CIsSkeletalMorphLowerPriorityThan, std::pair<CSkeletalMorphs::CEntry, float>, int>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, CIsSkeletalMorphLowerPriorityThan, std::pair<CSkeletalMorphs
++// Leaf: ??$__make_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@VCIsSkeletalMorphLowerPriorityThan@@U12@H@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0VCIsSkeletalMorphLowerPriorityThan@@0PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071FE70, 101 bytes, `ret 0Ch`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::__make_heap(std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, CIsSkeletalMorphLowerPriorityThan, std::pair<CSkeletalMorphs::CEntry, float>*, int*);
+diff --git a/00/72/std_Sortheap_00720d30.cpp b/00/72/std_Sortheap_00720d30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/72/std_Sortheap_00720d30.cpp
+@@ -0,0 +1,15 @@
++// void std::sort_heap<std::pair<CSkeletalMorphs::CEntry, float> *, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, CIsSkeletalMorphLowerPriorityThan)
++// Leaf: ??$sort_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00720D30, length 169 bytes, `ret 4`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::sort_heap(std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, CIsSkeletalMorphLowerPriorityThan);
+diff --git a/00/72/global_partialsort_00721400.cpp b/00/72/global_partialsort_00721400.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/72/global_partialsort_00721400.cpp
+@@ -0,0 +1,18 @@
++// void std::__partial_sort<std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkelet
++// Leaf: ??$__partial_sort@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@000VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00721400, 157 bytes (160 with padding), `ret 0Ch`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::__partial_sort(std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, CIsSkeletalMorphLowerPriorityThan);
+diff --git a/00/71/global_unguardedpartition_0071fc20.cpp b/00/71/global_unguardedpartition_0071fc20.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/global_unguardedpartition_0071fc20.cpp
+@@ -0,0 +1,15 @@
++// std::pair<CSkeletalMorphs::CEntry, float> * std::__unguarded_partition<std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkele
++// Leaf: ??$__unguarded_partition@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@0U10@VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071FC20, 127 bytes, `ret 10h`.  No callees.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template std::pair<CSkeletalMorphs::CEntry, float>* __fastcall std::__unguarded_partition(std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan);
+diff --git a/00/71/global_unguardedinsertionsortaux_0071f570.cpp b/00/71/global_unguardedinsertionsortaux_0071f570.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/global_unguardedinsertionsortaux_0071f570.cpp
+@@ -0,0 +1,17 @@
++// void std::__unguarded_insertion_sort_aux<std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, C
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@00VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071F570, 101 bytes (112 with padding), `ret 8`.  No callees.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::__unguarded_insertion_sort_aux(std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, CIsSkeletalMorphLowerPriorityThan);
+diff --git a/00/72/global_FinalInsertionSortSElement1200721890_00721890.cpp b/00/72/global_FinalInsertionSortSElement1200721890_00721890.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/72/global_FinalInsertionSortSElement1200721890_00721890.cpp
+@@ -0,0 +1,15 @@
++// void std::__final_insertion_sort<std::pair<CSkeletalMorphs::CEntry, float> *, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, CIsSkeletalMorphLowerPriorityThan)
++// Leaf: ??$__final_insertion_sort@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0VCIsSkeletalMorphLowerPriorityThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00721890, oracle length 80 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> CMorphWeight;
++template void __fastcall std::__final_insertion_sort(std::pair<CSkeletalMorphs::CEntry, float>*, std::pair<CSkeletalMorphs::CEntry, float>*, CIsSkeletalMorphLowerPriorityThan);

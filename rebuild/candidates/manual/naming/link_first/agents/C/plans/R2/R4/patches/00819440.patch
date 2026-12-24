@@ -1,0 +1,35 @@
+diff --git a/00/81/global_CopySElement1200819440_00819440.cpp b/00/81/global_CopySElement1200819440_00819440.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/global_CopySElement1200819440_00819440.cpp
+@@ -0,0 +1,30 @@
++// std::pair<unsigned long, CSkeletalMorphs::CEntry> * std::__copy<std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> *, int>(std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned 
++// Leaf: ??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819440, oracle length 74 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++namespace std { template <class T0, class T1> struct pair; }
++class CSkeletalMorphs { public: class CEntry; };
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++namespace std {
++template <> struct pair<unsigned long, CSkeletalMorphs::CEntry > {
++    unsigned char _body[0xc];
++};
++}
++typedef std::pair<unsigned long, CSkeletalMorphs::CEntry > SElement12;
++
++namespace std {
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++}
++
++namespace std {
++template <class T0, class T1, class T2> T0 __fastcall __copy(T0, T0, T0, std::random_access_iterator_tag const&, T2*);
++template <> std::pair<unsigned long, CSkeletalMorphs::CEntry>* __fastcall __copy<std::pair<unsigned long, CSkeletalMorphs::CEntry>*, std::pair<unsigned long, CSkeletalMorphs::CEntry>*, int >(std::pair<unsigned long, CSkeletalMorphs::CEntry>* first, std::pair<unsigned long, CSkeletalMorphs::CEntry>* last, std::pair<unsigned long, CSkeletalMorphs::CEntry>* result, std::random_access_iterator_tag const& category, int* distance)
++{
++    for (long n = last - first; n > 0; --n) {
++        *result = *first;
++        ++first;
++        ++result;
++    }
++    return result;
++}
++}

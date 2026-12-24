@@ -1,0 +1,15 @@
+diff --git a/00/67/global_UninitCopyCVectorMap1200674ce0_00674ce0.cpp b/00/67/global_UninitCopyCVectorMap1200674ce0_00674ce0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/67/global_UninitCopyCVectorMap1200674ce0_00674ce0.cpp
+@@ -0,0 +1,10 @@
++// CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>> * std::__uninitialized_copy<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTexture
++// Leaf: ??$__uninitialized_copy@PBV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PBV1@0PAV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00674CE0, length 52 bytes, `ret 8`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_map.h"
++#include "engine/CRandomAppearanceMorph.h"
++template CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> > * __fastcall std::__uninitialized_copy<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> > const *, CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> > *>(CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> > const *, CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> > const *, CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> > *, std::__false_type const &);

@@ -1,0 +1,606 @@
+diff --git a/00/81/global_Pushheap_00819bc0.cpp b/00/81/global_Pushheap_00819bc0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/global_Pushheap_00819bc0.cpp
+@@ -0,0 +1,42 @@
++// void std::__push_heap<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, int, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, int, int, std::pair<EHeroMorphType, CParticleMorphs
++// Leaf: ??$__push_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819BC0, 95 bytes, `ret 0x30`.  No callees.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::__push_heap(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, int, int, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/00/81/std_adjustheap_0081ab40.cpp b/00/81/std_adjustheap_0081ab40.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/std_adjustheap_0081ab40.cpp
+@@ -0,0 +1,51 @@
++// void std::__adjust_heap<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, int, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, int, int, std::pair<EHeroMorphType, CParticleMorp
++// Leaf: ??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
++// Retail: Fable.exe @ 0x0081AB40, 154 bytes, `ret 30h`: __fastcall (the algorithm TUs are /Gr), first in ecx -> ebx,
++// holeIndex in edx; len, the 40-byte value and the empty 4-byte predicate on the stack (4 + 40 + 4 = 0x30).
++// Callers: the landed sort_heap 0x0081C700 (and its pop_heap/make_heap relatives over the same 40-byte element).
++// Callee: __push_heap 0x00819BC0 (landed as _Push_heap over the same 40-byte record).
++// Label: catalogued `_Adjust_heap<CDebugCone*,int,CDebugCone>`, a propagated name: Ego_r.pdb CDebugCone is 40 bytes but
++// starts with a float vector and sorts by a float at +36, while this row compares the first dword SIGNED
++// (`cmp esi,edi ; jge`). The element is a pair of a long key and a 36-byte POD payload (the landed sort_heap
++// 0x0081C700 models it the same way, SKeyedBlock40); its real type is not recoverable from these bytes.
++// Shape: the 0x008175D0 STLport `__adjust_heap`; the element moves are the trivial 10-dword `rep movsd`
++// assignment, the value is copied into __push_heap's argument area by the pair's user copy constructor
++// (`mov [eax],ecx ; lea edi,[eax+4] ; rep movsd` x9: key, then the payload block).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::__adjust_heap(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, int, int, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/00/81/STL_makeheap_0081bb50.cpp b/00/81/STL_makeheap_0081bb50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/STL_makeheap_0081bb50.cpp
+@@ -0,0 +1,53 @@
++// void std::__make_heap<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, int>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> 
++// Leaf: ??$__make_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@U12@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@0PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081BB50, 119 bytes (+int3 pad), `ret 0Ch` (link-time __fastcall /Gr TU: first in
++//   ecx, last in edx, then the empty comparator and the value-type / distance-type tag pointers on the stack).
++// Callee: __adjust_heap(first, parent, len, T(*(first + parent)), comp) @ 0x0081AB40 (__fastcall, `ret 30h`; the manifest's
++//   `_Adjust_heap<CDebugCone*,int,CDebugCone>` is propagated -- it sifts on the signed first dword).
++// Caller: 0x0081D4E8, the __partial_sort of the same 40-byte pairs (0x0081D4D0).
++// Label: the catalog's "std_make_heap_40ByteElement" is descriptive; the body is STLport `__make_heap`.
++// Identity: the 0x66666667 / sar 4 divide is the 40-byte stride, the element the (long key, 36-byte payload) pair of the
++//   landed _Sort_heap 0x0081C700 / sort 0x0081E090 family.
++// Shape: the landed 0x00758C90 (44-byte) form with a 9-dword payload: `if (last - first < 2) return; len = last - first;
++//   parent = (len - 2) / 2; for (;;) { __adjust_heap(first, parent, len, T(*(first + parent)), comp); if (parent == 0)
++//   return; parent--; }` -- len and first homed in the 8-byte frame, the cursor first + parent strength-reduced into ebp,
++//   the by-value pair built in the argument area by STLport pair's memberwise user copy constructor (key dword, then the
++//   POD payload as `rep movsd` x9).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::__make_heap(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, int*);
+diff --git a/00/81/std_Sortheap_0081c700.cpp b/00/81/std_Sortheap_0081c700.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/std_Sortheap_0081c700.cpp
+@@ -0,0 +1,40 @@
++// void std::sort_heap<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEn
++// Leaf: ??$sort_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081C700, length 201 bytes (+ int3 padding), `ret 4`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::sort_heap(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/00/81/STL_partialsort_0081d4d0.cpp b/00/81/STL_partialsort_0081d4d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/STL_partialsort_0081d4d0.cpp
+@@ -0,0 +1,53 @@
++// void std::__partial_sort<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> *,
++// Leaf: ??$__partial_sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081D4D0, 175 bytes (+int3 pad), `ret 0Ch` (link-time __fastcall /Gr TU: first in ecx,
++//   middle in edx, then last, the value-type tag pointer and the empty comparator on the stack).
++// Callees: __make_heap @ 0x0081BB50 (first, middle, comp, 0, 0), __adjust_heap @ 0x0081AB40 (the inlined __pop_heap),
++//   sort_heap @ 0x0081C700 (landed as `_Sort_heap`, `ret 4`).
++// Label: the catalog's "swap<CDebugSphere>" is propagated; the body is STLport `__partial_sort`, the 40-byte instance of
++//   the landed 0x00759420 (the particle-morph pairs of the landed _Sort_heap 0x0081C700 / sort 0x0081E090 family).
++// Shape: STLport `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first)) __pop_heap(first,
++//   middle, i, T(*i), comp, DISTANCE_TYPE(first)); sort_heap(first, middle, comp);` with make_heap and __pop_heap inline:
++//   T(*i) is a frame temporary (pair copy ctor: key dword, then `rep movsd` x9), `*i = *first` the implicit `rep movsd`
++//   x10, the __adjust_heap value argument copied memberwise into the argument area; middle is homed in the frame and
++//   reloaded after each pop.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::__partial_sort(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/00/81/STL_unguardedpartition_0081b800.cpp b/00/81/STL_unguardedpartition_0081b800.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/STL_unguardedpartition_0081b800.cpp
+@@ -0,0 +1,48 @@
++// std::pair<EHeroMorphType, CParticleMorphs::CEntry> * std::__unguarded_partition<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *
++// Leaf: ??$__unguarded_partition@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081B800, 109 bytes, `ret 2Ch` (link-time __fastcall /Gr TU: first in ecx, last in
++//   edx, the 0x28-byte pivot and the empty comparator on the stack: 0x28 + 4 = 0x2C). No callees.
++// Label: the catalog's "std_partition_10ElementSwap" is descriptive; the body is STLport `__unguarded_partition`, the
++//   40-byte instance of the landed 0x00758B70 (44-byte wound-morph pairs) -- the element is the (long, 36-byte POD) pair
++//   of the landed _Sort_heap 0x0081C700 / sort 0x0081E090 family (signed key compare, `jge`/`jl`).
++// Shape: STLport `for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last)) --last; if (!(first
++//   < last)) return first; iter_swap(first, last); ++first; }` with the pivot key held in ebx; the inlined `__iter_swap`
++//   temporary (pair copy ctor: key dword, then `rep movsd` x9) is homed in the dead pivot argument slot, the two
++//   assignments are the implicit `rep movsd` x10.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template std::pair<EHeroMorphType, CParticleMorphs::CEntry>* __fastcall std::__unguarded_partition(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/00/81/CParticleMorphs_Add_0081b490.cpp b/00/81/CParticleMorphs_Add_0081b490.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/CParticleMorphs_Add_0081b490.cpp
+@@ -0,0 +1,50 @@
++// CParticleMorphs::Add(const CParticleMorphs::CEntry& entry) -- append (entry.MorphType, entry) to the particle-morph map's vector, then re-sort the map by morph type
++// Leaf: ?Add@CParticleMorphs@@QAEXABVCEntry@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081B490, 122 bytes (+int3 pad), `ret 4`. Ego_r.pdb `?Add@CParticleMorphs@@QAEXABVCEntry@1@@Z`.
++//   No direct caller or reference (an out-of-line copy; the def loader inlines it).
++// Callees: vector<pair<EHeroMorphType, CEntry> >::_M_insert_overflow(pos, const T&, const __false_type&, size_type, bool)
++//   @ 0x0081C990 (`ret 14h`), sort<pair<EHeroMorphType, CEntry>*, CKeyPairCompareLess> @ 0x0081E090 (landed, __fastcall
++//   first/last in ecx/edx, the 1-byte comparator by value).
++// Label: the catalog's "_Pop_heap_0<CDebugSphere*,CDebugSphere>" is propagated; the PDB names CParticleMorphs::Add(const
++//   CEntry&) and the body is the CWoundMorphs::Add 0x007577F0 shape over the 40-byte particle-morph pairs (Ego_r.pdb
++//   CParticleMorphs::Morphs = CVectorMap<EHeroMorphType, CEntry>; retail STLport vector 12 bytes, Compare +0xC, Dirty +0xD).
++// Shape: the pair temporary is built FIRST in the frame (key = entry.MorphType, then the whole 36-byte entry as
++//   `rep movsd` x9), STLport `push_back` is inline (placement copy with its null test, `add [ebx+4],28h`; else
++//   _M_insert_overflow with the empty __false_type homed in the dead `entry` slot), then `Dirty = true` and the map's inline
++//   Sort -- `if (Dirty) { sort(begin, end, Compare); Dirty = false; }`, the test folded -- which passes the 1-byte comparator
++//   by value (`xor edx,edx ; mov dl,[ebx+0Ch] ; push edx`).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++
++void CParticleMorphs::Add(const CParticleMorphs::CEntry& entry)
++{
++    Morphs.Insert(EHeroMorphType(entry.MorphType), entry);
++    Morphs.Sort();
++}
+diff --git a/00/81/global_SortSElement400081e090_0081e090.cpp b/00/81/global_SortSElement400081e090_0081e090.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/global_SortSElement400081e090_0081e090.cpp
+@@ -0,0 +1,42 @@
++// void std::sort<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>)
++// Leaf: ??$sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E090, oracle length 83 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::sort(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp b/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp
+@@ -0,0 +1,34 @@
++// public: void __thiscall CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E170.
++// Name: the CVectorMap / CParticleMorphs member of FableWin.pdb and Ego_r.pdb; it reaches the sort of the particle morphs
++//   (0x0081E090).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++
++template void CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::Sort();
+diff --git a/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp b/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp
+@@ -0,0 +1,35 @@
++// public: void __thiscall CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E1D0.
++// Name: the CVectorMap / CParticleMorphs member of FableWin.pdb and Ego_r.pdb; it reaches the sort of the particle morphs
++//   (0x0081E090).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++
++template void CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::Update();
+diff --git a/00/81/std_unguardedinsertionsortaux_0081a940.cpp b/00/81/std_unguardedinsertionsortaux_0081a940.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/std_unguardedinsertionsortaux_0081a940.cpp
+@@ -0,0 +1,50 @@
++// void std::__unguarded_insertion_sort_aux<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMo
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@00V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
++// Retail: Fable.exe @ 0x0081A940, 98 bytes, `ret 8`: __fastcall (the algorithm TUs are /Gr), first in ecx, last in edx;
++// the value-type tag pointer and the empty 4-byte predicate on the stack.
++// Callers: 0x0081B877 and 0x0081D3D6 (the __final_insertion_sort front ends of this element).
++// Label: catalogued `_Fill<CHeroMarriageInfo*,CHeroMarriageInfo>`, a propagated name (CHeroMarriageInfo is 24 bytes in
++// Ego_r.pdb; this stride is 0x28). The element is the (long key, 36-byte POD) pair of the landed sort_heap 0x0081C700
++// and __adjust_heap 0x0081AB40 (this chunk), signed key compare; its real types are not recoverable from these bytes.
++// Shape: STLport `__unguarded_insertion_sort_aux` with `__unguarded_linear_insert(i, Tp(*i), comp)` inlined: the
++// value is rebuilt in the frame by the pair's user copy constructor (key, then `rep movsd` x9), the shifts and the
++// final drop are the trivial 10-dword `rep movsd` assignment.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template void __fastcall std::__unguarded_insertion_sort_aux(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);
+diff --git a/00/81/CVectorMap_Add_0081d820.cpp b/00/81/CVectorMap_Add_0081d820.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/CVectorMap_Add_0081d820.cpp
+@@ -0,0 +1,48 @@
++// public: void __thiscall CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>::Insert(EHeroMorphType const &, CParticleMorphs::CEntry const &)
++// Leaf: ?Insert@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXABW4EHeroMorphType@@ABVCEntry@CParticleMorphs@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081D820, 122 bytes (+int3 pad), `ret 8`. No direct caller or reference (an
++//   unreferenced out-of-line copy of the inline CVectorMap::Add; the morph loaders inline it).
++// Callee: vector<pair<EHeroMorphType, CParticleMorphs::CEntry> >::_M_insert_overflow(pos, x, tag, 1, true) @ 0x0081C990
++//   (`ret 14h`; also called from 0x0081B4E4 / 0x0081CE36 / 0x0081D6BF).
++// Label: the catalog's "_Pop_heap_0<CDebugSphere*,CDebugSphere>" is propagated (byte-identical skeleton family).
++// Identity: the 40-byte stride with a signed first-dword key is the CParticleMorphs map (Ego_r.pdb CParticleMorphs::Morphs
++//   = CVectorMap<EHeroMorphType, CEntry>, CEntry 36 bytes -- the landed GetAllMorphsOfType 0x0081B160 walks the same
++//   vector); the retail STLport vector is 12 bytes, so Compare is the byte at +0xC and Dirty the byte at +0xD.
++// Shape: the landed CVectorMap::Add 0x00759570 with a 36-byte value: the pair temporary is built FIRST in the frame (key
++//   dword, then the entry as `rep movsd` x9), then STLport `push_back(const T&)` inline: the placement `_Construct` with its
++//   null test (pair's memberwise user copy ctor), `++_M_finish` re-read from the member, else _M_insert_overflow with the
++//   empty __false_type homed in the dead `key` argument slot; `Dirty = true` duplicated into both exits.
++// Name: the CVectorMap / CParticleMorphs member of FableWin.pdb and Ego_r.pdb; it reaches the sort of the particle morphs
++//   (0x0081E090).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++
++template void CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::Insert(const EHeroMorphType&, const CParticleMorphs::CEntry&);

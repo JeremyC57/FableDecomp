@@ -1,0 +1,28 @@
+diff --git a/rebuild/include/engine/CIntelligentPointer.h b/rebuild/include/engine/CIntelligentPointer.h
+--- a/rebuild/include/engine/CIntelligentPointer.h
++++ b/rebuild/include/engine/CIntelligentPointer.h
+@@ -85,7 +85,11 @@
+     T* Get() const { return GetPointer(); }
+     T* operator->()const { return GetPointer(); }
+ #else
++#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
++    T* Get() const { return (T*)GetPItem(); }
++#else
+     T* Get() const { return static_cast<T*>(GetPItem()); }             // FableWin ?Get@?$CIntelligentPointer@..@@QBEPAV..@XZ
++#endif
+ #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_ARROW_ASSERTED_BODY
+     // Opt-in (agentR w22, 2026-11-15, row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw; replaces the FITTED ARROW_CHECKED_LOCALS
+     // text there): the debug body with its one assert. FableWin.pdb ??C?$CIntelligentPointer@..@@QBEPAV..@XZ is 336 bytes / 92 instructions
+@@ -178,7 +182,11 @@
+ #if defined(FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE)
+     T* GetPointer()const{return static_cast<T*>(GetPItem());}
+ #endif
+-#if defined(FABLE_RETAIL_CTCTARGETINGAI_ATTACK) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22)
++#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
++    // Opt-in for TUs in which T is only declared or is a row model without its bases: CBaseObject is the first base of every pointee
++    // (offset 0), so the conversion is the same address as the static_cast below. Same bytes; no layout change.
++    void SetPointer(const T* pointer) { SetPItem((CBaseObject*)pointer); }
++#elif defined(FABLE_RETAIL_CTCTARGETINGAI_ATTACK) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22)
+ #ifdef FABLE_RETAIL_GROUP_ACTION_FACING
+     void SetPointer(T* pointer) {
+         SetPItem(const_cast<CBaseObject*>(static_cast<const CBaseObject*>(pointer)));

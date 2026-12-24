@@ -1,0 +1,183 @@
+diff --git a/00/65/stdvectorC2DCoordI_Mfillinsert_00656a40.cpp b/00/65/stdvectorC2DCoordI_Mfillinsert_00656a40.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/65/stdvectorC2DCoordI_Mfillinsert_00656a40.cpp
+@@ -0,0 +1,107 @@
++// public: void __thiscall std::vector<C2DCoordI, std::allocator<C2DCoordI>>::_M_fill_insert(C2DCoordI *, unsigned int, C2DCoordI const &)
++// Leaf: ?_M_fill_insert@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00656A40, 219 bytes, thiscall `ret 0Ch`. Callers: vector<C2DCoordI>::resize(n, x)
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++
++inline void* operator new(unsigned int, void* p) { return p; }
++
++class C2DCoordI {
++public:
++    long X;                                          // +0x00
++    long Y;                                          // +0x04
++};
++
++namespace std {
++struct __false_type { __false_type() { } };
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++
++template <class _T1, class _T2> FABLE_FORCEINLINE void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++
++#pragma auto_inline(off)
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
++{
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Copy_Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
++{
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Copy_Construct(&*__cur, __x);
++    return __cur;
++}
++template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
++__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n)
++        *--__result = *--__last;
++    return __result;
++}
++template <class _ForwardIter, class _Tp>
++__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
++{
++    for (; __first != __last; ++__first)
++        *__first = __val;
++}
++#pragma auto_inline(on)
++
++template <class _Tp>
++FABLE_FORCEINLINE _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
++{
++    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++
++template <class _Tp> class allocator { };
++
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++};
++
++template <class _Tp, class A1 = allocator<_Tp > > class vector {
++public:
++    typedef _Tp* pointer;
++    pointer _M_start;                                                   // +0x00
++    pointer _M_finish;                                                  // +0x04
++    _STLP_alloc_proxy<pointer, _Tp, allocator<_Tp> > _M_end_of_storage; // +0x08
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend = false);   // 0x00618550
++    void _M_fill_insert(_Tp*, unsigned int, _Tp const&);
++};
++
++template <class _Tp, class A1>
++void vector<_Tp, A1>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
++{
++    if (__n != 0) {
++        if ((unsigned int)(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
++            _Tp __x_copy = __x;
++            const unsigned int __elems_after = this->_M_finish - __position;
++            pointer __old_finish = this->_M_finish;
++            if (__elems_after > __n) {
++                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
++                this->_M_finish += __n;
++                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
++                fill(__position, __position + __n, __x_copy);
++            }
++            else {
++                __uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy, __false_type());
++                this->_M_finish += __n - __elems_after;
++                __uninitialized_copy(__position, __old_finish, this->_M_finish, __false_type());
++                this->_M_finish += __elems_after;
++                fill(__position, __old_finish, __x_copy);
++            }
++        }
++        else
++            _M_insert_overflow(__position, __x, __false_type(), __n);
++    }
++}
++
++template void vector<C2DCoordI>::_M_fill_insert(C2DCoordI*, unsigned int, const C2DCoordI&);
++}
+diff --git a/00/65/CArraystdpairlong_pushback_00656fab.cpp b/00/65/CArraystdpairlong_pushback_00656fab.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/65/CArraystdpairlong_pushback_00656fab.cpp
+@@ -0,0 +1,66 @@
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/C2DCoordI.h"
++#pragma optimize("s",on)
++// Byte-exact reconstruction of retail 0x00475e92
++// CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
++// the body is the classic resize(_Newsize, const T&) dispatch).
++//
++// Retail disasm:
++//   mov edx,[ecx]          ; _First   (this+0x00)
++//   mov eax,[esp+4]        ; _Newsize (stack arg 1)
++//   push esi; push edi
++//   mov esi,[ecx+4]        ; _Last    (this+0x04)
++//   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
++//   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
++// ERASE:
++//   push esi               ; end()
++//   lea eax,[edx+eax*8]    ; begin()+_Newsize
++//   push eax
++//   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
++//   jmp END
++// INSERT:
++//   mov esi,[ecx+4]        ; _Last reloaded (end())
++//   push [esp+0x10]        ; &_Val (const T& reference, one dword)
++//   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
++//   sub eax,edi            ; _Newsize - size()
++//   push eax
++//   push esi               ; end()
++//   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
++// END:
++//   pop edi; pop esi; ret 8
++//
++// Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
++// reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
++// same container (this in ecx), declared but not defined here so cl emits the
++// direct relocation-masked calls with ecx preserved as `this`.
++
++struct Pair {
++    long first;   // +0
++    long second;  // +4
++};                // sizeof == 8
++
++struct CArrayPair {
++    Pair* _First;  // +0x00
++    Pair* _Last;   // +0x04
++
++    Pair* begin() const { return _First; }
++    Pair* end() const   { return _Last; }
++    unsigned int size() const { return (unsigned int)(_Last - _First); }
++
++    // Out-of-line members -> direct __fastcall calls, ecx = this.
++    void erase_00515c20(Pair* _F, Pair* _L);
++
++
++    void resize(unsigned int _Newsize, const Pair& _Val);
++};
++
++template <> C2DCoordI * std::vector<C2DCoordI, std::allocator<C2DCoordI> >::erase(C2DCoordI *, C2DCoordI *);  // 0x00515C20
++template <> void std::vector<C2DCoordI, std::allocator<C2DCoordI> >::_M_fill_insert(C2DCoordI *, unsigned int, C2DCoordI const &);  // 0x00656A40
++void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
++{
++    if (_Newsize < size())
++        ((std::vector<C2DCoordI, std::allocator<C2DCoordI> >*)this)->erase((C2DCoordI *)(begin() + _Newsize), (C2DCoordI *)(end()));
++    else
++        ((std::vector<C2DCoordI, std::allocator<C2DCoordI> >*)this)->_M_fill_insert((C2DCoordI *)(end()), _Newsize - size(), (C2DCoordI const &)(_Val));
++}

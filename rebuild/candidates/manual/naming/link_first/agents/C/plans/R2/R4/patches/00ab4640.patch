@@ -1,0 +1,23 @@
+diff --git a/00/ab/STLvector_pushback_00ab4640.cpp b/00/ab/STLvector_pushback_00ab4640.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/ab/STLvector_pushback_00ab4640.cpp
+@@ -0,0 +1,18 @@
++// std::vector::push_back(const CVertexShaderInput::CStreamInfo& x) -- vector<CVertexShaderInput::CStreamInfo>::push_back: copy-construct the stream description (index + vertex stream format) at the end, or grow through _M_insert_overflow when full
++// Leaf: ?push_back@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB4640, 76 bytes (+ int3 padding), thiscall `ret 4`.
++// Identity: the 20-byte element of the landed _M_insert_overflow 0x00AB4540 (vector<CVertexShaderInput::CStreamInfo>:
++//   Ego_r.pdb CStreamInfo = StreamIndex +0, CVertexStreamFormat StreamFormat +4; CVertexStreamFormat = vptr +0,
++//   CArray<CDataElement> DataElements +4, retail 16 bytes with the 12-byte CArray). The vtable 0x0129D578 stored at +4
++//   is CVertexStreamFormat's (rtti-vtables). The catalog label "vector_InsertPair" is descriptive.
++// Callees: CArray<CVertexStreamFormat::CDataElement>(const CArray&) @ 0x00A5E0A0 (out of line), _M_insert_overflow(pos,
++//   x, __false_type, 1, true) @ 0x00AB4540 (the tag lives in x's dead argument slot).
++// Shape: STLport `if (_M_finish != _M_end_of_storage) { _Construct(_M_finish, x); ++_M_finish; } else
++//   _M_insert_overflow(_M_finish, x, _IsPODType(), 1UL, true);` -- placement new keeps its null test; the implicit
++//   CStreamInfo copy inlines CVertexStreamFormat's copy constructor: CBaseClass's vptr store is dead, the derived vptr
++//   is stored before the member copy call.
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_D3DVERTEXELEMENT9
++#include "stlport/fable_containers.h"
++#include "engine/CVertexShaderInput.h"
++template void std::vector<CVertexShaderInput::CStreamInfo, std::allocator<CVertexShaderInput::CStreamInfo> >::push_back(CVertexShaderInput::CStreamInfo const &);

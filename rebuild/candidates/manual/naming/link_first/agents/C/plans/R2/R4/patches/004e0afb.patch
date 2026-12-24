@@ -1,0 +1,44 @@
+diff --git a/00/4e/CTCGatherPointBuilding_CTCGatherPointBuilding_004e0afb.cpp b/00/4e/CTCGatherPointBuilding_CTCGatherPointBuilding_004e0afb.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4e/CTCGatherPointBuilding_CTCGatherPointBuilding_004e0afb.cpp
+@@ -0,0 +1,29 @@
++#pragma optimize("s",on)
++// CTCGatherPointBuilding::CTCGatherPointBuilding(CThing&) -- base CTCGatherPointBase(argument) then this class's vtable
++// Leaf: ??0CTCGatherPointBuilding@@QAE@AAVCThing@@@Z
++// Respelled 2026-11-16: CTCGatherPointBase(CThing&) (0x004E0AAB, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (FableWin.pdb).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0AFB, oracle length 24 bytes.
++// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
++//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
++//
++// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CTCGatherPointBase::CTCGatherPointBase ; mov dword ptr [esi],offset CTCGatherPointBuilding::`vftable' ; mov eax,esi ; pop esi ; ret 4
++// One-argument constructor of a polymorphic class that only forwards the argument to its base
++// constructor @ 0x004E0AAB; the compiler then stores this class's vtable (0x01242264, named
++// through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
++class CThing;
++
++struct CTCGatherPointBase {
++    virtual ~CTCGatherPointBase();
++    virtual void v00();
++    CTCGatherPointBase(CThing& argument);            // 0x004E0AAB
++};
++
++struct CTCGatherPointBuilding : CTCGatherPointBase {
++    virtual void v00();
++    CTCGatherPointBuilding(CThing& argument);
++};
++
++CTCGatherPointBuilding::CTCGatherPointBuilding(CThing& argument)
++    : CTCGatherPointBase(argument)
++{
++}
+diff --git a/00/4e/CTCGatherPointBuilding_scalardeletingdestructor_004e290e.cpp b/00/4e/CTCGatherPointBuilding_scalardeletingdestructor_004e290e.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4e/CTCGatherPointBuilding_scalardeletingdestructor_004e290e.cpp
+@@ -0,0 +1,5 @@
++// public: virtual void * __thiscall CTCGatherPointBuilding::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCTCGatherPointBuilding@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E290E.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/4e/CTCGatherPointBuilding_CTCGatherPointBuilding_004e0afb.cpp"

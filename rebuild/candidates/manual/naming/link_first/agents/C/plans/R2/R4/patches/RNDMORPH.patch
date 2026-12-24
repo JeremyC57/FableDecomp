@@ -1,0 +1,74 @@
+diff --git a/00/86/std_Pushheap_0086a7f0.cpp b/00/86/std_Pushheap_0086a7f0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/86/std_Pushheap_0086a7f0.cpp
+@@ -0,0 +1,21 @@
++// void std::__push_heap<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, int, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph>>(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, int, int, std::pair<long, CRand
++// Leaf: ??$__push_heap@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z
++// Flags: /Gr
++// Retail: Fable.exe @ 0x0086A7F0, 118 bytes (/O2). Called from the landed _Adjust_heap @ 0x0086B070.
++// Shape: STLport `__push_heap` (catalog `_Push_heap`) (`hole > top` test, rotated loop) over a 16-byte element:
++// long key +0, CRandomAppearanceMorph::CSkeletalMorph +4 (Ego_r.pdb, 12 bytes: long GroupID,
++// CDefString Name, bool AllowVariation). The morph's operator= is implicit and trivial, so VC copies
++// the element as four dwords (the bool's padding included); the key test is SIGNED (`jge`).
++// /Gr: first=ecx, hole=edx; `ret 18h` = top + 16-byte pair + the empty comparator.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "engine/CRandomAppearanceMorph.h"
++
++typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> TSkeletalMorphPair;
++template void __fastcall std::__push_heap(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>*, int, int, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph>);
+diff --git a/00/86/global_Adjustheap_0086b070.cpp b/00/86/global_Adjustheap_0086b070.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/86/global_Adjustheap_0086b070.cpp
+@@ -0,0 +1,25 @@
++// void std::__adjust_heap<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, int, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph>>(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, int, int, std::pair<long, CRa
++// Leaf: ??$__adjust_heap@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086B070, 171 bytes.
++// Callee: 0x0086A7F0 _Push_heap (manifest: _Push_heap<pair<long,CRandomAppearanceMorph::CSkeletalMorph>*,...>,
++// the callee's own label; this row's propagated label pair<EHeroMorphType,CTextureMorphEntry> is
++// wrong -- the element is 16 bytes).  Link-time __fastcall: first in ecx, hole in edx, then bottom,
++// the 16-byte pair by value and the 4-byte comparator; `ret 0x18`.
++// Element (16 bytes): long key +0, CRandomAppearanceMorph::CSkeletalMorph +4 (PDB, 12 bytes: long
++// GroupID, CDefString Name, bool AllowVariation).  Assignment is the implicit 4-dword copy; the
++// by-value pair is built in the _Push_heap slot through `mov eax,esp`, the key stored, then
++// `add eax,4` and the morph copied word by word: the morph's inline copy constructor is written as
++// an assignment (`*this = other`), as in the sibling 0x0081AA50.
++// Shape: VC7.1 <algorithm> `_Adjust_heap`; the bottom case reuses idx (`first[idx - 1]`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "engine/CRandomAppearanceMorph.h"
++
++typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> TSkeletalMorphPair;
++template void __fastcall std::__adjust_heap(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>*, int, int, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph>);
+diff --git a/00/86/std_Sortheap_0086c950.cpp b/00/86/std_Sortheap_0086c950.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/86/std_Sortheap_0086c950.cpp
+@@ -0,0 +1,13 @@
++// void std::sort_heap<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph>>(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, CKeyPairCompareLess<long, CRandomApp
++// Leaf: ??$sort_heap@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086C950, length 162 bytes, `ret 4`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "engine/CRandomAppearanceMorph.h"
++
++typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> TSkeletalMorphPair;
++template void __fastcall std::sort_heap(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>*, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>*, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph>);

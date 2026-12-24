@@ -1,0 +1,94 @@
+diff --git a/00/9c/CBankFile_GetTotalDataSize_009cc450.cpp b/00/9c/CBankFile_GetTotalDataSize_009cc450.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9c/CBankFile_GetTotalDataSize_009cc450.cpp
+@@ -0,0 +1,40 @@
++// public: unsigned long __thiscall CBankFile::GetTotalDataSize(void) const
++// Leaf: ?GetTotalDataSize@CBankFile@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009CC450, 112 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_ENTRY_TOTALS
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
++
++unsigned long CBankFile::GetTotalDataSize() const
++{
++    unsigned long total = 0;
++    for (unsigned long index = 0; index < Size; ++index)
++        if (EntryExists(index))
++            total += GetEntryDataSize(index);
++    return total;
++}
+diff --git a/00/9c/CBankFile_GetUnusedSpace_009cc4c0.cpp b/00/9c/CBankFile_GetUnusedSpace_009cc4c0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9c/CBankFile_GetUnusedSpace_009cc4c0.cpp
+@@ -0,0 +1,44 @@
++// public: unsigned long __thiscall CBankFile::GetUnusedSpace(void) const
++// Leaf: ?GetUnusedSpace@CBankFile@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC4C0, oracle length 38 bytes.
++// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
++//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
++//
++// Retail bytes:  push esi ; push edi ; mov edi,ecx ; mov esi,[edi+0A8h] ; call <entry data total> ; mov ecx,[edi+0A4h] ; mov edx,[edi+0A0h] ; sub esi,ecx ; sub esi,edx ; sub esi,eax ; pop edi ; mov eax,esi ; pop esi ; ret
++// Unused bytes = FileSize - FileInformationSize - HeaderSize - (total size of entry data).
++// The helper at 0x009CC450 is __fastcall with no arguments (manifest label unverified).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_ENTRY_TOTALS
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
++
++unsigned long CBankFile::GetUnusedSpace() const
++{
++    // FileSize is read before the call and the two header sizes are subtracted before its result.
++    unsigned long file_size = FileSize;
++    return file_size - FileInformationSize - HeaderSize - GetTotalDataSize();
++}

@@ -1,0 +1,19 @@
+diff --git a/00/86/global_CopyBackwardCElement12006755e00086e770_0086e770.cpp b/00/86/global_CopyBackwardCElement12006755e00086e770_0086e770.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/86/global_CopyBackwardCElement12006755e00086e770_0086e770.cpp
+@@ -0,0 +1,14 @@
++// CArray<CRandomAppearanceMorph::CBodyPartMesh> * std::__copy_backward<CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, int>(CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph:
++// Leaf: ??$__copy_backward@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@H@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086E770, oracle length 66 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_map.h"
++#include "engine/CRandomAppearanceMorph.h"
++template CArray<CRandomAppearanceMorph::CBodyPartMesh> * __fastcall std::__copy_backward<CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, int>(CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, std::random_access_iterator_tag const &, int *);

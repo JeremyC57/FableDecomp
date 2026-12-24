@@ -1,0 +1,528 @@
+diff --git a/00/49/stdvector_Minsertoverflow_0049c370.cpp b/00/49/stdvector_Minsertoverflow_0049c370.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/49/stdvector_Minsertoverflow_0049c370.cpp
+@@ -0,0 +1,14 @@
++// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<const CThing*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEX
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049C370, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
++// Identity: element `const CThing*`; evidence: 13 vector<const CThing*> mentions in its landed callers (CThingSearchTools rough-area queries, CTCStealth::GetNumberOfAttackersOverMaximum, NCameraModes::CTools::IsLineOfSight); the Ego_r name set holds 45 vector<const CThing*> members.
++//   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
++//   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
++//   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
++// Callees: malloc 0x00BFEA0E (allocator::allocate), memmove 0x00BFEAE6 (__copy_trivial, head and tail), free 0x00BFEA14
++//   (_M_clear's deallocate behind its null test).
++// Shape: speed TU (the fill loop head aligned with `lea esp,[esp]`): `(max)` through its references (`lea ecx,[esp+20h]` /
++//   `jb` / `lea ecx,[esp+0Ch]`), new_start homed in the dead fill_len slot and len in the pushed-ecx local, the fill
++//   re-reading x through its reference each pass, then `_M_clear()` and `_M_set()`.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp b/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp
+@@ -0,0 +1,20 @@
++// CTCStealth::GetNumberOfAttackersOverMaximum(vector<const CThing*>* attackers) const -- collect the danger things that are attacking (status 2 or 3) into the caller's vector (or a local one) and return by how many they exceed the smallest of the global, per-thing and region attacker limits (-1 when no limit applies or none is exceeded)
++// Leaf: GetNumberOfAttackersOverMaximum
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00747890, 276 bytes, `ret 4`.
++// Callees: vector<const CThing*>::reserve @ 0x007463E0 (manifest "Vector_Reserve"), CBaseIntelligentPointer::GetPItem
++//   @ 0x00A01B50, the vector's reallocating insert @ 0x0049C370 (manifest "Std_Vector_Insert_Range"; a same-TU stand-in body
++//   under auto_inline(off), as the landed 0x00778B30 / 0x0049C450 push_back rows), free @ 0x00BFEA14. Global attacker limit
++//   @ 0x01375728 (named descriptively).
++// Layout: Ego_r.pdb CTCStealth DangerThings (vector<pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus> >,
++//   16-byte elements: status +8) +0x38, MaxNumberOfDangerThings +0x44 (PDB 0x48), RegionBasedMaxNumberOfDangerThings +0x48.
++// Shape: a default-constructed local vector stands in for a null `attackers`; the inline STLport push_back (placement new
++//   under its null test, the value temporary and the empty tag both homed in the dead `attackers` slot); each limit narrows
++//   `maximum` only when set (-1 = none); the local vector's destructor runs on both exits.
++// NF48 (round 7): the attacker list is STLport 4.6.2 std::vector<const CThing*> (Ego_r.pdb signature) from the shared
++// stlport/fable_containers.h (the row's CRetailVector<const CThing*> before): reserve is the out-of-line
++// vector<const CThing*>::reserve 0x007463E0 (FABLE_RETAIL_STLP_VECTOR, declaration only); push_back is the header's inline body over
++// the STLport _M_insert_overflow(__true_type) 0x0049C370 (its stl/_vector.c body visible, called out of line); the local vector's
++// destructor is the header's. The definition now carries the Ego_r.pdb signature (private, const, vector<const CThing*>*).
++// DangerThings keeps the row's CRetailVector model.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp b/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp
+@@ -0,0 +1,219 @@
++// CTCStealth::UpdateDangerInfo() -- per update: drop dead danger things; with danger things left, tell the attackers beyond the allowed maximum (furthest from their initial position first) not to attack this thing and restart the danger cool-off timer; with none, count the cool-off down (clearing the danger status when it runs out); count the running-away timer down
++// Leaf: ?UpdateDangerInfo@CTCStealth@@AAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00747C70, 303 bytes, thiscall, plain `ret`.
++// Identity: Ego_r.pdb / FableWin.pdb ?UpdateDangerInfo@CTCStealth@@AAEXXZ (private); Ego_d.pdb tc_stealth.obj record (num_to_send_home,
++//   real_threat_list; it; pthing, ptc_targeting_ai -- Ego_d puts `it` in its own block, the do-while here keeps it in the if block:
++//   byte-identical either way, an explicit bare block was graded RELOCATION_MATCH too).
++// Callees: std::__find_if<pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>*, CDeadDangerThing> 0x00748E40 and
++//   std::remove_copy_if 0x00748D80 (out of line, __fastcall: the inline STLport remove_if), vector<...>::erase(first, last) 0x00749280,
++//   CTCStealth::GetNumberOfAttackersOverMaximum 0x00747890 (same TU, body below), std::sort<const CThing**, CCompare_FurthestFromInitPos2D>
++//   0x00749740 (__fastcall), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (GetTC<CTCTargetingAI>, interface 8),
++//   CTCTargetingAI::AddThingToNotAttack 0x007F61B0, __ftol2 0x00BFEA70, free 0x00BFEA14, CTCStealth::ClearDangerStatus 0x00747090.
++//   Data: CMainGameComponent::ConstantFPS 0x01375550, 1.0f 0x0122DED8 (the inline GetDangerFeedbackHangtimeFrames, body below).
++// Shape: retail keeps real_threat_list's start in esi from the GetNumberOfAttackersOverMaximum call to the final free (0x00747CDC ..
++//   0x00747D6E) and zeroes the list through esi: VC7.1 does that only when it sees the callee's body (same TU, defined before the row
++//   as in Ego_d's object order) AND that body's vector::reserve (FABLE_RETAIL_STLP_VECTOR_RESERVE: visible, out of line). The helper
++//   body itself grades RELOCATION_MATCH against 0x00747890.
++// Headers: overlay FABLE_RETAIL_CSTEALTHDEF_SUBDEF (CStealthDef : CSubDefClassBase, Ego_d), FABLE_RETAIL_NSTEALTH_EDANGERSTATUS (Ego_d
++//   enumerators); existing FABLE_RETAIL_CTCTARGETINGAI_ATTACK, FABLE_RETAIL_STLP_SORT_FASTCALL, FABLE_RETAIL_STLP_VECTOR(_RESERVE),
++//   FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE, FABLE_RETAIL_CTHING_GETTC_EXPANDED.
++// Names: CDeadDangerThing / CCompare_FurthestFromInitPos2D are Ego_d's anonymous-namespace classes (also FableWin _Remove_if<CDeadDangerThing>);
++//   g_maxNumberOfAttackers 0x01375728 is the bound DESCRIPTIVE spelling (no PDB data name found).
++// TU: one unit with 0x0049C370, 0x00747890, 0x007483E0, 0x00748760, 0x00748810, 0x00748880, 0x00748B60, 0x00748C10, 0x00748C90,
++//   0x00749050, 0x00749170, 0x00749390, 0x00749530, 0x007496B0, 0x00749740 (Option S thin rows): caller and function carry the
++//   same names, as in one retail object file.
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++// CTCStealth::UpdateDangerInfo() -- per update: drop dead danger things; with danger things left, tell the attackers beyond the allowed maximum (furthest from their initial position first) not to attack this thing and restart the danger cool-off timer; with none, count the cool-off down (clearing the danger status when it runs out); count the running-away timer down
++// Leaf: ?UpdateDangerInfo@CTCStealth@@AAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00747C70, 303 bytes, thiscall, plain `ret`.
++// Identity: Ego_r.pdb / FableWin.pdb ?UpdateDangerInfo@CTCStealth@@AAEXXZ (private); Ego_d.pdb tc_stealth.obj record (num_to_send_home,
++//   real_threat_list; it; pthing, ptc_targeting_ai -- Ego_d puts `it` in its own block, the do-while here keeps it in the if block:
++//   byte-identical either way, an explicit bare block was graded RELOCATION_MATCH too).
++// Callees: std::__find_if<pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>*, CDeadDangerThing> 0x00748E40 and
++//   std::remove_copy_if 0x00748D80 (out of line, __fastcall: the inline STLport remove_if), vector<...>::erase(first, last) 0x00749280,
++//   CTCStealth::GetNumberOfAttackersOverMaximum 0x00747890 (same TU, body below), std::sort<const CThing**, CCompare_FurthestFromInitPos2D>
++//   0x00749740 (__fastcall), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (GetTC<CTCTargetingAI>, interface 8),
++//   CTCTargetingAI::AddThingToNotAttack 0x007F61B0, __ftol2 0x00BFEA70, free 0x00BFEA14, CTCStealth::ClearDangerStatus 0x00747090.
++//   Data: CMainGameComponent::ConstantFPS 0x01375550, 1.0f 0x0122DED8 (the inline GetDangerFeedbackHangtimeFrames, body below).
++// Shape: retail keeps real_threat_list's start in esi from the GetNumberOfAttackersOverMaximum call to the final free (0x00747CDC ..
++//   0x00747D6E) and zeroes the list through esi: VC7.1 does that only when it sees the callee's body (same TU, defined before the row
++//   as in Ego_d's object order) AND that body's vector::reserve (FABLE_RETAIL_STLP_VECTOR_RESERVE: visible, out of line). The helper
++//   body itself grades RELOCATION_MATCH against 0x00747890.
++// Headers: overlay FABLE_RETAIL_CSTEALTHDEF_SUBDEF (CStealthDef : CSubDefClassBase, Ego_d), FABLE_RETAIL_NSTEALTH_EDANGERSTATUS (Ego_d
++//   enumerators); existing FABLE_RETAIL_CTCTARGETINGAI_ATTACK, FABLE_RETAIL_STLP_SORT_FASTCALL, FABLE_RETAIL_STLP_VECTOR(_RESERVE),
++//   FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE, FABLE_RETAIL_CTHING_GETTC_EXPANDED.
++// Names: CDeadDangerThing / CCompare_FurthestFromInitPos2D are Ego_d's anonymous-namespace classes (also FableWin _Remove_if<CDeadDangerThing>);
++//   g_maxNumberOfAttackers 0x01375728 is the bound DESCRIPTIVE spelling (no PDB data name found).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
++#define FABLE_RETAIL_CSTEALTHDEF_SUBDEF
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_PEEKINITIALPOS
++#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
++#define FABLE_RETAIL_COIN_GOLF_ALIVE_RETURN_PASS32
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DVECTOR_FROM3D
++#include <math.h>
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/C2DVector.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCStealth.h"
++#include "engine/CTargetingDef.h"
++#include "engine/CTCTargetingAI.h"
++#include "engine/CStealthDef.h"
++#include "engine/CMainGameComponent.h"
++
++namespace {
++class CDeadDangerThing {                    // anonymous-namespace predicate (Ego_d tc_stealth.obj; the landed __find_if 0x00748E40 / remove_copy_if 0x00748D80)
++public:
++    bool operator()(const std::pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>& danger_thing) const;
++};
++class CCompare_FurthestFromInitPos2D {      // anonymous-namespace sort comparator (Ego_d)
++public:
++    bool operator()(const CThing* a, const CThing* b) const;
++};
++}
++namespace std {
++template <class _RandomAccessIter, class _Predicate>
++_RandomAccessIter __fastcall __find_if(_RandomAccessIter __first, _RandomAccessIter __last, _Predicate __pred,
++                                       const random_access_iterator_tag&);   // 0x00748E40
++template <class _InputIter, class _OutputIter, class _Predicate>
++_OutputIter __fastcall remove_copy_if(_InputIter __first, _InputIter __last, _OutputIter __result, _Predicate __pred);   // 0x00748D80
++template <class _InputIter, class _Predicate>
++inline _InputIter find_if(_InputIter __first, _InputIter __last, _Predicate __pred) {
++    return __find_if(__first, __last, __pred, random_access_iterator_tag());
++}
++template <class _ForwardIter, class _Predicate>
++inline _ForwardIter remove_if(_ForwardIter __first, _ForwardIter __last, _Predicate __pred) {
++    __first = find_if(__first, __last, __pred);
++    if (__first == __last)
++        return __first;
++    else {
++        _ForwardIter __next = __first;
++        return remove_copy_if(++__next, __last, __first, __pred);
++    }
++}
++}
++
++extern long g_maxNumberOfAttackers;                      // 0x01375728 (bound spelling; descriptive)
++
++// Same-TU body (Ego_d tc_stealth.obj: defined just before the row; the landed row 0x00747890's logic with Ego_d's names). Visible, it
++// tells VC7.1 the callee keeps no address of real_threat_list, so the row keeps the list's start in esi across the loop.
++inline const CThingCreatureBase* AsCreature(const CThing* thing)
++{
++    const CThingCreatureBase* creature = 0;
++    if (thing && (thing->GetTypeFlags() & 8))
++        creature = static_cast<const CThingCreatureBase*>(thing);
++    return creature;
++}
++bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
++{
++    if (a == b)
++        return false;
++    const CThingCreatureBase* creatureA = AsCreature(a);
++    const CThingCreatureBase* creatureB = AsCreature(b);
++    if (IS_THING_ALIVE(creatureA) || IS_THING_ALIVE(creatureB)) {
++        if (IS_THING_ALIVE(creatureA)) {
++            if (!IS_THING_ALIVE(creatureB))
++                return true;
++            C3DVector offsetA = creatureA->PeekInitialPos() - creatureA->GetPos();
++            C3DVector offsetB = creatureB->PeekInitialPos() - creatureB->GetPos();
++            if (C2DVector(offsetA).GetSquaredMagnitude() > C2DVector(offsetB).GetSquaredMagnitude())
++                return true;
++        }
++    }
++    return false;
++}
++
++long CTCStealth::GetNumberOfAttackersOverMaximum(std::vector<const CThing*>* preal_danger_things) const
++{
++    std::vector<const CThing*> rdt_prop;
++    if (!preal_danger_things)
++        preal_danger_things = &rdt_prop;
++    preal_danger_things->reserve(DangerThings.size());
++    for (std::vector<std::pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus> >::const_iterator it = DangerThings.begin();
++         it != DangerThings.end(); ++it) {
++        NStealth::EDangerStatus dan_stat = it->second.DangerStatus;
++        if (dan_stat == NStealth::DANGER_STATUS_COMBAT || dan_stat == NStealth::DANGER_STATUS_CHASING)
++            preal_danger_things->push_back(it->first.Get());
++    }
++    long num_real_threat = preal_danger_things->size();
++    long max_number_of_attackers = -1;
++    if (g_maxNumberOfAttackers != -1)
++        max_number_of_attackers = g_maxNumberOfAttackers;
++    if (MaxNumberOfDangerThings != -1 && (max_number_of_attackers == -1 || MaxNumberOfDangerThings < max_number_of_attackers))
++        max_number_of_attackers = MaxNumberOfDangerThings;
++    if (RegionBasedMaxNumberOfDangerThings != -1 && (max_number_of_attackers == -1 || RegionBasedMaxNumberOfDangerThings < max_number_of_attackers))
++        max_number_of_attackers = RegionBasedMaxNumberOfDangerThings;
++    if (max_number_of_attackers != -1 && num_real_threat > max_number_of_attackers)
++        return num_real_threat - max_number_of_attackers;
++    return -1;
++}
++
++float CTCStealth::GetDangerFeedbackHangtimeFrames() const
++{
++    if (PDef.Get())
++        return CMainGameComponent::GetConstantFPS() * PDef->DangerFeedbackHangtimeSeconds;
++    return 1.0f;
++}
++
++void CTCStealth::UpdateDangerInfo()
++{
++    if (!DangerThings.empty()) {
++        DangerThings.erase(std::remove_if(DangerThings.begin(), DangerThings.end(), CDeadDangerThing()), DangerThings.end());
++        std::vector<const CThing*> real_threat_list;
++        long num_to_send_home = GetNumberOfAttackersOverMaximum(&real_threat_list);
++        if (num_to_send_home > 0 && !real_threat_list.empty()) {
++            std::sort(real_threat_list.begin(), real_threat_list.end(), CCompare_FurthestFromInitPos2D());
++            std::vector<const CThing*>::iterator it = real_threat_list.begin();
++            do {
++                CThing* pthing = const_cast<CThing*>(*it++);
++                CTCTargetingAI* ptc_targeting_ai;
++                if (pthing->GetTC(&ptc_targeting_ai))
++                    ptc_targeting_ai->AddThingToNotAttack(GetParentThing());
++            } while (--num_to_send_home > 0);
++        }
++        InDangerCoolOffTimer = (long)GetDangerFeedbackHangtimeFrames();
++    } else if (InDangerCoolOffTimer >= 0) {
++        if (--InDangerCoolOffTimer < 0)
++            ClearDangerStatus();
++    }
++    if (RunningAwayFromCombatTimer >= 0)
++        --RunningAwayFromCombatTimer;
++}
+diff --git a/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp b/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
+@@ -0,0 +1,14 @@
++// CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const -- sort predicate: live creatures first, then the one further (2D, squared) from its initial position
++// Grade: RELOCATION_MATCH -- the 2D offset is a 12-byte vector (X, Y, Z with Z never written: retail used a C3DVector-sized temporary) and its length is accumulated `r = Y*Y; r += X*X` (retail squares Y first)
++// Leaf: ??RCCompare_FurthestFromInitPos2D@?A0x2ef1eb00@@QBE_NPBVCThing@@0@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007483E0, 233 bytes (240 with padding), `ret 8`.
++// Callees: CThing::GetPos 0x004C73D0 (const C3DVector&; manifest "CVertexBufferWin32::DoSizeof" is propagated).
++// Layout: the thing's flag byte +0x6c (bit 3: is a creature), dead bit +0x91 bit 0; the creature's initial position
++//   +0xe8 (X) / +0xec (Y).
++// Shape: an inline creature cast `c = 0; if (t && (t->flags & 8)) c = t;` per argument; the alive tests are
++//   `!alive(a) && !alive(b) -> false`, `!alive(a) -> false`, `!alive(b) -> true`; the 2D offsets are C2DVector
++//   temporaries (the first spilled across the second GetPos call), squared as X*X + Y*Y and compared `>`.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace and takes const CThing*, as in both PDBs. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp b/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
+@@ -0,0 +1,14 @@
++// CCompare_FurthestFromInitPos2D::Median(CThing* const& a, CThing* const& b, CThing* const& c, CCompare_FurthestFromInitPos2D comp) -- SGI `__median` of three thing pointers under the "furthest from initial position (2D)" ordering
++// Leaf: ??$__median@PBVCThing@@VCCompare_FurthestFromInitPos2D@?A0x2a1f4d89@@@std@@YIABQBVCThing@@ABQBV1@00VCCompare_FurthestFromInitPos2D@?A0x2a1f4d89@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00748760, 132 bytes.
++// Callees: CCompare_FurthestFromInitPos2D::operator()(CThing*, CThing*) 0x007483E0 (out of line, __fastcall).
++//
++// Shape: the SGI algorithm TUs are /Gr (GOTCHAS: every free template function is __fastcall), as the
++// landed Median_009b2930: a in ecx -> edi, b in edx -> esi, c on the stack -> ebx, the comparator
++// passed BY VALUE in the second stack slot; the elements are CThing pointers, so each compare pushes
++// the two dereferenced pointers and calls the functor's out-of-line operator() with ecx = &comp (the
++// argument slot). Returns a pointer to the median element (`ret 8`). The comparator carries state
++// (it is not empty: `lea ecx,[esp+1Ch]` is its own slot), modelled as one word.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/std_unguardedlinearinsert_00748810.cpp b/00/74/std_unguardedlinearinsert_00748810.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/std_unguardedlinearinsert_00748810.cpp
+@@ -0,0 +1,8 @@
++// std::__unguarded_linear_insert(Iter last, T value, Compare comp) -- Shift a sentinel-bounded run using the original comparator result.
++// Leaf: ??$__unguarded_linear_insert@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0x
++// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Flags: /Gr
++// Identity: own comparator007483e0 and its full PDB symbol establish const CThing* with CCompare_FurthestFromInitPos2D.
++// Layout: named comparator is empty or contains Pos at0,12bytes; owner is not accessed by this algorithm.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/std_pushheap_00748880.cpp b/00/74/std_pushheap_00748880.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/std_pushheap_00748880.cpp
+@@ -0,0 +1,10 @@
++// std::__push_heap(CThing** first, int holeIndex, int topIndex, CThing* val, CCompare_FurthestFromInitPos2D comp) -- STLport heap sift-up: while the hole is below the top and comp(parent, val) holds, move the parent down; then store val in the hole
++// Leaf: ??$__push_heap@PAPBVCThing@@HPBV1@VCCompare_FurthestFromInitPos2D@?A0x4500e106@@@std@@YIXPAPBVCThing@@HHPBV1@VCCompare_FurthestFromInitPos2D@?A0x4500e106@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00748880, 97 bytes, /Gr __fastcall (first ecx, holeIndex edx; topIndex, val and the
++//   comparator on the stack), `ret 0Ch`.
++// Identity (proven): only caller the landed std::__adjust_heap<CThing**, int, CThing*, CCompare_FurthestFromInitPos2D> 0x00748C90 (which declares this callee at 0x00748880); comparator 0x007483E0 (landed); 4-byte functor -> `ret 0Ch`.
++// Shape (family K019, representative 0x00748880): STLport 4.6 _heap.c `parent = (hole - 1) / 2; while (hole > top &&
++//   comp(*(first + parent), val)) { *(first + hole) = *(first + parent); hole = parent; parent = (hole - 1) / 2; }
++//   *(first + hole) = val;` (SGI `hole > top`, signed divides by 2 through cdq/sub/sar).
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/std_unguardedpartition_00748b60.cpp b/00/74/std_unguardedpartition_00748b60.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/std_unguardedpartition_00748b60.cpp
+@@ -0,0 +1,13 @@
++// std::__unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp) -- (const CThing* elements, CCompare_FurthestFromInitPos2D) STLport Hoare partition: advance first past elements that compare before the pivot, retreat last past those the pivot compares before, swap the pair, until the cursors cross; return first
++// Leaf: ??$__unguarded_partition@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00748B60, 126 bytes, `__fastcall` (first in ecx, last in edx; the pivot and the
++//   empty comparator by value on the stack), `ret 8`, returns first in eax; /O2 TU (16-aligned loop heads).
++// Identity (proven): std::__unguarded_partition<const CThing**, const CThing*, CCompare_FurthestFromInitPos2D>; evidence: its comparator callee 0x007483E0 is the anonymous-namespace CCompare_FurthestFromInitPos2D::operator() of the CTCStealth TU (agent952's landed sort_heap 0x00749390 of the same instantiation calls it through __adjust_heap 0x00748C90); its only caller is the introsort loop 0x007496B0, reached from the sort 0x00749740 that CTCStealth::UpdateDangerInfo 0x00747C70 runs; FableWin.pdb has sort / _Unguarded_partition over vector<const CThing*> with this comparator.
++// Label: the manifest's "CCompare_FurthestFromInitPos2D::Partition" is propagated / behavioural (family J082: five partitions that differ in the comparator
++//   callee, the comparator size and the result test; retail has no identical-code folding).
++// Callees: CCompare_FurthestFromInitPos2D::operator()(const CThing*, const CThing*) const 0x007483E0 (anonymous namespace; FableWin.pdb ??RCCompare_FurthestFromInitPos2D@?A0xae0dd725@@QBE_NPBVCThing@@0@Z), four sites (thiscall on the by-value comparator, `ret 8`).
++// Body: STLport 4.6 _algo.c `for (;;) { while (__comp(*__first, __pivot)) ++__first; --__last; while (__comp(__pivot, *__last))
++//   --__last; if (!(__first < __last)) return __first; iter_swap(__first, __last); ++__first; }` (the J052 model) with the inline
++//   STLport iter_swap (__iter_swap through the value type: a pointer swap).
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/STL_unguardedinsertionsortaux_00748c10.cpp b/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
+@@ -0,0 +1,21 @@
++// std::__unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp) -- insertion-sort pass with no lower-bound test over thing pointers ordered by the "furthest from initial position (2D)" predicate
++// Leaf: ??$__unguarded_insertion_sort_aux@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0xfa32ad08@@@std@@YIXPAPBVCThing@@00VCCompare_FurthestFromInitPos2D@?A0xfa32ad08@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00748C10, 96 bytes, `ret 8` (link-time __fastcall: first in ecx, last in edx, the
++//   value-type tag pointer and the comparator on the stack).
++// Callees: CCompare_FurthestFromInitPos2D::operator()(CThing*, CThing*) const @ 0x007483E0 (landed, __fastcall `ret 8`,
++//   never reads `this`; its landed body is repeated below as the same-TU definition), CThing::GetPos @ 0x004C73D0
++//   (inside that body).
++// Callers: the thing-pointer sort family 0x007485xx-0x007497xx (the landed sort 0x00749740 calls this address as its
++//   unguarded insertion pass).
++// Label: the manifest's "Insertion_MoveElement" is descriptive; the body is STLport `__unguarded_insertion_sort_aux`.
++// Shape: STLport `for (i = first; i != last; ++i) __unguarded_linear_insert(i, T(*i), comp)` with the linear insert
++//   inlined: the value lives in ebx, `next` in esi and `last` in edi; `last` is spilled to the `push ecx` word and
++//   re-read at the loop test, and the predicate's `this` (the inlined by-value copy of the EMPTY comparator) shares that
++//   word (`lea ecx,[esp+18h]`). That only happens when the comparator's operator() body is compiled EARLIER in the TU
++//   (retail 0x007483E0 is part of this sort TU): its landed body is reproduced below, ahead of this function, under
++//   `auto_inline(off)`. With an external declaration VC7.1 byte-copies the empty functor into a separate slot (100v96),
++//   and a by-reference comparator calls through the argument slot (96v96).
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/STL_adjustheap_00748c90.cpp b/00/74/STL_adjustheap_00748c90.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/STL_adjustheap_00748c90.cpp
+@@ -0,0 +1,16 @@
++// std::__adjust_heap(CThing** first, int holeIndex, int len, CThing* val, CCompare_FurthestFromInitPos2D comp) -- sift a hole down through the children the predicate orders last, then push the value back up
++// Leaf: ??$__adjust_heap@PAPBVCThing@@HPBV1@VCCompare_FurthestFromInitPos2D@?A0xbace7c20@@@std@@YIXPAPBVCThing@@HHPBV1@VCCompare_FurthestFromInitPos2D@?A0xbace7c20@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00748C90, 115 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, holeIndex in
++//   edx, then len, the value and the comparator on the stack).
++// Callees: CCompare_FurthestFromInitPos2D::operator()(CThing*, CThing*) const @ 0x007483E0 (landed),
++//   __push_heap(first, holeIndex, topIndex, val, comp) @ 0x00748880 (__fastcall, `ret 0Ch`; the manifest's
++//   `_Push_heap<float*,...>` is a propagation).
++// Callers: the thing-pointer heap/partial-sort family (0x00749050 make_heap, 0x00749530 partial_sort, 0x00749390 sort_heap).
++// Label: the manifest's `_Adjust_heap<CThingBuilding**,int,CThingBuilding*,CIsHouseLargerThan>` is a propagated
++//   Dinkumware spelling; the comparator is the one landed at 0x007483E0 (CCompare_FurthestFromInitPos2D).
++// Shape: STLport `__adjust_heap`: topIndex is homed in the `push ecx` word; the predicate runs on the comparator
++//   argument slot (`lea ecx,[esp+28h]`) with the two child pointers pushed right to left; `dec esi` picks the left child;
++//   the tail passes the value and the comparator dword straight from their argument slots to __push_heap.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/std_makeheap_00749050.cpp b/00/74/std_makeheap_00749050.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/std_makeheap_00749050.cpp
+@@ -0,0 +1,13 @@
++// std::__make_heap(const CThing** first, const CThing** last, CCompare_FurthestFromInitPos2D comp, const CThing**, int*) -- STLport heap build over the furthest-from-initial-position thing sort: sift every parent down from (len - 2) / 2 to 0
++// Leaf: ??$__make_heap@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00749050, 77 bytes (+ int3 padding to 80), `__fastcall` (/Gr algorithm TU: first in
++//   ecx, last in edx; the 4-byte comparator, the _Tp* and _Distance* tags on the stack), `ret 0Ch`.
++// Identity (proven): _RandomAccessIterator = const CThing**, _Compare = CCompare_FurthestFromInitPos2D, _Tp = const CThing*, _Distance = int. its callers are the partial_sort 0x00749530 (whose sort_heap 0x00749390 is H008's const CThing* / CCompare_FurthestFromInitPos2D row) and 0x007491F0, and its callee 0x00748C90 the __adjust_heap of the same instantiation; both PDB name sets spell the heap helpers of this sort with const CThing* and the anonymous-namespace CCompare_FurthestFromInitPos2D (?A0xae0dd725); the catalog's non-template `?__make_heap@std@@YIXPAPAVCThing@@0UCCompare_FurthestFromInitPos2D@@0PAH@Z` is a landed caller's stand-in.
++// Label: the manifest's "Heap_MakeHeap" is propagated across byte-identical bodies (family J012: six rows that differ only in
++//   their call displacement; retail has no identical-code folding, so each address is one instantiation).
++// Callee: __adjust_heap(first, parent, len, value, comp) @ 0x00748C90 (this instantiation's own COMDAT, __fastcall `ret 0Ch`).
++// Shape: STLport 4.6 _heap.c `if (last - first < 2) return; len = last - first; parent = (len - 2) / 2; for (;;) {
++//   __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp); if (parent == 0) return; parent--; }`; the signed
++//   halving is `cdq / sub / sar`. Model: the landed 0x005176D0 (CThingBuilding*, CIsHouseLargerThan).
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/STL_insertionsort_00749170.cpp b/00/74/STL_insertionsort_00749170.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/STL_insertionsort_00749170.cpp
+@@ -0,0 +1,22 @@
++// std::__insertion_sort(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp) -- insertion sort of thing pointers: a value ordered before the first shifts the run up with memmove, anything else goes through the unguarded insert
++// Leaf: ??$__insertion_sort@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0xbb72cb81@@@std@@YIXPAPBVCThing@@0VCCompare_FurthestFromInitPos2D@?A0xbb72cb81@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00749170, 113 bytes, `ret 4` (link-time __fastcall: first in ecx, last in
++//   edx, the comparator on the stack).
++// Callees: CCompare_FurthestFromInitPos2D::operator()(CThing*, CThing*) const @ 0x007483E0 (landed; its body is repeated
++//   below as the same-TU definition, with CThing::GetPos @ 0x004C73D0), memmove @ 0x00BFEAE6
++//   (MSVCR71 import thunk), __unguarded_linear_insert(last, val, comp) @ 0x00748810 (__fastcall, out of line, `ret 4`).
++// Callers: the landed sort 0x00749740 (its inlined __final_insertion_sort calls this address).
++// Label: the manifest's "Vector_InsertSorted" is descriptive; the body is SGI/STLport `__insertion_sort` (3-argument form).
++// Shape: `if (first == last) return; for (i = first + 1; i != last; ++i) __linear_insert(first, i, VALUE_TYPE, comp)`
++//   with __linear_insert inline: `T val = *i; if (comp(val, *first)) { copy_backward(first, i, i + 1); *first = val; }
++//   else __unguarded_linear_insert(i, val, comp);` -- copy_backward of pointers is STLport's __copy_trivial_backward
++//   (`num = (char*)last - (char*)first; num > 0 ? memmove(result - num, first, num) : result`), the byte count
++//   strength-reduced into edi; the predicate runs on the comparator argument slot itself (`lea ecx,[esp+20h]`) and
++//   the out-of-line insert gets the argument dword pushed again. STLport's by-value comparator of the inlined
++//   __linear_insert only folds onto the argument slot when the comparator's operator() body is compiled EARLIER in the
++//   TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`); with
++//   an external declaration VC7.1 copies the empty functor into a second frame slot (125v113).
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/std_sortheap_00749390.cpp b/00/74/std_sortheap_00749390.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/std_sortheap_00749390.cpp
+@@ -0,0 +1,13 @@
++// std::sort_heap(const CThing** first, const CThing** last, CCompare_FurthestFromInitPos2D comp) -- STLport heap-sort tail of the furthest-from-initial-position thing sort: pop the heap root to the back until one element remains
++// Leaf: ??$sort_heap@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00749390, 78 bytes (+ int3 padding to 80), `__fastcall` (/Gr algorithm TU: first in
++//   ecx, last in edx, the 4-byte comparator on the stack), `ret 4`.
++// Identity (proven): _RandomAccessIterator = const CThing**, _Compare = CCompare_FurthestFromInitPos2D. its callee 0x00748C90 is the landed __adjust_heap over things with CCompare_FurthestFromInitPos2D (operator() 0x007483E0) and its caller the partial_sort 0x00749530 of the same instantiation; the Ego_r.pdb name set spells it ??$sort_heap@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0xae0dd725@@... (const CThing*, an anonymous-namespace empty comparator); the catalog's non-template ?sort_heap@std@@YIXPAPAUCThing@@0UCCompare_FurthestFromInitPos2D@@@Z is the landed caller's model.
++// Label: the manifest's "_Sort_heap<long*>" is propagated across byte-identical bodies (family H008: seven rows that differ only in
++//   their call displacement; retail has no identical-code folding, so each address is one instantiation).
++// Callee: __adjust_heap(first, 0, len, val, comp) @ 0x00748C90 (this instantiation's own COMDAT, __fastcall `ret 0Ch`).
++// Shape: STLport 4.6 `while (last - first > 1) pop_heap(first, last--, comp);` with pop_heap / __pop_heap_aux / __pop_heap
++//   inline (the landed sort_heap 0x0097B2C0 model): `*(last - 1)` is read into the value before `*(last - 1) = *first`, the
++//   comparator word is cached in ebx and pushed straight from it.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/STL_partialsort_00749530.cpp b/00/74/STL_partialsort_00749530.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/STL_partialsort_00749530.cpp
+@@ -0,0 +1,21 @@
++// std::__partial_sort(CThing** first, CThing** middle, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp) -- heap-select the thing pointers the predicate orders first into [first, middle) and sort them
++// Leaf: ??$__partial_sort@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0x6c4e8a20@@@std@@YIXPAPBVCThing@@000VCCompare_FurthestFromInitPos2D@?A0x6c4e8a20@@@Z
++// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00749530, 104 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, middle in edx,
++//   then last, the value-type tag pointer and the comparator on the stack).
++// Callees: __make_heap @ 0x00749050 (first, middle, comp, 0, 0), CCompare_FurthestFromInitPos2D::operator() @ 0x007483E0
++//   (landed; its body is repeated below as the same-TU definition, with CThing::GetPos @ 0x004C73D0),
++//   __adjust_heap @ 0x00748C90 (the inlined __pop_heap), sort_heap @ 0x00749390 (out of line, `ret 4`; the manifest's
++//   `_Sort_heap<long*>` is a propagation).
++// Label: the manifest's "IntrosortPhase_FinalHeapSort" is descriptive; the body is STLport `__partial_sort` over the
++//   CThing* elements of the CCompare_FurthestFromInitPos2D sort family (sibling of the 0x2C-entry 0x00759420).
++// Shape: STLport `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first))
++//   __pop_heap(first, middle, i, T(*i), comp, DISTANCE_TYPE(first)); sort_heap(first, middle, comp);` -- the comparator
++//   dword is loaded once into ebp for every by-value pass, the predicate runs on its argument slot; inside the inlined
++//   __pop_heap the value is read before `*i = *first` and the length is (middle - first) >> 2. The comparator dword
++//   only stays in ebp (with `last` re-read from its slot) when the comparator's operator() body is compiled EARLIER in
++//   the TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`);
++//   with an external declaration VC7.1 keeps `last` in ebp and re-reads the comparator (108v104).
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/std_introsortloop_007496b0.cpp b/00/74/std_introsortloop_007496b0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/std_introsortloop_007496b0.cpp
+@@ -0,0 +1,11 @@
++// std::__introsort_loop(_RandomAccessIter first, _RandomAccessIter last, _Tp*, _Size depth_limit, _Compare comp) -- (const CThing*, CCompare_FurthestFromInitPos2D) STLport introsort: while the range exceeds 16 elements, partition around the median of three and recurse on the right part; once the depth limit runs out, partial_sort the range
++// Leaf: ??$__introsort_loop@PAPBVCThing@@PBV1@HVCCompare_FurthestFromInitPos2D@?A0x
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007496b0, 136 bytes, __fastcall (first in ecx, last in edx; (_Tp*)0, depth_limit and the
++//   4-byte comparator on the stack), `ret 0Ch`.
++// Identity (proven): its __median 0x00748760 compares through 0x007483E0, bound ??RCCompare_FurthestFromInitPos2D@?A0x30a63056@@QBE_NPBVCThing@@0@Z; the sort front end 0x00749740 that calls it is called by CTCStealth::UpdateDangerInfo 0x00747C70 with an empty comparator byte; Ego_r.pdb holds the const CThing** / ?A0x..::CCompare_FurthestFromInitPos2D sort helpers.
++// Callees: __median 0x00748760, __unguarded_partition 0x00748B60, __partial_sort 0x00749530 (all __fastcall, out of line),
++//   itself (the right-part recursion).
++// Shape (family L006): STLport 4.6 _algo.c `__introsort_loop` verbatim; the median's reference result is dereferenced into
++//   the by-value pivot, partial_sort is the inline front end over __partial_sort(first, middle, last, value type, comp).
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/00/74/global_SortSElement400749740_00749740.cpp b/00/74/global_SortSElement400749740_00749740.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/global_SortSElement400749740_00749740.cpp
+@@ -0,0 +1,19 @@
++// SGI sort<SElement4*, Compare>(4-byte elements) -- introsort loop @ 0x007496B0 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
++// Leaf: ??$sort@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0xc209db61@@@std@@YIXPAPBVCThing@@0VCCompare_FurthestFromInitPos2D@?A0xc209db61@@@Z
++// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
++//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
++//
++// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
++// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
++// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
++// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
++// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
++// propagated; the body is SGI's `sort`. One of 12 bodies of this shape.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// std::sort<const CThing**, CCompare_FurthestFromInitPos2D>(first, last, comp) -- order the danger things by distance from the initial position
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00749740, oracle length 112 bytes.
++// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 4) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x40] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
++// Shape: STLport 4.6 sort(first, last, comp): __introsort_loop to depth 2 * __lg(n), then __final_insertion_sort expanded in place
++//   (threshold 16). /Gr algorithm unit: __fastcall, the comparator by value on the stack.
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"

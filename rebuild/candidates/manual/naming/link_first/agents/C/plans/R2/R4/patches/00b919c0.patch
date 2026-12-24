@@ -1,0 +1,130 @@
+diff --git a/00/b9/CEngineSceneGrid_GetCellBoundingBoxAndDrawDistance_00b919c0.cpp b/00/b9/CEngineSceneGrid_GetCellBoundingBoxAndDrawDistance_00b919c0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b9/CEngineSceneGrid_GetCellBoundingBoxAndDrawDistance_00b919c0.cpp
+@@ -0,0 +1,92 @@
++// public: bool __thiscall CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(C3DBoundingBox &, float &, unsigned long, unsigned long)
++// Leaf: ?GetCellBoundingBoxAndDrawDistance@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@AAMKK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B919C0, length 736 bytes (body 0x2dc + int3 padding), `ret 0x10`, recursive.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "engine/C3DVector.h"
++class C3DBoundingBox { public: C3DVector Min, Max; };
++struct SDrawRange { float Near, Far; };
++class CEngineInternalPrimitiveBase { public:
++    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
++    virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
++    virtual void v30();
++    virtual SDrawRange GetDrawRange() const;                  // +0x34
++    virtual void v38(); virtual void v3c(); virtual void v40();
++    virtual bool GetBoundingBox(C3DBoundingBox* box) const;          // +0x44
++    unsigned char                 _pad04[0x38 - 4];
++    CEngineInternalPrimitiveBase* Next;                       // +0x38
++};
++struct CSceneCell {
++    long                          _unk00;                     // +0x00
++    CEngineInternalPrimitiveBase* Primitives;                 // +0x04
++    C3DBoundingBox                        Box;                        // +0x08
++    float                         DrawDistance;               // +0x20
++    unsigned char                 _pad24[0x44 - 0x24];
++    unsigned char                 Flags;                      // +0x44
++};
++class CEngineSceneGrid { public:
++    void*             _vptr;                                  // +0x00
++    long              Level;                                  // +0x04
++    CEngineSceneGrid* Parent;                                 // +0x08
++    CEngineSceneGrid* Child;                                  // +0x0c
++    long              Side;                                   // +0x10
++    CSceneCell**      Cells;                                  // +0x14
++    bool GetCellBoundingBoxAndDrawDistance(C3DBoundingBox&, float&, unsigned long, unsigned long);
++};
++
++bool CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(C3DBoundingBox& box, float& drawDistance, unsigned long x, unsigned long y)
++{
++    CSceneCell* cell = Cells[x + Side * y];
++    if (!cell)
++        return false;
++    if (!(cell->Flags & 1)) {
++        bool found = false;
++        if (Child) {
++            for (unsigned long j = 0; j < 2; ++j) {
++                for (unsigned long i = 0; i < 2; ++i) {
++                    C3DBoundingBox childBox;
++                    float childDistance;
++                    if (Child->GetCellBoundingBoxAndDrawDistance(childBox, childDistance, i + x * 2, j + y * 2)) {
++                        if (found) {
++                            if (cell->Box.Min.X > childBox.Min.X) cell->Box.Min.X = childBox.Min.X;
++                            if (cell->Box.Min.Y > childBox.Min.Y) cell->Box.Min.Y = childBox.Min.Y;
++                            if (cell->Box.Min.Z > childBox.Min.Z) cell->Box.Min.Z = childBox.Min.Z;
++                            if (cell->Box.Max.X < childBox.Max.X) cell->Box.Max.X = childBox.Max.X;
++                            if (cell->Box.Max.Y < childBox.Max.Y) cell->Box.Max.Y = childBox.Max.Y;
++                            if (cell->Box.Max.Z < childBox.Max.Z) cell->Box.Max.Z = childBox.Max.Z;
++                            if (cell->DrawDistance < childDistance) cell->DrawDistance = childDistance;
++                        } else {
++                            cell->Box = childBox;
++                            cell->DrawDistance = childDistance;
++                            found = true;
++                        }
++                    }
++                }
++            }
++        }
++        for (CEngineInternalPrimitiveBase* p = cell->Primitives; p; p = p->Next) {
++            C3DBoundingBox primitiveBox;
++            if (p->GetBoundingBox(&primitiveBox)) {
++                if (found) {
++                    if (cell->Box.Min.X > primitiveBox.Min.X) cell->Box.Min.X = primitiveBox.Min.X;
++                    if (cell->Box.Min.Y > primitiveBox.Min.Y) cell->Box.Min.Y = primitiveBox.Min.Y;
++                    if (cell->Box.Min.Z > primitiveBox.Min.Z) cell->Box.Min.Z = primitiveBox.Min.Z;
++                    if (cell->Box.Max.X < primitiveBox.Max.X) cell->Box.Max.X = primitiveBox.Max.X;
++                    if (cell->Box.Max.Y < primitiveBox.Max.Y) cell->Box.Max.Y = primitiveBox.Max.Y;
++                    if (cell->Box.Max.Z < primitiveBox.Max.Z) cell->Box.Max.Z = primitiveBox.Max.Z;
++                    if (cell->DrawDistance < p->GetDrawRange().Far) cell->DrawDistance = p->GetDrawRange().Far;
++                } else {
++                    cell->Box = primitiveBox;
++                    cell->DrawDistance = p->GetDrawRange().Far;
++                    found = true;
++                }
++            }
++        }
++        if (found)
++            cell->Flags |= 1;
++        else
++            return false;
++    }
++    box = cell->Box;
++    drawDistance = cell->DrawDistance;
++    return true;
++}
+diff --git a/00/b9/CEngineSceneGrid_GetCellBoundingBox_00b92d10.cpp b/00/b9/CEngineSceneGrid_GetCellBoundingBox_00b92d10.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b9/CEngineSceneGrid_GetCellBoundingBox_00b92d10.cpp
+@@ -0,0 +1,28 @@
++// CEngineSceneGrid::GetCellBoundingBox @ 0x00b92d10
++// bool __fastcall (CEngineSceneGrid*, C3DBoundingBox*, ulong, ulong)
++// Forwards to a helper (0xb919c0) passing bbox, &b(out-slot), a, b.
++// Naming (NF491 sr491): self ?GetCellBoundingBox@CEngineSceneGrid@@QAE_NPAVC3DBoundingBox@@KK@Z -> ?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
++class C3DBoundingBox;
++// CEngineSceneGrid::GetCellBoundingBox @ 0x00b92d10
++// bool __fastcall (CEngineSceneGrid*, C3DBoundingBox*, ulong, ulong)
++// Forwards to a helper (0xb919c0) passing bbox, &b(out-slot), a, b.
++// Naming (NF491 sr491): self ?GetCellBoundingBox@CEngineSceneGrid@@QAE_NPAVC3DBoundingBox@@KK@Z -> ?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
++
++class C3DBoundingBox;
++
++class CEngineSceneGrid
++{ public:
++    // helper method the game forwards to (0x00b919c0), __fastcall
++    bool BuildCellBounds(C3DBoundingBox* bbox, unsigned long* pOut,
++                         unsigned long a, unsigned long b);
++
++    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long a, unsigned long b);
++
++    public: bool GetCellBoundingBoxAndDrawDistance(C3DBoundingBox &, float &, unsigned long, unsigned long);
++};
++
++bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox,
++                                          unsigned long a, unsigned long b)
++{
++    return ((CEngineSceneGrid*)this)->CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(*(C3DBoundingBox*)((&bbox)), *(float*)(&b), a, b);
++}

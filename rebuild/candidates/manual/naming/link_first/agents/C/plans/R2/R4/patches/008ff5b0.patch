@@ -1,0 +1,11 @@
+diff --git a/00/8f/CAIStateGroupStealthSeekEnemy_scalardeletingdestructor_008ff5b0.cpp b/00/8f/CAIStateGroupStealthSeekEnemy_scalardeletingdestructor_008ff5b0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/8f/CAIStateGroupStealthSeekEnemy_scalardeletingdestructor_008ff5b0.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall CAIStateGroup_StealthSeekEnemy::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF5B0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#include "../src/compiled/00/8f/CAIStateGroupStealthSeekEnemy_CAIStateGroupStealthSeekEnemy_008ff588.cpp"

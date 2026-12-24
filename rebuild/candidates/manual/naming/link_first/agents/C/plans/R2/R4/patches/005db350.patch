@@ -1,0 +1,20 @@
+diff --git a/00/5d/CAnimComponentCombatMisc_Clone_005db350.cpp b/00/5d/CAnimComponentCombatMisc_Clone_005db350.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/5d/CAnimComponentCombatMisc_Clone_005db350.cpp
+@@ -0,0 +1,15 @@
++// public: virtual CAnimComponentBase * __thiscall CAnimComponentCombatMisc::Clone(void) const
++// Leaf: ?Clone@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB350.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CANIMCOMPONENTCOMBATMISC_FLAT_CLONE
++#include "engine/CAnimComponentCombatMisc.h"  // retyped onto the PDB layout; byte parity re-verified
++typedef CAnimComponentCombatMisc* (__fastcall* CloneCombatMiscFn)(CAnimComponentCombatMisc*);
++CAnimComponentBase* CAnimComponentCombatMisc::Clone() const
++{
++    CloneCombatMiscFn* vtable = *(CloneCombatMiscFn**)this;
++    CAnimComponentCombatMisc* copy = vtable[0x10 / 4](const_cast<CAnimComponentCombatMisc*>(this));
++    copy->MeleeFlourish = MeleeFlourish;
++    copy->MeleeKnockdown = MeleeKnockdown;
++    return (CAnimComponentBase*)copy;
++}

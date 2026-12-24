@@ -1,0 +1,20 @@
+diff --git a/00/4d/CInterestingToVillagersDef_Transfer_004de916.cpp b/00/4d/CInterestingToVillagersDef_Transfer_004de916.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4d/CInterestingToVillagersDef_Transfer_004de916.cpp
+@@ -0,0 +1,15 @@
++// public: virtual void __thiscall CInterestingToVillagersDef::Transfer(CPersistContext &)
++// Leaf: ?Transfer@CInterestingToVillagersDef@@UAEXAAVCPersistContext@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE916.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_FIND_INTERESTING
++#include "engine/CInterestingToVillagersDef.h"  // retyped onto the PDB layout; byte parity re-verified
++class CPersistContext { public: template <class T> void Transfer(T& value); };
++struct CInterestingToVillagersDef_Methods : CInterestingToVillagersDef {
++    void Transfer(CPersistContext* ctx);
++};
++void CInterestingToVillagersDef::Transfer(CPersistContext & ctx_)
++{
++    CInterestingToVillagersDef_Methods* const self = (CInterestingToVillagersDef_Methods*)this;
++    CPersistContext* ctx = (CPersistContext*)&(ctx_); ctx->Transfer(*(float*)(reinterpret_cast<char*>(self) + 0x28)); }

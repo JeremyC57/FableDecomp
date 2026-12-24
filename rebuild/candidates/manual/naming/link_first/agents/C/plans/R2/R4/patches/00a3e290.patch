@@ -1,0 +1,23 @@
+diff --git a/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp b/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp
+@@ -0,0 +1,18 @@
++// public: virtual void * __thiscall LHA::CAllocator::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAllocator@LHA@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3E290, oracle length 31 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++namespace LHA {
++class CAllocator {                                          // vtable 0x0129D264 (RTTI .?AVCAllocator@LHA@@), slots 1 and 2 pure
++public:
++    virtual ~CAllocator() { }
++    virtual void* Allocate(void* argument);             // descriptive
++    virtual void Free(void* argument);                  // descriptive
++};
++}
++namespace {
++void* MakeOne()
++{
++    return new LHA::CAllocator;
++}
++}

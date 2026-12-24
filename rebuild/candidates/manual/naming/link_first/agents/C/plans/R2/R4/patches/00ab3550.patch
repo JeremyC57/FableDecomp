@@ -1,0 +1,18 @@
+diff --git a/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550.cpp b/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550.cpp
+@@ -0,0 +1,13 @@
++#pragma optimize("t", on)
++
++extern void __fastcall C3DAnimationBuilder_Destruct(void* builder);
++struct RingVec;
++void __fastcall CCombatWheel_ResetRings(RingVec *);
++void* __fastcall C3DAnimationBuilder_CompositeScalarDeletingDestructor(void* builder, int, unsigned int flags)
++{
++    CCombatWheel_ResetRings((RingVec *)(static_cast<unsigned char*>(builder) + 4));
++    C3DAnimationBuilder_Destruct(builder);
++    if (flags & 1)
++        operator delete(builder);
++    return builder;
++}

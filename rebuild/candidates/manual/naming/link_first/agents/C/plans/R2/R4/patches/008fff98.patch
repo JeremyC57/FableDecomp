@@ -1,0 +1,11 @@
+diff --git a/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp b/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall CAIStateGroup_SitForMeal::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z
++// Retail: slot 0 of vftable 0x0128BD34 (RTTI .?AVCAIStateGroup_SitForMeal@@ : CAIStateGroup_UsesSeat).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#include "../src/compiled/00/8f/CAIStateGroupSitForMeal_CAIStateGroupSitForMeal_008fff74.cpp"

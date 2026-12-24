@@ -1,0 +1,21 @@
+diff --git a/00/9b/CVectorMapunsignedlong_UpperBound_009b1ff0.cpp b/00/9b/CVectorMapunsignedlong_UpperBound_009b1ff0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9b/CVectorMapunsignedlong_UpperBound_009b1ff0.cpp
+@@ -0,0 +1,16 @@
++// public: std::pair<unsigned long, unsigned long> const * __thiscall CVectorMap<unsigned long, unsigned long, CKeyPairCompareLess<unsigned long, unsigned long>>::UpperBound(unsigned long const &) const
++// Leaf: ?UpperBound@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QBEPBU?$pair@KK@std@@ABK@Z
++// Retail: Fable.exe @ 0x009B1FF0, `__fastcall`, `ret 4`, no callees. Instance CVectorMap<unsigned long, CRegisteredModeInfo, CKeyPairCompareLess<...> >
++// (manifest label propagated across byte-identical bodies; the instance is pinned only by the 8-byte entry stride).
++// Body: the STLport lower/upper_bound len/half walk: count = Last - First (`sar 3`); while (count > 0) { half = count / 2;
++// middle = first + half; if (!(key < middle->first)) { first = middle + 1; count -= half + 1; } else count = half; } return first.
++// Layout: STLport vector {First, Last, EndOfStorage} at +0 (the empty comparator follows it in the real CVectorMap); the
++// iterator is a plain entry pointer returned in eax. Key compare is unsigned `jae`/`jb`; the key is read once before the loop.
++// Shape: `count -= half + 1` comes out as `or reg,-1 ; sub ; add` (count += -1 - half).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++class CANavQuadTreeNode;
++template std::pair<unsigned long, unsigned long> const * CVectorMap<unsigned long, unsigned long, CKeyPairCompareLess<unsigned long, unsigned long> >::UpperBound(unsigned long const &) const;

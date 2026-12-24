@@ -1,0 +1,14 @@
+diff --git a/00/9b/global_InitClearMode_009baa70.cpp b/00/9b/global_InitClearMode_009baa70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9b/global_InitClearMode_009baa70.cpp
+@@ -0,0 +1,9 @@
++// public: void __thiscall CPersistContext::InitClearMode(void)
++// Leaf: ?InitClearMode@CPersistContext@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009BAA70.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++struct IC { int f0; char pad[0x11]; char f15; char pad2[2]; int f18; };
++class CPersistContext { public: void InitClearMode(); };  // PDB declaration (bodiless)
++void CPersistContext::InitClearMode()
++{
++    IC* self = (IC*)this; self->f18=4; self->f0=0; self->f15=0; }

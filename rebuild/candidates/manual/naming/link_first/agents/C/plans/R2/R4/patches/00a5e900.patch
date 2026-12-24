@@ -1,0 +1,59 @@
+diff --git a/00/a5/std_destroyaux_00a5e900.cpp b/00/a5/std_destroyaux_00a5e900.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a5/std_destroyaux_00a5e900.cpp
+@@ -0,0 +1,54 @@
++// void std::__destroy_aux<CVertexShaderInput::CStreamInfo *>(CVertexShaderInput::CStreamInfo *, CVertexShaderInput::CStreamInfo *, std::__false_type const &)
++// Leaf: ??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5E900, length 55 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++extern "C" void __cdecl free(void* p);      // 0x00BFEA14
++#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++namespace std {
++struct __true_type { };
++struct __false_type { };
++template <class T> inline void __destroy_trivial(T*, T*, const __true_type&) { }
++template <class T> inline void _Destroy(T* first, T* last) { __destroy_trivial(first, last, __true_type()); }
++template <class T> inline void _Destroy(T* p) { p->~T(); }
++template <class T> struct allocator {
++    void deallocate(T* p, unsigned int) { free(p); }
++};
++template <class T, class A> struct _STLP_alloc_proxy : A {
++    T _M_data;
++};
++template <class T> struct _Vector_base {
++    T* _M_start;
++    T* _M_finish;
++    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
++    ~_Vector_base()
++    {
++        if (_M_start != 0)
++            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
++    }
++};
++template <class T> struct vector : _Vector_base<T> {
++    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
++};
++}
++template <class T> class CArray : public std::vector<T> { public: };
++class CArrayHolder : public CBaseClass {    // 16 bytes: vptr +0, array +4
++public:
++    CArray<long> m_array;
++};
++class CVertexShaderInput { public:
++    class CStreamInfo {                     // 20 bytes (Ego_r.pdb)
++    public:
++        unsigned long Key;                   // +0x00
++        CArrayHolder  Elements;              // +0x04
++    };
++};
++
++namespace std {
++template <class _ForwardIter>
++void __fastcall __destroy_aux(_ForwardIter first, _ForwardIter last, const __false_type&)
++{
++    for (; first != last; ++first)
++        _Destroy(&*first);
++}
++template void __fastcall __destroy_aux(CVertexShaderInput::CStreamInfo*, CVertexShaderInput::CStreamInfo*, const __false_type&);
++}

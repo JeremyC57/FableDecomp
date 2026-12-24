@@ -1,0 +1,9 @@
+diff --git a/00/54/NUISystemCListArrow_Initialise_0054c250.cpp b/00/54/NUISystemCListArrow_Initialise_0054c250.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/54/NUISystemCListArrow_Initialise_0054c250.cpp
+@@ -0,0 +1,4 @@
++struct CListArrow; extern void __fastcall sub(CListArrow* arrow);
++struct CListArrow { char pad[0x18c]; char b18c; };
++namespace NUISystem { class CSprite { public: virtual void Initialise(); }; }  // PDB declaration (bodiless)
++void __fastcall ChangeCameraAngle(CListArrow* arrow){ ((NUISystem::CSprite*)(arrow))->NUISystem::CSprite::Initialise(); arrow->b18c = 0; }

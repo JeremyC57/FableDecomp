@@ -1,0 +1,53 @@
+diff --git a/00/49/CWorld_LoadWorldFromFile_0049e220.cpp b/00/49/CWorld_LoadWorldFromFile_0049e220.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/49/CWorld_LoadWorldFromFile_0049e220.cpp
+@@ -0,0 +1,48 @@
++// public: virtual void __thiscall CWorld::LoadWorldFromFile(CAFile &, long)
++// Leaf: ?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0049E220.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CWORLD_FLAT_VIRTUALS
++#include "engine/CWorld.h"  // retyped onto the PDB layout; byte parity re-verified
++
++// CAFile vtable model (header gives no typed CAFile): slot 5 = Finish, slot 7 = Read
++class CAFile
++{ public:
++    virtual void V0();
++    virtual void V1();
++    virtual void V2();
++    virtual void V3();
++    virtual void V4();
++    virtual void Finish(long value);
++    virtual void V6();
++    virtual long Read();
++};
++
++// CWorld.h only forward-declares CWorldMap; local vtable model, slot 3 = Load
++class CWorldMap
++{ public:
++    virtual void V0();
++    virtual void V1();
++    virtual void V2();
++    virtual void Load(CAFile* file, long value);
++};
++
++// CWorld's own vtable reached through the header's plain `void* __vftable`; slot 1 = FinishLoad
++struct CWorldVtbl
++{
++    void* Slot0;
++    void (__fastcall *FinishLoad)(CWorld* self);
++};
++
++
++double __fastcall GFGetTime();   // 0x009E1BC0
++
++void CWorld::LoadWorldFromFile(CAFile& file, long value)
++{
++    (void)GFGetTime();
++    long result = file.Read();
++    this->PWorldMap_ptr->Load(&file, value);
++    file.Finish(result);
++    (*(CWorldVtbl**)this)->FinishLoad(this);
++    (void)GFGetTime();
++}

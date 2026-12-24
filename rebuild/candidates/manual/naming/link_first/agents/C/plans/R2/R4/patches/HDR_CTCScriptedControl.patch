@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/CTCScriptedControl.h b/rebuild/include/engine/CTCScriptedControl.h
+--- a/rebuild/include/engine/CTCScriptedControl.h
++++ b/rebuild/include/engine/CTCScriptedControl.h
+@@ -100,7 +100,9 @@
+ #else
+     CActionBase();
+ #endif
++#ifndef FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR   // opt-in: no body of its own, a derived destructor goes straight to 0x0099A300
+     virtual ~CActionBase();                                              // slot 0  0x007185B0 (scalar deleting)
++#endif
+     virtual void Update() = 0;                                           //  1 _purecall
+     virtual void OnActivate() { Activated = true; }                      //  2 0x00711FD0
+     virtual void OnAdd();                                                //  3 0x00711FE0

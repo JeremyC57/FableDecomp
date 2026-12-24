@@ -1,0 +1,31 @@
+diff --git a/00/51/global_SortSElement40051c400_0051c400.cpp b/00/51/global_SortSElement40051c400_0051c400.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/51/global_SortSElement40051c400_0051c400.cpp
+@@ -0,0 +1,10 @@
++// void std::sort<CThingBuilding **, CIsHouseLargerThan>(CThingBuilding **, CThingBuilding **, CIsHouseLargerThan)
++// Leaf: ??$sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0051C400, oracle length 112 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CIsHouseLargerThan.h"
++template void __fastcall std::sort(CThingBuilding**, CThingBuilding**, CIsHouseLargerThan);
+diff --git a/00/51/global_Pushheap_005140a0.cpp b/00/51/global_Pushheap_005140a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/51/global_Pushheap_005140a0.cpp
+@@ -0,0 +1,11 @@
++// void std::__push_heap<CThingBuilding **, int, CThingBuilding *, CIsHouseLargerThan>(CThingBuilding **, int, int, CThingBuilding *, CIsHouseLargerThan)
++// Leaf: ??$__push_heap@PAPAVCThingBuilding@@HPAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@HHPAV1@VCIsHouseLargerThan@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005140A0, 97 bytes, `ret 0xc`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#include "stlport/fable_containers.h"
++#include "engine/CIsHouseLargerThan.h"
++template void __fastcall std::__push_heap(CThingBuilding**, int, int, CThingBuilding*, CIsHouseLargerThan);

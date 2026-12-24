@@ -1,0 +1,33 @@
+diff --git a/00/5b/SRecord005bc277_scalardeletingdestructor_005bc277.cpp b/00/5b/SRecord005bc277_scalardeletingdestructor_005bc277.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/5b/SRecord005bc277_scalardeletingdestructor_005bc277.cpp
+@@ -0,0 +1,28 @@
++// public: void * __thiscall std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet>::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC277, length 31 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++namespace std { template <class T0, class T1> struct pair; }
++class CEngineTextureMorphSet;
++namespace NGraphicAppearance { class CMeshInfo; }
++// Name fix (agentNF54, nf44:5): the local CMember_005bc0d3 stand-in is gone: the member is the shared std::vector<CEngineTextureMorph>
++//   (engine/CEngineTextureMorph.h), whose destructor stays the out-of-line COMDAT (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE) and binds
++//   FableWin.pdb ??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ (retail 0x005BC0D3).
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#include "engine/CEngineTextureMorph.h"
++void __cdecl operator delete(void* block);         // 0x00BFE9BC
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++namespace std {
++template <> struct pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet > {
++    unsigned char      _pad[0xc];
++    std::vector<CEngineTextureMorph>   m_member;                   // +0x0c
++    ~pair() { }
++};
++}
++typedef std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet > SRecord_005bc277;
++
++void Kill_005bc277(SRecord_005bc277* object)                      // forces the scalar deleting destructor into the object; not part of the retail body
++{
++    delete object;
++}

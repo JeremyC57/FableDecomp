@@ -1,0 +1,13 @@
+diff --git a/00/70/CRetailTreelongkey_find_0070a860.cpp b/00/70/CRetailTreelongkey_find_0070a860.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/70/CRetailTreelongkey_find_0070a860.cpp
+@@ -0,0 +1,8 @@
++// public: std::_Rb_tree_iterator<std::pair<long const, CEngineTextureDecal>, std::_Nonconst_traits<std::pair<long const, CEngineTextureDecal>>> __thiscall std::_Rb_tree<long, std::pair<long const, CEngineTextureDecal>, std::_Select1st<std::pair<long const, CEngineTextureDecal>>, std::less<long>, std::
++// Leaf: ?find@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@2@ABJ@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0070A860; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/CEngineTextureDecal.h"
++template std::_Rb_tree_iterator<std::pair<long const, CEngineTextureDecal>, std::_Nonconst_traits<std::pair<long const, CEngineTextureDecal> > > std::_Rb_tree<long, std::pair<long const, CEngineTextureDecal>, std::_Select1st<std::pair<long const, CEngineTextureDecal> >, std::less<long>, std::allocator<std::pair<long const, CEngineTextureDecal> > >::find(long const &);

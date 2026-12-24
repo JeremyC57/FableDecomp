@@ -1,0 +1,25 @@
+diff --git a/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp b/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
+@@ -0,0 +1,20 @@
++// CCountedPointer<CEngineSceneGrid> * std::__copy<CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, int>(CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, std::random_access_iterator_tag const &, int *)
++// Leaf: ??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B967C0, oracle length 115 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++class CEngineSceneGrid;
++template CCountedPointer<CEngineSceneGrid> * __fastcall std::__copy<CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, int>(CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, std::random_access_iterator_tag const &, int *);

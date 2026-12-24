@@ -1,0 +1,21 @@
+diff --git a/00/a3/STL_copy_00a32170.cpp b/00/a3/STL_copy_00a32170.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a3/STL_copy_00a32170.cpp
+@@ -0,0 +1,16 @@
++// C3DGeneratorObject * std::__copy<C3DGeneratorObject *, C3DGeneratorObject *, int>(C3DGeneratorObject *, C3DGeneratorObject *, C3DGeneratorObject *, std::random_access_iterator_tag const &, int *)
++// Leaf: ??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A32170, 103 bytes (+ int3 padding), `ret 0Ch` (__fastcall: first in ecx,
++//   last in edx, result, the tag reference and the distance pointer on the stack).
++// Identity: called by the landed C3DMeshStats::InitialiseMeshGenerators 0x00A2EC40 (the inlined vector erase) which names it
++//   the SGI counted copy over C3DGeneratorObject; the catalog's "_Copy_impl<CActionInputControl*,...>" is propagated.
++//   Callee: CCharString::operator=(const CCharString&) @ 0x0099EFB0.
++// Element: C3DGeneratorObject (64 bytes, see 0x00A31EC0; implicit assignment = 13-dword `rep movsd` + string assignment +
++//   dword + byte).
++// Shape: SGI `for (Distance n = last - first; n > 0; --n) { *result = *first; ++first; ++result; } return result;` -- a
++//   signed count (`sar edx,6 ; jle`) spilled to the dead tag-argument slot, the early exit returning result unchanged.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DGeneratorObject.h"
++template C3DGeneratorObject * __fastcall std::__copy<C3DGeneratorObject *, C3DGeneratorObject *, int>(C3DGeneratorObject *, C3DGeneratorObject *, C3DGeneratorObject *, std::random_access_iterator_tag const &, int *);

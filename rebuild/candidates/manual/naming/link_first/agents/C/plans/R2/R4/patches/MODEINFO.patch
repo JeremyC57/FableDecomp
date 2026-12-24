@@ -1,0 +1,93 @@
+diff --git a/00/73/global_Adjustheap_0073d7c0.cpp b/00/73/global_Adjustheap_0073d7c0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/73/global_Adjustheap_0073d7c0.cpp
+@@ -0,0 +1,29 @@
++// void std::__adjust_heap<std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> *, int, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>(std::pair<unsigned long, CTCCreatureModeManage
++// Leaf: ??$__adjust_heap@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@HU12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@HHU10@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073d7c0, 106 bytes.
++// Callee: 0x0073D020 _Push_heap (same instantiation).  first arrives in ecx, hole in edx (link-time
++// __fastcall); bottom, the pair by value (8 bytes, built in its argument slot by the user copy
++// constructor: `sub esp,8 ; mov eax,esp`) and the empty comparator (4-byte slot) follow (`ret 10h`).
++// Shape: VC7.1 <algorithm> `_Adjust_heap`: idx = 2*idx+2, step to the left child when
++// pred(right, left), take the lone child at the bottom, push the saved value back up.  The compare
++// is an UNSIGNED `cmp ; jae` (key < key) over an 8-byte element: a (unsigned long key, dword value)
++// pair.  The propagated label pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<..>>
++// cannot be right as written: the PDB gives CParticleUpdateParamDesc<ulong,ulong> 12 bytes, which
++// would make a 16-byte element; the 8-byte stride says the second member is a single dword.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCCreatureModeManager.h"
++
++typedef std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModePair;
++template void __fastcall std::__adjust_heap(std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, int, int, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>);
+diff --git a/00/74/global_SortHeap007423d0_007423d0.cpp b/00/74/global_SortHeap007423d0_007423d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/global_SortHeap007423d0_007423d0.cpp
+@@ -0,0 +1,18 @@
++// void std::sort_heap<std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> *, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>(std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> *, std::pair<unsigned long, CTCCreatureModeManager::CReg
++// Leaf: ??$sort_heap@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@0V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007423D0, oracle length 96 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCCreatureModeManager.h"
++
++typedef std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModePair;
++template void __fastcall std::sort_heap(std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>);
+diff --git a/00/74/STL_partialsort_00743470.cpp b/00/74/STL_partialsort_00743470.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/STL_partialsort_00743470.cpp
+@@ -0,0 +1,31 @@
++// void std::__partial_sort<std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> *, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>(std::pair<unsigned long, CTCCreatureModeManager::C
++// Leaf: ??$__partial_sort@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@000V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00743470, 107 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, middle in edx,
++//   then last, the value-type tag pointer and the empty comparator on the stack).
++// Callees: __make_heap(first, middle, comp, 0, 0) @ 0x0073DF30, __adjust_heap @ 0x0073D7C0 (landed; the inlined
++//   __pop_heap), sort_heap @ 0x007423D0 (landed, `ret 4`).
++// Caller: __introsort_loop 0x00743EC0 (its depth-limit fallback `partial_sort(first, last, last, comp)`).
++// Label: the manifest's "PriorityQueue_Heap_Insert" is descriptive; the body is STLport `__partial_sort`.
++// Element: the 8-byte pair of the CTCCreatureModeManager mode registry (CVectorMap<unsigned long, CRegisteredModeInfo>).
++// Shape: STLport `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first))
++//   __pop_heap(first, middle, i, T(*i), comp, DISTANCE_TYPE(first)); sort_heap(first, middle, comp);` -- the
++//   comparator dword stays in ebp, `last` is re-read from its slot; in the inlined __pop_heap the value (already in
++//   edx/ecx from the compare) is built in the argument slot after `*i = *first`, the length is (middle - first) >> 3.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCCreatureModeManager.h"
++
++typedef std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModePair;
++template void __fastcall std::__partial_sort(std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>);

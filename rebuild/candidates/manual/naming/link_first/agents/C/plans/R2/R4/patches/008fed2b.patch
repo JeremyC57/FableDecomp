@@ -1,0 +1,11 @@
+diff --git a/00/8f/CAIStateGroupMinionGuardReactToCriminal_scalardeletingdestructor_008fed2b.cpp b/00/8f/CAIStateGroupMinionGuardReactToCriminal_scalardeletingdestructor_008fed2b.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/8f/CAIStateGroupMinionGuardReactToCriminal_scalardeletingdestructor_008fed2b.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall CAIStateGroup_MinionGuardReactToCriminal::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FED2B.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#include "../src/compiled/00/8f/CAIStateGroupMinionGuardReactToCriminal_CAIStateGroupMinionGuardReactToCriminal_008fed07.cpp"

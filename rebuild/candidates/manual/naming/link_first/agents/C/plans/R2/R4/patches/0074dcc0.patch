@@ -1,0 +1,14 @@
+diff --git a/00/74/CCreatureActionUndeadRiseUp_IsKnockdownStrike_0074dcc0.cpp b/00/74/CCreatureActionUndeadRiseUp_IsKnockdownStrike_0074dcc0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/CCreatureActionUndeadRiseUp_IsKnockdownStrike_0074dcc0.cpp
+@@ -0,0 +1,9 @@
++// public: virtual bool __thiscall CCreatureAction_UndeadRiseUp::IsKnockdownStrike(void) const
++// Leaf: ?IsKnockdownStrike@CCreatureAction_UndeadRiseUp@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0074DCC0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CCreatureAction_UndeadRiseUp { public: virtual bool IsKnockdownStrike() const; };  // PDB declaration (bodiless)
++bool CCreatureAction_UndeadRiseUp::IsKnockdownStrike() const
++{
++    return false;
++}

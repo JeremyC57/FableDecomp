@@ -1,0 +1,17 @@
+diff --git a/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp b/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
+@@ -0,0 +1,12 @@
++// public: virtual bool __thiscall CVillageTaskTorch::IsAnyCreatureAssignedToTask(void) const
++// Leaf: ?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065ED8E.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CVILLAGETASKTORCH_FLAT_VIRTUALS
++#include "engine/CVillageTaskTorch.h"  // retyped onto the PDB layout; byte parity re-verified
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++bool CVillageTaskTorch::IsAnyCreatureAssignedToTask() const{ return ((int)(((CBaseIntelligentPointer*)(((char*)this)+0x10))->GetPItem())) != 0; }
++// Stand-in (owner rule 2026-11-05): CVillageTaskTorch_IsAnyCreatureAssignedToTask for CVillageTaskTorch::IsAnyCreatureAssignedToTask; RTTI vtable slot ?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ + PDB name set (egor/fablewin).

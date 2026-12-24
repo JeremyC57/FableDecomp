@@ -1,0 +1,29 @@
+diff --git a/00/79/CTCUnholyPowerPerCreatureInfo_PerCreatureInfo_00793a80.cpp b/00/79/CTCUnholyPowerPerCreatureInfo_PerCreatureInfo_00793a80.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/79/CTCUnholyPowerPerCreatureInfo_PerCreatureInfo_00793a80.cpp
+@@ -0,0 +1,24 @@
++// public: __thiscall CTCUnholyPower::PerCreatureInfo::PerCreatureInfo(CTCUnholyPower::PerCreatureInfo const &)
++// Leaf: ??0PerCreatureInfo@CTCUnholyPower@@QAE@ABU01@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00793A80, length 87 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CBaseObject;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++class CThing;
++class CThingCreatureBase;
++#include "engine/CIntelligentPointer.h"
++class CTCUnholyPower { public:
++struct PerCreatureInfo {
++    CIntelligentPointer<CThingCreatureBase> m_pointer0;           // +0x00
++    long                      m_8;                 // +0x08
++    CIntelligentPointer<CThing> m_pointerc;           // +0x0c
++    long                      m_14;                // +0x14
++    PerCreatureInfo(CTCUnholyPower::PerCreatureInfo const&);
++};
++};
++
++CTCUnholyPower::PerCreatureInfo::PerCreatureInfo(CTCUnholyPower::PerCreatureInfo const& other)
++    : m_pointer0(other.m_pointer0), m_8(other.m_8), m_pointerc(other.m_pointerc), m_14(other.m_14)
++{
++}

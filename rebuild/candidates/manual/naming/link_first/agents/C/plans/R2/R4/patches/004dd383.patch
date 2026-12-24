@@ -1,0 +1,13 @@
+diff --git a/00/4d/global_TextureFormatHandler10_004dd383.cpp b/00/4d/global_TextureFormatHandler10_004dd383.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4d/global_TextureFormatHandler10_004dd383.cpp
+@@ -0,0 +1,8 @@
++// public: __thiscall std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long>>, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long>>>::_Rb_tree<EObjectAugmentation
++// Leaf: ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD383.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "engine/EObjectAugmentationType.h"
++#include "stlport/fable_map.h"
++#pragma optimize("s",on)
++template std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::_Rb_tree(std::less<EObjectAugmentationType> const &, std::allocator<std::pair<EObjectAugmentationType const, long> > const &);

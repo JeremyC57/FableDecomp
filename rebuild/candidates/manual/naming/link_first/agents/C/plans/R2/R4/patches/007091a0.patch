@@ -1,0 +1,14 @@
+diff --git a/00/70/stdvector_Minsertoverflow_007091a0.cpp b/00/70/stdvector_Minsertoverflow_007091a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/70/stdvector_Minsertoverflow_007091a0.cpp
+@@ -0,0 +1,9 @@
++// std::vector::_M_insert_overflow(pointer position, const value_type& value, const __false_type& tag, unsigned int count, bool atEnd) -- grow and insert trivial records.
++// Leaf: ?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@IAEXPAVCMeshInfo@NGraphicAppearance@@ABV34@ABU__false_type@2@I_N@Z
++// Identity: proven; own GetMeshesUsed outputs and PDB12-byte CMeshInfo; head/tailcopy0x4C2AD0/fill0x7080D0.
++// Layout: generated outer headers have no nested record declarations; outer declarations provide naming scope only and no outer object is accessed. Retail vector has3pointers.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "stlport/fable_containers.h"
++#include "engine/NGraphicAppearance_CMeshInfo.h"
++template void std::vector<NGraphicAppearance::CMeshInfo, std::allocator<NGraphicAppearance::CMeshInfo> >::_M_insert_overflow(NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo const &, std::__false_type const &, unsigned int, bool);

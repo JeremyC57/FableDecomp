@@ -1,0 +1,13 @@
+diff --git a/00/af/CParticleUpdateParamCallback_CParticleUpdateParamCallback_00af2330.cpp b/00/af/CParticleUpdateParamCallback_CParticleUpdateParamCallback_00af2330.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/af/CParticleUpdateParamCallback_CParticleUpdateParamCallback_00af2330.cpp
+@@ -0,0 +1,8 @@
++// public: __thiscall NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::CParticleUpdateParamCallback<unsigned long, unsigned long>(void)
++// Leaf: ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF2330, oracle length 18 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_CTOR
++#include "engine/CPSCBase.h"
++template<class K,class V>NParticleEngine::CParticleUpdateParamCallback<K,V>::CParticleUpdateParamCallback() { }
++template NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::CParticleUpdateParamCallback();

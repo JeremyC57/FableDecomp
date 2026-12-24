@@ -1,0 +1,26 @@
+diff --git a/00/54/NUISystemCZoomingComponent_Initialise_00546690.cpp b/00/54/NUISystemCZoomingComponent_Initialise_00546690.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/54/NUISystemCZoomingComponent_Initialise_00546690.cpp
+@@ -0,0 +1,21 @@
++// public: virtual void __thiscall NUISystem::CZoomingComponent::Initialise(void)
++// Leaf: ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ
++// CZoomingComponent::Initialise()
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00546690, oracle length 19 bytes.
++// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
++//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
++//
++// Retail bytes:  push esi ; mov esi,ecx ; call CChangingStateComponent::Initialise ; mov eax,[esi+30h] ; mov [esi+15Ch],eax ; pop esi ; ret
++// Runs the base-class initialiser (0x0052C730, manifest: CChangingStateComponent::Initialise,
++// __fastcall no args) then seeds the runtime field at +0x15C from the configured value at +0x30.
++// PDB has CZoomingComponent at 452 bytes with both offsets unnamed padding; names below are inferred.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CZOOMINGCOMPONENT_MEMBERS
++#define FABLE_RETAIL_CZOOMINGCOMPONENT_INITIALISE
++#include "engine/NUISystem_CZoomingComponent.h"
++
++void NUISystem::CZoomingComponent::Initialise()
++{
++    CChangingStateComponent::Initialise();
++    *(long*)&LastInputTime = *(const long*)((const char*)this + 0x30);   // the dword at +0x30 of the base
++}

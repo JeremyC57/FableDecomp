@@ -1,0 +1,17 @@
+diff --git a/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp b/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp
+@@ -0,0 +1,12 @@
++// public: virtual void __thiscall CBoastingPodiumDef::Copy(CDefClassBase const *)
++// Leaf: ?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0A4E.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CBoastingPodiumDef.h"
++
++void CBoastingPodiumDef::Copy(const CDefClassBase* src)
++{
++    CDefClassBase::operator=(*src);
++    *(unsigned long*)&HeroOnPodiumRadius = *(const unsigned long*)&((const CBoastingPodiumDef*)src)->HeroOnPodiumRadius;
++}

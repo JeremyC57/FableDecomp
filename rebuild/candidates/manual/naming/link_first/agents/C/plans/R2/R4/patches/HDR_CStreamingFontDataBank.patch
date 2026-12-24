@@ -1,0 +1,29 @@
+diff --git a/rebuild/include/engine/CStreamingFontDataBank.h b/rebuild/include/engine/CStreamingFontDataBank.h
+--- a/rebuild/include/engine/CStreamingFontDataBank.h
++++ b/rebuild/include/engine/CStreamingFontDataBank.h
+@@ -37,7 +37,15 @@
+     // slot 0 is the scalar deleting destructor (the deleter's `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]`). Same layout.
+     virtual ~CStreamingFontDataBank();
+ #else
++#ifdef FABLE_RETAIL_CSTREAMINGFONTDATABANK_FLAT_VIRTUALS
++    // Opt-in (rows 0x00A5F9C0 0x00A5F9D0): declarations only, in the place of the flattened vptr; no layout change.
++    protected:
++    virtual bool IsDiskFile(unsigned long, unsigned long);        // 0x00A5F9C0
++    virtual class CDateAndTime GetLastModifiedTime(const class CCharString&);   // 0x00A5F9D0
++public:
++#else
+     void*                __vftable;                          // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+ #endif
+     unsigned char        _pad_0x04[0x4];                     // +0x04
+     unsigned char        _pad_0x08[0x30];                    // +0x08
+@@ -108,7 +116,9 @@
+ 
+ FABLE_STATIC_ASSERT(sizeof(CStreamingFontDataBank) == 0x190);
+ #ifndef FABLE_RETAIL_CSTREAMINGFONTDATABANK_VIRTUAL_DTOR
++#ifndef FABLE_RETAIL_CSTREAMINGFONTDATABANK_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, __vftable) == 0x0);
++#endif
+ #endif
+ FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, StateBlock) == 0x164);
+ FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, Fonts) == 0x178);

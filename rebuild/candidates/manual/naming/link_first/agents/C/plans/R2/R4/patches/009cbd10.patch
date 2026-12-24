@@ -1,0 +1,28 @@
+diff --git a/00/9c/CBankFile_GetEnumerationType_009cbd10.cpp b/00/9c/CBankFile_GetEnumerationType_009cbd10.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9c/CBankFile_GetEnumerationType_009cbd10.cpp
+@@ -0,0 +1,23 @@
++// protected: virtual CCharString __thiscall CShaderDataBank::GetEnumerationType(unsigned long) const
++// Leaf: ?GetEnumerationType@CShaderDataBank@@MBE?AVCCharString@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009CBD10, 25 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CCharStringData;
++class CCharString {
++public:
++    CCharStringData* PStringData;
++    CCharString(const CCharString& other);      // 0x0099EC30
++};
++
++class CShaderDataBank {
++protected:
++    virtual CCharString GetEnumerationType(unsigned long entry) const;
++public:
++    unsigned char _pad_0x04[0xF0 - 4];
++    CCharString HeaderEnumerationType;          // +0xF0
++};
++
++CCharString CShaderDataBank::GetEnumerationType(unsigned long /*entry*/) const
++{
++    return HeaderEnumerationType;
++}

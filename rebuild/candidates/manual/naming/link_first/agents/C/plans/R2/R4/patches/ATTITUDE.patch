@@ -1,0 +1,112 @@
+diff --git a/00/4c/global_Pushheap_004cfd80.cpp b/00/4c/global_Pushheap_004cfd80.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4c/global_Pushheap_004cfd80.cpp
+@@ -0,0 +1,31 @@
++// void std::__push_heap<std::pair<float, EConversationAttitude> *, int, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAttitude>>(std::pair<float, EConversationAttitude> *, int, int, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAtti
++// Leaf: ??$__push_heap@PAU?$pair@MW4EConversationAttitude@@@std@@HU12@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@HHU10@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CFD80, 86 bytes, `ret 0x10`.  No callees.
++// Called by the landed _Adjust_heap @ 0x004D04F0 (same instantiation; its model is reused here).
++// Element: std::pair<float, EConversationAttitude> (8 bytes); CKeyPairCompareLess<float,
++// EConversationAttitude> is `a.first < b.first` (`fld [parent] ; fcomp [value] ; test ah,5 ; jp`).
++// Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the pair by value and
++// the empty comparator (4 + 8 + 4 = 0x10).  Moves are two dword copies through eax.
++// Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++
++typedef std::pair<float, EConversationAttitude> TAttitudePair;
++template void __fastcall std::__push_heap(std::pair<float, EConversationAttitude>*, int, int, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAttitude>);
+diff --git a/00/4d/global_Adjustheap_004d04f0.cpp b/00/4d/global_Adjustheap_004d04f0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4d/global_Adjustheap_004d04f0.cpp
+@@ -0,0 +1,31 @@
++// void std::__adjust_heap<std::pair<float, EConversationAttitude> *, int, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAttitude>>(std::pair<float, EConversationAttitude> *, int, int, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAt
++// Leaf: ??$__adjust_heap@PAU?$pair@MW4EConversationAttitude@@@std@@HU12@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@HHU10@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D04F0, 111 bytes.
++// Callee: 0x004CFD80 _Push_heap (same instantiation).  Link-time __fastcall: first in ecx, hole in
++// edx, then bottom, the pair by value (8 bytes, built in its slot by the user copy constructor)
++// and the empty CKeyPairCompareLess<float,EConversationAttitude> (4-byte slot); `ret 0x10`.
++// Shape: VC7.1 <algorithm> `_Adjust_heap`; the key compare is `fld [idx] ; fcomp [idx-1] ;
++// test ah,5 ; jp` = `first[idx].first < first[idx-1].first` on floats.  The bottom case reuses
++// idx (`first[hole] = first[idx - 1]`), as in the sibling int-key rows 0x00680750/0x004CBED0.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++
++typedef std::pair<float, EConversationAttitude> TAttitudePair;
++template void __fastcall std::__adjust_heap(std::pair<float, EConversationAttitude>*, int, int, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAttitude>);
+diff --git a/00/4d/std_Sortheap_004d15a0.cpp b/00/4d/std_Sortheap_004d15a0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4d/std_Sortheap_004d15a0.cpp
+@@ -0,0 +1,35 @@
++// std::sort_heap(std::pair<float,EConversationAttitude>* first, std::pair<float,EConversationAttitude>* last, CKeyPairCompareLess<float,EConversationAttitude> pred) -- order a heap of (score, attitude) pairs by repeatedly popping the front to the back
++// Flags: /Gr
++// Leaf: ??$sort_heap@PAU?$pair@MW4EConversationAttitude@@@std@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@0V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z
++// Name fix (NF382): was the Dinkumware-only `_Sort_heap` spelling. Retail links STLport (NF301; GOTCHAS: retail STL is
++//   STLport), whose out-of-line algorithm is `sort_heap`; the only retail caller, the landed STLport __partial_sort below this
++//   address, binds this spelling here (reloc_bindings). The callee keeps its landed spelling (NAME_FIXES). Same bytes.
++// Retail: Fable.exe @ 0x004D15A0, 96 bytes.
++// EConversationAttitude>*,int,pair<...>,CKeyPairCompareLess<float,EConversationAttitude>> 0x004D04F0
++// (`__fastcall`: first ecx, hole edx, bottom + the 8-byte value + the comparator on the stack).
++// Shape: STLport `sort_heap` (the 0x00777EE0 source): `for (; 1 < _Last - _First; --_Last)` popping
++// through the inline __pop_heap_aux -> __pop_heap (`*_Dest = *_First`, the implicit assignment's two dword copies)
++// with __adjust_heap out of line from hole 0. The popped value `_Ty(*(_Last - 1))` goes straight into the
++// argument area through the pair's memberwise user copy constructor (the float through `fld`/`fstp`, the
++// attitude as a dword) -- the same body as the eight landed 8-byte pair rows (0x004CD130 ...) with a float key.
++// Label correction: the catalog's `_Sort_heap<std::pair<long,unsigned_long>*>` is propagated -- the key is a
++// float (`fld`) and the callee is the pair<float,EConversationAttitude> _Adjust_heap with a by-value
++// CKeyPairCompareLess comparator (`ret 4`).
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++
++typedef std::pair<float, EConversationAttitude> TAttitudePair;
++template void __fastcall std::sort_heap(std::pair<float, EConversationAttitude>*, std::pair<float, EConversationAttitude>*, CKeyPairCompareLess<float, EConversationAttitude>);

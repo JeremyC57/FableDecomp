@@ -1,0 +1,12 @@
+diff --git a/00/74/CCreatureActionUndeadRiseUp_PerformAction_0074dcb0.cpp b/00/74/CCreatureActionUndeadRiseUp_PerformAction_0074dcb0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/74/CCreatureActionUndeadRiseUp_PerformAction_0074dcb0.cpp
+@@ -0,0 +1,7 @@
++// public: virtual void __thiscall CCreatureAction_UndeadRiseUp::PerformAction(void)
++// Leaf: ?PerformAction@CCreatureAction_UndeadRiseUp@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0074DCB0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CCreatureAction_UndeadRiseUp { public: virtual void PerformAction(); };  // PDB declaration (bodiless)
++void CCreatureAction_UndeadRiseUp::PerformAction()
++{}

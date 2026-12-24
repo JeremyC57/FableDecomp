@@ -1,0 +1,10 @@
+diff --git a/00/71/NTCScriptedControlCActionPickUpGenericBox_scalardeletingdestructor_00719150.cpp b/00/71/NTCScriptedControlCActionPickUpGenericBox_scalardeletingdestructor_00719150.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/NTCScriptedControlCActionPickUpGenericBox_scalardeletingdestructor_00719150.cpp
+@@ -0,0 +1,5 @@
++// public: virtual void * __thiscall NTCScriptedControl::CActionPickUpGenericBox::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00719150.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp"

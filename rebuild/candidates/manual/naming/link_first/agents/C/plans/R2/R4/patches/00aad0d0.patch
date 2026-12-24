@@ -1,0 +1,11 @@
+diff --git a/00/aa/CSoundReceiverLH_scalardeletingdestructor_00aad0d0.cpp b/00/aa/CSoundReceiverLH_scalardeletingdestructor_00aad0d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/aa/CSoundReceiverLH_scalardeletingdestructor_00aad0d0.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall CSoundReceiverLH::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCSoundReceiverLH@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAD0D0.
++// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp"

@@ -1,0 +1,19 @@
+diff --git a/00/4d/CNymphDef_GetSizeofClass_004d6177.cpp b/00/4d/CNymphDef_GetSizeofClass_004d6177.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4d/CNymphDef_GetSizeofClass_004d6177.cpp
+@@ -0,0 +1,14 @@
++// public: virtual unsigned long __thiscall CNymphDef::GetSizeofClass(void)
++// Leaf: ?GetSizeofClass@CNymphDef@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D6177.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_NYMPH_ATTACK_PASS27
++#define FABLE_RETAIL_CNYMPHDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CNymphDef.h"
++
++#pragma optimize("s",on)
++unsigned long CNymphDef::GetSizeofClass()
++{
++    return sizeof(CNymphDef);
++}

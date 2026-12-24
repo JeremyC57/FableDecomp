@@ -1,0 +1,11 @@
+diff --git a/00/90/CAIStateGroupBanditKingCharge_scalardeletingdestructor_0090124e.cpp b/00/90/CAIStateGroupBanditKingCharge_scalardeletingdestructor_0090124e.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/90/CAIStateGroupBanditKingCharge_scalardeletingdestructor_0090124e.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall CAIStateGroup_BanditKingCharge::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_BanditKingCharge@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090124E.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#include "../src/compiled/00/90/CAIStateGroupBanditKingCharge_CAIStateGroupBanditKingCharge_00901226.cpp"

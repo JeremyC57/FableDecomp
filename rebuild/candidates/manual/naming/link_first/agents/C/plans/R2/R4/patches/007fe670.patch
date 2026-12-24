@@ -1,0 +1,60 @@
+diff --git a/00/7f/CVillageDef_Validate_007fe670.cpp b/00/7f/CVillageDef_Validate_007fe670.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/7f/CVillageDef_Validate_007fe670.cpp
+@@ -0,0 +1,55 @@
++// CVillageDef::Validate(const CValidateDefinitionInitBase& init, const CCharString& name) const -- when the weapon-class list (STLport vector at +0x28) contains class 1, run the name def-string check against ""
++// Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the tagged four-argument find called directly on the vector's raw _M_start (no by-value inline wrapper, no begin() accessor): the first pointer is loaded straight into ecx after the two pushes, as retail
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007FE670, length 63 bytes. `ret 8`.
++// Leaf: Validate
++// Callees: SGI find(first, last, const EWeaponClass&, const random_access_iterator_tag&) @ 0x0065D9EE (/Gr: first in ecx, last in edx,
++// unrolled by four; manifest "std::linear_search<EWeaponClass>"), CDefString::operator==(const char*) @ 0x005B3440 (result unused) with
++// the empty string @ 0x0122D70E.
++// Shape: the end pointer in edi across the call, the value temporary 1 in its own frame dword and the empty tag in the high byte of
++// the other (`lea eax,[esp+0Bh]`) -- both reproduced; only the begin load is scheduled before the value's lea.
++// Tried: inline begin()/end() in one expression, a named `last` local (this file), raw member operands (end re-read, tag slot moved),
++// optimize("s") (frame pointer). Next: lane gap (scheduling of the fastcall register load), or begin() through an iterator object.
++class CValidateDefinitionInitBase;
++class CCharString;
++enum EVillageTaskType { WEAPON_CLASS_NONE = 0, WEAPON_CLASS_1 = 1 };
++
++namespace std {
++struct random_access_iterator_tag {
++    random_access_iterator_tag() { }
++};
++}
++
++namespace std { template <class T0, class T1> T0 __fastcall __find(T0, T0, const T1&, std::random_access_iterator_tag const&); }   // 0x0065D9EE
++
++inline const EVillageTaskType* find(const EVillageTaskType* first, const EVillageTaskType* last, const EVillageTaskType& value)
++{
++    return std::__find<EVillageTaskType const*, EVillageTaskType >(first, last, value, std::random_access_iterator_tag());
++}
++
++class CDefString { public:
++    long TablePos;
++    bool operator==(const char* text) const;    // 0x005B3440
++};
++
++struct CWeaponClassVector {                     // STLport vector<EWeaponClass>
++    EVillageTaskType* _M_start;
++    EVillageTaskType* _M_finish;
++    EVillageTaskType* _M_end_of_storage;
++    const EVillageTaskType* begin() const { return _M_start; }
++    const EVillageTaskType* end() const { return _M_finish; }
++};
++
++class CVillageDef { public:
++    virtual void v00();
++    unsigned char      _pad04[0x24];
++    CWeaponClassVector m_weaponClasses;         // +0x28
++    CDefString         m_name;                  // +0x34
++    virtual void Validate(const CValidateDefinitionInitBase& init, const CCharString& name) const;
++};
++
++void CVillageDef::Validate(const CValidateDefinitionInitBase&, const CCharString&) const
++{
++    const EVillageTaskType* last = m_weaponClasses.end();
++    if (std::__find<EVillageTaskType const*, EVillageTaskType >(m_weaponClasses._M_start, last, WEAPON_CLASS_1, std::random_access_iterator_tag()) != last)
++        m_name == "";
++}

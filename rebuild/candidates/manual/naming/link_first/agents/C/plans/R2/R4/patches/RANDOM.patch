@@ -1,0 +1,257 @@
+diff --git a/00/80/STL_median_00805fe0.cpp b/00/80/STL_median_00805fe0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_median_00805fe0.cpp
+@@ -0,0 +1,7 @@
++// CIntelligentPointer<CThing> const & std::__median<CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> const &, CIntelligentPointer<CThing> const &, CIntelligentPointer<CThing> const &, CDoNotUseBinaryPredicate)
++// Leaf: ??$__median@V?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00805FE0, 220 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/std_unguardedlinearinsert_00806910.cpp b/00/80/std_unguardedlinearinsert_00806910.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_unguardedlinearinsert_00806910.cpp
+@@ -0,0 +1,7 @@
++// void std::__unguarded_linear_insert<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00806910, 113 bytes (128 with padding), `ret 0xc`.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/global_Pushheap_00806990.cpp b/00/80/global_Pushheap_00806990.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/global_Pushheap_00806990.cpp
+@@ -0,0 +1,7 @@
++// void std::__push_heap<CIntelligentPointer<CThing> *, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, int, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__push_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00806990, 147 bytes, `ret 0x10`.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/std_unguardedinsertionsortaux_00807320.cpp b/00/80/std_unguardedinsertionsortaux_00807320.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_unguardedinsertionsortaux_00807320.cpp
+@@ -0,0 +1,7 @@
++// void std::__unguarded_insertion_sort_aux<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00807320, length 71 bytes (padded to 80).
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/global_Adjustheap_00807520.cpp b/00/80/global_Adjustheap_00807520.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/global_Adjustheap_00807520.cpp
+@@ -0,0 +1,7 @@
++// void std::__adjust_heap<CIntelligentPointer<CThing> *, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, int, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00807520, 217 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/global_popheap_008081b0.cpp b/00/80/global_popheap_008081b0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/global_popheap_008081b0.cpp
+@@ -0,0 +1,7 @@
++// void std::__pop_heap<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate, int>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate, int *)
++// Leaf: ??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@VCDoNotUseBinaryPredicate@?A0x00000000@@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008081B0.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/STL_makeheap_00808230.cpp b/00/80/STL_makeheap_00808230.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_makeheap_00808230.cpp
+@@ -0,0 +1,16 @@
++// void std::__make_heap<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate, CIntelligentPointer<CThing>, int>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate, CIntelligentPointer<CThing> *, int *)
++// Leaf: ??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@V1@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@0PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808230, 102 bytes, /Gr `__fastcall` (first in ecx -- spilled to the
++//   `push ecx` frame word, last in edx), the 4-byte predicate and the two type pointers on the stack, `ret 0Ch`.
++// Name: STLport `__make_heap<CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate, CIntelligentPointer<CThing>, int>`
++//   (the partial_sort front of the thing-pointer introsort); the catalog's "std_make_heap_Generic" is descriptive.
++// Callees: STLport __adjust_heap(first, hole, len, value, comp) 0x00807520 (landed), CBaseIntelligentPointer ctor
++//   0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90; CIntelligentPointer<CThing> vtable 0x01238C6C.
++// Shape: STLport `if (last - first < 2) return; len = last - first; parent = (len - 2) / 2; for (;;) {
++//   __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp); if (parent == 0) return; parent--; }` -- the
++//   value is copy-constructed in its argument slot (base ctor, vtable store, SetPItem(GetPItem())); `first + parent`
++//   is strength-reduced to a pointer stepping down by 8.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/STL_unguardedpartition_00808950.cpp b/00/80/STL_unguardedpartition_00808950.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_unguardedpartition_00808950.cpp
+@@ -0,0 +1,7 @@
++// CIntelligentPointer<CThing> * std::__unguarded_partition<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__unguarded_partition@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808950, 217 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/std_linearinsert_00809650.cpp b/00/80/std_linearinsert_00809650.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_linearinsert_00809650.cpp
+@@ -0,0 +1,7 @@
++// void std::__linear_insert<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00809650, 172 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/STL_sortheap_00809700.cpp b/00/80/STL_sortheap_00809700.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_sortheap_00809700.cpp
+@@ -0,0 +1,18 @@
++// void std::sort_heap<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$sort_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00809700, 174 bytes, /Gr `__fastcall` (first in ecx, last in edx), the
++//   4-byte predicate by value, `ret 4`; an `and esp,-8` aligned frame (the 8-byte pointer temporary in the loop).
++// Name: STLport `sort_heap<CIntelligentPointer<CThing>*, `anonymous namespace'::CDoNotUseBinaryPredicate>` (the
++//   partial_sort tail of the thing-pointer shuffle); the catalog's "_Sort_heap<CIntelligentPointer<CThing const>*,
++//   bool (__fastcall*)(..)>" is propagated (the vtable stored is CIntelligentPointer<CThing>'s 0x01238C6C and the
++//   callee is the coin-flip __adjust_heap).
++// Callees: STLport __adjust_heap(first, hole, len, value, comp) 0x00807520 (landed), CBaseIntelligentPointer ctor
++//   0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 / dtor 0x00A01C10.
++// Shape: STLport `while (last - first > 1) pop_heap(first, last--, comp);` with pop_heap -> __pop_heap_aux ->
++//   __pop_heap all inlined: `_Tp val(*(last - 1)); *(last - 1) = *first; __adjust_heap(first, 0, (last - 1) - first,
++//   val, comp);` -- val is a frame temporary (copy ctor: base ctor, vtable store, SetPItem(GetPItem())), copied again
++//   into the callee's argument slot, and destroyed after the call.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/std_insertionsort_00809f30.cpp b/00/80/std_insertionsort_00809f30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_insertionsort_00809f30.cpp
+@@ -0,0 +1,14 @@
++// void std::__insertion_sort<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$__insertion_sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00809F30, 80 bytes, /Gr `__fastcall` (first ecx, last edx, the 4-byte predicate on the
++//   stack, `ret 4`).
++// Identity (probable): the player-targeting TU's thing-pointer shuffle (`anonymous namespace'::CDoNotUseBinaryPredicate, as the
++//   landed sort_heap 0x00809700 and __adjust_heap 0x00807520 of the same instantiation): 8-byte elements copied with
++//   CIntelligentPointer<CThing>'s copy ctor (base ctor, vtable 0x01238C6C, SetPItem(GetPItem())) straight into the callee's
++//   by-value argument slot. Callers 0x0080A800 / 0x0080A81E (__final_insertion_sort) and 0x0080B53D / 0x0080B557.
++// Callees: STLport __linear_insert(first, last, value, comp) 0x00809650, CBaseIntelligentPointer ctor 0x00A01B10 /
++//   GetPItem 0x00A01B50 / SetPItem 0x00A01B90 (the callee destroys its by-value argument).
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/std_partialsort_0080a240.cpp b/00/80/std_partialsort_0080a240.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/std_partialsort_0080a240.cpp
+@@ -0,0 +1,7 @@
++// void std::__partial_sort<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@000VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0080A240, 252 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/STL_introsortloop_0080af70.cpp b/00/80/STL_introsortloop_0080af70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/STL_introsortloop_0080af70.cpp
+@@ -0,0 +1,19 @@
++// void std::__introsort_loop<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, int, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, int, CDoNotUseBinaryPredicate)
++// Leaf: ??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HVCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HVCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0080AF70, 181 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
++//   last in edx), the value-type pointer, the depth limit and the 4-byte predicate on the stack, `ret 0Ch`.
++// Name: STLport `__introsort_loop<CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>, int,
++//   `anonymous namespace'::CDoNotUseBinaryPredicate>`; the catalog's "std_introsort_TargetPointRecursive" is
++//   descriptive.
++// Callees: STLport __median(a, b, c, comp) 0x00805FE0 (landed), __unguarded_partition(first, last, pivot, comp)
++//   0x00808950 (this chunk), __partial_sort(first, middle, last, _Tp*, comp) 0x0080A240, itself; CBaseIntelligentPointer
++//   ctor 0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90; CIntelligentPointer<CThing> vtable 0x01238C6C.
++// Shape: STLport `while (last - first > __stl_threshold) { if (depth_limit == 0) { partial_sort(first, last, last,
++//   comp); return; } --depth_limit; cut = __unguarded_partition(first, last, _Tp(__median(*first, *(first + (last -
++//   first) / 2), *(last - 1), comp)), comp); __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp); last = cut; }`
++//   -- the comparator is loaded once (ebp) and pushed before the depth test; the pivot is copy-constructed in its
++//   argument slot from the median's reference (parked in the dead comparator slot across the base constructor).
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/00/80/global_SortSElement80080b4f0_0080b4f0.cpp b/00/80/global_SortSElement80080b4f0_0080b4f0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/80/global_SortSElement80080b4f0_0080b4f0.cpp
+@@ -0,0 +1,57 @@
++// void std::sort<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0080B4F0, oracle length 115 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: one unit with 0x00805FE0, 0x00806910, 0x00806990, 0x00807320, 0x00807520, 0x008081B0, 0x00808230, 0x00808950, 0x00809650,
++//   0x00809700, 0x00809F30, 0x0080A240, 0x0080AF70 (Option S thin rows): caller and function carry the same names, as in one
++//   retail object file.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/GFRandom.h"
++
++class CThing;
++
++namespace std {
++template <> CIntelligentPointer<CThing>* FABLE_FASTCALL __copy_backward(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*,
++                                                                        CIntelligentPointer<CThing>*, const random_access_iterator_tag&, int*);   // 0x00655884
++}
++
++namespace {
++class CDoNotUseBinaryPredicate {   // Ego_r.pdb / FableWin.pdb: the comparator of a random order
++public:
++    bool operator()(const CIntelligentPointer<CThing>& a, const CIntelligentPointer<CThing>& b) const
++    {
++        if (GFRandom(2, CMainGameComponent::Get()->GetWorldSeed()))
++            return false;
++        return true;
++    }
++};
++}
++
++namespace std { template void FABLE_FASTCALL sort(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate); }
++namespace std { template void FABLE_FASTCALL __pop_heap(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate, int*); }

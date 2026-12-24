@@ -1,0 +1,10 @@
+diff --git a/00/aa/C3DAnimFileSequenceChunk_scalardeletingdestructor_00aafff0.cpp b/00/aa/C3DAnimFileSequenceChunk_scalardeletingdestructor_00aafff0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/aa/C3DAnimFileSequenceChunk_scalardeletingdestructor_00aafff0.cpp
+@@ -0,0 +1,5 @@
++// public: virtual void * __thiscall C3DAnimFileSequenceChunk::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAFFF0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/aa/C3DAnimFileSequenceChunk_C3DAnimFileSequenceChunk_00aaf730.cpp"

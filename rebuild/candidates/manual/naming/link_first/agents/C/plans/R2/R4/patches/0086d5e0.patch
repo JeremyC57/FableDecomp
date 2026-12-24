@@ -1,0 +1,43 @@
+diff --git a/00/86/global_CopyBackwardSPairWithVectorMap180086d5e0_0086d5e0.cpp b/00/86/global_CopyBackwardSPairWithVectorMap180086d5e0_0086d5e0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/86/global_CopyBackwardSPairWithVectorMap180086d5e0_0086d5e0.cpp
+@@ -0,0 +1,38 @@
++// CRandomAppearanceMorph::CBodyPartMesh * std::__copy_backward<CRandomAppearanceMorph::CBodyPartMesh *, CRandomAppearanceMorph::CBodyPartMesh *, int>(CRandomAppearanceMorph::CBodyPartMesh *, CRandomAppearanceMorph::CBodyPartMesh *, CRandomAppearanceMorph::CBodyPartMesh *, std::random_access_iterator_t
++// Leaf: ??$__copy_backward@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086D5E0, length 88 bytes, `ret 0Ch`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++struct SVector_006741e0 {                       // 12 bytes
++    void* m_first;
++    void* m_last;
++    void* m_end;
++    SVector_006741e0& operator=(const SVector_006741e0& other);   // 0x006741E0
++};
++struct CKeyPairCompareLess {
++};
++struct SVectorMap {                              // CVectorMap<...>: vector, comparator, dirty flag (the landed 0x006250B0 model)
++    SVector_006741e0    Vector;                  // +0x00
++    CKeyPairCompareLess Compare;                 // +0x0c
++    bool                Dirty;                   // +0x0d
++};
++class CRandomAppearanceMorph { public:
++class CBodyPartMesh { public:                   // 24 bytes
++    long m_first;                                // +0x00
++    long m_second;                               // +0x04
++    SVectorMap m_map;                            // +0x08
++};
++};
++
++namespace std {
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++}
++
++namespace std {
++template <class T0, class T1, class T2> T0 __fastcall __copy_backward(T0, T0, T0, std::random_access_iterator_tag const&, T2*);
++template <> CRandomAppearanceMorph::CBodyPartMesh* __fastcall __copy_backward<CRandomAppearanceMorph::CBodyPartMesh*, CRandomAppearanceMorph::CBodyPartMesh*, int >(CRandomAppearanceMorph::CBodyPartMesh* first, CRandomAppearanceMorph::CBodyPartMesh* last, CRandomAppearanceMorph::CBodyPartMesh* result, std::random_access_iterator_tag const& category, int* distance)
++{
++    for (long n = last - first; n > 0; --n)
++        *--result = *--last;
++    return result;
++}
++}

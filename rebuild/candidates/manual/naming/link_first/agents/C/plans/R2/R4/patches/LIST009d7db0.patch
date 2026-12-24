@@ -1,0 +1,55 @@
+diff --git a/00/9d/stdListbase_clear_009d7db0.cpp b/00/9d/stdListbase_clear_009d7db0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9d/stdListbase_clear_009d7db0.cpp
+@@ -0,0 +1,26 @@
++// std::_List_base::clear() -- (_List_base<CCountedPointer<CBankFileAsyncData> >) STLport list clear: walk from the first node to the sentinel, release each node's counted pointer (deleter and count block freed at zero), free the node, then link the sentinel to itself
++// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAEXXZ
++// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D7DB0, 89 bytes (+ int3 padding), thiscall, `ret`.
++// Identity (proven): std::_List_base<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData> > >::clear();
++//   evidence: ~CBankFileAsync 0x009D6490 (called by the deleting destructor 0x009D81A0, slot 0 of vtable 0x0129B8D4, RTTI .?AVCBankFileAsync@@) clears this+0x144 = Ego_r.pdb CBankFileAsync::DisposalList (list<CCountedPointer<CBankFileAsyncData> >, retail offset); the list wrappers 0x009D7FA0 / 0x009D80E0 are its other callers.
++// Label: the manifest's "remove_if<NEntityEvents::CConvFilterToCP<NEntityEvents::CIsEventOfType>_>" is propagated (family J111: five byte-identical counted-pointer list clears; retail has no
++//   identical-code folding).
++// Callees: the count block's deleter (CCPPointerInfo slot +4, __fastcall on the object), operator delete 0x00BFE9BC (the block),
++//   free 0x00BFEA14 (the node allocator's deallocate: no null test).
++// Shape: agent951's STLport `_List_base<_Tp, _Alloc>::clear()` (G073, 0x004A9CF0; the out-of-line member list::clear() and
++//   ~_List_base() call) with CCountedPointer's destructor inline (J110's form: test Info, decrement, at zero DeleteFunc(Data)
++//   and delete Info, then null Data and Info); the sentinel is re-read from `this` after every free.
++// Layout: STLport list node {next +0, prev +4, CCountedPointer<T> {Data +8, Info +0xC}}; CCPPointerInfo {RefCount, DeleteFunc,
++//   Data} (Ego_r.pdb, 12 bytes).
++// TU: one unit with 0x009D7FA0, 0x009D80E0 (Option S thin rows): caller and function carry the same names, as in one retail
++//   object file.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFCLASS
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++class CBankFileAsyncData;
++typedef CCountedPointer<CBankFileAsyncData> Element;
++template void std::_List_base<Element, std::allocator<Element> >::clear();
++template std::_List_base<Element, std::allocator<Element> >::~_List_base();
++template std::list<Element, std::allocator<Element> >::~list();
+diff --git a/00/9d/std_list_T_009d7fa0_dtor_009d7fa0.cpp b/00/9d/std_list_T_009d7fa0_dtor_009d7fa0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9d/std_list_T_009d7fa0_dtor_009d7fa0.cpp
+@@ -0,0 +1,7 @@
++// public: __thiscall std::_List_base<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData>>>::~_List_base<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData>>>(void)
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D7FA0, 25 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D7DB0, its retail object file.
++#include "../src/compiled/00/9d/stdListbase_clear_009d7db0.cpp"
+diff --git a/00/9d/std_list_T_009d80e0_dtor_009d80e0.cpp b/00/9d/std_list_T_009d80e0_dtor_009d80e0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9d/std_list_T_009d80e0_dtor_009d80e0.cpp
+@@ -0,0 +1,7 @@
++// public: __thiscall std::list<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData>>>::~list<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData>>>(void)
++// Leaf: ??1?$list@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D80E0, 25 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x009D7DB0, its retail object file.
++#include "../src/compiled/00/9d/stdListbase_clear_009d7db0.cpp"

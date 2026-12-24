@@ -1,0 +1,15 @@
+diff --git a/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp b/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp
+@@ -0,0 +1,10 @@
++// CASoundBank::`scalar deleting destructor'(unsigned int flags) -- run the implicit destructor inline (release the counted pointer at +0x04, clearing Data then Info; then CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300) and free the object when bit 0 of the flags is set
++// Leaf: ??_GCASoundBank@@UAEPAXI@Z
++// Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00a0bd80, 81 bytes, thiscall, `ret 4`, returns this.
++// Identity (proven): vtable 0x0129C9AC (RTTI .?AVCASoundBank@@, bases CBaseClassNonCopyable, CBaseClass) slot 0; Ego_r.pdb CASoundBank::PSymbolMap (CCountedPointer<CCRCSymbolMap>, +4); the implicit destructor stores no vtable of its own.
++// Callees: the CCPPointerInfo deleter (fastcall), operator delete 0x00BFE9BC, CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300.
++// Shape (family L036): ~CCountedPointer inline (`--Info->RefCount`, deleter, delete Info, Data = Info = 0), then the
++//   base or first-member destructor out of line; `new` emits the vtable and the ??_G, the explicit `p->X::~X()` keeps the ??_G inlining the implicit destructor.
++// Model: the shared engine/CASoundBank.h with its typed member and the inline default constructor.
++#include "../src/compiled/00/a0/CASoundBank_CASoundBank_00a0bd00.cpp"

@@ -1,0 +1,46 @@
+diff --git a/00/9c/CBankFile_GetMaxEntryIndex_009cc350.cpp b/00/9c/CBankFile_GetMaxEntryIndex_009cc350.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9c/CBankFile_GetMaxEntryIndex_009cc350.cpp
+@@ -0,0 +1,41 @@
++// public: long __thiscall CBankFile::GetMaxEntryIndex(void) const
++// Leaf: ?GetMaxEntryIndex@CBankFile@@QBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC350.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_ENTRY_TOTALS
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
++
++long CBankFile::GetMaxEntryIndex() const
++{
++    long index;
++    for (index = Size - 1; index >= 0; --index) {
++        if (EntryExists(index))
++            break;
++    }
++    return index;
++}

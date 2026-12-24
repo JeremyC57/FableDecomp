@@ -1,0 +1,30 @@
+diff --git a/00/4c/std_unguardedinsertionsortaux_004cbe80.cpp b/00/4c/std_unguardedinsertionsortaux_004cbe80.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4c/std_unguardedinsertionsortaux_004cbe80.cpp
+@@ -0,0 +1,25 @@
++// void std::__unguarded_insertion_sort_aux<std::pair<ETCInterfaceType, CTCBase *> *, std::pair<ETCInterfaceType, CTCBase *>, CKeyPairCompareLess<ETCInterfaceType, CTCBase *>>(std::pair<ETCInterfaceType, CTCBase *> *, std::pair<ETCInterfaceType, CTCBase *> *, std::pair<ETCInterfaceType, CTCBase *> *, C
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@U12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@00V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CBE80, length 80 bytes (73 + int3 padding), `ret 8` (__fastcall /Gr
++// algorithm TU: first in ecx, last in edx, the value-type tag pointer and the 1-byte comparator in a stack slot).
++// Identity: the element is CThing::Components' pair<ETCInterfaceType, CTCBase*> (CVectorMap<ETCInterfaceType, CTCBase*,
++// CKeyPairCompareLess<...> >, Ego_r.pdb): the callers 0x004CC6F7 / 0x004CD629 are the __final_insertion_sort tails of the
++// map's sort 0x004CD5D0 (called by the landed CComponentMap::Resort 0x004CD650) and 0x004CD48C its push_back neighbour.
++// The catalog "_Copy_impl<CNavigationPosition*,CNavigationPosition*>" is propagated.
++// Comparator: CKeyPairCompareLess compares the keys only (`a.first < b.first`, signed: `jge` / `jl`).
++// Shape: STLport 4.x `for (i = first; i != last; ++i) __unguarded_linear_insert(i, _Tp(*i), comp);` with the insert
++// inlined: the key in edi, the pointer in ebx, the predecessor's key re-read into ebp each step. The STLport pair's user copy
++// ctor keeps the four callee-saved pushes ahead of the `first == last` exit (a trivially-copied POD pair lets VC7.1
++// shrink-wrap them behind it: same size, different order).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CVectorMap.h"
++
++class CTCBase;
++typedef std::pair<ETCInterfaceType, CTCBase*> CComponentPair;
++template void __fastcall std::__unguarded_insertion_sort_aux(std::pair<ETCInterfaceType, CTCBase*>*, std::pair<ETCInterfaceType, CTCBase*>*, std::pair<ETCInterfaceType, CTCBase*>*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*>);

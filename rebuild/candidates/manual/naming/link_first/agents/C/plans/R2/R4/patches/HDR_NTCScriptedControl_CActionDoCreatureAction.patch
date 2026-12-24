@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/NTCScriptedControl_CActionDoCreatureAction.h b/rebuild/include/engine/NTCScriptedControl_CActionDoCreatureAction.h
+--- a/rebuild/include/engine/NTCScriptedControl_CActionDoCreatureAction.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionDoCreatureAction.h
+@@ -16,7 +16,9 @@
+ class CActionDoCreatureAction : public CTCScriptedControl::CActionBase {
+ public:
+     CActionDoCreatureAction(const CCreatureActionBase& action);         // 0x00713140
++#ifndef FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR
+     virtual ~CActionDoCreatureAction();
++#endif // opt-in: Fable.exe has no destructor of its own here, ??_G 0x007190F0 destroys the members in line
+     virtual void Update();                                               //  1 0x00712BB0
+     virtual void OnActivate();                                           //  2 0x00712B60
+     virtual CCharString GetActionName() const;                           //  4 0x00718DB0

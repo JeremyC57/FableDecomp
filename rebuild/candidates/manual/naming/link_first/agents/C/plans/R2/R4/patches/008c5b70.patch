@@ -1,0 +1,15 @@
+diff --git a/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp b/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/8c/CCreatureActionWaspQueenDie_HasFrameUpdate_008c5b70.cpp
+@@ -0,0 +1,10 @@
++// public: virtual bool __thiscall CCreatureAction_WaspQueenDie::HasFrameUpdate(void) const
++// Leaf: ?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008C5B70.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CCreatureAction_WaspQueenDie {
++public:
++    virtual bool HasFrameUpdate() const;
++};
++
++bool CCreatureAction_WaspQueenDie::HasFrameUpdate() const { return true; }

@@ -1,0 +1,27 @@
+diff --git a/00/aa/CSoundReceiverLH_vfunc3_00aad090.cpp b/00/aa/CSoundReceiverLH_vfunc3_00aad090.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/aa/CSoundReceiverLH_vfunc3_00aad090.cpp
+@@ -0,0 +1,22 @@
++// public: virtual void __thiscall CSoundReceiverLH::SetOrientation(C3DVector const &, C3DVector const &)
++// Leaf: ?SetOrientation@CSoundReceiverLH@@UAEXABVC3DVector@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAD090, length 56 bytes (64 with padding).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "engine/C3DVector.h"
++
++struct CSoundReceiverLH {                   // vtable 0x0129E76C
++    virtual void v00();
++    C3DVector m_position;                   // +0x04
++    C3DVector m_forward;                    // +0x10
++    C3DVector m_up;                         // +0x1c
++    void*     m_pOwner;                     // +0x28
++    void Commit();                          // 0x00AACFB0
++    virtual void SetOrientation(const C3DVector& up, const C3DVector& forward);
++};
++
++void CSoundReceiverLH::SetOrientation(const C3DVector& up, const C3DVector& forward)
++{
++    m_up = up;
++    m_forward = forward;
++    Commit();
++}

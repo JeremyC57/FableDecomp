@@ -1,0 +1,48 @@
+diff --git a/00/70/CTCDayOrNightOnlySupport_vfunc6_00702b10.cpp b/00/70/CTCDayOrNightOnlySupport_vfunc6_00702b10.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/70/CTCDayOrNightOnlySupport_vfunc6_00702b10.cpp
+@@ -0,0 +1,43 @@
++// public: virtual void __thiscall CTCDayOrNightOnlySupport::OnInitialActivate(void)
++// Leaf: ?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00702B10, 176 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
++    static CCountedPointer<T> PClass;                                // 0x013B89FC ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (private static)
++public:
++    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ (inline)
++};
++class CQuestManager { public:
++    CCharString GetDayOrNightOnlyStringFromFullSectionName(const CCharString& sectionName) const;   // 0x004AF350
++};
++class CThing { public:
++    unsigned char _pad00[0x58];
++    CCharString   SerialisationSectionName;             // +0x58
++};
++class CTCDayOrNightOnlySupport { public:
++    static const CCharString DAY_ONLY_SUFFIX;     // 0x013BAC18 ?DAY_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B "DayOnly"
++    static const CCharString NIGHT_ONLY_SUFFIX;   // 0x013BAC1C ?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B "NightOnly"
++    virtual void v00();
++    CThing* ParentThing;                                // +0x04 (CTCBase)
++    unsigned char _pad08[0x0c - 0x08];
++    long DayNightOrBoth;                                // +0x0c EDayNightOrBoth
++    virtual void OnInitialActivate();
++};
++
++void CTCDayOrNightOnlySupport::OnInitialActivate()
++{
++    CCharString suffix = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetDayOrNightOnlyStringFromFullSectionName(ParentThing->SerialisationSectionName);
++    if (suffix == CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX) {
++        DayNightOrBoth = 1;
++        return;
++    }
++    if (suffix == CTCDayOrNightOnlySupport::NIGHT_ONLY_SUFFIX) {
++        DayNightOrBoth = 2;
++        return;
++    }
++    DayNightOrBoth = 0;
++}

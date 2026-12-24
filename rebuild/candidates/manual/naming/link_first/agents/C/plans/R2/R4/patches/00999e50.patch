@@ -1,0 +1,12 @@
+diff --git a/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp b/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
+@@ -0,0 +1,7 @@
++// private: void __thiscall std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::_M_erase(std::_Rb_tree_node<char> *)
++// Leaf: ?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999E50, oracle length 51 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++template void std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_M_erase(std::_Rb_tree_node<char> *);

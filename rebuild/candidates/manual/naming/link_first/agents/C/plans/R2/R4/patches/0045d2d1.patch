@@ -1,0 +1,24 @@
+diff --git a/00/45/CRegionDef_scalardeletingdestructor_0045d2d1.cpp b/00/45/CRegionDef_scalardeletingdestructor_0045d2d1.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/45/CRegionDef_scalardeletingdestructor_0045d2d1.cpp
+@@ -0,0 +1,19 @@
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CSOUNDMAP
++#define FABLE_RETAIL_CSOUNDMAP_DTOR
++#include "engine/CSoundMap.h"
++// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
++//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
++//   operator= 0x00431ED0).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CParentDefClassBase.h"
++
++void* __fastcall CRegionDef_CompositeScalarDeletingDestructor(void* def, int, unsigned int flags)
++{
++    ((CSoundMap*)(static_cast<unsigned char*>(def) + 80))->~CSoundMap();
++    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
++    if (flags & 1)
++        operator delete(def);
++    return def;
++}

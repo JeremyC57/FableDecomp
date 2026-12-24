@@ -1,0 +1,57 @@
+diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -222,6 +222,26 @@
+     CWideString GetAutoSaveFileName() const;                                          // 0x00406690
+     long GetMaxSaveSlots() const;                                                     // 0x004067B0
+     const CWideString& GetSaveSlotFileName(long) const;                               // 0x00407360
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETTING_QUERIES
++    // Retail opt-in (rows 0x00548570, 0x00548630, 0x00548650): the out-of-line setting queries of both PDBs; each reads the new-profile
++    // value when UseNewProfileValues (+0x0c) is set. Offsets are Ego_r's, the second set 4 lower in Fable.exe. Own pads.
++    bool IsVibrationEnabled() const;                                     // 0x00548570
++    bool IsUsingHeadPhones() const;                                      // 0x00548630
++    bool IsShowingBuddyNames() const;                                    // 0x00548650
++    unsigned char _pad_sq_0x00[0xc];                                     // vptr, CBaseClass, ProfileName
++    bool UseNewProfileValues;                                            // +0x0c
++    bool SubtitlingEnabled;                                              // +0x0d
++    bool VibrationEnabled;                                               // +0x0e
++    unsigned char _pad_sq_0x0f[0x30 - 0xf];
++    bool UsingHeadPhones;                                                // +0x30
++    bool SoundsMuted;                                                    // +0x31
++    bool ShowingBuddyNames;                                              // +0x32
++    unsigned char _pad_sq_0x33[0xce - 0x33];
++    bool VibrationEnabledNewProfile;                                     // +0xce
++    unsigned char _pad_sq_0xcf[0xf0 - 0xcf];
++    bool UsingHeadPhonesNewProfile;                                      // +0xf0
++    bool ShowingBuddyNamesNewProfile;                                    // +0xf1
+ #endif
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_HUDTOOLTIP
+     // Retail opt-in (bwf1 / agentC2, row 0x00651B04): Ego_r.pdb ?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NPAVCActionInputControl@@@Z
+@@ -472,6 +492,26 @@
+     unsigned char _pad_vg_0xf8[0x128 - 0xf8];                            // TextureDetailNewProfile .. EffectsDetailNewProfile
+     unsigned long ScreenAspectRatioNewProfile;                           // +0x128
+ #endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_ISVIBRATIONENABLED
++public:
++    bool IsVibrationEnabled() const;   // 0x00548570
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_ISUSINGHEADPHONES
++public:
++    bool IsUsingHeadPhones() const;   // 0x00548630
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_ISSHOWINGBUDDYNAMES
++public:
++    bool IsShowingBuddyNames() const;   // 0x00548650
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DELETETEMPSAVESFORPROFILE
++public:
++    void DeleteTempSavesForProfile(CWideString const&);   // 0x00406770
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_ONPOSTDEVICERESET
++protected:
++    virtual bool OnPostDeviceReset();   // 0x00406800
++#endif
+ };
+ #if defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING) && defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50)
+ // (same park50 opt-in) Fidelity: scaffolding, not retail. Callers still see the body, and VC7.1 emits the inline as a pick-any COMDAT

@@ -1,0 +1,33 @@
+diff --git a/rebuild/include/engine/CTCHeroMorph.h b/rebuild/include/engine/CTCHeroMorph.h
+--- a/rebuild/include/engine/CTCHeroMorph.h
++++ b/rebuild/include/engine/CTCHeroMorph.h
+@@ -36,6 +36,14 @@
+ class CTextureMorphs {
+ public:
+     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CTextureMorphEntry>& entries) const;   // 0x0081B0B0 family
++#ifdef FABLE_RETAIL_CTEXTUREMORPHS_ADD
++    // Opt-in (row 0x0081B2A0): declaration only.
++    void Add(const CTextureMorphEntry& entry);
++#endif
++#ifdef FABLE_RETAIL_CTEXTUREMORPHS_TRANSFERBINARYIN
++    // Opt-in (row 0x0081B300): declaration only.
++    void TransferBinaryIn(class CMemoryDataInputStream& stream);
++#endif
+ private:
+     CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> > Morphs;
+ #ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+@@ -62,6 +70,14 @@
+         float EndAtMorphStrength;                       // +0x20
+     };
+     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CEntry>& entries) const;               // 0x0081B160
++#ifdef FABLE_RETAIL_CPARTICLEMORPHS_ADD
++    // Opt-in (row 0x0081B490): declaration only.
++    void Add(const CEntry& entry);
++#endif
++#ifdef FABLE_RETAIL_CPARTICLEMORPHS_TRANSFERBINARYIN
++    // Opt-in (row 0x0081B510): declaration only.
++    void TransferBinaryIn(class CMemoryDataInputStream& stream);
++#endif
+ private:
+     CVectorMap<EHeroMorphType, CEntry, CKeyPairCompareLess<EHeroMorphType, CEntry> > Morphs;
+ #ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL

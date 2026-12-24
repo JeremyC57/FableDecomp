@@ -1,0 +1,14 @@
+diff --git a/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp b/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
+@@ -0,0 +1,9 @@
++// public: void __thiscall NInventory::CTCInventoryBase::IncrementQuestPersistentRefCountForNonPersistentItems(void)
++// Leaf: ?IncrementQuestPersistentRefCountForNonPersistentItems@CTCInventoryBase@NInventory@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BCF51.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++struct T { void DtorHelper(int flag); };
++namespace NInventory { class CTCInventoryBase { public: void IncrementQuestPersistentRefCountForNonPersistentItems(); }; }  // PDB declaration (bodiless)
++void NInventory::CTCInventoryBase::IncrementQuestPersistentRefCountForNonPersistentItems()
++{
++    T* inventory = (T*)this; inventory->DtorHelper(1); }

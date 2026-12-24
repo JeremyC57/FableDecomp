@@ -1,0 +1,28 @@
+diff --git a/00/6e/CProng_GetRotatedPosition_006e7fd0.cpp b/00/6e/CProng_GetRotatedPosition_006e7fd0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6e/CProng_GetRotatedPosition_006e7fd0.cpp
+@@ -0,0 +1,23 @@
++// public: C3DVector __thiscall CDefendingCombatantInfo::CProng::GetProngVector(float) const
++// Leaf: ?GetProngVector@CProng@CDefendingCombatantInfo@@QBE?AVC3DVector@@M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E7FD0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "engine/C3DVector.h"
++
++#pragma pack(push, 1)
++class CDefendingCombatantInfo { public:
++class CProng { public:                             // CDefendingCombatantInfo::CProng
++    bool      Blocked;                             // +0x00
++    C3DVector Prong;                               // +0x01
++    long      ProngBlockageTimer;                  // +0x0d
++    C3DVector GetProngVector(float angle) const;
++};
++};
++#pragma pack(pop)
++
++C3DVector CDefendingCombatantInfo::CProng::GetProngVector(float angle) const
++{
++    C3DVector v = Prong;
++    v.Rotate(C3DVector(0.0f, 0.0f, 1.0f), angle);
++    return v;
++}

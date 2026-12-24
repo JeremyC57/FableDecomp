@@ -1,0 +1,13 @@
+diff --git a/00/9c/stdlistCFileInstallerCPendingWritestdallocatorCFileInstallerCPendingWrite_list_009c6730.cpp b/00/9c/stdlistCFileInstallerCPendingWritestdallocatorCFileInstallerCPendingWrite_list_009c6730.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9c/stdlistCFileInstallerCPendingWritestdallocatorCFileInstallerCPendingWrite_list_009c6730.cpp
+@@ -0,0 +1,8 @@
++// public: __thiscall std::_List_base<CFileInstaller::CPendingWrite, std::allocator<CFileInstaller::CPendingWrite>>::~_List_base<CFileInstaller::CPendingWrite, std::allocator<CFileInstaller::CPendingWrite>>(void)
++// Leaf: ??1?$_List_base@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009C6730, thiscall, plain `ret` (the node loop calls free 0x00BFEA14 inline; no element destructor).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CFileInstaller.h"
++template std::_List_base<CFileInstaller::CPendingWrite, std::allocator<CFileInstaller::CPendingWrite> >::~_List_base();

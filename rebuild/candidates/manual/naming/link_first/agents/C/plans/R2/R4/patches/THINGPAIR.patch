@@ -1,0 +1,199 @@
+diff --git a/00/6a/std_unguardedlinearinsert_006a2dc0.cpp b/00/6a/std_unguardedlinearinsert_006a2dc0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/std_unguardedlinearinsert_006a2dc0.cpp
+@@ -0,0 +1,27 @@
++// void std::__unguarded_linear_insert<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2DC0, length 87 bytes (+ int3 padding), `ret 10h`.
++// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, ::SetPItem @ 0x00A01B90, ::~CBaseIntelligentPointer
++//   @ 0x00A01C10.
++// Identity: called by __linear_insert 0x006A3830 (ecx = last, the 12-byte value and the empty comparator on the
++//   stack). The catalog's "Vector_MoveBackElements" is a descriptive auto label; the body is STLport's
++//   `__unguarded_linear_insert(__last, __val, __comp)` over the CVectorMap<long, CIntelligentPointer<CThing>> sort.
++// Element: pair<long, CIntelligentPointer<CThing> > (12 bytes; model of the landed _Adjust_heap 0x006A3300): the
++//   implicit operator= is the key move then SetPItem(other.GetPItem()); the by-value pair dies through the base
++//   destructor at the end. The key compare is the signed `jl`/`jge`.
++// Shape: /Gr TU (__fastcall); `next = last - 1` is kept in esi, the shifted-from key stays in eax between the
++//   compare and the key store (`mov [edi],eax`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__unguarded_linear_insert(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/00/6a/global_CopyBackwardPairLongThing006a2eb0_006a2eb0.cpp b/00/6a/global_CopyBackwardPairLongThing006a2eb0_006a2eb0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/global_CopyBackwardPairLongThing006a2eb0_006a2eb0.cpp
+@@ -0,0 +1,16 @@
++// std::pair<long, CIntelligentPointer<CThing>> * std::__copy_backward<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, int>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer
++// Leaf: ??$__copy_backward@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2EB0, length 80 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template std::pair<long, CIntelligentPointer<CThing> >* __fastcall std::__copy_backward(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::random_access_iterator_tag const&, int*);
+diff --git a/00/6a/std_linearinsert_006a3830.cpp b/00/6a/std_linearinsert_006a3830.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/std_linearinsert_006a3830.cpp
+@@ -0,0 +1,27 @@
++// void std::__linear_insert<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligent
++// Leaf: ??$__linear_insert@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3830, length 136 bytes (+ int3 padding), `ret 10h`.
++// Callees: std::__copy_backward @ 0x006A2EB0 (landed as CopyBackward_PairLongThing), std::__unguarded_linear_insert
++//   @ 0x006A2DC0 (this chunk), CBaseIntelligentPointer ctor @ 0x00A01B10, ::GetPItem @ 0x00A01B50, ::SetPItem
++//   @ 0x00A01B90, ::~CBaseIntelligentPointer @ 0x00A01C10; CIntelligentPointer<CThing> vtable 0x01238C6C.
++// Identity: called by __insertion_sort 0x006A3B90 with the element copied into the argument area. The catalog's
++//   "Heap_InsertAndAdjust" is a descriptive auto label; the body is STLport's `__linear_insert` with the value
++//   supplied by the caller (`if (__comp(__val, *__first)) { copy_backward(__first, __last, __last + 1);
++//   *__first = __val; } else __unguarded_linear_insert(__last, __val, __comp);`).
++// Element: pair<long, CIntelligentPointer<CThing> > (landed _Adjust_heap model).
++// Shape: /Gr TU (__fastcall: first ecx, last edx). copy_backward is inline down to the random-access
++//   `__copy_backward(first, last, result, random_access_iterator_tag(), (int*)0)`; the empty tag temporary is
++//   homed in the dead comparator slot (`lea eax,[esp+1Ch]`). The else arm copies val into the argument area.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__linear_insert(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/00/6a/std_insertionsort_006a3b90.cpp b/00/6a/std_insertionsort_006a3b90.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/std_insertionsort_006a3b90.cpp
+@@ -0,0 +1,23 @@
++// void std::__insertion_sort<std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>)
++// Leaf: ??$__insertion_sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3B90, length 88 bytes (+ int3 padding), `ret 4`.
++// Callees: std::__linear_insert @ 0x006A3830 (this chunk), CBaseIntelligentPointer ctor @ 0x00A01B10, ::GetPItem
++//   @ 0x00A01B50, ::SetPItem @ 0x00A01B90; CIntelligentPointer<CThing> vtable 0x01238C6C.
++// Identity: called by the landed __final_insertion_sort 0x006A3D30 (whose header names 0x006A3B90
++//   `__insertion_sort`). The catalog's "Heap_BuildHeapFromRange" is a descriptive auto label; the body is STLport's
++//   `if (__first == __last) return; for (__i = __first + 1; __i != __last; ++__i) __linear_insert(__first, __i, *__i, __comp);`
++//   (the value supplied by the caller, copied into the argument area by the pair's implicit copy constructor).
++// Shape: /Gr TU (__fastcall: first ecx, last edx, the empty comparator on the stack and re-pushed per call).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__insertion_sort(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/00/6a/global_FinalInsertionSortSElement12006a3d30_006a3d30.cpp b/00/6a/global_FinalInsertionSortSElement12006a3d30_006a3d30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/global_FinalInsertionSortSElement12006a3d30_006a3d30.cpp
+@@ -0,0 +1,16 @@
++// void std::__final_insertion_sort<std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>)
++// Leaf: ??$__final_insertion_sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3D30, oracle length 80 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__final_insertion_sort(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/00/6a/global_SortSElement12006a3f20_006a3f20.cpp b/00/6a/global_SortSElement12006a3f20_006a3f20.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/global_SortSElement12006a3f20_006a3f20.cpp
+@@ -0,0 +1,18 @@
++// void std::sort<std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>)
++// Leaf: ??$sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3F20, oracle length 82 bytes.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::sort(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/00/6a/std_iterswap_006a2d40.cpp b/00/6a/std_iterswap_006a2d40.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/std_iterswap_006a2d40.cpp
+@@ -0,0 +1,16 @@
++// void std::swap<std::pair<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> &, std::pair<long, CIntelligentPointer<CThing>> &)
++// Leaf: ??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2D40, length 114 bytes (+ int3 padding), `ret`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::swap(std::pair<long, CIntelligentPointer<CThing> > &, std::pair<long, CIntelligentPointer<CThing> > &);
+diff --git a/00/6a/std_unguardedpartition_006a3440.cpp b/00/6a/std_unguardedpartition_006a3440.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6a/std_unguardedpartition_006a3440.cpp
+@@ -0,0 +1,16 @@
++// std::pair<long, CIntelligentPointer<CThing>> * std::__unguarded_partition<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligent
++// Leaf: ??$__unguarded_partition@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3440, length 80 bytes, `ret 10h`.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template std::pair<long, CIntelligentPointer<CThing> >* __fastcall std::__unguarded_partition(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);

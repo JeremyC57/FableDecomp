@@ -1,0 +1,13 @@
+diff --git a/00/56/stdRbtree_Minsert_0056d5c0.cpp b/00/56/stdRbtree_Minsert_0056d5c0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/56/stdRbtree_Minsert_0056d5c0.cpp
+@@ -0,0 +1,8 @@
++// private: std::_Rb_tree_iterator<std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *>, std::_Nonconst_traits<std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *>>> __thiscall std::_Rb_tree<NUISystem::CMenuEntry *, std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *
++// Leaf: ?_M_insert@?$_Rb_tree@PAVCMenuEntry@NUISystem@@U?$pair@QAVCMenuEntry@NUISystem@@PAVCComponent@2@@std@@U?$_Select1st@U?$pair@QAVCMenuEntry@NUISystem@@PAVCComponent@2@@std@@@4@U?$less@PAVCMenuEntry@NUISystem@@@4@V?$allocator@U?$pair@QAVCMenuEntry@NUISystem@@PAVCComponent@2@@std@@@4@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QAVCMenuEntry@NUISystem@@PAVCComponent@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCMenuEntry@NUISystem@@PAVCComponent@2@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QAVCMenuEntry@NUISystem@@PAVCComponent@2@@2@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0056D5C0, 191 bytes, thiscall, `ret 14h` (the hidden iterator result pointer, then x, y, &v, w).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#include "stlport/fable_map.h"
++namespace NUISystem { class CMenuEntry; class CComponent; }
++template std::_Rb_tree_iterator<std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *>, std::_Nonconst_traits<std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *> > > std::_Rb_tree<NUISystem::CMenuEntry *, std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *>, std::_Select1st<std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *> >, std::less<NUISystem::CMenuEntry *>, std::allocator<std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *> > >::_M_insert(std::_Rb_tree_node_base *, std::_Rb_tree_node_base *, std::pair<NUISystem::CMenuEntry *const, NUISystem::CComponent *> const &, std::_Rb_tree_node_base *);

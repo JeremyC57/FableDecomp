@@ -1,0 +1,46 @@
+diff --git a/00/81/CVectorMapMorph20_Add_0081d7d0.cpp b/00/81/CVectorMapMorph20_Add_0081d7d0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/81/CVectorMapMorph20_Add_0081d7d0.cpp
+@@ -0,0 +1,41 @@
++// CVectorMap_Morph20::Add(const EHeroMorphType& key, const SMorphEntry20& value) -- CVectorMap<EHeroMorphType, 20-byte entry>: appends a {key, entry} pair to the vector at +0 and marks the map dirty (+0xd, re-sorted on the next lookup)
++// Leaf: ?Add@CVectorMap_Morph20
++// Retail: Fable.exe @ 0x0081D7D0, 77 bytes (+ int3 padding). Callee: the pair vector's push_back @ 0x0081D620 (manifest "OnInitLeaf" labels are propagated).
++// Label: the manifest's "CTextureMorphs::Add" is propagated: the body is a CVectorMap<K,V>::Add instantiation (family
++// 0x006FCF40 / 0x0077F270: vector at +0, empty CKeyPairCompareLess +0xc, Dirty +0xd); no caller references it. The value
++// type is a 20-byte record (PDB CVectorMap<EHeroMorphType, CTextureMorphEntry> is CTextureMorphs::Morphs; the entry
++// type here is named by its size because the instantiation could not be tied to one map).
++// Shape: the pair temporary (key + entry) is built by an inline pair constructor with a POD entry copied dword by dword
++// through two alternating registers, interleaved with the push_back set-up; no destructor, then the Dirty store.
++struct SMorphEntry20 {
++    long m_words[20 / 4];
++};
++
++struct SPair24 {
++    long             first;                       // EHeroMorphType
++    SMorphEntry20   second;
++    SPair24(const long& key, const SMorphEntry20& value) : first(key), second(value) { }
++};
++
++class CRetailVector_SPair24 { public:
++    SPair24* m_pFirst;
++    SPair24* m_pLast;
++    SPair24* m_pEnd;
++    void PushBack_SPair24_0081d620(SPair24 const&);   // 0x0081D620
++};
++
++struct CVectorMap_Morph20 {
++    CRetailVector_SPair24 m_vector;             // +0x00
++    unsigned char      Compare;                    // +0x0c (empty CKeyPairCompareLess)
++    bool               Dirty;                      // +0x0d
++    void Add(const long& key, const SMorphEntry20& value);
++};
++
++void CVectorMap_Morph20::Add(const long& key, const SMorphEntry20& value)
++{
++    {
++        SPair24 pair(key, value);
++        m_vector.PushBack_SPair24_0081d620(pair);
++    }
++    Dirty = true;
++}

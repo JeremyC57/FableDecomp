@@ -1,0 +1,32 @@
+diff --git a/00/45/CSimBuildingDef_Transfer_00459704.cpp b/00/45/CSimBuildingDef_Transfer_00459704.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/45/CSimBuildingDef_Transfer_00459704.cpp
+@@ -0,0 +1,27 @@
++// public: virtual void __thiscall CSimBuildingDef::Transfer(CPersistContext &)
++// Leaf: ?Transfer@CSimBuildingDef@@UAEXAAVCPersistContext@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00459704.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s",on)
++class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
++    template <class T> void Transfer(T& value);                  // 0x00431102 Transfer(long&)
++};
++
++class CVillagerInteractionsDef { public:
++    char pad[0x3c];
++    int fieldA;   // +0x3c
++    int fieldB;   // +0x40
++    int fieldC;   // +0x44
++};
++
++class CPersistContext;
++class CSimBuildingDef { public: virtual void Transfer(CPersistContext &); };  // PDB declaration (bodiless)
++void CSimBuildingDef::Transfer(CPersistContext & ctx_)
++{
++    CVillagerInteractionsDef* def = (CVillagerInteractionsDef*)this;
++    CPersistContext* ctx = (CPersistContext*)&(ctx_);
++    ctx->Transfer(*(long*)&(def->fieldA));
++    ctx->Transfer(*(long*)&(def->fieldB));
++    ctx->Transfer(*(long*)&(def->fieldC));
++}
++// Stand-in (owner rule 2026-11-05): CSimBuildingDef_Transfer for CSimBuildingDef::Transfer; RTTI vtable slot ?Transfer@CSimBuildingDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).

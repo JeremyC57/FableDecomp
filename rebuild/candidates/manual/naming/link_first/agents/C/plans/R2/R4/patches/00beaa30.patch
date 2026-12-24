@@ -1,0 +1,38 @@
+diff --git a/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp b/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp
+@@ -0,0 +1,33 @@
++// CBankFileAsyncData::ChangeLoadingPriority @ 0x00beaa30
++// void __fastcall(CBankFileAsyncData*, EThreadedFilePriority)
++typedef int EThreadedFilePriority;
++
++class CBankFileAsyncData;
++
++struct AsyncMgr {
++    // callee at 0x00bd9ab0 : __fastcall(AsyncMgr*, void* item, CBankFileAsyncData* owner)
++    void Reprioritise(void* item, CBankFileAsyncData* owner);
++};
++
++struct AsyncRoot {
++    char pad[0x6b0];
++    AsyncMgr* mgr;   // +0x6b0
++};
++
++extern AsyncRoot* g_asyncRoot;   // 0x1436ea8
++
++class CBankFileAsyncData { public:
++    char pad[0x10];
++    void* item;      // +0x10
++    void ChangeLoadingPriority();
++};
++
++class C00bd9ab0 { public: void M(int, int); };  // PDB declaration (bodiless)
++void CBankFileAsyncData::ChangeLoadingPriority()
++{
++    void* it = this->item;
++    if (it)
++    {
++        ((C00bd9ab0*)g_asyncRoot->mgr)->C00bd9ab0::M((int)(it), (int)(this));
++    }
++}

@@ -1,0 +1,32 @@
+diff --git a/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp b/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp
+@@ -0,0 +1,27 @@
++// Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `m_begin` -> `BridgeVertexBuffer`.
++#include "engine/CLandscapePatchTesselator.h"
++
++namespace std { template <class T0, class T1> class vector; }
++namespace std { template <class T0> class allocator; }
++class CTVertexLandscapeBackground { public:
++    unsigned char data[24];
++};
++
++// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
++namespace std {
++template <> class vector<CTVertexLandscapeBackground, std::allocator<CTVertexLandscapeBackground> > { public:
++    void resize(unsigned int, CTVertexLandscapeBackground const&);
++};
++}
++typedef std::vector<CTVertexLandscapeBackground, std::allocator<CTVertexLandscapeBackground> > CBridgeVertexBufferMethods;
++
++struct CLandscapePatchTesselator_Methods : CLandscapePatchTesselator {
++    void SetBridgeVertexBufferSize(long size);
++};
++
++void CLandscapePatchTesselator_Methods::SetBridgeVertexBufferSize(long size)
++{
++    CTVertexLandscapeBackground result;
++    CBridgeVertexBufferMethods* buffer = (CBridgeVertexBufferMethods*)&this->BridgeVertexBuffer;
++    buffer->resize(size, result);
++}

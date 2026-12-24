@@ -1,0 +1,18 @@
+diff --git a/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp b/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
+@@ -0,0 +1,13 @@
++// public: virtual bool __thiscall CAIStateGroup_MinionGuardReactToCriminal::IsStillValid(void) const
++// Leaf: ?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00932980.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++struct S { char pad[0x14]; char sub[4]; };
++class CAIStateGroup_MinionGuardReactToCriminal { public: virtual bool IsStillValid() const; };  // PDB declaration (bodiless)
++bool CAIStateGroup_MinionGuardReactToCriminal::IsStillValid() const
++{
++    S* stateGroup = (S*)this; return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(stateGroup)+0x14))->GetPItem())) ? true : false; }

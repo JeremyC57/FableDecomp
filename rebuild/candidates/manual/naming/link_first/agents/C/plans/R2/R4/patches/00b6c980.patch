@@ -1,0 +1,16 @@
+diff --git a/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp b/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp
+@@ -0,0 +1,11 @@
++// private: virtual long __thiscall CLandscapePatchTesselator::GetSizeOfVertex(void)
++// Leaf: ?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B6C980.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CLANDSCAPEPATCHTESSELATOR
++#include "engine/CLandscapePatchTesselator.h"
++
++long CLandscapePatchTesselator::GetSizeOfVertex()
++{
++    return 24;
++}

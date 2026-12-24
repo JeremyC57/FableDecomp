@@ -1,0 +1,16 @@
+diff --git a/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp b/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/40/CUserProfileManager_OnPostDeviceReset_00406800.cpp
+@@ -0,0 +1,11 @@
++// protected: virtual bool __thiscall CUserProfileManager::OnPostDeviceReset(void)
++// Leaf: ?OnPostDeviceReset@CUserProfileManager@@MAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00406800.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_ONPOSTDEVICERESET
++#include "engine/CUserProfileManager.h"
++
++bool CUserProfileManager::OnPostDeviceReset()
++{
++    return true;
++}

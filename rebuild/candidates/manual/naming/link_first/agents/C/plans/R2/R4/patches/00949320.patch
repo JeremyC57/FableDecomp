@@ -1,0 +1,66 @@
+diff --git a/00/94/CAIStateGroupGoToPub_FreeBarPoint_00949320.cpp b/00/94/CAIStateGroupGoToPub_FreeBarPoint_00949320.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/94/CAIStateGroupGoToPub_FreeBarPoint_00949320.cpp
+@@ -0,0 +1,61 @@
++// CAIStateGroup_GoToPub::FreeBarPoint() -- hand the bar point this creature was using back to the bar.
++// Leaf: ?FreeBarPoint@CAIStateGroup_GoToPub@@IAEXXZ
++// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00949320, length 93 bytes.
++// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the bar pointer at +0x1c), CVectorMap::LowerBound @
++// 0x0040F020 (the inlined interface lookup, type 0xB9 = bit 25 of the bitset dword at +0x34), then the bar
++// component's FreeBarPoint(long) @ 0x007BA4F0 (manifest "CTCActionUseAcceptBoast::OnActionUse" is propagated
++// -- it is the interface-0xB9 component's method taking the point index), and the index at +0x74 is reset to -1.
++//
++// Shape: the component pointer is an UNINITIALISED local filled by the inlined GetInterface: on the hit path it
++// is the lookup result in eax, on the miss path retail reads the never-written slot (`mov eax,[esp+4]`, shared
++// with the key temporary of the hit path -- nested-scope locals share one frame slot). The frame is one
++// `push ecx`. No engine header exists for CAIStateGroup_GoToPub; the layout is local.
++class CTCBase;
++
++// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
++// {type, component} vector map at +0x44 searched with LowerBound @ 0x0040F020 -- the same shape the landed
++// GetInterface_0x.. bodies (0x007BEA08 ...) use, here inlined into the caller through GetTC<T>().
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#include "engine/CThing.h"
++#include "engine/CVectorMap.h"
++typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++
++class CTCTavernBar { public:                           // interface type 0xB9 component
++    void FreeBarPoint(long pointIndex);         // 0x007BA4F0
++};
++
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++
++
++class CAIStateGroupBase { public:
++    virtual void v00();
++    void* PBrain;                               // +0x04
++    long ScriptAIPriority;                      // +0x08
++    void* Name_PStringData;                     // +0x0c
++    unsigned char Terminated;                   // +0x10
++    unsigned char Priority;                     // +0x11
++    unsigned char Enabled;                      // +0x12
++    unsigned char _pad_0x13;
++};
++
++struct CAIStateGroup_GoToPub : CAIStateGroupBase {
++    unsigned char _pad14[8];                    // +0x14 CIntelligentPointer (the pub building)
++    CIntelligentPointer<CThing> m_pBar;             // +0x1c CIntelligentPointer<CThing> (the bar object)
++    unsigned char _pad24[0x50];                 // +0x24
++    long m_barPointIndex;                       // +0x74 (-1 = none)
++    protected:
++    void FreeBarPoint();
++    public:
++};
++
++void CAIStateGroup_GoToPub::FreeBarPoint()
++{
++    CTCTavernBar* pBarPoints;
++    m_pBar.Get()->GetTC(TCI_TAVERN_BAR, &pBarPoints);
++    pBarPoints->FreeBarPoint(m_barPointIndex);
++    m_barPointIndex = -1;
++}

@@ -1,0 +1,44 @@
+diff --git a/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp b/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp
+@@ -0,0 +1,28 @@
++// Leaf: ??0CActionFireProjectileWeapon@NTCScriptedControl@@QAE@ABVCThing@@@Z
++#define FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
++#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/NTCScriptedControl_CActionMoveTo.h"
++#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
++inline CScriptThing::CScriptThing() : CBaseClass() { }
++inline CScriptThing::~CScriptThing() { }
++
++
++NTCScriptedControl::CActionFireProjectileWeapon::CActionFireProjectileWeapon(const CThing& target)
++    : PTarget(target.GetScriptThing()), CurrentActionIndex(-1)
++{
++}
+diff --git a/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp b/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
+@@ -0,0 +1,6 @@
++// public: virtual void * __thiscall NTCScriptedControl::CActionFireProjectileWeapon::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00719CB0.
++// B_SH_SORT_SKELMORPH (2026-12-22): the member is std::_List_base<CCountedPointer<CCreatureActionBase> >, so the call binds 0x0066A1C0 by its name. Bytes unchanged.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp"

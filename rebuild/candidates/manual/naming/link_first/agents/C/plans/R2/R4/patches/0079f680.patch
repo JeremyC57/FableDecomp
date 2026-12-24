@@ -1,0 +1,13 @@
+diff --git a/00/79/AddExclusiveObserver_AddExclusiveObserver_0079f680.cpp b/00/79/AddExclusiveObserver_AddExclusiveObserver_0079f680.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/79/AddExclusiveObserver_AddExclusiveObserver_0079f680.cpp
+@@ -0,0 +1,8 @@
++// public: void __thiscall CTCWillLightning::SetWeaponState(CTCSpecialAbilities::EWEAPON_STATE)
++// Leaf: ?SetWeaponState@CTCWillLightning@@QAEXW4EWEAPON_STATE@CTCSpecialAbilities@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0079F680.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CTCSpecialAbilities { public: enum EWEAPON_STATE { EWEAPON_STATE_FORCE_LONG = 0x7fffffff }; };
++class CTCWillLightning { public: char pad[0xc]; unsigned long f; void SetWeaponState(CTCSpecialAbilities::EWEAPON_STATE); };
++// Leaf: ?M@C_0079f680@@QAEXK@Z
++void CTCWillLightning::SetWeaponState(CTCSpecialAbilities::EWEAPON_STATE v){ this->f = v; }

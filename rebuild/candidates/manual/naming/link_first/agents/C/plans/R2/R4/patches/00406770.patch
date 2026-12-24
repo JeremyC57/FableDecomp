@@ -1,0 +1,18 @@
+diff --git a/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp b/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp
+@@ -0,0 +1,13 @@
++// public: void __thiscall CUserProfileManager::DeleteTempSavesForProfile(CWideString const &)
++// Leaf: ?DeleteTempSavesForProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00406770.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_DELETETEMPSAVESFORPROFILE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#include "engine/CUserProfileManager.h"
++
++void CUserProfileManager::DeleteTempSavesForProfile(CWideString const&)
++{
++}

@@ -1,0 +1,22 @@
+diff --git a/00/9c/NGameTextCDataBank_Close_009c8bf0.cpp b/00/9c/NGameTextCDataBank_Close_009c8bf0.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/9c/NGameTextCDataBank_Close_009c8bf0.cpp
+@@ -0,0 +1,17 @@
++// public: virtual void __thiscall NGameText::CDataBank::Close(void)
++// Leaf: ?Close@CDataBank@NGameText@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C8BF0, oracle length 16 bytes.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++namespace NGameText {
++class CDataBank { public:
++    void Method_009c8660();                     // 0x009C8660
++    void Method_009ce360();                     // 0x009CE360
++    virtual void Close();
++};
++}
++
++void NGameText::CDataBank::Close()
++{
++    Method_009c8660();
++    Method_009ce360();
++}

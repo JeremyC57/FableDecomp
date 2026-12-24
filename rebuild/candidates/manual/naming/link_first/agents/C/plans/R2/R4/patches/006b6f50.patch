@@ -1,0 +1,50 @@
+diff --git a/00/6b/std_destroyaux_006b6f50.cpp b/00/6b/std_destroyaux_006b6f50.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/6b/std_destroyaux_006b6f50.cpp
+@@ -0,0 +1,45 @@
++// void std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemePriorityStack *>(NEnvironmentInternal::CEnvironmentThemePriorityStack *, NEnvironmentInternal::CEnvironmentThemePriorityStack *, std::__false_type const &)
++// Leaf: ??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B6F50, length 84 bytes, `ret 4`.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
++namespace FableDestroy_006b6f50 {
++template <class T>
++inline void DestroyRange(T* first, T* last)             // STLport _Destroy(first, last) -> __destroy_aux, inlined
++{
++    for (; first != last; ++first)
++        first->~T();
++}
++template <class T>
++struct CRetailVector {                                  // STLport vector<T>: 12 bytes (start, finish, end of storage)
++    T* _M_start;                                        // +0
++    T* _M_finish;                                       // +4
++    T* _M_end_of_storage;                               // +8
++    ~CRetailVector()
++    {
++        DestroyRange(_M_start, _M_finish);
++        if (_M_start)
++            free(_M_start);                             // _Vector_base: deallocate through the malloc allocator
++    }
++};
++struct SRecord30 {                                      // 48 bytes
++    long                        m_word0;                // +0x00
++    long                        m_word4;                // +0x04
++    CRetailVector<unsigned long> m_values;              // +0x08
++    long                        m_rest[7];              // +0x14 .. +0x30
++};
++}
++namespace NEnvironmentInternal {
++class CEnvironmentThemePriorityStack : public FableDestroy_006b6f50::CRetailVector<FableDestroy_006b6f50::SRecord30> { };   // Ego_r.pdb: one vector of 48-byte elements
++}
++namespace std {
++struct __false_type { __false_type() { } };
++template <class T> inline void _Destroy(T* p) { p->~T(); }
++template <class _ForwardIter>
++void __fastcall __destroy_aux(_ForwardIter first, _ForwardIter last, const __false_type&)
++{
++    for (; first != last; ++first)
++        _Destroy(&*first);
++}
++template void __fastcall __destroy_aux(NEnvironmentInternal::CEnvironmentThemePriorityStack*, NEnvironmentInternal::CEnvironmentThemePriorityStack*, const __false_type&);
++}

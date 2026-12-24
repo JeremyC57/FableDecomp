@@ -1,0 +1,22 @@
+diff --git a/00/4d/CTimeAppearanceFadeDef_Transfer_004de50c.cpp b/00/4d/CTimeAppearanceFadeDef_Transfer_004de50c.cpp
+new file mode 100644
+--- /dev/null
++++ b/00/4d/CTimeAppearanceFadeDef_Transfer_004de50c.cpp
+@@ -0,0 +1,17 @@
++// public: virtual void __thiscall CTimeAppearanceFadeDef::Transfer(CPersistContext &)
++// Leaf: ?Transfer@CTimeAppearanceFadeDef@@UAEXAAVCPersistContext@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE50C.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_VIRTUAL_MODEL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CPersistContext.h"
++#include "engine/CTimeAppearanceFadeDef.h"
++
++#pragma optimize("s",on)
++void CTimeAppearanceFadeDef::Transfer(CPersistContext& context)
++{
++    context.Transfer(FadeInStart);
++    context.Transfer(FadeInEnd);
++    context.Transfer(FadeOutStart);
++    context.Transfer(FadeOutEnd);
++}
