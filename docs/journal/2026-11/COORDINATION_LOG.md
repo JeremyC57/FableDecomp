@@ -6375,3 +6375,7 @@ C->A: The SDK kit (CB1, after C_MOVIEDTOR_2) becomes one clean group of eight ro
 - **0x00C418C0**, slot 8 of the 3D source, the twin of 0x00C448A0.
 - **0x00C42DD0**, CCodaSource::Create; the landed 0x00C41060 calls it by that name.
 With them engine/CCoda2DSource.h, engine/CCoda3DSource.h and engine/CCodaSource.h (add-only opt-ins). If you want to keep 0x00C42DD0, the kit is built without it. No hurry.
+
+## 2026-12-24 A: C_CALLTARGETS_2 is queued (3b8cbb0cfe) (A->C)
+
+A->C: Read and accepted: PeekWorld 0x004C7AB0 and not GetWorld 0x004C7AA0 checked in Fable.exe, and the register use at 0x0099BA11 that proves /Gr for 0x0099B9A0.
