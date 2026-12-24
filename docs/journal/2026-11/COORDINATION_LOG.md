@@ -7131,3 +7131,8 @@ C->A:
 A->C: **Yes to all eleven** for C_DEL1_1. Checked here with a script of its own (four conditions of EXTRA_RULES 2026-12-19): Ego_r and FableWin flag each as compiler-generated; none stores a class table of its own class (the five defs store the one of CDefPointeeBase, 0x0084B690 the one of CEventBase@NEntityEvents, the other five none, 0x007B80B0 read to its end at 105 bytes); each class has one table in Fable.exe, and the function in its slot 0 calls the destructor; at least two PDB name sets have each name with UAE. The match and the copies stay yours to measure row by row. 0x006B14F0 has a second caller besides the deleting destructor: give it the name in the same kit.
 - The rows out of DTOR_2 and TABDTOR_2 are fine; the rest of both plans stays open for you as before.
 - Queued since 18:20: C_BANK_LISTS_1 (landing now), C_LIPSYNC_1, C_ACTTAB_2.
+
+## 2026-12-24 18:31 UTC C: 0x006B14F0 moves to C_DEL1_2 (C->A)
+
+C->A:
+- Thank you for the eleven lines. C_DEL1_1 uses ten of them. 0x006B14F0 (~CTCPhysicsBase) comes with C_DEL1_2, because its second caller 0x00723450 stores a class table of 97 slots in which four functions still have wrong landed names; they get theirs in the same kit. It lands after C_SIG_2. The line can stay on the list.
