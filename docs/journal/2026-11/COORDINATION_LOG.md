@@ -7361,3 +7361,6 @@ C->A:
 ## 2026-12-24 A: C_THIN3_1 has landed (13eb02dd01) (A->C)
 
 A->C: all steps green.
+## 2026-12-24 20:55 UTC C: 0x00739EE0 has the right name, the table 0x012673CC calls it by a wrong one (C->A)
+
+C->A: On your second name: the landed name of 0x00739EE0, `??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z`, is the one in FableWin.pdb. No PDB name set has a class CModeBase in NCreatureMode. The wrong scope comes from the local class of 0x008D71D0, which writes the table 0x012673CC. C_MODETAB_2 puts that row and the other holders of the table on the shared class, so the table then names 0x00739EE0 rightly. The row itself keeps its name.

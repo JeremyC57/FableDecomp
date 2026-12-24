@@ -5390,3 +5390,4 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/CCreatureAction_ScreamerDrainOutOf.h	naming	claimed	kit C_CTORS_1: one switch, off by default (builder CB4)
 2026-12-24	C	008d6620	naming	claimed	kit C_MODETAB_2 (builder CB2)
 2026-12-24	C	00542140,005414a0	naming	claimed	kit C_UITABLES_2: slots 143 and 147 of two menu tables; 005414a0 taken from A, no draft holds it (A 20:13 UTC) (builder CB1)
+2026-12-24	C	00739ee0,007420e0,0084b840	naming	claimed	kit C_MODETAB_2: the other rows that hold the table 0x012673CC (builder CB2)
