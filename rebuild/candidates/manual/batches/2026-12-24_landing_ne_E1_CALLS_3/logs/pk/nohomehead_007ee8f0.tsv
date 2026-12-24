@@ -1,0 +1,11 @@
+??$GetInterface@VCTCChest@@@CThing@@QBE_NPAPAVCTCChest@@J@Z
+??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAEPAVCTCHeroOpinionDeedLog@@J@Z
+??$GetTC@VCTCHeroStats@@@CThing@@QAEPAVCTCHeroStats@@J@Z
+??1CCreatureAction_OpenChest@@UAE@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?PeekHeroStatsDef@CGameDefinitionManager@@QBEABVCHeroStatsDef@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

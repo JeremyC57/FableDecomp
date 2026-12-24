@@ -37,10 +37,10 @@ struct CAnimFrameTime {                                 // 12-byte UpdateFrameLo
     float Reserved2;
     CAnimFrameTime() : Seconds(0), Reserved1(0), Reserved2(0) { }
 };
-class CAnimateThing { public:
+class CAnimateThingUpdate;
+class CAnimateThing { public: void Update(CAnimateThingUpdate const&); public:
     unsigned char _pad00[0x1c];
     float PlayFraction;                                 // +0x1c
-    void UpdateFrameLogic(const CAnimFrameTime& time);  // 0x0070E8B0
 };
 class CTCAnimationComplex { public:
     CAnimateThing& GetAnimation();                      // 0x0070B460
@@ -111,5 +111,5 @@ void CTCDoor::UpdateAnimation()
     time.Seconds = 1.0f / CMainGameComponent::GetConstantFPS();
     if (GetWorld().PBulletTime->IsActive() && ParentThing->IsAffectedByBulletTime())
         time.Seconds /= reinterpret_cast<const CBulletTimeManager*>(GetWorld().PBulletTime)->GetBulletTimeSlowdownMultiplier();
-    anim.UpdateFrameLogic(time);
+    ((CAnimateThing*)&anim)->Update((CAnimateThingUpdate const&)time);
 }

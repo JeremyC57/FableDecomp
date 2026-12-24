@@ -203,6 +203,10 @@ private:
     CIntelligentPointer<CThing> PThingOpinionSource;                     // +0x714
     std::list<CIntelligentPointer<const CThing> > OpinionSourcesList;    // +0x71c
     CIntelligentPointer<const CThingAICreature> DebugCreature;           // +0x720
+#ifdef FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTACHOPINIONSOURCE_DECL
+public:
+    bool AttachOpinionSource(CThing&, long, CTCOpinionSource**) const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(71, sizeof(COpinionReactionManager) == 0x728);
 #endif

@@ -1,5 +1,5 @@
-// CTCChest::GetOpenAnimationForCreature() const -- the chest def's OpenAnimationForCreature when it is set, else "OPEN_CHEST"
-// Leaf: GetOpenAnimationForCreature
+// CTCChest::GetOpenAnimNameForCreature() const -- the chest def's OpenAnimationForCreature when it is set, else "OPEN_CHEST"
+// Leaf: ?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ
 // Retail: Fable.exe 0x00750240, 130 bytes (`ret 4`, CCharString through the hidden pointer).
 // Identity: the manifest label "CTCSinglePersonOccupiable::IsOfType" is a propagation (the body returns a string);
 // called only by CTCActionUseChest::OnActionUse 0x007EE8F0 (on the thing's interface-0x3C component = CTCChest, as the
@@ -58,10 +58,10 @@ class CThing { public:
 class CTCChest { public:
     virtual void v00();
     CThing* ParentThing;                               // +0x04 (CTCBase)
-    CCharString GetOpenAnimationForCreature() const;
+    CCharString GetOpenAnimNameForCreature() const;
 };
 
-CCharString CTCChest::GetOpenAnimationForCreature() const
+CCharString CTCChest::GetOpenAnimNameForCreature() const
 {
     CDefClassBase* thingDef = ParentThing->PDef;
     CDefPointer<CChestDef> out;

@@ -1,0 +1,4 @@
+# leaf ?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CScriptScreenText@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCScriptScreenText@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@VCScriptScreenText@NPlayerGui@@@std@@YAXPAVCScriptScreenText@NPlayerGui@@@Z

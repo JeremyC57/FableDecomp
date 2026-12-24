@@ -1,0 +1,5 @@
+0054da50 GATE2 OK (owner: better than HEAD, VTBETTER_0054da50.txt)
+0054da60 GATE2 OK (owner: better than HEAD, VTBETTER_0054da60.txt)
+005bff07 GATE2 OK (owner: HEAD verdict unchanged)
+007026a0 GATE2 OK (owner: HEAD verdict unchanged)
+0097ef60 GATE2 OK

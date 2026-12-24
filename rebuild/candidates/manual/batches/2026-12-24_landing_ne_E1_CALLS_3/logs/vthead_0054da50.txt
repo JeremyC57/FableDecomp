@@ -1,0 +1,16 @@
+0054da50.obj ??_7CFrontEndList@NUISystem@@6BCActionParam@1@@ retail 012491f4 slots 1 OK notes 0
+  BOUND 012491f4 from the landed bindings; stored by the instruction at 0054c3ba, 0054c3ea, 0054c40d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da60 ??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054da50.obj ??_7CFrontEndList@NUISystem@@6BCObserver@1@@ retail 012491fc slots 8 BAD notes 0
+  BOUND 012491fc from the landed bindings; stored by the instruction at 0054c3b3, 0054c3e3, 0054c406
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da50 ??_ECFrontEndList@NUISystem@@W3AEPAXI@Z ??_G by name
+  1 BAD 0054c420 ?ProcessEvent@CFrontEndList@NUISystem@@UAEXW4EEvent@2@@Z want ?ProcessEvent@CFrontEndList@@QAEXH@Z
+0054da50.obj ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ retail 01249224 slots 190 BAD notes 0
+  BOUND 01249224 from the landed bindings; stored by the instruction at 0054c3ad, 0054c3dd, 0054c400
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z ??_G by name
+  159 BAD 0053852b ?SaveState@CList@NUISystem@@UAE?AVCListState@2@XZ want ?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ
+  160 BAD 00536c64 ?RestoreState@CList@NUISystem@@UAEXAAVCListState@2@@Z want ?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z
+GATE2 BAD

@@ -1,0 +1,4 @@
+# leaf ?OnInitialActivate@CTCCameraPointScriptedSpline@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?NumKeyCameras@CTCCameraPointScriptedSpline@@QBEJXZ
+EQ	EQ	0075d050	b,c	pickany	79	79	n	n	?InitialiseSpline@CTCCameraPointScriptedSpline@@QAEXJJ@Z

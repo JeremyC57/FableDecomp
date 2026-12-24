@@ -1,5 +1,5 @@
 // CTCVillage::IsTimeBetween(const vector<long>& startTimes, long duration) const -- true when the game time of day lies inside any window that starts at one of the HHMM start times and lasts the HHMM duration (a window running past midnight wraps)
-// Leaf: IsTimeBetween
+// Leaf: ?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00658620, 246 bytes (`ret 8`; Ego_r.pdb `?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@J...@@J@Z`).
 // Callees: CTCBase::PeekWorld() const 0x00686A80; __ftol2 0x00BFEA70 (the wrap's `(long)end`).
 // Constants: 1/1440 (minutes to a day fraction) 0x0125A88C, 1.0f 0x0122DED8, 0.0f 0x0122DEDC.
@@ -36,16 +36,18 @@ protected:
     const CWorld& PeekWorld() const;   // 0x00686A80
 };
 
+namespace std { template <class T1> class allocator; }
+namespace std { template <class T1, class T2> class vector; }
 class CTCVillage : public CTCBase { public:
-    bool IsTimeBetween(const CLongVector& startTimes, long duration) const;
+    bool IsTimeBetween(std::vector<long,std::allocator<long> > const&, long) const;
 };
 
-bool CTCVillage::IsTimeBetween(const CLongVector& startTimes, long duration) const
+bool CTCVillage::IsTimeBetween(std::vector<long,std::allocator<long> > const& startTimes, long duration) const
 {
     float time = PeekWorld().PGameTimeManager->Time;
     duration = duration / 100 * 60 + duration % 100;
     float length = duration * (1.0f / 1440.0f);
-    for (const long* it = startTimes.begin(); it != startTimes.end(); ++it) {
+    for (const long* it = ((CLongVector const&)startTimes).begin(); it != ((CLongVector const&)startTimes).end(); ++it) {
         long minutes = *it / 100 * 60 + *it % 100;
         float start = minutes * (1.0f / 1440.0f);
         float end = length + start;

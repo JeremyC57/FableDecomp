@@ -1,0 +1,31 @@
+moves 28 expected 28
+
+MOVE	00437800	split_fixable	->	agree_pdb	1	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z
+MOVE	00658620	split_fixable	->	agree_pdb	1	?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z
+MOVE	00658716	split_fixable	->	agree_pdb	1	?GetTimes@CTCVillage@@ABE_NABV?$vector@JV?$allocator@J@std@@@std@@JAAM1@Z
+MOVE	006cba80	split_fixable	->	agree_pdb	1	?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z
+MOVE	006fd040	split_fixable	->	agree_pdb	1	??1CSymbolMap@@UAE@XZ
+MOVE	00700820	split_fixable	->	agree_pdb	1	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z
+MOVE	0073a840	split_fixable	->	agree_pdb	1	?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ
+MOVE	00750240	split_fixable	->	agree_pdb	1	?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ
+MOVE	009130d0	split_fixable	->	agree_pdb	1	?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z
+MOVE	00c1bd50	split_unknown	->	agree_unverified	1	?GetY@CFloatPair@@QBEMXZ
+MOVE	00c46e90	split_unknown	->	agree_unverified	1	?GetLength@C2DVector@@QBEMXZ
+MOVE	00c4bf90	split_unknown	->	agree_descriptive	1	??1CRACBuffer@@QAE@XZ
+MOVE	00c565f0	split_unknown	->	agree_descriptive	1	?LoadDLL@CSalOpenAL@@QAE_N_N@Z
+MOVE	00c5d2e0	split_unknown	->	agree_unverified	1	?AccumulateFloatBlockSSE2@@YAXPBMPAJ@Z
+MOVE	00c61610	split_unknown	->	agree_unverified	1	??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
+MOVE	00c62440	split_unknown	->	agree_descriptive	1	?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z
+MOVE	00c62a20	split_unknown	->	agree_descriptive	1	??1C16BitSamplePtr@@QAE@XZ
+MOVE	00c71f80	split_unknown	->	agree_unverified	1	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+MOVE	00c73d90	split_unknown	->	agree_unverified	1	?DestroyDecompressor@@YIXPAVCDecompressor@@@Z
+MOVE	00c78970	split_unknown	->	agree_unverified	1	?BuildKernelRows4@@YAXPBFJPAFJ@Z
+MOVE	00c79440	split_unknown	->	agree_unverified	1	?ResampleMonoRampMMX@@YAXPBFKKKPAJFF@Z
+MOVE	00c7ab20	split_unknown	->	agree_unverified	1	?ResampleStereoRampMMX@@YAXPBFKKKPAJ1GFF@Z
+MOVE	00c7ba00	split_unknown	->	agree_unverified	1	?BuildKernelRows8@@YAXPBFJPAFJ@Z
+MOVE	00c7e420	split_unknown	->	agree_unverified	1	?ResampleMonoRampFIR@@YAXPBFKKKPAJFF@Z
+MOVE	00c843f0	split_unknown	->	agree_unverified	1	?ResampleStereoRampFIR@@YAXPBFKKKPAJ1GFF@Z
+MOVE	00cb7900	split_fixable	->	agree_pdb	1	?Activate@CScriptBase@@QAEXXZ
+MOVE	00cbb090	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ
+MOVE	00cbe1aa	split_unknown	->	agree_unverified	1	?IsThingActive@@YI_NABVCScriptThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

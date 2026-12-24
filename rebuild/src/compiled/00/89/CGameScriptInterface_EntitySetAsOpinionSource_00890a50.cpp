@@ -1,8 +1,9 @@
 // CGameScriptInterface::EntitySetAsOpinionSource(const CScriptThing& thing, long id) const -- when the script thing holds a thing (slot 11, no validity check), attach the opinion source with the given id to it through the opinion reaction manager (CWorld+0x74, 0x00700820 with a null out pointer)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00890A50, length 39 bytes.
 // Callees: the script thing's virtual slot 11 (+0x2c) GetThing (no validity check), COpinionReactionManager::AttachOpinionSource(CThing*, long, CTCOpinionSource**) @ 0x00700820 (the bool result dropped). Shape: the null pushed first, the manager loaded between the pushes, `ret 8`.
-// Leaf: EntitySetAsOpinionSource
+// Leaf: ?EntitySetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+#define FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTACHOPINIONSOURCE_DECL
 #include "fable_compiler.h"
 struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
@@ -120,6 +121,7 @@ struct CBaseIntelligentPointer_Retail {
     void* GetPItem();                               // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
 };
 struct CTCOpinionSource_Retail;
+class CTCOpinionSource;
 struct COpinionReactionManager_Retail {
     unsigned char                  _pad[0x714];
     CBaseIntelligentPointer_Retail m_exclusiveSource;   // +0x714 (a CIntelligentPointer)
@@ -127,7 +129,6 @@ struct COpinionReactionManager_Retail {
     const CCharString& GetThingAttitudeToPlayerAsString(CThing_Retail* thing);   // 0x007018B0
     float GetOpinionValue(CThing_Retail* thing, long opinion);   // 0x00701750 (labelled COpinionReactionManager_GetOpinionValue)
     bool AttachOpinionSource(CThing_Retail* thing, const CCharString& name, CTCOpinionSource_Retail** ppSource);   // 0x00700780
-    bool AttachOpinionSource(CThing_Retail* thing, long id, CTCOpinionSource_Retail** ppSource);   // 0x00700820
     void ClearOpinionSource(CThing_Retail* thing, bool flag);   // 0x007008C0
     void SetExclusiveOpinionSource(CThing_Retail* thing);   // 0x00700770 (16 bytes before AttachOpinionSource; the manifest label is propagated)
 };
@@ -148,10 +149,11 @@ class CWorld { public:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+#include "engine/COpinionReactionManager.h"
 
 void CGameScriptInterface::EntitySetAsOpinionSource(const CScriptThing& thing, long id) const
 {
     CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
     if (t)
-        World->POpinionReactionManager_Data->AttachOpinionSource(t, id, 0);
+        ((COpinionReactionManager*)World->POpinionReactionManager_Data)->AttachOpinionSource(*(CThing*)t, id, (CTCOpinionSource**)0);
 }

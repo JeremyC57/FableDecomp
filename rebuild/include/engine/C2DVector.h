@@ -228,6 +228,10 @@ public:
     // __fastcall, 0x00A13EB0: seed in edx, result slot in ecx). Declaration only.
     static C2DVector FABLE_FASTCALL GetRandomUnitVector(unsigned long* seed);
 #endif
+#ifdef FABLE_RETAIL_C2DVECTOR_GETLENGTH_DECL
+public:
+    float GetLength() const;
+#endif
 };
 #pragma pack(pop)
 #ifdef FABLE_RETAIL_C2DVECTOR_FROM3D
@@ -278,6 +282,10 @@ public:
     C2DVector(const C2DVector& p) : X(p.X),Y(p.Y) { }
     C2DVector operator+(const C2DVector& vector) const { return C2DVector(X+vector.X,Y+vector.Y); }
     C2DVector operator-(const C2DVector& vector) const { return C2DVector(X-vector.X,Y-vector.Y); }
+#ifdef FABLE_RETAIL_C2DVECTOR_GETLENGTH_DECL
+public:
+    float GetLength() const;
+#endif
 };
 #endif
 #if defined(FABLE_RETAIL_C2DVECTOR) && defined(FABLE_RETAIL_C2DVECTOR_TOC2DCOORDI)

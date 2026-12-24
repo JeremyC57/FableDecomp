@@ -1,0 +1,1 @@
+0054da60.obj : error LNK2005: "public: __thiscall NUISystem::CFrontEndList::CFrontEndList(long)" (??0CFrontEndList@NUISystem@@QAE@J@Z) already defined in 0054da50.obj

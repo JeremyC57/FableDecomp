@@ -585,7 +585,7 @@ address	symbol	status	leaf_given
 0043fc40	??0list_T_0x10_0043fc40@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_0043fc40@std@@
 0043fcd0	??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
 0043fdc0	?dtor_0043fdc0@T@@QAEXXZ	RELOCATION_MATCH	?dtor_0043fdc0@T@@QAEXXZ
-0043fdf0	?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@
+0043fdf0	?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ
 0043fe40	?clear@?$_List_base@VCWideString@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@
 0043fe80	?dtor_0043fe80@T@@QAEXXZ	RELOCATION_MATCH	?dtor_0043fe80@T@@QAEXXZ
 0043ffa0	??$GetDef@VCCreatureAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureAbilityDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCCreatureAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureAbilityDef@@@@@Z
@@ -6879,7 +6879,7 @@ address	symbol	status	leaf_given
 0065846c	??0CNearestBuildingWithProperty@@QAE@ABVC3DVector@@W4ESimBuildingProperty@@@Z	MATCH	??0CNearestBuildingWithProperty
 00658561	?SetCropTaskAsAcceptedByThing@CTCVillage_Methods@@QAE_NPAUCVillageTaskVirtuals@@PAVCThing@@@Z	MATCH	SetCropTaskAsAcceptedByThing
 00658603	?CreateDummyVillagersIfNecessary@CTCVillage@@QAEXXZ	MATCH	?CreateDummyVillagersIfNecessary@CTCVillage@@QAEXXZ
-00658620	?IsTimeBetween@CTCVillage@@QBE_NABUCLongVector@@J@Z	RELOCATION_MATCH	IsTimeBetween
+00658620	?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z	RELOCATION_MATCH	?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z
 006588dc	?IncreaseHeroEnemyOfGuardsUntil@CTCVillage@@QAEXJ@Z	RELOCATION_MATCH	?IncreaseHeroEnemyOfGuardsUntil@CTCVillage@@QAEXJ@Z
 0065890b	?ClearOutNullMembers@CTCVillage@@AAEXXZ	RELOCATION_MATCH	?ClearOutNullMembers@CTCVillage@@AAEXXZ
 00658a02	?GetFirstUnAssignedPatrolTask@CTCVillage@@QAEPAVCVillageTaskPatrol@@XZ	MATCH	GetFirstUnAssignedPatrolTask
@@ -8922,7 +8922,7 @@ address	symbol	status	leaf_given
 00700320	?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z	RELOCATION_MATCH	?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z
 007003a0	?TransferBinaryOut@CReactionMatch_Sphere@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?TransferBinaryOut@CReactionMatch_Sphere@@UBEXAAVCDataOutputStream@@@Z
 007004b0	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z	RELOCATION_MATCH	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z
-00700820	?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@JPAPAVCTCOpinionSource@@@Z	RELOCATION_MATCH	AttachOpinionSource
+00700820	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z	RELOCATION_MATCH	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z
 00700940	?LogReaction@COpinionReactionManager@@QAEXJPAVCThing@@_N@Z	RELOCATION_MATCH	LogReaction
 007009d0	?GetHeroStatsInOpinionFormat@COpinionReactionManager@@QBEMW4EOpinion@@@Z	RELOCATION_MATCH	GetHeroStatsInOpinionFormat
 00701940	?GetToleranceToBeingHit@COpinionReactionManager@@QBEMABVCThing@@@Z	RELOCATION_MATCH	GetToleranceToBeingHit
@@ -9534,7 +9534,7 @@ address	symbol	status	leaf_given
 0073a290	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 0073a540	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 0073a5d0	??1CModeDragonBase@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeDragonBase@NCreatureMode@@UAE@XZ
-0073a840	?func_0073a840@CTCCreatureModeManager@@QAEXXZ	MATCH	func_0073a840
+0073a840	?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ	MATCH	?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ
 0073a8a0	?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z	MATCH	IsModeActive
 0073a9f0	?IsHoldWeaponWithBothHands@CModeBase@CTCCreatureModeManager@@UBE_NXZ	RELOCATION_MATCH	IsHoldWeaponWithBothHands
 0073af60	?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ	RELOCATION_MATCH	SetupDefaultMode
@@ -9895,7 +9895,7 @@ address	symbol	status	leaf_given
 0074ff60	?FrameUpdate@COpenCloseHelper@@QAEXM@Z	RELOCATION_MATCH	FrameUpdate
 00750010	?Persist@CTCChest@@UAEXPAVCPersistContext@@_N@Z	RELOCATION_MATCH	Persist
 00750050	?GetNumberOfKeysToUnlock@CTCChest@@QBEJAAVCCharString@@@Z	RELOCATION_MATCH	GetNumberOfKeysToUnlock
-00750240	?GetOpenAnimationForCreature@CTCChest@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	GetOpenAnimationForCreature
+00750240	?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ
 00750470	?UpdateAnimation@CTCChest@@AAEXM@Z	RELOCATION_MATCH	?UpdateAnimation@CTCChest@@AAEXM@Z
 007504e0	?SetInterface9Flag@CThingOwner_007504e0@@QAEX_N@Z	RELOCATION_MATCH	SetInterface9Flag
 00750540	?Open@CTCChest@@QAEXXZ	RELOCATION_MATCH	Open
@@ -24458,7 +24458,7 @@ address	symbol	status	leaf_given
 00cb7140	??$__partial_sort@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@000V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z	RELOCATION_MATCH	??$__partial_sort@
 00cb72a0	?Add@CStringKeyedRecordMap00cb72a0@@QAEXABVCCharString@@ABUSKeyedRecordValue@@@Z	RELOCATION_MATCH	Add
 00cb7840	??0CStringOwner_00cb7840@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00cb7840
-00cb7900	?Activate@@YIXPAVCScriptBase@@@Z	MATCH	Activate
+00cb7900	?Activate@CScriptBase@@QAEXXZ	MATCH	?Activate@CScriptBase@@QAEXXZ
 00cb7950	?UpdateSpawnedFunction@CScriptBase@@IAE_NPAVCSpawnedFuncBase@@@Z	RELOCATION_MATCH	?UpdateSpawnedFunction@CScriptBase@@IAE_NPAVCSpawnedFuncBase@@@Z
 00cb7a00	?SaveToGameStateScript@CRuntimeScriptedEntityPersist@NScript@@QAEXAAVCCharString@@@Z	RELOCATION_MATCH	SaveToGameStateScript
 00cb7c40	?RunSpawnedFunctions@CScriptBase@@IAEXXZ	RELOCATION_MATCH	?RunSpawnedFunctions@CScriptBase@@IAEXXZ
@@ -34119,3 +34119,7 @@ address	symbol	status	leaf_given
 00a39a00	?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ	RELOCATION_MATCH	?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ
 00a4aa10	??$__uninitialized_copy@PAVCLipSyncFrameData@@PAV1@@std@@YIPAVCLipSyncFrameData@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCLipSyncFrameData@@PAV1@@std@@YIPAVCLipSyncFrameData@@PAV1@00ABU__false_type@0@@Z
 00a4aa70	??$uninitialized_fill_n@PAVCLipSyncFrameData@@IV1@@std@@YIPAVCLipSyncFrameData@@PAV1@IABV1@@Z	RELOCATION_MATCH	??$uninitialized_fill_n@PAVCLipSyncFrameData@@IV1@@std@@YIPAVCLipSyncFrameData@@PAV1@IABV1@@Z
+006cba80	?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z	RELOCATION_MATCH	?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z
+00c4bf90	??1CRACBuffer@@QAE@XZ	RELOCATION_MATCH	??1CRACBuffer@@QAE@XZ
+00c61c90	??1CPKVoiceHandle@@QAE@XZ	RELOCATION_MATCH	??1CPKVoiceHandle@@QAE@XZ
+00c62a20	??1C16BitSamplePtr@@QAE@XZ	RELOCATION_MATCH	??1C16BitSamplePtr@@QAE@XZ

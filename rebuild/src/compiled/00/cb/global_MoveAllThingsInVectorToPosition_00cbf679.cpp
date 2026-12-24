@@ -41,7 +41,7 @@ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_4 = 4 };
 class CScriptGameResourceObjectScriptedThingBase {      // 0x10 bytes, vtable 0x0127094C
 public:
     CScriptGameResourceObjectScriptedThingBase();       // 0x007E72A0
-    ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
     virtual void MoveToPosition(const C3DVector& position, float speed, EScriptEntityMoveType type, bool a, bool b);   // 0x007E72F0 (header slot 4; direct call on the local)
     unsigned char _body[0xc];                           // + the vptr = 0x10 bytes
 };

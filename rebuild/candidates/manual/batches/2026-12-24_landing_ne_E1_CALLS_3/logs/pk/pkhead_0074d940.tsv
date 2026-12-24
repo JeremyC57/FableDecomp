@@ -1,0 +1,22 @@
+# leaf ??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCThingMarker@@@std@@QAEPAPAVCThingMarker@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCThingMarker@@@std@@QAEXPAPAVCThingMarker@@I@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$IsThingOfType@VCThingMarker@@@@YA_NPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$ThingCast@VCThingMarker@@@@YAPAVCThingMarker@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCThingMarker@@IPAV1@@std@@YAPAPAVCThingMarker@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXXZ
+EQ	EQ	0062e190	a,a2,b,c	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@ABQAV3@ABU__true_type@2@I_N@Z
+EQ	EQ	0062e7e0	b,c	pickany	50	50	n	n	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z

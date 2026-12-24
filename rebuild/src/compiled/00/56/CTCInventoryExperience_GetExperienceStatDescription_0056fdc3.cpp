@@ -1,3 +1,4 @@
+// Leaf: ?GetExperienceStatDescription@CTCInventoryExperience@@QAE?AVCWideString@@JJ@Z
 // CTCInventoryExperience::GetExperienceStatDescription(long stat, long level) -- the description text of a trainable stat at `level`: the maxed-out description when `level` is one past the stat's maximum level, else the level's own description from the hero stats def's StatLevels track; the empty wide string when the text id is 0
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056FDC3, length 185 bytes. Frame-pointer size TU: optimize("y",off) + ("s",on).
@@ -82,11 +83,13 @@ protected:
     const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
 };
 
+namespace NInventory {
 struct CTCInventoryBase : public CTCBase {
     void* __vftable; CThing* ParentThing;
-    CWideString GetInventoryText(long text_id);         // 0x005BD273
+    CWideString GetInventoryText(long) const;         // 0x005BD273
 };
-class CTCInventoryExperience : public CTCInventoryBase { public:
+}
+class CTCInventoryExperience : public NInventory::CTCInventoryBase { public:
     CWideString GetExperienceStatDescription(long stat, long level);
 };
 CWideString CTCInventoryExperience::GetExperienceStatDescription(long stat, long level)

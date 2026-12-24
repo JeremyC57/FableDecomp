@@ -1,0 +1,2 @@
+0122add0	??_GPKCCriticalSection@@QAEPAXI@Z	listed: unbooked, unreached
+0122ade0	??_GPKCCriticalSection@@QAEPAXI@Z	listed: unbooked, unreached

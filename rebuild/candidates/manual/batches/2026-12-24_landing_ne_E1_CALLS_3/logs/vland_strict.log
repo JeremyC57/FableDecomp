@@ -1,0 +1,88 @@
+addr       parity           behav  name
+0043fdf0   RELOCATION_MATCH PASS   clear
+0054da60   WARN RELOC_NAME: ??_ECFrontEndList@NUISystem@@UAEPAXI@Z -> 0054da70 labelled 'NUISystem::CFrontEndList::`scalar deleting destructor''
+0054da60   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00c418c0   RELOCATION_MATCH PASS   AttachBackend
+00c465f0   WARN STANDIN_LEAF ?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z (catalog _global::GameEvent_HandleMoveHeroToRegion; address-only name)
+00c465f0   RELOCATION_MATCH PASS   GameEvent_HandleMoveHeroToRegion
+00c57460   RELOCATION_MATCH PASS   Initialize
+00c62500   WARN RELOC_NAME: ?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z -> 00c62440 labelled 'CRegion::SetMiniMapRegionExitTextOffsetY'
+00c62500   RELOCATION_MATCH PASS   RemoveHandle
+00c70240   RELOCATION_MATCH PASS   MixVoiceFadeIn
+00c70c10   RELOCATION_MATCH PASS   MixFilteredVoiceFadeIn
+00c72af0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72af0   RELOCATION_MATCH PASS   InitializeProperties
+00cbbd40   WARN STANDIN_LEAF ??1list_T_00cbbd40@std@@QAE@XZ (catalog std::list<T_00cbbd40>::~list; address-only name)
+00cbbd40   RELOCATION_MATCH PASS   ~list
+0122ade0   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ade0@@YIXXZ (catalog _global::Static_operator_new_00c1c820_on_0143bb14_0122ade0; address-only name)
+0122ade0   RELOCATION_MATCH PASS   Static_operator_new_00c1c820_on_0143bb14_0122ade0
+
+WINS: 11
+  0043fdf0 RELOCATION_MATCH std::_List_base<NPlayerGui::CScriptScreenText>::?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ
+  0054da60 RELOCATION_MATCH NUISystem::CFrontEndList::??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z
+  00c418c0 RELOCATION_MATCH CUnprovenExclusiveAudioObject_00C3D910::?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z
+  00c465f0 RELOCATION_MATCH _unattributed::?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z
+  00c57460 RELOCATION_MATCH CVtable_012b8ed4::?Initialize@CVtable_012b8ed4@@UAE_NPBXPAX_N@Z
+  00c62500 RELOCATION_MATCH CHandleOwner_00c62500::?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z
+  00c70240 RELOCATION_MATCH _global::?MixVoiceFadeIn@@YAXPBFPBUSResampleVoice@@PAJ2@Z
+  00c70c10 RELOCATION_MATCH _global::?MixFilteredVoiceFadeIn@@YAXPBFPBUSFilteredVoice@@PAJ2@Z
+  00c72af0 RELOCATION_MATCH CAudioSource::?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z
+  00cbbd40 RELOCATION_MATCH std::??1list_T_00cbbd40@std@@QAE@XZ
+  0122ade0 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ade0@@YIXXZ
+addr       parity           behav  name
+004eafc9   RELOCATION_MATCH PASS   Copy
+00580b2f   WARN RELOC_NAME: ?_M_upper_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@ABK@Z -> 0057fed6 labelled 'UInt_RBTreeFindLess'
+00580b2f   WARN RELOC_NAME: ?_M_lower_bound@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@ABQAX@Z -> 0057feb1 labelled 'UInt_RBTreeFindGreaterOrEqual'
+00580b2f   RELOCATION_MATCH PASS   equal_range
+00c448a0   RELOCATION_MATCH PASS   AttachBackend
+00c4bf90   MATCH            PASS   ~CRACBuffer
+00c5d490   RELOCATION_MATCH PASS   MixAddFloat
+00c62750   RELOCATION_MATCH PASS   ~CPKDecompressedStream
+00c702e0   RELOCATION_MATCH PASS   MixVoiceFadeOut
+00c70cb0   RELOCATION_MATCH PASS   MixFilteredVoiceFadeOut
+00c72e00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72e00   RELOCATION_MATCH PASS   CalcParams
+01229b20   WARN STANDIN_LEAF ?GlobalMethodTailThunk_01229b20@@YIXXZ (catalog _global::AtexitDtor_CStringKeyedTable_006fd040_at_013badb4_01229b20; address-only name)
+01229b20   RELOCATION_MATCH PASS   AtexitDtor_CStringKeyedTable_006fd040_at_013badb4_01229b20
+01215560   RELOCATION_MATCH PASS   Unwind@01215560
+
+WINS: 11
+  004eafc9 RELOCATION_MATCH CShoveHaPennyRegionDef::?Copy@CShoveHaPennyRegionDef@@UAEXPBVCDefClassBase@@@Z
+  00580b2f RELOCATION_MATCH std::_Rb_tree::?equal_range@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@U12@@2@ABQAX@Z
+  00c448a0 RELOCATION_MATCH CUnprovenCurveAudioObject_00C3D8B0::?AttachBackend@CUnprovenCurveAudioObject_00C3D8B0@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z
+  00c4bf90 MATCH CRACBuffer::??1CRACBuffer@@QAE@XZ
+  00c5d490 RELOCATION_MATCH CVtable_012b5de0::?MixAddFloat@CVtable_012b5de0@@UAEXPBMPAJ@Z
+  00c62750 RELOCATION_MATCH CPKDecompressedStream::??1CPKDecompressedStream@@QAE@XZ
+  00c702e0 RELOCATION_MATCH _global::?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z
+  00c70cb0 RELOCATION_MATCH _global::?MixFilteredVoiceFadeOut@@YAXPBFPBUSFilteredVoice@@PAJ2@Z
+  00c72e00 RELOCATION_MATCH CSalOpenALVoice::?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+  01229b20 RELOCATION_MATCH _global::?GlobalMethodTailThunk_01229b20@@YIXXZ
+  01215560 RELOCATION_MATCH _global::Unwind@01215560
+addr       parity           behav  name
+0054da50   WARN RELOC_NAME: ??_ECFrontEndList@NUISystem@@UAEPAXI@Z -> 0054da70 labelled 'NUISystem::CFrontEndList::`scalar deleting destructor''
+0054da50   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+005bc505   RELOCATION_MATCH PASS   SetCanItemBeQuickAssigned
+00c457e0   RELOCATION_MATCH PASS   NewFractalData
+00c4e1b0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4e1b0   RELOCATION_MATCH PASS   SetLocalDesc
+00c61c90   MATCH            PASS   ~CPKVoiceHandle
+00c62a20   MATCH            PASS   ~C16BitSamplePtr
+00c705b0   RELOCATION_MATCH PASS   SetupVoice
+00c70f80   RELOCATION_MATCH PASS   SetupVoice
+00cbb680   WARN STANDIN_LEAF ??1list_T_00cbb680@std@@QAE@XZ (catalog std::list<T_00cbb680>::~list; address-only name)
+00cbb680   RELOCATION_MATCH PASS   ~list
+0122add0   WARN RELOC_NAME: ?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A -> 0143bafc labelled 'g_soundLock'
+0122add0   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122add0@@YIXXZ (catalog _global::Static_operator_new_00c1c820_on_0143bafc_0122add0; address-only name)
+0122add0   RELOCATION_MATCH PASS   Static_operator_new_00c1c820_on_0143bafc_0122add0
+
+WINS: 10
+  0054da50 RELOCATION_MATCH NUISystem::CFrontEndList::??_ECFrontEndList@NUISystem@@W3AEPAXI@Z
+  005bc505 RELOCATION_MATCH CTCInventoryBase::?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
+  00c457e0 RELOCATION_MATCH CFractal::?NewFractalData@CFractal@@QAEXPAUCFractalSource_00c457e0@@@Z
+  00c4e1b0 RELOCATION_MATCH CSalOpenALBuffer::?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z
+  00c61c90 MATCH CPKVoiceHandle::??1CPKVoiceHandle@@QAE@XZ
+  00c62a20 MATCH C16BitSamplePtr::??1C16BitSamplePtr@@QAE@XZ
+  00c705b0 RELOCATION_MATCH CVtable_012bedcc::?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z
+  00c70f80 RELOCATION_MATCH CVtable_012bede0::?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z
+  00cbb680 RELOCATION_MATCH std::??1list_T_00cbb680@std@@QAE@XZ
+  0122add0 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122add0@@YIXXZ

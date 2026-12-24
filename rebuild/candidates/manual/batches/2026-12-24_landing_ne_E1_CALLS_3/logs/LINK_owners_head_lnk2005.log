@@ -1,0 +1,2 @@
+0054da60.obj : error LNK2005: "public: __thiscall NUISystem::CFrontEndList::CFrontEndList(long)" (??0CFrontEndList@NUISystem@@QAE@J@Z) already defined in 0054da50.obj
+01215560.obj : error LNK2005: "public: void __thiscall CRegionTracker_00c465f0::MarkRegion(struct SRegionKey_00c465f0 const *,long)" (?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z) already defined in 00c465f0.obj

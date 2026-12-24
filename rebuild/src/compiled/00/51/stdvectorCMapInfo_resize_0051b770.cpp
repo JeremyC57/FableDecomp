@@ -17,13 +17,11 @@ namespace std {
 template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
 struct __false_type { __false_type() { } };
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
-                              const random_access_iterator_tag&, _Distance*);
+template <class T1, class T2, class T3> T2 __fastcall __copy(T1, T1, T2, std::random_access_iterator_tag const&, T3 *);
 template <class _InputIter, class _OutputIter>
 inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
 {
-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+    return std::__copy< CMapInfo const*,CMapInfo*,int >((CMapInfo const*)__first, (CMapInfo const*)__last, __result, random_access_iterator_tag(), (int*)0);
 }
 template <class _ForwardIterator>
 void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);

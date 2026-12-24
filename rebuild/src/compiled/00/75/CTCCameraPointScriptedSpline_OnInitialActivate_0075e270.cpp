@@ -1,6 +1,6 @@
 // CTCCameraPointScriptedSpline::OnInitialActivate() -- move every key camera from thing-relative to world position, rebuild the splines and reset playback to run over all keys
 // Grade: RELOCATION_MATCH (172 bytes) -- the inlined InitialiseSpline writes the end node through a named reference (`long& end = NodeToEndOn; end = endNode; if (end == -1) end = NumKeyCameras() - 1;`), which keeps retail's dead `NodeToEndOn = -1` store and the first/last loads after it; the key position sum reads the thing position through a raw float pointer (`const float* pp = &ParentThing->GetPos().X; ... key->Pos.X + pp[0]`, GOTCHAS raw-pointer lever) so the X term loads the key first; the plain member sum and the member store were DIFFER(160v172), 6 masked lines (sec2c)
-// Leaf: ?OnInitialActivate@CTCCameraPointScriptedSpline
+// Leaf: ?OnInitialActivate@CTCCameraPointScriptedSpline@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075E270, length 172 bytes.
 // Callees: CTCBase::OnInitialActivate @ 0x00686870 (qualified base call), CThing::GetPos @ 0x004C73D0 (`?GetPos@CThing@@QBEABVC3DVector@@XZ`), the private
 // CTCCameraPointScriptedSpline::UpdateSplines @ 0x0075DDF0; InitialiseSpline(0, -1) (out of line at 0x0075D050) is inlined.
@@ -43,7 +43,7 @@ public:
         if (end == -1)
             end = NumKeyCameras() - 1;
     }
-    void UpdateSplines();                       // 0x0075DDF0
+    private: void UpdateSplines(); public:                       // 0x0075DDF0
     virtual void OnInitialActivate();
 };
 

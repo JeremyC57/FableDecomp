@@ -1,5 +1,5 @@
 // CTCInGameMenu::CloseInGameMenuPC(bool) -- books the paused time, deletes the menu's UI components, forgets the video dialogs and, when asked, plays the menu-close sound
-// Leaf: CloseInGameMenuPC
+// Leaf: ?CloseInGameMenuPC@CTCInGameMenu@@QAEX_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0047DBB8, 177 bytes; frame-pointer size TU
 // (`#pragma optimize("y", off)` + `optimize("s", on)`), `ret 4`.
 // Callees: GFGetTime() @ 0x009E1BC0 (double), the components' virtual deleting destructors (slot 0, `push 1`),
@@ -18,6 +18,8 @@
 // +0x0C, Components +0x58, CurStartPauseTime +0x68, AccumulativePausedTime +0x70, PVideoOptionsNotAcceptedDialog
 // +0xB0, PVideoOptionsChangedDialog +0xB4; CUIIconsDef's sound entry at +0x1A8 is not identified.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#include "stlport/fable_containers.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -75,8 +77,7 @@ struct CComponentVector {                            // retail 12-byte STLport v
     NUISystem::CComponent** end() { return _M_finish; }
     unsigned long size() const { return _M_finish - _M_start; }
     NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
-    NUISystem::CComponent** erase(NUISystem::CComponent** first, NUISystem::CComponent** last);   // 0x00485AA7
-    void clear() { erase(begin(), end()); }
+    void clear() { ((std::vector<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*> >*)this)->erase(begin(), end()); }
 };
 
 struct CYesNo;

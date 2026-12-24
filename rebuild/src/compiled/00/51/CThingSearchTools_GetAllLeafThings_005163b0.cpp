@@ -142,9 +142,9 @@ class CWorldMap;
 class CThingManager;
 namespace NThingMap { class CThingMap; }
 struct CThingMapManager;
-class CThingSearchTools {                                 // Ego_r.pdb members (retail 0x18 bytes)
+class CClass;
+class CThingSearchTools { protected: std::list<CClass*,std::allocator<CClass*> > const& PeekTypeList(long) const; private:                                 // Ego_r.pdb members (retail 0x18 bytes)
 public:
-    CThingList* PeekTypeList(long type) const;            // 0x0049C780
     template <class TThing, class TContainer, class TFilter> void GetAllLeafThings(const TFilter& filter, TContainer& things) const;
     CWorldMap* WorldMap;                                  // +0x00
     CThingMapManager* PThingMapManager;                   // +0x04
@@ -154,7 +154,7 @@ public:
 template <class TThing, class TContainer, class TFilter>
 void CThingSearchTools::GetAllLeafThings(const TFilter& filter, TContainer& things) const
 {
-    CThingList* list = PeekTypeList(TThing::ThingListType);
+    CThingList* list = ((CThingList*)&this->PeekTypeList(TThing::ThingListType));
     for (CThingList::iterator it = list->begin(); it != list->end(); ++it)
     {
         CThing* thing = *it;

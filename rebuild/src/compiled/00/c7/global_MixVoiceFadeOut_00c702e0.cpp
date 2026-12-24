@@ -1,5 +1,5 @@
 // MixVoiceFadeOut(const short* buffer, const SResampleVoice* voice, long* front, long* rear) -- fade a voice out over one block: as MixVoiceFadeIn 0x00C70240 with the gain ramping down from 0x7fff by 0x100 per sample
-// Leaf: ?MixVoiceFadeOut@@
+// Leaf: ?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C702E0, 163 bytes (+ int3 padding), `ret` (__cdecl).
 // Module: libpk's software mixer, the resampling voice effect of vtable 0x012BEDCC: its per-block Process 0x00C70480
 //   (slot 2) copies 128 samples into the history buffer (+0x1b8) and mixes the two 0x124-byte voice records of the
@@ -27,10 +27,8 @@ struct SResampleVoice {                                // 0x124-byte voice recor
     unsigned char  m_swapOutputs;                      // +0x121
     unsigned short m_pan;                              // +0x122
 };
-void ResampleStereoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                           long* first, long* second, unsigned short pan, long startGain, long gainStep);   // 0x00C7AB20
-void ResampleMonoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                         long* output, long startGain, long gainStep);                                      // 0x00C79440
+void ResampleStereoRampMMX(short const*, unsigned long, unsigned long, unsigned long, long*, long*, unsigned short, short, short);   // 0x00C7AB20
+void ResampleMonoRampMMX(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                                      // 0x00C79440
 void ResampleStereoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
                        long* first, long* second, unsigned short pan);                                     // 0x00C79FD0
 void ResampleMonoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,

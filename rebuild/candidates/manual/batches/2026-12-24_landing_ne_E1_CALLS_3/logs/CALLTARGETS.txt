@@ -1,0 +1,7 @@
+stand-in 0044a2a0 -> 0066fb20 ?GetScore@CTCCoopSpirit@@QBEJXZ | home self @CWorld_DrawGetEnvironment_0066fb20@4
+stand-in 0051b770 -> 00515250 ??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0 | home self ?_Destroy_range_CMapInfo@@YIXPAVCMapInfo@@0USAllocator@@@Z
+stand-in 0054da50 -> 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z | home self ??_GCFrontEndList@NUISystem@@UAEPAXI@Z
+stand-in 0054da60 -> 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z | home self ??_GCFrontEndList@NUISystem@@UAEPAXI@Z
+stand-in 00580b2f -> 0057feb1 ?_M_lower_bound@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@ | home self ?UInt_RBTreeFindGreaterOrEqual@@YIPAURBNode@@PAURBTree@@HPAI@Z
+stand-in 0096d380 -> 0096d2d0 ?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ | home self ?IsStaffed@@YI_NPAVCAIStateGroupBase@@PAX@Z
+CALLTARGETS E1_CALLS_3: 494 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 4 funclet rows left out

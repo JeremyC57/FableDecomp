@@ -1,3 +1,4 @@
+// Leaf: ?GetSchoolTimes@CTCVillage@@QBE_NAAM0@Z
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 // CTCVillage::GetSchoolTimes(float&, float&) const -- current school start/end times from the village def's SchoolStartTimes and SchoolDuration through GetTimes
@@ -45,16 +46,17 @@ struct CDefPointerVillageDef {
     const CVillageDef* operator->() const { return Object; }
 };
 
-class CTCVillage { public:
+namespace std { template <class T1> class allocator; }
+namespace std { template <class T1, class T2> class vector; }
+class CTCVillage { private: bool GetTimes(std::vector<long,std::allocator<long> > const&, long, float&, float&) const; public:
     void*                 __vftable;        // +0x00
     unsigned char         _pad_0x04[0x90];
     CDefPointerVillageDef PDef;             // +0x94
     FABLE_FORCEINLINE CDefPointerVillageDef GetPDef() const { return PDef; }
-    bool GetTimes(const CLongVector& startTimes, long duration, float& start, float& end) const;   // 0x00658716
     bool GetSchoolTimes(float& start, float& end) const;
 };
 
 bool CTCVillage::GetSchoolTimes(float& start, float& end) const
 {
-    return GetTimes(GetPDef()->SchoolStartTimes, GetPDef()->SchoolDuration, start, end);
+    return this->GetTimes((std::vector<long,std::allocator<long> > const&)(GetPDef()->SchoolStartTimes), GetPDef()->SchoolDuration, start, end);
 }

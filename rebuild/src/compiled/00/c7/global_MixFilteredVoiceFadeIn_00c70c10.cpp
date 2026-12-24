@@ -1,5 +1,5 @@
 // MixFilteredVoiceFadeIn(const short* buffer, const SFilteredVoice* voice, long* front, long* rear) -- fade a filtered voice in over one block: resample 0x10 quads from `offset` samples back into the front/rear buffers (stereo when the master has 4+ output channels, outputs swapped by the voice flag) with the gain ramping from 0 by 0x100 per sample
-// Leaf: ?MixFilteredVoiceFadeIn@@
+// Leaf: ?MixFilteredVoiceFadeIn@@YAXPBFPBUSFilteredVoice@@PAJ2@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70C10, 160 bytes (+ int3 padding), `ret` (__cdecl).
 // Module: libpk's software mixer, the filtered resampling voice effect of vtable 0x012BEDE0 (the 0x2a4-byte-record twin
 //   of vtable 0x012BEDCC, whose MixVoiceFadeIn / MixVoiceFadeOut / MixVoice 0x00C70240 / 0x00C702E0 / 0x00C70390 are
@@ -26,10 +26,8 @@ struct SFilteredVoice {                                // 0x2a4-byte voice recor
     unsigned char  m_swapOutputs;                      // +0x2a1
     unsigned short m_pan;                              // +0x2a2
 };
-void ResampleStereoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                           long* first, long* second, unsigned short pan, long startGain, long gainStep);   // 0x00C843F0
-void ResampleMonoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                         long* output, long startGain, long gainStep);                                      // 0x00C7E420
+void ResampleStereoRampFIR(short const*, unsigned long, unsigned long, unsigned long, long*, long*, unsigned short, short, short);   // 0x00C843F0
+void ResampleMonoRampFIR(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                                      // 0x00C7E420
 void ResampleStereoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
                        long* first, long* second, unsigned short pan);                                     // 0x00C812F0
 void ResampleMonoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,

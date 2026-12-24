@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/c4/E2_E2_00c4bf90.cpp: new local class CRACBuffer (no shared header)
+NOTE	rebuild/src/compiled/00/c4/CAudioSoundBuffer_SetData_00c4e1b0.cpp: new local class CAudioBuffer (no shared header)
+NOTE	rebuild/src/compiled/00/c6/E2_E2_00c61c90.cpp: new local class CPKVoiceHandle (no shared header)
+NOTE	rebuild/src/compiled/00/c6/E2_E2_00c62a20.cpp: new local class C16BitSamplePtr (no shared header)
+NOTE	rebuild/src/compiled/00/cb/CScriptBase_Activate_00cb7900.cpp: 1 declarations added to the local model of CScriptBase, which has a shared header

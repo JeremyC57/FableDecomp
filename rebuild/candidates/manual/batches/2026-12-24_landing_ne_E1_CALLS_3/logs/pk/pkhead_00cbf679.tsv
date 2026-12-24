@@ -1,0 +1,3 @@
+# leaf ?MoveAllThingsInVectorToPosition@@YIXABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@ABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEPBVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEPBVCScriptThing@@XZ

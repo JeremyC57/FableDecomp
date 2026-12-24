@@ -1,0 +1,20 @@
+# leaf ??$GetAllLeafThings@VCThingBuilding@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?Grow@C2DBoxI@@QAEXM@Z
+NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+EQ	EQ	004fa9a0	c	pickany	58	58	n	n	?GFFloatToLongCeil@@YIJM@Z
+EQ	EQ	0050ef30	b,c	pickany	242	242	n	n	??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?_M_create_node@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAEPAU?$_List_node@PBVCThingPhysical@@@2@ABQBVCThingPhysical@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0iterator@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@PAU_List_node_base@2@@Z
+EQ	EQ	00511710	c	pickany	252	252	n	n	??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@QBE_NABVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?insert@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE?AUiterator@12@U312@ABQBVCThingPhysical@@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?push_back@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAEXABQBVCThingPhysical@@@Z

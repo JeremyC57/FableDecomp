@@ -15,13 +15,15 @@
 #define FABLE_RETAIL_NINVENTORY_CTCINVENTORYBASE_VSLOTS
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+enum EInventoryActionType { EInventoryActionType_Force32 = 0x7fffffff };
+#define FABLE_RETAIL_CTCINVENTORYITEM_GETUSEBUTTONACTIONTYPE_DECL
 #include "engine/NInventory_CTCInventoryBase.h"
-long __fastcall LookUpInventoryItemDef(long defIndex);   // 0x005D9710
+#include "engine/CTCInventoryItem.h"
 
 void NInventory::CTCInventoryBase::SetCanItemBeQuickAssigned(long defIndex)
 {
     if (defIndex > 0)
-        CanItemBeQuickAssigned = LookUpInventoryItemDef(defIndex) != 0;
+        CanItemBeQuickAssigned = ((long)CTCInventoryItem::GetUseButtonActionType(defIndex)) != 0;
     else
         CanItemBeQuickAssigned = false;
 }

@@ -19433,7 +19433,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073a6f0	GetNoFramesBeforePlayingCombinationIdleAnims	CTCCreatureModeManager::CModeBase	__thiscall	long	2	CModeBase *,EMode	1	yes	accepted									
 0073a760	GetNoFramesBeforePlayingIdleAnims	CTCCreatureModeManager::CModeBase	__thiscall	long	2	CModeBase *,EMode	1	yes	accepted									
 0073a7d0	GetNoFramesBeforePlayingWaveAnims	CTCCreatureModeManager::CModeBase	__thiscall	long	2	CModeBase *,EMode	1	yes	accepted									
-0073a840	RestartCurrentMode	CTCCreatureModeManager	__thiscall	void	1	CNavQuadTreeNode *	1	yes	accepted									
+0073a840	RefreshCurrentMode	CTCCreatureModeManager	__thiscall	void	1	CNavQuadTreeNode *	1	yes	accepted									
 0073a880	FrameUpdate	CTCCreatureModeManager	unknown	undefined	0		0			discovered	gapscan		rtti-vtables.tsv					
 0073a8a0	IsModeActive	CTCCreatureModeManager	__thiscall	bool	2	CPlayer *,EPlayerMode	1	yes	accepted									
 0073a8e0	AllocateMode	CTCCreatureModeManager	__thiscall	CCountedPointer<CTCCreatureModeManager::CModeBase>	2	CTCCreatureModeManager *,ulong	1	yes	accepted									
@@ -20170,7 +20170,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00750010	Persist	CTCChest	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00750050	GetNumberOfKeysToUnlock	CTCChest	__thiscall	long	2	CTCChest *,CCharString *	1	yes	accepted									
 00750110	DisplayLockedMessage	CTCChest	__thiscall	void	1	CTCChest *	1	yes	accepted									
-00750240	GetOpenAnimationForCreature	CTCChest	__thiscall	bool	2	CTCSinglePersonOccupiable *,EOccupyType	1	yes	accepted									
+00750240	GetOpenAnimNameForCreature	CTCChest	__thiscall	bool	2	CTCSinglePersonOccupiable *,EOccupyType	1	yes	accepted									
 007502d0	InitClosed	CTCChest	__thiscall	void	1	CTCChest *	1	yes	accepted									
 00750470	UpdateAnimation	CTCChest	__thiscall	void	2	CTCChest *,float	1	yes	accepted									
 007504e0	SetInterface9Flag	_unattributed	__thiscall	void	2	CAIStateGroupBase *,bool	1	yes	accepted									
@@ -46866,7 +46866,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4be80	PKCStaticQueue	PKCStaticQueue<SReadRequest>	unknown	undefined	0		0	yes	accepted									
 00c4beb0	Take	PKCStaticQueue<CUnprovenStaticQueueWord_00C4BB20>	unknown	undefined	0		0			discovered	gapscan							
 00c4bf80	GetNextCirclePoint	CAIStateGroup_HoverHornetQueen	__thiscall	long	1	CAIStateGroup_HoverHornetQueen *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointh_00c4bf80.cpp
-00c4bf90	Nop_ret0_00c4bf90	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\E2_E2_00c4bf90.cpp
+00c4bf90	~CRACBuffer	CRACBuffer	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\E2_E2_00c4bf90.cpp
 00c4bfa0	IsAligned	CBankFile	__thiscall	bool	2	CBankFile *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBankFile_IsAligned_00c4bfa0.cpp
 00c4bfc0	GetMember_dword0xc_00c4bfc0	_global	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\DrawGetEnvironment_DrawGetEnvironment_00c4bfc0.cpp
 00c4bff0	GetAlignedSize	CRACBuffer	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted									
@@ -47340,7 +47340,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c61c50	SetMemberConst_00c61c50	_global	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\Clear_Clear_00c61c50.cpp
 00c61c60	GetCount	CPKArray	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\global_DrawGetEnvironment_00c61c60.cpp
 00c61c70	CAmbientEvent	CAmbientEvent	__thiscall	undefined	2	CThingFilter_SolidToThing *,CThing *	0	yes	accepted									
-00c61c90	Nop_ret0_00c61c90	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\E2_E2_00c61c90.cpp
+00c61c90	~CPKVoiceHandle	CPKVoiceHandle	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\E2_E2_00c61c90.cpp
 00c61ca0	ResolveMovementBandType	CThingPlayerCreature	__thiscall	void	1	CThingPlayerCreature *	1	yes	accepted									
 00c61ce0	GetContext	CPKVoiceHandle	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c6\0x00C61CE0_global_Getter_TripleDeref.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\global_GetterTripleDeref_00c61ce0.cpp
 00c61cf0	GetEventManager	CPKVoiceHandle	__thiscall	void	3	CRegion *,CCharString *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CRegion_SetMiniMapRegionExitTextOffsetY_00c61cf0.cpp
@@ -47374,7 +47374,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c628d0	GetCurrentStateGroupDebugText	CAIBrain	__thiscall	CCharString *	1	CAIBrain *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CAIBrain_GetCurrentStateGroupDebugText_00c628d0.cpp
 00c628f0	GetIndex	_unattributed	__thiscall	CCharString *	1	CAIBrain *	1	yes	accepted									
 00c62920	CPKDecompressedStream	CPKDecompressedStream	unknown	undefined	0		0	yes	accepted									
-00c62a20	Nop_ret0_00c62a20	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\E2_E2_00c62a20.cpp
+00c62a20	~C16BitSamplePtr	C16BitSamplePtr	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\E2_E2_00c62a20.cpp
 00c62a30	StreamBuffer_AdvancePosition	_global	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c6\0x00C62A30_global_StreamBuffer_AdvancePosition.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\global_StreamBufferAdvancePosition_00c62a30.cpp
 00c62a50	C16BitSamplePtr	C16BitSamplePtr	unknown	undefined	0		0	yes	accepted									
 00c62bb0	~CTCInventoryItem_00c62bb0	_unattributed	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									

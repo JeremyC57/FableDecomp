@@ -23,8 +23,8 @@ struct CAnimFrameUpdate {                                   // 12-byte update re
     CAnimFrameUpdate(float time) : Reserved0(0), Reserved1(0) { Time = time; }
 };
 
-class CAnimateThing { public:
-    void UpdateFrameLogic(const CAnimFrameUpdate& update);  // 0x0070E8B0
+class CAnimateThingUpdate;
+class CAnimateThing { public: void Update(CAnimateThingUpdate const&); public:
 };
 
 class CTCAnimationComplex { public:
@@ -45,5 +45,5 @@ void CTCChest::UpdateAnimation(float time)
     ParentThing->GetTC(TCI_ANIMATION, &complex);
     CAnimFrameUpdate update(time);
     CAnimateThing& animation = complex->GetAnimation();
-    animation.UpdateFrameLogic(update);
+    ((CAnimateThing*)&animation)->Update((CAnimateThingUpdate const&)update);
 }

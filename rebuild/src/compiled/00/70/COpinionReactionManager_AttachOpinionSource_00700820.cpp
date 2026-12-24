@@ -1,5 +1,5 @@
-// COpinionReactionManager::AttachOpinionSource(CThing* thing, long sourceDefIndex, CTCOpinionSource** ppSource) -- find the thing's opinion-source component (adding a "CTCOpinionSource" TC when it has none), hand it back through ppSource, and push the source def with that index onto it
-// Leaf: AttachOpinionSource
+// COpinionReactionManager::AttachOpinionSource(CThing& thing, long sourceDefIndex, CTCOpinionSource** ppSource) const -- find the thing's opinion-source component (adding a "CTCOpinionSource" TC when it has none), hand it back through ppSource, and push the source def with that index onto it
+// Leaf: ?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00700820, length 146 bytes (padded to 160). The (CThing*, const CCharString&)
 // overload at 0x00700780 is the same body with PushNewSourceDef(const CCharString&).
@@ -52,18 +52,18 @@ enum { TC_OPINION_SOURCE = 0x50 };
 
 class COpinionReactionManager {
 public:
-    bool AttachOpinionSource(CThing* thing, long sourceDefIndex, CTCOpinionSource** ppSource);
+    bool AttachOpinionSource(CThing&, long, CTCOpinionSource**) const;
 };
 
-bool COpinionReactionManager::AttachOpinionSource(CThing* thing, long sourceDefIndex, CTCOpinionSource** ppSource)
+bool COpinionReactionManager::AttachOpinionSource(CThing& thing, long sourceDefIndex, CTCOpinionSource** ppSource) const
 {
     CTCOpinionSource* source;
     if (!ppSource)
         ppSource = &source;
-    if (!thing->GetInterface(ppSource, TC_OPINION_SOURCE))
+    if (!((CThing*)&thing)->GetInterface(ppSource, TC_OPINION_SOURCE))
     {
         CCharString name("CTCOpinionSource", -1);
-        *ppSource = (CTCOpinionSource*)thing->AddTC(name, false, 0);
+        *ppSource = (CTCOpinionSource*)((CThing*)&thing)->AddTC(name, false, 0);
     }
     if (*ppSource && (*ppSource)->PushNewSourceDef(sourceDefIndex))
         return true;

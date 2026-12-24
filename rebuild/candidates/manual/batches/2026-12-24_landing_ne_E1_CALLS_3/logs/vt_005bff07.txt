@@ -1,0 +1,5 @@
+005bff07.obj ??_7CTCInventoryBase@NInventory@@6B@ retail 01253dbc slots 1 BAD notes 0
+  0 OK 005c2d16 ??_ECTCInventoryBase@NInventory@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 005bfd5e is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 58, 1 emitted (our table is short)
+GATE2 BAD

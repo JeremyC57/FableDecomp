@@ -69387,7 +69387,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4bf90'
-        Module = '_global'
+        Module = 'CRACBuffer'
         Source = '00/c4/E2_E2_00c4bf90.cpp'
         TestSource = '00/c4/E2_E2_00c4bf90_test.cpp'
         PassPattern = 'OK_00c4bf90'
@@ -69401,7 +69401,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c61c90'
-        Module = '_global'
+        Module = 'CPKVoiceHandle'
         Source = '00/c6/E2_E2_00c61c90.cpp'
         TestSource = '00/c6/E2_E2_00c61c90_test.cpp'
         PassPattern = 'OK_00c61c90'
@@ -69422,7 +69422,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c62a20'
-        Module = '_global'
+        Module = 'C16BitSamplePtr'
         Source = '00/c6/E2_E2_00c62a20.cpp'
         TestSource = '00/c6/E2_E2_00c62a20_test.cpp'
         PassPattern = 'OK_00c62a20'

@@ -1,0 +1,14 @@
+??0C2DBoxI@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0iterator@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@PAU_List_node_base@2@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?Grow@C2DBoxI@@QAEXM@Z
+?_M_create_node@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAEPAU?$_List_node@PBVCThingPhysical@@@2@ABQBVCThingPhysical@@@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE?AUiterator@12@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
+?insert@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE?AUiterator@12@U312@ABQBVCThingPhysical@@@Z
+?push_back@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAEXABQBVCThingPhysical@@@Z

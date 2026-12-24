@@ -68,9 +68,9 @@ public:
     unsigned char  _pad38[0x40];
     void*          LoopData;                             // +0x78
 };
-struct CAudioSource {                                    // binder only: the landed stand-in spellings of members of this voice class
-    void SetPitchProperties(const float* pitchTime, __int64 now);                     // 0x00C71F10
-    void ComputePitchScale(const float* pitchTime, __int64 now);                      // 0x00C71F80
+struct SPitchProperties;
+struct CAudioSource { public: void SetPitchProperties(SPitchProperties const*, __int64); public: void ComputePitchScale(SPitchProperties const*, __int64); public:                                    // binder only: the landed stand-in spellings of members of this voice class
+                          // 0x00C71F80
     void StartExponentialFade(__int64 now, float duration);                           // 0x00C720C0
     bool UpdateGain(const CFadeParams* fade, bool restart, __int64 now);              // 0x00C72200
     unsigned long InitializeProperties(CAudioObject* sound, const CAudioSourceProperties* props, __int64 now);   // 0x00C72AF0
@@ -110,9 +110,9 @@ void CSalOpenALVoice::CalcParams(const CCodaSource* pcSource, CREFTIME rtTime)
             flags |= 8;
     }
     if ((flags & 0x20) && !(m_ffStatus & 1))
-        pThis->SetPitchProperties(props->PitchTime, rtTime);
+        ((CAudioSource*)pThis)->SetPitchProperties((SPitchProperties const*)props->PitchTime, rtTime);
     if (props->PitchTime) {
-        pThis->ComputePitchScale(props->PitchTime, rtTime);
+        ((CAudioSource*)pThis)->ComputePitchScale((SPitchProperties const*)props->PitchTime, rtTime);
         flags |= 0x20;
     }
     if (flags || g_pAudioMaster->PendingUpdate) {

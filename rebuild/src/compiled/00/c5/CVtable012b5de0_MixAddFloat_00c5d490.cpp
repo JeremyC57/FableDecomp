@@ -8,7 +8,7 @@
 //   0x00C3FA44 constructs a CLimitedMixBuffer and stores 0x012B5DE0. CMixBuffer's own slot 8 is MixAddFloat 0x00C57F20.
 //   No PDB/RTTI: the class is named by its vtable (its ctor 0x00C3F7B0 carries the propagated "C3DAnimationUtil").
 // Shape: the two arguments re-pushed (right to left), `add esp,8`, `ret 8`.
-void __cdecl AddFloat128BlockSSE2(const float* src, long* dst);   // 0x00C5D2E0
+void AccumulateFloatBlockSSE2(float const*, long*);   // 0x00C5D2E0
 
 class CMixBuffer {                                  // vtable 0x012B8F38 (the landed CMixBuffer model)
 public:
@@ -37,5 +37,5 @@ public:
 
 void CVtable_012b5de0::MixAddFloat(const float* src, long* dst)
 {
-    AddFloat128BlockSSE2(src, dst);
+    AccumulateFloatBlockSSE2(src, dst);
 }

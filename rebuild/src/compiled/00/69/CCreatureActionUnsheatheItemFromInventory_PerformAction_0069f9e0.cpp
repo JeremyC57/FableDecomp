@@ -105,7 +105,7 @@ class CTCCombat { public:
     void SetMeleeFlourishValid(bool valid);                  // 0x00733E10
 };
 class CTCCreatureModeManager { public:
-    void RestartCurrentMode();                               // 0x0073A840
+    void RefreshCurrentMode();                               // 0x0073A840
 };
 class CCreatureActionBase { public:                                 // retail sizeof 0xa8
     virtual void v00();
@@ -175,7 +175,7 @@ void CCreatureAction_UnsheatheItemFromInventory::PerformAction()
         if (creature->HasTC(0x31))
             modeManager = creature->GetTC<CTCCreatureModeManager>(0x31);
     }
-    modeManager->RestartCurrentMode();
+    modeManager->RefreshCurrentMode();
     if (GetCreature()->GetPlayer().IsMainPlayer())
         GetCreature()->GetPlayer().SetAggressiveMode(true);
 }

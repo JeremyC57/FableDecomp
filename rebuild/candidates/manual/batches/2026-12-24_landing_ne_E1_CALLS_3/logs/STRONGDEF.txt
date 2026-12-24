@@ -1,0 +1,8 @@
+HEAD	0054da50 (strong) v 0x0054C3A0 (strong): ??0CFrontEndList@NUISystem@@QAE@J@Z
+HEAD	0054da60 (strong) v 0x0054C3A0 (strong): ??0CFrontEndList@NUISystem@@QAE@J@Z
+HEAD	0069f9e0 (pickany) v 0x005CC10E (strong): ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+HEAD	006d83b0 (strong) v 0x006D6660 (strong): ?GetTotalStatLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
+HEAD	006d83b0 (strong) v 0x006D66E0 (strong): ?GetTotalStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
+HEAD	0075e270 (pickany) v 0x0075D050 (strong): ?InitialiseSpline@CTCCameraPointScriptedSpline@@QAEXJJ@Z
+HEAD	00c4e1b0 (pickany) v 0x00C4D910 (strong): ?BufferData@CSalOpenAL@@QAEXIHPAXII@Z
+HEAD	00c4e1b0 (pickany) v 0x00C4DBE0 (strong): ?CheckError@CSalOpenAL@@QAEHXZ

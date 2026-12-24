@@ -3,7 +3,7 @@
 // Callees: CTCBase::CTCBase(CThing*) 0x00686800, CGraphicDataBankInit ctor 0x00415B80, CDisplayManager format pickers
 // 0x009BE830/870/8B0/6C0/610/590, GFGetSystemManager 0x009A4EC0, CGraphicBankManager::OpenGraphicBank 0x009F83D0,
 // CCountedPointer<CGraphicDataBank>::ReleaseData 0x00419108, CTCBase::AddToGlobalTCs 0x00686ED0. Vtable 0x01253DBC.
-// Leaf: ??0CTCInventoryBase
+// Leaf: ??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Layout: local model -- retail CTCInventoryBase is the PDB layout minus 0x14 from the tail (no engine header;
@@ -57,7 +57,7 @@ extern CDisplayManager* GPDisplayManager;      // 0x013B8390
 CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
 
 class CTCBase { public:
-    CTCBase(CThing* parent);                    // 0x00686800
+    CTCBase(CThing&);                    // 0x00686800
     virtual ~CTCBase();
     CThing* ParentThing;                        // +0x04
     bool    ToBeRemoved;                        // +0x08
@@ -140,10 +140,11 @@ public:
     long  ParentMapNumber;                                  // +0x12c
 
     CTCInventoryBase(CThing& thing);
+    virtual ~CTCInventoryBase();                            // 0x005C00A0 (own body; its row holds it)
 };
 
 CTCInventoryBase::CTCInventoryBase(CThing& thing)
-    : CTCBase(&thing),
+    : CTCBase(*(CThing*)(&thing)),
       InventoryOpen(false),
       OldIntervalDescInitialised(false),
       MenuArrowHighlightsCategoryUp(SELECTION_STATE_NORMAL),

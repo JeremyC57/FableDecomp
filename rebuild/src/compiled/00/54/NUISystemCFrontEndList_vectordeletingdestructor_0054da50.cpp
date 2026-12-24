@@ -13,6 +13,7 @@
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CLIST
 #include "engine/NUISystem_CFrontEndList.h"
+#include "engine/NUISystem_CListState.h"
 namespace NUISystem {
 CFrontEndList::CFrontEndList(long defIndex)
     : CList(defIndex)

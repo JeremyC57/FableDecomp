@@ -1,5 +1,5 @@
 // CTCQuestCard::CTCQuestCard(CThing* thing) -- CTCBase(thing), null quest-card def, flags cleared, FeatIndex -1, five empty strings, then the def is fetched from the thing's def and the gold/renown rewards copied
-// Leaf: ??0CTCQuestCard
+// Leaf: ??0CTCQuestCard@@QAE@PAVCThing@@@Z
 // Retail: Fable.exe 0x007026A0, 114 bytes (`ret 4`). Vtable 0x01264C44 = CTCQuestCard (rtti-vtables slot 1 0x00702720).
 // Callees: CTCBase::CTCBase(CThing*) @ 0x00686800, CCharString::CCharString() @ 0x0099E4B0 (x5),
 // CDefClassBase::GetSubDef<CQuestCardDef>(CDefPointer<const CQuestCardDef>*) @ 0x00702930 (manifest label
@@ -42,7 +42,7 @@ class CTCBase { public:
     CThingR* ParentThing;                           // +0x04
     bool ToBeRemoved;                               // +0x08
     bool IsInGlobalUpdateTCs;                       // +0x09
-    CTCBase(CThing* thing);                         // 0x00686800
+    CTCBase(CThing&);                         // 0x00686800
 };
 class CTCQuestCard : public CTCBase { public:                     // vtable 0x01264C44
     CDefPointer<CQuestCardDef> PDef;                // +0x0c
@@ -61,7 +61,7 @@ class CTCQuestCard : public CTCBase { public:                     // vtable 0x01
 };
 
 CTCQuestCard::CTCQuestCard(CThing* thing)
-    : CTCBase(thing)
+    : CTCBase(*(CThing*)thing)
     , Finished(false)
     , Replayable(false)
     , FeatIndex(-1)

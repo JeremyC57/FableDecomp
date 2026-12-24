@@ -1,0 +1,10 @@
+??1CIconsDefPointer@@QAE@XZ
+??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+??CCIconsDefPointer@@QBEPAUCUIIconsDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ
+?begin@CComponentVector@@QAEPAPAVCComponent@NUISystem@@XZ
+?clear@CComponentVector@@QAEXXZ
+?end@CComponentVector@@QAEPAPAVCComponent@NUISystem@@XZ
+?size@CComponentVector@@QBEKXZ

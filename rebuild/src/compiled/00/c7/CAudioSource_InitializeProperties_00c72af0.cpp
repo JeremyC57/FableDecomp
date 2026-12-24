@@ -43,7 +43,8 @@ struct CAudioSourceProperties {
     unsigned char  _pad1c[4];
     const float*   PitchTime;                            // +0x20
 };
-struct CAudioSource {
+struct SPitchProperties;
+struct CAudioSource { public: void SetPitchProperties(SPitchProperties const*, __int64); public:
     unsigned char  _pad00[0x28];
     unsigned long  Flags;                                // +0x28
     unsigned char  _pad2c[4];
@@ -54,7 +55,6 @@ struct CAudioSource {
     __int64        FadeEndTime;                          // +0x68
     unsigned char  _pad70[8];
     __int64        PitchEndTime;                         // +0x78
-    void SetPitchProperties(const float* pitchTime, __int64 now);   // 0x00C71F10
     unsigned long InitializeProperties(CAudioObject* sound, const CAudioSourceProperties* props, __int64 now);
 };
 
@@ -83,7 +83,7 @@ unsigned long CAudioSource::InitializeProperties(CAudioObject* sound, const CAud
     if (props->FadeTime)
         flags |= 8;
     const float* pitch = props->PitchTime;
-    SetPitchProperties(pitch, now);
+    this->SetPitchProperties((SPitchProperties const*)pitch, now);
     if (pitch && *pitch > 0.0f)
         PitchEndTime = (__int64)(g_SalCaps.RefTimeTicksPerSec * *pitch) + now;
     if (props->PitchTime)

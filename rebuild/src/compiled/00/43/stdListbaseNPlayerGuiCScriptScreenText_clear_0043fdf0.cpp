@@ -1,5 +1,5 @@
 // std::_List_base<NPlayerGui::CScriptScreenText>::clear() -- destroy and free every script screen text node, leave the sentinel linked to itself
-// Leaf: ?clear@?$_List_base@
+// Leaf: ?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ
 // Retail: Fable.exe @ 0x0043FDF0, 70 bytes, plain `ret`; callers 0x0043A60A, 0x004405D3, 0x00440CB3 (next to the
 // _List_base<CWideString>::clear call 0x0043A5EE on CPlayerGui teardown). Catalog label CNavigatorQueueManager::FrameUpdate is
 // wrong: STLport _List_base::clear over CPlayerGui::ScriptScreenText -- per node ~CCharString on FontName (value +0x10,
@@ -30,6 +30,7 @@ public:
     unsigned long FrameAdded;                            // +0x14
 };
 }
+namespace std { template <class T> class allocator; }
 namespace std {
 struct _List_node_base {
     _List_node_base* _M_next;                            // +0x00
@@ -39,7 +40,7 @@ template <class T> struct _List_node : public _List_node_base {
     T _M_data;                                           // +0x08
 };
 template <class T> inline void _Destroy(T* p) { p->~T(); }
-template <class T> class _List_base {
+template <class T, class A_ = std::allocator<T> > class _List_base {
 public:
     _List_node<T>* _M_node;                              // sentinel
     void clear()

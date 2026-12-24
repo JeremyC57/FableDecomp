@@ -1,3 +1,4 @@
+// Leaf: ?Activate@CScriptBase@@QAEXXZ
 class CScriptBase;
 
 struct CScriptBaseVtbl {
@@ -7,12 +8,12 @@ struct CScriptBaseVtbl {
     void (__fastcall *slot3)(CScriptBase*);
 };
 
-class CScriptBase { public:
+class CScriptBase { public: void Activate(); public:
     CScriptBaseVtbl* vtbl;
 };
 
-void __fastcall Activate(CScriptBase* self)
+void CScriptBase::Activate()
 {
-    self->vtbl->slot3(self);
-    self->vtbl->slot1(self);
+    this->vtbl->slot3(this);
+    this->vtbl->slot1(this);
 }

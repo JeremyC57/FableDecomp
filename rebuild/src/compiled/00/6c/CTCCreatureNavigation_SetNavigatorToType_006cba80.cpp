@@ -1,5 +1,5 @@
-// CTCCreatureNavigation::SetNavigatorToType(long type) -- switch to the possible navigator of the given type (interrupting the old one)
-// Leaf: ?SetNavigatorToType@CTCCreatureNavigation@@QAEXJ@Z
+// CTCCreatureNavigation::SetNavigatorToType(unsigned long type) -- switch to the possible navigator of the given type (interrupting the old one)
+// Leaf: ?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CBA80, length 63 bytes (+1 int3).
 // Callee: CNavigatorBase::Interrupt (virtual slot 18, `call [edx+48h]`).
@@ -53,10 +53,10 @@ class CTCCreatureNavigation { public:
                 return first;
         return last;
     }
-    void SetNavigatorToType(long type);
+    void SetNavigatorToType(unsigned long);
 };
 
-void CTCCreatureNavigation::SetNavigatorToType(long type)
+void CTCCreatureNavigation::SetNavigatorToType(unsigned long type)
 {
     if (PNavigator->NavigatorType != type) {
         PNavigator->Interrupt();

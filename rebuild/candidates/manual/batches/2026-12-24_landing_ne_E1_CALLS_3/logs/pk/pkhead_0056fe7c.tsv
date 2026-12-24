@@ -1,0 +1,3 @@
+# leaf ?GetExperienceAbilityDescription@CTCInventoryExperience@@QAE?AVCWideString@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCInventoryAbilities@@@CThing@@QAE_NPAPAVCTCInventoryAbilities@@J@Z

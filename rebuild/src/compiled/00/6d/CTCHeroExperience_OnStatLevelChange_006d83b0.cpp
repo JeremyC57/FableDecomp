@@ -55,7 +55,7 @@ class CTCHeroMorph { public:
 };
 class CTCInventoryAbilities { public: void UpdateWillMorph(); };          // 0x005EE887
 class CTCHeroStats { public: void CheckForNewExpressions(); };            // 0x0057BE71
-class CTCCreatureModeManager { public: void UpdateFrontMode(); };         // 0x0073A840
+class CTCCreatureModeManager { public: void RefreshCurrentMode(); };         // 0x0073A840
 
 enum EHeroExperienceStatCategory { HERO_STAT_CATEGORY_NONE };
 class CAbilityTrackLevelDef { public: unsigned char _body[0x48]; };
@@ -154,5 +154,5 @@ void CTCHeroExperience::OnStatLevelChange(bool checkExpressions)
         stats->CheckForNewExpressions();
     CTCCreatureModeManager* modes;
     ParentThing->GetInterface(&modes, 0x31);
-    modes->UpdateFrontMode();
+    modes->RefreshCurrentMode();
 }

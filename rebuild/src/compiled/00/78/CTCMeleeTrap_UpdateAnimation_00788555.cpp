@@ -27,14 +27,15 @@ struct CAnimFrameTime {                                 // 12 bytes
     float Blend;
     CAnimFrameTime(float time) : Offset(0.0f), Blend(0.0f) { Time = time; }
 };
-class CAnimateThing { public:
-    void UpdateFrameLogic(const CAnimFrameTime& time);  // 0x0070E8B0
+class CAnimateThingUpdate;
+class CAnimateThing { public: void Update(CAnimateThingUpdate const&); public:
 };
 class CTCAnimationComplex { public:                                   // interface 0x5a
 public:
     CAnimateThing& GetAnimation();   // 0x0070B460
 };
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // test is called: its home 0x00410DE0 holds the body
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing {
@@ -112,6 +113,6 @@ void CTCMeleeTrap::UpdateAnimation()
             Triggered = false;
         }
     }
-    animation.UpdateFrameLogic(time);
+    ((CAnimateThing*)&animation)->Update((CAnimateThingUpdate const&)time);
 }
 // Naming (CX1 link-first, 2026-12-19): callee 0x00787C62 is the file-static `GetUpdateTimeForThing(const CThing&, const CWorld&)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetUpdateTimeForThing@?A0xedf0dd2a@@YIMABVCThing@@ABVCWorld@@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking two pointers; same bytes).

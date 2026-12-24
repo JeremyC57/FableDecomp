@@ -7,6 +7,8 @@
 // Name: descriptive (no PDB/RTTI); the parameters follow the DirectSound slot 1 0x00C56F70 (device GUID to
 //   IDirectSound::Initialize, window to SetCooperativeLevel, the bool selecting the CoInitializeEx model).
 // Shape: `xor eax,eax ; test ; setne` is a bool result of a pointer test; the module is re-read after the call.
+#define FABLE_RETAIL_CSALOPENAL_LOADDLL_DECL
+#include "engine/CSalOpenAL.h"
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
 typedef void (__cdecl* PFN_alGetSourcei)(unsigned long source, long param, long* value);
 
@@ -20,7 +22,6 @@ struct CAudioContext {
     unsigned char    _pad6c[0x98];
     bool             UseALGetProcAddress;           // +0x104 (0x0143BEB4)
     void* GetProcAddress(const char* name);         // 0x00C4D740
-    bool Initialize(bool reload);                   // 0x00C565F0 (loads the OpenAL DLL; descriptive name)
     void GetSourcei(unsigned long source, long param, long* value)   // inline here (out of line at 0x00C575A0)
     {
         if (!pfnGetSourcei)
@@ -58,6 +59,6 @@ public:
 bool CVtable_012b8ed4::Initialize(const void* device, void* window, bool multithreaded)
 {
     if (!g_AudioContext.Module)
-        g_AudioContext.Initialize(false);
+        ((CSalOpenAL*)&g_AudioContext)->LoadDLL(false);
     return g_AudioContext.Module != 0;
 }

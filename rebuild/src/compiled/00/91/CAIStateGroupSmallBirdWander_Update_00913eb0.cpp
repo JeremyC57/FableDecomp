@@ -35,11 +35,12 @@ class CAIStateGroupBase { public:
     void Terminate();                           // 0x008FCF40
 };
 
+enum EAIActionReturn { EAIActionReturn_Force32 = 0x7fffffff };
 struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
 protected:
     bool GetRandomFlightPos(const C3DVector& from, float radius, C3DVector& out, bool allowGround) const;   // 0x00912700 ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z (Ego_r: protected const)
 public:
-    void ExecuteFlyingPath(const C3DVector& target);                                                  // 0x009130D0
+    protected: EAIActionReturn AIAction_RandomFlyToPos(C3DVector const&); public:                                                  // 0x009130D0
 };
 
 struct CAIStateGroup_SmallBirdWander : CAIStateGroup_FlyingThingBase {
@@ -54,6 +55,6 @@ void CAIStateGroup_SmallBirdWander::Update()
         Terminate();
         return;
     }
-    ExecuteFlyingPath(target);
+    AIAction_RandomFlyToPos(target);
     Terminate();
 }

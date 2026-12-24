@@ -42,6 +42,10 @@ public:
     virtual void OnFrameUpdate();  // slot 31, 0x0070B480
 public:
 #endif // FABLE_RETAIL_CTCANIMATIONCOMPLEX_VSLOTS3
+#ifdef FABLE_RETAIL_CTCANIMATIONCOMPLEX_PEEKANIMATION_DECL
+public:
+    CAnimateThing const& PeekAnimation() const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(43, sizeof(CTCAnimationComplex)==16);
 #else
@@ -68,6 +72,10 @@ public:
 public:
     virtual bool HasFrameUpdate() const;  // slot 8, 0x0070B600
 public:
+#endif
+#ifdef FABLE_RETAIL_CTCANIMATIONCOMPLEX_PEEKANIMATION_DECL
+public:
+    CAnimateThing const& PeekAnimation() const;
 #endif
 };
 #endif // FABLE_RETAIL_CTCANIMATIONCOMPLEX_FULL

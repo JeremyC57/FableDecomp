@@ -1,3 +1,4 @@
+// Leaf: ?GetExperienceAbilityDescription@CTCInventoryExperience@@QAE?AVCWideString@@JJ@Z
 // Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test exercises a hand-written stand-in, not the candidate)
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // CTCInventoryExperience::GetExperienceAbilityDescription(long ability, long level) -- resolve the ability's description text
@@ -63,11 +64,13 @@ class CThing { public:
         return false;
     }
 };
+namespace NInventory {
 struct CTCInventoryBase {
     void* __vftable; CThing* ParentThing;
-    CWideString GetInventoryText(long text_id);         // 0x005BD273
+    CWideString GetInventoryText(long) const;         // 0x005BD273
 };
-class CTCInventoryExperience : public CTCInventoryBase { public:
+}
+class CTCInventoryExperience : public NInventory::CTCInventoryBase { public:
     CWideString GetExperienceAbilityDescription(long ability, long level);
 };
 CWideString CTCInventoryExperience::GetExperienceAbilityDescription(long ability, long level)

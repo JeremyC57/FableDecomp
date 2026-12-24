@@ -120,6 +120,7 @@ public:
         return *seed % range;
     }
 };
+enum EAIActionReturn { EAIActionReturn_Force32 = 0x7fffffff };
 struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
     float MinHeightToKeepAboveGround;           // +0x14
     float MinHeightToKeepAboveGroundInFlight;   // +0x18
@@ -128,7 +129,7 @@ struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
 protected:
     bool GetRandomFlightPos(const C3DVector& centre, float range, C3DVector& out, bool flag) const;   // 0x00912700 ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z (Ego_r: protected const)
 public:
-    void ExecuteFlyingPath(const C3DVector& destination);   // 0x009130D0
+    protected: EAIActionReturn AIAction_RandomFlyToPos(C3DVector const&); public:   // 0x009130D0
 };
 struct CAIStateGroup_FireflyWander : CAIStateGroup_FlyingThingBase {
     C3DVector StartPos;                         // +0x24
@@ -162,7 +163,7 @@ void CAIStateGroup_FireflyWander::Update()
             if (lit->HasTC(0x27))
                 ((CTCLight*)lit->GetTC(0x27))->SetActive(lit->IsShown());
         }
-        ExecuteFlyingPath(destination);
+        AIAction_RandomFlyToPos(destination);
     } else if (GetCreature()->IsShown()) {
         GetCreature()->SetShown(false);
         CThingAICreature* creature = GetCreature();

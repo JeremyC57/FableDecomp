@@ -1,3 +1,4 @@
+// Leaf: ?FrameUpdate@CTCClock@@UAEXXZ
 // CTCClock::FrameUpdate() -- advance the clock hands' animation by the time-of-day change since the last update and remember the current time of day
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 //
@@ -42,12 +43,11 @@ struct CAnimFrameUpdate {                                   // 12-byte update re
     CAnimFrameUpdate(float time) : Time(time), Reserved0(0.0f), Reserved1(0.0f) {}
 };
 
-class CAnimateThing { public:
-    void UpdateFrameLogic(const CAnimFrameUpdate& update);  // 0x0070E8B0
+class CAnimateThingUpdate;
+class CAnimateThing { public: void Update(CAnimateThingUpdate const&); public:
 };
 
-class CTCAnimationComplex { public:
-    CAnimateThing* GetAnimation();                          // 0x0070B460
+class CTCAnimationComplex { public: CAnimateThing& GetAnimation(); public:
 };
 
 struct CTimeOfDay {
@@ -81,10 +81,10 @@ void CTCClock::FrameUpdate()
     CTCAnimationComplex* complex;
     CAnimateThing* animation;
     if (ParentThing->HasInterface(0x5a))
-        animation = ((CTCAnimationComplex*)ParentThing->GetInterface(0x5a))->GetAnimation();
+        animation =((CAnimateThing*)&((CTCAnimationComplex*)(((CTCAnimationComplex*)ParentThing->GetInterface(0x5a))))->GetAnimation());
     else
-        animation = complex->GetAnimation();
+        animation = ((CAnimateThing*)&((CTCAnimationComplex*)complex)->GetAnimation());
     CAnimFrameUpdate update(GetHandAnimationUpdateAmount());
     LastTimeUpdated = GetWorld().TimeOfDay->Time;
-    animation->UpdateFrameLogic(update);
+    ((CAnimateThing*)animation)->Update((CAnimateThingUpdate const&)update);
 }

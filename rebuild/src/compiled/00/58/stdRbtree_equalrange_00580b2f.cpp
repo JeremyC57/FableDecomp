@@ -59,7 +59,7 @@ public:
     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> { public: std::_Rb_tree_node<std::pair<unsigned long const,long> >* _M_upper_bound(unsigned long const&) const;
 public:
     typedef _Key key_type;
     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
@@ -70,10 +70,9 @@ public:
     _Link_type _M_lower_bound(const key_type& __k) const;   // 0x0057FEB1 (own COMDAT)
     public:
     private:
-    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x0057FED6 (own COMDAT)
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
-    iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+    iterator upper_bound(const key_type& __x) { return iterator(((std::_Rb_tree_node<std::pair<void* const,float> >*)((std::_Rb_tree<unsigned long,std::pair<unsigned long const,long>,std::_Select1st<std::pair<unsigned long const,long> >,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,long> > >*)this)->_M_upper_bound((unsigned long const&)__x))); }
     pair<iterator, iterator> equal_range(const key_type& __x)
     {
         return pair<iterator, iterator>(lower_bound(__x), upper_bound(__x));

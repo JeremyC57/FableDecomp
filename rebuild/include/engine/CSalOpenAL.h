@@ -735,9 +735,13 @@ private:
 #endif
 #endif
 #endif
+#ifdef FABLE_RETAIL_CSALOPENAL_LOADDLL_DECL
+public:
+    bool LoadDLL(bool);
+#endif
 };
 #ifdef FABLE_RETAIL_CSALOPENAL_DEVICE_API
-FABLE_STATIC_ASSERT(sizeof(CSalOpenAL)==0x1B8);
+FABLE_STATIC_ASSERT_AT(740, sizeof(CSalOpenAL)==0x1B8);
 #endif
 #ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31
 inline void CSalOpenAL::SourceQueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers) {

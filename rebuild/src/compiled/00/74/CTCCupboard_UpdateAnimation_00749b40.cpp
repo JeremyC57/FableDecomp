@@ -53,10 +53,10 @@ struct CAnimFrameTime {                                 // 12-byte UpdateFrameLo
     long  Reserved2;
     CAnimFrameTime() : Seconds(0), Reserved1(0), Reserved2(0) { }
 };
-class CAnimateThing { public:
+class CAnimateThingUpdate;
+class CAnimateThing { public: void Update(CAnimateThingUpdate const&); public:
     unsigned char _pad00[0x1c];
     float PlayFraction;                                 // +0x1c
-    void UpdateFrameLogic(const CAnimFrameTime& time);  // 0x0070E8B0
 };
 class CTCAnimationComplex { public:
     CAnimateThing& GetAnimation();                      // 0x0070B460
@@ -77,7 +77,7 @@ void CTCCupboard::UpdateAnimation()
     CAnimFrameTime time;
     if (Animating) {
         time.Seconds = 1.0f / CMainGameComponent::GetConstantFPS();
-        anim.UpdateFrameLogic(time);
+        ((CAnimateThing*)&anim)->Update((CAnimateThingUpdate const&)time);
         if (1.0f - DELTA_NOTIONAL_ZERO < anim.PlayFraction)
             Animating = false;
     }

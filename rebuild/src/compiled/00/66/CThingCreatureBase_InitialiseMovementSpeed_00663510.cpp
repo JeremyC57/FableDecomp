@@ -1,3 +1,4 @@
+// Leaf: ?InitialiseMovementSpeed@CThingCreatureBase@@QAEXAAMABVCCharString@@@Z
 // CThingCreatureBase::InitialiseMovementSpeed(float& speed, const CCharString& animName) -- an unset speed (0) of a creature carrying TC 90 becomes the named animation's movement distance per second: (|MovementVector| * 0.01) / (Duration * frames per second)
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -61,15 +62,14 @@ protected:
 public:
 };
 
-class CThingCreatureBase : public CThing { public:
-    CAnimationEntry* GetAnimFromName(const CCharString& name, long index);   // 0x00662A00
+class CThingCreatureBase : public CThing { public: CAnimationEntry const& GetAnimFromName(CCharString const&, long) const; public:
     void InitialiseMovementSpeed(float& speed, const CCharString& animName);
 };
 
 void CThingCreatureBase::InitialiseMovementSpeed(float& speed, const CCharString& animName)
 {
     if (speed == 0.0f && (UsingComponents[90 >> 5] & (1UL << (90 & 31)))) {
-        CAnimationEntry* entry = GetAnimFromName(animName, 0);
+        CAnimationEntry* entry = ((CAnimationEntry*)&this->GetAnimFromName(animName, 0));
         CMeshDataBank* bank = PeekWorld().PMainMeshBank;
         C3DAnimationInfo* info = ((C3DAnimationInfo*)((CMeshDataBank*)bank)->PeekAnimation(entry->AnimIndex));
         float distance = info->MovementVector.Length() * 0.01f;

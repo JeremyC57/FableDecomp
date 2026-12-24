@@ -45,7 +45,7 @@ class CThing { public:
 };
 class CThingCreatureBase : public CThing { public: };
 class CTCCreatureNavigation { public:
-    void SetNavigatorToType(long type);         // 0x006CBA80
+    void SetNavigatorToType(unsigned long);         // 0x006CBA80
 };
 extern long g_NavigatorTypeHover;               // 0x0129CB44
 extern const unsigned long NAVIGATOR_TYPE_A_STAR;   // 0x0129CBA4 (NF95 q11442: FableWin public ?NAVIGATOR_TYPE_A_STAR@@3KB, value 3; was g_NavigatorTypeDefault)

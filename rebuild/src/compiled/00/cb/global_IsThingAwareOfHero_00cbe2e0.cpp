@@ -1,3 +1,4 @@
+// Leaf: ?IsThingAwareOfHero@@YI_NPAVCScriptThing@@@Z
 // Byte-exact reconstruction of IsThingAwareOfHero @ 0x00cbe2e0
 // __fastcall(CScriptThing* self) -> bool
 // return Check() && (*(this->vtbl)[0x40/4])();
@@ -12,11 +13,11 @@ class CScriptThing { public:
 };
 
 // direct (non-virtual) member helper at 0xcbe1aa
-extern char __fastcall CST_HelperCheck(CScriptThing* self);
+bool __fastcall IsThingActive(CScriptThing const&);
 
 bool __fastcall IsThingAwareOfHero(CScriptThing* self)
 {
-    if (CST_HelperCheck(self))
+    if (((char)IsThingActive(*(CScriptThing const*)self)))
     {
         if (self->vtbl[0x10](self))   // [eax+0x40] = index 16
             return true;

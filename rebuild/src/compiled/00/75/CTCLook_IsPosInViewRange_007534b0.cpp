@@ -20,6 +20,7 @@
 // Layout: retail CTCLook ParentThing +0x04, PParentCreature +0x10, HeadAngleRelToBodyXY +0x2C, EyeAnglesRelToHeadXY
 //   +0x34 (Ego_r.pdb, matches retail here); CThing bitset +0x20, interface map +0x44, +0x60 object, dead flag bit 0 of
 //   +0x91; the animate thing's state byte +0x50, flags +0x51 and the entry vector +0x04/+0x08.
+#define FABLE_RETAIL_CTCANIMATIONCOMPLEX_PEEKANIMATION_DECL
 #include "fable_compiler.h"
 #include "engine/ETCInterfaceType.h"
 class CTCBase;
@@ -27,6 +28,7 @@ class CTCBase;
 typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
 
 #include <math.h>
+#include "engine/CTCAnimationComplex.h"
 #pragma intrinsic(fmod)
 float __fastcall GFGetSignedAngleDifference(float a, float b);   // 0x00A441E0
 
@@ -82,6 +84,7 @@ class CThing { public:
     }
     const C3DVector& GetPos() const;                        // 0x004C73D0 (bound ?GetPos@CThing@@QBEABVC3DVector@@XZ)
 };
+class CAnimateThing;
 struct CTurnState {                                         // the landed CTCLook::IsCurrentlyTurningViaAnimation 0x00753B40 model (descriptive)
     unsigned char _pad00[0x04];
     void*         EntriesStart;                             // +0x04
@@ -91,7 +94,6 @@ struct CTurnState {                                         // the landed CTCLoo
     unsigned char Flags;                                    // +0x51
 };
 struct CTCTurnSource {                                      // interface type 0x5A = 90 (descriptive, as the landed 0x00753B40 / 0x006D5AF0)
-    CTurnState* GetState();                                 // 0x0070B470 (bound ?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ; `mov eax,[ecx+0Ch]`)
 };
 
 class CTCLook { public:
@@ -117,7 +119,7 @@ bool CTCLook::IsPosInViewRange(const C3DVector& position, float viewAngle, bool 
         return false;
     if (PParentCreature->Flags91 & 1)
         return false;
-    CTurnState* state = source->GetState();
+    CTurnState* state = ((CTurnState*)&((CTCAnimationComplex*)source)->PeekAnimation());
     if (state->State == 7 && state->EntriesStart != state->EntriesFinish && !(state->Flags & 2))
         return false;
     float bodyAngle = ParentThing->PPlacement->GetAngleXY();

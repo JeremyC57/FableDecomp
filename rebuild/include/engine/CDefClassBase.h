@@ -130,6 +130,10 @@ public:
     unsigned char       Setup : 1;                                       // +0x24
     unsigned char       Template : 1;
     unsigned char       DefaultValsApplied : 1;
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_DECL
+public:
+    CDefClassBase& operator=(CDefClassBase const&);
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(120, sizeof(CDefClassBase) == 0x25);
@@ -148,6 +152,10 @@ public:
     CDefinitionManager* PDefManager;                         // +0x1c
     unsigned long       GlobalIndex;                         // +0x20
     unsigned char       DefaultValsApplied[0x1];             // +0x24 bitfield group: uchar:1
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_DECL
+public:
+    CDefClassBase& operator=(CDefClassBase const&);
+#endif
 };
 #pragma pack(pop)
 

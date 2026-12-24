@@ -1,0 +1,5 @@
+# leaf ?GetSchoolTimes@CTCVillage@@QBE_NAAM0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointerVillageDef@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1CDefPointerVillageDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointerVillageDef@@QBEPBVCVillageDef@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetPDef@CTCVillage@@QBE?AUCDefPointerVillageDef@@XZ

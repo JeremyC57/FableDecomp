@@ -57,7 +57,7 @@ struct CDefCounted {
 };
 class CMeleeCombatAbilityDef : public CDefCounted { public: };
 class CTCCreatureModeManager { public:                 // interface type 0x31
-    bool HasMode(unsigned long mode);           // 0x0073A8A0
+    bool IsModeActive(unsigned long) const;           // 0x0073A8A0
     bool AddMode(unsigned long mode);           // 0x0073AE10
     void RemoveMode(unsigned long mode);        // 0x0073ABA0
 };
@@ -157,10 +157,10 @@ EAIActionReturn CAIStateGroupBase::AIAction_ProjectileAttackAndStrafeToThingProx
         useStrafe = indicator->CombatAbility.AbleToStrafeAndShoot;
     CTCCreatureModeManager* modes;
     GetCreature()->GetInterfaceT(&modes, 0x31);
-    if (useStrafe && !modes->HasMode(0x19))
+    if (useStrafe && !modes->IsModeActive(0x19))
         modes->AddMode(0x19);
     bool notStrafing = true;
-    if (modes->HasMode(0x19))
+    if (modes->IsModeActive(0x19))
         notStrafing = false;
     EAIActionReturn result;
     do

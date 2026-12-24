@@ -56,9 +56,10 @@ namespace std {
 template <class _Tp> class allocator { };
 template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public: _Tp* _M_start; _Tp* _M_finish; _Tp* _M_end_of_storage; };
 }
-class CThingSearchTools {                                   // Ego_r.pdb members (retail 0x18 bytes)
+class CClass;
+namespace std { template <class T1, class T2> class list; }
+class CThingSearchTools { protected: std::list<CClass*,std::allocator<CClass*> > const& PeekClassList() const; private:                                   // Ego_r.pdb members (retail 0x18 bytes)
 public:
-    CThingList* PeekAllThings() const;                      // 0x0049C770
     template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out) const;
     CWorldMap* WorldMap;
     CThingMapManager* PThingMapManager;
@@ -68,7 +69,7 @@ public:
 template <class TFilter, class TThing>
 bool CThingSearchTools::GetPFirstThing(const TFilter& filter, TThing** out) const
 {
-    CThingList* things = PeekAllThings();
+    CThingList* things = ((CThingList*)&this->PeekClassList());
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
     {
         CThing* thing = *it;

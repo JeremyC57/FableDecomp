@@ -115,9 +115,10 @@ protected:
 class CWorldMap;
 class CThingManager;
 struct CThingMapManager;
-class CThingSearchTools {                                 // Ego_r.pdb members (retail 0x18 bytes)
+class CClass;
+namespace std { template <class T1, class T2> class list; }
+class CThingSearchTools { protected: std::list<CClass*,std::allocator<CClass*> > const& PeekClassList() const; private:                                 // Ego_r.pdb members (retail 0x18 bytes)
 public:
-    CThingList* PeekAllThings() const;                    // 0x0049C770
     template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result) const;
     CWorldMap* WorldMap;                                  // +0x00
     CThingMapManager* PThingMapManager;                   // +0x04
@@ -127,7 +128,7 @@ public:
 template <class TThing, class TContainer, class TFilter>
 void CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) const
 {
-    CThingList* things = PeekAllThings();
+    CThingList* things = ((CThingList*)&this->PeekClassList());
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
     {
         CThing* thing = *it;

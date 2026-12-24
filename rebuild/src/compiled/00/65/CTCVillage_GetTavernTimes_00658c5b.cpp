@@ -1,7 +1,7 @@
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 // CTCVillage::GetTavernTimes(float&, float&) const -- current tavern start/end times from the village def's TavernStartTimes and TavernDuration through GetTimes
-// Leaf: GetTavernTimes
+// Leaf: ?GetTavernTimes@CTCVillage@@QBE_NAAM0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00658C5B, length 91 bytes (PDB `?GetTavernTimes@CTCVillage@@QBE_NAAM0@Z`).
 // Label: the catalog/manifest name "GetSchoolTimes" is propagated from the twin 0x00658ACB; the def offsets +0x94 / +0xA0
 // are TavernStartTimes / TavernDuration (Ego_r.pdb CVillageDef with 12-byte retail vectors), so this is GetTavernTimes.
@@ -51,16 +51,17 @@ struct CDefPointerVillageDef {
     const CVillageDef* operator->() const { return Object; }
 };
 
-class CTCVillage { public:
+namespace std { template <class T1> class allocator; }
+namespace std { template <class T1, class T2> class vector; }
+class CTCVillage { private: bool GetTimes(std::vector<long,std::allocator<long> > const&, long, float&, float&) const; public:
     void*                 __vftable;        // +0x00
     unsigned char         _pad_0x04[0x90];
     CDefPointerVillageDef PDef;             // +0x94
     FABLE_FORCEINLINE CDefPointerVillageDef GetPDef() const { return PDef; }
-    bool GetTimes(const CLongVector& startTimes, long duration, float& start, float& end) const;   // 0x00658716
     bool GetTavernTimes(float& start, float& end) const;
 };
 
 bool CTCVillage::GetTavernTimes(float& start, float& end) const
 {
-    return GetTimes(GetPDef()->TavernStartTimes, GetPDef()->TavernDuration, start, end);
+    return this->GetTimes((std::vector<long,std::allocator<long> > const&)(GetPDef()->TavernStartTimes), GetPDef()->TavernDuration, start, end);
 }

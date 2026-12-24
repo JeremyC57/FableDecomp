@@ -32,9 +32,11 @@ extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
 #define FABLE_RETAIL_CCODACONTEXT_ENVIRONMENTS
 #include "engine/CCodaContext.h"
 class CEAXListener;
+enum EAXVERSION { EAXVERSION_Force32 = 0x7fffffff };
+struct _CHANGES;
 class CEAXBuffer : public CCodaObjectBase {               // vtable 0x012B9344, 0x3C0 bytes
 public:
-    CEAXBuffer(CEAXListener* context, unsigned long a, unsigned long b, long c, long* pResult);   // 0x00C61610
+    CEAXBuffer(CEAXListener*, long, long, EAXVERSION, _CHANGES**);   // 0x00C61610
     virtual ~CEAXBuffer();                          // 0x00C60B90
     unsigned char _body[0x3bc];
 };
@@ -121,7 +123,7 @@ bool CAudioObject::Open(unsigned long caps)
         if (m_pEaxProps == 0)
             return false;
         long result;
-        m_pEaxSource = new CEAXBuffer(((CEAXManager*)CODA.GetEAX())->GetContext(), 0, 0, 1, &result);
+        m_pEaxSource = new CEAXBuffer(((CEAXManager*)CODA.GetEAX())->GetContext(), (long)0, (long)0, (EAXVERSION)1, (_CHANGES**)(&result));
         if (m_pEaxSource == 0)
             return false;
         memset(m_pEaxProps, 0, sizeof(SEaxSourceProps));

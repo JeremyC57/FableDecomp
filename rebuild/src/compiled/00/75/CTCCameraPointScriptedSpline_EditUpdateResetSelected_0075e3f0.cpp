@@ -43,7 +43,7 @@ class CTCCameraPointScriptedSpline { public:
     CKeyCamera*   KeyCameras_last;                  // +0x6c
     CKeyCamera*   KeyCameras_end;                   // +0x70
     CKeyCamera*   SelectedKeyCamera;                // +0x74 vector iterator
-    void UpdateSplines();                           // 0x0075DDF0
+    private: void UpdateSplines(); public:                           // 0x0075DDF0
     void EditUpdateResetSelected(const CCamera& camera);
 };
 

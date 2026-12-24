@@ -43,9 +43,9 @@ static inline int ToALFormat(unsigned int ffFormat, unsigned int nChannels)
     return 0;
 }
 
-struct SWaveData;
-struct CAudioSoundBuffer {                          // binder only: the landed stand-in spelling of Create 0x00C4DC40
-    long Create(const SWaveData* wave);             // 0x00C4DC40
+struct SAudioBufferDesc;
+struct CAudioBuffer {                          // binder only: the landed stand-in spelling of Create 0x00C4DC40
+    long Create(const SAudioBufferDesc* wave);             // 0x00C4DC40
 };
 
 int CSalOpenALBuffer::SetLocalDesc(const _CBUFFERDESC& desc)
@@ -53,7 +53,7 @@ int CSalOpenALBuffer::SetLocalDesc(const _CBUFFERDESC& desc)
     if (desc.nChannels > 2)
         return -14;
     if (!(m_ffStatus & 1))
-        return reinterpret_cast<CAudioSoundBuffer*>(this)->Create(reinterpret_cast<const SWaveData*>(&desc));
+        return reinterpret_cast<CAudioBuffer*>(this)->Create(reinterpret_cast<const SAudioBufferDesc*>(&desc));
     g_OpenAL.GetError();
     int format = ToALFormat(desc.ffFormat, desc.nChannels);
     g_OpenAL.BufferData(m_uiBuffer[0], format, desc.pvData, desc.cbSize, desc.nSamplesPerSec);

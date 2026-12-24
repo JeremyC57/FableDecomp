@@ -1,5 +1,5 @@
 // CVectorMap::Clear() -- CVectorMap<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo>: erase every entry, release the storage by swapping with an empty vector, clear Dirty
-// Leaf: ?Clear@?$CVectorMap
+// Leaf: ?Clear@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBC660, 86 bytes. Callers: 0x00CB80F0 (tail jump, after its own
 // erase(begin, end)) and NScript::CRuntimeScriptedEntityPersist::LoadFromGameStateScript 0x00CB8440.
 // Callees: vector::erase(first, last) @ 0x00CBBDA0 (`ret 8`, returns `first`), CCharString::~CCharString @ 0x0099EAE0
@@ -18,6 +18,10 @@
 // The destructor and _Tidy are __forceinline (VC7.1 otherwise calls the temporary's destructor out of line).
 // The retail container is reconstructed by hand (the DDK STL is not the retail revision; GOTCHAS wave 22).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#include "stlport/fable_containers.h"
+namespace std { template <class T1, class T2> struct pair; }
+namespace std { template <class T1> class allocator; }
 extern "C" void __cdecl free(void* p);              // 0x00BFEA14
 
 class CCharString { public:
@@ -54,8 +58,7 @@ template <class T> struct CRetailVector {           // VC6-era Dinkumware vector
     FABLE_FORCEINLINE ~CRetailVector() { _Tidy(); }
     T* begin() { return _First; }
     T* end() { return _Last; }
-    T* erase(T* first, T* last);                    // 0x00CBBDA0
-    void clear() { erase(begin(), end()); }
+    void clear() { ((std::vector<std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>,std::allocator<std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> > >*)this)->erase((std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*)(begin()), (std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*)(end())); }
     void swap(CRetailVector& x)
     {
         Swap(_First, x._First);

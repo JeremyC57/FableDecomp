@@ -103,7 +103,7 @@ protected:
 private:
     CNodeCache m_Cache;                          // +0x0c
 public:
-    CBaseList(const unsigned short* pName);      // 0x00CB12E0
+    CBaseList(unsigned short*);      // 0x00CB12E0
     ~CBaseList();                                // 0x00CB1890
     void* GetNextI(POSITION& rp) const;          // 0x00CB1380
     void* GetI(POSITION p) const;                // 0x00CB13A0
@@ -111,7 +111,7 @@ public:
 };
 template <class OBJECT> class CGenericList : public CBaseList {   // wxlist.h
 public:
-    CGenericList(const unsigned short* pName) : CBaseList(pName) { }
+    CGenericList(const unsigned short* pName) : CBaseList((unsigned short*)pName) { }
     POSITION GetHeadPosition() const { return (POSITION)m_pFirst; }
     int GetCount() const { return m_Count; }
     OBJECT* GetNext(POSITION& rp) const { return (OBJECT*)GetNextI(rp); }

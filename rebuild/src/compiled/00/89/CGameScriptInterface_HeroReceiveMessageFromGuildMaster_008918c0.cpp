@@ -1,7 +1,8 @@
 // CGameScriptInterface::HeroReceiveMessageFromGuildMaster(const CCharString& text, const CCharString& symbol, bool flag, bool force) const -- when guild master messages are enabled in the world (CWorld::GuildMasterMessagesEnabled +0xe0, engine/CWorld.h at the retail STLport 4.6 offsets) and either `force` is set or the user profile allows it (the singleton @ 0x0040D2A0: the +0xd8 setting when a profile is loaded (+0xc), else the +0x18 default), show the guild master message in the game UI (0x013B8790, 0x00437800) with the text, the id of the symbol (0x006E77F0) and the flag
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008918C0, length 87 bytes.
 // Callees: CTBaseSingleton<CUserProfileManager>::Get @ 0x0040D2A0, the symbol id lookup @ 0x006E77F0 (labelled LTextSystem::GetIDFromSymbol; `this` unused), the game UI call @ 0x00437800 (the label is propagated). Shape: the interface in esi, the profile setting chosen in al through a two-way branch, the id call before the flag and text are pushed, `ret 10h`.
-// Leaf: HeroReceiveMessageFromGuildMaster
+// Leaf: ?HeroReceiveMessageFromGuildMaster@CGameScriptInterface@@UBEXABVCCharString@@0_N1@Z
+#define FABLE_RETAIL_CPLAYERGUI_ADDGUILDSEALMESSAGE_DECL
 #include "fable_compiler.h"
 struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
@@ -161,7 +162,6 @@ struct CGameUI_Retail {                          // the game UI singleton behind
     CDrawQuestInfo_Retail*   m_pQuestInfo;       // +0x1c8
     CDrawQuestInfo_Retail* GetQuestInfo() { return m_pQuestInfo; }
     CMiniMapDisplay_Retail* GetMiniMapDisplay(); // 0x00437CE0 (+0x160 -> +0x28; the label "CVertexBufferWin32::DoSizeof" is propagated)
-    void ShowGuildMasterMessage(const CCharString& text, long id, bool flag);   // 0x00437800 (the label is propagated)
     void ShowOnScreenMessage(const CWideString& text, long a, long b, long c);   // 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay)
 };
 extern CGameUI_Retail* g_pGameUI_013b8790;      // 0x013B8790
@@ -182,6 +182,7 @@ class CUserProfileManager : public CUserProfileManager_Retail { public: static C
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+#include "engine/CPlayerGui.h"
 
 void CGameScriptInterface::HeroReceiveMessageFromGuildMaster(const CCharString& text, const CCharString& symbol, bool flag, bool force) const
 {
@@ -193,7 +194,7 @@ void CGameScriptInterface::HeroReceiveMessageFromGuildMaster(const CCharString& 
         }
         if (allowed) {
             long id = GetScriptSpriteBySymbol(symbol);
-            g_pGameUI_013b8790->ShowGuildMasterMessage(text, id, flag);
+            ((CPlayerGui*)g_pGameUI_013b8790)->AddGuildSealMessage(text, id, flag);
         }
     }
 }

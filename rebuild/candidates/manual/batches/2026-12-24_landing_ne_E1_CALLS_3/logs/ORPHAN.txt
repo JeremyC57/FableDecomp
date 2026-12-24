@@ -1,0 +1,43 @@
+orphan check: 38 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13818 live self addresses added)
+orphan check: 38 symbols lose their last address
+orphan check: 31183 landed candidate objects
+orphan check: preprocessor cache 32129 hits, 8 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31161 hits (954 of them thin rows read from their unit), 22 compiled ($S/orphan_cache)
+  ??0CEAXBuffer@@QAE@PAVCEAXListener@@KKJPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Activate@@YIXPAVCScriptBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddFloat128BlockSSE2@@YAXPBMPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@JPAPAVCTCOpinionSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@JPAPAUCTCOpinionSource_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Audio_RenderMultichannelData@@YAXPBUSUnprovenImpulse52@@KPAFK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Audio_RenderMultichannelData_Alt@@YAXPBUSUnprovenImpulse52@@KPAFK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CST_HelperCheck@@YIDPAVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ComputePitchScale@CAudioSource@@QAEXPBM_J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ExecuteFlyingPath@CAIStateGroup_FlyingThingBase@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHandleTable@CHandleOwner_00c62500@@QAEPAUCHandleTable_00c62500@@PAUSContext_00c62500@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetOpenAnimationForCreature@CTCChest@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTimes@CTCVillage@@QBE_NABUCLongVector@@JAAM1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetValue@CFractalSource_00c457e0@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasMode@CTCCreatureModeManager@@QAE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Height@SRegionKey_00c465f0@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialize@CAudioContext@@QAE_N_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_006fd040@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_00c1c820@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsTimeBetween@CTCVillage@@QAE_NPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsTimeBetween@CTCVillage@@QBE_NABUCLongVector@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CDecompressorInterface@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ResampleMonoRampFIR@@YAXPBFKKKPAJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResampleMonoRampMMX@@YAXPBFKKKPAJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResampleStereoRampFIR@@YAXPBFKKKPAJ1GJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResampleStereoRampMMX@@YAXPBFKKKPAJ1GJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RestartCurrentMode@CTCCreatureModeManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetNavigatorToType@CTCCreatureNavigation@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ShowGuildMasterMessage@CGameUI_Retail@@QAEXABVCCharString@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameUpdate@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateFrontMode@CTCCreatureModeManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateSplines@CTCCameraPointScriptedSpline@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00cbb680@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00cbbd40@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$CRetailVector@U?$SPair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEPAU?$SPair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?func_0073a840@CTCCreatureModeManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

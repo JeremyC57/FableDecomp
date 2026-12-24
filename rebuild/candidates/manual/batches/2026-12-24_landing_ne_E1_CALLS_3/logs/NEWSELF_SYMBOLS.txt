@@ -1,0 +1,10 @@
+??1C16BitSamplePtr@@QAE@XZ
+??1CPKVoiceHandle@@QAE@XZ
+??1CRACBuffer@@QAE@XZ
+?Activate@CScriptBase@@QAEXXZ
+?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z
+?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ
+?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z
+?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ
+?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z
+?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ

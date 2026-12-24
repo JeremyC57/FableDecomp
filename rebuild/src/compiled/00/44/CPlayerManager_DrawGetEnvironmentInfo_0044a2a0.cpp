@@ -1,3 +1,4 @@
+// Leaf: ?DrawGetEnvironmentInfo@CPlayerManager@@QAE_NJAAVCWideString@@@Z
 // CPlayerManager::DrawGetEnvironmentInfo(long playerNumber, CWideString& text) -- debug HUD text for a co-op (non-main) player: "P<joystick device + 1>:<spirit score>  "; false for the main player or a player without a hero
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044A2A0, length 256 bytes, `ret 8`.
 // Label: 0x00487510 returns CPlayer +0x228 = JoystickDeviceNumber (PDB +0x230 less the 8 bytes of the 4-byte retail
@@ -63,15 +64,14 @@ class CPlayer { public:
     long GetJoystickDeviceNumber() const;                      // 0x00487510
 };
 
-class CPlayerManager { public:
-    CPlayer* GetPlayer_00449910(long number);                   // 0x00449910
+class CPlayerManager { public: CPlayer const& GetPlayer(long) const; public:
     bool DrawGetEnvironmentInfo(long playerNumber, CWideString& text);
 };
 
 bool CPlayerManager::DrawGetEnvironmentInfo(long playerNumber, CWideString& text)
 {
     text = L"";
-    CPlayer* player = GetPlayer_00449910(playerNumber);
+    CPlayer* player = ((CPlayer*)&this->GetPlayer(playerNumber));
     CThing* hero = player->GetPControlledCreature();
     if (player->IsMainPlayer() || hero == 0)
         return false;

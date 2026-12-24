@@ -1,7 +1,8 @@
 // Leaf: ?Copy@CShoveHaPennyRegionDef@@UAEXPBVCDefClassBase@@@Z
+#define FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_DECL
+#include "engine/CDefClassBase.h"
 #pragma optimize("s",on)
 // CShoveHaPennyRegionDef::Copy @ 0x004eafc9
-class CDefClassBase;
 
 class CShoveHaPennyRegionDef { public:
     char pad[0x24];
@@ -14,12 +15,10 @@ class CShoveHaPennyRegionDef { public:
 // __fastcall free fn where ONLY ecx is the this-pointer and src is on the stack.
 // Use a real member call to force __fastcall codegen.
 struct CBaseDef {
-    void Copy(const CDefClassBase* src);
 };
 
 void CShoveHaPennyRegionDef::Copy(const CDefClassBase* src)
-{
-    ((CBaseDef*)this)->Copy(src);
+{((CDefClassBase*)(((CBaseDef*)this)))->operator=(*(CDefClassBase const*)src);
     this->f28 = ((const CShoveHaPennyRegionDef*)src)->f28;
     this->f2c = ((const CShoveHaPennyRegionDef*)src)->f2c;
 }

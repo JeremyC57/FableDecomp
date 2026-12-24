@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 30690 landed candidate objects
+orphan check: preprocessor cache 31560 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30690 hits (870 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1C16BitSamplePtr@@QAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CPKVoiceHandle@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CRACBuffer@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?Activate@CScriptBase@@QAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z: 6 landed objects define or reference it, 6 not cleared
+  ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ: 10 landed objects define or reference it, 10 not cleared
+  ?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z: 2 landed objects define or reference it, 2 not cleared
+  ?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared

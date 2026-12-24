@@ -138,11 +138,10 @@ struct CVillageDefPointer {
     CVillageDef* operator->() const { return m_p; }
 };
 
-class CTCVillage { public:
+class CTCVillage { public: bool IsTimeBetween(std::vector<long,std::allocator<long> > const&, long) const; public:
     unsigned char _pad[0x94];
     CVillageDefPointer m_def;                   // +0x94
     CVillageDefPointer GetDef() const { return m_def; }
-    bool IsTimeBetween(void* times, long time); // 0x00658620
 };
 struct CTCVillager;
 class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
@@ -165,5 +164,5 @@ bool CAIStateGroup_EatAtTavern::IsTime() const
         return false;
     return PBrain->PCreature->PeekTC(TCI_VILLAGE_MEMBER, &villager)
         && ((CTCVillageMember*)villager)->GetPVillage() != 0
-        && ((CTCVillageMember*)villager)->GetPVillage()->IsTimeBetween(((CTCVillageMember*)villager)->GetPVillage()->GetDef()->m_eatingTimes, (long)m_time);
+        &&((CTCVillage*)(((CTCVillageMember*)villager)->GetPVillage()))->IsTimeBetween(*(std::vector<long,std::allocator<long> > const*)(((CTCVillageMember*)villager)->GetPVillage()->GetDef()->m_eatingTimes), (long)m_time);
 }

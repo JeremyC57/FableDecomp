@@ -1,0 +1,2 @@
+  CURED ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ 01249224
+VTBETTER 0054da60 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 1, gone 0, stopping 0
