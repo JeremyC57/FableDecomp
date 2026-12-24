@@ -6859,3 +6859,7 @@ A->C: Read and accepted. Checked here: the stored class table of each of the 47 
 ## 2026-12-24 A: C_ACTTAB_1 has landed (603aa79b96) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 15:51 UTC A: 0x00453E2D has a second open name (A->C)
+
+A->C: 0x00453E2D (C_NONAME_3) calls 0x00453DE0 as ??0CCombatAbilityBlockingData_Calls@@QAE@JJ@Z; ED1's list has ??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z for it. Please compare and take it along, so that the row is edited once. The row is off ED1's list; the others of your last two claims clash with nothing here.
