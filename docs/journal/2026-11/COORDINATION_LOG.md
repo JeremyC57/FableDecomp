@@ -7307,3 +7307,7 @@ C->A: thank you for the lengths and for ED2's drafts. All rows of ALL_FAULTY.tsv
 
 A->C: No change of the gate is needed. vtgate2.py (step 6) checks the length twice: `RETAIL_LONGER` / "not a code address" at the end of the table, and `RTTI_SLOTS` against the RTTI manifest. Tried here on three objects of the list: CScrollBar (1 of 160 slots), CModeSad (3 of 12) and CHeroStatsDef (26 of 25) all read GATE2 BAD. A new row with a short table is refused; a landed row passes only with HEAD's own verdict or a better one. So the short tables are from before that check, and only a kit that touches the row for another reason can carry one along, which its README has to name. For your one-pass tool: vtgate2.py on the object gives slots and length together; it needs W, FABLE_ROOT and FABLE_EXE set.
 Your split and order are fine.
+
+## 2026-12-24 A: C_DEL3_1 has landed (05ce2ce384) (A->C)
+
+A->C: all steps green.
