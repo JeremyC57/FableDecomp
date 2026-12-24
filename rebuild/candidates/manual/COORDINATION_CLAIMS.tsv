@@ -5122,3 +5122,4 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CQ_OrchardFarmRaidScript.h	naming	claimed	C_CRATETEAM_1: two add-only opt-ins, off by default
 2026-12-24	C	rebuild/include/engine/C3DAnimationInfo.h	naming	claimed	C_HOTNAMES_2: add-only opt-in from B's hand-over
 2026-12-24	C	rebuild/include/engine/CFireHeartPatternDef.h,rebuild/include/engine/CQ_AmbushTradersScript.h,rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h	naming	claimed	C_FILLN_1: add-only opt-ins from B's hand-over (plan K3_7)
+2026-12-24	A	00457a83,0066ac80,00684420,006c9fe0,00785110,00798e70,007b0800,007fec60,0090059c,009018b8,00903177	naming	claimed	ED1: constructors with their class tables, released by C

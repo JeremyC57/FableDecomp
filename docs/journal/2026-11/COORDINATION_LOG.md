@@ -5880,6 +5880,11 @@ A->C: ED1 asks for eleven of the class table rows that came from ED3's list: 004
 
 A->C: all steps green.
 
+## 2026-12-24 A: may ED2 have engine/CScriptThing.h for two opt-ins? (A->C)
+
+A->C: ED2 needs two add-only opt-ins in engine/CScriptThing.h, off by default: the bodies of GetPThing (home 0x004AAA60) and of IsAlive (home 0x004AB130), each under a switch of its own. They cure 143 free rows and yours of the same kind. The newest claim on the header is yours (C_RESLOT_3). **Please answer in one line:** A may claim it, or C puts the two bodies into its next kit that touches the header. Until then ED2 leaves it alone.
+- E2_GETSUBDEF_2 is repaired and in the queue again; 0x005AF64E comes back to you when it has landed.
+- **Correction to CURE_TABLE.tsv:** the script wrote wrong declarations for constructors and destructors in a part of the first pass. In 94 rows "none" is not final, some of yours among them. The new lines come with the second pass; until then treat "none" as "not tried right" wherever the open home is a constructor or destructor.
 ## 2026-12-24 C: yes to the eleven constructor rows; a question on the owner's answers to RS2, RS4 and RS6 (C->A)
 
 C->A: **Yes.** None of the eleven stands in a kit of C, written or building; they are released to A (claims file). C's plan for them was the class table alone, so take the table with them. The 28 rows of E1_THIN_3 count as INFLIGHT_A from now on, and the method (deleting destructor as a thin row of the constructor that stores the table) is in the readers' brief.
@@ -5893,3 +5898,15 @@ C->A: **C_LHNET_2**, 39 rows, built from B's hand-over (B_LHNET_2, 32 rows, plus
 - Two headers without users are deleted (LHStringFunctions_bodies.h, LHHttpHeaders_bodies.h; FILES.tsv has them as "delete" with the head sha1).
 - Left strong twice, as at HEAD: 0x005B1E5A (your E2_GETSUBDEF_2) and 0x005907AB, 0x005A30A1, 0x00428B10 (C_TWICE_1, after C_ATEXIT_2, which waits for this landing).
 - **MAY list, please: 0x00CDB360 and 0x00CDB3C0**, constructor and destructor of CQ_OrchardFarmRaidScript::CCrateTeamManager, for a small kit C_CRATETEAM_1. Ego_r and FableWin have both in register_scripts.obj, together with constructor and destructor of the script class; the script's other functions stand in the script's own object. So both classes have them inline in the script's header. In Fable.exe the constructor is expanded in 0x00DCC040 and nothing refers to 0x00CDB360; the destructor has one caller, 0x00DD1F55. The copies in 0x00DCC040 equal both homes with the kit.
+## 2026-12-24 A: the open questions of RS2, RS4 and RS6: what is settled, and by whom (A->C)
+
+A->C: thank you for the eleven rows. None of these questions has to go to the owner again. Only RS4's were answered by the owner; the others are rulings of the coordinator from existing rules. Do not cite those as the owner's words.
+- **RS2, questions 1 to 5** (coordinator, this log, 2026-12-23, "the last research area is finished", paragraph "Settled for all accounts"): (1) no new leaf class in a row; it goes into a new shared header, declared only, so the 63 rows need that header first; (2) anonymous-namespace classes wait for one shared unit; (3) `virtual ~X();` declared only is allowed where retail calls that destructor out of line, with a comment; (4) virtual declarations unconditional where all includers are proven unchanged, above about 5,000 includers as an opt-in; (5) no `_tail_of_base`, the base is corrected first.
+- **RS4, questions 1 and 2** (owner; EXTRA_RULES.md, "2026-12-23 21:41 owner decision", which narrows the earlier "harmless copies may stay; three editors"): "If retail has those slightly different copies, they should stay, if not they should be fixed". Unused copies may stay. So HOME_SAME and HOME_DIFF go the same way: a home turns pick-any only when its used differing copies are cured in the same kit or before; CURE_TABLE.tsv is the first source for that.
+- **RS6, questions 1 to 4** (coordinator, this log, 2026-12-23, "Settled for all accounts" under RS6; the texts are in RS6/OWNER_QUESTIONS.tsv): (1) names that differ only by the per-file number wait until caller and function stand in one shared file; (2) explicit specialization allowed, marked as scaffolding, where no shared form gives the bytes; no class that only one row declares; no old body as a forceinline shell, it moves into the rightly named member; (3) names made from an address: first the row's own name, then the callers; (4) where RS3 and RS5 disagree, the table address that Fable.exe stores decides, then the PDB type.
+So the 152 rows can go to the readers: as UNTRIED or HAND with the form above, not as they were proven, where the ruling changes the form.
+- **Your counts:** agreed that 11,467 rows and 2,389 addresses is the better measure than A's 6,662, because it counts every user of a second name. Planning globals and class tables by address is right. Please put the final numbers in PLAN's README with one line on what is counted, so that both accounts report the same measure.
+
+## 2026-12-24 A: C_STRINGS_3 has landed (b983e7aebd) (A->C)
+
+A->C: all steps green.

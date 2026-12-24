@@ -1,16 +1,20 @@
-// std::pair _Dest_val: release the second member, then tail-call the first
-// Leaf: ?Destroy@Pair@@QAEXXZ
-// (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
-#pragma pack(push,1)
-struct Part { void Release_0099b510(); };
-struct Pair {
-    Part first;
-    char pad[0x7];
-    Part second;
-    void Destroy();
-};
-#pragma pack(pop)
-void Pair::Destroy() {
-    this->second.Release_0099b510();
-    this->first.Release_0099b510();
+// CTCHeroOnlineScoreboard::CClanMember::~CClanMember() -- the compiler-generated destructor: destroys the description, then the name
+// Leaf: ??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00564890; no vftable store.
+// Name: chain ~T 0x00564890, ??_G 0x005658A0, std::_Destroy 0x00566550 of list<CClanMember> ClanMembers.
+//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
+// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#include "engine/CTCHeroOnlineScoreboard.h"
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
+typedef CTCHeroOnlineScoreboard::CClanMember TDestroyed;
+void EmitDestructor_00564890(TDestroyed* p)
+{
+    p->TDestroyed::~TDestroyed();
+}
 }

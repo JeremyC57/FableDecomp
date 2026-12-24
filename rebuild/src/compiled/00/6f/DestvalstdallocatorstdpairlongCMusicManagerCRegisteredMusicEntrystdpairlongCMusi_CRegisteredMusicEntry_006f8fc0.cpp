@@ -1,16 +1,17 @@
-// std::pair _Dest_val: release the second member, then tail-call the first
-// Leaf: ?Destroy@Pair@@QAEXXZ
-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
-#pragma pack(push,1)
-struct Part { void Release(); };
-struct Pair {
-    Part first;
-    char pad[0x3];
-    Part second;
-    void Destroy();
-};
-#pragma pack(pop)
-void Pair::Destroy() {
-    this->second.Release();
-    this->first.Release();
+// CSymbolMap::CSymbolInfo::~CSymbolInfo() -- the compiler-generated destructor: destroys the entry name, then the group name
+// Leaf: ??1CSymbolInfo@CSymbolMap@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F8FC0; no vftable store.
+// Name: same unit as ~pair<CCharString,CSymbolInfo> 0x006FB460 and its std::_Destroy 0x006FB8D0.
+//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
+// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#include "engine/CSymbolMap.h"
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
+typedef CSymbolMap::CSymbolInfo TDestroyed;
+void EmitDestructor_006f8fc0(TDestroyed* p)
+{
+    p->TDestroyed::~TDestroyed();
+}
 }

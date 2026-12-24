@@ -52,16 +52,13 @@
 #include "engine/CTCVolumeContainmentTracker.h"
 #include "engine/CTCShop.h"
 #include "engine/CDefClassBase_GetSubDef.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_CONSTTHING_SPEED_OWNER   // the pick-any copy = the home 0x00436380
+#include "engine/ThingAlive.h"
 // The shared LowerBound bodies end with optimize("", on): the row's size setting again.
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #endif
-template<class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T&);
-template<> bool FABLE_FASTCALL IS_THING_ALIVE<const CThing*>(const CThing* const& thing)
-{
-    if(thing && !thing->IsDead())return true;
-    return false;
-}
 template<> bool CDefinitionManager::GetDef<CThingBaseDef>(long index,CDefPointer<const CThingBaseDef>* output)const
 {
     if(index<=0)return false;

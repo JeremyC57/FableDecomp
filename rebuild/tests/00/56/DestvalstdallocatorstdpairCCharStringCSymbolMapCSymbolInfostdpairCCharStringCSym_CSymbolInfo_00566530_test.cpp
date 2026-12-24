@@ -1,48 +1,29 @@
+// Behaviour test for 0x00566530 std::_Destroy<CTCHeroOnlineScoreboard::CClanInfo>: links the row object and asserts which members the row
+// destroys and in which order: HomePageURL +0x0C (CCharString), Description +0x08, Name +0x00 (CWideString).
 #include <cstdio>
-
-class CWideString { public:
-    unsigned short* m_pData;
-    ~CWideString();
+class CCharString { public: void* PStringData; ~CCharString(); };
+class CWideString { public: void* PStringData; ~CWideString(); };
+class CTCHeroOnlineScoreboard { public:
+    class CClanInfo { public: CWideString Name; long ClanID; CWideString Description; CCharString HomePageURL; int NumMembers; };
 };
-struct CSymOther {
-    int a;
-    ~CSymOther();
-};
-struct SymPair {
-    CWideString first;
-    int         _pad;
-    CWideString sec_name;
-    CSymOther   sec_x;
-};
+namespace std { template <class T> void __fastcall _Destroy(T* p); }   // defined by the row
 
-void __fastcall _Dest_val_CSymbolInfo___SymPair(SymPair* p);
-
+static char* g_base = 0;
 static int g_seq = 0;
-static int g_order[3];
+static int g_order[8];
+CWideString::~CWideString() { if (g_seq < 8) g_order[g_seq++] = 0x500 + (int)((char*)this - g_base); }
+CCharString::~CCharString() { if (g_seq < 8) g_order[g_seq++] = 0x900 + (int)((char*)this - g_base); }
 
-CWideString::~CWideString() {
-    g_order[g_seq] = 5;   // CWideString marker
-    g_seq++;
-}
-CSymOther::~CSymOther() {
-    g_order[g_seq] = 9;   // Other marker
-    g_seq++;
-}
-
-int main() {
-    SymPair p;
-    p.first.m_pData = 0;
-    p.sec_name.m_pData = 0;
-    p.sec_x.a = 0;
-
-    _Dest_val_CSymbolInfo___SymPair(&p);
-
-    // Expected destruction order: sec_x (9), sec_name (5), first (5)
-    bool ok = (g_seq == 3) && (g_order[0] == 9) && (g_order[1] == 5) && (g_order[2] == 5);
+int main()
+{
+    static char storage[sizeof(CTCHeroOnlineScoreboard::CClanInfo)];
+    g_base = storage;
+    std::_Destroy(reinterpret_cast<CTCHeroOnlineScoreboard::CClanInfo*>(storage));
+    bool ok = g_seq == 3 && g_order[0] == 0x90c && g_order[1] == 0x508 && g_order[2] == 0x500;
     if (ok) {
         printf("DESTVAL_PAIR_OK\n");
         return 0;
     }
-    printf("DESTVAL_PAIR_FAIL seq=%d o=%d,%d,%d\n", g_seq, g_order[0], g_order[1], g_order[2]);
+    printf("DESTVAL_PAIR_FAIL seq=%d o=%x,%x,%x\n", g_seq, g_order[0], g_order[1], g_order[2]);
     return 1;
 }

@@ -1,0 +1,14 @@
+rc=145 LNK2005/LNK1169 lines=13
+004abc00.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+004af240.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+004b65c0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+004b83b0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+004fad50.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+00525df0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+00564890.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+00566550.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+006f8fc0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+00754b90.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+007699e0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+00cb6000.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 004a8fb0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_STRINGS_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

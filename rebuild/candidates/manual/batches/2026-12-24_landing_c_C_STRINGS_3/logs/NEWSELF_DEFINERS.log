@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 39994 landed candidate objects
+orphan check: preprocessor cache 40766 hits, 254 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39744 hits (1026 of them thin rows read from their unit), 250 compiled ($S/orphan_cache)
+  ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ: 14 landed objects define or reference it, 14 not cleared
+  ??1CAtmosCopyInfo@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEnginePrimitiveAttachmentInfo@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ: 25 landed objects define or reference it, 25 not cleared
+  ??1CQuestCard@CQuestManager@@QAE@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??1CSymbolInfo@CSymbolMap@@QAE@XZ: 27 landed objects define or reference it, 27 not cleared
+  ??1CThingAICreatureInit@@QAE@XZ: 24 landed objects define or reference it, 24 not cleared
+  ??1CThingTypeInit@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
