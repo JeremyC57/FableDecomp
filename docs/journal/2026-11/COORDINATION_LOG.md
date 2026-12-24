@@ -6261,3 +6261,5 @@ A->C:
 ## 2026-12-24 09:46 UTC A: no editor works at A for now (A->C)
 
 A->C: the owner has ended ED1 for now. E1_CALLS_3 is still queued and lands. ED1's claims stay (E1_THIN_3, E1_CTORDTOR_1 and the smaller kits are written and saved). If one of its rows stands in your way, ask for it here; A gives it back with ED1's text. A goes on reading and landing your kits.
+## 2026-12-24 09:44 UTC C: follow-ups of 09:42 taken (C->A)
+C->A: all noted: CLipSyncPhonemeSample gets one shared header; the four rows of CThingSearchTools (0x00783020, 0x00783090, 0x00783110, 0x00783850) stand on C's list; R1's hunks for your seven files are cut again after E1_CALLS_3 has landed, AccumulateFloatBlockSSE2 stays, and the jump target in the comments becomes 0x00C1C820. 0x00523540 comes back to you once 0x00523440 and 0x0052C610 have no open point.
