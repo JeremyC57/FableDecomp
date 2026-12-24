@@ -1,0 +1,531 @@
+# C_ACTTAB_1: every changed line against 977f866ed7: 47 source files, 3009 lines. X is the class the row declares.
+# lines	files	pattern
+153	46	+ public:
+66	33	- virtual void v00();
+62	46	+ virtual void PerformAction();
+61	35	+ virtual void Initialise();
+58	35	+ virtual void FinishAction();
+55	37	+ virtual CCreatureActionBase *Clone() const;
+46	46	+ #define FABLE_RETAIL_BASE_OBJECT
+46	33	+ virtual void FrameUpdate();
+43	31	+ virtual bool IsMovementUsingPhysics() const;
+41	32	+ virtual bool IsUsingAnimationMovement() const;
+38	29	+ virtual bool IsBlockable() const;
+38	29	+ virtual long GetAnimationTransitionInTime() const;
+37	37	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+37	37	+ #include "engine/CCreatureActionBase.h"
+37	29	+ protected:
+37	29	+ virtual long GetAnimDelayTime() const;
+37	30	+ virtual unsigned long GetAnimExtraFlags() const;
+36	29	+ virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+36	29	+ virtual bool AllowsCombinationAnims() const;
+36	29	+ virtual bool IsActionReadyForInterruption() const;
+36	29	+ virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+36	29	+ virtual bool IsActionWithStrikeEventHelperName() const;
+36	29	+ virtual bool IsBlockCounter() const;
+36	29	+ virtual bool IsDecapitatingAttack() const;
+36	29	+ virtual bool IsKnockdownStrike() const;
+36	29	+ virtual bool IsMeleeFlourish() const;
+36	29	+ virtual bool IsStrikeAction() const;
+36	29	+ virtual bool IsStrikeEvent(long) const;
+36	29	+ virtual bool IsStrikeEventActive() const;
+36	29	+ virtual bool IsStrikeEventFinishedBeingActive() const;
+36	29	+ virtual bool IsVitalStrike() const;
+36	29	+ virtual float GetFrameUpdateTime() const;
+36	29	+ virtual float GetTotalTimeSeconds() const;
+36	29	+ virtual long GetAnimationIndex() const;
+36	29	+ virtual void InitialiseActionMovement();
+36	29	+ virtual void OnAnimationLoaded();
+36	29	+ virtual void OnBlowBlocked(bool);
+36	29	+ virtual void UpdateActionMoveToPos();
+36	29	+ virtual void UpdateActionRunningTime();
+31	26	+ virtual CCharString GetStrikeEventHelperName() const;
+30	26	+ virtual bool IsToFaceTarget() const;
+28	26	+ virtual bool IsToPerformActionOnStrike() const;
+27	22	+ (empty line)
+27	26	+ virtual C3DVector GetNextPos() const;
+26	26	+ virtual C3DVector GetActionMovementVector() const;
+26	26	+ virtual bool IsToAlignWithGroundNormal() const;
+26	26	+ virtual bool IsToFaceTargetAtStart() const;
+26	26	+ virtual bool IsToHitProneThings() const;
+26	26	+ virtual bool IsToUseRotationInAnimation() const;
+26	26	+ virtual float GetDamageMultiplier() const;
+26	26	+ virtual float GetIsToFaceTargetCone() const;
+26	26	+ virtual float GetIsToFaceTargetMinDist() const;
+26	23	- };
+23	23	+ virtual ~X(); // ...
+19	11	- virtual ~X();
+18	18	+ class CCreatureActionBase;
+16	9	+ virtual X *Clone() const;
+15	15	+ virtual bool IsOverrideableByActionOfSamePriority() const;
+15	11	+ virtual bool IsToCauseRecoil() const;
+14	10	+ virtual bool IsAbleToBeAttacked() const;
+13	12	+ virtual bool IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const;
+13	11	+ virtual bool IsToEvadeAllHits() const;
+12	11	+ virtual long GetAnimationTransitionOutTime() const;
+11	11	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+11	11	+ virtual bool CanAnimationTransitionOut() const;
+11	11	+ virtual bool IsClearingMovementVector() const;
+11	11	+ virtual bool IsPlayingAnimation() const;
+11	11	+ virtual bool IsPreventingLookTurning() const;
+11	11	+ virtual bool IsPreventingNormalMovement() const;
+11	11	+ virtual bool IsUsingForcedMovement() const;
+10	10	+ virtual X *Clone() const = 0;
+10	10	+ virtual bool IsAffectedByHaste() const;
+10	10	+ virtual bool IsAffectedByHeroStats() const;
+10	10	+ virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;
+10	10	+ virtual bool IsAlwaysUseAnimationMovement() const;
+10	10	+ virtual bool IsPartOfComboChain() const;
+10	10	+ virtual bool IsPhysicsPushableByHero() const;
+10	10	+ virtual bool IsPlayHitResponse() const;
+10	10	+ virtual bool IsPreventingQuickAccessItemUsage() const;
+10	10	+ virtual bool IsQueuable() const;
+10	10	+ virtual bool IsToHaveEmptyHands() const;
+10	10	+ virtual bool IsToReplaceItemIfRemoved() const;
+10	10	+ virtual bool OverrideFaceWithDefault() const;
+10	10	+ virtual bool PreventSneaking() const;
+10	10	+ virtual bool WaitForMeshToLoad() const;
+10	10	+ virtual float GetActionSpeedParameter() const;
+10	10	+ virtual float GetActionStartRunningTimeSeconds() const;
+10	10	+ virtual void EditUpdate(float);
+10	10	+ virtual void OnFollowUpActionFailedToAdd();
+10	10	+ virtual void OnFrameUpdate(float);
+10	10	+ virtual void PerformAction() = 0;
+10	10	+ virtual void SetHitDirection(C3DVector);
+10	10	+ virtual void SetHitPosition(C3DVector);
+9	9	+ #include "engine/CBaseObject.h"
+8	8	+ #define FABLE_RETAIL_CCHARSTRING
+8	8	+ virtual void SetHitter(const CThing &);
+8	8	+ virtual ~X();
+5	3	+ virtual X GetStrikeEventHelperName() const;
+4	4	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+3	3	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
+3	3	- (empty line)
+3	3	- protected:
+3	2	- public:
+3	3	- virtual X* Clone() const; // ...
+2	2	+ virtual void SetHitter(const X &);
+2	2	- virtual void FinishAction(); // ...
+2	2	- virtual void Initialise(); // ...
+1	1	+ private:
+1	1	+ virtual bool IsToFaceMovementDirection() const;
+1	1	+ virtual bool IsToRetainSafeDistance() const;
+1	1	+ }
+1	1	- private:
+1	1	- virtual CCreatureActionBase* Clone() const = 0; // ...
+1	1	- virtual CCreatureActionBase* Clone() const;
+1	1	- virtual CCreatureActionBase* Clone() const; // ...
+
+# lines that fit no pattern, in full: 412
+0062d890	- class CCharString { public:
+0062d890	-     void* m_pData;
+0062d890	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+0062d890	-     ~CCharString();                         // 0x0099EAE0
+0062d890	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+0062d890	-     unsigned char _body[0xa8 - 4];
+0062d890	-     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+0062d890	-     // Ego_r.pdb 0x00518E00 / FableWin.pdb 0x01DB7950 protected static __fastcall (engine/CCreatureActionBase.h ANIMCTOR).
+0062d890	-     static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
+0062d890	+ class CCreatureAction_ThrowGameObject : public CCreatureActionBase {   // vtable 0x01259044
+0062d890	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0062d890	- class CCreatureAction_ThrowGameObject : public CCreatureActionBase { public:   // vtable 0x01259044
+0062f2c0	+ // Leaf: ??0CCreatureAction_ThrowGameObject@@QAE@ABV0@@Z
+0062f2c0	- class CCreatureActionBase { public:
+0062f2c0	-     unsigned char _body[0xa4];
+0062f2c0	-     CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
+0062f2c0	- class CCreatureAction_ThrowGameObject : public CCreatureActionBase { public:
+0062f2c0	+ class CCreatureAction_ThrowGameObject : public CCreatureActionBase {
+0062f2c0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00693ef0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+00693ef0	- class CCreatureActionBase : public CBaseObject {        // retail 0xA8 bytes, vtable 0x01259D24
+00693ef0	+ class CCreatureActionBase : public CBaseObject {   // retail 0xA8 bytes, vtable 0x01259D24
+00693ef0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0069f230	+ // Leaf: ??0CCreatureAction_UseObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@_N@Z
+0069f230	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+0069f230	-     unsigned char _pad04[0xa8 - 4];
+0069f230	-     CCreatureActionBase(CThingCreatureBase& creature, const CSoundPair& sounds, long a, long b);   // 0x00693C70 (NF181 q11676: creature by reference, Ego_r.pdb 0x0051B2E0 + FableWin.pdb 0x01DB5A50)
+0069f230	- class CCreatureAction_UseObject : public CCreatureActionBase { public:
+0069f230	+ class CCreatureAction_UseObject : public CCreatureActionBase {
+0069f230	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006dfb90	+ // Leaf: ??0CCreatureAction_ShowTrophy@@QAE@ABV0@@Z
+006dfb90	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+006dfb90	-     unsigned char _body[0xa8 - 4];
+006dfb90	-     CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
+006dfb90	- class CCreatureAction_ShowTrophy : public CCreatureActionBase { public:      // vtable 0x0125F7B4; retail sizeof 0xbd
+006dfb90	+ class CCreatureAction_ShowTrophy : public CCreatureActionBase {   // vtable 0x0125F7B4; retail sizeof 0xbd
+006dfb90	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007ed700	+ // Leaf: ??0CCreatureAction_GiveMoneyToThing@@QAE@ABV0@@Z
+007ed700	- class CCreatureActionBase { public:
+007ed700	-     CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
+007ed700	- class CCreatureAction_GiveMoneyToThing : public CCreatureActionBase { public:   // vtable 0x0127139C; sizeof 0xb4
+007ed700	-     unsigned char _pad[0xa4];
+007ed700	+ class CCreatureAction_GiveMoneyToThing : public CCreatureActionBase {   // vtable 0x0127139C; sizeof 0xb4
+007ed700	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008425e0	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+008425e0	-     unsigned char _body[0xa8 - 4];
+008425e0	-     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z (Ego_r; plan 3 kit S2_01: was pointers)
+008425e0	- class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:   // vtable 0x01273A0C; members = engine header names (PDB +0xb4.. sit 0xc high)
+008425e0	+ class CCreatureAction_PlayAnimation : public CCreatureActionBase {   // vtable 0x01273A0C; members = engine header names (PDB +0xb4.. sit 0xc high)
+008425e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00842a20	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+00842a20	-     unsigned char _body[0xa8 - 4];
+00842a20	-     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+00842a20	-     // Ego_r.pdb 0x00518E00 / FableWin.pdb 0x01DB7950 protected static __fastcall (engine/CCreatureActionBase.h ANIMCTOR).
+00842a20	-     static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
+00842a20	+ class CCreatureAction_PutDownThingAtTable : public CCreatureActionBase {   // vtable 0x01273C4C
+00842a20	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00842a20	- class CCreatureAction_PutDownThingAtTable : public CCreatureActionBase { public:   // vtable 0x01273C4C
+00843a80	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+00843a80	- class CCreatureActionBase {
+00843a80	+ class CCreatureActionBase : public CBaseObject {
+00843a80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00843a80	-     unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
+00843a80	+     unsigned char _body[0xa0];                           // retail sizeof(CCreatureActionBase) 0xA8
+00843a80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0084c170	+ // Leaf: ??0CCreatureAction_ShopkeeperGetOut@@QAE@ABV0@@Z
+0084c170	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+0084c170	-     unsigned char _body[0xa8 - 4];
+0084c170	-     CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
+0084c170	- class CCreatureAction_ShopkeeperGetOut : public CCreatureActionBase { public:   // vtable 0x01273FCC; retail sizeof 0xd4
+0084c170	+ class CCreatureAction_ShopkeeperGetOut : public CCreatureActionBase {   // vtable 0x01273FCC; retail sizeof 0xd4
+0084c170	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0084c340	+ // Leaf: ??0CCreatureAction_PlayAnimation@@QAE@ABV0@@Z
+0084c340	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+0084c340	-     unsigned char _body[0xa8 - 4];
+0084c340	-     CCreatureActionBase(const CCreatureActionBase& other);   // 0x0062EBC0
+0084c340	- class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:   // vtable 0x01273A0C; members = engine header names (PDB +0xb4.. sit 0xc high)
+0084c340	+ class CCreatureAction_PlayAnimation : public CCreatureActionBase {   // vtable 0x01273A0C; members = engine header names (PDB +0xb4.. sit 0xc high)
+0084c340	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0084c3e0	+ // Leaf: ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@ABV0@@Z
+0084c3e0	- class CCharString { public:                        // modelled locally: retail calls the out-of-line copy constructor
+0084c3e0	-     void* m_pData;
+0084c3e0	-     CCharString();                          // 0x0099E4B0
+0084c3e0	-     CCharString(const CCharString& other);  // 0x0099EC30
+0084c3e0	-     ~CCharString();                         // 0x0099EAE0
+0084c3e0	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+0084c3e0	-     unsigned char _body[0xa8 - 4];
+0084c3e0	-     CCreatureActionBase(const CCreatureActionBase& other);   // 0x0062EBC0
+0084c3e0	- class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase { public:   // vtable 0x01273B2C; members = PDB names (PDB +0xb4.. sit 0xc high)
+0084c3e0	+ class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase {   // vtable 0x01273B2C; members = PDB names (PDB +0xb4.. sit 0xc high)
+0084c3e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0084c490	- class CCreatureActionBase {                                  // retail sizeof 0xA8 (Ego_r.pdb 0xB4)
+0084c490	+ class CCreatureAction_PlayConversationAnimation : public CCreatureActionBase {   // vtable 0x012737CC
+0084c490	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0084c490	-     CCreatureActionBase(const CCreatureActionBase& other);  // 0x0062EBC0
+0084c490	-     unsigned char _body[0xa8 - 4];
+0084c490	- class CCreatureAction_PlayConversationAnimation : public CCreatureActionBase {   // vtable 0x012737CC
+0084c9a0	+ // Leaf: ??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z
+0084c9a0	- class CCreatureActionBase { public:
+0084c9a0	-     CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
+0084c9a0	- class CCreatureAction_PickUpThingAtTable : public CCreatureActionBase { public:   // vtable 0x012753E4; sizeof 0xb4
+0084c9a0	-     unsigned char _pad[0xa4];
+0084c9a0	+ class CCreatureAction_PickUpThingAtTable : public CCreatureActionBase {   // vtable 0x012753E4; sizeof 0xb4
+0084c9a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00854610	- class CCreatureActionBase { public:                // retail sizeof 0xa8
+00854610	-     unsigned char _body[0xa8 - 4];
+00854610	-     CCreatureActionBase(CThingCreatureBase& owner, const CSoundPair& sound, long interruptionGroup, long interruptionPriority);   // 0x00693C70 (NF181 q11676: creature by reference, Ego_r.pdb 0x0051B2E0 + FableWin.pdb 0x01DB5A50)
+00854610	- class CCreatureAction_SpiritHitResponse : public CCreatureActionBase { public:   // vtable 0x01275B34
+00854610	+ class CCreatureAction_SpiritHitResponse : public CCreatureActionBase {   // vtable 0x01275B34
+00854610	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00854660	+ // Leaf: ??0CCreatureAction_SpiritReturnToHero@@QAE@AAVCThingCreatureBase@@@Z
+00854660	- class CCreatureActionBase { public:               // retail sizeof 0xa8
+00854660	-     unsigned char _body[0xa8 - 4];
+00854660	-     CCreatureActionBase(CThingCreatureBase& owner, const CSoundPair& sound, long interruptionGroup, long interruptionPriority);   // 0x00693C70 (NF181 q11676: creature by reference, Ego_r.pdb 0x0051B2E0 + FableWin.pdb 0x01DB5A50)
+00854660	- class CCreatureAction_SpiritReturnToHero : public CCreatureActionBase { public:           // vtable 0x01275C54; adds no data
+00854660	+ class CCreatureAction_SpiritReturnToHero : public CCreatureActionBase {   // vtable 0x01275C54; adds no data
+00854660	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008551c0	+ // Leaf: ??0CCreatureAction_SpiritHitResponse@@QAE@ABV0@@Z
+008551c0	- class CCreatureActionBase { public:
+008551c0	-     unsigned char _body[0xa4];
+008551c0	-     CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
+008551c0	- class CCreatureAction_SpiritHitResponse : public CCreatureActionBase { public:
+008551c0	+ class CCreatureAction_SpiritHitResponse : public CCreatureActionBase {
+008551c0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00855ee0	+ // Leaf: ??0CCreatureAction_BlockBase@@QAE@ABV0@@Z
+00855ee0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+00855ee0	- class CCombatActionBase { public:
+00855ee0	-     unsigned char _body[0x114 - 4];
+00855ee0	+ class CCombatActionBase : public CCreatureActionBase {
+00855ee0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00855ee0	+     unsigned char _body[0x6c];
+00855ee0	- class CCreatureAction_BlockBase : public CCombatActionBase { public:  // vtable 0x01275F3C, retail sizeof 0x124
+00855ee0	+ class CCreatureAction_BlockBase : public CCombatActionBase {   // vtable 0x01275F3C, retail sizeof 0x124
+00855ee0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0085bce0	+ // Leaf: ??0CCreatureActionHero180RunningTurn@@QAE@ABV0@@Z
+0085bce0	- class CCombatActionBase { public:
+0085bce0	-     unsigned char _body[0x110];
+0085bce0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+0085bce0	+ class CCombatActionBase : public CCreatureActionBase {
+0085bce0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0085bce0	+     unsigned char _body[0x6c];
+0085bce0	- class CCreatureActionHero180RunningTurn : public CCombatActionBase { public:
+0085bce0	+ class CCreatureActionHero180RunningTurn : public CCombatActionBase {
+0085bce0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0087cdf0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+0087cdf0	- class CCreatureActionBase {                                      // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+0087cdf0	+ class CCreatureActionBase : public CBaseObject {   // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+0087cdf0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0087cdf0	-     unsigned char                           _pad04[4];
+0087cdf0	- class CCombatActionBase : public CCreatureActionBase {           // retail sizeof 0x114 (Ego_r 0x12C)
+0087cdf0	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 (Ego_r 0x12C)
+0087cdf0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0087cdf0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0087cec0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+0087cec0	- class CCreatureActionBase {                                      // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+0087cec0	+ class CCreatureActionBase : public CBaseObject {   // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+0087cec0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0087cec0	-     unsigned char                           _pad04[4];
+0087cec0	- class CCombatActionBase : public CCreatureActionBase {           // retail sizeof 0x114 (Ego_r 0x12C)
+0087cec0	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 (Ego_r 0x12C)
+0087cec0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0087cec0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bb8f0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008bb8f0	- class CCharString { public:
+008bb8f0	-     void* PStringData;
+008bb8f0	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+008bb8f0	-     ~CCharString();                             // 0x0099EAE0
+008bb8f0	- class CCombatActionBase { public:                      // retail sizeof 0x114
+008bb8f0	-     unsigned char _pad04[0xa8 - 4];
+008bb8f0	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008bb8f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bb8f0	- class CCreatureAction_CastWillTurncoatSpell : public CCombatActionBase { public:   // vtable 0x0127C35C
+008bb8f0	+ class CCreatureAction_CastWillTurncoatSpell : public CCombatActionBase {   // vtable 0x0127C35C
+008bb8f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bb9a0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008bb9a0	- class CCharString { public:
+008bb9a0	-     void* PStringData;
+008bb9a0	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+008bb9a0	-     ~CCharString();                             // 0x0099EAE0
+008bb9a0	- class CCombatActionBase { public:                      // retail sizeof 0x114
+008bb9a0	-     unsigned char _pad04[0xa8 - 4];
+008bb9a0	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008bb9a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bb9a0	- class CCreatureAction_CastWillTurncoatSpell : public CCombatActionBase { public:   // vtable 0x0127C35C
+008bb9a0	+ class CCreatureAction_CastWillTurncoatSpell : public CCombatActionBase {   // vtable 0x0127C35C
+008bb9a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbb40	+ // Leaf: ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+008bbb40	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008bbb40	- class CCombatActionBase { public:                  // retail sizeof 0x114 (PDB 0x12c)
+008bbb40	-     unsigned char _pad04[0xa8 - 4];         // +0x04 (PCreature at +8, the rest of the 0xa8-byte CCreatureActionBase)
+008bbb40	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 (PDB 0x12c)
+008bbb40	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbb40	+              // +0x04 (PCreature at +8, the rest of the 0xa8-byte CCreatureActionBase)
+008bbb40	- class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase { public:   // vtable 0x012645EC; sizeof 0x11c
+008bbb40	+ class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase {   // vtable 0x012645EC; sizeof 0x11c
+008bbb40	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbba0	+ // Leaf: ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z
+008bbba0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008bbba0	- class CCombatActionBase { public:                  // retail sizeof 0x114 (PDB 0x12c)
+008bbba0	-     unsigned char _pad04[0xa8 - 4];         // +0x04 (PCreature at +8, the rest of the 0xa8-byte CCreatureActionBase)
+008bbba0	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 (PDB 0x12c)
+008bbba0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbba0	+              // +0x04 (PCreature at +8, the rest of the 0xa8-byte CCreatureActionBase)
+008bbba0	- class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase { public:   // vtable 0x012645EC; sizeof 0x11c
+008bbba0	+ class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase {   // vtable 0x012645EC; sizeof 0x11c
+008bbba0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbcc0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008bbcc0	- class CCharString { public:
+008bbcc0	-     void* PStringData;
+008bbcc0	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+008bbcc0	-     ~CCharString();                             // 0x0099EAE0
+008bbcc0	- class CCombatActionBase { public:                      // retail sizeof 0x114
+008bbcc0	-     unsigned char _pad04[0xa8 - 4];
+008bbcc0	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008bbcc0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbcc0	- class CCreatureAction_CastWillHealLifeSpell : public CCombatActionBase { public:   // vtable 0x0127CA4C
+008bbcc0	+ class CCreatureAction_CastWillHealLifeSpell : public CCombatActionBase {   // vtable 0x0127CA4C
+008bbcc0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbd80	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008bbd80	- class CCharString { public:
+008bbd80	-     void* PStringData;
+008bbd80	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+008bbd80	-     ~CCharString();                             // 0x0099EAE0
+008bbd80	- class CCombatActionBase { public:                      // retail sizeof 0x114
+008bbd80	-     unsigned char _pad04[0xa8 - 4];
+008bbd80	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008bbd80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008bbd80	- class CCreatureAction_CastWillHealLifeSpell : public CCombatActionBase { public:   // vtable 0x0127CA4C
+008bbd80	+ class CCreatureAction_CastWillHealLifeSpell : public CCombatActionBase {   // vtable 0x0127CA4C
+008bbd80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008be430	+ // Leaf: ??0CCreatureAction_CastPhysicalShieldSpell@@QAE@ABV0@@Z
+008be430	- class CCombatActionBase { public:                  // retail sizeof 0x114 (the PDB build is 0x12c)
+008be430	-     unsigned char _body[0x114 - 4];
+008be430	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008be430	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 (the PDB build is 0x12c)
+008be430	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008be430	+     unsigned char _body[0x6c];
+008be430	- class CCreatureAction_CastPhysicalShieldSpell : public CCombatActionBase { public:   // vtable 0x0127BDCC; sizeof 0x124
+008be430	+ class CCreatureAction_CastPhysicalShieldSpell : public CCombatActionBase {   // vtable 0x0127BDCC; sizeof 0x124
+008be430	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c0300	+ // Leaf: ??0CCreatureAction_Ambush@@QAE@ABV0@@Z
+008c0300	- class CCombatActionBase { public:
+008c0300	-     unsigned char _body[0x110];
+008c0300	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008c0300	+ class CCombatActionBase : public CCreatureActionBase {
+008c0300	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c0300	+     unsigned char _body[0x6c];
+008c0300	- class CCreatureAction_Ambush : public CCombatActionBase { public:
+008c0300	+ class CCreatureAction_Ambush : public CCombatActionBase {
+008c0300	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c5d40	+ // Leaf: ??0CCreatureAction_ScorpionChargeInto@@QAE@ABV0@@Z
+008c5d40	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008c5d40	- class CCombatActionBase { public:                  // retail sizeof 0x114
+008c5d40	-     unsigned char _body[0x114 - 4];
+008c5d40	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008c5d40	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c5d40	+     unsigned char _body[0x6c];
+008c5d40	- class CCreatureAction_ScorpionChargeInto : public CCombatActionBase { public:   // vtable 0x01280ED4; retail sizeof 0x120
+008c5d40	+ class CCreatureAction_ScorpionChargeInto : public CCombatActionBase {   // vtable 0x01280ED4; retail sizeof 0x120
+008c5d40	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c9860	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008c9860	- class CCombatActionBase { public:                  // retail sizeof 0x114
+008c9860	-     unsigned char _body[0x114 - 4];
+008c9860	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008c9860	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c9860	+     unsigned char _body[0x6c];
+008c9860	- class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:   // vtable 0x01281C54
+008c9860	+ class CCreatureAction_BanditKingStuck : public CCombatActionBase {   // vtable 0x01281C54
+008c9860	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c9930	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+008c9930	- class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
+008c9930	+ class CCreatureActionBase : public CBaseObject {   // 0xA8 bytes in retail (vptr first)
+008c9930	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c9930	-     unsigned char _body[0xA8 - 4];
+008c9930	+     unsigned char _body[0xa0];
+008c9930	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008c9930	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cc5a0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+008cc5a0	- class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
+008cc5a0	+ class CCreatureActionBase : public CBaseObject {   // 0xA8 bytes in retail (vptr first)
+008cc5a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cc5a0	-     unsigned char _body[0xA8 - 4];
+008cc5a0	+     unsigned char _body[0xa0];
+008cc5a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cc5a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cef50	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008cef50	- class CCombatActionBase { public:                  // retail sizeof 0x114
+008cef50	-     unsigned char _body[0x114 - 4];
+008cef50	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008cef50	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cef50	+     unsigned char _body[0x6c];
+008cef50	- class CCreatureAction_CastAssassinRush : public CCombatActionBase { public:   // vtable 0x01284254; retail sizeof 0x138
+008cef50	+ class CCreatureAction_CastAssassinRush : public CCombatActionBase {   // vtable 0x01284254; retail sizeof 0x138
+008cef50	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf020	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008cf020	- class CCombatActionBase { public:                  // retail sizeof 0x114
+008cf020	-     unsigned char _body[0x114 - 4];
+008cf020	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008cf020	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf020	+     unsigned char _body[0x6c];
+008cf020	- class CCreatureAction_CastBattleCharge : public CCombatActionBase { public:   // vtable 0x0128439C; retail sizeof 0x130
+008cf020	+ class CCreatureAction_CastBattleCharge : public CCombatActionBase {   // vtable 0x0128439C; retail sizeof 0x130
+008cf020	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf0f0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+008cf0f0	- class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
+008cf0f0	+ class CCreatureActionBase : public CBaseObject {   // 0xA8 bytes in retail (vptr first)
+008cf0f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf0f0	-     unsigned char _body[0xA8 - 4];
+008cf0f0	+     unsigned char _body[0xa0];
+008cf0f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf0f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf190	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+008cf190	- class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
+008cf190	+ class CCreatureActionBase : public CBaseObject {   // 0xA8 bytes in retail (vptr first)
+008cf190	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf190	-     unsigned char _body[0xA8 - 4];
+008cf190	+     unsigned char _body[0xa0];
+008cf190	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008cf190	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008d5020	- class CCharString {
+008d5020	-     CCharString(const char* text, long length = -1);         // 0x0099EBF0
+008d5020	-     ~CCharString();                                          // 0x0099EAE0
+008d5020	-     void* PStringData;
+008d5020	- class CCreatureActionBase {
+008d5020	-     CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
+008d5020	-                         long c, long d);                     // 0x00693B30
+008d5020	-     unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
+008d5020	-     static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
+008d5020	-                                                                 const CCharString& name);   // 0x006924B0
+008d5020	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008d5110	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+008d5110	- class CCreatureActionBase {
+008d5110	+ class CCreatureActionBase : public CBaseObject {
+008d5110	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008d5110	-     unsigned char _pad_0x04[4];
+008d5110	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008d63f0	+ // Leaf: ??0CCreatureAction_FireMissileTest@@QAE@ABV0@@Z
+008d63f0	- class CCreatureActionBase { public:
+008d63f0	-     CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
+008d63f0	- class CCreatureAction_FireMissileTest : public CCreatureActionBase { public:   // vtable 0x01285544; sizeof 0xb4
+008d63f0	-     unsigned char _pad[0xa4];
+008d63f0	+ class CCreatureAction_FireMissileTest : public CCreatureActionBase {   // vtable 0x01285544; sizeof 0xb4
+008d63f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008e4f20	+ // Leaf: ??0CCreatureAction_ScorpionTailWithdraw@@QAE@ABV0@@Z
+008e4f20	- class CCombatActionBase { public:
+008e4f20	-     unsigned char _body[0x110];
+008e4f20	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008e4f20	+ class CCombatActionBase : public CCreatureActionBase {
+008e4f20	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008e4f20	+     unsigned char _body[0x6c];
+008e4f20	- class CCreatureAction_ScorpionTailWithdraw : public CCombatActionBase { public:
+008e4f20	+ class CCreatureAction_ScorpionTailWithdraw : public CCombatActionBase {
+008e4f20	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008e4f90	+ // Leaf: ??0CCreatureAction_ScorpionTailPlunge@@QAE@ABV0@@Z
+008e4f90	- class CCombatActionBase { public:
+008e4f90	-     unsigned char _body[0x110];
+008e4f90	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008e4f90	+ class CCombatActionBase : public CCreatureActionBase {
+008e4f90	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008e4f90	+     unsigned char _body[0x6c];
+008e4f90	- class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase { public:
+008e4f90	+ class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase {
+008e4f90	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008f57f0	- //   (the class's implicit copy is then non-trivial) and Clone's `new T(*this)` references it: base copy call, vtable
+008f57f0	+ //   (the class's implicit copy is then non-trivial) and a `new T(other)` references it (in retail Clone 0x008F57C0, here the helper below): base copy call, vtable
+008f57f0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+008f57f0	- class CCombatActionBase {                       // retail sizeof 0x114
+008f57f0	+ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+008f57f0	-     unsigned char _body[0x114 - 4];
+008f57f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008f57f0	+     unsigned char _body[0x6c];
+008f57f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008f57f0	-     CCreatureActionBase* Clone() const;
+008f57f0	- CCreatureActionBase* CCreatureAction_DragonSwoop::Clone() const
+008f57f0	+ namespace {
+008f57f0	+ // Fidelity: scaffolding, not retail. Copies one action, so that this unit holds the implicit copy constructor above, as Clone 0x008F57C0 does in retail. Never called.
+008f57f0	+ CCreatureActionBase* CopyDragonSwoop(const CCreatureAction_DragonSwoop& other)
+008f57f0	-     return (CCreatureActionBase*)new CCreatureAction_DragonSwoop(*this);
+008f57f0	+     return new CCreatureAction_DragonSwoop(other);
+00916710	- class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
+00916710	-     CCreatureActionBase(const CCreatureActionBase& other);   // 0x0062EBC0
+00916710	-     unsigned char _body[0xA8 - 4];
+00916710	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00953a80	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
+00953a80	- class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
+00953a80	+ class CCreatureActionBase : public CBaseObject {   // 0xA8 bytes in retail (vptr first)
+00953a80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00953a80	-     unsigned char _body[0xA8 - 4];
+00953a80	+     unsigned char _body[0xa0];
+00953a80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00953a80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00953bc0	+ // Leaf: ??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@ABV0@@Z
+00953bc0	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+00953bc0	- class CCombatActionBase { public:
+00953bc0	+ class CCombatActionBase : public CCreatureActionBase {
+00953bc0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00953bc0	-     unsigned char _body[0x110];
+00953bc0	+     unsigned char _body[0x6c];
+00953bc0	- class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase { public:
+00953bc0	+ class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase {
+00953bc0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00976e80	+ class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+00976e80	- class CCharString { public:                     // one pointer; the default length makes the literal convert implicitly
+00976e80	-     void* m_pData;
+00976e80	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00976e80	-     ~CCharString();                        // 0x0099EAE0
+00976e80	- class CCombatActionBase { public:
+00976e80	+ class CCombatActionBase : public CCreatureActionBase {
+00976e80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00976e80	- class CCreatureAction_JackFlash : public CCombatActionBase { public:
+00976e80	+ class CCreatureAction_JackFlash : public CCombatActionBase {
+00976e80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
