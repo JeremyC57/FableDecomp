@@ -1,0 +1,12 @@
+address	field	old	new
+00a11210	Module	_global	std
+00a13650	Module	vector<C2DLineF>	std::vector<CPlane>
+00a290e0	Module	std::_Rb_tree_iterator<CUnprovenValue_00a290e0,CUnprovenTraits_00a290e0<CUnprovenValue_00a290e0> >	std::_Rb_tree_iterator<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>
+00a2cfe0	Module	CLODStateBlock	CMeshBankStateBlock::CLODStateBlock
+00a2daf0	Module	_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std	std
+00a49c10	Module	_global	std
+00a6f1d0	Module	_global	std
+00a6fb40	Module	_global	std
+00a70280	Module	_global	std
+00a71a40	Module	SGI	std
+00a6f1d0	CompilerFlags	-	/O2 /Oy /W3 /Gr

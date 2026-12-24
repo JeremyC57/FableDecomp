@@ -1,0 +1,8 @@
+symbol	reason
+??1CLODStateBlock@@QAE@XZ	respell_batch: the text census greps `CLODStateBlock::~CLODStateBlock`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A2CFE0
+?IsLoading@C3DAnimationInfo_Methods@@QAE_NXZ	respell_batch: the text census greps `C3DAnimationInfo_Methods::IsLoading`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A23F30
+??1CLODStateBlock@@QAE@XZ	respell_batch: the text census greps `CLODStateBlock::~CLODStateBlock`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A2CFE0
+??1CClassFactory@@UAE@XZ	respell_batch: the text census greps `CClassFactory::~CClassFactory`, which also matches 2 other landed rows and 19 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A37360
+?__uninitialized_fill_n@std@@YIPAU?$pair@KUSRecordInfo@std@@@1@PAU21@IABU21@ABU__false_type@1@@Z	by hand: the text hit is another instance of the same template; the compiled object of 0x00AD62E0 does not hold this spelling
+?__copy@std@@YIPAVC3DGeneratorObject@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	by hand: the text hit is another instance of the same template; the compiled object of 0x006FBC50 does not hold this spelling
+?__destroy_aux@std@@YIXPAUSListRecord@@0ABU__false_type@1@@Z	by hand: the text hit is another instance of the same template; the compiled object of 0x006FC620 does not hold this spelling

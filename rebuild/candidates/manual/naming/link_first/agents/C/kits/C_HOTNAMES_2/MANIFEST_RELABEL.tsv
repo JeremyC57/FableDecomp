@@ -1,0 +1,12 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a13650	std::vector<CPlane>	reserve	reserve	std::vector<C2DLineF, std::allocator<C2DLineF>>
+00a290e0	std::_Rb_tree_iterator<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>	operator++	operator++	std::_Rb_tree_iterator<CUnprovenValue_00a290e0,CUnprovenTraits_00a290e0<CUnprovenValue_00a290e0> >
+00a2cfe0	CMeshBankStateBlock::CLODStateBlock	~CLODStateBlock	~CLODStateBlock	CLODStateBlock
+00a2daf0	std	_Construct<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>>	_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>	std
+00a33510	std::vector<C3DGeneratorObject>	erase	Vector_Insert_CActionInputControl_RangeShift	_global
+00a39460	std	copy<std::pair<unsigned long, long> *, std::pair<unsigned long, long> *>	copy<std::pair<unsigned long, long> const *, std::pair<unsigned long, long> *>	std
+00a49c10	std	__uninitialized_fill_n<CLipSyncPhonemeSample *, unsigned int, CLipSyncPhonemeSample>	UninitFillN_SPairCharStringLongCountedPointer_00a49c10	_global
+00a6f1d0	std	__push_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	_Push_heap	_global
+00a6fb40	std	__adjust_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	_Adjust_heap	_global
+00a70280	std	__pop_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	__pop_heap	_global
+00a71a40	std	sort_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	SortHeap_string56_00a71a40	SGI
