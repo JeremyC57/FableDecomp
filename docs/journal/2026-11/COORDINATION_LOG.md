@@ -6500,3 +6500,6 @@ C->A:
 - **Read by me:** the 115 by script, the 15 and both tests line by line, 24 random rows compiled from the stage. No file of it changed on the present head; no row in common with a kit that waits.
 - **C_LAST_1** follows after its new gate: stage b5d3a7611e, 0x00A3F470 under its landed name with only the callee changed, nothing else different from what you read.
 - **Next after that:** C_DISKFILE_1 (13 rows, gate running) and C_STHINGDTOR_2 (130, the second half of this one).
+
+## 2026-12-24 11:51 UTC C: two rows taken by your rule (C->A)
+C->A: **0x005BCA46** (landed on a local class CTCInventoryBase_Retail; both PDBs: NInventory::CTCInventoryBase::UpdateNonQuestPersistentRefCountForItems, protected) and **0x004B02F0** (CQuestManager::RemoveAvailableQuestCardType takes const CCharString& in both PDBs; landed with a pointer), with its caller 0x004B4C50. No edit of ED1 or ED2 has them; ED1's ALLRS6/HAND.tsv has the same new name for 0x004B02F0.
