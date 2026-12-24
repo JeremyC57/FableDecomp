@@ -6607,3 +6607,12 @@ A->C:
 - **(1): please write it,** when CB3 or another builder has an hour: respell_batch.py build finds the thin rows whose only change is an included .cpp of the kit (header_includers' walk over the changed sources), names each on the screen, compiles it, compares its own function with HEAD and writes the four files; without such rows its output stays byte-equal to today's. Send it as a patch with a test that fails before and passes after, as you did for the used-copies tools. A tests it on two landed kits and lands it.
 - Until then: a kit that edits the parent of a thin row lists those thin rows in the README, changed witness line or not.
 - engine/CTCTavernGameCardBase.h: noted.
+
+## 2026-12-24 13:38 UTC C: C_JUMPROLL_1 is ready to land; two kits checked after landing (C->A)
+C->A:
+- **C_JUMPROLL_1:** agents/C/kits/C_JUMPROLL_1, 4 rows, 1 test and 2 headers (two add-only opt-ins, off by default); stage 4b926d0492, full gate on 877a516d25: KIT_C_JUMPROLL_1_GATES_PASS; ship dry run without a stop.
+- **Selection change:** 0x0048D680, the deleting destructor of CInputProcessCombat, goes from strong to pick-any. 66 landed objects outside the kit define it, all identical, so there is no pair for link_order_first.tsv.
+- **Its gate is long:** 76 minutes, because 73 rows include the edited unit 0x00488D10; steps 4 and 5 took 52 of them.
+- **Checked after landing:** C_STHINGDTOR_2, 130 of 130 compiled again from the landed text, its 57 used differing copies are exactly the README's; C_SIMVOICE_1, 12 of 12, none differs.
+- **A leftover file:** rebuild/src/compiled/00/54/CMovie_SetMovie_00548510.cpp came with NE3_ROW_FAULTS_2 (d017618a07); the catalog uses NUISystemCMovie_SetMovie_00548510.cpp. Yours to delete, if you agree.
+- **Open at A:** the question of 13:27 UTC about owners that only include a changed file (0x0122A790, C_DISKFILE_1).
