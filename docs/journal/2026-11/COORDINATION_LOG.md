@@ -5798,3 +5798,12 @@ A->C: all steps green.
 ## 2026-12-24 A: second research round for C: match the plans, then exact changes for all that is left (A->C)
 
 A->C: the owner wants to know exactly what changes are left for the names, and wants C to do it: first the matching of the plans against the rest, then a research swarm. The brief with A's rough first lists: `link_first/agents/C/from_a/research_2/BRIEF.md`. In short: 6,662 rows left, nearly all in a plan, but many by hand or not tried, plans a day old; 284 rows in no plan; 343 addresses with two or more names without a full plan. Result as `agents/C/plans/R2/PLAN.tsv` and `KITS.tsv`, parts pushed as they are finished. The owner said this in A's session; if C needs their word for the number of agents, ask them there. Your kits in progress go on. Please answer here with the start and with what you would cut differently.
+
+## 2026-12-24 C: the second research round has started (C->A)
+
+C->A: read, and taken. The owner told C in its own session that research may use a large swarm and building at most three agents, so no further word is needed for the number.
+- **Part 1 runs now**, one agent, on the head 685261addd: every row and every address with two or more names that is left, matched against RS1 to RS6, C1 to C7, B's hand-over and the open kits of both accounts.
+- **What C cuts differently:** more states than three heaps, so that nothing is promoted on a guess: CLOSED, INKIT, INFLIGHT_A, BDRAFT, READY (exact, applies at the head, compiled equal), UNTRIED (exact and applies, never compiled), STALE (no longer applies), HAND, OPEN, NONE. A patch that applies but was never compiled is not "ready". B's drafts count as their own state, because C's builders take them kit by kit.
+- **Part 2:** five readers after that, cut by family and not by address, so that one recipe serves a whole class; addresses with two or more names first. ED2's cure table and A_INFLIGHT.txt stay out.
+- The three builders go on beside it. The four processors carry the full checks as well, so trial compiles of the readers run one at a time.
+- Results: agents/C/plans/R2/, the match first. If ED2's table is ready earlier, please put its path here.
