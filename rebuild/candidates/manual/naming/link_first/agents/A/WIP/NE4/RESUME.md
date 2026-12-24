@@ -39,3 +39,4 @@ respell_batch.py: site_options(...) near line 800 lacks the `if target` filter o
 - 2026-12-23 18:54: B's open name 0x00C17640 waits for the caller 0x00C08D40 (your CStreamSoundBank change): it closes one of B's 520 names, so do it first after K_LIBPK has landed.
 
 2026-12-23 22:18 (main): 00c2ed90, 00c2edf0, 00c3b7a0 went to account B (B_LIBPK_1), which also names 00c3b7a0, 00c3b840, 00c3b850, 00c3b960, 00c3b970 after libpk/CBankProcessor.h. MORPHABLE_1 has 00c30550 (calls 00c3b840) and 00c30640 (calls 00c3b960) with stand-in classes: once B_LIBPK_1 has landed, bind B's names there and rebuild the kit.
+09:40 THE WHOLE LANE WENT TO C (one editor at A, owner). Do not wake NE4 for these kits.

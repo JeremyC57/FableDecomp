@@ -9,17 +9,13 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00658620	ED1	binder	binder	hand_port	?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z	0096d380	
 00658620	ED1	self	self	hand_port	?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z	00658620	
 00662a00	ED1	binder	binder	hand_port	?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z	00663510	
-006a4df0	ED1	binder	binder	hand_port	?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z	008445a0	
-006a4df0	ED1	self	self	hand_port	?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z	006a4df0	
 006cba80	ED1	binder	binder	hand_port	?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z	0095b020	
 006cba80	ED1	self	self	hand_port	?SetNavigatorToType@CTCCreatureNavigation@@QAEXK@Z	006cba80	
 006fd040	ED1	binder	binder	hand_port	??1CSymbolMap@@UAE@XZ	01229b20	
 00700820	ED1	binder	binder	hand_port	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z	00890a50	
 00700820	ED1	self	self	hand_port	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z	00700820	
 0070b470	ED1	binder	binder	hand_port	?PeekAnimation@CTCAnimationComplex@@QBEABVCAnimateThing@@XZ	007534b0	
-0070c0d0	ED1	self	self	hand_port	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ	0070c0d0	
 0073a840	ED1	self	self	hand_port	?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ	0073a840	
-0073d250	ED1	binder	binder	hand_port	?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073da50	
 00750240	ED1	binder	binder	hand_port	?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ	007ee8f0	
 00750240	ED1	self	self	hand_port	?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ	00750240	
 007e74d0	ED1	binder	binder	hand_port	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	00cbf679	

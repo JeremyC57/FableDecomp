@@ -1,0 +1,7 @@
+address	name	evidence
+0066c2f0	CTCSoundPlayer::~CTCSoundPlayer	PDB name, one set
+006ca760	CTCHero::~CTCHero	PDB name, one set
+007b2720	CTCFishing::~CTCFishing	PDB name, one set
+009005ec	CAIStateGroup_NymphFloatAround::~CAIStateGroup_NymphFloatAround	PDB name, one set
+0090190f	CAIStateGroup_Thunder::~CAIStateGroup_Thunder	PDB name, both sets
+00903456	CAIStateGroup_ScorpionKing::~CAIStateGroup_ScorpionKing	PDB name, both sets

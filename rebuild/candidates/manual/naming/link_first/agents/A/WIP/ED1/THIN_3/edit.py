@@ -13,3 +13,6 @@ for l in open(K+'cand.txt.ok'):
     t="// %s -- %s\n// Leaf: %s\n// Unit: Option S thin row (owner ruling 2026-11-24) of 0x%s, whose file %s; it has no code of its own.\n// Retail: Fable.exe (TLC, VC7.1) @ 0x%s; the callees are named by the unit.\n#include \"../%s\"\n"%(d,what,s,p.upper(),u,a.upper(),F[p][len('rebuild/'):])
     os.makedirs(os.path.dirname(root+'/'+f),exist_ok=True); open(root+'/'+f,'w',newline='').write(t.replace('\n','\r\n') if crlf else t); R.append(a); H.append((a,p))
 open(K+'rows.txt','w').write('\n'.join(R)+'\n'); open(K+'homes.txt','w').write(''.join('%s %s\n'%x for x in H)); print(len(R),'rows')
+import shutil as _s,os as _o
+for _n in _o.listdir(_o.path.dirname(_o.path.abspath(__file__))+'/tests'):
+    _a=_n[-17:-9]; _s.copy(_o.path.dirname(_o.path.abspath(__file__))+'/tests/'+_n,'rebuild/tests/%s/%s/%s'%(_a[:2],_a[2:4],_n))

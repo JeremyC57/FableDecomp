@@ -1,23 +1,22 @@
-# E1_CALLS_3: 84 rows call landed functions by their own names
+# E1_CALLS_3: 79 rows call landed functions by their own names
 
 Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `logs/edits.patch`). No function byte changes.
 
 **Problem.** The code of these rows calls a landed function by a name that the function does not have: an invented name, or the right function with other parameter or return types. A linker finds no such function, or a stand-in that is bound to it by hand.
 
-**Change.** 84 rows of the research list RS6 (groups G005, G006 and G007) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
+**Change.** 79 rows of the research list RS6 (groups G005, G006 and G007) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
 
 **Shared headers.** Declarations only, each under its own new switch: `C2DVector.h`, `CDefClassBase.h`, `COpinionReactionManager.h`, `CSalOpenAL.h`, `CTCAnimationComplex.h`. Nothing else in them changes.
 
 | | |
 |---|---|
-| rows | 84 |
-| names corrected | 77 |
-| rows that change their own name | 12 |
+| rows | 79 |
+| names corrected | 74 |
+| rows that change their own name | 10 |
 
 ## Per line
 | row | name in the code at HEAD | now | Fable.exe | basis |
 |---|---|---|---|---|
-| 0x008445A0 | `bool CThing::IsInRange(C3DVector const &, float)` | `bool CThingPhysical::IsInRange(C3DVector const &, float) const` | 0x006A4DF0 | only the used name is in a PDB name set; Fable.exe: 1 uses go to the row |
 | 0x0096D380 | `bool CTCVillage::IsTimeBetween(void *, long)` | `bool CTCVillage::IsTimeBetween(std::vector<long, std::allocator<long>> const &, long) const` | 0x00658620 | only the used name is an STLport instance; Fable.exe: 1 uses go to the row |
 | 0x00C42DD0 | `CEAXBuffer::CEAXBuffer(CEAXListener *, unsigned long, unsigned long, long, long *)` | `CEAXBuffer::CEAXBuffer(CEAXListener *, long, long, EAXVERSION, _CHANGES **)` | 0x00C61610 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00C457E0 | `float CFractalSource_00c457e0::GetValue(void)` | `float CFloatPair::GetY(void) const` | 0x00C1BD50 | the landed name stands; Fable.exe: 1 uses go to the row |
@@ -43,7 +42,6 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 | 0x0069F9E0 | `void CTCCreatureModeManager::RestartCurrentMode(void)` | `void CTCCreatureModeManager::RefreshCurrentMode(void)` | 0x0073A840 | a PDB name set has this function (class and name) with this signature; the landed name is in none; Fable.exe: 1 uses go to the row |
 | 0x006CBA80 | `void CTCCreatureNavigation::SetNavigatorToType(long)` | `void CTCCreatureNavigation::SetNavigatorToType(unsigned long)` | 0x006CBA80 | follows the renamed row |
 | 0x006D83B0 | `void CTCCreatureModeManager::UpdateFrontMode(void)` | `void CTCCreatureModeManager::RefreshCurrentMode(void)` | 0x0073A840 | a PDB name set has this function (class and name) with this signature; the landed name is in none; Fable.exe: 2 uses go to the row |
-| 0x0070C0D0 | `CMeshDataBank * CAnimateThing::GetMeshBank_2(void)` | `CMeshDataBank const & CAnimateThing::GetMeshBank(void) const` | 0x0070C0D0 | follows the renamed row |
 | 0x0071FE70 | `void __adjust_heap(SMorphWeight *, int, int, SMorphWeight, CIsSkeletalMorphLowerPriorityThan)` | `void _Adjust_heap(SMorphWeight *, long, long, SMorphWeight, CIsSkeletalMorphLowerPriorityThan)` | 0x0071F650 | the landed name stands; Fable.exe: 2 uses go to the row |
 | 0x00732950 | `CAnimateThing * CTCAnimationComplex::GetAnimation(void)` | `CAnimateThing & CTCAnimationComplex::GetAnimation(void)` | 0x0070B460 | the landed name stands; Fable.exe: 2 uses go to the row |
 | 0x00732950 | `void CAnimateThing::UpdateFrameLogic(CAnimFrameUpdate const &)` | `void CAnimateThing::Update(CAnimateThingUpdate const &)` | 0x0070E8B0 | the landed name stands; Fable.exe: 2 uses go to the row |
@@ -86,7 +84,6 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 | 0x00663510 | `CAnimationEntry * CThingCreatureBase::GetAnimFromName(CCharString const &, long)` | `CAnimationEntry const & CThingCreatureBase::GetAnimFromName(CCharString const &, long) const` | 0x00662A00 | the landed name stands; Fable.exe: 4 uses go to the row |
 | 0x007026A0 | `CTCBase::CTCBase(CThing *)` | `CTCBase::CTCBase(CThing &)` | 0x00686800 | the landed name stands; Fable.exe: 5 uses go to the row |
 | 0x007308F0 | `void CAnimateThing::UpdateFrameLogic(CAnimFrameTime const &)` | `void CAnimateThing::Update(CAnimateThingUpdate const &)` | 0x0070E8B0 | the landed name stands; Fable.exe: 5 uses go to the row |
-| 0x0073DA50 | `std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> const * CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo, C ...` | `std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> * CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo, CKeyPai ...` | 0x0073D250 | the landed name stands; Fable.exe: 2 uses go to the row |
 | 0x00749B40 | `void CAnimateThing::UpdateFrameLogic(CAnimFrameTime const &)` | `void CAnimateThing::Update(CAnimateThingUpdate const &)` | 0x0070E8B0 | the landed name stands; Fable.exe: 5 uses go to the row |
 | 0x0074D940 | `CThingList * CThingSearchTools::PeekAllThings(void) const` | `std::list<CClass *, std::allocator<CClass *>> const & CThingSearchTools::PeekClassList(void) const` | 0x0049C770 | the landed name stands; Fable.exe: 6 uses go to the row |
 | 0x007534B0 | `CTurnState * CTCTurnSource::GetState(void)` | `CAnimateThing const & CTCAnimationComplex::PeekAnimation(void) const` | 0x0070B470 | the landed name stands; Fable.exe: 3 uses go to the row |
@@ -101,8 +98,10 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 
 **One unwind row more.** 0x01215560 is the unwind funclet of 0x00C465F0 and is compiled from the same file. Its text does not change; its object names `C2DVector::GetLength` now, so it is listed with the kit.
 
-**Checks.** CHECKS
+**Left out.** 0x006A4DF0 with its caller 0x008445A0 and 0x0070C0D0 with 0x00753930: other landed objects hold pick-any copies of these two functions under the right names, and the homes are strong; the homes have to be settled first. 0x00783850: it holds its own copies of three functions that differ from their homes 0x00783020, 0x00783090 and 0x00783110; that has to be cured together with the names of these homes.
+
+**Checks.** On c4a402682b: strict 84 of 84 (79 rows, one funclet row, four rows that include them), pre-check passed, kit tests 80 of 80, moves 28 of 28 as predicted, call targets 494 references with 0 bad, class tables 5 objects with 0 refused against HEAD (one OK, four with HEAD's verdict unchanged), objects outside the kit with an orphaned name 0, strong-definition clashes 0, rows with a changed COMDAT selection 0 of 80, pick-any gate passed with the class tables (a used copy changed: none), owner link gained 0. Copies that differ from their home: 11, all unused; nine of them are the same at HEAD, the two new ones (0x00C42DD0, 0x00CAF500) carry the name of a function whose only address in the tables is an exception funclet of its parent.
 
 ## Landing
-- Queue subject: `land: 84 rows call landed functions by their own names (E1_CALLS_3)`
+- Queue subject: `land: 79 rows call landed functions by their own names (E1_CALLS_3)`
 - Body: `Name-risk work, list RS6. The callers use the name that the called function has in the landed sources. No function byte changes.`

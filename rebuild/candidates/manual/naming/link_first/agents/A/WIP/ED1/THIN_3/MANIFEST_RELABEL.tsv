@@ -1,0 +1,13 @@
+address	module	name	manifest_name_now	manifest_module_now
+004302cd	std::_Rb_tree	~_Rb_tree	~list	std::list<T_004302cd>
+004405d0	std::_List_base	~_List_base	StdList_Dtor_004405d0	_global
+00440cb0	std::list	~list	StdList_Dtor_00440cb0	_global
+0045071a	std::_Rb_tree	_M_erase	BuildTreeArray	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough
+004519c2	std::_Rb_tree	~_Rb_tree	StdList_Dtor_004519c2	_global
+004ad960	CBulletTimeManager	~CBulletTimeManager	~CRetailTree_erase004aa650	CRetailTree_erase004aa650
+00512890	std::_List_base	~_List_base	StdList_Dtor_00512890	_global
+005142e0	std::list	~list	StdList_Dtor_005142e0	_global
+00550800	CIVCountedPointeeBase	~CIVCountedPointeeBase	sub_00550800	_global
+0056a320	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase00569a80	CRetailTree_erase00569a80
+0057988c	std::_Rb_tree	~_Rb_tree	~list	std::list<T_0057988c>
+005938d5	std::pair	`scalar_deleting_destructor'	ScalarDeletingDtor_005938d5	_global

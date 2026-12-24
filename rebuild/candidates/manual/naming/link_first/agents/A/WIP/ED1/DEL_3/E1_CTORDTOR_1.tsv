@@ -1,0 +1,19 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00457ac8	ED1	self	self	hand_port	??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z	00457ac8	
+0066c2d0	ED1	self	self	hand_port	??_GCTCSoundPlayer@@UAEPAXI@Z	0066c2d0	
+006866d0	ED1	self	self	hand_port	??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z	006866d0	
+006ca740	ED1	self	self	hand_port	??_GCTCHero@@UAEPAXI@Z	006ca740	
+00785d60	ED1	self	self	hand_port	??_GCTCVolumeContainmentTracker@@UAEPAXI@Z	00785d60	
+0079a4b0	ED1	self	self	hand_port	??_GCTCShopKeeper@@UAEPAXI@Z	0079a4b0	
+007b2700	ED1	self	self	hand_port	??_GCTCFishing@@UAEPAXI@Z	007b2700	
+007de420	ED1	self	self	hand_port	??_GCTCCreatureFlyInCircles@@UAEPAXI@Z	007de420	
+007fefa0	ED1	self	self	hand_port	??_GCTCUserActionPointBase@@UAEPAXI@Z	007fefa0	
+009005d0	ED1	self	self	hand_port	??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z	009005d0	
+009018f3	ED1	self	self	hand_port	??_GCAIStateGroup_Thunder@@UAEPAXI@Z	009018f3	
+0090343a	ED1	self	self	hand_port	??_GCAIStateGroup_ScorpionKing@@UAEPAXI@Z	0090343a	
+0066c2f0	ED1	self	self	hand_port	??1CTCSoundPlayer@@UAE@XZ	0066c2f0	
+006ca760	ED1	self	self	hand_port	??1CTCHero@@UAE@XZ	006ca760	
+007b2720	ED1	self	self	hand_port	??1CTCFishing@@UAE@XZ	007b2720	
+009005ec	ED1	self	self	hand_port	??1CAIStateGroup_NymphFloatAround@@UAE@XZ	009005ec	
+0090190f	ED1	self	self	hand_port	??1CAIStateGroup_Thunder@@UAE@XZ	0090190f	
+00903456	ED1	self	self	hand_port	??1CAIStateGroup_ScorpionKing@@UAE@XZ	00903456	

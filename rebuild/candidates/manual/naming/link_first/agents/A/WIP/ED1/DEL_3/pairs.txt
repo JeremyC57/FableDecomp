@@ -3,7 +3,7 @@
 #004e4913 ??_GCTCEntityEvents@@UAEPAXI@Z 004e3cd7 004e1bbb implicit
 #004e74dc ??_GCTCCarrying@@UAEPAXI@Z 004e748a 004e74f8 call
 0066c2d0 ??_GCTCSoundPlayer@@UAEPAXI@Z 0066ac80 0066c2f0 implicit
-006866d0 ??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z 00684420 006866f0 call
+006866d0 ??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z 00684420 006866f0 implicit
 #006b14d0 ??_GCTCPhysicsBase@@UAEPAXI@Z 006b0730 006b14f0 call
 006ca740 ??_GCTCHero@@UAEPAXI@Z 006c9fe0 006ca760 implicit
 #0070b320 ??_GCTCTextureDecal@@UAEPAXI@Z 0070a520 007099e0 implicit

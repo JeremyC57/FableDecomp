@@ -25,13 +25,23 @@ def funcs(p):
             for ra,i,t in S[k]['rel']: b[ra:ra+4]=b'\0'*4; r.append((ra,y[i]['name']))
             o[v['name']]=(bytes(b),r)
     return o
+def tabrefs(p):
+    """names that the data of the object refers to (class tables; ??_E stands for ??_G, main 2026-12-24)"""
+    S,y=coff(p); code={v['sec'] for v in y.values() if v['sec']>0 and v['type']==0x20} if 'type' in next(iter(y.values())) else set(); o=set()
+    D=open(p,'rb').read()
+    for k in range(len(S)):
+        if struct.unpack_from('<I',D,20+40*k+36)[0]&0x02000020 or D[20+40*k:28+40*k].startswith(b'.debug'): continue
+        for ra,i,t in S[k]['rel']:
+            n=y[i]['name']; o.add(n); o.add(n.replace('??_E','??_G',1))
+    return o
 def check(head,new,leaf):
+    T=tabrefs(new)
     H=funcs(head) if os.path.exists(head) else {}; N=funcs(new); r=[]
     for s,(b,rel) in N.items():
         if s==leaf or s not in homes(): continue
         a=homes()[s]; x=bytearray(ex(int(a,16),len(b)) or b'')
         for ra,_ in rel: x[ra:ra+4]=b'\0'*4
-        if bytes(x)!=b and H.get(s)!=(b,rel): r.append((a,s,len(b),any(s==q[1] for f,(c,re_) in N.items() if f!=s for q in re_)))
+        if bytes(x)!=b and H.get(s)!=(b,rel): r.append((a,s,len(b),s in T or any(s==q[1] for f,(c,re_) in N.items() if f!=s for q in re_)))
     return r
 if __name__=='__main__':
     for x in check(*sys.argv[1:4]): print(*x)

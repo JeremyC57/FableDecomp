@@ -1,4 +1,2 @@
 address	field	old	new
-0042d191	CompilerFlags	-	/O2 /Oy /W3 /Gr
 004ad960	CompilerFlags	-	/O2 /Oy /W3 /Gr
-00c55660	CompilerFlags	-	/O2 /Oy /W3 /EHsc

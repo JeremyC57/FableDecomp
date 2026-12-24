@@ -7,3 +7,5 @@ The user paused the agents; ED2 then stopped at the account's usage limit before
 5. E2_CACHEDDEF_1 after 2. The first 1,580-row table is in the repo (used_copies/CURE_TABLE.tsv); "none" of constructors and destructors in it is not final.
 2026-12-24 06:25: given to C, take out of every plan: 00c40450 00c43570 00c52a80 00c6adb0 (SDK names), 00871250 005d9380 005d9bf0, headers engine/CCreatureActionBase.h and engine/CTCInventoryItem.h
 07:30 E2_STHINGBODY_1 landed 3e9e1a70e5; CScriptThing.h given to C
+09:10 full scan of C: 7,252 used differing copies; 1113 rows of ED2 given to C (ED2 keeps agents/A/WIP/HELD_2026-12-24/ED2_KEEPS.txt)
+09:12: 0047f58b and 00597228 leave E2_CURE_1 (C cures them in C_DISKFILE_1)
