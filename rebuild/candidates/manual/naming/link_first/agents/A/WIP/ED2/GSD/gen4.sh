@@ -4,7 +4,7 @@ export K2=; git log -200 --format=%s HEAD | grep -q "LF kit E2_GETSUBDEF_2" || K
 git archive HEAD rebuild/include | tar -x -C $O/a
 [ "$K2" = open ] && (cd $O/a && git apply --unsafe-paths --include='rebuild/include/*' --directory="" $L/gsd/k2.patch 2>/dev/null || patch -s -p1 -f < <(awk '/^diff /{p=/rebuild\/include/} p' $L/gsd/k2.patch))
 rm -rf "${V:?}/rebuild/include"; cp -a $O/a/rebuild/include $V/rebuild/include; rm -f $V/draft/*.cpp
-for i in 1 2 3 4 5 6 7 8 9 10; do python3 $KEEP/GSD/gd$i.py || { echo "gd$i FAILED"; exit 1; }; done
+for i in 1 2 3 4 5 6 7 8 9 10 11; do python3 $KEEP/GSD/gd$i.py || { echo "gd$i FAILED"; exit 1; }; done
 rm -f $V/draft/00513b60.cpp $V/draft/005794c3.cpp $V/draft/00579786.cpp      # E2_LISTNAMES_1
 [ -n "$TRIAL" ] && rm -f $V/draft/005b4eba.cpp $V/draft/00646dbd.cpp $V/draft/00706b50.cpp
 for p in $V/draft/*.cpp; do a=$(basename $p .cpp); f=$(git ls-files "rebuild/src/compiled/*/*/*_$a.cpp"); mkdir -p $O/a/$(dirname $f) $O/b/$(dirname $f)

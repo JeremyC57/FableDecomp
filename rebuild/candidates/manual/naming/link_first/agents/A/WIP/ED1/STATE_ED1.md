@@ -177,3 +177,4 @@ Order: CALLS_2 -> SIG_1 -> SIG_2 -> CALLS_3 (after CALLS_1 landed) -> LINK_1+DTO
 - Later: 007ea2d0 becomes a thin row of 007ea580 (same unit); 0065d8d0 with a cure of 00659800 (both rows on no list, unclaimed).
 - newdef.sh FOLDER [KIT]: run it before every build: landed objects outside the kit that define a new own name (the clash check, early).
 - Ready, not compiled: CALLS_4 (62), CALLS_5 (43), SETPTR_1 (21, after CALLS_2 landed) + PTR_2 (19), CCPY_1 (48), PTR_1 (65). Tools: claimq.sh ROWS, inpdb.py FOLDER, who.py ADDR, edits.py ADDR.
+- 01:45 main: order CALLS_2, CALLS_3, TABDTOR_2 (C_TCHOMES_1 landed 3a94ee5e42), then the SIG kits. New later kits: DEL_1/DEL_2 (thin rows for deleting destructors and retail destructors, thintest.py), DEL_3 (constructor + thin deleting destructor + homes; edit.py).

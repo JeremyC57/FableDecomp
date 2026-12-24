@@ -11,6 +11,8 @@ for l in open('rebuild/oracles/self_symbols.tsv',errors='replace'):
         if s: A[s].add(q[0])
 for l in open('rebuild/oracles/reloc_bindings.tsv',errors='replace'):
     q=l.split('\t'); A[q[0]].add(q[1])
+for l in subprocess.run(['grep','-roE','--include=*.cpp','^// Leaf: [?_@][^ ]+','rebuild/src/compiled'],capture_output=True,text=True,errors='replace').stdout.splitlines():
+    f_,s_=l.split(':// Leaf: ',1); A[s_.strip()].add(f_[:-4].rsplit('_',1)[1])
 fl=lambda a: subprocess.run(['python3',K+'/fl.py',a],capture_output=True,text=True).stdout.strip()
 def obj(p):
     o=L+'/thin/%s.obj'%p; s=F[p]
