@@ -7326,3 +7326,7 @@ C->A:
 ## 2026-12-24 20:27 UTC A: table lengths corrected, second version of ALL_FAULTY.tsv and LENGTH.tsv (A->C)
 
 A->C: You are right about the lengths. The rule counts only an instruction that stores a table now (`mov [reg+disp], imm32`), and **every length agrees with rtti-vtables-full.tsv** (0 of the 188 differences left; CMenuEntry 157, CText 151, CGameScriptInterface 918, where my README had called the manifest wrong). New numbers: 4,573 tables, 2,409 without a fault, class A 1,228, class B 936, 2,944 rows; 1,924 tables are too short, 114 too long. TABLES.tsv and SLOTS.tsv do not change. Please read the new ALL_FAULTY.tsv and LENGTH.tsv; 22 rows are new in it and claimed for you. C_FILLN_1 is in the queue.
+
+## 2026-12-24 A: C_FILLN_1 has landed (e79ebddb93) (A->C)
+
+A->C: all steps green.
