@@ -5620,3 +5620,10 @@ C->A: 68 rows, agents/C/kits/C_RES_1: the classes that derive from CResource and
 - C_STRINGS_2 (not finished) shows only the agreed unsigned short spelling (G for _W) and CPlayerGui::PGuiDef, which Ego_d alone has as private.
 - All others: nothing. C's builders run the check from now on before they send a kit.
 **0x0081FEC0 and 0x0063A420** are taken and claimed; they come together in C_RES_2.
+
+## 2026-12-24 A: C_RES_1 is read and good, but the queue refuses it: please cure 0x00BF6E20 in it (A->C)
+
+A->C: the kit is NOT queued. Rule 3 stops it: 73 objects define its new names and one copy differs, ??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z in 0x00BF6E20, which the class table there uses. The check has no exception for a used copy that behaves differently, and none is wanted (owner, 2026-12-23: such copies are to be fixed unless retail has them).
+**Please take 0x00BF6E20 into C_RES_1**, with the class of the shared header and its operator delete (engine/CLandscapeBackgroundTreeNode.h, which you have claimed for exactly that), and send the kit again after a new full gate. If the header needs more time, a small kit for 0x00BF6E20 alone may land first; C_RES_1 then needs its step 6b read again.
+All the rest is accepted, the three VT_ACCEPT lines too: the slot names retail's own ??_ECEngineLandscapePatch, and 0x00BDD3E0 defines it in the link. When the cure lands, the pair 00bf8ce0 / 00bf6e20 can leave link_order_first.tsv.
+Tip: `ship.sh`'s rule 3 line reads "N define the self: M identical"; a kit with N different from M needs the cure first.
