@@ -1,0 +1,3180 @@
+diff --git a/rebuild/include/engine/C3DMeshStats.h b/rebuild/include/engine/C3DMeshStats.h
+index 4d59253c59..1fea63015a 100644
+--- a/rebuild/include/engine/C3DMeshStats.h
++++ b/rebuild/include/engine/C3DMeshStats.h
+@@ -1,3 +1,34 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_C3DMESHSTATS
++#ifndef FABLE_ENGINE_C3DMESHSTATS_H
++#define FABLE_ENGINE_C3DMESHSTATS_H
++#include "rebuild_abi.h"
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
++#ifndef FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#endif
++#include "engine/CMovableResource.h"
++class C3DMeshStats : public CMovableResource {
++public:
++    C3DMeshStats();                                                                                                         // 0x00A2F210 (out of line in retail)
++    virtual ~C3DMeshStats();                                                                                                 // slot 0 0x00A353F0
++    virtual void RelocateData(long, void*, void*, long);                                                                     // slot 1 0x00A2E820
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0; // slot 5 0x00BFEA08
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0; // slot 4 0x00BFEA08
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0; // slot 7 0x00BFEA08
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0; // slot 6 0x00BFEA08
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0; // slot 9 0x00BFEA08
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0; // slot 8 0x00BFEA08
++public:   // members: size only
++    unsigned char _body[0x8c];
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_C3DMESHSTATS_H
+ #define FABLE_ENGINE_C3DMESHSTATS_H
+ #include "rebuild_abi.h"
+diff --git a/rebuild/include/engine/CCompositeSurfaceCache.h b/rebuild/include/engine/CCompositeSurfaceCache.h
+index 21a3c76597..55bd4e041b 100644
+--- a/rebuild/include/engine/CCompositeSurfaceCache.h
++++ b/rebuild/include/engine/CCompositeSurfaceCache.h
+@@ -12,6 +12,9 @@
+ #include "engine/CManagedTextureOwner.h"
+ #include "engine/CEngineTextureMorph.h"
+ #include "engine/CGraphicFrame.h"
++#ifdef FABLE_RETAIL_CCOMPOSITESURFACECACHE_RELEASETEXTURE
++#include "engine/CManagedTexture.h"
++#endif
+ class CEngineSurfaceCompositionManager;
+ class CCompositeSurfaceCache : public CManagedTextureOwner {
+     friend class CEngineSurfaceCompositionManager;
+@@ -25,13 +28,24 @@ public:
+     // (0x02D8C5F0: `lea ecx,[this+20h] ; push morph ; call CEngineTextureMorph::operator=`), inline in retail (0x00BECC5B..0x00BECC73).
+     void SetCurrentMorph(const CEngineTextureMorph& morph) { CurrentMorph = morph; }
+ #endif
++#ifdef FABLE_RETAIL_CCOMPOSITESURFACECACHE_RELEASETEXTURE
++    // Opt-in (rows 0x00B2AFD0 / 0x00B2B120): Ego_r.pdb 009CC090 / FableWin.pdb 02D87A40 ?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ (slot 10, the
++    // override of CManagedTextureOwner's) and ?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ (009CBFD0 / 02D87B20; 0x00B2AFD0,
++    // same source file: expanded in ReleaseTexture). Declarations only. ManagedTexture gets its type (engine/CManagedTexture.h). No layout change.
++    virtual void ReleaseTexture();                                       // 0x00B2B120
++    void UpdateResourceSize();                                           // 0x00B2AFD0
++#endif
+ private:
+     CEngineSurfaceCompositionManager* Owner;                 // +0x1C
+     CEngineTextureMorph               CurrentMorph;          // +0x20
+     CEngineTextureMorph               CachedMorph;           // +0x34
+     unsigned long                     MipmapLevel;           // +0x48
+     CGraphicFrame                     GraphicFrame;          // +0x4C
++#ifdef FABLE_RETAIL_CCOMPOSITESURFACECACHE_RELEASETEXTURE
++    CManagedTexture                   ManagedTexture;        // +0x50
++#else
+     unsigned char                     ManagedTexture[0x8];   // +0x50 CManagedTexture (not modelled)
++#endif
+     unsigned long                     BankFileIndex;         // +0x58
+     unsigned long                     LastUsedFrame;         // +0x5C
+     double                            TimeStamp;             // +0x60
+diff --git a/rebuild/include/engine/CContainmentVolume.h b/rebuild/include/engine/CContainmentVolume.h
+index b387389b45..5e35fedd54 100644
+--- a/rebuild/include/engine/CContainmentVolume.h
++++ b/rebuild/include/engine/CContainmentVolume.h
+@@ -1,3 +1,25 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CCONTAINMENTVOLUME
++#ifndef FABLE_ENGINE_CCONTAINMENTVOLUME_H
++#define FABLE_ENGINE_CCONTAINMENTVOLUME_H
++#include "rebuild_abi.h"
++class CMovableResourceMemoryPool;
++class CPlane;
++#ifndef FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#endif
++#include "engine/CMovableResource.h"
++class CContainmentVolume : public CMovableResource {
++public:
++    virtual ~CContainmentVolume();                                                                                           // slot 0 0x00A758E0
++    virtual void RelocateData(long, void*, void*, long);                                                                     // slot 1 0x00A755A0
++public:   // members: flat class of this header
++    CPlane*                     ContainmentPlanes;           // +0x04
++    unsigned long               Size;                        // +0x08
++    CMovableResourceMemoryPool* MemoryPool;                  // +0x0c
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CCONTAINMENTVOLUME_H
+ #define FABLE_ENGINE_CCONTAINMENTVOLUME_H
+ #ifdef FABLE_RETAIL_CCONTAINMENTVOLUME
+diff --git a/rebuild/include/engine/CLandscapeBackgroundSubNodeBase.h b/rebuild/include/engine/CLandscapeBackgroundSubNodeBase.h
+index 98899296be..5d6ffe28ec 100644
+--- a/rebuild/include/engine/CLandscapeBackgroundSubNodeBase.h
++++ b/rebuild/include/engine/CLandscapeBackgroundSubNodeBase.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++#ifndef FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#endif
++#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODEBASE_H
+ #define FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODEBASE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -20,7 +29,18 @@
+ enum LANDSCAPE_EDGE_STRIP_SIDE;                              // MS forward enum, as in engine/CLandscapeTesselatorBase.h
+ class CLandscapeBackgroundTreeNode;
+ #endif
++#ifdef FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++class CLandscapeBackgroundTreeNode;
++enum LANDSCAPE_EDGE_STRIP_SIDE;
++#endif
+ class CLandscapeBackgroundSubNodeBase : public CMovableResource {
++#ifdef FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++public:
++#ifndef FABLE_RETAIL_CLANDSCAPEBACKGROUNDSUBNODEBASE_IMPLICIT_DTOR   // implicit in retail: 0x00BE8D90 and 0x00BF8D10 store the root vftable themselves
++    virtual ~CLandscapeBackgroundSubNodeBase();                                                                              // slot 0
++#endif
++private:
++#endif
+ #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+ public:
+     // Both PDBs: introducing pure virtual at byte slot16, native00BF7D08.
+diff --git a/rebuild/include/engine/CLandscapeBackgroundSubNodeSplitBranch.h b/rebuild/include/engine/CLandscapeBackgroundSubNodeSplitBranch.h
+index 1ced96d529..335175dae4 100644
+--- a/rebuild/include/engine/CLandscapeBackgroundSubNodeSplitBranch.h
++++ b/rebuild/include/engine/CLandscapeBackgroundSubNodeSplitBranch.h
+@@ -1,3 +1,29 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH
++#ifndef FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H
++#define FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H
++#include "rebuild_abi.h"
++class CLandscapeBackgroundTreeNode;
++enum LANDSCAPE_EDGE_STRIP_SIDE;
++#ifndef FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++#define FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++#endif
++#include "engine/CLandscapeBackgroundSubNodeBase.h"
++class CLandscapeBackgroundSubNodeSplitBranch : public CLandscapeBackgroundSubNodeBase {
++public:
++    virtual void RelocateData(long, void*, void*, long);                                                                     // slot 1 0x00BF8CD0
++    virtual bool IsPatch();                                                                                                  // slot 4 0x00BF8CC0
++    virtual void UpdateTesselation();                                                                                        // slot 5 0x00BF6C80
++    virtual void InvalidateEdge(long, long, long, LANDSCAPE_EDGE_STRIP_SIDE);                                                // slot 6 0x00BF6CD0
++    virtual void OnPostRelocation();                                                                                         // slot 7 0x00BF6D10
++    virtual void OnPostParentRelocation(CLandscapeBackgroundTreeNode*);                                                      // slot 8 0x00BF6D30
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: flat class of this header
++    unsigned char LeftBranch[0xe8];                          // +0x04 CLandscapeBackgroundTreeNode
++    unsigned char RightBranch[0xe8];                         // +0xec CLandscapeBackgroundTreeNode
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H
+ #define FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+diff --git a/rebuild/include/engine/CLocalDetailCacheMap.h b/rebuild/include/engine/CLocalDetailCacheMap.h
+index 61b0ce0952..383cc66d7f 100644
+--- a/rebuild/include/engine/CLocalDetailCacheMap.h
++++ b/rebuild/include/engine/CLocalDetailCacheMap.h
+@@ -291,6 +291,26 @@ public:
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(184, sizeof(CLocalDetailCacheMap::CObjectCacheGroupCollection) == 0x38);
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++// Opt-in (row 0x00BDDDE0): CLocalDetailCacheMap::CObjectTypeCollection, members (all public) in the order of Ego_r.pdb and FableWin.pdb: Type +4,
++// Primitives +8, Next +0xC, Map +0x10, SourceObjects +0x14, RenderUpdateNeeded +0x18. Retail has no SourceObjects: the flag stands at +0x14
++// (landed 0x00BDE680) and the object is 0x18 bytes (AllocVirtual(0x18) in the landed 0x00BDE860). Base CMovableResource. Retail table 0x012A7D9C:
++// slot 0 scalar deleting destructor 0x00BDF9B0, 1 RelocateData 0x00BDDDE0, 2 CanRelocateData 0x00BDD910, 3 CMovableResource::Verify 0x009D5100.
++// Functions declared only.
++class CLocalDetailPrimitiveBase;
++class CLocalDetailCacheMap::CObjectTypeCollection : public CMovableResource {
++public:
++    virtual ~CObjectTypeCollection();                                      // 0x00BDDDA0
++    virtual void RelocateData(long, void*, void*, long);                   // 0x00BDDDE0
++    virtual bool CanRelocateData(long) const;                              // 0x00BDD910
++    CLocalDetailObjectCollectionType* Type;
++    CLocalDetailPrimitiveBase* Primitives;
++    CObjectTypeCollection* Next;
++    CLocalDetailCacheMap* Map;
++    bool RenderUpdateNeeded;
++};
++FABLE_STATIC_ASSERT_AT(185, sizeof(CLocalDetailCacheMap::CObjectTypeCollection) == 0x18);
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+ FABLE_STATIC_ASSERT_AT(180, sizeof(CLocalDetailCacheMap::CFileHeader) == 0xc);
+diff --git a/rebuild/include/engine/CManagedTextureOwner.h b/rebuild/include/engine/CManagedTextureOwner.h
+index 5337934670..ab43cfeadd 100644
+--- a/rebuild/include/engine/CManagedTextureOwner.h
++++ b/rebuild/include/engine/CManagedTextureOwner.h
+@@ -1,3 +1,19 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER
++#ifndef FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
++#define FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
++#include "rebuild_abi.h"
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "engine/CResource.h"
++class CManagedTextureOwner : public CResource {
++public:
++    virtual void ReleaseTexture() = 0;                                                                                       // slot 10 0x00BFEA08
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
+ #define FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
+ // New header (chunk 767, row 0x009FD4D0). Retail RTTI .?AVCManagedTextureOwner@@ : CResource (+0) : CIVCountedPointeeBase
+diff --git a/rebuild/src/compiled/00/41/CGraphicFrameData_CGraphicFrameData_0041bdb0.cpp b/rebuild/src/compiled/00/41/CGraphicFrameData_CGraphicFrameData_0041bdb0.cpp
+index 7a2d824d3d..d1db628bbf 100644
+--- a/rebuild/src/compiled/00/41/CGraphicFrameData_CGraphicFrameData_0041bdb0.cpp
++++ b/rebuild/src/compiled/00/41/CGraphicFrameData_CGraphicFrameData_0041bdb0.cpp
+@@ -1,6 +1,5 @@
+ // CGraphicFrameData::~CGraphicFrameData() -- uninitialise if still initialised, then release the texture counted pointer
+ // Leaf: ??1CGraphicFrameData@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe @ 0x0041BDB0, 60 bytes, `ret`, no direct reference (reached from the ??_G / array helpers).
+ // Catalog label CGraphicFrameData::`scalar_deleting_destructor' names the wrong special member: nothing is freed and
+ // there is no flags argument; this is the plain destructor (the Ego_r.pdb ??_GCGraphicFrameData@@QAEPAXI@Z wraps it).
+@@ -9,30 +8,17 @@
+ // (0x00BFE9BC); Data = Info = 0.
+ // Layout: Ego_r.pdb CGraphicFrameData (27 bytes): ReferenceCount +0, Data +4, PTexture +8 (CCountedPointer<CTexture>),
+ // TLX/TLY/Width/Height/Pitch +0x10..+0x18, bitfield byte +0x1a (Alpha, BooleanAlpha, UsesSurface, SectionOfTPage,
+-// IsInitialised, ScreenGraphic); no engine/ header.
+-class CTexture;
+-#include "engine/CCountedPointer.h"
+-class CGraphicFrameData {
+-public:
+-    unsigned long             ReferenceCount;            // +0x00
+-    void*                     Data;                      // +0x04
+-    CCountedPointer<CTexture> PTexture;                  // +0x08
+-    unsigned short            TLX;                       // +0x10
+-    unsigned short            TLY;                       // +0x12
+-    unsigned short            Width;                     // +0x14
+-    unsigned short            Height;                    // +0x16
+-    unsigned short            Pitch;                     // +0x18
+-    unsigned char             Alpha : 1;                 // +0x1a
+-    unsigned char             BooleanAlpha : 1;
+-    unsigned char             UsesSurface : 1;
+-    unsigned char             SectionOfTPage : 1;
+-    unsigned char             IsInitialised : 1;
+-    unsigned char             ScreenGraphic : 1;
+-    void Uninitialise();                                 // 0x009FCBA0
+-    ~CGraphicFrameData();
+-};
+-CGraphicFrameData::~CGraphicFrameData()
++// IsInitialised, ScreenGraphic).
++// Inline: Ego_d and FableWin have it in ui_sprite.obj, no function calls this address, and retail has it expanded in 0x009FE6C0 (lib_graphic_data_bank.obj);
++//   so it is an inline function of its class, from engine/CGraphicFrame.h, and a pick-any COMDAT here.
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#include "engine/CGraphicFrame.h"
++
++// Emitter: VC7.1 puts the pick-any copy of an inline destructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
++namespace {
++void Destroy(CGraphicFrameData* data)
+ {
+-    if (IsInitialised)
+-        Uninitialise();
+-}
+\ No newline at end of file
++    data->CGraphicFrameData::~CGraphicFrameData();
++}
++}
+diff --git a/rebuild/src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp b/rebuild/src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp
+index 9755196393..0ef607fb9d 100644
+--- a/rebuild/src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp
+@@ -31,9 +31,21 @@ template <class T> struct CRetailVector {        // STLport vector (12 bytes; PD
+     unsigned int capacity() const { return _M_end_of_storage - _M_start; }
+ };
+ class CResourceList;
+-class CResource { public:                               // 0x1C bytes
+-    virtual unsigned long Sizeof() const;
+-    void* _pad04;
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CIVCountedPointeeBase.h"
++class CResource : public CIVCountedPointeeBase { public:                               // 0x1C bytes
++    
++    unsigned long Sizeof() const;
++    virtual ~CResource();
++    virtual bool UnloadResource();
++    virtual unsigned long GetUnloadableMemory() const;
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++    virtual unsigned long GetDebugMemoryInUse() const;
++    virtual void ResetDebugMemoryInUse();
++    
+     CResourceList* ResourceList;                 // +0x08
+     CResource* PrevResource;                     // +0x0c
+     CResource* NextResource;                     // +0x10
+@@ -54,7 +66,10 @@ class CTextEntry : public CResource { public:                  // vtable 0x0129B
+     CCountedPointer<CBankFileAsyncData> PFileData;   // +0x38
+     CDataBankTextEntry* Owner;                   // +0x40
+     CTextEntry(const CCountedPointer<CBankFileAsyncData>& data, CDataBankTextEntry* owner);
+-    virtual unsigned long Sizeof() const;
++    
++    virtual ~CTextEntry();                       // 0x009CB350: called by the deleting destructor 0x009CB330, so its body is not visible here
++    unsigned long Sizeof() const;
++    virtual bool UnloadResource();
+ };
+ }
+ namespace NGameText {
+diff --git a/rebuild/src/compiled/00/9c/NGameTextCTextEntry_UnloadResource_009c7e00.cpp b/rebuild/src/compiled/00/9c/NGameTextCTextEntry_UnloadResource_009c7e00.cpp
+index 9c9429b4ab..e1416d57a1 100644
+--- a/rebuild/src/compiled/00/9c/NGameTextCTextEntry_UnloadResource_009c7e00.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCTextEntry_UnloadResource_009c7e00.cpp
+@@ -1,56 +1,28 @@
+-// NGameText::CTextEntry::UnloadResource() -- unless the entry's asynchronous bank read is still pending, drop the owner's counted resource pointer (the first word of Owner); always reports true
++// NGameText::CTextEntry::UnloadResource() -- unless the entry's asynchronous bank read is still pending, let the owning bank entry drop its counted text entry; always reports true
++// Leaf: ?UnloadResource@CTextEntry@NGameText@@UAE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C7E00, length 64 bytes.
+-// Callees: CBankFileAsyncData::IsFinished() @ 0x009D54E0 (on PFileData's object), the resource's virtual slot 1 (Destroy) when its count at +4 reaches zero.
+-// Shape: as the landed CEmitterData::UnloadResource @ 0x00AF1440 but the pending case ALSO answers true (`je` to the shared `mov al,1`): the release is guarded by
+-// `!PFileData || PFileData->IsFinished()`; the release through the owner pointer with the null inside the branch and again after it. Layout: Ego_r.pdb CTextEntry (72 bytes): three CCharStrings, a CWideString, the Tags CArray (16 in the PDB, 12 in retail), PFileData at retail +0x38 (PDB +0x3c), Owner at +0x40; the chunk label "CGroupEntry" is the byte-identical twin at 0x009C7EB0.
+-class CBankFileAsyncData { public:
+-    bool IsFinished() const;                       // 0x009D54E0
+-};
+-struct CResourceObject_Retail {                    // counted object: vptr, then the reference count
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    long m_refCount;                               // +0x04
+-    void Release()
+-    {
+-        if (--m_refCount == 0)
+-            Destroy();
+-    }
+-};
+-struct CIVCountedPointer_Resource {                // the owner's counted resource pointer (one word)
+-    CResourceObject_Retail* m_p;
+-    CIVCountedPointer_Resource() : m_p(0) { }
+-    ~CIVCountedPointer_Resource() { Release(); }
+-    void Release()
+-    {
+-        if (m_p) {
+-            m_p->Release();
+-            m_p = 0;
+-        }
+-    }
+-    CIVCountedPointer_Resource& operator=(const CIVCountedPointer_Resource& other)
+-    {
+-        Release();
+-        m_p = other.m_p;
+-        if (m_p)
+-            ++m_p->m_refCount;
+-        return *this;
+-    }
+-};
+-struct CDataBankEntryOwner_Retail {                // Owner: its resource pointer is its first word
+-    CIVCountedPointer_Resource m_resource;         // +0x00
+-};
+-
+-struct CTextEntry {
+-    unsigned char               _pad[0x38];
+-    CBankFileAsyncData*         PFileData;         // +0x38 (CCountedPointer<CBankFileAsyncData>::Data)
+-    unsigned char               _padCount[4];     // the counted pointer's count block
+-    CDataBankEntryOwner_Retail* Owner;             // +0x40
+-    bool UnloadResource();
+-};
+-
+-bool CTextEntry::UnloadResource()
++// Identity: slot 2 of NGameText::CTextEntry's vftable 0x0129B4A4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: CBankFileAsyncData::IsFinished() @ 0x009D54E0, the text entry's virtual slot 1 (Delete) when its count at +4 reaches zero.
++// Shape: as CEmitterData::UnloadResource @ 0x00AF1440, but the pending case ALSO answers true (`je` to the shared `mov al,1`).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_MEMBER
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_TALK_TEXT_ENTRY_VIRTUALS_PASS32
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++bool NGameText::CTextEntry::UnloadResource()
+ {
+-    if (PFileData == 0 || PFileData->IsFinished())
+-        Owner->m_resource = CIVCountedPointer_Resource();
++    if (PFileData.IsNull() || PFileData->IsFinished())
++        Owner->Unload();
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9c/NGameTextCTextEntry_scalardeletingdestructor_009cb330.cpp b/rebuild/src/compiled/00/9c/NGameTextCTextEntry_scalardeletingdestructor_009cb330.cpp
+index 9fb86f56ef..b1fc0bf5db 100644
+--- a/rebuild/src/compiled/00/9c/NGameTextCTextEntry_scalardeletingdestructor_009cb330.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCTextEntry_scalardeletingdestructor_009cb330.cpp
+@@ -1,14 +1,7 @@
+-struct CTextEntry {
+-    void* vftable;
+-};
+-
+-void __fastcall CTextEntry_dtor(CTextEntry* entry);
+-void operator delete(void*);
+-
+-void* __fastcall CTextEntry_scalar_deleting_destructor(CTextEntry* entry, int edx_unused, unsigned int flags)
+-{
+-    CTextEntry_dtor(entry);
+-    if (flags & 1)
+-        operator delete(entry);
+-    return entry;
+-}
+\ No newline at end of file
++// NGameText::CTextEntry::`scalar deleting destructor'(unsigned int) -- calls ~CTextEntry 0x009CB350, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCTextEntry@NGameText@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CB330.
++// Identity: 0x009CB330 is slot 0 of the vftable 0x0129B4A4, which RTTI gives to NGameText::CTextEntry, and stands in no other table.
++// Option S thin row: the landed unit 0x009C8250 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp"
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp
+index d81aaf646f..3c2938c802 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp
+@@ -79,7 +79,8 @@ class CBankFileAsyncData;
+ class CGraphicInfo;
+ class CManagedTextureOwner : public CResource {          // vtable 0x0129C848; implicit dtor
+ public:
+-    virtual void ReleaseTexture() = 0;                   // slot 10
++    virtual void ReleaseTexture() = 0;
++
+ };
+ class CGraphicInfoFrame {                                // Ego_r.pdb (members not touched here)
+ public:
+@@ -94,7 +95,13 @@ class CGraphicInfoFrame::CFrameData : public CManagedTextureOwner {   // vtable
+ public:
+     CFrameData(const CGraphicInfoFrame* frame);          // 0x009FE380
+     virtual ~CFrameData();
+-    virtual void ReleaseTexture();                       // slot 10 0x009FEA00
++    virtual unsigned long GetUnloadableMemory() const;
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual unsigned long GetDebugMemoryInUse() const;
++    virtual void ResetDebugMemoryInUse();
++    virtual void ReleaseTexture();
++    
+     void ResetTexture();                                 // 0x009FE440
+     CGraphicFrame                       Frame;                   // +0x1c
+     CManagedTexture                     ManagedTexture;          // +0x20
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_GetUnloadableMemory_009fd830.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_GetUnloadableMemory_009fd830.cpp
+index d9d5fe2125..bba947e7be 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_GetUnloadableMemory_009fd830.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_GetUnloadableMemory_009fd830.cpp
+@@ -1,41 +1,33 @@
+-// CGraphicInfoFrame::CFrameData::GetUnloadableMemory() -- with an async bank read pending (+0x30): its byte count (+0x10) once it has finished, else 0; otherwise the byte length of mip level 0 of the frame's texture (+0x1c -> texture at +8), or 0 when there is none
++// CGraphicInfoFrame::CFrameData::GetUnloadableMemory() const -- with an async bank read pending (+0x30): its byte count (+0x10) once it has finished, else 0; otherwise the byte length of mip level 0 of the frame's texture
++// Leaf: ?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD830, length 64 bytes.
+-// Leaf: ?GetUnloadableMemory@CFrameData@@QAEJXZ
+-// Name fix (NF93, round 8, q11272): the stand-in CTexture_009fd830 replaced by the shared engine/CTexture.h (FABLE_RETAIL_CTEXTURE_GETLEVELBYTELENGTH,
+-//   Ego_r.pdb ?GetLevelByteLength@CTexture@@QBEJJ@Z, const), so the call binds the PDB spelling (as the landed 0x00B2BD80 does).
+-// Callees: CBankFileAsyncData::IsFinished @ 0x009D54E0 (a bool in al), CTexture::GetLevelByteLength @ 0x009F9E80 (on the texture, level 0). Shape: three
+-// `xor eax,eax` returns folded into one tail, the frame pointer walked through esi.
+-class CBankFileAsyncData { public:
+-    unsigned char _pad[0x10];
+-    long          m_byteCount;                     // +0x10
+-public:
+-    bool IsFinished() const;   // 0x009D54E0
+-};
++// Identity: slot 3 of CFrameData's vftable 0x0129C89C and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: CBankFileAsyncData::IsFinished @ 0x009D54E0 (a bool in al), CTexture::GetLevelByteLength @ 0x009F9E80 (on the texture, level 0).
++// Shape: three `xor eax,eax` returns folded into one tail, the frame pointer walked through esi.
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CGRAPHICINFO_TEXTURETYPE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+ #define FABLE_RETAIL_CTEXTURE
+ #define FABLE_RETAIL_CTEXTURE_GETLEVELBYTELENGTH
++#include "engine/CGraphicInfo.h"
++#include "engine/CBankFileAsyncData.h"
+ #include "engine/CTexture.h"                       // CTexture::GetLevelByteLength(long) const 0x009F9E80 (Ego_r.pdb QBEJJ)
+-struct CGraphicFrameData_009fd830 {
+-    unsigned char       _pad[8];
+-    CTexture*           m_pTexture;                // +0x08
+-};
+-
+-struct CFrameData {
+-    unsigned char               _pad[0x1c];
+-    CGraphicFrameData_009fd830* m_pGraphic;        // +0x1c
+-    unsigned char               _pad20[0x10];
+-    CBankFileAsyncData*         m_pAsyncRead;      // +0x30
+-    long GetUnloadableMemory();
+-};
+-
+-long CFrameData::GetUnloadableMemory()
++unsigned long CGraphicInfoFrame::CFrameData::GetUnloadableMemory() const
+ {
+-    if (m_pAsyncRead) {
+-        if (m_pAsyncRead->IsFinished())
+-            return m_pAsyncRead->m_byteCount;
++    if (!FileData.IsNull()) {
++        if (FileData->IsFinished())
++            return FileData->GetLength();
+         return 0;
+     }
+-    CGraphicFrameData_009fd830* graphic = m_pGraphic;
+-    if (graphic && graphic->m_pTexture)
+-        return graphic->m_pTexture->GetLevelByteLength(0);
++    if (Frame.FrameData && Frame.FrameData->GetTexture())
++        return Frame.FrameData->GetTexture()->GetLevelByteLength(0);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_IsResourceLoaded_009fd7f0.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_IsResourceLoaded_009fd7f0.cpp
+index 2941057125..a2527c15a9 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_IsResourceLoaded_009fd7f0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_IsResourceLoaded_009fd7f0.cpp
+@@ -1,34 +1,27 @@
+ // CGraphicInfoFrame::CFrameData::IsResourceLoaded() const -- loaded unless an asynchronous bank read (FileData +0x30) is still running
++// Leaf: ?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD7F0, length 20 bytes.
+-// Leaf: IsResourceLoaded
++// Identity: slot 4 of CFrameData's vftable 0x0129C89C and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+ // Callees: CBankFileAsyncData::IsFinished @ 0x009D54E0 (thiscall, bool in al).
+-// Name: vtable 0x0129C89C slot 4 (rtti-vtables.tsv). The CResource virtuals in FableWin.pdb are IsResourceLoaded,
+-// OnResourceLoaded, ... and slot 5 is the landed CFrameData::OnResourceLoaded (0x009FF860), so slot 4 is the
+-// CFrameData override ?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ (const, bool). Layout: Ego_r.pdb
+-// CFrameData (0x44): FileData (CCountedPointer<CBankFileAsyncData>, object word) at +0x30, as the landed
+-// StopLoading (0x009FDC20) and GetUnloadableMemory (0x009FD830).
+-// Shape: `if (p && !p->IsFinished()) return false; return true;` -- the `||` expression form gives the 32-bit
+-// `xor eax,eax` / `mov eax,1` pair instead; here the null test jumps to the shared `mov al,1`, a finished read jumps there
+-// too, and the unfinished case returns the call's own zero al (`ret` straight after the `jne`).
+-class CBankFileAsyncData { public:
+-public:
+-    bool IsFinished() const;   // 0x009D54E0
+-};
+-
+-struct CCountedPointer_BankFileAsyncData {
+-    CBankFileAsyncData* m_pObject;         // +0
+-    void*               m_pCount;          // +4
+-};
+-
+-struct CFrameData {
+-    unsigned char                     _pad[0x30];
+-    CCountedPointer_BankFileAsyncData FileData;    // +0x30
+-    bool IsResourceLoaded() const;
+-};
+-
+-bool CFrameData::IsResourceLoaded() const
++// Shape: `if (p && !p->IsFinished()) return false; return true;` -- the `||` expression form gives the 32-bit `xor eax,eax` / `mov eax,1`
++//   pair instead; here the null test jumps to the shared `mov al,1`, a finished read jumps there too, and the unfinished case returns the
++//   call's own zero al (`ret` straight after the `jne`).
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CGRAPHICINFO_TEXTURETYPE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CGraphicInfo.h"
++#include "engine/CBankFileAsyncData.h"
++bool CGraphicInfoFrame::CFrameData::IsResourceLoaded() const
+ {
+-    if (FileData.m_pObject && !FileData.m_pObject->IsFinished())
++    if (!FileData.IsNull() && !FileData->IsFinished())
+         return false;
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp b/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp
+index d427926cdb..7f0dd34874 100644
+--- a/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp
++++ b/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp
+@@ -8,13 +8,12 @@
+ // constructor @ 0x009FBEC0 runs, then the compiler stores this class's vtable (0x0129C848
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CResource { public:
+-    virtual void v00();
+-    CResource();                           // 0x009FBEC0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ 
+ class CManagedTextureOwner : public CResource { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual void ReleaseTexture() = 0;
++
+     CManagedTextureOwner();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/a0/CGraphicInfoFrameCFrameData_scalardeletingdestructor_00a010a0.cpp b/rebuild/src/compiled/00/a0/CGraphicInfoFrameCFrameData_scalardeletingdestructor_00a010a0.cpp
+index ed8b4ce643..040748a50a 100644
+--- a/rebuild/src/compiled/00/a0/CGraphicInfoFrameCFrameData_scalardeletingdestructor_00a010a0.cpp
++++ b/rebuild/src/compiled/00/a0/CGraphicInfoFrameCFrameData_scalardeletingdestructor_00a010a0.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CFrameData { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CFrameData::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CGraphicInfoFrame::CFrameData::`scalar deleting destructor'(unsigned int) -- calls ~CFrameData 0x009FE6C0, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A010A0.
++// Identity: 0x00A010A0 is slot 0 of the vftable 0x0129C89C, which RTTI gives to CGraphicInfoFrame::CFrameData, and stands in no other table.
++// Option S thin row: the landed unit 0x009FE6C0 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp"
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp
+index 6a8341a511..ea8cea2089 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp
+@@ -17,8 +17,6 @@ extern "C" void __cdecl free(void* block);   // 0x00BFEA14
+ 
+ #include "engine/CCountedPointer.h"
+ 
+-
+-
+ struct SRbTreeNode {                         // STLport _Rb_tree_node_base (+ value)
+     unsigned char colour;
+     SRbTreeNode*  parent;
+@@ -53,23 +51,37 @@ class C3DAnimation2;
+ class CBankFileAsyncData;
+ class C3DAnimationInfo;
+ 
+-class CResource {                   // the base class: vptr + 0x18 bytes, out-of-line destructor
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CIVCountedPointeeBase.h"
++class CResource : public CIVCountedPointeeBase {                   // the base class: vptr + 0x18 bytes, out-of-line destructor
+ public:
+-    virtual void v00();
+-    virtual ~CResource();                   // 0x009FC550
+-    unsigned char _body[0x18];
++    virtual ~CResource();
++    virtual bool UnloadResource();
++    virtual unsigned long GetUnloadableMemory() const;
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++    virtual unsigned long GetDebugMemoryInUse() const;
++    virtual void ResetDebugMemoryInUse();
++    
++    unsigned char _body[0x14];
+ };
+ 
+ class C3DAnimationInfo {
+ public:
+     class CAnimationData : public CResource {   // vtable 0x0129CE50
+     public:
+-        virtual void v00();
++    virtual ~CAnimationData();
++    virtual bool UnloadResource();
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++
+         CAnimationMap                       Animations;        // +0x1c
+         CCountedPointer<C3DAnimation2>      SharedAnimation;   // +0x28
+         CCountedPointer<CBankFileAsyncData> FileData;          // +0x30
+         C3DAnimationInfo*                   AnimInfo;          // +0x38
+-        ~CAnimationData();
++        
+     };
+ };
+ 
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a2d5f0.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a2d5f0.cpp
+index 3325c96445..35612f75e1 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a2d5f0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a2d5f0.cpp
+@@ -16,11 +16,8 @@
+ // +0x38 in the body. The malloc argument is popped with `add esp,4` because the result is used.
+ extern "C" void* __cdecl malloc(unsigned int size);
+ 
+-class CResource { public:
+-    virtual void v00();
+-    unsigned char _body[0x18];              // +0x04..+0x1c
+-    CResource();                            // 0x009FBEC0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ 
+ struct CRetailTree_node0x1c {               // VC6-era map/set: {head, size}
+     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x1c - 16]; };
+@@ -51,7 +48,11 @@ class C3DAnimationInfo { public:
+         unsigned char        _pad[4];       // +0x24 (map comparator/allocator slot, untouched)
+         SAnimationBuffers    m_buffers;     // +0x28
+         const C3DAnimationInfo* AnimInfo;   // +0x38
+-        virtual void v00();
++    virtual ~CAnimationData();
++    virtual bool UnloadResource();
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++
+         CAnimationData(const C3DAnimationInfo* anim_info);
+     };
+ };
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_IsResourceLoaded_00a23fc0.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_IsResourceLoaded_00a23fc0.cpp
+index 6046b5ce07..d7056eed69 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_IsResourceLoaded_00a23fc0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_IsResourceLoaded_00a23fc0.cpp
+@@ -1,26 +1,21 @@
+-// CClass_00a23fc0::vfunc_4() -- the target at +0x30's predicate @ 0x009D54E0 (tail-called), or 1 when there is no target
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A23FC0, oracle length 15 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov ecx, dword ptr [ecx + 0x30] ; test ecx, ecx ; je 0xa23fcc ; jmp 0x9d54e0 ; mov al, 1 ; ret 
+-// Tiny-body shape `QueryTarget` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-class CBankFileAsyncData { public:
+-public:
+-    bool IsFinished() const;   // 0x009D54E0
+-};
+-
+-struct CClass_00a23fc0 {
+-    unsigned char _pad[0x30];
+-    CBankFileAsyncData* m_pTarget;                    // +0x30
+-    bool vfunc_4();
+-};
+-
+-bool CClass_00a23fc0::vfunc_4()
++// C3DAnimationInfo::CAnimationData::IsResourceLoaded() const -- loaded unless the asynchronous bank read (FileData +0x30) is still running
++// Leaf: ?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A23FC0, length 15 bytes.
++// Identity: slot 4 of CAnimationData's vftable 0x0129CE50 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callee: CBankFileAsyncData::IsFinished @ 0x009D54E0 (tail jump).
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/C3DAnimationInfo.h"
++#include "engine/CBankFileAsyncData.h"
++bool C3DAnimationInfo::CAnimationData::IsResourceLoaded() const
+ {
+-    if (m_pTarget)
+-        return m_pTarget->IsFinished();
++    if (!FileData.IsNull())
++        return FileData->IsFinished();
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_scalardeletingdestructor_00a2db10.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_scalardeletingdestructor_00a2db10.cpp
+index e7373508c0..9116b3fff8 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_scalardeletingdestructor_00a2db10.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_scalardeletingdestructor_00a2db10.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CAnimationData { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CAnimationData::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// C3DAnimationInfo::CAnimationData::`scalar deleting destructor'(unsigned int) -- calls ~CAnimationData 0x00A26860, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2DB10.
++// Identity: 0x00A2DB10 is slot 0 of the vftable 0x0129CE50, which RTTI gives to C3DAnimationInfo::CAnimationData, and stands in no other table.
++// Option S thin row: the landed unit 0x00A26860 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp"
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
+index d463caeb15..7fd8a009c5 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
+@@ -7,10 +7,21 @@
+ //
+ #include "rebuild_abi.h"
+ 
+-class CResource { public:
+-    virtual void v0();
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CIVCountedPointeeBase.h"
++class CResource : public CIVCountedPointeeBase { public:
++    virtual ~CResource();
++    virtual bool UnloadResource();
++    virtual unsigned long GetUnloadableMemory() const;
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++    virtual unsigned long GetDebugMemoryInUse() const;
++    virtual void ResetDebugMemoryInUse();
++
+     CResource();                                   // 0x009FBEC0
+-    unsigned char _body[0x18];                     // ResourceList, PrevResource, NextResource, ResourceSize, LastUsedFrame (sizeof 0x1c)
++    unsigned char _body[0x14];                     // ResourceList, PrevResource, NextResource, ResourceSize, LastUsedFrame (sizeof 0x1c)
+ };
+ class CCPPointerInfo;
+ template<class T> class CCountedPointer { public:
+@@ -18,7 +29,16 @@ template<class T> class CCountedPointer { public:
+     CCountedPointer() : m_pData(0), m_pInfo(0) {}
+ };
+ class C3DMesh2; class CBankFileAsyncData; class C3DMeshInfo;
+-class C3DMeshLODInfo : public CResource { public:
++class C3DMeshLODInfo : public CResource {
++public:
++    virtual ~C3DMeshLODInfo();
++    virtual bool UnloadResource();
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++private:
++ public:
+     CCountedPointer<C3DMesh2>           Mesh;            // +0x1c
+     CCountedPointer<CBankFileAsyncData> FileData;        // +0x24
+     C3DMeshInfo*                        MeshInfo;        // +0x2c
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470.cpp b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470.cpp
+index 9490c31a85..f07ddc7cc0 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470.cpp
+@@ -20,6 +20,12 @@ class CBankFileAsyncData;
+ class C3DMeshLODInfo : public CResource {
+ public:
+     virtual ~C3DMeshLODInfo();
++    virtual bool UnloadResource();
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++
+     CCountedPointer<C3DMesh2>           Mesh;               // +0x1c
+     CCountedPointer<CBankFileAsyncData> FileData;           // +0x24
+     C3DMeshInfo*                        MeshInfo;           // +0x2c
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_OnResourceLoaded_00a25470.cpp b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_OnResourceLoaded_00a25470.cpp
+index 78327b24bb..ea9068ebdc 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_OnResourceLoaded_00a25470.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_OnResourceLoaded_00a25470.cpp
+@@ -1,31 +1,25 @@
+ // C3DMeshLODInfo::OnResourceLoaded() -- with file data present, build the mesh; when that fails remove this LOD from the owning mesh info
++// Leaf: ?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A25470, length 48 bytes.
+-// Callees: 0x00A24520 C3DMeshLODInfo::BuildMesh(bool, bool), 0x00A249A0 C3DMeshInfo::RemoveLOD(unsigned long, bool)
+-//
+-#define C3DMeshLODInfo C3DMeshLODInfoPdb
+-#include "engine/C3DMeshLODInfo.h"
+-#undef C3DMeshLODInfo   // PDB layout agrees with retail (Mesh +0x1c, FileData +0x24, MeshInfo +0x2c, LOD +0x30)
+-
+-class CCPPointerInfo { public:                                  // PDB: RefCount +0, DeleteFunc +4, Data +8
+-    unsigned long RefCount;
+-    void (__fastcall* DeleteFunc)(void* data);
+-    void* Data;
+-};
++// Identity: slot 5 of C3DMeshLODInfo's vftable 0x0129CDA4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: 0x00A24520 C3DMeshLODInfo::BuildMesh(bool, bool), 0x00A249A0 C3DMeshInfo::RemoveLOD(unsigned long, bool) const
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DMESH2_BUILDMESH
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
++#define FABLE_RETAIL_C3DMESHLODINFO
++#define FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
+ class C3DMeshInfo { public:
+ private:
+     void RemoveLOD(unsigned long lod, bool keepStats) const;   // 0x00A249A0 ?RemoveLOD@C3DMeshInfo@@ABEXK_N@Z (private; the LOD info is its friend)
+     friend class C3DMeshLODInfo;
+ public:
+ };
+-
+-struct C3DMeshLODInfo : C3DMeshLODInfoPdb {
+-private: bool BuildMesh(bool fromFileData, bool stats);       // 0x00A24520 ?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z (private)
+-public: void OnResourceLoaded();
+-};
++#include "engine/C3DMeshLODInfo.h"
+ void C3DMeshLODInfo::OnResourceLoaded()
+ {
+-    if (FileData_Data != 0) {
++    if (!FileData.IsNull()) {
+         if (!BuildMesh(true, false))
+             MeshInfo->RemoveLOD(LOD, false);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_scalardeletingdestructor_00a2b690.cpp b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_scalardeletingdestructor_00a2b690.cpp
+index 00c18e0385..0cc9e1a417 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_scalardeletingdestructor_00a2b690.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_scalardeletingdestructor_00a2b690.cpp
+@@ -9,11 +9,19 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+ class C3DMeshInfo;
+ 
+-class C3DMeshLODInfo {
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class C3DMeshLODInfo : public CResource {
+ private:
+     C3DMeshLODInfo(const C3DMeshInfo*, unsigned long);   // ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
+ public:
+-    virtual ~C3DMeshLODInfo();                          // 0x00A24470 (??1C3DMeshLODInfo@@UAE@XZ)
++    virtual ~C3DMeshLODInfo();
++    virtual bool UnloadResource();
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++
+ };
+ 
+ // TU emitter: the PDB constructor (??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z) defined with an empty body emits the vtable and with it this
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp
+index d3667fff9a..3b95cc0650 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp
+@@ -1,5 +1,5 @@
+ // C3DMeshStats::~C3DMeshStats() -- return the stats block to its handle-based memory pool, destroy and free the generator objects and the mesh-volume map, destroy the name, then the inlined CMovableResource destructor's vtable store
+-// Leaf: ??1C3DMeshStats
++// Leaf: ??1C3DMeshStats@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2F190, length 121 bytes (+ int3 padding).
+ // Label correction: catalogued as CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip (propagated); called by the
+ // scalar deleting destructor @ 0x00A353F0, slot 0 of C3DMeshStats's vtable 0x0129CF04 (the vtable stored first).
+@@ -21,9 +21,19 @@
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+ 
+ // CCharString (fable_string.h, via the pool header): ~CCharString 0x0099EAE0.
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
+ class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual void v00();
+-    ~CMovableResource() { }
++    virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ 
+ struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
+@@ -82,8 +92,15 @@ class C3DMeshStats : public CMovableResource { public:           // vtable 0x012
+     char*                   PackedNames;           // +0x74
+     unsigned short          PackedNamesSize;       // +0x78
+     bool                    AnimatedFlag;          // +0x7a
+-    virtual void v00();
+-    ~C3DMeshStats();
++    virtual ~C3DMeshStats();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    
+ };
+ 
+ C3DMeshStats::~C3DMeshStats()
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f210.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f210.cpp
+index 3275b9bca8..5f5f4425cd 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f210.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f210.cpp
+@@ -21,6 +21,13 @@
+ // Every container has an inline constructor that nulls its pointers and clears its flag, which is why
+ // the stores trail the vtable store and the CCharString call in declaration order.
+ #include "engine/C3DVector.h"
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
+ class C3DBoundingSphere { public:
+     C3DVector Center;
+     float     Radius;
+@@ -65,8 +72,18 @@ struct C3DDummyObjectPair;                 // pair<ulong, C3DDummyObject>
+ struct C3DMeshVolumePair;                  // pair<ulong, C3DMeshVolume>
+ class C3DGeneratorObject;
+ 
+-class C3DMeshStats { public:
+-    virtual void v00();                    // vtable 0x0129CF04
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class C3DMeshStats : public CMovableResource { public:
++    virtual ~C3DMeshStats();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++
+     CMovableResourceMemoryPool*          MemoryPool;         // +0x04
+     long                                 StatsMemoryHandle;  // +0x08
+     CCharString                          Name;               // +0x0C
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f270.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f270.cpp
+index b54a81bb43..8617a59f52 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f270.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f270.cpp
+@@ -12,6 +12,13 @@
+ // sets AnimatedFlag (+0x7A) from its bool argument. Every container has an inline constructor that
+ // nulls its pointers and clears its flag.
+ #include "engine/C3DVector.h"
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
+ class C3DBoundingSphere { public:
+     C3DVector Center;
+     float     Radius;
+@@ -56,8 +63,18 @@ struct C3DDummyObjectPair;                 // pair<ulong, C3DDummyObject>
+ struct C3DMeshVolumePair;                  // pair<ulong, C3DMeshVolume>
+ class C3DGeneratorObject;
+ 
+-class C3DMeshStats { public:
+-    virtual void v00();                    // vtable 0x0129CF04
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class C3DMeshStats : public CMovableResource { public:
++    virtual ~C3DMeshStats();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++
+     CMovableResourceMemoryPool*          MemoryPool;         // +0x04 (not initialised here)
+     long                                 StatsMemoryHandle;  // +0x08 (not initialised here)
+     CCharString                          Name;               // +0x0C
+diff --git a/rebuild/src/compiled/00/a3/C3DMeshStats_scalardeletingdestructor_00a353f0.cpp b/rebuild/src/compiled/00/a3/C3DMeshStats_scalardeletingdestructor_00a353f0.cpp
+index 2cac9de6b3..60652645a1 100644
+--- a/rebuild/src/compiled/00/a3/C3DMeshStats_scalardeletingdestructor_00a353f0.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshStats_scalardeletingdestructor_00a353f0.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class C3DMeshStats { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* C3DMeshStats::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// C3DMeshStats::`scalar deleting destructor'(unsigned int) -- calls ~C3DMeshStats 0x00A2F190, then deletes when bit 0 of the flags is set
++// Leaf: ??_GC3DMeshStats@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A353F0.
++// Identity: 0x00A353F0 is slot 0 of the vftable 0x0129CF04, which RTTI gives to C3DMeshStats, and stands in no other table.
++// Option S thin row: the landed unit 0x00A2F190 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp"
+diff --git a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
+index 02f03b2cc9..69d3a77e17 100644
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
+@@ -1,6 +1,6 @@
+ // CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock() -- this class's vtable (0x0129D568), the block at +8 released (0x009F2B20, `__fastcall`) when owned (+0xc), then the CIVCountedPointeeBase base's inline destructor stores its vtable (0x012354D0)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C6E0, length 32 bytes.
+-// Leaf: ??1CMemoryBlock@CSimpleMemoryPool@@QAE@XZ
++// Leaf: ??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ
+ // Shape: a non-virtual destructor in a polymorphic class, the owned byte tested before the vtable store, `ret`.
+ void* __fastcall AllocateAligned_009f2be0(unsigned long size, unsigned long alignment);   // 0x009F2BE0
+ class CMemoryAllocator { public:
+@@ -8,11 +8,14 @@ class CMemoryAllocator { public:
+ };
+ 
+ class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
++    
++    void Destroy(int flags);
++    virtual ~CIVCountedPointeeBase() { }
++    virtual void Delete() const;
++    
+     unsigned long IVRefCount;                      // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+-    ~CIVCountedPointeeBase() { }                   // inline: the vtable store
++    
+ };
+ 
+ namespace CSimpleMemoryPool {
+@@ -22,7 +25,8 @@ struct CMemoryBlock : CIVCountedPointeeBase {      // vtable 0x0129D568
+     unsigned long m_size;                          // +0x10
+     long          m_used;                          // +0x14
+     CMemoryBlock(unsigned long size);
+-    ~CMemoryBlock();
++    virtual ~CMemoryBlock();
++
+ };
+ }
+ 
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752d0.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752d0.cpp
+index 2611fce07d..25366cdd88 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752d0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752d0.cpp
+@@ -5,10 +5,14 @@
+ // Shape (family L109): `mov eax,ecx ; xor ecx,ecx`, the vtable 0x0129DC94, the three zero stores, `this` returned.
+ class CPlane;
+ class CMovableResourceMemoryPool;
+-class CContainmentVolume {
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class CContainmentVolume : public CMovableResource {
+ public:
+     CContainmentVolume();
+     virtual ~CContainmentVolume();
++    virtual void RelocateData(long, void*, void*, long);
++
+     CPlane*                     ContainmentPlanes;         // +0x04
+     unsigned long               Size;                      // +0x08
+     CMovableResourceMemoryPool* MemoryPool;                // +0x0C
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp
+index 17759eeaeb..95406d034d 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp
+@@ -1,4 +1,5 @@
+ // CContainmentVolume::~CContainmentVolume() -- release the plane array: through the movable-resource
++// Leaf: ??1CContainmentVolume@@UAE@XZ
+ // pool when one owns it (handle looked up from the block, then freed), else `delete[]`
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A752F0, length 77 bytes (+ int3 padding).
+ // Callees: CMovableResourceMemoryPool::GetHandle(void*) @ 0x00A01D40 (reads the handle stored
+@@ -27,16 +28,20 @@ struct CMovableResourceMemoryPool_Calls {
+ };
+ 
+ class CMovableResource { public:                      // vtable 0x0129B860; engine/CMovableResource.h: vptr only
+-    virtual void v00();
+-    ~CMovableResource() { }
++    virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ 
+ class CContainmentVolume : public CMovableResource { public: // vtable 0x0129DC94
+     CPlane*                           ContainmentPlanes;   // +0x04
+     unsigned long                     Size;               // +0x08
+     CMovableResourceMemoryPool_Calls* MemoryPool;         // +0x0c
+-    virtual void v00();
+-    ~CContainmentVolume();
++    virtual ~CContainmentVolume();
++    virtual void RelocateData(long, void*, void*, long);
++    
+ };
+ 
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_RelocateData_00a755a0.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_RelocateData_00a755a0.cpp
+index cf8b60e409..88aa490755 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_RelocateData_00a755a0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_RelocateData_00a755a0.cpp
+@@ -1,14 +1,11 @@
+-// Leaf: ?CContainmentVolume_RelocateData@@YIXPAVCContainmentVolume@@HJPAX1J@Z
+-#include "engine/CContainmentVolume.h"  // retyped onto the PDB layout; byte parity re-verified
+-
+-void __fastcall CContainmentVolume_RelocateData(
+-    CContainmentVolume* volume, int /*edx*/, long a1,
+-    void* oldBase, void* newBase, long a4)
++// CContainmentVolume::RelocateData(long, void* old_base, void* new_base, long) -- moves the plane pointer along with its block
++// Leaf: ?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A755A0.
++// Identity: slot 1 of CContainmentVolume's vftable 0x0129DC94 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CCONTAINMENTVOLUME
++#include "engine/CContainmentVolume.h"
++void CContainmentVolume::RelocateData(long, void* oldBase, void* newBase, long)
+ {
+-    (void)a1;
+-    (void)a4;
+-    if (volume->ContainmentPlanes) {
+-        volume->ContainmentPlanes = (CPlane*)((char*)volume->ContainmentPlanes
+-            - (char*)oldBase + (char*)newBase);
+-    }
++    if (ContainmentPlanes)
++        ContainmentPlanes = (CPlane*)((char*)ContainmentPlanes - (char*)oldBase + (char*)newBase);
+ }
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_scalardeletingdestructor_00a758e0.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_scalardeletingdestructor_00a758e0.cpp
+index 0ab413cb54..f29bdf3658 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_scalardeletingdestructor_00a758e0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_scalardeletingdestructor_00a758e0.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CContainmentVolume { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CContainmentVolume::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CContainmentVolume::`scalar deleting destructor'(unsigned int) -- calls ~CContainmentVolume 0x00A752F0, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCContainmentVolume@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A758E0.
++// Identity: 0x00A758E0 is slot 0 of the vftable 0x0129DC94, which RTTI gives to CContainmentVolume, and stands in no other table.
++// Option S thin row: the landed unit 0x00A752F0 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp"
+diff --git a/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp b/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp
+index 8576be0cd2..97c65e1939 100644
+--- a/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp
+@@ -8,8 +8,25 @@
+ // LockedFromMemoryRelocation +0xE5, MeshID +0xE8. All stores precede the vtable store; the handles are an
+ // init list (declaration order, `or eax,-1`), the zeroes too, and the two flags are body assignments in
+ // the retail order (+0xE5 before +0xE4). InverseTransform, BoneSpaceTransforms and MeshID are left alone.
+-class C3DMeshStats { public:
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
++class C3DMeshStats : public CMovableResource { public:
+     virtual ~C3DMeshStats();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++
+     void* MemoryPool;                       // +0x04 CHandleBasedMemoryPool*
+     unsigned char _stats[0x74];             // +0x08 .. +0x7B
+     C3DMeshStats();                         // 0x00A2F210
+@@ -43,6 +60,15 @@ class C3DMesh2 : public C3DMeshStats { public:
+     unsigned long MeshID;                   // +0xE8
+     C3DMesh2();
+     virtual ~C3DMesh2();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++
+ };
+ 
+ C3DMesh2::C3DMesh2()
+diff --git a/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp b/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp
+index abf96cb53a..099b8e4b26 100644
+--- a/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp
+@@ -19,6 +19,13 @@
+ //   freed and reset to -1 behind a `!= -1` test.
+ // Layout: engine/CMovableResource.h and engine/CMovableResourceMemoryPool.h are flattened records (vptr / bases as data, no
+ //   member functions), so CMovableResource (polymorphic base) and the pool's FreeResource are local declarations.
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
+ class CMovableResourceMemoryPool { public:
+     void FreeResource(long handle);                         // 0x00A62ED0
+ };
+@@ -28,12 +35,23 @@ class CCharString { public:
+     CCharStringData* PStringData;
+ };
+ class CMovableResource { public:                            // vtable 0x0129B860
+-    virtual bool CanRelocateData(long handle) const;
+-    virtual void RelocateData(long handle, void* oldAddress, void* newAddress, long size);
++    virtual ~CMovableResource();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ class C3DMeshStats : public CMovableResource {              // vtable 0x0129CF04, retail 0x7C bytes
+ public:
+-    virtual ~C3DMeshStats();                                // 0x00A2F190
++    virtual ~C3DMeshStats();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++
+     CMovableResourceMemoryPool* MemoryPool;                 // +0x04
+     long                        StatsMemoryHandle;          // +0x08
+     CCharString                 Name;                       // +0x0C
+@@ -65,6 +83,15 @@ class CMatrix3x4 { public: float M[12]; };
+ class C3DMesh2 : public C3DMeshStats {                      // vtable 0x0129DEF0
+ public:
+     virtual ~C3DMesh2();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++
+     long             MemoryHandle;                          // +0x7C
+     long             PrimMemoryHandle;                      // +0x80
+     long             BoneNameMemoryHandle;                  // +0x84
+diff --git a/rebuild/src/compiled/00/a8/C3DMesh2_scalardeletingdestructor_00a8d700.cpp b/rebuild/src/compiled/00/a8/C3DMesh2_scalardeletingdestructor_00a8d700.cpp
+index f07e562632..43036ad26c 100644
+--- a/rebuild/src/compiled/00/a8/C3DMesh2_scalardeletingdestructor_00a8d700.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMesh2_scalardeletingdestructor_00a8d700.cpp
+@@ -3,16 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A8D700, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c671): slot 0 of vtable 0x0129DEF0 (RTTI C3DMesh2); scalar-deleting body (`test [esp+8],1` only); the PDB sets list ??_EC3DMesh2@@UAEPAXI@Z (the donor build's vector form) -- confirm the spelling at landing.
+ // Callees: C3DMesh2::~C3DMesh2 0x00A895F0 (??1C3DMesh2@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the C3DMesh2::ScalarDeletingDestructor (member stand-in)
+-//   calling C3DMesh2::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class C3DMesh2 {
+-public:
+-    C3DMesh2();   // ??0C3DMesh2@@QAE@XZ
+-    virtual ~C3DMesh2();                                // 0x00A895F0 (??1C3DMesh2@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0C3DMesh2@@QAE@XZ) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-C3DMesh2::C3DMesh2() { }
++// Option S thin row: the row of the constructor 0x00A89190, ??0C3DMesh2@@QAE@XZ, stores the class's table, so VC7.1 makes this function there as a
++//   pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that constructor a second time before, with an
++//   empty body, only to make the compiler write the table.
++#include "../src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp"
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp
+index bc1577eb4f..5b086bf2db 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp
+@@ -36,8 +36,12 @@ class C3DTextureStages { public:                            // 12 bytes (PDB)
+     C3DTextureStages() : DiffuseTextureStage(-1), BumpTextureStage(-1), UseBlankTextures(false) { }
+ };
+ 
+-class C3DPrimitive2 { public:
+-    virtual void v00();
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class C3DPrimitive2 : public CMovableResource { public:
++    virtual ~C3DPrimitive2();
++    virtual void RelocateData(long, void*, void*, long);
++
+     long                                     MaterialIndex;               // +0x04
+     long                                     RepeatingMeshReps;           // +0x08
+     C3DBoundingSphere                        BoundingSphere;              // +0x0c
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp
+index f3facbf6c8..12defe3862 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp
+@@ -56,7 +56,10 @@ class C3DTextureStages { public: long DiffuseTextureStage; long BumpTextureStage
+ 
+ class CMovableResource { public:                                // vtable 0x0129B860
+     virtual ~CMovableResource() {}
+-    virtual void RelocateData();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ 
+ class C3DPrimitive2 : public CMovableResource { public:
+@@ -90,6 +93,8 @@ class C3DPrimitive2 : public CMovableResource { public:
+     CArray<unsigned long>                    MirroredTextureVertexIndexList;     // +0x94   sizeof == 0xa0
+     void FreeData();                                                      // 0x00A901E0
+     virtual ~C3DPrimitive2();
++    virtual void RelocateData(long, void*, void*, long);
++
+ };
+ 
+ C3DPrimitive2::~C3DPrimitive2()
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_CFilenames_00abef60.cpp b/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_CFilenames_00abef60.cpp
+index baec4bf40d..e938d8d39a 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_CFilenames_00abef60.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_CFilenames_00abef60.cpp
+@@ -1,27 +1,9 @@
+ // C3DMeshMaterial::CFilenames::CFilenames() -- the reference count at +4 set to 1, this class's vtable (0x0129EDB4), then the four CCharString members at +8..+0x14 default-constructed (0x0099E4B0)
++// Leaf: ??0CFilenames@C3DMeshMaterial@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABEF60, length 52 bytes.
+-// Callees: CCharString::CCharString @ 0x0099E4B0 (x4). The chunk label "CMapFilenames::CMapFilenames" is propagated; the vtable 0x0129EDB4 is C3DMeshMaterial::CFilenames'. Shape: the count stored BEFORE the vtable (a `novtable` base's inline constructor), the first string's address formed before the stores, `ret`.
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString();                                 // 0x0099E4B0
+-};
+-struct __declspec(novtable) CCountedBase {         // the base's vtable store is folded into the derived one
+-    virtual void v00();
+-    long m_references;                             // +0x04
+-    CCountedBase() : m_references(1) { }
+-};
+-namespace C3DMeshMaterial {
+-class CFilenames : public CCountedBase { public:                 // vtable 0x0129EDB4
+-    virtual void v00();
+-    CCharString m_diffuse;                         // +0x08
+-    CCharString m_normal;                          // +0x0c
+-    CCharString m_specular;                        // +0x10
+-    CCharString m_environment;                     // +0x14
+-    CFilenames();
+-};
+-}
+-
+-C3DMeshMaterial::CFilenames::CFilenames()
+-    : CCountedBase()
+-{
+-}
+\ No newline at end of file
++// Callees: CCharString::CCharString @ 0x0099E4B0 (x4). The chunk label "CMapFilenames::CMapFilenames" is propagated; the vtable 0x0129EDB4 is C3DMeshMaterial::CFilenames'.
++// Compiler-generated constructor: Ego_r.pdb and FableWin.pdb both flag it compgen=1 (C3DMeshMaterial::CFilenames declares no constructor), so it is a pick-any COMDAT. The base
++//   CIVCountedPointeeBase has a constructor of its own, which sets the count before this class's vtable is stored.
++// Option S thin row: the landed unit 0x00ABF100 (C3DMeshMaterial::LoadBinary, the same object in Ego_d and FableWin, lib_3d_mesh_material.obj) builds a CFilenames and emits this constructor;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_scalardeletingdestructor_00abf0c0.cpp b/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_scalardeletingdestructor_00abf0c0.cpp
+index f3c3ccc6c9..af1cd8b9d3 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_scalardeletingdestructor_00abf0c0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_scalardeletingdestructor_00abf0c0.cpp
+@@ -1,27 +1,7 @@
+-// C3DMeshMaterial::CFilenames::`scalar deleting destructor'(unsigned int flags) -- destroy the four CCharStrings at +0x14 down to +8 (0x0099EAE0), the CIVCountedPointeeBase base's inline destructor stores its vtable (0x012354D0), then free for flag bit 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABF0C0, length 64 bytes.
+-// Leaf: ??_GCNamedPointee_00abf0c0@@QAEPAXI@Z
+-// The chunk label is propagated; named by address. Shape: the derived class stores no vtable of its own (its vtable folds into the base's), the base's inline destructor stores the base vtable, `ret 4`.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class CCharString { public:
+-    void* m_pStringData;
+-    ~CCharString();                                // 0x0099EAE0
+-};
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
+-    unsigned long IVRefCount;                      // +4
+-    ~CIVCountedPointeeBase() { }                   // inline: the vtable store
+-};
+-struct __declspec(novtable) CNamedPointee_00abf0c0 : CIVCountedPointeeBase {
+-    CCharString m_8;                               // +0x08
+-    CCharString m_c;                               // +0x0c
+-    CCharString m_10;                              // +0x10
+-    CCharString m_14;                              // +0x14
+-    ~CNamedPointee_00abf0c0() { }
+-};
+-
+-void Kill_00abf0c0(CNamedPointee_00abf0c0* object)                      // forces the scalar deleting destructor into the object; not part of the retail body
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// C3DMeshMaterial::CFilenames::`scalar deleting destructor'(unsigned int) -- the implicit destructor expanded (four CCharString members, last first, then the root vftable), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABF0C0.
++// Identity: 0x00ABF0C0 is slot 0 of the vftable 0x0129EDB4, which RTTI gives to C3DMeshMaterial::CFilenames, and stands in no other table.
++// Option S thin row: the landed unit 0x00ABF100 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp b/rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp
+index 845da8d09d..534801e964 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp
+@@ -55,19 +55,21 @@ class CMemoryDataInputStream { public:
+     FABLE_FORCEINLINE unsigned short ReadUShort() { unsigned short value; ReadInline(&value, sizeof(value)); return value; }
+ };
+ 
+-
+ class CBankFile { public:
+     unsigned long FindIndexByFilename(const CCharString& name, long flags);   // 0x009CCDF0
+ };
+ 
+ class CIVCountedPointeeBase { public:
+     virtual ~CIVCountedPointeeBase() {}
++    virtual void Delete() const;
++
+     unsigned long IVRefCount;
+     CIVCountedPointeeBase() : IVRefCount(1) {}
+ };
+ 
+ class C3DMeshMaterial { public:
+-    class CFilenames : public CIVCountedPointeeBase { public:
++    class CFilenames : public CIVCountedPointeeBase {
++ public:
+         CCharString DiffuseMapName;
+         CCharString BumpMapName;
+         CCharString ReflectionMapName;
+diff --git a/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3550.cpp b/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3550.cpp
+index c61bf2afcf..928b647935 100644
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3550.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3550.cpp
+@@ -1,128 +1,6 @@
+-// CParticleProgram::CParticleProgram() -- default constructor: the embedded initial simulation (counted render data cleared, no memory block, then reset), the export-particle map, the render / index / group arrays, the constraint stream and the loop stack all empty, no memory block, then Clear()
+-// Leaf: ??0CParticleProgram
++// CParticleProgram::CParticleProgram() -- default constructor: the embedded initial simulation (its constructor 0x00AE0600 is expanded), the export-particle map, the render / index / group arrays, the constraint stream and the loop stack are empty; no memory block; then Clear.
++// Leaf: ??0CParticleProgram@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE3550, 285 bytes, `ret`. Called from 0x00AC3D4F and 0x00AC3E40.
+-// Callees: CParticleSimulation::Clear 0x00ADF1E0 (the inlined CParticleSimulation constructor's body),
+-//   CMemoryDataOutputStream::CMemoryDataOutputStream() 0x00996AF0, CParticleProgram::Clear 0x00AE3360 (PDB
+-//   ?Clear@CParticleProgram@@QAEXXZ; catalogued as a propagated "allocator::construct"). Vtables: CParticleProgram 0x0129F0D8,
+-//   CParticleSimulation 0x0129F0C4 (rtti-vtables.tsv).
+-// Layout: engine/CParticleProgram.h carries the Ego_r.pdb offsets, which hold only up to +0x88: retail CVectorMap is 0x10
+-//   bytes (12-byte STLport vector, empty comparator, Dirty +0x0D), every CArray is 12 bytes and CMemoryDataOutputStream 0x18,
+-//   so from ExportParticles on everything sits lower (RenderTris +0x98, IndexedTextureCoords +0xC4, BezierEnable +0xF4,
+-//   SimGroups +0xFC, Constraints +0x114, LoopStack +0x12C, MemoryHandle +0x138, MemoryPool +0x13C; 0x140 bytes). A local
+-//   model with the PDB names at the retail offsets is used. CParticleSimulation (0x80, PDB layout holds) keeps its vptr in
+-//   the CMovableResource base so its CurrentTime double makes it 8-aligned at +8 without padding its own vptr.
+-// Shape: the vptr is stored before the member constructors; the inlined CParticleSimulation constructor stores its vtable
+-//   (the CMovableResource one is dead), the counted pointer's two zero words, MemoryHandle -1 / MemoryPool 0 and calls Reset;
+-//   the vector-map and arrays are STLport vectors (`_Vector_base` with the end-of-storage word in an `_STLP_alloc_proxy`
+-//   built from an `allocator()` temporary: that model places the Constraints `lea` before the last zero word) sharing
+-//   the ebx zero register.
+-class C4DVector;
+-class CMovableResourceMemoryPool;
+-
+-class CMovableResource { public:                              // vtable 0x0129B860
+-    virtual ~CMovableResource() {}
+-};
+-
+-struct CCountedPointer_RenderData {                    // CCountedPointer<CParticleSimulationRenderData>
+-    void* Object;
+-    void* Info;
+-    CCountedPointer_RenderData() : Object(0), Info(0) {}
+-};
+-
+-class C3DBoundingBox { public: float Min[3]; float Max[3]; };
+-
+-class CParticleSimulation : public CMovableResource { public:        // 0x80 bytes, vtable 0x0129F0C4
+-    CCountedPointer_RenderData  RenderData;            // +0x04
+-    float                       Timestep;              // +0x0c
+-    bool                        TimestepChanged;       // +0x10
+-    float                       TimestepMultiplier;    // +0x14
+-    unsigned long               Size;                  // +0x18
+-    C4DVector*                  Positions;             // +0x1c
+-    C4DVector*                  LastPositions;         // +0x20
+-    C4DVector*                  SavedPositions;        // +0x24
+-    C4DVector*                  Accelerations;         // +0x28
+-    float*                      SimulationAlphas;      // +0x2c
+-    float                       MaximumAdjustment;     // +0x30
+-    float                       GravityStrength;       // +0x34
+-    float                       WindStrength;          // +0x38
+-    bool                        DraggingEnable;        // +0x3c
+-    bool                        DraggingRotational;    // +0x3d
+-    float                       DraggingStrength;      // +0x40
+-    bool                        AccelerationEnable;    // +0x44
+-    float                       GlobalDamping;         // +0x48
+-    double                      CurrentTime;           // +0x50
+-    C3DBoundingBox              BoundingBox;           // +0x58
+-    bool                        BoundingBoxValid;      // +0x70
+-    long                        MemoryHandle;          // +0x74
+-    CMovableResourceMemoryPool* MemoryPool;            // +0x78
+-    CParticleSimulation() : MemoryHandle(-1), MemoryPool(0) { Clear(); }
+-    virtual ~CParticleSimulation();                    // 0x00AE0630
+-public:
+-    void Clear();   // 0x00ADF1E0
+-};
+-
+-template <class T> struct CAllocator {                 // STLport allocator<T>: empty
+-    CAllocator() {}
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> {  // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* _M_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), _M_data(p) {}
+-};
+-template <class T> struct CVectorBase {                // STLport _Vector_base<T, allocator<T> >
+-    T*             _M_start;
+-    T*             _M_finish;
+-    CAllocProxy<T> _M_end_of_storage;
+-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) {}
+-};
+-template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
+-    CVector() : CVectorBase<T>(CAllocator<T>()) {}
+-};
+-template <class T> class CArray : public CVector<T> { public:        // retail 12 bytes: a vector
+-    CArray() {}
+-};
+-
+-struct CKeyPairCompareLess {};
+-struct CVectorMap_ExportParticles {                    // CVectorMap<CCharString, unsigned long, CKeyPairCompareLess<...>>, 0x10
+-    CVector<void*>      Vector;                        // +0x00 vector<pair<CCharString, unsigned long> >
+-    CKeyPairCompareLess Compare;                       // +0x0c
+-    bool                Dirty;                         // +0x0d
+-    CVectorMap_ExportParticles() : Dirty(false) {}
+-};
+-
+-class CMemoryDataOutputStream { public:                       // retail 0x18 bytes
+-    CMemoryDataOutputStream();                         // 0x00996AF0
+-    unsigned char _body[0x18];
+-};
+-
+-class C3DTriangle2; class C3DQuad2; class C3DClothRenderVertex; class C2DVector; class C3DGroup2;
+-
+-class CParticleProgram : public CMovableResource { public:           // retail 0x140 bytes, vtable 0x0129F0D8
+-    CParticleSimulation             InitialSimulation;     // +0x08
+-    CVectorMap_ExportParticles      ExportParticles;       // +0x88
+-    CArray<C3DTriangle2>            RenderTris;            // +0x98
+-    CArray<C3DQuad2>                RenderQuads;           // +0xa4
+-    CArray<C3DClothRenderVertex>    RenderVertices;        // +0xb0
+-    unsigned long                   NonSimCount;           // +0xbc
+-    C4DVector*                      NonSimPositions;       // +0xc0
+-    CArray<C2DVector>               IndexedTextureCoords;  // +0xc4
+-    CArray<C4DVector>               TempVertexPositions;   // +0xd0
+-    CArray<long>                    ParticleIndices;       // +0xdc
+-    CArray<long>                    VertexIndices;         // +0xe8
+-    bool                            BezierEnable;          // +0xf4
+-    float                           AveragePatchSize;      // +0xf8
+-    CArray<C3DGroup2>               SimGroups;             // +0xfc
+-    CArray<C3DGroup2>               NonSimGroups;          // +0x108
+-    CMemoryDataOutputStream         Constraints;           // +0x114
+-    CArray<long>                    LoopStack;             // +0x12c CArray<CParticleProgram::CLoopBegin>
+-    long                            MemoryHandle;          // +0x138
+-    CMovableResourceMemoryPool*     MemoryPool;            // +0x13c
+-    CParticleProgram();
+-    virtual ~CParticleProgram();
+-    void Clear();                                      // 0x00AE3360
+-};
+-
+-CParticleProgram::CParticleProgram()
+-    : MemoryHandle(-1), MemoryPool(0)
+-{
+-    Clear();
+-}
+\ No newline at end of file
++// Names: CParticleProgram::CParticleProgram and CParticleSimulation::CParticleSimulation are in lib_particle_simulation.obj in both PDBs.
++// Source: the function stands in the file of ~CParticleProgram 0x00AE3670, with the two classes and the constructor that it expands.
++#include "../src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp"
+diff --git a/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp b/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp
+index 6fb3e5f8a8..f1e02c20ad 100644
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp
+@@ -14,7 +14,7 @@
+ //   counted render-data pointer's count block).
+ // Layout: engine/CParticleProgram.h holds the right retail offsets but flattens every member to bytes and the vptr to a
+ //   `void* __vftable`, so no member destructor can be expressed through it; the members are modelled locally with the PDB
+-//   names at those offsets (as the landed ctor 0x00AE3550). Retail CVectorMap is 0x10 (12-byte STLport vector, empty
++//   names at those offsets. Retail CVectorMap is 0x10 (12-byte STLport vector, empty
+ //   comparator, Dirty), CArray a 12-byte STLport vector, CMemoryDataOutputStream 0x18, CParticleSimulation 0x80.
+ // Shape: CMovableResource's inline user dtor leaves its vtable store (twice: the simulation member, then the base);
+ //   ~vector<C3DGroup2> stays a call, the other vectors inline (their trivially destroyed elements leave no loop).
+@@ -33,7 +33,6 @@ void operator delete(void* p);                               // 0x00BFE9BC
+ 
+ #include "engine/CArray.h"
+ 
+-
+ class C3DVertexBlend2 { public: unsigned long VertexIndex; float BlendValue; };
+ class C3DGroup2 { public:                                     // 16 bytes in retail
+     long BoneIndex;                                           // +0x00
+@@ -46,9 +45,11 @@ class CCharString { public:                                   // 4 bytes
+     CCharStringData* PStringData;
+ };
+ 
++#define FABLE_RETAIL_CVECTORMAP_CTOR      // CVectorMap() clears Dirty, as retail does in 0x00AE3550
+ #include "engine/CVectorMap.h"
+ 
+ class CMemoryDataOutputStream { public:                       // retail 0x18 bytes, vtable
++    CMemoryDataOutputStream();                                // 0x00996AF0
+     virtual ~CMemoryDataOutputStream();                       // 0x00996B30
+     unsigned char _pad_0x04[0x4];
+     CArray<char> Data;                                        // +0x08
+@@ -57,6 +58,10 @@ class CMemoryDataOutputStream { public:                       // retail 0x18 byt
+ 
+ class CMovableResource { public:                              // vtable 0x0129B860
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ 
+ class C3DBoundingBox { public: float Min[3]; float Max[3]; };
+@@ -85,7 +90,10 @@ class CParticleSimulation : public CMovableResource { public:  // 0x80 bytes, vt
+     bool                        BoundingBoxValid;      // +0x70
+     long                        MemoryHandle;          // +0x74
+     CMovableResourceMemoryPool* MemoryPool;            // +0x78
+-    virtual ~CParticleSimulation() { Clear(); }        // out of line at 0x00AE0630
++    CParticleSimulation();                             // 0x00AE0600, defined below
++    virtual ~CParticleSimulation();                    // 0x00AE0630, defined below
++    virtual void RelocateData(long, void*, void*, long);
++
+     void Clear();                                      // 0x00ADF1E0
+ };
+ 
+@@ -110,10 +118,30 @@ class CParticleProgram : public CMovableResource { public:    // retail 0x140 by
+     CArray<CLoopBegin>              LoopStack;             // +0x12c
+     long                            MemoryHandle;          // +0x138
+     CMovableResourceMemoryPool*     MemoryPool;            // +0x13c
++    CParticleProgram();                                    // 0x00AE3550, defined below
+     virtual ~CParticleProgram();
++    virtual void RelocateData(long, void*, void*, long);
++
+     void Clear();                                          // 0x00AE3360
+ };
+ 
++CParticleSimulation::CParticleSimulation()                  // 0x00AE0600; expanded in 0x00AE3550 below, as in retail
++    : MemoryHandle(-1), MemoryPool(0)
++{
++    Clear();
++}
++
++CParticleSimulation::~CParticleSimulation()                 // 0x00AE0630; expanded in ~CParticleProgram below, in 0x00AE6070 and in 0x00AE8520, as in retail
++{
++    Clear();
++}
++
++CParticleProgram::CParticleProgram()                        // 0x00AE3550
++    : MemoryHandle(-1), MemoryPool(0)
++{
++    Clear();
++}
++
+ CParticleProgram::~CParticleProgram()
+ {
+     Clear();
+diff --git a/rebuild/src/compiled/00/ae/CParticleProgram_scalardeletingdestructor_00ae8520.cpp b/rebuild/src/compiled/00/ae/CParticleProgram_scalardeletingdestructor_00ae8520.cpp
+index 44c5ee59ed..1809037904 100644
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_scalardeletingdestructor_00ae8520.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_scalardeletingdestructor_00ae8520.cpp
+@@ -1,14 +1,7 @@
+-class CParticleProgram { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CParticleProgram_dtor(CParticleProgram* program);
+-void operator delete(void*);
+-
+-void* __fastcall CParticleProgram_scalar_deleting_destructor(CParticleProgram* program, int edx_unused, unsigned int flags)
+-{
+-    CParticleProgram_dtor(program);
+-    if (flags & 1)
+-        operator delete(program);
+-    return program;
+-}
+\ No newline at end of file
++// CParticleProgram::`scalar deleting destructor'(unsigned int) -- calls ~CParticleProgram 0x00AE3670, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCParticleProgram@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE8520.
++// Identity: 0x00AE8520 is slot 0 of the vftable 0x0129F0D8, which RTTI gives to CParticleProgram, and stands in no other table.
++// Option S thin row: the landed unit 0x00AE3670 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp"
+diff --git a/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0600.cpp b/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0600.cpp
+index 62d825a345..cf1bac6c43 100644
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0600.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0600.cpp
+@@ -12,56 +12,6 @@
+ // TimestepMultiplier 1, GlobalDamping 0.25, and the MemoryHandle release through MemoryPool).
+ // Shape: the derived vtable store (the empty inline CMovableResource constructor's store is dead), the counted pointer's
+ // two zero words, `MemoryHandle(-1), MemoryPool(0)` from one zero register, then `Clear();` in the body.
+-#include "engine/CCountedPointer.h"
+-
+-class CMovableResourceMemoryPool;
+-
+-class CMovableResource {                                    // 4 bytes (the vtable)
+-public:
+-    CMovableResource() { }
+-    virtual ~CMovableResource() { }
+-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size) = 0;
+-};
+-
+-class C4DVector { public: float X, Y, Z, W; };
+-#include "engine/C3DVector.h"
+-class C3DBoundingBox { public: C3DVector Min; C3DVector Max; };
+-class CParticleSimulationRenderData;
+-
+-class CParticleSimulation : public CMovableResource {      // Ego_r.pdb, 128 bytes
+-public:
+-    CCountedPointer<CParticleSimulationRenderData> RenderData;   // +0x04
+-    float                       Timestep;                   // +0x0C
+-    bool                        TimestepChanged;            // +0x10
+-    float                       TimestepMultiplier;         // +0x14
+-    unsigned long               Size;                       // +0x18
+-    C4DVector*                  Positions;                  // +0x1C
+-    C4DVector*                  LastPositions;              // +0x20
+-    C4DVector*                  SavedPositions;             // +0x24
+-    C4DVector*                  Accelerations;              // +0x28
+-    float*                      SimulationAlphas;           // +0x2C
+-    float                       MaximumAdjustment;          // +0x30
+-    float                       GravityStrength;            // +0x34
+-    float                       WindStrength;               // +0x38
+-    bool                        DraggingEnable;             // +0x3C
+-    bool                        DraggingRotational;         // +0x3D
+-    float                       DraggingStrength;           // +0x40
+-    bool                        AccelerationEnable;         // +0x44
+-    float                       GlobalDamping;              // +0x48
+-    double                      CurrentTime;                // +0x50
+-    C3DBoundingBox              BoundingBox;                // +0x58
+-    bool                        BoundingBoxValid;           // +0x70
+-    long                        MemoryHandle;               // +0x74
+-    CMovableResourceMemoryPool* MemoryPool;                 // +0x78
+-
+-    CParticleSimulation();
+-    virtual ~CParticleSimulation();
+-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size);   // 0x00ADFC60
+-    void Clear();                                           // 0x00ADF1E0
+-};
+-
+-CParticleSimulation::CParticleSimulation()
+-    : MemoryHandle(-1), MemoryPool(0)
+-{
+-    Clear();
+-}
+\ No newline at end of file
++// Option S thin row: the unit 0x00AE3670 (~CParticleProgram) defines this constructor as an ordinary function (the PDBs have both in lib_particle_simulation.obj);
++//   it is included below with no code of its own.
++#include "../src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp"
+diff --git a/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp b/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp
+index 7111ff3267..f62b6e30ed 100644
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp
+@@ -6,52 +6,6 @@
+ // CMovableResource (rtti-vtables.tsv): the chunk label (~CEngineLandscapePatch) is propagated from the byte-identical shape @ 0x00BF3A40 (whose vtable is
+ // CEngineLandscapePatch's). Shape: the counted pointer's release re-reads the block pointer after the decrement (`dec [eax] ; mov eax,[esi+8] ; cmp [eax],0`:
+ // the decrement may alias the member) and again for the delete; the object and block words are zeroed after the test, before the base vtable store.
+-
+-struct SCountBlock {                               // the counted pointer's shared block
+-    long         m_count;                          // +0x00
+-    void (__fastcall* m_pfnDestroy)(void*);        // +0x04
+-    void*        m_pObject;                        // +0x08
+-};
+-
+-struct CCountedResourcePointer {
+-    void*        m_pObject;                        // +0x00
+-    SCountBlock* m_pBlock;                         // +0x04
+-    ~CCountedResourcePointer()
+-    {
+-        if (m_pBlock) {
+-            --m_pBlock->m_count;
+-            if (m_pBlock->m_count == 0) {
+-                m_pBlock->m_pfnDestroy(m_pBlock->m_pObject);
+-                operator delete(m_pBlock);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pBlock = 0;
+-    }
+-};
+-
+-class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual ~CMovableResource() { }
+-};
+-
+-class CParticleSimulation : public CMovableResource { public:    // vtable 0x0129F0C4
+-    CCountedResourcePointer m_resource;            // +0x04
+-    virtual ~CParticleSimulation();
+-public:
+-    void Clear();   // 0x00ADF1E0
+-};
+-
+-CParticleSimulation::~CParticleSimulation()
+-{
+-    Clear();
+-}
+-
+-// VC7.1 emits the class's vtable and scalar deleting destructor in a translation unit that constructs it; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CParticleSimulation;
+-}
+-}
+\ No newline at end of file
++// Option S thin row: the unit 0x00AE3670 (~CParticleProgram) defines this destructor as an ordinary function (all three PDBs have both classes' destructors in lib_particle_simulation.obj);
++//   it is included below with no code of its own.
++#include "../src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp"
+diff --git a/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp b/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
+index a776160bd7..ee1ef7353e 100644
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
+@@ -6,53 +6,6 @@
+ // CMovableResource (rtti-vtables.tsv): the chunk label (~CEngineLandscapePatch) is propagated from the byte-identical shape @ 0x00BF3A40 (whose vtable is
+ // CEngineLandscapePatch's). Shape: the counted pointer's release re-reads the block pointer after the decrement (`dec [eax] ; mov eax,[esi+8] ; cmp [eax],0`:
+ // the decrement may alias the member) and again for the delete; the object and block words are zeroed after the test, before the base vtable store.
+-void __cdecl operator delete(void* block);   // MSVCR71 import thunk 0x00BFE9BC
+-
+-struct SCountBlock {                               // the counted pointer's shared block
+-    long         m_count;                          // +0x00
+-    void (__fastcall* m_pfnDestroy)(void*);        // +0x04
+-    void*        m_pObject;                        // +0x08
+-};
+-
+-struct CCountedResourcePointer {
+-    void*        m_pObject;                        // +0x00
+-    SCountBlock* m_pBlock;                         // +0x04
+-    ~CCountedResourcePointer()
+-    {
+-        if (m_pBlock) {
+-            --m_pBlock->m_count;
+-            if (m_pBlock->m_count == 0) {
+-                m_pBlock->m_pfnDestroy(m_pBlock->m_pObject);
+-                operator delete(m_pBlock);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pBlock = 0;
+-    }
+-};
+-
+-class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual ~CMovableResource() { }
+-};
+-
+-class CParticleSimulation : public CMovableResource { public:    // vtable 0x0129F0C4
+-    CCountedResourcePointer m_resource;            // +0x04
+-    virtual ~CParticleSimulation();
+-public:
+-    void Clear();   // 0x00ADF1E0
+-};
+-
+-CParticleSimulation::~CParticleSimulation()
+-{
+-    Clear();
+-}
+-
+-// VC7.1 emits the class's vtable and scalar deleting destructor in a translation unit that constructs it; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CParticleSimulation;
+-}
+-}
+\ No newline at end of file
++// Option S thin row: the unit 0x00AE3670 (~CParticleProgram) defines the class's destructor 0x00AE0630, stores the vftable 0x0129F0C4 and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp"
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp
+index e0169cf7da..8bceaf2ad1 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp
+@@ -1,37 +1,15 @@
+-// NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(unsigned long size) -- base CResource(), own vtable, four null members, the size
++// NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(CParticleEmitterInfo& owner) -- base CResource(), own vtable, two null counted pointers, the owner
++// Leaf: ??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF19A0, length 41 bytes.
+ // Callees: CResource::CResource @ 0x009FBEC0. This class's vtable is 0x0129F354
+ // (rtti-vtables.tsv: NParticleEngine::CParticleEmitterInfo::CEmitterData). CResource spans
+ // +0..+0x1c. The vtable store precedes the four register-zeroed stores at +0x1c..+0x28 (an
+ // embedded member object with an inline constructor); the argument is assigned to +0x2c in the body.
+-class CResource { public:
+-    virtual void v00();
+-    unsigned char _body[0x18];              // +0x04..+0x1c
+-    CResource();                            // 0x009FBEC0
+-};
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY   // 0x00AF1BD0 calls both pointer destructors
++#include "engine/NParticleEngine_CParticleEmitterInfo.h"
+ 
+-struct SEmitterBuffers {                    // four raw pointers, nulled by the inline constructor
+-    void* m_pEmitters;                      // +0x00
+-    void* m_pParticles;                     // +0x04
+-    void* m_pTextures;                      // +0x08
+-    void* m_pOwner;                         // +0x0c
+-    SEmitterBuffers() : m_pEmitters(0), m_pParticles(0), m_pTextures(0), m_pOwner(0) { }
+-};
+-
+-namespace NParticleEngine {
+-class CParticleEmitterInfo { public:
+-    class CEmitterData : public CResource { public:       // vtable 0x0129F354
+-        SEmitterBuffers m_buffers;          // +0x1c
+-        unsigned long   m_size;             // +0x2c
+-        virtual void v00();
+-        CEmitterData(unsigned long size);
+-    };
+-};
+-}
+-
+-NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(unsigned long size)
++NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(CParticleEmitterInfo& owner)
+     : CResource()
+-    , m_buffers()
+ {
+-    m_size = size;
++    Owner = &owner;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp
+index 18c5fb86e5..e26298b940 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp
+@@ -3,57 +3,19 @@
+ // Callees: CBankFileAsyncData::IsFinished() @ 0x009D54E0 (on the async record at +0x1c), the counted object's virtual slot 1 (Destroy) when its count at +4
+ // reaches zero. Shape: the pending test returns the IsFinished result's zero byte straight (`pop esi ; ret`); the release is the landed counted-pointer
+ // Unload shape (test, `dec [ecx+4] ; jne`, `call [eax+4]`, null inside the branch, null again) applied through the holder pointer at +0x2c, then `mov al,1`.
+-// No PDB layout for CEmitterData; member names are descriptive.
+-class CBankFileAsyncData { public:
+-    bool IsFinished() const;                       // 0x009D54E0
+-};
++// Leaf: ?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
++// Identity: slot 2 of the vftable 0x0129F354 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb. Members: Ego_r.pdb CEmitterData.
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CBankFileAsyncData.h"
++#include "engine/NParticleEngine_CParticleEmitterInfo.h"
+ 
+-struct CResourceObject {                           // counted object: vptr, then the reference count
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    long m_refCount;                               // +0x04
+-    void Release()
+-    {
+-        if (--m_refCount == 0)
+-            Destroy();
+-    }
+-};
+-
+-struct CIVCountedPointer_Resource {
+-    CResourceObject* m_p;
+-    CIVCountedPointer_Resource() : m_p(0) { }
+-    ~CIVCountedPointer_Resource() { Release(); }
+-    void Release()
+-    {
+-        if (m_p) {
+-            m_p->Release();
+-            m_p = 0;
+-        }
+-    }
+-    CIVCountedPointer_Resource& operator=(const CIVCountedPointer_Resource& other)
+-    {
+-        Release();
+-        m_p = other.m_p;
+-        if (m_p)
+-            ++m_p->m_refCount;
+-        return *this;
+-    }
+-};
+-
+-struct CEmitterData {
+-    unsigned char               _pad[0x1c];
+-    CBankFileAsyncData*         m_pAsyncData;      // +0x1c
+-    unsigned char               _pad20[0x0c];
+-    CIVCountedPointer_Resource* m_pResourceHolder; // +0x2c
+-    bool UnloadResource();
+-};
+-
+-bool CEmitterData::UnloadResource()
++bool NParticleEngine::CParticleEmitterInfo::CEmitterData::UnloadResource()
+ {
+-    if (m_pAsyncData != 0) {
+-        if (!m_pAsyncData->IsFinished())
++    if (FileData.Data != 0) {
++        if (!FileData.Data->IsFinished())
+             return false;
+     }
+-    *m_pResourceHolder = CIVCountedPointer_Resource();
++    Owner->Data.Reset(0);
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
+index 788933bc3f..9e9e63e89b 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
+@@ -1,22 +1,7 @@
+-#pragma optimize("t", on)
+-class CResource {
+-public:
+-    virtual ~CResource();   // 0x009FC550
+-};
+-// Naming (NF423, 2026-11-25): the member release 0x00AE94A0 now binds its PDB spelling ??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ (FableWin.pdb name set; the self row's
+-//   Leaf), called on the member through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?DestructFirstMember_00ae94a0@@YIXPAX@Z. Object otherwise unchanged.
+-// Naming (NF423, 2026-11-25): the member release 0x009A4400 now binds its PDB spelling ??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ (FableWin.pdb name set; the self row's
+-//   Leaf), the same way; was the free stand-in ?DestructSecondMember_009a4400@@YIXPAX@Z. Object otherwise unchanged.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+-#include "engine/CCountedPointer.h"
+-namespace NParticleEngine { class CParticleEmitter; }
+-class CBankFileAsyncData;
+-void* __fastcall CEmitterData_CompositeScalarDeletingDestructor(void* emitter, int, unsigned int flags)
+-{
+-    reinterpret_cast<CCountedPointer<NParticleEngine::CParticleEmitter>*>(static_cast<unsigned char*>(emitter) + 36)->CCountedPointer<NParticleEngine::CParticleEmitter>::~CCountedPointer();
+-    reinterpret_cast<CCountedPointer<CBankFileAsyncData>*>(static_cast<unsigned char*>(emitter) + 28)->CCountedPointer<CBankFileAsyncData>::~CCountedPointer();
+-    ((CResource*)(emitter))->CResource::~CResource();
+-    if (flags & 1)
+-        operator delete(emitter);
+-    return emitter;
+-}
+\ No newline at end of file
++// NParticleEngine::CParticleEmitterInfo::CEmitterData::`scalar deleting destructor'(unsigned int) -- the implicit destructor expanded (~CCountedPointer<CParticleEmitter> 0x00AE94A0, ~CCountedPointer<CBankFileAsyncData> 0x009A4400, ~CResource 0x009FC550), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF1BD0.
++// Identity: 0x00AF1BD0 is slot 0 of the vftable 0x0129F354, which RTTI gives to NParticleEngine::CParticleEmitterInfo::CEmitterData, and stands in no other table.
++// Option S thin row: the landed unit 0x00AF19A0 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_ReleaseTexture_00b2b120.cpp b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_ReleaseTexture_00b2b120.cpp
+index c4fb922921..9dae5906e1 100644
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_ReleaseTexture_00b2b120.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_ReleaseTexture_00b2b120.cpp
+@@ -1,69 +1,14 @@
+ // CCompositeSurfaceCache::ReleaseTexture() -- when the frame's smaller dimension exceeds the owner's minimum surface size, drop one mipmap level through the owner's texture manager and refresh the resource size
++// Leaf: ?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2B120, length 94 bytes (+ int3 padding).
+ // Callees: CTextureManager::ReduceMipmapLevel(CGraphicFrame&, CManagedTexture&, ulong) @ 0x00A69F70
+ // (the texture manager embedded at +0x9d4 of the owner; result dropped), then the inlined
+ // UpdateResourceSize (CGraphicFrameData::Sizeof @ 0x009FCBF0, CResource::SetResourceSize @ 0x009FBF20,
+-// landed shape 0x00B2AFD0). Retail offsets: Owner +0x1c, GraphicFrame +0x4c, ManagedTexture +0x50
++// 0x00B2AFD0). Retail offsets: Owner +0x1c, GraphicFrame +0x4c, ManagedTexture +0x50
+ // (PDB +0x54/+0x58: the two 20-byte morphs before them), the frame data's Width/Height ushorts at
+-// +0x14/+0x16, the owner's minimum size at +0x10cc (engine/CEngineSurfaceCompositionManager.h places
+-// its texture manager at +0xb54, so the owner is modelled by its retail offsets). The smaller
++// +0x14/+0x16, the owner's MinRenderTargetSize at +0x10cc. The smaller
+ // dimension is the Dinkumware `_Right < _Left ? _Right : _Left` minimum written inline; the
+ // comparison with the owner's limit is unsigned (`jbe`), and the frame handle's address is hoisted
+ // because it is passed by reference and re-read by the inlined size update.
+-#include "engine/CResource.h"
+-
+-class CGraphicFrameData { public:
+-    unsigned char  _pad[0x14];
+-    unsigned short Width;                                       // +0x14
+-    unsigned short Height;                                      // +0x16
+-    unsigned long Sizeof() const;                                     // 0x009FCBF0
+-};
+-
+-struct CGraphicFrame_Retail {                                   // engine/CGraphicFrame.h: one pointer
+-    CGraphicFrameData* FrameData;
+-};
+-
+-struct CManagedTexture_Retail {                                 // {vptr, Data}
+-    void* __vftable;
+-    void* Data;
+-};
+-
+-struct CTextureManager_Calls {
+-    bool ReduceMipmapLevel(CGraphicFrame_Retail& frame, CManagedTexture_Retail& texture, unsigned long levels);   // 0x00A69F70
+-};
+-
+-struct CEngineSurfaceCompositionManager_Retail {
+-    unsigned char         _pad0[0x9d4];
+-    CTextureManager_Calls TextureManager;                       // +0x9d4
+-    unsigned char         _pad1[0x10cc - 0x9d4 - 1];
+-    unsigned long         MinSurfaceSize;                       // +0x10cc (name inferred)
+-};
+-
+-struct CCompositeSurfaceCache_Retail {
+-    virtual void v00();
+-    unsigned char _resource[0x18];                              // +0x04..+0x1b (engine/CResource.h)
+-    CEngineSurfaceCompositionManager_Retail* Owner;             // +0x1c
+-    unsigned char _morphs[0x2c];                                // +0x20/+0x34 morphs, +0x48 MipmapLevel
+-    CGraphicFrame_Retail   GraphicFrame;                        // +0x4c
+-    CManagedTexture_Retail ManagedTexture;                      // +0x50
+-    void SetResourceSize(unsigned long size);                   // 0x009FBF20 (CResource)
+-    void UpdateResourceSize()                                   // 0x00B2AFD0, inlined here
+-    {
+-        SetResourceSize(GraphicFrame.FrameData != 0 ? GraphicFrame.FrameData->Sizeof() + sizeof(GraphicFrame) : sizeof(GraphicFrame));
+-    }
+-    void ReleaseTexture();
+-};
+-
+-FABLE_STATIC_ASSERT(sizeof(CResource) == 0x1c);
+-
+-void CCompositeSurfaceCache_Retail::ReleaseTexture()
+-{
+-    CGraphicFrameData* data = GraphicFrame.FrameData;
+-    unsigned long width = data->Width;
+-    unsigned long height = data->Height;
+-    unsigned long smaller = width < height ? width : height;      // Dinkumware min(height, width): `_Right < _Left ? _Right : _Left`
+-    if (smaller > Owner->MinSurfaceSize) {
+-        Owner->TextureManager.ReduceMipmapLevel(GraphicFrame, ManagedTexture, 1);
+-        UpdateResourceSize();
+-    }
+-}
+\ No newline at end of file
++// Unit: the source is in the row of UpdateResourceSize 0x00B2AFD0, which retail expands here.
++#include "../src/compiled/00/b2/CCompositeSurfaceCache_UpdateResourceSize_00b2afd0.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_UpdateResourceSize_00b2afd0.cpp b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_UpdateResourceSize_00b2afd0.cpp
+index ff5dba2ff7..8775cc7931 100644
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_UpdateResourceSize_00b2afd0.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_UpdateResourceSize_00b2afd0.cpp
+@@ -1,32 +1,40 @@
+ // CCompositeSurfaceCache::UpdateResourceSize() -- SetResourceSize(4 + the graphic frame data's size when a frame is attached, else 4)
++// Leaf: ?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2AFD0, length 43 bytes (+ int3 padding).
+-// Callees: CGraphicFrameData::Sizeof @ 0x009FCBF0 (on the frame data block), CResource::SetResourceSize
+-// @ 0x009FBF20 (called on both paths: the compiler duplicates the tail, the constant path keeps the
+-// value in eax). The frame handle is at +0x4c in retail (PDB +0x54: the two CEngineTextureMorph
+-// members before it are 20 bytes each, not 24), hence the `_Retail` view next to engine/CResource.h.
+-// The size is the handle's own 4 bytes plus the referenced block.
+-#include "engine/CResource.h"
++// Callees: CGraphicFrameData::Sizeof @ 0x009FCBF0 (on the frame data block), CResource::SetResourceSize @ 0x009FBF20 (called on both
++// paths: the compiler duplicates the tail, the constant path keeps the value in eax).
++// The size is the handle's own 4 bytes plus the referenced block (CGraphicFrame::Sizeof, inline).
++// The unit also holds ReleaseTexture 0x00B2B120 (row 00b2b120 includes it): retail expands UpdateResourceSize in it, an ordinary
++// function of the same source file.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_SIZEOF
++#define FABLE_RETAIL_CGRAPHICFRAMEDATA_TEXTUREQUADUVS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
++#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_RELEASETEXTURE
++#include "engine/CEngineSurfaceCompositionManager.h"
++#include "engine/CCompositeSurfaceCache.h"
+ 
+-class CGraphicFrameData { public:
+-    unsigned long Sizeof() const;                                     // 0x009FCBF0
+-};
+-
+-struct CGraphicFrame_Retail {                                   // engine/CGraphicFrame.h: one pointer
+-    CGraphicFrameData* FrameData;
+-};
+-
+-struct CCompositeSurfaceCache_Retail {
+-    virtual void v00();
+-    unsigned char _resource[0x18];                              // +0x04..+0x1b (engine/CResource.h)
+-    unsigned char _morphs[0x30];                                // +0x1c Owner, +0x20/+0x34 morphs, +0x48 MipmapLevel
+-    CGraphicFrame_Retail GraphicFrame;                          // +0x4c
+-    void SetResourceSize(unsigned long size);                   // 0x009FBF20 (CResource)
+-    void UpdateResourceSize();
+-};
+-
+-FABLE_STATIC_ASSERT(sizeof(CResource) == 0x1c);
++void CCompositeSurfaceCache::UpdateResourceSize()
++{
++    SetResourceSize(GraphicFrame.Sizeof());
++}
+ 
+-void CCompositeSurfaceCache_Retail::UpdateResourceSize()
++void CCompositeSurfaceCache::ReleaseTexture()
+ {
+-    SetResourceSize(GraphicFrame.FrameData != 0 ? GraphicFrame.FrameData->Sizeof() + sizeof(GraphicFrame) : sizeof(GraphicFrame));
+-}
+\ No newline at end of file
++    unsigned long width = GraphicFrame.GetWidth();
++    unsigned long height = GraphicFrame.GetHeight();
++    unsigned long smaller = width < height ? width : height;      // Dinkumware min(height, width): `_Right < _Left ? _Right : _Left`
++    if (smaller > Owner->MinRenderTargetSize) {
++        Owner->TextureManager.ReduceMipmapLevel(GraphicFrame, ManagedTexture, 1);
++        UpdateResourceSize();
++    }
++}
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp
+index 75185b8ef0..a545435be2 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp
+@@ -20,6 +20,9 @@
+ //   -- the copy is a device: FableWin lists no key local (graphic_index is the only one), but every direct-pass variant misses (NFB1 setfind VARIANTS.txt) with a named const iterator compared `== end()` before `continue`
+ //   (key stored after the null test, find before end()); the CGraphicFrame ctor opt-in zeroes FrameData in member order inside the
+ //   expanded CCompositeSurfaceCache ctor.
++#ifndef FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER
++#define FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER
++#endif
+ #define FABLE_RETAIL_CENGINE
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETGRAPHICBANK
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd210.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd210.cpp
+index 6eef1f1e92..fe61588dd0 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd210.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd210.cpp
+@@ -77,6 +77,10 @@ class CEngineMap;
+ 
+ class CMovableResource { public:                              // vtable 0x0129B860
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ 
+ class CEngineLandscapeMap : public CMovableResource { public:        // vtable 0x012A7D6C
+@@ -94,7 +98,12 @@ class CEngineLandscapeMap : public CMovableResource { public:        // vtable 0
+     bool                                  MemoryFreeingLocked;   // +0x5c
+     bool                                  IsDynamic;      // +0x5d
+     bool                                  PatchTreeBaseLoading;  // +0x5e
+-    ~CEngineLandscapeMap();
++    virtual ~CEngineLandscapeMap();
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++public:
++
+ };
+ 
+ CEngineLandscapeMap::~CEngineLandscapeMap()
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp
+index 1529c4b363..0fadc77e0f 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp
+@@ -76,9 +76,16 @@ public:
+     CEngineTexturePalette(CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex);   // 0x00BF90A0
+ };
+ 
+-class CEngineLandscapeMap {
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class CEngineLandscapeMap : public CMovableResource {
+ public:
+     virtual ~CEngineLandscapeMap();
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++public:
++
+     CLandscapeBackgroundTreeNode*     PatchTree;           // +0x04
+     CEngineLandscapePatch*            Patches;             // +0x08
+     long                              PatchGridWidth;      // +0x0c
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CanRelocateData_00bdc140.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CanRelocateData_00bdc140.cpp
+index 08086d6ace..0a9e1cc57d 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CanRelocateData_00bdc140.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CanRelocateData_00bdc140.cpp
+@@ -1,7 +1,13 @@
+-// Leaf: ?CEngineLandscapeMap_CanRelocateData@@YI_NPAUS@@PAX1@Z
+-struct S { char pad[0x5C]; unsigned char f; };
+-bool __fastcall CEngineLandscapeMap_CanRelocateData(S* self, void* edx, void* arg)
++// CEngineLandscapeMap::CanRelocateData(long) const -- not while memory freeing is locked (+0x5C)
++// Leaf: ?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDC140.
++// Identity: slot 2 of CEngineLandscapeMap's vftable 0x012A7D6C and of no other table; the spelling (private) is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CEngineLandscapeMap.h"
++bool CEngineLandscapeMap::CanRelocateData(long) const
+ {
+-    (void)edx; (void)arg;
+-    return self->f == 0;
+-}
+\ No newline at end of file
++    return !MemoryFreeingLocked;
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_RelocateData_00bdc130.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_RelocateData_00bdc130.cpp
+index a7417aefcf..ade09e0458 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_RelocateData_00bdc130.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_RelocateData_00bdc130.cpp
+@@ -1,5 +1,12 @@
+-#include "candidates/landscape_map_open_compiled.h"
+-
++// CEngineLandscapeMap::RelocateData(long, void*, void*, long) -- empty: nothing in the map points into its own block
++// Leaf: ?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDC130.
++// Identity: slot 1 of CEngineLandscapeMap's vftable 0x012A7D6C and of no other table; the spelling (private) is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CEngineLandscapeMap.h"
+ void CEngineLandscapeMap::RelocateData(long, void*, void*, long)
+ {
+ }
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapePatch_vectordeletingdestructor_00bdd3e0.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapePatch_vectordeletingdestructor_00bdd3e0.cpp
+index 25ae4526f1..78d7ff5ab3 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapePatch_vectordeletingdestructor_00bdd3e0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapePatch_vectordeletingdestructor_00bdd3e0.cpp
+@@ -15,9 +15,17 @@
+ // `(void*, long)` form is placement-only so VC falls back to the global `operator delete`).
+ // The class needs a virtual destructor (vtable slot 0) and the TU must `new[]` it for `??_E` to appear.
+ class CMovableResource;
+-class CEngineLandscapePatch { public:                     // vtable 0x012A8200, sizeof 0x48
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class CEngineLandscapePatch : public CMovableResource { public:                     // vtable 0x012A8200, sizeof 0x48
+     unsigned char _body[0x44];                     // +0x04 .. +0x48
++    CEngineLandscapePatch();                       // 0x00BF3A10
+     virtual ~CEngineLandscapePatch();              // 0x00BF3A40
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++public:
++
+     static void* __fastcall operator new(unsigned int size, CMovableResource* owner);        // 0x00BF3680 (by address order; no caller)
+     static void* __fastcall operator new[](unsigned int size, CMovableResource* owner);      // 0x00BF36C0
+     static void __fastcall operator delete(void* block, CMovableResource* owner);            // 0x00BF36A0
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_LoadContents_00bde860.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_LoadContents_00bde860.cpp
+index c7fa5cf79f..42e1fcd22e 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_LoadContents_00bde860.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_LoadContents_00bde860.cpp
+@@ -52,20 +52,13 @@ struct CTemporaryBuffer {                                    // 0x18 bytes
+     long                    AllocateType;                    // +0x14
+     FABLE_FORCEINLINE unsigned char* GetData() const { return Data; }
+ };
+-class CMovableResource;
+-class CMovableResourceMemoryPool { public:
+-    unsigned char           _pad00[0x8];
+-    CHandleBasedMemoryPool* HandlePool;                      // +0x08
+-    void* Allocate(unsigned int size, CMovableResource* owner);   // 0x00BD9AF0
+-};
+-struct CEngineGlobals {
+-    unsigned char               _pad000[0x6b0];
+-    CMovableResourceMemoryPool* LocalDetailPool;             // +0x6b0
+-};
+-extern CEngineGlobals* g_pEngineGlobals_01436ea8;                     // 0x01436EA8
+-class CMovableResource { public:
+-    virtual void v00();
+-};
++#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
++#define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
++#include "engine/CMovableResourceMemoryPool.h"
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#include "engine/CEngineLandscapeMemoryManager.h"
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeRenderer.h"                 // MemoryManager +0x6b0
+ class CEngineStaticMapFileBlockManager { public:
+     bool IsBlockLoaded(long position) const;                 // 0x00BE0480
+     const unsigned char* GetBlockData(long position) const;  // 0x00BE04C0
+@@ -81,12 +74,22 @@ class CLocalDetailCacheMap { public:
+         CLocalDetailCacheMap*  Map;                          // +0x10
+         bool                   RenderUpdateNeeded;           // +0x14
+         CObjectTypeCollection(CLocalDetailCacheMap* map) : Type(0), Primitives(0), Next(0), Map(map), RenderUpdateNeeded(false) {}
+-        virtual void v00();
+-        static void* operator new(unsigned int size, CMovableResource* owner) { return g_pEngineGlobals_01436ea8->LocalDetailPool->Allocate(size, owner); }
++    virtual ~CObjectTypeCollection();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++
++        static void* operator new(unsigned int size, CMovableResource* owner) { return NEngineInternal::GPLandscapeRenderer->MemoryManager->AllocVirtual(size, owner); }
+         static void operator delete(void* p, CMovableResource* owner);
++        static void operator delete(void* p) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }
+         bool Load(CDataInputStream& in, const CObjectTypeCollectionPalette& palette);   // 0x00BDE680
+     };
+-    class CObjectCacheGroupCollection : public CMovableResource { public:
++    class CObjectCacheGroupCollection : public CMovableResource {
++public:
++    virtual ~CObjectCacheGroupCollection();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++private:
++ public:
+         CObjectCacheGroupCollection* Next;                   // +0x04
+         float                  BoundingSphere[4];            // +0x08
+         float                  MaxFadeDistance;              // +0x18
+@@ -117,7 +120,7 @@ bool CLocalDetailCacheMap::CObjectCacheGroupCollection::LoadContents(CEngineStat
+         CMemoryDataInputStream stream(blocks->GetBlockData(FileBlockPos) + OffsetIntoFileBlock, FileBlockSize - OffsetIntoFileBlock);
+         long uncompressedSize = stream.ReadSLONG();
+         long compressedSize = stream.ReadSLONG();
+-        CTemporaryBuffer buffer(uncompressedSize + 3, g_pEngineGlobals_01436ea8->LocalDetailPool->HandlePool, &GScratchBuffer);
++        CTemporaryBuffer buffer(uncompressedSize + 3, NEngineInternal::GPLandscapeRenderer->MemoryManager->VirtualMemPool, &GScratchBuffer);
+         unsigned int written = uncompressedSize + 3;
+         lzo1x_decompress_asm_fast(stream.ReadConstData(compressedSize), compressedSize, buffer.GetData(), &written, 0);
+         CMemoryDataInputStream contents(buffer.GetData(), uncompressedSize);
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CObjectTypeCollection_00bddda0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CObjectTypeCollection_00bddda0.cpp
+index a537be58cf..075fd43365 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CObjectTypeCollection_00bddda0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CObjectTypeCollection_00bddda0.cpp
+@@ -17,17 +17,14 @@ public:
+     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+ };
+ 
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#include "engine/CEngineLandscapeMemoryManager.h"
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0
+ class CEngineMap;
+ class CLocalDetailObjectCollectionType;
+ class CSourceObject;
+ 
+-class CMovableResource {                           // vtable 0x0129B860
+-public:
+-    virtual ~CMovableResource() {}
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-};
+ 
+ class CLocalDetailPrimitiveBase {
+ public:
+@@ -49,7 +46,11 @@ public:
+         CLocalDetailCacheMap*             Map;                      // +0x10
+         CSourceObject*                    SourceObjects;            // +0x14
+         bool                              RenderUpdateNeeded;       // +0x18
+-        virtual ~CObjectTypeCollection();
++    virtual ~CObjectTypeCollection();
++        static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++
+     };
+ 
+     class CObjectCacheGroupCollection : public CMovableResource {   // vtable 0x012A7DDC
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_RelocateData_00bddde0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_RelocateData_00bddde0.cpp
+index 8aea20ad78..33db44f974 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_RelocateData_00bddde0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_RelocateData_00bddde0.cpp
+@@ -1,6 +1,6 @@
+ // CLocalDetailCacheMap::CObjectTypeCollection::RelocateData(long blockType, void* oldBase, void* newBase, long size) -- a cached primitive of this collection was moved: find it in the primitive list, re-base the pointer, let it fix itself up and relink it
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDDE0, length 78 bytes.
+-// Leaf: RelocateData
++// Leaf: ?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+ // Callees: the primitive's virtual slot 7 (+0x1c, its post-relocation fix-up).
+ // Name: vtable 0x012A7D9C slot 1; FableWin.pdb ?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+ // (void; long, void*, void*, long: `ret 0x10`, the first and last arguments unused).
+@@ -22,25 +22,23 @@ template <class T> inline void RelocatePointer(T*& p, void* oldBase, void* newBa
+         p = (T*)((long)p + ((long)newBase - (long)oldBase));
+ }
+ 
+-class CLocalDetailObjectCollectionType;
+-struct CObjectTypeCollection {                              // CLocalDetailCacheMap::CObjectTypeCollection
+-    virtual ~CObjectTypeCollection();                       // slot 0
+-    CLocalDetailObjectCollectionType* m_pType;              // +0x04
+-    CLocalDetailPrimitiveBase*        m_pFirstPrimitive;    // +0x08
+-    void RelocateData(long blockType, void* oldBase, void* newBase, long size);
+-};
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#include "engine/CLocalDetailCacheMap.h"
+ 
+-void CObjectTypeCollection::RelocateData(long blockType, void* oldBase, void* newBase, long size)
++void CLocalDetailCacheMap::CObjectTypeCollection::RelocateData(long blockType, void* oldBase, void* newBase, long size)
+ {
+     CLocalDetailPrimitiveBase* prev = 0;
+-    for (CLocalDetailPrimitiveBase* p = m_pFirstPrimitive; p; p = p->m_pNext) {
++    for (CLocalDetailPrimitiveBase* p = Primitives; p; p = p->m_pNext) {
+         if (p == oldBase) {
+             RelocatePointer(p, oldBase, newBase);
+             p->OnPostRelocation();
+             if (prev)
+                 prev->m_pNext = p;
+             else
+-                m_pFirstPrimitive = p;
++                Primitives = p;
+             return;
+         }
+         prev = p;
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp
+index 9f1683fe96..f28b67bdfc 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp
+@@ -19,13 +19,20 @@ class CMovableResource {                                 // vtable 0x0129B860
+ public:
+     CMovableResource();
+     virtual ~CMovableResource();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ class CLocalDetailCacheMap {
+ public:
+ class CObjectTypeCollection : public CMovableResource {
+ public:
+     CObjectTypeCollection() { }                                          // model device: emits the vtable (and ??_G) in this file
+-    virtual ~CObjectTypeCollection();                                    // 0x00BDDDA0
++    virtual ~CObjectTypeCollection();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++
+     static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+ };
+diff --git a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a10.cpp b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a10.cpp
+index 93714cbc0c..2c67026b02 100644
+--- a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a10.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a10.cpp
+@@ -16,12 +16,9 @@ class CEngineLandscapeMap;
+ class CLandscapeLayerMesh;
+ class CWaterPatchMesh;
+ 
+-struct SCountBlock_00bf3a10 {
+-    long  m_references;
+-    void (__fastcall* m_pfnDestroy)(void*);
+-    void* m_pObject;
+-};
+-
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA      // with the next line: ~CCountedPointer is expanded in the deleting destructor, as in retail
++#define FABLE_RETAIL_SPEECH_EXIT_PASS33
+ #include "engine/CCountedPointer.h"
+ 
+ class C3DBoundingBox { public:
+@@ -29,13 +26,11 @@ class C3DBoundingBox { public:
+     float m_max[3];
+ };
+ 
+-class CMovableResource {
+-public:
+-    CMovableResource() { }
+-    virtual ~CMovableResource() { }
+-    virtual void RelocateData();
+-    virtual bool CanRelocateData();
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0
+ 
+ class CEngineLandscapePatch : public CMovableResource {
+ public:
+@@ -56,9 +51,14 @@ public:
+     bool                  ForegroundNeeded : 1;
+     CCountedPointer<CBankFileAsyncData> LoadingPatch;   // +0x40
+     CEngineLandscapePatch();
+-    virtual ~CEngineLandscapePatch();
+-    virtual void RelocateData();
+-    virtual bool CanRelocateData();
++    void Clear();                                  // 0x00BF38F0
++    virtual ~CEngineLandscapePatch();              // 0x00BF3A40, defined below
++    static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++public:
++    
+ };
+ 
+ CEngineLandscapePatch::CEngineLandscapePatch()
+@@ -74,4 +74,9 @@ CEngineLandscapePatch::CEngineLandscapePatch()
+     FileDataSize = 0;
+     FastAccessTextureIDs = 0;
+     FastAccessTextureIDCount = 0;
+-}
+\ No newline at end of file
++}
++
++CEngineLandscapePatch::~CEngineLandscapePatch()            // 0x00BF3A40; expanded in the deleting destructor 0x00BF5D30, as in retail
++{
++    Clear();
++}
+diff --git a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a40.cpp b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a40.cpp
+index d054ae4b89..26d6b38f7b 100644
+--- a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a40.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a40.cpp
+@@ -1,45 +1,9 @@
+ // CEngineLandscapePatch::~CEngineLandscapePatch() -- clears the patch (@ 0x00BF38F0), releases the counted resource pointer at +0x40/+0x44 (object, count block), then the inlined empty CMovableResource destructor leaves its vtable
++// Leaf: ??1CEngineLandscapePatch@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF3A40, length 71 bytes (80 with padding).
+ // Callees: CEngineLandscapePatch::Clear @ 0x00BF38F0 (on `this`, right after the vtable store), the count block's destroy function at +4 (`__fastcall` with the
+ // object at +8) when the count at +0 reaches zero, operator delete @ 0x00BFE9BC for the block. Vtables: 0x012A8200 = CEngineLandscapePatch, 0x0129B860 =
+ // CMovableResource (rtti-vtables.tsv). Shape: as CParticleSimulation::~CParticleSimulation @ 0x00AE0630 with the pointer at +0x40: the release re-reads the
+ // block pointer after the decrement (`dec [eax] ; mov eax,[esi+44h] ; cmp [eax],0`) and again for the delete; both words are zeroed before the base vtable store.
+-
+-struct SCountBlock {                               // the counted pointer's shared block
+-    long         m_count;                          // +0x00
+-    void (__fastcall* m_pfnDestroy)(void*);        // +0x04
+-    void*        m_pObject;                        // +0x08
+-};
+-
+-struct CCountedResourcePointer {
+-    void*        m_pObject;                        // +0x00
+-    SCountBlock* m_pBlock;                         // +0x04
+-    ~CCountedResourcePointer()
+-    {
+-        if (m_pBlock) {
+-            --m_pBlock->m_count;
+-            if (m_pBlock->m_count == 0) {
+-                m_pBlock->m_pfnDestroy(m_pBlock->m_pObject);
+-                operator delete(m_pBlock);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pBlock = 0;
+-    }
+-};
+-
+-class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual ~CMovableResource() { }
+-};
+-
+-class CEngineLandscapePatch : public CMovableResource { public:  // vtable 0x012A8200
+-    unsigned char           _pad04[0x3c];          // +0x04 .. +0x40
+-    CCountedResourcePointer m_resource;            // +0x40
+-    void Clear();                                  // 0x00BF38F0
+-    virtual ~CEngineLandscapePatch();
+-};
+-
+-CEngineLandscapePatch::~CEngineLandscapePatch()
+-{
+-    Clear();
+-}
+\ No newline at end of file
++// Option S thin row: the unit 0x00BF3A10, the class's constructor, defines this destructor as an ordinary function; it is included below with no code of its own.
++#include "../src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a10.cpp"
+diff --git a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840.cpp b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840.cpp
+index 76d57848c9..2b6f70fc8f 100644
+--- a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840.cpp
+@@ -1,6 +1,13 @@
+-#include "candidates/landscape_patch_relocation_compiled.h"
+-
++// CEngineLandscapePatch::CanRelocateData(long) const -- not while memory freeing is locked in its map (+0x5C)
++// Leaf: ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF3840.
++// Identity: slot 2 of CEngineLandscapePatch's vftable 0x012A8200 and of no other table; the spelling (private) is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CEngineLandscapeMap.h"
+ bool CEngineLandscapePatch::CanRelocateData(long) const
+ {
+-    return RelocationState->RelocationBlocked == 0;
++    return !Map->MemoryFreeingLocked;
+ }
+diff --git a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp
+index bc2091e293..9b07339f36 100644
+--- a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp
+@@ -9,59 +9,6 @@
+ // decrement), then VC's `test byte ptr [esp+8],1` is hoisted above the zero stores and the CMovableResource vtable store
+ // (0x0129B860); the class's own inline `operator delete` frees through the landscape manager. This TU's class has no
+ // operator delete[] (the vtable's own slot 0 is the `??_E` @ 0x00BDD3E0 from a TU that has one), so VC emits `??_G`.
+-// Both destructors must be `__forceinline` (GOTCHAS 24i): a plain inline counted-pointer destructor stays out of line, and a
+-// plain inline virtual destructor makes `??_G` collapse to `call ??1 ; FreeVirtual`.
+-
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+-#include "fable_compiler.h"
+-class CEngineLandscapeMemoryManager { public:
+-    void FreeVirtual(void* block);                 // 0x00BD9B90
+-};
+-// Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+-//   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+-#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+-
+-struct SCountBlock {                               // the counted pointer's shared block
+-    long         m_count;                          // +0x00
+-    void (__fastcall* m_pfnDestroy)(void*);        // +0x04
+-    void*        m_pObject;                        // +0x08
+-};
+-
+-struct CCountedResourcePointer {
+-    void*        m_pObject;                        // +0x00
+-    SCountBlock* m_pBlock;                         // +0x04
+-    FABLE_FORCEINLINE ~CCountedResourcePointer()
+-    {
+-        if (m_pBlock) {
+-            --m_pBlock->m_count;
+-            if (m_pBlock->m_count == 0) {
+-                m_pBlock->m_pfnDestroy(m_pBlock->m_pObject);
+-                operator delete(m_pBlock);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pBlock = 0;
+-    }
+-};
+-
+-class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual ~CMovableResource() { }
+-};
+-
+-class CEngineLandscapePatch : public CMovableResource { public:  // vtable 0x012A8200
+-    unsigned char           _pad04[0x3c];          // +0x04 .. +0x40
+-    CCountedResourcePointer m_resource;            // +0x40
+-    void Clear();                                  // 0x00BF38F0
+-    FABLE_FORCEINLINE virtual ~CEngineLandscapePatch() { Clear(); }
+-    static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+-};
+-
+-// VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CEngineLandscapePatch;
+-}
+-}
+\ No newline at end of file
++// Option S thin row: the unit 0x00BF3A10 (the class's constructor) stores the vftable 0x012A8200 and defines ~CEngineLandscapePatch 0x00BF3A40 as an ordinary function; the
++//   compiler expands it here without a flag or keyword, and emits this function as a pick-any COMDAT with retail's bytes. It is included below with no code of its own.
++#include "../src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a10.cpp"
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp
+index 6c603967cf..87d6b8fe46 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp
+@@ -1,18 +1,35 @@
+ // CLandscapeBackgroundSubNodeSplitBranch::CLandscapeBackgroundSubNodeSplitBranch(CEngineLandscapeMap* map, CLandscapeBackgroundTreeNode* parent, long creationFlags) -- this class's vtable (0x012A8258) and the two embedded tree nodes at +4 and +0xec constructed with the same three arguments (0x00BF6E20)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF8C80, length 64 bytes.
+ // Shape: the arguments in ebp/ebx/edi, the vtable store before the first node constructor, `mov eax,esi`, `ret 0Ch`.
+-class CMovableResource { public:                          // the base: no constructor code of its own
+-    virtual void v00();
+-};
++// Types that the virtual functions below name (declarations only)
++class CLandscapeBackgroundTreeNode;
++enum LANDSCAPE_EDGE_STRIP_SIDE;
+ class CEngineLandscapeMap;
+ class CLandscapeBackgroundTreeNode { public:              // 0xe8 bytes
+-    unsigned char _body[0xe8];
++    unsigned char _body[0xe4];                     // +0x04, behind the vptr
++    virtual ~CLandscapeBackgroundTreeNode();             // 0x00BF73A0
+     CLandscapeBackgroundTreeNode(CEngineLandscapeMap* map, CLandscapeBackgroundTreeNode* parent, long creationFlags);   // 0x00BF6E20 (NF377: Ego_r + FableWin ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z, the landed self)
+ };
+-class CLandscapeBackgroundSubNodeSplitBranch : public CMovableResource { public:   // vtable 0x012A8258
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#include "engine/CEngineLandscapeMemoryManager.h"
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0
++#define FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8
++#define FABLE_RETAIL_CLANDSCAPEBACKGROUNDSUBNODEBASE_IMPLICIT_DTOR
++#include "engine/CLandscapeBackgroundSubNodeBase.h"
++class CLandscapeBackgroundSubNodeSplitBranch : public CLandscapeBackgroundSubNodeBase { public:   // vtable 0x012A8258
+     CLandscapeBackgroundTreeNode m_nodeA;          // +0x04
+     CLandscapeBackgroundTreeNode m_nodeB;          // +0xec
+-    virtual void v00();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool IsPatch();
++    static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
++    virtual void UpdateTesselation();
++    virtual void InvalidateEdge(long, long, long, LANDSCAPE_EDGE_STRIP_SIDE);
++    virtual void OnPostRelocation();
++    virtual void OnPostParentRelocation(CLandscapeBackgroundTreeNode*);
++
+     CLandscapeBackgroundSubNodeSplitBranch(CEngineLandscapeMap* map, CLandscapeBackgroundTreeNode* parent, long creationFlags);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_IsPatch_00bf8cc0.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_IsPatch_00bf8cc0.cpp
+index fde9468bcd..fe3e3e5c63 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_IsPatch_00bf8cc0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_IsPatch_00bf8cc0.cpp
+@@ -1,4 +1,10 @@
+-bool __fastcall CLandscapeBackgroundSubNodeSplitBranch_IsPatch()
++// CLandscapeBackgroundSubNodeSplitBranch::IsPatch() -- a split branch is not a patch
++// Leaf: ?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF8CC0.
++// Identity: slot 4 of the vftable 0x012A8258 (CLandscapeBackgroundSubNodeSplitBranch) and of no other table; the spelling is in one PDB name set, FableWin.pdb.
++#define FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH
++#include "engine/CLandscapeBackgroundSubNodeSplitBranch.h"
++bool CLandscapeBackgroundSubNodeSplitBranch::IsPatch()
+ {
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_OnPostRelocation_00bf6d10.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_OnPostRelocation_00bf6d10.cpp
+index 20f1aecaed..8da4dbf02e 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_OnPostRelocation_00bf6d10.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_OnPostRelocation_00bf6d10.cpp
+@@ -1,3 +1,8 @@
++// CLandscapeBackgroundSubNodeSplitBranch::OnPostRelocation() -- tells both embedded tree nodes that their block has moved
++// Leaf: ?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6D10.
++// Identity: slot 7 of the vftable 0x012A8258 (CLandscapeBackgroundSubNodeSplitBranch) and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH
+ #include "engine/CLandscapeBackgroundSubNodeSplitBranch.h"
+ 
+ // NF386 (2026-11-24): each child is a CLandscapeBackgroundTreeNode and the call is its non-virtual
+@@ -7,13 +12,7 @@
+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_FLAT_TESSELATION_RELOCATION
+ #include "engine/CLandscapeBackgroundTreeNode.h"
+ 
+-struct CLandscapeBackgroundSubNodeSplitBranch_Methods : CLandscapeBackgroundSubNodeSplitBranch {
+-    virtual void OnPostRelocation();
+-};
+-
+-void CLandscapeBackgroundSubNodeSplitBranch_Methods::OnPostRelocation() {
+-    CLandscapeBackgroundSubNodeSplitBranch* branch =
+-        reinterpret_cast<CLandscapeBackgroundSubNodeSplitBranch*>(this);
+-    reinterpret_cast<CLandscapeBackgroundTreeNode*>(branch->LeftBranch)->OnPostRelocation();
+-    reinterpret_cast<CLandscapeBackgroundTreeNode*>(branch->LeftBranch + 0xe8)->OnPostRelocation();
++void CLandscapeBackgroundSubNodeSplitBranch::OnPostRelocation() {
++    reinterpret_cast<CLandscapeBackgroundTreeNode*>(LeftBranch)->OnPostRelocation();
++    reinterpret_cast<CLandscapeBackgroundTreeNode*>(RightBranch)->OnPostRelocation();
+ }
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_RelocateData_00bf8cd0.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_RelocateData_00bf8cd0.cpp
+index 94c9a2776d..3def4f41d8 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_RelocateData_00bf8cd0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_RelocateData_00bf8cd0.cpp
+@@ -1 +1,9 @@
+-void __stdcall CLandscapeBackgroundSubNodeSplitBranch_RelocateData(int arg0, int arg1, int arg2, int arg3) {}
+\ No newline at end of file
++// CLandscapeBackgroundSubNodeSplitBranch::RelocateData(long, void*, void*, long) -- empty
++// Leaf: ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF8CD0.
++// Identity: slot 1 of the vftable 0x012A8258 (CLandscapeBackgroundSubNodeSplitBranch) and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH
++#include "engine/CLandscapeBackgroundSubNodeSplitBranch.h"
++void CLandscapeBackgroundSubNodeSplitBranch::RelocateData(long, void*, void*, long)
++{
++}
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_scalardeletingdestructor_00bf8d10.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_scalardeletingdestructor_00bf8d10.cpp
+index 1f1d388b75..f747c177b0 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_scalardeletingdestructor_00bf8d10.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_scalardeletingdestructor_00bf8d10.cpp
+@@ -1,29 +1,7 @@
+-// CLandscapeBackgroundSubNodeSplitBranch::`scalar deleting destructor'(unsigned int flags) -- destroy the two embedded tree nodes at +0xec and +4 (0x00BF73A0), the CMovableResource base's inline destructor stores its vtable (0x0129B860), then free this branch through the landscape memory manager (engine 0x01436EA8 -> +0x6b0, FreeVirtual @ 0x00BD9B90) for flag bit 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF8D10, length 64 bytes.
+-// Leaf: ??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z
+-// Shape: the derived vtable store folds into the base's; the class's own `operator delete` frees through the landscape memory manager, `ret 4`.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class CEngineLandscapeMemoryManager { public:
+-    void FreeVirtual(void* block);                 // 0x00BD9B90
+-};
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+-#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+-class CLandscapeBackgroundTreeNode { public:              // 0xe8 bytes
+-    unsigned char _body[0xe8];
+-    ~CLandscapeBackgroundTreeNode();               // 0x00BF73A0
+-};
+-class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual void v00();
+-    ~CMovableResource() { }                        // inline: the vtable store
+-};
+-struct __declspec(novtable) CLandscapeBackgroundSubNodeSplitBranch : CMovableResource {
+-    CLandscapeBackgroundTreeNode m_nodeA;          // +0x04
+-    CLandscapeBackgroundTreeNode m_nodeB;          // +0xec
+-    static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+-    ~CLandscapeBackgroundSubNodeSplitBranch() { }
+-};
+-
+-void Kill_00bf8d10(CLandscapeBackgroundSubNodeSplitBranch* object)                      // forces the scalar deleting destructor into the object; not part of the retail body
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CLandscapeBackgroundSubNodeSplitBranch::`scalar deleting destructor'(unsigned int) -- the implicit destructor expanded (both tree nodes, 0x00BF73A0, then the root vftable), then the class's own operator delete (landscape memory manager)
++// Leaf: ??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF8D10.
++// Identity: 0x00BF8D10 is slot 0 of the vftable 0x012A8258, which RTTI gives to CLandscapeBackgroundSubNodeSplitBranch, and stands in no other table.
++// Option S thin row: the landed unit 0x00BF8C80 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp"
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf73a0.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf73a0.cpp
+index 53f6860cc8..e70dfab0bc 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf73a0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf73a0.cpp
+@@ -1,6 +1,6 @@
+ // CLandscapeBackgroundTreeNode::~CLandscapeBackgroundTreeNode() -- this class's vtable (0x012A8240); delete the patch at +0xa0 (virtual slot 0 with 1) and the load task at +0x98 (its inline destructor: the owned request deleted, the file-block request released @ 0x00BE0400 when issued; then freed through the landscape memory manager, engine 0x01436EA8 -> +0x6b0, FreeVirtual @ 0x00BD9B90); then the CMovableResource base's inline destructor stores its vtable (0x0129B860)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF73A0, length 96 bytes.
+-// Leaf: ??1CLandscapeBackgroundTreeNode@@QAE@XZ
++// Leaf: ??1CLandscapeBackgroundTreeNode@@UAE@XZ
+ // Shape: `this` in edi, the task in esi, `push 1 ; call [eax]` twice, `ret`.
+ class CEngineLandscapeMemoryManager { public:
+     void FreeVirtual(void* block);                 // 0x00BD9B90
+@@ -13,12 +13,12 @@ struct CRequestOwner_00bf8c10 {                   // the owned object: a virtual
+     virtual ~CRequestOwner_00bf8c10();
+ };
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(void* request);            // 0x00BE0400
++    void ReleaseRequest(long block);               // 0x00BE0400 (Ego_r.pdb + FableWin.pdb; the header engine/CEngineStaticMapFileBlockManager.h needs STLport)
+ };
+ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable: freed through the landscape memory manager
+     CRequestOwner_00bf8c10*             m_pOwner;      // +0x00
+     CEngineStaticMapFileBlockManager*   m_pManager;    // +0x04
+-    void*                               m_pRequest;    // +0x08
++    long                                m_Request;     // +0x08 (the block number that ReleaseRequest takes)
+     unsigned char                       _pad0c[2];
+     bool                                m_requested;   // +0x0e
+     unsigned char                       _pad0f;
+@@ -27,24 +27,27 @@ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable: freed
+         if (m_pOwner)
+             delete m_pOwner;
+         if (m_requested)
+-            m_pManager->ReleaseRequest(m_pRequest);
++            m_pManager->ReleaseRequest(m_Request);
+     }
+     static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+ struct CPatch_00bf73a0 {
+     virtual ~CPatch_00bf73a0();                    // slot 0: the deleting destructor
+ };
+-class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual void v00();
+-    ~CMovableResource() { }                        // inline: the vtable store
+-};
+-class CLandscapeBackgroundTreeNode : public CMovableResource { public:   // vtable 0x012A8240
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CEngineLandscapeFreeableResource.h"     // : CMovableResource, vtable 0x0129B860 (its destructor is inline: the vtable store)
++class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource { public:   // vtable 0x012A8240
+     unsigned char                  _pad04[0x94];
+     CLandscapeBackgroundLoadTask*  m_pLoadTask;    // +0x98
+     long                           OffsetIntoFileBlock;
+     CPatch_00bf73a0*               m_pPatch;       // +0xa0
+-    virtual void v00();
+-    ~CLandscapeBackgroundTreeNode();
++    virtual ~CLandscapeBackgroundTreeNode();
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++    virtual bool FreeableResourceFreeBlock();
++public:
++    static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+ 
+ CLandscapeBackgroundTreeNode::~CLandscapeBackgroundTreeNode()
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_RelocateData_00bf6b40.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_RelocateData_00bf6b40.cpp
+index dbc2228dcc..893a0f8931 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_RelocateData_00bf6b40.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_RelocateData_00bf6b40.cpp
+@@ -1 +1,17 @@
+-void __stdcall CLandscapeBackgroundTreeNode_RelocateData(int arg0, int arg1, int arg2, int arg3) {}
+\ No newline at end of file
++// CLandscapeBackgroundTreeNode::RelocateData(long, void*, void*, long) -- empty
++// Leaf: ?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6B40.
++// Identity: slot 1 of CLandscapeBackgroundTreeNode's vftable 0x012A8240 and of no other table; the spelling (private) is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
++#include "engine/CLandscapeBackgroundTreeNode.h"
++void CLandscapeBackgroundTreeNode::RelocateData(long, void*, void*, long)
++{
++}
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_scalardeletingdestructor_00bf8ce0.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_scalardeletingdestructor_00bf8ce0.cpp
+index be255165d1..01c21e33e5 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_scalardeletingdestructor_00bf8ce0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_scalardeletingdestructor_00bf8ce0.cpp
+@@ -22,12 +22,26 @@ class CMovableResource {                                 // vtable 0x0129B860
+ public:
+     CMovableResource();
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+-class CEngineLandscapeFreeableResource : public CMovableResource { };      // RTTI base (members not touched here)
++class CEngineLandscapeFreeableResource : public CMovableResource {
++public:
++    virtual bool FreeableResourceFreeBlock() = 0;
++private:
++ };      // RTTI base (members not touched here)
+ class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource {
+ public:
+     CLandscapeBackgroundTreeNode() { }                                          // model device: emits the vtable (and ??_G) in this file
+-    virtual ~CLandscapeBackgroundTreeNode();                                    // 0x00BF73A0
++    virtual ~CLandscapeBackgroundTreeNode();
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++    virtual bool FreeableResourceFreeBlock();
++public:
++
+     static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+ inline void* operator new(unsigned int, void* where) { return where; }
+diff --git a/rebuild/tests/00/bd/CEngineLandscapeMap_RelocateData_00bdc130_test.cpp b/rebuild/tests/00/bd/CEngineLandscapeMap_RelocateData_00bdc130_test.cpp
+index 6fd4c09592..2ddeb3cc86 100644
+--- a/rebuild/tests/00/bd/CEngineLandscapeMap_RelocateData_00bdc130_test.cpp
++++ b/rebuild/tests/00/bd/CEngineLandscapeMap_RelocateData_00bdc130_test.cpp
+@@ -1,12 +1,19 @@
+ #include <stdio.h>
+ #include <string.h>
+-#include "candidates/landscape_map_open_compiled.h"
++
++class CEngineLandscapeMap {
++    friend int main();
++private:
++    virtual void RelocateData(long relocationType, void* oldBase, void* newBase, long byteDelta);   // 0x00BDC130
++};
+ 
+ int main()
+ {
+-    CEngineLandscapeMap map;
+-    memset(&map, 0, sizeof(map));
+-    map.RelocateData(7, reinterpret_cast<void*>(0x1000), reinterpret_cast<void*>(0x2000), 0x1000);
++    unsigned long map[64], before[64];
++    memset(map, 0x5a, sizeof(map));
++    memcpy(before, map, sizeof(map));
++    ((CEngineLandscapeMap*)map)->CEngineLandscapeMap::RelocateData(7, (void*)0x1000, (void*)0x2000, 0x1000);
++    if (memcmp(map, before, sizeof(map))) return 1;                                        // it changes nothing
+     printf("LANDSCAPE_MAP_RELOCATE_DATA_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840_test.cpp b/rebuild/tests/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840_test.cpp
+index 18e04abc0f..18f0ff9e67 100644
+--- a/rebuild/tests/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840_test.cpp
++++ b/rebuild/tests/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840_test.cpp
+@@ -1,17 +1,23 @@
+ #include <stdio.h>
+ #include <string.h>
+-#include "candidates/landscape_patch_relocation_compiled.h"
++
++class CEngineLandscapePatch {
++    friend int main();
++private:
++    virtual bool CanRelocateData(long relocationType) const;                               // 0x00BF3840
++};
+ 
+ int main()
+ {
+-    CEngineLandscapePatch patch;
+-    CEngineLandscapePatchRelocationState state;
+-    memset(&patch, 0, sizeof(patch));
+-    memset(&state, 0, sizeof(state));
+-    patch.RelocationState = &state;
+-    if (!patch.CanRelocateData(0)) return 1;
+-    state.RelocationBlocked = 1;
+-    if (patch.CanRelocateData(0)) return 2;
++    unsigned char map[0x60];
++    unsigned long patch[16];
++    memset(map, 0, sizeof(map));
++    memset(patch, 0, sizeof(patch));
++    patch[1] = (unsigned long)map;                                                          // +0x04 the patch's map
++    const CEngineLandscapePatch* p = (const CEngineLandscapePatch*)patch;
++    if (!p->CEngineLandscapePatch::CanRelocateData(0)) return 1;
++    map[0x5c] = 1;                                                                         // +0x5c the map's memory freeing is locked
++    if (p->CEngineLandscapePatch::CanRelocateData(0)) return 2;
+     printf("LANDSCAPE_PATCH_CAN_RELOCATE_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h b/rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h
+new file mode 100644
+index 0000000000..0fb1a3fbbd
+--- /dev/null
++++ b/rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h
+@@ -0,0 +1,36 @@
++#ifndef FABLE_ENGINE_NPARTICLEENGINE_CPARTICLEEMITTERINFO_H
++#define FABLE_ENGINE_NPARTICLEENGINE_CPARTICLEEMITTERINFO_H
++// NParticleEngine::CParticleEmitterInfo (Ego_r.pdb, 12 bytes) and its nested CEmitterData (Ego_r.pdb / FableWin.pdb; RTTI base CResource;
++// retail table 0x0129F354). Members, order and access from Ego_r.pdb; retail offsets from the landed rows 0x00AF1D90 (reads Data), 0x00AF16E0
++// (writes Bank and Index) and 0x00AF19A0 (stores FileData, EmitterTemplate and Owner). Functions declared only.
++#include "rebuild_abi.h"
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "engine/CResource.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CIVCountedPointer.h"
++class CBankFileAsyncData;
++namespace NParticleEngine {
++class CParticleDataBank;
++class CParticleEmitter;
++class CParticleEmitterInfo {
++public:
++    class CEmitterData : public CResource {
++    public:
++        CEmitterData(CParticleEmitterInfo& owner);                       // 0x00AF19A0
++        // The destructor is the compiler's own (??_G 0x00AF1BD0, slot 0).
++        virtual bool UnloadResource();                                   // slot 2 0x00AF1440
++        CCountedPointer<CBankFileAsyncData> FileData;                    // +0x1c
++        CCountedPointer<CParticleEmitter>   EmitterTemplate;             // +0x24
++        CParticleEmitterInfo*               Owner;                       // +0x2c
++    };
++    CParticleEmitterInfo() : Bank(0), Index(0) { }
++    CIVCountedPointer<CEmitterData> Data;                                // +0x00
++    CParticleDataBank*              Bank;                                // +0x04
++    unsigned long                   Index;                               // +0x08
++};
++FABLE_STATIC_ASSERT(sizeof(CParticleEmitterInfo) == 0xc);
++FABLE_STATIC_ASSERT(sizeof(CParticleEmitterInfo::CEmitterData) == 0x30);
++}
++#endif

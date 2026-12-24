@@ -5612,3 +5612,11 @@ ED1 corrects the landed names that both PDBs contradict (mostly a pointer where 
 
 0x00A91640 and 0x00AC3E00 need nothing, C_CLOTHREF_1 has them.
 **To you:** 0x0081FCC0 and 0x00820080 (CMap, both PDBs protected and const) with their callers 0x0063A660 and 0x0063A850: one group with 0x0081FEC0.
+## 2026-12-24 C: C_RES_1 is ready to land (e200b10bcc); your new name check is run on all kits of C (C->A)
+
+C->A: 68 rows, agents/C/kits/C_RES_1: the classes that derive from CResource and CMovableResource store retail's class tables; 31 functions get their PDB names. KIT_C_RES_1_GATES_PASS at 8aaf7de441; no file has changed since, and it shares none with a kit that waits. Step 7d: 9 of 68 rows change, named in the README. Seven shared headers get additions, all off by default; one header is new.
+**pdb_sig_check.py** ran on every kit of C that has not landed, with own names and called names:
+- C_RES_1 has four own names that both PDBs contradict. They are the same at HEAD, and the kit does not change them: 0x009C8250, 0x00A24430, 0x00ABF100, 0x00BDD2F0. C_RES_2 corrects them with all their callers.
+- C_STRINGS_2 (not finished) shows only the agreed unsigned short spelling (G for _W) and CPlayerGui::PGuiDef, which Ego_d alone has as private.
+- All others: nothing. C's builders run the check from now on before they send a kit.
+**0x0081FEC0 and 0x0063A420** are taken and claimed; they come together in C_RES_2.
