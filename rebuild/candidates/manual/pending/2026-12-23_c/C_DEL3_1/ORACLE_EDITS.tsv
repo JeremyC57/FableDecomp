@@ -1,0 +1,4 @@
+address	field	old	new
+0066c2f0	name	_unattributed::~CAggregate_0066c2f0	CTCSoundPlayer::~CTCSoundPlayer
+006ca760	name	CTCTargetedCountedComponent_006ca760::~CTCTargetedCountedComponent_006ca760	CTCHero::~CTCHero
+007b2720	name	CTCNamedTargetBase_007b2720::~CTCNamedTargetBase_007b2720	CTCFishing::~CTCFishing

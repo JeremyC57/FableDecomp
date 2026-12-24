@@ -1,0 +1,366 @@
+# C_DEL3_1: every changed line against e239b8405b: 18 source files, 508 lines. X is the class the row declares.
+# lines	files	pattern
+35	16	- };
+21	12	- (empty line)
+15	10	- }
+11	9	- {
+8	7	+ public:
+6	6	+ virtual CCharString GetClassTypeName() const;
+6	6	+ virtual ETCInterfaceType GetInterfaceType() const;
+6	6	+ virtual bool HasFrameUpdate() const;
+6	6	+ virtual void FrameUpdate();
+6	5	- virtual ~X(); // ...
+5	3	+ (empty line)
+5	3	- virtual void v01();
+3	3	+ #define FABLE_RETAIL_CCHARSTRING
+3	3	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+3	3	+ #include "engine/CDefPointer.h" // ...
+3	3	+ public: // ...
+3	3	+ virtual void OnInitialActivate();
+3	3	- virtual void v00();
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	+ #include "../src/compiled/00/66/CTCSoundPlayer_CTCSoundPlayer_0066ac80.cpp"
+2	2	+ #include "../src/compiled/00/6c/CTCHero_CTCHero_006c9fe0.cpp"
+2	2	+ #include "../src/compiled/00/7b/CTCFishing_CTCFishing_007b0800.cpp"
+2	2	+ #include "engine/CIntelligentPointer.h" // ...
+2	2	+ #include "fable_string.h" // ...
+2	2	+ virtual void OnCreate();
+2	2	+ virtual ~X(); // ...
+2	2	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	- #include "engine/CIntelligentPointer.h"
+2	2	- class CBaseObject;
+2	2	- class CBaseObjectPointer;
+2	2	- private:
+2	2	- public:
+2	2	- virtual void Delete(); // ...
+2	2	- virtual void Destroy(); // ...
+1	1	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_TRANSFER
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY // ...
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesTurncoatSpellDef_CSpecialAbilitiesTurncoatSpellDef_00457a83.cpp"
+1	1	+ #include "../src/compiled/00/78/CTCVolumeContainmentTracker_CTCVolumeContainmentTracker_00785110.cpp"
+1	1	+ #include "../src/compiled/00/7d/CTCCreatureFlyInCircles_CTCCreatureFlyInCircles_007ddf90.cpp"
+1	1	+ #include "../src/compiled/00/7f/CTCUserActionPointBase_CTCUserActionPointBase_007fec60.cpp"
+1	1	+ #include "engine/CDefClassBase.h" // ...
+1	1	+ #include "engine/CSpecialAbilitiesTurncoatSpellDef.h"
+1	1	+ #include "engine/CThingSoundEmitter.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	+ class CHeroTitleDef;
+1	1	+ virtual bool IsActionPointIndexBlocked(CThing &, C3DVector &, CRightHandedSet &, long) const = 0;
+1	1	+ virtual bool IsComponentSerialisable() const;
+1	1	+ virtual void BulletTimeFrameUpdate();
+1	1	+ virtual void Copy(const CTCBase &);
+1	1	+ virtual void OnDie();
+1	1	+ virtual void OnSerialise(CPersistContext &, bool);
+1	1	- class CDefPointeeBase;
+
+# lines that fit no pattern, in full: 302
+00457a83	- // Leaf: ??0CSpecialAbilitiesTurncoatSpellDef
+00457a83	+ // Leaf: ??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ
+00457a83	+ #pragma optimize("s", on)   // this module is compiled for size: the deleting destructor ends in `pop ecx`
+00457a83	+ class CDefClassBase; class CPersistContext;
+00457a83	- template <class T>
+00457a83	- struct CRetailVector {                          // VC6-era Dinkumware vector: first / last / end
+00457a83	-     T* first;
+00457a83	-     T* last;
+00457a83	-     T* end;
+00457a83	-     CRetailVector() : first(0), last(0), end(0) { }
+00457a83	- class CSpecialAbilitiesTurncoatSpellDef : public CParentDefClassBase { public:
+00457a83	-     CRetailVector<float> StaminaCostPerSec;         // +0x3c
+00457a83	-     CRetailVector<float> ResistanceDamagePerSec;    // +0x48
+00457a83	-     CRetailVector<float> TurncoatTime;              // +0x54
+00457a83	-     CRetailVector<float> TurncoatRange;             // +0x60
+00457a83	-     CRetailVector<float> TurncoatXPUpEveryNSecs;    // +0x6c
+00457a83	-     CSpecialAbilitiesTurncoatSpellDef();
+00457ac8	- #pragma optimize("s",on)
+00457ac8	- class CSpecialAbilitiesTurncoatSpellDef { public: void* vftable; };
+00457ac8	+ // CSpecialAbilitiesTurncoatSpellDef::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+00457ac8	+ // Leaf: ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z
+00457ac8	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00457A83, whose file writes the class table and with it this function; it has no code of its own.
+00457ac8	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00457AC8; the callees are named by the unit.
+00457ac8	- extern void __fastcall CSpecialAbilitiesTurncoatSpellDef_dtor(CSpecialAbilitiesTurncoatSpellDef* def);
+00457ac8	- void* __fastcall CSpecialAbilitiesTurncoatSpellDef_scalar_deleting_destructor(CSpecialAbilitiesTurncoatSpellDef* def, int edx, unsigned int flags) {
+00457ac8	-     (void)edx;
+00457ac8	-     CSpecialAbilitiesTurncoatSpellDef_dtor(def);
+00457ac8	-     if (flags & 1) {
+00457ac8	-         operator delete(def);
+00457ac8	-     return def;
+0066ac80	+ class CCharString; enum ETCInterfaceType;
+0066ac80	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+0066ac80	+ class CTCSoundPlayer : public CTCBase {
+0066ac80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0066ac80	-     CBaseIntelligentPointer();                           // 0x00A01B10
+0066ac80	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+0066ac80	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+0066ac80	-     CBaseObjectPointer* PData;                           // +0x04
+0066ac80	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {      // CIntelligentPointer<CThingSoundEmitter>, vtable 0x0125B1B8
+0066ac80	-     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+0066ac80	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+0066ac80	- class CCharString { public:
+0066ac80	-     void* m_pData;
+0066ac80	-     CCharString();                                          // 0x0099E4B0
+0066ac80	- class CTCSoundPlayer : public CTCBase { public:
+0066c2d0	- class CTCSoundPlayer { public:
+0066c2d0	-     void* vftable;
+0066c2d0	+ // CTCSoundPlayer::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+0066c2d0	+ // Leaf: ??_GCTCSoundPlayer@@UAEPAXI@Z
+0066c2d0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0066AC80, whose file writes the class table and with it this function; it has no code of its own.
+0066c2d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0066C2D0; the callees are named by the unit.
+0066c2d0	- void __fastcall CTCSoundPlayer_dtor(CTCSoundPlayer* player);
+0066c2d0	- void operator delete(void*);
+0066c2d0	- void* __fastcall CTCSoundPlayer_scalar_deleting_destructor(CTCSoundPlayer* player, int edx_unused, unsigned int flags)
+0066c2d0	-     CTCSoundPlayer_dtor(player);
+0066c2d0	-     if (flags & 1)
+0066c2d0	-         operator delete(player);
+0066c2d0	-     return player;
+0066c2f0	- // CAggregate_0066c2f0::~CAggregate_0066c2f0() -- implicit destructor: members at +0x18, +0x14, +0xc destroyed out of line, the +0 member by tail call
+0066c2f0	- // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+0066c2f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C2F0, oracle length 35 bytes.
+0066c2f0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0066c2f0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0066c2f0	- //
+0066c2f0	- // Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x18] ; call CCharString::~CCharString ; lea ecx,[esi+0x14] ; call CCharString::~CCharString ; lea ecx,[esi+0xc] ; call CMember_00a01c10::~CMember_00a01c10 ; mov ecx,esi ; pop esi ; jmp CMember_00686830::~CMember_00686830
+0066c2f0	- // Implicit (compiler-generated) destructor of a non-polymorphic aggregate: members are destroyed
+0066c2f0	- // in reverse declaration order through their out-of-line destructors and the first member's
+0066c2f0	- // destructor (@ 0x00686830) is reached by tail call. Member types are named from the destructor
+0066c2f0	- // labels when unique, else by the destructor address. The manifest label (`_Dest_val<...>` /
+0066c2f0	- // `~allocator<CMacro>,CMacro>`) is propagated. One of 13 bodies of this shape.
+0066c2f0	- class CTCBase { public:
+0066c2f0	+ // CTCSoundPlayer::~CTCSoundPlayer() -- the destructor the compiler makes: the members with a destructor in reverse order, then the base class by tail jump
+0066c2f0	+ // Leaf: ??1CTCSoundPlayer@@UAE@XZ
+0066c2f0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0066AC80, the constructor, whose file writes the class table and with it this function; it has no code of its own.
+0066c2f0	+ // Name: flagged as compiler-generated in Ego_r.pdb and FableWin.pdb; the deleting destructor of the class (slot 0 of its table) calls it.
+0066c2f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0066C2F0; the callees are named by the unit.
+0066c2f0	- class CCharString { public:
+0066c2f0	-     unsigned char _body[0x4];
+0066c2f0	-     ~CCharString();                            // 0x0099EAE0
+0066c2f0	- class CBaseIntelligentPointer { public:   // CBaseIntelligentPointer (Ego_r.pdb ??1CBaseIntelligentPointer@@UAE@XZ; was stand-in CMember_00a01c10, naming wave 15)
+0066c2f0	- struct CAggregate_0066c2f0 {
+0066c2f0	-     CTCBase m_first;            // +0 (its destructor is the tail call)
+0066c2f0	-     unsigned char _gap0[0x8];
+0066c2f0	-     CBaseIntelligentPointer m_0c;            // +0xc
+0066c2f0	-     unsigned char _gap1[0x4];
+0066c2f0	-     CCharString m_14;            // +0x14
+0066c2f0	-     CCharString m_18;            // +0x18
+0066c2f0	-     ~CAggregate_0066c2f0();
+0066c2f0	- CAggregate_0066c2f0::~CAggregate_0066c2f0()
+006c9fe0	+ class CCharString; class CPersistContext; class CTCBase; enum ETCInterfaceType;
+006c9fe0	- struct CDefPointer {                                        // CDefPointer<CHeroTitleDef const>
+006c9fe0	-     CDefPointeeBase* Object;
+006c9fe0	-     CDefPointer() : Object(0) { }
+006c9fe0	- class CTCHero : public CTCBase { public:                                  // vtable 0x0125EB54
+006c9fe0	+ class CTCHero : public CTCBase {
+006c9fe0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006c9fe0	-     CDefPointer PHeroTitleSubDef;                           // +0x18
+006c9fe0	+     CDefPointer<const CHeroTitleDef> PHeroTitleSubDef;                           // +0x18
+006ca740	- class CTCHero { public:
+006ca740	-     void* vftable;
+006ca740	+ // CTCHero::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+006ca740	+ // Leaf: ??_GCTCHero@@UAEPAXI@Z
+006ca740	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x006C9FE0, whose file writes the class table and with it this function; it has no code of its own.
+006ca740	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006CA740; the callees are named by the unit.
+006ca740	- void __fastcall CTCHero_dtor(CTCHero* hero);
+006ca740	- void operator delete(void*);
+006ca740	- void* __fastcall CTCHero_scalar_deleting_destructor(CTCHero* hero, int edx_unused, unsigned int flags)
+006ca740	-     CTCHero_dtor(hero);
+006ca740	-     if (flags & 1)
+006ca740	-         operator delete(hero);
+006ca740	-     return hero;
+006ca760	- // CTCTargetedCountedComponent_006ca760::~CTCTargetedCountedComponent_006ca760() -- release the two intelligent pointers (+0x30, +0x1d) and the counted pointer (+0x18), then ~CTCBase
+006ca760	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+006ca760	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CA760, length 51 bytes.
+006ca760	- // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (twice: +0x30 then the unaligned one at +0x1d), the counted object's virtual slot 1
+006ca760	- // (`call [eax+4]`, Delete) when the release at +0x18 drops the count to zero, CTCBase::~CTCBase @ 0x00686830 (tail jump).
+006ca760	- // The chunk label (~CCreatureAction_PerformExpressionExtended) is propagated; the base is CTCBase (0xc bytes) and no vtable of this class is stored before the
+006ca760	- // members go, so this is an abstract (novtable) thing-component class, named by what it owns. The layout is byte-packed (a pointer object at +0x1d), as the
+006ca760	- // PDB-derived engine headers declare for this hierarchy. Members are destroyed in reverse order.
+006ca760	- struct CCountedObject {
+006ca760	-     long m_refCount;                            // +4
+006ca760	- struct CCountedPointer {
+006ca760	-     CCountedObject* m_pObject;
+006ca760	-     ~CCountedPointer()
+006ca760	-         CCountedObject* object = m_pObject;     // named: retail never re-reads the member
+006ca760	-         if (object != 0) {
+006ca760	-             if (--object->m_refCount == 0)
+006ca760	-                 object->Delete();
+006ca760	-             m_pObject = 0;
+006ca760	- class CTCBase { public:
+006ca760	-     unsigned char _pad[8];                      // +4..+0xb
+006ca760	+ // CTCHero::~CTCHero() -- the destructor the compiler makes: the members with a destructor in reverse order, then the base class by tail jump
+006ca760	+ // Leaf: ??1CTCHero@@UAE@XZ
+006ca760	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x006C9FE0, the constructor, whose file writes the class table and with it this function; it has no code of its own.
+006ca760	+ // Name: flagged as compiler-generated in Ego_r.pdb and FableWin.pdb; the deleting destructor of the class (slot 0 of its table) calls it.
+006ca760	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006CA760; the callees are named by the unit.
+006ca760	- #pragma pack(push, 1)
+006ca760	- struct __declspec(novtable) CTCTargetedCountedComponent_006ca760 : CTCBase {
+006ca760	-     unsigned char _pad0c[0xc];                  // +0xc..+0x17
+006ca760	-     CCountedPointer m_pAction;                  // +0x18
+006ca760	-     unsigned char _pad1c;                       // +0x1c
+006ca760	-     CBaseIntelligentPointer m_pTarget;          // +0x1d (unaligned)
+006ca760	-     unsigned char _pad25[0xb];                  // +0x25..+0x2f
+006ca760	-     CBaseIntelligentPointer m_pSource;          // +0x30
+006ca760	-     ~CTCTargetedCountedComponent_006ca760();
+006ca760	- #pragma pack(pop)
+006ca760	- CTCTargetedCountedComponent_006ca760::~CTCTargetedCountedComponent_006ca760()
+00785110	+ class CCharString; enum ETCInterfaceType;
+00785110	- struct CDefPointerTrackerDef {
+00785110	-     const CTCVolumeContainmentTrackerDef* Object;
+00785110	-     CDefPointerTrackerDef() : Object(0) { }
+00785110	- class CTCVolumeContainmentTracker : public CTCBase { public:
+00785110	+ class CTCVolumeContainmentTracker : public CTCBase {
+00785110	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00785110	-     CDefPointerTrackerDef            PDef;                    // +0x1C
+00785110	+     CDefPointer<const CTCVolumeContainmentTrackerDef> PDef;                    // +0x1C
+00785d60	- class CTCVolumeContainmentTracker { public:
+00785d60	-     void* vftable;
+00785d60	+ // CTCVolumeContainmentTracker::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+00785d60	+ // Leaf: ??_GCTCVolumeContainmentTracker@@UAEPAXI@Z
+00785d60	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00785110, whose file writes the class table and with it this function; it has no code of its own.
+00785d60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00785D60; the callees are named by the unit.
+00785d60	- void __fastcall CTCVolumeContainmentTracker_dtor(CTCVolumeContainmentTracker* tracker);
+00785d60	- void operator delete(void*);
+00785d60	- void* __fastcall CTCVolumeContainmentTracker_scalar_deleting_destructor(CTCVolumeContainmentTracker* tracker, int edx_unused, unsigned int flags)
+00785d60	-     CTCVolumeContainmentTracker_dtor(tracker);
+00785d60	-     if (flags & 1)
+00785d60	-         operator delete(tracker);
+00785d60	-     return tracker;
+00798e70	+ class CCharString; enum ETCInterfaceType;
+00798e70	+ extern "C" void __cdecl free(void* block);             // 0x00BFEA14
+00798e70	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+00798e70	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00798e70	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00798e70	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00798e70	-     CBaseObjectPointer* PData;                           // +0x04
+00798e70	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00798e70	-     CIntelligentPointer() { }
+00798e70	-     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00798e70	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+00798e70	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+00798e70	+     static void Destroy(CIntelligentPointer<CThingCreatureBase>* pointer) { pointer->~CIntelligentPointer<CThingCreatureBase>(); }
+00798e70	+     static void Destroy(CIntelligentPointer<CThingCreatureBase>* first, CIntelligentPointer<CThingCreatureBase>* last) { for (; first != last; ++first) Destroy(&*first); }
+00798e70	+     ~CCustomerVector() { Destroy(_M_start, _M_finish); if (_M_start != 0) free(_M_start); }
+00798e70	- class CTCShopKeeper : public CTCBase { public:                       // vtable 0x0126C154
+00798e70	+ class CTCShopKeeper : public CTCBase {
+00798e70	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007b0800	+ class CCharString; enum ETCInterfaceType;
+007b0800	- class CCharString { public:
+007b0800	-     void* PStringData;
+007b0800	-     CCharString(const char* text, long length);             // 0x0099EBF0
+007b0800	- template<class T> class CDefPointer { public:
+007b0800	-     T* Object;
+007b0800	-     CDefPointer() : Object(0) { }
+007b0800	-     T* operator->() const { return Object; }
+007b0800	- class CDefClassBase { public:
+007b0800	-     template <class T1> bool GetSubDef(CDefPointer<T1 const>*) const;    // 0x007B2540
+007b0800	- class CTCFishing : public CTCBase { public:                               // vtable 0x0126D5CC
+007b0800	+ class CTCFishing : public CTCBase {
+007b0800	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007b2700	- class CTCFishing { public:
+007b2700	-     void* vftable;
+007b2700	+ // CTCFishing::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+007b2700	+ // Leaf: ??_GCTCFishing@@UAEPAXI@Z
+007b2700	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007B0800, whose file writes the class table and with it this function; it has no code of its own.
+007b2700	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007B2700; the callees are named by the unit.
+007b2700	- void __fastcall CTCFishing_dtor(CTCFishing* fishing);
+007b2700	- void operator delete(void*);
+007b2700	- void* __fastcall CTCFishing_scalar_deleting_destructor(CTCFishing* fishing, int edx_unused, unsigned int flags)
+007b2700	-     CTCFishing_dtor(fishing);
+007b2700	-     if (flags & 1)
+007b2700	-         operator delete(fishing);
+007b2700	-     return fishing;
+007b2720	- // CTCNamedTargetBase_007b2720::~CTCNamedTargetBase_007b2720() -- release the counted action, the name and the target pointer, then ~CTCBase
+007b2720	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007b2720	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B2720, length 51 bytes.
+007b2720	- // Callees: the counted object's virtual slot 1 (`call [eax+4]`, Delete) when the release at +0x60
+007b2720	- // drops the count to zero, CCharString::~CCharString @ 0x0099EAE0 (the name at +0x44),
+007b2720	- // CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (the target pointer at +0xc),
+007b2720	- // CTCBase::~CTCBase @ 0x00686830 (tail jump; stores the CTCBase vtable 0x0125BE0C).
+007b2720	- // The manifest's "~CAIStateGroup_SummonerCharge" label is propagated; the base is CTCBase (0xc
+007b2720	- // bytes) and this class stores NO vtable of its own before destroying its members, so it is an
+007b2720	- // abstract (`__declspec(novtable)`) intermediate component class; named by what it owns.
+007b2720	- // Shape: members destroyed in reverse order -- the inline counted-pointer release (`dec [ecx+4] ;
+007b2720	- // jne`, virtual Delete, null store), the string, the intelligent pointer -- then the base.
+007b2720	- struct CCountedObject {
+007b2720	-     long m_refCount;                            // +0x04
+007b2720	+ // CTCFishing::~CTCFishing() -- the destructor the compiler makes: the members with a destructor in reverse order, then the base class by tail jump
+007b2720	+ // Leaf: ??1CTCFishing@@UAE@XZ
+007b2720	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007B0800, the constructor, whose file writes the class table and with it this function; it has no code of its own.
+007b2720	+ // Name: flagged as compiler-generated in Ego_r.pdb and FableWin.pdb; the deleting destructor of the class (slot 0 of its table) calls it.
+007b2720	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007B2720; the callees are named by the unit.
+007b2720	- struct CCountedPointer {
+007b2720	-     CCountedObject* m_pObject;                  // +0x00
+007b2720	-     ~CCountedPointer()
+007b2720	-         CCountedObject* object = m_pObject;     // named: retail never re-reads the member
+007b2720	-         if (object != 0) {
+007b2720	-             if (--object->m_refCount == 0)
+007b2720	-                 object->Delete();
+007b2720	-             m_pObject = 0;
+007b2720	- class CCharString { public:
+007b2720	-     void* PStringData;
+007b2720	-     ~CCharString();                             // 0x0099EAE0
+007b2720	- class CTCBase { public:
+007b2720	-     unsigned char _pad[0x8];                    // +0x04..+0x0b
+007b2720	- struct __declspec(novtable) CTCNamedTargetBase_007b2720 : CTCBase {
+007b2720	-     CBaseIntelligentPointer m_pTarget;          // +0x0c CIntelligentPointer<CThing>
+007b2720	-     unsigned char _pad1[0x30];                  // +0x14..+0x43
+007b2720	-     CCharString m_name;                         // +0x44
+007b2720	-     unsigned char _pad2[0x18];                  // +0x48..+0x5f
+007b2720	-     CCountedPointer m_pAction;                  // +0x60 CCountedPointer<...>
+007b2720	-     ~CTCNamedTargetBase_007b2720();
+007b2720	- CTCNamedTargetBase_007b2720::~CTCNamedTargetBase_007b2720()
+007ddf90	- template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
+007ddf90	-     T* _M_data;
+007ddf90	-     SRetailAllocProxy(T* data) : _M_data(data) {}
+007ddf90	- struct CVector3D {                              // STLport vector<C3DVector> (12 bytes)
+007ddf90	-     C3DVector* _M_start;
+007ddf90	-     C3DVector* _M_finish;
+007ddf90	-     SRetailAllocProxy<C3DVector> _M_end_of_storage;
+007ddf90	-     CVector3D() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+007ddf90	-     void resize(unsigned int newSize, const C3DVector& value = C3DVector());   // 0x0075C040
+007ddf90	+ class CCharString; enum ETCInterfaceType;
+007ddf90	-     CVector3D ControlPoints;                    // +0x00
+007ddf90	+     std::vector<C3DVector> ControlPoints;       // +0x00
+007ddf90	- struct CIntelligentPointerThing : CBaseIntelligentPointer {                 // vtable 0x01238C6C
+007ddf90	-     CIntelligentPointerThing() {}
+007ddf90	- struct CIntelligentPointerConstCreature : CBaseIntelligentPointer {         // vtable 0x0125AAEC
+007ddf90	-     CIntelligentPointerConstCreature() {}
+007ddf90	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007ddf90	-     CIntelligentPointerThing PBurninationEffect;            // +0x3b
+007ddf90	+     CIntelligentPointer<CThing> PBurninationEffect;            // +0x3b
+007ddf90	-     CIntelligentPointerConstCreature PSwoopTarget;          // +0x44
+007ddf90	+     CIntelligentPointer<const CThingCreatureBase> PSwoopTarget;          // +0x44
+007de420	- struct CTCCreatureFlyInCircles {
+007de420	-     void* vftable;
+007de420	+ // CTCCreatureFlyInCircles::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+007de420	+ // Leaf: ??_GCTCCreatureFlyInCircles@@UAEPAXI@Z
+007de420	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007DDF90, whose file writes the class table and with it this function; it has no code of its own.
+007de420	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007DE420; the callees are named by the unit.
+007de420	- void __fastcall CTCCreatureFlyInCircles_dtor(CTCCreatureFlyInCircles* circles);
+007de420	- void operator delete(void*);
+007de420	- void* __fastcall CTCCreatureFlyInCircles_scalar_deleting_destructor(CTCCreatureFlyInCircles* circles, int edx_unused, unsigned int flags)
+007de420	-     CTCCreatureFlyInCircles_dtor(circles);
+007de420	-     if (flags & 1)
+007de420	-         operator delete(circles);
+007de420	-     return circles;
+007fec60	+ class C3DVector; class CRightHandedSet; class CThing;
+007fec60	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007fefa0	- struct CTCUserActionPointBase {
+007fefa0	-     void* vftable;
+007fefa0	+ // CTCUserActionPointBase::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+007fefa0	+ // Leaf: ??_GCTCUserActionPointBase@@UAEPAXI@Z
+007fefa0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007FEC60, whose file writes the class table and with it this function; it has no code of its own.
+007fefa0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007FEFA0; the callees are named by the unit.
+007fefa0	- void __fastcall CTCUserActionPointBase_dtor(CTCUserActionPointBase* point);
+007fefa0	- void operator delete(void*);
+007fefa0	- void* __fastcall CTCUserActionPointBase_scalar_deleting_destructor(CTCUserActionPointBase* point, int edx_unused, unsigned int flags)
+007fefa0	-     CTCUserActionPointBase_dtor(point);
+007fefa0	-     if (flags & 1)
+007fefa0	-         operator delete(point);
+007fefa0	-     return point;
