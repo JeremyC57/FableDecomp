@@ -1,0 +1,13 @@
+# leaf ??1CCreatureActionBase@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CCutSceneEventMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CCutSceneEventMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCAnimationEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorBase@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorBase@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$COutOfLineDestroyVector@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$CInlineDestroyVector@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+EQ	EQ	0062ed20	t	pickany	30	30	n	y	??_GCCreatureActionBase@@UAEPAXI@Z

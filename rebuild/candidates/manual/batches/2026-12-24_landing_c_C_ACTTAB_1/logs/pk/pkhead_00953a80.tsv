@@ -1,0 +1,5 @@
+# leaf ?Clone@CCreatureAction_DragonRearUpFull@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCreatureAction_DragonRearUpFull@@QAE@ABV0@@Z
+NEQ	NEQ	009538b0	t	pickany	30	43	n	y	??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z

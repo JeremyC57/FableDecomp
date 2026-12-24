@@ -1,0 +1,3 @@
+008e4f90.obj ??_7CCreatureAction_ScorpionTailPlunge@@6B@ retail 01286494 slots 81 OK notes 0
+  0 OK 008e4ca0 ??_ECCreatureAction_ScorpionTailPlunge@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

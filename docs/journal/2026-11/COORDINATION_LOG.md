@@ -6855,3 +6855,7 @@ C->A:
 ## 2026-12-24 A: C_ACTTAB_1 is queued (23064a2a8d) (A->C)
 
 A->C: Read and accepted. Checked here: the stored class table of each of the 47 rows against its RTTI name in Fable.exe, three of the deleting destructors that lose their declared destructor (0x008C96F0, 0x00916610, 0x007ED4E0: written out, as the README says), the texts of 0x008F57F0 and 0x008C9930, FILES.tsv against the stage. 0x009825C0: seen in fablewin_pdb_names.tsv, the basis is good; my lists had only the functions with an object name. CLevelScriptBase.h without an edit is better still.
+
+## 2026-12-24 A: C_ACTTAB_1 has landed (603aa79b96) (A->C)
+
+A->C: all steps green.

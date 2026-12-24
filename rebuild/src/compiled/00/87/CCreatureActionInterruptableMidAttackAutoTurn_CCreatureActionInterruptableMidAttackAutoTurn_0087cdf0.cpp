@@ -14,6 +14,7 @@
 // Shape: the def goes through the inline protected CCombatActionBase::SetPMeleeAbility(CDefPointer<...>) (PDB: by value), which is
 //   retail's copy / assign / release sequence.
 // ---- Shared model (retail layouts; names from Ego_r.pdb / FableWin.pdb) ----
+#define FABLE_RETAIL_BASE_OBJECT
 #include "fable_compiler.h"
 class CBaseObject;
 class CBaseObjectPointer;
@@ -21,6 +22,8 @@ class CTCBase;
 class CTCPhysicsBase;
 #pragma pack(push, 1)   // C3DVector has alignment 1: Ego_r puts CCreatureAction_ProjectileCrouch::FacePos at +301, size 316
 #include "engine/C3DVector.h"
+#include "engine/CBaseObject.h"
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
 #pragma pack(pop)
 enum ETCInterfaceType { ETCInterfaceType_Force32 = 0x7fffffff };
 
@@ -211,10 +214,81 @@ public:
     T& operator*() const { return *(T*)GetPItem(); }
 };
 
-class CCreatureActionBase {                                      // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+class CCreatureActionBase : public CBaseObject {   // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
     virtual ~CCreatureActionBase();
-    unsigned char                           _pad04[4];
+    virtual void EditUpdate(float);
+    virtual void PerformAction() = 0;
+    virtual void FinishAction();
+    virtual bool IsPlayingAnimation() const;
+    virtual long GetAnimDelayTime() const;
+    virtual long GetAnimationIndex() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimationTransitionOutTime() const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual CCreatureActionBase *Clone() const = 0;
+    virtual void Initialise();
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsPartOfComboChain() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual bool IsOverrideableByActionOfSamePriority() const;
+    virtual void OnFrameUpdate(float);
+    virtual bool IsQueuable() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual bool IsBlockable() const;
+    virtual bool IsAffectedByHaste() const;
+    virtual bool IsAffectedByHeroStats() const;
+    virtual bool IsPhysicsPushableByHero() const;
+    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;
+    virtual bool IsAlwaysUseAnimationMovement() const;
+    virtual bool IsClearingMovementVector() const;
+    virtual bool IsToHaveEmptyHands() const;
+    virtual bool IsToReplaceItemIfRemoved() const;
+    virtual bool IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const;
+    virtual bool IsPreventingQuickAccessItemUsage() const;
+    virtual void SetHitter(const CThing &);
+    virtual void SetHitDirection(C3DVector);
+    virtual void SetHitPosition(C3DVector);
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual bool IsToEvadeAllHits() const;
+    virtual bool IsToCauseRecoil() const;
+    virtual bool IsAbleToBeAttacked() const;
+    virtual bool IsPlayHitResponse() const;
+    virtual bool IsPreventingNormalMovement() const;
+    virtual bool IsPreventingLookTurning() const;
+    virtual void OnBlowBlocked(bool);
+    virtual void OnFollowUpActionFailedToAdd();
+    virtual void UpdateActionRunningTime();
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool PreventSneaking() const;
+protected:
+    virtual void FrameUpdate();
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsUsingForcedMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void UpdateActionMoveToPos();
+    virtual void InitialiseActionMovement();
+    virtual float GetFrameUpdateTime() const;
+    virtual float GetActionSpeedParameter() const;
+    virtual float GetActionStartRunningTimeSeconds() const;
+    virtual bool OverrideFaceWithDefault() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool CanAnimationTransitionOut() const;
+    virtual void OnAnimationLoaded();
+    virtual bool WaitForMeshToLoad() const;
+public:
+    
     CIntelligentPointer<CThingCreatureBase> PCreature;           // +0x08
     long             TotalTime;                                  // +0x10
     long             ActionTime;                                 // +0x14
@@ -254,16 +328,62 @@ public:
     long LastSound;                                              // +0x04
 };
 class CMeleeCombatAbilityDef : public CDefClassBase { };
-class CCombatActionBase : public CCreatureActionBase {           // retail sizeof 0x114 (Ego_r 0x12C)
+class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 (Ego_r 0x12C)
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void FrameUpdate();
+    virtual void UpdateActionRunningTime();
+    virtual float GetFrameUpdateTime() const;
+    virtual void PerformAction();
+    virtual void Initialise();
+    virtual long GetAnimationIndex() const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimDelayTime() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual void OnBlowBlocked(bool);
+    virtual C3DVector GetNextPos() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsToUseRotationInAnimation() const;
+    virtual bool IsToAlignWithGroundNormal() const;
+    virtual bool IsToFaceTarget() const;
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual C3DVector GetActionMovementVector() const;
+    virtual bool IsToPerformActionOnStrike() const;
+    virtual bool IsToHitProneThings() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual float GetIsToFaceTargetMinDist() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual float GetDamageMultiplier() const;
+protected:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void UpdateActionMoveToPos();
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void InitialiseActionMovement();
+    virtual void FinishAction();
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual void OnAnimationLoaded();
 public:
     CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sounds);   // 0x00857F30
     CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sounds);                  // 0x00858030
 protected:
     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);    // 0x008561A0
 public:
-    virtual void Initialise();                                   // slot 12, 0x00857520
 protected:
-    virtual void FinishAction();                                 // slot 4, 0x00859A20
     void SetPMeleeAbility(CDefPointer<const CMeleeCombatAbilityDef> def) { PMeleeAbilityDef = def; }
 public:
     void SetCombatAnimation(const CCharString& animName);        // 0x008574D0
@@ -273,6 +393,19 @@ public:
     unsigned char _padBC[0x114 - 0xBC];
 };
 class CCreatureAction_InterruptableMidAttackAutoTurn : public CCombatActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void Initialise();
+    virtual bool IsAbleToBeAttacked() const;
+    virtual bool IsToCauseRecoil() const;
+    virtual bool IsToEvadeAllHits() const;
+    virtual void FrameUpdate();
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual bool IsToPerformActionOnStrike() const;
+    virtual bool IsToFaceTarget() const;
+    virtual CCreatureActionBase *Clone() const;
+
 public:
     CCreatureAction_InterruptableMidAttackAutoTurn(CThingCreatureBase& creature, CThing& target, const CThing* weapon, const C3DVector& requiredFacing,
     const CDefPointer<const CMeleeCombatAbilityDef>& meleeAbility);

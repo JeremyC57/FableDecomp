@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_ThrowGameObject@@QAE@ABV0@@Z
 // CCreatureAction_ThrowGameObject::CCreatureAction_ThrowGameObject(const CCreatureAction_ThrowGameObject&) -- copy constructor: CCreatureActionBase copy @ 0x0062EBC0, own vtable, 3 dword members copied
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0062F2C0, oracle length 63 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -8,17 +9,21 @@
 // this class's vtable (0x01259044, rtti-vtables.tsv) is installed and the 3 trailing dword
 // members are copied in declaration order; `this` is returned. Member types are not
 // recoverable beyond their size (`long`). One of 11 bodies of this shape.
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _body[0xa4];
-    CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
-};
 
-class CCreatureAction_ThrowGameObject : public CCreatureActionBase { public:
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
+class CCreatureAction_ThrowGameObject : public CCreatureActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void PerformAction();
+    virtual CCreatureActionBase *Clone() const;
+public:
     long m_a8;                          // +0xa8
     long m_ac;                          // +0xac
     long m_b0;                          // +0xb0
-    virtual void v00();
     CCreatureAction_ThrowGameObject(const CCreatureAction_ThrowGameObject& other);
 };
 

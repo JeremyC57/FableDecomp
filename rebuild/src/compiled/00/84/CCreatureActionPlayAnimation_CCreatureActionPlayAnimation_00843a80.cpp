@@ -15,6 +15,7 @@
 //   modelled locally because the engine headers are flat (no vptr hierarchy, no member functions).
 // Shape: the landed CCreatureAction_SheatheItemToInventory ctor 0x0069EF80 (CAnimationEntry temporary built in the frame,
 //   released after the base ctor, null store elided).
+#define FABLE_RETAIL_BASE_OBJECT
 #define CIVCountedPointeeBase CIVCountedPointeeBasePdb
 #include "engine/CIVCountedPointeeBase.h"
 #undef CIVCountedPointeeBase
@@ -23,6 +24,8 @@
 #undef CCreatureActionBase
 #define CCreatureAction_PlayAnimation CCreatureAction_PlayAnimationPdb
 #include "engine/CCreatureAction_PlayAnimation.h"
+#include "engine/CBaseObject.h"
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
 #undef CCreatureAction_PlayAnimation
 class CCharString;
 class CThingCreatureBase;
@@ -48,17 +51,99 @@ public:
     long GroupName;                                          // +0x08 CDefString
     CIVCountedPointer<CAnimComponentMap> Components;         // +0x0C
 };
-class CCreatureActionBase {
+class CCreatureActionBase : public CBaseObject {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CCreatureActionBase();
+    virtual void EditUpdate(float);
+    virtual void PerformAction() = 0;
+    virtual void FinishAction();
+    virtual bool IsPlayingAnimation() const;
+    virtual long GetAnimDelayTime() const;
+    virtual long GetAnimationIndex() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimationTransitionOutTime() const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual CCreatureActionBase *Clone() const = 0;
+    virtual void Initialise();
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsPartOfComboChain() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual bool IsOverrideableByActionOfSamePriority() const;
+    virtual void OnFrameUpdate(float);
+    virtual bool IsQueuable() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual bool IsBlockable() const;
+    virtual bool IsAffectedByHaste() const;
+    virtual bool IsAffectedByHeroStats() const;
+    virtual bool IsPhysicsPushableByHero() const;
+    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;
+    virtual bool IsAlwaysUseAnimationMovement() const;
+    virtual bool IsClearingMovementVector() const;
+    virtual bool IsToHaveEmptyHands() const;
+    virtual bool IsToReplaceItemIfRemoved() const;
+    virtual bool IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const;
+    virtual bool IsPreventingQuickAccessItemUsage() const;
+    virtual void SetHitter(const CThing &);
+    virtual void SetHitDirection(C3DVector);
+    virtual void SetHitPosition(C3DVector);
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual bool IsToEvadeAllHits() const;
+    virtual bool IsToCauseRecoil() const;
+    virtual bool IsAbleToBeAttacked() const;
+    virtual bool IsPlayHitResponse() const;
+    virtual bool IsPreventingNormalMovement() const;
+    virtual bool IsPreventingLookTurning() const;
+    virtual void OnBlowBlocked(bool);
+    virtual void OnFollowUpActionFailedToAdd();
+    virtual void UpdateActionRunningTime();
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool PreventSneaking() const;
+protected:
+    virtual void FrameUpdate();
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsUsingForcedMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void UpdateActionMoveToPos();
+    virtual void InitialiseActionMovement();
+    virtual float GetFrameUpdateTime() const;
+    virtual float GetActionSpeedParameter() const;
+    virtual float GetActionStartRunningTimeSeconds() const;
+    virtual bool OverrideFaceWithDefault() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool CanAnimationTransitionOut() const;
+    virtual void OnAnimationLoaded();
+    virtual bool WaitForMeshToLoad() const;
+
 public:
     CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
                         long c, long d);                     // 0x00693B30
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
+    unsigned char _body[0xa0];                           // retail sizeof(CCreatureActionBase) 0xA8
 protected:
     static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
                                                                 const CCharString& name);   // 0x006924B0
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void PerformAction();
+    virtual void FrameUpdate();
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void FinishAction();
+    virtual bool IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const;
+    virtual CCreatureActionBase *Clone() const;
+
 public:
     CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animName, float transitionInTime,
         const CSoundPair& sounds, bool useAnimationMovement, bool usePhysics, bool animMayNeedCameraPositionUpdatedInSpeakAndWait,

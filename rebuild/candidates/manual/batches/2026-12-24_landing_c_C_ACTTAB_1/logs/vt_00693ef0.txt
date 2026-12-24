@@ -1,0 +1,3 @@
+00693ef0.obj ??_7CCreatureActionBase@@6B@ retail 01259d24 slots 70 OK notes 0
+  0 OK 0062ed20 ??_ECCreatureActionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

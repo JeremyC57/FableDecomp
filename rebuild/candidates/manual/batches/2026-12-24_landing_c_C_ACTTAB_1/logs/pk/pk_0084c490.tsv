@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_PlayConversationAnimation@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_PlayConversationAnimation@@QAE@ABV0@@Z
+EQ	EQ	0084ab20	c	pickany	30	30	n	y	??_GCCreatureAction_PlayConversationAnimation@@UAEPAXI@Z

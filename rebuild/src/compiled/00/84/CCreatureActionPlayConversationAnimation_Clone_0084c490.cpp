@@ -14,18 +14,18 @@
 //   engine/CCreatureActionBase.h flatten the vptr into a data member, so the polymorphic base with its out-of-line copy
 //   constructor is modelled locally over the same offsets (the landed CCreatureAction_TentacleStrikeLoop::Clone model).
 // Shape (family K037): `return new X(*this);` with X's implicit copy constructor inlined; null-tested allocation.
-class CCreatureActionBase {                                  // retail sizeof 0xA8 (Ego_r.pdb 0xB4)
-public:
-    CCreatureActionBase(const CCreatureActionBase& other);  // 0x0062EBC0
-    virtual ~CCreatureActionBase();
-    virtual CCreatureActionBase* Clone() const = 0;          // slot 11
-private:
-    unsigned char _body[0xa8 - 4];
-};
 
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
 class CCreatureAction_PlayConversationAnimation : public CCreatureActionBase {   // vtable 0x012737CC
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    virtual CCreatureActionBase* Clone() const;
+    virtual void PerformAction();
+    virtual CCreatureActionBase *Clone() const;
+public:
     bool  UseAnimationMovement;                              // +0xA8
     float Duration;                                          // +0xAC
 };

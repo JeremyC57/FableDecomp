@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_UseObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@_N@Z
 // CCreatureAction_UseObject::CCreatureAction_UseObject(CThingCreatureBase*, CThing*, bool) -- base CCreatureActionBase(creature, zeroed CSoundPair, 0, 0), own vtable, PUsedThing pointed at the used thing, the rest cleared and AllowTurn taken from the argument
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069F230, length 125 bytes.
 // Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, const CSoundPair&, long, long) @ 0x00693C70,
@@ -9,6 +10,11 @@
 // Shape: one zero register (ebx) feeds the two pushed base arguments, the sound pair and every cleared member. Proximity
 // is stored from that integer register too, so it is modelled as a dword (a float member zeroed in an initialiser is an
 // immediate store).
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
 class CThing;
 class CThingCreatureBase;
 class CTCPhysicsBase;
@@ -38,13 +44,22 @@ public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _pad04[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase& creature, const CSoundPair& sounds, long a, long b);   // 0x00693C70 (NF181 q11676: creature by reference, Ego_r.pdb 0x0051B2E0 + FableWin.pdb 0x01DB5A50)
-};
 
-class CCreatureAction_UseObject : public CCreatureActionBase { public:
+class CCreatureAction_UseObject : public CCreatureActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+private:
+    virtual CCreatureActionBase *Clone() const;
+public:
+    virtual void Initialise();
+    virtual void FinishAction();
+    virtual void FrameUpdate();
+    virtual void PerformAction();
+    virtual bool IsUsingForcedMovement() const;
+    virtual bool IsPlayingAnimation() const;
+    virtual bool IsOverrideableByActionOfSamePriority() const;
+    virtual bool IsPreventingNormalMovement() const;
+    virtual bool IsPreventingLookTurning() const;
+public:
     CIntelligentPointer<CThing> PUsedThing;         // +0xa8
     CTCPhysicsBase* PreviousPhysicsComponent;   // +0xb0
     unsigned char Dummy[0x18];              // +0xb4 CRightHandedSet
@@ -54,7 +69,6 @@ class CCreatureAction_UseObject : public CCreatureActionBase { public:
     bool MovingToDummy;                     // +0xdd
     bool TurningToDummy;                    // +0xde
     bool AllowTurn;                         // +0xdf
-    virtual void v00();
     CCreatureAction_UseObject(CThingCreatureBase& creature, CThing& usedThing, bool allowTurn);
 };
 

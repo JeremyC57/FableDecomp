@@ -8,14 +8,14 @@
 // pointer (+0xa8) assigned in the body from a converting temporary, then the scoped named animation string. The literal is chosen by
 // a ternary on the target parameter written null-first (`mov eax,SELF ; je ; mov eax,HEAL`).
 // Layout: Level at retail +0x114 (PDB +0x12c).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
 class CThingCreatureBase;
 class CThing;
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                             // 0x0099EAE0
-};
 
 class CSoundPair { public:                             // two sound ids, zeroed by the inline constructor
     long FirstSound;
@@ -43,9 +43,59 @@ public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
-class CCombatActionBase { public:                      // retail sizeof 0x114
-    virtual void v00();
-    unsigned char _pad04[0xa8 - 4];
+class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114
+public:
+    virtual ~CCombatActionBase();   // 0x0062E900, called by the deleting destructors of the derived classes
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void FrameUpdate();
+    virtual void UpdateActionRunningTime();
+    virtual float GetFrameUpdateTime() const;
+    virtual void PerformAction();
+    virtual void Initialise();
+    virtual long GetAnimationIndex() const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimDelayTime() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual void OnBlowBlocked(bool);
+    virtual C3DVector GetNextPos() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsToUseRotationInAnimation() const;
+    virtual bool IsToAlignWithGroundNormal() const;
+    virtual bool IsToFaceTarget() const;
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual C3DVector GetActionMovementVector() const;
+    virtual bool IsToPerformActionOnStrike() const;
+    virtual bool IsToHitProneThings() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual float GetIsToFaceTargetMinDist() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual float GetDamageMultiplier() const;
+protected:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void UpdateActionMoveToPos();
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void InitialiseActionMovement();
+    virtual void FinishAction();
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual void OnAnimationLoaded();
+public:
+    
     CIntelligentPointer<CThing> PTarget;           // +0xa8 (the combat action's target)
     unsigned char _padb0[0x114 - 0xb0];
     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
@@ -54,9 +104,13 @@ public:
     void SetCombatAnimation(const CCharString&);   // 0x008574D0
 };
 
-class CCreatureAction_CastWillHealLifeSpell : public CCombatActionBase { public:   // vtable 0x0127CA4C
+class CCreatureAction_CastWillHealLifeSpell : public CCombatActionBase {   // vtable 0x0127CA4C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void PerformAction();
+    virtual CCreatureActionBase *Clone() const;
+public:
     long Level;                                 // +0x114 (PDB +0x12c)
-    virtual void v00();
     CCreatureAction_CastWillHealLifeSpell(CThingCreatureBase* owner, CThing* target);
     CCreatureAction_CastWillHealLifeSpell(CThingCreatureBase* owner, CThing* target, long level);
 };

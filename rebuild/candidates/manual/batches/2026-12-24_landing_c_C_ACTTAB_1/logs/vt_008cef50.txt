@@ -1,0 +1,3 @@
+008cef50.obj ??_7CCreatureAction_CastAssassinRush@@6B@ retail 01284254 slots 81 OK notes 0
+  0 OK 008ced20 ??_ECCreatureAction_CastAssassinRush@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

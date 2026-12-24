@@ -15,16 +15,16 @@
 //   retail's `inc edx ; mov eax,edx ; dec eax` pair. The second float argument goes to ShotAccuracyPercentage (+0xB0),
 //   the first to ShotDamageMultiplier (+0xB4).
 // Layout: Ego_r.pdb members at PDB offset - 0x0C (retail CCreatureActionBase 0xA8, PDB 0xB4), as the landed copy ctor.
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
 class CBaseObject;
 class CThing;
 class CAnimationEntry;
 
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);         // 0x0099EBF0
-    ~CCharString();                                          // 0x0099EAE0
-    void* PStringData;
-};
 
 class CSoundPair {
 public:
@@ -50,7 +50,6 @@ template <class T>
 class CIntelligentPointer : public CBaseIntelligentPointer {
 public:
     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    virtual ~CIntelligentPointer();
 };
 
 class CDefPointeeBase {                                      // counted def: vptr, reference count at +4
@@ -70,18 +69,17 @@ public:
     ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Delete(); }
 };
 
-class CCreatureActionBase {
-public:
-    CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
-                        long c, long d);                     // 0x00693B30
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
-protected:
-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
-                                                                const CCharString& name);   // 0x006924B0
-};
 
 class CCreatureAction_FireMissileWeapon : public CCreatureActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void Initialise();
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual void FrameUpdate();
+    virtual long GetAnimationTransitionOutTime() const;
+    virtual CCreatureActionBase *Clone() const;
+
 public:
     CIntelligentPointer<const CThing> PTarget;               // +0xA8
     float ShotAccuracyPercentage;                            // +0xB0
