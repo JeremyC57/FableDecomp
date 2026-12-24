@@ -23,7 +23,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00750240	ED1	binder	binder	hand_port	?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ	007ee8f0	
 00750240	ED1	self	self	hand_port	?GetOpenAnimNameForCreature@CTCChest@@QBE?AVCCharString@@XZ	00750240	
 007e74d0	ED1	binder	binder	hand_port	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	00cbf679	
-0081fcc0	ED1	binder	binder	hand_port	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	0063a850	
 00c1bd50	ED1	binder	binder	hand_port	?GetY@CFloatPair@@QBEMXZ	00c457e0	
 00c46e90	ED1	binder	binder	hand_port	?GetLength@C2DVector@@QBEMXZ	00c465f0	
 00c4bf90	ED1	self	self	hand_port	??1CRACBuffer@@QAE@XZ	00c4bf90	
@@ -40,3 +39,4 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00cb12e0	ED1	binder	binder	hand_port	??0CBaseList@@QAE@PAG@Z	00caf500	
 00cb7900	ED1	self	self	hand_port	?Activate@CScriptBase@@QAEXXZ	00cb7900	
 00cbe1aa	ED1	binder	binder	hand_port	?IsThingActive@@YI_NABVCScriptThing@@@Z	00cbe2e0	
+00437800	ED1	binder	binder	hand_port	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	008918c0	

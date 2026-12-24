@@ -1,0 +1,3 @@
+**Problem.** These landed functions have a signature that differs from the one in Ego_r.pdb and FableWin.pdb: pointers for references, most of them the first parameter of a constructor. Correct callers cannot find them.
+
+**Change.** Each function takes the PDB signature, together with all its landed callers. The largest group is the constructor of CCreatureActionBase, 0x00693B30, with 24 callers; those that call 0x006924B0 use its landed name CCreatureActionBase::GetRandomAnimFromName (protected static) as well. 0x00B94D30 carried a wrong label and is CEnginePrimitiveManager::AddPrimitive (CEngineInternalPrimitiveBase&, unsigned long); five landed callers already use that name.

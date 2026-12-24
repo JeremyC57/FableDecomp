@@ -28,27 +28,56 @@ def place(s,m,h,how):
         return body+'#include "%s"\n'%h+''.join(pr)+t[j:]
     return C.change(t,'dk')
 HIT=collections.Counter(); MISS=collections.Counter()   # per (home, opt-in): rows where it changed the pair to right / rows tried without that
+import tdecl as TD, json
+TEXT={'004aaa60':(r'(CScriptThing::GetPThing\s*\(\s*\)\s*const\s*)\{[^}]*\}',['{ const CScriptThing* imp = PImp.Data; if (!imp) return 0; return imp->GetPThing(); }']),
+ '004ab130':(r'(CScriptThing::IsAlive\s*\(\s*\)\s*const\s*)\{[^}]*\}',['{ return !PImp.IsNull() && PImp->IsAlive(); }','{ return PImp.Data != 0 && PImp.Data->IsAlive(); }'])}      # the landed home's own text in place of the row's
+SF=D+'/stats.json'
+if os.path.exists(SF): z=json.load(open(SF)); HIT.update({tuple(k.split('|')):v for k,v in z[0].items()}); MISS.update({tuple(k.split('|')):v for k,v in z[1].items()})
 def row(a):
     kv=ent.get(a)
     if not kv: return [a,'','no catalog line']
     s=C.text(kv); f=C.own(a,s); o=D+'/o/r.obj'
     if C.comptext(s,o,kv) is not True: return [a,'','HEAD does not compile']
     F0,V0=C.read(o); R0=C.rate(o,F0); st=lambda F,g,h: g not in F or F[g][:2]==C.home(h).get(g,(0,0))[:2]
-    pre=[x for x in C.P[a] if st(F0,x[1],x[0])]; todo=[x for x in C.P[a] if x not in pre]
+    U0=TD.undef(o); pre=[x for x in C.P[a] if st(F0,x[1],x[0])]; todo=[x for x in C.P[a] if x not in pre]
     if f not in F0: return [a,'','own function not read']
     if not todo: return [a,'','no used copy differs any more: %d'%len(pre)]
+    zr=time.time(); cut=[]
     def ev(t):
         q=D+'/o/n.obj'
+        if time.time()-zr>200:      # one row gets 200 s of trials
+            if not cut: cut.append(1); no.append('row stopped after 200 s of trials')
+            return None
         if t is None or C.comptext(t,q,kv) is not True: return None
-        F,V=C.read(q); R=C.rate(q,F); cur=[x for x in todo if st(F,x[1],x[0])]; bad=[x for x in todo if x not in cur]
+        F,V=C.read(q); R=C.rate(q,F); nu=[n for n in TD.undef(q)-U0 if n not in C.SB.AT]; cur=[x for x in todo if st(F,x[1],x[0])]; bad=[x for x in todo if x not in cur]
         worse=[n for n in R0 if R0[n] and not R.get(n,True)]+[n for n in R if n not in R0 and not R[n]]; better=[n for n in R0 if not R0[n] and R.get(n,True)]
         lost=[x for x in pre if not st(F,x[1],x[0])]; nohome=[n for n in F if n not in C.AT and n in F0 and F[n][2]==2 and F[n][:2]!=F0[n][:2]]+[n for n in F if n not in F0 and n not in C.AT]
         own=F.get(f,(0,))[:2]==F0[f][:2]
-        return dict(ok=own and V==V0 and not worse and not lost,own=own,vt=V==V0,cur=cur,bad=bad,worse=worse,better=better,lost=lost,nohome=nohome,same=len(R)-len(worse)-len(better),F=F)
+        return dict(ok=own and V==V0 and not worse and not lost and not nu,nu=nu,own=own,vt=V==V0,cur=cur,bad=bad,worse=worse,better=better,lost=lost,nohome=nohome,same=len(R)-len(worse)-len(better),F=F)
     best=None; cur=s; use=[]; no=[]; by={}
     def note(r,w):      # which means cured which pair; 'gone': the copy is no longer in the object
         for x in r['cur']: by.setdefault(x[:2],w+('' if x[1] in r['F'] else ' (gone)'))
         for x in r['bad']: by.pop(x[:2],None)
+    for h in dict.fromkeys(x[0] for x in todo):      # 1. the home's text
+        for n,b in enumerate(TEXT.get(h,('',[]))[1]):
+            t=re.sub(TEXT[h][0],lambda m:m[1]+b,cur)
+            if t==cur: break
+            r=ev(t)
+            if r and r['ok'] and len(r['cur'])>(len(best['cur']) if best else 0): best=r; cur=t; use.append('text:%s'%h); note(r,use[-1]); break
+    left=lambda:best['bad'] if best else todo
+    X=[(x[0],x[1],TD.decl(x[1])) for x in left()]; X=[x for x in X if x[2]]      # 2. a declaration of the one template instance
+    def dl(L):
+        for how in('inc','own'):
+            t=TD.place(cur,[x[2]+'   // 0x'+x[0].upper() for x in L],how,f); r=ev(t)
+            if r and r['ok'] and len(r['cur'])>(len(best['cur']) if best else 0): return r,t,how
+        if r: no.append('decl %s own %s, tables %s, worse %d, undefined %d'%(L[0][0],'same' if r['own'] else 'CHANGED','same' if r['vt'] else 'CHANGED',len(r['worse']),len(r['nu'])))
+    if X:
+        q=dl(X)
+        if q: best,cur=q[0],q[1]; use.append('decl:'+q[2]); note(best,'decl')
+        elif len(X)>1:
+            for x in X[:10]:
+                q=dl([x])
+                if q: best,cur=q[0],q[1]; use.append('decl:%s:%s'%(q[2],x[0])); note(best,'decl')
     for h in dict.fromkeys(x[0] for x in todo):
         if best and h not in {x[0] for x in best['bad']}: continue
         ps=[x for x in todo if x[0]==h]
@@ -62,7 +91,7 @@ def row(a):
                 if r['ok'] and len(r['cur'])>(len(best['cur']) if best else 0): best=r; cur=t; use.append('%s:%s'%(how,m)); note(r,use[-1]); hit=True; break
                 if any(x in r['cur'] for x in ps): seen=True; no.append('%s:%s own %s, tables %s, worse %d'%(how,m,'same' if r['own'] else 'CHANGED','same' if r['vt'] else 'CHANGED',len(r['worse'])))
             if hit or seen: HIT[h,m]+=1
-            else: MISS[h,m]+=1
+            elif not cut: MISS[h,m]+=1
             if hit: break
     left=[x for x in (best['bad'] if best else todo)]; cold=all(MISS[x[0],'pragma']>=8 and not HIT[x[0],'pragma'] for x in left)      # every open home had 8 rows without one right copy under any setting: not tried again
     if cold and left: no.append('pragma settings not tried: 8 rows with these homes gave none')
@@ -75,10 +104,10 @@ def row(a):
             done.add(v); t=C.change(b,v); r=ev(t)
             if r: got|={x[0] for x in r['cur']}
             if r and r['ok'] and len(r['cur'])>(len(best['cur']) if best else 0): best=r; cur=t; v0=v[0]; use=[u for u in use if not u.startswith('pragma:')]+['pragma:'+v]; note(r,'pragma:'+v)
-        for h in {x[0] for x in left}: (HIT if h in got else MISS)[h,'pragma']+=1
+        for h in {x[0] for x in left} if not cut else(): (HIT if h in got else MISS)[h,'pragma']+=1
     if not best: return [a,'','none'+(': '+'; '.join(no[-3:]) if no else ''),'0',str(len(todo)),'','','','',' '.join(x[0]+('*' if F0[x[1]][0]==C.home(x[0]).get(x[1],(0,))[0] else '') for x in todo)]
     open(D+'/text/%s.cpp'%a,'w',errors='surrogateescape').write(cur); r=best; F=r['F']
-    return [a,' '.join(use),'cure' if not r['bad'] else 'cure in part',str(len(r['cur'])),str(len(r['bad'])),str(len(r['better'])),str(r['same']),'0',str(len(r['nohome'])),' '.join(x[0]+('*' if x[1] in F and F[x[1]][0]==C.home(x[0]).get(x[1],(0,))[0] else '') for x in r['bad']),'; '.join('%s by %s'%(x[0],by.get(x[:2],'?')) for x in r['cur']),' '.join(r['nohome'])[:1500]]
+    return [a,' '.join(use),('cure' if not r['bad'] else 'cure in part')+(' (stopped after 200 s)' if cut else ''),str(len(r['cur'])),str(len(r['bad'])),str(len(r['better'])),str(r['same']),'0',str(len(r['nohome'])),' '.join(x[0]+('*' if x[1] in F and F[x[1]][0]==C.home(x[0]).get(x[1],(0,))[0] else '') for x in r['bad']),'; '.join('%s by %s'%(x[0],by.get(x[:2],'?')) for x in r['cur']),' '.join(r['nohome'])[:1500]]
 if __name__=='__main__':
     out=D+'/CURE2.tsv'; H='row\tsetting\tresult\tpairs_cured\tpairs_not_cured\tother_landed_better\tother_landed_equal\tother_landed_worse\tunlanded_copies_changed\thomes_not_cured\tpairs_cured_by\tunlanded_names'
     if A_:
@@ -90,7 +119,7 @@ if __name__=='__main__':
         if a in have: continue
         try: r=row(a)
         except Exception as e: r=[a,'','ERROR '+repr(e)[:150]]
-        open(out,'a').write('\t'.join(r)+'\n'); n+=1
+        open(out,'a').write('\t'.join(r)+'\n'); n+=1; json.dump([{'|'.join(k):v for k,v in HIT.items()},{'|'.join(k):v for k,v in MISS.items()}],open(SF,'w'))
         if n%100==0:
             Q=[l.split('\t') for l in open(out)][1:]; open(D+'/progress2.txt','a').write('%s %d of %d rows, %d with a cure, %d pairs cured, %.0f s\n'%(time.strftime('%H:%M'),len(Q),len(al),sum(q[2].startswith('cure') for q in Q),sum(int(q[3]) for q in Q if q[2].startswith('cure')),time.time()-t0))
     open(D+'/progress2.txt','a').write('END %s\n'%time.strftime('%H:%M'))

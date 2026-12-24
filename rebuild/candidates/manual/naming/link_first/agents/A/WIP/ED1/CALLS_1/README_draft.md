@@ -1,10 +1,10 @@
-# E1_CALLS_1: 74 rows call landed functions by their own names
+# E1_CALLS_1: 69 rows call landed functions by their own names
 
 Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `logs/edits.patch`). No function byte changes.
 
 **Problem.** The code of these rows calls a landed function by a name that the function does not have: an invented name, or the right function with other parameter or return types. A linker finds no such function, or a stand-in that is bound to it by hand.
 
-**Change.** 73 rows of the research list RS6 (groups G001, G002) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
+**Change.** 68 rows of the research list RS6 (groups G001, G002) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
 
 **Shared headers.** Declarations only, each under its own new switch: `CGamePlayerInterface.h`, `CPlayerGui.h`, `CTCInventoryExperience.h`, `CTCInventoryItem.h`, `CThingBaseDef.h`, `CGameScriptThing.h`, `CItem.h`. Nothing else in them changes.
 
@@ -16,8 +16,8 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 
 | | |
 |---|---|
-| rows | 74 |
-| names corrected | 81 |
+| rows | 69 |
+| names corrected | 76 |
 | rows that change their own name | 4 |
 
 ## Per line
@@ -33,7 +33,6 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 | 0x00449D20 | `CPlayer * CPlayerManager::GetPlayer(int) const` | `CPlayer const & CPlayerManager::GetPlayer(long) const` | 0x00449910 | the landed name stands; Fable.exe: 2 uses go to the row |
 | 0x00451A03 | `@CActiveFile_helper_004511a6@4` | `void std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool>>, st ...` | 0x004511A6 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004543C6 | `void std::list_T_004543c6::clear(void)` | `void std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction>>, std::less<CChar ...` | 0x00453630 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x00458833 | `void CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryIn(CMemoryDataInputStream *, CPhysicalPrimitiveInit *)` | `void CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryIn(CDataInputStream *, CPhysicalPrimitiveInit *)` | 0x0067F870 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x0045E2E9 | `void CPersistContext::XferB(SubB *)` | `void CPersistContext::TransferMap<bool, EOpinionDeedType>(std::map<EOpinionDeedType, bool, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpin ...` | 0x0045E30A | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x0045E7CF | `void CPersistContext::Transfer_0045ebfd(long *)` | `void CPersistContext::TransferMap<bool, EOpinionAttitudeType>(std::map<EOpinionAttitudeType, bool, std::less<EOpinionAttitudeType>, std::allocator<std ...` | 0x0045EBFD | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004644FA | `void CThingSwitchDef::base_clone(CDefClassBase const *)` | `CThingBaseDef & CThingBaseDef::operator=(CThingBaseDef const &)` | 0x00463950 | the landed name stands; Fable.exe: 1 uses go to the row |
@@ -72,13 +71,11 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 | 0x004CC8B0 | `void std::list_T_004cc8b0::clear(void)` | `void std::_List_base<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::allocator<std::pair<CIntelligentPointer<CThing>, CTCBase *>>>::clear(void ...` | 0x004CC370 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004CC9B0 | `std::pair<ETCInterfaceType, CTCBase *> * std::vector<std::pair<ETCInterfaceType, CTCBase *>, std::allocator<std::pair<ETCInterfaceType, CTCBase *>>>:: ...` | `std::pair<ETCInterfaceType, CTCBase *> * std::vector<std::pair<ETCInterfaceType, CTCBase *>, std::allocator<std::pair<ETCInterfaceType, CTCBase *>>>:: ...` | 0x004CBBF0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004CCC30 | `void std::list_T_004ccc30::clear(void)` | `void std::_List_base<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::allocator<std::pair<CIntelligentPointer<CThing>, CTCBase *>>>::clear(void ...` | 0x004CC370 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x004D3E99 | `CTCDegradableBarrier::CTCDegradableBarrier(void *)` | `CTCDegradableBarrier::CTCDegradableBarrier(CThing *)` | 0x007710D0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004DFCEA | `void std::iter_swap<std::pair<CCharString, CTCBase::CRegisteredTCInfo> *, std::pair<CCharString, CTCBase::CRegisteredTCInfo> *>(std::pair<CCharString, ...` | `void std::swap<std::pair<CCharString, CTCBase::CRegisteredTCInfo>>(std::pair<CCharString, CTCBase::CRegisteredTCInfo> &, std::pair<CCharString, CTCBas ...` | 0x004DA6FC | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004E55F1 | `void CPersistContext::Xfer_004e5601(void *)` | `void CPersistContext::TransferMap<long, EClothingSuitPart>(std::map<EClothingSuitPart, long, std::less<EClothingSuitPart>, std::allocator<std::pair<EC ...` | 0x004E5601 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004E6248 | `void CPersistContext::Xfer_004e6258(void *)` | `void CPersistContext::TransferMap<long, EIdleStateGroup>(std::map<EIdleStateGroup, long, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleSta ...` | 0x004E6258 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004E7E36 | `void CPersistContext::Xfer_004657f2(void *)` | `void CPersistContext::TransferVector<CDefString>(std::vector<CDefString, std::allocator<CDefString>> &)` | 0x004657F2 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004E860E | `void CPersistTraits<EVillageTaskType>::TransferBinaryIn(CMemoryDataInputStream &, EVillageTaskType *) const` | `void CPersistTraits<EVillageTaskType>::TransferBinaryIn(CMemoryDataInputStream &, EVillageTaskType &)` | 0x004E86A2 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x004EA21E | `void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn(CMemoryDataInputStream *, NGraphicAppearance::CReplaceableMeshes *)` | `void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn(CDataInputStream *, NGraphicAppearance::CReplaceableMeshes *)` | 0x004EA2C9 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004EAFE8 | `void std::_Construct<CShoveHaPennyRegionDef>(CShoveHaPennyRegionDef *, CShoveHaPennyRegionDef const &)` | `void std::_Construct<CShoveHaPennyRegionDef, CShoveHaPennyRegionDef>(CShoveHaPennyRegionDef *, CShoveHaPennyRegionDef const &)` | 0x004EAF7E | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004EB98F | `void std::list_T_004eb98f::clear(void)` | `void std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CObjectAugmentationParticleSet>, std::_Select1st<std::pair<EObjec ...` | 0x004E8212 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004EDE1B | `void CPersistContext::Xfer_004ede2b(void *)` | `void CPersistContext::TransferVectorOfSubComponents<CMultiStaticMeshEntryDef>(std::vector<CMultiStaticMeshEntryDef, std::allocator<CMultiStaticMeshEnt ...` | 0x004EDE2B | the landed name stands; Fable.exe: 1 uses go to the row |
@@ -98,9 +95,7 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 | 0x005C2F27 | `void CTCInventoryBase_Weapons::OpenInventory(void)` | `void NInventory::CTCInventoryBase::OpenInventory(void)` | 0x005BD4EA | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x005D8933 | `std::_Rb_tree_node<std::pair<unsigned long const, long>> * std::_Rb_tree<unsigned long, std::pair<unsigned long const, long>, std::_Select1st<std::pai ...` | `std::_Rb_tree_node<std::pair<unsigned long const, long>> * std::_Rb_tree<unsigned long, std::pair<unsigned long const, long>, std::_Select1st<std::pai ...` | 0x005D84F2 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x005E3E70 | `bool CTCQuestCompletionUI_IsOverridingScreenFade(CTCQuestCompletionUI *)` | `bool CTCQuestCompletionUI::IsOverridingScreenFade(void) const` | 0x005E3E70 | follows the renamed row |
-| 0x00637A10 | `void NThingMap::CThingMapManager::RemoveMapwhoNodeFromCell(CThingMapCell *, CMapwhoNode *)` | `void NThingMap::CThingMapManager::RemoveMapwhoNodeFromCell(CMapwhoCell *, CMapwhoNode *)` | 0x00637980 | the landed name stands; Fable.exe: 4 uses go to the row |
 | 0x00637AE0 | `long CThingMapCalls::GetMemoryFootprint(void)` | `long NThingMap::CThingMap::GetMemoryFootprint(void) const` | 0x0085CFE0 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x0063A420 | `float CMap::GetWaterSizeZOffsetAt(C3DVector const &) const` | `float CMap::GetWaterSizeZOffsetAt(C3DVector const &)` | 0x0081FEC0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00640500 | `void CRetailViewVector::erase(SViewEntry *, SViewEntry *)` | `C2DBoxI * std::vector<C2DBoxI, std::allocator<C2DBoxI>>::erase(C2DBoxI *, C2DBoxI *)` | 0x00515BC0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00643D8C | `CPlayerGuiDef const * PeekGuiDef(void)` | `static CPlayerGuiDef const & CPlayerGui::PeekGuiDef(void)` | 0x00438570 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00646A46 | `void CGameUI::Draw2DText(C2DVector const &, CWideString const &, CFontBank *, CRGBColour const &, float, EEngine2DLayer, bool)` | `void CPlayerGui::Draw2DText(C2DVector const &, CWideString const &, CFontBank const &, CRGBColour const &, float, EEngine2DLayer, bool)` | 0x00438010 | the landed name stands; Fable.exe: 1 uses go to the row |
@@ -108,5 +103,5 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 **Checks.** CHECKS
 
 ## Landing
-- Queue subject: `land: 74 rows call landed functions by their own names (E1_CALLS_1)`
+- Queue subject: `land: 69 rows call landed functions by their own names (E1_CALLS_1)`
 - Body: `Name-risk work, list RS6. The callers use the name that the called function has in the landed sources. No function byte changes.`

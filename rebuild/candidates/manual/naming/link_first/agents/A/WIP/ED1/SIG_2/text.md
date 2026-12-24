@@ -1,0 +1,3 @@
+**Problem.** These landed functions have a signature that differs from the one in Ego_r.pdb and FableWin.pdb (a pointer for a reference, a missing const, another access, another return type) or no real name at all. Correct callers cannot find them.
+
+**Change.** Each function takes the PDB signature, together with all its landed callers. The scripted map brush functions of CMap and CWorldMap (0x0081E7B0, 0x0081E960, 0x008203A0, 0x00820B80, 0x00820C90, 0x004FE510 and their callers) are part of this kit; their stand-in classes are replaced by engine/CMap.h, engine/CWorldMap.h and engine/CScriptedMapBrush.h.

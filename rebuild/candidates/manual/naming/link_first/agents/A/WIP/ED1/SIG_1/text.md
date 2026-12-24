@@ -1,0 +1,3 @@
+**Problem.** The constructors of these component and action classes landed with pointer parameters (`CThing*`, `CThingCreatureBase*`). Ego_r.pdb and FableWin.pdb both have references. The bytes are the same, so the byte check never saw it, but the names are not those of retail, and every correct caller would miss them.
+
+**Change.** Each constructor takes the signature of the two PDBs, together with all its landed callers. Eight of the callers are the factories of the component registry; they carry their PDB name `CLASS::Alloc(CThing&)` now (static, `__fastcall`), as the landed registry 0x004EE23F already calls them; 0x00742FA0 is the factory of the dragon hover mode, `NCreatureMode::CModeDragonHover::Alloc`.

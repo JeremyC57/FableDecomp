@@ -1,7 +1,6 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00405ba0	ED1	binder	binder	hand_port	?__copy_trivial@std@@YIPAXPBX0PAX@Z	00660213	
 00415fc1	ED1	binder	binder	hand_port	?ConvertSecondsToWF@CMainGameComponent@@SIJM@Z	0071aa50 0091b2f0	
-00437800	ED1	binder	binder	hand_port	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	008918c0	
 004afdb0	ED1	binder	binder	hand_port	?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ	00891510	
 004bd200	ED1	binder	binder	hand_port	?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ	00751bc0	
 004be4e0	ED1	binder	binder	hand_port	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00835ac0	
@@ -11,13 +10,10 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0065d8f6	ED1	self	self	hand_port	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z	0065d8f6	
 00666d10	ED1	binder	binder	hand_port	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	008b8bc0	
 0066e9e9	ED1	binder	binder	hand_port	?GetAllRegisteredInventoryScreens@CManager@NHeroInformationScreens@@ABEXAAV?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@@Z	0066ea46	
-0067f810	ED1	binder	binder	hand_port	?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z	0067f870	
 006a22d0	ED1	binder	binder	hand_port	?RemoveAllThingsInPrimarySlot@CTCCarrying@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	006647f0	
 006a4ba0	ED1	binder	binder	hand_port	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	0083d800	
 006af1a0	ED1	self	self	hand_port	??RCMessageEventFilter_HasExtraData@@QBE_NABVCMessageEvent@@@Z	006af1a0	
-006b7760	ED1	binder	binder	hand_port	??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@ABVC2DCoordI@@@Z	0081ee00	
 006b8e70	ED1	binder	binder	hand_port	??$swap@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YIXAAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0@Z	006ba100	
-006c78f0	ED1	binder	binder	hand_port	?TransferOut@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBU?$pair@JPAVCOpinionDeed@@@std@@@Z	006c78b0	
 006d5ae0	ED1	binder	binder	hand_port	?GetCurrentStateGroupType@CThingAICreature@@QBE?AW4EAIStateGroupType@@XZ	008d0470	
 006e0f10	ED1	binder	binder	hand_port	?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z	006e0fa0	
 00700780	ED1	binder	binder	hand_port	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	007849c0	
@@ -44,10 +40,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 007b98c0	ED1	binder	binder	hand_port	?_M_fill_insert@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXPAPAVCThingAICreature@@IABQAV3@@Z	007b9dc0	
 007e79c0	ED1	binder	binder	hand_port	?ProcessInput@CTCFireheartMinigame@@QAEXW4EFireheartMinigameInput@@@Z	00691870	
 007ea2d0	ED1	self	self	hand_port	?GetNumTargetPoints@CTCTargeted@@QBEJXZ	007ea2d0	
-007eb2d0	ED1	binder	binder	hand_port	??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	007eb390	
 007f6150	ED1	binder	binder	hand_port	?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ	00911a00	
 007f7b70	ED1	binder	binder	hand_port	??$_For_each@PAPAVCThing@@VCInformTriggerOfReceptorDeath@@@std@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z	007f7850	
-007fb270	ED1	binder	binder	hand_port	?GetClosestTentacleToTarget@CTCKraken@@QAE_NAAUCTentacleIterator@@@Z	007fb4a0	
 0080c460	ED1	binder	binder	hand_port	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	008cb500	
 0081ab40	ED1	binder	binder	hand_port	??$__adjust_heap@PAUSKeyedBlock40@@HU1@UCKeyPairCompareLess@@@std@@YIXPAUSKeyedBlock40@@HHU1@UCKeyPairCompareLess@@@Z	0081c700	
 008250e0	ED1	binder	binder	hand_port	??$swap@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YIXAAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0@Z	00826180	
@@ -58,9 +52,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0086f930	ED1	binder	binder	hand_port	??$__make_heap@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@HU12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@PAH0@Z	0086feb0	
 008814c0	ED1	binder	binder	hand_port	??1CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ	006b7380	
 008b0600	ED1	binder	binder	hand_port	?IncrementActionIndex@CCombatSequenceBase@@QAEXXZ	006ea540	
-008ddfb0	ED1	binder	binder	hand_port	??0CModeDragonStrafe@NCreatureMode@@QAE@PAVCThing@@MMMM@Z	008f4480	
+008ddfb0	ED1	binder	binder	hand_port	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z	008f4480	
 008f1d40	ED1	binder	binder	hand_port	?FrameUpdate@CTCTavernGameCardBase@@UAEXXZ	007da360	
-008f63c0	ED1	binder	binder	hand_port	??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@ABUSHeightMapSize@@@Z	0081ed90	
 008f6c90	ED1	binder	binder	hand_port	?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXPAVCHeightMapCell@@IABV3@@Z	008f6e30	
 009130d0	ED1	binder	binder	hand_port	?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z	0093d030	
 008b0600	ED1	self	self	hand_port	?IncrementActionIndex@CCombatSequenceBase@@QAEXXZ	008b0600	

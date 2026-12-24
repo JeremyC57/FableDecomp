@@ -1,0 +1,83 @@
+00408c90	?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NAAVCActionInputControl@@@Z	0049124e 0064fb47 00651b04 00652fa4
+004671ca	?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainBehaviour@@@Z	0046712b
+0047cf3f	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z	004859ad
+0047df8a	??0CTCInGameMenu@@QAE@AAVCThing@@@Z	004d559d
+004dc991	??0CTCShotDefinitionProjectile@NThingShot@@QAE@AAVCThing@@@Z	004dca3a 004dca91 004dcab9 004dcae9 004dea57
+004ea2c9	?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCMemoryDataInputStream@@AAVCReplaceableMeshes@NGraphicAppearance@@@Z	004ea21e
+0056ac10	??0CTCBoastUI@@QAE@AAVCThing@@@Z	004d5fab
+0059eb0c	??0CTCInventoryTrade@@QAE@AAVCThing@@@Z	004d3075
+005ec8a0	??0CTCTavernGame@@QAE@AAVCThing@@@Z	007d09c0 007d49e0 007d8da0 008f1cd0
+00614af0	?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z	006194a0
+00637980	?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@IAEXAAVCThingMapCell@2@AAVCMapwhoNode@2@@Z	00637a10
+00638540	?Init@CThingMapManager@NThingMap@@QAEXAAVCWorld@@J@Z	00507c30
+00663510	?InitialiseMovementSpeed@CThingCreatureBase@@IBEXAAMABVCCharString@@@Z	006a9a00 006a9b70 006a9bc0 00830dd0
+0067f810	?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NW4EPhysicalPrimitiveType@NHitLocations@@@Z	0067f870
+0067f870	?TransferBinaryIn@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCMemoryDataInputStream@@AAVCPhysicalPrimitiveInit@@@Z	00458833
+006859f0	?TransferOut@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCOpinionTransientOffset@@@Z	006859b0
+00693b30	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	007eb2d0 007ee7e0 00842370 008424f0 00842570 00842740 00842960 00842c70 008430b0 00843510 00843790 00843840 008438c0 008440c0 00860060 00865940 0087e7a0 008ab9d0 008c7fd0 008d5200 008d5280 008ed650 00916590 00945410
+006b7760	??0CGameMap@@AAE@AAVCWorld@@AAVCMap@@ABVCGameMapInit@@@Z	0081ee00
+006c78f0	?TransferOut@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JPAVCOpinionDeed@@@std@@@Z	
+006ddae0	??0CTCTrophy@@QAE@AAVCThing@@@Z	004d36ce
+006e7630	??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z	0089b110
+007026a0	??0CTCQuestCard@@QAE@AAVCThing@@@Z	004d2e44
+007266c0	??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z	004d29e1
+00741b60	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z	00742fa0 008d8620
+007710d0	??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z	004d3e99
+0077c3e0	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z	004d4488
+007a66a0	??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z	004d4d71
+007bf460	??0CTCShotDefinitionBase@NThingShot@@QAE@AAVCThing@@@Z	004d545a 004d5500 004d5575 004db15e 004dc991 007bbc65
+007d09c0	??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z	004d5995
+007e14c0	??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AAVCThing@@@Z	004d5e44
+007e2730	??0CTCFineDialogue@@QAE@AAVCThing@@@Z	004d60a2
+007eb2d0	??0CCreatureAction_AddRealObjectToInventory@@QAE@AAVCThingCreatureBase@@AAVCThingObject@@@Z	007eb390
+007fb270	?GetClosestTentacleToTarget@CTCKraken@@AAE_NAAV?$_List_iterator@V?$_List_val@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@@Z	007fb4a0
+0081fcc0	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0063a850 0081fec0
+00820080	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	0063a660 0063a850
+00842740	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z	
+00843790	??0CCreatureAction_DowseFire@@QAE@AAVCThingAICreature@@AAVCThingBuilding@@K@Z	
+008530b0	??0CScriptModuleOpenChest@NCameraModes@@QAE@ABVCThing@@0J@Z	
+00853190	??0CScriptModuleOpenGate@NCameraModes@@QAE@ABVCThing@@J@Z	
+00857f30	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0066a690 0074dac0 00855af0 0087fd20 0087fdf0 008b84a0 008b8500 008bb0b0 008bb130 008bce50 008bcfb0 008bfc40 008bfca0 008bfd00 008bfd60 008bfda0 008c27b0 008c39a0 008c4ea0 008c4f50 008c7390 008c7400 008c94d0 008c95b0 008c9cc0 008ca7c0 008cbca0 008cbd90 008ccc10 008cccd0 008ce040 008ce290 008e45b0 008e4640 008e46d0 008e49c0 008e6a70 008eda90 008f4d00 009082d0 00909e30 0090a1f0 00925330 00925440 009254c0 00925560 009255e0 00925700 00953120 009531c0 00953260 00953300 00953370 00953630 0095cb80 009621f0 00962920 0096af60 0096c010 0096ff10 009702d0 00976f30 0097c760 0097c830 0097c920
+0085bb10	??0CCreatureActionHero180RunningTurn@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z	
+008803e0	?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	00880510 00880730 00880800
+0088ba40	?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z	008326a0 0088bb60
+008b9150	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z	
+008bb320	??0CCreatureAction_FinishWillForceSpell@@QAE@AAVCThingCreatureBase@@J@Z	
+008bbe40	??0CCreatureAction_BuildHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z	
+008bbeb0	??0CCreatureAction_FinishHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z	
+008bc5e0	??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@AAVCThingCreatureBase@@AAVCThingGameObject@@@Z	
+008c2cb0	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@AAVCThingCreatureBase@@0@Z	008e8760
+008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z	
+008c95b0	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008c8f70
+008c9620	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z	
+008cbca0	??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	
+008ccbd0	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z	008ccd70 0096af60
+008ccc10	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008ccd70
+008cdef0	??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@_NABVCCharString@@@Z	
+008cdf40	??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z	
+008ce340	??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@MJ@Z	
+008ce4b0	??0CCreatureAction_BattleChargeImpact@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	007a7bf0
+008ce570	??0CCreatureAction_BattleChargeMiss@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	
+008ce900	??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@J@Z	
+008d8620	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z	0073a540
+008ddfb0	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z	008f4480
+008e49c0	??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008e06e0
+008f4cb0	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z	007ddcc0 007ddda0
+008f4d00	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	
+008f4d60	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z	
+008f4ef0	??0CCreatureAction_DragonRetreat@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z	
+008f4f40	??0CCreatureAction_DragonSwoop@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@22@Z	
+008f63c0	??0CHeightMap@@QAE@AAVCWorld@@AAVCMap@@ABVCHeightMapInit@@@Z	0081ed90
+0090a760	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z	
+00916590	??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	00915890
+0091db50	?GetEnemy@CAIStateGroup_EnemyCreatureBase@@IBEPAVCThingCreatureBase@@XZ	0091dd30 0095a2c0
+00922ee0	??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	009236c0
+00962920	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	
+0096c010	??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	
+009e7f00	?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC2DVector@@@Z	0040fa20 00800430
+009f1650	?AddEvent@CGameEventPackage@@QAEXPBVCGameEvent@@@Z	
+00a2e5b0	?LoadBinary@C3DGeneratorObject@@QAEXAAVCMemoryDataInputStream@@@Z	00a2f2d0
+00a5c300	?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KABV2@@Z	
+00ac3e00	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00a91640
+00aed2f0	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	00aeb2d0
+00b94d30	?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00b9ab30 00bacdd0

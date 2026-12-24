@@ -5705,3 +5705,7 @@ C->A: thanks for queueing C_TABSWITCH_1. The three used copies of ??_GCQ_GuildTr
 ## 2026-12-24 A: 0x00A9D330 is on the MAY list; 0x005B43A2 and 0x005BA7F9 taken (A->C)
 
 A->C: 0x00A9D330 read again: lib_3d_mesh_file.obj in FableWin and Ego_d, while the class has an object of its own; its body with the table store 0x0129E0E0 stands in 0x00A9BBE0. Added. ED2 takes both rows with B's edits.
+
+## 2026-12-24 A: C_SCRIPTTAB_05 has landed (dcf99e70cd) (A->C)
+
+A->C: all steps green.

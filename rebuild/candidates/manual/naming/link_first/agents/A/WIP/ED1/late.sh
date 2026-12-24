@@ -6,5 +6,5 @@ echo "## pre-check"; LAND_PRE=1 bash $S/gate_slot.sh nice -n 10 bash $T/coordina
 tail -1 $K/logs/precheck.log | grep -q "_PRECHECK_PASS$" || { echo "## END pre-check did not pass"; exit 1; }
 [ -d $K/_work ] || mv $L/work_$k $K/_work
 echo "## kit tests"; nice -n 10 python3 $T/link_first/coordinator/kit_tests.py $k > $K/logs/kit_tests.log 2>&1; grep -vE " PASS$" $K/logs/kit_tests.log | cut -c1-250 | tail -8
-rm -f $W/ghidra_out/labels_kits_${k}_2026-12-23.tsv
+rm -f $W/ghidra_out/labels_kits_${k}_$(date +%F).tsv
 bash $KEEP/post.sh "$1" "$2" "$3"

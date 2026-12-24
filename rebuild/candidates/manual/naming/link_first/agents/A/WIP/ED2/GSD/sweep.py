@@ -4,7 +4,7 @@ sys.path.insert(0,os.environ['KEEP']); sys.argv[1:]=[]; import lostcopies as LC,
 def sweep(a,axes,stop=True,top=8):
     kv=C.ent[a]; hs=C.text(kv); f=C.own(a,hs); D=os.environ['L']+'/gsd/'; x=D+'h/%s.obj'%a; y=D+'n/%s_sw.obj'%a
     if not os.path.exists(x): C.comptext(hs,x,kv)
-    H=C.read(x)[0][f]; base=open(os.environ['L']+'/view/draft/%s.cpp'%a).read(); res=[]
+    H=C.read(x)[0][f]; base=open(os.environ['L']+'/'+os.environ.get('VIEW','view')+'/draft/%s.cpp'%a).read(); res=[]
     for cb in itertools.product(*axes):
         s=base; bad=0
         for e in cb:

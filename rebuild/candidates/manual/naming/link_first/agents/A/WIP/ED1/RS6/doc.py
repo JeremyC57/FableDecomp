@@ -22,6 +22,7 @@ for l in open('rebuild/manifest/functions.tsv',errors='replace'):
     q=l.split('\t')
     if q[0] in ST: mf[q[0]]=(q[1],q[2])
 def nm(s):
+    if s.startswith('??R'): return re.sub(r'^.*? (?=[\w:<>, ]+::operator\(\))','',dem(s)).split('operator()')[0]+'operator()'
     o=re.sub(r'\(.*','',dem(s)); o=o.split(' ')[-1] if 'operator' not in o else re.sub(r'^.*? (?=[\w:<>]+::operator)','',o); return o
 L=['address\tname\tevidence']; M=['address\tmodule\tname\tmanifest_name_now\tmanifest_module_now']
 for a,s in sorted(ST.items()):
