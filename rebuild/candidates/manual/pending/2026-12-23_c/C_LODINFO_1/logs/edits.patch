@@ -1,0 +1,739 @@
+diff --git a/rebuild/include/engine/C3DMeshLODInfo.h b/rebuild/include/engine/C3DMeshLODInfo.h
+index 4f6860a..0b759ba 100644
+--- a/rebuild/include/engine/C3DMeshLODInfo.h
++++ b/rebuild/include/engine/C3DMeshLODInfo.h
+@@ -22,8 +22,13 @@ public:
+     virtual void OnResourceLoadAborted();
+ private:
+     friend class C3DMeshInfo;
++#ifdef FABLE_RETAIL_C3DMESHLODINFO_CTOR_DECL
++    // Opt-in (unit of 0x00A24430, which defines it): Ego_r.pdb + FableWin.pdb ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z. Declaration only.
++    C3DMeshLODInfo(const C3DMeshInfo* info, unsigned long lod);          // 0x00A24430
++#else
+     C3DMeshLODInfo(const C3DMeshInfo* info, unsigned long lod)
+         : MeshInfo(const_cast<C3DMeshInfo*>(info)), LOD(static_cast<unsigned char>(lod)), UsedMeshStats(false) {}
++#endif
+ public:
+ #endif
+     unsigned long Sizeof() const
+diff --git a/rebuild/include/engine/CMeshDataBank.h b/rebuild/include/engine/CMeshDataBank.h
+index 225f82f..48813ec 100644
+--- a/rebuild/include/engine/CMeshDataBank.h
++++ b/rebuild/include/engine/CMeshDataBank.h
+@@ -264,6 +264,9 @@ public:
+ #ifdef FABLE_RETAIL_CMESHDATABANK
+ #ifdef FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
+     friend class C3DMeshInfo;
++#ifdef FABLE_RETAIL_CMESHDATABANKENTRY_LODINFO_FRIEND
++    friend class C3DMeshLODInfo;                                         // BuildMesh 0x00A24520 takes the next mesh id (AllocateMeshID) in place
++#endif
+ private:
+     static unsigned long NextMeshID;
+     unsigned long AllocateMeshID() { return NextMeshID++; }
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfo_BeginLoading_00a26730.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfo_BeginLoading_00a26730.cpp
+index 96db758..48d4380 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfo_BeginLoading_00a26730.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfo_BeginLoading_00a26730.cpp
+@@ -7,7 +7,7 @@
+ // 0x00A2D5F0 (the landed ctor calls its argument `size`: it is this owner pointer), the counted data's virtual
+ // destroy (slot 1), CBankFileAsyncEntry::BeginReadDataAutoAlloc(ulong, ulong, EThreadedFilePriority) 0x009D6100,
+ // CCountedPointer<CBankFileAsyncData>::operator= 0x009A4440, CResource::SetResourceSize(ulong) 0x009FBF20,
+-// CResourceBank::AddResource(CResource*) 0x009FC3D0, operator delete 0x00BFE9BC; read priority global 0x01397244.
++// CResourceBank::AddToLoadingQueue(CResource&) 0x009FC3D0, operator delete 0x00BFE9BC; read priority global 0x01397244.
+ // Shape: as the landed NParticleEngine::CEmitterData::BeginLoading 0x00AF1360: the entry is a counted-pointer local,
+ // the read result an unnamed temporary assigned through the out-of-line operator= and released (long form) right
+ // after; the CIVCountedPointer assignment from `new` is the inline Reset (dead zero store kept) then the store.
+@@ -47,7 +47,7 @@
+ #include "engine/C3DAnimationInfo.h"
+ #include "engine/CBankFileAsyncEntry.h"
+ 
+-extern EThreadedFilePriority g_AnimationReadPriority;
++extern long AnimationLoadingPriority;   // 0x01397244 ?AnimationLoadingPriority@@3JA (Ego_r.pdb / FableWin.pdb / Ego_d names; a long)
+ 
+ void C3DAnimationInfo::BeginLoading(bool wait) const
+ {
+@@ -57,7 +57,7 @@ void C3DAnimationInfo::BeginLoading(bool wait) const
+     unsigned long size = GetBank()->GetEntryDataSize(GetIndex());
+     CCountedPointer<CBankFileAsyncEntry> entry = GetBank()->GetAsyncEntry(GetIndex());
+     Data.Reset(new CAnimationData(this));
+-    Data->FileData = entry->BeginReadDataAutoAlloc(0, size, g_AnimationReadPriority);
++    Data->FileData = entry->BeginReadDataAutoAlloc(0, size, static_cast<EThreadedFilePriority>(AnimationLoadingPriority));
+     Data->SetResourceSize(size);
+     GetBank()->GetAnimationResourceBank().AddToLoadingQueue(*Data);
+ }
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoadingStats_00a24a80.cpp b/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoadingStats_00a24a80.cpp
+index ee8c646..803172b 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoadingStats_00a24a80.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoadingStats_00a24a80.cpp
+@@ -1,185 +1,17 @@
+ // C3DMeshInfo::BeginLoadingStats(bool) -- create the mesh data if needed and, unless a LOD is already loaded, start the asynchronous read of the stats block that follows the LODs
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A24A80, length 592 bytes (`ret 4`; the flag is unused).
+-// Callees: operator new @ 0x00BFEA1A, CResource::CResource @ 0x009FBEC0, CMeshDataBank::CreateEntry @ 0x009D58D0,
++// Callees: operator new @ 0x00BFEA1A, CResource::CResource @ 0x009FBEC0, CBankFileAsync::GetAsyncEntry @ 0x009D58D0,
+ //          CBankFile::GetEntryDataSize @ 0x009CC240, CBankFileAsyncEntry::BeginReadDataAutoAlloc @ 0x009D6100,
+-//          CResourceBank::AddResource @ 0x009FC3D0, C3DMesh2::Sizeof @ 0x00A893C0, CBankFileAsyncData::Sizeof @ 0x009D5620,
++//          CResourceBank::AddToLoadingQueue @ 0x009FC3D0, C3DMesh2::Sizeof @ 0x00A893C0, CBankFileAsyncData::Sizeof @ 0x009D5620,
+ //          CResource::SetResourceSize @ 0x009FBF20, operator delete @ 0x00BFE9BC.
+ // Shape: the sibling of BeginLoading 0x00A256F0. New mesh data is numbered from the global counter; existing mesh data
+ // with any loaded LOD (the inline first-loaded-LOD search, -1 when none) needs nothing. The stats block is the entry's
+ // bytes after every present LOD: offset = the LOD sizes summed, size = entry size minus them; a C3DMeshLODInfo with
+ // LOD index 4 goes into MeshStats, its read is started at the normal priority, then the bank add and the size record.
+-// Layout: as BeginLoading (engine/C3DMeshInfo.h; CMeshData MeshStats +0x18, MeshID +0x1c from the landed RemoveLOD).
+-// Loop/order: both LOD walks test an inline IsLODPresent(i) predicate (the landed GetMeshStats 0x00A25530 idiom keeps them
++// Layout: the shared classes C3DMeshInfo (CMeshData: MeshStats +0x18, MeshID +0x1c), C3DMeshLODInfo and CMeshDataBank (AllocateMeshID, inline).
++// Loop/order: both LOD walks test the inline HasLOD(i) predicate (the landed GetMeshStats 0x00A25530 idiom keeps them
+ //   unrotated); `offset = 0` is declared before the size call (retail zeroes edi first); the counted-pointer copy reads
+ //   Info before Object.
+-// Leaf: ?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
+-struct SCountBlock {
+-    long m_references;                             // +0
+-    void (__fastcall* m_pfnDestroy)(void*);        // +4
+-    void* m_pObject;                               // +8
+-};
+-template <class T> class CCountedPointer { public:
+-    T* Object;                                     // +0
+-    SCountBlock* Info;                             // +4
+-    CCountedPointer() : Object(0), Info(0) {}
+-    ~CCountedPointer()
+-    {
+-        if (Info) {
+-            --Info->m_references;
+-            if (Info->m_references == 0) {
+-                Info->m_pfnDestroy(Info->m_pObject);
+-                delete Info;
+-            }
+-        }
+-    }
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* c = other.Info; T* p = other.Object;
+-        if (Info != c) {
+-            if (Info) { --Info->m_references; if (!Info->m_references) { Info->m_pfnDestroy(Info->m_pObject); delete Info; } }
+-            Object = p; Info = c; if (c) ++c->m_references;
+-        }
+-        return *this;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-enum EThreadedFilePriority { THREADED_FILE_PRIORITY_HIGH = 4 };
+-extern EThreadedFilePriority g_MeshReadPriority;   // 0x01397240
+-extern unsigned long g_NextMeshID;                 // 0x01397248
+-class CBankFileAsyncData { public:
+-    unsigned long Sizeof() const;                  // 0x009D5620
+-};
+-class CBankFile { public: unsigned long GetEntryDataSize(unsigned long a0) const; private:   // 0x009CC240
+-};
+-class CBankFileAsyncEntry { public:
+-    void*          __vftable;
+-    CBankFile*     Bank;                           // +4
+-    unsigned long  Index;                          // +8
+-    CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long offset, unsigned long size, EThreadedFilePriority priority);   // 0x009D6100
+-};
+-class C3DMesh2 { public: unsigned long Sizeof() const; };   // 0x00A893C0
+-
+-class CResourceList;
+-class CResource { public:
+-    virtual void v00();
+-    virtual void DeleteThis();                     // slot 1
+-    long           RefCount;                       // +0x04
+-    CResourceList* ResourceList;                   // +0x08
+-    CResource*     PrevResource;                   // +0x0c
+-    CResource*     NextResource;                   // +0x10
+-    unsigned long  ResourceSize;                   // +0x14
+-    unsigned long  LastUsedFrame;                  // +0x18
+-    CResource();                                   // 0x009FBEC0
+-    void SetResourceSize(unsigned long size);      // 0x009FBF20
+-    void ListRemove();                             // 0x009FBFB0
+-    void ListInsert(CResource* prev, CResource* next);   // 0x009FBF90
+-    void Touch();
+-};
+-class CResourceList { public:
+-    long m_pad0;                                   // +0
+-    CResource Head;                                // +4
+-    unsigned long ResourceCount;                   // +0x20
+-    long AllocatedMemory;                          // +0x24
+-    long MaximumMemory;                            // +0x28
+-    unsigned long CurrentFrame;                    // +0x2c
+-};
+-inline void CResource::Touch()
+-{
+-    if (ResourceList && LastUsedFrame != ResourceList->CurrentFrame) {
+-        ListRemove();
+-        ListInsert(ResourceList->Head.PrevResource, &ResourceList->Head);
+-        LastUsedFrame = ResourceList->CurrentFrame;
+-    }
+-}
+-class CResourceBank { public:
+-    void AddToLoadingQueue(CResource& resource);   // 0x009FC3D0 (NF34: Ego_r + FableWin; links into LoadingQueue +0x40)
+-};
+-class CMeshDataBank { public:
+-    unsigned char _pad000[0x170];
+-    CResourceBank ResourceBank;                    // +0x170
+-    CCountedPointer<CBankFileAsyncEntry> CreateEntry(unsigned long index);   // 0x009D58D0
+-};
+-
+-template <class T> class CIVCountedPointer { public:
+-    T* m_pObject;
+-    CIVCountedPointer() : m_pObject(0) {}
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(T* object)
+-    {
+-        if (T* old = m_pObject) {
+-            if (--old->RefCount == 0)
+-                old->DeleteThis();
+-            m_pObject = 0;
+-        }
+-        m_pObject = object;
+-        return *this;
+-    }
+-    T* operator->() const { return m_pObject; }
+-};
+-
+-class C3DMeshInfo;
+-class C3DMeshLODInfo : public CResource { public:                // vtable 0x0129CDA4
+-    CCountedPointer<C3DMesh2>           Mesh;            // +0x1c
+-    CCountedPointer<CBankFileAsyncData> FileData;        // +0x24
+-    C3DMeshInfo*                        MeshInfo;        // +0x2c
+-    unsigned char                       LOD;             // +0x30
+-    bool                                UsedMeshStats;   // +0x31
+-    virtual void v00();
+-    C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned char lod) : MeshInfo(const_cast<C3DMeshInfo*>(meshInfo)), LOD(lod), UsedMeshStats(false) {}   // as in the sister 0x00A256F0
+-};
+-struct __declspec(novtable) CCountedBase {
+-    virtual void v00();
+-    virtual void DeleteThis();                     // slot 1
+-    long RefCount;                                 // +0x04
+-    CCountedBase() : RefCount(1) {}
+-};
+-struct CMeshData : CCountedBase {                  // C3DMeshInfo::CMeshData, vtable 0x0129CDD0
+-    CIVCountedPointer<C3DMeshLODInfo> LODMeshes[4];   // +0x08
+-    CIVCountedPointer<C3DMeshLODInfo> MeshStats;      // +0x18
+-    unsigned long MeshID;                             // +0x1c
+-    virtual void v00();
+-};
+-class C3DMeshInfo { public:
+-    virtual void v00();
+-    CMeshDataBank*               Bank;             // +0x04
+-    unsigned long                Index;            // +0x08
+-    CIVCountedPointer<CMeshData> MeshData;         // +0x0c
+-    unsigned char _pad10[0x40];
+-    unsigned long LODDataSizes[4];                 // +0x50
+-    bool IsLODPresent(unsigned long lod) const { return lod < 4 && LODDataSizes[lod] != 0; }
+-    FABLE_FORCEINLINE long GetFirstLoadedLOD() const
+-    {
+-        for (unsigned long i = 0; IsLODPresent(i); ++i)
+-            if (MeshData->LODMeshes[i].m_pObject)
+-                return i;
+-        return -1;
+-    }
+-    void BeginLoadingStats(bool unusedFlag);
+-};
+-
+-void C3DMeshInfo::BeginLoadingStats(bool unusedFlag)
+-{
+-    if (!MeshData.m_pObject) {
+-        MeshData = new CMeshData;
+-        unsigned long id = g_NextMeshID++;
+-        MeshData->MeshID = id;
+-    }
+-    else if (GetFirstLoadedLOD() != -1)
+-        return;
+-    CCountedPointer<CBankFileAsyncEntry> entry = Bank->CreateEntry(Index);
+-    unsigned long offset = 0;
+-    unsigned long size = entry->Bank->GetEntryDataSize(entry->Index);
+-    for (unsigned long i = 0; IsLODPresent(i); ++i) {
+-        offset += LODDataSizes[i];
+-        size -= LODDataSizes[i];
+-    }
+-    CIVCountedPointer<C3DMeshLODInfo>& slot = MeshData->MeshStats;
+-    slot = new C3DMeshLODInfo(this, 4);
+-    slot->FileData = entry->BeginReadDataAutoAlloc(offset, size, g_MeshReadPriority);
+-    Bank->ResourceBank.AddToLoadingQueue(*slot.m_pObject);
+-    C3DMeshLODInfo* info = slot.m_pObject;
+-    unsigned long meshSize = info->Mesh.Object ? info->Mesh->Sizeof() + 8 : 8;
+-    unsigned long dataSize = info->FileData.Object ? info->FileData->Sizeof() + 8 : 8;
+-    slot->SetResourceSize(dataSize + meshSize + 0x34);
+-}
+\ No newline at end of file
++// Leaf: ?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z
++// Unit: the function stands in the file of the constructor 0x00A24430, which is included below (no code of its own).
++#include "../src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp"
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoading_00a256f0.cpp b/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoading_00a256f0.cpp
+index 5d04399..90a7952 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoading_00a256f0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoading_00a256f0.cpp
+@@ -1,197 +1,20 @@
+ // C3DMeshInfo::BeginLoading(unsigned long, bool, bool) -- touch an already-loaded LOD, or create the mesh data and start the asynchronous read of the requested LOD's bytes
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A256F0, length 640 bytes (`ret 0Ch`; the second argument is unused).
+ // Callees: CResource::ListRemove @ 0x009FBFB0 / ListInsert @ 0x009FBF90 (the inline Touch), operator new @ 0x00BFEA1A,
+-//          CResource::CResource @ 0x009FBEC0, CMeshDataBank::CreateEntry @ 0x009D58D0, CBankFileAsyncEntry::
+-//          BeginReadDataAutoAlloc @ 0x009D6100, CResourceBank::AddResource @ 0x009FC3D0, C3DMesh2::Sizeof @ 0x00A893C0,
++//          CResource::CResource @ 0x009FBEC0, CBankFileAsync::GetAsyncEntry @ 0x009D58D0, CBankFileAsyncEntry::
++//          BeginReadDataAutoAlloc @ 0x009D6100, CResourceBank::AddToLoadingQueue @ 0x009FC3D0, C3DMesh2::Sizeof @ 0x00A893C0,
+ //          CBankFileAsyncData::Sizeof @ 0x009D5620, CResource::SetResourceSize @ 0x009FBF20, operator delete @ 0x00BFE9BC.
+ // Shape: the LOD is clamped to 3 and walked down to one with data; a loaded LOD is only touched (the landed resource-list
+-// move-to-tail, 0x00A42FC0). Otherwise: the mesh data is created on first use (inline CMeshData ctor: novtable count base,
++// move-to-tail, 0x00A42FC0). Otherwise: the mesh data is created on first use (inline CMeshData ctor:
+ // four empty LOD pointers and the stats pointer) and numbered from the global mesh counter; the bank entry is opened,
+ // the offset summed over the lower LODs, a new C3DMeshLODInfo stored in the LOD slot (a reference local), its file read
+ // started (priority 4 when urgent), the resource added to the bank's list and its size recorded -- the landed
+ // CPhysicsMeshInfo::BeginLoading 0x00A25BD0 family.
+-// Layout: C3DMeshInfo Bank +4, Index +8, MeshData +0xc, LODDataSizes[4] +0x50 (engine/C3DMeshInfo.h); CMeshData and
+-// C3DMeshLODInfo from the landed RemoveLOD 0x00A249A0 / C3DMeshLODInfo ctor 0x00A24430.
++// Layout: C3DMeshInfo Bank +4, Index +8, MeshData +0xc, LODDataSizes[4] +0x50 (engine/C3DMeshInfo.h with its CMeshData; engine/C3DMeshLODInfo.h,
++// whose inline constructor is kept at 0x00A24430).
+ // Leaf: ?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z
+ // NF79 (round 7, q10974): the member is const in both PDBs (Ego_r.pdb 0x00B618A0 + FableWin.pdb 0x0313D800 ?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z;
+ //   engine/C3DMeshInfo.h ISLOADED declares it so for 0x00A256F0; Ego_r donor order IsLoaded 0x00B60090 / BeginLoading 0x00B618A0 / GetMesh
+-//   0x00B62470 = retail 0x00A23E40 / 0x00A256F0 / 0x00A25E70; the landed caller 0x00A25E70 already binds the const spelling). In the row's
+-//   pre-existing local models: BeginLoading const, MeshData mutable, the inline C3DMeshLODInfo constructor taking const C3DMeshInfo* as the
+-//   PDB one does (??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z, both PDBs). Was ?BeginLoading@C3DMeshInfo@@QAEXK_N0@Z.
+-#include "fable_compiler.h"
+-void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
+-struct SCountBlock {
+-    long m_references;                             // +0
+-    void (__fastcall* m_pfnDestroy)(void*);        // +4
+-    void* m_pObject;                               // +8
+-};
+-template <class T> class CCountedPointer { public:
+-    T* Object;                                     // +0
+-    SCountBlock* Info;                             // +4
+-    CCountedPointer() : Object(0), Info(0) {}
+-    ~CCountedPointer()
+-    {
+-        if (Info) {
+-            --Info->m_references;
+-            if (Info->m_references == 0) {
+-                Info->m_pfnDestroy(Info->m_pObject);
+-                delete Info;
+-            }
+-        }
+-    }
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        T* p = other.Object; SCountBlock* c = other.Info;
+-        if (Info != c) {
+-            if (Info) { --Info->m_references; if (!Info->m_references) { Info->m_pfnDestroy(Info->m_pObject); delete Info; } }
+-            Object = p; Info = c; if (c) ++c->m_references;
+-        }
+-        return *this;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-enum EThreadedFilePriority { THREADED_FILE_PRIORITY_HIGH = 4 };
+-extern EThreadedFilePriority g_MeshReadPriority;   // 0x01397240
+-extern unsigned long g_NextMeshID;                 // 0x01397248
+-class CBankFileAsyncData { public:
+-    unsigned long Sizeof() const;                  // 0x009D5620
+-};
+-class CBankFile { public:
+-    unsigned long GetEntryDataSize(unsigned long index);   // 0x009CC240
+-};
+-class CBankFileAsyncEntry { public:
+-    void*          __vftable;
+-    CBankFile*     Bank;                           // +4
+-    unsigned long  Index;                          // +8
+-    CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long offset, unsigned long size, EThreadedFilePriority priority);   // 0x009D6100
+-};
+-class C3DMesh2 { public: unsigned long Sizeof() const; };   // 0x00A893C0
+-
+-class CResourceList;
+-class CResource { public:
+-    virtual void v00();
+-    virtual void DeleteThis();                     // slot 1
+-    long           RefCount;                       // +0x04
+-    CResourceList* ResourceList;                   // +0x08
+-    CResource*     PrevResource;                   // +0x0c
+-    CResource*     NextResource;                   // +0x10
+-    unsigned long  ResourceSize;                   // +0x14
+-    unsigned long  LastUsedFrame;                  // +0x18
+-    CResource();                                   // 0x009FBEC0
+-    void SetResourceSize(unsigned long size);      // 0x009FBF20
+-private:
+-    void ListRemove();                             // 0x009FBFB0
+-public:
+-private:
+-    void ListInsert(CResource*a0, CResource*a1);   // 0x009FBF90
+-public:
+-    void Touch();
+-};
+-class CResourceList { public:
+-    long m_pad0;                                   // +0
+-    CResource Head;                                // +4
+-    unsigned long ResourceCount;                   // +0x20
+-    long AllocatedMemory;                          // +0x24
+-    long MaximumMemory;                            // +0x28
+-    unsigned long CurrentFrame;                    // +0x2c
+-};
+-inline void CResource::Touch()
+-{
+-    if (ResourceList && LastUsedFrame != ResourceList->CurrentFrame) {
+-        ListRemove();
+-        ListInsert(ResourceList->Head.PrevResource, &ResourceList->Head);
+-        LastUsedFrame = ResourceList->CurrentFrame;
+-    }
+-}
+-class CResourceBank { public:
+-    void AddToLoadingQueue(CResource& resource);   // 0x009FC3D0 (NF34: Ego_r + FableWin; links into LoadingQueue +0x40)
+-};
+-class CMeshDataBank { public:
+-    unsigned char _pad000[0x170];
+-    CResourceBank ResourceBank;                    // +0x170
+-};
+-
+-template <class T> class CIVCountedPointer { public:
+-    T* m_pObject;
+-    CIVCountedPointer() : m_pObject(0) {}
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(T* object)
+-    {
+-        if (T* old = m_pObject) {
+-            if (--old->RefCount == 0)
+-                old->DeleteThis();
+-            m_pObject = 0;
+-        }
+-        m_pObject = object;
+-        return *this;
+-    }
+-    T* operator->() const { return m_pObject; }
+-};
+-
+-class C3DMeshInfo;
+-class C3DMeshLODInfo : public CResource { public:                // vtable 0x0129CDA4
+-    CCountedPointer<C3DMesh2>           Mesh;            // +0x1c
+-    CCountedPointer<CBankFileAsyncData> FileData;        // +0x24
+-    C3DMeshInfo*                        MeshInfo;        // +0x2c
+-    unsigned char                       LOD;             // +0x30
+-    bool                                UsedMeshStats;   // +0x31
+-    virtual void v00();
+-    C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned char lod) : MeshInfo(const_cast<C3DMeshInfo*>(meshInfo)), LOD(lod), UsedMeshStats(false) {}
+-};
+-struct __declspec(novtable) CCountedBase {
+-    virtual void v00();
+-    virtual void DeleteThis();                     // slot 1
+-    long RefCount;                                 // +0x04
+-    CCountedBase() : RefCount(1) {}
+-};
+-struct CMeshData : CCountedBase {                  // C3DMeshInfo::CMeshData, vtable 0x0129CDD0
+-    CIVCountedPointer<C3DMeshLODInfo> LODMeshes[4];   // +0x08
+-    CIVCountedPointer<C3DMeshLODInfo> MeshStats;      // +0x18
+-    unsigned long MeshID;                             // +0x1c
+-    virtual void v00();
+-};
+-class C3DMeshInfo { public:
+-    virtual void v00();
+-    CMeshDataBank*               Bank;             // +0x04
+-    unsigned long                Index;            // +0x08
+-    mutable CIVCountedPointer<CMeshData> MeshData; // +0x0c (written by the const BeginLoading)
+-    unsigned char _pad10[0x40];
+-    unsigned long LODDataSizes[4];                 // +0x50
+-    void BeginLoading(unsigned long lod, bool unusedFlag, bool urgent) const;
+-};
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x009D58D0 ?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z (was ?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z)
+-class CBankFileAsync { public: CCountedPointer<CBankFileAsyncEntry> GetAsyncEntry(unsigned long); };
+-void C3DMeshInfo::BeginLoading(unsigned long lod, bool unusedFlag, bool urgent) const
+-{
+-    if (lod > 3)
+-        lod = 3;
+-    while (LODDataSizes[lod] == 0)
+-        --lod;
+-    if (MeshData.m_pObject && MeshData->LODMeshes[lod].m_pObject) {
+-        MeshData->LODMeshes[lod]->Touch();
+-        return;
+-    }
+-    unsigned long size = LODDataSizes[lod];
+-    if (!MeshData.m_pObject) {
+-        MeshData = new CMeshData;
+-        unsigned long id = g_NextMeshID++;
+-        MeshData->MeshID = id;
+-    }
+-    CCountedPointer<CBankFileAsyncEntry> entry = reinterpret_cast<CBankFileAsync*>(Bank)->GetAsyncEntry(Index);
+-    unsigned long offset = 0;
+-    for (unsigned long i = 0; i < lod; ++i)
+-        offset += LODDataSizes[i];
+-    CIVCountedPointer<C3DMeshLODInfo>& slot = MeshData->LODMeshes[lod];
+-    slot = new C3DMeshLODInfo(this, (unsigned char)lod);
+-    EThreadedFilePriority priority = g_MeshReadPriority;
+-    if (urgent)
+-        priority = THREADED_FILE_PRIORITY_HIGH;
+-    slot->FileData = entry->BeginReadDataAutoAlloc(offset, size, priority);
+-    Bank->ResourceBank.AddToLoadingQueue(*slot.m_pObject);
+-    C3DMeshLODInfo* info = slot.m_pObject;
+-    unsigned long meshSize = info->Mesh.Object ? info->Mesh->Sizeof() + 8 : 8;
+-    unsigned long dataSize = info->FileData.Object ? info->FileData->Sizeof() + 8 : 8;
+-    slot->SetResourceSize(dataSize + meshSize + 0x34);
+-}
+\ No newline at end of file
++//   0x00B62470 = retail 0x00A23E40 / 0x00A256F0 / 0x00A25E70; the landed caller 0x00A25E70 already binds the const spelling). Was ?BeginLoading@C3DMeshInfo@@QAEXK_N0@Z.
++// Unit: the function stands in the file of the constructor 0x00A24430, which is included below (no code of its own).
++#include "../src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp"
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_BuildMesh_00a24520.cpp b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_BuildMesh_00a24520.cpp
+index fe54473..12de273 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_BuildMesh_00a24520.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_BuildMesh_00a24520.cpp
+@@ -17,7 +17,7 @@
+ // Shape: no /EH (no SEH frame despite the two destructed locals), as the same-file siblings 0x00A24D70 / 0x00A26AD0. The upload
+ //   result is folded with `ok &=` in each arm (one `and bl,al` tail): with a shared `result` local VC spills ok instead of the
+ //   primitive index. The mesh release on failure is the header's default ReleaseData (Info zeroed first); FileData.Reset(0) and
+-//   Sizeof() are expanded inline. g_MeshDataMemoryPool (0x013D2D6C) is a descriptive name (no symbol found).
++//   Sizeof() are expanded inline.
+ // Leaf: ?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z
+ // Flags: none
+ #define FABLE_RETAIL_BASE_OBJECT
+@@ -26,8 +26,12 @@
+ #define FABLE_RETAIL_CMESHDATABANKENTRY
+ #define FABLE_RETAIL_CMESHDATABANKENTRY_LODINFO_FRIEND
+ #define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
+ #define FABLE_RETAIL_CMESHDATABANK
+ #define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEASYNC_GETASYNCENTRY
+ #define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+@@ -55,8 +59,7 @@
+ #include "engine/C3DMesh2.h"
+ #include "engine/C3DMeshLODInfo.h"
+ 
+-extern unsigned long g_NextMeshID;                         // 0x01397248
+-extern CMovableResourceMemoryPool* g_MeshDataMemoryPool;   // 0x013D2D6C
++namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* DataMemoryPool; }    // 0x013D2D6C: Ego_r.pdb / FableWin.pdb / Ego_d ?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A; stands directly before ClothMemoryPool in all of them, as here
+ namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* ClothMemoryPool; }   // 0x013D2D70: Ego_d.pdb ?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A (NF94, q11257; was g_ParticleMemoryPool)
+ 
+ bool C3DMeshLODInfo::BuildMesh(bool, bool flag)
+@@ -68,9 +71,9 @@ bool C3DMeshLODInfo::BuildMesh(bool, bool flag)
+     bool repeated = type == 2;
+     bool type4 = type == 4;
+     CMemoryDataInputStream stream(FileData->GetData(), FileData->GetLength());
+-    unsigned long id = g_NextMeshID++;
+-    CMovableResourceMemoryPool* oldMeshPool = g_MeshDataMemoryPool;
+-    g_MeshDataMemoryPool = bank->MeshDataMemoryPool_Data;
++    unsigned long id = bank->AllocateMeshID();
++    CMovableResourceMemoryPool* oldMeshPool = N3DMeshAllocators::DataMemoryPool;
++    N3DMeshAllocators::DataMemoryPool = bank->MeshDataMemoryPool_Data;
+     CMovableResourceMemoryPool* oldClothPool = N3DMeshAllocators::ClothMemoryPool;
+     N3DMeshAllocators::ClothMemoryPool = bank->ClothMemoryPool_Data;
+     if (LOD == 4)
+@@ -108,7 +111,7 @@ bool C3DMeshLODInfo::BuildMesh(bool, bool flag)
+             ok &= prim->UploadStaticBuffers(uploadFlags | 8);
+         Mesh->UnlockPrimitive(i);
+     }
+-    g_MeshDataMemoryPool = oldMeshPool;
++    N3DMeshAllocators::DataMemoryPool = oldMeshPool;
+     N3DMeshAllocators::ClothMemoryPool = oldClothPool;
+     if (!ok) {
+         Mesh.ReleaseData();
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
+index 5bab9a2..5c29ebb 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
+@@ -1,55 +1,110 @@
+-// C3DMeshLODInfo::C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned long lod) -- CResource base, this class's vtable, two empty counted pointers, owner and LOD index stored, UsedMeshStats false
++// C3DMeshLODInfo::C3DMeshLODInfo(const C3DMeshInfo* info, unsigned long lod) -- CResource base, this class's vtable, two empty counted
++//   pointers, owner and LOD index stored, UsedMeshStats false
+ // Leaf: ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A24430, length 64 bytes.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A24430, length 64 bytes with its padding (51 bytes of code).
+ // Callees: 0x009FBEC0 CResource::CResource()
+-// Local model (the engine header is a flat PDB layout and cannot express the base constructor call); the
+-// offsets are the header's. The compiler groups the zero stores (four pointers and the bool) ahead of the
+-// argument stores.
+-//
+-#include "rebuild_abi.h"
+-
++// Name: Ego_r.pdb and FableWin.pdb, private (C3DMeshInfo creates the objects). Both PDBs have it in lib_mesh_data_bank.obj, among the
++//   ordinary functions of that file.
++// Unit: three functions of that file in the order of Fable.exe, this constructor, C3DMeshInfo::BeginLoadingStats 0x00A24A80 and
++//   C3DMeshInfo::BeginLoading 0x00A256F0. The compiler expands the constructor in both. The notes on the two stand in their rows, which
++//   include this file.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CMESHDATABANK_GETANIMATIONMANAGER
++#define FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
++#define FABLE_RETAIL_CBANKFILEASYNC_GETASYNCENTRY
++#define FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
++#define FABLE_RETAIL_CMOVABLERESOURCE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CIVCountedPointeeBase.h"
+-class CResource : public CIVCountedPointeeBase { public:
+-    virtual ~CResource();
+-    virtual bool UnloadResource();
+-    virtual unsigned long GetUnloadableMemory() const;
+-    virtual bool IsResourceLoaded() const;
+-    virtual void OnResourceLoaded();
+-    virtual bool CanAbortResourceLoad(long) const;
+-    virtual void OnResourceLoadAborted();
+-    virtual unsigned long GetDebugMemoryInUse() const;
+-    virtual void ResetDebugMemoryInUse();
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS
++#define FABLE_RETAIL_C3DMESH2_HELPERPOINTS
++#define FABLE_RETAIL_C3DMESH2_BUILDMESH
++#define FABLE_RETAIL_C3DMESHLODINFO
++#define FABLE_RETAIL_C3DMESHLODINFO_CTOR_DECL
++#define FABLE_RETAIL_C3DMESHINFO_LOADSTATS
++#define FABLE_RETAIL_C3DMESHINFO_ISLOADED
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#include "engine/CMeshDataBank.h"
++#include "engine/C3DMeshLODInfo.h"
++#include "engine/C3DMeshInfo.h"
++#include "engine/CBankFileAsyncEntry.h"
++#include "engine/CResourceList.h"
++extern long MeshLoadingPriority;   // 0x01397240 ?MeshLoadingPriority@@3JA (Ego_r.pdb / FableWin.pdb / Ego_d names; a long)
++
++C3DMeshLODInfo::C3DMeshLODInfo(const C3DMeshInfo* info, unsigned long lod)
++    : MeshInfo(const_cast<C3DMeshInfo*>(info)), LOD(static_cast<unsigned char>(lod)), UsedMeshStats(false)
++{
++}
+ 
+-    CResource();                                   // 0x009FBEC0
+-    unsigned char _body[0x14];                     // ResourceList, PrevResource, NextResource, ResourceSize, LastUsedFrame (sizeof 0x1c)
+-};
+-class CCPPointerInfo;
+-template<class T> class CCountedPointer { public:
+-    T* m_pData; CCPPointerInfo* m_pInfo;
+-    CCountedPointer() : m_pData(0), m_pInfo(0) {}
+-};
+-class C3DMesh2; class CBankFileAsyncData; class C3DMeshInfo;
+-class C3DMeshLODInfo : public CResource {
+-public:
+-    virtual ~C3DMeshLODInfo();
+-    virtual bool UnloadResource();
+-    virtual bool IsResourceLoaded() const;
+-    virtual void OnResourceLoaded();
+-    virtual bool CanAbortResourceLoad(long) const;
+-    virtual void OnResourceLoadAborted();
+-private:
+- public:
+-    CCountedPointer<C3DMesh2>           Mesh;            // +0x1c
+-    CCountedPointer<CBankFileAsyncData> FileData;        // +0x24
+-    C3DMeshInfo*                        MeshInfo;        // +0x2c
+-    unsigned char                       LOD;             // +0x30
+-    bool                                UsedMeshStats;   // +0x31   sizeof == 0x34
+-private:
+-    C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned long lod);   // private in both PDBs (AAE)
+-};
+-FABLE_STATIC_ASSERT(sizeof(C3DMeshLODInfo) == 0x34);
+-C3DMeshLODInfo::C3DMeshLODInfo(const C3DMeshInfo* meshInfo, unsigned long lod)
+-    : MeshInfo(const_cast<C3DMeshInfo*>(meshInfo)), LOD(static_cast<unsigned char>(lod)), UsedMeshStats(false)
++void C3DMeshInfo::BeginLoadingStats(bool) const
+ {
+-}
+\ No newline at end of file
++    if (MeshData.IsNull()) {
++        MeshData.Reset(new CMeshData);
++        MeshData->MeshID = GetBank()->AllocateMeshID();
++    }
++    else if (GetBestCurrentDetailLevel() != (unsigned long)-1)
++        return;
++    CCountedPointer<CBankFileAsyncEntry> entry = GetBank()->GetAsyncEntry(GetIndex());
++    unsigned long offset = 0;
++    unsigned long size = entry->GetDataSize();
++    for (unsigned long i = 0; HasLOD(i); ++i) {
++        offset += LODDataSizes[i];
++        size -= LODDataSizes[i];
++    }
++    CIVCountedPointer<C3DMeshLODInfo>& stats = MeshData->MeshStats;
++    stats.Reset(new C3DMeshLODInfo(this, 4));
++    stats->FileData = entry->BeginReadDataAutoAlloc(offset, size, static_cast<EThreadedFilePriority>(MeshLoadingPriority));
++    GetBank()->GetMeshResourceBank().AddToLoadingQueue(*stats.Get());
++    stats->SetResourceSize(stats->Sizeof());
++}
++
++void C3DMeshInfo::BeginLoading(unsigned long lod, bool, bool urgent) const
++{
++    if (lod > 3)
++        lod = 3;
++    while (LODDataSizes[lod] == 0)
++        --lod;
++    if (!MeshData.IsNull() && !MeshData->LODMeshes[lod].IsNull()) {
++        MeshData->LODMeshes[lod]->TouchResource();
++        return;
++    }
++    unsigned long size = LODDataSizes[lod];
++    if (MeshData.IsNull()) {
++        MeshData.Reset(new CMeshData);
++        MeshData->MeshID = GetBank()->AllocateMeshID();
++    }
++    CCountedPointer<CBankFileAsyncEntry> entry = GetBank()->GetAsyncEntry(GetIndex());
++    unsigned long offset = 0;
++    for (unsigned long i = 0; i < lod; ++i)
++        offset += LODDataSizes[i];
++    CIVCountedPointer<C3DMeshLODInfo>& mesh = MeshData->LODMeshes[lod];
++    mesh.Reset(new C3DMeshLODInfo(this, lod));
++    EThreadedFilePriority priority = static_cast<EThreadedFilePriority>(MeshLoadingPriority);
++    if (urgent)
++        priority = THREADED_FILE_PRIORITY_HIGH;
++    mesh->FileData = entry->BeginReadDataAutoAlloc(offset, size, priority);
++    GetBank()->GetMeshResourceBank().AddToLoadingQueue(*mesh.Get());
++    mesh->SetResourceSize(mesh->Sizeof());
++}
++
++namespace {   // Fidelity: scaffolding, not retail: the instance makes VC7.1 emit ~CMeshData 0x00A2B6F0, which the deleting destructor 0x00A2B6D0 then calls; never called
++template <class Data> struct Emit { static void One(Data* data) { new Data; data->Data::~Data(); } };
++}
++template struct Emit<C3DMeshInfo::CMeshData>;
+diff --git a/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_BeginLoading_00a25bd0.cpp b/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_BeginLoading_00a25bd0.cpp
+index 47d4955..10bf99b 100644
+--- a/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_BeginLoading_00a25bd0.cpp
++++ b/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_BeginLoading_00a25bd0.cpp
+@@ -60,7 +60,7 @@ public:
+     unsigned long   PaddedSize;                              // +0x0c
+ };
+ 
+-extern EThreadedFilePriority g_PhysicsMeshReadPriority;     // 0x0139723C (landed descriptive name; no PDB name found)
++extern long PhysicsMeshLoadingPriority;                     // 0x0139723C ?PhysicsMeshLoadingPriority@@3JA (Ego_r.pdb / FableWin.pdb / Ego_d names; a long)
+ 
+ class CPhysicsMeshInfo : public CMeshDataBankEntry {
+ public:
+@@ -95,6 +95,6 @@ void CPhysicsMeshInfo::BeginLoading() const
+     CCountedPointer<CBankFileAsyncEntry> entry = Bank->GetAsyncEntry(Index);
+     unsigned long size = entry->BankFile->GetEntryDataSize(entry->Index);
+     Bank->PhysicsMeshResourceBank.AddToLoadingQueue(*MeshData);
+-    MeshData->FileData = entry->BeginReadDataAutoAlloc(0, size, g_PhysicsMeshReadPriority);
++    MeshData->FileData = entry->BeginReadDataAutoAlloc(0, size, static_cast<EThreadedFilePriority>(PhysicsMeshLoadingPriority));
+     MeshData->SetResourceSize(MeshData->Sizeof());
+ }
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+index 925b013..7d59dd0 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+@@ -72,7 +72,7 @@ template<class T> void FABLE_FASTCALL GFExplicitNew(T* objects, unsigned long co
+ template<> inline __declspec(noinline) void std::vector<C3DVector>::resize(std::vector<C3DVector>::size_type n, const C3DVector& x)
+ {if(n<size())erase(begin()+n,end());else _M_fill_insert(end(),n-size(),x);}   // 0x0075C040 (landed text; out of line)
+ 
+-extern CMovableResourceMemoryPool* g_MeshDataMemoryPool;      // 0x013D2D6C (descriptive)
++namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* DataMemoryPool; }   // 0x013D2D6C: Ego_r.pdb / FableWin.pdb / Ego_d ?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
+ extern bool GLoadMirroredTextureHighlights;                  // 0x013D2D74 (descriptive)
+ 
+ static inline bool IsValidSize(__int64 size) { return size >= 0 && size <= 0x7fffffff; }
+@@ -131,7 +131,7 @@ bool C3DPrimitive2::InitialiseFromMeshFileData(const C3DMeshFilePrimitiveChunk&
+     unsigned long staticBytes = StaticBlockCount * sizeof(N3DPrimitive::CStaticBlock);
+     long handle;
+     if (IsValidSize((__int64)(AnimatedBlockCount * sizeof(N3DPrimitive::CAnimatedBlock) + staticBytes))) {
+-        CMovableResourceMemoryPool* pool = g_MeshDataMemoryPool;
++        CMovableResourceMemoryPool* pool = N3DMeshAllocators::DataMemoryPool;
+         if (!pool->AllocateResource(&handle, this, (AnimatedBlockCount * sizeof(N3DPrimitive::CAnimatedBlock) + staticBytes), 0))
+             return false;
+         memoryHandle.Initialise(pool, handle);

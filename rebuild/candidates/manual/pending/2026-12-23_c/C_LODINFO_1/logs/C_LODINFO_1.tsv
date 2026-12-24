@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a24430	CB2	self	self	hand_port	??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z	00a24430	
+00a24520	CB2	self	self	hand_port	?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z	00a24520	
+00a24a80	CB2	self	self	hand_port	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z	00a24a80	
+00a256f0	CB2	self	self	hand_port	?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z	00a256f0	
+00a25bd0	CB2	self	self	hand_port	?BeginLoading@CPhysicsMeshInfo@@QBEXXZ	00a25bd0	
+00a26730	CB2	self	self	hand_port	?BeginLoading@C3DAnimationInfo@@QBEX_N@Z	00a26730	
+00a2b690	CB2	self	self	hand_port	??_GC3DMeshLODInfo@@UAEPAXI@Z	00a2b690	
+00a91640	CB2	self	self	hand_port	?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z	00a91640	

@@ -1,0 +1,6 @@
+action	address	symbol	basis	note
+delete	0139723c	?g_PhysicsMeshReadPriority@@3W4EThreadedFilePriority@@A		was:?g_PhysicsMeshReadPriority@@3W4EThreadedFilePriority@@A C_LODINFO_1: now ?PhysicsMeshLoadingPriority@@3JA (Ego_r.pdb, FableWin.pdb, Ego_d)
+delete	01397240	?g_MeshReadPriority@@3W4EThreadedFilePriority@@A		was:?g_MeshReadPriority@@3W4EThreadedFilePriority@@A C_LODINFO_1: now ?MeshLoadingPriority@@3JA (Ego_r.pdb, FableWin.pdb, Ego_d)
+delete	01397244	?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A		was:?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A C_LODINFO_1: now ?AnimationLoadingPriority@@3JA (Ego_r.pdb, FableWin.pdb, Ego_d)
+delete	01397248	?g_NextMeshID@@3KA		was:?g_NextMeshID@@3KA C_LODINFO_1: now ?NextMeshID@CMeshDataBank@@0KA (Ego_r.pdb, FableWin.pdb, Ego_d)
+delete	013d2d6c	?g_MeshDataMemoryPool@@3PAVCMovableResourceMemoryPool@@A		was:?g_MeshDataMemoryPool@@3PAVCMovableResourceMemoryPool@@A C_LODINFO_1: now ?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A (Ego_r.pdb, FableWin.pdb, Ego_d)
