@@ -5350,3 +5350,5 @@ date	account	item	kind	status	note
 2026-12-24	C	004ae080	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_THIN3_1
 2026-12-24	C	00b33b50,00b38d10,00b3cb30,00b38860,00b38870,00bacc50,00b38cc0	naming	claimed	kit C_ENGCOMP_1: class tables of the engine renderers and the resource manager (builder CB3)
 2026-12-24	C	engine/CEnginePrimitiveRenderer.h,engine/CEnginePrimitiveOcclusionGroupManager.h,engine/CEngineComponent.h,engine/CEngineResourceManager.h	naming	claimed	kit C_ENGCOMP_1 (builder CB3)
+2026-12-24	C	0099a5a0	naming	claimed	kit C_CWADFILE_1: takes CFileInformation from the shared header (builder CB2)
+2026-12-24	C	engine/CDateAndTime.h	naming	claimed	kit C_CWADFILE_1: one add-only opt-in (builder CB2)
