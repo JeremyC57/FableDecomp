@@ -1,0 +1,1 @@
+00a49e00.obj : error LNK2005: "public: class CLipSyncPhonemeSample & __thiscall CLipSyncPhonemeSample::operator=(class CLipSyncPhonemeSample const &)" (??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z) already defined in 00a49ce0.obj

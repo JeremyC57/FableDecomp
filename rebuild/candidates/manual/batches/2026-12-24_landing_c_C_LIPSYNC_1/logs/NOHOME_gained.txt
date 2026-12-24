@@ -1,0 +1,7 @@
+00a49bc0	??0?$CCountedPointer@VCSpeechFrame@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a49bc0	??1?$CCountedPointer@VCSpeechFrame@@@@QAE@XZ	listed: unbooked, unreached
+00a49ce0	??4?$CCountedPointer@VCSpeechFrame@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00a49ce0	?ReleaseData@?$CCountedPointer@VCSpeechFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a49ce0	?ShareData@?$CCountedPointer@VCSpeechFrame@@@@QAEXPAVCSpeechFrame@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached
+00a4ac60	??$__destroy@PAVCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@00@Z	listed: unbooked, unreached
+00a4ac60	?allocate@?$allocator@VCLipSyncPhonemeSample@@@std@@QAEPAVCLipSyncPhonemeSample@@IPBX@Z	listed: unbooked, unreached

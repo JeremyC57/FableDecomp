@@ -13,9 +13,8 @@ class CDataStream:public CBaseClassNonCopyable{public:virtual void SetPosition(u
 class CDataOutputStream:public CDataStream{public:CCharString NewLine;virtual void Write(const void*,long)=0;void WriteULONG(unsigned long);};
 // Layout: the callee's original state is unread here; its native 12-byte frequency array plus four floats occupy28 bytes.
 class CSpeechFrame{unsigned char unread[28];public:void WriteToFile(CDataOutputStream&)const;};
-#include "engine/CCountedPointer.h"
 // Layout: only the original pointer fields and proven const dereference API are exposed. No lifetime operation is performed by this row.
-class CLipSyncPhonemeSample{public:CCharString Symbol;unsigned long ID;CCountedPointer<CSpeechFrame>SampleFrame;void WriteToFile(CDataOutputStream&)const;};
+#include "engine/CLipSyncPhonemeSample.h"
 void CLipSyncPhonemeSample::WriteToFile(CDataOutputStream&stream)const{stream.WriteULONG(ID);SampleFrame->WriteToFile(stream);}
 FABLE_STATIC_ASSERT(sizeof(CDataOutputStream)==sizeof(CDataOutputStreamFields));
 FABLE_STATIC_ASSERT(sizeof(CLipSyncPhonemeSample)==16);

@@ -18920,9 +18920,9 @@ address	symbol	status	leaf_given
 00a49240	?ReadFromFile@CSpeechFrame@@QAEXPAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	ReadFromFile
 00a49c10	??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z
 00a49c60	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@VCLipSyncPhoneme@@
-00a49ce0	??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CLipSyncPhonemeSample@
+00a49ce0	??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z
 00a49d40	??_GSPairCMember_0099eae0CountedPointer_00a49d40@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_SPairCMember_0099eae0CountedPointer_00a49d40
-00a49e00	??$__copy@PAVCLipSyncPhonemeSample@@PAV1@H@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCLipSyncPhonemeSample@@
+00a49e00	??$__copy@PAVCLipSyncPhonemeSample@@PAV1@H@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCLipSyncPhonemeSample@@PAV1@H@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a49ea0	??1CBase_0099eae0_Derived_00a49ea0@@QAE@XZ	RELOCATION_MATCH	??1CBase_0099eae0_Derived_00a49ea0@
 00a49f20	?erase@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@PAV3@0@Z	MATCH	?erase@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@PAV3@0@Z
 00a4a190	?_M_insert_overflow@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@IAEXPAVCComplexNumber@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCComplexNumber@@V?$allocator@
@@ -18933,8 +18933,8 @@ address	symbol	status	leaf_given
 00a4a910	?DeleteData@?$CCountedPointer@VCSpeechFrame@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@
 00a4ab10	?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z	RELOCATION_MATCH	?push_back@
 00a4ab60	?Reset@CCountedPointer_00a4a910@@QAEXPAX@Z	RELOCATION_MATCH	?Reset@CCountedPointer_00a4a910@@QAEXPAX@Z
-00a4ac60	?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@
-00a4ae00	?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z	RELOCATION_MATCH	?push_back@
+00a4ac60	?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@ABV3@ABU__false_type@2@I_N@Z
+00a4ae00	?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z
 00a4b220	?CheckTermination@CASuspendableProcess@@QAEEXZ	MATCH	CheckTermination
 00a4b7b0	?IsInRange@NBBBMaths@@YI_NABVC3DVector@@0M@Z	MATCH	?IsInRange@NBBBMaths@@YI_NABVC3DVector@@0M@Z
 00a4beb0	?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z
@@ -34182,3 +34182,5 @@ address	symbol	status	leaf_given
 00c0fba0	??_GCDeferredTriggerList@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDeferredTriggerList@@UAEPAXI@Z
 00c0fdd0	??_G?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
 00c0ff80	??_GCBufferedSampleList@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBufferedSampleList@@UAEPAXI@Z
+00a48b50	?WriteToFile@CLipSyncPhonemeSample@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteToFile@CLipSyncPhonemeSample@@QBEXAAVCDataOutputStream@@@Z
+00a49bc0	??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z

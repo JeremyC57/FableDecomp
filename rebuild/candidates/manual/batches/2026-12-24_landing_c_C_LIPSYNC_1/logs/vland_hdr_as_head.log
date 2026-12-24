@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00a48b50   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a48b50   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00a48b50   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a48b50   RELOCATION_MATCH PASS   WriteToFile
+00a49c10   RELOCATION_MATCH PASS   __uninitialized_fill_n<CLipSyncPhonemeSample *, unsigned int, CLipSyncPhonemeSample>
+00a4a2a0   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 3
+  00a48b50 RELOCATION_MATCH CLipSyncPhonemeSample::?WriteToFile@CLipSyncPhonemeSample@@QBEXAAVCDataOutputStream@@@Z
+  00a49c10 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z
+  00a4a2a0 RELOCATION_MATCH std::??$__destroy_aux@PAVCLipSyncPhonemeSample@@@std@@YIXPAVCLipSyncPhonemeSample@@0ABU__false_type@0@@Z
+addr       parity           behav  name
+00a49b70   WARN STANDIN_LEAF ??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z (catalog _global::_Cons_val; names another function)
+00a49b70   RELOCATION_MATCH PASS   _Cons_val
+00a49ce0   RELOCATION_MATCH PASS   operator=
+00a4ac60   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 3
+  00a49b70 RELOCATION_MATCH _global::??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z
+  00a49ce0 RELOCATION_MATCH CLipSyncPhonemeSample::??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z
+  00a4ac60 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@ABV3@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+00a49bc0   RELOCATION_MATCH PASS   __uninitialized_copy<CLipSyncPhonemeSample*,CLipSyncPhonemeSample*>
+00a49e00   RELOCATION_MATCH PASS   __copy
+00a4ae00   RELOCATION_MATCH PASS   push_back
+
+WINS: 3
+  00a49bc0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z
+  00a49e00 RELOCATION_MATCH std::??$__copy@PAVCLipSyncPhonemeSample@@PAV1@H@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a4ae00 RELOCATION_MATCH std::vector<CLipSyncPhonemeSample>::?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z

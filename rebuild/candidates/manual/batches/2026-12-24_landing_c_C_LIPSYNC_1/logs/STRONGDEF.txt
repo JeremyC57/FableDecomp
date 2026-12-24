@@ -1,0 +1,1 @@
+SAME	0x00A49BC0 new self (pickany) v 0x00A4AC60 (pickany): ??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_typ [comdat_cmp IDENTICAL]

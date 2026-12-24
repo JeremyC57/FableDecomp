@@ -1,0 +1,15 @@
+??$_Destroy@PAVCLipSyncPhonemeSample@@@std@@YIXPAVCLipSyncPhonemeSample@@0@Z
+??$_Destroy@VCLipSyncPhonemeSample@@@std@@YIXPAVCLipSyncPhonemeSample@@@Z
+??$__destroy@PAVCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@00@Z
+??$max@I@std@@YIABIABI0@Z
+??0?$CCountedPointer@VCSpeechFrame@@@@QAE@ABV0@@Z
+??0CLipSyncPhonemeSample@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCSpeechFrame@@@@QAE@XZ
+??1CLipSyncPhonemeSample@@QAE@XZ
+??_GCLipSyncPhonemeSample@@QAEPAXI@Z
+?_M_clear@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@00@Z
+?allocate@?$allocator@VCLipSyncPhonemeSample@@@std@@QAEPAVCLipSyncPhonemeSample@@IPBX@Z
+?deallocate@?$allocator@VCLipSyncPhonemeSample@@@std@@QAEXPAVCLipSyncPhonemeSample@@I@Z
+?size@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QBEIXZ

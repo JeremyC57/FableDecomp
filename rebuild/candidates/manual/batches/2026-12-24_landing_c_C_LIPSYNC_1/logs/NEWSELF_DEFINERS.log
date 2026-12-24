@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 31568 landed candidate objects
+orphan check: preprocessor cache 32420 hits, 15 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31553 hits (867 of them thin rows read from their unit), 15 compiled ($S/orphan_cache)
+  ??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteToFile@CLipSyncPhonemeSample@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

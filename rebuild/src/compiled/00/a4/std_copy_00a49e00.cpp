@@ -1,6 +1,6 @@
 // std::__copy(CLipSyncPhonemeSample* first, CLipSyncPhonemeSample* last, CLipSyncPhonemeSample* result, const random_access_iterator_tag&, int*) -- STLport random-access copy: last - first element assignments `*result = *first` (string, id, counted frame pointer), return the advanced result
 // Flags: /Gr
-// Leaf: ??$__copy@PAVCLipSyncPhonemeSample@@
+// Leaf: ??$__copy@PAVCLipSyncPhonemeSample@@PAV1@H@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A49E00, 146 bytes, /Gr `__fastcall` (first ecx, last edx; result, the tag and the
 //   distance pointer on the stack, `ret 0Ch`).
@@ -14,44 +14,8 @@
 //   operator= (nothing at all when the info blocks match; else release the old block -- count re-read after the decrement
 //   -- copy both words and add a reference). The source's info and data are read into locals before the compare (retail
 //   keeps them in ebx and a frame slot across the release; reading the members after it re-loads them, DIFFER 138v146).
-inline void* operator new(unsigned int, void* p) { return p; }
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/CLipSyncPhonemeSample.h"
 
-#include "engine/CCountedPointer.h"
-
-
-class CCharString {
-public:
-    void* m_pData;                                     // +0x00
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-};
-
-class CSpeechFrame;
-
-class CLipSyncPhonemeSample {                          // Ego_r.pdb, 16 bytes
-public:
-    CCharString                   Symbol;              // +0x00
-    unsigned long                 ID;                  // +0x04
-    CCountedPointer<CSpeechFrame> SampleFrame;         // +0x08
-};
-
-namespace std {
-struct input_iterator_tag { };
-struct forward_iterator_tag : public input_iterator_tag { };
-struct bidirectional_iterator_tag : public forward_iterator_tag { };
-struct random_access_iterator_tag : public bidirectional_iterator_tag { };
-
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
-                   const random_access_iterator_tag&, _Distance*)
-{
-    for (_Distance __n = __last - __first; __n > 0; --__n) {
-        *__result = *__first;
-        ++__first;
-        ++__result;
-    }
-    return __result;
-}
-
-template CLipSyncPhonemeSample* __copy(CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, CLipSyncPhonemeSample*,
-                                       const random_access_iterator_tag&, int*);
-}
+template CLipSyncPhonemeSample* __fastcall std::__copy(CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, CLipSyncPhonemeSample*, const std::random_access_iterator_tag&, int*);

@@ -47330,3 +47330,7 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@	012b2518	00c0fdd0
 ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@	012b22c8	00c0f380
 ??_7?$PKCTRList@UCDriverGroup@@@@6B@	012b2308	00c0f490
+?WriteToFile@CLipSyncPhonemeSample@@QBEXAAVCDataOutputStream@@@Z	00a48b50	00a48b50
+??4CLipSyncPhonemeSample@@QAEAAV0@ABV0@@Z	00a49ce0	00a49ce0
+??$__copy@PAVCLipSyncPhonemeSample@@PAV1@H@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a49e00	00a49e00
+?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z	00a4ae00	00a4ae00

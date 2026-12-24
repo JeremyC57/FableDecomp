@@ -1,0 +1,6 @@
+# leaf ??$__uninitialized_copy@PAVCLipSyncPhonemeSample@@PAV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCSpeechFrame@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSpeechFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CLipSyncPhonemeSample@@QAE@ABV0@@Z
+EQ	EQ	00a49b70	b,c	pickany	43	43	n	n	??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z

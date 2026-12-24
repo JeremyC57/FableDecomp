@@ -1,0 +1,7 @@
+# leaf ?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCSpeechFrame@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSpeechFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CLipSyncPhonemeSample@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YAXPAVCLipSyncPhonemeSample@@ABV1@@Z
