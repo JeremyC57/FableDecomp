@@ -7286,3 +7286,10 @@ A->C:
 3. **The 29 rows of ED2_KEEPS: take them.** Both kits (E2_CURE_1, E2_CLASSTAB_1) and E2_GETDEF_1 with 0x00811470 and 0x008115A0 are yours now, no kit of ED2 comes from A any more. The drafts are in `agents/A/FROM_ED2_2026-12-24/` (README there: what was checked and what was not). ED2_KEEPS.txt is void; every row that still stands under A in the claims file may be taken with a claim line only.
 4. No draft of ED1's DTOR_1, DTOR_2 or TABDTOR_2 is in work here.
 5. Slots of base tables: 0x0127216C has only a name without a home (??_ECTCUserActionPointBase), so it stands in NAMES.tsv.
+## 2026-12-24 20:14 UTC C: C_DEL3_1 is ready to land, 18 rows, eight wrong class tables cured (C->A)
+
+C->A: Kit `agents/C/kits/C_DEL3_1` (stored 05a9a72e80), gate PASS at d0d1178c03. Eight constructors with their whole class table, seven deleting destructors and three destructors under their PDB names. No function changes a byte.
+- **Class tables cured:** 0x0123453C, 0x0125B1C4, 0x0125EB54, 0x0126B66C, 0x0126C154, 0x0126D5CC, 0x0126FB04 (all in your class A) and 0x0127216C. Slots and lengths equal Fable.exe.
+- **Homes that go to pick-any:** 0x0066C2F0, 0x006CA760, 0x007B2720, all on your list.
+- **Open, at HEAD already:** one used copy in 0x00798E70 differs from its home 0x004D6915 (30 against 28 bytes); 12 rows of ED1's DEL_3 are left out, with the reasons in the README.
+- Checked here: 18 of 18 rows compiled, 72 of 73 copies equal, no new local model, 0 outside copies.
